@@ -78271,12 +78271,12 @@
   {
    "address": "0xFFFF5BDA",
    "kind": "ram",
-   "name": "ac_off_time_count_5BDA",
-   "comment": "u16: steps up by 1. Written by 0x011EAA, 0x01229E; read by 0x01200A. Trace ac_and_fans_trace.txt: \"CONTRACT   [5BD8], [5BDA]: off time. [observed A2]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_off_time_count_5BDA"
+   "name": "passes_since_ac_pedal_cut",
+   "comment": "u16: Passes since the compressor was last cut for the pedal. Written by 0x011EAA, 0x01229E. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "passes_since_ac_pedal_cut"
   },
   {
    "address": "0xFFFF5BDC",
@@ -78291,12 +78291,12 @@
   {
    "address": "0xFFFF5BDE",
    "kind": "ram",
-   "name": "ac_switch_on_time_count_5BDE",
-   "comment": "u8: steps up by 1. Written by 0x011EAA, 0x012432; read by 0x01200A. Trace ac_and_fans_trace.txt: \"CONTRACT   [5BDE]: passes since the switch came on. [bytes]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_switch_on_time_count_5BDE"
+   "name": "ac_may_be_wanted_passes",
+   "comment": "u8: Passes since the compressor may be wanted. 255 with the A/C switch off; 0 again if rpm falls under 500 with it on. Written by 0x011EAA, 0x012432. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "ac_may_be_wanted_passes"
   },
   {
    "address": "0xFFFF5BE0",
@@ -78361,52 +78361,52 @@
   {
    "address": "0xFFFF5BEC",
    "kind": "ram",
-   "name": "ac_pedal_cut_edge_table_5BEC",
-   "comment": "32 bit: result of table 0x0AA760. Written by 0x011EAA, 0x012198; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_pedal_cut_edge_table_5BEC"
+   "name": "ac_pedal_edge_limit",
+   "comment": "f32: Pedal at which the compressor goes off, by road speed. Written by 0x011EAA, 0x012198. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "ac_pedal_edge_limit"
   },
   {
    "address": "0xFFFF5BF0",
    "kind": "ram",
-   "name": "ac_off_time_table_5BF0",
-   "comment": "32 bit: result of table 0x0AA774. Written by 0x01229E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_off_time_table_5BF0"
+   "name": "ac_off_time_pedal_limit",
+   "comment": "f32: Pedal that picks the long or the short off time, by road speed. Written by 0x01229E. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "ac_off_time_pedal_limit"
   },
   {
    "address": "0xFFFF5BF4",
    "kind": "ram",
-   "name": "ac_off_time_count_5BF4",
-   "comment": "u16: steps up by 1. Written by 0x01229E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_off_time_count_5BF4"
+   "name": "ac_too_hot_passes",
+   "comment": "u16: Passes with the coolant too hot for the A/C ([5BE5] = 1). 0 when it is not. Written by 0x01229E. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "ac_too_hot_passes"
   },
   {
    "address": "0xFFFF5BF6",
    "kind": "ram",
-   "name": "ac_brake_press_timers_count_5BF6",
-   "comment": "u16: steps up by 1. Written by 0x011EAA, 0x012472; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_brake_press_timers_count_5BF6"
+   "name": "passes_since_brake_press_a",
+   "comment": "u16: Passes since count [5BDF] reached 2 brake presses. Written by 0x011EAA, 0x012472. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "passes_since_brake_press_a"
   },
   {
    "address": "0xFFFF5BF8",
    "kind": "ram",
-   "name": "ac_brake_press_timers_count_5BF8",
-   "comment": "u16: steps up by 1. Written by 0x011EAA, 0x012472; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_brake_press_timers_count_5BF8"
+   "name": "passes_since_brake_press_b",
+   "comment": "u16: The same for count [5BE0]. Written by 0x011EAA, 0x012472. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "passes_since_brake_press_b"
   },
   {
    "address": "0xFFFF5BFA",
@@ -78421,12 +78421,12 @@
   {
    "address": "0xFFFF5BFB",
    "kind": "ram",
-   "name": "ac_compressor_permission_count_5BFB",
-   "comment": "u8: steps up by 1. Written by 0x01200A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_compressor_permission_count_5BFB"
+   "name": "ac_start_allowed_passes",
+   "comment": "u8: Passes with rpm at 3000 or more, or [6634] over its limit. The compressor may come on after a few. Written by 0x01200A. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "ac_start_allowed_passes"
   },
   {
    "address": "0xFFFF5BFC",
@@ -78451,42 +78451,42 @@
   {
    "address": "0xFFFF5BFE",
    "kind": "ram",
-   "name": "ac_slow_task_count_5BFE",
-   "comment": "u8: steps up by 1. Written by 0x011E6C, 0x011F16; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_slow_task_count_5BFE"
+   "name": "ac_scan_cycle_passes",
+   "comment": "u8: Passes in this half while a scan tool cycles the compressor: 31 on, 31 off. Written by 0x011E6C, 0x011F16. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "ac_scan_cycle_passes"
   },
   {
    "address": "0xFFFF5BFF",
    "kind": "ram",
-   "name": "ac_brake_presses_copy_5BFF",
-   "comment": "u8: copy of [5BDF] (follows it in 60% of the runs). Written by 0x012472; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_brake_presses_copy_5BFF"
+   "name": "brake_press_count_a_last_pass",
+   "comment": "u8: [5BDF] of the last pass. Written by 0x012472. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "brake_press_count_a_last_pass"
   },
   {
    "address": "0xFFFF5C00",
    "kind": "ram",
-   "name": "ac_brake_press_counts_out_copy_5C00",
-   "comment": "u8: copy of [5BE0] (follows it in 60% of the runs). Written by 0x012472; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_brake_press_counts_out_copy_5C00"
+   "name": "brake_press_count_b_last_pass",
+   "comment": "u8: [5BE0] of the last pass. Written by 0x012472. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "brake_press_count_b_last_pass"
   },
   {
    "address": "0xFFFF5C01",
    "kind": "ram",
-   "name": "stop_light_switch_copy_5C01",
-   "comment": "u8: copy of [65BE] (follows it in 60% of the runs). Written by 0x0124F0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "stop_light_switch_copy_5C01"
+   "name": "stop_light_last_pass_ac",
+   "comment": "u8: Stop light switch of the last pass. Written by 0x0124F0. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "stop_light_last_pass_ac"
   },
   {
    "address": "0xFFFF5C02",
@@ -78501,32 +78501,32 @@
   {
    "address": "0xFFFF5C03",
    "kind": "ram",
-   "name": "ac_pedal_cut_edge_work_copy_5C03",
-   "comment": "u8: copy of [5C02] (follows it in 60% of the runs). Written by 0x012198; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_pedal_cut_edge_work_copy_5C03"
+   "name": "ac_pedal_over_last_pass",
+   "comment": "u8: [5C02] of the last pass. Written by 0x012198. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "ac_pedal_over_last_pass"
   },
   {
    "address": "0xFFFF5C04",
    "kind": "ram",
-   "name": "ac_pedal_edge_copy_5C04",
-   "comment": "u8: copy of [5BE4] (follows it in 60% of the runs). Written by 0x012198; read by 0x01229E. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_pedal_edge_copy_5C04"
+   "name": "ac_pedal_edge_last_pass",
+   "comment": "u8: [5BE4] of the last pass. Written by 0x012198. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "ac_pedal_edge_last_pass"
   },
   {
    "address": "0xFFFF5C05",
    "kind": "ram",
-   "name": "ac_off_time_flag_5C05",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x01229E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_off_time_flag_5C05"
+   "name": "pedal_far_down_ac",
+   "comment": "u8: 1 from 75 % pedal, 0 again under 65 %. Written by 0x01229E. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "pedal_far_down_ac"
   },
   {
    "address": "0xFFFF5C06",
@@ -78551,32 +78551,32 @@
   {
    "address": "0xFFFF5C08",
    "kind": "ram",
-   "name": "ac_off_time_flag_copy_5C08",
-   "comment": "u8: copy of [5C05] (follows it in 60% of the runs). Written by 0x01229E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_off_time_flag_copy_5C08"
+   "name": "pedal_far_down_ac_last_pass",
+   "comment": "u8: [5C05] of the last pass. Written by 0x01229E. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "pedal_far_down_ac_last_pass"
   },
   {
    "address": "0xFFFF5C09",
    "kind": "ram",
-   "name": "ac_brake_press_timers_out_copy_5C09",
-   "comment": "u8: copy of [5BE7] (follows it in 60% of the runs). Written by 0x0124F0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_brake_press_timers_out_copy_5C09"
+   "name": "brake_press_recent_a_last_pass",
+   "comment": "u8: [5BE7] of the last pass. Written by 0x0124F0. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "brake_press_recent_a_last_pass"
   },
   {
    "address": "0xFFFF5C0A",
    "kind": "ram",
-   "name": "ac_brake_press_timers_out_copy_5C0A",
-   "comment": "u8: copy of [5BE8] (follows it in 60% of the runs). Written by 0x0124F0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_brake_press_timers_out_copy_5C0A"
+   "name": "brake_press_recent_b_last_pass",
+   "comment": "u8: [5BE8] of the last pass. Written by 0x0124F0. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "brake_press_recent_b_last_pass"
   },
   {
    "address": "0xFFFF5C0B",
@@ -78591,12 +78591,12 @@
   {
    "address": "0xFFFF5C0C",
    "kind": "ram",
-   "name": "ignition_switch_copy_5C0C",
-   "comment": "u8: copy of [65BD] (follows it in 60% of the runs). Written by 0x012728; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ignition_switch_copy_5C0C"
+   "name": "ignition_last_pass_ac",
+   "comment": "u8: [65BD] of the last pass. Written by 0x012728. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "ignition_last_pass_ac"
   },
   {
    "address": "0xFFFF5C0D",
@@ -78611,12 +78611,12 @@
   {
    "address": "0xFFFF5C0E",
    "kind": "ram",
-   "name": "ac_compressor_output_copy_5C0E",
-   "comment": "u8: copy of [5BE2] (follows it in 60% of the runs). Written by 0x0127DA; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_compressor_output_copy_5C0E"
+   "name": "ac_output_last_pass",
+   "comment": "u8: Compressor output [5BE2] of the last pass. Written by 0x0127DA. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "ac_output_last_pass"
   },
   {
    "address": "0xFFFF5C2C",
@@ -78641,12 +78641,12 @@
   {
    "address": "0xFFFF5C38",
    "kind": "ram",
-   "name": "front_o2_dry_grams_kept_copy_5C38",
-   "comment": "32 bit: copy of [20B0] (follows it in 100% of the runs). Written by 0x012F84; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "front_o2_dry_grams_kept_copy_5C38"
+   "name": "front_sensor_dry_air_needed",
+   "comment": "f32: Grams of air before the front sensor counts as dry: by start coolant and start air, plus [20B0]. Written by 0x012F84. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "front_sensor_dry_air_needed"
   },
   {
    "address": "0xFFFF5C40",
@@ -78681,82 +78681,82 @@
   {
    "address": "0xFFFF5C4C",
    "kind": "ram",
-   "name": "front_o2_resistance_ohms_copy_5C4C",
-   "comment": "32 bit: copy of [40C8] (follows it in 100% of the runs). Written by 0x01328E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "front_o2_resistance_ohms_copy_5C4C"
+   "name": "front_sensor_ohms_at_start",
+   "comment": "f32: Front sensor resistance, for the heater feedback. Set at the start. Written by 0x01328E. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "front_sensor_ohms_at_start"
   },
   {
    "address": "0xFFFF5C50",
    "kind": "ram",
-   "name": "front_o2_heater_mode_table_5C50",
-   "comment": "32 bit: result of table 0x0AA86C. Written by 0x0129E6; read by 0x012B16. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "front_o2_heater_mode_table_5C50"
+   "name": "front_heater_duty_map",
+   "comment": "f32: Front sensor heater duty by rpm and load. Written by 0x0129E6. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "front_heater_duty_map"
   },
   {
    "address": "0xFFFF5C54",
    "kind": "ram",
-   "name": "front_o2_heater_mode_table_5C54",
-   "comment": "32 bit: result of table 0x0AA788. Written by 0x0129E6; read by 0x012B16. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "front_o2_heater_mode_table_5C54"
+   "name": "front_heater_battery_factor",
+   "comment": "f32: Factor by battery: 1.0 up to 14 V, 0.77 at 16 V. Written by 0x0129E6. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "front_heater_battery_factor"
   },
   {
    "address": "0xFFFF5C58",
    "kind": "ram",
-   "name": "front_o2_heater_mode_table_5C58",
-   "comment": "32 bit: result of table 0x0AA7B0. Written by 0x0129E6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "front_o2_heater_mode_table_5C58"
+   "name": "front_heater_duty_wet",
+   "comment": "f32: Heater duty before the sensor is dry: 5.5 % in every cell. Written by 0x0129E6. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "front_heater_duty_wet"
   },
   {
    "address": "0xFFFF5C5C",
    "kind": "ram",
-   "name": "front_heater_duty_wanted_copy_5C5C",
-   "comment": "32 bit: copy of [5C10] (follows it in 100% of the runs). Written by 0x01328E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "front_heater_duty_wanted_copy_5C5C"
+   "name": "front_heater_duty_last",
+   "comment": "f32: Heater duty wanted, last value. Written by 0x01328E. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "front_heater_duty_last"
   },
   {
    "address": "0xFFFF5C60",
    "kind": "ram",
-   "name": "accel_pedal_copy_5C60",
-   "comment": "32 bit: copy of [64D8] (follows it in 100% of the runs). Written by 0x013108, 0x01328E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "accel_pedal_copy_5C60"
+   "name": "pedal_last_pass_heater",
+   "comment": "f32: Pedal of the last pass. Written by 0x013108, 0x01328E. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "pedal_last_pass_heater"
   },
   {
    "address": "0xFFFF5C66",
    "kind": "ram",
-   "name": "front_heater_start_values_count_5C66",
-   "comment": "u16: steps up by 1. Written by 0x01328E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "front_heater_start_values_count_5C66"
+   "name": "heater_passes_since_pedal_step",
+   "comment": "u16: 65535 at the start: no step seen. Written by 0x01328E. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "heater_passes_since_pedal_step"
   },
   {
    "address": "0xFFFF5C68",
    "kind": "ram",
-   "name": "front_o2_heater_mode_count_5C68",
-   "comment": "u16: steps up by 1. Written by 0x0129E6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "front_o2_heater_mode_count_5C68"
+   "name": "passes_since_front_sensor_dry",
+   "comment": "u16: Passes since enough air has gone by to dry the sensor. Written by 0x0129E6. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "passes_since_front_sensor_dry"
   },
   {
    "address": "0xFFFF5C6A",
@@ -78781,22 +78781,22 @@
   {
    "address": "0xFFFF5C6F",
    "kind": "ram",
-   "name": "bit_off_sequence_state_copy_5C6F",
-   "comment": "u8: copy of [8E98] (follows it in 60% of the runs). Written by 0x012928; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "bit_off_sequence_state_copy_5C6F"
+   "name": "key_state_last_pass_heater",
+   "comment": "u8: [8E98] of the last pass. Written by 0x012928. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "key_state_last_pass_heater"
   },
   {
    "address": "0xFFFF5C70",
    "kind": "ram",
-   "name": "bit_off_sequence_state_copy_5C70",
-   "comment": "u8: copy of [8E98] (follows it in 60% of the runs). Written by 0x012FF4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "bit_off_sequence_state_copy_5C70"
+   "name": "key_state_last_pass_heater_save",
+   "comment": "u8: [8E98] of the last pass, for the save at key-off. Written by 0x012FF4. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "key_state_last_pass_heater_save"
   },
   {
    "address": "0xFFFF5C72",
@@ -78871,12 +78871,12 @@
   {
    "address": "0xFFFF5C84",
    "kind": "ram",
-   "name": "at_013422_count_5C84",
-   "comment": "u16: steps up by 1. Written by 0x013330, 0x0133CE, 0x013422; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_013422_count_5C84"
+   "name": "tumble_motor_line_check_calls",
+   "comment": "u16: Calls 0 to 23 for the check of the tumble valve motor lines. Written by 0x013330, 0x0133CE, 0x013422. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "tumble_motor_line_check_calls"
   },
   {
    "address": "0xFFFF5C86",
@@ -78991,52 +78991,52 @@
   {
    "address": "0xFFFF5CC0",
    "kind": "ram",
-   "name": "wg_duty_cap_copy_5CC0",
-   "comment": "32 bit: copy of [5CBC] (follows it in 96% of the runs). Written by 0x013D58; used only there. Trace boost_control_trace.txt: \"if byte [5D04] != 1:  if bytes [7BE0] == 1 and [7BE1] == 1:  [5CC0] = [5CB4];\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "wg_duty_cap_copy_5CC0"
+   "name": "wg_duty_cap_last_pass",
+   "comment": "f32: Duty cap of the last pass. Written by 0x013D58. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "wg_duty_cap_last_pass"
   },
   {
    "address": "0xFFFF5CCC",
    "kind": "ram",
-   "name": "wastegate_duty_table_5CCC",
-   "comment": "32 bit: result of table 0x0AA980. Written by 0x013D58; used only there. Trace boost_control_trace.txt: \"[5CCC] = T2(0x0AA980, [6898], [6624])      [5CD0] = T(0x0AA888, [6364])      [5CD8] = T(0x0AA8B0, [6350])\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "wastegate_duty_table_5CCC"
+   "name": "wg_limit_outside_pressure_factor",
+   "comment": "f32: Factor on the duty limit by outside pressure and rpm. Written by 0x013D58. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "wg_limit_outside_pressure_factor"
   },
   {
    "address": "0xFFFF5CD0",
    "kind": "ram",
-   "name": "wastegate_duty_table_5CD0",
-   "comment": "32 bit: result of table 0x0AA888. Written by 0x013D58; used only there. Trace boost_control_trace.txt: \"[5CCC] = T2(0x0AA980, [6898], [6624])      [5CD0] = T(0x0AA888, [6364])      [5CD8] = T(0x0AA8B0, [6350])\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "wastegate_duty_table_5CD0"
+   "name": "wg_limit_intake_air_factor",
+   "comment": "f32: Factor on the duty limit by intake air: 1.0 from 10 C up. Written by 0x013D58. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "wg_limit_intake_air_factor"
   },
   {
    "address": "0xFFFF5CD4",
    "kind": "ram",
-   "name": "wastegate_duty_table_5CD4",
-   "comment": "32 bit: result of table 0x0AA89C. Written by 0x013D58; used only there. Trace boost_control_trace.txt: \"[5CD4] = T(0x0AA89C, [6364])               [5CE4] = T(0x0AA950 if byte [65C5] == 1, else 0x0AA95C if byte [5E94]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "wastegate_duty_table_5CD4"
+   "name": "wg_second_ceiling_air_factor",
+   "comment": "f32: The same for the second ceiling, which is switched off. Written by 0x013D58. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "wg_second_ceiling_air_factor"
   },
   {
    "address": "0xFFFF5CD8",
    "kind": "ram",
-   "name": "wastegate_duty_table_5CD8",
-   "comment": "32 bit: result of table 0x0AA8B0. Written by 0x013D58; used only there. Trace boost_control_trace.txt: \"[5CCC] = T2(0x0AA980, [6898], [6624])      [5CD0] = T(0x0AA888, [6364])      [5CD8] = T(0x0AA8B0, [6350])\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "wastegate_duty_table_5CD8"
+   "name": "wg_coolant_factor",
+   "comment": "f32: Factor by coolant: 0 up to 10 C, 1.0 from 20 C. Written by 0x013D58. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "wg_coolant_factor"
   },
   {
    "address": "0xFFFF5CDC",
@@ -79061,52 +79061,52 @@
   {
    "address": "0xFFFF5CE4",
    "kind": "ram",
-   "name": "wastegate_duty_clear_5CE4",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x013D58; used only there. Trace boost_control_trace.txt: \"[5CD4] = T(0x0AA89C, [6364])               [5CE4] = T(0x0AA950 if byte [65C5] == 1, else 0x0AA95C if byte [5E94]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "wastegate_duty_clear_5CE4"
+   "name": "wg_second_ceiling_add",
+   "comment": "f32: Add for the second ceiling: 0.0 in every cell. Written by 0x013D58. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "wg_second_ceiling_add"
   },
   {
    "address": "0xFFFF5CE8",
    "kind": "ram",
-   "name": "target_boost_final_table_5CE8",
-   "comment": "32 bit: result of table 0x0AA9F0. Written by 0x0139F0; used only there. Trace requested_torque_trace.txt: \"CONSUMER OF [8558]. Unless byte [5D03] == 90: [5CE8] = record 0x0AA9F0 at (+4 = f32 [8558], +8 = f32 [6624]).\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "target_boost_final_table_5CE8"
+   "name": "target_boost_map_value",
+   "comment": "f32: Target boost from the map, by torque request and rpm. Written by 0x0139F0. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "target_boost_map_value"
   },
   {
    "address": "0xFFFF5CEC",
    "kind": "ram",
-   "name": "target_boost_final_table_5CEC",
-   "comment": "32 bit: result of table 0x0AA900. Written by 0x0139F0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "target_boost_final_table_5CEC"
+   "name": "target_boost_coolant_factor",
+   "comment": "f32: Factor by coolant: 1.0 everywhere. Written by 0x0139F0. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "target_boost_coolant_factor"
   },
   {
    "address": "0xFFFF5CF8",
    "kind": "ram",
-   "name": "target_boost_final_table_5CF8",
-   "comment": "32 bit: result of table 0x0AA974. Written by 0x0139F0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "target_boost_final_table_5CF8"
+   "name": "target_boost_intake_air_factor",
+   "comment": "f32: Factor by intake air: 1.0 from 0 C, 0.95 at -10 C, 0.85 at -20 C. Written by 0x0139F0. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "target_boost_intake_air_factor"
   },
   {
    "address": "0xFFFF5CFC",
    "kind": "ram",
-   "name": "target_boost_gear_factor_13B1A_limit_5CFC",
-   "comment": "32 bit: result of min(). Written by 0x013B1A; used only there. Trace boost_control_trace.txt: \"CONTRACT  if byte [6810] == 1 and not ([65FC] > [0x0C0C08]):   [5CFC] = max([5CFC] - [0x0C0C10], [0x0C0C0C])\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "target_boost_gear_factor_13B1A_limit_5CFC"
+   "name": "target_boost_first_gear_factor",
+   "comment": "f32: Factor for first gear at low speed. Limits are 1.0, so always 1.0. Written by 0x013B1A. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "target_boost_first_gear_factor"
   },
   {
    "address": "0xFFFF5D01",
@@ -79131,12 +79131,12 @@
   {
    "address": "0xFFFF5D06",
    "kind": "ram",
-   "name": "boost_disable_iam_latch_timer_5D06",
-   "comment": "u8: steps down by 1. Written by 0x0139B0; used only there. Trace boost_control_trace.txt: \"elif byte [5D06] == 0:                        byte [5D07] = 0\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "boost_disable_iam_latch_timer_5D06"
+   "name": "boost_off_low_iam_hold",
+   "comment": "u8: 1 = boost off for low IAM: on under 0.5 with the fine knock table at its limit, off at 0.65. Written by 0x0139B0. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "boost_off_low_iam_hold"
   },
   {
    "address": "0xFFFF5D09",
@@ -79171,12 +79171,12 @@
   {
    "address": "0xFFFF5D16",
    "kind": "ram",
-   "name": "gate_copy_5D16",
-   "comment": "u8: copy of [79C8] (follows it in 72% of the runs). Written by 0x013D58; used only there. Trace boost_control_trace.txt: \"byte [5D04] = L76;  byte [5D16] = byte [79C8].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gate_copy_5D16"
+   "name": "gate_79C8_last_pass",
+   "comment": "u8: [79C8] of the last pass. Written by 0x013D58. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "gate_79C8_last_pass"
   },
   {
    "address": "0xFFFF5D17",
@@ -79191,22 +79191,22 @@
   {
    "address": "0xFFFF5D18",
    "kind": "ram",
-   "name": "wastegate_duty_runner_flag_5D18",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x01383C; used only there. Trace boost_control_trace.txt: \"with 0.0; u16 [5D14] counts, byte [5D18] is the phase\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "wastegate_duty_runner_flag_5D18"
+   "name": "wastegate_test_half",
+   "comment": "u8: Scan-tool test of the wastegate valve: 1 = 100 % duty, 0 = 0 %, 23 passes each. Written by 0x01383C. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "wastegate_test_half"
   },
   {
    "address": "0xFFFF5D22",
    "kind": "ram",
-   "name": "can_tx_0x600_pack_clear_5D22",
-   "comment": "u8: only 0 was stored in the runs. Written by 0x014A18; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can_tx_0x600_pack_clear_5D22"
+   "name": "frame_600_running_number",
+   "comment": "u8: Running number 0 to 255, +1 each time 0x600 is sent. Written by 0x014A18. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "frame_600_running_number"
   },
   {
    "address": "0xFFFF5D23",
@@ -79441,22 +79441,22 @@
   {
    "address": "0xFFFF5D3D",
    "kind": "ram",
-   "name": "engine_runs_count_copy_5D3D",
-   "comment": "u8: copy of [20BC] (follows it in 60% of the runs). Written by 0x01497C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "engine_runs_count_copy_5D3D"
+   "name": "frame_412_engine_runs",
+   "comment": "u8: Engine runs, as sent in 0x412. Written by 0x01497C. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "frame_412_engine_runs"
   },
   {
    "address": "0xFFFF5D3E",
    "kind": "ram",
-   "name": "scan_flag_count_b_out_copy_5D3E",
-   "comment": "u8: copy of [20BE] (follows it in 60% of the runs). Written by 0x01497C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "scan_flag_count_b_out_copy_5D3E"
+   "name": "frame_412_warm_ups",
+   "comment": "u8: Warm-ups, as sent in 0x412. Written by 0x01497C. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "frame_412_warm_ups"
   },
   {
    "address": "0xFFFF5D3F",
@@ -79571,12 +79571,12 @@
   {
    "address": "0xFFFF5D4B",
    "kind": "ram",
-   "name": "msg601_request_pedal_copy_5D4B",
-   "comment": "u8: copy of [5DD5] (follows it in 60% of the runs). Written by 0x014BEE; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg601_request_pedal_copy_5D4B"
+   "name": "frame_601_request_pedal",
+   "comment": "u8: Request as pedal [5DD5], as sent in 0x601. Written by 0x014BEE. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "frame_601_request_pedal"
   },
   {
    "address": "0xFFFF5D4C",
@@ -79611,12 +79611,12 @@
   {
    "address": "0xFFFF5D54",
    "kind": "ram",
-   "name": "engine_own_torque_lookup_table_5D54",
-   "comment": "32 bit: result of table 0x0AAAB8. Written by 0x014EF0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "engine_own_torque_lookup_table_5D54"
+   "name": "engine_torque_iam_0",
+   "comment": "f32: Torque for IAM 0 after the [90A8] blend. Written by 0x014EF0. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "engine_torque_iam_0"
   },
   {
    "address": "0xFFFF5D58",
@@ -79651,42 +79651,42 @@
   {
    "address": "0xFFFF5D68",
    "kind": "ram",
-   "name": "msg_plate_percent_limit_5D68",
-   "comment": "32 bit: result of clamp(). Written by 0x01539C; read by 0x01469A. Trace dash_messages_trace.txt: \"CONTRACT   [5D68] := plate opening above idle in %.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_plate_percent_limit_5D68"
+   "name": "msg_plate_percent_of_range",
+   "comment": "f32: Throttle plate in percent of its range, for 0x411. Written by 0x01539C. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "msg_plate_percent_of_range"
   },
   {
    "address": "0xFFFF5D6C",
    "kind": "ram",
-   "name": "hold_ctl_setpoint_A_rec_copy_5D6C",
-   "comment": "32 bit: copy of [20CC] (follows it in 100% of the runs). Written by 0x0155CA; read by 0x01469A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_setpoint_A_rec_copy_5D6C"
+   "name": "msg_cruise_set_speed",
+   "comment": "f32: Cruise set speed [20CC], for 0x411. Written by 0x0155CA. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "msg_cruise_set_speed"
   },
   {
    "address": "0xFFFF5D70",
    "kind": "ram",
-   "name": "value_5D70_zero_32ms_clear_5D70",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x0156EE; read by 0x05E520. Trace names_for_traced_functions_trace.txt: \"CONTRACT   f32 [5D70] := 0.0.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "value_5D70_zero_32ms_clear_5D70"
+   "name": "msg_zero_5D70",
+   "comment": "f32: Always 0. Written by 0x0156EE. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "msg_zero_5D70"
   },
   {
    "address": "0xFFFF5D74",
    "kind": "ram",
-   "name": "msg_cold_start_5D79_count_5D74",
-   "comment": "u16: steps up by 1. Written by 0x014F8E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_cold_start_5D79_count_5D74"
+   "name": "cold_start_passes",
+   "comment": "u16: Passes since [5D78] was set. Written by 0x014F8E. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "cold_start_passes"
   },
   {
    "address": "0xFFFF5D76",
@@ -79711,12 +79711,12 @@
   {
    "address": "0xFFFF5D78",
    "kind": "ram",
-   "name": "msg_cold_start_5D79_flag_5D78",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x014F8E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_cold_start_5D79_flag_5D78"
+   "name": "cold_start_seen",
+   "comment": "u8: 1 = started under 35 C. Automatic only. Written by 0x014F8E. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "cold_start_seen"
   },
   {
    "address": "0xFFFF5D79",
@@ -79861,12 +79861,12 @@
   {
    "address": "0xFFFF5DA0",
    "kind": "ram",
-   "name": "cylinder_cut_not_able_flag_5DA0",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x0152A4, 0x01628A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cylinder_cut_not_able_flag_5DA0"
+   "name": "cut_blocked_coolant",
+   "comment": "u8: 1 = the injector cut for torque may not be used: coolant on from -39 C, off under -40. Written by 0x0152A4, 0x01628A. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "cut_blocked_coolant"
   },
   {
    "address": "0xFFFF5DA1",
@@ -79881,22 +79881,22 @@
   {
    "address": "0xFFFF5DA2",
    "kind": "ram",
-   "name": "cylinder_cut_not_able_flag_5DA2",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x0152A4, 0x01628A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cylinder_cut_not_able_flag_5DA2"
+   "name": "cut_blocked_pressure",
+   "comment": "u8: Reason byte for manifold pressure: on at 1720, off at 1700 mmHg. Written by 0x0152A4, 0x01628A. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "cut_blocked_pressure"
   },
   {
    "address": "0xFFFF5DA3",
    "kind": "ram",
-   "name": "cylinder_cut_not_able_flag_5DA3",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x0152A4, 0x01628A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cylinder_cut_not_able_flag_5DA3"
+   "name": "cut_blocked_torque_cap",
+   "comment": "u8: Reason byte for the torque cap [7D04]: on at 99.6 %. Written by 0x0152A4, 0x01628A. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "cut_blocked_torque_cap"
   },
   {
    "address": "0xFFFF5DA4",
@@ -79921,22 +79921,22 @@
   {
    "address": "0xFFFF5DAC",
    "kind": "ram",
-   "name": "accel_pedal_copy_5DAC",
-   "comment": "32 bit: copy of [64D8] (follows it in 100% of the runs). Written by 0x014E74; read by 0x014540. Trace dash_messages_trace.txt: \"CONTRACT   [5DAC] := pedal, at most 100.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "accel_pedal_copy_5DAC"
+   "name": "msg_pedal_percent_capped",
+   "comment": "f32: Pedal percent, at most 100. Written by 0x014E74. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "msg_pedal_percent_capped"
   },
   {
    "address": "0xFFFF5DB0",
    "kind": "ram",
-   "name": "can_0x600_bit1_indicator_table_5DB0",
-   "comment": "32 bit: result of table 0x0AAAD4. Written by 0x015AD2; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can_0x600_bit1_indicator_table_5DB0"
+   "name": "light_driving_map_value",
+   "comment": "f32: Map by load and rpm for the light-driving test. 0 in an overrun cut. Written by 0x015AD2. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "light_driving_map_value"
   },
   {
    "address": "0xFFFF5DB4",
@@ -80021,12 +80021,12 @@
   {
    "address": "0xFFFF5DC4",
    "kind": "ram",
-   "name": "shift_hint_rpm_table_5DC4",
-   "comment": "32 bit: result of table 0x0AAA4C. Written by 0x015820; read by 0x015924. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "shift_hint_rpm_table_5DC4"
+   "name": "shift_hint_on_rpm",
+   "comment": "f32: The same, falling at most 1 rpm a pass while the hint is on. Written by 0x015820. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "shift_hint_on_rpm"
   },
   {
    "address": "0xFFFF5DC8",
@@ -80121,12 +80121,12 @@
   {
    "address": "0xFFFF5DDA",
    "kind": "ram",
-   "name": "engine_has_run_copy_5DDA",
-   "comment": "u8: copy of [AF3B] (follows it in 60% of the runs). Written by 0x015FD8, 0x016352; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "engine_has_run_copy_5DDA"
+   "name": "engine_has_run_last_pass",
+   "comment": "u8: [AF3B] of the last pass. Written by 0x015FD8, 0x016352. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "engine_has_run_last_pass"
   },
   {
    "address": "0xFFFF5DDB",
@@ -80191,12 +80191,12 @@
   {
    "address": "0xFFFF5DE4",
    "kind": "ram",
-   "name": "vehicle_speed_kmh_copy_5DE4",
-   "comment": "32 bit: copy of [65FC] (follows it in 100% of the runs). Written by 0x015EAC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "vehicle_speed_kmh_copy_5DE4"
+   "name": "msg_speed_last_pass",
+   "comment": "f32: Road speed of the last pass (the filter has factor 1). Written by 0x015EAC. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "msg_speed_last_pass"
   },
   {
    "address": "0xFFFF5DEE",
@@ -80231,32 +80231,32 @@
   {
    "address": "0xFFFF5DF4",
    "kind": "ram",
-   "name": "frame_group_divider_10_and_50_calls_count_5DF4",
-   "comment": "u8: steps up by 1. Written by 0x01430A; used only there. Trace rpm_679C_trace.txt: \"if byte [5DF4] >= 50: 0x014A18; byte [5DF4] = 0\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "frame_group_divider_10_and_50_calls_count_5DF4"
+   "name": "frame_600_call_count",
+   "comment": "u8: Calls 0 to 49 to the next frame 0x600. Written by 0x01430A. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "frame_600_call_count"
   },
   {
    "address": "0xFFFF5DF5",
    "kind": "ram",
-   "name": "msg_stored_codes_count_5DF5",
-   "comment": "u8: steps up by 1. Written by 0x0153D0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_stored_codes_count_5DF5"
+   "name": "msg_code_turn",
+   "comment": "u8: Which of up to four stored codes is sent: 0 to 3 in turn. Written by 0x0153D0. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "msg_code_turn"
   },
   {
    "address": "0xFFFF5DF6",
    "kind": "ram",
-   "name": "pack_buffer_5D27_and_hand_record_063_timer_5DF6",
-   "comment": "u8: steps down by 1. Written by 0x014540; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pack_buffer_5D27_and_hand_record_063_timer_5DF6"
+   "name": "frame_410_flags_build",
+   "comment": "u8: Flag byte of 0x410: 80 start not over, 40 accelerator released, 20 cold start, 4 A/C wanted. Written by 0x014540. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "frame_410_flags_build"
   },
   {
    "address": "0xFFFF5DF7",
@@ -80271,22 +80271,22 @@
   {
    "address": "0xFFFF5DF8",
    "kind": "ram",
-   "name": "can_tx_0x411_pack_timer_5DF8",
-   "comment": "u8: steps down by 1. Written by 0x01469A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can_tx_0x411_pack_timer_5DF8"
+   "name": "frame_411_cruise_flags_build",
+   "comment": "u8: Cruise control flag byte of 0x411: 80 set lamp, 40 main lamp, 2 [6155], 1 [5FCA]. Written by 0x01469A. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "frame_411_cruise_flags_build"
   },
   {
    "address": "0xFFFF5DF9",
    "kind": "ram",
-   "name": "can_tx_0x411_pack_timer_5DF9",
-   "comment": "u8: steps down by 1. Written by 0x01469A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can_tx_0x411_pack_timer_5DF9"
+   "name": "frame_411_flags_3",
+   "comment": "u8: Third flag byte of 0x411; 1 = fault lamp [5DE1]. Written by 0x01469A. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "frame_411_flags_3"
   },
   {
    "address": "0xFFFF5DFA",
@@ -80311,92 +80311,92 @@
   {
    "address": "0xFFFF5DFC",
    "kind": "ram",
-   "name": "can_tx_0x601_pack_timer_5DFC",
-   "comment": "u8: steps down by 1. Written by 0x014BEE; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can_tx_0x601_pack_timer_5DFC"
+   "name": "frame_601_flags",
+   "comment": "u8: Flag byte of 0x601; 8 = engine all well [5D85]. Written by 0x014BEE. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "frame_601_flags"
   },
   {
    "address": "0xFFFF5E00",
    "kind": "ram",
-   "name": "engine_own_torque_lookup_table_5E00",
-   "comment": "32 bit: result of table 0x0AAA9C. Written by 0x014EF0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "engine_own_torque_lookup_table_5E00"
+   "name": "engine_torque_noncruise_iam_1",
+   "comment": "f32: Torque by load and rpm: IAM 1, valves open ([90A8] = 0 side of the blend). Written by 0x014EF0. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "engine_torque_noncruise_iam_1"
   },
   {
    "address": "0xFFFF5E04",
    "kind": "ram",
-   "name": "engine_own_torque_lookup_table_5E04",
-   "comment": "32 bit: result of table 0x0AAAB8. Written by 0x014EF0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "engine_own_torque_lookup_table_5E04"
+   "name": "engine_torque_noncruise_iam_0",
+   "comment": "f32: The same for IAM 0. Written by 0x014EF0. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "engine_torque_noncruise_iam_0"
   },
   {
    "address": "0xFFFF5E08",
    "kind": "ram",
-   "name": "engine_own_torque_lookup_table_5E08",
-   "comment": "32 bit: result of table 0x0AAA64. Written by 0x014EF0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "engine_own_torque_lookup_table_5E08"
+   "name": "engine_torque_blend_iam_1",
+   "comment": "f32: Torque by load and rpm: IAM 1, the [90A8] = 1 side of the blend. Written by 0x014EF0. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "engine_torque_blend_iam_1"
   },
   {
    "address": "0xFFFF5E0C",
    "kind": "ram",
-   "name": "engine_own_torque_lookup_table_5E0C",
-   "comment": "32 bit: result of table 0x0AAA9C. Written by 0x014EF0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "engine_own_torque_lookup_table_5E0C"
+   "name": "engine_torque_blend_iam_0",
+   "comment": "f32: The same for IAM 0. Written by 0x014EF0. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "engine_torque_blend_iam_0"
   },
   {
    "address": "0xFFFF5E10",
    "kind": "ram",
-   "name": "msg_overrun_5DD9_table_5E10",
-   "comment": "32 bit: result of table 0x0AAA40. Written by 0x015672; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_overrun_5DD9_table_5E10"
+   "name": "msg_overrun_band",
+   "comment": "f32: Band above the overrun resume speed, by how fast rpm changes. Written by 0x015672. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "msg_overrun_band"
   },
   {
    "address": "0xFFFF5E14",
    "kind": "ram",
-   "name": "can_0x600_bit1_indicator_table_5E14",
-   "comment": "32 bit: result of table 0x0AAA0C. Written by 0x015AD2; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can_0x600_bit1_indicator_table_5E14"
+   "name": "light_driving_rpm_limit",
+   "comment": "f32: Rpm limit of light driving, by road speed. Written by 0x015AD2. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "light_driving_rpm_limit"
   },
   {
    "address": "0xFFFF5E18",
    "kind": "ram",
-   "name": "can_0x600_bit1_indicator_table_5E18",
-   "comment": "32 bit: result of table 0x0AAA20. Written by 0x015AD2; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can_0x600_bit1_indicator_table_5E18"
+   "name": "light_driving_load_limit",
+   "comment": "f32: Load limit of light driving, by rpm. Written by 0x015AD2. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "light_driving_load_limit"
   },
   {
    "address": "0xFFFF5E1C",
    "kind": "ram",
-   "name": "lookup_0AAA34_at_6624_to_5D90_table_5E1C",
-   "comment": "32 bit: result of table 0x0AAA34. Written by 0x014E58; used only there. Trace rpm_679C_trace.txt: \"(014408) in 0x01436E, stores [5E1C] = [5D90] = record 0x0AAA34([6624]): 28 at or below 800\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "lookup_0AAA34_at_6624_to_5D90_table_5E1C"
+   "name": "engine_loss_torque_map",
+   "comment": "f32: Torque lost in the engine, by rpm: 28 at 800, 54 at 6400. Written by 0x014E58. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "engine_loss_torque_map"
   },
   {
    "address": "0xFFFF5E20",
@@ -80431,22 +80431,22 @@
   {
    "address": "0xFFFF5E24",
    "kind": "ram",
-   "name": "crank_request_not_running_copy_5E24",
-   "comment": "u8: copy of [65C2] (follows it in 60% of the runs). Written by 0x01628A, 0x0163A6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "crank_request_not_running_copy_5E24"
+   "name": "start_request_last_pass",
+   "comment": "u8: Start request of the last pass. Written by 0x01628A, 0x0163A6. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "start_request_last_pass"
   },
   {
    "address": "0xFFFF5E25",
    "kind": "ram",
-   "name": "torque_cap_not_able_flag_5E25",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x01511C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "torque_cap_not_able_flag_5E25"
+   "name": "torque_cap_check_left",
+   "comment": "u8: 1 for the rest of the drive once closed loop ran or the coolant was over -40 C. Written by 0x01511C. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "torque_cap_check_left"
   },
   {
    "address": "0xFFFF5E26",
@@ -80471,52 +80471,52 @@
   {
    "address": "0xFFFF5E30",
    "kind": "ram",
-   "name": "shift_hint_state_byte_copy_5E30",
-   "comment": "u8: copy of [5DD1] (follows it in 60% of the runs). Written by 0x0156F6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "shift_hint_state_byte_copy_5E30"
+   "name": "shift_hint_state_last_pass",
+   "comment": "u8: [5DD1] of the last pass. Written by 0x0156F6. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "shift_hint_state_last_pass"
   },
   {
    "address": "0xFFFF5E31",
    "kind": "ram",
-   "name": "gear_estimate_raw_copy_5E31",
-   "comment": "u8: copy of [6811] (follows it in 60% of the runs). Written by 0x015736; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gear_estimate_raw_copy_5E31"
+   "name": "gear_last_pass_steady_time",
+   "comment": "u8: [6811] of the last pass. Written by 0x015736. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "gear_last_pass_steady_time"
   },
   {
    "address": "0xFFFF5E32",
    "kind": "ram",
-   "name": "gear_steady_copy_5E32",
-   "comment": "u8: copy of [6812] (follows it in 60% of the runs). Written by 0x0142CC, 0x0158EC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gear_steady_copy_5E32"
+   "name": "gear_last_pass_hint_end",
+   "comment": "u8: [6812] of the last pass. Written by 0x0142CC, 0x0158EC. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "gear_last_pass_hint_end"
   },
   {
    "address": "0xFFFF5E34",
    "kind": "ram",
-   "name": "shift_hint_rpm_table_5E34",
-   "comment": "32 bit: result of table 0x0AAA4C. Written by 0x015820; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "shift_hint_rpm_table_5E34"
+   "name": "shift_hint_rpm_by_load",
+   "comment": "f32: Shift-up speed by load. Written by 0x015820. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "shift_hint_rpm_by_load"
   },
   {
    "address": "0xFFFF5E38",
    "kind": "ram",
-   "name": "shift_hint_rpm_table_5E38",
-   "comment": "32 bit: result of table 0x0AAA58. Written by 0x015820; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "shift_hint_rpm_table_5E38"
+   "name": "shift_hint_drop",
+   "comment": "f32: Drop below it at which the hint goes off. Written by 0x015820. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "shift_hint_drop"
   },
   {
    "address": "0xFFFF5E3C",
@@ -80651,12 +80651,12 @@
   {
    "address": "0xFFFF5E5C",
    "kind": "ram",
-   "name": "gearbox_messages_read_clear_5E5C",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by 0x0535CA, 0x05363A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_messages_read_clear_5E5C"
+   "name": "gearbox_value_5E5C_zero",
+   "comment": "f32: Value of an automatic gearbox. 0 on this car. Written by 0x0167F0, 0x016BE4, 0x016C1E. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "gearbox_value_5E5C_zero"
   },
   {
    "address": "0xFFFF5E60",
@@ -80671,32 +80671,32 @@
   {
    "address": "0xFFFF5E6C",
    "kind": "ram",
-   "name": "gearbox_messages_read_clear_5E6C",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x0167F0, 0x016BE4, 0x016C1E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_messages_read_clear_5E6C"
+   "name": "gearbox_value_5E6C_zero",
+   "comment": "f32: Value of an automatic gearbox. 0 on this car. Written by 0x0167F0, 0x016BE4, 0x016C1E. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "gearbox_value_5E6C_zero"
   },
   {
    "address": "0xFFFF5E70",
    "kind": "ram",
-   "name": "gearbox_messages_read_clear_5E70",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by 0x050DE2, 0x0517A0. Trace idle_speed_trace.txt: \"CONTRACT   [5E70] = 4.0 * u8 [5E8F] + 0.0 (0x0BE588).  [5E8F] is gbr+55 of a block the same function fills from a\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_messages_read_clear_5E70"
+   "name": "gearbox_value_5E70_zero",
+   "comment": "f32: Value of an automatic gearbox. 0 on this car. Written by 0x0167F0, 0x016BE4, 0x016C1E. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "gearbox_value_5E70_zero"
   },
   {
    "address": "0xFFFF5E74",
    "kind": "ram",
-   "name": "gearbox_request_5E94_count_5E74",
-   "comment": "u16: steps up by 1. Written by 0x016DCA; read by 0x03AF88, 0x03EBD8, 0x03ED56 and 2 more. Trace overrun_timing_trace.txt: \"[620C], [8F16], [8F24], [7D18], [7EEA], [6810], [5E74]: none is established by these bytes.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_request_5E94_count_5E74"
+   "name": "passes_since_gearbox_request",
+   "comment": "u16: Passes since the gearbox last asked for a torque change. Written by 0x016DCA. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "passes_since_gearbox_request"
   },
   {
    "address": "0xFFFF5E90",
@@ -81061,12 +81061,12 @@
   {
    "address": "0xFFFF5EB8",
    "kind": "ram",
-   "name": "gearbox_torque_request_copy_5EB8",
-   "comment": "u8: copy of [5E94] (follows it in 60% of the runs). Written by 0x016E24; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_torque_request_copy_5EB8"
+   "name": "gearbox_request_last_pass",
+   "comment": "u8: [5E94] of the last pass. Written by 0x016E24. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "gearbox_request_last_pass"
   },
   {
    "address": "0xFFFF5EC8",
@@ -81311,12 +81311,12 @@
   {
    "address": "0xFFFF5EF5",
    "kind": "ram",
-   "name": "can514_620_init_timer_5EF5",
-   "comment": "u8: steps down by 1. Written by 0x017704, 0x017758; read by 0x016FAA. Trace unit_messages_trace.txt: \"CONTRACT   countdown for the start-up condition: [5EF5] counts down by 1 a pass while the battery is over 8 V.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can514_620_init_timer_5EF5"
+   "name": "msg_start_wait_passes",
+   "comment": "u8: 250 at the start, counts down. Lost messages do not count until 0. Written by 0x017704, 0x017758. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "msg_start_wait_passes"
   },
   {
    "address": "0xFFFF5EF6",
@@ -81651,32 +81651,32 @@
   {
    "address": "0xFFFF5F2C",
    "kind": "ram",
-   "name": "can515_520_fixed_values_clear_5F2C",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x017AB8, 0x017D3C, 0x017DBE; read by 0x017DEA. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can515_520_fixed_values_clear_5F2C"
+   "name": "distance_unit_strength",
+   "comment": "f32: Strength asked for by the distance unit. 0 when it is silent. Written by 0x017AB8, 0x017D3C, 0x017DBE. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "distance_unit_strength"
   },
   {
    "address": "0xFFFF5F34",
    "kind": "ram",
-   "name": "can515_520_fixed_values_clear_5F34",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x017AB8, 0x017D3C, 0x017DBE; read by 0x017D32, 0x017DF4. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can515_520_fixed_values_clear_5F34"
+   "name": "distance_unit_speed_second",
+   "comment": "f32: Speed from the second message of the distance unit. 0 when it is silent. Written by 0x017AB8, 0x017D3C, 0x017DBE. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "distance_unit_speed_second"
   },
   {
    "address": "0xFFFF5F38",
    "kind": "ram",
-   "name": "can515_520_fixed_values_clear_copy_5F38",
-   "comment": "32 bit: copy of [5F2C] (follows it in 100% of the runs). Written by 0x017DEA; read by 0x01A60E. Trace cruise_unit_messages_trace.txt: \"CONTRACT   [5F38] = [5F2C].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can515_520_fixed_values_clear_copy_5F38"
+   "name": "distance_unit_strength_used",
+   "comment": "f32: [5F2C], as cruise control uses it. Written by 0x017DEA. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "distance_unit_strength_used"
   },
   {
    "address": "0xFFFF5F3C",
@@ -81801,12 +81801,12 @@
   {
    "address": "0xFFFF5F4E",
    "kind": "ram",
-   "name": "at_017DEA_then_017DF4_count_5F4E",
-   "comment": "u16: steps up by 1. Written by 0x017D32, 0x017DF4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_017DEA_then_017DF4_count_5F4E"
+   "name": "distance_unit_disagree_passes",
+   "comment": "u16: Passes in which the two messages of the distance unit do not agree. 63 = given up. Written by 0x017D32, 0x017DF4. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "distance_unit_disagree_passes"
   },
   {
    "address": "0xFFFF5F50",
@@ -113651,22 +113651,22 @@
   {
    "address": "0xFFFF4068",
    "kind": "ram",
-   "name": "adc_16tick_count_copy_4068",
-   "comment": "u16: copy of [40A8] (follows it in 74% of the runs of 0x00E2FC). Written by 0x00432A; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "adc_16tick_count_copy_4068"
+   "name": "adc_raw_channel_2",
+   "comment": "u16: Converter word of channel 2, as read. Written by 0x00432A. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "adc_raw_channel_2"
   },
   {
    "address": "0xFFFF406A",
    "kind": "ram",
-   "name": "adc_tick_kind_copy_406A",
-   "comment": "u16: copy of [40AA] (follows it in 74% of the runs of 0x00E2FC). Written by 0x00432A; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "adc_tick_kind_copy_406A"
+   "name": "adc_raw_channel_3",
+   "comment": "u16: Converter word of channel 3, as read. Written by 0x00432A. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "adc_raw_channel_3"
   },
   {
    "address": "0xFFFF406C",
@@ -113711,12 +113711,12 @@
   {
    "address": "0xFFFF4074",
    "kind": "ram",
-   "name": "airflow_1ms_copy_4074",
-   "comment": "u16: copy of [40B4] (follows it in 100% of the runs of 0x00E2FC). Written by 0x00432A; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "airflow_1ms_copy_4074"
+   "name": "adc_raw_channel_8",
+   "comment": "u16: Converter word of channel 8, as read. Only when group 0 reads 12 channels. Written by 0x00432A. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "adc_raw_channel_8"
   },
   {
    "address": "0xFFFF4076",
@@ -113801,12 +113801,12 @@
   {
    "address": "0xFFFF4088",
    "kind": "ram",
-   "name": "front_o2_resistance_ohms_copy_4088",
-   "comment": "u16: copy of [40C8] (follows it in 100% of the runs of 0x00E2FC). Written by 0x0043EE; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "front_o2_resistance_ohms_copy_4088"
+   "name": "adc_raw_group_1_word_6",
+   "comment": "u16: Seventh converter word of group 1, as read. Written by 0x0043EE. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "adc_raw_group_1_word_6"
   },
   {
    "address": "0xFFFF408A",
@@ -113861,12 +113861,12 @@
   {
    "address": "0xFFFF4094",
    "kind": "ram",
-   "name": "front_afr_volts_limited_copy_4094",
-   "comment": "u16: copy of [40D4] (follows it in 100% of the runs of 0x00E2FC). Written by 0x00447A; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "front_afr_volts_limited_copy_4094"
+   "name": "adc_raw_group_2_word_0",
+   "comment": "u16: First converter word of group 2, as read. Written by 0x00447A. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "adc_raw_group_2_word_0"
   },
   {
    "address": "0xFFFF4096",
@@ -113921,12 +113921,12 @@
   {
    "address": "0xFFFF40A0",
    "kind": "ram",
-   "name": "front_o2_sensor_ma_copy_40A0",
-   "comment": "u16: copy of [40E0] (follows it in 100% of the runs of 0x00E2FC). Written by 0x00447A; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "front_o2_sensor_ma_copy_40A0"
+   "name": "adc_raw_group_2_word_6",
+   "comment": "u16: Seventh converter word of group 2, as read. Only when the group reads 8 channels. Written by 0x00447A. (item 835)",
+   "trace": "disassembly/analysis/boost_network_helper_cells_trace.txt",
+   "item": 835,
+   "cluster": "boost_network_helper_cells",
+   "decoded_name": "adc_raw_group_2_word_6"
   },
   {
    "address": "0xFFFF40A2",

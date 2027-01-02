@@ -15776,3 +15776,20 @@ Trace: `disassembly/analysis/throttle_idle_helper_cells_trace.txt`. Emulation: `
 Only a log can show which side wins at low rpm: floats `0xFFFF88FC` and `0xFFFF87A0` beside rpm.
 
 Lever: "Idle Airflow Min Target Decel Adder" (item 130).
+
+---
+
+## 835. When boost comes late at full pedal it is "Max Wastegate Duty" that holds it, not the target; 100 cells of 0x004000 to 0x017FFF have a meaning now — **ANSWERS plan row 635; CONFIRMS items 126 and 507; REPLACES names of items 444 and 447; 2027-01-02; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/boost_network_helper_cells_trace.txt`. Emulation: `scripts/trace/emu_boost_network_helper_cells.py` (58 checks, all PASS).
+
+* **Late boost at full pedal is the duty limit.** Replayed on the 182 full-pedal rows of the six combined 20.19c logs: of 117 rows more than 2 psi under target, 100 had wastegate duty within 1 % of min(80, "Max Wastegate Duty" × outside-pressure factor). Of 65 rows within 2 psi of target, 2 did.
+* So below about 4500 rpm the target is not what holds boost: at 3500 rpm the target is 21.5 psi, boost 5.8, duty 74.8 and the limit 74.6.
+* This does not prove more duty would help: the turbo may have no more exhaust to work with there. The logs cannot tell the two apart.
+* **Duty is 0 up to 10 °C coolant** and full from 20 °C (`[5CD8]`, all 1.0 in stock). Cold intake air lowers the limit under 10 °C and the target only under 0 °C.
+* IAM under 0.5 with the fine knock table at its limit switches boost off until IAM is back at 0.65 (`[5D06]`).
+* Never act on this car: the first-gear factor `[5CFC]`, the coolant factor on target `[5CEC]`, the second duty ceiling.
+
+To see the limit directly: float `0xFFFF5CC4` beside duty `0xFFFF5C98`.
+
+Lever: "Max Wastegate Duty" up to 80, then "Max Wastegate Duty Limit Post-Compensation" (items 126, 507). More duty also means more overshoot, and 20.19c already touched the P0108 limit (items 478, 490).
