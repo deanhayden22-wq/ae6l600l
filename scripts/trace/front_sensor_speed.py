@@ -2,9 +2,9 @@
 """Plan row 754, item 954: how quick is the front oxygen sensor?
 
   After an overrun cut of 1.5 s or more both sensors stand on pure air (over 19.5).  When fuel comes back they fall through 14.7.
-  delay = injector time over 0 until the reading passes 17.5 (gas travel and sensor).   fall = from 19 to 15 (mostly the sensor), times between log rows by straight lines.   Front sensor = AFR, outside wideband = wbo2.
+  delay = injector time over 0 until the reading passes 17.5 (gas travel and sensor).   fall = from 19 to 15 (the speed limit of the ECU, item 239, not the sensor), times between log rows by straight lines.   Front sensor = AFR, outside wideband = wbo2.
   Same airflow only: 6 to 14 g/s over the first half second, no new cut for 1.5 s.
-  F1  front sensor delay and fall, by month      F2  the same for the wideband      F3  delay by airflow (gas travel)      F4  front sensor against wideband, drift      F5  a planted slow sensor (0.1 s lag in the last month) is found      Logs are only read.
+  F1  front sensor delay and fall, by month      F2  the same for the wideband      F3  delay by airflow (gas travel)      F4  front sensor against wideband, drift      F5  a lag of 0.1 s put on the LOGGED reading is found (a real sensor lag up to 0.2 s is hidden by the ECU speed limit: front_sensor_speed_limit.py)      Logs are only read.
 """
 import collections, csv, glob, os, statistics as st, sys
 from multiprocessing import Pool

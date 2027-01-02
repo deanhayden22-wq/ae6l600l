@@ -16216,12 +16216,13 @@ Trace: `disassembly/analysis/warm_idle_year_trace.txt`. Checks: `scripts/trace/w
 
 ---
 
-## 954. The front oxygen sensor is as quick in December as in May: 0.157 s fall and 0.68 s delay after a fuel cut in every month (2,311 cut ends) — **CAR LOGS; ANSWERS plan row 754; HEALTH CHECK, can be repeated; ADDS to items 273 and 935; 2027-01-01; SECOND READER; EMULATION**
+## 954. The logged front AFR cannot show whether the sensor ages: the ECU limits its speed, and a sensor lag up to 0.2 s gives the same reading; it is quicker than about 0.3 s from May to December — **CAR LOGS AND EMULATION; ANSWERS plan row 754 AS FAR AS AFR GOES; CONFIRMS item 239 on 2,311 fuel cuts; REPLACES its own first version; 2027-01-01; SECOND READER; EMULATION**
 
 Trace: `disassembly/analysis/front_sensor_speed_trace.txt`. Checks: `scripts/trace/front_sensor_speed.py` (5, all PASS).
 
-* **No ageing:** fall 0.157 s in every month; delay 0.67 to 0.70 s, +0.004 s from May to December.
-* **Wideband as a control:** 0.50 s delay in both May and December.
-* **For log reviews:** after a fuel cut ignore AFR for 0.8 s and wbo2 for 0.6 s.
-* **The test works:** a planted lag of 0.1 s is seen.
-* **Inferred:** the front reading comes later than the wideband because it is held at its top value of 20.33.
+* **The reading:** 0.157 s fall and 0.68 s delay after a fuel cut in every month.
+* **That is the ECU:** a perfect sensor through the ROM routine gives 0.156 s (speed limit 0.00488 V per ms, item 239).
+* **Hidden:** a sensor lag up to 0.2 s. At 0.3 s the fall would double; no month shows that.
+* **Withdrawn:** the first version said "no ageing". The logs do not prove that.
+* **To see more:** log f32 `0xFFFF40D0`, the voltage before the limit, through a few cuts.
+* **For log reviews:** after a cut ignore AFR for 0.8 s and wbo2 for 0.6 s.

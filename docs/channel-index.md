@@ -90,7 +90,7 @@ Source cells were read from the logger's own routines in the 20.19c bytes on 202
 | **ECT** | `[4144]` | `[6350]` | The first row of a log can still show the drive before: skip one second (item 945). After reaching 70 C once, tables never see less than 70 C (item 201) |
 | **Accelerator** | `[64D8]` | same | None found |
 | **MPH** | `[6600]` | `[65FC]` | Same, but 10 km/h with a speed sensor or network fault (items 388, 442) |
-| **AFR** | `[653C]` front sensor lambda, atmosphere-corrected | same | Not the wideband. Cannot read richer than 11.15; moves at most about 11 AFR/s (item 239) |
+| **AFR** | `[653C]` front sensor lambda, atmosphere-corrected | same | Not the wideband. Cannot read richer than 11.15; moves at most about 11 AFR/s (item 239); after a fuel cut ignore it for 0.8 s (item 954) |
 | **EGT** | `[40C8]` | same | **Not exhaust temperature.** `logcfg.txt` reads P56, front A/F sensor resistance in ohms. Lower = hotter, but the ECU heats the sensor to hold 31, so it only shows changes for some seconds (item 610) |
 | **wbo2** | logger's analog input | none | Outside the ECU. Lags FFB by about 8 samples. Reads 24 for the first 23 s after every start: its warm-up (item 925). Agrees with AFR within 0.2 from 12 to 15; AFR stops at 11.14, so use this one at full pedal (item 935) |
 

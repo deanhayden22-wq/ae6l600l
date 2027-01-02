@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-01 22:42",
+ "generated": "2027-01-01 22:43",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -58406,7 +58406,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/front_afr_path_trace.txt, disassembly/analysis/injection_timing_analysis.txt ..."
+     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/front_afr_path_trace.txt, disassembly/analysis/front_sensor_speed_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
