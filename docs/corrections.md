@@ -16839,3 +16839,14 @@ Trace: `disassembly/analysis/where_no_knock_answer_trace.txt`. Checks: `scripts/
 * **In the program:** two knocks at 2600 rpm, load 0.9: stock −2.8°, 20.19e 0.
 * **Time at load 0.8 to 1.0:** 238 minutes against 164 over 1.0; flags 0.46 and 0.38 a minute.
 * **To see knock at highway load** log the counters `0xFFFF81AD`..`81B0`. The reason for the changed border is not in the repo.
+
+---
+
+## 1207. No false flag at light load has ever reached FLKC (0 of 2,530), and knock after a pedal press is not learned either (1 of 1,315 presses since 20.18a); FLKC costs 0.02 to 0.04 degrees on average — **CAR LOGS; ANSWERS plan rows 1207 and 1208; ADDS to items 609, 1200 and 1205; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/what_gets_into_flkc_trace.txt`. Checks: `scripts/trace/what_gets_into_flkc.py` (6, all PASS).
+
+* **Light load:** 2,530 flags under load 1.25, no FLKC step within 0.3 s.
+* **After a press** to load 1.3 and more: FBKC steps in 71 of 2,497, FLKC in 5; since 20.18a 30 and 1 of 1,315.
+* **A step is seen** for 1.2 s at load 1.3 and more in the middle, 3 s at most; partly because the car moves to another cell.
+* **Cost:** FLKC under 0 in 3 to 6 % of the time in 20.19c to f, 0.02 to 0.04° on average.
