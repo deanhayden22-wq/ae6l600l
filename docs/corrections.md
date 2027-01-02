@@ -16563,6 +16563,8 @@ Trace: `disassembly/analysis/stuck_switch_trace.txt`. Script: `scripts/trace/stu
 
 ## 725. With one dead cylinder the program enriches the other three by up to 35 % and learns it; it never switches the dead injector off and keeps full boost — **ANSWERS plan row 530; USES items 322, 325 and 328; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
 
+> **Idle and the times of the codes:** item 731.
+
 Trace: `disassembly/analysis/one_cylinder_missing_trace.txt`. Script: `scripts/trace/one_cylinder_missing.py`.
 
 | | AFC | AFL | Lambda in the good cylinders |
@@ -16651,3 +16653,20 @@ Trace: `disassembly/analysis/stuck_switch_slow_trace.txt`. Script: `scripts/trac
 
 * **What the driver may feel:** a car that wants to stall when crawling in first without pedal (inferred). Look at byte `0xFFFF65C0`: it must be 0 in gear.
 * **Nothing else:** clutch and brake switch change neither start nor crawling, and no code comes within a minute.
+
+---
+
+## 731. On three cylinders the engine keeps idling, at 834 rpm with nearly twice the throttle; P0171 comes after 51 s of driving, the misfire code after about 3 to 50 s — **ANSWERS plan row 536; COMPLETES item 725; 2027-01-02; SINGLE READER; EMULATION WITH ENGINE MODELS**
+
+Trace: `disassembly/analysis/dead_cylinder_idle_codes_trace.txt`. Script: `scripts/trace/dead_cylinder_idle_codes.py`.
+
+| | Misfire code after about | P0171 after |
+|---|---|---|
+| idle | 45 s | not in 200 s |
+| 2000 rpm | 18 s | 51 s |
+| 2800 rpm | 13 s | 51 s |
+| 4000 rpm | 3 s | 51 s |
+
+* **Misfire times are calculated** from the limits of item 322 (100 misfires in 400 firings against limits of 20 to 100). P0171 was seen in the running program.
+* **At idle in a log:** plate and airflow well over their usual values (5.2 in place of 3.7 g/s) at an idle speed that looks normal.
+* **Not known:** why P0171 stays away at idle. Codes of the setup may be the reason.
