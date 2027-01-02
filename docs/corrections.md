@@ -21623,3 +21623,21 @@ Row 1815; settles the inferred points of item 1722. `disassembly/analysis/one_di
 * **Not run:** the coil (item 1106 has it). The timer itself is a model, not the chip.
 
 ---
+
+## 1751. After a long lift: 15 % extra for a second, then 0.6 AFR richer for some 5 to 15 s; AFC reads +3 % meanwhile and learned fuel stays clean (2027-01-02)
+
+Row 1812. `disassembly/analysis/after_long_lift_trace.txt`, `scripts/trace/after_long_lift.py` (5 checks, all pass). 344 warm fuel cuts of 5.2 s or more.
+
+| After the fuel comes back | Front sensor less the normal aim |
+|---|---|
+| first second | base fuel 12.67 (15 % extra), closed loop mostly off |
+| 1 to 5 s | 0.6 AFR richer |
+| 8 to 15 s | 0.3 richer |
+| from 25 s | nothing in most lifts |
+
+* **In a log:** while the richer aim lasts, base fuel is 2 to 3 % up and AFC reads about +3 %. That is the aim, not a lean engine. Leave out the first 25 s after a long lift when you judge the airflow curve or the injectors.
+* **Learned fuel stays clean:** the ECU takes the aim out first (`0x034884`, run in three bins).
+* **Cost:** 0.6 g of fuel a lift.
+* **Inferred:** the rear sensor ends it. It is in no log yet (`0xFFFF43FC`).
+
+---
