@@ -17455,3 +17455,13 @@ Trace: `disassembly/analysis/clutch_slip_trace.txt`. Checks: `scripts/trace/clut
 * **High load against low load:** 0.1 to 0.4 % more rpm per mph, 5th gear 0.0 to 0.2 %.
 * **No trend** from May to December.
 * **Little data since November:** 35 s in all.
+
+---
+
+## 1285. Boost one second after a press was the same in August as in May (−0.1 psi, range −0.6 to +0.4); since November there are too few presses to say — **CAR LOGS; ANSWERS plan row 1285; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/spool_by_tune_trace.txt`. Checks: `scripts/trace/spool_by_tune.py` (1, PASS).
+
+* **August against May:** −0.1 psi after 1 s (−0.6 to +0.4), 31 presses at like gear, rpm, pedal and air.
+* **Since November:** five presses, not enough.
+* **To decide it:** a few 3rd gear pulls from 2500 rpm.

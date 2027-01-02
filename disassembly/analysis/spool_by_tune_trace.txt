@@ -1,0 +1,31 @@
+====================================================================================================================
+DOES THE TURBO COME UP AS FAST AS IT DID?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 104 row 1285, corrections item 1285)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Presses from under 30 % to over 40 % pedal, held for 1 s, same gear, 2200 to 3600 rpm; boost 0.6, 0.8 and 1.0 s later against presses of the other tune group at like gear, rpm, pedal and intake air.
+Builds on      : item 507
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1285): psi at equal gear, rpm, pedal and air
+
+YES FROM MAY TO AUGUST. SINCE NOVEMBER TOO FEW PRESSES TO SAY.
+  1. 20.18a TO 20.19c AGAINST 20.15 TO 20.18: 31 presses, -0.1 psi after 1 s, range -0.6 to +0.4.
+  2. 20.19e AND 20.19f: five such presses, one with a like one before. Nothing can be said.
+  3. A FIRST TRY with over 60 % pedal held for 2 s found five presses in the year, so the limits were lowered. Real full-pedal spool has hardly been logged.
+WHAT WOULD DECIDE IT: a few pulls in 3rd gear from 2500 rpm (group H of docs/car-log-list.md).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/spool_by_tune.py)
+====================================================================================================================
+         presses: early 19, mid 43, late 5
+    S1 PASS late less mid: 1 comparable, too few; mid less early: 31 presses: 0.6 s -0.1 psi (-0.6 to +0.4), 0.8 s -0.1 psi (-0.6 to +0.4), 1.0 s -0.1 psi (-0.6 to +0.4)
+         late less mid, any air: 4 comparable, too few
+    ALL PASS 1
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
