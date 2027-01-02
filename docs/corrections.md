@@ -15999,3 +15999,14 @@ Trace: `disassembly/analysis/idle_air_learning_speed_trace.txt`. Checks: `script
 * **After a flash:** about 4 minutes of warm idle in all with steady loads, then one key-off.
 * **Log to prove it:** `0xFFFF345C`, u16 `0xFFFF346C`, byte `0xFFFF3470`.
 * **Script error found in item 930:** the learned air of its 20.19c logs was about a third too high; corrected, finding unchanged.
+
+---
+
+## 934. The richer aim after fuel cuts makes the fuel correction read 0.5 % too high over 10 g/s, 1.2 % at most; keeping only rows with the front sensor over 14.2 AFR removes it — **CAR LOGS; ANSWERS plan row 734; FOLLOWS items 928 and 932; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/airflow_curve_lean_step_trace.txt`. Checks: `scripts/trace/airflow_curve_lean_step.py` (3, all PASS).
+
+* **On the step** AFC + AFL reads 3.7 % higher at the same airflow, load and rpm, all in AFC.
+* **In the average** that bends the correction by 0.2 % under 6 g/s, 1.2 % at 6 to 8 g/s, and 0.5 to 0.7 % above.
+* **Filter for airflow curve work:** keep closed-loop rows whose front sensor (middle of 0.8 s) is over 14.2. Within 0.1 % of leaving the step out, and 70 to 92 % of the rows stay.
+* **No earlier edit has to be undone** for this.
