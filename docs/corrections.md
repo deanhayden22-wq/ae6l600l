@@ -11287,7 +11287,7 @@ Trace: `disassembly/analysis/chip_register_recheck_trace.txt`. Emulation: `scrip
 * **Timers:** eight timers must stay within 14 counts (56 us) of the main one, or the program stops and the watchdog restarts the ECU. All share one clock, so only a chip fault can do that (inferred).
 * **For tuning: nothing here.**
 
-Named 19 functions (cluster `chip_register_recheck`). No lever. Not established: how often `0x00E1B0` runs it.
+Named 19 functions (cluster `chip_register_recheck`). No lever. How often `0x00E1B0` runs it: item 1722.
 
 ---
 
@@ -11569,7 +11569,7 @@ Trace: `disassembly/analysis/log_request_limit_trace.txt`. Emulation: `scripts/t
 * **Today's logging is safe.** `logs/logcfg.txt` asks for 46 single bytes of 84 possible. Room for 38 more, or 9 float channels.
 * **Tags F2 and F4** (two and four bytes per item) are safe up to 44 and 22 items. The length check admits 84.
 * **From 24 four-byte items** the scan-tool services stop answering until the next key cycle.
-* **With 25** one stray byte goes to `0xFFFFB45A` + the top half of the logged value, for floats from 1 to 3000 a chip register. A logged 30.0 hits `0xFFFFF64A`, an injector pulse register.
+* **With 25** one stray byte goes to `0xFFFFB45A` + the top half of the logged value, for floats from 1 to 3000 a chip register. A logged 30.0 hits `0xFFFFF64A`, a counter nothing uses; 28.75 to 29.75 hits an injector (item 1106).
 * **Rule:** keep single-byte items. A rebuilt patch needs a limit. What the stray byte does to the engine was not traced.
 
 Named 1 function (cluster `log_request_limit`).
@@ -17301,6 +17301,8 @@ Trace: `disassembly/analysis/start_with_air_trace.txt`. Scripts: `scripts/trace/
 
 ## 760. The learned idle air is a poor sign of air past the throttle; closing the hole at idle makes the speed dip once — **ANSWERS plan row 565; ADDS to items 142 and 751; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
 
+> **Corrected:** the speed settles, but the floor air cannot learn again after a repair of over about 0.7 g/s until the codes are cleared: item 1702.
+
 Trace: `disassembly/analysis/learned_idle_air_trace.txt`. Script: `scripts/trace/learned_idle_air.py`.
 
 * **`0xFFFF8A14`:** −0.6 with 1 and with 1.5 g/s, 0 with 2.5 g/s. The throttle at equal airflow says more (item 752).
@@ -17546,6 +17548,7 @@ Trace: `disassembly/analysis/front_oxygen_cells_trace.txt`. Emulation: `scripts/
 * **Drive counters:** `[2358]` / `[2360]` for P2196, `[235C]` / `[2364]` for P2195, `[238C]` / `[2390]` for the slow test; once per drive at most.
 * **Catalyst:** `[94B0]` = 1 when the front sensor's factor for P0420 is ready; the catalyst test waits for it.
 * **Constant:** the front sensor test swings the fuel round the AFC of the moment before it, kept in 0.9 to 1.1 (`[93E4]`; this line said 1.0, corrected by item 1612).
+* **Constant:** ~~the front sensor test always swings the fuel round lambda 1.0 (`[93E4]`)~~ **Corrected by item 1706:** it swings round the AFC factor of just before the test, 0.9 to 1.1.
 
 No lever. To judge the front sensor, read u16 `0xFFFF2438` once, parked, after a cruise: its delay in ms (424 is the limit), valid when byte `0xFFFF2470` is 0.
 
@@ -19269,6 +19272,7 @@ Trace: `disassembly/analysis/lean_step_without_cut_trace.txt`. Checks: `scripts/
 * **Item 158 called that branch dead** (no store found) **and item 329 said the ECU only waits.** Both are wrong on this point.
 * **On the car:** 13 steps of over 42 s, 12 of them explained by a cut of 5 s or more; the longest 141 s. Lean spells without a cut are 31 of 2978 and not the reason.
 * **Worth a look:** the step only runs on while the rear sensor stays under 0.25 V, and it did so for about 2 minutes in three drives. In the emulator that sets code P013F. Read the codes once.
+* **What ends it early:** item 1732.
 * **Log:** `0xFFFF43FC`, byte `0xFFFFA4DD`, u16 `0xFFFF7824` over a long lift and 2 minutes after.
 
 ---
@@ -21956,3 +21960,97 @@ Trace: `disassembly/analysis/sensor_a_little_wrong_19g_trace.txt`. Checks: `scri
 * **No code** comes from any of these errors.
 
 Not established: the correction by the front oxygen sensor in cruise, which would hide part of it.
+## 1702. After the air path is repaired the car starts normally but cannot learn its idle air back until the codes are cleared — **ANSWERS plan row 575; CORRECTS item 760 ("nothing has to be cleared"); ADDS to items 930 and 933; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/first_start_after_repair_trace.txt`. Script: `scripts/trace/first_start_after_repair.py` (11 checks, all PASS).
+
+| Warm idle after the repair | Learned | Feedback | Slow count after 25 s |
+|---|---|---|---|
+| 0.6 g/s less air, not cleared | 0.6 | 0.01 | 6, runs |
+| 1.2 g/s less, not cleared | 0.6, its cap | 0.58 | **0** |
+| 1.5 g/s less, not cleared | 0.6, its cap | 0.88 | **0** |
+| 1.5 g/s less, cleared | 1.4 | 0.07 | 6, runs |
+
+* **The start:** no stall at 0, 20 and 80 °C. Warm it dips once to about 720 rpm, 600 at worst, 440 with the air conditioning on.
+* **The block:** the slow count runs only while idle feedback `[8998]` is within ±0.1 (`0x0550EE`). The quick part is capped at 0.6 once flag `[3470]` is 1, so feedback carries the rest for good. Still 0 after 100 s.
+* **Why it matters:** with the pedal released from 2000 rpm the model falls to 543 to 651 rpm instead of 783. Summer drives with little learned air dipped in 44 % of returns (item 930).
+* **What to do after the repair:** clear codes once (or flash), about 4 minutes of warm idle with steady loads, one key-off. Clearing also wipes learned fuel, IAM and FLKC (item 124).
+* **Fuel:** nothing to unlearn, the sensor measured the extra air.
+
+Not settled: whether the car shows it. Log f32 `0xFFFF345C`, `0xFFFF8998`, `0xFFFF8A14`, u16 `0xFFFF346C`, byte `0xFFFF3470` at warm idle after the repair.
+
+---
+
+## 1706. In the front oxygen sensor test both values behind `0xFFFF94B4` are fuel, not the sensor; the test swings round the AFC of the moment — **ANSWERS plan row 1604; CORRECTS item 810 ("always round lambda 1.0"); REPLACES names of items 439, 810 and 839; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/front_test_two_sides_trace.txt`. Script: `scripts/trace/front_test_two_sides.py` (5 checks, all PASS).
+
+* **`[76DC]` is the fuel step:** the middle +3 % or -3 %, 1.0 when the test is off. AFC becomes this value.
+* **`[76D8]` is the middle** it steps round. `[950C]` and `[9510]` are copies of the two.
+* **`[94B4]`** = 1 in the half with less fuel, 0 in the half with more. The sensor reading moves none of them; its copy is `[9504]`.
+* **The middle is not fixed:** `0x069856` takes the logged AFC just before the test (0.9 to 1.1) and holds it. Only without closed loop is it 1.0. Item 810 had not run that routine.
+* **In a log** the test should show as AFC jumping 3 % either side of where it was, about once a second (inferred).
+
+No lever, and the same in stock, 20.19e and 20.19g.
+
+---
+
+## 1707. A warm start with too little air is almost normal if the air went slowly, and bad if it went at once; the edge is 0.7 g/s — **ANSWERS plan row 1713; ADDS to items 1702 and 1703; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/warm_start_learned_air_trace.txt`. Script: `scripts/trace/warm_start_learned_air.py` (8 checks, all PASS).
+
+Lowest speed after a warm start, rpm (797 with nothing wrong):
+
+| Less air | Nothing learned | Gone between two drives | All learned |
+|---|---|---|---|
+| 2 g/s | 650 | 730 | 799 |
+| 3 g/s | 440 | 557 | 797 |
+| 4 g/s | stalls | 320, a stall | 767 |
+| 6 g/s | | | 709 |
+| 8 g/s | | | 303, a stall |
+
+* **The edge:** up to 0.7 g/s of change the ECU can learn it at key-off. From 0.8 the slow count `[346C]` stands still and it never does.
+* **Slow dirt:** the floor air `[345C]` follows by 0.07 per key-off, up to 6.0.
+* **Cold starts** (20 °C) stay over 1150 rpm in every state, so they say nothing.
+* **Do not clear codes before the repair:** it empties the learned air and makes the next warm start the worst one.
+
+Not established: real dirt takes less air as the plate opens, so the car will do somewhat better than the model. No log of this car shows too little air.
+
+---
+
+## 1722. A disturbed chip register is put right within about 1 ms at idle and 4 ms at 7000 rpm, a switched output within 128 ms (2027-01-02)
+
+Row 1717; answers what item 365 left open. `disassembly/analysis/chip_registers_how_often_trace.txt`, `scripts/trace/chip_registers_how_often.py` (3 checks, all pass).
+
+* **Settings:** one round of the idle loop `0x00E1B0` puts back every bit of 78 of 95 registers. The other 17 hold flags or current work; no bit the start-up sets in them stays wrong.
+* **How often:** no fixed rate. About 1 ms at idle and 4 ms at 7000 rpm, estimated from item 457.
+* **Outputs are written again even when nothing changed:** throttle motor duty every 2 ms, intake cam valves and fuel pump every 16 ms, other switched outputs every 4 to 128 ms.
+* **Inferred:** a disturbed wastegate edge costs up to 0.26 s, an injector or coil edge one firing.
+* **For the tune:** nothing. An output that is wrong for seconds has another cause.
+
+---
+
+## 1732. The 140 s of richer mixture after a long lift: the next short lift cuts it to 42 s, the rear sensor ends it at once (2027-01-02)
+
+Row 1810; adds to item 932. `disassembly/analysis/richer_step_end_trace.txt`, `scripts/trace/richer_step_end.py` (5 checks, all pass).
+
+* **The give-up byte `[A4D5]` ends only the rear sensor test.** The richer aim has its own counter `[7824]` and runs on.
+* **Rear sensor at 0.25 V or more:** the richer aim ends at once.
+* **Next short lift:** what is left becomes at most 42 s. A short lift within 5 s of the long one, or a second long one, starts 140 s again.
+* **Logs:** 225 short lifts with over 60 s left. The step then ended at 42 s thirteen times, earlier 212 times, never later.
+* **For the car:** the full 140 s need a road without another lift. It costs fuel, nothing else, and is the same in stock.
+* **Needs a log:** f32 `0xFFFF43FC` and u16 `0xFFFF7824`, to see how often the rear sensor ends it.
+
+---
+
+## 1740. Everything the ECU has learned is checked at key-on before anything writes it again; of the unchecked bytes only one can undo something learned, the idle air — **ANSWERS plan row 1816; CLOSES an open point of item 1708; EMULATION; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/kept_values_checked_trace.txt`. Checks: `scripts/trace/kept_values_checked.py` (6 checks, all pass): every one of the 8,192 kept bytes damaged alone.
+
+* **Order:** the check `0x04793C` comes before every writer of kept memory. One exception: the wake-up count `0xFFFF3694` of the tank leak test.
+* **Noticed:** 4,863 bytes, among them IAM, FLKC, fuel learning, idle air, throttle zero, cam rest angle and the stored codes.
+* **Repaired:** 616 bytes. Each number has two check words; one damaged check word is put right and nothing is lost.
+* **Not noticed:** byte `0xFFFF3440`. Damaged from 1 to 0 it sets the learned idle air to 0 at the next learning pass; the ECU then learns it again. The rest are spare copies, counters and the distance, which is read again from the memory chip.
+* **No lever, nothing to log.** A value damaged while the engine runs is another case (item 1708).
+
+---

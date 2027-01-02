@@ -330,7 +330,7 @@ its status. Two worth carrying in your head:
   with the throttle open), term `[7BCC]` = 0.15, 0.07 in 20.19g (`0x0CC410`..`0x0CC41C`) until the rear sensor goes rich. A logged FFB of 12.67 just
   after a cut is this, not a lean-out or tip-in. The full closed-loop condition list is in that item.
 - **`[77D8]` HAS a writer** (item 152, correcting item 83): `0x033A22` sets −0.06 into the closed-loop target after a lean
-  episode (lagged front lambda > 1.18) while `[43FC]` < 0.25, for up to 15 s (140 s after a fuel cut of over 5 s, item 932), ECT ≥ 70. `[7868]` is "engine stopped", `[7830]` ECT.
+  episode (lagged front lambda > 1.18) while `[43FC]` < 0.25, for up to 15 s (140 s after a fuel cut of over 5 s, item 932; the next short lift cuts that to 42 s, item 1732), ECT ≥ 70. `[7868]` is "engine stopped", `[7830]` ECT.
   `[7912]` is written every pass by `0x034F94` through table `0x063A88` (item 158): the rear-O2 trim enable, 1 in warm closed loop
   once `[63A4]` (rear O2 ≥ 0.45 for 32 passes) has latched and 400..4,250 g of air have passed since start. No gate is pinned off,
   so the step is live for the rest of the drive after the first such pass — log `0xFFFF77D8` and `0xFFFF7912` around a fuel cut.

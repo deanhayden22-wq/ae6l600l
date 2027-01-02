@@ -25,7 +25,7 @@
 | `0x0C505C` | ctl7904_filter_start_ctl7904_centre_rec_value_low | f32 | -0.01 | same | [318C] = ((**it** / -1) + 0.028)<br>[7944] = ((0.01 / 1) + ((**it** / -1) + 0.028))<br>returns ((0.01 / 1) + ((**it** / -1) + 0.028)) | `0x035E88` ctl7904_filter_start |
 | `0x0C5060` | ctl7904_init_tail_ctl7904_centre_rec_limit_2 | f32 | -0.024 | same | **it** > [318C]<br>[318C] = ((0.004 / -1) + **it**)<br>[7944] = ((-0.01 / 1) + ((0.004 / -1) + **it**)) | `0x034F28` ctl7904_init_tail<br>`0x035E88` ctl7904_filter_start |
 | `0x0C5068` | ctl7904_filter_start_ctl7904_centre_rec_value_high | f32 | 0.004 | same | [318C] = ((**it** / -1) + -0.024)<br>[7944] = ((-0.01 / 1) + ((**it** / -1) + -0.024)) | `0x035E88` ctl7904_filter_start |
-| `0x0C5298` | ptr_table_state_block_update_afc_model_out_a_step_up | f32 | 0 | same | [76D8] = ((? + ?) + **it**) | `0x032204` ptr_table_state_block_update_0x032204 |
+| `0x0C5298` | ptr_table_state_block_update_front_test_fuel_middle_step_up | f32 | 0 | same | [76D8] = ((? + ?) + **it**) | `0x032204` ptr_table_state_block_update_0x032204 |
 | `0x0CBBD0` | crank_test_addend_kept_test_mode_key_presses_limit_1 | u8 | 255 | same | [3168] >= **it** | `0x02FDE0` crank_test_addend_update |
 | `0x0CBBD1` | crank_test_addend_kept_test_mode_key_presses_limit_2 | u8 | 255 | same | [3168] >= **it** | `0x02FDE0` crank_test_addend_update |
 | `0x0CBBD2` | ffb_sum_and_clamp_limit | u8 | 0 | same | **it** = 90 | `0x02FFE0` ffb_sum_and_clamp |
@@ -389,7 +389,7 @@
 | `[74A8]` | afc_target_pole_coeffs_value |
 | `[74B0]` | afc_target_pole_coeffs_value_3 |
 | `[76D4]` | afc_correction |
-| `[76D8]` | afc_model_out_a |
+| `[76D8]` | front_test_fuel_middle |
 | `[7704]` | afc_lag_1_64_a |
 | `[7708]` | afc_lag_1_128 |
 | `[770C]` | afc_lag_1_64_b |

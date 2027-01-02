@@ -32,6 +32,7 @@ THE QUESTION (row 610): which kept cell is which result of the front oxygen sens
      Each goes up once per drive at most.  Setting the kept memory to defaults leaves them alone while [A59C] = 1 [D5, D6].
   4. [94B0] tells the catalyst test (P0420) that the front sensor's factor is worked out: after 11250 samples [E6].
   5. [93E4], the lambda round which the test swings the fuel, is 1.0 in E1, E2, E6, E7, but 0x069856 was not run there: it is the last AFC before the test (item 1612).
+  5. [93E4], the lambda round which the test swings the fuel, is always 1.0 [E1, E2, E6, E7].  WRONG (item 1706): 0x069856 writes the AFC factor there.
 
 LIMIT
   The done mark is 0 when a result is there and 1 when not.  "Rich" and "lean" side follow item 273; the sensor itself was not watched here.
