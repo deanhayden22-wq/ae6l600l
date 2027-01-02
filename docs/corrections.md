@@ -21361,6 +21361,8 @@ Trace: `disassembly/analysis/blind_medium_sensors_trace.txt`. Checks: `scripts/t
 
 ## 1146. 974 of 1,249 "over / under" statements in the pages of single numbers hold when run on both sides of the number, none is wrong, 275 could not be reached — **CONFIRMS items 424 to 429; EMULATION; ANSWERS plan row 945; 2027-01-02; CHECKED BY RUNNING**
 
+> **The rest is done, and the check script was repaired:** item 1701.
+
 Trace: `disassembly/analysis/constants_sides_trace.txt`. Checks: `scripts/trace/constants_sides.py`.
 
 * **974 of 1,249** statements "cell over / under its number" in `docs/constants/` hold just under, on and just over the number. None is wrong. 275 were not reached.
@@ -21424,6 +21426,8 @@ Trace: `disassembly/analysis/faults_read_points_trace.txt`. Checks: `scripts/tra
 ---
 
 ## 1160. 263 of the last 276 "over / under" statements of docs/constants/ hold too; none is wrong, 13 were not reached — **CLOSES most of the open part of item 1146; EMULATION; ANSWERS plan row 961; 2027-01-02; EVERY STATEMENT RUN**
+
+> **The rest is done, and the check script was repaired:** item 1701.
 
 Trace: `disassembly/analysis/constants_sides_steered_trace.txt`. Checks: `scripts/trace/constants_sides_steered.py`.
 
@@ -21509,5 +21513,16 @@ Trace: `disassembly/analysis/air_path_under_boost_trace.txt`. Script: `scripts/t
 * **Timing:** 0.1 to 0.5° less, if the air is lost.
 * **Not settled by logs:** airflow in boost at the same rpm and pressure scatters by −1.3 to +4.4 g/s between summer days. The days since November lie between −2.0 and +3.4.
 * **What would settle it:** pulls on one day with the path clamped and open. The difference to look for is 2 % on the wideband.
+
+---
+
+## 1701. The last 54 "over / under" statements hold, each with its own cell; the 864 of the self-test page had never been run: 849 hold, none is wrong — **CLOSES items 1146 and 1160; CORRECTS their check scripts; EMULATION; ANSWERS plan row 971; 2027-01-02; EVERY STATEMENT RUN**
+
+Trace: `disassembly/analysis/constants_sides_by_caller_trace.txt`. Checks: `scripts/trace/constants_sides_by_caller.py` (54), the same with `self-tests` (864, about 5 minutes), with `--control` (12 wrong statements, none holds).
+
+* **The 13 never reached and the 41 run by hand:** all hold. They were run through their own callers, so the cell is proven too, not only the direction.
+* **A check that checked nothing:** since the lines were joined, `constants_sides.py` and `constants_sides_steered.py` read no statement and still said ALL PASS: the pages had got a name column. Both read either layout now and stop with an error when too few statements are found.
+* **`docs/constants/self-tests.md`** came from another line and was never run: 849 of 864 hold, 1 for the direction only, 14 not reached, 0 wrong.
+* **No tune number moves.**
 
 ---

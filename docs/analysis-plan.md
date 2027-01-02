@@ -1342,7 +1342,7 @@ the journal on another model. About 3 hours.
 | 968 | **The fault tests read blind, second half** (batch 103) | about 170 functions over 60 instructions in `0x064000` to `0x07FFFF` not drawn yet | item 1145 found 5 wrong sentences in 44. Codes decide what the car does after a fault |
 | 969 | **Fault memory and scan tool code read blind** (batch 103) | about 240 functions over 60 instructions in `0x080000` to `0x09FFFF` not drawn yet | as row 968; which code is stored when, and what a scan tool is told |
 | 970 | **The system layer read blind: start-up, tasks, drivers, flash** (batch 103) | about 120 functions over 60 instructions in `0x000000` to `0x00FFFF` not drawn yet | the base everything stands on, and the part a bad flash meets first |
-| 971 | **The last 13 "over / under" statements, and the 41 run by hand** (batch 103) | `docs/constants/`: the list in item 1160 | 13 compares were not reached; for 41 the cell that the caller hands over rests on a trace only |
+| 971 | ✓ **The last 13 "over / under" statements, and the 41 run by hand** — done 2027-01-02 (batch 103) | `docs/constants/`: the list in item 1160 | item 1701: all 54 hold, with their own cells. Two check scripts had run on an empty list since the join; repaired. The 864 statements of self-tests.md were run for the first time: 849 hold, 15 open, none wrong |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
