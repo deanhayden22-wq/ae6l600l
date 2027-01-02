@@ -16795,6 +16795,8 @@ Trace: `disassembly/analysis/dead_cylinder_detected_trace.txt`. Script: `scripts
 
 ## 739. Four leaks, four patterns: trims by airflow and the mixture at full pedal tell them apart — **ANSWERS plan row 544; EXTENDS item 584; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
 
+> **A fifth pattern:** air past the throttle but through the airflow sensor: throttle near 0 at warm idle (item 744).
+
 Trace: `disassembly/analysis/leaks_trace.txt`. Script: `scripts/trace/leaks.py`.
 
 | Leak | AFC + AFL at idle / 10 / 28 / 43 g/s | Full pedal before it is learned | Load at the same pressure |
@@ -16873,3 +16875,20 @@ Trace: `disassembly/analysis/idle_balance_weak_injector_trace.txt`. Script: `scr
 * **Log once at warm idle**, two minutes, f32: `0xFFFF320C`, `0xFFFF3214`, `0xFFFF321C`, `0xFFFF3224` = cylinders 1 to 4. All within 1° of each other is good. One over +2° is worth a look at its injector, plug and compression.
 * **It is the only direct view of a single cylinder** in this tune (item 742).
 * **Rough:** torque over lambda and the inertia are estimates.
+
+---
+
+## 744. The June PCV leak shows at warm idle: throttle 0.4 % in place of 4 %, with the same airflow — **ANSWERS plan row 549; ADDS a fifth pattern to item 739; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/june_leak_in_logs_trace.txt`. Script: `scripts/trace/june_leak_in_logs.py`.
+
+| Drives | Throttle at warm idle | Airflow | AFC + AFL at idle |
+|---|---|---|---|
+| 3 and 5 June | 4.3 % | 4.2 to 4.3 g/s | −3 % |
+| 13 to 15 June | **0.4 %** | 4.3 to 4.5 g/s | −7 to −15 % |
+| 21 June, PCV repaired (new airflow curve) | 3.9 % | 3.9 g/s | 0 % |
+
+* **Meaning:** the engine got nearly all its idle air past the throttle, after the airflow sensor. Fuel stays about right, so no code comes.
+* **The two leaks between turbo and throttle** (sealed on 13 June) left no mark in the trims, as item 739 says.
+* **Inferred:** the path was the PCV, and its vapour made the idle rich. Your notes call it a lean leak; the trims say the opposite.
+* **Watch:** throttle under 2 % at warm idle means air past the throttle. `docs/health-check.md` has the line.

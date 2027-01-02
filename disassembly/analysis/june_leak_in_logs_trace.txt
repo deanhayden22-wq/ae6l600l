@@ -1,0 +1,53 @@
+====================================================================================================================
+THE JUNE LEAKS IN THE LOGS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 75 row 549, corrections item 744)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/june_leak_in_logs.py (raw logs, not in the repo; a list, no pass/fail checks)
+Builds on      : items 594, 739; logs/rom_rev_map.csv
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 549): do the leaks repaired in June show the patterns of item 739?
+
+SHORT ANSWER: the two leaks after the turbo do not show in the trims, as item 739 says. The PCV leak shows clearly, in a way item 739 had not: at warm idle the throttle stands at 0.4 % in place of about 4 %, with the same airflow. The air went through the airflow sensor and past the throttle.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The drives of 3 June to 21 June, log by log. All but the last are 20.17a or its near twin 20.17. What was repaired when comes from the owner's notes in logs/rom_rev_map.csv.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    log | intake air F | AFC + AFL % at 2-5, 8-13, 24-33, 38-55 g/s | load at the same pressure against 6-5, %: under 10 psi absolute, 10 to 16 (cells) | over 16 psi absolute against 6-13 a (cells) | highest pressure psi absolute | warm idle
+    6-3 | 97 | -3.1 +0.0 -0.8 +0.0 | +0.8 (32) | +0.1 (26) | - | 29 | 4.3 % throttle, 4.2 g/s, 4.9 psi absolute (12380 rows)
+    6-5 | 81 | -3.1 -2.3 -1.6 -0.8 | +0.0 (32) | +0.0 (26) | - | 28 | 4.3 % throttle, 4.3 g/s, 5.1 psi absolute (6353 rows)
+    6-13 a | 82 | -10.9 -2.3 -1.6 -0.8 | -6.8 (27) | -0.1 (18) | +0.0 (5) | 35 | 0.4 % throttle, 4.4 g/s, 5.1 psi absolute (314 rows)
+    6-13 b | 82 | -14.8 -2.3 -4.7 -4.7 | +3.2 (28) | +5.0 (15) | - | 36 | 0.4 % throttle, 4.3 g/s, 4.9 psi absolute (1084 rows)
+    6-13 c | 90 | -11.7 -2.3 -1.6 - | +1.9 (22) | +3.0 (8) | - | 17 | 0.4 % throttle, 4.3 g/s, 4.9 psi absolute (3766 rows)
+    6-13 d | 95 | -9.4 -4.7 -1.6 -1.6 | +4.6 (25) | +2.3 (15) | - | 18 | -
+    6-15 | 73 | -7.0 -3.1 -3.9 -2.7 | +0.3 (26) | +1.6 (21) | - | 31 | 0.4 % throttle, 4.5 g/s, 5.1 psi absolute (519 rows)
+    6-21 | 88 | +0.0 -3.1 -1.6 -1.6 | +0.3 (32) | +0.9 (26) | +4.4 (5) | 36 | 3.9 % throttle, 3.9 g/s, 4.9 psi absolute (7594 rows)
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, warm idle: 3 and 5 June 4.3 % throttle at 4.2 to 4.3 g/s. 13 to 15 June 0.4 % at 4.3 to 4.5 g/s. 21 June, PCV repaired, 3.9 % at 3.9 g/s.
+- OBSERVED, AFC + AFL at 2 to 5 g/s: -3.1 before, -7 to -15 from 13 to 15 June, 0.0 after. The last value is with a new airflow curve, 10 % lower there.
+- OBSERVED, sealing the two leaks after the turbo (log 1 against logs 2 to 4 of 13 June): trims at 8 to 33 g/s the same except in one log of 8 minutes.
+- OBSERVED, load at the same pressure: 7 % lower in log 1 and 2 to 5 % higher in logs 2 to 4 than on 5 June. Too uneven to blame on the leaks.
+- INFERRED: the PCV path let air from the inlet hose, after the sensor, into the manifold. It was measured, so fuel stayed right, and crankcase vapour made it a little rich.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The owner's notes call it a "PCV lean leak". The logs show trims that take fuel out, not lean. Which part was changed is not recorded.
+- The bad state began between 5 and 13 June. The long drive of 7 June is not on this machine.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.
