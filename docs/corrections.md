@@ -12224,6 +12224,8 @@ The "Map Switching" and "Timing Blend" single numbers are item 432. Nothing here
 
 ## 435. The other 71 tables in ECUFlash have fitting names and axes apart from the two "Duty Correction" ones; after a rev cut, fuel also waits for boost to drop under 9.67 psi — **ANSWERS plan row 245; 2026-12-30; SINGLE READER; EMULATED ON THREE ROMS**
 
+> **The 9.67 psi is the editor's number:** the code compares absolute pressure, 24.36 psi (item 1727).
+
 Trace: `disassembly/analysis/definition_other_tables_trace.txt`. Emulation: `scripts/trace/emu_definition_other_tables.py`. List: `docs/definition-names-checked.md`.
 
 * **Boost, wastegate, throttle, idle, cam, fan, gear and sensor tables:** all axes and shown numbers agree with the code. Only "Intake Duty Correction A" and "Exhaust Duty Correction A" are named wrong (item 112).
@@ -18818,7 +18820,7 @@ Trace: `disassembly/analysis/limit_pairs_trace.txt`. Emulation: `scripts/trace/e
   - Lower: "TD Activation Thresholds" both, "Feedback Correction Minimum Load" and its upper rpm, the upper rpm and load ends of the Rough and Fine Correction ranges, the lower rpm end of Fine Correction (`0x0D2F6C`).
 - **Moved apart:** the gap grows. A cut of 7200 with the resume left at 6680 rpm holds fuel off for 520 rpm.
 - **20 more pairs** have a third limit on the cell or a timer behind the flag; there a flag can stick. They are listed in the trace.
-- **Not run one by one:** pairs that go through the helper `0x0BE800` as limit and gap (the lower rpm end of Feedback Correction, the lower ends of Rough Correction, the lower load end of Fine Correction). For the helper itself the upper number decides.
+- **Not run one by one:** pairs that go through the helper `0x0BE800` as limit and gap (the lower rpm end of Feedback Correction, the lower ends of Rough Correction, the lower load end of Fine Correction). For the helper itself the upper number decides. Run since: item 1728.
 - **Lever:** none. Rule for an edit: move both numbers by the same amount.
 
 ---
@@ -21909,3 +21911,48 @@ Row 969. Ten readers had only the listing and the ROM numbers; then compared wit
 * **Not covered:** `0x099E64`, left out on purpose.
 
 ---
+## 1723. `after_a_drive.py` now says whether a stored code was changing the engine; the lamp byte fits into every log only in place of another one — **ANSWERS plan rows 1718 and 1719; FOLLOWS items 1707 and 1721; 2027-01-02; SINGLE READER; EMULATION AND CAR LOGS**
+
+Trace: `disassembly/analysis/fault_modes_in_one_command_trace.txt`.
+
+* **Short answer:** a new line, "fault modes". On the logs of 12-31 it says none; on a copy with FBKC held at −5.00 it names the knock sensor.
+* **`0xFFFFAD44` in every log:** 75 bytes take 34.7 ms of the 40 ms between two rows, 76 take 36.7. So it should replace a byte, not be added.
+* **Which one:** clutch `0xFFFF65D0` or neutral `0xFFFF65C0`, once the first log has shown that they are right. `logs/logcfg.txt` is not changed yet.
+
+Not established: how the real logger copes with 76 bytes.
+
+---
+
+## 1727. After a rev cut fuel waits for 24.4 psi absolute, not for 9.67 psi of boost: about 10 psi on this car's roads; the other left-over front-page limits hold — **ANSWERS plan row 1723; CORRECTS the wording of item 435; COMPLETES item 1135; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/front_limits_rest_trace.txt`. Checks: `scripts/trace/front_limits_rest.py` (3, all PASS).
+
+* **Fuel after a rev cut, launch included:** back at 1245 mmHg absolute, still off at 1275. The limit `0x0CC518` is 1260 mmHg = 24.36 psi absolute. The editor shows 9.67 psi because it takes off 760 mmHg.
+* **With 14.2 to 14.5 psi outside** that is 9.9 to 10.2 psi of boost.
+* **Cold-start retard:** 15 degrees when the coolant starts at 69.5 °C, none at 70.5 °C.
+* **Tip-in fuel at 0.85** was run to the last step of the number in item 121.
+
+Not run: flash voltages.
+
+---
+
+## 1728. In the knock-correction limits with a gap the upper number counts when the two cross — **ANSWERS plan row 1720; CLOSES the open point of item 1600; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/limit_and_gap_pairs_trace.txt`. Checks: `scripts/trace/limit_and_gap_pairs.py` (25, all PASS).
+
+* **Lower ends of Feedback Correction (rpm), Rough and Fine Correction (rpm and load):** on at the upper number, off at the lower one.
+* **Only the lower number raised over the upper:** it does nothing more; on and off both at the upper number.
+* **Only the upper number lowered under the lower:** on and off both at the new upper number, so the range does grow, but without a gap.
+* **For an edit:** move both by the same amount, as item 1600 says.
+
+---
+
+## 1729. The newest 20.19g is as tolerant of a slightly wrong sensor as 20.19f: at most 1.3 points more fuel change and 0.13 degrees more timing — **CHECK OF AN EDIT; ANSWERS plan row 1721; CLOSES an open point of item 1121; ADDS to item 470; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/sensor_a_little_wrong_19g_trace.txt`. Checks: `scripts/trace/sensor_a_little_wrong_19g.py` (2, PASS).
+
+* **The airflow sensor is the one that matters,** in both files: 1.5 % of voltage is 4 to 5 % of fuel under load, 5 % low is 13 to 18 % lean.
+* **Pressure, intake air, coolant, battery:** the same in both files; no fuel change under load over 1 %.
+* **No code** comes from any of these errors.
+
+Not established: the correction by the front oxygen sensor in cruise, which would hide part of it.
