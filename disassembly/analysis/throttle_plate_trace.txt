@@ -1323,7 +1323,7 @@ LISTING
 CONTRACT   void; GBR = 0xFFFF87A8 inside, restored.  Writes [87CC], bytes [87E0] [87E1] [87E2] [87D8], [87A8], and
            [87D0] only when the limiter is active.
 MECHANISM  S = [87E8] + [88EC] + [8A14] + [8A40] + [8A50] + [8AFC] + [8B5C] + [8B60] + [345C] + [8BF4] + [8B14] + 0.0
-               (twelve fadd in that order, each rounded toward zero)
+               (eleven fadd in that order, each rounded toward zero)
            [87E0] = 1 if [7D68] >= 110; = 0 if [7D68] < 100; else unchanged.     [87E1] = 0
            [87E2] = 1 if [6624] >= 11000; = 0 if [6624] < 10000; else unchanged
            lim = [65FC] >= 255 and [6350] >= 119 and s8 [64F6] == 0 and [87E0] == 1 and [6364] >= 119 and [87E2] == 1

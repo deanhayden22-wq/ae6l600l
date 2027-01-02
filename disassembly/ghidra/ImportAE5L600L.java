@@ -12198,8 +12198,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Moves the groups between cranking and running mode. (item 233) Trace: "
             + "spark_output_trace.txt (corrections item 233).");
         count += labelComment(0x00047754L, "spark_cut_mask_change",
-            "[DECODED] Applies a changed cut mask [831A] to coils already waiting. (item 233) Trace: "
-            + "spark_output_trace.txt (corrections item 233).");
+            "[DECODED] Applies a changed cut mask [831A]: a coil already charging still fires, a release that "
+            + "comes too late still loses that spark. (item 1136) Trace: blind_idle_trace.txt (corrections item "
+            + "1136).");
         count += labelComment(0x0004789CL, "spark_direct_one_shot",
             "[DECODED] only with byte [7E75] = 1: direct one-shot of a coil. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
@@ -12331,8 +12332,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "parameters: K=0xFFFF33A8 I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0004B358L, "throttle_event_list",
-            "[DECODED] Kept list [33AA..33B3] of ten throttle-motor event causes, with readings. (item 246) "
-            + "Trace: throttle_zero_trace.txt (corrections item 246).");
+            "[DECODED] Kept list [33AA..33B3] of causes, one entry per pass while a cause lasts, ten at most; "
+            + "readings [33B8].. are those of the LAST entry, [33BC].. those of the first pass with [2508] = 1. "
+            + "(item 1136) Trace: blind_idle_trace.txt (corrections item 1136).");
         count += labelComment(0x0004B4D8L, "jump_05A928",
             "[DECODED] Jump to 0x05A928, one of four such jumps. (item 431) Trace: code_names_trace.txt "
             + "(corrections item 431).");
@@ -12550,9 +12552,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [8954], one of the idle speed floors: 0 on a manual car in gear with no fault, else "
             + "counted down by 800 to 0. Always 0 as shipped. (items 120, 1113) Trace: "
             + "undefined_numbers_throttle_idle_trace.txt (corrections item 427).");
-        count += labelComment(0x00051558L, "idle_target_low_battery_8944",
-            "[DECODED] [8944] = 800 rpm floor after a long time under 12 V. (item 412) Trace: "
-            + "names_idle_air_trace.txt (corrections item 412).");
+        count += labelComment(0x00051558L, "idle_floors_battery_and_start",
+            "[DECODED] [8944] = 800 rpm floor after 10 s under 12 V (stays 37,500 passes after). [8950] = "
+            + "after-start floor: 650 rpm until 650 was seen for 94 passes, then down to 0 in about 665. [8974] "
+            + "= 1 once under 11.5 V. (item 1136) Trace: blind_idle_trace.txt (corrections item 1136).");
         count += labelComment(0x000516B0L, "idle_target_ceiling_reset",
             "[DECODED] [8958] = 12800, no ceiling on the idle target. (item 427) Trace: "
             + "undefined_numbers_throttle_idle_trace.txt (corrections item 427).");
@@ -12604,11 +12607,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Eighth instruction of 0x052084. (item 431) Trace: code_names_trace.txt (corrections "
             + "item 431).");
         count += labelComment(0x00052644L, "idle_air_learn_permit",
-            "[DECODED] Sets [8A20]=1 after 125 armed sample passes ([8912]==8): accel released, coolant>=70, "
-            + "[8910]==1, speed<=1 km/h, plate target<0.001, six load bytes steady 125 passes, rpm-[895C] "
-            + "within +/-35.2, [87A0]>0, [8A24]==0 and others. Clears the cells [3428][3430][3438][8A1C] on "
-            + "[61F4]&0x10 or a 0->1 step of [3470]. Trace: idle_air_sum_terms_trace.txt (corrections item "
-            + "142).");
+            "[DECODED] [8A20]=1 after 125 armed sample passes: accel released, coolant>=70, standing, loads "
+            + "steady 125 passes, rpm within 35.2 of the target, [87A0]>0, [8A24]==0. [8A21]=1 when only the "
+            + "rpm is off. Clears the cells [3428][3430][3438][8A1C] on [61F4]&0x10 or a 0->1 step of [3470]. "
+            + "(item 1136) Trace: blind_idle_trace.txt (corrections item 1136).");
         count += labelComment(0x00052BCEL, "idle_air_learn_cells",
             "[DECODED] [8A14]=[8A18]=clamp([8A1C]+[3428]+([5BE3]==1?([65C3]==0?[3430]:[3438]):0),+/-150). "
             + "While [8A20]==1 the selected cell steps +/-0.08 per 250 passes of idle feedback [8998] beyond "
@@ -12685,8 +12687,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Flag [8A9C] for the automatic's idle air term, from [65C0] and the slip [8A84] - "
             + "[8A88]. (item 427) Trace: undefined_numbers_throttle_idle_trace.txt (corrections item 427).");
         count += labelComment(0x000536BCL, "idle_air_in_gear_at",
-            "[DECODED] [8A8C] := air for an automatic in gear; 0 with [65C5] = 1 (this car). (item 235) "
-            + "Trace: idle_load_air_trace.txt (corrections item 235).");
+            "[DECODED] [8A8C] := air for an automatic in gear; on this manual car [8A8C] = 0 and [8A9D] = 1 "
+            + "always. (item 1136) Trace: blind_idle_trace.txt (corrections item 1136).");
         count += labelComment(0x0005390AL, "idle_in_gear_term_8A98",
             "[DECODED] [8A98] = 0 on a manual car. (item 427) Trace: "
             + "undefined_numbers_throttle_idle_trace.txt (corrections item 427).");
@@ -12822,8 +12824,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "125).");
         count += labelComment(0x000550EEL, "idle_air_average_learn",
             "[DECODED] Every 2 s of permitted warm idle over 60 s after the start: kept [3464] moves 0.002 of "
-            + "the difference toward [8A14] + [8BD8]; count [346C] + 1. (item 235) Trace: "
-            + "idle_load_air_trace.txt (corrections item 235).");
+            + "the difference toward [8A14] + [8BD8] (0.1 until the first learning after a memory loss); count "
+            + "[346C] + 1. (item 1136) Trace: blind_idle_trace.txt (corrections item 1136).");
         count += labelComment(0x000552CEL, "speed_warmth_term",
             "[DECODED] Every 2 s: [8BDC] (0..170) rises over 19 km/h, falls when slower; [8BD8] := -0.2..0.2 "
             + "from it. (item 235) Trace: idle_load_air_trace.txt (corrections item 235).");
@@ -12938,8 +12940,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Every 8 ms: phases [8CA1..8CA6] of the key-off (and first key-on) throttle sequence. "
             + "(item 246) Trace: throttle_zero_trace.txt (corrections item 246).");
         count += labelComment(0x00056220L, "ecu_test_step_counter_8C9C",
-            "[DECODED] Step counter of the key-off throttle test. (item 412) Trace: names_idle_air_trace.txt "
-            + "(corrections item 412).");
+            "[DECODED] Step counter of the key-off throttle test; jumps to 223 and 423 when a step is reached "
+            + "early (key on), to 1209 when [6ACA] = 11 (key off). (item 1136) Trace: blind_idle_trace.txt "
+            + "(corrections item 1136).");
         count += labelComment(0x000563D8L, "output_bit_0200_F75E",
             "[DECODED] byte [8CA8] = 1 if byte [8CA1] == 0 and word [8C9C] < 446 else 0; 0x00E6E4(0xFFFFF75E, "
             + "0x0200, [8CA8]) sets or clears that bit. Trace: tipin_gate_trace.txt (corrections item 125).");
@@ -13120,8 +13123,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00057FCCL, "rear_o2_heater_duty",
             "[DECODED] [8D7C] := duty 0..100 % every 256 ms, very likely the rear oxygen sensor heater "
-            + "(inferred from codes P0037 / P0038). (item 256) Trace: rear_sensor_heater_trace.txt (corrections "
-            + "item 256).");
+            + "(inferred from codes P0037 / P0038). Warm-up steps only when kept coolant [218C] is 5 C or more "
+            + "above the start coolant; 0 under -15 C coolant. (item 1136) Trace: blind_idle_trace.txt "
+            + "(corrections item 1136).");
         count += labelComment(0x000582ACL, "classify_byte_36F4",
             "[DECODED] r0 = 1 if byte 0xFFFF36F4 == 0xFF, 2 if it is 0xA5, else 0. No write. Trace: "
             + "revlim_freeze_gate_trace.txt (corrections item 111).");
@@ -13255,10 +13259,12 @@ public class ImportAE5L600L extends GhidraScript {
             + "(corrections item 440).");
         count += labelComment(0x00058AC2L, "fan_level",
             "[DECODED] [8E06] := 0..2 from table 0x0640F8 (speed step, A/C, pressure switch, coolant step) or "
-            + "[8E08]. (item 236) Trace: ac_and_fans_trace.txt (corrections item 236).");
+            + "[8E08]; the two scan-tool fan tests come first. (item 1136) Trace: blind_idle_trace.txt "
+            + "(corrections item 1136).");
         count += labelComment(0x00058CA4L, "fan_coasting_level",
-            "[DECODED] [8E08] := 2 while coasting over 1100 rpm with coolant 90 C or more. (item 236) Trace: "
-            + "ac_and_fans_trace.txt (corrections item 236).");
+            "[DECODED] [8E08] := 2 while coasting over 1100 rpm with coolant 90 C or more: on at once (2 "
+            + "passes) if the last coast ended over 2 s ago, off at once. (item 1136) Trace: "
+            + "blind_idle_trace.txt (corrections item 1136).");
         count += labelComment(0x00058E28L, "fan_temp_and_speed_steps",
             "[DECODED] Radiator fan steps: [8E12] by coolant (95 / 97 C), [8E13] by speed (20 / 70 / 106 "
             + "km/h). (item 415) Trace: names_sched_trace.txt (corrections item 415).");
@@ -36346,10 +36352,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] 32 bit: worked out in the writer. Written by 0x051558; used only there. Trace "
             + "idle_speed_trace.txt: \"[894C] = cal 0x0D6274 (12.0)\" (item 445) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8950L, "idle_target_low_battery_8944_out_8950",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x051558; read by 0x0513BA. Trace "
-            + "idle_speed_trace.txt: \"[8950] = v                                                                "
-            + "floor 6\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF8950L, "idle_floor_after_start",
+            "[TRACED] f32 rpm: after-start idle floor, 650 then down to 0. Written by 0x051558; read by "
+            + "0x0513BA. (item 1136) Trace: blind_idle_trace.txt (corrections item 1136).");
         count += labelComment(0xFFFF8954L, "idle_floor_in_gear",
             "[TRACED] f32: Idle target floor in gear. Its number is 0, so it does nothing. Written by "
             + "0x05149A. (item 804) Trace: idle_cells_trace.txt (corrections item 804).");
@@ -36646,17 +36651,18 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8A20L, "idle_air_learn_permit_8A20",
             "[TRACED] u8 1 = idle-air learning allowed (0x052644 052B72). Trace: idle_air_sum_terms_trace.txt "
             + "(corrections item 142).");
-        count += labelComment(0xFFFF8A21L, "idle_air_learn_permit_out_8A21",
-            "[TRACED] u8: the store was not reached in the runs. Written by 0x052644; read by 0x01DF06. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF8A21L, "idle_air_learn_rpm_off_target",
+            "[TRACED] u8: 1 = every learning condition holds but rpm is more than 35 off the idle target. "
+            + "Read by 0x01DF06 (throttle zero trim). Written by 0x052644. (item 1136) Trace: "
+            + "blind_idle_trace.txt (corrections item 1136).");
         count += labelComment(0xFFFF8A22L, "idle_air_learn_cells_out_8A22",
             "[TRACED] u8: the store was not reached in the runs. Written by 0x052BCE; read by 0x01DF06. Trace "
             + "idle_air_learned_term_trace.txt: \"v > lower:  upper > v ? ([8A22] = 0) : (v = upper, [8A22] = "
             + "1);      else v = lower, [8A22] = 1\" (item 445) Trace: cells_throttle_boost_cams_trace.txt "
             + "(corrections item 445).");
-        count += labelComment(0xFFFF8A24L, "idle_air_learn_long_done",
-            "[TRACED] 1 = long wait of the idle air learning is over. (item 412) Trace: "
-            + "names_idle_air_trace.txt (corrections item 412).");
+        count += labelComment(0xFFFF8A24L, "idle_air_learn_blocked",
+            "[TRACED] guarded u8: 1 = idle air learning is blocked after a long wait, until the next start. "
+            + "(item 1136) Trace: blind_idle_trace.txt (corrections item 1136).");
         count += labelComment(0xFFFF8A26L, "idle_air_learn_permit_count_8A26",
             "[TRACED] u16: steps up by 1. Written by 0x052644; used only there. (item 445) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
@@ -36828,11 +36834,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "0x0536BC. Trace last_leftovers_047000_trace.txt: \"CONTRACT   [8A9C] := 1, [8A9E] := FFFF, [8AA5] "
             + ":= neutral switch.\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item "
             + "445).");
-        count += labelComment(0xFFFF8A9DL, "at_05390A_0536BC_out_8A9D",
-            "[TRACED] u8: worked out in the writer. Written by 0x0535A0, 0x0536BC; read by 0x02B334, "
-            + "0x02B940, 0x0500E4 and 3 more. Trace throttle_plate_trace.txt: \"(flag != 1: rows 8 / 3 / 9 / 4 "
-            + "use an alternate record while s8 [8A9D] == 1)\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF8A9DL, "idle_in_gear_settled",
+            "[TRACED] u8: always 1 on a manual car. Written by 0x0536BC. (item 1136) Trace: "
+            + "blind_idle_trace.txt (corrections item 1136).");
         count += labelComment(0xFFFF8A9EL, "at_gear_load_flag_8A9C_count_8A9E",
             "[TRACED] u16: steps up by 1. Written by 0x0535B6, 0x05363A; used only there. Trace "
             + "last_leftovers_047000_trace.txt: \"CONTRACT   [8A9C] := 1, [8A9E] := FFFF, [8AA5] := neutral "
@@ -37515,9 +37519,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8CCBL, "throttle_keyoff_phases_work_8CCB",
             "[TRACED] u8: worked out in the writer. Written by 0x05604E; used only there. (item 445) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8CCCL, "throttle_keyoff_phases_out_8CCC",
-            "[TRACED] u8: worked out in the writer. Written by 0x05604E; read by 0x0568D8, 0x05698A. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF8CCCL, "engine_still_turning_8CCC",
+            "[TRACED] u8: 1 from 300 rpm, 0 under 200. Written by 0x05604E; read by 0x0568D8, 0x05698A. (item "
+            + "1136) Trace: blind_idle_trace.txt (corrections item 1136).");
         count += labelComment(0xFFFF8CCDL, "throttle_test_windows_work_8CCD",
             "[TRACED] u8: worked out in the writer. Written by 0x056430; used only there. (item 445) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");

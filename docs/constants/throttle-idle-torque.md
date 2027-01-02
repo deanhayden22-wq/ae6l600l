@@ -18,7 +18,7 @@ The access lock code (service 27) is left out of this page on purpose.
 * **Anti-stall air** works from 55 to 60 °C coolant (`0x0D6728`, `0x0D672C`).
 * **Throttle motor control:** gains 768 and 1280 once the target is nearly reached (`0x0D6194`, `0x0D6196`), other gains while it moves, motor command limited to 2048 = 100 % (`0x0D61A0`, `0x0D620A`).
 * **Torque cap feedback** moves by 0.6 per pass, up to 150 either way (`0x0D633C`..`0x0D6348`).
-* **Key-off throttle tests** start under 300 rpm (`0x0D6370`), with the throttle supply over 6 to 6.2 V.
+* **Key-off throttle tests** start under 200 rpm (300 in `0x0D6370` less 100 in `0x0D6374`, item 1136), with the throttle supply over 6 to 6.2 V.
 <!-- notes -->
 
 | Address | Type | Stock | 20.19c | Use | Function |

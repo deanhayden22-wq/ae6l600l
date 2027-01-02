@@ -754,6 +754,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00050A5AL, "etb_safety_interlock");
         n += drop(0x00050DE2L, "etb_target_compute_main");
         n += drop(0x0005149AL, "idle_floor_cams_8968");
+        n += drop(0x00051558L, "idle_target_low_battery_8944");
         n += drop(0x000517A0L, "sensor_composite_calc");
         n += drop(0x00051B06L, "etb_rpm_correction");
         n += drop(0x00052092L, "sensor_struct_8998_manager");
@@ -1972,6 +1973,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8920L, "sensor_struct_start");
         n += drop(0xFFFF8944L, "gbr_sens_8944");
         n += drop(0xFFFF8948L, "gbr_sens_8948");
+        n += drop(0xFFFF8950L, "idle_target_low_battery_8944_out_8950");
         n += drop(0xFFFF8954L, "idle_floor_7");
         n += drop(0xFFFF8954L, "idle_floor_cams_8968_out_8954");
         n += drop(0xFFFF895CL, "clamped_diff_895C");
@@ -1982,10 +1984,13 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF89A0L, "gbr_sens_89A0");
         n += drop(0xFFFF89E8L, "knock_sensor_state_B");
         n += drop(0xFFFF8A1CL, "gbr_sens_8A1C");
+        n += drop(0xFFFF8A21L, "idle_air_learn_permit_out_8A21");
         n += drop(0xFFFF8A24L, "gbr_sens_8A24");
+        n += drop(0xFFFF8A24L, "idle_air_learn_long_done");
         n += drop(0xFFFF8A6CL, "gbr_sens_8A6C");
         n += drop(0xFFFF8A74L, "knock_flkc_state");
         n += drop(0xFFFF8A84L, "gbr_sens_8A84");
+        n += drop(0xFFFF8A9DL, "at_05390A_0536BC_out_8A9D");
         n += drop(0xFFFF8AC0L, "gbr_sens_8AC0");
         n += drop(0xFFFF8B1CL, "gbr_boost_8B1C");
         n += drop(0xFFFF8B1DL, "idle_air_drift_reference_work_8B1D");
@@ -2018,6 +2023,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8CA2L, "throttle_keyoff_phases_out_8CA2");
         n += drop(0xFFFF8CA3L, "throttle_keyoff_phases_out_8CA3");
         n += drop(0xFFFF8CA4L, "throttle_keyoff_phases_out_8CA4");
+        n += drop(0xFFFF8CCCL, "throttle_keyoff_phases_out_8CCC");
         n += drop(0xFFFF8CE0L, "knock_timing_retard_base");
         n += drop(0xFFFF8CFCL, "knock_struct_flag_8CFC");
         n += drop(0xFFFF8D04L, "ign_ext_counter_A");
@@ -2370,7 +2376,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2306 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2312 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

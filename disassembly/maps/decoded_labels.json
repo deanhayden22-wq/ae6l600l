@@ -22672,10 +22672,10 @@
    "address": "0x052644",
    "kind": "function",
    "name": "idle_air_learn_permit",
-   "comment": "Sets [8A20]=1 after 125 armed sample passes ([8912]==8): accel released, coolant>=70, [8910]==1, speed<=1 km/h, plate target<0.001, six load bytes steady 125 passes, rpm-[895C] within +/-35.2, [87A0]>0, [8A24]==0 and others. Clears the cells [3428][3430][3438][8A1C] on [61F4]&0x10 or a 0->1 step of [3470].",
-   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
-   "item": 142,
-   "cluster": "idle_air_sum_terms",
+   "comment": "[8A20]=1 after 125 armed sample passes: accel released, coolant>=70, standing, loads steady 125 passes, rpm within 35.2 of the target, [87A0]>0, [8A24]==0. [8A21]=1 when only the rpm is off. Clears the cells [3428][3430][3438][8A1C] on [61F4]&0x10 or a 0->1 step of [3470]. (item 1136)",
+   "trace": "disassembly/analysis/blind_idle_trace.txt",
+   "item": 1136,
+   "cluster": "blind_idle",
    "decoded_name": "idle_air_learn_permit"
   },
   {
@@ -27542,10 +27542,10 @@
    "address": "0x047754",
    "kind": "function",
    "name": "spark_cut_mask_change",
-   "comment": "Applies a changed cut mask [831A] to coils already waiting. (item 233)",
-   "trace": "disassembly/analysis/spark_output_trace.txt",
-   "item": 233,
-   "cluster": "spark_output",
+   "comment": "Applies a changed cut mask [831A]: a coil already charging still fires, a release that comes too late still loses that spark. (item 1136)",
+   "trace": "disassembly/analysis/blind_idle_trace.txt",
+   "item": 1136,
+   "cluster": "blind_idle",
    "decoded_name": "spark_cut_mask_change"
   },
   {
@@ -27942,10 +27942,10 @@
    "address": "0x0550EE",
    "kind": "function",
    "name": "idle_air_average_learn",
-   "comment": "Every 2 s of permitted warm idle over 60 s after the start: kept [3464] moves 0.002 of the difference toward [8A14] + [8BD8]; count [346C] + 1. (item 235)",
-   "trace": "disassembly/analysis/idle_load_air_trace.txt",
-   "item": 235,
-   "cluster": "idle_load_air",
+   "comment": "Every 2 s of permitted warm idle over 60 s after the start: kept [3464] moves 0.002 of the difference toward [8A14] + [8BD8] (0.1 until the first learning after a memory loss); count [346C] + 1. (item 1136)",
+   "trace": "disassembly/analysis/blind_idle_trace.txt",
+   "item": 1136,
+   "cluster": "blind_idle",
    "decoded_name": "idle_air_average_learn"
   },
   {
@@ -28012,10 +28012,10 @@
    "address": "0x0536BC",
    "kind": "function",
    "name": "idle_air_in_gear_at",
-   "comment": "[8A8C] := air for an automatic in gear; 0 with [65C5] = 1 (this car). (item 235)",
-   "trace": "disassembly/analysis/idle_load_air_trace.txt",
-   "item": 235,
-   "cluster": "idle_load_air",
+   "comment": "[8A8C] := air for an automatic in gear; on this manual car [8A8C] = 0 and [8A9D] = 1 always. (item 1136)",
+   "trace": "disassembly/analysis/blind_idle_trace.txt",
+   "item": 1136,
+   "cluster": "blind_idle",
    "decoded_name": "idle_air_in_gear_at"
   },
   {
@@ -28162,20 +28162,20 @@
    "address": "0x058CA4",
    "kind": "function",
    "name": "fan_coasting_level",
-   "comment": "[8E08] := 2 while coasting over 1100 rpm with coolant 90 C or more. (item 236)",
-   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
-   "item": 236,
-   "cluster": "ac_and_fans",
+   "comment": "[8E08] := 2 while coasting over 1100 rpm with coolant 90 C or more: on at once (2 passes) if the last coast ended over 2 s ago, off at once. (item 1136)",
+   "trace": "disassembly/analysis/blind_idle_trace.txt",
+   "item": 1136,
+   "cluster": "blind_idle",
    "decoded_name": "fan_coasting_level"
   },
   {
    "address": "0x058AC2",
    "kind": "function",
    "name": "fan_level",
-   "comment": "[8E06] := 0..2 from table 0x0640F8 (speed step, A/C, pressure switch, coolant step) or [8E08]. (item 236)",
-   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
-   "item": 236,
-   "cluster": "ac_and_fans",
+   "comment": "[8E06] := 0..2 from table 0x0640F8 (speed step, A/C, pressure switch, coolant step) or [8E08]; the two scan-tool fan tests come first. (item 1136)",
+   "trace": "disassembly/analysis/blind_idle_trace.txt",
+   "item": 1136,
+   "cluster": "blind_idle",
    "decoded_name": "fan_level"
   },
   {
@@ -29102,10 +29102,10 @@
    "address": "0x04B358",
    "kind": "function",
    "name": "throttle_event_list",
-   "comment": "Kept list [33AA..33B3] of ten throttle-motor event causes, with readings. (item 246)",
-   "trace": "disassembly/analysis/throttle_zero_trace.txt",
-   "item": 246,
-   "cluster": "throttle_zero",
+   "comment": "Kept list [33AA..33B3] of causes, one entry per pass while a cause lasts, ten at most; readings [33B8].. are those of the LAST entry, [33BC].. those of the first pass with [2508] = 1. (item 1136)",
+   "trace": "disassembly/analysis/blind_idle_trace.txt",
+   "item": 1136,
+   "cluster": "blind_idle",
    "decoded_name": "throttle_event_list"
   },
   {
@@ -29792,10 +29792,10 @@
    "address": "0x057FCC",
    "kind": "function",
    "name": "rear_o2_heater_duty",
-   "comment": "[8D7C] := duty 0..100 % every 256 ms, very likely the rear oxygen sensor heater (inferred from codes P0037 / P0038). (item 256)",
-   "trace": "disassembly/analysis/rear_sensor_heater_trace.txt",
-   "item": 256,
-   "cluster": "rear_sensor_heater",
+   "comment": "[8D7C] := duty 0..100 % every 256 ms, very likely the rear oxygen sensor heater (inferred from codes P0037 / P0038). Warm-up steps only when kept coolant [218C] is 5 C or more above the start coolant; 0 under -15 C coolant. (item 1136)",
+   "trace": "disassembly/analysis/blind_idle_trace.txt",
+   "item": 1136,
+   "cluster": "blind_idle",
    "decoded_name": "rear_o2_heater_duty"
   },
   {
@@ -61822,10 +61822,10 @@
    "address": "0x056220",
    "kind": "function",
    "name": "ecu_test_step_counter_8C9C",
-   "comment": "Step counter of the key-off throttle test. (item 412)",
-   "trace": "disassembly/analysis/names_idle_air_trace.txt",
-   "item": 412,
-   "cluster": "names_idle_air",
+   "comment": "Step counter of the key-off throttle test; jumps to 223 and 423 when a step is reached early (key on), to 1209 when [6ACA] = 11 (key off). (item 1136)",
+   "trace": "disassembly/analysis/blind_idle_trace.txt",
+   "item": 1136,
+   "cluster": "blind_idle",
    "decoded_name": "ecu_test_step_counter_8C9C"
   },
   {
@@ -61841,12 +61841,12 @@
   {
    "address": "0x051558",
    "kind": "function",
-   "name": "idle_target_low_battery_8944",
-   "comment": "[8944] = 800 rpm floor after a long time under 12 V. (item 412)",
-   "trace": "disassembly/analysis/names_idle_air_trace.txt",
-   "item": 412,
-   "cluster": "names_idle_air",
-   "decoded_name": "idle_target_low_battery_8944"
+   "name": "idle_floors_battery_and_start",
+   "comment": "[8944] = 800 rpm floor after 10 s under 12 V (stays 37,500 passes after). [8950] = after-start floor: 650 rpm until 650 was seen for 94 passes, then down to 0 in about 665. [8974] = 1 once under 11.5 V. (item 1136)",
+   "trace": "disassembly/analysis/blind_idle_trace.txt",
+   "item": 1136,
+   "cluster": "blind_idle",
+   "decoded_name": "idle_floors_battery_and_start"
   },
   {
    "address": "0x051400",
@@ -61951,12 +61951,12 @@
   {
    "address": "0xFFFF8A24",
    "kind": "ram",
-   "name": "idle_air_learn_long_done",
-   "comment": "1 = long wait of the idle air learning is over. (item 412)",
-   "trace": "disassembly/analysis/names_idle_air_trace.txt",
-   "item": 412,
-   "cluster": "names_idle_air",
-   "decoded_name": "idle_air_learn_long_done"
+   "name": "idle_air_learn_blocked",
+   "comment": "guarded u8: 1 = idle air learning is blocked after a long wait, until the next start. (item 1136)",
+   "trace": "disassembly/analysis/blind_idle_trace.txt",
+   "item": 1136,
+   "cluster": "blind_idle",
+   "decoded_name": "idle_air_learn_blocked"
   },
   {
    "address": "0xFFFF8A6C",
@@ -93751,12 +93751,12 @@
   {
    "address": "0xFFFF8950",
    "kind": "ram",
-   "name": "idle_target_low_battery_8944_out_8950",
-   "comment": "32 bit: worked out in the writer. Written by 0x051558; read by 0x0513BA. Trace idle_speed_trace.txt: \"[8950] = v                                                                                    floor 6\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_target_low_battery_8944_out_8950"
+   "name": "idle_floor_after_start",
+   "comment": "f32 rpm: after-start idle floor, 650 then down to 0. Written by 0x051558; read by 0x0513BA. (item 1136)",
+   "trace": "disassembly/analysis/blind_idle_trace.txt",
+   "item": 1136,
+   "cluster": "blind_idle",
+   "decoded_name": "idle_floor_after_start"
   },
   {
    "address": "0xFFFF8954",
@@ -94301,12 +94301,12 @@
   {
    "address": "0xFFFF8A21",
    "kind": "ram",
-   "name": "idle_air_learn_permit_out_8A21",
-   "comment": "u8: the store was not reached in the runs. Written by 0x052644; read by 0x01DF06. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_learn_permit_out_8A21"
+   "name": "idle_air_learn_rpm_off_target",
+   "comment": "u8: 1 = every learning condition holds but rpm is more than 35 off the idle target. Read by 0x01DF06 (throttle zero trim). Written by 0x052644. (item 1136)",
+   "trace": "disassembly/analysis/blind_idle_trace.txt",
+   "item": 1136,
+   "cluster": "blind_idle",
+   "decoded_name": "idle_air_learn_rpm_off_target"
   },
   {
    "address": "0xFFFF8A22",
@@ -94761,12 +94761,12 @@
   {
    "address": "0xFFFF8A9D",
    "kind": "ram",
-   "name": "at_05390A_0536BC_out_8A9D",
-   "comment": "u8: worked out in the writer. Written by 0x0535A0, 0x0536BC; read by 0x02B334, 0x02B940, 0x0500E4 and 3 more. Trace throttle_plate_trace.txt: \"(flag != 1: rows 8 / 3 / 9 / 4 use an alternate record while s8 [8A9D] == 1)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_05390A_0536BC_out_8A9D"
+   "name": "idle_in_gear_settled",
+   "comment": "u8: always 1 on a manual car. Written by 0x0536BC. (item 1136)",
+   "trace": "disassembly/analysis/blind_idle_trace.txt",
+   "item": 1136,
+   "cluster": "blind_idle",
+   "decoded_name": "idle_in_gear_settled"
   },
   {
    "address": "0xFFFF8A9E",
@@ -96181,12 +96181,12 @@
   {
    "address": "0xFFFF8CCC",
    "kind": "ram",
-   "name": "throttle_keyoff_phases_out_8CCC",
-   "comment": "u8: worked out in the writer. Written by 0x05604E; read by 0x0568D8, 0x05698A. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_keyoff_phases_out_8CCC"
+   "name": "engine_still_turning_8CCC",
+   "comment": "u8: 1 from 300 rpm, 0 under 200. Written by 0x05604E; read by 0x0568D8, 0x05698A. (item 1136)",
+   "trace": "disassembly/analysis/blind_idle_trace.txt",
+   "item": 1136,
+   "cluster": "blind_idle",
+   "decoded_name": "engine_still_turning_8CCC"
   },
   {
    "address": "0xFFFF8CCD",

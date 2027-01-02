@@ -9572,7 +9572,7 @@ Named 7 functions and 2 cells (cluster `air_pressure`). Nothing here needs a log
 `disassembly/analysis/throttle_zero_trace.txt`; `scripts/trace/emu_throttle_zero.py` (7 checks PASS). Same in stock, 20.19c and 20.19e. Settles
 the open reading in `tipin_gate_trace.txt` that `[20F4]` is a learned zero.
 
-* **Key-off:** once under 300 rpm, within 5 s, the motor pushes the plate shut; a steady reading goes into kept `[211C]`. First time whole, later a
+* **Key-off:** once under 200 rpm (300 corrected by item 1136), within 5 s, the motor pushes the plate shut; a steady reading goes into kept `[211C]`. First time whole, later a
   quarter of the difference. Range 9.355 to 20.645 units (1 unit = 1.25 points of logged throttle). Key-on does it only if nothing was learned.
 * **Check:** a reading within 0.887 of the spring's rest position (`[2150]`, about 22) means the motor did not move the plate; default 10.384.
 * **While driving:** idle air sitting at its limit moves the zero 0.03 at a time, at most 0.5 (`[2104]`).
@@ -16722,3 +16722,17 @@ Trace: `disassembly/analysis/front_limits_trace.txt`. Checks: `scripts/trace/fro
 * **Added to the front page:** the extra fuel of a hot engine at cruise needs about 2,800 rpm with the throttle some 12° open (item 487).
 * **Fuel learning** also wants coolant between 75 and 95 °C, not only intake air under 70 °C.
 * **Not run here:** tip-in 0.85, cam follow limits, the boost cut, fuel after a rev cut, flash voltages, the 70 °C of the cold-start retard. Their own items ran them or read them.
+
+---
+
+## 1136. 36 large throttle, idle and fan functions read blind: the rules stand, five sentences were wrong — **CORRECTS items 154, 236, 246 and 256; EMULATION; ANSWERS plan row 937; 2027-01-02; SEPARATE READERS, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_idle_trace.txt`. Checks: `scripts/trace/blind_idle.py`.
+
+* **The rules stand:** idle target, idle air sum and learning, fuel pump levels, torque rise limits. 24 of 36 agree completely.
+* **Fans while coasting** (90 °C coolant, over 1,100 rpm) come on and go off **at once**; the 2 s are the least time since the last coast (corrects item 236).
+* **Rear sensor heater:** the warm-up steps are skipped whenever the coolant kept at the last stop is less than 5 °C over the start coolant. **After a battery disconnect the rear sensor heats slowly on the first start** (30 % duty), which is normal (corrects item 256).
+* **Key-off:** the plate is pressed shut under 200 rpm, not 300 (corrects item 246). The kept throttle list holds the readings of its last entry, not its first.
+* **Anti-stall air `[8B60]`:** the peak is taken on one pass, then fades; limits unchanged (item 154).
+* **Settled:** byte `[8A9D]` is always 1 on a manual car. **Added:** an after-start idle floor of 650 rpm in `0xFFFF8950`.
+* **Left out:** seven plain call lists, three functions of item 1130, the access-lock code. No tune number changes.
