@@ -16884,6 +16884,8 @@ Trace: `disassembly/analysis/idle_balance_weak_injector_trace.txt`. Script: `scr
 
 ## 744. The June PCV leak shows at warm idle: throttle 0.4 % in place of 4 %, with the same airflow — **ANSWERS plan row 549; ADDS a fifth pattern to item 739; 2027-01-02; SINGLE READER; CAR LOGS**
 
+> **It is back in part since 20 November,** about half the amount: item 752.
+
 Trace: `disassembly/analysis/june_leak_in_logs_trace.txt`. Script: `scripts/trace/june_leak_in_logs.py`.
 
 | Drives | Throttle at warm idle | Airflow | AFC + AFL at idle |
@@ -16989,3 +16991,22 @@ Trace: `disassembly/analysis/air_past_throttle_trace.txt`. Script: `scripts/trac
 * **The start of this table is the winter state of the car,** which already has 1.2 to 1.8 g/s past the throttle (item 752).
 * **In June** the throttle was at 0.4 % with a normal idle: nearly out of room.
 * **No code** came in 90 s. Why P0507 stayed away was not looked for.
+
+---
+
+## 752. Since 20 November air goes past the throttle again: 1.2 to 1.8 g/s, about half the June leak — **ANSWERS plan row 557; FOLLOWS item 744; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/air_past_throttle_in_logs_trace.txt`. Scripts: `scripts/trace/plate_or_bypass.py`, `scripts/trace/past_throttle_by_log.py`.
+
+| Drives | More air than in summer at the same throttle | Warm idle throttle |
+|---|---|---|
+| 28 May to 5 June (4) | 0.0 g/s | 4.3 % |
+| 13 and 15 June, PCV leak (2) | +2.2 to +2.9 | 0.4 % |
+| 21 June to 22 August (16) | 0.0 to +0.4 | 3.9 to 4.3 % |
+| 20 November to 31 December (5) | **+1.2 to +1.8** | 2.0 to 2.4 % |
+
+* **It is air, not a shifted throttle zero:** the amount is about the same from 4 to 27 g/s. It is not the cold either: 30 May at 59 °F shows 0.0.
+* **The airflow sensor sees it,** so trims stay normal and no code comes.
+* **Where to look (inferred):** PCV valve and hoses, catch can plumbing and its check valve, any hose from the inlet or intercooler pipe to the manifold. Under boost the same path can work backwards and press air into the crankcase.
+* **Harmless explanation:** the throttle body was cleaned or changed between 22 August and 20 November.
+* **Catch can idea in `logs/REVIEW_LOG.md`:** this fits a path through the can, but it does not step at the Concord stop, so it does not explain that change.

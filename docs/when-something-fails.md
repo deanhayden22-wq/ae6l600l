@@ -24,6 +24,7 @@ By sensor instead of by symptom: [sensor-failures.md](sensor-failures.md).
 | Trims 0, boost rich and hard to hold | leak between turbo and throttle | load high for the pressure | 739 |
 | AFC + AFL + only at idle and low flow, full pedal right | exhaust leak before the front sensor | wideband at idle | 739 |
 | Throttle under 2 % at warm idle, airflow normal | air past the throttle, for example a PCV fault | throttle and airflow at warm idle | 744 |
+| Less throttle than usual at every small airflow | the same, smaller (since 20 November) | `health_check.py` | 752 |
 | Lean only in the first half second | tip-in fuel or a late signal | | 720, 727 |
 | Front sensor and wideband differ | front sensor drifts; 2 to 3 % gives 1 to 2 % in boost | steady cruise | 701 |
 | All learned values gone at once | weak battery while cranking, or battery taken off | learned fuel, IAM | 244, 726 |
