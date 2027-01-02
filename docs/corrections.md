@@ -16095,3 +16095,19 @@ Trace: `disassembly/analysis/other_fuel_trace.txt`. Script: `scripts/trace/other
 
 * **After filling up with a different fuel** cruise a few minutes before full pedal. Until then the whole difference is missing in boost.
 * **For logs:** AFL that moves by some per cent in all ranges after a fill is the fuel, not the airflow curve.
+
+---
+
+## 698. `check_tune.py` now names an edited cell that sticks out from its neighbours — **ANSWERS plan row 504; FOLLOWS items 684 and 687; EXTENDS item 547; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/odd_cell_check_trace.txt`. Tests: `scripts/trace/emu_check_tune.py` (8 checks, all PASS).
+
+| One cell off by, of the table's range | Seen |
+|---|---|
+| 5 % | 42 of 140 |
+| 10 % | 106 of 140 |
+| 20 % | 124 of 140 |
+
+* **Line in the output:** `LOOK oddcell`, with the cell, its value and the values around it.
+* **Few alarms:** 2 of the 20 steps from 20.8 to 20.19g would have shown it.
+* **Still not seen:** edge cells, a whole row or column, and dents on a steep slope. Run `compare_on_engine.py` as well.

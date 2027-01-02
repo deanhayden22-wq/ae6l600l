@@ -69,7 +69,8 @@ def three(r):
     for n in('Sport','Sport Sharp','Intelligent'):
         t=D.get('Requested Torque (Accelerator Pedal) SI-DRIVE '+n); w=t.byte_length//t.n_cells; r[t.address+w*(15*3+9):t.address+w*(15*3+10)]=bytes(w)
 BAD['zero']=ed(three)
-ALSO={'twin':{'fourmaps'},'injectors':{'deadtime','feed'},'p0108':{'dutywith','feed'},'lowtarget':{'dutywith'},'column':{'dutywith'},'deadsize':{'deadbig'},'deadshape':{'deadbig'},'selftest':{'unnamed'}}
+BAD['oddcell']=tab('Target Boost_',lambda x,y,v:v-4 if x==300 and y==4000 else v)   # 4 psi too low in one cell, as a typing error would be
+ALSO={'oddcell':{'dutywith'},'maf':{'oddcell'},'zero':{'oddcell'},'twin':{'fourmaps'},'injectors':{'deadtime','feed'},'p0108':{'dutywith','feed'},'lowtarget':{'dutywith'},'column':{'dutywith'},'deadsize':{'deadbig'},'deadshape':{'deadbig'},'selftest':{'unnamed'}}
 def four(r=None):
     a=bytearray(BASE)
     for n in('Primary Cruise','Primary Non-Cruise','Reference Cruise (AVCS related)','Reference Non-Cruise (AVCS related)'):
