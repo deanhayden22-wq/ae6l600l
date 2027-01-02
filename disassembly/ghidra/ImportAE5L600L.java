@@ -12227,7 +12227,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000471E8L, "spark_driver_step",
             "[DECODED] Runs each 30 deg: per coil group works out the angle left and hands coils to 0x0082DE "
-            + "/ 0x0082B6. (item 233) Trace: spark_output_trace.txt (corrections item 233).");
+            + "/ 0x0082B6 within 300 deg (running) or 30..60 (cranking); a group found too late is skipped. "
+            + "(items 233, 1157) (item 1157) Trace: blind_rest_cams_trace.txt (corrections item 1157).");
         count += labelComment(0x00047468L, "spark_driver_rearm",
             "[DECODED] Re-arms both groups after a jump of the step count. (item 233) Trace: "
             + "spark_output_trace.txt (corrections item 233).");
@@ -12250,15 +12251,17 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] step to angle, wrapped to 0..720. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
         count += labelComment(0x0004767CL, "spark_mode_change",
-            "[DECODED] Moves the groups between cranking and running mode. (item 233) Trace: "
-            + "spark_output_trace.txt (corrections item 233).");
+            "[DECODED] Moves the groups between cranking and running mode; a group whose coil is armed or "
+            + "whose event was missed keeps the old mode until its next event. (items 233, 1157) (item 1157) "
+            + "Trace: blind_rest_cams_trace.txt (corrections item 1157).");
         count += labelComment(0x00047754L, "spark_cut_mask_change",
             "[DECODED] Applies a changed cut mask [831A]: a coil already charging still fires, a release that "
             + "comes too late still loses that spark. (item 1136) Trace: blind_idle_trace.txt (corrections item "
             + "1136).");
         count += labelComment(0x0004789CL, "spark_direct_one_shot",
-            "[DECODED] only with byte [7E75] = 1: direct one-shot of a coil. (item 440) Trace: "
-            + "names_for_traced_functions_trace.txt (corrections item 440).");
+            "[DECODED] only with byte [7E75] = 1: direct one-shot of both coils of a group, if its event is "
+            + "under 30 deg away and the coil is not cut. (items 440, 1157) (item 1157) Trace: "
+            + "blind_rest_cams_trace.txt (corrections item 1157).");
         count += labelComment(0x0004793CL, "kept_memory_check_all",
             "[DECODED] Key-on: 25 checks of the kept memory (about 1,570 records). Any mismatch: [5B8D] := 1 "
             + "= cold start, all learned values lost. Not a CAN interrupt. (item 244) Trace: "
@@ -14941,13 +14944,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Learns the hold duty [9288] [928C] while target and position change by less than 2 "
             + "degrees per pass for 63 passes and the target is above 3 degrees: also during a normal sweep. "
             + "24.4 to 52.8 %. (item 1140) Trace: blind_cams_trace.txt (corrections item 1140).");
-        count += labelComment(0x00063150L, "cam_p_term_ch0",
-            "[DECODED] P term [92AC] of cam 0: 0 unless error [9184] and its fast part [92BC] are both past 5 "
-            + "degrees; then fast part times 1.25 (positive) or 1.5 (negative) times two tables. (item 428) "
-            + "Trace: undefined_numbers_cams_fans_trace.txt (corrections item 428).");
-        count += labelComment(0x000631FCL, "cam_p_term_ch1",
-            "[DECODED] P term [92B0] of cam 1, the same. (item 428) Trace: "
-            + "undefined_numbers_cams_fans_trace.txt (corrections item 428).");
+        count += labelComment(0x00063150L, "cam_kick_ch0",
+            "[DECODED] Kick [92AC] of cam 0: 0 unless error [9184] and its fast part [92BC] are both past 5 "
+            + "degrees; then fast part times 1.25 or 1.5 times two tables. Comes only when the error jumps over "
+            + "12.5 degrees in a pass or grows 7.5 a pass. (items 428, 1157) (item 1157) Trace: "
+            + "blind_rest_cams_trace.txt (corrections item 1157).");
+        count += labelComment(0x000631FCL, "cam_kick_ch1",
+            "[DECODED] Kick [92B0] of cam 1, the same. (items 428, 1157) (item 1157) Trace: "
+            + "blind_rest_cams_trace.txt (corrections item 1157).");
         count += labelComment(0x000632A8L, "cam_error_split_ch0",
             "[DECODED] Slow part [92C4] of the error [9184], reset to 0 when the error changes sign; fast "
             + "part [92BC] is the rest. (item 428) Trace: undefined_numbers_cams_fans_trace.txt (corrections "

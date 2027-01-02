@@ -1,0 +1,36 @@
+====================================================================================================================
+THE REST OF THE CAM AND SPARK DRIVER FUNCTIONS READ BLIND
+====================================================================================================================
+Date           : 2027-01-02 (Batch 102 row 958, corrections item 1157)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 20 functions over 60 instructions that no blind reader had seen, read by one reader who had only the listing and the ROM numbers; then compared with label and trace.  The points that differed were run again here; the ones marked (read) were only read
+Builds on      : items 127, 233, 413, 428, 440
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 958): do the cam and spark driver functions that nobody had read a second time do what their labels say?
+
+15 OF 20 AGREE.  One sentence, which covers both cams, was wrong; three were thin.  No number in the tune moves.
+
+WRONG: THE "DIRECT CORRECTION" OF THE CAMS, 0x063150 AND 0x0631FC
+  Item 428 said: 0 within 5 degrees of error, then 1.25 or 1.5 times two tables.  But the error is not what is multiplied.  The FAST PART of it is, and that must be past 5 degrees too [K3].
+  The fast part dies out at once.  With the error held at 4, 8 or 12 degrees there is no kick at all.  At 13 or 20 degrees there is one single pass [K1, K2].
+  With the error growing steadily it takes over 7 degrees in one pass of 16 ms [K4].
+  So this term answers a sudden jump of the target.  It does nothing for a cam that lags behind.
+  A CAM THAT STAYS SHORT: the numbers 0x0D9F44..0x0D9F60 are the wrong place.  What acts there is the error table ([91E0], item 127) and the learned hold duty [9288] with its limits.
+
+THIN, COMPLETED (read)
+  0x0471E8  The angle windows for handing over a coil, and that a late group is skipped.
+  0x04767C  The change of spark mode can wait for one event per coil group.
+  0x04789C  One-shot only for an event under 30 degrees away, and not for a coil that is cut.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_rest_cams.py)
+====================================================================================================================
+    K1 PASS cam 0, kick in % duty by pass, error held: 4 deg: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] ... last 0.0; 8 deg: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] ... last 0.0; 12 deg: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] ... last 0.0; 13 deg: [6.5, 0.0, 0.0, 0.0, 0.0, 0.0] ... last 0.0; -13 deg: [-7.8, 0.0, 0.0, 0.0, 0.0, 0.0] ... last 0.0; 20 deg: [10.0, 0.0, 0.0, 0.0, 0.0, 0.0] ... last 0.0
+    K2 PASS cam 1, kick in % duty by pass, error held: 4 deg: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] ... last 0.0; 8 deg: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] ... last 0.0; 12 deg: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] ... last 0.0; 13 deg: [6.5, 0.0, 0.0, 0.0, 0.0, 0.0] ... last 0.0; -13 deg: [-7.8, 0.0, 0.0, 0.0, 0.0, 0.0] ... last 0.0; 20 deg: [10.0, 0.0, 0.0, 0.0, 0.0, 0.0] ... last 0.0
+    K4 PASS passes with a kick, of 12, by growth of the error in degrees a pass: {1.0: 0, 3.0: 0, 5.0: 0, 7.0: 0, 8.0: 8, 10.0: 10}
+    K3 PASS kick by (error, fast part): {(8.0, 8.0): 10.0, (8.0, 4.0): 0.0, (4.0, 8.0): 0.0, (8.0, -8.0): -12.0, (-8.0, -8.0): -12.0}
+    ALL PASS 4

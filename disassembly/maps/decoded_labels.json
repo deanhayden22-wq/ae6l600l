@@ -27482,10 +27482,10 @@
    "address": "0x0471E8",
    "kind": "function",
    "name": "spark_driver_step",
-   "comment": "Runs each 30 deg: per coil group works out the angle left and hands coils to 0x0082DE / 0x0082B6. (item 233)",
-   "trace": "disassembly/analysis/spark_output_trace.txt",
-   "item": 233,
-   "cluster": "spark_output",
+   "comment": "Runs each 30 deg: per coil group works out the angle left and hands coils to 0x0082DE / 0x0082B6 within 300 deg (running) or 30..60 (cranking); a group found too late is skipped. (items 233, 1157) (item 1157)",
+   "trace": "disassembly/analysis/blind_rest_cams_trace.txt",
+   "item": 1157,
+   "cluster": "blind_rest_cams",
    "decoded_name": "spark_driver_step"
   },
   {
@@ -27532,10 +27532,10 @@
    "address": "0x04767C",
    "kind": "function",
    "name": "spark_mode_change",
-   "comment": "Moves the groups between cranking and running mode. (item 233)",
-   "trace": "disassembly/analysis/spark_output_trace.txt",
-   "item": 233,
-   "cluster": "spark_output",
+   "comment": "Moves the groups between cranking and running mode; a group whose coil is armed or whose event was missed keeps the old mode until its next event. (items 233, 1157) (item 1157)",
+   "trace": "disassembly/analysis/blind_rest_cams_trace.txt",
+   "item": 1157,
+   "cluster": "blind_rest_cams",
    "decoded_name": "spark_mode_change"
   },
   {
@@ -66721,22 +66721,22 @@
   {
    "address": "0x063150",
    "kind": "function",
-   "name": "cam_p_term_ch0",
-   "comment": "P term [92AC] of cam 0: 0 unless error [9184] and its fast part [92BC] are both past 5 degrees; then fast part times 1.25 (positive) or 1.5 (negative) times two tables. (item 428)",
-   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
-   "item": 428,
-   "cluster": "undefined_numbers_cams_fans",
-   "decoded_name": "cam_p_term_ch0"
+   "name": "cam_kick_ch0",
+   "comment": "Kick [92AC] of cam 0: 0 unless error [9184] and its fast part [92BC] are both past 5 degrees; then fast part times 1.25 or 1.5 times two tables. Comes only when the error jumps over 12.5 degrees in a pass or grows 7.5 a pass. (items 428, 1157) (item 1157)",
+   "trace": "disassembly/analysis/blind_rest_cams_trace.txt",
+   "item": 1157,
+   "cluster": "blind_rest_cams",
+   "decoded_name": "cam_kick_ch0"
   },
   {
    "address": "0x0631FC",
    "kind": "function",
-   "name": "cam_p_term_ch1",
-   "comment": "P term [92B0] of cam 1, the same. (item 428)",
-   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
-   "item": 428,
-   "cluster": "undefined_numbers_cams_fans",
-   "decoded_name": "cam_p_term_ch1"
+   "name": "cam_kick_ch1",
+   "comment": "Kick [92B0] of cam 1, the same. (items 428, 1157) (item 1157)",
+   "trace": "disassembly/analysis/blind_rest_cams_trace.txt",
+   "item": 1157,
+   "cluster": "blind_rest_cams",
+   "decoded_name": "cam_kick_ch1"
   },
   {
    "address": "0x0632A8",
@@ -76472,10 +76472,10 @@
    "address": "0x04789C",
    "kind": "function",
    "name": "spark_direct_one_shot",
-   "comment": "only with byte [7E75] = 1: direct one-shot of a coil. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
+   "comment": "only with byte [7E75] = 1: direct one-shot of both coils of a group, if its event is under 30 deg away and the coil is not cut. (items 440, 1157) (item 1157)",
+   "trace": "disassembly/analysis/blind_rest_cams_trace.txt",
+   "item": 1157,
+   "cluster": "blind_rest_cams",
    "decoded_name": "spark_direct_one_shot"
   },
   {

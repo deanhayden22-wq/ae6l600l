@@ -13,7 +13,7 @@
 
 * **The tune changed none of these numbers.** 20.19c and 20.19e carry the stock value in every row.
 * **Cams on or parked** (`0x0D9E78`..`0x0D9E94`): coolant from 0 to 5 °C up to 110 to 115 °C, engine speed from 200 to 300 rpm up to 8500 to 8600 rpm.
-* **Cam control:** the direct correction works only while the error is more than 5° (`0x0D9F44`..`0x0D9F50`); inside that band it is 0. Its gain is 1.25 for a positive error and 1.5 for a negative one (`0x0D9F54`..`0x0D9F60`), before two correction tables. The learned holding duty stays between 24.4 % and 52.8 % (`0x0D9F38`, `0x0D9F3C`), 40 % at the start (`0x0D9F40`).
+* **Cam control:** the direct correction is a short kick for a jump of the error past 5° (`0x0D9F44`..`0x0D9F50`) (over about 12.5° in one pass, item 1157); a cam that stays short gets nothing from it. Its gain is 1.25 for a positive jump and 1.5 for a negative one (`0x0D9F54`..`0x0D9F60`), before two correction tables. The learned holding duty stays between 24.4 % and 52.8 % (`0x0D9F38`, `0x0D9F3C`), 40 % at the start (`0x0D9F40`).
 * **Cam zero angle** is learned between 0 and 50° (`0x0D9FEC`, `0x0D9FF0`), 30° after a memory loss (`0x0D9FFC`, `0x0DA000`).
 * **Cam valve cleaning strokes** start at 95 % duty (`0x0D8B00`).
 * **Fans at a calm cruise** (`0x0D9364`..`0x0D9394`): 40 to 105 km/h, under 3000 rpm, intake air under 40 °C.

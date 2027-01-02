@@ -12125,7 +12125,7 @@ Trace: `disassembly/analysis/undefined_numbers_throttle_idle_trace.txt`. List: `
 Trace: `disassembly/analysis/undefined_numbers_cams_fans_trace.txt`. List: `docs/constants/boost-cams-pump.md`. Check: `scripts/trace/emu_constants.py`: 189 plain comparisons in this area, 155 reached and right, 0 wrong, 34 not reached.
 
 * **Cams** work from 0 to 5 °C up to 110 to 115 °C coolant, and from 200 to 300 up to 8500 to 8600 rpm.
-* **Cam control:** the direct correction is 0 within 5° of error, then 1.25 (positive) or 1.5 (negative) times two tables; learned holding duty 24.4 to 52.8 %; learned zero angle 0 to 50°.
+* **Cam control:** the direct correction is a short kick for a jump of the error (over about 12.5° in one pass, item 1157); a cam that stays short gets nothing from it. Its gain is 1.25 for a positive jump and 1.5 for a negative one; learned holding duty 24.4 to 52.8 %; learned zero angle 0 to 50°.
 * **Cruise / non-cruise blend** needs 125 passes from one side to the other.
 * **Left out on purpose:** the anti-theft code.
 * **Limits of the list:** as item 424.
@@ -17021,3 +17021,13 @@ Trace: `disassembly/analysis/blind_rest_idle_trace.txt`. Checks: `scripts/trace/
 * **Extra idle air after a start, manual car:** `0x0AED70` (normal start), `0x0AED84` (normal start, other maps) and `0x0AEDAC` (stalled or repeated start). `0x0AED48`, `0x0AED5C` and `0x0AED98` do nothing on this car.
 * At 50 °C the air is 1.75, not 2.5. It halves in 2 to 3 s and is gone after 10 to 13 s.
 * **27 of 32** functions agree. Nothing in the tune moves.
+
+---
+
+## 1157. The "direct correction" of the cams is a kick that comes only when the error jumps; it never helps a cam that stays short; 15 of 20 functions read blind agree — **CORRECTS item 428; EMULATION; ANSWERS plan row 958; 2027-01-02; BLIND READER, DIFFERENCES RUN**
+
+Trace: `disassembly/analysis/blind_rest_cams_trace.txt`. Checks: `scripts/trace/blind_rest_cams.py`.
+
+* **The cams' "direct correction"** (`0x063150`, `0x0631FC`, numbers `0x0D9F44`..`0x0D9F60`) is a kick of one or a few passes when the error jumps by over 12.5° at once. A cam that stays 4, 8 or 12° short gets nothing from it.
+* **For a lagging cam** look at the learned hold duty `0xFFFF9288`, its limits and the error table, not at these numbers.
+* **15 of 20** functions agree. Nothing in the tune moves.
