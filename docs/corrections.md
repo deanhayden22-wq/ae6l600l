@@ -16670,3 +16670,20 @@ Trace: `disassembly/analysis/dead_cylinder_idle_codes_trace.txt`. Script: `scrip
 * **Misfire times are calculated** from the limits of item 322 (100 misfires in 400 firings against limits of 20 to 100). P0171 was seen in the running program.
 * **At idle in a log:** plate and airflow well over their usual values (5.2 in place of 3.7 g/s) at an idle speed that looks normal.
 * **Not known:** why P0171 stays away at idle. Codes of the setup may be the reason.
+
+---
+
+## 732. Small sensor errors only add up: with all of them in the bad direction full pedal gets 3 % less fuel and 0.7° more timing — **ANSWERS plan row 537; EXTENDS items 690 and 701; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/sensor_errors_together_trace.txt`. Script: `scripts/trace/sensor_errors_together.py`.
+
+| All errors toward | Fuel | Timing |
+|---|---|---|
+| lean | −3.0 to −3.2 % | +0.2 to +0.3° |
+| early timing | −2.9 to −3.1 % | +0.6 to +0.7° |
+| late timing | +3.1 % | −1.6 to −1.7° |
+
+Errors: airflow 3 %, intake air and coolant 5 °C, outside pressure 0.2 psi, pressure 0.3 psi, battery 0.3 V.
+
+* **Only airflow matters for the mixture.** Keep that sensor and its curve right; the others need no care beyond their codes.
+* **Margin to plan with:** 3 % in fuel and 1° in timing covers all of this.
