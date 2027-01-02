@@ -21681,7 +21681,8 @@ Trace: `disassembly/analysis/slow_counters_trace.txt`. Checks: `scripts/trace/sl
 Trace: `disassembly/analysis/joined_lines_pass_trace.txt`. Tools: `scripts/join_lines.py --tips` / `--twice`, `scripts/trace/run_checks.py`.
 
 * **Joined in a scratch copy,** all gates are clean. Nothing was merged in the repo.
-* **Hidden failures:** 77 older scripts print FAIL but end as if all was well, so the runner counted them as passed. It no longer does. Of 73 that finished, 66 passed at once.
+* **Hidden failures:** 77 older scripts print FAIL but end as if all was well, so the runner counted them as passed. It no longer does. 70 passed at once, 7 did not.
 * **What failed:** `emu_claude_md.py` and `emu_tune_edits.py` had gaps and are mended. `emu_names_for_traced_functions.py` and `emu_old_names_in_notes.py` only ask for old wording and are left.
 * **Doubled numbers:** 1300, 1301, 1602, 1604, 1611, 1707, 1723, 1729, 1742 and 1790 on different lines, and 38 in main. Name the branch with the number until the lines are joined. Eight plan rows were answered twice.
-* **Not run on the joined copy:** the standard list of `run_checks.py`, `emu_stock_tip_in.py` to its end, and four more named in the trace.
+* **Found by the standard list:** six pages, two of them good for choosing an edit, could not be found from `docs/README.md`. Added. The rest of its failures came from the scratch copy or from old wording.
+* **Not run on the joined copy:** the last 13 of the 67 scripts of that list.

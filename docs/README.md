@@ -20,6 +20,12 @@ before making a decision.
 - [when-something-fails.md](when-something-fails.md): from what is seen to the likely cause, and what to do after the repair (item 733)
 - [which-code-hides-which.md](which-code-hides-which.md): a stored code keeps other tests quiet: which ones (item 1601)
 - [health-check.md](health-check.md): one log against the normal values of this car (item 749)
+- [which-table-for-which-effect.md](which-table-for-which-effect.md): what to edit for a wanted change, strongest first
+- [what-each-table-moves.md](what-each-table-moves.md): every table raised and lowered, and what moved (item 685 has the same by revision:
+  [what-each-revision-changed.md](what-each-revision-changed.md))
+- [cells-used-in-logs.md](cells-used-in-logs.md): the cells of the main maps the car really drives in, in seconds
+- [emulation-tools.md](emulation-tools.md): which script answers which question
+- [constants/self-tests.md](constants/self-tests.md): single numbers of the self tests
 - [replay-a-log.md](replay-a-log.md) — run a car log through any ROM in the emulator (items 461-464)
 - [tune-state.md](tune-state.md) — what each 20.x rev changed, what's
   baselined where, the 4-25 baseline log, what's been verified vs

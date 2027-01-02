@@ -96,7 +96,7 @@ def main(out, L):
         r = subprocess.run(('git', '-C', out) + a, capture_output=True)
         if ok and r.returncode: sys.exit('git %s: %s' % (' '.join(a)[:80], r.stderr.decode()[-400:]))
         return r.stdout.decode(errors='replace')
-    subprocess.run(['git', 'clone', '-q', '--shared', '--no-checkout', REPO, out], check=True); g('remote', 'remove', 'origin')
+    subprocess.run(['git', 'clone', '-q', '--shared', '--no-checkout', REPO, out], check=True); g('remote', 'remove', 'origin'); g('update-ref', 'refs/remotes/origin/main', git('rev-parse', 'origin/main').strip())       # some scripts read pages from origin/main
     g('config', 'user.name', 'rehearsal'); g('config', 'user.email', 'rehearsal@localhost'); g('sparse-checkout', 'set', '--no-cone', '/*', '!/logs/*', '/logs/logcfg.txt', '/logs/logcfg_car_groups.txt'); g('checkout', '-q', '-B', 'rehearsal', sha[0])
     for r, s in zip(L[1:], sha[1:]):
         base = g('merge-base', 'HEAD', s).strip(); g('merge', '--no-commit', '--no-ff', s, ok=False); hand = g('diff', '--name-only', '--diff-filter=U').split('\n')[:-1]; print('\n%s: %d files to settle' % (r, len(hand)))
