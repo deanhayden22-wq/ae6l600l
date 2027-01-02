@@ -13024,6 +13024,8 @@ Trace: `disassembly/analysis/throttle_stabs_trace.txt`. Check: `scripts/trace/em
 
 ## 496. In hard frost the tune starts and idles like stock; the factory fuel is richest at 0 °C, not at −20 °C — **ANSWERS plan row 309; 2026-12-30; SINGLE READER; EMULATION WITH AN ENGINE MODEL FITTED TO A WARM ENGINE**
 
+> **Checked again with real cranking (item 661):** all six checks pass. The mixture in the first 20 s is richer than this run showed.
+
 Trace: `disassembly/analysis/hard_frost_start_trace.txt`. Check: `scripts/trace/emu_hard_frost_start.py` (6 checks, all PASS).
 
 * **Tune against stock, −20 to 20 °C, first two minutes:** same idle target, held from 10 s on; mixture within 0.3 AFR; no codes.
@@ -13227,6 +13229,8 @@ Trace: `disassembly/analysis/cold_air_boost_trace.txt`. Check: `scripts/trace/em
 ---
 
 ## 512. A cold start with 10 % alcohol fuel is 3.5 % leaner only until closed loop starts (13 to 47 s), still rich; the learned cell for 6 to 23 g/s removes it — **ANSWERS plan row 325 and the open point of item 505; 2026-12-31; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+> **Numbers corrected by item 661** (the start lacked its after-start fuel): lambda before closed loop is 0.55 to 0.89 at 0 °C and 0.66 to 0.98 at 20 °C. The conclusions stand.
 
 Trace: `disassembly/analysis/cold_start_alcohol_trace.txt`. Check: `scripts/trace/emu_cold_start_alcohol.py` (5 checks, all PASS).
 
@@ -15469,6 +15473,8 @@ Trace: `disassembly/analysis/undefined_levers_pull_trace.txt`. Script: `scripts/
 
 ## 650. In the first seconds of a start the undefined tables that act are transient fuel and idle air; one factory cell gives a start at 0 °C 17 % more fuel — **ANSWERS plan row 452; ADDS to items 414 and 464; 2027-01-01; SINGLE READER; EMULATION**
 
+> **CORRECTED by item 661:** the 17 % is wrong. With real cranking `0x0ACD90` gives nothing in the first 3 s and 1 to 2 % after that.
+
 Trace: `disassembly/analysis/undefined_levers_start_trace.txt`. Scripts: `scripts/trace/emu_undefined_levers_more.py start`; `scripts/trace/emu_start_at_freezing.py`.
 
 * **`0x0ACD90` is 0 at every temperature except 2.75 at 0 °C.** Mean pulse in the first 3 s there: 3381 µs, without the cell 2885. In the next 3 s 3 % more. At −5 and 5 °C about half of that, at 10 °C nothing. Stock has the same.
@@ -15500,6 +15506,8 @@ Trace: `disassembly/analysis/tables_worth_a_definition_trace.txt`. Checks: `scri
 ---
 
 ## 652. No single undefined number is worth an edit for the start — **ANSWERS plan row 458; COMPLETES item 650; 2027-01-01; SINGLE READER; EMULATION**
+
+> **Repeated with real cranking in item 661.**
 
 Trace: `disassembly/analysis/undefined_numbers_start_trace.txt`. Script: `scripts/trace/emu_undefined_levers_more.py startn` (5034 changes, 27 act).
 
@@ -15581,3 +15589,18 @@ Trace: `disassembly/analysis/front_pages_trace.txt`.
 * **Updated:** `docs/findings-for-the-tune.md`, `docs/next-steps-with-the-car.md`, `docs/open-holes.md` (item 7), `docs/channel-index.md`.
 * **Hole 7, the 947 undefined tables:** no lever for power is left in it; what is missing is names.
 * **Left to Dean:** one line for `CLAUDE.md` about the 18 self-test tables (item 644).
+
+---
+
+## 661. Starts run in the whole program lacked the after-start fuel; fixed, and item 650's "17 % more fuel at 0 °C" is really 1 to 2 % — **CORRECTS items 496, 512, 650 and 652; ANSWERS plan row 474; 2027-01-01; SINGLE READER; EMULATION CHECKED AGAINST 52 LOGGED STARTS**
+
+Trace: `disassembly/analysis/real_start_trace.txt`. Check: `scripts/trace/emu_real_start.py` (3 checks, all PASS).
+
+* **The fault:** the cranking flag `[726C]` was pinned at 0. The ECU loads `[7354]` and `[7374]` only while it is 1.
+* **Proof:** commanded mixture in the first 30 s, mean distance from the logs: 0.38 AFR with real cranking, 1.09 without.
+* **Wrong:** item 650's 17 %. `0x0ACD90` gives nothing in the first 3 s and 1 to 2 % after that.
+* **Numbers changed:** item 512, lambda before closed loop 0.55 to 0.89 at 0 °C and 0.66 to 0.98 at 20 °C (was 0.69 to 0.89 and 0.86 to 0.93). Its conclusions stand.
+* **Stand:** items 485 (from the tenth second), 496 and 564.
+* **Item 650, undefined tables:** the after-start fuel has two of its own, `0x0AD594` and `0x0AD5CC` (1.0 to 1.81 by outside pressure and coolant). Leave them.
+* **Item 652, single numbers:** still none worth an edit.
+* **Not affected:** anything more than a minute after a start, and all running-engine results.

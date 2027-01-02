@@ -16,7 +16,7 @@ def edits(t):
         if ch: r[k]=L.poke(ch)
     return r
 def cruise(): c=K.Knock('20.19e',3000,.6); c.hold(0x6354,4,D.bits(90.)); c.drive(8000); return [('cruise',c,None,1000)]
-def crank(): return [('crank',E.W.Car('20.19e',dict(rpm=200.,speed=0.,pedal=1.,map=700.,maf=1.4),gear=0,force={a:20. for a in(0x6354,0x6350,0x4144)}),None,1500)]
+def crank(): return [('crank',E.W.Car('20.19e',dict(rpm=200.,speed=0.,pedal=1.,map=700.,maf=1.4),gear=0,force={0x726C:1,**{a:20. for a in(0x6354,0x6350,0x4144)}}),None,1500)]
 if __name__=='__main__':
     dead=CT.dead(); T={t.name:t for t in CT.D.tables if t.address in dead or t.name in WORK}; J={(n,k):f for n,t in T.items() for k,f in edits(t).items()}; o={}
     D.OUT=D.OUT+(('tip-in pulse',0x7C3C,1.),('cranking pulse',0x72FC,10.))

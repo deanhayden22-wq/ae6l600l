@@ -853,6 +853,7 @@ the journal on another model. About 3 hours.
 | 471 | **What the fuel learning tables move** (batch 65) | "Fueling - AF Correction / Learning" and "Closed Loop", a lasting sensor error of some percent | learning takes minutes; rows 461 and 466 are too short for it |
 | 472 | **Tables that moved nothing anywhere: why** (batch 65) | rest of rows 466 to 471 minus `docs/tables-without-effect.md` | out of range as set, another switch, or a wrong name? |
 | 473 | **Which table for which effect** (batch 65) | results of rows 466 to 471 | the other way round: to change timing, mixture, plate, boost or cam in a given situation, which tables do it, strongest first? |
+| 474 | ✓ **Starts in the whole program lacked the after-start fuel: which findings change?** — done 2027-01-01 (batch 65) | `scripts/trace/whole_car.py`, `emu_idle_whole_program.py`, items 485, 496, 512, 564, 650, 652, 658 | item 661: the ECU loads after-start fuel only while the cranking flag is 1, and the program had it pinned at 0: starts were 1.1 AFR off the logs, now 0.4. Item 650's "17 % at 0 °C" is really 1 to 2 %; the other start findings stand |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Batch 63: the tables and single numbers without a definition once more (rows 442, 443), in the situations those rows left out.  emu_undefined_levers_more.py press | pull | start | heat | faults | startn | lift | slow
-press: pedal from closed to 60 % in 3rd gear.  pull: full pedal from 2600 rpm in 3rd gear with the turbo model of emu_hot_air_full_pedal.py.  start: the first 12 s of a start at 20 C (tables only).
+press: pedal from closed to 60 % in 3rd gear.  pull: full pedal from 2600 rpm in 3rd gear with the turbo model of emu_hot_air_full_pedal.py.  start: the first 12 s of a start at 20 C with 1.2 s of cranking (emu_real_start.py; tables only).
 startn: the single numbers in the first 6 s of a start at 20 C.  lift: pedal released at 4000 rpm in 5th for 1.5 s, then pressed again.  slow: 5 s instead of 0.3 s in cruise and at idle.
 heat: coolant 108 C and intake air 65 C, high load and idle.  faults: one sensor lost (air flow, pressure, intake air, coolant, front oxygen), high load.  Tables are raised by a tenth of the largest value, numbers moved a tenth up and down."""
 import os,sys
 from multiprocessing import Pool
 H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,os.path.join(H,'..'),os.path.join(H,'..','mapping')]
-import whole_car as W,change_and_compare as D,emu_undefined_tables_lever as L,emu_undefined_numbers_lever as N,constant_uses as C,emu_editor_limits as M,emu_knock_whole_program as K,emu_idle_whole_program as I,emu_one_press_19g as P,emu_hot_air_full_pedal as F
+import whole_car as W,change_and_compare as D,emu_undefined_tables_lever as L,emu_undefined_numbers_lever as N,constant_uses as C,emu_editor_limits as M,emu_knock_whole_program as K,emu_idle_whole_program as I,emu_one_press_19g as P,emu_hot_air_full_pedal as F,emu_real_start as RS
 V=dict(rpm=2300.,speed=46.)
 def press():
     c=W.Car('20.19e',dict(V,pedal=P.ped(12),map=400.,maf=K.volts('20.19e',23.)),gear=3,force={0x6354:90.,0x6350:88.,0x4144:88.}); c.drive(5000); c.state(dict(V,pedal=.95,map=250.,maf=K.volts('20.19e',11.5))); c.drive(900)
@@ -27,9 +27,9 @@ def pull():
         c.drive(ms,f)
     return [('pull',c,go,3200)]
 def start():
-    c=I.Idle('20.19e',900.,start=20.); return [('start 20 C',c,lambda c,ms,each:c.run(ms,each),12000)]
+    c=RS.Start(start=20.); return [('start 20 C',c,lambda c,ms,each:c.run(ms,each),12000)]
 def startn():
-    c=I.Idle('20.19e',900.,start=20.); return [('start 20 C',c,lambda c,ms,each:c.run(ms,each),6000)]
+    c=RS.Start(start=20.); return [('start 20 C',c,lambda c,ms,each:c.run(ms,each),6000)]
 def lift():
     st=lambda r,ped,l:dict(rpm=r,pedal=ped,map=100+l*640,maf=K.volts('20.19e',r/60*l),speed=r*.0385)
     c=W.Car('20.19e',st(4000.,1.5,.6),gear=5,force={0x6354:90.,0x6350:88.,0x4144:88.}); c.drive(8000)
