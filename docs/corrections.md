@@ -15935,3 +15935,15 @@ Trace: `disassembly/analysis/lean_step_on_car_trace.txt`. Checks: `scripts/trace
 * **Share:** 18 % of warm closed-loop driving, about 1 % more fuel there.
 * **For the tune:** closed-loop AFR of 13.6 to 14.0 within 42 s of a cut is normal; leave those rows out of airflow and injector corrections.
 * **To settle:** f32 `0xFFFF77D8`, f32 `0xFFFF43FC`, u16 `0xFFFF7824` over a few warm lifts.
+
+---
+
+## 929. At a quarter pedal the boost target asks for 4 to 14 psi more than the plate opening can give: the target map steps up at torque 200 to 240 while the plate is at 27 to 32 % — **CAR LOGS; ANSWERS plan row 729; ADDS to items 910 and 921; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/quarter_pedal_plate_trace.txt`. Checks: `scripts/trace/quarter_pedal_plate.py` (6, all PASS).
+
+* **What the plate gives:** 27 % about −1 psi, 32 % about +2, 37 % about +5 at 3200 to 3600 rpm; over 10 psi needs 42 % or more.
+* **Where they part:** torque 205 at 3200 and 3600 rpm, 220 at 2400 and 2800, 175 at 4000.
+* **The cells:** "Target Boost_" at torque 200 to 240 from 3200 rpm (3 to 15 psi), against plate map values of 16 to 20 % at a torque ratio of 0.6 to 0.8.
+* **The plate** stands 9.6 points over its map in 20.19e and f, the same in all rows within 3.
+* **Effect:** duty stands at 73 and boost comes as fast as the plate allows. No overshoot follows. Not a proposal.
