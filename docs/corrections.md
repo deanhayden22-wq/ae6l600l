@@ -21561,3 +21561,26 @@ Trace: `disassembly/analysis/idle_too_little_air_trace.txt`. Script: `scripts/tr
 * **No sign of it on this car:** warm idle throttle was 2.0 to 5.5 % on all normal days.
 
 Not established: real starts, which also have what was learned in the drive before (`0xFFFF345C`), will be better than these. The model takes the same air away at every throttle angle; real dirt takes less as the plate opens.
+
+---
+
+## 1704. The ECU acts on its own on boost, knock, learning and heat, but never on a lean mixture under load — **ANSWERS plan row 1305; ADDS to item 1292; 2027-01-02; SINGLE READER; ROM LIMITS AND CAR LOGS**
+
+Trace: `disassembly/analysis/alarm_limits_ecu_trace.txt`. Script: `scripts/trace/alarm_limits_ecu.py`.
+
+| Alarm of `scripts/alarms.py` | The ECU's own limit | What the ECU does | Nearest in 125 logs |
+|---|---|---|---|
+| boost over 20 psi, 0.5 s | 36.48 psi absolute (22.1 psi of boost at 14.4 outside) for 0.58 s (item 358) | code P0108, wastegate duty 0 | over it for 0.08 s |
+| FBKC −2.8 | none at −2.8: each knock takes 1.4° off, down to −11.8 | less timing | −11.8 (5-30, 20.16) |
+| FLKC −2.0 under load | two cells under −2.0, and IAM under 0.5 and no longer being learned (item 492); one cell at −3.8 (item 243) | duty 0; the learned table is wiped | −2.5 (5-17, 20.12) |
+| IAM under 1.0 | 1.0, then 0.5 | less timing at once; under 0.5 also richer | never under 1.0 |
+| **lean under load** | **none** | **nothing** | |
+| duty 0 under boost | this is the answer, not the cause | codes of items 126 and 300 | |
+| coolant over 225 °F | 194, 214, 221, 234 and 239 °F (item 487) | less timing, +10 % fuel, +20 % fuel, air conditioning off, cams parked; **boost stays** | 210 °F |
+
+* **Lean is the one that only you can catch.** At full pedal the fuel is not corrected, the lean code P0171 only looks in closed loop (item 328), and the ECU does not see the wideband.
+* **Hot is next:** the ECU takes timing and adds fuel, but it never lowers boost and sets no code.
+* **The limits fit.** Boost warns 2 psi before the ECU and 1.7 over what 20.19e and g ask for. Coolant at 225 °F comes after the ECU's first steps; over 214 °F the car has never been.
+* **A steady FBKC of −5.0** is a fault code of the knock sensor or the tumble valves (item 300), not knock. The alarm shows both the same way.
+
+Not established: codes are not logged, so "never set" is inferred from the times.
