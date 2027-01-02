@@ -14,7 +14,7 @@ It prints `ok` or `LOOK` for fourteen values. Twenty minutes with the usual chan
 | AFC + AFL at 38 to 55 g/s | −1.6 % | −3.1 to +0.8 | the value full pedal uses |
 | Warm idle, rpm | 803 | 803 to 808 | |
 | Warm idle, airflow | 3.8 g/s | 3.6 to 5.2 | high with A/C on |
-| **Warm idle, throttle** | 4.1 % | 2.0 to 5.5 | **near 0: the engine gets air past the throttle, as in June before the PCV repair (item 744)** |
+| **Warm idle, throttle** | 4.1 % | 2.0 to 5.5 | **near 0: the engine gets air past the throttle, as in June before the PCV repair (item 744)**; well over 5.5: too little air gets by, a dirty plate or a blocked path, and warm starts dip long before P0506 comes (item 1703) |
 | **Air past the throttle** | 0.0 g/s | −0.1 to +0.4 (20 drives of May and of 21 June to August) | PCV, catch can hoses, any hose to the manifold; **1.2 to 1.8 in all drives since 20 November (item 752)** |
 | **The same from coasting** (pedal closed, in gear) | −0.2 g/s | −0.5 to +0.1 (19 drives of the same months) | as above; **1.4 to 1.6 since 20 November (item 1604)**. If both say LOOK it is real: a hose, or the plate itself |
 | Wideband minus front sensor | +0.06 AFR | 0.0 to +0.1 | one of the two sensors drifts (item 755) |

@@ -21539,3 +21539,25 @@ Not established: a cam that moves but slowly; the change in load that a stuck ca
 * **31 December: both say LOOK** (1.8 and 1.5).
 
 Not established: hose or plate. Both values lean on the same throttle table, so a dirty or cleaned plate would move both.
+
+---
+
+## 1703. Too little idle air is hidden up to about 8 g/s; the warm start suffers long before P0506 comes — **ANSWERS plan row 576; ADDS to items 326, 751 and 758; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/idle_too_little_air_trace.txt`. Script: `scripts/trace/idle_too_little_air.py`.
+
+| Less air (dirty plate, blocked path) | Idle | Throttle | Lowest after a warm start |
+|---|---|---|---|
+| 0 | 804 rpm | 2.1 % | 796 rpm |
+| 2 g/s | 809 | 4.2 % | 650 |
+| 3 g/s | | | 439 |
+| 4 g/s | 836 | 6.5 % | stalls |
+| 8 g/s | 833 | 10.8 % | |
+| 10 g/s | 437, P0506 | 10.6 % | |
+
+* **P0506 is no early warning.** It needs the feedback air `0xFFFF8998` at its ceiling of 10.0 (`[89ED]` = 1), and then idle is already near 440 rpm.
+* **The early signs:** warm idle throttle well over 5.5 %, and a dip or a stall just after a warm start that catches itself with a little pedal.
+* **The two directions differ:** too much air shows at idle from 2 g/s (item 751), too little only from about 10.
+* **No sign of it on this car:** warm idle throttle was 2.0 to 5.5 % on all normal days.
+
+Not established: real starts, which also have what was learned in the drive before (`0xFFFF345C`), will be better than these. The model takes the same air away at every throttle angle; real dirt takes less as the plate opens.
