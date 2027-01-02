@@ -15648,7 +15648,7 @@ Trace: `disassembly/analysis/tables_of_the_knock_control_trace.txt`. Script: `sc
 * **Acting:** "Advance Multiplier (Initial)", its "Step Value", "Feedback Correction Retard Value", "Fine Correction Retard Value", "Fine Correction Advance Delay", "Fine Correction Range (Load)".
 * **Untouched 20.19e, one knock and then five:** at 4400 rpm and load 1.8 FLKC −4.05 and IAM 0.75; at 3500 rpm and load 1.2 FBKC −7.0.
 * **Careful with "Fine Correction Range (Load)":** lowered a little, a knock at load 1.2 goes to FLKC (kept) instead of FBKC (gone after a while).
-* **Not tried:** recovery over minutes, and the knock signal itself.
+* **Not tried:** recovery over minutes, and the knock signal itself. **Recovery: item 677.**
 
 ---
 
@@ -15784,3 +15784,19 @@ Trace: `disassembly/analysis/do_edits_add_up_trace.txt`. Script: `scripts/trace/
 * **Pairs:** 113 of 132 add up within 15 %. The other 19 sit at a limit or are small differences.
 * **The jump to know:** "Target Throttle Plate Position" goes from about 54 to 102 between torque ratio 0.99 and 1.0. At 3000 rpm 2.5 % more in the pedal map gives 5 points more plate, 5 % more gives 48.
 * **So** the numbers of `docs/what-each-table-moves.md` can be scaled and added for small edits. For the pedal and plate maps run `scripts/compare_on_engine.py` on the file instead.
+
+---
+
+## 677. After knock timing is back in 2 to 4 s for one knock, 9 s for three, 44 to 56 s for thirty; the advance delay and step set it — **ANSWERS plan row 478; COMPLETES item 665; AGREES with item 286; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/knock_comes_back_trace.txt`. Script: `scripts/trace/emu_knock_comes_back.py`.
+
+| Steady 3500 rpm | Lowest | Back to normal after |
+|---|---|---|
+| 1 knock, load 1.2 | FBKC −1.4 | 2.2 s |
+| 1 knock, load 2.0 | FLKC −1.0 | 3.6 s |
+| 3 knocks, load 2.0 | FLKC −3.0 | 9.4 s |
+| 30 knocks, load 2.0 | FLKC −15, IAM 0 | FLKC 44 s, IAM 56 s |
+
+* **What sets it:** "Fine Correction Advance Delay" and "... Value" for FLKC (IAM follows), "Feedback Correction Negative Advance Delay" and "... Value" for FBKC. Half the delay is half the time.
+* **In a log:** FLKC that stays low longer than this in one cell means new knock is coming in, or the engine keeps leaving the cell.
