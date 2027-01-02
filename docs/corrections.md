@@ -16144,3 +16144,15 @@ Trace: `disassembly/analysis/idle_throttle_test_routine_names_trace.txt`. Emulat
 - **Always 0 in this tune:** `0x053498`, `0x0533DE`, `0x05408C`, `0x0518BE`, `0x0518FC`, `0x05390A`.
 - **Anti-theft:** one routine belongs to that code. Its name says so and nothing more.
 - **Lever:** none new.
+
+---
+
+## 857. 175 jump routines named after the place where they end (row 657)
+
+Trace: `disassembly/analysis/jump_routines_trace.txt`. Emulation: `scripts/trace/emu_jump_routines.py` (4 checks, all PASS).
+
+- **No caller found** for 8 of them. Some are reached by an interrupt or through a list of addresses, so that is a lower bound.
+- **Interrupts:** the 8 interrupt entries among them all lead to a routine that stops the processor: interrupts this program does not use. `0x00F61C` goes to `0x008CBC`, which has no label of its own.
+- **`0x0A9F5C`** stores one value and makes one comparison before it jumps into the scan tool answer routine. It is more likely a piece of that routine than one of its own.
+- **Anti-theft:** a few lead into that code. Their names follow the names there and say nothing more.
+- **Lever:** none.

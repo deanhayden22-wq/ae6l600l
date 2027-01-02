@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 03:21",
+ "generated": "2027-01-02 03:24",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 662
+  "disassembly_corpus_files": 663
  },
  "taxonomy": [
   {
@@ -32914,7 +32914,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "43 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt ..."
+     "detail": "44 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -69948,7 +69948,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "16 file(s): disassembly/analysis/cold_restart_no_spark_trace.txt, disassembly/analysis/cranking_fuel_trace.txt, disassembly/analysis/ffb_cl_side_trace.txt ..."
+     "detail": "17 file(s): disassembly/analysis/cold_restart_no_spark_trace.txt, disassembly/analysis/cranking_fuel_trace.txt, disassembly/analysis/ffb_cl_side_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79025,7 +79025,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "28 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flkc_minus_one_trace.txt ..."
+     "detail": "29 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flkc_minus_one_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79199,7 +79199,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/knock_acquisition_trace.txt, disassembly/analysis/knock_response_inputs_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/jump_routines_trace.txt, disassembly/analysis/knock_acquisition_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

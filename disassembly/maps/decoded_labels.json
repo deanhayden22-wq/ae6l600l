@@ -1839,12 +1839,12 @@
   {
    "address": "0x009A54",
    "kind": "function",
-   "name": "thunk_to_00A1A6",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x00A1A6. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_00A1A6"
+   "name": "to_injector_second_pulse_start",
+   "comment": "Only goes on to 0x00A1A6 (injector_second_pulse_start). Called from irq_v152_ack_to_injector, irq_153_ack and 2 more. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_injector_second_pulse_start"
   },
   {
    "address": "0x009BFC",
@@ -1859,12 +1859,12 @@
   {
    "address": "0x009C00",
    "kind": "function",
-   "name": "thunk_to_00A280",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x00A280. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_00A280"
+   "name": "to_injector_pulse_start_or_extend",
+   "comment": "Only goes on to 0x00A280 (injector_pulse_start_or_extend). Called from injector_pulse_one. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_injector_pulse_start_or_extend"
   },
   {
    "address": "0x00A690",
@@ -2110,12 +2110,12 @@
   {
    "address": "0x00E502",
    "kind": "function",
-   "name": "jmp_to_04793C",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x04793C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_04793C"
+   "name": "to_kept_memory_check_all",
+   "comment": "Only goes on to 0x04793C (kept_memory_check_all). No caller found. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_kept_memory_check_all"
   },
   {
    "address": "0x00E508",
@@ -2140,12 +2140,12 @@
   {
    "address": "0x00E52E",
    "kind": "function",
-   "name": "jmp_to_049A7A",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x049A7A. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_049A7A"
+   "name": "to_task_8ms_list_second",
+   "comment": "Only goes on to 0x049A7A (task_8ms_list_second). Called from post_event. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_task_8ms_list_second"
   },
   {
    "address": "0x00E576",
@@ -2160,32 +2160,32 @@
   {
    "address": "0x00E590",
    "kind": "function",
-   "name": "jmp_to_04A674",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x04A674. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_04A674"
+   "name": "to_task_256ms_list",
+   "comment": "Only goes on to 0x04A674 (task_256ms_list). Called from post_event. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_task_256ms_list"
   },
   {
    "address": "0x00E596",
    "kind": "function",
-   "name": "jmp_to_04A6C6",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x04A6C6. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_04A6C6"
+   "name": "to_task_512ms_list",
+   "comment": "Only goes on to 0x04A6C6 (task_512ms_list). Called from post_event. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_task_512ms_list"
   },
   {
    "address": "0x00E59C",
    "kind": "function",
-   "name": "jmp_to_04A6FA",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x04A6FA. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_04A6FA"
+   "name": "to_task_1024ms_list",
+   "comment": "Only goes on to 0x04A6FA (task_1024ms_list). Called from post_event. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_task_1024ms_list"
   },
   {
    "address": "0x00E5E4",
@@ -3293,12 +3293,12 @@
   {
    "address": "0x00F61C",
    "kind": "function",
-   "name": "jmp_to_008CBC",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x008CBC. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_008CBC"
+   "name": "to_can_irq_219_body",
+   "comment": "Only goes on to 0x008CBC (can_irq_219_body). Called from isr_entry_v219. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_can_irq_219_body"
   },
   {
    "address": "0x00F688",
@@ -3313,12 +3313,12 @@
   {
    "address": "0x00F694",
    "kind": "function",
-   "name": "jmp_to_006316_00F694",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x006316. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_006316"
+   "name": "to_can_event_29_from_isr_entry_v222",
+   "comment": "Only goes on to 0x006316 (can_event_29). Called from isr_entry_v222. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_can_event_29_from_isr_entry_v222"
   },
   {
    "address": "0x00F6E6",
@@ -3343,12 +3343,12 @@
   {
    "address": "0x00F772",
    "kind": "function",
-   "name": "jmp_to_006316_00F772",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x006316. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_006316"
+   "name": "to_can_event_29_from_isr_entry_v230",
+   "comment": "Only goes on to 0x006316 (can_event_29). Called from isr_entry_v230. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_can_event_29_from_isr_entry_v230"
   },
   {
    "address": "0x00F86C",
@@ -3589,12 +3589,12 @@
   {
    "address": "0x01096C",
    "kind": "function",
-   "name": "thunk_to_010950",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x010950. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_010950"
+   "name": "to_watchdog_stop_write",
+   "comment": "Only goes on to 0x010950 (watchdog_stop_write). Called from background_loop. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_watchdog_stop_write"
   },
   {
    "address": "0x010AD8",
@@ -3679,12 +3679,12 @@
   {
    "address": "0x0133CE",
    "kind": "function",
-   "name": "thunk_to_013422",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x013422. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_013422"
+   "name": "to_tumble_motor_line_read",
+   "comment": "Only goes on to 0x013422 (tumble_motor_line_read). Called from task_4ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_tumble_motor_line_read"
   },
   {
    "address": "0x0133D2",
@@ -4019,12 +4019,12 @@
   {
    "address": "0x01912A",
    "kind": "function",
-   "name": "thunk_to_0193F0",
-   "comment": "bra 0x0193F0 (called by the task function at 0x0499D6).",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "thunk_to_0193F0"
+   "name": "to_hold_ctl_output_stage_runner",
+   "comment": "Only goes on to 0x0193F0 (hold_ctl_output_stage_runner). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_hold_ctl_output_stage_runner"
   },
   {
    "address": "0x01912E",
@@ -4249,12 +4249,12 @@
   {
    "address": "0x01BC34",
    "kind": "function",
-   "name": "thunk_to_01BBF0",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x01BBF0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_01BBF0"
+   "name": "to_cruise_refused_for_code",
+   "comment": "Only goes on to 0x01BBF0 (cruise_refused_for_code). Called from startup_init_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_cruise_refused_for_code"
   },
   {
    "address": "0x01CB1C",
@@ -4559,22 +4559,22 @@
   {
    "address": "0x01F3B4",
    "kind": "function",
-   "name": "thunk_to_01F478",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x01F478. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_01F478"
+   "name": "to_plate_over_stop_calc",
+   "comment": "Only goes on to 0x01F478 (plate_over_stop_calc). Called from sensor_pass_start. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_plate_over_stop_calc"
   },
   {
    "address": "0x01F3B8",
    "kind": "function",
-   "name": "thunk_to_01F492",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x01F492. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_01F492"
+   "name": "to_second_plate_opening",
+   "comment": "Only goes on to 0x01F492 (second_plate_opening). Called from sensor_pass_start. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_second_plate_opening"
   },
   {
    "address": "0x01F3BC",
@@ -4759,12 +4759,12 @@
   {
    "address": "0x01FE42",
    "kind": "function",
-   "name": "thunk_to_0204BA",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x0204BA. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_0204BA"
+   "name": "to_air_total_since_start",
+   "comment": "Only goes on to 0x0204BA (air_total_since_start). Called from task_1024ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_air_total_since_start"
   },
   {
    "address": "0x01FE46",
@@ -4829,12 +4829,12 @@
   {
    "address": "0x0207D0",
    "kind": "function",
-   "name": "thunk_to_0207FA",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x0207FA. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_0207FA"
+   "name": "to_cam_valve_current_measure",
+   "comment": "Only goes on to 0x0207FA (cam_valve_current_measure). Called from task_16ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_cam_valve_current_measure"
   },
   {
    "address": "0x021F34",
@@ -4879,42 +4879,42 @@
   {
    "address": "0x02271C",
    "kind": "function",
-   "name": "thunk_to_022CB6_02271C",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x022CB6. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_022CB6"
+   "name": "to_ignition_switch_read_from_startup_init_list",
+   "comment": "Only goes on to 0x022CB6 (ignition_switch_read). Called from startup_init_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_ignition_switch_read_from_startup_init_list"
   },
   {
    "address": "0x022720",
    "kind": "function",
-   "name": "thunk_to_022CB6_022720",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x022CB6. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_022CB6"
+   "name": "to_ignition_switch_read_from_task_4ms_list",
+   "comment": "Only goes on to 0x022CB6 (ignition_switch_read). Called from task_4ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_ignition_switch_read_from_task_4ms_list"
   },
   {
    "address": "0x022724",
    "kind": "function",
-   "name": "thunk_to_022CB6_022724",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x022CB6. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_022CB6"
+   "name": "to_ignition_switch_read_from_startup_init_list_2",
+   "comment": "Only goes on to 0x022CB6 (ignition_switch_read). Called from startup_init_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_ignition_switch_read_from_startup_init_list_2"
   },
   {
    "address": "0x022728",
    "kind": "function",
-   "name": "thunk_to_022CB6_022728",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x022CB6. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_022CB6"
+   "name": "to_ignition_switch_read_from_task_4ms_list_2",
+   "comment": "Only goes on to 0x022CB6 (ignition_switch_read). Called from task_4ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_ignition_switch_read_from_task_4ms_list_2"
   },
   {
    "address": "0x02272C",
@@ -4929,32 +4929,32 @@
   {
    "address": "0x02273A",
    "kind": "function",
-   "name": "thunk_to_022760",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x022760. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_022760"
+   "name": "to_switch_block_update",
+   "comment": "Only goes on to 0x022760 (switch_block_update). Called from task_4ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_switch_block_update"
   },
   {
    "address": "0x02273E",
    "kind": "function",
-   "name": "thunk_to_022BB0",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x022BB0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_022BB0"
+   "name": "to_handle_strap_latch",
+   "comment": "Only goes on to 0x022BB0 (handle_strap_latch). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_handle_strap_latch"
   },
   {
    "address": "0x022742",
    "kind": "function",
-   "name": "thunk_to_022C84",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x022C84. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_022C84"
+   "name": "to_wiper_hold",
+   "comment": "Only goes on to 0x022C84 (wiper_hold). Called from task_16ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_wiper_hold"
   },
   {
    "address": "0x022CB6",
@@ -5019,22 +5019,22 @@
   {
    "address": "0x023270",
    "kind": "function",
-   "name": "thunk_to_0238EA_023270",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x0238EA. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_0238EA"
+   "name": "to_rpm_block_reset_when_stopped_from_startup_init_list",
+   "comment": "Only goes on to 0x0238EA (rpm_block_reset_when_stopped). Called from startup_init_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_rpm_block_reset_when_stopped_from_startup_init_list"
   },
   {
    "address": "0x023274",
    "kind": "function",
-   "name": "thunk_to_0238EA_023274",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x0238EA. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_0238EA"
+   "name": "to_rpm_block_reset_when_stopped_from_task_4ms_list",
+   "comment": "Only goes on to 0x0238EA (rpm_block_reset_when_stopped). Called from task_4ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_rpm_block_reset_when_stopped_from_task_4ms_list"
   },
   {
    "address": "0x023278",
@@ -5049,12 +5049,12 @@
   {
    "address": "0x023282",
    "kind": "function",
-   "name": "thunk_to_023434",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x023434. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_023434"
+   "name": "to_rpm_change_per_call",
+   "comment": "Only goes on to 0x023434 (rpm_change_per_call). Called from task_32ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_rpm_change_per_call"
   },
   {
    "address": "0x023286",
@@ -5069,12 +5069,12 @@
   {
    "address": "0x0232A2",
    "kind": "function",
-   "name": "thunk_to_023458",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x023458. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_023458"
+   "name": "to_cyl_speed_loss_average",
+   "comment": "Only goes on to 0x023458 (cyl_speed_loss_average). Called from event25_misfire_mon_ch0_body, event26_misfire_mon_ch1_body. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_cyl_speed_loss_average"
   },
   {
    "address": "0x0232A6",
@@ -5221,12 +5221,12 @@
   {
    "address": "0x024DE4",
    "kind": "function",
-   "name": "thunk_to_024ED8",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x024ED8. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_024ED8"
+   "name": "to_outside_pressure_take_manifold_once_set",
+   "comment": "Only goes on to 0x024ED8 (outside_pressure_take_manifold_once_set). Called from keyoff_finish_calls. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_outside_pressure_take_manifold_once_set"
   },
   {
    "address": "0x024ED8",
@@ -5251,12 +5251,12 @@
   {
    "address": "0x0258D0",
    "kind": "function",
-   "name": "thunk_to_0258DE",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x0258DE. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_0258DE"
+   "name": "to_outside_air_driving_gate",
+   "comment": "Only goes on to 0x0258DE (outside_air_driving_gate). Called from task_64ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_outside_air_driving_gate"
   },
   {
    "address": "0x0258D4",
@@ -5281,12 +5281,12 @@
   {
    "address": "0x026100",
    "kind": "function",
-   "name": "thunk_to_026104",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x026104. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_026104"
+   "name": "to_equipment_bits_set",
+   "comment": "Only goes on to 0x026104 (equipment_bits_set). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_equipment_bits_set"
   },
   {
    "address": "0x0261A8",
@@ -5311,22 +5311,22 @@
   {
    "address": "0x0263F2",
    "kind": "function",
-   "name": "thunk_to_026512",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x026512. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_026512"
+   "name": "to_airflow_counter_unused",
+   "comment": "Only goes on to 0x026512 (airflow_counter_unused). Called from task_1024ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_airflow_counter_unused"
   },
   {
    "address": "0x0263F6",
    "kind": "function",
-   "name": "thunk_to_026584",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x026584. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_026584"
+   "name": "to_unused_crank_step_count",
+   "comment": "Only goes on to 0x026584 (unused_crank_step_count). Called from task_crank_180deg_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_unused_crank_step_count"
   },
   {
    "address": "0x026406",
@@ -5381,12 +5381,12 @@
   {
    "address": "0x0267D4",
    "kind": "function",
-   "name": "thunk_to_0272B8",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x0272B8. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_0272B8"
+   "name": "to_purge_valve_start",
+   "comment": "Only goes on to 0x0272B8 (purge_valve_start). Called from task_32ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_purge_valve_start"
   },
   {
    "address": "0x026E06",
@@ -5481,32 +5481,32 @@
   {
    "address": "0x028200",
    "kind": "function",
-   "name": "jmp_to_029750_028200",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x029750. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_029750"
+   "name": "to_pressure_fault_bytes_from_kept_from_startup_init_list",
+   "comment": "Only goes on to 0x029750 (pressure_fault_bytes_from_kept). Called from startup_init_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_pressure_fault_bytes_from_kept_from_startup_init_list"
   },
   {
    "address": "0x028206",
    "kind": "function",
-   "name": "jmp_to_029750_028206",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x029750. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_029750"
+   "name": "to_pressure_fault_bytes_from_kept_from_task_64ms_list",
+   "comment": "Only goes on to 0x029750 (pressure_fault_bytes_from_kept). Called from task_64ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_pressure_fault_bytes_from_kept_from_task_64ms_list"
   },
   {
    "address": "0x02820C",
    "kind": "function",
-   "name": "thunk_to_028210",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x028210. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_028210"
+   "name": "to_stored_codes_to_fault_bytes",
+   "comment": "Only goes on to 0x028210 (stored_codes_to_fault_bytes). Called from startup_init_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_stored_codes_to_fault_bytes"
   },
   {
    "address": "0x0298B0",
@@ -5853,12 +5853,12 @@
   {
    "address": "0x02EF08",
    "kind": "function",
-   "name": "thunk_to_02F85E",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x02F85E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_02F85E"
+   "name": "to_start_fuel_group_init",
+   "comment": "Only goes on to 0x02F85E (start_fuel_group_init). Called from startup_init_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_start_fuel_group_init"
   },
   {
    "address": "0x02EF0C",
@@ -5883,32 +5883,32 @@
   {
    "address": "0x02EF30",
    "kind": "function",
-   "name": "thunk_to_02F494",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x02F494. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_02F494"
+   "name": "to_cranking_injection_counts",
+   "comment": "Only goes on to 0x02F494 (cranking_injection_counts). Called from task_128ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_cranking_injection_counts"
   },
   {
    "address": "0x02EF34",
    "kind": "function",
-   "name": "thunk_to_02F550",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x02F550. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_02F550"
+   "name": "to_test_connector_fuel_flag",
+   "comment": "Only goes on to 0x02F550 (test_connector_fuel_flag). Called from task_256ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_test_connector_fuel_flag"
   },
   {
    "address": "0x02EF38",
    "kind": "function",
-   "name": "thunk_to_02F2C2",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x02F2C2. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_02F2C2"
+   "name": "to_lookup1d_ect_store",
+   "comment": "Only goes on to 0x02F2C2 (lookup1d_ect_store). Called from task_1024ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_lookup1d_ect_store"
   },
   {
    "address": "0x02EF4C",
@@ -5983,12 +5983,12 @@
   {
    "address": "0x02FA68",
    "kind": "function",
-   "name": "thunk_to_02FA94",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x02FA94. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_02FA94"
+   "name": "to_crank_factor_last_start",
+   "comment": "Only goes on to 0x02FA94 (crank_factor_last_start). Called from startup_init_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_crank_factor_last_start"
   },
   {
    "address": "0x02FA6C",
@@ -6013,12 +6013,12 @@
   {
    "address": "0x02FB68",
    "kind": "function",
-   "name": "thunk_to_02FB88",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x02FB88. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_02FB88"
+   "name": "to_long_crank_factor_reset",
+   "comment": "Only goes on to 0x02FB88 (long_crank_factor_reset). Called from startup_init_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_long_crank_factor_reset"
   },
   {
    "address": "0x02FB6C",
@@ -6033,12 +6033,12 @@
   {
    "address": "0x02FB84",
    "kind": "function",
-   "name": "thunk_to_02FB96",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x02FB96. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_02FB96"
+   "name": "to_long_crank_fuel_cut_back",
+   "comment": "Only goes on to 0x02FB96 (long_crank_fuel_cut_back). Called from task_128ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_long_crank_fuel_cut_back"
   },
   {
    "address": "0x02FCBA",
@@ -6053,22 +6053,22 @@
   {
    "address": "0x02FD3A",
    "kind": "function",
-   "name": "thunk_to_02FD8C",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x02FD8C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_02FD8C"
+   "name": "to_test_mode_key_presses_count",
+   "comment": "Only goes on to 0x02FD8C (test_mode_key_presses_count). Called from task_4ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_test_mode_key_presses_count"
   },
   {
    "address": "0x02FD3E",
    "kind": "function",
-   "name": "thunk_to_02FE7E",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x02FE7E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_02FE7E"
+   "name": "to_pump_step_count",
+   "comment": "Only goes on to 0x02FE7E (pump_step_count). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_pump_step_count"
   },
   {
    "address": "0x02FF7C",
@@ -6233,12 +6233,12 @@
   {
    "address": "0x031A66",
    "kind": "function",
-   "name": "thunk_to_031C08",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x031C08. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_031C08"
+   "name": "to_overrun_cut_call_count",
+   "comment": "Only goes on to 0x031C08 (overrun_cut_call_count). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_overrun_cut_call_count"
   },
   {
    "address": "0x031C9C",
@@ -6393,12 +6393,12 @@
   {
    "address": "0x032B5A",
    "kind": "function",
-   "name": "thunk_to_03308E",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x03308E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_03308E"
+   "name": "to_afc_timers_count_down",
+   "comment": "Only goes on to 0x03308E (afc_timers_count_down). Called from task_16ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_afc_timers_count_down"
   },
   {
    "address": "0x032B5E",
@@ -6563,12 +6563,12 @@
   {
    "address": "0x034592",
    "kind": "function",
-   "name": "thunk_to_034DA6",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x034DA6. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_034DA6"
+   "name": "to_afl_no_cut_count",
+   "comment": "Only goes on to 0x034DA6 (afl_no_cut_count). Called from task_128ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_afl_no_cut_count"
   },
   {
    "address": "0x034596",
@@ -6583,12 +6583,12 @@
   {
    "address": "0x0345A0",
    "kind": "function",
-   "name": "thunk_to_034DD6",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x034DD6. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_034DD6"
+   "name": "to_closed_loop_call_counts",
+   "comment": "Only goes on to 0x034DD6 (closed_loop_call_counts). Called from task_crank_180deg_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_closed_loop_call_counts"
   },
   {
    "address": "0x0345A4",
@@ -6772,12 +6772,12 @@
   {
    "address": "0x03605A",
    "kind": "function",
-   "name": "thunk_to_036322",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x036322. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_036322"
+   "name": "to_cl_ol_delay_count",
+   "comment": "Only goes on to 0x036322 (cl_ol_delay_count). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_cl_ol_delay_count"
   },
   {
    "address": "0x036062",
@@ -6842,42 +6842,42 @@
   {
    "address": "0x036AAA",
    "kind": "function",
-   "name": "thunk_to_036AB2",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x036AB2. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_036AB2"
+   "name": "to_drive_off_enrich_trigger_check",
+   "comment": "Only goes on to 0x036AB2 (drive_off_enrich_trigger_check). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_drive_off_enrich_trigger_check"
   },
   {
    "address": "0x036AAE",
    "kind": "function",
-   "name": "thunk_to_036B48",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x036B48. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_036B48"
+   "name": "to_drive_off_enrich_calc",
+   "comment": "Only goes on to 0x036B48 (drive_off_enrich_calc). Called from task_crank_180deg_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_drive_off_enrich_calc"
   },
   {
    "address": "0x036C38",
    "kind": "function",
-   "name": "thunk_to_036C44",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x036C44. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_036C44"
+   "name": "to_fuel_8ms_empty_place",
+   "comment": "Only goes on to 0x036C44 (fuel_8ms_empty_place). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_fuel_8ms_empty_place"
   },
   {
    "address": "0x036C40",
    "kind": "function",
-   "name": "thunk_to_036D14",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x036D14. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_036D14"
+   "name": "to_post_start_step_down",
+   "comment": "Only goes on to 0x036D14 (post_start_step_down). Called from task_1024ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_post_start_step_down"
   },
   {
    "address": "0x036C44",
@@ -6922,12 +6922,12 @@
   {
    "address": "0x03757A",
    "kind": "function",
-   "name": "thunk_to_0375B8",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x0375B8. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_0375B8"
+   "name": "to_per_cyl_addend_dispatch",
+   "comment": "Only goes on to 0x0375B8 (per_cyl_addend_dispatch). Called from event25_misfire_mon_ch0_body, event26_misfire_mon_ch1_body. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_per_cyl_addend_dispatch"
   },
   {
    "address": "0x03757E",
@@ -6982,22 +6982,22 @@
   {
    "address": "0x037B6C",
    "kind": "function",
-   "name": "thunk_to_037C52",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x037C52. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_037C52"
+   "name": "to_iat_ect_soak_filter_task",
+   "comment": "Only goes on to 0x037C52 (iat_ect_soak_filter_task). Called from task_128ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_iat_ect_soak_filter_task"
   },
   {
    "address": "0x037B70",
    "kind": "function",
-   "name": "thunk_to_037CA0",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x037CA0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_037CA0"
+   "name": "to_calls_since_crank_and_cut",
+   "comment": "Only goes on to 0x037CA0 (calls_since_crank_and_cut). Called from task_crank_180deg_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_calls_since_crank_and_cut"
   },
   {
    "address": "0x037D74",
@@ -7032,12 +7032,12 @@
   {
    "address": "0x038178",
    "kind": "function",
-   "name": "thunk_to_0382C2",
-   "comment": "Thunk: bra 0x0382C2 / nop. Called from 0x04AA58 at 0x04AAFE, so 0x0382C2 returns straight to 0x04AA58.",
-   "trace": "disassembly/analysis/fn_0382C2_trace.txt",
-   "item": 108,
-   "cluster": "fn_0382C2",
-   "decoded_name": "thunk_to_0382C2"
+   "name": "to_fuel_addend_never_on_calc",
+   "comment": "Only goes on to 0x0382C2 (fuel_addend_never_on_calc). Called from task_crank_180deg_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_fuel_addend_never_on_calc"
   },
   {
    "address": "0x0382C2",
@@ -7112,12 +7112,12 @@
   {
    "address": "0x038E60",
    "kind": "function",
-   "name": "thunk_to_0392A4",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x0392A4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_0392A4"
+   "name": "to_tumble_fuel_reset_when_stopped",
+   "comment": "Only goes on to 0x0392A4 (tumble_fuel_reset_when_stopped). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_tumble_fuel_reset_when_stopped"
   },
   {
    "address": "0x038E64",
@@ -7192,12 +7192,12 @@
   {
    "address": "0x039524",
    "kind": "function",
-   "name": "thunk_to_03952C",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x03952C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_03952C"
+   "name": "to_rich_target_part_calc",
+   "comment": "Only goes on to 0x03952C (rich_target_part_calc). Called from task_crank_180deg_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_rich_target_part_calc"
   },
   {
    "address": "0x0397AC",
@@ -7212,22 +7212,22 @@
   {
    "address": "0x039860",
    "kind": "function",
-   "name": "thunk_to_03988E",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x03988E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_03988E"
+   "name": "to_post_cut_fuel_calc",
+   "comment": "Only goes on to 0x03988E (post_cut_fuel_calc). Called from task_crank_180deg_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_post_cut_fuel_calc"
   },
   {
    "address": "0x039864",
    "kind": "function",
-   "name": "thunk_to_039952",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x039952. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_039952"
+   "name": "to_post_cut_clear_if_stopped",
+   "comment": "Only goes on to 0x039952 (post_cut_clear_if_stopped). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_post_cut_clear_if_stopped"
   },
   {
    "address": "0x0399E0",
@@ -7282,12 +7282,12 @@
   {
    "address": "0x03A21E",
    "kind": "function",
-   "name": "thunk_to_03A3E6",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x03A3E6. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_03A3E6"
+   "name": "to_neutral_fuel_counts_reset",
+   "comment": "Only goes on to 0x03A3E6 (neutral_fuel_counts_reset). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_neutral_fuel_counts_reset"
   },
   {
    "address": "0x03A226",
@@ -7392,12 +7392,12 @@
   {
    "address": "0x03AB90",
    "kind": "function",
-   "name": "thunk_to_03AE5A",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x03AE5A. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_03AE5A"
+   "name": "to_overrun_ladder_sequencer",
+   "comment": "Only goes on to 0x03AE5A (overrun_ladder_sequencer). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_overrun_ladder_sequencer"
   },
   {
    "address": "0x03AB94",
@@ -7542,22 +7542,22 @@
   {
    "address": "0x03C374",
    "kind": "function",
-   "name": "thunk_to_03C3A4",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x03C3A4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_03C3A4"
+   "name": "to_torque_cap_reset_when_stopped",
+   "comment": "Only goes on to 0x03C3A4 (torque_cap_reset_when_stopped). Called from startup_init_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_torque_cap_reset_when_stopped"
   },
   {
    "address": "0x03C378",
    "kind": "function",
-   "name": "thunk_to_03C6F0",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x03C6F0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_03C6F0"
+   "name": "to_ext_cut_hold_flag",
+   "comment": "Only goes on to 0x03C6F0 (ext_cut_hold_flag). Called from task_4ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_ext_cut_hold_flag"
   },
   {
    "address": "0x03C37C",
@@ -7572,12 +7572,12 @@
   {
    "address": "0x03C392",
    "kind": "function",
-   "name": "thunk_to_03C516",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x03C516. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_03C516"
+   "name": "to_torque_cut_pattern_flags",
+   "comment": "Only goes on to 0x03C516 (torque_cut_pattern_flags). Called from task_crank_30deg_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_torque_cut_pattern_flags"
   },
   {
    "address": "0x03C396",
@@ -7592,12 +7592,12 @@
   {
    "address": "0x03C7EA",
    "kind": "function",
-   "name": "thunk_to_03C800",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x03C800. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_03C800"
+   "name": "to_gearbox_cut_reset_stopped",
+   "comment": "Only goes on to 0x03C800 (gearbox_cut_reset_stopped). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_gearbox_cut_reset_stopped"
   },
   {
    "address": "0x03C7EE",
@@ -7632,12 +7632,12 @@
   {
    "address": "0x03CD46",
    "kind": "function",
-   "name": "thunk_to_03D21A",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x03D21A. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_03D21A"
+   "name": "to_fuel_ratio_up_step",
+   "comment": "Only goes on to 0x03D21A (fuel_ratio_up_step). Called from task_1024ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_fuel_ratio_up_step"
   },
   {
    "address": "0x03CD4A",
@@ -7842,42 +7842,42 @@
   {
    "address": "0x03E2B4",
    "kind": "function",
-   "name": "thunk_to_03E2BC",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x03E2BC. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_03E2BC"
+   "name": "to_leak_test_out1_soak",
+   "comment": "Only goes on to 0x03E2BC (leak_test_out1_soak). Called from task_64ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_leak_test_out1_soak"
   },
   {
    "address": "0x03E2B8",
    "kind": "function",
-   "name": "thunk_to_03E352",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x03E352. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_03E352"
+   "name": "to_leak_test_out1_run",
+   "comment": "Only goes on to 0x03E352 (leak_test_out1_run). Called from task_64ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_leak_test_out1_run"
   },
   {
    "address": "0x03E4BC",
    "kind": "function",
-   "name": "thunk_to_03E4C4",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x03E4C4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_03E4C4"
+   "name": "to_leak_test_out2_soak",
+   "comment": "Only goes on to 0x03E4C4 (leak_test_out2_soak). Called from task_64ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_leak_test_out2_soak"
   },
   {
    "address": "0x03E4C0",
    "kind": "function",
-   "name": "thunk_to_03E54C",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x03E54C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_03E54C"
+   "name": "to_leak_test_out2_run",
+   "comment": "Only goes on to 0x03E54C (leak_test_out2_run). Called from task_64ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_leak_test_out2_run"
   },
   {
    "address": "0x03E6CC",
@@ -8523,12 +8523,12 @@
   {
    "address": "0x0471E2",
    "kind": "function",
-   "name": "jmp_to_046DCE",
-   "comment": "Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x046DCE. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_046DCE"
+   "name": "to_spark_extra_dwell_clear",
+   "comment": "Only goes on to 0x046DCE (spark_extra_dwell_clear). Called from task_crank_180deg_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_spark_extra_dwell_clear"
   },
   {
    "address": "0x0475A8",
@@ -8593,22 +8593,22 @@
   {
    "address": "0x04AF7C",
    "kind": "function",
-   "name": "jmp_to_05AB14",
-   "comment": "Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05AB14. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_05AB14"
+   "name": "to_masked_byte_increment",
+   "comment": "Only goes on to 0x05AB14 (masked_byte_increment). No caller found. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_masked_byte_increment"
   },
   {
    "address": "0x04AF82",
    "kind": "function",
-   "name": "jmp_to_05AB2C",
-   "comment": "Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05AB2C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_05AB2C"
+   "name": "to_awake_release_count",
+   "comment": "Only goes on to 0x05AB2C (awake_release_count). No caller found. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_awake_release_count"
   },
   {
    "address": "0x04B288",
@@ -8623,32 +8623,32 @@
   {
    "address": "0x04B4DE",
    "kind": "function",
-   "name": "jmp_to_05A97C",
-   "comment": "Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05A97C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_05A97C"
+   "name": "to_kline_baud_select",
+   "comment": "Only goes on to 0x05A97C (kline_baud_select). Called from task_1ms. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_kline_baud_select"
   },
   {
    "address": "0x04B4E4",
    "kind": "function",
-   "name": "jmp_to_05AA24",
-   "comment": "Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05AA24. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_05AA24"
+   "name": "to_kline_receive_interrupt_from_irq_v201_ack",
+   "comment": "Only goes on to 0x05EC76 (kline_receive_interrupt). Over 1 more jump. Called from irq_v201_ack. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_kline_receive_interrupt_from_irq_v201_ack"
   },
   {
    "address": "0x04B4EA",
    "kind": "function",
-   "name": "jmp_to_05AA2A",
-   "comment": "Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05AA2A. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_05AA2A"
+   "name": "to_kline_receive_reset_from_irq_v200_ack",
+   "comment": "Only goes on to 0x05ED02 (kline_receive_reset). Over 1 more jump. Called from irq_v200_ack. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_kline_receive_reset_from_irq_v200_ack"
   },
   {
    "address": "0x04E82E",
@@ -8853,12 +8853,12 @@
   {
    "address": "0x0500E4",
    "kind": "function",
-   "name": "thunk_to_050222",
-   "comment": "Thunk to 0x050222 (task 9 at 049518).",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "thunk_to_050222"
+   "name": "to_base_idle_air_choose",
+   "comment": "Only goes on to 0x050222 (base_idle_air_choose). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_base_idle_air_choose"
   },
   {
    "address": "0x0500E8",
@@ -8923,12 +8923,12 @@
   {
    "address": "0x050E08",
    "kind": "function",
-   "name": "thunk_to_051A50",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x051A50. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_051A50"
+   "name": "to_idle_floor1_window_counter",
+   "comment": "Only goes on to 0x051A50 (idle_floor1_window_counter). Called from task_1024ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_idle_floor1_window_counter"
   },
   {
    "address": "0x050E0C",
@@ -9093,12 +9093,12 @@
   {
    "address": "0x053C28",
    "kind": "function",
-   "name": "thunk_to_053CEA",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x053CEA. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_053CEA"
+   "name": "to_after_start_air_load",
+   "comment": "Only goes on to 0x053CEA (after_start_air_load). Called from task_64ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_after_start_air_load"
   },
   {
    "address": "0x053C2C",
@@ -9353,12 +9353,12 @@
   {
    "address": "0x056AA4",
    "kind": "function",
-   "name": "thunk_to_0BD914_mode0",
-   "comment": "Thunk: tail call 0x0BD914(0) (task 9 at 049694).",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "thunk_to_0BD914_mode0"
+   "name": "to_motor_position_target_calc",
+   "comment": "Only goes on to 0x0BD914 (motor_position_target_calc). Sets r4 = 0 on the way. Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_motor_position_target_calc"
   },
   {
    "address": "0x056AAA",
@@ -9543,22 +9543,22 @@
   {
    "address": "0x0588FA",
    "kind": "function",
-   "name": "thunk_to_058964_0588FA",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x058964. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_058964"
+   "name": "to_driver_chip_bit0_set_from_startup_init_list",
+   "comment": "Only goes on to 0x058964 (driver_chip_bit0_set). Called from startup_init_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_driver_chip_bit0_set_from_startup_init_list"
   },
   {
    "address": "0x0588FE",
    "kind": "function",
-   "name": "thunk_to_058964_0588FE",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x058964. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_058964"
+   "name": "to_driver_chip_bit0_set_from_startup_list_end",
+   "comment": "Only goes on to 0x058964 (driver_chip_bit0_set). Called from startup_list_end. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_driver_chip_bit0_set_from_startup_list_end"
   },
   {
    "address": "0x058918",
@@ -9573,12 +9573,12 @@
   {
    "address": "0x05891C",
    "kind": "function",
-   "name": "thunk_to_058992",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x058992. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_058992"
+   "name": "to_adc_reference_read",
+   "comment": "Only goes on to 0x058992 (adc_reference_read). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_adc_reference_read"
   },
   {
    "address": "0x058920",
@@ -9603,12 +9603,12 @@
   {
    "address": "0x058A8C",
    "kind": "function",
-   "name": "jmp_to_0983E4",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x0983E4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_0983E4"
+   "name": "to_no_other_unit_heard_check",
+   "comment": "Only goes on to 0x0983E4 (no_other_unit_heard_check). Called from task_4ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_no_other_unit_heard_check"
   },
   {
    "address": "0x058A9C",
@@ -9773,22 +9773,22 @@
   {
    "address": "0x05AA24",
    "kind": "function",
-   "name": "jmp_to_05EC76",
-   "comment": "Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05EC76. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_05EC76"
+   "name": "to_kline_receive_interrupt_from_nobody",
+   "comment": "Only goes on to 0x05EC76 (kline_receive_interrupt). No caller found. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_kline_receive_interrupt_from_nobody"
   },
   {
    "address": "0x05AA2A",
    "kind": "function",
-   "name": "jmp_to_05ED02",
-   "comment": "Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05ED02. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_05ED02"
+   "name": "to_kline_receive_reset_from_nobody",
+   "comment": "Only goes on to 0x05ED02 (kline_receive_reset). No caller found. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_kline_receive_reset_from_nobody"
   },
   {
    "address": "0x05AAB2",
@@ -9823,22 +9823,22 @@
   {
    "address": "0x05AE92",
    "kind": "function",
-   "name": "jmp_to_05B510",
-   "comment": "Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05B510. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_05B510"
+   "name": "to_wake_timer_results_restore",
+   "comment": "Only goes on to 0x05B510 (wake_timer_results_restore). Called from code_memory_restore_if_no_key_off. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_wake_timer_results_restore"
   },
   {
    "address": "0x05AE98",
    "kind": "function",
-   "name": "jmp_to_05B574",
-   "comment": "Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05B574. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_05B574"
+   "name": "to_wake_timer_results_save",
+   "comment": "Only goes on to 0x05B574 (wake_timer_results_save). Called from code_memory_save. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_wake_timer_results_save"
   },
   {
    "address": "0x05B5D8",
@@ -11738,12 +11738,12 @@
   {
    "address": "0x05F87A",
    "kind": "function",
-   "name": "thunk_to_05FE08",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x05FE08. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_05FE08"
+   "name": "to_starter_no_pulse_flag",
+   "comment": "Only goes on to 0x05FE08 (starter_no_pulse_flag). Called from task_32ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_starter_no_pulse_flag"
   },
   {
    "address": "0x05FE74",
@@ -11928,12 +11928,12 @@
   {
    "address": "0x06291A",
    "kind": "function",
-   "name": "thunk_to_062A8E",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x062A8E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_062A8E"
+   "name": "to_cam_target_zero_hot_stop_check",
+   "comment": "Only goes on to 0x062A8E (cam_target_zero_hot_stop_check). Called from task_32ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_cam_target_zero_hot_stop_check"
   },
   {
    "address": "0x06291E",
@@ -12018,12 +12018,12 @@
   {
    "address": "0x0665BC",
    "kind": "function",
-   "name": "thunk_to_066F94",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x066F94. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_066F94"
+   "name": "to_front_stuck_run_count_halve",
+   "comment": "Only goes on to 0x066F94 (front_stuck_run_count_halve). Called from test_counts_at_key_off. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_front_stuck_run_count_halve"
   },
   {
    "address": "0x066626",
@@ -12039,12 +12039,12 @@
   {
    "address": "0x067B32",
    "kind": "function",
-   "name": "jmp_to_06B1D8",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x06B1D8. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_06B1D8"
+   "name": "to_front_o2_counts_halve",
+   "comment": "Only goes on to 0x06B1D8 (front_o2_counts_halve). Called from test_counts_at_key_off. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_front_o2_counts_halve"
   },
   {
    "address": "0x06B410",
@@ -12059,12 +12059,12 @@
   {
    "address": "0x06B450",
    "kind": "function",
-   "name": "thunk_to_06B716",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x06B716. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_06B716"
+   "name": "to_heater_resistance_defaults",
+   "comment": "Only goes on to 0x06B716 (heater_resistance_defaults). Called from kept_block_reinit. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_heater_resistance_defaults"
   },
   {
    "address": "0x06B4C4",
@@ -12079,22 +12079,22 @@
   {
    "address": "0x06B754",
    "kind": "function",
-   "name": "thunk_to_06BA6A_06B754",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x06BA6A. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_06BA6A"
+   "name": "to_heater_counts_defaults_from_test_results_clear_all",
+   "comment": "Only goes on to 0x06BA6A (heater_counts_defaults). Called from test_results_clear_all. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_heater_counts_defaults_from_test_results_clear_all"
   },
   {
    "address": "0x06B7A4",
    "kind": "function",
-   "name": "thunk_to_06BA6A_06B7A4",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x06BA6A. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_06BA6A"
+   "name": "to_heater_counts_defaults_from_kept_block_reinit",
+   "comment": "Only goes on to 0x06BA6A (heater_counts_defaults). Called from kept_block_reinit. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_heater_counts_defaults_from_kept_block_reinit"
   },
   {
    "address": "0x06B864",
@@ -12219,12 +12219,12 @@
   {
    "address": "0x06D5EA",
    "kind": "function",
-   "name": "thunk_to_06D8A2",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x06D8A2. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_06D8A2"
+   "name": "to_air_test_kept_defaults",
+   "comment": "Only goes on to 0x06D8A2 (air_test_kept_defaults). Called from kept_block_reinit. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_air_test_kept_defaults"
   },
   {
    "address": "0x06D890",
@@ -12589,12 +12589,12 @@
   {
    "address": "0x070768",
    "kind": "function",
-   "name": "thunk_to_0707A8",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x0707A8. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_0707A8"
+   "name": "to_throttle_system_code_report",
+   "comment": "Only goes on to 0x0707A8 (throttle_system_code_report). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_throttle_system_code_report"
   },
   {
    "address": "0x0710C8",
@@ -12629,12 +12629,12 @@
   {
    "address": "0x071328",
    "kind": "function",
-   "name": "thunk_to_071672",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x071672. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_071672"
+   "name": "to_p0461_ratio_halve",
+   "comment": "Only goes on to 0x071672 (p0461_ratio_halve). Called from test_counts_at_key_off. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_p0461_ratio_halve"
   },
   {
    "address": "0x0717A8",
@@ -12679,22 +12679,22 @@
   {
    "address": "0x071AB2",
    "kind": "function",
-   "name": "thunk_to_071AFA",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x071AFA. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_071AFA"
+   "name": "to_lambda_error_lag",
+   "comment": "Only goes on to 0x071AFA (lambda_error_lag). Called from task_64ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_lambda_error_lag"
   },
   {
    "address": "0x071AB6",
    "kind": "function",
-   "name": "thunk_to_071CE0",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x071CE0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_071CE0"
+   "name": "to_closed_throttle_passes_count",
+   "comment": "Only goes on to 0x071CE0 (closed_throttle_passes_count). Called from task_128ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_closed_throttle_passes_count"
   },
   {
    "address": "0x071AFA",
@@ -12719,12 +12719,12 @@
   {
    "address": "0x0734E0",
    "kind": "function",
-   "name": "jmp_to_07494E",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x07494E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_07494E"
+   "name": "to_catalyst_drive_counts_halve",
+   "comment": "Only goes on to 0x07494E (catalyst_drive_counts_halve). Called from test_counts_at_key_off. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_catalyst_drive_counts_halve"
   },
   {
    "address": "0x074A54",
@@ -12799,12 +12799,12 @@
   {
    "address": "0x0758BE",
    "kind": "function",
-   "name": "jmp_to_07ADD8",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x07ADD8. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_07ADD8"
+   "name": "to_misfire_learn_waits",
+   "comment": "Only goes on to 0x07ADD8 (misfire_learn_waits). Called from task_128ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_misfire_learn_waits"
   },
   {
    "address": "0x0758DE",
@@ -13019,12 +13019,12 @@
   {
    "address": "0x07CB16",
    "kind": "function",
-   "name": "thunk_to_07CDCE",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x07CDCE. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_07CDCE"
+   "name": "to_injector_status_latch",
+   "comment": "Only goes on to 0x07CDCE (injector_status_latch). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_injector_status_latch"
   },
   {
    "address": "0x07CB1A",
@@ -13049,12 +13049,12 @@
   {
    "address": "0x07CE6E",
    "kind": "function",
-   "name": "thunk_to_07D070",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x07D070. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_07D070"
+   "name": "to_coil_status_latch",
+   "comment": "Only goes on to 0x07D070 (coil_status_latch). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_coil_status_latch"
   },
   {
    "address": "0x07CE72",
@@ -13079,12 +13079,12 @@
   {
    "address": "0x07D1CC",
    "kind": "function",
-   "name": "thunk_to_07D312",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x07D312. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_07D312"
+   "name": "to_cold_start_ratio_halve",
+   "comment": "Only goes on to 0x07D312 (cold_start_ratio_halve). Called from test_counts_at_key_off. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_cold_start_ratio_halve"
   },
   {
    "address": "0x07D3E8",
@@ -13119,22 +13119,22 @@
   {
    "address": "0x07D506",
    "kind": "function",
-   "name": "thunk_to_07D554",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x07D554. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_07D554"
+   "name": "to_p219a_reset_stopped",
+   "comment": "Only goes on to 0x07D554 (p219a_reset_stopped). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_p219a_reset_stopped"
   },
   {
    "address": "0x07D50A",
    "kind": "function",
-   "name": "thunk_to_07D620",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x07D620. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_07D620"
+   "name": "to_p219a_conditions",
+   "comment": "Only goes on to 0x07D620 (p219a_conditions). Called from task_32ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_p219a_conditions"
   },
   {
    "address": "0x07E268",
@@ -13199,22 +13199,22 @@
   {
    "address": "0x07F95A",
    "kind": "function",
-   "name": "thunk_to_07F962",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x07F962. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_07F962"
+   "name": "to_monitor_flags_update",
+   "comment": "Only goes on to 0x07F962 (monitor_flags_update). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_monitor_flags_update"
   },
   {
    "address": "0x07F95E",
    "kind": "function",
-   "name": "thunk_to_07FA08",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x07FA08. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_07FA08"
+   "name": "to_all_tests_finished_check",
+   "comment": "Only goes on to 0x07FA08 (all_tests_finished_check). Called from scan_value_refresh_on_request. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_all_tests_finished_check"
   },
   {
    "address": "0x07FADC",
@@ -13279,22 +13279,22 @@
   {
    "address": "0x07FF90",
    "kind": "function",
-   "name": "thunk_to_07FF98",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x07FF98. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_07FF98"
+   "name": "to_neutral_code_8ms",
+   "comment": "Only goes on to 0x07FF98 (neutral_code_8ms). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_neutral_code_8ms"
   },
   {
    "address": "0x07FF94",
    "kind": "function",
-   "name": "thunk_to_07FFC6",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x07FFC6. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_07FFC6"
+   "name": "to_neutral_code_64ms",
+   "comment": "Only goes on to 0x07FFC6 (neutral_code_64ms). Called from task_64ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_neutral_code_64ms"
   },
   {
    "address": "0x080538",
@@ -13309,102 +13309,102 @@
   {
    "address": "0x080C50",
    "kind": "function",
-   "name": "thunk_to_08189E",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x08189E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_08189E"
+   "name": "to_overrun_cut_timer_reset",
+   "comment": "Only goes on to 0x08189E (overrun_cut_timer_reset). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_overrun_cut_timer_reset"
   },
   {
    "address": "0x080C54",
    "kind": "function",
-   "name": "thunk_to_0818B0",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x0818B0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_0818B0"
+   "name": "to_rear_o2_high_low_track",
+   "comment": "Only goes on to 0x0818B0 (rear_o2_high_low_track). Called from task_32ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_rear_o2_high_low_track"
   },
   {
    "address": "0x080C58",
    "kind": "function",
-   "name": "thunk_to_080E44",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x080E44. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_080E44"
+   "name": "to_p0140_task",
+   "comment": "Only goes on to 0x080E44 (p0140_task). Called from task_64ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_p0140_task"
   },
   {
    "address": "0x080C78",
    "kind": "function",
-   "name": "thunk_to_080D9C",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x080D9C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_080D9C"
+   "name": "to_p0140_counters_halve",
+   "comment": "Only goes on to 0x080D9C (p0140_counters_halve). Called from test_counts_at_key_off. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_p0140_counters_halve"
   },
   {
    "address": "0x081B22",
    "kind": "function",
-   "name": "thunk_to_081B4A",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x081B4A. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_081B4A"
+   "name": "to_rear_response_report",
+   "comment": "Only goes on to 0x081B4A (rear_response_report). Called from task_64ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_rear_response_report"
   },
   {
    "address": "0x081B46",
    "kind": "function",
-   "name": "thunk_to_081D86",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x081D86. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_081D86"
+   "name": "to_rear_response_counters_halve",
+   "comment": "Only goes on to 0x081D86 (rear_response_counters_halve). Called from test_counts_at_key_off. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_rear_response_counters_halve"
   },
   {
    "address": "0x081F70",
    "kind": "function",
-   "name": "thunk_to_08211E_081F70",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x08211E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_08211E"
+   "name": "to_p0141_defaults_from_test_results_clear_all",
+   "comment": "Only goes on to 0x08211E (p0141_defaults). Called from test_results_clear_all. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_p0141_defaults_from_test_results_clear_all"
   },
   {
    "address": "0x081FA4",
    "kind": "function",
-   "name": "thunk_to_08211E_081FA4",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x08211E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_08211E"
+   "name": "to_p0141_defaults_from_kept_block_reinit",
+   "comment": "Only goes on to 0x08211E (p0141_defaults). Called from kept_block_reinit. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_p0141_defaults_from_kept_block_reinit"
   },
   {
    "address": "0x0821C0",
    "kind": "function",
-   "name": "thunk_to_08250C_0821C0",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x08250C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_08250C"
+   "name": "to_rear_heater_test_defaults_from_test_results_clear_all",
+   "comment": "Only goes on to 0x08250C (rear_heater_test_defaults). Called from test_results_clear_all. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_rear_heater_test_defaults_from_test_results_clear_all"
   },
   {
    "address": "0x082210",
    "kind": "function",
-   "name": "thunk_to_08250C_082210",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x08250C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_08250C"
+   "name": "to_rear_heater_test_defaults_from_kept_block_reinit",
+   "comment": "Only goes on to 0x08250C (rear_heater_test_defaults). Called from kept_block_reinit. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_rear_heater_test_defaults_from_kept_block_reinit"
   },
   {
    "address": "0x0822D0",
@@ -13419,22 +13419,22 @@
   {
    "address": "0x0825E0",
    "kind": "function",
-   "name": "thunk_to_0825E8",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x0825E8. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_0825E8"
+   "name": "to_output_chip_silent_check",
+   "comment": "Only goes on to 0x0825E8 (output_chip_silent_check). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_output_chip_silent_check"
   },
   {
    "address": "0x0825E4",
    "kind": "function",
-   "name": "thunk_to_082702",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x082702. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_082702"
+   "name": "to_output_chip_silent_check_service",
+   "comment": "Only goes on to 0x082702 (output_chip_silent_check_service). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_output_chip_silent_check_service"
   },
   {
    "address": "0x0827FC",
@@ -13459,12 +13459,12 @@
   {
    "address": "0x082A68",
    "kind": "function",
-   "name": "thunk_to_08396E",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x08396E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_08396E"
+   "name": "to_rear_falling_kept_defaults",
+   "comment": "Only goes on to 0x08396E (rear_falling_kept_defaults). Called from kept_block_reinit. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_rear_falling_kept_defaults"
   },
   {
    "address": "0x082B40",
@@ -13479,12 +13479,12 @@
   {
    "address": "0x0839C4",
    "kind": "function",
-   "name": "thunk_to_084326",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x084326. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_084326"
+   "name": "to_rear_rising_kept_defaults",
+   "comment": "Only goes on to 0x084326 (rear_rising_kept_defaults). Called from kept_block_reinit. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_rear_rising_kept_defaults"
   },
   {
    "address": "0x083AB8",
@@ -13509,12 +13509,12 @@
   {
    "address": "0x084378",
    "kind": "function",
-   "name": "thunk_to_084978",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x084978. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_084978"
+   "name": "to_rear_stuck_rich_defaults",
+   "comment": "Only goes on to 0x084978 (rear_stuck_rich_defaults). Called from kept_block_reinit. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_rear_stuck_rich_defaults"
   },
   {
    "address": "0x08496E",
@@ -13529,22 +13529,22 @@
   {
    "address": "0x0849F4",
    "kind": "function",
-   "name": "thunk_to_084D8C_0849F4",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x084D8C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_084D8C"
+   "name": "to_rear_stuck_lean_defaults_from_kept_block_reinit",
+   "comment": "Only goes on to 0x084D8C (rear_stuck_lean_defaults). Called from kept_block_reinit. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_rear_stuck_lean_defaults_from_kept_block_reinit"
   },
   {
    "address": "0x084A3E",
    "kind": "function",
-   "name": "thunk_to_084D8C_084A3E",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x084D8C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_084D8C"
+   "name": "to_rear_stuck_lean_defaults_from_test_results_clear_all",
+   "comment": "Only goes on to 0x084D8C (rear_stuck_lean_defaults). Called from test_results_clear_all. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_rear_stuck_lean_defaults_from_test_results_clear_all"
   },
   {
    "address": "0x084D82",
@@ -13579,12 +13579,12 @@
   {
    "address": "0x085252",
    "kind": "function",
-   "name": "thunk_to_085D14",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x085D14. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_085D14"
+   "name": "to_p0441_kept_defaults",
+   "comment": "Only goes on to 0x085D14 (p0441_kept_defaults). Called from kept_block_reinit. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_p0441_kept_defaults"
   },
   {
    "address": "0x085D88",
@@ -13669,12 +13669,12 @@
   {
    "address": "0x087604",
    "kind": "function",
-   "name": "thunk_to_087B2E",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x087B2E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_087B2E"
+   "name": "to_drive_counts_wrap",
+   "comment": "Only goes on to 0x087B2E (drive_counts_wrap). Called from test_counts_at_key_off. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_drive_counts_wrap"
   },
   {
    "address": "0x087EF0",
@@ -13699,22 +13699,22 @@
   {
    "address": "0x088160",
    "kind": "function",
-   "name": "thunk_to_0884A4_088160",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x0884A4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_0884A4"
+   "name": "to_air_pump_counts_defaults_from_test_results_clear_all",
+   "comment": "Only goes on to 0x0884A4 (air_pump_counts_defaults). Called from test_results_clear_all. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_air_pump_counts_defaults_from_test_results_clear_all"
   },
   {
    "address": "0x088164",
    "kind": "function",
-   "name": "thunk_to_0884A4_088164",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x0884A4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_0884A4"
+   "name": "to_air_pump_counts_defaults_from_kept_block_reinit",
+   "comment": "Only goes on to 0x0884A4 (air_pump_counts_defaults). Called from kept_block_reinit. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_air_pump_counts_defaults_from_kept_block_reinit"
   },
   {
    "address": "0x088270",
@@ -13909,22 +13909,22 @@
   {
    "address": "0x08D398",
    "kind": "function",
-   "name": "thunk_to_08D6F4",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x08D6F4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_08D6F4"
+   "name": "to_p0111_min_max",
+   "comment": "Only goes on to 0x08D6F4 (p0111_min_max). Called from task_128ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_p0111_min_max"
   },
   {
    "address": "0x08D3D2",
    "kind": "function",
-   "name": "thunk_to_08D8B8",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x08D8B8. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_08D8B8"
+   "name": "to_p0111_counts_halve",
+   "comment": "Only goes on to 0x08D8B8 (p0111_counts_halve). Called from test_counts_at_key_off. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_p0111_counts_halve"
   },
   {
    "address": "0x08D908",
@@ -14019,12 +14019,12 @@
   {
    "address": "0x08DC2C",
    "kind": "function",
-   "name": "thunk_to_08DC3E",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x08DC3E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_08DC3E"
+   "name": "to_tumble_motor_codes_allowed",
+   "comment": "Only goes on to 0x08DC3E (tumble_motor_codes_allowed). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_tumble_motor_codes_allowed"
   },
   {
    "address": "0x08DC30",
@@ -14039,12 +14039,12 @@
   {
    "address": "0x08DE90",
    "kind": "function",
-   "name": "thunk_to_08E1F6",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x08E1F6. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_08E1F6"
+   "name": "to_tumble_statistics_halve_both",
+   "comment": "Only goes on to 0x08E1F6 (tumble_statistics_halve_both). Called from test_counts_at_key_off. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_tumble_statistics_halve_both"
   },
   {
    "address": "0x08E13C",
@@ -14079,12 +14079,12 @@
   {
    "address": "0x08E588",
    "kind": "function",
-   "name": "thunk_to_08EF62",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x08EF62. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_08EF62"
+   "name": "to_p0128_counts_halve",
+   "comment": "Only goes on to 0x08EF62 (p0128_counts_halve). Called from test_counts_at_key_off. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_p0128_counts_halve"
   },
   {
    "address": "0x08EFE2",
@@ -14119,12 +14119,12 @@
   {
    "address": "0x08FA50",
    "kind": "function",
-   "name": "thunk_to_08FB88",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x08FB88. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_08FB88"
+   "name": "to_p0125_coldest_coolant",
+   "comment": "Only goes on to 0x08FB88 (p0125_coldest_coolant). Called from task_128ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_p0125_coldest_coolant"
   },
   {
    "address": "0x08FC10",
@@ -14159,12 +14159,12 @@
   {
    "address": "0x0900A6",
    "kind": "function",
-   "name": "thunk_to_0900B8",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x0900B8. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_0900B8"
+   "name": "to_cam_missing_count_clear",
+   "comment": "Only goes on to 0x0900B8 (cam_missing_count_clear). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_cam_missing_count_clear"
   },
   {
    "address": "0x0900AA",
@@ -14189,32 +14189,32 @@
   {
    "address": "0x0903E6",
    "kind": "function",
-   "name": "thunk_to_0903EE",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x0903EE. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_0903EE"
+   "name": "to_test_count_abfe_stop_clear",
+   "comment": "Only goes on to 0x0903EE (test_count_abfe_stop_clear). Called from task_8ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_test_count_abfe_stop_clear"
   },
   {
    "address": "0x0903EA",
    "kind": "function",
-   "name": "thunk_to_090408",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x090408. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_090408"
+   "name": "to_cam_count_check",
+   "comment": "Only goes on to 0x090408 (cam_count_check). Called from task_crank_180deg_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_cam_count_check"
   },
   {
    "address": "0x090962",
    "kind": "function",
-   "name": "thunk_to_090FFC",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x090FFC. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_090FFC"
+   "name": "to_cam_monitor_ratio_publish_both",
+   "comment": "Only goes on to 0x090FFC (cam_monitor_ratio_publish_both). Called from test_counts_at_key_off. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_cam_monitor_ratio_publish_both"
   },
   {
    "address": "0x090F92",
@@ -14309,12 +14309,12 @@
   {
    "address": "0x0965BC",
    "kind": "function",
-   "name": "thunk_to_096690",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x096690. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_096690"
+   "name": "to_leak_test_counts_halve",
+   "comment": "Only goes on to 0x096690 (leak_test_counts_halve). Called from test_counts_at_key_off. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_leak_test_counts_halve"
   },
   {
    "address": "0x0967C8",
@@ -14453,52 +14453,52 @@
   {
    "address": "0x09CACC",
    "kind": "function",
-   "name": "jmp_to_098940",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x098940. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_098940"
+   "name": "to_network_note_1_store",
+   "comment": "Only goes on to 0x098940 (network_note_1_store). Called from scan_answer_send, scan_please_wait_40ms. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_network_note_1_store"
   },
   {
    "address": "0x09CAD2",
    "kind": "function",
-   "name": "jmp_to_09894A",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x09894A. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_09894A"
+   "name": "to_network_note_2_store",
+   "comment": "Only goes on to 0x09894A (network_note_2_store). Called from scan_answer_send. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_network_note_2_store"
   },
   {
    "address": "0x09CAD8",
    "kind": "function",
-   "name": "jmp_to_098950",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x098950. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_098950"
+   "name": "to_network_note_3_store",
+   "comment": "Only goes on to 0x098950 (network_note_3_store). Called from scan_flow_send_timeout, scan_next_request_frame_timeout_150ms and 5 more. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_network_note_3_store"
   },
   {
    "address": "0x09CADE",
    "kind": "function",
-   "name": "jmp_to_09895A",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x09895A. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_09895A"
+   "name": "to_obd_request_posted",
+   "comment": "Only goes on to 0x09895A (obd_request_posted). Called from scan_send_timeout_25ms, scan_flow_timeout_75ms and 5 more. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_obd_request_posted"
   },
   {
    "address": "0x09CAE4",
    "kind": "function",
-   "name": "jmp_to_098982",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x098982. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_098982"
+   "name": "to_network_note_4_store",
+   "comment": "Only goes on to 0x098982 (network_note_4_store). Called from scan_first_frame. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_network_note_4_store"
   },
   {
    "address": "0x09CAEA",
@@ -14630,22 +14630,22 @@
   {
    "address": "0x09E1CA",
    "kind": "function",
-   "name": "jmp_to_0A6122",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x0A6122. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_0A6122"
+   "name": "to_battery_gate_update",
+   "comment": "Only goes on to 0x0A6122 (battery_gate_update). Called from task_32ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_battery_gate_update"
   },
   {
    "address": "0x09E1D0",
    "kind": "function",
-   "name": "jmp_to_0A3BEC",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x0A3BEC. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_0A3BEC"
+   "name": "to_key_off_test_snapshot",
+   "comment": "Only goes on to 0x0A3BEC (key_off_test_snapshot). Called from task_64ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_key_off_test_snapshot"
   },
   {
    "address": "0x09ED90",
@@ -14720,22 +14720,22 @@
   {
    "address": "0x0A67D6",
    "kind": "function",
-   "name": "jmp_to_0A84A4",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x0A84A4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_0A84A4"
+   "name": "to_leak_test_no_chance_drives_count",
+   "comment": "Only goes on to 0x0A84A4 (leak_test_no_chance_drives_count). Called from task_32ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_leak_test_no_chance_drives_count"
   },
   {
    "address": "0x0A67DC",
    "kind": "function",
-   "name": "jmp_to_0A8482",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x0A8482. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_0A8482"
+   "name": "to_cold_or_high_seen_fbe",
+   "comment": "Only goes on to 0x0A8482 (cold_or_high_seen_fbe). Called from task_64ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_cold_or_high_seen_fbe"
   },
   {
    "address": "0x0A7108",
@@ -33535,12 +33535,12 @@
   {
    "address": "0x02FA84",
    "kind": "function",
-   "name": "run_02FAA6_if_65F1_0",
-   "comment": "Runs 0x02FAA6 only while [65F1] = 0. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "run_02FAA6_if_65F1_0"
+   "name": "cranking_rpm_factor_every_half_turn",
+   "comment": "Goes to `start_term_smooth` only while [65F1] = 0. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "cranking_rpm_factor_every_half_turn"
   },
   {
    "address": "0x02FCF0",
@@ -33555,22 +33555,22 @@
   {
    "address": "0x02FD42",
    "kind": "function",
-   "name": "run_02FD5A_02FDE0_if_65F1_0",
-   "comment": "Runs 0x02FD5A and 0x02FDE0 only while [65F1] = 0. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "run_02FD5A_02FDE0_if_65F1_0"
+   "name": "crank_test_every_half_turn",
+   "comment": "Runs 0x02FD5A and 0x02FDE0 only while [65F1] = 0. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "crank_test_every_half_turn"
   },
   {
    "address": "0x03160A",
    "kind": "function",
-   "name": "thunk_to_03161E",
-   "comment": "Jump to 0x03161E. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "thunk_to_03161E"
+   "name": "to_closed_loop_permission_writer",
+   "comment": "Only goes on to 0x03161E (closed_loop_permission_writer). Called from task_32ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_closed_loop_permission_writer"
   },
   {
    "address": "0x03160E",
@@ -33585,12 +33585,12 @@
   {
    "address": "0x03756C",
    "kind": "function",
-   "name": "thunk_to_03757E",
-   "comment": "Jump to 0x03757E. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "thunk_to_03757E"
+   "name": "to_reset_per_cyl_addends",
+   "comment": "Only goes on to 0x03757E (reset_per_cyl_addends). Called from startup_init_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_reset_per_cyl_addends"
   },
   {
    "address": "0x037A74",
@@ -33615,12 +33615,12 @@
   {
    "address": "0x037B68",
    "kind": "function",
-   "name": "thunk_to_037B74",
-   "comment": "Jump to 0x037B74. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "thunk_to_037B74"
+   "name": "to_injector_pair_factor_calc",
+   "comment": "Only goes on to 0x037B74 (injector_pair_factor_calc). Called from task_32ms_list. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_injector_pair_factor_calc"
   },
   {
    "address": "0x037F94",
@@ -33795,12 +33795,12 @@
   {
    "address": "0x044DE0",
    "kind": "function",
-   "name": "calls_without_knock_8224",
-   "comment": "[8224] counts calls while the knock flag [81BA] = 0, back to 0 on knock. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "calls_without_knock_8224"
+   "name": "calls_since_knock_count",
+   "comment": "[8224] counts calls while the knock flag [81BA] = 0, back to 0 on knock. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "calls_since_knock_count"
   },
   {
    "address": "0x045098",
@@ -68955,12 +68955,12 @@
   {
    "address": "0x04AE6A",
    "kind": "function",
-   "name": "run_if_gate_8EDC_clear",
-   "comment": "Runs its list only while [8EDC] = 0. Not an open loop test. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "run_if_gate_8EDC_clear"
+   "name": "run_list_if_not_timer_woken",
+   "comment": "Runs its list only while [8EDC] = 0: not when the timer woke the ECU. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "run_list_if_not_timer_woken"
   },
   {
    "address": "0x04AE7C",
@@ -128915,92 +128915,92 @@
   {
    "address": "0x0020DC",
    "kind": "function",
-   "name": "isr_entry_to_00E908",
-   "comment": "Interrupt entry: saves the registers; goes to 0x00E908 (irq_v68_ack_halt). (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "isr_entry_to_00E908"
+   "name": "irq_entry_to_irq_v68_ack_halt",
+   "comment": "Interrupt entry: saves the registers, then goes on to 0x00E908 (irq_v68_ack_halt). (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "irq_entry_to_irq_v68_ack_halt"
   },
   {
    "address": "0x0020F4",
    "kind": "function",
-   "name": "isr_entry_to_00E914",
-   "comment": "Interrupt entry: saves the registers; goes to 0x00E914 (irq_v69_ack_halt). (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "isr_entry_to_00E914"
+   "name": "irq_entry_to_irq_v69_ack_halt",
+   "comment": "Interrupt entry: saves the registers, then goes on to 0x00E914 (irq_v69_ack_halt). (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "irq_entry_to_irq_v69_ack_halt"
   },
   {
    "address": "0x00210C",
    "kind": "function",
-   "name": "isr_entry_to_00E920",
-   "comment": "Interrupt entry: saves the registers; goes to 0x00E920 (irq_v70_ack_halt). (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "isr_entry_to_00E920"
+   "name": "irq_entry_to_irq_v70_ack_halt",
+   "comment": "Interrupt entry: saves the registers, then goes on to 0x00E920 (irq_v70_ack_halt). (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "irq_entry_to_irq_v70_ack_halt"
   },
   {
    "address": "0x002124",
    "kind": "function",
-   "name": "isr_entry_to_00E92C",
-   "comment": "Interrupt entry: saves the registers; goes to 0x00E92C (irq_v71_ack_halt). (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "isr_entry_to_00E92C"
+   "name": "irq_entry_to_irq_v71_ack_halt",
+   "comment": "Interrupt entry: saves the registers, then goes on to 0x00E92C (irq_v71_ack_halt). (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "irq_entry_to_irq_v71_ack_halt"
   },
   {
    "address": "0x00219C",
    "kind": "function",
-   "name": "isr_entry_to_00E970",
-   "comment": "Interrupt entry: saves the registers; goes to 0x00E970 (trap_vector80). (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "isr_entry_to_00E970"
+   "name": "irq_entry_to_trap_vector80",
+   "comment": "Interrupt entry: saves the registers, then goes on to 0x00E970 (trap_vector80). (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "irq_entry_to_trap_vector80"
   },
   {
    "address": "0x0027E4",
    "kind": "function",
-   "name": "isr_entry_to_00F2F6",
-   "comment": "Interrupt entry: saves the registers; goes to 0x00F2F6 (irq_v172_ack_halt). (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "isr_entry_to_00F2F6"
+   "name": "irq_entry_to_irq_v172_ack_halt",
+   "comment": "Interrupt entry: saves the registers, then goes on to 0x00F2F6 (irq_v172_ack_halt). (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "irq_entry_to_irq_v172_ack_halt"
   },
   {
    "address": "0x002814",
    "kind": "function",
-   "name": "isr_entry_to_00F312",
-   "comment": "Interrupt entry: saves the registers; goes to 0x00F312 (adc0_unexpected_halt). (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "isr_entry_to_00F312"
+   "name": "irq_entry_to_adc0_unexpected_halt",
+   "comment": "Interrupt entry: saves the registers, then goes on to 0x00F312 (adc0_unexpected_halt). (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "irq_entry_to_adc0_unexpected_halt"
   },
   {
    "address": "0x002904",
    "kind": "function",
-   "name": "isr_entry_to_00F576",
-   "comment": "Interrupt entry: saves the registers; goes to 0x00F576 (irq_byte_rmw_then_trap). (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "isr_entry_to_00F576"
+   "name": "irq_entry_to_irq_byte_rmw_then_trap",
+   "comment": "Interrupt entry: saves the registers, then goes on to 0x00F576 (irq_byte_rmw_then_trap). (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "irq_entry_to_irq_byte_rmw_then_trap"
   },
   {
    "address": "0x00E852",
    "kind": "function",
-   "name": "thunk_to_00E774_00E852",
-   "comment": "Only passes on: goes to 0x00E774 (fatal_trap_log_and_halt) (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "thunk_to_00E774_00E852"
+   "name": "to_fatal_trap_log_and_halt",
+   "comment": "Only goes on to 0x00E774 (fatal_trap_log_and_halt). Sets r4 = 0x10000 on the way, the error number to store. No caller found. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_fatal_trap_log_and_halt"
   },
   {
    "address": "0x014278",
@@ -129425,22 +129425,22 @@
   {
    "address": "0x0A9D78",
    "kind": "function",
-   "name": "thunk_to_0A98D8_0A9D78",
-   "comment": "Only passes on: goes to 0x0A98D8 (check_number_kept_bad) (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "thunk_to_0A98D8_0A9D78"
+   "name": "to_check_number_kept_bad",
+   "comment": "Only goes on to 0x0A98D8 (check_number_kept_bad). No caller found. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_check_number_kept_bad"
   },
   {
    "address": "0x0A9F5C",
    "kind": "function",
-   "name": "thunk_to_0A9AC0_0A9F5C",
-   "comment": "Only passes on: goes to 0x0A9AC0 (scan_answer_tail) (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "thunk_to_0A9AC0_0A9F5C"
+   "name": "to_scan_answer_tail",
+   "comment": "Only goes on to 0x0A9AC0 (scan_answer_tail). Stores r2 and compares two values on the way, so it is more likely a piece of that routine than one of its own. No caller found. (item 857)",
+   "trace": "disassembly/analysis/jump_routines_trace.txt",
+   "item": 857,
+   "cluster": "jump_routines",
+   "decoded_name": "to_scan_answer_tail"
   },
   {
    "address": "0xFFFFFFFF6354",
