@@ -16764,6 +16764,8 @@ Trace: `disassembly/analysis/one_injector_off_trace.txt`. Script: `scripts/trace
 
 ## 737. Crawling in first with the neutral switch stuck sags 150 rpm deeper but does not stall — **ANSWERS plan row 542; CORRECTS the guess in item 730; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
 
+> **Letting the clutch up** was run in item 747: no stall through the switch.
+
 Trace: `disassembly/analysis/crawl_neutral_stuck_trace.txt`. Script: `scripts/trace/crawl_neutral_stuck.py`.
 
 | Slope | Lowest rpm, switch right / stuck | After 20 s, right / stuck |
@@ -16921,3 +16923,13 @@ Trace: `disassembly/analysis/hose_leak_learned_trace.txt`. Script: `scripts/trac
 * **Worst case of all leaks:** lean and too much timing at once, with normal cruising.
 * **Before a pull:** AFC + AFL over +5 % at 24 to 33 g/s is a reason not to pull. In the logs it was never above 0 there (item 749).
 * **Assumption:** 3 kPa of suction before the turbo at 200 g/s.
+
+---
+
+## 747. Moving off, the stuck neutral switch makes a stall no likelier — **ANSWERS plan row 552; COMPLETES item 737; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/clutch_up_neutral_stuck_trace.txt`. Script: `scripts/trace/clutch_up_neutral_stuck.py`.
+
+* **The rpm drop** when the clutch bites lasts 0.3 to 1.2 s. It is equally deep with both switch states, without and with pedal.
+* **After that,** at 4 % pedal the car rolls at 1350 rpm in place of 1620.
+* **So the stuck switch** is felt as less pull at light pedal (items 724, 730), not as stalling.
