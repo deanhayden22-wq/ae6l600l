@@ -1710,10 +1710,10 @@
    "address": "0x007368",
    "kind": "function",
    "name": "pos_slot_step",
-   "comment": "Stores timestamps; only while byte [418C]==1 and the slot flag (table 0x011968, 37 entries) has bit 7: long [4174]=[4184]-[4178], [4178]=[4184], tail 0x00773A unless [4170]==2.",
-   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
-   "item": 120,
-   "cluster": "flags_415C_36BE",
+   "comment": "Every tooth: time stamps, then the tooth decoder 0x0073F2. Every 30 degrees while [418C] == 1: period [4174], then 0x00773A unless [4170] == 2. (item 1705)",
+   "trace": "disassembly/analysis/blind_system_layer_trace.txt",
+   "item": 1705,
+   "cluster": "blind_system_layer",
    "decoded_name": "pos_slot_step"
   },
   {
@@ -13500,7 +13500,7 @@
    "address": "0x083AC6",
    "kind": "function",
    "name": "rear_sensor_rise_test_step",
-   "comment": "Calls in this order: rear_rise_allowed, rear_rise_arm, rear_rise_wait_flag, rear_rise_steady, rear_rise_verdict_call. (item 855)",
+   "comment": "Calls in this order: rear_rise_allowed, rear_rise_arm, rear_rise_wait_flag, rear_rise_give_up, rear_rise_verdict_call. (item 855)",
    "trace": "disassembly/analysis/shape_named_routines_trace.txt",
    "item": 855,
    "cluster": "shape_named_routines",
@@ -14381,10 +14381,10 @@
    "address": "0x098FE4",
    "kind": "function",
    "name": "svc04_handler",
-   "comment": "Service-0x04 handler: with length arg 0 and ([977C]==0 or [65F6]==1) calls 0x05D070 (word [36BE]=0x4055), reply 0x44; length!=0 records {4,0,1}; else {4,0x22,2}.",
-   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
-   "item": 120,
-   "cluster": "flags_415C_36BE",
+   "comment": "Service-0x04 handler: with length arg 0 and ([977C]==0 or [65F6]==1) calls 0x05D070 (word [36BE]=0x4055), reply 0x44; length!=0 records {4,0,1}; else {4,0x22,2}. Self tests are held off 2 s even then. (item 1708)",
+   "trace": "disassembly/analysis/blind_fault_tests_trace.txt",
+   "item": 1708,
+   "cluster": "blind_fault_tests",
    "decoded_name": "svc04_handler"
   },
   {
@@ -14444,10 +14444,10 @@
    "address": "0x09CA18",
    "kind": "function",
    "name": "diag_service_dispatch",
-   "comment": "{id,length,selector}: length>0: pop one byte only when [B6DF]==id; 0x09CAEA(id,length-1,selector) which calls the handler only while byte [B450]==0; else reply codes 0x11/0x22/0x12.",
-   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
-   "item": 120,
-   "cluster": "flags_415C_36BE",
+   "comment": "{id,length,selector}: length>0: pop one byte only when [B6DF]==id; 0x09CAEA(id,length-1,selector) calls the handler only while byte [B450]==0. Else picks code 0x11/0x22/0x12, which is never sent: 0x09CB88 kind 1 only closes the message. (item 1708)",
+   "trace": "disassembly/analysis/blind_fault_tests_trace.txt",
+   "item": 1708,
+   "cluster": "blind_fault_tests",
    "decoded_name": "diag_service_dispatch"
   },
   {
@@ -27056,10 +27056,10 @@
    "address": "0x08F0E2",
    "kind": "function",
    "name": "throttle_sensor_disagree_P2135",
-   "comment": "[AB78] after 6 calls of 4 ms (motor off, no code), kept [30B0] after 53 (P2135). (item 228)",
-   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
-   "item": 228,
-   "cluster": "throttle_fault_bytes",
+   "comment": "[AB78] after 6 bad calls of 4 ms (motor off, no code), kept [30B0] after 53 (P2135). Bad calls add up; 6 good ones in a row start them again. [212C] = 0: limit +125. (item 1708)",
+   "trace": "disassembly/analysis/blind_fault_tests_trace.txt",
+   "item": 1708,
+   "cluster": "blind_fault_tests",
    "decoded_name": "throttle_sensor_disagree_P2135"
   },
   {
@@ -30156,10 +30156,10 @@
    "address": "0x08804A",
    "kind": "function",
    "name": "throttle_return_spring_test_result",
-   "comment": "Plate fell 2 units for 3 passes: [A5DF] := 1, kept [2F48] := 0; not by pass 424: [2F48] := 1 (P1160). (item 261)",
-   "trace": "disassembly/analysis/throttle_spring_test_trace.txt",
-   "item": 261,
-   "cluster": "throttle_spring_test",
+   "comment": "Plate fell 2 units on 3 passes, added up: [A5DF] := 1, kept [2F48] := 0; not by pass 424: [2F48] := 1 (P1160). (item 1708)",
+   "trace": "disassembly/analysis/blind_fault_tests_trace.txt",
+   "item": 1708,
+   "cluster": "blind_fault_tests",
    "decoded_name": "throttle_return_spring_test_result"
   },
   {
@@ -40426,10 +40426,10 @@
    "address": "0x081626",
    "kind": "function",
    "name": "p0140_service_verdict",
-   "comment": "Compares low, high and swing of the rear voltage in service mode. (item 329)",
-   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
-   "item": 329,
-   "cluster": "rear_sensor_response",
+   "comment": "Service check of P0140: high half good at 0.55 V, low half at 0.15 V, or both with a swing of 0.1 V at any level. (item 1708)",
+   "trace": "disassembly/analysis/blind_fault_tests_trace.txt",
+   "item": 1708,
+   "cluster": "blind_fault_tests",
    "decoded_name": "p0140_service_verdict"
   },
   {
@@ -40766,10 +40766,10 @@
    "address": "0x08340C",
    "kind": "function",
    "name": "rear_fall_time",
-   "comment": "[A48A]: 32 ms passes from 0.5 down to 0.2 V; [A488] the smallest ever. (item 329)",
-   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
-   "item": 329,
-   "cluster": "rear_sensor_response",
+   "comment": "[A488]: 32 ms passes from 0.5 down to 0.2 V, last fall; [A48A] the smallest since the last restart. (item 1708)",
+   "trace": "disassembly/analysis/blind_fault_tests_trace.txt",
+   "item": 1708,
+   "cluster": "blind_fault_tests",
    "decoded_name": "rear_fall_time"
   },
   {
@@ -40945,12 +40945,12 @@
   {
    "address": "0x083F8E",
    "kind": "function",
-   "name": "rear_rise_steady",
-   "comment": "Fuel back for long enough, front lambda on target, load over about 0.22-0.25. (item 329)",
-   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
-   "item": 329,
-   "cluster": "rear_sensor_response",
-   "decoded_name": "rear_rise_steady"
+   "name": "rear_rise_give_up",
+   "comment": "[A4D5] := 1 ends the P013B rise test: after 78 passes, front lambda 0.0996 or more off target, or load under 0.22-0.25. (item 1708)",
+   "trace": "disassembly/analysis/blind_fault_tests_trace.txt",
+   "item": 1708,
+   "cluster": "blind_fault_tests",
+   "decoded_name": "rear_rise_give_up"
   },
   {
    "address": "0x084028",
@@ -41085,21 +41085,21 @@
   {
    "address": "0x08477C",
    "kind": "function",
-   "name": "rear_stuck_rich_fall_seen",
-   "comment": "Lowest voltage and \"it moved\" flag. (item 329)",
-   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
-   "item": 329,
-   "cluster": "rear_sensor_response",
-   "decoded_name": "rear_stuck_rich_fall_seen"
+   "name": "rear_stuck_rich_rebound",
+   "comment": "Keeps the lowest rear voltage of the cut in [A504]; [A50E] := 1 when it comes back up by more than 1 V. (item 1708)",
+   "trace": "disassembly/analysis/blind_fault_tests_trace.txt",
+   "item": 1708,
+   "cluster": "blind_fault_tests",
+   "decoded_name": "rear_stuck_rich_rebound"
   },
   {
    "address": "0x084870",
    "kind": "function",
    "name": "rear_stuck_rich_verdict",
-   "comment": "P013E at the end of a cut of 156 passes (5 s): still over 0.5 V = fail. (item 329)",
-   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
-   "item": 329,
-   "cluster": "rear_sensor_response",
+   "comment": "P013E, in a cut of over 156 passes (5 s): rear still over 0.5 V = fail; fell but took over 125 passes = fail, or no verdict with [A50E] set; else pass. (item 1708)",
+   "trace": "disassembly/analysis/blind_fault_tests_trace.txt",
+   "item": 1708,
+   "cluster": "blind_fault_tests",
    "decoded_name": "rear_stuck_rich_verdict"
   },
   {
@@ -41256,9 +41256,9 @@
    "address": "0xFFFFA48A",
    "kind": "ram",
    "name": "rear_fall_passes",
-   "comment": "u16: 32 ms passes from 0.5 to 0.2 V; 65535 = none. (item 329)",
+   "comment": "u16: 32 ms passes from 0.5 to 0.2 V, smallest since the last restart; 65535 = none. (item 1708)",
    "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
-   "item": 329,
+   "item": 1708,
    "cluster": "rear_sensor_response",
    "decoded_name": "rear_fall_passes"
   },
@@ -47566,10 +47566,10 @@
    "address": "0x092F1A",
    "kind": "function",
    "name": "leak_test_report",
-   "comment": "At the next key-on turns the kept result into P2404, P1451, P0456, P0455 or four clears, stores the test words for the scan tool, then forgets the result. (item 354)",
-   "trace": "disassembly/analysis/tank_leak_codes_trace.txt",
-   "item": 354,
-   "cluster": "tank_leak_codes",
+   "comment": "At the next key-on turns the kept result into P2404, P1451, P0456, P0455 or four clears, stores the test words for the scan tool, then forgets the result. Battery under 10.9 V then: forgotten unreported. (item 1708)",
+   "trace": "disassembly/analysis/blind_fault_tests_trace.txt",
+   "item": 1708,
+   "cluster": "blind_fault_tests",
    "decoded_name": "leak_test_report"
   },
   {
@@ -47626,10 +47626,10 @@
    "address": "0x094542",
    "kind": "function",
    "name": "scan_leak_test_allowed",
-   "comment": "Scan-tool version: allowed when three codes are still to be tested, plus fuel level, time and battery. (item 354)",
-   "trace": "disassembly/analysis/tank_leak_codes_trace.txt",
-   "item": 354,
-   "cluster": "tank_leak_codes",
+   "comment": "Scan-tool version: [ACE5] allowed when three codes are still to be tested, plus fuel level, time and battery; [ACE6] second part after 9 passes at 2000 rpm, 100 km/h and 200 mmHg of vacuum. (item 1708)",
+   "trace": "disassembly/analysis/blind_fault_tests_trace.txt",
+   "item": 1708,
+   "cluster": "blind_fault_tests",
    "decoded_name": "scan_leak_test_allowed"
   },
   {
@@ -49646,10 +49646,10 @@
    "address": "0x08C578",
    "kind": "function",
    "name": "p2097_count",
-   "comment": "Counts passes at or above +0.028 (stored: +0.043). (item 363)",
-   "trace": "disassembly/analysis/rear_trim_codes_trace.txt",
-   "item": 363,
-   "cluster": "rear_trim_codes",
+   "comment": "[A820] +1 for every 5 passes in a row at or above +0.028 (stored: +0.043). (item 1708)",
+   "trace": "disassembly/analysis/blind_fault_tests_trace.txt",
+   "item": 1708,
+   "cluster": "blind_fault_tests",
    "decoded_name": "p2097_count"
   },
   {
@@ -49686,10 +49686,10 @@
    "address": "0x08C84C",
    "kind": "function",
    "name": "p2096_count",
-   "comment": "Counts passes at or below -0.024 (stored: -0.030). (item 363)",
-   "trace": "disassembly/analysis/rear_trim_codes_trace.txt",
-   "item": 363,
-   "cluster": "rear_trim_codes",
+   "comment": "[A821] +1 for every 5 passes in a row below -0.024 (stored: -0.030). (item 1708)",
+   "trace": "disassembly/analysis/blind_fault_tests_trace.txt",
+   "item": 1708,
+   "cluster": "blind_fault_tests",
    "decoded_name": "p2096_count"
   },
   {
@@ -50696,10 +50696,10 @@
    "address": "0x08B11E",
    "kind": "function",
    "name": "p0411_air_flow",
-   "comment": "P0411: air flow under its limit. (item 367)",
-   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
-   "item": 367,
-   "cluster": "air_pump_codes",
+   "comment": "P0411 when the air flow is over its limit with valve 1 or valve 2 shut; else pass. Code off in the tune. (item 1708)",
+   "trace": "disassembly/analysis/blind_fault_tests_trace.txt",
+   "item": 1708,
+   "cluster": "blind_fault_tests",
    "decoded_name": "p0411_air_flow"
   },
   {
@@ -51436,10 +51436,10 @@
    "address": "0x00E2FC",
    "kind": "function",
    "name": "task_1ms",
-   "comment": "1 ms task: task limit check 0x0109B8, converters, 0x048DB8 list. (item 372)",
-   "trace": "disassembly/analysis/background_jobs_trace.txt",
-   "item": 372,
-   "cluster": "background_jobs",
+   "comment": "1 ms task: task limit check 0x0109B8, converters, 0x048DB8 list, then the slow output [443E]..[4448] (262 ms period, port F76C bit 0). (item 1705)",
+   "trace": "disassembly/analysis/blind_system_layer_trace.txt",
+   "item": 1705,
+   "cluster": "blind_system_layer",
    "decoded_name": "task_1ms"
   },
   {
@@ -51756,10 +51756,10 @@
    "address": "0x09F0BC",
    "kind": "function",
    "name": "complete_drive_flag",
-   "comment": "[AF3E] := 1 after 600 s running, 300 s above 40 km/h and 30 s in one idle. (item 373)",
-   "trace": "disassembly/analysis/failed_test_report_trace.txt",
-   "item": 373,
-   "cluster": "failed_test_report",
+   "comment": "[AF3E] := 1 after 600 s running, 300 s above 40 km/h and 30 s in a row with the pedal released and (900 rpm or less or 1.61 km/h or less). (item 1708)",
+   "trace": "disassembly/analysis/blind_fault_tests_trace.txt",
+   "item": 1708,
+   "cluster": "blind_fault_tests",
    "decoded_name": "complete_drive_flag"
   },
   {
@@ -52426,10 +52426,10 @@
    "address": "0x000344",
    "kind": "function",
    "name": "boot_can_receive",
-   "comment": "Takes 8 bytes from mailbox 0; 1 = got one. (item 377)",
-   "trace": "disassembly/analysis/boot_decision_trace.txt",
-   "item": 377,
-   "cluster": "boot_decision",
+   "comment": "Takes 8 bytes from mailbox 0: 1 = got one, 0 = none, -1 = one was overwritten, the next call takes what is there. (item 1705)",
+   "trace": "disassembly/analysis/blind_system_layer_trace.txt",
+   "item": 1705,
+   "cluster": "blind_system_layer",
    "decoded_name": "boot_can_receive"
   },
   {
@@ -52766,10 +52766,10 @@
    "address": "0x00157A",
    "kind": "function",
    "name": "boot2_next_frame",
-   "comment": "Following frame; 1 = wrong order, -2 = complete. (item 379)",
-   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
-   "item": 379,
-   "cluster": "flash_stage_two",
+   "comment": "Following frame: 0 = message complete, -2 = more to come, 1 = wrong order. (item 1705)",
+   "trace": "disassembly/analysis/blind_system_layer_trace.txt",
+   "item": 1705,
+   "cluster": "blind_system_layer",
    "decoded_name": "boot2_next_frame"
   },
   {
@@ -52986,10 +52986,10 @@
    "address": "0x09A2E4",
    "kind": "function",
    "name": "obd_service_85",
-   "comment": "Stops the storing of codes; only in session 02 or 03. Sets [B01C]. (item 380)",
-   "trace": "disassembly/analysis/flash_request_services_trace.txt",
-   "item": 380,
-   "cluster": "flash_request_services",
+   "comment": "Stops the storing of codes: [B01C] := 1; accepted only in session 02 or 03, but also set when refused for the session. (item 1708)",
+   "trace": "disassembly/analysis/blind_fault_tests_trace.txt",
+   "item": 1708,
+   "cluster": "blind_fault_tests",
    "decoded_name": "obd_service_85"
   },
   {
@@ -56985,12 +56985,12 @@
   {
    "address": "0x006642",
    "kind": "function",
-   "name": "edge_timer_read_unused",
-   "comment": "Pin and edge mark of one of six timers. Nothing calls it. (item 399)",
-   "trace": "disassembly/analysis/program_errors_trace.txt",
-   "item": 399,
-   "cluster": "program_errors",
-   "decoded_name": "edge_timer_read_unused"
+   "name": "event_counter_read_unused",
+   "comment": "One of six event counters, 255 when it has overflowed. Nothing calls it. (item 1705)",
+   "trace": "disassembly/analysis/blind_system_layer_trace.txt",
+   "item": 1705,
+   "cluster": "blind_system_layer",
+   "decoded_name": "event_counter_read_unused"
   },
   {
    "address": "0x008408",
@@ -57185,12 +57185,12 @@
   {
    "address": "0x004826",
    "kind": "function",
-   "name": "serial_speed_setup_unused",
-   "comment": "Sets two serial speeds. Nothing calls it. (item 399)",
-   "trace": "disassembly/analysis/program_errors_trace.txt",
-   "item": 399,
-   "cluster": "program_errors",
-   "decoded_name": "serial_speed_setup_unused"
+   "name": "adc_trigger_setup_unused",
+   "comment": "Prepares A/D converters 0 and 1 for one triggered reading. Nothing calls it. (item 1705)",
+   "trace": "disassembly/analysis/blind_system_layer_trace.txt",
+   "item": 1705,
+   "cluster": "blind_system_layer",
+   "decoded_name": "adc_trigger_setup_unused"
   },
   {
    "address": "0x004B92",
@@ -68596,10 +68596,10 @@
    "address": "0x00D658",
    "kind": "function",
    "name": "throttle_position_range_check",
-   "comment": "Two throttle position words: stored only inside their limits, bad ones counted. Not an interrupt, no crank angle. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
+   "comment": "Both throttle plate sensors to [44B4] [44B8]. A reading outside its limits is held back twice in a row; from the 3rd pass on it is used. (item 1705)",
+   "trace": "disassembly/analysis/blind_system_layer_trace.txt",
+   "item": 1705,
+   "cluster": "blind_system_layer",
    "decoded_name": "throttle_position_range_check"
   },
   {
@@ -75046,10 +75046,10 @@
    "address": "0x009F72",
    "kind": "function",
    "name": "injector_open_compare_write",
-   "comment": "sets the compare register of injector r4 for the opening. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
+   "comment": "Programs the opening of injector r4. A pulse that would begin inside the running one is joined to it; a later one waits ([+24] = 1). (item 1705)",
+   "trace": "disassembly/analysis/blind_system_layer_trace.txt",
+   "item": 1705,
+   "cluster": "blind_system_layer",
    "decoded_name": "injector_open_compare_write"
   },
   {
@@ -75106,10 +75106,10 @@
    "address": "0x00C3DA",
    "kind": "function",
    "name": "pwm_blocked_channels_step",
-   "comment": "cycle count of the blocked channels. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
+   "comment": "Marked cam oil valves ([43F8 + ch] = 1): 3 passes at 9.36 %, 3 at 95 %, five times, then the normal duty and the mark 0. (item 1705)",
+   "trace": "disassembly/analysis/blind_system_layer_trace.txt",
+   "item": 1705,
+   "cluster": "blind_system_layer",
    "decoded_name": "pwm_blocked_channels_step"
   },
   {
@@ -77446,10 +77446,10 @@
    "address": "0x09CB88",
    "kind": "function",
    "name": "scan_negative_reply_build",
-   "comment": "puts 0x7F, the service and the reason into the reply ring. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
+   "comment": "Kind 2: puts 0x7F, the service and the reason into the reply ring. Kind 1: closes the message without a reply. (item 1708)",
+   "trace": "disassembly/analysis/blind_fault_tests_trace.txt",
+   "item": 1708,
+   "cluster": "blind_fault_tests",
    "decoded_name": "scan_negative_reply_build"
   },
   {
@@ -124086,9 +124086,9 @@
    "address": "0xFFFF44B8",
    "kind": "ram",
    "name": "plate_sensor_2_opening",
-   "comment": "f32: Throttle plate from sensor 2 (31.25 a volt less 31.25). The same filter. (item 847)",
+   "comment": "f32: Throttle plate from sensor 2 (31.25 a volt less 31.25). The same filter. (item 1705)",
    "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
-   "item": 847,
+   "item": 1705,
    "cluster": "sensor_heater_test_cells",
    "decoded_name": "plate_sensor_2_opening"
   },
@@ -126036,9 +126036,9 @@
    "address": "0xFFFF44B4",
    "kind": "ram",
    "name": "plate_sensor_1_opening",
-   "comment": "f32: Throttle plate from sensor 1 (25 a volt). A single reading outside the range is skipped. (item 847)",
+   "comment": "f32: Throttle plate from sensor 1 (25 a volt). One or two readings in a row outside the range are skipped, the third is used. (item 1705)",
    "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
-   "item": 847,
+   "item": 1705,
    "cluster": "sensor_heater_test_cells",
    "decoded_name": "plate_sensor_1_opening"
   },
@@ -165275,12 +165275,12 @@
   {
    "address": "0x0C496E",
    "kind": "rom",
-   "name": "rear_rise_steady_limit",
-   "comment": "u16: 78 (stock the same). Use: [A4F2] >= this in 0x083F8E rear_rise_steady. Seen in a comparison in the emulator. (item 871)",
+   "name": "rear_rise_give_up_limit",
+   "comment": "u16: 78 (stock the same). Use: [A4F2] >= this in 0x083F8E rear_rise_give_up. Seen in a comparison in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "rear_rise_steady_limit"
+   "decoded_name": "rear_rise_give_up_limit"
   },
   {
    "address": "0x0C4970",
@@ -165315,22 +165315,22 @@
   {
    "address": "0x0C4978",
    "kind": "rom",
-   "name": "rear_stuck_rich_fall_seen_rear_cut_pass_count_limit_1",
-   "comment": "u16: 16 (stock the same). Use: [A508] > this or 16 in 0x08477C rear_stuck_rich_fall_seen. [A508] = rear_cut_pass_count. Changing it changes the result in the emulator. (item 871)",
+   "name": "rear_stuck_rich_rebound_rear_cut_pass_count_limit_1",
+   "comment": "u16: 16 (stock the same). Use: [A508] > this or 16 in 0x08477C rear_stuck_rich_rebound. [A508] = rear_cut_pass_count. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "rear_stuck_rich_fall_seen_rear_cut_pass_count_limit_1"
+   "decoded_name": "rear_stuck_rich_rebound_rear_cut_pass_count_limit_1"
   },
   {
    "address": "0x0C497A",
    "kind": "rom",
-   "name": "rear_stuck_rich_fall_seen_rear_cut_pass_count_limit_2",
-   "comment": "u16: 16 (stock the same). Use: [A508] > 16 or this in 0x08477C rear_stuck_rich_fall_seen. [A508] = rear_cut_pass_count. Read from the bytes only. (item 871)",
+   "name": "rear_stuck_rich_rebound_rear_cut_pass_count_limit_2",
+   "comment": "u16: 16 (stock the same). Use: [A508] > 16 or this in 0x08477C rear_stuck_rich_rebound. [A508] = rear_cut_pass_count. Read from the bytes only. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "rear_stuck_rich_fall_seen_rear_cut_pass_count_limit_2"
+   "decoded_name": "rear_stuck_rich_rebound_rear_cut_pass_count_limit_2"
   },
   {
    "address": "0x0C497C",
@@ -171945,12 +171945,12 @@
   {
    "address": "0x0C538C",
    "kind": "rom",
-   "name": "rear_rise_steady_front_o2_lambda_lag_limit",
-   "comment": "f32: 0.0996 (stock the same). Use: this > |[6540] - [77C8]| in 0x083F8E rear_rise_steady. [6540] = front_o2_lambda_lag, [77C8] = cl_lambda_target_out. Changing it changes the result in the emulator. (item 871)",
+   "name": "rear_rise_give_up_front_o2_lambda_lag_limit",
+   "comment": "f32: 0.0996 (stock the same). Use: this > |[6540] - [77C8]| in 0x083F8E rear_rise_give_up. [6540] = front_o2_lambda_lag, [77C8] = cl_lambda_target_out. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "rear_rise_steady_front_o2_lambda_lag_limit"
+   "decoded_name": "rear_rise_give_up_front_o2_lambda_lag_limit"
   },
   {
    "address": "0x0C5390",
@@ -172055,22 +172055,22 @@
   {
    "address": "0x0C53B8",
    "kind": "rom",
-   "name": "rear_stuck_rich_fall_seen_rear_cut_volts_limit_1",
-   "comment": "f32: 1 (stock the same). Use: ([A51C] - [A504]) > this or 1 in 0x08477C rear_stuck_rich_fall_seen. [A51C] = rear_cut_volts, [A504] = rear_cut_lowest_volts. Changing it changes the result in the emulator. (item 871)",
+   "name": "rear_stuck_rich_rebound_rear_cut_volts_limit_1",
+   "comment": "f32: 1 (stock the same). Use: ([A51C] - [A504]) > this or 1 in 0x08477C rear_stuck_rich_rebound. [A51C] = rear_cut_volts, [A504] = rear_cut_lowest_volts. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "rear_stuck_rich_fall_seen_rear_cut_volts_limit_1"
+   "decoded_name": "rear_stuck_rich_rebound_rear_cut_volts_limit_1"
   },
   {
    "address": "0x0C53BC",
    "kind": "rom",
-   "name": "rear_stuck_rich_fall_seen_rear_cut_volts_limit_2",
-   "comment": "f32: 1 (stock the same). Use: ([A51C] - [A504]) > 1 or this in 0x08477C rear_stuck_rich_fall_seen. [A51C] = rear_cut_volts, [A504] = rear_cut_lowest_volts. Read from the bytes only. (item 871)",
+   "name": "rear_stuck_rich_rebound_rear_cut_volts_limit_2",
+   "comment": "f32: 1 (stock the same). Use: ([A51C] - [A504]) > 1 or this in 0x08477C rear_stuck_rich_rebound. [A51C] = rear_cut_volts, [A504] = rear_cut_lowest_volts. Read from the bytes only. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "rear_stuck_rich_fall_seen_rear_cut_volts_limit_2"
+   "decoded_name": "rear_stuck_rich_rebound_rear_cut_volts_limit_2"
   },
   {
    "address": "0x0C53C0",
@@ -186115,12 +186115,12 @@
   {
    "address": "0xFFFFA488",
    "kind": "ram",
-   "name": "rear_fall_time_value",
-   "comment": "u16: Worked out in 0x08340C rear_fall_time. = [A4B4]. Test: [A48A] >= it. Written by 0x08340C. (item 884)",
+   "name": "rear_fall_last_passes",
+   "comment": "u16: 32 ms passes of the last fall from 0.5 to 0.2 V. Written by 0x08340C. (item 1708)",
    "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
-   "item": 884,
+   "item": 1708,
    "cluster": "rear_sensor_cam_last_cells",
-   "decoded_name": "rear_fall_time_value"
+   "decoded_name": "rear_fall_last_passes"
   },
   {
    "address": "0xFFFFA490",
@@ -186185,12 +186185,12 @@
   {
    "address": "0xFFFFA4D5",
    "kind": "ram",
-   "name": "rear_rise_steady_value",
-   "comment": "u8: Worked out in 0x083F8E rear_rise_steady. Read by 0x083F48 through a pointer. Written by 0x083F8E. (item 884)",
+   "name": "rear_rise_give_up_flag",
+   "comment": "u8: 1 = the P013B rise test ends: lambda off target or load too low. Read by 0x083F48, written by 0x083F8E. (item 1708)",
    "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
-   "item": 884,
+   "item": 1708,
    "cluster": "rear_sensor_cam_last_cells",
-   "decoded_name": "rear_rise_steady_value"
+   "decoded_name": "rear_rise_give_up_flag"
   },
   {
    "address": "0xFFFFA4D6",
@@ -186255,12 +186255,12 @@
   {
    "address": "0xFFFFA4F2",
    "kind": "ram",
-   "name": "rear_rise_steady_passes",
-   "comment": "u16: Passes counted in 0x083F8E rear_rise_steady; back to 0 when its condition ends. Test: it >= 78 (0x0C496E rear_rise_steady_limit). Written by 0x083F8E. (item 884)",
+   "name": "rear_rise_give_up_passes",
+   "comment": "u16: Passes counted in 0x083F8E rear_rise_give_up; back to 0 when its condition ends. Test: it >= 78 (0x0C496E rear_rise_give_up_limit). Written by 0x083F8E. (item 884)",
    "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
    "item": 884,
    "cluster": "rear_sensor_cam_last_cells",
-   "decoded_name": "rear_rise_steady_passes"
+   "decoded_name": "rear_rise_give_up_passes"
   },
   {
    "address": "0xFFFFA4FF",
@@ -186325,12 +186325,12 @@
   {
    "address": "0xFFFFA50E",
    "kind": "ram",
-   "name": "rear_stuck_rich_fall_seen_flag",
-   "comment": "u8: 1 or 0, set in 0x08477C rear_stuck_rich_fall_seen. No direct reader found. Written by 0x08477C. (item 884)",
+   "name": "rear_stuck_rich_rebound_flag",
+   "comment": "u8: 1 = the rear voltage came back up by over 1 V in the cut. Read by 0x084870, written by 0x08477C. (item 1708)",
    "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
-   "item": 884,
+   "item": 1708,
    "cluster": "rear_sensor_cam_last_cells",
-   "decoded_name": "rear_stuck_rich_fall_seen_flag"
+   "decoded_name": "rear_stuck_rich_rebound_flag"
   },
   {
    "address": "0xFFFFA524",

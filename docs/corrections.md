@@ -21410,6 +21410,8 @@ Trace: `disassembly/analysis/blind_medium_sensors_trace.txt`. Checks: `scripts/t
 
 ## 1146. 974 of 1,249 "over / under" statements in the pages of single numbers hold when run on both sides of the number, none is wrong, 275 could not be reached — **CONFIRMS items 424 to 429; EMULATION; ANSWERS plan row 945; 2027-01-02; CHECKED BY RUNNING**
 
+> **The rest is done, and the check script was repaired:** item 1701.
+
 Trace: `disassembly/analysis/constants_sides_trace.txt`. Checks: `scripts/trace/constants_sides.py`.
 
 * **974 of 1,249** statements "cell over / under its number" in `docs/constants/` hold just under, on and just over the number. None is wrong. 275 were not reached.
@@ -21473,6 +21475,8 @@ Trace: `disassembly/analysis/faults_read_points_trace.txt`. Checks: `scripts/tra
 ---
 
 ## 1160. 263 of the last 276 "over / under" statements of docs/constants/ hold too; none is wrong, 13 were not reached — **CLOSES most of the open part of item 1146; EMULATION; ANSWERS plan row 961; 2027-01-02; EVERY STATEMENT RUN**
+
+> **The rest is done, and the check script was repaired:** item 1701.
 
 Trace: `disassembly/analysis/constants_sides_steered_trace.txt`. Checks: `scripts/trace/constants_sides_steered.py`.
 
@@ -21847,3 +21851,61 @@ Trace: `disassembly/analysis/fault_modes_in_a_log_trace.txt`. Use: `python3 scri
 * **Not visible:** ~~an intake air sensor code, and~~ the many codes that change nothing at the engine. (Intake air is visible: item 1726.)
 
 Not established: a real fault in a log. The search was tried on good logs with the numbers changed.
+
+---
+
+## 1602. The air path past the throttle in a pull: at most about 4 g/s goes backwards, which makes the mixture richer, never leaner — **ANSWERS plan row 573; ADDS to items 739 and 752; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL, AND CAR LOGS**
+
+Trace: `disassembly/analysis/air_path_under_boost_trace.txt`. Script: `scripts/trace/air_path_under_boost.py`.
+
+| 1.6 g/s at idle, a 3.8 mm hole | Goes back | Extra fuel if that air is lost to the outside |
+|---|---|---|
+| 10 psi boost | 2.7 g/s | +4.5 % at 3000 rpm, +1.8 % at 4500 |
+| 18 psi boost | 3.6 g/s | +5.7 % at 3000 rpm, +2.2 % at 4500, +1.7 % at 6000 |
+
+* **Most likely nothing is lost (inferred).** At idle the path draws air the sensor has already counted, so its far end is behind the sensor. In boost the air goes back there and is not counted twice: the mixture stays, the turbo moves about 2 % more.
+* **Timing:** 0.1 to 0.5° less, if the air is lost.
+* **Not settled by logs:** airflow in boost at the same rpm and pressure scatters by −1.3 to +4.4 g/s between summer days. The days since November lie between −2.0 and +3.4.
+* **What would settle it:** pulls on one day with the path clamped and open. The difference to look for is 2 % on the wideband.
+
+---
+
+## 1701. The last 54 "over / under" statements hold, each with its own cell; the 864 of the self-test page had never been run: 849 hold, none is wrong — **CLOSES items 1146 and 1160; CORRECTS their check scripts; EMULATION; ANSWERS plan row 971; 2027-01-02; EVERY STATEMENT RUN**
+
+Trace: `disassembly/analysis/constants_sides_by_caller_trace.txt`. Checks: `scripts/trace/constants_sides_by_caller.py` (54), the same with `self-tests` (864, about 5 minutes), with `--control` (12 wrong statements, none holds).
+
+* **The 13 never reached and the 41 run by hand:** all hold. They were run through their own callers, so the cell is proven too, not only the direction.
+* **A check that checked nothing:** since the lines were joined, `constants_sides.py` and `constants_sides_steered.py` read no statement and still said ALL PASS: the pages had got a name column. Both read either layout now and stop with an error when too few statements are found.
+* **`docs/constants/self-tests.md`** came from another line and was never run: 849 of 864 hold, 1 for the direction only, 14 not reached, 0 wrong.
+* **No tune number moves.**
+
+---
+
+## 1705. The system layer read blind: 109 of 118 functions agree, four sentences were wrong (2027-01-02)
+
+Row 970. Four readers had only the listing and the ROM numbers; then compared with the labels. `disassembly/analysis/blind_system_layer_trace.txt`, `scripts/trace/blind_system_layer.py` (10 checks, all pass).
+
+* **No number in the tune moves.**
+* **`0x00D658`, throttle plate sensors:** a reading outside the limits is held back only twice in a row. From the third pass on the bad reading is used (observed in the emulator). The label said bad ones are never stored.
+* **`0x00157A`** (flash loader, following frame): 0 = complete, -2 = more to come. The label had them the wrong way round.
+* **`0x004826`** prepares A/D converters, it is no serial set-up. **`0x006642`** reads an event counter, no timer pin. Nothing calls either.
+* **Completed:** `0x00E2FC`, `0x00C3DA`, `0x009F72`, `0x007368`, `0x000344`.
+* **Not covered:** the access-lock functions, left out on purpose. Chip register roles are partly from memory.
+
+---
+
+## 1708. The fault tests, fault memory and scan tool code read blind: 220 of 237 functions agree, five sentences were wrong (2027-01-02)
+
+Row 969. Ten readers had only the listing and the ROM numbers; then compared with the labels. `disassembly/analysis/blind_fault_tests_trace.txt`, `scripts/trace/blind_fault_tests.py` (12 checks, all pass).
+
+* **No number in the tune moves.**
+* **`0x08B11E`, P0411:** sets when the air flow is over its limit, not under. The code is off in the tune.
+* **`0x083F8E`:** byte `[A4D5]` = 1 ends the rise test of the rear sensor (P013B): after 5 s of waiting, the first pass with the front lambda 0.1 off target or the load under 0.22 to 0.25. The label had it as the good state.
+* **`0x08340C`:** u16 `[A488]` is the last fall time, `[A48A]` the smallest. They were swapped in the label; the cell to log stays `0xFFFFA48A`.
+* **`0x08477C`:** marks a rear voltage that comes back up by over 1 V, not a fall.
+* **`0x09CA18`:** picks a refusal code but never sends it.
+* **Completed:** `0x084870`, `0x08C578`, `0x08C84C`, `0x08804A`, `0x08F0E2`, `0x081626`, `0x09F0BC`, `0x094542`, `0x09CB88`, `0x09A2E4`, `0x092F1A`, `0x098FE4`.
+* **P2135 and P1160 need no unbroken row of bad readings.** They add up; for P2135 only 6 good calls in a row start the count again.
+* **Not covered:** `0x099E64`, left out on purpose.
+
+---

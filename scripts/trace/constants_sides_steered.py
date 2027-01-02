@@ -106,6 +106,7 @@ LEFT = os.path.join(H, 'constants_sides_left.txt')       # the rows item 1146 le
 
 if __name__ == '__main__':
     left = {tuple(l.split()) for l in open(LEFT)}; R = [r for r in C.rows() if (f'0x{r[1]:06X}', r[2], r[3], r[4], f'{r[5]:04X}') in left]
+    assert len(R) >= 270, 'only %d of the 276 statements found in docs/constants/' % len(R)
     with get_context('fork').Pool(4) as p: o = p.map(test, R, chunksize=2)
     n = collections.Counter(x[1] for x in o); print(f'{len(R)} statements left by item 1146, now with the branches steered: {dict(n)}')
     for x in o:

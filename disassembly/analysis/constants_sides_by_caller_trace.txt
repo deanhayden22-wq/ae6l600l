@@ -1,0 +1,84 @@
+====================================================================================================================
+THE LAST OVER AND UNDER STATEMENTS, AND THE PAGE OF SELF-TEST NUMBERS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 103 row 971, corrections item 1701)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Method         : scripts/trace/constants_sides_by_caller.py (54 statements), the same with self-tests (864), the same with --control
+Builds on      : items 871, 1146, 1160
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 971): do the 13 statements nobody reached hold, and do the 41 that were run by hand use the cell that is written there?
+
+YES, all 54.  Each was run just under, on and just over its number with the cell read from its own address.
+FOUND ON THE WAY: the page self-tests.md (864 statements) had never been run at all, and the two older check scripts said ALL PASS over an empty list.
+  self-tests.md: 849 hold, 1 holds for the direction only, 14 not reached, 0 wrong.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+These functions get a list of pointers, or the value itself, from their caller.  Run alone they read address 0.  Here each is entered with the registers its caller
+loads, or through the caller itself, up to three levels up.  Branches are steered to the call, then to the instruction that loads the number, then, where another
+condition stands between, to the compare.  The compare itself is never touched.
+
+WHY THE OLD CHECKS WERE EMPTY.  Since the night's lines were joined the tables in docs/constants/ have a column with names before the type.  constants_sides.py took the
+name for the type and kept no statement.  Now it finds the type in either layout and stops with an error under 1,000 statements; constants_sides_steered.py stops under 270.
+
+====================================================================================================================
+OBSERVED: the 54
+====================================================================================================================
+    left by items 1146 and 1160: 13 not reached, 41 only with the value in a register
+    54 statements: {'holds': 54}
+    how reached: {'through 1 caller(s)': 41, 'with the registers of its caller': 10, 'directly': 3}
+    ALL PASS
+
+    control: a cell that is not theirs, and the relation turned round
+    control: 12 wrong statements, 0 hold
+    ALL PASS
+
+====================================================================================================================
+OBSERVED: self-tests.md, in two halves
+====================================================================================================================
+    432 statements: {'holds': 424, 'not reached': 7, 'direction only': 1}
+    how reached: {'branches steered': 106, 'branches at random': 270, 'with the registers of its caller': 36, 'directly': 4, 'through 1 caller(s)': 6, 'through 2 caller(s)': 2}
+        not reached 0x0C47A1 u8 cell >= [A494] ['0x836ce'] the number is not loaded by its own address
+        not reached 0x0C47A2 u8 cell >= [A4B9] ['0x836ce'] the number is not loaded by its own address
+        not reached 0x0C47A4 u8 cell >= [A4F8] ['0x8406e'] the number is not loaded by its own address
+        not reached 0x0C4970 u16 cell > [A4D2] ['0x8406e'] the number is not loaded by its own address
+        not reached 0x0C4972 u16 cell >= [A4F6] ['0x8406e'] the number is not loaded by its own address
+        not reached 0x0C49CE u16 cell >= [9692] ['0x6ec64'] the number is not loaded by its own address
+        not reached 0x0C52D0 f32 cell > [A3E8] ['0x81626'] the number is not loaded by its own address
+        direction only 0x0D8A7C u16 cell >= [9570] ['0x6c00a'] the value put into a register by hand
+    ALL PASS
+
+    432 statements: {'holds': 425, 'not reached': 7}
+    how reached: {'branches at random': 284, 'with the registers of its caller': 31, 'through 1 caller(s)': 14, 'branches steered': 87, 'through 2 caller(s)': 2, 'directly': 7}
+        not reached 0x0C47A2 u8 cell >= [A4B8] ['0x836ce'] the number is not loaded by its own address
+        not reached 0x0C47A3 u8 cell >= [A4D4] ['0x8406e'] the number is not loaded by its own address
+        not reached 0x0C4972 u16 cell >= [A4F4] ['0x8406e'] the number is not loaded by its own address
+        not reached 0x0C49D0 u16 cell >= [9694] ['0x6ec64'] the number is not loaded by its own address
+        not reached 0x0C52CC f32 it > [A3E4] ['0x81626'] the number is not loaded by its own address
+        not reached 0x0C5374 f32 it > [A4E0] ['0x83b6c', '0x8406e'] the row names both sides, one for each function; only the other one was met
+        not reached 0x0D8A76 u16 cell >= [957A] ['0x6c00a'] number loaded, no compare with that cell seen
+    ALL PASS
+
+====================================================================================================================
+SAMPLE OF THE BYTES (rev limit for the cam angle filter)
+====================================================================================================================
+061922: D278  mov.l @(0x061B04),r2          ; = 0x000D9FB4
+061924: F828  fmov.s @r2,fr8
+061926: F8E5  fcmp/gt fr14,fr8              ; number > [6624]
+061928: 8B02  bf 0x061930
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- A statement says which side leads where.  It does not say how often the car gets there.
+- The 14 not reached and the one of 0x06C00A stand in the list above.  Most take the number from a list in RAM or sit behind a jump table (inferred).
+- The names of the numbers are not tested here.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

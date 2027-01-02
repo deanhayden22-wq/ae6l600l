@@ -342,12 +342,12 @@
 | `0x0C4968` | rear_rise_allowed_rear_rise_heater_warm_passes_limit | u16 | 0 | same | [A4EC] >= **it** | `0x083ADC` rear_rise_allowed |
 | `0x0C496A` | rear_rise_allowed_rear_rise_heater_on_passes_limit | u16 | 0 | same | [A4EE] >= **it** | `0x083ADC` rear_rise_allowed |
 | `0x0C496C` | rear_rise_arm_cut_lean_passes_limit | u16 | 78 | same | [A3E0] >= **it** | `0x083EC0` rear_rise_arm |
-| `0x0C496E` | rear_rise_steady_limit | u16 | 78 | same | [A4F2] >= **it** | `0x083F8E` rear_rise_steady |
+| `0x0C496E` | rear_rise_give_up_limit | u16 | 78 | same | [A4F2] >= **it** | `0x083F8E` rear_rise_give_up |
 | `0x0C4970` | rear_rise_verdict_rear_rise_passes_limit | u16 | 65535 | same | [A4D2] > **it**<br>[A4DE] = word(**it**) or word(?) | `0x08406E` rear_rise_verdict |
 | `0x0C4972` | rear_rise_verdict_rear_rise_passes_still_low_limit | u16 | 1875 | same | [A4F4] >= **it**<br>[A4F6] >= **it** | `0x08406E` rear_rise_verdict |
 | `0x0C4976` | rear_stuck_rich_arm_rear_cut_plain_fuel_passes_limit | u16 | 156 | same | [A516] >= **it** | `0x08447A` rear_stuck_rich_arm |
-| `0x0C4978` | rear_stuck_rich_fall_seen_rear_cut_pass_count_limit_1 | u16 | 16 | same | [A508] > **it** or 16 | `0x08477C` rear_stuck_rich_fall_seen |
-| `0x0C497A` | rear_stuck_rich_fall_seen_rear_cut_pass_count_limit_2 | u16 | 16 | same | [A508] > 16 or **it** | `0x08477C` rear_stuck_rich_fall_seen |
+| `0x0C4978` | rear_stuck_rich_rebound_rear_cut_pass_count_limit_1 | u16 | 16 | same | [A508] > **it** or 16 | `0x08477C` rear_stuck_rich_rebound |
+| `0x0C497A` | rear_stuck_rich_rebound_rear_cut_pass_count_limit_2 | u16 | 16 | same | [A508] > 16 or **it** | `0x08477C` rear_stuck_rich_rebound |
 | `0x0C497C` | rear_stuck_rich_verdict_rear_cut_pass_count_limit_high | u16 | 156 | same | [A508] > **it** or 94 | `0x084870` rear_stuck_rich_verdict |
 | `0x0C497E` | rear_stuck_rich_verdict_rear_cut_pass_count_limit_low | u16 | 94 | same | [A508] > 156 or **it** | `0x084870` rear_stuck_rich_verdict |
 | `0x0C4980` | rear_stuck_rich_verdict_limit_low | u16 | 125 | same | [A50A] > **it** or 250<br>[A514] = word(**it**) or word(**it** or 250) | `0x084870` rear_stuck_rich_verdict |
@@ -914,7 +914,7 @@
 | `0x0C5380` | rear_rise_zone_rear_rise_volts_limit_4 | f32 | 0.3 | same | [A4E0] > **it** | `0x083B6C` rear_rise_zone |
 | `0x0C5384` | rear_rise_jump_limit | f32 | 0.1 | same | **it** > \|[A4C4] - [A4E8]\| | `0x083DF0` rear_rise_jump_check |
 | `0x0C5388` | rear_rise_jump_rear_rise_largest_limit | f32 | 0.1 | same | **it** > ([A4C8] - [A4CC]) | `0x083DF0` rear_rise_jump_check |
-| `0x0C538C` | rear_rise_steady_front_o2_lambda_lag_limit | f32 | 0.0996 | same | **it** > \|[6540] - [77C8]\| | `0x083F8E` rear_rise_steady |
+| `0x0C538C` | rear_rise_give_up_front_o2_lambda_lag_limit | f32 | 0.0996 | same | **it** > \|[6540] - [77C8]\| | `0x083F8E` rear_rise_give_up |
 | `0x0C5390` | rear_stuck_rich_arm_rear_cut_volts_limit_high | f32 | 0.55 | same | [A51C] > **it** or 0.1 | `0x08447A` rear_stuck_rich_arm |
 | `0x0C5394` | rear_stuck_rich_arm_rear_cut_volts_limit_low | f32 | 0.1 | same | [A51C] > 0.55 or **it** | `0x08447A` rear_stuck_rich_arm |
 | `0x0C5398` | rear_stuck_rich_arm_rpm_limit_1 | f32 | 1600 | same | [6624] > **it** or 1600 | `0x08447A` rear_stuck_rich_arm |
@@ -925,8 +925,8 @@
 | `0x0C53AC` | rear_stuck_rich_arm_coolant_limit_low | f32 | 0 | same | [6350] > 70 or **it** | `0x08447A` rear_stuck_rich_arm |
 | `0x0C53B0` | rear_stuck_rich_count_rear_cut_volts_limit_1 | f32 | 0.5 | same | [A51C] > **it** or 0.5 | `0x0846BE` rear_stuck_rich_count |
 | `0x0C53B4` | rear_stuck_rich_count_rear_cut_volts_limit_2 | f32 | 0.5 | same | [A51C] > 0.5 or **it** | `0x0846BE` rear_stuck_rich_count |
-| `0x0C53B8` | rear_stuck_rich_fall_seen_rear_cut_volts_limit_1 | f32 | 1 | same | ([A51C] - [A504]) > **it** or 1 | `0x08477C` rear_stuck_rich_fall_seen |
-| `0x0C53BC` | rear_stuck_rich_fall_seen_rear_cut_volts_limit_2 | f32 | 1 | same | ([A51C] - [A504]) > 1 or **it** | `0x08477C` rear_stuck_rich_fall_seen |
+| `0x0C53B8` | rear_stuck_rich_rebound_rear_cut_volts_limit_1 | f32 | 1 | same | ([A51C] - [A504]) > **it** or 1 | `0x08477C` rear_stuck_rich_rebound |
+| `0x0C53BC` | rear_stuck_rich_rebound_rear_cut_volts_limit_2 | f32 | 1 | same | ([A51C] - [A504]) > 1 or **it** | `0x08477C` rear_stuck_rich_rebound |
 | `0x0C53C0` | rear_stuck_lean_arm_rear_lean_test_volts_limit_1 | f32 | 0.15 | same | **it** or 0.15 > [A530] | `0x084B1A` rear_stuck_lean_arm |
 | `0x0C53C4` | rear_stuck_lean_arm_rear_lean_test_volts_limit_2 | f32 | 0.15 | same | 0.15 or **it** > [A530] | `0x084B1A` rear_stuck_lean_arm |
 | `0x0C53C8` | rear_stuck_lean_arm_rpm_limit_1 | f32 | 500 | same | [6624] > **it** or 500 | `0x084B1A` rear_stuck_lean_arm |

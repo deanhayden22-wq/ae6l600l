@@ -39,16 +39,22 @@ class Probe(E.Emu):
         return r
 
 
+TYPES = ('f32', 'u8', 's8', 'u16', 's16', 'u32', 's32')
+
+
 def rows():
     out = []
     for f in sorted(glob.glob('docs/constants/*.md')):
         for l in open(f, encoding='utf-8'):
             if not l.startswith('| `0x0'): continue
             p = l.rstrip('\n').split(' | '); a = int(p[0].strip('| `'), 16); fn = [int(x, 16) for x in re.findall(r'`(0x[0-9A-F]{6})`', p[-1])]
-            for u in ' | '.join(p[4:-1]).split('<br>'):
+            k = 1 if p[1] in TYPES else 2; typ = p[k]               # since item 1162 was joined the pages have a name column before the type
+            if typ not in TYPES: continue
+            for u in ' | '.join(p[k + 3:-1]).split('<br>'):
                 m = re.fullmatch(r'\*\*it\*\* (>=|>) \[(\w{4})\]', u.strip()); k = re.fullmatch(r'\[(\w{4})\] (>=|>) \*\*it\*\*', u.strip())
-                if m: out.append((os.path.basename(f), a, p[1], 'it', m[1], int(m[2], 16), fn))
-                elif k: out.append((os.path.basename(f), a, p[1], 'cell', k[2], int(k[1], 16), fn))
+                if m: out.append((os.path.basename(f), a, typ, 'it', m[1], int(m[2], 16), fn))
+                elif k: out.append((os.path.basename(f), a, typ, 'cell', k[2], int(k[1], 16), fn))
+    assert len(out) > 1000, 'docs/constants/ has another layout: only %d statements read' % len(out)
     return out
 
 
