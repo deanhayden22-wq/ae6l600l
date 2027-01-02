@@ -17092,3 +17092,14 @@ Trace: `disassembly/analysis/mixture_where_it_knocks_trace.txt`. Checks: `script
 
 * **FFB 14.3 and leaner:** 1 knock in 4.8 minutes; **13 to 14.3:** 18 in 32; **under 13:** 24 in 57.
 * **So** an earlier switch to open loop has almost nothing to act on.
+
+---
+
+## 1237. While load rises the injectors give 0.4 to 2 % more fuel than in steady driving at the same pressure, yet the mixture is 1.4 to 7 % lean: the fuel is not late, part of it stays in the port — **CAR LOGS; ANSWERS plan row 1237; SUPPORTS the inference of item 927; ADDS to item 1229; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/late_fuel_or_walls_trace.txt`. Checks: `scripts/trace/late_fuel_or_walls.py` (1, PASS).
+
+* **Injected fuel at equal rpm and pressure:** +0.4, +1.0 and +2.0 % with load rising 0.02 to 0.05, 0.05 to 0.1 and over 0.1 in 0.28 s.
+* **Mixture in the same rows:** 1.4, 3.7 and 7.0 % lean.
+* **Not the cause:** the lag of the ECU load (item 909).
+* **Inferred:** fuel on the port walls.
