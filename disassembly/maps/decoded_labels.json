@@ -91851,12 +91851,12 @@
   {
    "address": "0xFFFF8318",
    "kind": "ram",
-   "name": "spark_mode_copy_8318",
-   "comment": "u8: copy of [7E88] (follows it in 100% of the runs of 0x047468). Written by 0x047018, 0x0471E8, 0x047468; read by 0x047604. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "spark_mode_copy_8318"
+   "name": "spark_mode_in_use",
+   "comment": "u8: Spark output mode [7E88], as the spark driver took it over at the last re-arm. Written by 0x047018, 0x0471E8, 0x047468. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "spark_mode_in_use"
   },
   {
    "address": "0xFFFF831A",
@@ -92081,12 +92081,12 @@
   {
    "address": "0xFFFF857C",
    "kind": "ram",
-   "name": "cam_low_result_step_limit_857C",
-   "comment": "32 bit: result of max(). Written by 0x04FAC8; read by 0x04FAA8. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_low_result_step_limit_857C"
+   "name": "request_blend_slow",
+   "comment": "f32: Goes in small steps to 1 while [8580] = 1, else to 0. Written by 0x04FAC8. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "request_blend_slow"
   },
   {
    "address": "0xFFFF8584",
@@ -92271,12 +92271,12 @@
   {
    "address": "0xFFFF85D6",
    "kind": "ram",
-   "name": "request_second_tip_in_latch_timer_85D6",
-   "comment": "u8: steps down by 1. Written by 0x04F9D8; used only there. Trace requested_torque_trace.txt: \"[85D6] = ROM byte 0x0D617B (13)                                 reload\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_second_tip_in_latch_timer_85D6"
+   "name": "second_tip_in_wait",
+   "comment": "u8: Passes until a rise counts as a second tip-in: 13 while the request is 0 or the overrun cut is at tier 5 or more, then down to 0. Written by 0x04F9D8. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "second_tip_in_wait"
   },
   {
    "address": "0xFFFF85D8",
@@ -92721,62 +92721,62 @@
   {
    "address": "0xFFFF86C8",
    "kind": "ram",
-   "name": "request_rise_limits_by_gear_table_86C8",
-   "comment": "32 bit: result of table 0x0AEF54. Written by 0x04F6E8; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_rise_limits_by_gear_table_86C8"
+   "name": "rise_step_1_by_rpm",
+   "comment": "f32: Part of rise threshold 1, by rpm. Written by 0x04F6E8. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "rise_step_1_by_rpm"
   },
   {
    "address": "0xFFFF86CC",
    "kind": "ram",
-   "name": "request_rise_limits_by_gear_table_86CC",
-   "comment": "32 bit: result of table 0x0AEF78. Written by 0x04F6E8; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_rise_limits_by_gear_table_86CC"
+   "name": "rise_step_2_by_rpm",
+   "comment": "f32: The same for threshold 2. Written by 0x04F6E8. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "rise_step_2_by_rpm"
   },
   {
    "address": "0xFFFF86D0",
    "kind": "ram",
-   "name": "request_rise_limits_by_gear_table_86D0",
-   "comment": "32 bit: result of table 0x0AE79C. Written by 0x04F6E8; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_rise_limits_by_gear_table_86D0"
+   "name": "rise_step_1_by_speed",
+   "comment": "f32: Part of rise step 1, by road speed. Written by 0x04F6E8. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "rise_step_1_by_speed"
   },
   {
    "address": "0xFFFF86D4",
    "kind": "ram",
-   "name": "request_rise_limits_by_gear_table_86D4",
-   "comment": "32 bit: result of table 0x0AE7B0. Written by 0x04F6E8; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_rise_limits_by_gear_table_86D4"
+   "name": "rise_step_2_by_speed",
+   "comment": "f32: The same for step 2. Written by 0x04F6E8. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "rise_step_2_by_speed"
   },
   {
    "address": "0xFFFF86D8",
    "kind": "ram",
-   "name": "request_rise_limits_by_gear_table_86D8",
-   "comment": "32 bit: result of table 0x0AEF6C. Written by 0x04F6E8; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_rise_limits_by_gear_table_86D8"
+   "name": "rise_step_1_by_pedal",
+   "comment": "f32: Part of threshold 1, by pedal percent [8584]. Written by 0x04F6E8. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "rise_step_1_by_pedal"
   },
   {
    "address": "0xFFFF86DC",
    "kind": "ram",
-   "name": "request_rise_limits_by_gear_table_86DC",
-   "comment": "32 bit: result of table 0x0AEF90. Written by 0x04F6E8; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_rise_limits_by_gear_table_86DC"
+   "name": "rise_step_2_by_pedal",
+   "comment": "f32: The same for threshold 2. Written by 0x04F6E8. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "rise_step_2_by_pedal"
   },
   {
    "address": "0xFFFF86E0",
@@ -92831,52 +92831,52 @@
   {
    "address": "0xFFFF86F4",
    "kind": "ram",
-   "name": "request_rise_limits_by_gear_table_86F4",
-   "comment": "32 bit: result of table 0x0AF210. Written by 0x04F6E8; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_rise_limits_by_gear_table_86F4"
+   "name": "rise_factor_1_second_tip_in",
+   "comment": "f32: Factor for a second tip-in, by gear. 1.0 when [85D8] = 0. Written by 0x04F6E8. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "rise_factor_1_second_tip_in"
   },
   {
    "address": "0xFFFF86F8",
    "kind": "ram",
-   "name": "request_rise_limits_by_gear_table_86F8",
-   "comment": "32 bit: result of table 0x0AF210. Written by 0x04F6E8; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_rise_limits_by_gear_table_86F8"
+   "name": "rise_factor_2_second_tip_in",
+   "comment": "f32: The same for threshold 2. Written by 0x04F6E8. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "rise_factor_2_second_tip_in"
   },
   {
    "address": "0xFFFF86FC",
    "kind": "ram",
-   "name": "request_rise_limits_by_gear_table_86FC",
-   "comment": "32 bit: result of table 0x0AF210. Written by 0x04F6E8; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_rise_limits_by_gear_table_86FC"
+   "name": "rise_factor_mode_steps",
+   "comment": "f32: Factor for one SI-DRIVE mode. 1.0 on this car (item 120). Written by 0x04F6E8. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "rise_factor_mode_steps"
   },
   {
    "address": "0xFFFF8700",
    "kind": "ram",
-   "name": "request_rise_limits_by_gear_table_8700",
-   "comment": "32 bit: result of table 0x0AF210. Written by 0x04F6E8; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_rise_limits_by_gear_table_8700"
+   "name": "rise_factor_mode_threshold_1",
+   "comment": "f32: The same for threshold 1: 1.0. Written by 0x04F6E8. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "rise_factor_mode_threshold_1"
   },
   {
    "address": "0xFFFF8704",
    "kind": "ram",
-   "name": "request_rise_limits_by_gear_table_8704",
-   "comment": "32 bit: result of table 0x0AF210. Written by 0x04F6E8; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_rise_limits_by_gear_table_8704"
+   "name": "rise_factor_mode_threshold_2",
+   "comment": "f32: The same for threshold 2: 1.0. Written by 0x04F6E8. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "rise_factor_mode_threshold_2"
   },
   {
    "address": "0xFFFF8708",
@@ -93071,12 +93071,12 @@
   {
    "address": "0xFFFF873B",
    "kind": "ram",
-   "name": "torque_request_block_init_flag_873B",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x04F574; read by 0x0BCD46, 0x0BCEA4. Trace base_timing_trace.txt: \"0x0BCEA4(0), 0x0BCD46(0);  byte [873B] = 1\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "torque_request_block_init_flag_873B"
+   "name": "request_block_ready",
+   "comment": "u8: 1 = the block of the torque request has been set up since the start. Written by 0x04F574. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "request_block_ready"
   },
   {
    "address": "0xFFFF873C",
@@ -93371,12 +93371,12 @@
   {
    "address": "0xFFFF87C4",
    "kind": "ram",
-   "name": "idle_air_demand_limits_clear_87C4",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x04FD8E; read by 0x04FE00, 0x052084. Trace throttle_plate_trace.txt: \"0x04FD8E: [87C4] = 0x0AE88C([6350]);  [87C8] = 0x0AE8A0([6350]).\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_demand_limits_clear_87C4"
+   "name": "idle_air_least_total",
+   "comment": "f32: Least idle air in total, by coolant: 0 in every cell, so no limit. Written by 0x04FD8E. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_air_least_total"
   },
   {
    "address": "0xFFFF87CC",
@@ -93481,22 +93481,22 @@
   {
    "address": "0xFFFF88E8",
    "kind": "ram",
-   "name": "neutral_switch_copy_88E8",
-   "comment": "u8: copy of [65C0] (follows it in 60% of the runs of 0x050222). Written by 0x0500E4, 0x0500E8, 0x050222; used only there. Trace throttle_plate_trace.txt: \"[88E8] = [65C0];  [88E9] = [8970]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "neutral_switch_copy_88E8"
+   "name": "neutral_last_pass_base_air",
+   "comment": "u8: Neutral switch [65C0] of the last pass, for the base idle air. Written by 0x0500E4, 0x0500E8, 0x050222. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "neutral_last_pass_base_air"
   },
   {
    "address": "0xFFFF88E9",
    "kind": "ram",
-   "name": "idle_target_state_copy_88E9",
-   "comment": "u8: copy of [8970] (follows it in 60% of the runs of 0x050222). Written by 0x0500E4, 0x0500E8, 0x050222; used only there. Trace throttle_plate_trace.txt: \"[88E8] = [65C0];  [88E9] = [8970]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_target_state_copy_88E9"
+   "name": "idle_state_last_pass_base_air",
+   "comment": "u8: Idle state [8970] of the last pass, for the base idle air. Written by 0x0500E4, 0x0500E8, 0x050222. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_state_last_pass_base_air"
   },
   {
    "address": "0xFFFF88F0",
@@ -93511,12 +93511,12 @@
   {
    "address": "0xFFFF88FC",
    "kind": "ram",
-   "name": "min_idle_air_target_and_slew_table_88FC",
-   "comment": "32 bit: result of table 0x0AF090. Written by 0x050720; used only there. Trace throttle_plate_trace.txt: \"MECHANISM  T  = 0x0AF090(+4 = [6624], +8 = [6350]);  [88FC] = T          def 'Idle Airflow Min Target Decel Adder'\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "min_idle_air_target_and_slew_table_88FC"
+   "name": "decel_floor_air",
+   "comment": "f32: Value of \"Idle Airflow Min Target Decel Adder\" at this rpm and coolant. Off idle this is the air that opens the plate beside the pedal. New every 64 ms. Written by 0x050720. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "decel_floor_air"
   },
   {
    "address": "0xFFFF8900",
@@ -93571,12 +93571,12 @@
   {
    "address": "0xFFFF890B",
    "kind": "ram",
-   "name": "neutral_switch_copy_890B",
-   "comment": "u8: copy of [65C0] (follows it in 60% of the runs of 0x050A24). Written by 0x0508AA, 0x050A24; used only there. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [8906] [8908] := 0xFFFF, [890B] := neutral switch.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "neutral_switch_copy_890B"
+   "name": "neutral_last_pass_idle_enable",
+   "comment": "u8: Neutral switch of the last pass, for the idle enable. Written by 0x0508AA, 0x050A24. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "neutral_last_pass_idle_enable"
   },
   {
    "address": "0xFFFF8911",
@@ -93591,12 +93591,12 @@
   {
    "address": "0xFFFF8912",
    "kind": "ram",
-   "name": "idle_feedback_enable_50A5A_timer_8912",
-   "comment": "u16: steps down by 1. Written by 0x050A48, 0x050A5A; read by 0x050720, 0x051BCE, 0x051C6A and 6 more. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [8912] := 8, three counters := 0xFFFF.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_feedback_enable_50A5A_timer_8912"
+   "name": "idle_work_countdown",
+   "comment": "u16: Counts 8 to 1. Idle control does its work on the pass with 8: every 64 ms. Written by 0x050A48, 0x050A5A. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_work_countdown"
   },
   {
    "address": "0xFFFF8914",
@@ -93611,22 +93611,22 @@
   {
    "address": "0xFFFF8918",
    "kind": "ram",
-   "name": "idle_feedback_enable_50A5A_count_8918",
-   "comment": "u16: steps up by 1. Written by 0x050A48, 0x050A5A; used only there. Trace idle_speed_trace.txt: \"CONTRACT   word [8912] = cal 0x0D6218 (8);  words [891A] = [8916] = [8918] = 0xFFFF.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_feedback_enable_50A5A_count_8918"
+   "name": "throttle_shut_passes",
+   "comment": "u16: Passes with the accelerator-released flag [85D7] on. Written by 0x050A48, 0x050A5A. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "throttle_shut_passes"
   },
   {
    "address": "0xFFFF891A",
    "kind": "ram",
-   "name": "idle_feedback_enable_50A5A_count_891A",
-   "comment": "u16: steps up by 1. Written by 0x050A48, 0x050A5A; used only there. Trace idle_speed_trace.txt: \"CONTRACT   word [8912] = cal 0x0D6218 (8);  words [891A] = [8916] = [8918] = 0xFFFF.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_feedback_enable_50A5A_count_891A"
+   "name": "passes_since_overrun_cut",
+   "comment": "u16: Passes of 8 ms since the overrun cut ended. Written by 0x050A48, 0x050A5A. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "passes_since_overrun_cut"
   },
   {
    "address": "0xFFFF891C",
@@ -93671,12 +93671,12 @@
   {
    "address": "0xFFFF8924",
    "kind": "ram",
-   "name": "idle_target_state_table_floors_table_8924",
-   "comment": "32 bit: result of table 0x0AEB98. Written by 0x050E0C; read by 0x052644, 0x053124. Trace idle_speed_trace.txt: \"else:       [8924] = [892C]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_target_state_table_floors_table_8924"
+   "name": "idle_target_after_ramp",
+   "comment": "f32: Idle target from the tables, after its ramp. Written by 0x050E0C. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_target_after_ramp"
   },
   {
    "address": "0xFFFF8928",
@@ -93691,12 +93691,12 @@
   {
    "address": "0xFFFF892C",
    "kind": "ram",
-   "name": "idle_target_state_table_floors_table_892C",
-   "comment": "32 bit: result of table 0x0AEB98. Written by 0x050E0C; used only there. Trace idle_speed_trace.txt: \"any other s:                 no lookup; the previous [892C] is kept\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_target_state_table_floors_table_892C"
+   "name": "idle_target_table",
+   "comment": "f32: Idle target of this idle state, by coolant. Written by 0x050E0C. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_target_table"
   },
   {
    "address": "0xFFFF8930",
@@ -93711,12 +93711,12 @@
   {
    "address": "0xFFFF8934",
    "kind": "ram",
-   "name": "idle_offset_8934_clear_8934",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x0518BE; read by 0x050DE2, 0x050E0C, 0x0517A0. Trace idle_speed_trace.txt: \"[8934] = v if ([5DB9] == 1 and [5BE3] == 0) else 0.0\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_offset_8934_clear_8934"
+   "name": "idle_target_aircon_offset",
+   "comment": "f32: Offset of the idle target for the air conditioning: 0 in this tune. Written by 0x0518BE. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_target_aircon_offset"
   },
   {
    "address": "0xFFFF8938",
@@ -93781,12 +93781,12 @@
   {
    "address": "0xFFFF8964",
    "kind": "ram",
-   "name": "idle_target_sequencer_limit_8964",
-   "comment": "32 bit: result of max(). Written by 0x050DE2, 0x0517A0; read by 0x052644, 0x053124. Trace idle_speed_trace.txt: \"[895C] = v;  [8964] = [895C]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_target_sequencer_limit_8964"
+   "name": "idle_target_second_copy",
+   "comment": "f32: The same value as the idle target [895C]. Written by 0x050DE2, 0x0517A0. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_target_second_copy"
   },
   {
    "address": "0xFFFF896C",
@@ -93871,22 +93871,22 @@
   {
    "address": "0xFFFF8978",
    "kind": "ram",
-   "name": "idle_target_state_table_floors_table_8978",
-   "comment": "32 bit: result of table 0x0AEB0C. Written by 0x050E0C; used only there. Trace idle_speed_trace.txt: \"[8978] = step = lookup(record, [6350])\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_target_state_table_floors_table_8978"
+   "name": "idle_target_step",
+   "comment": "f32: Most the idle target may move in a pass, by coolant. Written by 0x050E0C. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_target_step"
   },
   {
    "address": "0xFFFF897C",
    "kind": "ram",
-   "name": "idle_target_state_table_floors_count_897C",
-   "comment": "u16: steps up by 1. Written by 0x050DCC, 0x050E0C; used only there. Trace idle_speed_trace.txt: \"CONTRACT   words [897C] = [8986] = [897E] = 0xFFFF;  bytes [8970] = [8971] = 1.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_target_state_table_floors_count_897C"
+   "name": "passes_since_steering_air",
+   "comment": "u16: Passes since [8A74] = 1, the wheel being turned. Written by 0x050DCC, 0x050E0C. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "passes_since_steering_air"
   },
   {
    "address": "0xFFFF8980",
@@ -93921,22 +93921,22 @@
   {
    "address": "0xFFFF8986",
    "kind": "ram",
-   "name": "idle_target_low_battery_8944_count_8986",
-   "comment": "u16: steps up by 1. Written by 0x050DCC, 0x051558; used only there. Trace idle_speed_trace.txt: \"CONTRACT   words [897C] = [8986] = [897E] = 0xFFFF;  bytes [8970] = [8971] = 1.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_target_low_battery_8944_count_8986"
+   "name": "passes_since_low_battery",
+   "comment": "u16: Passes since the battery was last low for long. Until 37,500 (5 minutes) the idle floor of 800 rpm for a low battery stays on. Written by 0x050DCC, 0x051558. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "passes_since_low_battery"
   },
   {
    "address": "0xFFFF8988",
    "kind": "ram",
-   "name": "idle_target_low_battery_8944_count_8988",
-   "comment": "u16: steps up by 1. Written by 0x051558; used only there. Trace idle_speed_trace.txt: \"if [8990] == 1:   [8988] = min([8988] + 1, 0xFFFF)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_target_low_battery_8944_count_8988"
+   "name": "passes_since_start_speed",
+   "comment": "u16: Passes since the engine first reached the start speed. From the limit on, the extra idle speed of the start goes down. Written by 0x051558. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "passes_since_start_speed"
   },
   {
    "address": "0xFFFF898A",
@@ -94001,12 +94001,12 @@
   {
    "address": "0xFFFF8994",
    "kind": "ram",
-   "name": "neutral_switch_copy_8994",
-   "comment": "u8: copy of [65C0] (follows it in 64% of the runs of 0x050E0C). Written by 0x050E0C; used only there. Trace idle_speed_trace.txt: \"E. [8994] = [65C0];  [8995] = [8C44];\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "neutral_switch_copy_8994"
+   "name": "neutral_last_pass_idle_target",
+   "comment": "u8: Neutral switch of the last pass, for the idle target. Written by 0x050E0C. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "neutral_last_pass_idle_target"
   },
   {
    "address": "0xFFFF8995",
@@ -94031,12 +94031,12 @@
   {
    "address": "0xFFFF89A4",
    "kind": "ram",
-   "name": "manifold_pressure_4ms_copy_89A4",
-   "comment": "32 bit: copy of [42FC] (follows it in 100% of the runs of 0x051B06). Written by 0x051B06; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "manifold_pressure_4ms_copy_89A4"
+   "name": "idle_manifold_pressure",
+   "comment": "f32: Manifold pressure for idle control, held between 0 and 760 mmHg. Written by 0x051B06. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_manifold_pressure"
   },
   {
    "address": "0xFFFF89A8",
@@ -94061,12 +94061,12 @@
   {
    "address": "0xFFFF89BC",
    "kind": "ram",
-   "name": "idle_wanted_manifold_pressure_table_89BC",
-   "comment": "32 bit: result of table 0x0AEC4C. Written by 0x051D70; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_wanted_manifold_pressure_table_89BC"
+   "name": "idle_air_for_aim",
+   "comment": "f32: Air the engine needs at the speed aimed for [89B0]. Written by 0x051D70. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_air_for_aim"
   },
   {
    "address": "0xFFFF89C0",
@@ -94081,32 +94081,32 @@
   {
    "address": "0xFFFF89D4",
    "kind": "ram",
-   "name": "idle_air_terms_from_pressure_table_89D4",
-   "comment": "32 bit: result of table 0x0AE7EC. Written by 0x051E34; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_terms_from_pressure_table_89D4"
+   "name": "idle_pressure_weight",
+   "comment": "f32: Weight of the pressure terms by time at steady idle: 1 in every cell. Written by 0x051E34. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_pressure_weight"
   },
   {
    "address": "0xFFFF89D8",
    "kind": "ram",
-   "name": "idle_feedback_candidate_and_tracking_table_89D8",
-   "comment": "32 bit: result of table 0x0AE7D8. Written by 0x051EF4; used only there. Trace throttle_plate_trace.txt: \"[89D8] = 0x0AE7D8(x)              (1.0 for x <= 3670, down to 0.094 at 9961)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_feedback_candidate_and_tracking_table_89D8"
+   "name": "idle_slow_part_share",
+   "comment": "f32: Share of [89DC] that the slow part [899C] takes over, by time at steady idle. Written by 0x051EF4. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_slow_part_share"
   },
   {
    "address": "0xFFFF89DC",
    "kind": "ram",
-   "name": "idle_feedback_candidate_and_tracking_limit_89DC",
-   "comment": "32 bit: result of clamp(). Written by 0x051EF4; used only there. Trace throttle_plate_trace.txt: \"sample pass, [8910] == 1:   [89DC] = clamp([8998] - [899C], -0.05, +0.05)             (cal 0x0D6584)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_feedback_candidate_and_tracking_limit_89DC"
+   "name": "idle_feedback_minus_slow_part",
+   "comment": "f32: Feedback [8998] minus its slow part [899C], at most 0.05 either way. Written by 0x051EF4. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_feedback_minus_slow_part"
   },
   {
    "address": "0xFFFF89E4",
@@ -94171,12 +94171,12 @@
   {
    "address": "0xFFFF89FC",
    "kind": "ram",
-   "name": "manifold_pressure_4ms_copy_89FC",
-   "comment": "32 bit: copy of [42FC] (follows it in 100% of the runs of 0x051B06). Written by 0x051B06, 0x051E34; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "manifold_pressure_4ms_copy_89FC"
+   "name": "idle_pressure_last_work_pass",
+   "comment": "f32: Manifold pressure [89A0] of the last working pass. Written by 0x051B06, 0x051E34. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_pressure_last_work_pass"
   },
   {
    "address": "0xFFFF8A02",
@@ -94191,12 +94191,12 @@
   {
    "address": "0xFFFF8A04",
    "kind": "ram",
-   "name": "idle_feedback_term_limiter_8998_count_8A04",
-   "comment": "u16: steps up by 1. Written by 0x051AF4, 0x052084; used only there. Trace throttle_plate_trace.txt: \"[8A00] = count(u8 [5BE2] == 1)     [8A02] = count(u8 [65BF] == 1)     [8A04] = count(u8 [65BF] != 1)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_feedback_term_limiter_8998_count_8A04"
+   "name": "passes_since_steering_pump",
+   "comment": "u16: Passes since the power steering switch [65BF] went off. Written by 0x051AF4, 0x052084. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "passes_since_steering_pump"
   },
   {
    "address": "0xFFFF8A06",
@@ -94221,12 +94221,12 @@
   {
    "address": "0xFFFF8A0A",
    "kind": "ram",
-   "name": "idle_feedback_term_limiter_8998_count_8A0A",
-   "comment": "u16: steps up by 1. Written by 0x051AF4, 0x052084; used only there. Trace throttle_plate_trace.txt: \"[8A08] = count(u8 [65C0] == 0)     [8A0A] = count(u8 [65C0] != 0)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_feedback_term_limiter_8998_count_8A0A"
+   "name": "passes_in_neutral_idle",
+   "comment": "u16: Passes in neutral. Written by 0x051AF4, 0x052084. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "passes_in_neutral_idle"
   },
   {
    "address": "0xFFFF8A0C",
@@ -94241,12 +94241,12 @@
   {
    "address": "0xFFFF8A0E",
    "kind": "ram",
-   "name": "idle_feedback_enable_copy_8A0E",
-   "comment": "u8: copy of [8910] (follows it in 60% of the runs of 0x051B06). Written by 0x051B06; used only there. Trace timing_040528_trace.txt: \"then byte [8A0E] = byte [8910]. So [89AC] is engine speed, or a fast lag of it.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_feedback_enable_copy_8A0E"
+   "name": "idle_feedback_enable_last_pass",
+   "comment": "u8: [8910] of the last pass. Written by 0x051B06. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_feedback_enable_last_pass"
   },
   {
    "address": "0xFFFF8A0F",
@@ -94291,12 +94291,12 @@
   {
    "address": "0xFFFF8A18",
    "kind": "ram",
-   "name": "idle_air_learn_cells_limit_8A18",
-   "comment": "32 bit: result of clamp(). Written by 0x052BCE; used only there. Trace idle_air_learned_term_trace.txt: \"[8A18] = clamp(s, -150, 150);   [8A14] = clamp([8A18], -150, 150)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_learn_cells_limit_8A18"
+   "name": "idle_air_learned_raw_sum",
+   "comment": "f32: Sum of the learned idle air for these loads, held within 150. Written by 0x052BCE. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_air_learned_raw_sum"
   },
   {
    "address": "0xFFFF8A21",
@@ -94321,12 +94321,12 @@
   {
    "address": "0xFFFF8A26",
    "kind": "ram",
-   "name": "idle_air_learn_permit_count_8A26",
-   "comment": "u16: steps up by 1. Written by 0x052644; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_learn_permit_count_8A26"
+   "name": "idle_learn_condition_passes",
+   "comment": "u16: Passes with the conditions for learning met. At 125 (1 s) idle air may be learned. Written by 0x052644. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_learn_condition_passes"
   },
   {
    "address": "0xFFFF8A28",
@@ -94361,12 +94361,12 @@
   {
    "address": "0xFFFF8A2E",
    "kind": "ram",
-   "name": "idle_air_learn_permit_count_8A2E",
-   "comment": "u16: steps up by 1. Written by 0x052644, 0x052E62; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_learn_permit_count_8A2E"
+   "name": "passes_since_wheel_turned",
+   "comment": "u16: Passes since [8A74] ended. Written by 0x052644, 0x052E62. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "passes_since_wheel_turned"
   },
   {
    "address": "0xFFFF8A30",
@@ -94381,12 +94381,12 @@
   {
    "address": "0xFFFF8A32",
    "kind": "ram",
-   "name": "idle_air_learn_permit_count_8A32",
-   "comment": "u16: steps up by 1. Written by 0x052644; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_learn_permit_count_8A32"
+   "name": "idle_learn_condition_2_passes",
+   "comment": "u16: The same for the second set of conditions [8A34]. Written by 0x052644. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_learn_condition_2_passes"
   },
   {
    "address": "0xFFFF8A34",
@@ -94401,12 +94401,12 @@
   {
    "address": "0xFFFF8A35",
    "kind": "ram",
-   "name": "idle_air_learn_long_done_copy_8A35",
-   "comment": "u8: copy of [8A24] (follows it in 60% of the runs of 0x052644). Written by 0x052644; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_learn_long_done_copy_8A35"
+   "name": "idle_learn_state_copy",
+   "comment": "u8: Plain copy of the guarded byte [8A24]. Written by 0x052644. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_learn_state_copy"
   },
   {
    "address": "0xFFFF8A36",
@@ -94421,122 +94421,122 @@
   {
    "address": "0xFFFF8A37",
    "kind": "ram",
-   "name": "ac_compressor_on_copy_8A37",
-   "comment": "u8: copy of [5BE3] (follows it in 60% of the runs of 0x052E62). Written by 0x052644, 0x052E62; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "ac_compressor_on_copy_8A37"
+   "name": "idle_learn_aircon_last_pass",
+   "comment": "u8: State of the air conditioning [5BE3] in the last pass. A change stops the learning of idle air. Written by 0x052644, 0x052E62. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_learn_aircon_last_pass"
   },
   {
    "address": "0xFFFF8A38",
    "kind": "ram",
-   "name": "power_steering_switch_running_copy_8A38",
-   "comment": "u8: copy of [65BF] (follows it in 60% of the runs of 0x052E62). Written by 0x052644, 0x052E62; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "power_steering_switch_running_copy_8A38"
+   "name": "idle_learn_steering_pump_last_pass",
+   "comment": "u8: State of the power steering switch [65BF] in the last pass. A change stops the learning of idle air. Written by 0x052644, 0x052E62. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_learn_steering_pump_last_pass"
   },
   {
    "address": "0xFFFF8A39",
    "kind": "ram",
-   "name": "lights_on_rx_copy_8A39",
-   "comment": "u8: copy of [65C6] (follows it in 60% of the runs of 0x052E62). Written by 0x052644, 0x052E62; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "lights_on_rx_copy_8A39"
+   "name": "idle_learn_lights_last_pass",
+   "comment": "u8: State of the lights [65C6] in the last pass. A change stops the learning of idle air. Written by 0x052644, 0x052E62. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_learn_lights_last_pass"
   },
   {
    "address": "0xFFFF8A3A",
    "kind": "ram",
-   "name": "blower_on_rx_copy_8A3A",
-   "comment": "u8: copy of [65C7] (follows it in 60% of the runs of 0x052E62). Written by 0x052644, 0x052E62; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "blower_on_rx_copy_8A3A"
+   "name": "idle_learn_blower_last_pass",
+   "comment": "u8: State of the blower [65C7] in the last pass. A change stops the learning of idle air. Written by 0x052644, 0x052E62. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_learn_blower_last_pass"
   },
   {
    "address": "0xFFFF8A3B",
    "kind": "ram",
-   "name": "rear_defogger_rx_copy_8A3B",
-   "comment": "u8: copy of [65C8] (follows it in 60% of the runs of 0x052E62). Written by 0x052644, 0x052E62; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "rear_defogger_rx_copy_8A3B"
+   "name": "idle_learn_rear_window_last_pass",
+   "comment": "u8: State of the rear window heater [65C8] in the last pass. A change stops the learning of idle air. Written by 0x052644, 0x052E62. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_learn_rear_window_last_pass"
   },
   {
    "address": "0xFFFF8A3C",
    "kind": "ram",
-   "name": "wiper_rx_copy_8A3C",
-   "comment": "u8: copy of [65C9] (follows it in 60% of the runs of 0x052E62). Written by 0x052644, 0x052E62; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wiper_rx_copy_8A3C"
+   "name": "idle_learn_wiper_last_pass",
+   "comment": "u8: State of the wiper [65C9] in the last pass. A change stops the learning of idle air. Written by 0x052644, 0x052E62. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_learn_wiper_last_pass"
   },
   {
    "address": "0xFFFF8A3E",
    "kind": "ram",
-   "name": "steering_air_wanted_copy_8A3E",
-   "comment": "u8: copy of [8A74] (follows it in 60% of the runs of 0x052644). Written by 0x052644; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "steering_air_wanted_copy_8A3E"
+   "name": "steering_air_last_pass",
+   "comment": "u8: [8A74] of the last pass. Written by 0x052644. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "steering_air_last_pass"
   },
   {
    "address": "0xFFFF8A3F",
    "kind": "ram",
-   "name": "neutral_switch_copy_8A3F",
-   "comment": "u8: copy of [65C0] (follows it in 60% of the runs of 0x052E62). Written by 0x052644, 0x052E62; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "neutral_switch_copy_8A3F"
+   "name": "idle_learn_neutral_last_pass",
+   "comment": "u8: State of the neutral switch [65C0] in the last pass. A change stops the learning of idle air. Written by 0x052644, 0x052E62. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_learn_neutral_last_pass"
   },
   {
    "address": "0xFFFF8A40",
    "kind": "ram",
-   "name": "air_term_8A40_step_limit_8A40",
-   "comment": "32 bit: result of max(). Written by 0x052F80; read by 0x04FE00, 0x04FEF2, 0x052084. Trace throttle_plate_trace.txt: \"C3  THE STEP TERM [8A40]: 0x052F80 .. 0x05305E (111 instructions, task 9 at 049566)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "air_term_8A40_step_limit_8A40"
+   "name": "idle_air_steering_on",
+   "comment": "f32: Air for the moment the power steering switch comes on. Runs down in steps. Written by 0x052F80. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_air_steering_on"
   },
   {
    "address": "0xFFFF8A44",
    "kind": "ram",
-   "name": "air_term_8A40_step_count_8A44",
-   "comment": "u16: steps up by 1. Written by 0x052F80; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "air_term_8A40_step_count_8A44"
+   "name": "steering_pump_on_passes",
+   "comment": "u16: Passes with the power steering switch on. Written by 0x052F80. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "steering_pump_on_passes"
   },
   {
    "address": "0xFFFF8A46",
    "kind": "ram",
-   "name": "air_term_8A40_step_count_8A46",
-   "comment": "u16: steps up by 1. Written by 0x052F80; used only there. Trace throttle_plate_trace.txt: \"else [8A40] = 0.0.   [8A46] counts passes since the last set, [8A44] passes with [65BF] == 1.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "air_term_8A40_step_count_8A46"
+   "name": "passes_since_steering_on",
+   "comment": "u16: Passes since [8A40] was last set. Written by 0x052F80. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "passes_since_steering_on"
   },
   {
    "address": "0xFFFF8A48",
    "kind": "ram",
-   "name": "power_steering_switch_running_copy_8A48",
-   "comment": "u8: copy of [65BF] (follows it in 60% of the runs of 0x05305E). Written by 0x052F80, 0x05305E; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "power_steering_switch_running_copy_8A48"
+   "name": "steering_pump_last_pass_jump",
+   "comment": "u8: Power steering switch of the last pass, for [8A40]. Written by 0x052F80, 0x05305E. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "steering_pump_last_pass_jump"
   },
   {
    "address": "0xFFFF8A4C",
@@ -94551,12 +94551,12 @@
   {
    "address": "0xFFFF8A50",
    "kind": "ram",
-   "name": "sum5_to_8A4C_out_copy_8A50",
-   "comment": "32 bit: copy of [8A4C] (follows it in 76% of the runs of 0x0530E4). Written by 0x0530B8, 0x0530E4; read by 0x0243B6, 0x04FE00, 0x04FEF2 and 3 more. Trace throttle_plate_trace.txt: \"0x0530E4: [8A50] = max([8A50] - [0x0D6638], [8A4C]).\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "sum5_to_8A4C_out_copy_8A50"
+   "name": "idle_load_air",
+   "comment": "f32: Air for all loads. Follows [8A4C] at once, up and down. Written by 0x0530B8, 0x0530E4. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_load_air"
   },
   {
    "address": "0xFFFF8A54",
@@ -94581,12 +94581,12 @@
   {
    "address": "0xFFFF8A5C",
    "kind": "ram",
-   "name": "idle_air_ac_table_8A5C",
-   "comment": "32 bit: result of table 0x0AEC88. Written by 0x0531C4; read by 0x0530C2. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_ac_table_8A5C"
+   "name": "idle_air_aircon",
+   "comment": "f32: Air for the air conditioning compressor: 1.1 while it runs. Written by 0x0531C4. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_air_aircon"
   },
   {
    "address": "0xFFFF8A60",
@@ -94601,22 +94601,22 @@
   {
    "address": "0xFFFF8A64",
    "kind": "ram",
-   "name": "idle_air_term_8A64_limit_8A64",
-   "comment": "32 bit: result of max(). Written by 0x0533DE; read by 0x053228, 0x053546. Trace undefined_numbers_throttle_idle_trace.txt: \"CONTRACT   [8A64] is let down to 0; its constants are 0.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_term_8A64_limit_8A64"
+   "name": "idle_air_wheel_far",
+   "comment": "f32: Extra air with the wheel turned far: 0 in this tune. Written by 0x0533DE. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_air_wheel_far"
   },
   {
    "address": "0xFFFF8A68",
    "kind": "ram",
-   "name": "idle_air_term_8A64_limit_copy_8A68",
-   "comment": "32 bit: copy of [8A64] (follows it in 100% of the runs of 0x053228). Written by 0x053228, 0x053546; read by 0x0530C2. Trace idle_load_air_trace.txt: \"CONTRACT   [8A68] := max([8A60], [8A64]) + [8A6C]. [observed L2]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_term_8A64_limit_copy_8A68"
+   "name": "idle_air_steering_total",
+   "comment": "f32: Air for the power steering in total. Written by 0x053228, 0x053546. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_air_steering_total"
   },
   {
    "address": "0xFFFF8A70",
@@ -94651,32 +94651,32 @@
   {
    "address": "0xFFFF8A78",
    "kind": "ram",
-   "name": "steering_air_request_count_8A78",
-   "comment": "u16: steps up by 1. Written by 0x053248; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "steering_air_request_count_8A78"
+   "name": "passes_since_wheel_far",
+   "comment": "u16: Passes without the wheel being turned far. Written by 0x053248. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "passes_since_wheel_far"
   },
   {
    "address": "0xFFFF8A7A",
    "kind": "ram",
-   "name": "idle_air_steering_count_8A7A",
-   "comment": "u16: steps up by 1. Written by 0x05336A; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_steering_count_8A7A"
+   "name": "passes_under_500_rpm",
+   "comment": "u16: Passes under 500 rpm. Written by 0x05336A. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "passes_under_500_rpm"
   },
   {
    "address": "0xFFFF8A7C",
    "kind": "ram",
-   "name": "idle_air_steering_edge_8A6C_timer_8A7C",
-   "comment": "u16: steps down by 1. Written by 0x053498; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_steering_edge_8A6C_timer_8A7C"
+   "name": "steering_on_passes_left",
+   "comment": "u16: Passes left after the power steering switch came on, from 4. Written by 0x053498. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "steering_on_passes_left"
   },
   {
    "address": "0xFFFF8A7E",
@@ -94701,12 +94701,12 @@
   {
    "address": "0xFFFF8A80",
    "kind": "ram",
-   "name": "power_steering_switch_running_copy_8A80",
-   "comment": "u8: copy of [65BF] (follows it in 60% of the runs of 0x053498). Written by 0x05323E, 0x053498; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "power_steering_switch_running_copy_8A80"
+   "name": "steering_pump_last_pass_wait",
+   "comment": "u8: Power steering switch of the last pass, for [8A7C]. Written by 0x05323E, 0x053498. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "steering_pump_last_pass_wait"
   },
   {
    "address": "0xFFFF8A88",
@@ -94731,22 +94731,22 @@
   {
    "address": "0xFFFF8A94",
    "kind": "ram",
-   "name": "idle_air_in_gear_at_table_8A94",
-   "comment": "32 bit: result of table 0x0AECC4. Written by 0x0535A0, 0x0536BC; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_in_gear_at_table_8A94"
+   "name": "at_air_to_let_down",
+   "comment": "f32: Automatic only: air in gear that is still to be let down. Never written on a manual car. Written by 0x0535A0, 0x0536BC. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "at_air_to_let_down"
   },
   {
    "address": "0xFFFF8A98",
    "kind": "ram",
-   "name": "idle_in_gear_term_8A98_limit_8A98",
-   "comment": "32 bit: result of max(). Written by 0x05390A; read by 0x0535A0, 0x0536BC. Trace undefined_numbers_throttle_idle_trace.txt: \"CONTRACT   [8A98] = 0 on a manual car.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_in_gear_term_8A98_limit_8A98"
+   "name": "at_gear_step_air",
+   "comment": "f32: Extra air for one gear step of an automatic. 0 on a manual car. Written by 0x05390A. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "at_gear_step_air"
   },
   {
    "address": "0xFFFF8A9C",
@@ -94771,22 +94771,22 @@
   {
    "address": "0xFFFF8A9E",
    "kind": "ram",
-   "name": "at_gear_load_flag_8A9C_count_8A9E",
-   "comment": "u16: steps up by 1. Written by 0x0535B6, 0x05363A; used only there. Trace last_leftovers_047000_trace.txt: \"CONTRACT   [8A9C] := 1, [8A9E] := FFFF, [8AA5] := neutral switch.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_gear_load_flag_8A9C_count_8A9E"
+   "name": "passes_since_neutral_left",
+   "comment": "u16: Passes since neutral was left. Written by 0x0535B6, 0x05363A. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "passes_since_neutral_left"
   },
   {
    "address": "0xFFFF8AA0",
    "kind": "ram",
-   "name": "at_05390A_0536BC_count_8AA0",
-   "comment": "u16: steps up by 1. Written by 0x0535A0, 0x0536BC; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_05390A_0536BC_count_8AA0"
+   "name": "at_in_gear_passes",
+   "comment": "u16: Automatic only: passes in gear. Written by 0x0535A0, 0x0536BC. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "at_in_gear_passes"
   },
   {
    "address": "0xFFFF8AA2",
@@ -94811,62 +94811,62 @@
   {
    "address": "0xFFFF8AA5",
    "kind": "ram",
-   "name": "neutral_switch_copy_8AA5",
-   "comment": "u8: copy of [65C0] (follows it in 60% of the runs of 0x05363A). Written by 0x0535B6, 0x05363A; used only there. Trace last_leftovers_047000_trace.txt: \"CONTRACT   [8A9C] := 1, [8A9E] := FFFF, [8AA5] := neutral switch.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "neutral_switch_copy_8AA5"
+   "name": "neutral_last_pass_gear_air",
+   "comment": "u8: Neutral switch of the last pass. Written by 0x0535B6, 0x05363A. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "neutral_last_pass_gear_air"
   },
   {
    "address": "0xFFFF8AA8",
    "kind": "ram",
-   "name": "at_05390A_0536BC_table_8AA8",
-   "comment": "32 bit: result of table 0x0AECB0. Written by 0x0535A0, 0x0536BC; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_05390A_0536BC_table_8AA8"
+   "name": "at_air_in_gear_wanted",
+   "comment": "f32: Automatic only: air in gear by coolant. Never written on a manual car. Written by 0x0535A0, 0x0536BC. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "at_air_in_gear_wanted"
   },
   {
    "address": "0xFFFF8AAC",
    "kind": "ram",
-   "name": "at_05390A_0536BC_table_8AAC",
-   "comment": "32 bit: result of table 0x0AECD8. Written by 0x0535A0, 0x0536BC; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_05390A_0536BC_table_8AAC"
+   "name": "at_air_in_gear_part",
+   "comment": "f32: Automatic only: part of it, by coolant. Never written on a manual car. Written by 0x0535A0, 0x0536BC. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "at_air_in_gear_part"
   },
   {
    "address": "0xFFFF8AB0",
    "kind": "ram",
-   "name": "at_05390A_0536BC_table_8AB0",
-   "comment": "32 bit: result of table 0x0AEFC0. Written by 0x0535A0, 0x0536BC; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_05390A_0536BC_table_8AB0"
+   "name": "at_slip_high_1",
+   "comment": "f32: Automatic only: slip limit for [8ABD], by coolant. Written by 0x0535A0, 0x0536BC. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "at_slip_high_1"
   },
   {
    "address": "0xFFFF8AB4",
    "kind": "ram",
-   "name": "at_05390A_0536BC_table_8AB4",
-   "comment": "32 bit: result of table 0x0AEFCC. Written by 0x0535A0, 0x0536BC; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_05390A_0536BC_table_8AB4"
+   "name": "at_slip_high_2",
+   "comment": "f32: Automatic only: slip limit for [8ABE], by coolant. Written by 0x0535A0, 0x0536BC. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "at_slip_high_2"
   },
   {
    "address": "0xFFFF8AB8",
    "kind": "ram",
-   "name": "at_05390A_0536BC_table_8AB8",
-   "comment": "32 bit: result of table 0x0AEFD8. Written by 0x0535A0, 0x0536BC; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_05390A_0536BC_table_8AB8"
+   "name": "at_air_weight",
+   "comment": "f32: Automatic only: weight by coolant. Written by 0x0535A0, 0x0536BC. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "at_air_weight"
   },
   {
    "address": "0xFFFF8ABC",
@@ -94981,52 +94981,52 @@
   {
    "address": "0xFFFF8AE1",
    "kind": "ram",
-   "name": "sai_pump_on_copy_8AE1",
-   "comment": "u8: copy of [8E46] (follows it in 60% of the runs of 0x053A76). Written by 0x0539BE, 0x053A76; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "sai_pump_on_copy_8AE1"
+   "name": "air_pump_last_pass_idle",
+   "comment": "u8: Secondary air pump state [8E46] of the last pass. Written by 0x0539BE, 0x053A76. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "air_pump_last_pass_idle"
   },
   {
    "address": "0xFFFF8AE4",
    "kind": "ram",
-   "name": "at_053D78_053C2C_limit_8AE4",
-   "comment": "32 bit: result of max(). Written by 0x053C16, 0x053C2C; read by 0x04FE00, 0x050A5A, 0x052084 and 1 more. Trace throttle_plate_trace.txt: \"CONTRACT   0x053C2C: [8AE4] = max([8AE8], [8AEC]).\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_053D78_053C2C_limit_8AE4"
+   "name": "idle_air_after_start",
+   "comment": "f32: Air after a start: the larger of [8AE8] and [8AEC]. Written by 0x053C16, 0x053C2C. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_air_after_start"
   },
   {
    "address": "0xFFFF8AE8",
    "kind": "ram",
-   "name": "after_start_air_warm_fade_limit_8AE8",
-   "comment": "32 bit: result of max(). Written by 0x053C44, 0x053C7E; read by 0x053C16, 0x053C2C. Trace throttle_plate_trace.txt: \"[8AE8] = max([8AE8] * 0x0AED34(coolant), 0) (0.96 up to 50 C, 0.99 from 60 C); [8AF4] then counts up.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "after_start_air_warm_fade_limit_8AE8"
+   "name": "idle_air_after_start_warm",
+   "comment": "f32: Its warm part. Loses 1 to 4 % every 4 passes. Written by 0x053C44, 0x053C7E. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_air_after_start_warm"
   },
   {
    "address": "0xFFFF8AEC",
    "kind": "ram",
-   "name": "at_053CEA_table_8AEC",
-   "comment": "32 bit: result of table 0x0AED98. Written by 0x053C28, 0x053CEA, 0x053D78; read by 0x053C16, 0x053C2C. Trace throttle_plate_trace.txt: \"[8AEC] is written by 0x053D78 (109 instructions, five coolant records), not decoded.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_053CEA_table_8AEC"
+   "name": "idle_air_after_start_cold",
+   "comment": "f32: Its start part. Loses 1 to 2 % every 4 passes once rpm has reached the idle target. Written by 0x053C28, 0x053CEA, 0x053D78. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_air_after_start_cold"
   },
   {
    "address": "0xFFFF8AF0",
    "kind": "ram",
-   "name": "after_start_air_fade_table_8AF0",
-   "comment": "32 bit: result of table 0x0AEDE0. Written by 0x053D78; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "after_start_air_fade_table_8AF0"
+   "name": "idle_air_after_start_factor",
+   "comment": "f32: What is left of [8AEC] after one step, by coolant. Written by 0x053D78. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_air_after_start_factor"
   },
   {
    "address": "0xFFFF8AF4",
@@ -95071,22 +95071,22 @@
   {
    "address": "0xFFFF8B04",
    "kind": "ram",
-   "name": "idle_air_timing_term_table_8B04",
-   "comment": "32 bit: result of table 0x0AF03C. Written by 0x053ED8; used only there. Trace idle_air_retard_term_trace.txt: \"[8B04] = T = record(X, [895C]):  byte [8E7E] == 1: 0x0AF020 if A else 0x0AF058\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_timing_term_table_8B04"
+   "name": "idle_air_for_retard_raw",
+   "comment": "f32: Air that makes up for the cold-start timing retard, by degrees and idle target. Written by 0x053ED8. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_air_for_retard_raw"
   },
   {
    "address": "0xFFFF8B08",
    "kind": "ram",
-   "name": "idle_air_timing_term_table_8B08",
-   "comment": "32 bit: result of table 0x0AF0E4. Written by 0x053ED8; used only there. Trace idle_air_retard_term_trace.txt: \"[8B08] = W = record 0x0AF0E4([6350], [6354])\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_timing_term_table_8B08"
+   "name": "idle_air_for_retard_weight",
+   "comment": "f32: Its weight, by coolant now and at the start. Written by 0x053ED8. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_air_for_retard_weight"
   },
   {
    "address": "0xFFFF8B0C",
@@ -95111,12 +95111,12 @@
   {
    "address": "0xFFFF8B14",
    "kind": "ram",
-   "name": "air_term_8B14_limit_8B14",
-   "comment": "32 bit: result of max(). Written by 0x05408C; read by 0x04FE00, 0x04FEF2, 0x052084. Trace throttle_plate_trace.txt: \"C5  THE TERM [8B14]: 0x05408C .. 0x05413E (89 instructions, task 9 at 049596)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "air_term_8B14_limit_8B14"
+   "name": "idle_air_rpm_falls",
+   "comment": "f32: Air when rpm falls through the idle level. Its table is 0, so it is 0. Written by 0x05408C. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_air_rpm_falls"
   },
   {
    "address": "0xFFFF8B18",
@@ -95201,72 +95201,72 @@
   {
    "address": "0xFFFF8B40",
    "kind": "ram",
-   "name": "idle_air_drift_correction_clear_8B40",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x054260; used only there. Trace idle_air_reference_term_trace.txt: \"[8B3C] = 0.0 if kept byte [3444] == 1 else -1.8;      [8B40] = 0.0 (both arms)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_drift_correction_clear_8B40"
+   "name": "idle_drift_fast_low",
+   "comment": "f32: Lower end of the fast part of the drift correction: 0. Written by 0x054260. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_drift_fast_low"
   },
   {
    "address": "0xFFFF8B44",
    "kind": "ram",
-   "name": "ac_compressor_on_copy_8B44",
-   "comment": "u8: copy of [5BE3] (follows it in 60% of the runs of 0x054260). Written by 0x054228, 0x054260; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "ac_compressor_on_copy_8B44"
+   "name": "idle_drift_aircon_last_pass",
+   "comment": "u8: State of the air conditioning in the last pass. A change holds the drift correction. Written by 0x054228, 0x054260. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_drift_aircon_last_pass"
   },
   {
    "address": "0xFFFF8B45",
    "kind": "ram",
-   "name": "power_steering_switch_running_copy_8B45",
-   "comment": "u8: copy of [65BF] (follows it in 60% of the runs of 0x054260). Written by 0x054228, 0x054260; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "power_steering_switch_running_copy_8B45"
+   "name": "idle_drift_steering_pump_last_pass",
+   "comment": "u8: State of the power steering switch in the last pass. A change holds the drift correction. Written by 0x054228, 0x054260. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_drift_steering_pump_last_pass"
   },
   {
    "address": "0xFFFF8B46",
    "kind": "ram",
-   "name": "lights_on_rx_copy_8B46",
-   "comment": "u8: copy of [65C6] (follows it in 60% of the runs of 0x054260). Written by 0x054228, 0x054260; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "lights_on_rx_copy_8B46"
+   "name": "idle_drift_lights_last_pass",
+   "comment": "u8: State of the lights in the last pass. A change holds the drift correction. Written by 0x054228, 0x054260. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_drift_lights_last_pass"
   },
   {
    "address": "0xFFFF8B47",
    "kind": "ram",
-   "name": "blower_on_rx_copy_8B47",
-   "comment": "u8: copy of [65C7] (follows it in 60% of the runs of 0x054260). Written by 0x054228, 0x054260; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "blower_on_rx_copy_8B47"
+   "name": "idle_drift_blower_last_pass",
+   "comment": "u8: State of the blower in the last pass. A change holds the drift correction. Written by 0x054228, 0x054260. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_drift_blower_last_pass"
   },
   {
    "address": "0xFFFF8B48",
    "kind": "ram",
-   "name": "rear_defogger_rx_copy_8B48",
-   "comment": "u8: copy of [65C8] (follows it in 60% of the runs of 0x054260). Written by 0x054228, 0x054260; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "rear_defogger_rx_copy_8B48"
+   "name": "idle_drift_rear_window_last_pass",
+   "comment": "u8: State of the rear window heater in the last pass. A change holds the drift correction. Written by 0x054228, 0x054260. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_drift_rear_window_last_pass"
   },
   {
    "address": "0xFFFF8B49",
    "kind": "ram",
-   "name": "wiper_rx_copy_8B49",
-   "comment": "u8: copy of [65C9] (follows it in 60% of the runs of 0x054260). Written by 0x054228, 0x054260; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wiper_rx_copy_8B49"
+   "name": "idle_drift_wiper_last_pass",
+   "comment": "u8: State of the wiper in the last pass. A change holds the drift correction. Written by 0x054228, 0x054260. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_drift_wiper_last_pass"
   },
   {
    "address": "0xFFFF8B4A",
@@ -95291,12 +95291,12 @@
   {
    "address": "0xFFFF8B4E",
    "kind": "ram",
-   "name": "ac_compressor_on_copy_8B4E",
-   "comment": "u8: copy of [5BE3] (follows it in 60% of the runs of 0x054640). Written by 0x054228, 0x054640; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "ac_compressor_on_copy_8B4E"
+   "name": "idle_drift_aircon_last_measure",
+   "comment": "u8: Air conditioning in the last pass, for the measured air. Written by 0x054228, 0x054640. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_drift_aircon_last_measure"
   },
   {
    "address": "0xFFFF8B64",
@@ -95311,72 +95311,72 @@
   {
    "address": "0xFFFF8B68",
    "kind": "ram",
-   "name": "anti_stall_air_calc_clear_8B68",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x054CA2; used only there. Trace idle_air_term_8b60_trace.txt: \"[8B68] = table(d): 0x0AEE1C (0 .. 1.75 for d 25 .. 300) while rpm rises ([8B84] > 0), else 0x0AEE30\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "anti_stall_air_calc_clear_8B68"
+   "name": "anti_stall_air_table",
+   "comment": "f32: Anti-stall air by rpm under the target: one table for rpm falling, one for rising. Written by 0x054CA2. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "anti_stall_air_table"
   },
   {
    "address": "0xFFFF8B6C",
    "kind": "ram",
-   "name": "anti_stall_air_calc_clear_8B6C",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x054CA2; used only there. Trace idle_air_term_8b60_trace.txt: \"[8B6C] = slow lag (k 0.003) of [8B68]; [8B70] holds its peak while it is falling, else decays by 0x0AEE44(d)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "anti_stall_air_calc_clear_8B6C"
+   "name": "anti_stall_air_slow",
+   "comment": "f32: Slow copy of [8B68]. Written by 0x054CA2. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "anti_stall_air_slow"
   },
   {
    "address": "0xFFFF8B70",
    "kind": "ram",
-   "name": "anti_stall_air_calc_clear_8B70",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x054CA2; used only there. Trace idle_air_term_8b60_trace.txt: \"[8B6C] = slow lag (k 0.003) of [8B68]; [8B70] holds its peak while it is falling, else decays by 0x0AEE44(d)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "anti_stall_air_calc_clear_8B70"
+   "name": "anti_stall_air_held",
+   "comment": "f32: Highest slow value, held, then let down. Written by 0x054CA2. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "anti_stall_air_held"
   },
   {
    "address": "0xFFFF8B74",
    "kind": "ram",
-   "name": "anti_stall_air_calc_clear_8B74",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x054CA2; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "anti_stall_air_calc_clear_8B74"
+   "name": "anti_stall_air_1",
+   "comment": "f32: Larger of [8B70] and [8B68]. Written by 0x054CA2. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "anti_stall_air_1"
   },
   {
    "address": "0xFFFF8B78",
    "kind": "ram",
-   "name": "anti_stall_air_calc_clear_8B78",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x054CA2; used only there. Trace idle_air_term_8b60_trace.txt: \"[8B78] = table(rpm fall rate [8B88]) 0x0AEE58 / 0x0AEE6C (equal): 3.0 at a fall of 15+ rpm per crank step,\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "anti_stall_air_calc_clear_8B78"
+   "name": "anti_stall_air_2",
+   "comment": "f32: The same need by the longer mean of rpm. Written by 0x054CA2. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "anti_stall_air_2"
   },
   {
    "address": "0xFFFF8B94",
    "kind": "ram",
-   "name": "battery_voltage_copy_8B94",
-   "comment": "32 bit: copy of [4130] (follows it in 100% of the runs of 0x054822). Written by 0x054822, 0x0549D4; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "battery_voltage_copy_8B94"
+   "name": "battery_two_passes_ago",
+   "comment": "f32: Battery voltage of the pass before the last. Written by 0x054822, 0x0549D4. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "battery_two_passes_ago"
   },
   {
    "address": "0xFFFF8B98",
    "kind": "ram",
-   "name": "battery_voltage_copy_8B98",
-   "comment": "32 bit: copy of [4130] (follows it in 100% of the runs of 0x0549D4). Written by 0x054822, 0x0549D4; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "battery_voltage_copy_8B98"
+   "name": "battery_last_pass",
+   "comment": "f32: Battery voltage of this pass, kept for the next. Written by 0x054822, 0x0549D4. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "battery_last_pass"
   },
   {
    "address": "0xFFFF8BA0",
@@ -95391,22 +95391,22 @@
   {
    "address": "0xFFFF8BA4",
    "kind": "ram",
-   "name": "rpm_mean_last_revolution_copy_8BA4",
-   "comment": "32 bit: copy of [6640] (follows it in 100% of the runs of 0x054852). Written by 0x054852, 0x054A5A; used only there. Trace idle_air_speed_drop_term_trace.txt: \"[8BA4] = [6640];   [8BA8] = [6644]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "rpm_mean_last_revolution_copy_8BA4"
+   "name": "rpm_one_turn_last_pass",
+   "comment": "f32: Mean speed of one turn [6640] in the last pass. 0 with the engine stopped. Written by 0x054852, 0x054A5A. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "rpm_one_turn_last_pass"
   },
   {
    "address": "0xFFFF8BA8",
    "kind": "ram",
-   "name": "copy_speed_4150_to_6624_and_lags_out_copy_8BA8",
-   "comment": "32 bit: copy of [6644] (follows it in 100% of the runs of 0x054852). Written by 0x054852, 0x054A5A; used only there. Trace idle_air_speed_drop_term_trace.txt: \"[8BA4] = [6640];   [8BA8] = [6644]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "copy_speed_4150_to_6624_and_lags_out_copy_8BA8"
+   "name": "rpm_slow_last_pass",
+   "comment": "f32: [6644] of the last pass. 0 with the engine stopped. Written by 0x054852, 0x054A5A. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "rpm_slow_last_pass"
   },
   {
    "address": "0xFFFF8BB8",
@@ -95421,12 +95421,12 @@
   {
    "address": "0xFFFF8BC8",
    "kind": "ram",
-   "name": "idle_speed_target_final_copy_8BC8",
-   "comment": "32 bit: copy of [895C] (follows it in 100% of the runs of 0x054BF2). Written by 0x054BF2; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_speed_target_final_copy_8BC8"
+   "name": "idle_target_last_pass_stall",
+   "comment": "f32: Idle target of the last pass. Written by 0x054BF2. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_target_last_pass_stall"
   },
   {
    "address": "0xFFFF8BD1",
@@ -95501,32 +95501,32 @@
   {
    "address": "0xFFFF8BE8",
    "kind": "ram",
-   "name": "idle_air_average_learn_table_8BE8",
-   "comment": "32 bit: result of table 0x0AEF30. Written by 0x0550EE; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_average_learn_table_8BE8"
+   "name": "idle_mean_share",
+   "comment": "f32: Share of a new value in the mean idle air: large at first, 0.001 after many. Written by 0x0550EE. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_mean_share"
   },
   {
    "address": "0xFFFF8BEC",
    "kind": "ram",
-   "name": "bit_off_sequence_state_copy_8BEC",
-   "comment": "u8: copy of [8E98] (follows it in 60% of the runs of 0x055062). Written by 0x055062; used only there. Trace throttle_plate_trace.txt: \"CONTRACT   v = [345C];  on a pass with s8 [8BEC] == 0 and s8 [8E98] != 0 and word [346C] > word 0x0D61C0 (100):\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "bit_off_sequence_state_copy_8BEC"
+   "name": "key_state_last_pass_idle_learn",
+   "comment": "u8: [8E98] of the last pass. The learned idle air is updated once, at key-off. Written by 0x055062. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "key_state_last_pass_idle_learn"
   },
   {
    "address": "0xFFFF8BED",
    "kind": "ram",
-   "name": "learned_idle_air_record_update_out_copy_8BED",
-   "comment": "u8: copy of [3470] (follows it in 60% of the runs of 0x0550EE). Written by 0x054FC4, 0x0550EE; used only there. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [8BDC] := constant 0x0D6328, [8BED] := kept byte [3470].\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "learned_idle_air_record_update_out_copy_8BED"
+   "name": "first_learn_done_last_pass",
+   "comment": "u8: [3470] of the last pass. Written by 0x054FC4, 0x0550EE. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "first_learn_done_last_pass"
   },
   {
    "address": "0xFFFF8BEE",
@@ -95541,32 +95541,32 @@
   {
    "address": "0xFFFF8BF0",
    "kind": "ram",
-   "name": "speed_warmth_term_count_8BF0",
-   "comment": "u16: steps up by 1. Written by 0x0552CE; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "speed_warmth_term_count_8BF0"
+   "name": "idle_warmth_step_passes",
+   "comment": "u16: Passes to the next step of [8BDC]: 250 = 2 s. Written by 0x0552CE. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_warmth_step_passes"
   },
   {
    "address": "0xFFFF8BF4",
    "kind": "ram",
-   "name": "air_term_8BF4_carry_over_limit_8BF4",
-   "comment": "32 bit: result of clamp(). Written by 0x0553C4; read by 0x04FE00, 0x04FEF2, 0x052084 and 1 more. Trace throttle_plate_trace.txt: \"elif [8BF4] > 0:  [8BF4] = clamp([8BF4] - 0x0AEE80([6634]), 0, [8BFC])\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "air_term_8BF4_carry_over_limit_8BF4"
+   "name": "idle_feedback_carry_over",
+   "comment": "f32: Idle feedback carried over when idle control ends. Runs down to 0. Written by 0x0553C4. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_feedback_carry_over"
   },
   {
    "address": "0xFFFF8BF8",
    "kind": "ram",
-   "name": "air_term_8BF4_carry_over_limit_8BF8",
-   "comment": "32 bit: result of clamp(). Written by 0x0553C4; used only there. Trace throttle_plate_trace.txt: \"if [8BF8] > 0: [8BFC] = [8BF8] * 0x0AE800([62F8]);  elif 0 > [8BF8]: [8C00] = [8BF8] * 0x0AE814([62F8])\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "air_term_8BF4_carry_over_limit_8BF8"
+   "name": "idle_feedback_at_end",
+   "comment": "f32: Its value at the moment idle control ended. Written by 0x0553C4. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_feedback_at_end"
   },
   {
    "address": "0xFFFF8BFC",
@@ -95591,72 +95591,72 @@
   {
    "address": "0xFFFF8C04",
    "kind": "ram",
-   "name": "air_term_8BF4_carry_over_table_8C04",
-   "comment": "32 bit: result of table 0x0AE800. Written by 0x0553C4; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "air_term_8BF4_carry_over_table_8C04"
+   "name": "idle_carry_share_left",
+   "comment": "f32: Share of it that may be left, by throttle opening. Written by 0x0553C4. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_carry_share_left"
   },
   {
    "address": "0xFFFF8C08",
    "kind": "ram",
-   "name": "air_term_8BF4_carry_over_table_8C08",
-   "comment": "32 bit: result of table 0x0AEE80. Written by 0x0553C4; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "air_term_8BF4_carry_over_table_8C08"
+   "name": "idle_carry_step",
+   "comment": "f32: How much is let down in a pass, by manifold pressure. Written by 0x0553C4. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_carry_step"
   },
   {
    "address": "0xFFFF8C0C",
    "kind": "ram",
-   "name": "idle_feedback_air_term_copy_8C0C",
-   "comment": "32 bit: copy of [8998] (follows it in 100% of the runs of 0x0553C4). Written by 0x0553C4; used only there. Trace throttle_plate_trace.txt: \"[8C0C] = [8998];  byte [8C10] = [8910]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_feedback_air_term_copy_8C0C"
+   "name": "idle_feedback_value_last_pass",
+   "comment": "f32: Feedback [8998] of the last pass. Written by 0x0553C4. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_feedback_value_last_pass"
   },
   {
    "address": "0xFFFF8C10",
    "kind": "ram",
-   "name": "idle_feedback_enable_copy_8C10",
-   "comment": "u8: copy of [8910] (follows it in 60% of the runs of 0x0553C4). Written by 0x0553C4; used only there. Trace throttle_plate_trace.txt: \"[8C0C] = [8998];  byte [8C10] = [8910]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_feedback_enable_copy_8C10"
+   "name": "idle_control_last_pass",
+   "comment": "u8: [8910] of the last pass, for the carry-over. Written by 0x0553C4. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_control_last_pass"
   },
   {
    "address": "0xFFFF8C18",
    "kind": "ram",
-   "name": "rx_501_torque_request_copy_8C18",
-   "comment": "32 bit: copy of [5F5C] (follows it in 100% of the runs of 0x0554EC). Written by 0x0554EC; used only there. Trace throttle_plate_trace.txt: \"CONTRACT   x = [5F5C] if cal byte 0x0D614C == 90 else [5F5C] - [5D90];  [8C18] = x\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "rx_501_torque_request_copy_8C18"
+   "name": "outside_torque_floor",
+   "comment": "f32: Torque another control unit asks for as a minimum, from [5F5C]. Written by 0x0554EC. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "outside_torque_floor"
   },
   {
    "address": "0xFFFF8C1C",
    "kind": "ram",
-   "name": "plate_floor_8C14_table_8C1C",
-   "comment": "32 bit: result of table 0x0AF100. Written by 0x0554EC; used only there. Trace throttle_plate_trace.txt: \"u8 [5FB6] == 1:  [8C1C] = 0x0AF100(+4 = [6624], +8 = x);  [8C14] = min([8C1C], [0x0D6330]);   else [8C14] = 0.0\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "plate_floor_8C14_table_8C1C"
+   "name": "outside_torque_floor_plate",
+   "comment": "f32: Plate for it, by rpm and torque. Written by 0x0554EC. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "outside_torque_floor_plate"
   },
   {
    "address": "0xFFFF8C24",
    "kind": "ram",
-   "name": "idle_air_subtract_sum_limit_8C24",
-   "comment": "32 bit: result of clamp(). Written by 0x0556F0; read by 0x055572, 0x0556A0, 0x055856 and 1 more. Trace last_leftovers_047000_trace.txt: \"CONTRACT   [8C24] := limit([8C28] + [8C2C] + [8C30], 0, [8C3C]).\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_subtract_sum_limit_8C24"
+   "name": "idle_air_less_sum",
+   "comment": "f32: Idle air to take away. Written by 0x0556F0. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_air_less_sum"
   },
   {
    "address": "0xFFFF8C28",
@@ -95701,32 +95701,32 @@
   {
    "address": "0xFFFF8C3C",
    "kind": "ram",
-   "name": "idle_air_subtract_limit_table_8C3C",
-   "comment": "32 bit: result of table 0x0AEED0. Written by 0x055716; read by 0x0556F0. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_subtract_limit_table_8C3C"
+   "name": "idle_air_less_limit",
+   "comment": "f32: Most that may be taken away: 50, or 2 to 6 by coolant with [69E4] = 1. Written by 0x055716. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_air_less_limit"
   },
   {
    "address": "0xFFFF8C40",
    "kind": "ram",
-   "name": "idle_air_subtract_conditions_clear_8C40",
-   "comment": "u8: only 0 was stored in the runs. Written by 0x0555A0; used only there. Trace idle_speed_trace.txt: \"init stub with flag = 1: [8C40] = [8C41] = 0, [8C42] = 1, [8C44] = 0 on every one.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_subtract_conditions_clear_8C40"
+   "name": "idle_air_less_1",
+   "comment": "u8: 1 = conditions for taking idle air away. 0 on a manual car. Written by 0x0555A0. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_air_less_1"
   },
   {
    "address": "0xFFFF8C41",
    "kind": "ram",
-   "name": "idle_air_subtract_conditions_clear_8C41",
-   "comment": "u8: only 0 was stored in the runs. Written by 0x0555A0; read by 0x055568, 0x055572, 0x0556A0 and 3 more. Trace names_for_traced_functions_trace.txt: \"CONTRACT   1 when [8C41] == 1 or [8C42] == 0.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_air_subtract_conditions_clear_8C41"
+   "name": "idle_air_less_2",
+   "comment": "u8: The same without a fault. 0 on a manual car. Written by 0x0555A0. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_air_less_2"
   },
   {
    "address": "0xFFFF8C42",
@@ -95781,12 +95781,12 @@
   {
    "address": "0xFFFF8C4C",
    "kind": "ram",
-   "name": "idle_target_state_copy_8C4C",
-   "comment": "u8: copy of [8970] (follows it in 60% of the runs of 0x055716). Written by 0x055588, 0x055716; used only there. Trace idle_speed_trace.txt: \"0x055588 (init, from 0x047C40): [8C42] = [8C4D] = [8C4E] = 1; [8C4C] = [8970]; [8C4F] = [65C0].\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_target_state_copy_8C4C"
+   "name": "idle_state_last_pass_less",
+   "comment": "u8: Idle state [8970] of the last pass. Written by 0x055588, 0x055716. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "idle_state_last_pass_less"
   },
   {
    "address": "0xFFFF8C4D",
@@ -95811,22 +95811,22 @@
   {
    "address": "0xFFFF8C4F",
    "kind": "ram",
-   "name": "neutral_switch_copy_8C4F",
-   "comment": "u8: copy of [65C0] (follows it in 60% of the runs of 0x055716). Written by 0x055588, 0x055716; used only there. Trace idle_speed_trace.txt: \"0x055588 (init, from 0x047C40): [8C42] = [8C4D] = [8C4E] = 1; [8C4C] = [8970]; [8C4F] = [65C0].\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "neutral_switch_copy_8C4F"
+   "name": "neutral_last_pass_less",
+   "comment": "u8: Neutral switch of the last pass. Written by 0x055588, 0x055716. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "neutral_last_pass_less"
   },
   {
    "address": "0xFFFF8C50",
    "kind": "ram",
-   "name": "torque_cap_value_copy_8C50",
-   "comment": "32 bit: copy of [8C58] (follows it in 100% of the runs of 0x0559CE). Written by 0x0559CE; read by 0x0BC608. Trace requested_torque_trace.txt: \"CONTRACT   f32 [8C50] = f32 [8C58] (a bit copy). [8C50] is the cap 0x0BC608 applies when byte [8C54] == 1.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "torque_cap_value_copy_8C50"
+   "name": "outside_cap_in_use",
+   "comment": "f32: Cap of another control unit, as the torque request uses it. Written by 0x0559CE. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "outside_cap_in_use"
   },
   {
    "address": "0xFFFF8C54",
@@ -95861,22 +95861,22 @@
   {
    "address": "0xFFFF8C68",
    "kind": "ram",
-   "name": "torque_cap_base_table_8C68",
-   "comment": "32 bit: result of table 0x0AE828. Written by 0x055A3C; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "torque_cap_base_table_8C68"
+   "name": "outside_cap_air_factor",
+   "comment": "f32: Factor by intake air for the cap: 100 % everywhere. Written by 0x055A3C. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "outside_cap_air_factor"
   },
   {
    "address": "0xFFFF8C6C",
    "kind": "ram",
-   "name": "torque_cap_error_limit_8C6C",
-   "comment": "32 bit: result of max(). Written by 0x055B08; read by 0x055A74. Trace torque_request_cap_trace.txt: \"CONTRACT   [8C6C] := max([5F60] - [5D98], -204.8).\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "torque_cap_error_limit_8C6C"
+   "name": "outside_cap_minus_torque",
+   "comment": "f32: The cap minus the torque made now. Written by 0x055B08. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "outside_cap_minus_torque"
   },
   {
    "address": "0xFFFF8C70",
@@ -95891,12 +95891,12 @@
   {
    "address": "0xFFFF8C74",
    "kind": "ram",
-   "name": "rx_torque_target_copy_8C74",
-   "comment": "32 bit: copy of [5F60] (follows it in 100% of the runs of 0x055B48). Written by 0x055B48; used only there. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [8C74] := target, [8C70] := its fall since the last pass.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "rx_torque_target_copy_8C74"
+   "name": "outside_cap_last_value",
+   "comment": "f32: Cap of the last pass. Written by 0x055B48. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "outside_cap_last_value"
   },
   {
    "address": "0xFFFF8C78",
@@ -95911,22 +95911,22 @@
   {
    "address": "0xFFFF8C79",
    "kind": "ram",
-   "name": "rx_torque_down_bit_copy_8C79",
-   "comment": "u8: copy of [5F94] (follows it in 60% of the runs of 0x055A74). Written by 0x0559F8, 0x055A74; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "rx_torque_down_bit_copy_8C79"
+   "name": "outside_cap_last_pass",
+   "comment": "u8: Cap request [5F94] of the last pass. Written by 0x0559F8, 0x055A74. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "outside_cap_last_pass"
   },
   {
    "address": "0xFFFF8C7A",
    "kind": "ram",
-   "name": "torque_cap_target_fall_flag_8C7A",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x055B48; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "torque_cap_target_fall_flag_8C7A"
+   "name": "outside_cap_has_last",
+   "comment": "u8: 1 = [8C74] holds a value. Written by 0x055B48. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "outside_cap_has_last"
   },
   {
    "address": "0xFFFF8C80",
@@ -96001,12 +96001,12 @@
   {
    "address": "0xFFFF8C94",
    "kind": "ram",
-   "name": "throttle_rundown_target_flag_8C94",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x055D10; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_rundown_target_flag_8C94"
+   "name": "rundown_plate_open",
+   "comment": "u8: 1 = the plate is above its rest by more than the limit while the engine runs down. Written by 0x055D10. (item 834)",
+   "trace": "disassembly/analysis/throttle_idle_helper_cells_trace.txt",
+   "item": 834,
+   "cluster": "throttle_idle_helper_cells",
+   "decoded_name": "rundown_plate_open"
   },
   {
    "address": "0xFFFF8C95",

@@ -15760,3 +15760,19 @@ Trace: `disassembly/analysis/scan_torque_request_helper_cells_trace.txt`. Emulat
 * Fourteen of the cells are answers of routines on fixed test numbers: the ECU checks its own arithmetic.
 
 Lever: "Requested Torque Limit A", gears 4 and 5. It also holds boost about 2 psi lower there (items 436, 458). Keep Limit B equal to it (item 120).
+
+---
+
+## 834. At a steady warm pedal only the decel adder table moves the throttle plate, and only when rpm changes; 127 cells of the torque request ramps, idle target and idle air have a meaning now — **ANSWERS plan row 634; CONFIRMS items 130, 142 and 154; REPLACES names of items 445 and 447; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/throttle_idle_helper_cells_trace.txt`. Emulation: `scripts/trace/emu_throttle_idle_helper_cells.py` (64 checks, all PASS).
+
+* **At a steady warm pedal only the decel adder moves the plate**: "Idle Airflow Min Target Decel Adder" by rpm and coolant, `[88FC]`, new every 64 ms and added to the pedal's plate (item 130). In 20.19c warm: 4.0 at 1000 rpm, 6.0 at 2000, 9.0 at 3000, 12.0 at 4000, 16.0 from 5000. Same pedal and more rpm = more plate; steady rpm = no movement.
+* The ECU uses the larger of that table and the sum of all idle air terms. Warm, the table should win from about 2000 rpm up (inferred from the sizes). Below that the sum can win; then the air conditioning compressor adds 1.1 at once, and the air for the cold-start timing retard and the after-start air can show too.
+* Zero on this car: `[8A64]`, `[8B14]`, `[8934]` and every cell for an automatic in gear.
+* The idle floor of 800 rpm for a low battery stays on until the battery has been good for 5 minutes, so also in the first 5 minutes after the ECU starts.
+* A second tip-in gets its own rise factor only after 13 passes with the request off zero (`[85D6]`, `[85D8]`).
+
+Only a log can show which side wins at low rpm: floats `0xFFFF88FC` and `0xFFFF87A0` beside rpm.
+
+Lever: "Idle Airflow Min Target Decel Adder" (item 130).
