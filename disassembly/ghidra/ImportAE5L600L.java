@@ -65712,7 +65712,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: 86.1 C: the thermostat test passes at this less a table value. Written by "
             + "0x08E474, 0x08EA4C. (item 815) Trace: air_valve_range_cells_trace.txt (corrections item 815).");
         count += labelComment(0xFFFFA8B4L, "p0128_difference",
-            "[CITED] f32: Modelled less real coolant now, C. An average over 11.1 for 30 s sets P0128. "
+            "[TRACED] f32: Modelled less real coolant now, C. An average over 11.1 for 30 s sets P0128. "
             + "Written by 0x08E408, 0x08E964. (item 828) Trace: starter_thermostat_sensor_cells_trace.txt "
             + "(corrections item 828).");
         count += labelComment(0xFFFFA8B8L, "p0128_sum_since_start",
@@ -66673,7 +66673,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "when it fails in a later drive. Written by 0x0A267C. (item 832) Trace: "
             + "late_driver_helper_cells_trace.txt (corrections item 832).");
         count += labelComment(0xFFFFAF30L, "p0172_first_failure_this_drive",
-            "[CITED] u8: 1 = the first failure of P0172 was noted in this drive. The code is stored only "
+            "[TRACED] u8: 1 = the first failure of P0172 was noted in this drive. The code is stored only "
             + "when it fails in a later drive. Written by 0x0A267C. (item 832) Trace: "
             + "late_driver_helper_cells_trace.txt (corrections item 832).");
         count += labelComment(0xFFFFAF31L, "p0174_first_failure_this_drive",

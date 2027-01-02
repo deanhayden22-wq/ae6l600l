@@ -16474,3 +16474,16 @@ Trace: `disassembly/analysis/rear_sensor_cam_last_cells_trace.txt`. Emulation: `
 - **Seen in the emulator:** 60 of 84. The rest say "bytes" in the trace.
 - **Left out on purpose:** cells of the anti-theft and access-lock code.
 - **Lever:** none new.
+
+---
+
+## 885. One page now says which address to read for a symptom: less torque, low boost, a dead cylinder, a mixture code, a lagging cam, cruise that will not switch on (row 685)
+
+Trace: `disassembly/analysis/which_byte_says_why_trace.txt`. Emulation: `scripts/trace/emu_which_byte_says_why.py` (4 checks, all PASS).
+
+**New page: `docs/which-byte-says-why.md`.** 42 addresses in ten groups by symptom, with type and item.
+
+- **Checked:** every address has a label, the type is the width of a store that writes it (or of its label, for values written through a pointer), and the item named beside it speaks of that address.
+- **Kept values:** some are stored with their inverse behind them. The value comes first, so a u16 read at the address is right: `0x0BE9B0` packs 424 as `01A8FE57`.
+- **Limit:** the meanings come from the code and the emulator. Few were watched on the car.
+- **Lever:** none. Nothing needs a log today.
