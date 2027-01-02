@@ -1,0 +1,44 @@
+====================================================================================================================
+THE FUEL SIDE OF THE FRONT OXYGEN SENSOR TEST IN REAL DRIVES: AFC SWINGS 3 % EITHER SIDE OF WHERE IT WAS, AFL STANDS STILL, 0.6 % OF THE TIME
+====================================================================================================================
+Date           : 2027-01-02 (batch 111, row 1903, corrections item 1788)
+Source         : 156 car logs, 103 hours, columns AFC, AFL, RPM, MPH.  No ROM code is run here.
+Method         : scripts/trace/front_test_fuel_in_logs.py (4 checks, ALL PASS, about a minute).  A test = AFC jumps of 4 points and more, up and down in turn, every 0.35 to 0.65 s, five and more.
+Builds on      : item 1142 (the same logs: how often it runs, how quick the sensor is), item 1137 (the test run from start to verdict in the whole program: scripts/trace/front_test_whole.py), 254, 1706 (the middle), 274 (the shift [9418])
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1903): how often and how long does the test run in a real drive, and what do AFC and AFL do in it?
+
+  The whole program had been run already (item 1137: first test after about 170 s of cruise, over in 3 to 15 s).  The logs had been
+  searched for it too (item 1142: first run 470 s after the start, sensor turns in 60 ms).  The row had missed both.  New here is the fuel side:
+  HOW OFTEN    110 of 156 logs hold a test, 426 in all (agrees with item 1142).  Most hold 1 to 3; day-long logs up to 22.
+  HOW LONG     4.5 s in the middle, 14.5 s at most.  Together 0.57 % of the time.
+  WHERE        2070 to 3310 rpm, 35 to 82 mph (eight of ten tests).
+  AFC          a square wave, 6.2 points from top to bottom, half a second each side.  Its middle is the AFC of just before within 0.8 points (confirms item 1706 on the car).
+               The middle then moves: 1.2 points in the middle case, over 2 points in 42 % of the tests (the shift [9418]).
+  AFL          does not move in the middle case, and 2 s later it is what it was.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+  156 logs, 103.0 h; 110 hold a test, 426 tests
+     tests per log file: {0: 46, 1: 31, 2: 31, 3: 13, 4: 6, 5: 9, 6: 1, 7: 4, 8: 4, 10: 1, 11: 1, 12: 1, 13: 2, 15: 3, 16: 1, 17: 1, 22: 1}
+     step 6.2 points; rpm 2066 to 3311, mph 35 to 82; first in a file after 264 to 1356 s
+  D1 PASS length: middle 4.5 s, longest 14.5; all tests together 0.57% of the time
+  D2 PASS middle against AFC just before: 0.8 points apart (middle value), against 0: 1.6; it then moves by 1.2 until the end of the test, over 2 points in 42%
+  D3 PASS AFL moves 0.00 points in a test (nine of ten under 2.34); 2 s after it against before: +0.00
+  D4 PASS most tests in one file: 22
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+  * In a log: AFC jumping 6 points every half second in a cruise is this test.  It is not hunting, not a leak and not a MAF error.
+  * It does no harm to an average over a whole drive (0.57 % of the time).  In a single MAF cell of a short log it can: leave those rows out.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+  * Short or broken tests under five jumps are not counted.  Where AFL moves (one test in ten, up to 2.3 points and more) the airflow cell changed or learning had just stepped; not separated.
+  * That the middle moves through [9418] is inferred from item 274; the byte is not in the logs.

@@ -21661,3 +21661,17 @@ Trace: `disassembly/analysis/misfire_counted_once_trace.txt`. Script: `scripts/t
 * **How:** `0x0792A2` counts what tests B and C found and sets the cylinder's bit. `0x079108` counts test A one firing later and leaves a cylinder out whose bit is set. A cycle later the bit is gone.
 * **Without it** the same misfire counts twice.
 * **So** `[9FD1]` to `[9FD4]` are true numbers of misfires of cylinders 1 to 4. No tune number is involved.
+
+---
+
+## 1788. In the front oxygen sensor test the car's AFC swings 3 % either side of where it was and AFL stands still; it takes 0.6 % of the time — **CAR LOGS; ANSWERS plan row 1903; CONFIRMS items 254, 1142 and 1706 on the car; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/front_test_fuel_in_logs_trace.txt`. Script: `scripts/trace/front_test_fuel_in_logs.py` (4 checks, ALL PASS).
+
+* **How often:** 426 tests in 103 hours; 110 of 156 logs hold one, mostly one to three.
+* **Where:** 2070 to 3310 rpm, 35 to 82 mph. Longest 14.5 s.
+* **AFC:** a square wave of 6.2 points, half a second each side, round the AFC of just before (0.8 points off). The middle then moves by over 2 points in 42 % of the tests.
+* **AFL:** the same before, in and after it.
+* **Reading a log:** AFC jumping 6 points every half second in a cruise is this test, not hunting, a leak or a MAF error. Leave those rows out when looking at one MAF cell in a short log.
+
+The whole program had been run before (item 1137), and how often the test runs and how quick the sensor is had been read from the logs (item 1142). Not separated: why AFL moves in one test of ten.
