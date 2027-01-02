@@ -9,6 +9,7 @@ The older page described two idle air tasks (`0x054852`, `0x0549FA`) as boost co
 Every 64 ms (`0x01383C`):
 
 1. **Target** (`0x0139F0`): "Target Boost" by rpm and requested torque, times three compensations. `[5CA4]` = target less outside pressure.
+   The table is an absolute pressure, so the boost shown rises by as much as the outside pressure falls (item 908).
 2. **Limit** `[5CC4]`: "Max Wastegate Duty" times its compensations, never over **80 %** (stock 90). Cells over 80 act as 80.
 3. **Duty** `[5C98]` (`0x013D58`): "Initial Wastegate Duty" times the same compensations + P + I, between 0 and the limit.
 4. **P and I** (`0x013B98`) come from the boost error. Both are 0 while the target is under 12 psi; from 13 psi they work; between, the last state stays.

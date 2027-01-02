@@ -15682,3 +15682,15 @@ Trace: `disassembly/analysis/second_read_faults_trace.txt`. Checks: `scripts/tra
 * **Hot coolant:** −2.1° at 100 °C, −3.9° from 112 °C, fuel +10 % at 102 °C and +20 % from 105 °C. Boost, torque request and throttle never change.
 * **The car was never in a fault state in the logs:** no jump onto a fallback value, no fixed −5.0, no duty 0 in boost in 3.6 million rows. Highest coolant 210 °F.
 * **Not seen here:** idle, start and shifting; the speed code (item 478).
+
+---
+
+## 908. The logged boost target fits its table on 99.1 % of rows once the channels may be a row apart; the target is an absolute pressure, so the gauge number rises when outside pressure falls — **CAR LOGS; ANSWERS plan row 708; CLOSES the open part of the Trgt_Boost row in the channel index; ANSWERS N8 of boost_control_trace.txt for driving; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/boost_target_misses_trace.txt`. Checks: `scripts/trace/boost_target_misses.py` (5, all PASS).
+
+* **No term is missing.** 99.1 % of 47,971 rows over 5 psi fit within 0.3 psi, 91.6 % within 0.05, if torque and rpm may come from a neighbouring log row.
+* **Why single rows miss:** the table is steep (about 0.17 psi per unit of torque near 240 to 280) and the logger reads the channels one after another.
+* **The target is an absolute pressure.** At 14.36 psi outside the same cell shows 0.34 psi more boost than at 14.7.
+* **Logged outside pressure** (`[689C]`) stands for the cell the boost code uses (`[6898]`) within 0.06 psi.
+* **Left over:** 426 rows, most in the 12-9 20.19e logs, not explained one by one.
