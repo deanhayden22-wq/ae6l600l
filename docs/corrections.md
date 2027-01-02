@@ -10338,7 +10338,7 @@ Limits: sensors and the memory chip read as zero in that run. Named 1 function a
 
 * **`[6812]` is the gear, not a cylinder number:** the estimate `[6811]` after it has stood 0.5 s with the neutral switch off. It picks the per-gear timing table, which is dead
   (multiplier 0.0, item 128).
-* **P2101 (throttle motor circuit):** input `[65A1]` = 1 for 0.5 s while the motor drive is on sets kept `[2560]`. Not a tune matter.
+* **P2101 (throttle motor circuit):** input `[65A1]` = 1 for 0.5 s in all, not in one piece (item 1165), while the motor drive is on sets kept `[2560]`. Not a tune matter.
 * **P060A after key-on:** three of its causes start fresh; the two tests that run during key-off keep their last result until they pass at a later key-off.
 * **`[65F7]` / `[4171]`:** cranking with coolant under -10 °C; read only by the crank signal decoder `0x0073F2`.
 * After a learned-value reset the three kept air pressures start at the pressure measured at that moment.
@@ -17104,3 +17104,14 @@ Trace: `disassembly/analysis/blind_small_idle_trace.txt`. Checks: `scripts/trace
 * **Second radiator fan:** with both asked for and the fans off, it follows the first after 95 passes, about 3 s (`0x0D9322`). Off is at once.
 * **U codes** are set only over 10.9 V with the starter off, but can clear at low battery too.
 * **134 of 150** functions agree, 14 were thin, 2 old trace lines were wrong. Nothing in the tune moves.
+
+---
+
+## 1165. The small functions of the sensor area: 65 of 77 read blind agree; short throttle motor faults add up to code P2101 — **CORRECTS items 297, 307 and 440 in part; EMULATION; ANSWERS plan row 966; 2027-01-02; THREE BLIND READERS, FOUR POINTS RUN**
+
+Trace: `disassembly/analysis/blind_small_sensor_area_trace.txt`. Checks: `scripts/trace/blind_small_sensor_area.py`.
+
+* **P2101 (throttle motor circuit)** adds up short faults: 32 bad passes of 16 ms in all, cleared only by 2 s without a fault. A loose contact is enough.
+* **Grams since the start `0xFFFF63D4`** stand still while cranking and during fuel cuts.
+* **Wrong:** `0x021F90` averages as the key-off state ends, not at key-off; `0x02A428` marks every kind of reset, not the last; `0x025F76` copies the wheel speeds unsmoothed.
+* **65 of 77** functions agree, 9 were thin. Nothing in the tune moves.

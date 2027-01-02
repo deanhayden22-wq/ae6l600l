@@ -1330,7 +1330,7 @@ LISTING
 ;   pool 0x029FE8: .long 0xFFFF6AD3  RAM
 
 ==== 0x02A428 ====
-CONTRACT   Stores which kind of reset came last, from [414C].
+CONTRACT   Marks each kind of reset [414C] that has come; the marks stay (item 1165).
 LISTING
 ; function 0x02A428..0x02A46C  34 instructions  rom AE5L600L 20g rev 20.19c.bin
 02A428: 4F22  sts.l pr,@-r15

@@ -422,6 +422,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00021D9AL, "check_sensor_valid");
         n += drop(0x00021D9AL, "cl_readiness_check");
         n += drop(0x00021DAEL, "return_0_stub_1DAE");
+        n += drop(0x00021F90L, "atm_average_at_keyoff");
         n += drop(0x00021FE0L, "sai_pressure_rest");
         n += drop(0x00022292L, "sai_pressure_offsets");
         n += drop(0x00022CEAL, "check_accel_pedal_idle");
@@ -497,6 +498,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00029B50L, "diag_check_P0464");
         n += drop(0x00029B60L, "diag_check_P1443");
         n += drop(0x00029BA4L, "return_0_stub_9BA4");
+        n += drop(0x0002A428L, "ecu_test_reset_cause_store");
         n += drop(0x0002B1DCL, "call_02ACD4_then_02B0D0");
         n += drop(0x0002B220L, "diag_ws_check_A179");
         n += drop(0x0002B25CL, "cyl_0_cut_check");
@@ -1301,6 +1303,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF2398L, "desc_table_copy_2398");
         n += drop(0xFFFF24A8L, "desc_partial_copy");
         n += drop(0xFFFF24E4L, "cruise_button_stuck_check_out_24E4");
+        n += drop(0xFFFF256AL, "p060a_causes_restore_out_256A");
+        n += drop(0xFFFF256CL, "p060a_causes_restore_out_256C");
         n += drop(0xFFFF25CCL, "system_tick_counter");
         n += drop(0xFFFF2AACL, "gbr_sys_2AAC");
         n += drop(0xFFFF2AB4L, "system_state_descriptor");
@@ -1547,6 +1551,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF6578L, "gbr_adc_6578");
         n += drop(0xFFFF658CL, "sai_pressure_slow_copy_658C");
         n += drop(0xFFFF6590L, "sai_pressure_slow_copy_6590");
+        n += drop(0xFFFF6595L, "atm_average_at_keyoff_count_6595");
         n += drop(0xFFFF6598L, "adc_processed_temp");
         n += drop(0xFFFF659CL, "supply_volts_first_value_out_659C");
         n += drop(0xFFFF659EL, "supply_volts_adc_copy_out_659E");
@@ -1604,6 +1609,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF6A64L, "gbr_adc_6A64");
         n += drop(0xFFFF6A74L, "gbr_adc_6A74");
         n += drop(0xFFFF6A84L, "gbr_adc_6A84");
+        n += drop(0xFFFF6AB6L, "p2101_count_count_6AB6");
         n += drop(0xFFFF6AC0L, "gbr_adc_6AC0");
         n += drop(0xFFFF6AC4L, "gbr_adc_6AC4");
         n += drop(0xFFFF6AC8L, "gbr_adc_6AC8");
@@ -2418,7 +2424,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2354 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2360 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

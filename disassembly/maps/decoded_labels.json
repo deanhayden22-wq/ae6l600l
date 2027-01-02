@@ -25452,10 +25452,10 @@
    "address": "0xFFFF63D4",
    "kind": "ram",
    "name": "air_mass_since_start_g",
-   "comment": "f32: sum of smoothed MAF [63CC] x 32/1000 per 0x049CF0 pass, so grams since start; [7912] needs >= 0x0AD944(start ECT) = 400..4250. (item 158)",
-   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
-   "item": 158,
-   "cluster": "lean_step_7912",
+   "comment": "f32: sum of smoothed MAF [63CC] x 32/1000 per 0x049CF0 pass, so grams since start; [7912] needs >= 0x0AD944(start ECT) = 400..4250. (item 158) Held during fuel cuts and cranking. (item 1165)",
+   "trace": "disassembly/analysis/blind_small_sensor_area_trace.txt",
+   "item": 1165,
+   "cluster": "blind_small_sensor_area",
    "decoded_name": "air_mass_since_start_g"
   },
   {
@@ -28272,10 +28272,10 @@
    "address": "0x025978",
    "kind": "function",
    "name": "intake_heat_at_start",
-   "comment": "[2260] := kept heat plus the intake air rise since key-off, or 0 if the engine cooled. (item 237)",
-   "trace": "disassembly/analysis/outside_air_estimate_trace.txt",
-   "item": 237,
-   "cluster": "outside_air_estimate",
+   "comment": "As cranking ends: [2260] := kept heat plus the intake air rise since key-off, or 0 if the coolant fell by 30 C or the intake air by 10 C. (item 1165)",
+   "trace": "disassembly/analysis/blind_small_sensor_area_trace.txt",
+   "item": 1165,
+   "cluster": "blind_small_sensor_area",
    "decoded_name": "intake_heat_at_start"
   },
   {
@@ -28982,10 +28982,10 @@
    "address": "0x02505C",
    "kind": "function",
    "name": "atm_estimate_distance",
-   "comment": "[68B0]: distance since the last good reading. (item 245)",
-   "trace": "disassembly/analysis/air_pressure_trace.txt",
-   "item": 245,
-   "cluster": "air_pressure",
+   "comment": "[68B0]: distance in m while [68B7] or [68B8] is 1, else held; back to 0 after 200. (item 1165)",
+   "trace": "disassembly/analysis/blind_small_sensor_area_trace.txt",
+   "item": 1165,
+   "cluster": "blind_small_sensor_area",
    "decoded_name": "atm_estimate_distance"
   },
   {
@@ -30462,10 +30462,10 @@
    "address": "0x02D128",
    "kind": "function",
    "name": "misfire_save_result",
-   "comment": "Kept [313C] := 0 when both parts were saved, 1 when not. (item 267)",
-   "trace": "disassembly/analysis/misfire_table_save_trace.txt",
-   "item": 267,
-   "cluster": "misfire_table_save",
+   "comment": "Kept [313C] := 0 when both parts were saved, 1 when one failed; unchanged while neither is settled. (item 267) (item 1165)",
+   "trace": "disassembly/analysis/blind_small_sensor_area_trace.txt",
+   "item": 1165,
+   "cluster": "blind_small_sensor_area",
    "decoded_name": "misfire_save_result"
   },
   {
@@ -33312,10 +33312,10 @@
    "address": "0x029CBA",
    "kind": "function",
    "name": "p2101_count",
-   "comment": "Input [65A1] = 1 for 32 passes: [2560] := 1. 0 for 125 passes: [6AB5] := 1. (item 297)",
-   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
-   "item": 297,
-   "cluster": "sensor_leftovers",
+   "comment": "Input [65A1] = 1 for 32 passes, not needed in a row: [2560] := 1. 125 good passes in a row clear the count and set [6AB5]. (item 297) (item 1165)",
+   "trace": "disassembly/analysis/blind_small_sensor_area_trace.txt",
+   "item": 1165,
+   "cluster": "blind_small_sensor_area",
    "decoded_name": "p2101_count"
   },
   {
@@ -33362,10 +33362,10 @@
    "address": "0x02A000",
    "kind": "function",
    "name": "throttle_cutoff_test_window",
-   "comment": "[6AD4] := 1 at key-off counts 427..445 with no throttle fault and [65A2] = 1. (item 297)",
-   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
-   "item": 297,
-   "cluster": "sensor_leftovers",
+   "comment": "[6AD4] := 1 at key-off counts 427..445 with no throttle fault, [65A2] = 1 and [8CAC] = 1. (item 297) (item 1165)",
+   "trace": "disassembly/analysis/blind_small_sensor_area_trace.txt",
+   "item": 1165,
+   "cluster": "blind_small_sensor_area",
    "decoded_name": "throttle_cutoff_test_window"
   },
   {
@@ -35731,12 +35731,12 @@
   {
    "address": "0x02A428",
    "kind": "function",
-   "name": "ecu_test_reset_cause_store",
-   "comment": "Stores which kind of reset came last, from [414C]. (item 307)",
-   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
-   "item": 307,
-   "cluster": "small_leftovers_020000",
-   "decoded_name": "ecu_test_reset_cause_store"
+   "name": "ecu_test_reset_causes_mark",
+   "comment": "[414C] = 1 sets the kept mark [256A], 2 sets [256C]; neither clears the other. (item 307) (item 1165)",
+   "trace": "disassembly/analysis/blind_small_sensor_area_trace.txt",
+   "item": 1165,
+   "cluster": "blind_small_sensor_area",
+   "decoded_name": "ecu_test_reset_causes_mark"
   },
   {
    "address": "0x02BE78",
@@ -35792,10 +35792,10 @@
    "address": "0x02C0BC",
    "kind": "function",
    "name": "memory_chip_write_after_keyoff",
-   "comment": "Runs a write step only when [8E9A] = [8E9B] after key-off. (item 307)",
-   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
-   "item": 307,
-   "cluster": "small_leftovers_020000",
+   "comment": "Runs a write step only when [8E9A] = [8E9B] after key-off, [6C4F] = A5 and [6C4E] = 0. (item 307) (item 1165)",
+   "trace": "disassembly/analysis/blind_small_sensor_area_trace.txt",
+   "item": 1165,
+   "cluster": "blind_small_sensor_area",
    "decoded_name": "memory_chip_write_after_keyoff"
   },
   {
@@ -47362,10 +47362,10 @@
    "address": "0x025F76",
    "kind": "function",
    "name": "wheel_speeds_filter",
-   "comment": "Every 8 ms: smooths the four wheel speeds [5FA4]..[5FB0] into [6928]..[6934], used by the hard-stop check. (item 353)",
-   "trace": "disassembly/analysis/speed_sensor_codes_trace.txt",
-   "item": 353,
-   "cluster": "speed_sensor_codes",
+   "comment": "Every 8 ms: copies the four wheel speeds [5FA4]..[5FB0] to [6928]..[6934] (lag weight 1.0, so not smoothed), used by the hard-stop check. (item 1165)",
+   "trace": "disassembly/analysis/blind_small_sensor_area_trace.txt",
+   "item": 1165,
+   "cluster": "blind_small_sensor_area",
    "decoded_name": "wheel_speeds_filter"
   },
   {
@@ -55092,10 +55092,10 @@
    "address": "0x0276FC",
    "kind": "function",
    "name": "vapour_open_passes_with_7952",
-   "comment": "[6A24] +1 per pass in closed loop with the valve open and byte [7952] = 1. (item 391)",
-   "trace": "disassembly/analysis/factory_frame_and_open_points_trace.txt",
-   "item": 391,
-   "cluster": "factory_frame_and_open_points",
+   "comment": "[6A24] +1 per pass in closed loop with the valve open and byte [7952] = 1, else held; 0 when [6A28] = 1. (item 391) (item 1165)",
+   "trace": "disassembly/analysis/blind_small_sensor_area_trace.txt",
+   "item": 1165,
+   "cluster": "blind_small_sensor_area",
    "decoded_name": "vapour_open_passes_with_7952"
   },
   {
@@ -66902,10 +66902,10 @@
    "address": "0x0205A4",
    "kind": "function",
    "name": "pressure_low_pass_count",
-   "comment": "[6419]: counts calls with gauge pressure under 5000; 255 when 0x02F8EA returns 1. (item 429)",
-   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
-   "item": 429,
-   "cluster": "undefined_numbers_sensors",
+   "comment": "[6419]: counts calls with gauge pressure under 5000, back to 0 over it; 255 when 0x02F8EA returns 1. (item 429) (item 1165)",
+   "trace": "disassembly/analysis/blind_small_sensor_area_trace.txt",
+   "item": 1165,
+   "cluster": "blind_small_sensor_area",
    "decoded_name": "pressure_low_pass_count"
   },
   {
@@ -75632,10 +75632,10 @@
    "address": "0x0204F8",
    "kind": "function",
    "name": "air_mass_since_start_add",
-   "comment": "[63D4] adds the smoothed airflow each pass, with a limit. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
+   "comment": "[63D4] adds the smoothed airflow each pass, with a limit; held while cranking and during any cut [7C68]. (item 1165)",
+   "trace": "disassembly/analysis/blind_small_sensor_area_trace.txt",
+   "item": 1165,
+   "cluster": "blind_small_sensor_area",
    "decoded_name": "air_mass_since_start_add"
   },
   {
@@ -75701,12 +75701,12 @@
   {
    "address": "0x021F90",
    "kind": "function",
-   "name": "atm_average_at_keyoff",
-   "comment": "averages the pressure at key-off. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "atm_average_at_keyoff"
+   "name": "pressure_means_after_keyoff_cycle",
+   "comment": "Once, as [8E98] goes back to 0: [6578] := mean with [4108], [657C] := mean with [42FC]; 0x022230 compares them. (item 1165)",
+   "trace": "disassembly/analysis/blind_small_sensor_area_trace.txt",
+   "item": 1165,
+   "cluster": "blind_small_sensor_area",
+   "decoded_name": "pressure_means_after_keyoff_cycle"
   },
   {
    "address": "0x022210",
@@ -78071,22 +78071,22 @@
   {
    "address": "0xFFFF256A",
    "kind": "ram",
-   "name": "p060a_causes_restore_out_256A",
-   "comment": "u16: worked out in the writer. Written by 0x029D68, 0x029DD6, 0x02A3D2 and 1 more; read by 0x029EC6, 0x02A6A0. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p060a_causes_restore_out_256A"
+   "name": "reset_cause_1_kept",
+   "comment": "u16 checked: 1 after reset kind [414C] = 1, a cause of P060A; cleared after a complete key-off. (item 1165)",
+   "trace": "disassembly/analysis/blind_small_sensor_area_trace.txt",
+   "item": 1165,
+   "cluster": "blind_small_sensor_area",
+   "decoded_name": "reset_cause_1_kept"
   },
   {
    "address": "0xFFFF256C",
    "kind": "ram",
-   "name": "p060a_causes_restore_out_256C",
-   "comment": "u16: worked out in the writer. Written by 0x029DD6, 0x02A3D2, 0x02A428; read by 0x029D68. Trace ecu_self_tests_trace.txt: \"CONTRACT   [256A], [256C]: damage check\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p060a_causes_restore_out_256C"
+   "name": "reset_cause_2_kept",
+   "comment": "u16 checked: 1 after reset kind [414C] = 2. (item 1165)",
+   "trace": "disassembly/analysis/blind_small_sensor_area_trace.txt",
+   "item": 1165,
+   "cluster": "blind_small_sensor_area",
+   "decoded_name": "reset_cause_2_kept"
   },
   {
    "address": "0xFFFF256E",
@@ -85531,12 +85531,12 @@
   {
    "address": "0xFFFF6595",
    "kind": "ram",
-   "name": "atm_average_at_keyoff_count_6595",
-   "comment": "u8: steps up by 1. Written by 0x021F90; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "atm_average_at_keyoff_count_6595"
+   "name": "pressure_means_done",
+   "comment": "u8: 1 = 0x021F90 has made its two means. (item 1165)",
+   "trace": "disassembly/analysis/blind_small_sensor_area_trace.txt",
+   "item": 1165,
+   "cluster": "blind_small_sensor_area",
+   "decoded_name": "pressure_means_done"
   },
   {
    "address": "0xFFFF6596",
@@ -88221,12 +88221,12 @@
   {
    "address": "0xFFFF6AB6",
    "kind": "ram",
-   "name": "p2101_count_count_6AB6",
-   "comment": "u16: steps up by 1. Written by 0x029C2A, 0x029CBA; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p2101_count_count_6AB6"
+   "name": "p2101_bad_passes",
+   "comment": "u16: passes of 16 ms with [65A1] = 1; kept over good passes until 125 of them in a row. (item 1165)",
+   "trace": "disassembly/analysis/blind_small_sensor_area_trace.txt",
+   "item": 1165,
+   "cluster": "blind_small_sensor_area",
+   "decoded_name": "p2101_bad_passes"
   },
   {
    "address": "0xFFFF6AB8",
