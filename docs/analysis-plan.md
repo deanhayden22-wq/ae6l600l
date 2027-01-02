@@ -910,6 +910,14 @@ the journal on another model. About 3 hours.
 | 678 | ✓ **What the lookup tables of boost, cams, fans and pumps are for** — done 2027-01-02 (batch 79) | table records still named after their size and address, read at `0x058000`..`0x065FFF` | item 878: 46 tables named; 42 seen working in the emulator, 27 are flat |
 | 679 | ✓ **What the lookup tables of sensors, boost duty, cruise and network are for** — done 2027-01-02 (batch 79) | table records still named after their size and address, read below `0x02E000` | item 879: 118 tables named; 110 seen working in the emulator, 48 are flat |
 | 680 | ✓ **What the lookup tables of the self-tests are for** — done 2027-01-02 (batch 79) | table records still named after their size and address, read from `0x066000` on | item 880: 208 tables named; 187 seen working in the emulator, 62 are flat |
+| 681 | **What the stores behind the unverified RAM labels are** (batch 80) | about 1,450 RAM labels tagged UNVERIFIED by the tag tool | which instruction writes each cell, and is any label on a wrong address? |
+| 682 | **What the last unnamed cells of sensors, fuel, idle and timing hold** (batch 80) | RAM cells `0xFFFF2000`..`0xFFFF8FFF` with a writer and no label | counter, flag, copy or value, and who writes it? |
+| 683 | **What the last unnamed cells of the front sensor, cam rest and catalyst tests hold** (batch 80) | `0xFFFF9000`..`0xFFFF9FFF`, the same | the same |
+| 684 | **What the last unnamed cells of the rear sensor, tumble valve and cam tests hold** (batch 80) | `0xFFFFA000`..`0xFFFFBEFF`, the same | the same |
+| 685 | **What the ECU can tell about its own reasons is** (batch 80) | the log addresses scattered over items 800 to 848 | which byte says why something happened, by symptom, on one page? |
+| 686 | **What the tables flat at a value other than 0 do is** (batch 80) | lookup tables without a definition that hold one value, not 0, as shipped (item 719 did the all-zero ones) | which cell would each move, and is the value a limit, a factor or a delay? |
+| 687 | **What the old names still quoted in label comments should read is** (batch 80) | label comments in `decoded_labels.json` that quote a name no label carries any more | what is the name today? |
+| 688 | **What the limits no reading can reach are** (batch 80) | the numbers of items 865 to 871 | which checks are switched off by their number alone? |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
