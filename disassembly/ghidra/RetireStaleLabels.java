@@ -6074,6 +6074,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF6348L, "plate_change_copy_6348");
         n += drop(0xFFFF634CL, "plate_percent_and_opening_above_idle_work_634C");
         n += drop(0xFFFF6350L, "ect_current");
+        n += drop(0xFFFF6354L, "coolant_temp_70_on_fault");
         n += drop(0xFFFF6354L, "ect_gated_c");
         n += drop(0xFFFF6358L, "coolant_temp_from_adc_copy_6358");
         n += drop(0xFFFF635CL, "coolant_temp_from_adc_copy_635C");
@@ -6519,6 +6520,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF69E0L, "unused_hold_69E0");
         n += drop(0xFFFF69E4L, "set_69E4_to_69E7_out_69E4");
         n += drop(0xFFFF69E5L, "set_69E4_to_69E7_out_69E5");
+        n += drop(0xFFFF69E6L, "cold_retard_start_allowed");
         n += drop(0xFFFF69E6L, "gate_69E6");
         n += drop(0xFFFF69E7L, "set_69E4_to_69E7_out_69E7");
         n += drop(0xFFFF69ECL, "kept_count_2334_count_69EC");
@@ -7408,6 +7410,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF7FB0L, "gbr_tim_7FB0");
         n += drop(0xFFFF7FB4L, "bound_sel_7FB4");
         n += drop(0xFFFF7FB8L, "bound_taper_7FB8");
+        n += drop(0xFFFF7FBCL, "cold_start_retard_degrees");
         n += drop(0xFFFF7FBCL, "integ_7FBC");
         n += drop(0xFFFF7FBCL, "timing_final_advance");
         n += drop(0xFFFF7FD4L, "bound_factor_7FD4");
@@ -10706,8 +10709,11 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFBFA8L, "boot_window_flag_BFA8");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         n += drop(0xFFFFBFFCL, "boot_marker_BFFC");
+        n += drop(0xFFFFFFFF6354L, "coolant_at_start");
+        n += drop(0xFFFFFFFF69E6L, "cold_start_retard_allowed");
+        n += drop(0xFFFFFFFF7FBCL, "cold_start_retard");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 10643 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 10649 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

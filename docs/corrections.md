@@ -16426,3 +16426,15 @@ Trace: `disassembly/analysis/self_test_table_names_trace.txt`. Emulation: `scrip
 - **Not reached in the runs:** 21: `0x0AB594`, `0x0AB4D4`, `0x0AB9A0`, `0x0AB9B8`, `0x0ABDD4`, `0x0ABE28`, `0x0AC17C`, `0x0AB638`, `0x0AC1E0`, `0x0AB5FC`, `0x0ABA78`, `0x0ABA84`, `0x0ABA90`, `0x0AEBE8`, `0x0AB0CC`, `0x0AB0E0` and 5 more. Their labels say that the input was not measured.
 - **Care:** "moves" is the next cell, not the end effect. Follow that cell before editing a table.
 - **Lever:** none new. No table here was tried on the car.
+
+---
+
+## 881. The store instruction behind 1412 RAM labels is now on file; three labels sat on an address that does not exist (row 681)
+
+Trace: `disassembly/analysis/stores_behind_labels_trace.txt`. Emulation: `scripts/trace/emu_stores_behind_labels.py` (3 checks, all PASS).
+
+- **Wrong addresses, fixed:** item 464 had put `coolant_at_start`, `cold_start_retard` and `cold_start_retard_allowed` on twelve-digit addresses (`0xFFFFFFFF6354` and so on). They now sit on `0xFFFF6354`, `0xFFFF7FBC` and `0xFFFF69E6`, with the better text of item 464. The findings of item 464 do not change.
+- **The tag:** TRACED means that the store is on file. It does not prove the name.
+- **No direct store found:** 10 cells: older crank speed windows, moved by a block copy, and two bench values of the throttle. They keep their tag.
+- **Left out on purpose:** 30 cells of the anti-theft and access-lock code.
+- **Lever:** none new.
