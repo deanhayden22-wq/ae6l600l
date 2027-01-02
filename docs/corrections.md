@@ -15732,3 +15732,17 @@ Trace: `disassembly/analysis/crank_injector_network_driver_cells_trace.txt`. Emu
 * The rev counter signal is a square wave with a period of half a turn. It starts after two half turns with the ignition on.
 
 Lever: none. This is the driver layer, under the tables.
+
+---
+
+## 832. 172 late driver and helper cells have a meaning now: 52 of them survive a reset, all of them code memory or values for a scan tool; **CORRECTS item 423** (`[3718]` is the fuel control state, not coolant) — **ANSWERS plan row 632; REPLACES names of item 447; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/late_driver_helper_cells_trace.txt`. Emulation: `scripts/trace/emu_late_driver_helper_cells.py` (88 checks, all PASS).
+
+* **52 of these cells survive a reset**: the lamp state, the counts of good drives, the values stored with a code, the same for the engine-off tests, and the fuel level at key-off. All have a check value. None is an input of fuel, timing, boost or throttle.
+* **Correction of item 423:** `0xFFFF3718` is the fuel control state stored with a code, not coolant. Coolant + 40 is `0xFFFF371E`.
+* **First failure of the mixture codes.** Byte `0xFFFFAF2F` (P0171) or `0xFFFFAF30` (P0172) is 1 when the first failure was noted in this drive. The code itself is stored only when it fails in a later drive. A scan tool shows the same as a pending code (item 368).
+* A plate that stands too far open counts up u16 `0xFFFF9760`; the limit is `0xFFFF9770` (31 to 125 calls of 8 ms), then P2119.
+* Scan-tool id 3C (catalyst temperature) is an estimate, not a sensor.
+
+Lever: none.
