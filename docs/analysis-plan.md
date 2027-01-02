@@ -989,6 +989,14 @@ the journal on another model. About 3 hours.
 | 1241 | ✓ **Which of the 140 open points that need a log does the new `logcfg.txt` answer?** — done 2027-01-02 (batch 98) | `scripts/trace/old_open_points.py --list log`, `logs/logcfg.txt`, `docs/car-log-list.md` | item 1241: none; three are worth a second log, the tumble valves first |
 | 1242 | ✓ **Does the lean moment also come after a gear change?** — done 2027-01-02 (batch 98) | items 964, 1228, 1229: wideband against FFB in the 1.5 s after a shift | item 1238: 1.4 points leaner than other rises as fast; not the main cause of knock there |
 | 1243 | ✓ **Do the checks of batch 98 pass together, and do the pages agree?** — done 2027-01-02 (batch 98) | `scripts/trace/run_checks.py`, `docs/knock.md`, `docs/transient-fuel.md` | item 1243: 9 scripts pass; three pages up to date |
+| 1244 | **Do the car logs show that `0x0D29C4` = 438 works after a cold start?** (batch 99) | item 1240; logged cold starts with a pedal press, run through the whole program with 438 and with 0 | which of the two fits the logged timing |
+| 1245 | **Knock after a gear change with load not rising: what is different?** (batch 99) | items 961, 964, 1228: 10 of 14 steps; cam, timing, rpm, mixture, time since the shift, against shifts that did not knock | a cause of its own, or chance |
+| 1246 | **Does the car knock more at some engine speeds than others at equal load?** (batch 99) | all steps since 20.18a per 250 rpm, FBKC and FLKC, load 1.0 and more | a narrow peak points to noise from a part, a broad one to knock |
+| 1247 | **What does all the knock since 20.18a cost together?** (batch 99) | FBKC and FLKC of every row since 20.18a, by load; items 1206 and 1217 for parts of it | degrees on average and share of the time: says whether any edit is worth it |
+| 1248 | **Does knock come at the same hills on repeated roads?** (batch 99) | `docs/drive-routes.md`, `scripts/analysis/route_sort.py`, load rise of item 1224 | road or chance |
+| 1249 | **The old open points that name none of fuel, timing, boost or throttle** (batch 99) | `scripts/trace/old_open_points.py --list left`, about 180 from before item 215 | any that bears on driving or on a warning lamp, else none |
+| 1250 | **Is the lean moment deeper in one tune than another?** (batch 99) | items 1229, 1238: 20.17 to 20.19f at equal rise, load, rpm and a warm engine | whether an edit already made it better or worse |
+| 1251 | **Do the checks of batch 99 pass together, and do the pages agree?** (batch 99) | `scripts/trace/run_checks.py`, `docs/knock.md`, `docs/findings-for-the-tune.md` | one line that says what was run and passed |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
