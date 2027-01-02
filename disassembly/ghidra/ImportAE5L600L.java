@@ -31128,10 +31128,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6C38L, "self_test_store_6C38",
             "[UNVERIFIED] f32: Test store of the processor self-test: a fixed number written and read back. "
             + "Written by 0x0585B0. (item 820) Trace: fan_key_off_cells_trace.txt (corrections item 820).");
-        count += labelComment(0xFFFF6C3CL, "cpu_self_test_failed_copy_6C3C",
-            "[TRACED] u8: copy of [2E28] (follows it in 60% of the runs of 0x07EFC6). Written by 0x07EEEC, "
-            + "0x07EF4A, 0x07EFC6; used only there. (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
+        count += labelComment(0xFFFF6C3CL, "cpu_self_test_flag_copy",
+            "[TRACED] u8: Spare copy of the kept flag [2E28]. Written by 0x07EEEC, 0x07EF4A, 0x07EFC6. (item "
+            + "840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF6C40L, "second_chip_fault_looks",
             "[TRACED] u16: Looks the fault line of the second chip was on. The 7th is P0606. Written by "
             + "0x02BEF6, 0x02BF54. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -40212,9 +40211,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "of one of these DTC records is set (array A: 145 P2419, 153 P1451, 154 P1449, 160 P2404), no "
             + "gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: "
             + "dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0xFFFF9728L, "self_test_4ms_list_count_9728",
-            "[TRACED] u16: steps up by 1. Written by 0x06FC1E, 0x070006; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9728L, "self_test_first_look_passes",
+            "[TRACED] u16: Passes of the first look at the self tests. 1250 end it. Written by 0x06FC1E, "
+            + "0x070006. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF972AL, "pedal_fault_level",
             "[TRACED] u8 0 to 3: how bad the pedal fault is. (item 422) Trace: check_and_code_cells_trace.txt "
             + "(corrections item 422).");
@@ -40281,11 +40280,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF973EL, "pedal_one_sensor_left",
             "[TRACED] u8: 1 at pedal level 1: one pedal sensor is left. Written by 0x06FFDC. (item 809) "
             + "Trace: fault_group_cells_trace.txt (corrections item 809).");
-        count += labelComment(0xFFFF973FL, "self_test_4ms_list_clear_973F",
-            "[TRACED] u8: only 0 was stored in the runs. Written by 0x06FC1E, 0x06FC70, 0x070006; read by "
-            + "0x023120, 0x06FC14, 0x06FC56. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [2504] := "
-            + "0 when [973F] is 1.\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item "
-            + "445).");
+        count += labelComment(0xFFFF973FL, "self_test_first_look_runs",
+            "[TRACED] u8: 1 = the first look at the self tests still runs. Ends when every test has passed or "
+            + "after 1250 passes. Written by 0x06FC1E, 0x06FC70, 0x070006. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF9740L, "throttle_motor_supply_low",
             "[TRACED] u8 1 = under 6.0 V for 5 s with the relay on. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
@@ -40427,9 +40425,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF978FL, "p0461_counted_possible",
             "[UNVERIFIED] u8: 1 = this drive was counted in the second count [253C]. Written by 0x071564. (item "
             + "824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF9790L, "fuel_check_sums_task_count_9790",
-            "[TRACED] u8: steps up by 1. Written by 0x0712CC; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF9790L, "distance_sum_divider",
+            "[TRACED] u8: Passes between two distance sums, 10. Counts in a service mode only. Written by "
+            + "0x0712CC. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF9794L, "pair4_answer",
             "[TRACED] u8: Answer for pair 4 of the second chip: 8 = steps complete, 7 = not. Written by "
             + "0x0717A8, 0x0717EC. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
@@ -40445,10 +40443,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF979AL, "program_steps_wrong_calls",
             "[UNVERIFIED] u16: Calls it was wrong (P0607). Written by 0x0717A8, 0x0717EC. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF979CL, "at_0717DA_then_0717EC_out_copy_979C",
-            "[TRACED] u8: copy of [2540] (follows it in 60% of the runs of 0x0717EC). Written by 0x071744, "
-            + "0x071788, 0x0717A8 and 1 more; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF979CL, "fault_step_count_copy",
+            "[TRACED] u8: Spare copy of the kept flag [2540]. Written by 0x071744, 0x071788, 0x0717A8 and 1 "
+            + "more. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF979DL, "program_steps_done",
             "[TRACED] u8: Program steps done in the right order. Must be 25 at the end of a round; 255 = "
             + "wrong order. Written by 0x0717B2, 0x0717DA. (item 824) Trace: self_test_inner_cells_trace.txt "
@@ -40462,21 +40459,20 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF97A4L, "trim_limit_lean",
             "[TRACED] f32 limit of the lean trim code by airflow. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFF97A8L, "lean_rich_limits_by_airflow_table_97A8",
-            "[TRACED] 32 bit: result of table 0x0AB580. Written by 0x072584; read by 0x072108, 0x0724C8. "
-            + "Trace afl_other_readers_trace.txt: \"0x072584  [97A4] = T(0x0AB56C, [63CC]);  [97A8] = "
-            + "T(0x0AB580, [63CC])\" (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF97ACL, "vapour_pause_on_trim_timer_97AC",
-            "[TRACED] u16: steps down by 1. Written by 0x0724C8; read by 0x0268AE. Trace "
-            + "afl_other_readers_trace.txt: \"if byte [97CA] >= 39: word [97AC] = 703, return     else [97CA] = "
-            + "min([97CA] + 1, 255)\" (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF97A8L, "trim_limit_rich",
+            "[TRACED] f32: Fuel correction under which P0172 counts, by smoothed airflow. Written by "
+            + "0x072584. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF97ACL, "vapour_valve_hold_off_passes",
+            "[TRACED] u16: Passes left with the vapour valve held shut because the fuel correction is outside "
+            + "its limits. Starts at 703. Written by 0x0724C8. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF97B0L, "max0_653C_m_77C8_p_76D4_p_afl",
             "[TRACED] 0x071AFA: max([653C]-[77C8]+[76D4]+[7878], 0), or 1.0 when [65F6]==1 or [7449]==0. "
             + "[97B4] is its k=0.125 lag. Trace: afl_learning_trace.txt (corrections item 114).");
-        count += labelComment(0xFFFF97B4L, "at_071AFA_lag_97B4",
-            "[TRACED] 32 bit: result of lag(). Written by 0x0719DC, 0x071AB2, 0x071AFA; read by 0x071F48, "
-            + "0x072066, 0x072108 and 3 more. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [97B0] "
-            + "and [97B4] := 1.0.\" (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF97B4L, "fuel_correction_judged",
+            "[TRACED] f32: Total fuel correction smoothed by an eighth. P0171 / P0172 compare it with [97A4] "
+            + "and [97A8]. 1.0 in open loop. Written by 0x0719DC, 0x071AB2, 0x071AFA. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF97B8L, "lean_code_events",
             "[TRACED] u8 events counted for the lean trim code. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
@@ -40495,17 +40491,15 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Calculated load of the scan tool in percent, kept with a lean / rich fail as a "
             + "condition to compare. Written by 0x071D92. (item 809) Trace: fault_group_cells_trace.txt "
             + "(corrections item 809).");
-        count += labelComment(0xFFFF97C4L, "lean_rich_judge_allowed_table_97C4",
-            "[UNVERIFIED] 32 bit: result of table 0x0AB558. Written by 0x071B58; used only there. (item 446) "
-            + "Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF97C4L, "lean_rich_least_load",
+            "[UNVERIFIED] f32: Load from which the lean and rich codes may judge, by rpm. Written by 0x071B58. "
+            + "(item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF97C8L, "lean_rich_6254_passes",
             "[TRACED] u8: 128 ms passes with [6254] = 1. (item 328) Trace: lean_rich_codes_trace.txt "
             + "(corrections item 328).");
-        count += labelComment(0xFFFF97C9L, "rich_check_allowed_97BC_count_97C9",
-            "[TRACED] u8: steps up by 1. Written by 0x0719E8, 0x071D14; used only there. Trace "
-            + "afl_other_readers_trace.txt: \"0x071D14  byte [97CB] = outside([69F0], 0, 2^-12);  byte [97C9] = "
-            + "[97CB] ? min([97C9] + 1, 255) : 0\" (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
+        count += labelComment(0xFFFF97C9L, "vapour_valve_on_passes",
+            "[TRACED] u8: Passes with the vapour valve on, for P0172. Written by 0x0719E8, 0x071D14. (item "
+            + "840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF97CAL, "mixture_valve_pause_passes",
             "[TRACED] u8: Passes the fuel correction has been outside its limits with the vapour valve free. "
             + "40 close the valve. Written by 0x0719E8, 0x0724C8. (item 824) Trace: "
@@ -40516,18 +40510,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF97CCL, "lean_code_overrun_hold",
             "[TRACED] u8: Copy of [7C9F]: overrun cut allowed but not full. Written by 0x071ABA. (item 809) "
             + "Trace: fault_group_cells_trace.txt (corrections item 809).");
-        count += labelComment(0xFFFF97D0L, "lean_rich_fail_rpm_copy_97D0",
-            "[UNVERIFIED] 32 bit: copy of [2544] (follows it in 100% of the runs of 0x071D92). Written by "
-            + "0x071D92; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
-        count += labelComment(0xFFFF97D4L, "lean_rich_fail_load_pct_copy_97D4",
-            "[UNVERIFIED] 32 bit: copy of [254C] (follows it in 100% of the runs of 0x071D92). Written by "
-            + "0x071D92; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
-        count += labelComment(0xFFFF97D8L, "lean_rich_fail_coolant_copy_97D8",
-            "[TRACED] 32 bit: copy of [2554] (follows it in 100% of the runs of 0x071D92). Written by "
-            + "0x071D92; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
+        count += labelComment(0xFFFF97D0L, "lean_rich_kept_rpm",
+            "[UNVERIFIED] f32: Rpm of the kept lean / rich fail [2544], to compare. Written by 0x071D92. (item "
+            + "840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF97D4L, "lean_rich_kept_load",
+            "[UNVERIFIED] f32: Load % of the kept fail [254C], to compare. Written by 0x071D92. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF97D8L, "lean_rich_kept_coolant",
+            "[TRACED] f32: Coolant of the kept fail [2554], to compare. Written by 0x071D92. (item 840) "
+            + "Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF97DCL, "lean_passes",
             "[TRACED] u8: Passes the fuel correction has been past the lean limit. 39 make one lean count "
             + "[97B8]. Written by 0x0719E8. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item "
@@ -40637,38 +40628,30 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9801L, "coil_4_driver_status",
             "[TRACED] u8: The same for cylinder 4 (P0354). Written by 0x072F5E. (item 812) Trace: "
             + "output_line_cells_trace.txt (corrections item 812).");
-        count += labelComment(0xFFFF9802L, "at_072F5E_then_073006_timer_9802",
-            "[TRACED] u8: steps down by 1. Written by 0x072F54, 0x073006, 0x07307E; used only there. Trace "
-            + "driver_status_bytes_trace.txt: \"CONTRACT   0x073006: [9802] = [9803] = [9805] = [9806] = 1;  "
-            + "0x07307E(record i) for i = 0 .. 6;\" (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
-        count += labelComment(0xFFFF9803L, "output_chips_silent_flag_timer_9803",
-            "[TRACED] u8: steps down by 1. Written by 0x072F54, 0x073006, 0x07307E; used only there. Trace "
-            + "driver_status_bytes_trace.txt: \"CONTRACT   0x073006: [9802] = [9803] = [9805] = [9806] = 1;  "
-            + "0x07307E(record i) for i = 0 .. 6;\" (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
-        count += labelComment(0xFFFF9805L, "at_072F5E_then_073006_timer_9805",
-            "[TRACED] u8: steps down by 1. Written by 0x072F54, 0x073006, 0x07307E; used only there. Trace "
-            + "driver_status_bytes_trace.txt: \"CONTRACT   0x073006: [9802] = [9803] = [9805] = [9806] = 1;  "
-            + "0x07307E(record i) for i = 0 .. 6;\" (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
-        count += labelComment(0xFFFF9806L, "at_072F5E_then_073006_timer_9806",
-            "[TRACED] u8: steps down by 1. Written by 0x072F54, 0x073006, 0x07307E; used only there. Trace "
-            + "driver_status_bytes_trace.txt: \"CONTRACT   0x073006: [9802] = [9803] = [9805] = [9806] = 1;  "
-            + "0x07307E(record i) for i = 0 .. 6;\" (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
+        count += labelComment(0xFFFF9802L, "driver_chip_0_silent",
+            "[TRACED] u8: 1 = no line of driver chip 0 gives a status. Written by 0x072F54, 0x073006, "
+            + "0x07307E. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF9803L, "driver_chip_1_silent",
+            "[TRACED] u8: The same for chip 1. Written by 0x072F54, 0x073006, 0x07307E. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF9805L, "driver_chip_0_not_listed",
+            "[TRACED] u8: 1 = no line of chip 0 is on the list. Always 0 here. Written by 0x072F54, 0x073006, "
+            + "0x07307E. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF9806L, "driver_chip_1_not_listed",
+            "[TRACED] u8: The same for chip 1. Always 0 here. Written by 0x072F54, 0x073006, 0x07307E. (item "
+            + "840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF980CL, "catalyst_front_swing",
             "[TRACED] f32: sum of front lambda changes. (item 345) Trace: catalyst_test_trace.txt "
             + "(corrections item 345).");
         count += labelComment(0xFFFF9814L, "catalyst_rear_swing",
             "[TRACED] f32: sum of rear voltage changes. (item 345) Trace: catalyst_test_trace.txt "
             + "(corrections item 345).");
-        count += labelComment(0xFFFF9818L, "catalyst_test_service_clear_9818",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x0734E6, 0x0737F4, 0x0744B2; used "
-            + "only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF981CL, "catalyst_test_service_clear_981C",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x0734E6, 0x0737F4, 0x0744B2; used "
-            + "only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF9818L, "catalyst_front_swing_kept",
+            "[UNVERIFIED] f32: Front swing [980C] kept while the measuring pauses. Written by 0x0734E6, 0x0737F4, "
+            + "0x0744B2. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF981CL, "catalyst_rear_swing_kept",
+            "[UNVERIFIED] f32: Rear swing [9814] kept while the measuring pauses. Written by 0x0734E6, 0x0737F4, "
+            + "0x0744B2. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF9820L, "catalyst_swing_ratio_value",
             "[TRACED] f32: rear / front. (item 345) Trace: catalyst_test_trace.txt (corrections item 345).");
         count += labelComment(0xFFFF9824L, "catalyst_number_raw",
@@ -40679,12 +40662,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] f32: Catalyst number with that correction, before smoothing. Keeps its last value. "
             + "Written by 0x0734E6, 0x0737F4. (item 824) Trace: self_test_inner_cells_trace.txt (corrections "
             + "item 824).");
-        count += labelComment(0xFFFF982CL, "catalyst_test_service_clear_982C",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x0734E6, 0x0737F4, 0x0744B2; used "
-            + "only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9830L, "catalyst_test_service_clear_9830",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x0734E6, 0x0737F4, 0x0744B2; used "
-            + "only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF982CL, "catalyst_airflow_sum_kept",
+            "[UNVERIFIED] f32: [9830] kept while the measuring pauses. Written by 0x0734E6, 0x0737F4, 0x0744B2. "
+            + "(item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF9830L, "catalyst_airflow_sum",
+            "[UNVERIFIED] f32: Airflow added up over the measured passes. The mean is [9834]. Written by "
+            + "0x0734E6, 0x0737F4, 0x0744B2. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt "
+            + "(corrections item 840).");
         count += labelComment(0xFFFF9834L, "catalyst_mean_airflow",
             "[UNVERIFIED] f32: g/s. (item 345) Trace: catalyst_test_trace.txt (corrections item 345).");
         count += labelComment(0xFFFF983CL, "catalyst_measured_passes",
@@ -40767,9 +40751,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9864L, "catalyst_scan_airflow",
             "[TRACED] u16: Airflow, 0.01 g/s; for the stored values of P0420. Written by 0x074770. (item 813) "
             + "Trace: misfire_cells_trace.txt (corrections item 813).");
-        count += labelComment(0xFFFF9866L, "scan_plate_volts_copy_9866",
-            "[TRACED] u8: copy of [AF80] (follows it in 60% of the runs of 0x074770). Written by 0x074770; "
-            + "read by 0x0A4ADA. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF9866L, "catalyst_snapshot_plate_volts",
+            "[TRACED] u8: Plate sensor 1 volts of the scan tool when the catalyst test ended. Written by "
+            + "0x074770. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF9867L, "catalyst_scan_air_pump",
             "[TRACED] u8: Air pump: 1 on, 4 off; for the stored values of P0420. Written by 0x074770. (item "
             + "813) Trace: misfire_cells_trace.txt (corrections item 813).");
@@ -40839,9 +40823,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9883L, "catalyst_scan_switch_state",
             "[TRACED] u8: Neutral and clutch state: 0, 2 or 4 (item 371); for the stored values of P0420. "
             + "Written by 0x074770. (item 813) Trace: misfire_cells_trace.txt (corrections item 813).");
-        count += labelComment(0xFFFF9884L, "catalyst_test_service_timer_9884",
-            "[TRACED] u8: steps down by 1. Written by 0x0734E6, 0x0737F4, 0x0744B2; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF9884L, "catalyst_verdict_waits",
+            "[TRACED] u8: 1 = a catalyst number waits for the P0420 verdict. Written by 0x0734E6, 0x0737F4, "
+            + "0x0744B2. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF9885L, "catalyst_drive_counted_tested",
             "[TRACED] u8: 1 = this drive was counted as tested [2590]. Written by 0x074850. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
@@ -40856,11 +40840,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Front sensor swing that ends the test: 0.879, or 0.350 in the service mode. "
             + "Written by 0x0734E6, 0x0737F4. (item 812) Trace: output_line_cells_trace.txt (corrections item "
             + "812).");
-        count += labelComment(0xFFFF9890L, "cat_monitor_enable_984C_table_9890",
-            "[UNVERIFIED] 32 bit: result of table 0x0AB470. Written by 0x073A74; used only there. Trace "
-            + "misfire_signal_writer_trace.txt: \"Writes u16 [9898] = table 0x0AB464([682C]) (208 .. 459), float "
-            + "[9890] = table 0x0AB470([682C]) (2233.6 ..\" (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
+        count += labelComment(0xFFFF9890L, "catalyst_least_engine_air",
+            "[UNVERIFIED] f32: Engine air since the start needed before the catalyst test, by [682C]. Written by "
+            + "0x073A74. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF9894L, "catalyst_test_passes_needed",
             "[TRACED] u16: Measuring passes after which the front swing must be over [9888]: 313, or 156 in "
             + "the service mode. Written by 0x0734E6, 0x0737F4. (item 812) Trace: output_line_cells_trace.txt "
@@ -40887,66 +40869,56 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF98A0L, "catalyst_last_front",
             "[TRACED] f32 last front value [6548] in the catalyst test. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFF98A4L, "rear_o2_volts_raw_copy_98A4",
-            "[TRACED] 32 bit: copy of [63A0] (follows it in 100% of the runs of 0x0737F4). Written by "
-            + "0x0731C4, 0x073244; used only there. (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
-        count += labelComment(0xFFFF98A8L, "catalyst_front_sensor_factor_copy_98A8",
-            "[UNVERIFIED] 32 bit: copy of [93E0] (follows it in 100% of the runs of 0x0734E6). Written by "
-            + "0x0734E6; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
-        count += labelComment(0xFFFF98ACL, "catalyst_test_normal_table_98AC",
-            "[UNVERIFIED] 32 bit: result of table 0x0AB484. Written by 0x0734E6, 0x0737F4; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF98B0L, "cl_lambda_target_out_copy_98B0",
-            "[UNVERIFIED] 32 bit: copy of [77C8] (follows it in 100% of the runs of 0x0734E6). Written by "
-            + "0x0734E6; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
-        count += labelComment(0xFFFF98B4L, "front_lambda_filters_out_copy_98B4",
-            "[UNVERIFIED] 32 bit: copy of [6548] (follows it in 100% of the runs of 0x0737F4). Written by "
-            + "0x0734E6, 0x0737F4; used only there. (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
-        count += labelComment(0xFFFF98B8L, "front_o2_lambda_lag_copy_98B8",
-            "[UNVERIFIED] 32 bit: copy of [6540] (follows it in 100% of the runs of 0x0734E6). Written by "
-            + "0x0734E6; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
-        count += labelComment(0xFFFF98BCL, "rear_o2_volts_raw_copy_98BC",
-            "[UNVERIFIED] 32 bit: copy of [63A0] (follows it in 100% of the runs of 0x0737F4). Written by "
-            + "0x0734E6, 0x0737F4; used only there. (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
-        count += labelComment(0xFFFF98C0L, "at_03CD4A_out_copy_98C0",
-            "[UNVERIFIED] 32 bit: copy of [7D68] (follows it in 100% of the runs of 0x0734E6). Written by "
-            + "0x0734E6; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
-        count += labelComment(0xFFFF98C4L, "cl_target_part_copy_98C4",
-            "[UNVERIFIED] 32 bit: copy of [77DC] (follows it in 100% of the runs of 0x0734E6). Written by "
-            + "0x0734E6; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
-        count += labelComment(0xFFFF98C8L, "afc_factor_copy_98C8",
-            "[UNVERIFIED] 32 bit: copy of [76D4] (follows it in 100% of the runs of 0x0734E6). Written by "
-            + "0x0734E6; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
-        count += labelComment(0xFFFF98CCL, "afc_factor_copy_98CC",
-            "[TRACED] 32 bit: copy of [76D4] (follows it in 100% of the runs of 0x0734E6). Written by "
-            + "0x073164; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
-        count += labelComment(0xFFFF98D0L, "rear_o2_at_state_start_copy_98D0",
-            "[UNVERIFIED] 32 bit: copy of [639C] (follows it in 100% of the runs of 0x0737F4). Written by "
-            + "0x0734E6, 0x0737F4; used only there. (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
-        count += labelComment(0xFFFF98D4L, "rear_o2_volts_raw_copy_98D4",
-            "[UNVERIFIED] 32 bit: copy of [43FC] (follows it in 100% of the runs of 0x0737F4). Written by "
-            + "0x0734E6, 0x0737F4; used only there. (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
+        count += labelComment(0xFFFF98A4L, "rear_volts_last_swing_sample",
+            "[TRACED] f32: Rear sensor volts at the start of the catalyst test, then at the last swing "
+            + "sample. Written by 0x0731C4, 0x073244. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt "
+            + "(corrections item 840).");
+        count += labelComment(0xFFFF98A8L, "front_sensor_factor_for_catalyst",
+            "[UNVERIFIED] f32: Front sensor factor [93E0], always 1.0, for the catalyst test. Written by "
+            + "0x0734E6. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF98ACL, "catalyst_airflow_factor",
+            "[UNVERIFIED] f32: Factor of the catalyst number by mean airflow [9834]. Own table in the service "
+            + "mode. Written by 0x0734E6, 0x0737F4. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt "
+            + "(corrections item 840).");
+        count += labelComment(0xFFFF98B0L, "lambda_target_for_catalyst",
+            "[UNVERIFIED] f32: Lambda target [77C8], for the catalyst test. Written by 0x0734E6. (item 840) "
+            + "Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF98B4L, "front_lambda_slow_for_catalyst",
+            "[UNVERIFIED] f32: Front lambda [6548], for the catalyst test. Written by 0x0734E6, 0x0737F4. (item "
+            + "840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF98B8L, "front_lambda_for_catalyst",
+            "[UNVERIFIED] f32: Front lambda [6540], for the catalyst test. Written by 0x0734E6. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF98BCL, "rear_volts_for_catalyst",
+            "[UNVERIFIED] f32: Rear sensor volts [63A0], for the catalyst test. Written by 0x0734E6, 0x0737F4. "
+            + "(item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF98C0L, "purge_part_for_catalyst",
+            "[UNVERIFIED] f32: Purge part [7D68], for the catalyst test. Written by 0x0734E6. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF98C4L, "target_part_for_catalyst",
+            "[UNVERIFIED] f32: [77DC], for the catalyst test. Written by 0x0734E6. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF98C8L, "afc_for_catalyst",
+            "[UNVERIFIED] f32: Correction factor [76D4], for the catalyst test. Written by 0x0734E6. (item 840) "
+            + "Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF98CCL, "afc_at_catalyst_start",
+            "[TRACED] f32: Correction factor [76D4] at the start of the catalyst test memory. Written by "
+            + "0x073164. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF98D0L, "rear_volts_639c_for_catalyst",
+            "[UNVERIFIED] f32: Rear sensor volts [639C], for the catalyst test. Written by 0x0734E6, 0x0737F4. "
+            + "(item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF98D4L, "rear_volts_unfiltered_for_catalyst",
+            "[UNVERIFIED] f32: Rear sensor volts [43FC], for the catalyst test. Written by 0x0734E6, 0x0737F4. "
+            + "(item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF98DCL, "catalyst_measuring_run_passes",
             "[TRACED] u16: Passes in a row the catalyst test has been measuring. Written by 0x0733DE. (item "
             + "824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
         count += labelComment(0xFFFF98E5L, "catalyst_lambda_on_target_passes",
             "[TRACED] u8: Passes in a row lambda has been near its target. Written by 0x0745FE. (item 824) "
             + "Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF98E6L, "catalyst_test_init_count_98E6",
-            "[TRACED] u8: steps up by 1. Written by 0x073164; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF98E6L, "catalyst_start_mark_98E6",
+            "[TRACED] u8: 255 at the start of the catalyst test memory. Written by 0x073164. (item 840) "
+            + "Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF98E7L, "rear_fall_end_band",
             "[TRACED] u8: In a fuel cut: 192 = rear sensor over the start level, 64 = under the end level, 0 "
             + "= neither or the voltage rose again. Written by 0x073244. (item 824) Trace: "
@@ -40960,9 +40932,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF98EAL, "rear_fall_band_last",
             "[TRACED] u8: Last value of [98E8]. 0 at the start. Written by 0x073244. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF98EBL, "rear_o2_trim_enable_copy_98EB",
-            "[TRACED] u8: copy of [7912] (follows it in 60% of the runs of 0x0734E6). Written by 0x0734E6; "
-            + "used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF98EBL, "rear_trim_on_for_catalyst",
+            "[TRACED] u8: [7912], for the catalyst test. Written by 0x0734E6. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF98EDL, "catalyst_trim_allowed",
             "[TRACED] u8: 1 = rear sensor trim allowed now ([7913]). Written by 0x0733DE. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
@@ -40992,11 +40964,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x0764EE; "
             + "used by 0x078446, 0x0789C0. (item 448) Trace: cells_without_store_trace.txt (corrections item "
             + "448).");
-        count += labelComment(0xFFFF9908L, "misfire_sig_D_ch1_copy_9908",
-            "[TRACED] 32 bit: copy of [990C] (follows it in 100% of the runs of 0x0772BE). Written by "
-            + "0x0772BE; read by 0x07AF32. Trace misfire_detection_trace.txt: \"CONTRACT   [9908] := [990C] "
-            + "below 8000 rpm, [9910] above; read by the learning code 0x07AF32.\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF9908L, "misfire_sig_D_in_use",
+            "[TRACED] f32: Signal D in use: set 1 under 8000 rpm, set 2 above. Written by 0x0772BE. (item "
+            + "840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF990CL, "misfire_sig_D_ch1",
             "[UNVERIFIED] Float D = (x1 - x0) - (x5 - x1)/4, channel 1 (0x0764EE). Trace: "
             + "misfire_signal_writer_trace.txt (corrections item 143).");
@@ -41014,11 +40984,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] f32: Window speed 2 back less 3 back, never under 0. High in the first 50 windows: S1 "
             + "then uses the newest drop only. Written by 0x076164, 0x0763BE. (item 813) Trace: "
             + "misfire_cells_trace.txt (corrections item 813).");
-        count += labelComment(0xFFFF9948L, "misfire_mon_window_differences_limit_9948",
-            "[TRACED] 32 bit: result of max(). Written by 0x076164, 0x0763BE; read by 0x0764EE. Trace "
-            + "misfire_detection_trace.txt: \"CONTRACT   Per window: counts windows since the start [9FA0]; "
-            + "[9944] / [9948] := differences between the two halves of the newest windows, never below 0.\" "
-            + "(item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF9948L, "misfire_speed_drop_4_to_5_back",
+            "[TRACED] f32: Window speed 4 back less 5 back, never under 0. Written by 0x076164, 0x0763BE. "
+            + "(item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF994CL, "misfire_sig_S1_ch1",
             "[TRACED] Float S1 = (x1 - x0) + (x2 - x3) or x1 - x0, channel 1 (0x0764EE). Trace: "
             + "misfire_signal_writer_trace.txt (corrections item 143).");
@@ -41031,10 +40999,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9958L, "misfire_sig_S1pos_ch2",
             "[TRACED] f32: The same for set 2. Written by 0x076164. (item 813) Trace: misfire_cells_trace.txt "
             + "(corrections item 813).");
-        count += labelComment(0xFFFF995CL, "misfire_mon_start_out_copy_995C",
-            "[TRACED] 32 bit: copy of [9954] (follows it in 100% of the runs of 0x075C4A). Written by "
-            + "0x076164; read by 0x078AC2. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
+        count += labelComment(0xFFFF995CL, "misfire_s1_set1_before",
+            "[TRACED] f32: Misfire signal S1 of set 1 one firing ago. Written by 0x076164. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         return count;
         }
     }
@@ -41042,10 +41009,9 @@ public class ImportAE5L600L extends GhidraScript {
     private class DecodedLabels38 {
         int apply() {
         int count = 0;
-        count += labelComment(0xFFFF9960L, "misfire_mon_start_out_copy_9960",
-            "[UNVERIFIED] 32 bit: copy of [9958] (follows it in 100% of the runs of 0x075C4A). Written by "
-            + "0x076164; read by 0x078AC2. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
+        count += labelComment(0xFFFF9960L, "misfire_s1_set2_before",
+            "[UNVERIFIED] f32: Misfire signal S1 of set 2 one firing ago. Written by 0x076164. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF9964L, "misfire_signal_writer_elem_9964",
             "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x0764EE; "
             + "used by 0x078AC2. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
@@ -41064,14 +41030,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9978L, "misfire_sig_S2pos_ch2",
             "[TRACED] f32: The same for set 2. Written by 0x076164. (item 813) Trace: misfire_cells_trace.txt "
             + "(corrections item 813).");
-        count += labelComment(0xFFFF997CL, "misfire_mon_start_out_copy_997C",
-            "[TRACED] 32 bit: copy of [9974] (follows it in 100% of the runs of 0x075C4A). Written by "
-            + "0x076164; read by 0x078DEC. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
-        count += labelComment(0xFFFF9980L, "misfire_mon_start_out_copy_9980",
-            "[TRACED] 32 bit: copy of [9978] (follows it in 100% of the runs of 0x075C4A). Written by "
-            + "0x076164; read by 0x078DEC. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
+        count += labelComment(0xFFFF997CL, "misfire_s2_set1_before",
+            "[TRACED] f32: Misfire signal S2 of set 1 one firing ago. Written by 0x076164. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF9980L, "misfire_s2_set2_before",
+            "[TRACED] f32: Misfire signal S2 of set 2 one firing ago. Written by 0x076164. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF9984L, "misfire_signal_writer_elem_9984",
             "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x0764EE; "
             + "used by 0x078DEC. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
@@ -41081,16 +41045,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF998CL, "misfire_sig_S2neg_ch1",
             "[TRACED] Float min(S2, 0), channel 1; shifted to [9990], [9994] (0x0764EE). Trace: "
             + "misfire_signal_writer_trace.txt (corrections item 143).");
-        count += labelComment(0xFFFF9990L, "misfire_sig_S2neg_ch1_copy_9990",
-            "[TRACED] 32 bit: copy of [998C] (follows it in 100% of the runs of 0x075C4A). Written by "
-            + "0x076164, 0x0764EE; read by 0x078DEC. Trace misfire_signal_writer_trace.txt: \"channel 1 only: "
-            + "[9994] = old [9990], [9990] = old [998C], [998C] = min(S2, 0)\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9994L, "misfire_sig_S2neg_ch1_copy_9994",
-            "[TRACED] 32 bit: copy of [9990] (follows it in 100% of the runs of 0x075C4A). Written by "
-            + "0x0764EE; read by 0x078DEC. Trace misfire_signal_writer_trace.txt: \"channel 1 only: [9994] = old "
-            + "[9990], [9990] = old [998C], [998C] = min(S2, 0)\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF9990L, "misfire_s2_negative_1_before",
+            "[TRACED] f32: Negative part of S2 [998C] one firing ago. Written by 0x076164, 0x0764EE. (item "
+            + "840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF9994L, "misfire_s2_negative_2_before",
+            "[TRACED] f32: The same two firings ago. Written by 0x0764EE. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF9998L, "misfire_C_kept_cyl1",
             "[UNVERIFIED] f32: Signal of cylinder 1 kept when it nearly looked like a misfire, to judge the next "
             + "firings by. Written by 0x078DEC. (item 824) Trace: self_test_inner_cells_trace.txt (corrections "
@@ -41130,14 +41090,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF99C0L, "misfire_limit_upper_2",
             "[TRACED] f32: Newest upper limit of misfire signal 2, after all corrections. Written by "
             + "0x074A82, 0x076164. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF99C4L, "misfire_start_values_work_copy_99C4",
-            "[UNVERIFIED] 32 bit: copy of [99BC] (follows it in 100% of the runs of 0x075C4A). Written by "
-            + "0x074A82, 0x076164; used only there. (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
-        count += labelComment(0xFFFF99C8L, "misfire_start_values_work_copy_99C8",
-            "[UNVERIFIED] 32 bit: copy of [99C0] (follows it in 100% of the runs of 0x075C4A). Written by "
-            + "0x074A82, 0x076164; used only there. (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
+        count += labelComment(0xFFFF99C4L, "misfire_limit_upper_1_before",
+            "[UNVERIFIED] f32: Upper limit [99BC] one firing ago. 4000 at the start. Written by 0x074A82, "
+            + "0x076164. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF99C8L, "misfire_limit_upper_2_before",
+            "[UNVERIFIED] f32: Upper limit [99C0] one firing ago. 4000 at the start. Written by 0x074A82, "
+            + "0x076164. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF99CCL, "misfire_mon_thresholds_load_elem_99CC",
             "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; "
             + "used by 0x078446. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
@@ -41150,14 +41108,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF99E0L, "misfire_limit_lower_2",
             "[UNVERIFIED] f32: Newest lower limit of misfire signal 2, after all corrections. Written by "
             + "0x074A82, 0x076164. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF99E4L, "misfire_start_values_work_copy_99E4",
-            "[UNVERIFIED] 32 bit: copy of [99DC] (follows it in 100% of the runs of 0x075C4A). Written by "
-            + "0x074A82, 0x076164; used only there. (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
-        count += labelComment(0xFFFF99E8L, "misfire_start_values_work_copy_99E8",
-            "[UNVERIFIED] 32 bit: copy of [99E0] (follows it in 100% of the runs of 0x075C4A). Written by "
-            + "0x074A82, 0x076164; used only there. (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
+        count += labelComment(0xFFFF99E4L, "misfire_limit_lower_1_before",
+            "[UNVERIFIED] f32: Lower limit [99DC] one firing ago. -4000 at the start. Written by 0x074A82, "
+            + "0x076164. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF99E8L, "misfire_limit_lower_2_before",
+            "[UNVERIFIED] f32: Lower limit [99E0] one firing ago. -4000 at the start. Written by 0x074A82, "
+            + "0x076164. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF99ECL, "misfire_mon_thresholds_load_elem_99EC",
             "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; "
             + "used by 0x078446. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
@@ -41192,45 +41148,35 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; "
             + "used by 0x078800, 0x07A7E8. (item 448) Trace: cells_without_store_trace.txt (corrections item "
             + "448).");
-        count += labelComment(0xFFFF9A24L, "misfire_mon_thresholds_load_limit_9A24",
-            "[UNVERIFIED] 32 bit: result of clamp(). Written by 0x074A82, 0x076164, 0x077BC4; used only there. "
-            + "Trace crank_monitor_thresholds_trace.txt: \"[9A24] = clamp( lookup(0x0ABDD4, L, N) * "
-            + "lookup(0x0AB9A0, T) * [9A48], 0, 8000 )   when byte [6254] == 1\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9A28L, "misfire_mon_thresholds_load_limit_copy_9A28",
-            "[TRACED] 32 bit: copy of [9A24] (follows it in 100% of the runs of 0x075C4A). Written by "
-            + "0x077BC4; read by 0x078800. Trace crank_monitor_thresholds_trace.txt: \"-> [9A24], one pass later "
-            + "[9A28]: compared with the signal in 0x078800\" (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
+        count += labelComment(0xFFFF9A24L, "misfire_limit_second_s2",
+            "[UNVERIFIED] f32: Limit of the second S2 test by load, rpm and coolant. Own map in a start. Written "
+            + "by 0x074A82, 0x076164, 0x077BC4. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt "
+            + "(corrections item 840).");
+        count += labelComment(0xFFFF9A28L, "misfire_limit_second_s2_before",
+            "[TRACED] f32: [9A24] one firing ago: the one the test uses. Written by 0x077BC4. (item 840) "
+            + "Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF9A34L, "misfire_rough_level",
             "[TRACED] f32: Level of S1 above which a firing counts as rough, by load and rpm. Rough but under "
             + "the misfire limit raises [9FC9]. Written by 0x074A82, 0x076164, 0x078142. (item 813) Trace: "
             + "misfire_cells_trace.txt (corrections item 813).");
-        count += labelComment(0xFFFF9A38L, "misfire_mon_coolant_factors_9A38_table_9A38",
-            "[UNVERIFIED] 32 bit: result of table 0x0AB7CC. Written by 0x077A82; read by 0x077BC4. Trace "
-            + "crank_monitor_thresholds_trace.txt: \"B0 = 1:  [9A38] = lookup(0x0AB7F0, T)   [9A3C] = "
-            + "lookup(0x0AB7FC, T)   [9A40] = lookup(0x0AB808, T)\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9A3CL, "misfire_mon_coolant_factors_9A38_table_9A3C",
-            "[UNVERIFIED] 32 bit: result of table 0x0AB7D8. Written by 0x077A82; read by 0x077BC4. Trace "
-            + "crank_monitor_thresholds_trace.txt: \"B0 = 1:  [9A38] = lookup(0x0AB7F0, T)   [9A3C] = "
-            + "lookup(0x0AB7FC, T)   [9A40] = lookup(0x0AB808, T)\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9A40L, "misfire_mon_coolant_factors_9A38_table_9A40",
-            "[TRACED] 32 bit: result of table 0x0AB7E4. Written by 0x077A82; read by 0x077BC4. Trace "
-            + "crank_monitor_thresholds_trace.txt: \"B0 = 1:  [9A38] = lookup(0x0AB7F0, T)   [9A3C] = "
-            + "lookup(0x0AB7FC, T)   [9A40] = lookup(0x0AB808, T)\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF9A38L, "misfire_limit_coolant_factor_1",
+            "[UNVERIFIED] f32: Coolant factor of the upper and lower misfire limit. Written by 0x077A82. (item "
+            + "840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF9A3CL, "misfire_limit_coolant_factor_2",
+            "[UNVERIFIED] f32: Coolant factor of the next pair of limits. Written by 0x077A82. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF9A40L, "misfire_limit_coolant_factor_3",
+            "[TRACED] f32: Coolant factor of the last pair of limits. Written by 0x077A82. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF9A44L, "misfire_limit_factor_cruise_held",
             "[TRACED] f32: Factor on the misfire limits while [90C8] = 1. Always 1.0: its table holds only 1. "
             + "Written by 0x074A82, 0x077B8E. (item 813) Trace: misfire_cells_trace.txt (corrections item 813).");
         count += labelComment(0xFFFF9A48L, "misfire_mon_threshold_mult",
             "[TRACED] float; only writer found 0x077BBA: 1.0, earlier in every pass. Trace: "
             + "fn_077FA0_trace.txt (corrections item 125).");
-        count += labelComment(0xFFFF9A4CL, "misfire_mon_offset_9A4C_clear_9A4C",
-            "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x077ADE; read by 0x077BC4. Trace "
-            + "crank_monitor_thresholds_trace.txt: \"else when cal 0x0C4FC8 > [65FC] or cal 0x0C4FCC > d:        "
-            + "[9A4C] = 0.0\" (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF9A4CL, "misfire_limit_retard_shift",
+            "[TRACED] f32: Shift of the misfire limits for retarded timing. 0 on every path. Written by "
+            + "0x077ADE. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF9A50L, "misfire_rpm_change",
             "[TRACED] f32: rpm change in one 32 ms pass. (item 323) Trace: misfire_learning_trace.txt "
             + "(corrections item 323).");
@@ -41246,22 +41192,18 @@ public class ImportAE5L600L extends GhidraScript {
             + "(candidate dropped when x > ref * it). Siblings [9A60] [9A64] (reader 0x078AC2), [9A68] [9A6C] "
             + "[9A70] [9A74] [9A78] [9A7C] (reader 0x078DEC). Trace: fn_077FA0_trace.txt (corrections item "
             + "125).");
-        count += labelComment(0xFFFF9A60L, "misfire_mon_threshold_loader_table_9A60",
-            "[TRACED] 32 bit: result of table 0x0AB2B0. Written by 0x077FA0; read by 0x078AC2. Trace "
-            + "fn_077FA0_trace.txt: \"if sw == 1:  [9A5C] = t(0x0AB8C8, N); [9A60] = t(0x0AB8F8, N); r4 = "
-            + "0x0AB910\" (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9A64L, "misfire_mon_threshold_loader_table_9A64",
-            "[TRACED] 32 bit: result of table 0x0AB2C4. Written by 0x077FA0; read by 0x078AC2. Trace "
-            + "fn_077FA0_trace.txt: \"[9A5C] [9A60] [9A64]   = 1-D(record by (B0, SW), N)\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9A68L, "misfire_mon_threshold_loader_table_9A68",
-            "[TRACED] 32 bit: result of table 0x0AB300. Written by 0x077FA0; read by 0x078DEC. Trace "
-            + "fn_077FA0_trace.txt: \"if bit 0 of [A174] is set (second read):  [9A68] = t(0x0AB2D8, N); [9A6C] "
-            + "= t(0x0AB2EC, N)\" (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9A6CL, "misfire_mon_threshold_loader_table_9A6C",
-            "[TRACED] 32 bit: result of table 0x0AB314. Written by 0x077FA0; read by 0x078DEC. Trace "
-            + "fn_077FA0_trace.txt: \"[9A68] [9A6C]          = 1-D(record by B0, N)\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF9A60L, "misfire_b_neighbour_share_next",
+            "[TRACED] f32: Test B: share of this loss the next firing may have lost, by rpm. Written by "
+            + "0x077FA0. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF9A64L, "misfire_b_neighbour_share_far",
+            "[TRACED] f32: Test B: the same for the firing further away. Written by 0x077FA0. (item 840) "
+            + "Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF9A68L, "misfire_c_neighbour_share_1",
+            "[TRACED] f32: Test C: share of this loss one neighbour may have lost, by rpm. Written by "
+            + "0x077FA0. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF9A6CL, "misfire_c_neighbour_share_2",
+            "[TRACED] f32: Test C: the same for the other neighbour. Written by 0x077FA0. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF9A70L, "misfire_dip_ratio_older",
             "[TRACED] f32: Dip test of S2 (rule B): the older dip [9994] must be smaller than this share of "
             + "the middle dip [9990]. Written by 0x077FA0. (item 813) Trace: misfire_cells_trace.txt "
@@ -41330,9 +41272,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] f32: The same share at the end of 1000 turns, slot 4. Emptied in the same pass: a log "
             + "shows 0. Written by 0x079F8E. (item 824) Trace: self_test_inner_cells_trace.txt (corrections "
             + "item 824).");
-        count += labelComment(0xFFFF9FA0L, "misfire_mon_window_differences_count_9FA0",
-            "[TRACED] u16: steps up by 1. Written by 0x076164, 0x0763BE; read by 0x0764EE. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF9FA0L, "misfire_windows_since_start",
+            "[TRACED] u16: Measuring windows since the start. Written by 0x076164, 0x0763BE. (item 840) "
+            + "Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF9FA2L, "misfire_start_delay",
             "[TRACED] u16 passes misfire counting still waits. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
@@ -41433,18 +41375,22 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Cylinder 3. (item 322) Trace: misfire_counting_trace.txt (corrections item 322).");
         count += labelComment(0xFFFF9FD4L, "misfire_count_cyl4_200",
             "[TRACED] Cylinder 4. (item 322) Trace: misfire_counting_trace.txt (corrections item 322).");
-        count += labelComment(0xFFFF9FD6L, "misfire_mon_count_events_count_9FD6",
-            "[TRACED] u16: steps up by 1. Written by 0x079108, 0x0792A2, 0x0798B0 and 1 more; used only "
-            + "there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9FD8L, "misfire_count_now_count_9FD8",
-            "[TRACED] u16: steps up by 1. Written by 0x079108, 0x0792A2, 0x0798B0 and 1 more; used only "
-            + "there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9FDAL, "misfire_mon_count_events_count_9FDA",
-            "[TRACED] u16: steps up by 1. Written by 0x079108, 0x0792A2, 0x0798B0 and 1 more; used only "
-            + "there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9FDCL, "misfire_count_now_count_9FDC",
-            "[TRACED] u16: steps up by 1. Written by 0x079108, 0x0792A2, 0x0798B0 and 1 more; used only "
-            + "there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF9FD6L, "misfires_cyl1_in_1000_turns",
+            "[TRACED] u16: Misfires of cylinder 1 in the present 1000 turns. 0 after each 1000 turns. Written "
+            + "by 0x079108, 0x0792A2, 0x0798B0 and 1 more. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF9FD8L, "misfires_cyl2_in_1000_turns",
+            "[TRACED] u16: Misfires of cylinder 2 in the present 1000 turns. 0 after each 1000 turns. Written "
+            + "by 0x079108, 0x0792A2, 0x0798B0 and 1 more. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF9FDAL, "misfires_cyl3_in_1000_turns",
+            "[TRACED] u16: Misfires of cylinder 3 in the present 1000 turns. 0 after each 1000 turns. Written "
+            + "by 0x079108, 0x0792A2, 0x0798B0 and 1 more. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFF9FDCL, "misfires_cyl4_in_1000_turns",
+            "[TRACED] u16: Misfires of cylinder 4 in the present 1000 turns. 0 after each 1000 turns. Written "
+            + "by 0x079108, 0x0792A2, 0x0798B0 and 1 more. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFF9FDEL, "misfire_mon_tally_9FDE",
             "[TRACED] byte; saturating tally of 0x0789C0 ([9FDF]: 0x078AC2, [9FE0]: 0x078DEC); zeroed at pass "
             + "400; no reader found. Trace: fn_077FA0_trace.txt (corrections item 125).");
@@ -41585,9 +41531,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Neutral and clutch state: 0, 2 or 4 (item 371); for the stored values of the "
             + "misfire codes. Written by 0x0797BE. (item 813) Trace: misfire_cells_trace.txt (corrections item "
             + "813).");
-        count += labelComment(0xFFFFA01AL, "misfire_learn_cell_copy_A01A",
-            "[TRACED] u8: copy of [A01B] (follows it in 60% of the runs of 0x0797BE). Written by 0x0797BE; "
-            + "used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA01AL, "misfire_cell_of_last_misfire",
+            "[TRACED] u8: Learning cell in which the last misfire was counted. Written by 0x0797BE. (item "
+            + "840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFFA01BL, "misfire_learn_cell",
             "[TRACED] Learning cell 0..77. (item 323) Trace: misfire_learning_trace.txt (corrections item "
             + "323).");
@@ -41652,15 +41598,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA166L, "misfire_rpm_over_8000",
             "[TRACED] u8 flags by engine speed under or over 8000 rpm. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFFA167L, "misfire_rpm_8000_flags_timer_A167",
-            "[TRACED] u8: steps down by 1. Written by 0x07A192; read by 0x07A210. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA167L, "misfire_set1_over_8000",
+            "[TRACED] u8: Bit 0: 1 = window set 1 is in use at 8000 rpm or more. Written by 0x07A192. (item "
+            + "840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFFA168L, "misfire_learning_on",
             "[TRACED] Bit 0: learning allowed. (item 323) Trace: misfire_learning_trace.txt (corrections item "
             + "323).");
-        count += labelComment(0xFFFFA169L, "misfire_throttle_steady_timer_count_A169",
-            "[TRACED] u8: steps up by 1. Written by 0x07757C, 0x0775C2; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA169L, "misfire_throttle_jumped",
+            "[TRACED] u8: Bit 0: 1 = the throttle jumped since the last firing. Written by 0x07757C, "
+            + "0x0775C2. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFFA16AL, "misfire_learning_spoiled",
             "[TRACED] Bit 0: this learning run is thrown away. (item 323) Trace: misfire_learning_trace.txt "
             + "(corrections item 323).");
@@ -41670,10 +41616,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA16CL, "misfire_severe",
             "[TRACED] Bit 0: a misfire was counted above 1000 mmHg or 3600 rpm. (item 322) Trace: "
             + "misfire_counting_trace.txt (corrections item 322).");
-        count += labelComment(0xFFFFA16DL, "misfire_first_window_discard_count_A16D",
-            "[TRACED] u8: steps up by 1. Written by 0x078404, 0x0798B0; used only there. Trace "
-            + "misfire_counting_trace.txt: \"CONTRACT   Bit 0 of [A16D] := 1 after a stumbling start ([67FC] = 1 "
-            + "or [67F0] >= 115).\" (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA16DL, "misfire_start_stumbled",
+            "[TRACED] u8: Bit 0: 1 = the start stumbled: the first 200 turns are thrown away unless they hold "
+            + "90 misfires. Written by 0x078404, 0x0798B0. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFFA16EL, "misfire1000_similar_now",
             "[TRACED] bit 0: the same for record 39. (item 342) Trace: misfire_clearing_trace.txt "
             + "(corrections item 342).");
@@ -41683,21 +41629,17 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA170L, "misfire_candidates_C",
             "[TRACED] Bits: candidates of test C. (item 331) Trace: misfire_detection_trace.txt (corrections "
             + "item 331).");
-        count += labelComment(0xFFFFA171L, "misfire_candidate_C_timer_A171",
-            "[TRACED] u8: steps down by 1. Written by 0x076164, 0x078800, 0x078DEC; read by 0x0792A2. Trace "
-            + "misfire_detection_trace.txt: \"CONTRACT   Candidates C in [A170] / [A172] / [A171]: slowing "
-            + "against one crank turn earlier over [9A1C] / [9A20] or [9A28]; for a cylinder that fails every "
-            + "cycle.\" (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA172L, "misfire_candidate_C_timer_A172",
-            "[UNVERIFIED] u8: steps down by 1. Written by 0x076164, 0x078800; read by 0x078DEC. Trace "
-            + "fn_077FA0_trace.txt: \"then for idx 0..3: bit (1 << idx) of [A170] = bit 0 of [A221]; of [A172] = "
-            + "r1; bit (0x10 << idx) of [A171] = r13.\" (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
-        count += labelComment(0xFFFFA173L, "misfire_confirm_B_timer_A173",
-            "[TRACED] u8: steps down by 1. Written by 0x076164, 0x0789C0, 0x078AC2; read by 0x0792A2. Trace "
-            + "fn_077FA0_trace.txt: \"0x02 / 0x20, 0x04 / 0x40 for idx 0..3.  History bit of [A173] = the old "
-            + "state of its bit.  If the bit of [A186] is\" (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
+        count += labelComment(0xFFFFA171L, "misfire_c_marked_and_recovered",
+            "[TRACED] u8: Low half: cylinder that nearly looked like a misfire. High half: it then sped up "
+            + "again enough. Written by 0x076164, 0x078800, 0x078DEC. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFFA172L, "misfire_candidates_C_second",
+            "[UNVERIFIED] u8: Bits by cylinder: candidates of the second S2 test. Written by 0x076164, 0x078800. "
+            + "(item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFFA173L, "misfire_b_confirmed",
+            "[TRACED] u8: Low half: last firing of a cylinder confirmed by test B. High half: the firing "
+            + "before that. Written by 0x076164, 0x0789C0, 0x078AC2. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFFA174L, "misfire_mon_flags_A174",
             "[TRACED] byte; bit 0 = selector B0, written by 0x077336 (byte [65C0] == 1, |[65FC]| <= 1, [61FC] "
             + "< [9A54] + 100). Trace: fn_077FA0_trace.txt (corrections item 125).");
@@ -41723,9 +41665,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA17BL, "misfire_snapshot_is_easy",
             "[TRACED] bit 0: the snapshot is in easy conditions, do not replace it. (item 342) Trace: "
             + "misfire_clearing_trace.txt (corrections item 342).");
-        count += labelComment(0xFFFFA17CL, "misfire_test_coil_pattern_count_A17C",
-            "[TRACED] u8: steps up by 1. Written by 0x074A82, 0x07BF3C; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA17CL, "coil_test_waits_for_cylinder",
+            "[TRACED] u8: Bit 0: 1 = the coil test waits for the next firing of its cylinder. Written by "
+            + "0x074A82, 0x07BF3C. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item "
+            + "840).");
         count += labelComment(0xFFFFA17DL, "misfire_test_injector_armed",
             "[TRACED] Bit 0: injector pattern armed. (item 325) Trace: cylinder_test_output_trace.txt "
             + "(corrections item 325).");
@@ -41760,16 +41703,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA186L, "misfire_candidates_B",
             "[TRACED] Bits: candidates of test B. (item 331) Trace: misfire_detection_trace.txt (corrections "
             + "item 331).");
-        count += labelComment(0xFFFFA187L, "misfire_candidate_B_timer_A187",
-            "[TRACED] u8: steps down by 1. Written by 0x076164, 0x078692; read by 0x07879C. Trace "
-            + "misfire_detection_trace.txt: \"CONTRACT   Candidate B in [A186] / [A187]: slowing S1 over [9A04] "
-            + "/ [9A08].  The main test.\" (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
-        count += labelComment(0xFFFFA188L, "misfire_mon_count_events_timer_A188",
-            "[TRACED] u8: steps down by 1. Written by 0x076164, 0x0792A2; read by 0x079108. Trace "
-            + "fn_077FA0_trace.txt: \"is clear or the history bit of [A171] is clear); otherwise the bit of "
-            + "[A188] is cleared.  A count adds 1\" (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
+        count += labelComment(0xFFFFA187L, "misfire_candidates_B_all",
+            "[TRACED] u8: Bits by cylinder: candidates of test B before the later checks. For the pattern "
+            + "count. Written by 0x076164, 0x078692. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt "
+            + "(corrections item 840).");
+        count += labelComment(0xFFFFA188L, "misfire_last_firing_counted",
+            "[TRACED] u8: Bits by cylinder: its last firing was counted as a misfire. Written by 0x076164, "
+            + "0x0792A2. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFFA189L, "misfire_rule_A_allowed",
             "[TRACED] u8: 1 = the S2 test against [9A1C] / [9A20] may flag a firing. Always 1: switch byte "
             + "0xC4776 is 0. Written by 0x076164, 0x0778E4. (item 813) Trace: misfire_cells_trace.txt "
@@ -41802,15 +41742,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA19CL, "misfire_rpm_last",
             "[TRACED] f32 rpm at the last step; [9A50] is the change. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFFA1A0L, "misfire_load_steady_table_A1A0",
-            "[UNVERIFIED] 32 bit: result of table 0x0AB778. Written by 0x07737E; used only there. (item 446) "
-            + "Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA1A4L, "misfire_load_steady_table_A1A4",
-            "[UNVERIFIED] 32 bit: result of table 0x0AB9D0. Written by 0x07737E; used only there. (item 446) "
-            + "Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA1A8L, "misfire_load_steady_table_A1A8",
-            "[UNVERIFIED] 32 bit: result of table 0x0AB408. Written by 0x07737E; used only there. (item 446) "
-            + "Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA1A0L, "misfire_pressure_change_limit_gear",
+            "[UNVERIFIED] f32: Pressure change allowed in the misfire test while in gear, by rpm. Written by "
+            + "0x07737E. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFFA1A4L, "misfire_pressure_change_limit_later",
+            "[UNVERIFIED] f32: The same in neutral at a stop, later in the run. Written by 0x07737E. (item 840) "
+            + "Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFFA1A8L, "misfire_pressure_change_limit_early",
+            "[UNVERIFIED] f32: The same in neutral at a stop, early in the run. Written by 0x07737E. (item 840) "
+            + "Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFFA1ACL, "misfire_A_limit_1",
             "[UNVERIFIED] f32: First limit of misfire test A in use. Written by 0x078446. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
@@ -41823,13 +41763,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA1B8L, "misfire_wait_last_value",
             "[TRACED] f32 last value in the waits of the misfire learning. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFFA1BCL, "misfire_lean_flag_table_A1BC",
-            "[UNVERIFIED] 32 bit: result of table 0x0AB9DC. Written by 0x07A724; used only there. (item 446) "
-            + "Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA1C0L, "crank_window_rpm_0_copy_A1C0",
-            "[TRACED] 32 bit: copy of [4330] (follows it in 100% of the runs of 0x0758DE). Written by "
-            + "0x0758DE; read by 0x0764EE, 0x0772DE. (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
+        count += labelComment(0xFFFFA1BCL, "misfire_too_lean_lambda",
+            "[UNVERIFIED] f32: Lambda from which the monitor calls the mixture too lean: 1.25. Written by "
+            + "0x07A724. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFFA1C0L, "misfire_window_speed_set1_newest",
+            "[TRACED] f32: Crank speed of the newest measuring window, set 1, in the units of [4330]. Written "
+            + "by 0x0758DE. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFFA1C4L, "misfire_window_speed_set1_1_back",
             "[TRACED] f32: Crank speed of the measuring window 1 back from the newest, set 1, in the units of "
             + "[4330]. Written by 0x0758DE. (item 813) Trace: misfire_cells_trace.txt (corrections item 813).");
@@ -41845,10 +41784,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA1D4L, "misfire_window_speed_set1_5_back",
             "[TRACED] f32: Crank speed of the measuring window 5 back from the newest, set 1, in the units of "
             + "[4330]. Written by 0x0758DE. (item 813) Trace: misfire_cells_trace.txt (corrections item 813).");
-        count += labelComment(0xFFFFA1D8L, "crank_window_rpm_1_copy_A1D8",
-            "[TRACED] 32 bit: copy of [4370] (follows it in 100% of the runs of 0x075C4A). Written by "
-            + "0x075C4A; read by 0x0764EE, 0x0772DE. (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
+        count += labelComment(0xFFFFA1D8L, "misfire_window_speed_set2_newest",
+            "[TRACED] f32: The same for set 2. Written by 0x075C4A. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFFA1DCL, "misfire_window_speed_set2_1_back",
             "[TRACED] f32: Crank speed of the measuring window 1 back from the newest, set 2, in the units of "
             + "[4330]. Written by 0x075C4A. (item 813) Trace: misfire_cells_trace.txt (corrections item 813).");
@@ -41864,12 +41802,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA1ECL, "misfire_window_speed_set2_5_back",
             "[TRACED] f32: Crank speed of the measuring window 5 back from the newest, set 2, in the units of "
             + "[4330]. Written by 0x075C4A. (item 813) Trace: misfire_cells_trace.txt (corrections item 813).");
-        count += labelComment(0xFFFFA1F0L, "misfire_rpm_step_flag_A1F0",
-            "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x077538; used only there. (item 446) "
-            + "Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA1F1L, "misfire_load_steady_count_A1F1",
-            "[TRACED] u8: steps up by 1. Written by 0x074A82, 0x07737E; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA1F0L, "misfire_rpm_compare_divider",
+            "[TRACED] u8: Passes since rpm was last compared. The setting is 1: every pass. Written by "
+            + "0x077538. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFFA1F1L, "misfire_pressure_steady_gear",
+            "[TRACED] u8: Passes the manifold pressure has been steady in gear. 255 = not used. Written by "
+            + "0x074A82, 0x07737E. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item "
+            + "840).");
         count += labelComment(0xFFFFA1F2L, "misfire_pressure_steady_early",
             "[TRACED] u8: Passes the manifold pressure has been steady, early in the run. 255 = not used. "
             + "Written by 0x074A82, 0x07737E. (item 824) Trace: self_test_inner_cells_trace.txt (corrections "
@@ -41880,9 +41819,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA1F4L, "misfire_learn_rpm_column",
             "[TRACED] u8: Rpm column of the learning grid. Written by 0x07A210. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFFA1F5L, "misfire_lean_flag_count_A1F5",
-            "[TRACED] u8: steps up by 1. Written by 0x07A724; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA1F5L, "misfire_too_lean_passes",
+            "[TRACED] u8: Passes at that lambda or leaner without fuel cut. Written by 0x07A724. (item 840) "
+            + "Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFFA1F6L, "misfire_wait_starter",
             "[TRACED] u8: passes since the starter. (item 341) Trace: misfire_learned_cells_trace.txt "
             + "(corrections item 341).");
@@ -41914,20 +41853,18 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA1FFL, "misfire_vapour_on",
             "[TRACED] u8: 1 = vapour valve on now. Written by 0x07ADD8. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFFA200L, "misfire_rough_pass_count_count_A200",
-            "[TRACED] u8: steps up by 1. Written by 0x0782B4; used only there. Trace "
-            + "crank_monitor_thresholds_trace.txt: \"byte [A200] = 0 when bit 0 of [A177] is set, else "
-            + "saturating [A200] + 1          (every call)\" (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
+        count += labelComment(0xFFFFA200L, "misfire_firings_since_last",
+            "[TRACED] u8: Firings since the last counted misfire. Written by 0x0782B4. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFFA201L, "misfire_200_limit_now",
             "[TRACED] u8: Misfires in 200 turns that would hurt the catalyst at this load and rpm. Written by "
             + "0x0783C2. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
         count += labelComment(0xFFFFA202L, "misfire_pattern_last_look",
             "[TRACED] u8: Which cylinder misfired when last looked at, every fourth window. Written by "
             + "0x07879C. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFFA203L, "misfire_same_pattern_count_count_A203",
-            "[TRACED] u8: steps up by 1. Written by 0x07879C; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA203L, "misfire_pattern_divider",
+            "[TRACED] u8: Firings since the pattern was last compared, 4. Written by 0x07879C. (item 840) "
+            + "Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFFA204L, "misfire_window_index_set1",
             "[TRACED] u8: Window index of set 1, 0 to 3; becomes [9FC6] while set 1 is in use. 1, 2, 3, 0 = "
             + "cylinder 1, 3, 2, 4. Written by 0x0758DE, 0x075C4A. (item 813) Trace: misfire_cells_trace.txt "
@@ -41950,26 +41887,21 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA20BL, "misfire_load_over_line_2",
             "[TRACED] u8: The same for signal 2. Written by 0x074A82, 0x076164. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFFA20CL, "ac_compressor_on_copy_A20C",
-            "[TRACED] u8: copy of [5BE3] (follows it in 60% of the runs of 0x07AB36). Written by 0x074A82, "
-            + "0x076164, 0x07AB36; used only there. (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
-        count += labelComment(0xFFFFA20DL, "power_steering_switch_copy_A20D",
-            "[TRACED] u8: copy of [65AB] (follows it in 60% of the runs of 0x07AB36). Written by 0x074A82, "
-            + "0x076164, 0x07AB36; used only there. (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
-        count += labelComment(0xFFFFA20EL, "fan_1_on_copy_A20E",
-            "[TRACED] u8: copy of [8E0A] (follows it in 60% of the runs of 0x07AB36). Written by 0x074A82, "
-            + "0x076164, 0x07AB36; used only there. (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
-        count += labelComment(0xFFFFA20FL, "fan_2_on_copy_A20F",
-            "[TRACED] u8: copy of [8E0B] (follows it in 60% of the runs of 0x07AB36). Written by 0x074A82, "
-            + "0x076164, 0x07AB36; used only there. (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
-        count += labelComment(0xFFFFA210L, "crank_request_copy_A210",
-            "[TRACED] u8: copy of [65AE] (follows it in 60% of the runs of 0x07ADD8). Written by 0x074A82, "
-            + "0x07ADD8; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
+        count += labelComment(0xFFFFA20CL, "ac_clutch_last_misfire",
+            "[TRACED] u8: [5BE3] of the last pass. Written by 0x074A82, 0x076164, 0x07AB36. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFFA20DL, "power_steering_last_misfire",
+            "[TRACED] u8: [65AB] of the last pass. Written by 0x074A82, 0x076164, 0x07AB36. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFFA20EL, "fan_1_last_misfire",
+            "[TRACED] u8: [8E0A] of the last pass. Written by 0x074A82, 0x076164, 0x07AB36. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFFA20FL, "fan_2_last_misfire",
+            "[TRACED] u8: [8E0B] of the last pass. Written by 0x074A82, 0x076164, 0x07AB36. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFFA210L, "start_request_last_misfire",
+            "[TRACED] u8: [65AE] of the last pass. Written by 0x074A82, 0x07ADD8. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFFA211L, "misfire_rpm_not_reached",
             "[TRACED] u8: 1 = the engine has not yet reached the rpm 0x0C4FB8 since the start. Written by "
             + "0x074A82, 0x076164, 0x077868. (item 824) Trace: self_test_inner_cells_trace.txt (corrections "
@@ -41986,41 +41918,41 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA215L, "misfire_drive_counted",
             "[TRACED] u8: 1 = this was a real drive ([AF3B]): the counts may be kept at key-off. Written by "
             + "0x079558. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFFA216L, "ignition_switch_copy_A216",
-            "[TRACED] u8: copy of [65BD] (follows it in 60% of the runs of 0x07963C). Written by 0x07963C; "
-            + "used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA216L, "ignition_last_misfire",
+            "[TRACED] u8: [65BD] of the last pass. Written by 0x07963C. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFFA217L, "misfire_fuel_cut_last",
             "[TRACED] u8: 1 = fuel cut at the last pass. Written by 0x074A82, 0x07ADD8. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFFA218L, "bit_off_sequence_state_copy_A218",
-            "[UNVERIFIED] u8: copy of [8E98] (follows it in 60% of the runs of 0x079558). Written by 0x079558; "
-            + "used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA219L, "misfire_least_pressure_timer_A219",
-            "[TRACED] u8: steps down by 1. Written by 0x07760E; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA218L, "key_off_state_last_misfire",
+            "[UNVERIFIED] u8: [8E98] of the last pass. Written by 0x079558. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFFA219L, "misfire_speed_over_255",
+            "[TRACED] u8: Bit 0: 1 = car speed 255 km/h or more, off under 254. Picks another least-pressure "
+            + "table. Written by 0x07760E. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt "
+            + "(corrections item 840).");
         count += labelComment(0xFFFFA21AL, "misfire_cell_1000_learned",
             "[TRACED] u8: Bit 0: 1 = the light load cell for 1000 rpm of this speed row was learned. Written "
             + "by 0x07B2D2. (item 825) Trace: cylinder_throttle_inner_cells_trace.txt (corrections item 825).");
         count += labelComment(0xFFFFA21BL, "misfire_cell_1500_learned",
             "[UNVERIFIED] u8: Bit 0: the same for 1500 rpm. Written by 0x07B2D2. (item 825) Trace: "
             + "cylinder_throttle_inner_cells_trace.txt (corrections item 825).");
-        count += labelComment(0xFFFFA21DL, "misfire_mon_chain_caller_ch0_count_A21D",
-            "[TRACED] u8: steps up by 1. Written by 0x0758DE, 0x075C4A; used only there. Trace "
-            + "fn_077FA0_trace.txt: \"elif bit 0 of [A21D] == 0:                   no chain\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA21EL, "misfire_candidate_A_timer_A21E",
-            "[TRACED] u8: steps down by 1. Written by 0x078446; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA21FL, "misfire_candidate_B_timer_A21F",
-            "[TRACED] u8: steps down by 1. Written by 0x078692; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA220L, "misfire_candidate_B_timer_A220",
-            "[TRACED] u8: steps down by 1. Written by 0x078692; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA221L, "misfire_candidate_C_timer_A221",
-            "[TRACED] u8: steps down by 1. Written by 0x078800; used only there. Trace fn_077FA0_trace.txt: "
-            + "\"else:  bit 0 of [A221] = (byte [A189] == 1 and y > lim)\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA21DL, "misfire_window_stored_only",
+            "[TRACED] u8: Bit 0: 1 = this window was only stored, the next one is judged. Changes every "
+            + "window while [A206] = 1. Written by 0x0758DE, 0x075C4A. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFFA21EL, "misfire_a_candidate_now",
+            "[TRACED] u8: Bit 0: 1 = this firing is a candidate of test A. Written by 0x078446. (item 840) "
+            + "Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFFA21FL, "misfire_b_candidate_now",
+            "[TRACED] u8: Bit 0: 1 = this firing is a candidate of test B. Written by 0x078692. (item 840) "
+            + "Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFFA220L, "misfire_b_candidate_now_2",
+            "[TRACED] u8: Bit 0: 1 = the same, for [A187]. Written by 0x078692. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFFA221L, "misfire_c_candidate_now",
+            "[TRACED] u8: Bit 0: 1 = this firing is a candidate of test C. Written by 0x078800. (item 840) "
+            + "Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFFA222L, "misfire_cell_asked_learned",
             "[TRACED] u8: Bit 0: 1 = the learning cell last asked for was learned. Written by 0x07C4D4. (item "
             + "825) Trace: cylinder_throttle_inner_cells_trace.txt (corrections item 825).");
@@ -42030,10 +41962,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA224L, "unused_A224",
             "[TRACED] u8 no reader or writer found. (item 422) Trace: check_and_code_cells_trace.txt "
             + "(corrections item 422).");
-        count += labelComment(0xFFFFA226L, "misfire_mon_chain_caller_ch0_timer_A226",
-            "[TRACED] u8: steps down by 1. Written by 0x0758DE; used only there. Trace fn_077FA0_trace.txt: "
-            + "\"if bit 0 of [A226]:                      [A21D] |= 1; [A205] = [A204]; [A226] &= 0xFE\" (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA226L, "misfire_set1_change_began",
+            "[TRACED] u8: Bit 0: 1 = [A206] just went from 0 to 1; the other window index is taken over once "
+            + "more. Written by 0x0758DE. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt "
+            + "(corrections item 840).");
         return count;
         }
     }
@@ -42041,9 +41973,9 @@ public class ImportAE5L600L extends GhidraScript {
     private class DecodedLabels39 {
         int apply() {
         int count = 0;
-        count += labelComment(0xFFFFA227L, "misfire_mon_chain_caller_ch1_timer_A227",
-            "[TRACED] u8: steps down by 1. Written by 0x075C4A; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA227L, "misfire_set2_change_began",
+            "[TRACED] u8: Bit 0: 1 = [A206] just went from 2 to 1; the same. Written by 0x075C4A. (item 840) "
+            + "Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFFA228L, "injector_check_allowed",
             "[TRACED] u8 1 = injector circuit check may run. (item 422) Trace: check_and_code_cells_trace.txt "
             + "(corrections item 422).");
@@ -42137,18 +42069,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA248L, "p219a_history_A248",
             "[TRACED] Newest of three stored values of the P219A test; moved on by 0x07DAE8. (item 406) "
             + "Trace: two_names_trace.txt (corrections item 406).");
-        count += labelComment(0xFFFFA24CL, "p219a_history_copy_A24C",
-            "[UNVERIFIED] 32 bit: copy of [A248] (follows it in 100% of the runs of 0x07DAE8). Written by "
-            + "0x07D506, 0x07D554, 0x07DAE8; read by 0x07DB80, 0x07DC04. Trace "
-            + "crank_monitor_thresholds_trace.txt: \"CONTRACT   [A250] = [A24C];  [A24C] = [A248];  [A248] = the "
-            + "larger of f32 [99B4] and 0.0 (0x0BE960).\" (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
-        count += labelComment(0xFFFFA250L, "p219a_history_copy_A250",
-            "[TRACED] 32 bit: copy of [A24C] (follows it in 100% of the runs of 0x07DAE8). Written by "
-            + "0x07D506, 0x07D554, 0x07DAE8; read by 0x07DB80, 0x07DC04. Trace "
-            + "crank_monitor_thresholds_trace.txt: \"CONTRACT   [A250] = [A24C];  [A24C] = [A248];  [A248] = the "
-            + "larger of f32 [99B4] and 0.0 (0x0BE960).\" (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
+        count += labelComment(0xFFFFA24CL, "p219a_roughness_1_before",
+            "[UNVERIFIED] f32: Firing roughness one sample ago, for P219A. Written by 0x07D506, 0x07D554, "
+            + "0x07DAE8. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        count += labelComment(0xFFFFA250L, "p219a_roughness_2_before",
+            "[TRACED] f32: The same two samples ago. Written by 0x07D506, 0x07D554, 0x07DAE8. (item 840) "
+            + "Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFFA254L, "p219a_peak_limit_now",
             "[UNVERIFIED] f32: Least peak that counts in test 1 of the cylinder mixture check, by load and rpm. "
             + "Written by 0x07D4B0, 0x07D506, 0x07D554 and 1 more. (item 825) Trace: "
@@ -42457,10 +42383,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA374L, "tests_unfinished",
             "[TRACED] u8: 1 = some enabled code still waits for its test since codes were cleared. (item 344) "
             + "Trace: fuel_level_codes_trace.txt (corrections item 344).");
-        count += labelComment(0xFFFFA375L, "bit_off_sequence_state_copy_A375",
-            "[TRACED] u8: copy of [8E98] (follows it in 60% of the runs of 0x07F962). Written by 0x07F95A, "
-            + "0x07F962; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
+        count += labelComment(0xFFFFA375L, "key_off_state_last_plate",
+            "[TRACED] u8: [8E98] of the last pass. Written by 0x07F95A, 0x07F962. (item 840) Trace: "
+            + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
         count += labelComment(0xFFFFA378L, "motor_duty_high_passes",
             "[TRACED] u16: Passes of 16 ms with the throttle motor at 95 % duty or more. 125 (2 s) set P2119. "
             + "Written by 0x07FB3C, 0x07FB7A. (item 825) Trace: cylinder_throttle_inner_cells_trace.txt "

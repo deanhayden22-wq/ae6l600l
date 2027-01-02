@@ -103081,12 +103081,12 @@
   {
    "address": "0xFFFF9728",
    "kind": "ram",
-   "name": "self_test_4ms_list_count_9728",
-   "comment": "u16: steps up by 1. Written by 0x06FC1E, 0x070006; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "self_test_4ms_list_count_9728"
+   "name": "self_test_first_look_passes",
+   "comment": "u16: Passes of the first look at the self tests. 1250 end it. Written by 0x06FC1E, 0x070006. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "self_test_first_look_passes"
   },
   {
    "address": "0xFFFF972F",
@@ -103221,12 +103221,12 @@
   {
    "address": "0xFFFF973F",
    "kind": "ram",
-   "name": "self_test_4ms_list_clear_973F",
-   "comment": "u8: only 0 was stored in the runs. Written by 0x06FC1E, 0x06FC70, 0x070006; read by 0x023120, 0x06FC14, 0x06FC56. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [2504] := 0 when [973F] is 1.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "self_test_4ms_list_clear_973F"
+   "name": "self_test_first_look_runs",
+   "comment": "u8: 1 = the first look at the self tests still runs. Ends when every test has passed or after 1250 passes. Written by 0x06FC1E, 0x06FC70, 0x070006. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "self_test_first_look_runs"
   },
   {
    "address": "0xFFFF9743",
@@ -104501,12 +104501,12 @@
   {
    "address": "0xFFFF6C3C",
    "kind": "ram",
-   "name": "cpu_self_test_failed_copy_6C3C",
-   "comment": "u8: copy of [2E28] (follows it in 60% of the runs of 0x07EFC6). Written by 0x07EEEC, 0x07EF4A, 0x07EFC6; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "cpu_self_test_failed_copy_6C3C"
+   "name": "cpu_self_test_flag_copy",
+   "comment": "u8: Spare copy of the kept flag [2E28]. Written by 0x07EEEC, 0x07EF4A, 0x07EFC6. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "cpu_self_test_flag_copy"
   },
   {
    "address": "0xFFFF974C",
@@ -104651,12 +104651,12 @@
   {
    "address": "0xFFFF9790",
    "kind": "ram",
-   "name": "fuel_check_sums_task_count_9790",
-   "comment": "u8: steps up by 1. Written by 0x0712CC; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "fuel_check_sums_task_count_9790"
+   "name": "distance_sum_divider",
+   "comment": "u8: Passes between two distance sums, 10. Counts in a service mode only. Written by 0x0712CC. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "distance_sum_divider"
   },
   {
    "address": "0xFFFF9795",
@@ -104701,12 +104701,12 @@
   {
    "address": "0xFFFF979C",
    "kind": "ram",
-   "name": "at_0717DA_then_0717EC_out_copy_979C",
-   "comment": "u8: copy of [2540] (follows it in 60% of the runs of 0x0717EC). Written by 0x071744, 0x071788, 0x0717A8 and 1 more; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "at_0717DA_then_0717EC_out_copy_979C"
+   "name": "fault_step_count_copy",
+   "comment": "u8: Spare copy of the kept flag [2540]. Written by 0x071744, 0x071788, 0x0717A8 and 1 more. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "fault_step_count_copy"
   },
   {
    "address": "0xFFFF979D",
@@ -104741,32 +104741,32 @@
   {
    "address": "0xFFFF97A8",
    "kind": "ram",
-   "name": "lean_rich_limits_by_airflow_table_97A8",
-   "comment": "32 bit: result of table 0x0AB580. Written by 0x072584; read by 0x072108, 0x0724C8. Trace afl_other_readers_trace.txt: \"0x072584  [97A4] = T(0x0AB56C, [63CC]);  [97A8] = T(0x0AB580, [63CC])\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "lean_rich_limits_by_airflow_table_97A8"
+   "name": "trim_limit_rich",
+   "comment": "f32: Fuel correction under which P0172 counts, by smoothed airflow. Written by 0x072584. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "trim_limit_rich"
   },
   {
    "address": "0xFFFF97AC",
    "kind": "ram",
-   "name": "vapour_pause_on_trim_timer_97AC",
-   "comment": "u16: steps down by 1. Written by 0x0724C8; read by 0x0268AE. Trace afl_other_readers_trace.txt: \"if byte [97CA] >= 39: word [97AC] = 703, return     else [97CA] = min([97CA] + 1, 255)\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "vapour_pause_on_trim_timer_97AC"
+   "name": "vapour_valve_hold_off_passes",
+   "comment": "u16: Passes left with the vapour valve held shut because the fuel correction is outside its limits. Starts at 703. Written by 0x0724C8. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "vapour_valve_hold_off_passes"
   },
   {
    "address": "0xFFFF97B4",
    "kind": "ram",
-   "name": "at_071AFA_lag_97B4",
-   "comment": "32 bit: result of lag(). Written by 0x0719DC, 0x071AB2, 0x071AFA; read by 0x071F48, 0x072066, 0x072108 and 3 more. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [97B0] and [97B4] := 1.0.\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "at_071AFA_lag_97B4"
+   "name": "fuel_correction_judged",
+   "comment": "f32: Total fuel correction smoothed by an eighth. P0171 / P0172 compare it with [97A4] and [97A8]. 1.0 in open loop. Written by 0x0719DC, 0x071AB2, 0x071AFA. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "fuel_correction_judged"
   },
   {
    "address": "0xFFFF97C0",
@@ -104781,22 +104781,22 @@
   {
    "address": "0xFFFF97C4",
    "kind": "ram",
-   "name": "lean_rich_judge_allowed_table_97C4",
-   "comment": "32 bit: result of table 0x0AB558. Written by 0x071B58; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "lean_rich_judge_allowed_table_97C4"
+   "name": "lean_rich_least_load",
+   "comment": "f32: Load from which the lean and rich codes may judge, by rpm. Written by 0x071B58. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "lean_rich_least_load"
   },
   {
    "address": "0xFFFF97C9",
    "kind": "ram",
-   "name": "rich_check_allowed_97BC_count_97C9",
-   "comment": "u8: steps up by 1. Written by 0x0719E8, 0x071D14; used only there. Trace afl_other_readers_trace.txt: \"0x071D14  byte [97CB] = outside([69F0], 0, 2^-12);  byte [97C9] = [97CB] ? min([97C9] + 1, 255) : 0\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "rich_check_allowed_97BC_count_97C9"
+   "name": "vapour_valve_on_passes",
+   "comment": "u8: Passes with the vapour valve on, for P0172. Written by 0x0719E8, 0x071D14. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "vapour_valve_on_passes"
   },
   {
    "address": "0xFFFF97CA",
@@ -104831,32 +104831,32 @@
   {
    "address": "0xFFFF97D0",
    "kind": "ram",
-   "name": "lean_rich_fail_rpm_copy_97D0",
-   "comment": "32 bit: copy of [2544] (follows it in 100% of the runs of 0x071D92). Written by 0x071D92; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "lean_rich_fail_rpm_copy_97D0"
+   "name": "lean_rich_kept_rpm",
+   "comment": "f32: Rpm of the kept lean / rich fail [2544], to compare. Written by 0x071D92. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "lean_rich_kept_rpm"
   },
   {
    "address": "0xFFFF97D4",
    "kind": "ram",
-   "name": "lean_rich_fail_load_pct_copy_97D4",
-   "comment": "32 bit: copy of [254C] (follows it in 100% of the runs of 0x071D92). Written by 0x071D92; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "lean_rich_fail_load_pct_copy_97D4"
+   "name": "lean_rich_kept_load",
+   "comment": "f32: Load % of the kept fail [254C], to compare. Written by 0x071D92. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "lean_rich_kept_load"
   },
   {
    "address": "0xFFFF97D8",
    "kind": "ram",
-   "name": "lean_rich_fail_coolant_copy_97D8",
-   "comment": "32 bit: copy of [2554] (follows it in 100% of the runs of 0x071D92). Written by 0x071D92; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "lean_rich_fail_coolant_copy_97D8"
+   "name": "lean_rich_kept_coolant",
+   "comment": "f32: Coolant of the kept fail [2554], to compare. Written by 0x071D92. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "lean_rich_kept_coolant"
   },
   {
    "address": "0xFFFF97DC",
@@ -105141,62 +105141,62 @@
   {
    "address": "0xFFFF9802",
    "kind": "ram",
-   "name": "at_072F5E_then_073006_timer_9802",
-   "comment": "u8: steps down by 1. Written by 0x072F54, 0x073006, 0x07307E; used only there. Trace driver_status_bytes_trace.txt: \"CONTRACT   0x073006: [9802] = [9803] = [9805] = [9806] = 1;  0x07307E(record i) for i = 0 .. 6;\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "at_072F5E_then_073006_timer_9802"
+   "name": "driver_chip_0_silent",
+   "comment": "u8: 1 = no line of driver chip 0 gives a status. Written by 0x072F54, 0x073006, 0x07307E. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "driver_chip_0_silent"
   },
   {
    "address": "0xFFFF9803",
    "kind": "ram",
-   "name": "output_chips_silent_flag_timer_9803",
-   "comment": "u8: steps down by 1. Written by 0x072F54, 0x073006, 0x07307E; used only there. Trace driver_status_bytes_trace.txt: \"CONTRACT   0x073006: [9802] = [9803] = [9805] = [9806] = 1;  0x07307E(record i) for i = 0 .. 6;\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "output_chips_silent_flag_timer_9803"
+   "name": "driver_chip_1_silent",
+   "comment": "u8: The same for chip 1. Written by 0x072F54, 0x073006, 0x07307E. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "driver_chip_1_silent"
   },
   {
    "address": "0xFFFF9805",
    "kind": "ram",
-   "name": "at_072F5E_then_073006_timer_9805",
-   "comment": "u8: steps down by 1. Written by 0x072F54, 0x073006, 0x07307E; used only there. Trace driver_status_bytes_trace.txt: \"CONTRACT   0x073006: [9802] = [9803] = [9805] = [9806] = 1;  0x07307E(record i) for i = 0 .. 6;\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "at_072F5E_then_073006_timer_9805"
+   "name": "driver_chip_0_not_listed",
+   "comment": "u8: 1 = no line of chip 0 is on the list. Always 0 here. Written by 0x072F54, 0x073006, 0x07307E. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "driver_chip_0_not_listed"
   },
   {
    "address": "0xFFFF9806",
    "kind": "ram",
-   "name": "at_072F5E_then_073006_timer_9806",
-   "comment": "u8: steps down by 1. Written by 0x072F54, 0x073006, 0x07307E; used only there. Trace driver_status_bytes_trace.txt: \"CONTRACT   0x073006: [9802] = [9803] = [9805] = [9806] = 1;  0x07307E(record i) for i = 0 .. 6;\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "at_072F5E_then_073006_timer_9806"
+   "name": "driver_chip_1_not_listed",
+   "comment": "u8: The same for chip 1. Always 0 here. Written by 0x072F54, 0x073006, 0x07307E. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "driver_chip_1_not_listed"
   },
   {
    "address": "0xFFFF9818",
    "kind": "ram",
-   "name": "catalyst_test_service_clear_9818",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x0734E6, 0x0737F4, 0x0744B2; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_test_service_clear_9818"
+   "name": "catalyst_front_swing_kept",
+   "comment": "f32: Front swing [980C] kept while the measuring pauses. Written by 0x0734E6, 0x0737F4, 0x0744B2. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "catalyst_front_swing_kept"
   },
   {
    "address": "0xFFFF981C",
    "kind": "ram",
-   "name": "catalyst_test_service_clear_981C",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x0734E6, 0x0737F4, 0x0744B2; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_test_service_clear_981C"
+   "name": "catalyst_rear_swing_kept",
+   "comment": "f32: Rear swing [9814] kept while the measuring pauses. Written by 0x0734E6, 0x0737F4, 0x0744B2. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "catalyst_rear_swing_kept"
   },
   {
    "address": "0xFFFF9824",
@@ -105221,22 +105221,22 @@
   {
    "address": "0xFFFF982C",
    "kind": "ram",
-   "name": "catalyst_test_service_clear_982C",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x0734E6, 0x0737F4, 0x0744B2; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_test_service_clear_982C"
+   "name": "catalyst_airflow_sum_kept",
+   "comment": "f32: [9830] kept while the measuring pauses. Written by 0x0734E6, 0x0737F4, 0x0744B2. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "catalyst_airflow_sum_kept"
   },
   {
    "address": "0xFFFF9830",
    "kind": "ram",
-   "name": "catalyst_test_service_clear_9830",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x0734E6, 0x0737F4, 0x0744B2; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_test_service_clear_9830"
+   "name": "catalyst_airflow_sum",
+   "comment": "f32: Airflow added up over the measured passes. The mean is [9834]. Written by 0x0734E6, 0x0737F4, 0x0744B2. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "catalyst_airflow_sum"
   },
   {
    "address": "0xFFFF983E",
@@ -105401,12 +105401,12 @@
   {
    "address": "0xFFFF9866",
    "kind": "ram",
-   "name": "scan_plate_volts_copy_9866",
-   "comment": "u8: copy of [AF80] (follows it in 60% of the runs of 0x074770). Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "scan_plate_volts_copy_9866"
+   "name": "catalyst_snapshot_plate_volts",
+   "comment": "u8: Plate sensor 1 volts of the scan tool when the catalyst test ended. Written by 0x074770. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "catalyst_snapshot_plate_volts"
   },
   {
    "address": "0xFFFF9867",
@@ -105641,12 +105641,12 @@
   {
    "address": "0xFFFF9884",
    "kind": "ram",
-   "name": "catalyst_test_service_timer_9884",
-   "comment": "u8: steps down by 1. Written by 0x0734E6, 0x0737F4, 0x0744B2; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_test_service_timer_9884"
+   "name": "catalyst_verdict_waits",
+   "comment": "u8: 1 = a catalyst number waits for the P0420 verdict. Written by 0x0734E6, 0x0737F4, 0x0744B2. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "catalyst_verdict_waits"
   },
   {
    "address": "0xFFFF9885",
@@ -105681,12 +105681,12 @@
   {
    "address": "0xFFFF9890",
    "kind": "ram",
-   "name": "cat_monitor_enable_984C_table_9890",
-   "comment": "32 bit: result of table 0x0AB470. Written by 0x073A74; used only there. Trace misfire_signal_writer_trace.txt: \"Writes u16 [9898] = table 0x0AB464([682C]) (208 .. 459), float [9890] = table 0x0AB470([682C]) (2233.6 ..\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "cat_monitor_enable_984C_table_9890"
+   "name": "catalyst_least_engine_air",
+   "comment": "f32: Engine air since the start needed before the catalyst test, by [682C]. Written by 0x073A74. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "catalyst_least_engine_air"
   },
   {
    "address": "0xFFFF9894",
@@ -105751,132 +105751,132 @@
   {
    "address": "0xFFFF98A4",
    "kind": "ram",
-   "name": "rear_o2_volts_raw_copy_98A4",
-   "comment": "32 bit: copy of [63A0] (follows it in 100% of the runs of 0x0737F4). Written by 0x0731C4, 0x073244; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "rear_o2_volts_raw_copy_98A4"
+   "name": "rear_volts_last_swing_sample",
+   "comment": "f32: Rear sensor volts at the start of the catalyst test, then at the last swing sample. Written by 0x0731C4, 0x073244. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "rear_volts_last_swing_sample"
   },
   {
    "address": "0xFFFF98A8",
    "kind": "ram",
-   "name": "catalyst_front_sensor_factor_copy_98A8",
-   "comment": "32 bit: copy of [93E0] (follows it in 100% of the runs of 0x0734E6). Written by 0x0734E6; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_front_sensor_factor_copy_98A8"
+   "name": "front_sensor_factor_for_catalyst",
+   "comment": "f32: Front sensor factor [93E0], always 1.0, for the catalyst test. Written by 0x0734E6. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "front_sensor_factor_for_catalyst"
   },
   {
    "address": "0xFFFF98AC",
    "kind": "ram",
-   "name": "catalyst_test_normal_table_98AC",
-   "comment": "32 bit: result of table 0x0AB484. Written by 0x0734E6, 0x0737F4; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_test_normal_table_98AC"
+   "name": "catalyst_airflow_factor",
+   "comment": "f32: Factor of the catalyst number by mean airflow [9834]. Own table in the service mode. Written by 0x0734E6, 0x0737F4. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "catalyst_airflow_factor"
   },
   {
    "address": "0xFFFF98B0",
    "kind": "ram",
-   "name": "cl_lambda_target_out_copy_98B0",
-   "comment": "32 bit: copy of [77C8] (follows it in 100% of the runs of 0x0734E6). Written by 0x0734E6; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "cl_lambda_target_out_copy_98B0"
+   "name": "lambda_target_for_catalyst",
+   "comment": "f32: Lambda target [77C8], for the catalyst test. Written by 0x0734E6. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "lambda_target_for_catalyst"
   },
   {
    "address": "0xFFFF98B4",
    "kind": "ram",
-   "name": "front_lambda_filters_out_copy_98B4",
-   "comment": "32 bit: copy of [6548] (follows it in 100% of the runs of 0x0737F4). Written by 0x0734E6, 0x0737F4; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "front_lambda_filters_out_copy_98B4"
+   "name": "front_lambda_slow_for_catalyst",
+   "comment": "f32: Front lambda [6548], for the catalyst test. Written by 0x0734E6, 0x0737F4. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "front_lambda_slow_for_catalyst"
   },
   {
    "address": "0xFFFF98B8",
    "kind": "ram",
-   "name": "front_o2_lambda_lag_copy_98B8",
-   "comment": "32 bit: copy of [6540] (follows it in 100% of the runs of 0x0734E6). Written by 0x0734E6; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "front_o2_lambda_lag_copy_98B8"
+   "name": "front_lambda_for_catalyst",
+   "comment": "f32: Front lambda [6540], for the catalyst test. Written by 0x0734E6. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "front_lambda_for_catalyst"
   },
   {
    "address": "0xFFFF98BC",
    "kind": "ram",
-   "name": "rear_o2_volts_raw_copy_98BC",
-   "comment": "32 bit: copy of [63A0] (follows it in 100% of the runs of 0x0737F4). Written by 0x0734E6, 0x0737F4; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "rear_o2_volts_raw_copy_98BC"
+   "name": "rear_volts_for_catalyst",
+   "comment": "f32: Rear sensor volts [63A0], for the catalyst test. Written by 0x0734E6, 0x0737F4. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "rear_volts_for_catalyst"
   },
   {
    "address": "0xFFFF98C0",
    "kind": "ram",
-   "name": "at_03CD4A_out_copy_98C0",
-   "comment": "32 bit: copy of [7D68] (follows it in 100% of the runs of 0x0734E6). Written by 0x0734E6; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "at_03CD4A_out_copy_98C0"
+   "name": "purge_part_for_catalyst",
+   "comment": "f32: Purge part [7D68], for the catalyst test. Written by 0x0734E6. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "purge_part_for_catalyst"
   },
   {
    "address": "0xFFFF98C4",
    "kind": "ram",
-   "name": "cl_target_part_copy_98C4",
-   "comment": "32 bit: copy of [77DC] (follows it in 100% of the runs of 0x0734E6). Written by 0x0734E6; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "cl_target_part_copy_98C4"
+   "name": "target_part_for_catalyst",
+   "comment": "f32: [77DC], for the catalyst test. Written by 0x0734E6. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "target_part_for_catalyst"
   },
   {
    "address": "0xFFFF98C8",
    "kind": "ram",
-   "name": "afc_factor_copy_98C8",
-   "comment": "32 bit: copy of [76D4] (follows it in 100% of the runs of 0x0734E6). Written by 0x0734E6; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "afc_factor_copy_98C8"
+   "name": "afc_for_catalyst",
+   "comment": "f32: Correction factor [76D4], for the catalyst test. Written by 0x0734E6. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "afc_for_catalyst"
   },
   {
    "address": "0xFFFF98CC",
    "kind": "ram",
-   "name": "afc_factor_copy_98CC",
-   "comment": "32 bit: copy of [76D4] (follows it in 100% of the runs of 0x0734E6). Written by 0x073164; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "afc_factor_copy_98CC"
+   "name": "afc_at_catalyst_start",
+   "comment": "f32: Correction factor [76D4] at the start of the catalyst test memory. Written by 0x073164. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "afc_at_catalyst_start"
   },
   {
    "address": "0xFFFF98D0",
    "kind": "ram",
-   "name": "rear_o2_at_state_start_copy_98D0",
-   "comment": "32 bit: copy of [639C] (follows it in 100% of the runs of 0x0737F4). Written by 0x0734E6, 0x0737F4; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "rear_o2_at_state_start_copy_98D0"
+   "name": "rear_volts_639c_for_catalyst",
+   "comment": "f32: Rear sensor volts [639C], for the catalyst test. Written by 0x0734E6, 0x0737F4. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "rear_volts_639c_for_catalyst"
   },
   {
    "address": "0xFFFF98D4",
    "kind": "ram",
-   "name": "rear_o2_volts_raw_copy_98D4",
-   "comment": "32 bit: copy of [43FC] (follows it in 100% of the runs of 0x0737F4). Written by 0x0734E6, 0x0737F4; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "rear_o2_volts_raw_copy_98D4"
+   "name": "rear_volts_unfiltered_for_catalyst",
+   "comment": "f32: Rear sensor volts [43FC], for the catalyst test. Written by 0x0734E6, 0x0737F4. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "rear_volts_unfiltered_for_catalyst"
   },
   {
    "address": "0xFFFF98DC",
@@ -105901,12 +105901,12 @@
   {
    "address": "0xFFFF98E6",
    "kind": "ram",
-   "name": "catalyst_test_init_count_98E6",
-   "comment": "u8: steps up by 1. Written by 0x073164; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_test_init_count_98E6"
+   "name": "catalyst_start_mark_98E6",
+   "comment": "u8: 255 at the start of the catalyst test memory. Written by 0x073164. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "catalyst_start_mark_98E6"
   },
   {
    "address": "0xFFFF98E7",
@@ -105951,12 +105951,12 @@
   {
    "address": "0xFFFF98EB",
    "kind": "ram",
-   "name": "rear_o2_trim_enable_copy_98EB",
-   "comment": "u8: copy of [7912] (follows it in 60% of the runs of 0x0734E6). Written by 0x0734E6; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "rear_o2_trim_enable_copy_98EB"
+   "name": "rear_trim_on_for_catalyst",
+   "comment": "u8: [7912], for the catalyst test. Written by 0x0734E6. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "rear_trim_on_for_catalyst"
   },
   {
    "address": "0xFFFF98ED",
@@ -106011,12 +106011,12 @@
   {
    "address": "0xFFFF9908",
    "kind": "ram",
-   "name": "misfire_sig_D_ch1_copy_9908",
-   "comment": "32 bit: copy of [990C] (follows it in 100% of the runs of 0x0772BE). Written by 0x0772BE; read by 0x07AF32. Trace misfire_detection_trace.txt: \"CONTRACT   [9908] := [990C] below 8000 rpm, [9910] above; read by the learning code 0x07AF32.\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_sig_D_ch1_copy_9908"
+   "name": "misfire_sig_D_in_use",
+   "comment": "f32: Signal D in use: set 1 under 8000 rpm, set 2 above. Written by 0x0772BE. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_sig_D_in_use"
   },
   {
    "address": "0xFFFF9910",
@@ -106041,12 +106041,12 @@
   {
    "address": "0xFFFF9948",
    "kind": "ram",
-   "name": "misfire_mon_window_differences_limit_9948",
-   "comment": "32 bit: result of max(). Written by 0x076164, 0x0763BE; read by 0x0764EE. Trace misfire_detection_trace.txt: \"CONTRACT   Per window: counts windows since the start [9FA0]; [9944] / [9948] := differences between the two halves of the newest windows, never below 0.\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_window_differences_limit_9948"
+   "name": "misfire_speed_drop_4_to_5_back",
+   "comment": "f32: Window speed 4 back less 5 back, never under 0. Written by 0x076164, 0x0763BE. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_speed_drop_4_to_5_back"
   },
   {
    "address": "0xFFFF9950",
@@ -106081,22 +106081,22 @@
   {
    "address": "0xFFFF995C",
    "kind": "ram",
-   "name": "misfire_mon_start_out_copy_995C",
-   "comment": "32 bit: copy of [9954] (follows it in 100% of the runs of 0x075C4A). Written by 0x076164; read by 0x078AC2. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_start_out_copy_995C"
+   "name": "misfire_s1_set1_before",
+   "comment": "f32: Misfire signal S1 of set 1 one firing ago. Written by 0x076164. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_s1_set1_before"
   },
   {
    "address": "0xFFFF9960",
    "kind": "ram",
-   "name": "misfire_mon_start_out_copy_9960",
-   "comment": "32 bit: copy of [9958] (follows it in 100% of the runs of 0x075C4A). Written by 0x076164; read by 0x078AC2. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_start_out_copy_9960"
+   "name": "misfire_s1_set2_before",
+   "comment": "f32: Misfire signal S1 of set 2 one firing ago. Written by 0x076164. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_s1_set2_before"
   },
   {
    "address": "0xFFFF9970",
@@ -106131,42 +106131,42 @@
   {
    "address": "0xFFFF997C",
    "kind": "ram",
-   "name": "misfire_mon_start_out_copy_997C",
-   "comment": "32 bit: copy of [9974] (follows it in 100% of the runs of 0x075C4A). Written by 0x076164; read by 0x078DEC. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_start_out_copy_997C"
+   "name": "misfire_s2_set1_before",
+   "comment": "f32: Misfire signal S2 of set 1 one firing ago. Written by 0x076164. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_s2_set1_before"
   },
   {
    "address": "0xFFFF9980",
    "kind": "ram",
-   "name": "misfire_mon_start_out_copy_9980",
-   "comment": "32 bit: copy of [9978] (follows it in 100% of the runs of 0x075C4A). Written by 0x076164; read by 0x078DEC. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_start_out_copy_9980"
+   "name": "misfire_s2_set2_before",
+   "comment": "f32: Misfire signal S2 of set 2 one firing ago. Written by 0x076164. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_s2_set2_before"
   },
   {
    "address": "0xFFFF9990",
    "kind": "ram",
-   "name": "misfire_sig_S2neg_ch1_copy_9990",
-   "comment": "32 bit: copy of [998C] (follows it in 100% of the runs of 0x075C4A). Written by 0x076164, 0x0764EE; read by 0x078DEC. Trace misfire_signal_writer_trace.txt: \"channel 1 only: [9994] = old [9990], [9990] = old [998C], [998C] = min(S2, 0)\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_sig_S2neg_ch1_copy_9990"
+   "name": "misfire_s2_negative_1_before",
+   "comment": "f32: Negative part of S2 [998C] one firing ago. Written by 0x076164, 0x0764EE. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_s2_negative_1_before"
   },
   {
    "address": "0xFFFF9994",
    "kind": "ram",
-   "name": "misfire_sig_S2neg_ch1_copy_9994",
-   "comment": "32 bit: copy of [9990] (follows it in 100% of the runs of 0x075C4A). Written by 0x0764EE; read by 0x078DEC. Trace misfire_signal_writer_trace.txt: \"channel 1 only: [9994] = old [9990], [9990] = old [998C], [998C] = min(S2, 0)\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_sig_S2neg_ch1_copy_9994"
+   "name": "misfire_s2_negative_2_before",
+   "comment": "f32: The same two firings ago. Written by 0x0764EE. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_s2_negative_2_before"
   },
   {
    "address": "0xFFFF9998",
@@ -106261,22 +106261,22 @@
   {
    "address": "0xFFFF99C4",
    "kind": "ram",
-   "name": "misfire_start_values_work_copy_99C4",
-   "comment": "32 bit: copy of [99BC] (follows it in 100% of the runs of 0x075C4A). Written by 0x074A82, 0x076164; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_start_values_work_copy_99C4"
+   "name": "misfire_limit_upper_1_before",
+   "comment": "f32: Upper limit [99BC] one firing ago. 4000 at the start. Written by 0x074A82, 0x076164. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_limit_upper_1_before"
   },
   {
    "address": "0xFFFF99C8",
    "kind": "ram",
-   "name": "misfire_start_values_work_copy_99C8",
-   "comment": "32 bit: copy of [99C0] (follows it in 100% of the runs of 0x075C4A). Written by 0x074A82, 0x076164; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_start_values_work_copy_99C8"
+   "name": "misfire_limit_upper_2_before",
+   "comment": "f32: Upper limit [99C0] one firing ago. 4000 at the start. Written by 0x074A82, 0x076164. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_limit_upper_2_before"
   },
   {
    "address": "0xFFFF99DC",
@@ -106301,22 +106301,22 @@
   {
    "address": "0xFFFF99E4",
    "kind": "ram",
-   "name": "misfire_start_values_work_copy_99E4",
-   "comment": "32 bit: copy of [99DC] (follows it in 100% of the runs of 0x075C4A). Written by 0x074A82, 0x076164; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_start_values_work_copy_99E4"
+   "name": "misfire_limit_lower_1_before",
+   "comment": "f32: Lower limit [99DC] one firing ago. -4000 at the start. Written by 0x074A82, 0x076164. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_limit_lower_1_before"
   },
   {
    "address": "0xFFFF99E8",
    "kind": "ram",
-   "name": "misfire_start_values_work_copy_99E8",
-   "comment": "32 bit: copy of [99E0] (follows it in 100% of the runs of 0x075C4A). Written by 0x074A82, 0x076164; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_start_values_work_copy_99E8"
+   "name": "misfire_limit_lower_2_before",
+   "comment": "f32: Lower limit [99E0] one firing ago. -4000 at the start. Written by 0x074A82, 0x076164. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_limit_lower_2_before"
   },
   {
    "address": "0xFFFF99FC",
@@ -106361,22 +106361,22 @@
   {
    "address": "0xFFFF9A24",
    "kind": "ram",
-   "name": "misfire_mon_thresholds_load_limit_9A24",
-   "comment": "32 bit: result of clamp(). Written by 0x074A82, 0x076164, 0x077BC4; used only there. Trace crank_monitor_thresholds_trace.txt: \"[9A24] = clamp( lookup(0x0ABDD4, L, N) * lookup(0x0AB9A0, T) * [9A48], 0, 8000 )   when byte [6254] == 1\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_thresholds_load_limit_9A24"
+   "name": "misfire_limit_second_s2",
+   "comment": "f32: Limit of the second S2 test by load, rpm and coolant. Own map in a start. Written by 0x074A82, 0x076164, 0x077BC4. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_limit_second_s2"
   },
   {
    "address": "0xFFFF9A28",
    "kind": "ram",
-   "name": "misfire_mon_thresholds_load_limit_copy_9A28",
-   "comment": "32 bit: copy of [9A24] (follows it in 100% of the runs of 0x075C4A). Written by 0x077BC4; read by 0x078800. Trace crank_monitor_thresholds_trace.txt: \"-> [9A24], one pass later [9A28]: compared with the signal in 0x078800\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_thresholds_load_limit_copy_9A28"
+   "name": "misfire_limit_second_s2_before",
+   "comment": "f32: [9A24] one firing ago: the one the test uses. Written by 0x077BC4. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_limit_second_s2_before"
   },
   {
    "address": "0xFFFF9A34",
@@ -106391,32 +106391,32 @@
   {
    "address": "0xFFFF9A38",
    "kind": "ram",
-   "name": "misfire_mon_coolant_factors_9A38_table_9A38",
-   "comment": "32 bit: result of table 0x0AB7CC. Written by 0x077A82; read by 0x077BC4. Trace crank_monitor_thresholds_trace.txt: \"B0 = 1:  [9A38] = lookup(0x0AB7F0, T)   [9A3C] = lookup(0x0AB7FC, T)   [9A40] = lookup(0x0AB808, T)\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_coolant_factors_9A38_table_9A38"
+   "name": "misfire_limit_coolant_factor_1",
+   "comment": "f32: Coolant factor of the upper and lower misfire limit. Written by 0x077A82. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_limit_coolant_factor_1"
   },
   {
    "address": "0xFFFF9A3C",
    "kind": "ram",
-   "name": "misfire_mon_coolant_factors_9A38_table_9A3C",
-   "comment": "32 bit: result of table 0x0AB7D8. Written by 0x077A82; read by 0x077BC4. Trace crank_monitor_thresholds_trace.txt: \"B0 = 1:  [9A38] = lookup(0x0AB7F0, T)   [9A3C] = lookup(0x0AB7FC, T)   [9A40] = lookup(0x0AB808, T)\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_coolant_factors_9A38_table_9A3C"
+   "name": "misfire_limit_coolant_factor_2",
+   "comment": "f32: Coolant factor of the next pair of limits. Written by 0x077A82. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_limit_coolant_factor_2"
   },
   {
    "address": "0xFFFF9A40",
    "kind": "ram",
-   "name": "misfire_mon_coolant_factors_9A38_table_9A40",
-   "comment": "32 bit: result of table 0x0AB7E4. Written by 0x077A82; read by 0x077BC4. Trace crank_monitor_thresholds_trace.txt: \"B0 = 1:  [9A38] = lookup(0x0AB7F0, T)   [9A3C] = lookup(0x0AB7FC, T)   [9A40] = lookup(0x0AB808, T)\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_coolant_factors_9A38_table_9A40"
+   "name": "misfire_limit_coolant_factor_3",
+   "comment": "f32: Coolant factor of the last pair of limits. Written by 0x077A82. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_limit_coolant_factor_3"
   },
   {
    "address": "0xFFFF9A44",
@@ -106431,12 +106431,12 @@
   {
    "address": "0xFFFF9A4C",
    "kind": "ram",
-   "name": "misfire_mon_offset_9A4C_clear_9A4C",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x077ADE; read by 0x077BC4. Trace crank_monitor_thresholds_trace.txt: \"else when cal 0x0C4FC8 > [65FC] or cal 0x0C4FCC > d:             [9A4C] = 0.0\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_offset_9A4C_clear_9A4C"
+   "name": "misfire_limit_retard_shift",
+   "comment": "f32: Shift of the misfire limits for retarded timing. 0 on every path. Written by 0x077ADE. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_limit_retard_shift"
   },
   {
    "address": "0xFFFF9A58",
@@ -106451,42 +106451,42 @@
   {
    "address": "0xFFFF9A60",
    "kind": "ram",
-   "name": "misfire_mon_threshold_loader_table_9A60",
-   "comment": "32 bit: result of table 0x0AB2B0. Written by 0x077FA0; read by 0x078AC2. Trace fn_077FA0_trace.txt: \"if sw == 1:  [9A5C] = t(0x0AB8C8, N); [9A60] = t(0x0AB8F8, N); r4 = 0x0AB910\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_threshold_loader_table_9A60"
+   "name": "misfire_b_neighbour_share_next",
+   "comment": "f32: Test B: share of this loss the next firing may have lost, by rpm. Written by 0x077FA0. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_b_neighbour_share_next"
   },
   {
    "address": "0xFFFF9A64",
    "kind": "ram",
-   "name": "misfire_mon_threshold_loader_table_9A64",
-   "comment": "32 bit: result of table 0x0AB2C4. Written by 0x077FA0; read by 0x078AC2. Trace fn_077FA0_trace.txt: \"[9A5C] [9A60] [9A64]   = 1-D(record by (B0, SW), N)\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_threshold_loader_table_9A64"
+   "name": "misfire_b_neighbour_share_far",
+   "comment": "f32: Test B: the same for the firing further away. Written by 0x077FA0. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_b_neighbour_share_far"
   },
   {
    "address": "0xFFFF9A68",
    "kind": "ram",
-   "name": "misfire_mon_threshold_loader_table_9A68",
-   "comment": "32 bit: result of table 0x0AB300. Written by 0x077FA0; read by 0x078DEC. Trace fn_077FA0_trace.txt: \"if bit 0 of [A174] is set (second read):  [9A68] = t(0x0AB2D8, N); [9A6C] = t(0x0AB2EC, N)\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_threshold_loader_table_9A68"
+   "name": "misfire_c_neighbour_share_1",
+   "comment": "f32: Test C: share of this loss one neighbour may have lost, by rpm. Written by 0x077FA0. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_c_neighbour_share_1"
   },
   {
    "address": "0xFFFF9A6C",
    "kind": "ram",
-   "name": "misfire_mon_threshold_loader_table_9A6C",
-   "comment": "32 bit: result of table 0x0AB314. Written by 0x077FA0; read by 0x078DEC. Trace fn_077FA0_trace.txt: \"[9A68] [9A6C]          = 1-D(record by B0, N)\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_threshold_loader_table_9A6C"
+   "name": "misfire_c_neighbour_share_2",
+   "comment": "f32: Test C: the same for the other neighbour. Written by 0x077FA0. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_c_neighbour_share_2"
   },
   {
    "address": "0xFFFF9A70",
@@ -106601,12 +106601,12 @@
   {
    "address": "0xFFFF9FA0",
    "kind": "ram",
-   "name": "misfire_mon_window_differences_count_9FA0",
-   "comment": "u16: steps up by 1. Written by 0x076164, 0x0763BE; read by 0x0764EE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_window_differences_count_9FA0"
+   "name": "misfire_windows_since_start",
+   "comment": "u16: Measuring windows since the start. Written by 0x076164, 0x0763BE. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_windows_since_start"
   },
   {
    "address": "0xFFFF9FBE",
@@ -106681,42 +106681,42 @@
   {
    "address": "0xFFFF9FD6",
    "kind": "ram",
-   "name": "misfire_mon_count_events_count_9FD6",
-   "comment": "u16: steps up by 1. Written by 0x079108, 0x0792A2, 0x0798B0 and 1 more; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_count_events_count_9FD6"
+   "name": "misfires_cyl1_in_1000_turns",
+   "comment": "u16: Misfires of cylinder 1 in the present 1000 turns. 0 after each 1000 turns. Written by 0x079108, 0x0792A2, 0x0798B0 and 1 more. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfires_cyl1_in_1000_turns"
   },
   {
    "address": "0xFFFF9FD8",
    "kind": "ram",
-   "name": "misfire_count_now_count_9FD8",
-   "comment": "u16: steps up by 1. Written by 0x079108, 0x0792A2, 0x0798B0 and 1 more; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_count_now_count_9FD8"
+   "name": "misfires_cyl2_in_1000_turns",
+   "comment": "u16: Misfires of cylinder 2 in the present 1000 turns. 0 after each 1000 turns. Written by 0x079108, 0x0792A2, 0x0798B0 and 1 more. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfires_cyl2_in_1000_turns"
   },
   {
    "address": "0xFFFF9FDA",
    "kind": "ram",
-   "name": "misfire_mon_count_events_count_9FDA",
-   "comment": "u16: steps up by 1. Written by 0x079108, 0x0792A2, 0x0798B0 and 1 more; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_count_events_count_9FDA"
+   "name": "misfires_cyl3_in_1000_turns",
+   "comment": "u16: Misfires of cylinder 3 in the present 1000 turns. 0 after each 1000 turns. Written by 0x079108, 0x0792A2, 0x0798B0 and 1 more. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfires_cyl3_in_1000_turns"
   },
   {
    "address": "0xFFFF9FDC",
    "kind": "ram",
-   "name": "misfire_count_now_count_9FDC",
-   "comment": "u16: steps up by 1. Written by 0x079108, 0x0792A2, 0x0798B0 and 1 more; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_count_now_count_9FDC"
+   "name": "misfires_cyl4_in_1000_turns",
+   "comment": "u16: Misfires of cylinder 4 in the present 1000 turns. 0 after each 1000 turns. Written by 0x079108, 0x0792A2, 0x0798B0 and 1 more. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfires_cyl4_in_1000_turns"
   },
   {
    "address": "0xFFFF9FE3",
@@ -107111,12 +107111,12 @@
   {
    "address": "0xFFFFA01A",
    "kind": "ram",
-   "name": "misfire_learn_cell_copy_A01A",
-   "comment": "u8: copy of [A01B] (follows it in 60% of the runs of 0x0797BE). Written by 0x0797BE; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_learn_cell_copy_A01A"
+   "name": "misfire_cell_of_last_misfire",
+   "comment": "u8: Learning cell in which the last misfire was counted. Written by 0x0797BE. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_cell_of_last_misfire"
   },
   {
    "address": "0xFFFFA15C",
@@ -107161,62 +107161,62 @@
   {
    "address": "0xFFFFA167",
    "kind": "ram",
-   "name": "misfire_rpm_8000_flags_timer_A167",
-   "comment": "u8: steps down by 1. Written by 0x07A192; read by 0x07A210. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_rpm_8000_flags_timer_A167"
+   "name": "misfire_set1_over_8000",
+   "comment": "u8: Bit 0: 1 = window set 1 is in use at 8000 rpm or more. Written by 0x07A192. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_set1_over_8000"
   },
   {
    "address": "0xFFFFA169",
    "kind": "ram",
-   "name": "misfire_throttle_steady_timer_count_A169",
-   "comment": "u8: steps up by 1. Written by 0x07757C, 0x0775C2; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_throttle_steady_timer_count_A169"
+   "name": "misfire_throttle_jumped",
+   "comment": "u8: Bit 0: 1 = the throttle jumped since the last firing. Written by 0x07757C, 0x0775C2. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_throttle_jumped"
   },
   {
    "address": "0xFFFFA16D",
    "kind": "ram",
-   "name": "misfire_first_window_discard_count_A16D",
-   "comment": "u8: steps up by 1. Written by 0x078404, 0x0798B0; used only there. Trace misfire_counting_trace.txt: \"CONTRACT   Bit 0 of [A16D] := 1 after a stumbling start ([67FC] = 1 or [67F0] >= 115).\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_first_window_discard_count_A16D"
+   "name": "misfire_start_stumbled",
+   "comment": "u8: Bit 0: 1 = the start stumbled: the first 200 turns are thrown away unless they hold 90 misfires. Written by 0x078404, 0x0798B0. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_start_stumbled"
   },
   {
    "address": "0xFFFFA171",
    "kind": "ram",
-   "name": "misfire_candidate_C_timer_A171",
-   "comment": "u8: steps down by 1. Written by 0x076164, 0x078800, 0x078DEC; read by 0x0792A2. Trace misfire_detection_trace.txt: \"CONTRACT   Candidates C in [A170] / [A172] / [A171]: slowing against one crank turn earlier over [9A1C] / [9A20] or [9A28]; for a cylinder that fails every cycle.\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_candidate_C_timer_A171"
+   "name": "misfire_c_marked_and_recovered",
+   "comment": "u8: Low half: cylinder that nearly looked like a misfire. High half: it then sped up again enough. Written by 0x076164, 0x078800, 0x078DEC. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_c_marked_and_recovered"
   },
   {
    "address": "0xFFFFA172",
    "kind": "ram",
-   "name": "misfire_candidate_C_timer_A172",
-   "comment": "u8: steps down by 1. Written by 0x076164, 0x078800; read by 0x078DEC. Trace fn_077FA0_trace.txt: \"then for idx 0..3: bit (1 << idx) of [A170] = bit 0 of [A221]; of [A172] = r1; bit (0x10 << idx) of [A171] = r13.\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_candidate_C_timer_A172"
+   "name": "misfire_candidates_C_second",
+   "comment": "u8: Bits by cylinder: candidates of the second S2 test. Written by 0x076164, 0x078800. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_candidates_C_second"
   },
   {
    "address": "0xFFFFA173",
    "kind": "ram",
-   "name": "misfire_confirm_B_timer_A173",
-   "comment": "u8: steps down by 1. Written by 0x076164, 0x0789C0, 0x078AC2; read by 0x0792A2. Trace fn_077FA0_trace.txt: \"0x02 / 0x20, 0x04 / 0x40 for idx 0..3.  History bit of [A173] = the old state of its bit.  If the bit of [A186] is\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_confirm_B_timer_A173"
+   "name": "misfire_b_confirmed",
+   "comment": "u8: Low half: last firing of a cylinder confirmed by test B. High half: the firing before that. Written by 0x076164, 0x0789C0, 0x078AC2. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_b_confirmed"
   },
   {
    "address": "0xFFFFA177",
@@ -107231,12 +107231,12 @@
   {
    "address": "0xFFFFA17C",
    "kind": "ram",
-   "name": "misfire_test_coil_pattern_count_A17C",
-   "comment": "u8: steps up by 1. Written by 0x074A82, 0x07BF3C; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_test_coil_pattern_count_A17C"
+   "name": "coil_test_waits_for_cylinder",
+   "comment": "u8: Bit 0: 1 = the coil test waits for the next firing of its cylinder. Written by 0x074A82, 0x07BF3C. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "coil_test_waits_for_cylinder"
   },
   {
    "address": "0xFFFFA17E",
@@ -107321,22 +107321,22 @@
   {
    "address": "0xFFFFA187",
    "kind": "ram",
-   "name": "misfire_candidate_B_timer_A187",
-   "comment": "u8: steps down by 1. Written by 0x076164, 0x078692; read by 0x07879C. Trace misfire_detection_trace.txt: \"CONTRACT   Candidate B in [A186] / [A187]: slowing S1 over [9A04] / [9A08].  The main test.\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_candidate_B_timer_A187"
+   "name": "misfire_candidates_B_all",
+   "comment": "u8: Bits by cylinder: candidates of test B before the later checks. For the pattern count. Written by 0x076164, 0x078692. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_candidates_B_all"
   },
   {
    "address": "0xFFFFA188",
    "kind": "ram",
-   "name": "misfire_mon_count_events_timer_A188",
-   "comment": "u8: steps down by 1. Written by 0x076164, 0x0792A2; read by 0x079108. Trace fn_077FA0_trace.txt: \"is clear or the history bit of [A171] is clear); otherwise the bit of [A188] is cleared.  A count adds 1\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_count_events_timer_A188"
+   "name": "misfire_last_firing_counted",
+   "comment": "u8: Bits by cylinder: its last firing was counted as a misfire. Written by 0x076164, 0x0792A2. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_last_firing_counted"
   },
   {
    "address": "0xFFFFA189",
@@ -107371,32 +107371,32 @@
   {
    "address": "0xFFFFA1A0",
    "kind": "ram",
-   "name": "misfire_load_steady_table_A1A0",
-   "comment": "32 bit: result of table 0x0AB778. Written by 0x07737E; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_load_steady_table_A1A0"
+   "name": "misfire_pressure_change_limit_gear",
+   "comment": "f32: Pressure change allowed in the misfire test while in gear, by rpm. Written by 0x07737E. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_pressure_change_limit_gear"
   },
   {
    "address": "0xFFFFA1A4",
    "kind": "ram",
-   "name": "misfire_load_steady_table_A1A4",
-   "comment": "32 bit: result of table 0x0AB9D0. Written by 0x07737E; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_load_steady_table_A1A4"
+   "name": "misfire_pressure_change_limit_later",
+   "comment": "f32: The same in neutral at a stop, later in the run. Written by 0x07737E. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_pressure_change_limit_later"
   },
   {
    "address": "0xFFFFA1A8",
    "kind": "ram",
-   "name": "misfire_load_steady_table_A1A8",
-   "comment": "32 bit: result of table 0x0AB408. Written by 0x07737E; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_load_steady_table_A1A8"
+   "name": "misfire_pressure_change_limit_early",
+   "comment": "f32: The same in neutral at a stop, early in the run. Written by 0x07737E. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_pressure_change_limit_early"
   },
   {
    "address": "0xFFFFA1AC",
@@ -107421,22 +107421,22 @@
   {
    "address": "0xFFFFA1BC",
    "kind": "ram",
-   "name": "misfire_lean_flag_table_A1BC",
-   "comment": "32 bit: result of table 0x0AB9DC. Written by 0x07A724; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_lean_flag_table_A1BC"
+   "name": "misfire_too_lean_lambda",
+   "comment": "f32: Lambda from which the monitor calls the mixture too lean: 1.25. Written by 0x07A724. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_too_lean_lambda"
   },
   {
    "address": "0xFFFFA1C0",
    "kind": "ram",
-   "name": "crank_window_rpm_0_copy_A1C0",
-   "comment": "32 bit: copy of [4330] (follows it in 100% of the runs of 0x0758DE). Written by 0x0758DE; read by 0x0764EE, 0x0772DE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "crank_window_rpm_0_copy_A1C0"
+   "name": "misfire_window_speed_set1_newest",
+   "comment": "f32: Crank speed of the newest measuring window, set 1, in the units of [4330]. Written by 0x0758DE. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_window_speed_set1_newest"
   },
   {
    "address": "0xFFFFA1C4",
@@ -107491,12 +107491,12 @@
   {
    "address": "0xFFFFA1D8",
    "kind": "ram",
-   "name": "crank_window_rpm_1_copy_A1D8",
-   "comment": "32 bit: copy of [4370] (follows it in 100% of the runs of 0x075C4A). Written by 0x075C4A; read by 0x0764EE, 0x0772DE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "crank_window_rpm_1_copy_A1D8"
+   "name": "misfire_window_speed_set2_newest",
+   "comment": "f32: The same for set 2. Written by 0x075C4A. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_window_speed_set2_newest"
   },
   {
    "address": "0xFFFFA1DC",
@@ -107551,22 +107551,22 @@
   {
    "address": "0xFFFFA1F0",
    "kind": "ram",
-   "name": "misfire_rpm_step_flag_A1F0",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x077538; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_rpm_step_flag_A1F0"
+   "name": "misfire_rpm_compare_divider",
+   "comment": "u8: Passes since rpm was last compared. The setting is 1: every pass. Written by 0x077538. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_rpm_compare_divider"
   },
   {
    "address": "0xFFFFA1F1",
    "kind": "ram",
-   "name": "misfire_load_steady_count_A1F1",
-   "comment": "u8: steps up by 1. Written by 0x074A82, 0x07737E; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_load_steady_count_A1F1"
+   "name": "misfire_pressure_steady_gear",
+   "comment": "u8: Passes the manifold pressure has been steady in gear. 255 = not used. Written by 0x074A82, 0x07737E. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_pressure_steady_gear"
   },
   {
    "address": "0xFFFFA1F2",
@@ -107601,12 +107601,12 @@
   {
    "address": "0xFFFFA1F5",
    "kind": "ram",
-   "name": "misfire_lean_flag_count_A1F5",
-   "comment": "u8: steps up by 1. Written by 0x07A724; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_lean_flag_count_A1F5"
+   "name": "misfire_too_lean_passes",
+   "comment": "u8: Passes at that lambda or leaner without fuel cut. Written by 0x07A724. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_too_lean_passes"
   },
   {
    "address": "0xFFFFA1F9",
@@ -107671,12 +107671,12 @@
   {
    "address": "0xFFFFA200",
    "kind": "ram",
-   "name": "misfire_rough_pass_count_count_A200",
-   "comment": "u8: steps up by 1. Written by 0x0782B4; used only there. Trace crank_monitor_thresholds_trace.txt: \"byte [A200] = 0 when bit 0 of [A177] is set, else saturating [A200] + 1          (every call)\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_rough_pass_count_count_A200"
+   "name": "misfire_firings_since_last",
+   "comment": "u8: Firings since the last counted misfire. Written by 0x0782B4. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_firings_since_last"
   },
   {
    "address": "0xFFFFA201",
@@ -107701,12 +107701,12 @@
   {
    "address": "0xFFFFA203",
    "kind": "ram",
-   "name": "misfire_same_pattern_count_count_A203",
-   "comment": "u8: steps up by 1. Written by 0x07879C; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_same_pattern_count_count_A203"
+   "name": "misfire_pattern_divider",
+   "comment": "u8: Firings since the pattern was last compared, 4. Written by 0x07879C. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_pattern_divider"
   },
   {
    "address": "0xFFFFA204",
@@ -107771,52 +107771,52 @@
   {
    "address": "0xFFFFA20C",
    "kind": "ram",
-   "name": "ac_compressor_on_copy_A20C",
-   "comment": "u8: copy of [5BE3] (follows it in 60% of the runs of 0x07AB36). Written by 0x074A82, 0x076164, 0x07AB36; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "ac_compressor_on_copy_A20C"
+   "name": "ac_clutch_last_misfire",
+   "comment": "u8: [5BE3] of the last pass. Written by 0x074A82, 0x076164, 0x07AB36. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "ac_clutch_last_misfire"
   },
   {
    "address": "0xFFFFA20D",
    "kind": "ram",
-   "name": "power_steering_switch_copy_A20D",
-   "comment": "u8: copy of [65AB] (follows it in 60% of the runs of 0x07AB36). Written by 0x074A82, 0x076164, 0x07AB36; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "power_steering_switch_copy_A20D"
+   "name": "power_steering_last_misfire",
+   "comment": "u8: [65AB] of the last pass. Written by 0x074A82, 0x076164, 0x07AB36. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "power_steering_last_misfire"
   },
   {
    "address": "0xFFFFA20E",
    "kind": "ram",
-   "name": "fan_1_on_copy_A20E",
-   "comment": "u8: copy of [8E0A] (follows it in 60% of the runs of 0x07AB36). Written by 0x074A82, 0x076164, 0x07AB36; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "fan_1_on_copy_A20E"
+   "name": "fan_1_last_misfire",
+   "comment": "u8: [8E0A] of the last pass. Written by 0x074A82, 0x076164, 0x07AB36. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "fan_1_last_misfire"
   },
   {
    "address": "0xFFFFA20F",
    "kind": "ram",
-   "name": "fan_2_on_copy_A20F",
-   "comment": "u8: copy of [8E0B] (follows it in 60% of the runs of 0x07AB36). Written by 0x074A82, 0x076164, 0x07AB36; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "fan_2_on_copy_A20F"
+   "name": "fan_2_last_misfire",
+   "comment": "u8: [8E0B] of the last pass. Written by 0x074A82, 0x076164, 0x07AB36. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "fan_2_last_misfire"
   },
   {
    "address": "0xFFFFA210",
    "kind": "ram",
-   "name": "crank_request_copy_A210",
-   "comment": "u8: copy of [65AE] (follows it in 60% of the runs of 0x07ADD8). Written by 0x074A82, 0x07ADD8; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "crank_request_copy_A210"
+   "name": "start_request_last_misfire",
+   "comment": "u8: [65AE] of the last pass. Written by 0x074A82, 0x07ADD8. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "start_request_last_misfire"
   },
   {
    "address": "0xFFFFA211",
@@ -107871,12 +107871,12 @@
   {
    "address": "0xFFFFA216",
    "kind": "ram",
-   "name": "ignition_switch_copy_A216",
-   "comment": "u8: copy of [65BD] (follows it in 60% of the runs of 0x07963C). Written by 0x07963C; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "ignition_switch_copy_A216"
+   "name": "ignition_last_misfire",
+   "comment": "u8: [65BD] of the last pass. Written by 0x07963C. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "ignition_last_misfire"
   },
   {
    "address": "0xFFFFA217",
@@ -107891,22 +107891,22 @@
   {
    "address": "0xFFFFA218",
    "kind": "ram",
-   "name": "bit_off_sequence_state_copy_A218",
-   "comment": "u8: copy of [8E98] (follows it in 60% of the runs of 0x079558). Written by 0x079558; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "bit_off_sequence_state_copy_A218"
+   "name": "key_off_state_last_misfire",
+   "comment": "u8: [8E98] of the last pass. Written by 0x079558. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "key_off_state_last_misfire"
   },
   {
    "address": "0xFFFFA219",
    "kind": "ram",
-   "name": "misfire_least_pressure_timer_A219",
-   "comment": "u8: steps down by 1. Written by 0x07760E; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_least_pressure_timer_A219"
+   "name": "misfire_speed_over_255",
+   "comment": "u8: Bit 0: 1 = car speed 255 km/h or more, off under 254. Picks another least-pressure table. Written by 0x07760E. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_speed_over_255"
   },
   {
    "address": "0xFFFFA21A",
@@ -107931,52 +107931,52 @@
   {
    "address": "0xFFFFA21D",
    "kind": "ram",
-   "name": "misfire_mon_chain_caller_ch0_count_A21D",
-   "comment": "u8: steps up by 1. Written by 0x0758DE, 0x075C4A; used only there. Trace fn_077FA0_trace.txt: \"elif bit 0 of [A21D] == 0:                   no chain\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_chain_caller_ch0_count_A21D"
+   "name": "misfire_window_stored_only",
+   "comment": "u8: Bit 0: 1 = this window was only stored, the next one is judged. Changes every window while [A206] = 1. Written by 0x0758DE, 0x075C4A. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_window_stored_only"
   },
   {
    "address": "0xFFFFA21E",
    "kind": "ram",
-   "name": "misfire_candidate_A_timer_A21E",
-   "comment": "u8: steps down by 1. Written by 0x078446; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_candidate_A_timer_A21E"
+   "name": "misfire_a_candidate_now",
+   "comment": "u8: Bit 0: 1 = this firing is a candidate of test A. Written by 0x078446. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_a_candidate_now"
   },
   {
    "address": "0xFFFFA21F",
    "kind": "ram",
-   "name": "misfire_candidate_B_timer_A21F",
-   "comment": "u8: steps down by 1. Written by 0x078692; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_candidate_B_timer_A21F"
+   "name": "misfire_b_candidate_now",
+   "comment": "u8: Bit 0: 1 = this firing is a candidate of test B. Written by 0x078692. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_b_candidate_now"
   },
   {
    "address": "0xFFFFA220",
    "kind": "ram",
-   "name": "misfire_candidate_B_timer_A220",
-   "comment": "u8: steps down by 1. Written by 0x078692; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_candidate_B_timer_A220"
+   "name": "misfire_b_candidate_now_2",
+   "comment": "u8: Bit 0: 1 = the same, for [A187]. Written by 0x078692. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_b_candidate_now_2"
   },
   {
    "address": "0xFFFFA221",
    "kind": "ram",
-   "name": "misfire_candidate_C_timer_A221",
-   "comment": "u8: steps down by 1. Written by 0x078800; used only there. Trace fn_077FA0_trace.txt: \"else:  bit 0 of [A221] = (byte [A189] == 1 and y > lim)\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_candidate_C_timer_A221"
+   "name": "misfire_c_candidate_now",
+   "comment": "u8: Bit 0: 1 = this firing is a candidate of test C. Written by 0x078800. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_c_candidate_now"
   },
   {
    "address": "0xFFFFA222",
@@ -108001,22 +108001,22 @@
   {
    "address": "0xFFFFA226",
    "kind": "ram",
-   "name": "misfire_mon_chain_caller_ch0_timer_A226",
-   "comment": "u8: steps down by 1. Written by 0x0758DE; used only there. Trace fn_077FA0_trace.txt: \"if bit 0 of [A226]:                      [A21D] |= 1; [A205] = [A204]; [A226] &= 0xFE\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_chain_caller_ch0_timer_A226"
+   "name": "misfire_set1_change_began",
+   "comment": "u8: Bit 0: 1 = [A206] just went from 0 to 1; the other window index is taken over once more. Written by 0x0758DE. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_set1_change_began"
   },
   {
    "address": "0xFFFFA227",
    "kind": "ram",
-   "name": "misfire_mon_chain_caller_ch1_timer_A227",
-   "comment": "u8: steps down by 1. Written by 0x075C4A; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_chain_caller_ch1_timer_A227"
+   "name": "misfire_set2_change_began",
+   "comment": "u8: Bit 0: 1 = [A206] just went from 2 to 1; the same. Written by 0x075C4A. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "misfire_set2_change_began"
   },
   {
    "address": "0xFFFFA229",
@@ -108241,22 +108241,22 @@
   {
    "address": "0xFFFFA24C",
    "kind": "ram",
-   "name": "p219a_history_copy_A24C",
-   "comment": "32 bit: copy of [A248] (follows it in 100% of the runs of 0x07DAE8). Written by 0x07D506, 0x07D554, 0x07DAE8; read by 0x07DB80, 0x07DC04. Trace crank_monitor_thresholds_trace.txt: \"CONTRACT   [A250] = [A24C];  [A24C] = [A248];  [A248] = the larger of f32 [99B4] and 0.0 (0x0BE960).\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p219a_history_copy_A24C"
+   "name": "p219a_roughness_1_before",
+   "comment": "f32: Firing roughness one sample ago, for P219A. Written by 0x07D506, 0x07D554, 0x07DAE8. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "p219a_roughness_1_before"
   },
   {
    "address": "0xFFFFA250",
    "kind": "ram",
-   "name": "p219a_history_copy_A250",
-   "comment": "32 bit: copy of [A24C] (follows it in 100% of the runs of 0x07DAE8). Written by 0x07D506, 0x07D554, 0x07DAE8; read by 0x07DB80, 0x07DC04. Trace crank_monitor_thresholds_trace.txt: \"CONTRACT   [A250] = [A24C];  [A24C] = [A248];  [A248] = the larger of f32 [99B4] and 0.0 (0x0BE960).\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p219a_history_copy_A250"
+   "name": "p219a_roughness_2_before",
+   "comment": "f32: The same two samples ago. Written by 0x07D506, 0x07D554, 0x07DAE8. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "p219a_roughness_2_before"
   },
   {
    "address": "0xFFFFA254",
@@ -108851,12 +108851,12 @@
   {
    "address": "0xFFFFA375",
    "kind": "ram",
-   "name": "bit_off_sequence_state_copy_A375",
-   "comment": "u8: copy of [8E98] (follows it in 60% of the runs of 0x07F962). Written by 0x07F95A, 0x07F962; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "bit_off_sequence_state_copy_A375"
+   "name": "key_off_state_last_plate",
+   "comment": "u8: [8E98] of the last pass. Written by 0x07F95A, 0x07F962. (item 840)",
+   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
+   "item": 840,
+   "cluster": "misfire_catalyst_helper_cells",
+   "decoded_name": "key_off_state_last_plate"
   },
   {
    "address": "0xFFFFA378",

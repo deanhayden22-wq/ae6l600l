@@ -15850,3 +15850,18 @@ Trace: `disassembly/analysis/cruise_cam_self_test_cells_trace.txt`. Emulation: `
 * **Optional log:** floats `0xFFFF90F4` and `0xFFFF90F8` beside RQTQ, and byte `0xFFFF90BE`.
 
 Lever: the two limit tables (`0x0AF630` enter, `0x0AF644` leave; three equal copies each). Nothing needs changing.
+
+---
+
+## 840. The misfire count nearest to a code is u16 0xFFFF9FAA (17 in 1000 turns), and u16 0xFFFF9FD6 to 9FDC say which cylinder; 105 cells of 0x070000 to 0x07FFFF have a meaning now — **ANSWERS plan row 640; ADDS to items 322, 328, 331, 345, 347, 813, 824; REPLACES names of item 446; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/misfire_catalyst_helper_cells_trace.txt`. Emulation: `scripts/trace/emu_misfire_catalyst_helper_cells.py` (65 checks, all PASS).
+
+* **Nearest to a misfire code:** u16 `0xFFFF9FAA`, all misfires in the present 1000 turns. 17 fail the window (limit from item 322).
+* **Which cylinder:** u16 `0xFFFF9FD6`, `0xFFFF9FD8`, `0xFFFF9FDA`, `0xFFFF9FDC` are cylinders 1, 2, 3, 4 in the same 1000 turns (new here).
+* **Nearest to a throttle code:** nothing in this block; use u16 `0xFFFFA378` (125 = P2119, item 825) and `0xFFFF9760` against `0xFFFF9770` (item 832).
+* **Nearest to a lean or rich code:** float `0xFFFF97B4`, the smoothed total fuel correction, against `0xFFFF97A4` (lean) and `0xFFFF97A8` (rich).
+* A correction outside those limits shuts the vapour valve for 703 passes (`[97AC]`).
+* The shift of the misfire limits for retarded timing (`[9A4C]`) is 0 on every path.
+
+Lever: none. Optional log: the five misfire counts above, for a whole drive.
