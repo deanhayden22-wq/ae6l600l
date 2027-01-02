@@ -23555,69 +23555,90 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF3480L, "leak_test_kept_1",
             "[TRACED] u16 pair, first kept value of the leak test. (item 423) Trace: "
             + "kept_cells_named_trace.txt (corrections item 423).");
-        count += labelComment(0xFFFF3484L, "leak_test_memory_lost_work_3484",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF3488L, "leak_test_memory_lost_work_3488",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF348CL, "leak_test_memory_lost_work_348C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF3490L, "leak_test_memory_lost_work_3490",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF3494L, "leak_test_memory_lost_work_3494",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF3498L, "leak_test_memory_lost_work_3498",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF349CL, "leak_test_memory_lost_work_349C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF34A0L, "leak_test_memory_lost_work_34A0",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF34A4L, "leak_test_memory_lost_work_34A4",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF34A8L, "leak_test_memory_lost_work_34A8",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF34ACL, "leak_test_memory_lost_work_34AC",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF34B0L, "leak_test_memory_lost_work_34B0",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF34B4L, "leak_test_memory_lost_work_34B4",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF34B8L, "leak_test_memory_lost_work_34B8",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF34BCL, "leak_test_memory_lost_work_34BC",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF34C0L, "leak_test_memory_lost_work_34C0",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF34C4L, "leak_test_memory_lost_work_34C4",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF34C8L, "leak_test_memory_lost_work_34C8",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF34CCL, "leak_test_memory_lost_work_34CC",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF34D0L, "leak_test_memory_lost_work_34D0",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF34D4L, "leak_test_memory_lost_work_34D4",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF3484L, "leak_step_4_start_limit",
+            "[TRACED] u16 pair: Kept: limit for [3480]: -1.68 mmHg, the pull the pump must show within 7 s. "
+            + "In steps of 0.25 Pa. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF3488L, "leak_step_4_end_pressure",
+            "[TRACED] u16 pair: Kept: pressure at the pump hole at the end of step 4. In steps of 0.25 Pa. "
+            + "Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF348CL, "leak_step_4_end_limit",
+            "[TRACED] u16 pair: Kept: lowest allowed for [3488], table 0x0ABB80 by outside pressure: -32.2 to "
+            + "-29.8 mmHg. In steps of 0.25 Pa. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF3490L, "leak_step_5_swing",
+            "[TRACED] u16 pair: Kept: swing of the pressure while it had to be steady. In steps of 0.25 Pa. "
+            + "Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF3494L, "leak_step_5_swing_limit",
+            "[TRACED] u16 pair: Kept: limit for [3490]: 2.355 mmHg. In steps of 0.25 Pa. Written by 0x09139A, "
+            + "0x09155E, 0x091AA4 and 1 more. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
+        count += labelComment(0xFFFF3498L, "leak_step_7_hole_pressure",
+            "[TRACED] u16 pair: Kept: mean pressure at the pump hole, first time. In steps of 0.25 Pa. "
+            + "Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF349CL, "leak_step_7_lowest",
+            "[TRACED] u16 pair: Kept: lowest allowed for [3498], table 0x0ABB80. In steps of 0.25 Pa. Written "
+            + "by 0x09139A, 0x09155E, 0x091AA4 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF34A0L, "leak_step_7_highest",
+            "[TRACED] u16 pair: Kept: highest allowed for [3498], table 0x0ABB8C: -9.5 to -7.1 mmHg. In steps "
+            + "of 0.25 Pa. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF34A4L, "leak_step_8_rise",
+            "[TRACED] u16 pair: Kept: pressure rise when the valve switched to the tank. In steps of 0.25 Pa. "
+            + "Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF34A8L, "leak_step_8_rise_limit",
+            "[TRACED] u16 pair: Kept: rise wanted in [34A4]: 1.68 mmHg within 12 s. In steps of 0.25 Pa. "
+            + "Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF34ACL, "leak_step_9_time",
+            "[TRACED] u16 pair: Kept: time the pump pulled on the tank, in steps of 0.01 s. Written by "
+            + "0x09139A, 0x09155E, 0x091AA4 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF34B0L, "leak_step_9_time_limit",
+            "[TRACED] u16 pair: Kept: shortest allowed for [34AC]: 30 s. In steps of 0.25 Pa. Written by "
+            + "0x09139A, 0x09155E, 0x091AA4 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF34B4L, "leak_step_13_swing",
+            "[TRACED] u16 pair: Kept: swing of the pressure, back at the pump hole. In steps of 0.25 Pa. "
+            + "Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF34B8L, "leak_step_13_swing_limit",
+            "[TRACED] u16 pair: Kept: limit for [34B4]: 2.355 mmHg. In steps of 0.25 Pa. Written by 0x09139A, "
+            + "0x09155E, 0x091AA4 and 1 more. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
+        count += labelComment(0xFFFF34BCL, "leak_step_15_hole_pressure",
+            "[TRACED] u16 pair: Kept: mean pressure at the pump hole, second time. In steps of 0.25 Pa. "
+            + "Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF34C0L, "leak_step_15_lowest",
+            "[TRACED] u16 pair: Kept: lowest allowed for [34BC], table 0x0ABBA4: -36.4 to -34.0 mmHg. In "
+            + "steps of 0.25 Pa. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF34C4L, "leak_step_15_highest",
+            "[TRACED] u16 pair: Kept: highest allowed for [34BC], table 0x0ABBB0: -8.6 to -6.2 mmHg. In steps "
+            + "of 0.25 Pa. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF34C8L, "leak_step_15_difference",
+            "[TRACED] u16 pair: Kept: difference of the two pump hole pressures. In steps of 0.25 Pa. Written "
+            + "by 0x09139A, 0x09155E, 0x091AA4 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF34CCL, "leak_step_15_difference_limit",
+            "[TRACED] u16 pair: Kept: limit for [34C8]: 7.058 mmHg. In steps of 0.25 Pa. Written by 0x09139A, "
+            + "0x09155E, 0x091AA4 and 1 more. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
+        count += labelComment(0xFFFF34D0L, "leak_tank_end_pressure",
+            "[TRACED] u16 pair: Kept: tank pressure at the end of step 9. Above [34D4] = a leak. In steps of "
+            + "0.25 Pa. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF34D4L, "leak_tank_limit",
+            "[TRACED] u16 pair: Kept: pressure a tight tank goes below: that of the pump hole. In steps of "
+            + "0.25 Pa. Written by 0x09139A, 0x09155E, 0x091AA4 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         return count;
         }
     }
@@ -23628,16 +23649,18 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF34D8L, "leak_test_step",
             "[TRACED] u8 pair: step of the parked leak test, 0 to 20 (20 = finished). (item 354) Trace: "
             + "tank_leak_codes_trace.txt (corrections item 354).");
-        count += labelComment(0xFFFF34DAL, "leak_test_memory_lost_out_34DA",
-            "[TRACED] u16: worked out in the writer. Written by 0x09139A, 0x0914B6; read by 0x09155E. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF34DCL, "leak_test_pass_key_on_out_34DC",
-            "[TRACED] u16: worked out in the writer. Written by 0x09139A, 0x0943C8, 0x0944B4 and 2 more; read "
-            + "by 0x05C788, 0x0A67CC, 0x0A84A4. (item 447) Trace: cells_self_tests_second_trace.txt "
-            + "(corrections item 447).");
-        count += labelComment(0xFFFF34DEL, "leak_test_memory_lost_out_34DE",
-            "[TRACED] u16: worked out in the writer. Written by 0x09139A, 0x0944B4; read by 0x09155E. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF34DAL, "leak_test_key_off_ok",
+            "[TRACED] u8 pair: Kept: at key-off the battery had 10.9 V and the tank was not over full. "
+            + "Written by 0x09139A, 0x0914B6. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
+        count += labelComment(0xFFFF34DCL, "leak_test_finished_this_stop",
+            "[TRACED] u8 pair: Kept: the test came to step 20 in this stop: finished or given up. Back to 0 "
+            + "once the engine has run. Written by 0x09139A, 0x0943C8, 0x0944B4 and 2 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF34DEL, "leak_test_wanted_after_drive",
+            "[TRACED] u8 pair: Kept: the engine ran 1875 passes, so the next stop may test. Back to 0 in the "
+            + "first pass after key-on. Written by 0x09139A, 0x0944B4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFF34E0L, "leak_result_p2404",
             "[TRACED] u8 pair: 1 = report P2404 at the next key-on. (item 354) Trace: "
             + "tank_leak_codes_trace.txt (corrections item 354).");
@@ -23857,42 +23880,48 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 pair: Kept: 1 = P2420, changeover valve line wrong for 21 passes with the key off. "
             + "The next cell ([35C6]) = 1: good. Written by 0x095A14, 0x095A90, 0x095A9A and 2 more. (item 816) "
             + "Trace: leak_scan_cells_trace.txt (corrections item 816).");
-        count += labelComment(0xFFFF35C6L, "changeover_check_memory_lost_work_35C6",
-            "[TRACED] u16: worked out in the writer. Written by 0x095A14, 0x095A90, 0x095A9A and 2 more; used "
-            + "only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF35C6L, "p2420_parked_good",
+            "[TRACED] u8 pair: Kept: the P2420 check was good with the key off. Written by 0x095A14, "
+            + "0x095A90, 0x095A9A and 2 more. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
         count += labelComment(0xFFFF35C8L, "p2419_parked_fault",
             "[TRACED] u8 pair: Kept: 1 = P2419, changeover valve line wrong for 21 passes with the key off. "
             + "The next cell ([35CA]) = 1: good. Written by 0x095A14, 0x095AA4, 0x095B7E. (item 816) Trace: "
             + "leak_scan_cells_trace.txt (corrections item 816).");
-        count += labelComment(0xFFFF35CAL, "changeover_check_memory_lost_work_35CA",
-            "[TRACED] u16: worked out in the writer. Written by 0x095A14, 0x095AA4, 0x095B7E; used only "
-            + "there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF35CAL, "p2419_parked_good",
+            "[TRACED] u8 pair: Kept: the P2419 check was good with the key off. Written by 0x095A14, "
+            + "0x095AA4, 0x095B7E. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item "
+            + "829).");
         count += labelComment(0xFFFF35CCL, "p2402_parked_fault",
             "[TRACED] u8 pair: Kept: 1 = P2402, leak pump line wrong for 21 passes with the key off. The next "
             + "cell ([35CE]) = 1: good. Written by 0x095DDC, 0x095E58, 0x095E62 and 2 more. (item 816) Trace: "
             + "leak_scan_cells_trace.txt (corrections item 816).");
-        count += labelComment(0xFFFF35CEL, "pump_check_memory_lost_work_35CE",
-            "[TRACED] u16: worked out in the writer. Written by 0x095DDC, 0x095E58, 0x095E62 and 2 more; used "
-            + "only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF35CEL, "p2402_parked_good",
+            "[TRACED] u8 pair: Kept: the P2402 check was good with the key off. Written by 0x095DDC, "
+            + "0x095E58, 0x095E62 and 2 more. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
         count += labelComment(0xFFFF35D0L, "p2401_parked_fault",
             "[TRACED] u8 pair: Kept: 1 = P2401, leak pump line wrong for 21 passes with the key off. The next "
             + "cell ([35D2]) = 1: good. Written by 0x095DDC, 0x095E6C, 0x095F42. (item 816) Trace: "
             + "leak_scan_cells_trace.txt (corrections item 816).");
-        count += labelComment(0xFFFF35D2L, "pump_check_memory_lost_work_35D2",
-            "[TRACED] u16: worked out in the writer. Written by 0x095DDC, 0x095E6C, 0x095F42; used only "
-            + "there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF35D2L, "p2401_parked_good",
+            "[TRACED] u8 pair: Kept: the P2401 check was good with the key off. Written by 0x095DDC, "
+            + "0x095E6C, 0x095F42. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item "
+            + "829).");
         count += labelComment(0xFFFF35D4L, "p0453_parked_fault",
             "[TRACED] u16 pair: P0453 seen while parked. (item 366) Trace: tank_sensor_codes_trace.txt "
             + "(corrections item 366).");
-        count += labelComment(0xFFFF35D6L, "p0453_parked_work_35D6",
-            "[TRACED] u16: worked out in the writer. Written by 0x09619C, 0x096244, 0x096308; used only "
-            + "there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF35D6L, "p0453_parked_good",
+            "[TRACED] u8 pair: Kept: the P0453 check was good with the key off. Written by 0x09619C, "
+            + "0x096244, 0x096308. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item "
+            + "829).");
         count += labelComment(0xFFFF35D8L, "p0452_parked_fault",
             "[TRACED] u16 pair: P0452 seen while parked. (item 366) Trace: tank_sensor_codes_trace.txt "
             + "(corrections item 366).");
-        count += labelComment(0xFFFF35DAL, "tank_sensor_codes_64ms_work_35DA",
-            "[TRACED] u16: worked out in the writer. Written by 0x09619C, 0x096218, 0x09622E and 2 more; used "
-            + "only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF35DAL, "p0452_parked_good",
+            "[TRACED] u8 pair: Kept: the P0452 check was good with the key off. Written by 0x09619C, "
+            + "0x096218, 0x09622E and 2 more. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
         count += labelComment(0xFFFF35DCL, "leak_test_drives_possible",
             "[TRACED] u16 pair: drives that count for the leak test. (item 366) Trace: "
             + "tank_sensor_codes_trace.txt (corrections item 366).");
@@ -23974,97 +24003,95 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF3612L, "p2610_chip_steps_failures_copy",
             "[TRACED] u8 pair: Copy of [3610]. Written by 0x096718, 0x0967D2, 0x096AB0. (item 816) Trace: "
             + "leak_scan_cells_trace.txt (corrections item 816).");
-        count += labelComment(0xFFFF3614L, "wake_timer_seconds_copy_3614",
-            "[TRACED] 32 bit: copy of [3674] (follows it in 100% of the runs of 0x0973B0). Written by "
-            + "0x09710C, 0x0973B0; used only there. (item 447) Trace: cells_self_tests_second_trace.txt "
-            + "(corrections item 447).");
-        count += labelComment(0xFFFF3618L, "wake_timer_test_value_copy_3618",
-            "[UNVERIFIED] 32 bit: copy of [8EB4] (follows it in 100% of the runs of 0x0973B0). Written by "
-            + "0x09710C, 0x0973B0; used only there. (item 447) Trace: cells_self_tests_second_trace.txt "
-            + "(corrections item 447).");
-        count += labelComment(0xFFFF361CL, "wake_timer_selftest_64ms_out_copy_361C",
-            "[UNVERIFIED] 32 bit: copy of [8EB8] (follows it in 100% of the runs of 0x0973B0). Written by "
-            + "0x09710C, 0x0973B0; used only there. (item 447) Trace: cells_self_tests_second_trace.txt "
-            + "(corrections item 447).");
-        count += labelComment(0xFFFF3620L, "p2610_snapshot_work_3620",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x09710C, 0x0973B0; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF3624L, "engine_off_seconds_sum_copy_3624",
-            "[UNVERIFIED] 32 bit: copy of [8EBC] (follows it in 100% of the runs of 0x0973B0). Written by "
-            + "0x09710C, 0x0973B0; used only there. (item 447) Trace: cells_self_tests_second_trace.txt "
-            + "(corrections item 447).");
-        count += labelComment(0xFFFF3628L, "wake_timer_selftest_64ms_out_copy_3628",
-            "[TRACED] 32 bit: copy of [8EC0] (follows it in 100% of the runs of 0x0973B0). Written by "
-            + "0x0973B0; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFF362CL, "wake_timer_selftest_64ms_out_copy_362C",
-            "[TRACED] u16: copy of [8EE6] (follows it in 100% of the runs of 0x0973B0). Written by 0x0973B0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF362EL, "wake_timer_test_count_copy_362E",
-            "[TRACED] u16: copy of [8EC4] (follows it in 100% of the runs of 0x0973B0). Written by 0x0973B0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF3630L, "wake_timer_unit_copy_3630",
-            "[TRACED] u8: copy of [367C] (follows it in 60% of the runs of 0x0973B0). Written by 0x0973B0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF3631L, "wake_timer_first_setting_out_copy_3631",
-            "[TRACED] u8: copy of [367E] (follows it in 60% of the runs of 0x0973B0). Written by 0x0973B0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF3632L, "wake_timer_selftest_64ms_out_copy_3632",
-            "[TRACED] u8: copy of [8EC6] (follows it in 60% of the runs of 0x0973B0). Written by 0x0973B0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF3633L, "wake_timer_first_setting_out_copy_3633",
-            "[TRACED] u8: copy of [8EC8] (follows it in 60% of the runs of 0x0973B0). Written by 0x0973B0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF3634L, "p2610_kept_result_17_copy_3634",
-            "[TRACED] u8: copy of [3604] (follows it in 60% of the runs of 0x0973B0). Written by 0x0973B0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF3635L, "p2610_results_restore_out_copy_3635",
-            "[TRACED] u8: copy of [3608] (follows it in 60% of the runs of 0x0973B0). Written by 0x0973B0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF3636L, "wake_timer_results_restore_out_copy_3636",
-            "[TRACED] u8: copy of [3696] (follows it in 60% of the runs of 0x0973B0). Written by 0x0973B0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF3637L, "p2610_results_restore_out_copy_3637",
-            "[TRACED] u8: copy of [360C] (follows it in 60% of the runs of 0x0973B0). Written by 0x0973B0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF3638L, "wake_timer_results_restore_out_copy_3638",
-            "[TRACED] u8: copy of [36B0] (follows it in 60% of the runs of 0x0973B0). Written by 0x0973B0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF3639L, "p2610_results_restore_out_copy_3639",
-            "[TRACED] u8: copy of [3610] (follows it in 60% of the runs of 0x0973B0). Written by 0x0973B0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF363AL, "wake_timer_results_restore_out_copy_363A",
-            "[TRACED] u8: copy of [369A] (follows it in 60% of the runs of 0x0973B0). Written by 0x0973B0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF363BL, "wake_timer_count_copy_363B",
-            "[TRACED] u8: copy of [3694] (follows it in 60% of the runs of 0x0973B0). Written by 0x0973B0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF363CL, "wake_timer_first_setting_out_copy_363C",
-            "[TRACED] u8: copy of [369E] (follows it in 60% of the runs of 0x0973B0). Written by 0x0973B0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF363DL, "wake_timer_selftest_64ms_out_copy_363D",
-            "[TRACED] u8: copy of [8ED2] (follows it in 60% of the runs of 0x0973B0). Written by 0x0973B0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF363EL, "wake_timer_selftest_64ms_out_copy_363E",
-            "[TRACED] u8: copy of [8ED3] (follows it in 60% of the runs of 0x0973B0). Written by 0x0973B0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF3640L, "wake_chip_time_raw_copy_3640",
-            "[TRACED] u16: copy of [8EDE] (follows it in 100% of the runs of 0x0973B0). Written by 0x0973B0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF3642L, "p2610_snapshot_work_3642",
-            "[TRACED] u16: worked out in the writer. Written by 0x0973B0; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF3644L, "p2610_snapshot_work_3644",
-            "[TRACED] u16: worked out in the writer. Written by 0x0973B0; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF3614L, "p2610_snapshot_wait_asked",
+            "[TRACED] f32: Kept, snapshot of a failed timer check: wait asked, s [3674]. Written by 0x09710C, "
+            + "0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF3618L, "p2610_snapshot_long_seconds",
+            "[UNVERIFIED] f32: Kept, snapshot of a failed timer check: chip seconds of the long test [8EB4]. "
+            + "Written by 0x09710C, 0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
+        count += labelComment(0xFFFF361CL, "p2610_snapshot_short_seconds",
+            "[UNVERIFIED] f32: Kept, snapshot of a failed timer check: chip seconds of the short test [8EB8]. "
+            + "Written by 0x09710C, 0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
+        count += labelComment(0xFFFF3620L, "p2610_snapshot_step_seconds",
+            "[UNVERIFIED] f32: Kept, snapshot of a failed timer check: chip seconds of the step test [AD30]. "
+            + "Written by 0x09710C, 0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
+        count += labelComment(0xFFFF3624L, "p2610_snapshot_off_seconds",
+            "[UNVERIFIED] f32: Kept, snapshot of a failed timer check: seconds the engine was off [8EBC]. Written "
+            + "by 0x09710C, 0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections "
+            + "item 829).");
+        count += labelComment(0xFFFF3628L, "p2610_snapshot_long_passes",
+            "[TRACED] u32: Kept, snapshot of a failed timer check: passes of the long test [8EC0]. Written by "
+            + "0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF362CL, "p2610_snapshot_busy_passes",
+            "[TRACED] u16: Kept, snapshot of a failed timer check: passes waited for the chip [8EE6]. Written "
+            + "by 0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF362EL, "p2610_snapshot_test_count",
+            "[TRACED] u16: Kept, snapshot of a failed timer check: test count [8EC4]. Written by 0x0973B0. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF3630L, "p2610_snapshot_unit",
+            "[TRACED] u8: Kept, snapshot of a failed timer check: time unit [367C]. Written by 0x0973B0. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF3631L, "p2610_snapshot_option",
+            "[TRACED] u8: Kept, snapshot of a failed timer check: third setting value [367E]. Written by "
+            + "0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF3632L, "p2610_snapshot_short_passes",
+            "[TRACED] u8: Kept, snapshot of a failed timer check: passes of the short test [8EC6]. Written by "
+            + "0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF3633L, "p2610_snapshot_refused",
+            "[TRACED] u8: Kept, snapshot of a failed timer check: refused tries [8EC8]. Written by 0x0973B0. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF3634L, "p2610_snapshot_long_failures",
+            "[TRACED] u8: Kept, snapshot of a failed timer check: long test failures [3604]. Written by "
+            + "0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF3635L, "p2610_snapshot_short_failures",
+            "[TRACED] u8: Kept, snapshot of a failed timer check: short test failures [3608]. Written by "
+            + "0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF3636L, "p2610_snapshot_first_wait_failures",
+            "[TRACED] u8: Kept, snapshot of a failed timer check: failures of the first wait [3696]. Written "
+            + "by 0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF3637L, "p2610_snapshot_wakeup_failures",
+            "[TRACED] u8: Kept, snapshot of a failed timer check: wake-up failures [360C]. Written by "
+            + "0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF3638L, "p2610_snapshot_retry_failures",
+            "[TRACED] u8: Kept, snapshot of a failed timer check: failures of the retry [36B0]. Written by "
+            + "0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF3639L, "p2610_snapshot_step_failures",
+            "[TRACED] u8: Kept, snapshot of a failed timer check: chip step failures [3610]. Written by "
+            + "0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF363AL, "p2610_snapshot_next_wait_failures",
+            "[TRACED] u8: Kept, snapshot of a failed timer check: failures of the next wait [369A]. Written "
+            + "by 0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF363BL, "p2610_snapshot_wakeups",
+            "[TRACED] u8: Kept, snapshot of a failed timer check: wake-ups [3694]. Written by 0x0973B0. (item "
+            + "829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF363CL, "p2610_snapshot_waits_accepted",
+            "[TRACED] u8: Kept, snapshot of a failed timer check: waits accepted [369E]. Written by 0x0973B0. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF363DL, "p2610_snapshot_long_taken",
+            "[TRACED] u8: Kept, snapshot of a failed timer check: long reading taken [8ED2]. Written by "
+            + "0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF363EL, "p2610_snapshot_short_taken",
+            "[TRACED] u8: Kept, snapshot of a failed timer check: short reading taken [8ED3]. Written by "
+            + "0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF3640L, "p2610_snapshot_raw_count",
+            "[TRACED] u16: Kept, snapshot of a failed timer check: chip count, raw [8EDE]. Written by "
+            + "0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF3642L, "p2610_snapshot_setting_1",
+            "[TRACED] u16: Kept, snapshot of a failed timer check: first chip setting [8EE0]. Written by "
+            + "0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFF3644L, "p2610_snapshot_setting_2",
+            "[TRACED] u16: Kept, snapshot of a failed timer check: second chip setting [8EE2]. Written by "
+            + "0x0973B0. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFF3648L, "p2610_snapshot_taken",
             "[TRACED] u8: Kept: 1 = the values of a failed timer check are in [3628]..[3644]. Copy in [3649]. "
             + "Written by 0x096718, 0x0967D2, 0x096A38 and 1 more. (item 816) Trace: leak_scan_cells_trace.txt "
             + "(corrections item 816).");
-        count += labelComment(0xFFFF3649L, "p2610_results_restore_out_copy_3649",
-            "[TRACED] u8: copy of [3648] (follows it in 60% of the runs of 0x096AB0). Written by 0x096718, "
-            + "0x0967D2, 0x096AB0; read by 0x096A38. (item 447) Trace: cells_self_tests_second_trace.txt "
-            + "(corrections item 447).");
+        count += labelComment(0xFFFF3649L, "p2610_snapshot_taken_copy",
+            "[TRACED] u8: Second copy of [3648]. Written by 0x096718, 0x0967D2, 0x096AB0. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFF364CL, "sai_valve_time_left_kept_364C",
             "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x0594A0, "
             + "0x0599FE; used by 0x0599FE, 0x06291A, 0x062A8E. (item 448) Trace: cells_without_store_trace.txt "
@@ -44953,18 +44980,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAC00L, "cam_follow_window_passes",
             "[TRACED] u16: Passes of one window of the cam following test: 313, in the service mode 469. "
             + "Written by 0x090E2A. (item 815) Trace: air_valve_range_cells_trace.txt (corrections item 815).");
-        count += labelComment(0xFFFFAC02L, "cam_feedback_active_counts_count_AC02",
-            "[TRACED] u8: steps up by 1. Written by 0x0910D4; read by 0x090E8A, 0x090EF2. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAC03L, "cam_feedback_active_counts_work_AC03",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x0910D4; used only there. Trace "
-            + "monitor_inhibit_list_trace.txt: \"CONTRACT   if byte [AC03] == 2:  [AC04] += 1 (saturating at "
-            + "255)\" (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAC04L, "cam_feedback_active_counts_count_AC04",
-            "[UNVERIFIED] u8: steps up by 1. Written by 0x0910D4; read by 0x090E8A, 0x090EF2. Trace "
-            + "monitor_inhibit_list_trace.txt: \"So [AC04] counts a run on the pass after it reached two, "
-            + "whether or not it goes on.\" (item 447) Trace: cells_self_tests_second_trace.txt (corrections "
-            + "item 447).");
+        count += labelComment(0xFFFFAC02L, "cam_control_passes",
+            "[TRACED] u8: Passes with cam control working. Written by 0x0910D4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAC03L, "cam_control_passes_on_end",
+            "[UNVERIFIED] u8: The same on end. Written by 0x0910D4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAC04L, "cam_control_times",
+            "[UNVERIFIED] u8: Times cam control lasted 2 passes. Written by 0x0910D4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFAC05L, "cam_track_mon_enabled",
             "[TRACED] u8, writer 0x090966. Trace: avcs_monitors_trace.txt (corrections item 140).");
         count += labelComment(0xFFFFAC06L, "cam_track_mon_counting",
@@ -45041,58 +45065,61 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAC64L, "p0500_test_on",
             "[TRACED] byte: 1 = P0500 may be judged; +1 / +2 = bad / good passes. (item 353) Trace: "
             + "speed_sensor_codes_trace.txt (corrections item 353).");
-        count += labelComment(0xFFFFAC65L, "p0500_step_work_AC65",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x09123C, 0x091292; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAC66L, "p0500_step_work_AC66",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x09123C, 0x091292; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFAC65L, "p0500_bad_passes",
+            "[UNVERIFIED] u8: Passes of 256 ms with a wheel speed of 300 km/h or more. 10, then one more, set "
+            + "P0500. Written by 0x09123C, 0x091292. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
+        count += labelComment(0xFFFFAC66L, "p0500_good_passes",
+            "[UNVERIFIED] u8: Passes with both wheel speeds between 0 and 300 km/h. 10, then one more, are good. "
+            + "Written by 0x09123C, 0x091292. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
         count += labelComment(0xFFFFAC68L, "leak_test_sum",
             "[TRACED] f32 working sum of the leak test. (item 422) Trace: check_and_code_cells_trace.txt "
             + "(corrections item 422).");
         count += labelComment(0xFFFFAC6CL, "leak_test_pressure",
             "[TRACED] f32 tank pressure minus its zero, mmHg. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFFAC70L, "leak_test_pressure_steps_out_AC70",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x091896, 0x0947A2; read by 0x091AA4. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAC74L, "leak_test_pressure_steps_work_AC74",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x091896, 0x091AA4, 0x0947A2 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAC78L, "leak_test_pressure_steps_work_AC78",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x091896, 0x091AA4, 0x0947A2 and 1 more; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFAC70L, "leak_pressure_smoothed",
+            "[UNVERIFIED] f32: Tank sensor pressure less the start value, smoothed, mmHg. Written by 0x091896, "
+            + "0x0947A2. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAC74L, "leak_pressure_lowest",
+            "[UNVERIFIED] f32: Lowest [AC70] since the last restart. Written by 0x091896, 0x091AA4, 0x0947A2 and "
+            + "1 more. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAC78L, "leak_pressure_highest",
+            "[UNVERIFIED] f32: Highest [AC70] since the last restart. Written by 0x091896, 0x091AA4, 0x0947A2 and "
+            + "1 more. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFAC7CL, "leak_test_zero",
             "[TRACED] f32 zero of the tank pressure sensor. (item 422) Trace: check_and_code_cells_trace.txt "
             + "(corrections item 422).");
-        count += labelComment(0xFFFFAC80L, "leak_test_steps_work_AC80",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x091AA4, 0x092E2C; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAC84L, "leak_test_steps_out_AC84",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x091AA4, 0x092E2C; read by 0x09438E. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAC88L, "leak_test_steps_out_AC88",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x091AA4, 0x092E2C; read by 0x09438E. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAC8CL, "leak_test_steps_work_AC8C",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x091AA4, 0x092E2C; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAC90L, "leak_test_steps_work_AC90",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x091AA4, 0x092E2C; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAC94L, "leak_test_steps_work_AC94",
-            "[UNVERIFIED] 32 bit: the store was not reached in the runs. Written by 0x091AA4; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAC98L, "leak_test_steps_work_AC98",
-            "[UNVERIFIED] 32 bit: the store was not reached in the runs. Written by 0x091AA4; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAC9CL, "leak_test_steps_work_AC9C",
-            "[UNVERIFIED] 32 bit: the store was not reached in the runs. Written by 0x091AA4; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACA0L, "leak_test_steps_out_copy_ACA0",
-            "[UNVERIFIED] 32 bit: copy of [AC84] (follows it in 80% of the runs of 0x09438E). Written by "
-            + "0x09438E; read by 0x091AA4. (item 447) Trace: cells_self_tests_second_trace.txt (corrections "
-            + "item 447).");
+        count += labelComment(0xFFFFAC80L, "leak_end_pressure",
+            "[UNVERIFIED] f32: Mean pressure after the pump stopped, mmHg absolute. Must be near the start "
+            + "pressure. Written by 0x091AA4, 0x092E2C. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAC84L, "leak_hole_pressure_1",
+            "[UNVERIFIED] f32: Mean pressure at the pump hole before the tank, mmHg. Written by 0x091AA4, "
+            + "0x092E2C. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAC88L, "leak_hole_pressure_2",
+            "[UNVERIFIED] f32: The same after the tank. Written by 0x091AA4, 0x092E2C. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAC8CL, "leak_tank_pressure_end",
+            "[UNVERIFIED] f32: Tank pressure at the end of step 9, at most 15 minutes. Written by 0x091AA4, "
+            + "0x092E2C. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAC90L, "leak_tank_pressure_late",
+            "[UNVERIFIED] f32: Tank pressure 1 s before that end. Written by 0x091AA4, 0x092E2C. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAC94L, "leak_tank_pressure_lowest",
+            "[UNVERIFIED] f32: Lowest tank pressure of step 9. Written by 0x091AA4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAC98L, "leak_step_5_compare_pressure",
+            "[UNVERIFIED] f32: Pressure the swing of step 5 is compared with. Written by 0x091AA4. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAC9CL, "leak_step_13_compare_pressure",
+            "[UNVERIFIED] f32: The same for step 13. Written by 0x091AA4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFACA0L, "leak_limit_any",
+            "[UNVERIFIED] f32: Pressure at the pump hole, mmHg. A tight tank goes below it; above it is a leak. "
+            + "Written by 0x09438E. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item "
+            + "829).");
         count += labelComment(0xFFFFACA4L, "leak_test_small_large_line",
             "[UNVERIFIED] f32: 0.377 x pressure at the own hole + 0.341, mmHg: between small and large leak. "
             + "Written by 0x09438E. (item 816) Trace: leak_scan_cells_trace.txt (corrections item 816).");
@@ -45102,13 +45129,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFACACL, "leak_test_purge_share",
             "[TRACED] f32 vapour valve opening of the scan tool leak test, 1 at most. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFFACB0L, "scan_leak_test_purge_table_ACB0",
-            "[UNVERIFIED] 32 bit: result of table 0x0ABFA8. Written by 0x094AC4; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACB4L, "leak_test_pressure_copy_ACB4",
-            "[UNVERIFIED] 32 bit: copy of [AC6C] (follows it in 100% of the runs of 0x094AC4). Written by "
-            + "0x094AC4; read by 0x094BFC. (item 447) Trace: cells_self_tests_second_trace.txt (corrections "
-            + "item 447).");
+        count += labelComment(0xFFFFACB0L, "scan_leak_valve_ceiling",
+            "[UNVERIFIED] f32: Scan-tool step 7: largest vapour valve opening, table 0x0ABFA8 by vacuum and fuel "
+            + "level. Written by 0x094AC4. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
+        count += labelComment(0xFFFFACB4L, "scan_leak_purge_start_pressure",
+            "[UNVERIFIED] f32: Scan-tool step 7: pressure at its start. Written by 0x094AC4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFACB8L, "scan_leak_vapour_valve_opening",
             "[TRACED] f32: Vapour valve opening asked for by the scan-tool test, 0 to 1. Written by 0x0949EC, "
             + "0x094AC4, 0x094BDC and 1 more. (item 816) Trace: leak_scan_cells_trace.txt (corrections item "
@@ -45122,60 +45149,61 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFACC4L, "leak_test_time_s",
             "[TRACED] u16: about seconds of leak test since the wake-up. (item 354) Trace: "
             + "tank_leak_codes_trace.txt (corrections item 354).");
-        count += labelComment(0xFFFFACC6L, "leak_test_steps_work_ACC6",
-            "[TRACED] u16: worked out in the writer. Written by 0x091876, 0x091AA4; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACC8L, "leak_test_steps_work_ACC8",
-            "[TRACED] u16: the store was not reached in the runs. Written by 0x091AA4; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACCAL, "leak_test_steps_work_ACCA",
-            "[TRACED] u16: the store was not reached in the runs. Written by 0x091AA4; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACCCL, "leak_test_steps_work_ACCC",
-            "[TRACED] u16: worked out in the writer. Written by 0x091AA4, 0x09480A, 0x094914; used only "
-            + "there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFACC6L, "leak_step_passes",
+            "[TRACED] u16: Passes of 64 ms in this step of the parked test. Written by 0x091876, 0x091AA4. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFACC8L, "leak_step_5_start_time",
+            "[TRACED] u16: Test time [ACC4] when step 5 began, s. 39 s are allowed. Written by 0x091AA4. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFACCAL, "leak_step_13_start_time",
+            "[TRACED] u16: Test time [ACC4] when step 13 began, s. Written by 0x091AA4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFACCCL, "leak_pressure_readings",
+            "[TRACED] u16: Pressure readings in the sum [AC68]. Written by 0x091AA4, 0x09480A, 0x094914. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFACCEL, "leak_test_step_passes",
             "[TRACED] u16 passes in the present step of the scan tool leak test. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFFACD0L, "leak_test_steps_work_ACD0",
-            "[TRACED] u8: worked out in the writer. Written by 0x091AA4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACD1L, "leak_test_steps_work_ACD1",
-            "[TRACED] u8: worked out in the writer. Written by 0x091AA4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACD2L, "leak_test_steps_work_ACD2",
-            "[TRACED] u8: worked out in the writer. Written by 0x091AA4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACD3L, "leak_test_steps_work_ACD3",
-            "[TRACED] u8: worked out in the writer. Written by 0x091AA4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACD4L, "leak_test_steps_work_ACD4",
-            "[TRACED] u8: worked out in the writer. Written by 0x091AA4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACD5L, "leak_test_steps_work_ACD5",
-            "[TRACED] u8: worked out in the writer. Written by 0x091AA4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACD6L, "leak_test_steps_work_ACD6",
-            "[TRACED] u8: worked out in the writer. Written by 0x091AA4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACD7L, "leak_test_steps_work_ACD7",
-            "[TRACED] u8: worked out in the writer. Written by 0x091AA4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACD8L, "leak_test_steps_work_ACD8",
-            "[TRACED] u8: worked out in the writer. Written by 0x091AA4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACD9L, "leak_test_steps_work_ACD9",
-            "[TRACED] u8: worked out in the writer. Written by 0x091AA4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACDAL, "leak_test_steps_work_ACDA",
-            "[TRACED] u8: the store was not reached in the runs. Written by 0x091AA4; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFACD0L, "leak_flag_no_pull",
+            "[TRACED] u8: 1 = the pump did not pull right at its own hole. Result P2404. Written by 0x091AA4. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFACD1L, "leak_flag_not_steady_1",
+            "[TRACED] u8: 1 = the pressure did not get steady. Result P2404. Written by 0x091AA4. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFACD2L, "leak_flag_hole_pressure_1_bad",
+            "[TRACED] u8: 1 = the pump hole pressure is out of range. Result P2404. Written by 0x091AA4. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFACD3L, "leak_flag_valve_no_rise",
+            "[TRACED] u8: 1 = no rise when the valve switched to the tank. Result P2404. Written by 0x091AA4. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFACD4L, "leak_flag_early_vacuum",
+            "[TRACED] u8: 1 = deep vacuum in under 30 s: P1451, the hose to the tank is blocked. Written by "
+            + "0x091AA4. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFACD5L, "leak_flag_vent_bad",
+            "[TRACED] u8: 1 = the vent step took too long. Cannot come in the tune. Result P2404. Written by "
+            + "0x091AA4. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFACD6L, "leak_flag_valve_back_bad",
+            "[TRACED] u8: 1 = the valve did not go back. Cannot come in the tune. Result P2404. Written by "
+            + "0x091AA4. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFACD7L, "leak_flag_not_steady_2",
+            "[TRACED] u8: 1 = the pressure did not get steady the second time. Result P2404. Written by "
+            + "0x091AA4. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFACD8L, "leak_flag_hole_pressure_2_bad",
+            "[TRACED] u8: 1 = the second pump hole pressure is out of range or 7.06 mmHg from the first. "
+            + "Result P2404. Written by 0x091AA4. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
+        count += labelComment(0xFFFFACD9L, "leak_flag_leak",
+            "[TRACED] u8: 1 = the tank stayed above the limit: P0456 or P0455. Written by 0x091AA4. (item "
+            + "829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFACDAL, "leak_pump_pulled",
+            "[TRACED] u8: 1 = the pump pulled 1.68 mmHg within 7 s. Written by 0x091AA4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFACDBL, "leak_test_on",
             "[TRACED] byte: 1 = the parked leak test may run. (item 354) Trace: tank_leak_codes_trace.txt "
             + "(corrections item 354).");
-        count += labelComment(0xFFFFACDCL, "leak_test_report_flag_ACDC",
-            "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x092F1A; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFACDCL, "leak_report_wanted",
+            "[TRACED] u8: 1 = look for a kept result now. Written by 0x092F1A. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFACDDL, "leak_changeover_valve_request",
             "[TRACED] u8: 1 = changeover valve on: parked test steps 8 to 11, or the scan-tool test. Written "
             + "by 0x0943C8, 0x0949EC, 0x094CC2 and 2 more. (item 816) Trace: leak_scan_cells_trace.txt "
@@ -45191,18 +45219,20 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFACE0L, "leak_test_vent_output",
             "[TRACED] u8 vent output; [ACDD] changeover valve, [ACDE] pump, [ACDF] vapour valve. (item 422) "
             + "Trace: check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFFACE1L, "leak_test_allowed_out_ACE1",
-            "[TRACED] u8: worked out in the writer. Written by 0x09155E; read by 0x091AA4, 0x09525A, "
-            + "0x09538E. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACE2L, "leak_test_steps_out_ACE2",
-            "[TRACED] u8: the store was not reached in the runs. Written by 0x091AA4; read by 0x092F1A, "
-            + "0x0A9756. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACE3L, "leak_test_report_work_ACE3",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x092F1A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACE4L, "leak_test_report_out_ACE4",
-            "[TRACED] u8: worked out in the writer. Written by 0x092F1A, 0x0942B4, 0x094362; read by "
-            + "0x0965C0. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFACE1L, "leak_test_by_scan_tool",
+            "[TRACED] u8: 1 = the running test was asked for by the scan tool. Written by 0x09155E. (item "
+            + "829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFACE2L, "leak_test_by_scan_tool_done",
+            "[TRACED] u8: 1 = that test is finished. Written by 0x091AA4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFACE3L, "leak_report_allowed",
+            "[UNVERIFIED] u8: 1 = battery and fuel level allow the report. 0 = the kept result is thrown away. "
+            + "Written by 0x092F1A. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item "
+            + "829).");
+        count += labelComment(0xFFFFACE4L, "leak_result_reported",
+            "[TRACED] u8: 1 = the result of a test the car started itself was reported in this drive. Written "
+            + "by 0x092F1A, 0x0942B4, 0x094362. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
         count += labelComment(0xFFFFACE5L, "scan_leak_allowed",
             "[TRACED] u8: 1 = the scan-tool leak test may run: three codes not judged yet, under 20 litres, "
             + "10.9 V. Written by 0x094542, 0x094CC2. (item 816) Trace: leak_scan_cells_trace.txt (corrections "
@@ -45256,15 +45286,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFACF4L, "scan_leak_large_good",
             "[TRACED] u8: 1 = no large leak. Clears the three codes. Written by 0x094BFC, 0x094CC2. (item "
             + "816) Trace: leak_scan_cells_trace.txt (corrections item 816).");
-        count += labelComment(0xFFFFACF5L, "leak_test_steps_work_ACF5",
-            "[TRACED] u8: the store was not reached in the runs. Written by 0x091AA4; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFACF5L, "leak_keep_lowest",
+            "[TRACED] u8: 1 = from now on only the lowest pressure of step 9 is kept. Written by 0x091AA4. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFACF6L, "cnt_inc_block_ACF6",
             "[TRACED] 1 blocks the CNT increment in 0x05B73C. Set to 1 only by 0x0914AE; no resolved store "
             + "clears it. Trace: revlim_freeze_gate_trace.txt (corrections item 111).");
-        count += labelComment(0xFFFFACF7L, "leak_test_give_up_or_wake_again_out_ACF7",
-            "[TRACED] u8: worked out in the writer. Written by 0x091944; read by 0x05BE18, 0x05C732, 0x05C788 "
-            + "and 1 more. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFACF7L, "leak_wake_again",
+            "[TRACED] u8: 1 = no test at this wake-up: ask the timer for another one. Written by 0x091944. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         return count;
         }
     }
@@ -45272,118 +45302,126 @@ public class ImportAE5L600L extends GhidraScript {
     private class DecodedLabels42 {
         int apply() {
         int count = 0;
-        count += labelComment(0xFFFFACF8L, "leak_test_steps_work_copy_ACF8",
-            "[TRACED] u16: copy of [ACC6] (follows it in 96% of the runs of 0x095216). Written by 0x091AA4; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACFAL, "leak_test_give_up_or_wake_again_work_ACFA",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x091944; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFACFCL, "leak_test_give_up_or_wake_again_work_ACFC",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x091944; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFACF8L, "leak_step_passes_last",
+            "[TRACED] u16: [ACC6] at the last pass. Written by 0x091AA4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFACFAL, "leak_give_up_passes",
+            "[UNVERIFIED] u16: Passes without permission at wake-up 9 or later. After 78 (5 s) the test is given "
+            + "up. Written by 0x091944. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections "
+            + "item 829).");
+        count += labelComment(0xFFFFACFCL, "leak_wake_again_passes",
+            "[UNVERIFIED] u16: Passes without permission at an earlier wake-up. After 78 (5 s) another wake-up is "
+            + "asked for. Written by 0x091944. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
         count += labelComment(0xFFFFACFEL, "leak_early_vacuum_count",
             "[TRACED] u16: passes in a row with deep vacuum in the first 30 s of step 9; 8 = P1451. (item "
             + "354) Trace: tank_leak_codes_trace.txt (corrections item 354).");
-        count += labelComment(0xFFFFAD00L, "scan_leak_test_allowed_work_AD00",
-            "[TRACED] u16: worked out in the writer. Written by 0x09147A, 0x094542; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD02L, "leak_test_step_copy_AD02",
-            "[TRACED] u8: copy of [34D8] (follows it in 100% of the runs of 0x091AA4). Written by 0x091368, "
-            + "0x09155E, 0x091AA4; used only there. (item 447) Trace: cells_self_tests_second_trace.txt "
-            + "(corrections item 447).");
-        count += labelComment(0xFFFFAD03L, "leak_test_new_drive_work_AD03",
-            "[TRACED] u8: worked out in the writer. Written by 0x091368, 0x0944B4; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD04L, "leak_test_key_off_check_work_AD04",
-            "[TRACED] u8: worked out in the writer. Written by 0x0914B6; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD05L, "leak_test_report_work_AD05",
-            "[TRACED] u8: worked out in the writer. Written by 0x092F1A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD06L, "ignition_switch_copy_AD06",
-            "[TRACED] u8: copy of [65BD] (follows it in 60% of the runs of 0x09525A). Written by 0x091368, "
-            + "0x0914B6; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFAD07L, "leak_test_report_flag_AD07",
-            "[UNVERIFIED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x092F1A; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD08L, "scan_leak_test_asked_copy_AD08",
-            "[TRACED] u8: copy of [B004] (follows it in 60% of the runs of 0x09525A). Written by 0x091368, "
-            + "0x0944B4; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFAD09L, "scan_leak_test_reset_work_AD09",
-            "[TRACED] u8: worked out in the writer. Written by 0x09480A, 0x094CC2; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD0AL, "scan_leak_test_reference_work_AD0A",
-            "[TRACED] u8: worked out in the writer. Written by 0x094914, 0x094CC2; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD0BL, "scan_leak_test_purge_work_AD0B",
-            "[TRACED] u8: worked out in the writer. Written by 0x094AC4, 0x094CC2; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFAD00L, "scan_leak_drive_passes",
+            "[TRACED] u16: Passes of steady driving: 2000 rpm, 200 mmHg of vacuum, 100 km/h. Written by "
+            + "0x09147A, 0x094542. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item "
+            + "829).");
+        count += labelComment(0xFFFFAD02L, "leak_step_last",
+            "[TRACED] u8: Step [34D8] at the last pass. Written by 0x091368, 0x09155E, 0x091AA4. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD03L, "leak_force_switch_last",
+            "[TRACED] u8: Calibration byte 0x0C47C6 at the last pass. 0 in this ROM. Written by 0x091368, "
+            + "0x0944B4. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD04L, "leak_tank_over_full_key_off",
+            "[TRACED] u8: 1 = the fuel level was 100 or more, back to 0 under 98. Written by 0x0914B6. (item "
+            + "829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD05L, "leak_tank_over_full_report",
+            "[TRACED] u8: The same for the report. Written by 0x092F1A. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD06L, "leak_key_last",
+            "[TRACED] u8: Key [65BD] at the last pass. Written by 0x091368, 0x0914B6. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD07L, "leak_engine_ran",
+            "[UNVERIFIED] u8: 1 = 1250 passes since the start, not cranking. Written by 0x092F1A. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD08L, "leak_request_last",
+            "[TRACED] u8: Scan-tool request [B004] at the last pass. Written by 0x091368, 0x0944B4. (item "
+            + "829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD09L, "scan_leak_step_1_entered",
+            "[TRACED] u8: 1 = step 1 of the scan-tool test has begun. Written by 0x09480A, 0x094CC2. (item "
+            + "829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD0AL, "scan_leak_step_3_entered",
+            "[TRACED] u8: The same for step 3. Written by 0x094914, 0x094CC2. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD0BL, "scan_leak_step_7_entered",
+            "[TRACED] u8: The same for step 7. Written by 0x094AC4, 0x094CC2. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFAD0CL, "scan_leak_tank_part_before",
             "[TRACED] u8: [ACE6] of the last pass. Written by 0x0946BC, 0x095350. (item 816) Trace: "
             + "leak_scan_cells_trace.txt (corrections item 816).");
-        count += labelComment(0xFFFFAD0DL, "scan_leak_test_valve_work_AD0D",
-            "[TRACED] u8: worked out in the writer. Written by 0x0949EC, 0x094CC2; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD0EL, "scan_leak_test_allowed_work_AD0E",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x09147A, 0x094542; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD0FL, "leak_test_allowed_work_AD0F",
-            "[TRACED] u8: worked out in the writer. Written by 0x09155E; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD10L, "leak_test_allowed_work_AD10",
-            "[TRACED] u8: worked out in the writer. Written by 0x09155E; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD14L, "p2419_bad_passes",
-            "[TRACED] u16 bad passes; [AD16] good passes. (item 422) Trace: check_and_code_cells_trace.txt "
-            + "(corrections item 422).");
-        count += labelComment(0xFFFFAD16L, "p2419_check_work_AD16",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x095AA4, 0x095B7E; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD18L, "p2420_bad_passes",
-            "[TRACED] u16 bad passes; [AD1A] good passes. (item 422) Trace: check_and_code_cells_trace.txt "
-            + "(corrections item 422).");
-        count += labelComment(0xFFFFAD1AL, "at_095AA4_then_095C10_work_AD1A",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x095A90, 0x095A9A, 0x095C10 and 1 more; used "
-            + "only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD1CL, "p2401_bad_passes",
-            "[TRACED] u16 bad passes; [AD1E] good passes. (item 422) Trace: check_and_code_cells_trace.txt "
-            + "(corrections item 422).");
-        count += labelComment(0xFFFFAD1EL, "p2401_check_work_AD1E",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x095E6C, 0x095F42; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD20L, "p2402_bad_passes",
-            "[TRACED] u16 bad passes; [AD22] good passes. (item 422) Trace: check_and_code_cells_trace.txt "
-            + "(corrections item 422).");
-        count += labelComment(0xFFFFAD22L, "at_095E6C_then_095FD0_work_AD22",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x095E58, 0x095E62, 0x095FD0 and 1 more; used "
-            + "only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD24L, "p0452_bad_passes",
-            "[TRACED] u16 bad passes; [AD26] good passes. (item 422) Trace: check_and_code_cells_trace.txt "
-            + "(corrections item 422).");
-        count += labelComment(0xFFFFAD26L, "tank_sensor_codes_64ms_count_AD26",
-            "[UNVERIFIED] u16: steps up by 1. Written by 0x096218, 0x09622E, 0x096386 and 1 more; used only "
-            + "there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD28L, "p0453_bad_passes",
-            "[TRACED] u16 bad passes; [AD2A] good passes. (item 422) Trace: check_and_code_cells_trace.txt "
-            + "(corrections item 422).");
-        count += labelComment(0xFFFFAD2AL, "p0453_tank_sensor_high_work_AD2A",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x096244, 0x096308; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD2CL, "leak_test_ratio_work_AD2C",
-            "[TRACED] u16: worked out in the writer. Written by 0x096534, 0x0965A0, 0x096640; used only "
-            + "there. Trace tank_sensor_codes_trace.txt: \"CONTRACT   [AD2C] = done / possible.\" (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD2EL, "leak_test_counts_step_count_AD2E",
-            "[TRACED] u8: steps up by 1. Written by 0x0965C0; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD2FL, "leak_test_counts_step_count_AD2F",
-            "[UNVERIFIED] u8: steps up by 1. Written by 0x0965C0; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD30L, "wake_chip_step_test_out_AD30",
-            "[TRACED] 32 bit: the store was not reached in the runs. Written by 0x0971A6; read by 0x09710C, "
-            + "0x0973B0. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFAD0DL, "scan_leak_step_5_entered",
+            "[TRACED] u8: The same for step 5. Written by 0x0949EC, 0x094CC2. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD0EL, "scan_leak_drive_done",
+            "[UNVERIFIED] u8: 1 = enough of them. Written by 0x09147A, 0x094542. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD0FL, "leak_warm_enough",
+            "[TRACED] u8: 1 = the coldest temperature is 4.4 C or more, back to 0 under 1.9. Must be 1. "
+            + "Written by 0x09155E. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item "
+            + "829).");
+        count += labelComment(0xFFFFAD10L, "leak_too_warm",
+            "[TRACED] u8: 1 = the coldest temperature is 45 C or more, back to 0 under 42.5. Must be 0. "
+            + "Written by 0x09155E. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item "
+            + "829).");
+        count += labelComment(0xFFFFAD14L, "p2419_good_passes_line",
+            "[TRACED] u16: GOOD passes in a row for P2419. The old name said bad. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD16L, "p2419_bad_passes_line",
+            "[UNVERIFIED] u16: BAD passes in a row for P2419. The next pass after 20 is the fault. Written by "
+            + "0x095AA4, 0x095B7E. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item "
+            + "829).");
+        count += labelComment(0xFFFFAD18L, "p2420_good_passes_line",
+            "[TRACED] u16: GOOD passes in a row for P2420. The old name said bad. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD1AL, "p2420_bad_passes_line",
+            "[UNVERIFIED] u16: BAD passes in a row for P2420. The next pass after 20 is the fault. Written by "
+            + "0x095A90, 0x095A9A, 0x095C10 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD1CL, "p2401_good_passes_line",
+            "[TRACED] u16: GOOD passes in a row for P2401. The old name said bad. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD1EL, "p2401_bad_passes_line",
+            "[UNVERIFIED] u16: BAD passes in a row for P2401. The next pass after 20 is the fault. Written by "
+            + "0x095E6C, 0x095F42. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item "
+            + "829).");
+        count += labelComment(0xFFFFAD20L, "p2402_good_passes_line",
+            "[TRACED] u16: GOOD passes in a row for P2402. The old name said bad. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD22L, "p2402_bad_passes_line",
+            "[UNVERIFIED] u16: BAD passes in a row for P2402. The next pass after 20 is the fault. Written by "
+            + "0x095E58, 0x095E62, 0x095FD0 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD24L, "p0452_good_passes_line",
+            "[TRACED] u16: GOOD passes in a row for P0452. The old name said bad. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD26L, "p0452_bad_passes_line",
+            "[UNVERIFIED] u16: BAD passes in a row for P0452. The next pass after 16 is the fault. Written by "
+            + "0x096218, 0x09622E, 0x096386 and 1 more. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD28L, "p0453_good_passes_line",
+            "[TRACED] u16: GOOD passes in a row for P0453. The old name said bad. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD2AL, "p0453_bad_passes_line",
+            "[UNVERIFIED] u16: BAD passes in a row for P0453. The next pass after 16 is the fault. Written by "
+            + "0x096244, 0x096308. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item "
+            + "829).");
+        count += labelComment(0xFFFFAD2CL, "leak_test_done_share",
+            "[TRACED] u16: Finished tests divided by drives, steps of 1/8192. 65535 = no drive. Written by "
+            + "0x096534, 0x0965A0, 0x096640. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
+        count += labelComment(0xFFFFAD2EL, "leak_drive_counted",
+            "[TRACED] u8: 1 = this drive is in [35DC]. Written by 0x0965C0. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD2FL, "leak_test_counted",
+            "[UNVERIFIED] u8: 1 = its test is in [35E0]. Written by 0x0965C0. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD30L, "wake_chip_step_seconds",
+            "[TRACED] f32: Chip seconds read in the step test. Written by 0x0971A6. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFAD34L, "p2610_judging",
             "[TRACED] u8: 1 = the timer checks are judged now. Written by 0x0967C8, 0x096B64. (item 816) "
             + "Trace: leak_scan_cells_trace.txt (corrections item 816).");
@@ -45402,31 +45440,30 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAD39L, "p2610_short_test_again",
             "[TRACED] u8: 1 = short test wrong: read the chip again. Written by 0x096B64. (item 816) Trace: "
             + "leak_scan_cells_trace.txt (corrections item 816).");
-        count += labelComment(0xFFFFAD3AL, "wake_chip_step_test_out_AD3A",
-            "[TRACED] u8: worked out in the writer. Written by 0x0971A6; read by 0x05BB38, 0x05C538. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD3BL, "wake_chip_step_test_out_AD3B",
-            "[TRACED] u8: worked out in the writer. Written by 0x0971A6; read by 0x05BB38, 0x05C538. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD3CL, "wake_chip_step_test_out_AD3C",
-            "[TRACED] u8: worked out in the writer. Written by 0x0971A6; read by 0x05BB38, 0x05C538. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD3DL, "wake_chip_step_test_out_AD3D",
-            "[TRACED] u8: worked out in the writer. Written by 0x0971A6; read by 0x05BB38, 0x05C538. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAD3EL, "wake_chip_step_test_out_AD3E",
-            "[TRACED] u8: worked out in the writer. Written by 0x0971A6; read by 0x05BB38, 0x05C538. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFAD3AL, "wake_chip_step_test_on",
+            "[TRACED] u8: 1 = the step test runs: woken, 10.9 V. Written by 0x0971A6. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD3BL, "wake_chip_count_good",
+            "[TRACED] u8: 1 = the chip was still counting at all four moments. Written by 0x0971A6. (item "
+            + "829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD3CL, "wake_chip_count_bad",
+            "[TRACED] u8: 1 = it was already full at one of them. Written by 0x0971A6. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD3DL, "wake_chip_full_good",
+            "[TRACED] u8: 1 = the chip was full, 2.046 s, at count 614. Written by 0x0971A6. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD3EL, "wake_chip_full_bad",
+            "[TRACED] u8: 1 = it was not full then. Written by 0x0971A6. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFAD3FL, "p2610_long_test_too_short",
             "[TRACED] u8: 1 = the engine ran 600 s or less: the long test does not count. Written by "
             + "0x096B64. (item 816) Trace: leak_scan_cells_trace.txt (corrections item 816).");
-        count += labelComment(0xFFFFAD40L, "bit_off_sequence_state_copy_AD40",
-            "[TRACED] u8: copy of [8E98] (follows it in 60% of the runs of 0x096B64). Written by 0x0967C8, "
-            + "0x096B64; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFAD41L, "V_word_copy_AD41",
-            "[UNVERIFIED] u8: copy of [8ECC] (follows it in 60% of the runs of 0x0971A6). Written by 0x0971A6; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFAD40L, "p2610_key_off_last",
+            "[TRACED] u8: Key-off sequence [8E98] at the last pass. Written by 0x0967C8, 0x096B64. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAD41L, "wake_chip_woken_last",
+            "[UNVERIFIED] u8: Woken by the timer, at the last pass. Written by 0x0971A6. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFAD44L, "engine_lamp_on",
             "[TRACED] 1 = check-engine lamp on: a lamp code is stored and fewer than three good drives have "
             + "passed (item 393). (item 393) Trace: engine_lamp_state_trace.txt (corrections item 393).");
@@ -45890,35 +45927,33 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAFEAL, "bit_off_sequence_state_copy_AFEA",
             "[UNVERIFIED] u8: copy of [8E98] (follows it in 60% of the runs of 0x0A8A88). Written by 0x0A8A88; "
             + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAFECL, "snapshot_code_number_copy_AFEC",
-            "[TRACED] u16: copy of [3758] (follows it in 100% of the runs of 0x098E24). Written by 0x098E24; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAFEEL, "snapshot_rpm_x4_copy_AFEE",
-            "[UNVERIFIED] u16: copy of [375C] (follows it in 100% of the runs of 0x098E24). Written by 0x098E24; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAFF0L, "snapshot_maf_x100_copy_AFF0",
-            "[UNVERIFIED] u16: copy of [3760] (follows it in 100% of the runs of 0x098E24). Written by 0x098E24; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAFF2L, "dtc_snapshot_take_key_off_out_copy_AFF2",
-            "[UNVERIFIED] u16: copy of [3764] (follows it in 100% of the runs of 0x098E24). Written by 0x098E24; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAFF4L, "dtc_snapshot_take_key_off_out_copy_AFF4",
-            "[UNVERIFIED] u16: copy of [3768] (follows it in 100% of the runs of 0x098E24). Written by 0x098E24; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAFF6L, "dtc_snapshot_take_key_off_out_copy_AFF6",
-            "[UNVERIFIED] u16: copy of [376C] (follows it in 100% of the runs of 0x098E24). Written by 0x098E24; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAFF8L, "dtc_snapshot_take_key_off_out_copy_AFF8",
-            "[UNVERIFIED] u16: copy of [3770] (follows it in 100% of the runs of 0x098E24). Written by 0x098E24; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAFFAL, "dtc_snapshot_take_key_off_out_copy_AFFA",
-            "[UNVERIFIED] u16: copy of [3774] (follows it in 100% of the runs of 0x098E24). Written by 0x098E24; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAFFCL, "svc04_handler_out_AFFC",
-            "[TRACED] u8: the store was not reached in the runs. Written by 0x098FE4; read by 0x0A96C6, "
-            + "0x0A96FA. Trace throttle_safety_report_trace.txt: \"CONTRACT   If [AFFC] = 1: [B000] := 1 and "
-            + "goes on to 0x09EB42.\" (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
+        count += labelComment(0xFFFFAFECL, "obd_frozen_code_1",
+            "[TRACED] u16: Word 1 of 8 copied from the kept snapshot for an answer. Written by 0x098E24. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAFEEL, "obd_frozen_code_2",
+            "[UNVERIFIED] u16: Word 2 of 8 copied from the kept snapshot for an answer. Written by 0x098E24. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAFF0L, "obd_frozen_code_3",
+            "[UNVERIFIED] u16: Word 3 of 8 copied from the kept snapshot for an answer. Written by 0x098E24. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAFF2L, "obd_frozen_code_4",
+            "[UNVERIFIED] u16: Word 4 of 8 copied from the kept snapshot for an answer. Written by 0x098E24. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAFF4L, "obd_frozen_code_5",
+            "[UNVERIFIED] u16: Word 5 of 8 copied from the kept snapshot for an answer. Written by 0x098E24. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAFF6L, "obd_frozen_code_6",
+            "[UNVERIFIED] u16: Word 6 of 8 copied from the kept snapshot for an answer. Written by 0x098E24. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAFF8L, "obd_frozen_code_7",
+            "[UNVERIFIED] u16: Word 7 of 8 copied from the kept snapshot for an answer. Written by 0x098E24. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAFFAL, "obd_frozen_code_8",
+            "[UNVERIFIED] u16: Word 8 of 8 copied from the kept snapshot for an answer. Written by 0x098E24. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFAFFCL, "obd_cleared_while_977C",
+            "[TRACED] u8: 1 = codes were cleared with the engine stopped while [977C] was not 0. Written by "
+            + "0x098FE4. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFB000L, "clear_codes_answer_4_out_B000",
             "[TRACED] u8: the store was not reached in the runs. Written by 0x0A96C6, 0x0A96FA; read by "
             + "0x05AB44. Trace throttle_safety_report_trace.txt: \"CONTRACT   If [AFFC] = 1: [B000] := 1 and "
@@ -45963,245 +45998,236 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFB019L, "obd_access_passed",
             "[TRACED] 1 = the access step was passed. (item 380) Trace: flash_request_services_trace.txt "
             + "(corrections item 380).");
-        count += labelComment(0xFFFFB01AL, "no_unit_heard_B01A_out_B01A",
-            "[TRACED] u8: the store was not reached in the runs. Written by 0x0983E4; read by 0x014D20, "
-            + "0x05DDF4, 0x099B3C and 1 more. Trace cruise_unit_messages_trace.txt: \"CONTRACT   [B01A] = 1 when "
-            + "none of [5E9C], [5EF4], [5F9F], [5F48] was set in 250 passes with the ignition on.\" (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFB01AL, "no_other_unit_heard",
+            "[TRACED] u8: 1 = no frame of a gearbox, body, brake or cruise unit in the first 250 passes with "
+            + "the key on. Written by 0x0983E4. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
         count += labelComment(0xFFFFB01BL, "obd_bus_silence",
             "[TRACED] 1 = normal bus messages are held back. (item 380) Trace: "
             + "flash_request_services_trace.txt (corrections item 380).");
         count += labelComment(0xFFFFB01CL, "obd_codes_held",
             "[TRACED] 1 = service 0x85 stopped the storing of codes. (item 380) Trace: "
             + "flash_request_services_trace.txt (corrections item 380).");
-        count += labelComment(0xFFFFB01EL, "no_unit_heard_B01A_count_B01E",
-            "[UNVERIFIED] u16: steps up by 1. Written by 0x0983E4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB020L, "obd_list_reply_work_B020",
-            "[TRACED] u8: the store was not reached in the runs. Written by 0x09852A; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFB01EL, "bus_listen_passes",
+            "[UNVERIFIED] u16: Passes with the ignition on, for [B01A]. Written by 0x0983E4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB020L, "obd_list_mask_byte",
+            "[TRACED] u8: Mask byte of the list being checked now. Written by 0x09852A. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFB024L, "obd_request_time",
             "[TRACED] u32: timer value when the request came in. (item 375) Trace: "
             + "scan_tool_live_data_trace.txt (corrections item 375).");
-        count += labelComment(0xFFFFB028L, "obd_reply_step_1ms_work_B028",
-            "[TRACED] 32 bit: the store was not reached in the runs. Written by 0x0987B6; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB02CL, "obd_reply_step_1ms_work_B02C",
-            "[TRACED] 32 bit: the store was not reached in the runs. Written by 0x0987B6; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB030L, "scan_reply_set_ok_work_B030",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x098832; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB034L, "scan_reply_set_ok_work_B034",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x098832; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB038L, "scan_reply_set_ok_work_B038",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x098832; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB03CL, "scan_reply_set_ok_work_B03C",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x098832; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB040L, "scan_reply_set_refused_out_B040",
-            "[TRACED] u8: worked out in the writer. Written by 0x09884E; read by 0x0987B6. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB041L, "scan_reply_set_refused_out_B041",
-            "[TRACED] u8: worked out in the writer. Written by 0x09884E; read by 0x0987B6. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB042L, "scan_reply_set_refused_out_B042",
-            "[TRACED] u8: worked out in the writer. Written by 0x09884E; read by 0x0987B6. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB043L, "scan_reply_set_ok_work_B043",
-            "[TRACED] u8: worked out in the writer. Written by 0x0987B6, 0x098832, 0x09884E; used only there. "
-            + "Trace flags_415C_36BE_trace.txt: \"byte [B71C] = 0, longs [B030..B03C] = {4, 1, 8, 0}, bytes "
-            + "[B043] = [B044] = 1\" (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB044L, "scan_reply_set_refused_work_B044",
-            "[TRACED] u8: worked out in the writer. Written by 0x0987B6, 0x098832, 0x09884E; used only there. "
-            + "Trace flags_415C_36BE_trace.txt: \"byte [B71C] = 0, longs [B030..B03C] = {4, 1, 8, 0}, bytes "
-            + "[B043] = [B044] = 1\" (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB048L, "bytes_B048_store_work_B048",
-            "[TRACED] u8: worked out in the writer. Written by 0x098940; used only there. Trace "
-            + "names_for_traced_functions_trace.txt: \"CONTRACT   [B048] := r4, [B049] := r5.\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB049L, "bytes_B048_store_work_B049",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x098940; used only there. Trace "
-            + "names_for_traced_functions_trace.txt: \"CONTRACT   [B048] := r4, [B049] := r5.\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB04AL, "put_B04A_work_B04A",
-            "[TRACED] u8: worked out in the writer. Written by 0x09894A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB04BL, "scan_answer_state_copy_B04B",
-            "[TRACED] u8: copy of [B6CC] (follows it in 72% of the runs of 0x09D9FA). Written by 0x09895A; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB04CL, "obd_request_posted_work_B04C",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x09895A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB04DL, "bytes_B04D_store_work_B04D",
-            "[TRACED] u8: worked out in the writer. Written by 0x098950; used only there. Trace "
-            + "names_for_traced_functions_trace.txt: \"CONTRACT   [B04D] := r4, [B04E] := r5.\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB04EL, "bytes_B04D_store_work_B04E",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x098950; used only there. Trace "
-            + "names_for_traced_functions_trace.txt: \"CONTRACT   [B04D] := r4, [B04E] := r5.\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB04FL, "bytes_B04F_store_work_B04F",
-            "[TRACED] u8: worked out in the writer. Written by 0x098982; used only there. Trace "
-            + "names_for_traced_functions_trace.txt: \"CONTRACT   [B04F] := r4, [B050] := r5.\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB050L, "bytes_B04F_store_work_B050",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x098982; used only there. Trace "
-            + "names_for_traced_functions_trace.txt: \"CONTRACT   [B04F] := r4, [B050] := r5.\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFB028L, "obd_wait_time",
+            "[TRACED] u32: Timer counts since the request came in. The answer goes out at 4000. Written by "
+            + "0x0987B6. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB02CL, "obd_timer_now",
+            "[TRACED] u32: Timer count now. Written by 0x0987B6. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB030L, "obd_answer_id",
+            "[TRACED] u32: Waiting answer, long 1 of 4 (id). Written by 0x098832. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB034L, "obd_answer_length",
+            "[UNVERIFIED] u32: Waiting answer, long 2 of 4 (length). Written by 0x098832. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB038L, "obd_answer_data",
+            "[TRACED] u32: Waiting answer, long 3 of 4 (data). Written by 0x098832. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB03CL, "obd_answer_extra",
+            "[UNVERIFIED] u32: Waiting answer, long 4 of 4 (extra). Written by 0x098832. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB040L, "obd_refused_service",
+            "[TRACED] u8: Waiting refusal: the service. Written by 0x09884E. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB041L, "obd_refused_reason",
+            "[TRACED] u8: Waiting refusal: the reason. Written by 0x09884E. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB042L, "obd_refused_kind",
+            "[TRACED] u8: Waiting refusal: 1 = say nothing, 2 = send it. Written by 0x09884E. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB043L, "obd_waiting_kind",
+            "[TRACED] u8: What waits: 1 = an answer, 2 = a refusal. Written by 0x0987B6, 0x098832, 0x09884E. "
+            + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB044L, "obd_waiting",
+            "[TRACED] u8: 1 = something waits to be sent. Written by 0x0987B6, 0x098832, 0x09884E. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB048L, "network_note_1_first",
+            "[TRACED] u8: First argument of the call 0x098940. Nothing reads it. Written by 0x098940. (item "
+            + "829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB049L, "network_note_1_second",
+            "[UNVERIFIED] u8: Second argument of it. Nothing reads it. Written by 0x098940. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB04AL, "network_note_2",
+            "[TRACED] u8: Argument of 0x09894A. Nothing reads it. Written by 0x09894A. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB04BL, "obd_request_channel",
+            "[TRACED] u8: First argument of the \"request came in\" call. 4 wakes the answering task. Written "
+            + "by 0x09895A. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB04CL, "obd_request_second",
+            "[UNVERIFIED] u8: Second argument of it. Written by 0x09895A. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB04DL, "network_note_3_first",
+            "[TRACED] u8: First argument of 0x098950. Nothing reads it. Written by 0x098950. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB04EL, "network_note_3_second",
+            "[UNVERIFIED] u8: Second argument of it. Nothing reads it. Written by 0x098950. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB04FL, "network_note_4_first",
+            "[TRACED] u8: First argument of 0x098982. Nothing reads it. Written by 0x098982. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB050L, "network_note_4_second",
+            "[UNVERIFIED] u8: Second argument of it. Nothing reads it. Written by 0x098982. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFB054L, "obd_service_01_reply",
             "[TRACED] Reply length u16, then the ids asked for. (item 375) Trace: "
             + "scan_tool_live_data_trace.txt (corrections item 375).");
-        count += labelComment(0xFFFFB060L, "obd_live_value_reply_count_B060",
-            "[UNVERIFIED] u8: steps up by 1. Written by 0x098A32; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFB060L, "obd_live_value_bytes",
+            "[UNVERIFIED] u8: Data bytes of the live value just answered. Written by 0x098A32. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFB064L, "obd_service_02_reply",
             "[TRACED] The same for service 02. (item 375) Trace: scan_tool_live_data_trace.txt (corrections "
             + "item 375).");
-        count += labelComment(0xFFFFB070L, "obd_frozen_value_reply_count_B070",
-            "[UNVERIFIED] u8: steps up by 1. Written by 0x098C54; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB074L, "service_03_stored_codes_work_B074",
-            "[TRACED] u16: the store was not reached in the runs. Written by 0x098E68; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB1FCL, "service_03_stored_codes_work_B1FC",
-            "[TRACED] u8: the store was not reached in the runs. Written by 0x098E68; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFB070L, "obd_frozen_value_bytes",
+            "[UNVERIFIED] u8: The same for a value of the kept snapshot. Written by 0x098C54. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB074L, "obd_length_stored_codes",
+            "[TRACED] u16: Length of the answer, bytes (stored codes). Written by 0x098E68. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB1FCL, "obd_stored_codes_sent",
+            "[TRACED] u8: Number of stored codes in the answer. Written by 0x098E68. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFB200L, "obd_service_06_buffer",
             "[TRACED] u16 reply length, then the request bytes. (item 383) Trace: "
             + "scan_tool_test_results_trace.txt (corrections item 383).");
         count += labelComment(0xFFFFB202L, "ring_read_bytes_elem_B202",
             "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x09CD50; used "
             + "by 0x099130. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFFB208L, "obd_service_06_work_B208",
-            "[UNVERIFIED] u8: the store was not reached in the runs. Written by 0x099130; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB20CL, "obd_test_group_find_work_B20C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0991C4; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFB208L, "obd_test_result_status",
+            "[UNVERIFIED] u8: 0 = the test result service has something to answer. Written by 0x099130. (item "
+            + "829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB20CL, "obd_test_group_index",
+            "[TRACED] u32: Place of the asked group in the list 0x09C8F4. Written by 0x0991C4. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFB210L, "obd_test_group",
             "[TRACED] u8 number of the Mode 06 group being answered. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFFB211L, "obd_test_group_build_work_B211",
-            "[TRACED] u8: worked out in the writer. Written by 0x0992A4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB212L, "obd_test_group_build_work_B212",
-            "[TRACED] u8: worked out in the writer. Written by 0x0992A4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB213L, "obd_test_group_build_timer_B213",
-            "[TRACED] u8: steps down by 1. Written by 0x0992A4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB214L, "obd_test_group_build_timer_B214",
-            "[TRACED] u8: steps down by 1. Written by 0x0992A4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB215L, "obd_test_group_build_timer_B215",
-            "[TRACED] u8: steps down by 1. Written by 0x0992A4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB216L, "obd_test_group_build_timer_B216",
-            "[TRACED] u8: steps down by 1. Written by 0x0992A4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB217L, "obd_test_group_build_timer_B217",
-            "[TRACED] u8: steps down by 1. Written by 0x0992A4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB218L, "obd_test_group_build_timer_B218",
-            "[TRACED] u8: steps down by 1. Written by 0x0992A4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB21CL, "obd_test_group_build_work_B21C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0992A4; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB220L, "obd_test_group_build_work_B220",
-            "[TRACED] u8: worked out in the writer. Written by 0x0992A4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB221L, "obd_test_group_build_work_B221",
-            "[TRACED] u8: worked out in the writer. Written by 0x0992A4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB222L, "obd_test_group_build_work_B222",
-            "[TRACED] u8: worked out in the writer. Written by 0x0992A4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB223L, "obd_test_group_build_work_B223",
-            "[TRACED] u8: worked out in the writer. Written by 0x0992A4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB224L, "obd_test_group_build_work_B224",
-            "[TRACED] u8: worked out in the writer. Written by 0x0992A4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB225L, "obd_test_group_build_work_B225",
-            "[TRACED] u8: worked out in the writer. Written by 0x0992A4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB226L, "obd_test_group_build_work_B226",
-            "[TRACED] u16: worked out in the writer. Written by 0x0992A4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB228L, "obd_test_group_build_work_B228",
-            "[TRACED] u16: worked out in the writer. Written by 0x0992A4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB22AL, "obd_test_group_build_work_B22A",
-            "[TRACED] u16: worked out in the writer. Written by 0x0992A4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB22CL, "obd_test_group_build_work_B22C",
-            "[TRACED] u8: worked out in the writer. Written by 0x0992A4; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB230L, "service_07_pending_codes_work_B230",
-            "[TRACED] u16: the store was not reached in the runs. Written by 0x0994D8; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB232L, "service_07_pending_codes_work_B232",
-            "[UNVERIFIED] u8: the store was not reached in the runs. Written by 0x0994D8; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB290L, "obd_service_08_find_count_B290",
-            "[TRACED] u16: steps up by 1. Written by 0x099630, 0x0996BA; read by 0x09973E. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFB211L, "obd_test_test_sent",
+            "[TRACED] u8: Test result as sent: test number. Written by 0x0992A4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB212L, "obd_test_unit_sent",
+            "[TRACED] u8: Test result as sent: unit. Written by 0x0992A4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB213L, "obd_test_value_high",
+            "[TRACED] u8: Test result as sent: value, high byte. Written by 0x0992A4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB214L, "obd_test_value_low",
+            "[TRACED] u8: Test result as sent: value, low byte. Written by 0x0992A4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB215L, "obd_test_lowest_high",
+            "[TRACED] u8: Test result as sent: lowest allowed, high byte. Written by 0x0992A4. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB216L, "obd_test_lowest_low",
+            "[TRACED] u8: Test result as sent: lowest allowed, low byte. Written by 0x0992A4. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB217L, "obd_test_highest_high",
+            "[TRACED] u8: Test result as sent: highest allowed, high byte. Written by 0x0992A4. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB218L, "obd_test_highest_low",
+            "[TRACED] u8: Test result as sent: highest allowed, low byte. Written by 0x0992A4. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB21CL, "obd_test_record_index",
+            "[TRACED] u32: Record of the group being built. Written by 0x0992A4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB220L, "obd_test_mode_bit",
+            "[TRACED] u8: Running mode now as a bit: 1 normal. Written by 0x0992A4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB221L, "obd_test_record_allowed",
+            "[TRACED] u8: Not 0 = the record counts in this mode. Written by 0x0992A4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB222L, "obd_test_mode_mask",
+            "[TRACED] u8: Modes the record counts in. Written by 0x0992A4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB223L, "obd_test_number",
+            "[TRACED] u8: Test number of the record. Written by 0x0992A4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB224L, "obd_test_unit",
+            "[TRACED] u8: Unit of the record. Written by 0x0992A4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB225L, "obd_test_no_result",
+            "[TRACED] u8: 1 = no result yet, so zeros are sent. Written by 0x0992A4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB226L, "obd_test_value",
+            "[TRACED] u16: Value of the record. Written by 0x0992A4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB228L, "obd_test_lowest",
+            "[TRACED] u16: Lowest allowed of the record. Written by 0x0992A4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB22AL, "obd_test_highest",
+            "[TRACED] u16: Highest allowed of the record. Written by 0x0992A4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB22CL, "obd_test_in_use",
+            "[TRACED] u8: 90 = the record is in use. Written by 0x0992A4. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB230L, "obd_length_pending_codes",
+            "[TRACED] u16: Length of the answer, bytes (pending codes). Written by 0x0994D8. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB232L, "obd_pending_codes_sent",
+            "[UNVERIFIED] u8: Number of pending codes in the answer. Written by 0x0994D8. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB290L, "obd_length_forced_test",
+            "[TRACED] u16: Length of the answer, bytes (forced test). Written by 0x099630, 0x0996BA. (item "
+            + "829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFB292L, "ring_read_bytes_elem_B292",
             "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x09CD50; used "
             + "by 0x099630. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFFB298L, "obd_check_number_late_reply_out_B298",
-            "[TRACED] u16: worked out in the writer. Written by 0x0997D0, 0x09985A, 0x0998AA; read by "
-            + "0x099984. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFB298L, "obd_length_vehicle_info",
+            "[TRACED] u16: Length of the answer, bytes (vehicle info). Written by 0x0997D0, 0x09985A, "
+            + "0x0998AA. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFB29AL, "ring_read_bytes_elem_B29A",
             "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x09CD50; used "
             + "by 0x0997D0. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFFB2A0L, "obd_vehicle_info_build_work_B2A0",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x0998AA; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB2CCL, "obd_service_0A_reply_work_B2CC",
-            "[TRACED] u16: the store was not reached in the runs. Written by 0x0999FC; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB2D6L, "obd_service_0A_reply_work_B2D6",
-            "[UNVERIFIED] u8: the store was not reached in the runs. Written by 0x0999FC; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB2D8L, "obd_service_10_session_work_B2D8",
-            "[TRACED] u16: the store was not reached in the runs. Written by 0x099B3C; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB2E8L, "obd_service_28_work_B2E8",
-            "[TRACED] u16: worked out in the writer. Written by 0x09A004; used by 0x09A004. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFFB2A0L, "obd_info_item",
+            "[UNVERIFIED] u8: Vehicle information item asked for. Written by 0x0998AA. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB2CCL, "obd_length_permanent_codes",
+            "[TRACED] u16: Length of the answer, bytes (permanent codes). Written by 0x0999FC. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB2D6L, "obd_permanent_codes_sent",
+            "[UNVERIFIED] u8: Number of permanent codes in the answer. Written by 0x0999FC. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB2D8L, "obd_length_session",
+            "[TRACED] u16: Length of the answer, bytes (session). Written by 0x099B3C. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB2E8L, "obd_length_bus_silence",
+            "[TRACED] u16: Length of the answer, bytes (bus silence). Written by 0x09A004. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFB2EAL, "obd_bus_silence_steps",
             "[TRACED] Timer steps for service 28. (item 384) Trace: remaining_scan_services_trace.txt "
             + "(corrections item 384).");
-        count += labelComment(0xFFFFB2ECL, "obd_service_28_work_B2EC",
-            "[TRACED] u16: worked out in the writer. Written by 0x09A004, 0x09A0E6, 0x09A106; used by "
-            + "0x09A106. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFFB2EEL, "obd_service_28_out_B2EE",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x09A004, 0x09A0E6; used by 0x09A0E6, "
-            + "0x09A106. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFFB2F0L, "obd_service_85_work_B2F0",
-            "[TRACED] u16: the store was not reached in the runs. Written by 0x09A2E4; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB2F4L, "diag_read_by_index_handler_0xA8_work_B2F4",
-            "[TRACED] u16: the store was not reached in the runs. Written by 0x09A3AC; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB3F3L, "diag_read_by_index_handler_0xA8_work_B3F3",
-            "[TRACED] u8: the store was not reached in the runs. Written by 0x09A3AC; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB448L, "obd_service_AA_work_B448",
-            "[TRACED] u16: worked out in the writer. Written by 0x09A500; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB44CL, "diag_write_by_index_handler_0xB8_work_B44C",
-            "[TRACED] u16: the store was not reached in the runs. Written by 0x09A628; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFB450L, "set_B450_0_out_B450",
-            "[TRACED] u8: worked out in the writer. Written by 0x098482, 0x09CA10; read by 0x09CAEA. Trace "
-            + "log_request_limit_trace.txt: \"CONTRACT   [B450] := 0, called once from the start of the "
-            + "background loop.\" (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFB2ECL, "bus_silence_passes",
+            "[TRACED] u16: Passes since service 28 was accepted. Over 25 the ECU stops its messages. Written "
+            + "by 0x09A004, 0x09A0E6, 0x09A106. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
+            + "(corrections item 829).");
+        count += labelComment(0xFFFFB2EEL, "bus_silence_accepted",
+            "[UNVERIFIED] u8: 1 = service 28 was accepted. Written by 0x09A004, 0x09A0E6. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB2F0L, "obd_length_code_storing_off",
+            "[TRACED] u16: Length of the answer, bytes (code storing off). Written by 0x09A2E4. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB2F4L, "obd_length_logger",
+            "[TRACED] u16: Length of the answer, bytes (logger). Written by 0x09A3AC. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB3F3L, "logger_answer_first_byte",
+            "[TRACED] u8: First byte of the logger answer: E8. Written by 0x09A3AC. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB448L, "obd_length_fixed_bytes",
+            "[TRACED] u16: Length of the answer, bytes (fixed bytes). Written by 0x09A500. (item 829) Trace: "
+            + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB44CL, "obd_length_write_by_number",
+            "[TRACED] u16: Length of the answer, bytes (write by number). Written by 0x09A628. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        count += labelComment(0xFFFFB450L, "diag_mode_byte",
+            "[TRACED] u8: Diagnostic mode byte, 0 at start-up. Written by 0x098482, 0x09CA10. (item 829) "
+            + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFB6B4L, "scan_frame_in",
             "[TRACED] The received frame, 8 bytes. (item 387) Trace: scan_tool_message_layer_trace.txt "
             + "(corrections item 387).");

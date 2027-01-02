@@ -15689,3 +15689,18 @@ Trace: `disassembly/analysis/starter_thermostat_sensor_cells_trace.txt`. Emulati
 * **`[A848]` had the opposite name:** 1 means the clutch interlock output is fine. That check does not run on this ROM.
 
 Lever: none. Optional log on a cold drive: `0xFFFFA8B4` beside `0xFFFFA8AC` shows how healthy the thermostat is.
+
+---
+
+## 829. 213 leak test and scan-tool cells have a meaning now: eight cells say why the tank leak test did not run, ten flags say why it failed — **ANSWERS plan row 629; ADDS to items 354, 366, 368, 375, 384, 816; CORRECTS the good / bad counters named in item 422; REPLACES names of items 447 and 449; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/leak_steps_scan_answer_cells_trace.txt`. Emulation: `scripts/trace/emu_leak_steps_scan_answer_cells.py` (75 checks, all PASS).
+
+* **Why did the tank leak test not run?** Before key-off, byte `0xFFFF34DE` must be 1 (drive long enough). At the next key-on, byte `0xFFFF34DA` = 0 means battery under 10.9 V or tank over full at the last key-off. Byte `0xFFFF34DC` = 1 means the test ended or was given up.
+* After the engine has run, byte `0xFFFFACE4` = 1 means the test did run and its result was reported.
+* During the night these decide: `[AD0F]` must be 1 (4.4 C or more), `[AD10]` must be 0 (under 45 C), and enough vapour must have been drawn in the drive.
+* **Why did it fail?** Ten flags `[ACD0]`..`[ACD9]`. `[ACD4]` = P1451, `[ACD9]` = a leak. All the others give P2404: a fault of the pump or its valve, not of the tank.
+* **Six pairs of counters were named the wrong way round** in item 422: `[AD14]` `[AD18]` `[AD1C]` `[AD20]` `[AD24]` `[AD28]` count good passes, the next word bad ones.
+* A snapshot of a failed wake timer check (P2610) is kept in `[3614]`..`[3644]`.
+
+Lever: none. This is the vapour system and the scan tool, no fuel, timing or boost.
