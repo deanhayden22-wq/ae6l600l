@@ -10,7 +10,7 @@ The other way round, which table for which effect: `which-table-for-which-effect
 How long the car really spends in each cell: `cells-used-in-logs.md` (item 673).
 What a new file does on the running program, one command: `python3 scripts/compare_on_engine.py OLD NEW` (item 674).
 Which script answers which question: `docs/emulation-tools.md` (item 691).
-After a full-pedal gear change timing stands 1 to 1.7 degrees higher than at steady load for about a second: item 709.
+After a gear change timing is lower than in steady driving, mostly in the first half second; the lag of load adds only 0.2 to 0.5 degrees: items 709 and 711.
 Full load for a minute: the ECU has no timer and no heat estimate, only coolant and intake air act (item 700).
 After a fill with another fuel the first full-pedal pulls miss the whole difference. Only closed loop over 40 g/s teaches it: items 505 and 706.
 How much timing heat takes out by table, for reading hot logs: item 692.

@@ -16282,6 +16282,8 @@ Trace: `disassembly/analysis/cam_speed_idle_codes_trace.txt`. Script: `scripts/t
 
 ## 709. While boost comes back after a gear change load is 0.2 to 0.3 behind the air, and timing stands 1 to 1.7° higher than it would at steady load — **ANSWERS plan row 514; ADDS to items 490 and 565; 2027-01-02; SINGLE READER; EMULATION WITH A TURBO MODEL**
 
+> **LIMITED by item 711:** in the logs timing after a shift is lower, not higher. The lag is real but worth 0.2 to 0.5 degrees, because boost returns slower than in this model.
+
 Trace: `disassembly/analysis/after_gear_change_trace.txt`. Script: `scripts/trace/after_gear_change.py`.
 
 | After the pedal is down (4800 rpm shift) | Load used / same air steady | Timing / steady | Fuel factor / steady |
@@ -16311,3 +16313,21 @@ Trace: `disassembly/analysis/load_lag_trace.txt`. Script: `scripts/trace/load_la
 * **When reading logs:** the log's own `load` has no lag. Shift it by these times before looking up a timing cell in a fast press.
 * **A lever, not a proposal:** the lag also smooths the airflow sensor, and that side was not tested.
 * **Need:** small. In the logs the effect after shifts is 0.2 to 0.5° (item 711).
+
+---
+
+## 711. In the logs timing after a gear change is lower than in steady driving, not higher: the lag of item 709 is real but worth only 0.2 to 0.5° — **ANSWERS plan row 516; LIMITS item 709; AGREES WITH item 961 of branch `lane3-lines-together-2027-01-01`; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/after_shift_in_logs_trace.txt`. Script: `scripts/trace/after_shift_in_logs.py`.
+
+| Time since the pedal left closed | Timing against steady rows, all shifts | over 16 psi absolute | The lag alone, in boost |
+|---|---|---|---|
+| 0.15 to 0.3 s | −4.2° | −0.2° | +1.5° |
+| 0.3 to 0.5 s | −2.1° | −0.8° | +0.5° |
+| 0.5 to 0.7 s | −1.2° | −0.3° | +0.4° |
+| 0.7 to 1.0 s | −0.8° | −0.3° | +0.2° |
+| 1.0 to 1.5 s | −0.8° | −0.4° | +0.1° |
+
+* **Why item 709 said more:** its turbo model brings boost back at 25 psi per second from a full-pedal shift. Real shifts are slower.
+* **Knock after shifts** is therefore not a timing matter; the other line of work puts it on the intake cam map (item 968 there).
+* **The early 4°** is the pull after a closed pedal (inferred, items 224 and 226).
