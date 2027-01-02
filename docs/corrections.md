@@ -16599,3 +16599,15 @@ Trace: `disassembly/analysis/one_name_one_thing_trace.txt`. Emulation: `scripts/
 - **Two cells that looked like one:** the exhaust temperature estimate `0xFFFF79A4` is the one the fuel code uses. `0xFFFFA484` is a second one, for the rear sensor test. Coolant at engine stop is kept twice as well: `0xFFFF2184`, and `0xFFFF3654` for the air pump.
 - **Followed:** comments and the pages in `docs/constants/`. Older items and traces keep the old names.
 - **Lever:** none.
+
+---
+
+## 894. 570 RAM labels did not say byte, 16 bit or float; they do now (row 694)
+
+Trace: `disassembly/analysis/ram_labels_without_type_trace.txt`. Emulation: `scripts/trace/emu_ram_labels_without_type.py` (2 checks, all PASS).
+
+**570 RAM labels** now open with the form of their stores (item 889), so a log can be set up from the label alone.
+
+- **Left without one:** 59 cells: anti-theft code, cells copied as four bytes (a float or a whole number, the store does not tell), and a few with more than one form.
+- **Sign:** the store does not show whether a byte or 16-bit value can be negative. The comment says so where a trace found it.
+- **Lever:** none.
