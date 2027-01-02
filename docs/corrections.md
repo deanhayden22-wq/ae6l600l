@@ -8021,6 +8021,8 @@ Not established: the writer of `[25CC]` (pool words at `0x02C724`.. and `0x074DA
 
 ## 144. Item 128's timing monitor latch `[6BEC]` sets DTC P050B and nothing else; `0x02BDDC` is the cold-start monitor group (P050A / P050B / P050E) — **ANSWERS item 128's N15; 2026-12-24; SINGLE READER**
 
+> **P050E is decoded since:** item 707.
+
 `timing_monitor_group_trace.txt` (1,202 instruction lines, verifier 0 mismatches) and
 `scripts/trace/emu_timing_monitor_group.py` (11 sections, 23 checks PASS, three bins, 15,179 emulated calls). Code,
 constants and the three DTC records are byte-identical in stock, 20.19c and 20.19e.
@@ -15545,6 +15547,8 @@ Trace: `disassembly/analysis/undefined_levers_lift_trace.txt`. Script: `scripts/
 
 ## 656. Fifteen old label comments completed; bit 1 of CAN frame 0x600 is an economy lamp — **ANSWERS plan row 462; COMPLETES item 146; 2027-01-01; SINGLE READER; READ FROM BYTES**
 
+> **The three open pieces are done:** item 707.
+
 Trace: `disassembly/analysis/old_label_comments_trace.txt`.
 
 * **Economy lamp `[5D84]` (`0x015AD2`), inferred from its conditions:** under 107 km/h, rpm under 3500 to 5000 by speed, load under 0.8 to 1.0 by rpm, for 20 calls; manual gearbox, cruise main button off, and another unit asking for it. Whether this dash has the lamp is not known.
@@ -16247,3 +16251,15 @@ Trace: `disassembly/analysis/pull_after_fill_trace.txt`. Script: `scripts/trace/
 * **The mistake:** item 697 said "cruise a few minutes". Its run had spent 90 s at 43 g/s. Ordinary cruise is under 40 g/s and does nothing for boost.
 * **On the car** that range is rare in closed loop (items 538, 542), so expect the full difference.
 * **Check:** AFL in the pull itself is what was added.
+
+---
+
+## 707. P050E checks once, 14 s after a cold start, whether the engine made enough exhaust heat; `[5DBC]` means a scan tool has stopped the storing of codes — **ANSWERS plan row 512; CLOSES the open points of items 144 and 656; 2027-01-02; SINGLE READER; ROM ROUTINES RUN**
+
+Trace: `disassembly/analysis/cold_start_heat_check_trace.txt`. Checks: `scripts/trace/p050e_cold_start_heat.py` (5 checks, all PASS).
+
+* **Value `0xFFFF6BC4`** = slow mean of intake pressure (mmHg) + 50 with real retard of 5° or more + 150 with the air pump on.
+* **Limit `0xFFFF6BCC`** = 80 at 0 °C, 81 at 20 °C, 74 at 40 °C coolant (`0x0AB688`), + 150 with the pump. Under it: P050E.
+* **Only judged** when at least 5° of cold-start retard were asked for.
+* **For the tune:** taking the cold-start retard out does not set P050E while intake pressure at idle is over about 290 mmHg (limit 81 = 0.28 × pressure).
+* **`[5DBC]`** is set in scan tool session 2 or 3 after service 0x85. It goes out in frame 0x411.
