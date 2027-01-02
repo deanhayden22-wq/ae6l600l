@@ -21581,7 +21581,7 @@ Row 1717; answers what item 365 left open. `disassembly/analysis/chip_registers_
 * **Settings:** one round of the idle loop `0x00E1B0` puts back every bit of 78 of 95 registers. The other 17 hold flags or current work; no bit the start-up sets in them stays wrong.
 * **How often:** no fixed rate. About 1 ms at idle and 4 ms at 7000 rpm, estimated from item 457.
 * **Outputs are written again even when nothing changed:** throttle motor duty every 2 ms, intake cam valves and fuel pump every 16 ms, other switched outputs every 4 to 128 ms.
-* **Inferred:** a disturbed wastegate edge costs up to 0.26 s, an injector or coil edge one firing.
+* **A disturbed edge:** up to 0.29 s for the wastegate, one injection for an injector (item 1742); one spark for a coil (inferred).
 * **For the tune:** nothing. An output that is wrong for seconds has another cause.
 
 ---
@@ -21609,5 +21609,17 @@ Row 1813; completes item 1722. `disassembly/analysis/outside_chip_settings_trace
 * **At key-on only:** the restart order to the second chip, and word F8 to both driver chips. F8 looks like a start order too (inferred).
 * **For the car:** an output or knock fault that stays is not a lost chip setting.
 * **Not checked:** what the bits mean inside the chips.
+
+---
+
+## 1742. One disturbed edge costs the wastegate at most 0.29 s and an injector one injection (2027-01-02)
+
+Row 1815; settles the inferred points of item 1722. `disassembly/analysis/one_disturbed_edge_trace.txt`, `scripts/trace/one_disturbed_edge.py` (4 checks, all pass).
+
+* **Wastegate:** 25 pulses a second. A wrong compare word gives one pulse of the wrong length in 233 of 288 cases. In the rest the valve stays on or off for up to 0.29 s.
+* **Wrong next-action bits:** one missing edge, over within 70 ms.
+* **Injector:** every arming writes start moment and open time anew, so only one injection is wrong.
+* **For the car:** a boost dip or spike of more than about 0.3 s has another cause.
+* **Not run:** the coil (item 1106 has it). The timer itself is a model, not the chip.
 
 ---

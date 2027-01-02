@@ -1,0 +1,45 @@
+====================================================================================================================
+WHAT ONE DISTURBED OUTPUT EDGE COSTS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 109 row 1815, corrections item 1742)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Method         : scripts/trace/one_disturbed_edge.py: the real interrupt routine 0x00EE5C and the injector arming 0x009F72 run; the 16 bit counter, the compare and the
+                 pin are a model in the script (4 us a count, item 1722)
+Builds on      : items 336, 1106, 1722
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1815): item 1722 only inferred what a disturbed edge costs: 0.26 s for the wastegate, one firing for an injector or coil.  Is that right?
+
+YES FOR THE WASTEGATE, AS THE WORST CASE.  Every bit was turned over at six moments of a pulse, at 30, 50 and 80 % duty:
+  compare word 0xFFFFF4E2       mostly one pulse of the wrong length, over within 50 ms (one pulse is 40 ms).  In about one case in five the edge is missed and the
+                                valve stays on or off until the counter comes round: up to 0.29 s [W2]
+  next-action bits 0xFFFFF4EB   one edge is missing, in step again within 70 ms [W3]
+  After that the duty is exact again: the routine counts on from whatever moment it finds.
+
+INJECTOR  each arming writes the start moment and the open time anew, whatever stood there [W4].  So one injection is wrong, not the next.
+COIL      not run: one spark at a wrong moment or none (item 1106).
+
+FOR THE CAR: a boost dip or spike that lasts longer than about 0.3 s is not a disturbed timer.
+
+====================================================================================================================
+OBSERVED: what the check script printed
+====================================================================================================================
+    W1 PASS undisturbed: 10000 counts = 40 ms a pulse, 25 a second, even at half duty
+       duty 30%, compare word: in step again after at most 256 ms; longest on 258 ms, longest off 274 ms; over 50 ms in 19 of 96
+       duty 50%, compare word: in step again after at most 258 ms; longest on 274 ms, longest off 266 ms; over 50 ms in 20 of 96
+       duty 80%, compare word: in step again after at most 256 ms; longest on 286 ms, longest off 254 ms; over 50 ms in 16 of 96
+       duty 30%, next-action bits: in step again after at most 64 ms; longest on 52 ms, longest off 68 ms; over 50 ms in 12 of 18
+       duty 50%, next-action bits: in step again after at most 58 ms; longest on 60 ms, longest off 60 ms; over 50 ms in 12 of 18
+       duty 80%, next-action bits: in step again after at most 70 ms; longest on 72 ms, longest off 48 ms; over 50 ms in 9 of 18
+    W2 PASS compare word: in step after at most 258 ms, one on or off time up to 286 ms; in 233 of 288 cases under 50 ms
+    W3 PASS next-action bits: one edge is missing, in step after at most 70 ms
+    W4 PASS injector: each arming writes start moment and open time anew, whatever was there (['F444=2666', 'F640=1000'])
+    ALL PASS 4
+
+====================================================================================================================
+NOT CHECKED
+====================================================================================================================
+  The timer model is written from how the routine uses the registers, not from the chip manual.
+  The vapour valve and the spare output use the same routine (item 830), so the same numbers should hold; not run.

@@ -4234,10 +4234,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "G=0xe774 irq vector 132 via stub 0024B4. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000EE5CL, "pwm_compare_match_handler",
-            "[DECODED] Compare-match handler reached from stub 0x0024CC: reloads on/off intervals from words "
-            + "[4408]/[4404] (on<126 -> never on; period-on<126 -> always on), alternates the low 3 bits of "
-            + "peripheral byte 0xFFFFF4EB between 1 and 2 and writes peripheral word 0xFFFFF4E2 = matched value "
-            + "+ interval. Trace: boost_control_trace.txt (corrections item 125).");
+            "[DECODED] Interrupt at each wastegate edge: turns the next-edge action in 0xFFFFF4EB round and "
+            + "writes the next moment to 0xFFFFF4E2 = this one + on or off time; under 126 counts that part is "
+            + "left out. A wrong word is over in 0.29 s at most. (item 1742) Trace: "
+            + "one_disturbed_edge_trace.txt (corrections item 1742).");
         count += labelComment(0x0000EFA4L, "spare_output_edge",
             "[DECODED] The same for the third output. (item 364) Trace: output_duty_drivers_trace.txt "
             + "(corrections item 364).");
