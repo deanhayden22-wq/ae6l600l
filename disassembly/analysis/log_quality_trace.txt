@@ -1,0 +1,40 @@
+====================================================================================================================
+HOW MUCH OF A LOG IS MISSING, FROZEN OR LATE?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 89 row 778, corrections item 978)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : All 118 logs of 20.11 to 20.19f, 4.7 million rows. First look showed channels that stand still for up to 71 s; each was looked at, and all were coasting with the fuel off or standing with a still engine, so those rows are left out of the test.
+Builds on      : items 473, 689, 940
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 778): how far can a log be trusted for short events?
+
+FULLY, AS FAR AS CAN BE SEEN. ONE THING TO KNOW: THE TIME COLUMN IS COUNTED.
+  1. NO ROW IS LOST OR BROKEN: 4.7 million rows, none unreadable, none the same as the row before.
+  2. THE TIME COLUMN goes up by exactly 0.040 s. It is counted, not measured, so it could not show a hole.
+  3. TWO OTHER CLOCKS SAY THERE IS NONE: one knock step stays 0.56 s in the logs and 0.56 s in the ECU's own clock (item 473); and speed and rpm never jump together from one row to the next.
+  4. TWICE the time starts again at 0 inside a file (5-23 log0003 at 2919.68 s, 6-3 log0001 at 87.76 s): two recordings in one file. A script that subtracts times across that row goes wrong.
+  5. FROZEN CHANNELS: with the pedal down rpm stands still for 0.2 s at most, airflow 0.3, wideband 1.2. Timing (38 s), cam (63 s), pressure (10 s), injector time (16 s) and front sensor (18 s) can stand still for longer at a steady cruise; they have coarse steps.
+  6. KNOCK CANNOT BE MISSED: a step of FBKC stays at least one row.
+
+OBSERVED: logs. ADDS to item 940: the CL/OL column is late in logs up to 8-2. No change to `score_log.py` is needed.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/log_quality.py)
+====================================================================================================================
+    B1 PASS 118 logs, 4691261 rows, 52 hours; time between rows 0.040 to 0.040 s; over 0.08 s: 0.00% of the rows
+    B2 PASS 0 gaps of 0.3 s and more with the engine running, 0 s in all; backwards 2, same time twice 0; most:
+    B3 PASS 0 rows cannot be read, in 0 logs
+    B4 PASS longest stand still: RPM 0.2 s (5-28 20.15 log0001.csv), MAF 0.3 s (12-9 20.19e log0005.csv), MAF(V) 2.3 s (5-22 20.13 log0001.csv), MAP 10.4 s (12-31 20.19f log0004.csv), Timing 37.7 s (12-31 20.19f log0004.csv), IPW 16.0 s (8-2 20.19c log0001.csv), AFR 17.7 s (7-18 20.18a log0011.csv), wbo2 1.2 s (7-18 20.18a log0011.csv), avcs 62.6 s (12-31 20.19f log0004.csv)
+    B5 PASS 0 rows are the same as the row before in every channel but time (0.00%)
+    B6 PASS 302 FBKC steps stay 0.56 s in the middle, 0.04 s at the shortest: no step can fall between two rows, only into a gap
+    B8 PASS in 118 of 118 logs every step of the time is 0.040 s to the thousandth: it is counted, not measured, so a hole would not show in it; but one knock step stays 0.56 s, as the ECU clock says (0.56 s, item 473), and speed and rpm jump together between two rows 0 times
+    B7 PASS planted gap found (0 to 1); planted frozen MAP: 8.3 to 24.0 s
+    ALL PASS 8
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

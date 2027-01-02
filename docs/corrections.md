@@ -16529,3 +16529,15 @@ Trace: `disassembly/analysis/passing_gear_trace.txt`. Checks: `scripts/trace/pas
 * **3rd ends at 81 mph** (6700 rpm): good for 50 to 70, not for 60 to 80.
 * **Knock:** 1 of 13 passes in 3rd, 3 of 56 in 4th, 18 of 165 in 5th.
 * **Not in it:** the time of the shift down.
+
+---
+
+## 978. The logs are complete: no lost, broken or repeated row in 4.7 million; the time column is counted in steps of 0.040 s, and the knock clock of the ECU confirms it — **CAR LOGS; ANSWERS plan row 778; ADDS to items 689 and 940; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/log_quality_trace.txt`. Checks: `scripts/trace/log_quality.py` (8, all PASS).
+
+* **Rows:** 4.7 million, none lost, unreadable or repeated.
+* **Time is counted,** exactly 0.040 s a row, so it could not show a hole. The ECU clock (one knock step stays 0.56 s, item 473) and speed against rpm show none.
+* **Two files hold two recordings:** 5-23 `log0003.csv` (time restarts after 2919.68 s) and 6-3 `log0001.csv` (after 87.76 s).
+* **Standing still is real** while coasting with the fuel off, up to 71 s.
+* **Knock steps** stay at least one row, so none is missed.
