@@ -16544,7 +16544,7 @@ Trace: `disassembly/analysis/log_quality_trace.txt`. Checks: `scripts/trace/log_
 
 ---
 
-## 980. `scripts/check_19g.py` holds the first 20.19g log against its forecasts: which file is in the car, whether each of the seven edits shows, and whether mixture and knock answer as expected — **TOOL; CAR LOGS; ANSWERS plan row 780; NOT YET RUN ON A REAL 20.19g LOG; 2027-01-01; SECOND READER; EMULATION**
+## 980. `scripts/check_19g.py` holds the first 20.19g log against its forecasts: which file is in the car, whether each of the seven edits shows, and whether mixture and knock answer as expected — **TOOL; CAR LOGS; ANSWERS plan row 780; NOT YET RUN ON A REAL 20.19g LOG; 2027-01-02; SECOND READER; EMULATION**
 
 Trace: `disassembly/analysis/check_19g_trace.txt`. Checks: `scripts/check_19g.py` (`--test`: 2, all PASS).
 
@@ -16556,7 +16556,7 @@ Trace: `disassembly/analysis/check_19g_trace.txt`. Checks: `scripts/check_19g.py
 
 ---
 
-## 981. The cam result holds when drives are counted: 10 of 83 gear changes knocked with 20.18, 1 of 101 with 20.18a, and chance gives that in 0.03 %; up to 15 degrees in those cells is as good as 11 — **CAR LOGS AND BINS; ANSWERS plan row 781; CONFIRMS AND NARROWS item 968; 2027-01-01; SECOND READER; EMULATION**
+## 981. The cam result holds when drives are counted: 10 of 83 gear changes knocked with 20.18, 1 of 101 with 20.18a, and chance gives that in 0.03 %; up to 15 degrees in those cells is as good as 11 — **CAR LOGS AND BINS; ANSWERS plan row 781; CONFIRMS AND NARROWS item 968; 2027-01-02; SECOND READER; EMULATION**
 
 Trace: `disassembly/analysis/cam_by_drives_trace.txt`. Checks: `scripts/trace/cam_by_drives.py` (6, all PASS).
 
@@ -16568,7 +16568,7 @@ Trace: `disassembly/analysis/cam_by_drives_trace.txt`. Checks: `scripts/trace/ca
 
 ---
 
-## 982. The extra knock of gears 2 to 4 in steady driving is the tail of the gear change: 9 of 15 events come in the first 3 s in the gear, and after that they knock no more than 5th (6 against 4.7 expected) — **CAR LOGS; ANSWERS plan row 782; CLOSES the open point of item 965; 2027-01-01; SECOND READER; EMULATION**
+## 982. The extra knock of gears 2 to 4 in steady driving is the tail of the gear change: 9 of 15 events come in the first 3 s in the gear, and after that they knock no more than 5th (6 against 4.7 expected) — **CAR LOGS; ANSWERS plan row 782; CLOSES the open point of item 965; 2027-01-02; SECOND READER; EMULATION**
 
 Trace: `disassembly/analysis/middle_gears_knock_trace.txt`. Checks: `scripts/trace/middle_gears_knock.py` (5, all PASS).
 
@@ -16579,7 +16579,7 @@ Trace: `disassembly/analysis/middle_gears_knock_trace.txt`. Checks: `scripts/tra
 
 ---
 
-## 983. The wideband has not drifted: in about 3,000 long fuel cuts it reads 19.86 to 19.94 in every month from May to December, and within 0.16 AFR of its May value where the front sensor says 14.7 — **CAR LOGS; ANSWERS plan row 783; BEARS ON every mixture number of the year; 2027-01-01; SECOND READER; EMULATION**
+## 983. The wideband has not drifted: in about 3,000 long fuel cuts it reads 19.86 to 19.94 in every month from May to December, and within 0.16 AFR of its May value where the front sensor says 14.7 — **CAR LOGS; ANSWERS plan row 783; BEARS ON every mixture number of the year; 2027-01-02; SECOND READER; EMULATION**
 
 Trace: `disassembly/analysis/wideband_drift_trace.txt`. Checks: `scripts/trace/wideband_drift.py` (5, all PASS).
 
@@ -16588,3 +16588,15 @@ Trace: `disassembly/analysis/wideband_drift_trace.txt`. Checks: `scripts/trace/w
 * **Speed of the sensor:** half way after 0.32 to 0.36 s in every month.
 * **So** a difference of over about 0.15 AFR between months is real.
 * **Not tested:** the rich end near 11 AFR; the logs hold no fixed point there. The reading in air may be a stop of the gauge.
+
+---
+
+## 984. Old values before the injector swap: AFC + AFL is +2.7 % at idle, -0.8 at 10 g/s and -1.2 at 28 g/s; one log shows only the big mistakes, three logs show a dead time off by 0.03 ms or a flow off by 2.7 % — **TOOL; CAR LOGS; ANSWERS plan row 786; ADDS to items 554, 555 and 570; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/injector_baseline_trace.txt`. Checks: `scripts/trace/injector_baseline.py` (3, all PASS).
+
+* **Old values:** idle +2.7, 10 g/s −0.8, 28 g/s −1.2 %.
+* **A change means something** over 7 / 5.5 / 4.4 % after one log, 4.4 / 3.4 / 2.7 % after three.
+* **Use after the swap:** `python3 scripts/trace/injector_baseline.py "logs/<folder>"`.
+* **Big mistakes** written into real logs were named right from one log in 49 of 50 cases.
+* **Noise of `injector_errors_from_logs.py`:** flow ±2 %, dead time 0.03 ms. Smaller corrections are not worth a flash.

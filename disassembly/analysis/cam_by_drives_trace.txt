@@ -1,7 +1,7 @@
 ====================================================================================================================
 HOW SURE IS THE CAM RESULT WHEN WHOLE DRIVES ARE COUNTED?
 ====================================================================================================================
-Date           : 2027-01-01 (Batch 91 row 781, corrections item 981)
+Date           : 2027-01-02 (Batch 91 row 781, corrections item 981)
 Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
 Also compared  : stock, 20.19e, 20.19f, 20.19g
 Method         : Item 968 counted rows and knock steps. Here one gear change counts once, whether it holds one step or five, and whole logs are shuffled between the tunes.

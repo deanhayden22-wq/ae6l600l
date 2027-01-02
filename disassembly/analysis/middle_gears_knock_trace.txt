@@ -1,7 +1,7 @@
 ====================================================================================================================
 WHY DO GEARS 2 TO 4 KNOCK 3 TIMES AS OFTEN EVEN WHEN STEADY?
 ====================================================================================================================
-Date           : 2027-01-01 (Batch 91 row 782, corrections item 982)
+Date           : 2027-01-02 (Batch 91 row 782, corrections item 982)
 Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
 Also compared  : stock, 20.19e, 20.19f, 20.19g
 Method         : Same steady rows as item 965. A knock now counts once per event, not once per step. Then the events are sorted by the seconds since the gear was engaged, the cam map, air temperature, pedal and rise of rpm.

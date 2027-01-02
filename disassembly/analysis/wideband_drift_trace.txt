@@ -1,7 +1,7 @@
 ====================================================================================================================
 HAS THE WIDEBAND DRIFTED?
 ====================================================================================================================
-Date           : 2027-01-01 (Batch 91 row 783, corrections item 983)
+Date           : 2027-01-02 (Batch 91 row 783, corrections item 983)
 Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
 Also compared  : stock, 20.19e, 20.19f, 20.19g
 Method         : In a fuel cut of over 2 s the exhaust is plain air, the same gas every time. About 3,000 such cuts from May to December show what the sensor reads in it. The other end is its reading where the front sensor says 14.7 in closed loop.
