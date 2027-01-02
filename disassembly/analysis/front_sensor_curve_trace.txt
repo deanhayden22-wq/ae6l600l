@@ -1,0 +1,55 @@
+====================================================================================================================
+WHAT THE FRONT OXYGEN SENSOR CURVE DOES TO FUEL
+====================================================================================================================
+Date           : 2027-01-02 (Batch 70 row 509, corrections item 704)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/front_sensor_curve.py (engine model of item 480 with the sensor current fed in; a list, no pass/fail checks)
+Builds on      : items 239, 480, 667, 701
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 509): if a cell of "Front Oxygen Sensor Scaling" is changed, which mixture moves?
+
+SHORT ANSWER: only the two cells around lambda 1 (14.19 and 14.70) move fuel, and only in closed loop and through what is learned. The richer cells change nothing but the logged AFR in boost.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The true lambda gives a sensor current by the untouched curve; the program turns it into lambda with the edited curve. One cell 2 % higher at a time, then all. Cruise at 28 g/s for a minute, then boost at 3300 rpm / load 1.5.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    axis (mA) [-1.3, -0.87, -0.47, -0.14, 0.0, 0.1, 0.24, 0.39, 0.53, 0.64, 0.74, 0.74, 0.74]
+    AFR [11.15, 12.17, 13.18, 14.19, 14.7, 15.21, 16.22, 17.23, 18.25, 19.26, 20.28, 20.28, 20.28]
+    untouched                    cruise AFC +0.0 AFL +0.0 true lambda 0.986 shown AFR 14.50 | boost AFC +0.0 AFL +0.0 true lambda 0.829 shown AFR 12.18
+    cell 1 (12.2) 2 % higher     cruise AFC +0.0 AFL +0.0 true lambda 0.986 shown AFR 14.50 | boost AFC +0.0 AFL +0.0 true lambda 0.829 shown AFR 12.42
+    cell 2 (13.2) 2 % higher     cruise AFC +0.0 AFL +0.0 true lambda 0.986 shown AFR 14.50 | boost AFC +0.0 AFL +0.0 true lambda 0.829 shown AFR 12.19
+    cell 3 (14.2) 2 % higher     cruise AFC +0.7 AFL +0.9 true lambda 0.969 shown AFR 14.50 | boost AFC +0.0 AFL +0.0 true lambda 0.829 shown AFR 12.18
+    cell 4 (14.7) 2 % higher     cruise AFC +0.8 AFL +0.0 true lambda 0.979 shown AFR 14.50 | boost AFC +0.0 AFL +0.0 true lambda 0.829 shown AFR 12.18
+    cell 5 (15.2) 2 % higher     cruise AFC +0.0 AFL +0.0 true lambda 0.986 shown AFR 14.50 | boost AFC +0.0 AFL +0.0 true lambda 0.829 shown AFR 12.18
+    cell 6 (16.2) 2 % higher     cruise AFC +0.0 AFL +0.0 true lambda 0.986 shown AFR 14.50 | boost AFC +0.0 AFL +0.0 true lambda 0.829 shown AFR 12.18
+    all cells 2 % higher         cruise AFC +0.8 AFL +1.0 true lambda 0.967 shown AFR 14.50 | boost AFC +0.0 AFL +0.0 true lambda 0.829 shown AFR 12.43
+    all cells 2 % lower          cruise AFC -0.8 AFL -1.3 true lambda 1.007 shown AFR 14.50 | boost AFC +0.0 AFL +0.0 true lambda 0.829 shown AFR 11.94
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, cell 14.19 two % higher: true lambda in cruise 0.969 instead of 0.986. Cell 14.70: 0.979. All cells: 0.967.
+- OBSERVED: the logged AFR in cruise stays at 14.50 in every case, so the log does not show the error.
+- OBSERVED, cell 12.17: logged AFR in boost 12.42 instead of 12.18, true mixture the same.
+- OBSERVED: cells from 15.2 up changed nothing in these two places.
+- OBSERVED: the curve is the same in 20.19e and stock.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Cruise here was under 40 g/s, so boost got none of the learned part. Over 40 g/s it would (item 505).
+- Codes that compare front and rear sensor were not looked at.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

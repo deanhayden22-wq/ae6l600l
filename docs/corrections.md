@@ -15664,6 +15664,8 @@ Trace: `disassembly/analysis/tables_by_gear_and_limit_trace.txt`. Script: `scrip
 
 ## 667. Fuel learning is steered by the airflow, injector and closed loop target tables; the "Learning" tables are only borders — **ANSWERS plan row 471; CONFIRMS item 116; 2027-01-01; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
 
+> **Front sensor scaling run since:** item 704.
+
 Trace: `disassembly/analysis/tables_of_the_fuel_learning_trace.txt`. Script: `scripts/trace/emu_what_tables_move_more.py learning`.
 
 * **Nine tables act** in 40 s at 28 g/s: airflow curve, its intake air factor, load compensation, injector flow, per-injector factor, two closed loop target factors, and the coolant and intake air sensor curves.
@@ -16188,3 +16190,21 @@ Trace: `disassembly/analysis/boost_cut_high_ground_edits_trace.txt`. Script: `sc
 * **Why the target does not help:** boost stands 2.4 to 4.5 psi over the target; wastegate duty decides there.
 * **The price of the second edit:** no boost cut on high ground, as the tune has none near sea level.
 * **Without an edit:** no full pedal for over 4 s in 5th above about 2,700 ft and in 4th above about 3,500 ft.
+
+---
+
+## 704. In "Front Oxygen Sensor Scaling" only the two cells around 14.7 move fuel; the rich cells change only the logged AFR — **ANSWERS plan row 509; CLOSES the open point of item 667; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/front_sensor_curve_trace.txt`. Script: `scripts/trace/front_sensor_curve.py`.
+
+| Cell 2 % higher | True lambda in cruise (0.986) | Logged AFR in boost (12.18) |
+|---|---|---|
+| 12.17 | 0.986 | 12.42 |
+| 13.18 | 0.986 | 12.19 |
+| 14.19 | 0.969 | 12.18 |
+| 14.70 | 0.979 | 12.18 |
+| all | 0.967 | 12.43 |
+
+* **Logged AFR in cruise** stays at 14.50 in all cases: closed loop puts it there. Only the wideband shows the error.
+* **To make logged AFR agree with the wideband in boost** edit 11.15 to 13.18 only; that leaves fuel alone.
+* **Leave 14.19 to 15.21 alone.** The curve is stock.
