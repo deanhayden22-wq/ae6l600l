@@ -56187,7 +56187,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32 clamp(max([8444], [8440]+[8798]), 0, 86) unless selector [844C] is 1-3 (0x0BBF98 "
             + "0BC122); complement 0xFFFF8468. Trace: throttle_plate_trace.txt (corrections item 125).");
         count += labelComment(0xFFFF8430L, "plate_target_bench_value",
-            "[UNVERIFIED] f32: used only when [844C] is 1 or 2. No writer. (item 437) Trace: "
+            "[TRACED] f32: used only when [844C] is 1 or 2. No writer. (item 437) Trace: "
             + "cells_without_writer_trace.txt (corrections item 437).");
         count += labelComment(0xFFFF8434L, "plate_target_pedal_copy",
             "[TRACED] f32 copy of [8550] (pedal-table plate target), writer 0x04F2E8 at 04F2F0. Trace: "
@@ -56197,7 +56197,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "normal use. Written by 0x0BBF98. (item 802) Trace: torque_test_copies_trace.txt (corrections "
             + "item 802).");
         count += labelComment(0xFFFF843CL, "plate_target_bench_offset",
-            "[UNVERIFIED] f32: used only when [844C] = 3. No writer. (item 437) Trace: "
+            "[TRACED] f32: used only when [844C] = 3. No writer. (item 437) Trace: "
             + "cells_without_writer_trace.txt (corrections item 437).");
         count += labelComment(0xFFFF8440L, "start_plate_adder",
             "[TRACED] f32 from record 0x0AF130 under a start condition (0x0BC328); 0.0 as shipped (record all "

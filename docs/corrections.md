@@ -16666,3 +16666,16 @@ Trace: `disassembly/analysis/checks_together_trace.txt`. Emulation: `scripts/tra
 - **State tested:** the labels of item 896. After items 897 and 898 only the scripts of items 885 to 898 ran again.
 - **Tool:** `scripts/trace/run_item_checks.py 800 898` runs the scripts of any range of items (about half an hour for all).
 - **Lever:** none.
+
+---
+
+## 899. The 14 RAM cells labelled "no writer" have none through a pointer or an address table either (row 698)
+
+Trace: `disassembly/analysis/bench_cells_no_table_trace.txt`. Emulation: `scripts/trace/emu_bench_cells_no_table.py` (2 checks, all PASS).
+
+**The labels stand.** 14 RAM cells are called "no writer", mostly factory bench switches and their fixed values (item 437).
+
+- **New check:** the ROM holds their addresses 7 times. Each time an instruction loads it directly; no table of addresses contains one (the way item 896 found for other cells).
+- **Runs:** no routine wrote any of them on random states.
+- **So:** they stay 0 after a reset and the switches stay off, as far as the ROM shows. A tool that writes RAM directly is not covered.
+- **Lever:** none.
