@@ -17332,3 +17332,14 @@ Trace: `disassembly/analysis/names_that_clash_trace.txt`. Checks: `scripts/trace
 * **About 77 addresses with two names:** nearly all say the same. Take the names of the tandem line.
 * **The one that contradicts:** `[94B4]`. Take the name from lane4; the function compares two fuel values, no sensor.
 * **After the merge:** choose in `decoded_labels.json`, then `sync_decoded_labels.py --apply`.
+
+---
+
+## 1263. At a warm idle with the air conditioning on the fuel trim is about 5 to 7 % lower and timing the same: compare idles only air conditioning off with off; the "before" for 20.19g — **CAR LOGS; ANSWERS plan rows 1263 and 1266; ADDS to items 910 and 1258; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/idle_with_ac_trace.txt`. Checks: `scripts/trace/idle_with_ac.py` (2, all PASS, and 2 in trim_with_ac.py).
+
+* **On less off in the same log (4 logs):** AFC −2.4 %, AFL −4.7 %, airflow +1.5 g/s, timing +0.1 degrees.
+* **Part goes with airflow, part with standing still.** Why standing differs at equal airflow is open.
+* **Before 20.19g, air conditioning off (20.19e, 41 minutes):** timing 11.9, airflow 3.77 g/s, plate 1.98 %, AFL +1.6 %.
+* **Script for the trims:** `scripts/trace/trim_with_ac.py` (2, all PASS).
