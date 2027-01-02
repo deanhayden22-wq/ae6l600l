@@ -1,0 +1,48 @@
+====================================================================================================================
+WHY P0171 STAYS AWAY AT IDLE
+====================================================================================================================
+Date           : 2027-01-02 (Batch 74 row 540, corrections item 735)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/lean_code_at_idle.py (a list, no pass/fail checks)
+Builds on      : items 328, 731
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 540): total correction was 1.35 for 200 s at idle and no code came: why?
+
+SHORT ANSWER: because the limit is wider at low airflow: 1.38 at idle against 1.27 from 9 g/s on. One dead cylinder needs 1.33, so it stays under it. With 40 % more fuel needed the code comes at idle too, after 71 s.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The two limit tables are read from the ROM. Then the running program at idle air, 3.5 g/s, with five sizes of error, in the setup of item 731.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    lean limit of the total correction by airflow g/s: 0.0: 1.400, 2.3: 1.400, 4.7: 1.369, 7.0: 1.319, 9.4: 1.270, 11.7: 1.265, 14.1: 1.265
+    rich limit of the total correction by airflow g/s: 0.0: 0.600, 2.3: 0.600, 4.7: 0.631, 7.0: 0.681, 9.4: 0.710, 11.7: 0.725, 14.1: 0.730
+    fuel needed x 1.33: after 150 s AFC +9.7 AFL +25.0 total 1.347, code None (airflow 3.54 g/s)
+    fuel needed x 1.40: after 72 s AFC +25.0 AFL +12.8 total 1.403, code (71, 'P0171') (airflow 3.54 g/s)
+    fuel needed x 1.45: after 51 s AFC +25.0 AFL +8.9 total 1.431, code (51, 'P0171') (airflow 3.54 g/s)
+    fuel needed x 0.70: after 150 s AFC -5.9 AFL -25.0 total 0.691, code None (airflow 3.54 g/s)
+    fuel needed x 0.62: after 52 s AFC -25.0 AFL -9.1 total 0.588, code (51, 'P0172') (airflow 3.54 g/s)
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, limits by airflow g/s: 0 to 2.3: 1.40 and 0.60; 4.7: 1.369 and 0.631; 7.0: 1.319 and 0.681; 9.4: 1.270 and 0.710; from 11.7: 1.265 and 0.73.
+- OBSERVED at idle: needs 1.33: none in 150 s; 1.40: P0171 at 71 s; 1.45: at 51 s; 0.70: none; 0.62: P0172 at 51 s.
+- OBSERVED: AFC and AFL stop at 25 % each. At 1.33 AFL alone reaches its limit.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The setup's own codes did not block the test, as item 731 had feared.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

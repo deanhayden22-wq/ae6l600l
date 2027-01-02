@@ -16660,6 +16660,8 @@ Trace: `disassembly/analysis/stuck_switch_slow_trace.txt`. Script: `scripts/trac
 
 ## 731. On three cylinders the engine keeps idling, at 834 rpm with nearly twice the throttle; P0171 comes after 51 s of driving, the misfire code after about 3 to 50 s — **ANSWERS plan row 536; COMPLETES item 725; 2027-01-02; SINGLE READER; EMULATION WITH ENGINE MODELS**
 
+> **P0171 at idle:** the limit is wider there, 38 %: item 735.
+
 Trace: `disassembly/analysis/dead_cylinder_idle_codes_trace.txt`. Script: `scripts/trace/dead_cylinder_idle_codes.py`.
 
 | | Misfire code after about | P0171 after |
@@ -16713,3 +16715,20 @@ Trace: `disassembly/analysis/zero_tables_rare_states_trace.txt`. Script: `script
 * **Possible use:** if a hot or cold start ever takes too long, `0x0AF130` gives air at one coolant temperature without touching the idle. No start in the logs calls for it, so this is no proposal.
 * **Faults, launch control, low IAM, hot engine:** nothing beyond the four tables of item 719.
 * **Not run:** high ground and the rev limit.
+
+---
+
+## 735. At idle a mixture code needs 38 % of correction, from 9 g/s only 27 %: that is why one dead cylinder gives no P0171 at idle — **ANSWERS plan row 540; CLOSES the open point of item 731; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/lean_code_at_idle_trace.txt`. Script: `scripts/trace/lean_code_at_idle.py`.
+
+| Airflow g/s | P0171 over | P0172 under |
+|---|---|---|
+| up to 2.3 | +40 % | −40 % |
+| 4.7 | +37 % | −37 % |
+| 7.0 | +32 % | −32 % |
+| 9.4 | +27 % | −29 % |
+| 11.7 and more | +27 % | −27 % |
+
+* **Total correction** is AFC + AFL. Tables `0x0AB56C` and `0x0AB580`.
+* **For the car:** a leak or a dead cylinder that only shows at idle can go on for long without a code. Look at AFC + AFL at idle now and then: over ±10 % is worth a search.
