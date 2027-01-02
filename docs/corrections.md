@@ -16394,7 +16394,7 @@ Trace: `disassembly/analysis/shift_cam_cells_trace.txt`. Checks: `scripts/trace/
 * **Proof:** 20.18 and 20.18a differ only in the cam maps (and checksum): 15.0 knocks per 1000 rows (29) became 0.5 (1).
 * **All tunes:** map at 18° or more 10.6, under 14° 0.3; the same in cool and hot air.
 * **So it is already solved** in every tune since 20.18a.
-* **20.19e and 20.19f** ask for 14 to 15° there again: 1.8 per 1000 rows, 3 knocks (range 0 to 4.1). Not certain, worth watching. 20.19g does so only from 2500 rpm up.
+* **20.19e and 20.19f** ask for 14 to 15° there again: 1.8 per 1000 rows, 3 knocks (range 0 to 4.1). Not certain, worth watching. *(Item 981: counted by gear change 2 of 91, no sign of harm.)* 20.19g does so only from 2500 rpm up.
 * **Same cells on the highway:** 118 minutes over 60 mph against 10 minutes of shifts.
 
 ---
@@ -16553,3 +16553,15 @@ Trace: `disassembly/analysis/check_19g_trace.txt`. Checks: `scripts/check_19g.py
 * **Stop sign:** line 2 "LEANER than forecast" at 2.8 to 3.55 V, or two FLKC steps in the added timing zone.
 * **Three files carry the name 20.19g;** cam, airflow and timing are the same in all three.
 * **Tested** with the edits written into real rows. No real log of 20.19g exists yet.
+
+---
+
+## 981. The cam result holds when drives are counted: 10 of 83 gear changes knocked with 20.18, 1 of 101 with 20.18a, and chance gives that in 0.03 %; up to 15 degrees in those cells is as good as 11 — **CAR LOGS AND BINS; ANSWERS plan row 781; CONFIRMS AND NARROWS item 968; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/cam_by_drives_trace.txt`. Checks: `scripts/trace/cam_by_drives.py` (6, all PASS).
+
+* **One change counted once:** 20.18 12 % (10 of 83), 20.18a 1 % (1 of 101). The 29 steps of item 968 were 10 events.
+* **Not one bad drive:** 4 of 7 logs against 1 of 21. Shuffling whole logs gives it in 0.03 %.
+* **By what the map asks for:** 9 to 12° 0.8 %, 12 to 15° 1.4 %, 18° and more 9.4 %. Only 10 changes between 15 and 18°.
+* **20.19e and f** (14°): 2 of 91, no sign of harm.
+* **To prove a new map** takes about 98 changes through these cells, roughly 20 logs.

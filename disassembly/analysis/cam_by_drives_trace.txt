@@ -1,0 +1,40 @@
+====================================================================================================================
+HOW SURE IS THE CAM RESULT WHEN WHOLE DRIVES ARE COUNTED?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 91 row 781, corrections item 981)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Item 968 counted rows and knock steps. Here one gear change counts once, whether it holds one step or five, and whole logs are shuffled between the tunes.
+Builds on      : items 964, 966, 968
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 781): could one bad drive, the road or the weather have made it?
+
+NO. IT HOLDS.
+  1. GEAR CHANGES THROUGH THE CELLS: with 20.18 10 of 83 knocked (12 %), with 20.18a 1 of 101 (1 %). The 29 knock steps of item 968 were 10 events.
+  2. NOT ONE BAD DRIVE: 4 of the 7 logs of 20.18 have knocking changes, 1 of the 21 of 20.18a.
+  3. WHOLE LOGS DEALT OUT AT RANDOM give as big a difference in 0.03 % of 20,000 deals.
+  4. EQUAL LOAD AND INTAKE AIR: at the rate of 20.18 the later tune would have had 7.5; it had 1.
+  5. ALL TUNES by what the map asks for there: 9 to 12 degrees 0.8 % of 264 changes, 12 to 15 degrees 1.4 % of 144, 18 to 21 degrees 9.4 % of 329.
+  6. 20.19e AND f, which went back to about 14 degrees: 2 of 91 (2.2 %). So many or more come by chance in 23 % at the rate of 20.18a. So no sign of harm so far.
+
+FOR THE NEXT CAM EDIT: up to about 15 degrees in these cells is safe as far as 144 changes can tell; between 15 and 18 there are only 10 changes; at 18 and more it knocks. To be sure that a new map has less than a quarter of the old rate takes about 98 changes through the cells, roughly 20 logs.
+OBSERVED: logs and bins.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/cam_by_drives.py)
+====================================================================================================================
+    V1 PASS gear changes that pass the cells: 20.18 83, 10 with a knock (12.0%); 20.18a 101, 1 (1.0%)
+    V2 PASS by log, knocking of all: 20.18 6/41, 1/9, 0/2, 0/2, 1/4, 0/1, 2/24; 20.18a 0/1, 0/2, 0/2, 0/1, 0/1, 0/2, 0/1, 0/4, 0/2, 0/13, 0/7, 0/4, 0/10, 0/12, 0/4, 0/7, 0/4, 0/2, 0/2, 0/1, 1/19
+    V3 PASS whole logs dealt out again at random: as big a difference in 0.03% of 20000 deals (7 and 21 logs)
+    V4 PASS at equal load and intake air 20.18a would have had 7.5 knocking changes at the rate of 20.18, it had 1 (80 changes in 15 cells)
+    V5 PASS by the cam the map asks for: 9 to 12 degrees 2 of 264 (0.8%, 56 logs), 12 to 15 degrees 2 of 144 (1.4%, 53 logs), 15 to 18 degrees 0 of 10 (0.0%, 8 logs), 18 to 21 degrees 31 of 329 (9.4%, 25 logs)
+         by tune: 20.19c 1/192 at 11, 20.19e 2/79 at 14, 20.19f 0/12 at 14, 20.11 1/13 at 22, 20.12 3/81 at 21, 20.13 6/33 at 21, 20.14 6/35 at 21, 20.15 1/48 at 21, 20.16 3/16 at 22, 20.17 0/15 at 21, 20.18 10/83 at 21, 20.18a 1/101 at 11, 20.19 0/24 at 11
+    V6 PASS 20.19e and f: 2 of 91 (2.2%); at the rate of 20.18a so many or more by chance 23%; to rule out a quarter of the rate of 20.18 takes 98 gear changes through these cells without a knock, 20 logs
+    ALL PASS 6
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
