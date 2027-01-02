@@ -16022,3 +16022,14 @@ Trace: `disassembly/analysis/front_sensor_wideband_trace.txt`. Checks: `scripts/
 * **Floor:** the AFR column stops at 11.14. The wideband then reads 11.4 in the middle (10.8 to 12.0). At full pedal use `wbo2`.
 * **Delay:** the wideband is 160 ms later at 2 to 6 g/s, 80 at 6 to 12, 40 at 12 to 20, under one row above.
 * **No sign of an exhaust leak:** +0.14 at low flow.
+
+---
+
+## 936. The car uses fuel at 19.4 mpg over all logs, 24 to 25 at steady 30 to 75 mph and 18 at 87; open loop costs 6 % of all fuel, the richer aim after cuts 1 % — **CAR LOGS; ANSWERS plan row 736; FOLLOWS items 928 and 932; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/where_fuel_goes_trace.txt`. Checks: `scripts/trace/where_fuel_goes.py` (3, all PASS).
+
+* **Steady speed:** 24 to 25 mpg from 30 to 75 mph, 22.3 at 75 to 80, 19.6 at 80 to 85, 18.2 at 85 to 90.
+* **Extra fuel over 14.7:** open loop 5.9 % of all fuel, half of it at a load under 1.2; richer aim after cuts 0.9 %; warm-up 0.2 %; the second after a cut nothing.
+* **By tune:** 23.1 to 23.8 mpg at steady 65 to 75 mph from 20.16 to 20.19e, 25.6 in May. Roads, weather and the airflow curve differ, so this does not rank the tunes.
+* **Limits:** fuel = airflow over mixture; with 10 % ethanol all numbers are about 4 % lower; hills and wind not taken out.
