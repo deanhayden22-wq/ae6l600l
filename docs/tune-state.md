@@ -1086,7 +1086,10 @@ minute and nothing deeper than -1.4 (19e: 0.43, one -4.2). Not worked: >= 0.4. B
   against 800/1200/1600/1900/2200/2600/3000/3300/3700/4000/4400/4800/5200/5550/5900/6200/6600/7000 on Cruise, with
   identical data. Not fixed yet; goes in 19f.
 
-### 20.19f -> 20.19g — BUILT 2027-01-01, NOT FLASHED
+### 20.19f -> 20.19g — FLASHED, first log 2027-01-02 (date assumed)
+
+**First log:** the final file is on the car (requested torque matches it in 120 of 120 rows the mid-range edit changed). Two single FBKC steps of -1.4, FLKC 0. Peak 17.8 psi. Extra fuel after a cut at 7 %: leanest 15.1 after 1 s,
+so it stays. No full-pedal pull, no highway; the coolant never got hot enough to test the fans. Full entry in `logs/REVIEW_LOG.md`.
 
 Eight edits Dean chose on 2027-01-01 and 02, in four steps. The first three: [20.19g tune proposal](https://claude.ai/artifact/Ldpd2xqkKdXZZRE2xgoT4t). The next two: [low-end changes](https://claude.ai/artifact/2bJHPMAfNXjEe5NxCrdsd9). The fans and the fuel after a cut Dean edited in ECUFlash the same evening. The last: [mid-range pedal](https://claude.ai/artifact/RPKKbjZWRxh6PupwiyXnXq).
 **Four files have had this name; flash only the last.** Current: sha256 `2434179d4b430fdb`..., "Requested Torque (Accelerator Pedal) SI-DRIVE Sport" at 3600 rpm x 44 % reads **316.5** and "Extra Fuel After Fuel Cut" reads **7**.
