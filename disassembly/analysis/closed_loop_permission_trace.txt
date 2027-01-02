@@ -60,7 +60,7 @@ THE QUESTION (analysis-plan row 25): the full list of conditions that let closed
     * Injectors back to state 8: median 0.80 s, 90 % within 0.92 s in two logs, as the "throttle opened" row says.  In the 8-2 log
       the median is 2.0 s; not explained here (closed-pedal returns would do it).
 
-  0x033DBE writes [77F4], which stays 0: its table 0x0ACE8C is zero, and it needs over 10,000 rpm [Z1].
+  0x033DBE writes [77F4], which stays 0: its table 0x0ACE8C is zero, and its two rpm flags are never 1 together (item 1155) [Z1].
 
 NOT ESTABLISHED
   * What [7D10] / [7D11], [7BB0]'s tests on this car, and bit 3 of [61F4] stand for; which diagnostics own [A56B] and [ACF0].

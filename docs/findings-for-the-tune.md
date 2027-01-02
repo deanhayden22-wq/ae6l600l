@@ -38,6 +38,7 @@ After the edit, before the flash: `python scripts/check_tune.py "rom/NEW.bin"` n
 | Timing under load | "Knock Correction Advance Max" x IAM is added on top of the base map; the "Per Gear" timing tables are multiplied by 0 (128, 297). For less timing in 5th only, `0x0D2D48` at −0.12 works; at 1.0 it ADDS 9 to 13° (524) |
 | Cylinder 4 | gets up to 1.05° more timing than the log shows, at 1600 rpm / load 1.0 and 4000 rpm / load 1.8; factory setting (441) |
 | FLKC | one cell at −3.8° inside the IAM window clears the whole learned table and restarts IAM (243) |
+| FLKC window | learns only from 1600 to 6400 rpm and load 1.30 to 3.5; knock above that shows in FBKC and in the knock counts, not in FLKC (1155) |
 | "Tau Input A Rising Load Activation" (`0x0CD6E6`) | no load axis: row 2 is normal driving, row 3 is with both tumble valves shut, row 1 is never used (433) |
 | "CL Fueling Target Compensation" | table A (`0x0D14D0`) works, table B (`0x0D1740`) does nothing (345, 356) |
 | Tip-in | the B tables are used, never the A tables (121) |

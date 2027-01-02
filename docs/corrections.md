@@ -9584,7 +9584,7 @@ Named 7 functions and 2 cells (cluster `gearbox_cut`). Nothing here needs a log.
   tune, −11.75 stock. Inside them −4.0 and −11.4 both arm it [E4]. The −11.45 in the logs is FBKC (5-30, 6-15, 6-21), not FLKC.
 * **Reading logs:** going from −3 to 0 can be this wipe, and with IAM restarting at 1.0 it does not show in the IAM
   column. 172 logs: lowest FLKC −3.0 (some of the owner's logs may not be on this machine); one event that fits (4-24, rev 20.8, 5523 rpm, load 3.28); inferred, the cells were not read.
-* `[8068]` is always 1.0; `0x0458A0` / `0x046104` only check the kept records at key-on; `0x046A4A` is the learned table's rpm / load window.
+* `[8068]` is always 1.0 up to 20.19c (two numbers a tune may change, items 625, 1155); `0x0458A0` / `0x046104` only check the kept records at key-on; `0x046A4A` is the learned table's rpm / load window.
 
 Worth a log: byte `0xFFFF3244` and f32 `0xFFFF323C` beside FLKC and IAM. Named 10 functions and 2 cells (cluster `knock_wipe`).
 
@@ -10040,8 +10040,8 @@ Named 15 functions and 2 cells (cluster `air_pump_checks`). Optional log, warm a
 
 * **Dip:** "Min Primary Base Enrichment 1 Cruise" gives 11 % at −10 °C (14 °F), 27 % at −20 °C and 30 % at 0 °C (load 0.6; the same dip in every load column). The
   Non-Cruise table is smooth: 34, 29, 26 %. Same in stock, 20.19c and 20.19e. Other cold terms add to it. The coldest coolant in the logs is 2 °C, so no log covers it.
-* **Fine knock learning window** (`0x045F9A`, "Rough Correction Range"): 1800 to 6550 rpm and load 1.0 to 3.95 in the tune, 1600 to 5500 and 1.0 to 2.95 in stock.
-  Outside it FLKC cannot move.
+* **Window of IAM learning, not of FLKC (corrected by item 1155)** (`0x045F9A`, "Rough Correction Range"): 1800 to 6550 rpm and load 1.0 to 3.95 in the tune, 1600 to 5500 and 1.0 to 2.95 in stock.
+  FLKC has its own window, `0x046A4A`: 1600 to 6350 rpm, load 1.30 to 3.45 in 20.19c.
 * `0x03817C` is dead: it never allows the idle correction `0x0382C2` (window 0/0). `0x03CBB4` is the scan tool's one-injector cut, pedal closed only.
 * `0x042DB8`, `0x038CA6` clear the idle trims of item 225; `0x03C238`..`0x03C314` belong to the throttle-fault cut of item 223.
 
@@ -17000,3 +17000,14 @@ Trace: `disassembly/analysis/constants_sides_trace.txt`. Checks: `scripts/trace/
 * **974 of 1,249** statements "cell over / under its number" in `docs/constants/` hold just under, on and just over the number. None is wrong. 275 were not reached.
 * **11 of 11** hand-written notes hold in a full up and down movement.
 * `python3 scripts/trace/constants_sides.py` repeats it all in about 10 minutes; with `20` it takes every 20th statement.
+
+---
+
+## 1155. Fine knock learning works from 1600 to 6350 rpm at load 1.30 to 3.45; the window item 276 gave it belongs to IAM; 36 of 46 functions read blind agree — **CORRECTS item 276; EMULATION; ANSWERS plan row 956; 2027-01-02; TWO BLIND READERS, DIFFERENCES RUN**
+
+Trace: `disassembly/analysis/blind_rest_tuned_trace.txt`. Checks: `scripts/trace/blind_rest_tuned.py`.
+
+* **FLKC learns from 1600 to 6350 rpm at load 1.30 to 3.45** in 20.19c (`0x046A4A`, "Fine Correction Range"). The window of item 276 (1800 to 6550 rpm, load 1.0 to 3.95) is that of IAM (`0x045F9A`, "Rough Correction Range").
+* **Reading a log:** knock above 6400 rpm or load 3.5 shows in FBKC only. It is not written into the learned table.
+* **36 of 46** functions agree. Nine were thin and are completed.
+* The exhaust temperature estimate `[79A8]` takes about half a minute at full load.

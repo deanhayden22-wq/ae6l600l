@@ -26212,10 +26212,10 @@
    "address": "0x033DBE",
    "kind": "function",
    "name": "write_77F4_always_0",
-   "comment": "[77F4] := 0 on every reachable call (zero table 0x0ACE8C, gate at 10,000 rpm). (item 220)",
-   "trace": "disassembly/analysis/closed_loop_permission_trace.txt",
-   "item": 220,
-   "cluster": "closed_loop_permission",
+   "comment": "[77F4] := 0 on every call: zero table 0x0ACE8C, and [786C] (10,000 rpm and over) and [786D] (under 10,000) would both have to be 1. (items 220, 1155) (item 1155)",
+   "trace": "disassembly/analysis/blind_rest_tuned_trace.txt",
+   "item": 1155,
+   "cluster": "blind_rest_tuned",
    "decoded_name": "write_77F4_always_0"
   },
   {
@@ -27122,10 +27122,10 @@
    "address": "0x03700A",
    "kind": "function",
    "name": "hot_enrichment_gates",
-   "comment": "[7A3D] coolant 101 on / 100 off, [7A3C] throttle opening over record 0x0AD0F0(rpm), [7A3E] rpm. (item 229)",
-   "trace": "disassembly/analysis/vapour_fuel_hot_enrichment_trace.txt",
-   "item": 229,
-   "cluster": "vapour_fuel_hot_enrichment",
+   "comment": "[7A3D] coolant 101 on / 100 off; [7A3C] throttle opening on over record 0x0AD0F0(rpm), off only under 8.96; [7A3E] rpm, always 1. (items 229, 1155) (item 1155)",
+   "trace": "disassembly/analysis/blind_rest_tuned_trace.txt",
+   "item": 1155,
+   "cluster": "blind_rest_tuned",
    "decoded_name": "hot_enrichment_gates"
   },
   {
@@ -27162,10 +27162,10 @@
    "address": "0x037492",
    "kind": "function",
    "name": "vapour_flow_lag_gain_7A58",
-   "comment": "[7A58] = 0.5 or 0.25. (item 229)",
-   "trace": "disassembly/analysis/vapour_fuel_hot_enrichment_trace.txt",
-   "item": 229,
-   "cluster": "vapour_fuel_hot_enrichment",
+   "comment": "[7A58] = 0.25; 0.5 only while the flow target falls, within 16 passes of a quick load drop [63FC] < -0.05. (items 229, 1155) (item 1155)",
+   "trace": "disassembly/analysis/blind_rest_tuned_trace.txt",
+   "item": 1155,
+   "cluster": "blind_rest_tuned",
    "decoded_name": "vapour_flow_lag_gain_7A58"
   },
   {
@@ -28722,10 +28722,10 @@
    "address": "0x03CABE",
    "kind": "function",
    "name": "gearbox_cut_cylinder_bytes",
-   "comment": "[7D2F]..[7D32]: cut byte per cylinder. (item 242)",
-   "trace": "disassembly/analysis/gearbox_cylinder_cut_trace.txt",
-   "item": 242,
-   "cluster": "gearbox_cut",
+   "comment": "[7D2F]..[7D32]: cut byte per cylinder from two bits each of [7D42]; with the same pattern successive calls swap between odd and even bits. Automatic only. (items 242, 1155) (item 1155)",
+   "trace": "disassembly/analysis/blind_rest_tuned_trace.txt",
+   "item": 1155,
+   "cluster": "blind_rest_tuned",
    "decoded_name": "gearbox_cut_cylinder_bytes"
   },
   {
@@ -28852,10 +28852,10 @@
    "address": "0x04248C",
    "kind": "function",
    "name": "tip_in_timing_factor_8068",
-   "comment": "[8068] := 1.0 in every state. (item 243)",
-   "trace": "disassembly/analysis/knock_learning_first_run_trace.txt",
-   "item": 243,
-   "cluster": "knock_wipe",
+   "comment": "[8068] := 0x0D2C9C, after 32 calls with [6254] = 0 0x0D2CA4 (manual car), only while bit 1 of [8075] is set; else it holds. Both 1.0 up to 20.19c. (items 243, 625, 1155) (item 1155)",
+   "trace": "disassembly/analysis/blind_rest_tuned_trace.txt",
+   "item": 1155,
+   "cluster": "blind_rest_tuned",
    "decoded_name": "tip_in_timing_factor_8068"
   },
   {
@@ -29562,10 +29562,10 @@
    "address": "0x03E2BC",
    "kind": "function",
    "name": "leak_test_out1_soak",
-   "comment": "Output [7E58] from request [ACDD] or [A56B]; held off while [AC6C] < -38.3 until > -36.96. Called on the [8EDC] = 0xFF path. (item 253)",
-   "trace": "disassembly/analysis/tank_pressure_pair_trace.txt",
-   "item": 253,
-   "cluster": "tank_pressure_pair",
+   "comment": "Output [7E58] from request [ACDD] or [A56B]; held off while [AC6C] < -38.3 until > -36.96, and while the tank pressure sensor fault [9723] is set. Called on the [8EDC] = 0xFF path. (items 253, 1155) (item 1155)",
+   "trace": "disassembly/analysis/blind_rest_tuned_trace.txt",
+   "item": 1155,
+   "cluster": "blind_rest_tuned",
    "decoded_name": "leak_test_out1_soak"
   },
   {
@@ -29582,10 +29582,10 @@
    "address": "0x03E4C4",
    "kind": "function",
    "name": "leak_test_out2_soak",
-   "comment": "Output [7E60] from request [ACDE]; same pressure limit. Called on the [8EDC] = 0xFF path. (item 253)",
-   "trace": "disassembly/analysis/tank_pressure_pair_trace.txt",
-   "item": 253,
-   "cluster": "tank_pressure_pair",
+   "comment": "Output [7E60] from request [ACDE] only; same pressure limit and sensor fault hold. Called on the [8EDC] = 0xFF path. (items 253, 1155) (item 1155)",
+   "trace": "disassembly/analysis/blind_rest_tuned_trace.txt",
+   "item": 1155,
+   "cluster": "blind_rest_tuned",
    "decoded_name": "leak_test_out2_soak"
   },
   {
@@ -29622,10 +29622,10 @@
    "address": "0x03E6E0",
    "kind": "function",
    "name": "quiet_pressure_store",
-   "comment": "After 78 quiet passes: kept [31F0] := [7E68], [31F8] := [7E64]; fault [9713]: [31F0] := 760. (item 253)",
-   "trace": "disassembly/analysis/tank_pressure_pair_trace.txt",
-   "item": 253,
-   "cluster": "tank_pressure_pair",
+   "comment": "After 78 quiet passes: kept [31F0] := [7E68], [31F8] := [7E64]; fault [9713]: [31F0] := 760 and [31F8] := [7E64] at once. (items 253, 1155) (item 1155)",
+   "trace": "disassembly/analysis/blind_rest_tuned_trace.txt",
+   "item": 1155,
+   "cluster": "blind_rest_tuned",
    "decoded_name": "quiet_pressure_store"
   },
   {
@@ -31481,12 +31481,12 @@
   {
    "address": "0x045F9A",
    "kind": "function",
-   "name": "flkc_rpm_load_window",
-   "comment": "[8287..828A]: rpm and load inside \"Rough Correction Range\", with hysteresis. (item 276)",
-   "trace": "disassembly/analysis/unread_tuned_branches_trace.txt",
-   "item": 276,
-   "cluster": "unread_tuned_branches",
-   "decoded_name": "flkc_rpm_load_window"
+   "name": "iam_rpm_load_window",
+   "comment": "[8287..828A] -> [8277]: rpm and load window of IAM learning (\"Rough Correction Range\"), with hysteresis. The FLKC window is 0x046A4A. (items 276, 1155) (item 1155)",
+   "trace": "disassembly/analysis/blind_rest_tuned_trace.txt",
+   "item": 1155,
+   "cluster": "blind_rest_tuned",
+   "decoded_name": "iam_rpm_load_window"
   },
   {
    "address": "0xFFFF73A4",
@@ -59942,10 +59942,10 @@
    "address": "0x036848",
    "kind": "function",
    "name": "exhaust_temp_estimate",
-   "comment": "Estimate from load, rpm, timing held back and enrichment on/off; two lags [79A4], [79A8]. 128 ms. (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
+   "comment": "Exhaust temperature estimate from load, rpm, timing held back and enrichment: [79A4] follows in a few seconds (maps 0x0AD998 up, 0x0AD9B4 down), [79A8] 1 % per 128 ms: about half a minute. (items 409, 1155) (item 1155)",
+   "trace": "disassembly/analysis/blind_rest_tuned_trace.txt",
+   "item": 1155,
+   "cluster": "blind_rest_tuned",
    "decoded_name": "exhaust_temp_estimate"
   },
   {
@@ -61422,10 +61422,10 @@
    "address": "0xFFFF8068",
    "kind": "ram",
    "name": "tip_in_factor_8068",
-   "comment": "f32, always 1.0. (item 411)",
-   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
-   "item": 411,
-   "cluster": "names_knock_timing",
+   "comment": "f32, factor of the tip-in timing pull: 0x0D2C9C or 0x0D2CA4, 1.0 in stock and 20.19c; a tune may change it. (items 411, 625, 1155) (item 1155)",
+   "trace": "disassembly/analysis/blind_rest_tuned_trace.txt",
+   "item": 1155,
+   "cluster": "blind_rest_tuned",
    "decoded_name": "tip_in_factor_8068"
   },
   {
