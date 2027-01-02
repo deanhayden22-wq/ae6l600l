@@ -50006,10 +50006,10 @@
    "address": "0x00ADD6",
    "kind": "function",
    "name": "chip_registers_recheck",
-   "comment": "Running (list 0x00E1B0): compares the registers with their proper values and puts them back. (item 365)",
-   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
-   "item": 365,
-   "cluster": "chip_register_recheck",
+   "comment": "Running (list 0x00E1B0): compares the registers with their proper values and puts them back, about every 1 to 4 ms. (item 1722)",
+   "trace": "disassembly/analysis/chip_registers_how_often_trace.txt",
+   "item": 1722,
+   "cluster": "chip_registers_how_often",
    "decoded_name": "chip_registers_recheck"
   },
   {

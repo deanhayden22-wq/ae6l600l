@@ -1350,7 +1350,7 @@ the journal on another model. About 3 hours.
 | 1714 | **Does one lost crank tooth cut, retard or set a code?** (batch 107) | crank decoder (items 297, 303), misfire windows (item 335) | one window then reads 818 in place of 3000 rpm; whether the decoder stops it first was not run |
 | 1715 | **The second and third tip-in timing pull in a row** (batch 107) | `[805C]`, item 224 and the count that shrinks the pull | read from bytes only, never run; on and off the pedal in traffic is exactly this case |
 | 1716 | **What each fault mode looks like in an ordinary log** (batch 107) | effects of item 300 and 138, seen only through the columns of `logs/logcfg.txt` | codes are not logged: which modes can be told from knock, a lean moment or a weak pull, and which not |
-| 1717 | **How often the chip registers are checked again** (batch 107) | `0x00E1B0` and its callers, item 365 | left open there; says how long a disturbed output could stay wrong |
+| 1717 | ✓ **How often the chip registers are checked again** — done 2027-01-02 (batch 107) | `0x00E1B0` and its callers, item 365 | item 1722: about every 1 ms at idle and 4 ms at 7000 rpm; switched outputs are rewritten every 4 to 128 ms. An output wrong for seconds has another cause |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

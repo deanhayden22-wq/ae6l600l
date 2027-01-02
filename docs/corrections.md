@@ -11286,7 +11286,7 @@ Trace: `disassembly/analysis/chip_register_recheck_trace.txt`. Emulation: `scrip
 * **Timers:** eight timers must stay within 14 counts (56 us) of the main one, or the program stops and the watchdog restarts the ECU. All share one clock, so only a chip fault can do that (inferred).
 * **For tuning: nothing here.**
 
-Named 19 functions (cluster `chip_register_recheck`). No lever. Not established: how often `0x00E1B0` runs it.
+Named 19 functions (cluster `chip_register_recheck`). No lever. How often `0x00E1B0` runs it: item 1722.
 
 ---
 
@@ -21570,3 +21570,17 @@ Lowest speed after a warm start, rpm (797 with nothing wrong):
 * **Do not clear codes before the repair:** it empties the learned air and makes the next warm start the worst one.
 
 Not established: real dirt takes less air as the plate opens, so the car will do somewhat better than the model. No log of this car shows too little air.
+
+---
+
+## 1722. A disturbed chip register is put right within about 1 ms at idle and 4 ms at 7000 rpm, a switched output within 128 ms (2027-01-02)
+
+Row 1717; answers what item 365 left open. `disassembly/analysis/chip_registers_how_often_trace.txt`, `scripts/trace/chip_registers_how_often.py` (3 checks, all pass).
+
+* **Settings:** one round of the idle loop `0x00E1B0` puts back every bit of 78 of 95 registers. The other 17 hold flags or current work; no bit the start-up sets in them stays wrong.
+* **How often:** no fixed rate. About 1 ms at idle and 4 ms at 7000 rpm, estimated from item 457.
+* **Outputs are written again even when nothing changed:** throttle motor duty every 2 ms, intake cam valves and fuel pump every 16 ms, other switched outputs every 4 to 128 ms.
+* **Inferred:** a disturbed wastegate edge costs up to 0.26 s, an injector or coil edge one firing.
+* **For the tune:** nothing. An output that is wrong for seconds has another cause.
+
+---
