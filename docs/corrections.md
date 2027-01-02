@@ -15730,3 +15730,16 @@ Trace: `disassembly/analysis/second_read_torque_request_trace.txt`. Checks: `scr
 * **Cruise control was on once:** 7-12 20.18, 3 minutes at 58 to 62 mph. It asked for 20 to 290 and used up to 2 psi of boost on a hill.
 * **Same maps as with the pedal:** timing within 0.2°, mixture within 0.1, cam within 0.1° at the same rpm and load. The 20° coasting plateau does not apply.
 * **In a log:** request over 20 with the pedal at 0 means cruise control. Those rows count for judging maps.
+
+---
+
+## 912. The cam follows its map within 2 degrees in 93 % of driving rows, needs 0.4 to 0.5 s for a big rise, and starts every upshift from 0: about 0.7 s of each gear runs with too little cam — **CAR LOGS; ANSWERS plan row 712; CONFIRMS items 127 and 140 on the car; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_cam_follow_trace.txt`. Checks: `scripts/trace/second_read_cam_follow.py` (5, all PASS).
+
+* **Normal driving:** 93 % of 858,688 warm rows within 2° of the map.
+* **A big rise** takes 0.4 to 0.5 s, the first 0.16 to 0.2 s without any movement. A fall takes 0.16 to 0.28 s.
+* **After an upshift or tip-in** the cam starts from 0, because the target is 0 with the pedal released. At full pedal it is 12° short at first, 8° after 0.4 s, 3° after 0.6 s.
+* **Later in a pull** it follows within 2.6°; where the map falls (4000 to 4750 rpm) it stands 1 to 2° above.
+* **Cold:** parked in every row under 60 °C coolant, following from 64 °C. **Limit of item 140:** never near (5.0 s at most, 8 s needed).
+* **For the tune:** leave the first 0.8 s after a shift out when judging a cam edit.
