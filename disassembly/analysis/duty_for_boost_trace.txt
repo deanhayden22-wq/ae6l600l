@@ -1,0 +1,62 @@
+====================================================================================================================
+DOES THE SAME BOOST NEED THE SAME WASTEGATE DUTY ALL YEAR?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 87 row 756, corrections item 956)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 296 pulls of 21 days over 18 psi absolute. The plan was to compare boost at equal duty. That cannot work: the ECU adds duty when boost is short, so more duty goes with LESS boost in the logs (-2.1 psi for 10 points). Two other measures took its place, each with a level for every day: pressure at equal airflow and rpm (air that is measured and then lost lowers it), and how fast boost climbs while the duty stays over 70 and boost is under its target (a tired turbo lowers it).
+Builds on      : items 905, 921, 951, 952
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 756): is there a boost leak or a tired turbo, which item 952 could not rule out?
+
+NO SIGN OF EITHER.
+  1. BOOST LEAK: pressure at equal airflow is 0.4 psi lower in November and December than in May to July, uncertainty 0.5. 12-9 alone is +0.2. 11-28 has only 4 pulls (-0.9).
+  2. TURBO: with the duty held high boost climbs 2.5 psi a second in the middle. December against May to July: -0.2, uncertainty 0.6. The one December day (10 pulls) is -0.1 with an uncertainty of 0.2 from its own pulls. Air temperature, rpm, rpm gain and plate are taken into account.
+  3. ITEM 952 left a loss of up to 18 % open. This measure uses 243 pulls instead of single rises and narrows it: the December day itself is 4 % slower at most guess, and 12 % is the far end of what fits.
+  4. DUTY IS NO HEALTH SIGN in this car: it shows what the ECU wanted, not what the turbo needed. Taken at face value it would have shown a loss of 6 psi in winter that is not there.
+
+OBSERVED: logs. INFERRED: duty over 70 taken as the wastegate nearly shut. NOT SETTLED: only one winter day has enough pulls; the three reference pulls of item 952 are still the best check.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/duty_for_boost.py)
+====================================================================================================================
+       leak: 3210 rows, 296 pulls, 21 days; 97 % explained, rest 0.8; for each step: airflow / 50 g/s +7.53, rpm / 1000 +3.40, rpm squared -1.36, air temperature / 10 F +0.14, plate / 10 +0.06, rise, psi in 0.4 s -0.40
+       climb: 1746 rows, 243 pulls, 19 days; 81 % explained, rest 0.9; for each step: pressure / 10 -12.62, squared -3.11, rpm / 1000 +4.08, squared -2.58, rpm x pressure +8.29, rpm gain / 300 a s -0.24, air temperature / 10 F -0.23, plate / 10 +0.68
+       duty: 3210 rows, 296 pulls, 21 days; 68 % explained, rest 2.6; for each step: duty / 10 -2.05, rpm / 1000 +24.29, rpm squared -2.79, air temperature / 10 F -1.09, plate / 10 +1.10, rise, psi in 0.4 s -1.75
+       day: pressure for the same airflow, psi (a leak lowers it) | how fast boost climbs with the wastegate shut, psi a second (a tired turbo lowers it); against the middle day, uncertainty, pulls
+         5-10                        -4.2  1.8 ( 4)
+         5-11      +0.1  0.4 ( 7)    +0.9  0.5 ( 5)
+         5-17      +0.9  0.1 (46)    +0.3  0.2 (25)
+         5-22      +0.5  0.1 (24)    +0.3  0.2 (15)
+         5-23      -0.2  0.2 (26)    +0.7  0.2 (14)
+         5-25      +1.7  0.2 ( 4)
+         5-28      +0.7  0.2 (19)    +0.4  0.3 (12)
+         5-30      -2.2  1.2 ( 6)
+         6-3       +0.7  0.2 ( 4)    -0.1  0.2 ( 4)
+         7-12      -0.5  0.2 ( 9)    +0.4  0.2 (21)
+         7-15      -0.2  0.2 ( 5)    -0.3  0.4 (10)
+         7-16                        -0.5  0.3 ( 4)
+         7-17      -0.1  0.1 (23)    -0.1  0.2 (20)
+         7-18      -0.1  0.1 (39)    +0.1  0.1 (32)
+         7-19      +0.2  0.2 (26)    +0.0  0.2 (18)
+         7-26      +0.0  0.6 ( 5)
+         8-2       -0.0  0.2 ( 6)    -0.2  0.3 ( 8)
+         8-4       -0.3  0.1 (10)    -0.5  0.2 (17)
+         8-8       +0.3  0.3 ( 6)    +0.2  0.5 ( 5)
+         8-14      +0.1  0.1 (10)    +0.0  0.3 (15)
+         8-22      -0.0  0.2 (10)    -0.2  0.4 ( 4)
+         11-28     -0.9  0.3 ( 4)
+         12-9      +0.2  0.2 ( 7)    -0.1  0.3 (10)
+    D1 PASS leak: November and December against May to July -0.4, uncertainty 0.5; days scatter by 0.7
+    D2 PASS climb: November and December against May to July -0.2, uncertainty 0.7; days scatter by 1.0
+       typical climb 2.5 psi a second
+    D3 PASS why duty itself is no measure: 10 points more duty go with -2.1 psi, as the ECU adds duty when boost is short
+    D4 PASS a planted loss of 1 on the last day: leak -1.0, climb -1.0
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

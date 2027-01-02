@@ -98,7 +98,7 @@ Checked against the logs, not only the program. `python3 scripts/trace/year_in_t
 | Warm idle | spread 9 to 12 rpm on nearly every day (953) |
 | Starting | all 126 starts catch within 0.24 to 0.36 s (945) |
 | Front sensor | agrees with the wideband within 0.1 to 0.2 AFR (935). Whether it gets slow cannot be read from logged AFR (954) |
-| Turbo | no large change, +4 % rise time with an uncertainty of 9; a small loss is not ruled out (952) |
+| Turbo | no large change, +4 % rise time with an uncertainty of 9 (952); boost climbs as fast in December as in summer, and there is no boost leak (956) |
 
 **Worth a look**
 

@@ -16199,7 +16199,7 @@ Trace: `disassembly/analysis/turbo_spool_trace.txt`. Checks: `scripts/trace/turb
 
 * **Rise from 16 to 22 psi absolute:** 1.5 s in 5th gear at 3150 rpm, 1.1 s in 4th, 0.8 s in 3rd.
 * **Engine speed decides:** 10 % more rpm makes it about 35 % shorter.
-* **Over the year:** +4 % (uncertainty 9) without a temperature term, +18 % with one. Only 8 rises in December, so this is not settled.
+* **Over the year:** +4 % (uncertainty 9) without a temperature term, +18 % with one. Only 8 rises in December, so this is not settled. **Narrowed by item 956:** 12 % at most.
 * **To settle it:** three full-pedal pulls in 4th gear from 2500 rpm, repeated each season.
 
 ---
@@ -16273,3 +16273,15 @@ Trace: `disassembly/analysis/pressure_sensors_trace.txt`. Checks: `scripts/trace
 * **No drift:** −0.15 psi early in the year, −0.11 in winter. From airflow: 0.00.
 * **So** load, boost and the P0108 limit need no allowance for the sensor.
 * **Quick check any time:** key on, engine off: MAP and ATM should be equal. No log has that yet; start the logger before the starter once.
+
+---
+
+## 956. No boost leak and no tired turbo: pressure at equal airflow is the same within 0.5 psi from May to December, and boost climbs as fast in December; wastegate duty itself cannot be used for this — **CAR LOGS; ANSWERS plan row 756; NARROWS item 952; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/duty_for_boost_trace.txt`. Checks: `scripts/trace/duty_for_boost.py` (4, all PASS).
+
+* **Leak:** pressure at equal airflow −0.4 psi in winter, uncertainty 0.5. None seen.
+* **Turbo:** boost climbs 2.5 psi a second with the duty held high; December −0.2, uncertainty 0.6.
+* **Item 952 narrowed:** a loss of 18 % does not fit the December day; 12 % is the far end.
+* **Duty is no measure of health:** the ECU adds duty when boost is short, so high duty goes with low boost.
+* **Still open:** one winter day only. The reference pulls of item 952 stay useful.
