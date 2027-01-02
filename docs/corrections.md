@@ -15902,3 +15902,15 @@ Trace: `disassembly/analysis/planted_mistakes_trace.txt`. Script: `scripts/trace
 
 * **Rule:** run both before a flash. Silence of one is not enough.
 * **Weak spot:** a wrong cell where the engine run does not go.
+
+---
+
+## 685. What each revision from 20.8 to 20.19g changed on the running engine: `docs/what-each-revision-changed.md` — **ANSWERS plan row 485; USES item 674; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/revision_history_trace.txt`. Script: `scripts/trace/emu_revision_history.py`.
+
+* **Nothing moved** with 20.17a and 20.19d in these situations.
+* **Largest steps:** 20.9 throttle (up to 59 points more plate at 1600 rpm), 20.16 and 20.17 boost target (up to 6.5 and 8.3 psi), 20.18 airflow curve and load compensation (up to 1.7 ms more injector time at 2600 rpm, load 2.6), 20.18a cam (up to 11.8° less at 1900 rpm, load 1.3), 20.19 timing (up to 2.5° more at 6200 rpm).
+* **The last two:** 20.19f less fuel in open loop (factor −0.10 at most), 20.19g cam −4.0° at 2200 rpm and timing +1.1° at 4600.
+* **Use:** when two revisions score differently in the logs, this page says what was really different on the engine.
+* **Full pull up to 20.19d:** in the model the boost runs over the target and P0108 takes the duty away. Do not read the pull column of those rows as the effect of a table.
