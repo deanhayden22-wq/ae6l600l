@@ -25394,18 +25394,18 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32 x4 = max(ADC word [4048+2i] * [0C00C8] * 5/65536 + [0C00CC], 0). Written by "
             + "0x00C374 (00C3C8). Only other loader of the address is the orphan getter 0x00BF4A. Trace: "
             + "avcs_target_trace.txt (corrections item 125).");
-        count += labelComment(0xFFFF43DCL, "pwm_channel_duty_store_elem_43DC",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x00BE74; "
-            + "used by 0x00C148. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF43E0L, "pwm_channel_duty_store_elem_43E0",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x00BE74; "
-            + "used by 0x00C148. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF43E4L, "cam_valve_pwm_init_elem_43E4",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x00BF80; "
-            + "used by 0x00C148. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF43E8L, "cam_valve_pwm_init_elem_43E8",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x00BF80; "
-            + "used by 0x00C148. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF43DCL, "cam_valve_1_duty_asked",
+            "[TRACED] f32: Duty asked for cam oil valve output 1, 0 to 1. [43BC + 4 x] is the one in use. "
+            + "(item 846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
+        count += labelComment(0xFFFF43E0L, "cam_valve_2_duty_asked",
+            "[UNVERIFIED] f32: Duty asked for cam oil valve output 2, 0 to 1. [43BC + 4 x] is the one in use. "
+            + "(item 846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
+        count += labelComment(0xFFFF43E4L, "cam_valve_3_duty_asked",
+            "[UNVERIFIED] f32: Duty asked for cam oil valve output 3, 0 to 1. [43BC + 4 x] is the one in use. "
+            + "(item 846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
+        count += labelComment(0xFFFF43E8L, "cam_valve_4_duty_asked",
+            "[UNVERIFIED] f32: Duty asked for cam oil valve output 4, 0 to 1. [43BC + 4 x] is the one in use. "
+            + "(item 846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
         count += labelComment(0xFFFF43FCL, "rear_o2_volts_raw",
             "[TRACED] f32 rear O2 sensor volts, unfiltered. (item 419) Trace: raw_sensor_cells_trace.txt "
             + "(corrections item 419).");
@@ -25679,22 +25679,21 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF44C4L, "cam_angle_raw_0",
             "[TRACED] Raw cam angle, degrees before the measuring step (cams 0..3 at +4). (item 334) Trace: "
             + "cam_angle_trace.txt (corrections item 334).");
-        count += labelComment(0xFFFF44C8L, "cam_angle_measure_elem_44C8",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x00D940; "
-            + "used by 0x0618A8. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF44C8L, "cam_angle_raw_1",
+            "[UNVERIFIED] f32: Raw angle of cam 2, before the speed correction. (item 846) Trace: "
+            + "cam_angle_helper_cells_trace.txt (corrections item 846).");
         count += labelComment(0xFFFF44D4L, "cam_angle_0",
             "[TRACED] Cam angle with the speed correction (cams 0..3 at +4). (item 334) Trace: "
             + "cam_angle_trace.txt (corrections item 334).");
-        count += labelComment(0xFFFF44D8L, "cam_angle_clear_elem_44D8",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x00D8D0; "
-            + "used by 0x0618A8. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF44D8L, "cam_angle_1",
+            "[TRACED] f32: Angle of cam 2 with the speed correction. The cam control starts from it. (item "
+            + "846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
         count += labelComment(0xFFFF44E4L, "cam_count_result_0",
             "[TRACED] 0 right, 1 too few, 2 too many, 3 not known (cams 0..3). (item 334) Trace: "
             + "cam_angle_trace.txt (corrections item 334).");
-        count += labelComment(0xFFFF44E5L, "cam_angle_clear_elem_44E5",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x00D8D0; used "
-            + "by 0x0903EA, 0x090408, 0x090484. (item 449) Trace: small_open_questions_trace.txt (corrections "
-            + "item 449).");
+        count += labelComment(0xFFFF44E5L, "cam_count_result_1",
+            "[UNVERIFIED] u8: Tooth count result of cam 2: 0 right, 1 too few, 2 too many, 3 not known. (item "
+            + "846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
         count += labelComment(0xFFFF44E8L, "cam0_pulse_count",
             "[TRACED] u8: running count of cam 0 pulses. (item 346) Trace: "
             + "coolant_cam_supply_checks_trace.txt (corrections item 346).");
@@ -38523,52 +38522,50 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF913AL, "coolant_reached_50",
             "[TRACED] u8: 1 = coolant has reached 50 C. Written by 0x061626. (item 818) Trace: "
             + "timing_inner_cells_trace.txt (corrections item 818).");
-        count += labelComment(0xFFFF914CL, "cam_angle_cells_clear_elem_914C",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; "
-            + "used by 0x061C20. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF9150L, "cam_angle_cells_clear_elem_9150",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; "
-            + "used by 0x061C20. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF914CL, "cam_1_angle_smoothed",
+            "[TRACED] f32: Angle of cam 1, mean with the last pass. Position and zero learning use it. (item "
+            + "846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
+        count += labelComment(0xFFFF9150L, "cam_2_angle_smoothed",
+            "[TRACED] f32: Angle of cam 2, mean with the last pass. Position and zero learning use it. (item "
+            + "846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
         count += labelComment(0xFFFF9154L, "cam_angle_lagged_ch0_f32",
             "[TRACED] f32 deg, lagged cam angle. Writer 0x0618A8. Trace: avcs_monitors_trace.txt (corrections "
             + "item 140).");
         count += labelComment(0xFFFF9158L, "cam_angle_lagged_ch1_f32",
             "[TRACED] f32 deg, lagged cam angle. Writer 0x0618A8. Trace: avcs_monitors_trace.txt (corrections "
             + "item 140).");
-        count += labelComment(0xFFFF915CL, "cam_angle_cells_clear_elem_915C",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; "
-            + "used by 0x061DA0, 0x06EA58. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF9160L, "cam_angle_cells_clear_elem_9160",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; "
-            + "used by 0x061DA0, 0x06EA58. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
+        count += labelComment(0xFFFF915CL, "cam_1_angle_change",
+            "[TRACED] f32: Change of the cam 1 angle since the last pass, degrees, 20 at most. The zero is "
+            + "learned only while it is small. (item 846) Trace: cam_angle_helper_cells_trace.txt (corrections "
+            + "item 846).");
+        count += labelComment(0xFFFF9160L, "cam_2_angle_change",
+            "[TRACED] f32: Change of the cam 2 angle since the last pass, degrees, 20 at most. The zero is "
+            + "learned only while it is small. (item 846) Trace: cam_angle_helper_cells_trace.txt (corrections "
+            + "item 846).");
         count += labelComment(0xFFFF9164L, "cam_position_ch0_f32",
             "[TRACED] f32 deg above the learned base angle, never negative. Writer 0x061968. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
         count += labelComment(0xFFFF9168L, "cam_position_ch1_f32",
             "[TRACED] f32 deg above the learned base angle, never negative. Writer 0x061968. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
-        count += labelComment(0xFFFF916CL, "cam_angle_cells_clear_elem_916C",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; "
-            + "used by 0x062F08. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF9170L, "cam_angle_cells_clear_elem_9170",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; "
-            + "used by 0x062F08. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF9184L, "cam_angle_cells_clear_elem_9184",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; "
-            + "used by 0x0623FE, 0x063150, 0x0632A8. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF9188L, "cam_angle_cells_clear_elem_9188",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; "
-            + "used by 0x0623FE, 0x0631FC, 0x063312. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF919CL, "cam_angle_cells_clear_elem_919C",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; "
-            + "used by 0x0623FE. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF91A0L, "cam_angle_cells_clear_elem_91A0",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; "
-            + "used by 0x0623FE. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF916CL, "cam_1_position_smoothed",
+            "[TRACED] f32: Position of cam 1 above its zero, smoothed (15/16 new). The hold duty learning "
+            + "uses it. (item 846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
+        count += labelComment(0xFFFF9170L, "cam_2_position_smoothed",
+            "[TRACED] f32: Position of cam 2 above its zero, smoothed (15/16 new). The hold duty learning "
+            + "uses it. (item 846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
+        count += labelComment(0xFFFF9184L, "cam_1_error",
+            "[TRACED] f32: Cam 1: target less position, degrees. Positive = behind the target. (item 846) "
+            + "Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
+        count += labelComment(0xFFFF9188L, "cam_2_error",
+            "[TRACED] f32: Cam 2: target less position, degrees. Positive = behind the target. (item 846) "
+            + "Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
+        count += labelComment(0xFFFF919CL, "cam_1_error_speed",
+            "[TRACED] f32: Cam 1: change of the error a pass times rpm / 60, mean of two passes. Its control "
+            + "tables are all 0. (item 846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
+        count += labelComment(0xFFFF91A0L, "cam_2_error_speed",
+            "[TRACED] f32: Cam 2: change of the error a pass times rpm / 60, mean of two passes. Its control "
+            + "tables are all 0. (item 846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
         count += labelComment(0xFFFF91A4L, "cam_error_ch0_f32",
             "[TRACED] f32 deg = [9244] - [9164], unlagged; positive = cam behind target. Writer 0x0619E0. "
             + "Trace: avcs_monitors_trace.txt (corrections item 140).");
@@ -44478,9 +44475,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAC07L, "cam_track_mon_armed",
             "[TRACED] u8: 1 once the target sum reached 8000 deg*passes in this run. Writer 0x090A2C. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
-        count += labelComment(0xFFFFAC08L, "cam_mon_target_change_elem_AC08",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x091128; "
-            + "used by 0x090966. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFFAC08L, "cam_1_target_change",
+            "[UNVERIFIED] f32: Cam 1: change of the target since the last pass, for the P0011 test. Kept still "
+            + "under 500 rpm. (item 846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
         count += labelComment(0xFFFFAC0CL, "cam_track_ch0_target_sum",
             "[UNVERIFIED] f32: Sum of the cam target since the start, degrees times passes. Both must reach 8000 "
             + "before the cams are judged. Written by 0x090A2C. (item 828) Trace: "
@@ -44496,15 +44493,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAC18L, "cam_track_mon_count_ch0",
             "[TRACED] u16: counted passes of the present window, 0 .. 313. Writer 0x090BE0. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
-        count += labelComment(0xFFFFAC1AL, "cam_monitor_ratio_word_elem_AC1A",
-            "[TRACED] u16: element of a table or record. Stored through a pointer or index in 0x090F9E; used "
-            + "by 0x0878E2. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFFAC1AL, "cam_1_test_ratio",
+            "[TRACED] u16: Drives with the cam 1 test finished / drives counted, 8192 = 1. 65535 = none yet. "
+            + "(item 846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
         count += labelComment(0xFFFFAC1EL, "cam_track_mon_single_fault_ch0",
             "[TRACED] u8 fault flag of the single-pass test 0x090B38, channel 0. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
-        count += labelComment(0xFFFFAC24L, "cam_mon_target_change_elem_AC24",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x091128; "
-            + "used by 0x090966. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFFAC24L, "cam_2_target_change",
+            "[UNVERIFIED] f32: Cam 2: change of the target since the last pass, for the P0021 test. Kept still "
+            + "under 500 rpm. (item 846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
         count += labelComment(0xFFFFAC28L, "cam_track_ch1_target_sum",
             "[TRACED] f32: The same for the other cam. Written by 0x090A2C. (item 828) Trace: "
             + "starter_thermostat_sensor_cells_trace.txt (corrections item 828).");
@@ -44519,9 +44516,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAC34L, "cam_track_mon_count_ch1",
             "[UNVERIFIED] u16: counted passes of the present window, 0 .. 313. Writer 0x090BE0. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
-        count += labelComment(0xFFFFAC36L, "cam_monitor_ratio_word_elem_AC36",
-            "[TRACED] u16: element of a table or record. Stored through a pointer or index in 0x090F9E; used "
-            + "by 0x0878E2. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFFAC36L, "cam_2_test_ratio",
+            "[TRACED] u16: Drives with the cam 2 test finished / drives counted, 8192 = 1. 65535 = none yet. "
+            + "(item 846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
         count += labelComment(0xFFFFAC40L, "cam_track_mon_sum_behind_ch0",
             "[TRACED] f32 deg*passes, sum of positive errors; P0011 above 5300. Mean = [AC40] / [AC18], limit "
             + "16.93. Trace: avcs_monitors_trace.txt (corrections item 140).");

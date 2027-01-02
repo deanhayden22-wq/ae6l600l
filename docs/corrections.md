@@ -15921,3 +15921,15 @@ Trace: `disassembly/analysis/idle_air_injection_helper_cells_trace.txt`. Emulati
 - **Coolant jump:** a cell ignores a new table value 0.5 or more above it, so a coolant sensor that suddenly reads colder does not raise the idle air. Observed in the emulator.
 - **Cylinder health:** bytes `0xFFFF7A98` to `0xFFFF7A9B` count rough firings by cylinder slot. They move only while the idle balance runs (item 225).
 - **Lever:** tables `0x0AE940`, `0x0AE954`, `0x0AEA80`, `0x0AE968`, `0x0AE9F4` (valves closed) and `0x0AE8C8`, `0x0AE8DC`, `0x0AEAA8`, `0x0AE8F0`, `0x0AE9B8` (open) set base idle air against coolant. Change a pair together. Nothing here says they need it.
+
+---
+
+## 846. 21 cam angle and cam test cells (row 646)
+
+Trace: `disassembly/analysis/cam_angle_helper_cells_trace.txt`. Emulation: `scripts/trace/emu_cam_angle_helper_cells.py` (9 checks, all PASS).
+
+- **Log for a cam that lags:** float `0xFFFF9184` (cam 1) beside `0xFFFF9188` (cam 2), with target `0xFFFF9244`. Positive = behind. One cam behind and the other not points to that cam's oil valve or screen; both behind points to oil pressure or a target that moves too fast (inferred).
+- **Readiness:** u16 `0xFFFFAC1A` and `0xFFFFAC36`: 8192 = the cam test finished on every counted drive.
+- **Error speed:** `0xFFFF919C` feeds only tables that are all 0, so it does nothing (item 127).
+- **Not known:** which side of the engine is cam 1. The measurement has four places; only two are used by the control.
+- **Lever:** none here. The targets are the cam maps.

@@ -2244,6 +2244,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF43C0L, "cam_valve_pwm_start_work_43C0");
         n += drop(0xFFFF43C4L, "cam_valve_pwm_start_work_43C4");
         n += drop(0xFFFF43C8L, "cam_valve_pwm_start_work_43C8");
+        n += drop(0xFFFF43DCL, "pwm_channel_duty_store_elem_43DC");
+        n += drop(0xFFFF43E0L, "pwm_channel_duty_store_elem_43E0");
+        n += drop(0xFFFF43E4L, "cam_valve_pwm_init_elem_43E4");
+        n += drop(0xFFFF43E8L, "cam_valve_pwm_init_elem_43E8");
         n += drop(0xFFFF43FCL, "sensor_misc_state");
         n += drop(0xFFFF4400L, "pwm_ch0_off_out_4400");
         n += drop(0xFFFF4406L, "pwm_compare_match_handler_work_4406");
@@ -2308,6 +2312,9 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF44BCL, "atu_output_timing_chC");
         n += drop(0xFFFF44BEL, "throttle_input_seed_work_44BE");
         n += drop(0xFFFF44C0L, "atu_output_timing_chD");
+        n += drop(0xFFFF44C8L, "cam_angle_measure_elem_44C8");
+        n += drop(0xFFFF44D8L, "cam_angle_clear_elem_44D8");
+        n += drop(0xFFFF44E5L, "cam_angle_clear_elem_44E5");
         n += drop(0xFFFF44E8L, "mps_current_readings");
         n += drop(0xFFFF44EAL, "cam_edge_2_work_44EA");
         n += drop(0xFFFF44EBL, "cam_timer_wrap_counts_work_44EB");
@@ -5352,6 +5359,16 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF9138L, "cam_enable_limits_out_9138");
         n += drop(0xFFFF9139L, "cam_enable_limits_out_9139");
         n += drop(0xFFFF913AL, "cam_warm_pass_count_work_913A");
+        n += drop(0xFFFF914CL, "cam_angle_cells_clear_elem_914C");
+        n += drop(0xFFFF9150L, "cam_angle_cells_clear_elem_9150");
+        n += drop(0xFFFF915CL, "cam_angle_cells_clear_elem_915C");
+        n += drop(0xFFFF9160L, "cam_angle_cells_clear_elem_9160");
+        n += drop(0xFFFF916CL, "cam_angle_cells_clear_elem_916C");
+        n += drop(0xFFFF9170L, "cam_angle_cells_clear_elem_9170");
+        n += drop(0xFFFF9184L, "cam_angle_cells_clear_elem_9184");
+        n += drop(0xFFFF9188L, "cam_angle_cells_clear_elem_9188");
+        n += drop(0xFFFF919CL, "cam_angle_cells_clear_elem_919C");
+        n += drop(0xFFFF91A0L, "cam_angle_cells_clear_elem_91A0");
         n += drop(0xFFFF91B4L, "cam_zero_learn_out_91B4");
         n += drop(0xFFFF91B5L, "cam_zero_steady_count_out_91B5");
         n += drop(0xFFFF91B6L, "cam_zero_learn_defaults_out_91B6");
@@ -6894,13 +6911,17 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAC03L, "cam_feedback_active_counts_work_AC03");
         n += drop(0xFFFFAC04L, "cam_feedback_active_counts_count_AC04");
         n += drop(0xFFFFAC06L, "gbr_diag_AC06");
+        n += drop(0xFFFFAC08L, "cam_mon_target_change_elem_AC08");
         n += drop(0xFFFFAC0CL, "cam_track_mon_arm_work_AC0C");
         n += drop(0xFFFFAC10L, "cam_track_mon_limits_work_AC10");
         n += drop(0xFFFFAC14L, "cam_track_mon_limits_work_AC14");
+        n += drop(0xFFFFAC1AL, "cam_monitor_ratio_word_elem_AC1A");
         n += drop(0xFFFFAC1EL, "gbr_diag_AC1E");
+        n += drop(0xFFFFAC24L, "cam_mon_target_change_elem_AC24");
         n += drop(0xFFFFAC28L, "cam_track_mon_arm_work_AC28");
         n += drop(0xFFFFAC2CL, "cam_track_mon_limits_work_AC2C");
         n += drop(0xFFFFAC30L, "cam_track_mon_limits_work_AC30");
+        n += drop(0xFFFFAC36L, "cam_monitor_ratio_word_elem_AC36");
         n += drop(0xFFFFAC48L, "cam_target_ch0_f32_copy_AC48");
         n += drop(0xFFFFAC58L, "cam_target_ch1_f32_copy_AC58");
         n += drop(0xFFFFAC65L, "p0500_step_work_AC65");
@@ -7274,7 +7295,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 7210 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 7231 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

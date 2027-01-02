@@ -124021,42 +124021,42 @@
   {
    "address": "0xFFFF43DC",
    "kind": "ram",
-   "name": "pwm_channel_duty_store_elem_43DC",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x00BE74; used by 0x00C148. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "pwm_channel_duty_store_elem_43DC"
+   "name": "cam_valve_1_duty_asked",
+   "comment": "f32: Duty asked for cam oil valve output 1, 0 to 1. [43BC + 4 x] is the one in use. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_valve_1_duty_asked"
   },
   {
    "address": "0xFFFF43E0",
    "kind": "ram",
-   "name": "pwm_channel_duty_store_elem_43E0",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x00BE74; used by 0x00C148. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "pwm_channel_duty_store_elem_43E0"
+   "name": "cam_valve_2_duty_asked",
+   "comment": "f32: Duty asked for cam oil valve output 2, 0 to 1. [43BC + 4 x] is the one in use. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_valve_2_duty_asked"
   },
   {
    "address": "0xFFFF43E4",
    "kind": "ram",
-   "name": "cam_valve_pwm_init_elem_43E4",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x00BF80; used by 0x00C148. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cam_valve_pwm_init_elem_43E4"
+   "name": "cam_valve_3_duty_asked",
+   "comment": "f32: Duty asked for cam oil valve output 3, 0 to 1. [43BC + 4 x] is the one in use. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_valve_3_duty_asked"
   },
   {
    "address": "0xFFFF43E8",
    "kind": "ram",
-   "name": "cam_valve_pwm_init_elem_43E8",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x00BF80; used by 0x00C148. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cam_valve_pwm_init_elem_43E8"
+   "name": "cam_valve_4_duty_asked",
+   "comment": "f32: Duty asked for cam oil valve output 4, 0 to 1. [43BC + 4 x] is the one in use. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_valve_4_duty_asked"
   },
   {
    "address": "0xFFFF444C",
@@ -124091,22 +124091,22 @@
   {
    "address": "0xFFFF44C8",
    "kind": "ram",
-   "name": "cam_angle_measure_elem_44C8",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x00D940; used by 0x0618A8. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cam_angle_measure_elem_44C8"
+   "name": "cam_angle_raw_1",
+   "comment": "f32: Raw angle of cam 2, before the speed correction. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_angle_raw_1"
   },
   {
    "address": "0xFFFF44D8",
    "kind": "ram",
-   "name": "cam_angle_clear_elem_44D8",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x00D8D0; used by 0x0618A8. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cam_angle_clear_elem_44D8"
+   "name": "cam_angle_1",
+   "comment": "f32: Angle of cam 2 with the speed correction. The cam control starts from it. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_angle_1"
   },
   {
    "address": "0xFFFF4572",
@@ -125491,102 +125491,102 @@
   {
    "address": "0xFFFF914C",
    "kind": "ram",
-   "name": "cam_angle_cells_clear_elem_914C",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x061C20. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cam_angle_cells_clear_elem_914C"
+   "name": "cam_1_angle_smoothed",
+   "comment": "f32: Angle of cam 1, mean with the last pass. Position and zero learning use it. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_1_angle_smoothed"
   },
   {
    "address": "0xFFFF9150",
    "kind": "ram",
-   "name": "cam_angle_cells_clear_elem_9150",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x061C20. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cam_angle_cells_clear_elem_9150"
+   "name": "cam_2_angle_smoothed",
+   "comment": "f32: Angle of cam 2, mean with the last pass. Position and zero learning use it. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_2_angle_smoothed"
   },
   {
    "address": "0xFFFF915C",
    "kind": "ram",
-   "name": "cam_angle_cells_clear_elem_915C",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x061DA0, 0x06EA58. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cam_angle_cells_clear_elem_915C"
+   "name": "cam_1_angle_change",
+   "comment": "f32: Change of the cam 1 angle since the last pass, degrees, 20 at most. The zero is learned only while it is small. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_1_angle_change"
   },
   {
    "address": "0xFFFF9160",
    "kind": "ram",
-   "name": "cam_angle_cells_clear_elem_9160",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x061DA0, 0x06EA58. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cam_angle_cells_clear_elem_9160"
+   "name": "cam_2_angle_change",
+   "comment": "f32: Change of the cam 2 angle since the last pass, degrees, 20 at most. The zero is learned only while it is small. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_2_angle_change"
   },
   {
    "address": "0xFFFF916C",
    "kind": "ram",
-   "name": "cam_angle_cells_clear_elem_916C",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x062F08. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cam_angle_cells_clear_elem_916C"
+   "name": "cam_1_position_smoothed",
+   "comment": "f32: Position of cam 1 above its zero, smoothed (15/16 new). The hold duty learning uses it. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_1_position_smoothed"
   },
   {
    "address": "0xFFFF9170",
    "kind": "ram",
-   "name": "cam_angle_cells_clear_elem_9170",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x062F08. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cam_angle_cells_clear_elem_9170"
+   "name": "cam_2_position_smoothed",
+   "comment": "f32: Position of cam 2 above its zero, smoothed (15/16 new). The hold duty learning uses it. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_2_position_smoothed"
   },
   {
    "address": "0xFFFF9184",
    "kind": "ram",
-   "name": "cam_angle_cells_clear_elem_9184",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x0623FE, 0x063150, 0x0632A8. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cam_angle_cells_clear_elem_9184"
+   "name": "cam_1_error",
+   "comment": "f32: Cam 1: target less position, degrees. Positive = behind the target. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_1_error"
   },
   {
    "address": "0xFFFF9188",
    "kind": "ram",
-   "name": "cam_angle_cells_clear_elem_9188",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x0623FE, 0x0631FC, 0x063312. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cam_angle_cells_clear_elem_9188"
+   "name": "cam_2_error",
+   "comment": "f32: Cam 2: target less position, degrees. Positive = behind the target. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_2_error"
   },
   {
    "address": "0xFFFF919C",
    "kind": "ram",
-   "name": "cam_angle_cells_clear_elem_919C",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x0623FE. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cam_angle_cells_clear_elem_919C"
+   "name": "cam_1_error_speed",
+   "comment": "f32: Cam 1: change of the error a pass times rpm / 60, mean of two passes. Its control tables are all 0. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_1_error_speed"
   },
   {
    "address": "0xFFFF91A0",
    "kind": "ram",
-   "name": "cam_angle_cells_clear_elem_91A0",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x0623FE. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cam_angle_cells_clear_elem_91A0"
+   "name": "cam_2_error_speed",
+   "comment": "f32: Cam 2: change of the error a pass times rpm / 60, mean of two passes. Its control tables are all 0. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_2_error_speed"
   },
   {
    "address": "0xFFFF931C",
@@ -125791,12 +125791,12 @@
   {
    "address": "0xFFFFAC24",
    "kind": "ram",
-   "name": "cam_mon_target_change_elem_AC24",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x091128; used by 0x090966. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cam_mon_target_change_elem_AC24"
+   "name": "cam_2_target_change",
+   "comment": "f32: Cam 2: change of the target since the last pass, for the P0021 test. Kept still under 500 rpm. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_2_target_change"
   },
   {
    "address": "0xFFFF20FC",
@@ -126041,12 +126041,12 @@
   {
    "address": "0xFFFF44E5",
    "kind": "ram",
-   "name": "cam_angle_clear_elem_44E5",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x00D8D0; used by 0x0903EA, 0x090408, 0x090484. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cam_angle_clear_elem_44E5"
+   "name": "cam_count_result_1",
+   "comment": "u8: Tooth count result of cam 2: 0 right, 1 too few, 2 too many, 3 not known. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_count_result_1"
   },
   {
    "address": "0xFFFF5C4A",
@@ -128801,32 +128801,32 @@
   {
    "address": "0xFFFFAC08",
    "kind": "ram",
-   "name": "cam_mon_target_change_elem_AC08",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x091128; used by 0x090966. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cam_mon_target_change_elem_AC08"
+   "name": "cam_1_target_change",
+   "comment": "f32: Cam 1: change of the target since the last pass, for the P0011 test. Kept still under 500 rpm. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_1_target_change"
   },
   {
    "address": "0xFFFFAC1A",
    "kind": "ram",
-   "name": "cam_monitor_ratio_word_elem_AC1A",
-   "comment": "u16: element of a table or record. Stored through a pointer or index in 0x090F9E; used by 0x0878E2. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cam_monitor_ratio_word_elem_AC1A"
+   "name": "cam_1_test_ratio",
+   "comment": "u16: Drives with the cam 1 test finished / drives counted, 8192 = 1. 65535 = none yet. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_1_test_ratio"
   },
   {
    "address": "0xFFFFAC36",
    "kind": "ram",
-   "name": "cam_monitor_ratio_word_elem_AC36",
-   "comment": "u16: element of a table or record. Stored through a pointer or index in 0x090F9E; used by 0x0878E2. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cam_monitor_ratio_word_elem_AC36"
+   "name": "cam_2_test_ratio",
+   "comment": "u16: Drives with the cam 2 test finished / drives counted, 8192 = 1. 65535 = none yet. (item 846)",
+   "trace": "disassembly/analysis/cam_angle_helper_cells_trace.txt",
+   "item": 846,
+   "cluster": "cam_angle_helper_cells",
+   "decoded_name": "cam_2_test_ratio"
   },
   {
    "address": "0xFFFFB202",
