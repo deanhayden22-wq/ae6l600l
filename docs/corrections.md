@@ -16008,3 +16008,15 @@ Trace: `disassembly/analysis/table_scale_labels_trace.txt`. Emulation: `scripts/
 - **Never read:** "Primary Open Loop Fueling (KCA Additive B Low)", "(KCA Additive B High)" and "(Failsafe)".
 - **Not measured here:** gear and MAF volts reach their tables by another route; their cells come from items 153 and 433.
 - **Lever:** none new.
+
+---
+
+## 853. 137 table record labels now carry the table's own name; five "cam advance" records are open loop fuel maps (row 653)
+
+Trace: `disassembly/analysis/table_record_labels_trace.txt`. Emulation: `scripts/trace/emu_table_record_labels.py` (6 checks, all PASS).
+
+- **Flat:** 20 of the 37 records without a definition hold one value in every cell, so their input does not matter as shipped. Their names end in `_flat`. Among them: "knock detection threshold" `0x0AE648` and "knock retard map" `0x0AE664`, which belong to a knock advance probe that is switched off.
+- **Not flat, no definition:** the knock window length `0x0AE278` (35 to 50 degrees by rpm), the clutch lift retard `0x0ADB10` (7.4 to 20 degrees by manifold pressure), the timing ramp tables `0x0AE450` and `0x0AE46C`, the cam error tables and the airflow factor of the closed-loop model `0x0AD864`.
+- **Not records:** eight labels such as `desc_TargetThrottle_Cruise` sit on the data pointer 12 bytes into a record. They are now called `ptr_data_of_...`.
+- **Not measured here:** gear, idle speed error, MAF volts and the intake air sensor volts arrive by another route or are worked out.
+- **Lever:** none new. The tables behind these names are the ones in the definition.

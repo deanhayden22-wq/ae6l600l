@@ -952,10 +952,6 @@ public class ImportAE5L600L extends GhidraScript {
             + "workspace size. No interpolation. Was descriptor_interpolation. corrections.md item 97.");
 
         // MAF scaling — descriptor
-        count += labelComment(0x000AF45CL, "desc_MAF_Sensor",
-            "[TRACED] MAF sensor descriptor (Pull3DFloat). 54-point voltage->g/s table. "
-            + "Axis: 0x0D8BC4 (0.898-5.000V), Data: 0x0D8C9C (1.1-375.3 g/s). "
-            + "Input: ADDR15 raw (FFFF4042). Output: FFFF40B4 (float, g/s).");
 
         // MAF scaling — baro constants
 
@@ -970,22 +966,6 @@ public class ImportAE5L600L extends GhidraScript {
         // Torque management — calibration
 
         // Torque management — descriptor pointers
-        count += labelComment(0x000AF2E0L, "desc_ReqTorque_Sport",
-            "[TRACED] Descriptor for Requested Torque SI-DRIVE Sport. Data: 0xF99E0.");
-        count += labelComment(0x000AF2FCL, "desc_ReqTorque_SportSharp",
-            "[TRACED] Descriptor for Requested Torque SI-DRIVE Sport Sharp. Data: 0xF9C60.");
-        count += labelComment(0x000AF318L, "desc_ReqTorque_Intelligent",
-            "[TRACED] Descriptor for Requested Torque SI-DRIVE Intelligent. Data: 0xF9EE0.");
-        count += labelComment(0x000AF238L, "desc_TargetThrottle_Cruise",
-            "[TRACED] Descriptor for Target Throttle Plate Position Cruise. Data: 0xF9004.");
-        count += labelComment(0x000AF254L, "desc_TargetThrottle_NonCruise",
-            "[TRACED] Descriptor for Target Throttle Plate Position Non-Cruise. Data: 0xF9284.");
-        count += labelComment(0x000AF270L, "desc_TargetThrottle_Max",
-            "[TRACED] Descriptor for Target Throttle Plate Position Maximum. Data: 0xF9504.");
-        count += labelComment(0x000AF2A8L, "desc_TorqueLimit_A",
-            "[TRACED] Descriptor for Torque Limit A (Per Gear/RPM). Data: 0xF9788.");
-        count += labelComment(0x000AF2C4L, "desc_TorqueLimit_B",
-            "[TRACED] Descriptor for Torque Limit B (Per Gear/RPM). Data: 0xF98A0.");
 
 
 
@@ -1025,8 +1005,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0ACCF8L, "desc_1D_Boost_u16_11_ACCF8");
         count += label(0x0ACD0CL, "desc_1D_Boost_u16_11_ACD0C");
         count += label(0x0ACD20L, "desc_1D_Boost_u16_11_ACD20");
-        count += labelComment(0x0AD37CL, "desc_1D_Boost_u16_18",
-            "[TRACED] RR: Throttle Tip-in Enrichment B");
         count += label(0x0AD47CL, "desc_1D_Boost_f32_16_AD47C");
         count += label(0x0AD494L, "desc_1D_Boost_f32_16_AD494");
         count += label(0x0AD4ACL, "desc_1D_Boost_f32_16_AD4AC");
@@ -1039,19 +1017,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AEE94L, "desc_1D_Degrees_u16_12_AEE94");
 
         // --- 1D_ECT (258 descriptors) ---
-        count += labelComment(0x0AA888L, "desc_1D_ECT_u8_16_AA888",
-            "[TRACED] RR: Initial/Max Wastegate Duty Compensation (IAT)");
         count += label(0x0AA89CL, "desc_1D_ECT_u8_16_AA89C");
-        count += labelComment(0x0AA8B0L, "desc_1D_ECT_u8_16_AA8B0",
-            "[TRACED] RR: Initial/Max Wastegate Duty Compensation (ECT)");
-        count += labelComment(0x0AA8C4L, "desc_1D_ECT_u8_16_AA8C4",
-            "[TRACED] RR: TD Proportional Compensation (IAT)");
-        count += labelComment(0x0AA8D8L, "desc_1D_ECT_u8_16_AA8D8",
-            "[TRACED] RR: TD Integral Negative Compensation (IAT)");
-        count += labelComment(0x0AA8ECL, "desc_1D_ECT_u8_16_AA8EC",
-            "[TRACED] RR: TD Integral Positive Compensation (IAT)");
-        count += labelComment(0x0AA900L, "desc_1D_ECT_u8_16_AA900",
-            "[TRACED] RR: Target Boost Compensation (ECT)");
         count += label(0x0AADECL, "desc_1D_ECT_u16_16_AADEC");
         count += label(0x0AAE00L, "desc_1D_ECT_u16_16_AAE00");
         count += label(0x0AAE28L, "desc_1D_ECT_u16_16_AAE28");
@@ -1070,8 +1036,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AB9ACL, "desc_1D_ECT_f32_16_AB9AC");
         count += label(0x0AB9C4L, "desc_1D_ECT_f32_16_AB9C4");
         count += label(0x0AC2B0L, "desc_1D_ECT_f32_16_AC2B0");
-        count += labelComment(0x0AC338L, "desc_1D_ECT_u8_16_AC338",
-            "[TRACED] RR: Min Primary Base Enrichment 1 (Non-Primary OL)_");
         count += label(0x0AC388L, "desc_1D_ECT_u8_16_AC388");
         count += label(0x0AC3A0L, "desc_1D_ECT_u8_16_AC3A0");
         count += label(0x0AC3B8L, "desc_1D_ECT_u8_16_AC3B8");
@@ -1088,10 +1052,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AC6C0L, "desc_1D_ECT_u8_16_AC6C0");
         count += label(0x0AC6E8L, "desc_1D_ECT_u8_16_AC6E8");
         count += label(0x0AC774L, "desc_1D_ECT_u8_16_AC774");
-        count += labelComment(0x0AC7D8L, "desc_1D_ECT_u8_16_AC7D8",
-            "[TRACED] RR: Tip-in Enrichment Compensation A (ECT)");
-        count += labelComment(0x0AC7ECL, "desc_1D_ECT_u8_16_AC7EC",
-            "[TRACED] RR: Tip-in Enrichment Disable Applied Counter Threshold A (ECT)");
         count += label(0x0AC804L, "desc_1D_ECT_u16_16_AC804");
         count += label(0x0AC818L, "desc_1D_ECT_u16_16_AC818");
         count += label(0x0AC82CL, "desc_1D_ECT_u16_16_AC82C");
@@ -1102,18 +1062,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AC890L, "desc_1D_ECT_u16_16_AC890");
         count += label(0x0AC8A4L, "desc_1D_ECT_u16_16_AC8A4");
         count += label(0x0AC8B8L, "desc_1D_ECT_u16_16_AC8B8");
-        count += labelComment(0x0AC8D0L, "desc_1D_ECT_u16_16_AC8D0",
-            "[TRACED] RR: Cranking Fuel Injector Pulse Width A (ECT)");
-        count += labelComment(0x0AC8E4L, "desc_1D_ECT_u16_16_AC8E4",
-            "[TRACED] RR: Cranking Fuel Injector Pulse Width B (ECT)");
-        count += labelComment(0x0AC8F8L, "desc_1D_ECT_u16_16_AC8F8",
-            "[TRACED] RR: Cranking Fuel Injector Pulse Width C (ECT)");
-        count += labelComment(0x0AC90CL, "desc_1D_ECT_u16_16_AC90C",
-            "[TRACED] RR: Cranking Fuel Injector Pulse Width D (ECT)");
-        count += labelComment(0x0AC920L, "desc_1D_ECT_u16_16_AC920",
-            "[TRACED] RR: Cranking Fuel Injector Pulse Width E (ECT)");
-        count += labelComment(0x0AC934L, "desc_1D_ECT_u16_16_AC934",
-            "[TRACED] RR: Cranking Fuel Injector Pulse Width F (ECT)");
         count += label(0x0AC9B8L, "desc_1D_ECT_u16_16_AC9B8");
         count += label(0x0AC9CCL, "desc_1D_ECT_u16_16_AC9CC");
         count += label(0x0AC9F4L, "desc_1D_ECT_u16_16_AC9F4");
@@ -1165,15 +1113,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AD334L, "desc_1D_ECT_u16_16_AD334");
         count += label(0x0AD348L, "desc_1D_ECT_u16_16_AD348");
         count += label(0x0AD35CL, "desc_1D_ECT_u16_16_AD35C");
-        count += labelComment(0x0AD390L, "desc_1D_ECT_u16_16_AD390",
-            "[TRACED] RR: Tip-in Enrichment Compensation B (ECT)");
-        count += labelComment(0x0AD3A4L, "desc_1D_ECT_u16_16_AD3A4",
-            "[TRACED] RR: Tip-in Enrichment Compensation C (ECT)");
         count += label(0x0AD3B8L, "desc_1D_ECT_u16_16_AD3B8");
-        count += labelComment(0x0AD3D8L, "desc_1D_ECT_u16_16_AD3D8",
-            "[TRACED] RR: Tip-in Enrichment Disable Throttle Cumulative Threshold A (ECT)");
-        count += labelComment(0x0AD3ECL, "desc_1D_ECT_u16_16_AD3EC",
-            "[TRACED] RR: Tip-in Enrichment Disable Throttle Cumulative Threshold B (ECT)");
         count += label(0x0AD420L, "desc_1D_ECT_u16_16_AD420");
         count += label(0x0AD4C4L, "desc_1D_ECT_f32_16_AD4C4");
         count += label(0x0ADA98L, "desc_1D_ECT_u8_16_ADA98");
@@ -1222,20 +1162,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AEAE4L, "desc_1D_ECT_u16_16_AEAE4");
         count += label(0x0AEAF8L, "desc_1D_ECT_u16_16_AEAF8");
         count += label(0x0AEB0CL, "desc_1D_ECT_u16_16_AEB0C");
-        count += labelComment(0x0AEB20L, "desc_1D_ECT_u16_16_AEB20",
-            "[TRACED] RR: Idle Speed Target A");
         count += label(0x0AEB34L, "desc_1D_ECT_u16_16_AEB34");
-        count += labelComment(0x0AEB48L, "desc_1D_ECT_u16_16_AEB48",
-            "[TRACED] RR: Idle Speed Target B");
         count += label(0x0AEB5CL, "desc_1D_ECT_u16_16_AEB5C");
-        count += labelComment(0x0AEB70L, "desc_1D_ECT_u16_16_AEB70",
-            "[TRACED] RR: Idle Speed Target C");
         count += label(0x0AEB84L, "desc_1D_ECT_u16_16_AEB84");
         count += label(0x0AEB98L, "desc_1D_ECT_u16_16_AEB98");
         count += label(0x0AEBACL, "desc_1D_ECT_u16_16_AEBAC");
         count += label(0x0AEBC0L, "desc_1D_ECT_u16_16_AEBC0");
-        count += labelComment(0x0AEBD4L, "desc_1D_ECT_u16_16_AEBD4",
-            "[TRACED] RR: Idle Speed Target D");
         count += label(0x0AEBE8L, "desc_1D_ECT_u16_16_AEBE8");
         count += label(0x0AEC10L, "desc_1D_ECT_u16_16_AEC10");
         count += label(0x0AEC24L, "desc_1D_ECT_u16_16_AEC24");
@@ -1296,14 +1228,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AABF8L, "desc_1D_IPW_f32_6_AABF8");
         count += label(0x0AB17CL, "desc_1D_IPW_u8_10");
         count += label(0x0ACE20L, "desc_1D_IPW_u16_13");
-        count += labelComment(0x0AD0B8L, "desc_1D_IPW_f32_10_AD0B8",
-            "[TRACED] RR: CL to OL Transition Counter Step Value (MAF)");
         count += label(0x0AD0D0L, "desc_1D_IPW_f32_10_AD0D0");
         count += label(0x0AD434L, "desc_1D_IPW_f32_9");
         count += label(0x0ADFE8L, "desc_1D_IPW_f32_5");
         count += label(0x0AF450L, "desc_1D_IPW_f32_16");
-        count += labelComment(0x0AF480L, "desc_1D_IPW_f32_30",
-            "[TRACED] RR: Intake Temp Sensor Scaling");
 
         // --- 1D_KnockIdx (4 descriptors) ---
         count += label(0x0AB56CL, "desc_1D_KnockIdx_u16_7_AB56C");
@@ -1336,8 +1264,6 @@ public class ImportAE5L600L extends GhidraScript {
 
         // --- 1D_MAF (2 descriptors) ---
         count += label(0x0AB21CL, "desc_1D_MAF_u16_14");
-        count += labelComment(0x0AC7C4L, "desc_1D_MAF_u8_9",
-            "[TRACED] RR: Tip-in Enrichment Compensation (Boost Error)");
 
         // --- 1D_Pressure (11 descriptors) ---
         count += label(0x0AAAF0L, "desc_1D_Pressure_u16_6_AAAF0");
@@ -1395,15 +1321,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AB964L, "desc_1D_RPM_f32_14_AB964");
         count += label(0x0AB97CL, "desc_1D_RPM_f32_13");
         count += label(0x0AC450L, "desc_1D_RPM_f32_4");
-        count += labelComment(0x0AC5BCL, "desc_1D_RPM_wide_u8_16_AC5BC",
-            "[TRACED] RR: CL to OL Transition with Delay (Throttle)");
         count += label(0x0AC634L, "desc_1D_RPM_wide_u8_16_AC634");
         count += label(0x0AC710L, "desc_1D_RPM_u8_7_AC710");
         count += label(0x0AC724L, "desc_1D_RPM_u8_7_AC724");
         count += label(0x0AC738L, "desc_1D_RPM_u8_7_AC738");
         count += label(0x0AC74CL, "desc_1D_RPM_u8_7_AC74C");
-        count += labelComment(0x0AC7B0L, "desc_1D_RPM_wide_u8_16_AC7B0",
-            "[TRACED] RR: Tip-in Enrichment Compensation (RPM)");
         count += label(0x0ACBA4L, "desc_1D_RPM_wide_u16_16_ACBA4");
         count += label(0x0ACBB8L, "desc_1D_RPM_wide_u16_16_ACBB8");
         count += label(0x0ACBF4L, "desc_1D_RPM_wide_u16_16_ACBF4");
@@ -1412,8 +1334,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0ACC80L, "desc_1D_RPM_wide_u16_16_ACC80");
         count += label(0x0ACD34L, "desc_1D_RPM_u16_8");
         count += label(0x0ACE54L, "desc_1D_RPM_wide_f32_6_ACE54");
-        count += labelComment(0x0AD0A4L, "desc_1D_RPM_wide_u16_16_AD0A4",
-            "[TRACED] RR: CL to OL Transition with Delay (Base Pulse Width)");
         count += label(0x0AD0F0L, "desc_1D_RPM_wide_u16_16_AD0F0");
         count += label(0x0AD208L, "desc_1D_RPM_u16_7_AD208");
         count += label(0x0AD21CL, "desc_1D_RPM_u16_7_AD21C");
@@ -1423,12 +1343,8 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0ADA84L, "desc_1D_RPM_u8_8");
         count += label(0x0ADDF4L, "desc_1D_RPM_u8_7_ADDF4");
         count += label(0x0ADE30L, "desc_1D_RPM_u8_13_ADE30");
-        count += labelComment(0x0AE000L, "desc_1D_RPM_f32_8_AE000",
-            "[TRACED] RR: Low Pulse Width Fuel Injector Compensation");
         count += label(0x0AE10CL, "desc_1D_RPM_u16_7_AE10C");
         count += label(0x0AE120L, "desc_1D_RPM_wide_u16_16_AE120");
-        count += labelComment(0x0AE134L, "desc_1D_RPM_f32_10_AE134",
-            "[TRACED] RR: Rough Correction Learning Delay (Increasing)_");
         count += label(0x0AE290L, "desc_1D_RPM_f32_10_AE290");
         count += label(0x0AE2A8L, "desc_1D_RPM_f32_10_AE2A8");
         count += label(0x0AE2C0L, "desc_1D_RPM_f32_10_AE2C0");
@@ -1438,8 +1354,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AEF60L, "desc_1D_RPM_f32_8_AEF60");
         count += label(0x0AEF78L, "desc_1D_RPM_wide_f32_8");
         // desc_1D_RPM_wide_f32_6_AEFF0 -- relabeled as desc_boost_rpm_scale (boost workspace section)
-        count += labelComment(0x0AF144L, "desc_1D_RPM_u16_16_AF144",
-            "[TRACED] RR: Requested Torque Base (RPM)");
         count += label(0x0AF158L, "desc_1D_RPM_u16_16_AF158");
         count += label(0x0AF16CL, "desc_1D_RPM_u16_16_AF16C");
         count += label(0x0AF180L, "desc_1D_RPM_u16_16_AF180");
@@ -1461,8 +1375,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AAB7CL, "desc_1D_SmallRatio_u16_15");
         count += label(0x0ACC94L, "desc_1D_SmallRatio_u16_13_ACC94");
         count += label(0x0ACCA8L, "desc_1D_SmallRatio_u16_13_ACCA8");
-        count += labelComment(0x0AF468L, "desc_1D_SmallRatio_f32_13",
-            "[TRACED] RR: Front Oxygen Sensor Scaling");
 
         // --- 1D_Throttle (41 descriptors) ---
         count += label(0x0AA760L, "desc_1D_Throttle_u16_16_AA760");
@@ -1480,8 +1392,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AB64CL, "desc_1D_Throttle_u16_9_AB64C");
         count += label(0x0ABA54L, "desc_1D_Throttle_f32_13");
         count += label(0x0AC544L, "desc_1D_Throttle_u8_8_AC544");
-        count += labelComment(0x0AC5E4L, "desc_1D_Throttle_u8_6_AC5E4",
-            "[TRACED] RR: Minimum Primary Open Loop Enrichment (Accelerator)");
         count += label(0x0ADE1CL, "desc_1D_Throttle_u8_7");
         count += label(0x0ADE44L, "desc_1D_Throttle_u8_8_ADE44");
         count += label(0x0ADE58L, "desc_1D_Throttle_u8_8_ADE58");
@@ -1520,8 +1430,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AEBFCL, "desc_1D_TimingAdv_u16_7");
 
         // --- 1D_VehSpd (11 descriptors) ---
-        count += labelComment(0x0AA93CL, "desc_1D_VehSpd_u16_9_AA93C",
-            "[TRACED] RR: Turbo Dynamics Integral Positive");
         count += label(0x0AB9F4L, "desc_1D_VehSpd_f32_8_AB9F4");
         count += label(0x0ABBBCL, "desc_1D_VehSpd_f32_8_ABBBC");
         count += label(0x0AC4C0L, "desc_1D_VehSpd_u8_9_AC4C0");
@@ -1542,16 +1450,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AA7B0L, "desc_1D_range_0_3500_u16_8");
         count += label(0x0AA7D8L, "desc_1D_range_40_20_f32_12");
         count += label(0x0AA80CL, "desc_1D_range_40_20_u16_12");
-        count += labelComment(0x0AA914L, "desc_1D_range_160_160_u16_9",
-            "[TRACED] RR: Turbo Dynamics Proportional");
-        count += labelComment(0x0AA928L, "desc_1D_range_240_0_u16_9",
-            "[TRACED] RR: Turbo Dynamics Integral Negative");
         count += label(0x0AABA4L, "desc_1D_range_100_760_u16_5");
         count += label(0x0AAC94L, "desc_1D_range_20_0_f32_6");
         count += label(0x0AAE64L, "desc_1D_range_4000_7500_u16_8");
         count += label(0x0AAE78L, "desc_1D_range_3200_6000_u16_8");
-        count += labelComment(0x0AAE8CL, "desc_1D_range_524_758_u16_4",
-            "[TRACED] RR: Front Oxygen Sensor Compensation (Atm. Pressure)");
         count += label(0x0AAFDCL, "desc_1D_range_15_60_f32_4");
         count += label(0x0AB154L, "desc_1D_range_20_80_u8_7");
         count += label(0x0AB190L, "desc_1D_range_0_0_u16_7_AB190");
@@ -1591,14 +1493,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AC524L, "desc_1D_range_0_0_f32_6_AC524");
         count += label(0x0AC558L, "desc_1D_range_0_110000_u8_12_AC558");
         count += label(0x0AC580L, "desc_1D_range_0_110000_u8_12_AC580");
-        count += labelComment(0x0AC5A8L, "desc_1D_range_10_0_u8_6",
-            "[TRACED] RR: Primary Open Loop Fueling Compensation (Timing Compensation)_");
-        count += labelComment(0x0AC5D0L, "desc_1D_range_11_89_u8_6",
-            "[TRACED] Minimum Primary Open Loop Enrichment (Throttle). NOTE the ROM feeds the (Throttle) variant "
-            + "from FFFF62DC (throttle plate angle) and the (Accelerator) variant from FFFF64D8 "
-            + "(accelerator pedal angle) in adjacent instructions at 0x0360C4/0x0360CE. "
-            + "'throttle_raw' for FFFF64D8 was corrected 2026-07-26. "
-            + "range 10.93-89.06%. Input at ROM 0x0360BE. NOT MAF-indexed.");
         count += label(0x0AC760L, "desc_1D_range_300_650_u8_8");
         count += label(0x0ACEF0L, "desc_1D_range_0_0_f32_6_ACEF0");
         count += label(0x0ACF28L, "desc_1D_range_10_50_u16_5_ACF28");
@@ -1635,16 +1529,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AF808L, "desc_1D_range_0_0_u16_13_AF808");
 
         // --- 2D_AtmPressurexRPM (4 descriptors) ---
-        count += labelComment(0x0AA99CL, "desc_2D_AtmPressurexRPM_u8_6x6",
-            "[TRACED] RR: Target Boost Compensation (Atm. Pressure)_");
         count += label(0x0ABE7CL, "desc_2D_AtmPressurexRPM_u16_7x14_ABE7C");
         count += label(0x0ABE98L, "desc_2D_AtmPressurexRPM_u16_7x14_ABE98");
-        count += labelComment(0x0ADA24L, "desc_2D_AtmPressurexRPM_u16_6x6",
-            "[TRACED] RR: Boost Limit (Fuel Cut)_");
 
         // --- 2D_AtmPressurexrange (1 descriptors) ---
-        count += labelComment(0x0AA980L, "desc_2D_AtmPressurexrange_4000_7000_u8_6x4",
-            "[TRACED] RR: Initial/Max Wastegate Duty Compensation (Atm. Pressure)");
 
         // --- 2D_Boostxrange (2 descriptors) ---
         count += label(0x0AF058L, "desc_2D_Boostxrange_0_2000_u8_8x6_AF058");
@@ -1656,10 +1544,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AF0E4L, "desc_2D_ECTxIAT_u16_16x6");
 
         // --- 2D_ECTxLoad (3 descriptors) ---
-        count += labelComment(0x0AD5E8L, "desc_2D_ECTxLoad_u8_16x8",
-            "[TRACED] RR: Min Primary Base Enrichment 1 Non-Cruise");
-        count += labelComment(0x0AD604L, "desc_2D_ECTxLoad_u8_16x9",
-            "[TRACED] RR: Min Primary Base Enrichment 1 Cruise");
 
         // --- 2D_IATxIAT (1 descriptors) ---
         count += label(0x0AA834L, "desc_2D_IATxIAT_u16_18x17");
@@ -1690,26 +1574,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AC12CL, "desc_2D_LoadxRPM_f32_18x14_AC12C");
         count += label(0x0AD4ECL, "desc_2D_LoadxRPM_u8_16x9_AD4EC");
         count += label(0x0AD508L, "desc_2D_LoadxRPM_u8_16x9_AD508");
-        count += labelComment(0x0AD700L, "desc_2D_LoadxRPM_u8_17x18_AD700",
-            "[TRACED] RR: Primary Open Loop Fueling (Failsafe)");
-        count += labelComment(0x0AE31CL, "desc_2D_LoadxRPM_u8_17x18_AE31C",
-            "[TRACED] RR: Base Timing Primary Cruise");
-        count += labelComment(0x0AE338L, "desc_2D_LoadxRPM_u8_17x18_AE338",
-            "[TRACED] RR: Base Timing Primary Non-Cruise");
-        count += labelComment(0x0AE354L, "desc_2D_LoadxRPM_u8_17x18_AE354",
-            "[TRACED] RR: Base Timing Reference Cruise (AVCS related)");
-        count += labelComment(0x0AE370L, "desc_2D_LoadxRPM_u8_17x18_AE370",
-            "[TRACED] RR: Base Timing Reference Non-Cruise (AVCS related)");
-        count += labelComment(0x0AF22CL, "desc_2D_LoadxRPM_u16_16x16_AF22C",
-            "[TRACED] RR: Target Throttle Plate Position Cruise (Requested Torque Ratio)");
-        count += labelComment(0x0AF248L, "desc_2D_LoadxRPM_u16_16x16_AF248",
-            "[TRACED] RR: Target Throttle Plate Position Non-Cruise (Requested Torque Ratio)");
-        count += labelComment(0x0AF264L, "desc_2D_LoadxRPM_u16_16x16_AF264",
-            "[TRACED] RR: Target Throttle Plate Position Maximum (Requested Torque Ratio)");
-        count += labelComment(0x0AF8D8L, "desc_2D_LoadxRPM_u16_18x16_AF8D8",
-            "[TRACED] RR: Intake Cam Advance Angle Cruise (AVCS)");
-        count += labelComment(0x0AF8F4L, "desc_2D_LoadxRPM_u16_18x16_AF8F4",
-            "[TRACED] RR: Intake Cam Advance Angle Non-Cruise (AVCS)");
 
         // --- 2D_Loadxrange (3 descriptors) ---
         count += label(0x0AC1A4L, "desc_2D_Loadxrange_0_4500_f32_9x9");
@@ -1724,8 +1588,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AB26CL, "desc_2D_PressurexLoad_u16_7x5");
 
         // --- 2D_PressurexRPM (2 descriptors) ---
-        count += labelComment(0x0AA9F0L, "desc_2D_PressurexRPM_u16_11x15",
-            "[TRACED] RR: Target Boost_");
         count += label(0x0AD9ECL, "desc_2D_PressurexRPM_u16_10x7");
 
         // --- 2D_PressurexSmallRatio (2 descriptors) ---
@@ -1739,8 +1601,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AF37CL, "desc_2D_Pressurexrange_800_2000_u16_8x4");
 
         // --- 2D_RPM (7 descriptors) ---
-        count += labelComment(0x0AE38CL, "desc_2D_RPM_widexLoad_u8_8x8",
-            "[TRACED] RR: Timing Compensation A (IAT) Activation");
         count += label(0x0AE514L, "desc_2D_RPM_midxLoad_u8_7x4");
         count += label(0x0AF41CL, "desc_2D_RPM_widexLoad_u16_6x6");
 
@@ -1748,10 +1608,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AB058L, "desc_2D_RPMxBoost_u16_9x7");
 
         // --- 2D_RPMxIPW (2 descriptors) ---
-        count += labelComment(0x0AF29CL, "desc_2D_RPMxIPW_u16_16x6_AF29C",
-            "[TRACED] RR: Requested Torque Limit A (Per Gear/Engine Speed)");
-        count += labelComment(0x0AF2B8L, "desc_2D_RPMxIPW_u16_16x6_AF2B8",
-            "[TRACED] RR: Requested Torque Limit B (Per Gear/Engine Speed)");
 
         // --- 2D_RPMxLoad (1 descriptors) ---
         count += label(0x0AA86CL, "desc_2D_RPMxLoad_u16_6x6");
@@ -1763,8 +1619,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AAD94L, "desc_2D_RPMxThrottle_u16_7x11");
 
         // --- 2D_RPMxVoltage (1 descriptors) ---
-        count += labelComment(0x0AF4B0L, "desc_2D_RPMxVoltage_f32_16x5",
-            "[TRACED] RR: Ignition Dwell");
 
         // --- 2D_RPMxrange (1 descriptors) ---
 
@@ -1775,12 +1629,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AC154L, "desc_2D_ThrottlexMAF_f32_5x5");
 
         // --- 2D_ThrottlexRPM (5 descriptors) ---
-        count += labelComment(0x0AF2D4L, "desc_2D_ThrottlexRPM_u16_15x17_AF2D4",
-            "[TRACED] RR: Requested Torque (Accelerator Pedal) SI-DRIVE Sport");
-        count += labelComment(0x0AF2F0L, "desc_2D_ThrottlexRPM_u16_15x17_AF2F0",
-            "[TRACED] RR: Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp");
-        count += labelComment(0x0AF30CL, "desc_2D_ThrottlexRPM_u16_15x17_AF30C",
-            "[TRACED] RR: Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent");
 
         // --- 2D_ThrottlexThrottle (2 descriptors) ---
         count += label(0x0AF1F4L, "desc_2D_ThrottlexThrottle_u8_8x8_AF1F4");
@@ -1799,15 +1647,7 @@ public class ImportAE5L600L extends GhidraScript {
 
         // --- 2D_range (29 descriptors) ---
         count += label(0x0AA850L, "desc_2D_range_30_20_xrange_0_1400_u16_11x29");
-        count += labelComment(0x0AA9B8L, "desc_2D_range_120_350_xRPM_mid_u16_15x13_AA9B8",
-            "[TRACED] RR: Max Wastegate Duty_");
-        count += labelComment(0x0AA9D4L, "desc_2D_range_120_350_xRPM_mid_u16_15x13_AA9D4",
-            "[TRACED] RR: Initial Wastegate Duty_");
         count += label(0x0AACECL, "desc_2D_range_200_800_xRPM_mid_u16_5x5");
-        count += labelComment(0x0AB004L, "desc_2D_range_210_960_xRPM_u8_11x14_AB004",
-            "[TRACED] RR: Engine Load Compensation Cruise (MP)");
-        count += labelComment(0x0AB020L, "desc_2D_range_210_960_xRPM_u8_11x14_AB020",
-            "[TRACED] RR: Engine Load Compensation Non-Cruise (MP)");
         count += label(0x0AB088L, "desc_2D_range_520_760_xIAT_u16_4x5");
         count += label(0x0AB288L, "desc_2D_range_39_508_xLoad_u16_13x13");
         count += label(0x0ABED0L, "desc_2D_range_10_40_xrange_0_3001_f32_4x5");
@@ -1816,27 +1656,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0AC244L, "desc_2D_range_10_26_xrange_11_14_f32_5x4");
         count += label(0x0AD524L, "desc_2D_range_115_515_xrange_30_0_u8_5x7_AD524");
         count += label(0x0AD540L, "desc_2D_range_115_515_xrange_30_0_u8_5x7_AD540");
-        count += labelComment(0x0AD55CL, "desc_2D_range_115_515_xrange_30_0_u8_5x7_AD55C",
-            "[TRACED] RR: Cranking Fuel IPW Compensation Imm. Non-Cruise (RPM)");
-        count += labelComment(0x0AD578L, "desc_2D_range_115_515_xTimingAdv_u8_5x7",
-            "[TRACED] RR: Cranking Fuel IPW Compensation Imm. Cruise (RPM)");
         count += label(0x0AD594L, "desc_2D_range_504_760_xrange_30_0_u8_5x4_AD594");
         count += label(0x0AD5B0L, "desc_2D_range_600_600_xIAT_u8_13x12");
         count += label(0x0AD5CCL, "desc_2D_range_504_760_xrange_30_0_u8_5x4_AD5CC");
-        count += labelComment(0x0AD738L, "desc_2D_range_1000_16000_xRPM_u8_17x17_AD738",
-            "[TRACED] RR: Per Injector Pulse Width Compensation A");
-        count += labelComment(0x0AD754L, "desc_2D_range_1000_16000_xRPM_u8_17x17_AD754",
-            "[TRACED] RR: Per Injector Pulse Width Compensation B");
-        count += labelComment(0x0AD770L, "desc_2D_range_1000_16000_xRPM_u8_17x17_AD770",
-            "[TRACED] RR: Per Injector Pulse Width Compensation C");
-        count += labelComment(0x0AD78CL, "desc_2D_range_1000_16000_xRPM_u8_17x17_AD78C",
-            "[TRACED] RR: Per Injector Pulse Width Compensation D");
         count += label(0x0AE3E0L, "desc_2D_range_200_200_xrange_20_20_u8_9x9_AE3E0");
         count += label(0x0AE3FCL, "desc_2D_range_200_200_xrange_20_20_u8_9x9_AE3FC");
-        count += labelComment(0x0AF0ACL, "desc_2D_range_150_600_xIAT_u16_17x9_AF0AC",
-            "[TRACED] RR: Idle Speed Stability A");
-        count += labelComment(0x0AF0C8L, "desc_2D_range_150_600_xIAT_u16_17x9_AF0C8",
-            "[TRACED] RR: Idle Speed Stability B");
 
 
         // >>> BEGIN generated descriptor labels (sync_import_java_labels.py) >>>
@@ -2210,36 +2034,6 @@ public class ImportAE5L600L extends GhidraScript {
         // ── AVCS RAM ──
 
         // ── AVCS Descriptors ──
-        count += labelComment(0x000AD674, "desc_intake_cam_advance_cruise",
-            "[TRACED] Intake Cam Advance Cruise descriptor (2D, 17x18, Load x RPM).");
-        count += labelComment(0x000AD690, "desc_intake_cam_advance_noncruise",
-            "[TRACED] Intake Cam Advance Non-Cruise descriptor (2D, 17x18, Load x RPM).");
-        count += labelComment(0x000AD6AC, "desc_intake_cam_advance_alt",
-            "[TRACED] Intake Cam Advance alternate descriptor (2D, 15x18).");
-        count += labelComment(0x000AD6C8, "desc_intake_cam_advance_D",
-            "[TRACED] Intake Cam Advance D descriptor (2D, 17x18).");
-        count += labelComment(0x000AD6E4, "desc_intake_cam_advance_E",
-            "[TRACED] Intake Cam Advance E descriptor (2D, 17x18).");
-        count += labelComment(0x000AD864, "desc_exhaust_duty_corr_ext",
-            "[TRACED] Extended exhaust duty correction descriptor (2D, 8x9).");
-        count += labelComment(0x000AC45C, "desc_avcs_rpm_base_lookup",
-            "[TRACED] AVCS RPM-indexed base lookup descriptor.");
-        count += labelComment(0x000AC484, "desc_avcs_run_time_corr",
-            "[TRACED] AVCS engine run time correction descriptor.");
-        count += labelComment(0x000AC498, "desc_avcs_rpm_time_corr",
-            "[TRACED] AVCS RPM x time correction descriptor.");
-        count += labelComment(0x000AC4AC, "desc_avcs_load_corr",
-            "[TRACED] AVCS load-dependent correction descriptor.");
-        count += labelComment(0x000ACE0C, "desc_avcs_standard_duty_output",
-            "[TRACED] AVCS standard duty output map descriptor.");
-        count += labelComment(0x000AF830, "desc_vvt_error_fb_1",
-            "[TRACED] VVT Error feedback table 1 descriptor (9x9, zeroed in stock).");
-        count += labelComment(0x000AF84C, "desc_vvt_error_fb_2",
-            "[TRACED] VVT Error feedback table 2 descriptor (9x9, zeroed in stock).");
-        count += labelComment(0x000AF868, "desc_vvt_error_fb_3",
-            "[TRACED] VVT Error feedback table 3 descriptor (9x9, zeroed in stock).");
-        count += labelComment(0x000AF884, "desc_vvt_error_fb_4",
-            "[TRACED] VVT Error feedback table 4 descriptor (9x9, zeroed in stock).");
 
         // ── AVCS Calibration ──
 
@@ -2272,14 +2066,8 @@ public class ImportAE5L600L extends GhidraScript {
         // ── MPS Diagnostic Calibration ──
 
         // ── EVAP Diagnostic Calibration ──
-        count += labelComment(0x000ACF64, "desc_evap_ect_lower",
-            "[TRACED] EVAP ECT-based lower pressure threshold table descriptor.");
-        count += labelComment(0x000ACF78, "desc_evap_ect_upper",
-            "[TRACED] EVAP ECT-based upper pressure threshold table descriptor.");
 
         // ── Readiness Additional Calibration ──
-        count += labelComment(0x000AF5CC, "desc_readiness_vss_table",
-            "[TRACED] Vehicle speed readiness 1D table descriptor. Used when engine_run_time < threshold.");
 
         // =====================================================================
         // IGNITION TIMING — ADDITIONAL FUNCTIONS & CALIBRATION
@@ -2293,63 +2081,7 @@ public class ImportAE5L600L extends GhidraScript {
         // ── Ignition Timing Calibration Scalars ──
 
         // ── Ignition Timing Descriptors ──
-        count += labelComment(0x000ADAFC, "desc_base_advance_A",
-            "[TRACED] Base advance map A descriptor (1D scaled, 8 entries).");
-        count += labelComment(0x000ADB10, "desc_base_advance_B",
-            "[TRACED] Base advance map B descriptor (1D scaled, 16 entries).");
-        count += labelComment(0x000ADB38, "desc_base_timing_primary",
-            "[TRACED] Primary base timing descriptor (1D scaled, 9 entries).");
-        count += labelComment(0x000ADB9C, "desc_base_timing_secondary",
-            "[TRACED] Secondary base timing descriptor (1D scaled, 16 entries).");
-        count += labelComment(0x000ADBB0, "desc_timing_blend_4",
-            "[TRACED] Timing blend curve 4 descriptor (1D scaled, 16 entries).");
         // ECT correction descriptors for timing blend (selected by throttle×engine state)
-        count += labelComment(0x000ADC14, "desc_timing_atm_comp",
-            "[TRACED] Atmospheric pressure compensation for timing blend (1D, 16 entries).");
-        count += labelComment(0x000ADDE0, "desc_percond_rpm_ect",
-            "[TRACED] Per-condition RPM x ECT descriptor (1D scaled, 7 entries).");
-        count += labelComment(0x000ADFAC, "desc_iam_knock_comp",
-            "[TRACED] IAM/knock compensation descriptor (1D scaled, 16 entries).");
-        count += labelComment(0x000ADFC0, "desc_timing_lu_ect_A",
-            "[TRACED] ECT-indexed timing lookup A descriptor (1D scaled, 16 entries).");
-        count += labelComment(0x000ADFD4, "desc_load_dep_timing",
-            "[TRACED] Load-dependent timing descriptor (1D).");
-        count += labelComment(0x000ADFF4, "desc_mps_timing",
-            "[TRACED] MPS timing descriptor (1D).");
-        count += labelComment(0x000AE00C, "desc_knock_post_A",
-            "[TRACED] Knock post-processing A descriptor (1D scaled, 6 entries).");
-        count += labelComment(0x000AE020, "desc_knock_post_B",
-            "[TRACED] Knock post-processing B descriptor (1D scaled, 5 entries).");
-        count += labelComment(0x000AE164, "desc_gen_timing_corr",
-            "[TRACED] General timing correction descriptor (1D).");
-        count += labelComment(0x000AE450, "desc_percond_rpmxect_2d",
-            "[TRACED] Per-condition RPM x ECT descriptor (2D, 16x2).");
-        count += labelComment(0x000AE46C, "desc_percond_rpmxload_2d",
-            "[TRACED] Per-condition RPM x load descriptor (2D, 16x6).");
-        count += labelComment(0x000AE530, "desc_timing_lu_ect_B",
-            "[TRACED] Timing lookup B descriptor (2D, 16x7, RPM x ECT).");
-        count += labelComment(0x000AE54C, "desc_final_timing_A",
-            "[TRACED] Final timing map A descriptor (2D, 5x3).");
-        count += labelComment(0x000AE568, "desc_final_timing_B",
-            "[TRACED] Final timing map B descriptor (2D, 5x3).");
-        count += labelComment(0x000AE584, "desc_final_timing_C",
-            "[TRACED] Final timing map C descriptor (2D, 5x3).");
-        count += labelComment(0x000AE5A0, "desc_final_timing_D",
-            "[TRACED] Final timing map D descriptor (2D, 5x3).");
-        count += labelComment(0x000AE5BC, "desc_final_timing_E",
-            "[TRACED] Final timing map E descriptor (2D, 5x3).");
-        count += labelComment(0x000AE26C, "desc_knock_retard_limit",
-            "[TRACED] Knock retard limit descriptor (1D float, 18 entries).");
-        count += labelComment(0x000AE278, "desc_knock_retard_scale",
-            "[TRACED] Knock retard scaling descriptor (1D float, 18 entries).");
-        count += labelComment(0x000AE648, "desc_knock_det_thresh",
-            "[TRACED] Knock detection threshold descriptor (2D).");
-        count += labelComment(0x000AE664, "desc_knock_retard_map",
-            "[TRACED] Knock retard map descriptor (2D, 15x18).");
-        count += labelComment(0x000AE680, "desc_knock_comp_A",
-            "[TRACED] Knock compensation A descriptor (2D, 17x18).");
-        count += labelComment(0x000AE69C, "desc_knock_comp_B",
-            "[TRACED] Knock compensation B descriptor (2D, 17x18).");
 
         // =====================================================================
         // FUELING PIPELINE — ADDITIONAL FUNCTIONS
@@ -2396,21 +2128,6 @@ public class ImportAE5L600L extends GhidraScript {
         // ── Sensor Struct (FFFF89xx) ──
 
         // ── Fueling Calibration Descriptors ──
-        count += labelComment(0x000ACE6C, "desc_cl_target_B_rate_table",
-            "[TRACED] CL target B rate table descriptor.");
-        count += labelComment(0x000AD63C, "desc_afc_target_2D_sensor",
-            "[TRACED] AFC target 2D descriptor (16x10, sensor x sensor).");
-        count += labelComment(0x000AD658, "desc_afc_target_2D_rpm_load",
-            "[TRACED] AFC target 2D descriptor (RPM x load).");
-        count += labelComment(0x000AC4E8, "desc_afc_cl_decision_1D",
-            "[TRACED] AFC CL decision 1D descriptor.");
-        count += labelComment(0x000AD7E0L, "desc_injector_latency",
-            "[TRACED] InjectorLatency 2D descriptor (16-byte format). "
-            + "+00: 0x00050003 (dims 5x3), +04: 0x000D104C (VBatt axis ptr), "
-            + "+08: 0x000D1060 (secondary axis ptr), +0C: 0x000D106C (data ptr). "
-            + "Loaded by 0x0303C2 into R4 and passed to 0xBE944 (table_lookup_2D_int).");
-        count += labelComment(0x000AD470, "desc_ipw_ect_threshold",
-            "[TRACED] IPW ECT threshold 1D descriptor.");
 
         // ── Fueling Calibration Constants ──
 
@@ -2478,9 +2195,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000C0D28, "cal_Turbo_Dynamics_Proportional",
             "[TRACED] RomRaider: Turbo Dynamics Proportional");
         count += labelComment(0x000C0D60, "cal_Turbo_Dynamics_Integral_Negative",
-            "[CITED] RomRaider: Turbo Dynamics Integral Negative");
+            "[TRACED] RomRaider: Turbo Dynamics Integral Negative");
         count += labelComment(0x000C0D98, "cal_Turbo_Dynamics_Integral_Positive",
-            "[CITED] RomRaider: Turbo Dynamics Integral Positive");
+            "[TRACED] RomRaider: Turbo Dynamics Integral Positive");
         count += labelComment(0x000C0E54, "cal_Atmospheric_Pressure",
             "[CITED] RomRaider: Atmospheric Pressure");
         count += labelComment(0x000C0E7C, "cal_Initial_Max_Wastegate_Duty_Compensation_Atm_Pressure",
@@ -20097,6 +19814,56 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000A9F5CL, "thunk_to_0A9AC0_0A9F5C",
             "[DECODED] Only passes on: goes to 0x0A9AC0 (scan_answer_tail) (item 455) Trace: "
             + "small_functions_trace.txt (corrections item 455).");
+        count += labelComment(0x000AA888L, "desc_initial_max_wastegate_duty_comp_iat",
+            "[TRACED] record: Record of \"Initial/Max Wastegate Duty Compensation (IAT)\" (data 0x0C0C94). "
+            + "Inputs: Intake Temperature [6364]. (item 853) Trace: table_record_labels_trace.txt (corrections "
+            + "item 853).");
+        count += labelComment(0x000AA8B0L, "desc_initial_max_wastegate_duty_comp_ect",
+            "[TRACED] record: Record of \"Initial/Max Wastegate Duty Compensation (ECT)\" (data 0x0C0CB4). "
+            + "Inputs: Coolant Temperature [6350]. (item 853) Trace: table_record_labels_trace.txt (corrections "
+            + "item 853).");
+        count += labelComment(0x000AA8C4L, "desc_td_proportional_comp_iat",
+            "[TRACED] record: Record of \"TD Proportional Compensation (IAT)\" (data 0x0C0CC4). Inputs: Intake "
+            + "Temperature [6364]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AA8D8L, "desc_td_integral_negative_comp_iat",
+            "[TRACED] record: Record of \"TD Integral Negative Compensation (IAT)\" (data 0x0C0CD4). Inputs: "
+            + "Intake Temperature [6364]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AA8ECL, "desc_td_integral_positive_comp_iat",
+            "[TRACED] record: Record of \"TD Integral Positive Compensation (IAT)\" (data 0x0C0CE4). Inputs: "
+            + "Intake Temperature [6364]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AA900L, "desc_target_boost_comp_ect",
+            "[TRACED] record: Record of \"Target Boost Compensation (ECT)\" (data 0x0C0CF4). Inputs: Coolant "
+            + "Temperature [6350]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AA914L, "desc_turbo_dynamics_proportional",
+            "[TRACED] record: Record of \"Turbo Dynamics Proportional\" (data 0x0C0D28). Inputs: Boost Error "
+            + "[5CA0]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AA928L, "desc_turbo_dynamics_integral_negative",
+            "[TRACED] record: Record of \"Turbo Dynamics Integral Negative\" (data 0x0C0D60). Inputs: Boost "
+            + "Error [5CA0]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AA93CL, "desc_turbo_dynamics_integral_positive",
+            "[TRACED] record: Record of \"Turbo Dynamics Integral Positive\" (data 0x0C0D98). Inputs: Boost "
+            + "Error [5CA0]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AA980L, "desc_initial_max_wastegate_duty_comp_atm_pressure",
+            "[TRACED] record: Record of \"Initial/Max Wastegate Duty Compensation (Atm. Pressure)\" (data "
+            + "0x0C0E7C). Inputs: Atmospheric Pressure [6898]; Engine Speed [6624]. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AA99CL, "desc_target_boost_comp_atm_pressure",
+            "[TRACED] record: Record of \"Target Boost Compensation (Atm. Pressure)_\" (data 0x0C0EC4). Inputs: "
+            + "Atmospheric Pressure [6898]; Engine Speed [6624]. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AA9B8L, "desc_max_wastegate_duty",
+            "[TRACED] record: Record of \"Max Wastegate Duty_\" (data 0x0C0F58). Inputs: Requested Torque "
+            + "[8558]; Engine Speed [6624]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AA9D4L, "desc_initial_wastegate_duty",
+            "[TRACED] record: Record of \"Initial Wastegate Duty_\" (data 0x0C1150). Inputs: Requested Torque "
+            + "[8558]; Engine Speed [6624]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AA9F0L, "desc_target_boost",
+            "[TRACED] record: Record of \"Target Boost_\" (data 0x0C1340). Inputs: Requested Torque [8558]; "
+            + "Engine Speed [6624]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
         count += labelComment(0x000AAA64L, "engine_torque_a_cruise",
             "[TRACED] Record of Calculated Engine Torque A: Cruise side of [5D50]. (item 435) Trace: "
             + "definition_other_tables_trace.txt (corrections item 435).");
@@ -20112,12 +19879,28 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000AAE20L, "cal_Engine_Load_Limit_B_Maximum_RPM_Multiplier",
             "[TRACED] table: Numbers of the definition table \"Engine Load Limit B Maximum (RPM) - "
             + "Multiplier\". (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000AAE8CL, "desc_front_oxygen_sensor_comp_atm_pressure",
+            "[TRACED] record: Record of \"Front Oxygen Sensor Compensation (Atm. Pressure)\" (data 0x0C3708). "
+            + "Inputs: Atmospheric Pressure [6898]. (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
         count += labelComment(0x000AAF84L, "desc_1D_RPM_u16_15_AAF84",
             "[TRACED] Record, data 0x0C3A50; no definition name. The other name claimed a use. (item 406) "
             + "Trace: two_names_trace.txt (corrections item 406).");
+        count += labelComment(0x000AB004L, "desc_engine_load_comp_cruise_mp",
+            "[TRACED] record: Record of \"Engine Load Compensation Cruise (MP)\" (data 0x0C3C3C). Inputs: "
+            + "Manifold Pressure [620C]; Engine Speed [6624]. (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
+        count += labelComment(0x000AB020L, "desc_engine_load_comp_non_cruise_mp",
+            "[TRACED] record: Record of \"Engine Load Compensation Non-Cruise (MP)\" (data 0x0C3D3C). Inputs: "
+            + "Manifold Pressure [620C]; Engine Speed [6624]. (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
         count += labelComment(0x000AB03CL, "desc_2D_RPMxrange_11_84_u8_15x31",
             "[TRACED] Record, data 0x0C3E90; no definition name. The other name claimed a use. (item 406) "
             + "Trace: two_names_trace.txt (corrections item 406).");
+        count += labelComment(0x000AC338L, "desc_min_primary_base_enrichment_1_non_primary_ol",
+            "[TRACED] record: Record of \"Min Primary Base Enrichment 1 (Non-Primary OL)_\" (data 0x0CC830). "
+            + "Inputs: Coolant Temperature [6350]. (item 853) Trace: table_record_labels_trace.txt (corrections "
+            + "item 853).");
         count += labelComment(0x000AC34CL, "desc_Cranking_Fuel_IPW_Compensation_MAP",
             "[TRACED] Record of \"Cranking Fuel IPW Compensation (MAP)\" (data 0x0CC868). (item 406) Trace: "
             + "two_names_trace.txt (corrections item 406).");
@@ -20127,18 +19910,87 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000AC374L, "desc_Cranking_Fuel_IPW_Compensation_IAT",
             "[TRACED] Record of \"Cranking Fuel IPW Compensation (IAT)\" (data 0x0CC8BC). (item 406) Trace: "
             + "two_names_trace.txt (corrections item 406).");
+        count += labelComment(0x000AC45CL, "desc_afc_model_factor_coolant_flat",
+            "[TRACED] record: Record without a definition. [76EC]: coolant factor of the closed-loop model "
+            + "time constant. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AC484L, "desc_afc_model_start_factor_coolant_flat",
+            "[TRACED] record: Record without a definition. [76F4]: coolant factor of the same model. (item "
+            + "853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AC498L, "desc_afc_model_start_factor_time_flat",
+            "[TRACED] record: Record without a definition. Factor of the same model by the count since the "
+            + "start [67EC] x 8. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AC4ACL, "desc_afc_model_start_factor_rpm_flat",
+            "[TRACED] record: Record without a definition. Factor of the same model by rpm. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AC4E8L, "desc_cl_target_warmup_by_plate",
+            "[TRACED] record: Record without a definition. Share of the closed-loop warm-up limit by plate "
+            + "opening. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
         count += labelComment(0x000AC4FCL, "desc_1D_RPM_wide_u8_11_AC4FC",
             "[TRACED] Record, data 0x0CCB8C; no definition name. The other name claimed a use. (item 406) "
             + "Trace: two_names_trace.txt (corrections item 406).");
         count += labelComment(0x000AC510L, "desc_1D_RPM_wide_u8_11_AC510",
             "[TRACED] Record, data 0x0CCBC4; no definition name. The other name claimed a use. (item 406) "
             + "Trace: two_names_trace.txt (corrections item 406).");
+        count += labelComment(0x000AC5A8L, "desc_primary_open_loop_fueling_comp_timing_comp",
+            "[TRACED] record: Record of \"Primary Open Loop Fueling Compensation (Timing Compensation)_\" (data "
+            + "0x0CCD30). Inputs: Timing Compensation (MRP) [7F6C]. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AC5BCL, "desc_cl_to_ol_transition_with_delay_throttle",
+            "[TRACED] record: Record of \"CL to OL Transition with Delay (Throttle)\" (data 0x0CCD78). Inputs: "
+            + "Engine Speed [6624]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AC5D0L, "desc_minimum_primary_open_loop_enrichment_throttle",
+            "[TRACED] record: Record of \"Minimum Primary Open Loop Enrichment (Throttle)\" (data 0x0CCDA0). "
+            + "Inputs: Throttle Plate Opening Angle [62DC]. (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
+        count += labelComment(0x000AC5E4L, "desc_minimum_primary_open_loop_enrichment_accelerator",
+            "[TRACED] record: Record of \"Minimum Primary Open Loop Enrichment (Accelerator)\" (data 0x0CCDC0). "
+            + "Inputs: Accelerator Pedal Angle [64D8]. (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
         count += labelComment(0x000AC5F8L, "desc_exhaust_temp_timing_factor_enriched",
             "[TRACED] Record: factor 1.0 to 1.047 by timing held back. (item 409) Trace: "
             + "names_open_loop_trace.txt (corrections item 409).");
         count += labelComment(0x000AC60CL, "desc_exhaust_temp_timing_factor",
             "[TRACED] Record: factor 1.0 to 1.047 by timing held back. (item 409) Trace: "
             + "names_open_loop_trace.txt (corrections item 409).");
+        count += labelComment(0x000AC7B0L, "desc_tip_in_enrichment_comp_rpm",
+            "[TRACED] record: Record of \"Tip-in Enrichment Compensation (RPM)\" (data 0x0CD118). Inputs: "
+            + "Engine Speed [6624]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AC7C4L, "desc_tip_in_enrichment_comp_boost_error",
+            "[TRACED] record: Record of \"Tip-in Enrichment Compensation (Boost Error)\" (data 0x0CD14C). "
+            + "Inputs: Boost Error [620C]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AC7D8L, "desc_tip_in_enrichment_comp_a_ect",
+            "[TRACED] record: Record of \"Tip-in Enrichment Compensation A (ECT)\" (data 0x0CD155). Inputs: "
+            + "Coolant Temperature [6350]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AC7ECL, "desc_tip_in_enrichment_disable_applied_counter_threshold_a_ect",
+            "[TRACED] record: Record of \"Tip-in Enrichment Disable Applied Counter Threshold A (ECT)\" (data "
+            + "0x0CD165). Inputs: Coolant Temperature [6350]. (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
+        count += labelComment(0x000AC8D0L, "desc_cranking_fuel_injector_pulse_width_a_ect",
+            "[TRACED] record: Record of \"Cranking Fuel Injector Pulse Width A (ECT)\" (data 0x0CD2E6). Inputs: "
+            + "Coolant Temperature [6350]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AC8E4L, "desc_cranking_fuel_injector_pulse_width_b_ect",
+            "[TRACED] record: Record of \"Cranking Fuel Injector Pulse Width B (ECT)\" (data 0x0CD306). Inputs: "
+            + "Coolant Temperature [6350]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AC8F8L, "desc_cranking_fuel_injector_pulse_width_c_ect",
+            "[TRACED] record: Record of \"Cranking Fuel Injector Pulse Width C (ECT)\" (data 0x0CD326). Inputs: "
+            + "Coolant Temperature [6350]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AC90CL, "desc_cranking_fuel_injector_pulse_width_d_ect",
+            "[TRACED] record: Record of \"Cranking Fuel Injector Pulse Width D (ECT)\" (data 0x0CD346). Inputs: "
+            + "Coolant Temperature [6350]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AC920L, "desc_cranking_fuel_injector_pulse_width_e_ect",
+            "[TRACED] record: Record of \"Cranking Fuel Injector Pulse Width E (ECT)\" (data 0x0CD366). Inputs: "
+            + "Coolant Temperature [6350]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AC934L, "desc_cranking_fuel_injector_pulse_width_f_ect",
+            "[TRACED] record: Record of \"Cranking Fuel Injector Pulse Width F (ECT)\" (data 0x0CD386). Inputs: "
+            + "Coolant Temperature [6350]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
         count += labelComment(0x000AC948L, "desc_PSE_Low_Speed_Decay_Initial_1A",
             "[TRACED] Record of \"Table_Post_Start_Enrich_Low_Speed_Decay_Initial_1A\" (data 0x0CD3A6). (item "
             + "406) Trace: two_names_trace.txt (corrections item 406).");
@@ -20199,6 +20051,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000ACBE0L, "load_fall_fuel_ect_2_tumble_shut",
             "[TRACED] Record: coolant factor of load-fall fuel, second part, tumble valves shut. (item 433) "
             + "Trace: definition_fuel_tables_trace.txt (corrections item 433).");
+        count += labelComment(0x000ACE0CL, "desc_afc_model_factor_by_time_constant_flat",
+            "[TRACED] record: Record without a definition. [76F0]: 1.9 whatever the time constant [7480]. "
+            + "(item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000ACE6CL, "desc_cl_target_vapour_lag_flat",
+            "[TRACED] record: Record without a definition. [77EC] by tank vapour share. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
         count += labelComment(0x000ACEA0L, "desc_1D_ECT_u16_16_ACEA0",
             "[TRACED] Record, data 0x0CE05C; no definition name. The other name claimed a use. (item 406) "
             + "Trace: two_names_trace.txt (corrections item 406).");
@@ -20211,6 +20069,109 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000ACEDCL, "desc_1D_Load_u16_11_ACEDC",
             "[TRACED] Record, data 0x0CE10C; no definition name. The other name claimed a use. (item 406) "
             + "Trace: two_names_trace.txt (corrections item 406).");
+        count += labelComment(0x000ACF64L, "desc_rear_trim_window_low_by_airflow",
+            "[TRACED] record: Record without a definition. Low edge band of two windows round a learned trim. "
+            + "No evap pressure, no coolant. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000ACF78L, "desc_rear_trim_window_high_by_airflow",
+            "[TRACED] record: Record without a definition. High edge band of the same windows. No evap "
+            + "pressure, no coolant. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AD0A4L, "desc_cl_to_ol_transition_with_delay_base_pulse_width",
+            "[TRACED] record: Record of \"CL to OL Transition with Delay (Base Pulse Width)\" (data 0x0CE5F8). "
+            + "Inputs: Engine Speed [6624]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AD0B8L, "desc_cl_to_ol_transition_counter_step_value_maf",
+            "[TRACED] record: Record of \"CL to OL Transition Counter Step Value (MAF)\" (data 0x0CE640). "
+            + "Inputs: Mass Airflow [63C4]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AD37CL, "desc_throttle_tip_in_enrichment_b",
+            "[TRACED] record: Record of \"Throttle Tip-in Enrichment B\" (data 0x0CEDBC). Inputs: Throttle "
+            + "Angle Change [62E4]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AD390L, "desc_tip_in_enrichment_comp_b_ect",
+            "[TRACED] record: Record of \"Tip-in Enrichment Compensation B (ECT)\" (data 0x0CEDE0). Inputs: "
+            + "Coolant Temperature [6350]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AD3A4L, "desc_tip_in_enrichment_comp_c_ect",
+            "[TRACED] record: Record of \"Tip-in Enrichment Compensation C (ECT)\" (data 0x0CEE00). Inputs: "
+            + "Coolant Temperature [6350]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AD3D8L, "desc_tip_in_enrichment_disable_throttle_cumulative_threshold_a_ect",
+            "[TRACED] record: Record of \"Tip-in Enrichment Disable Throttle Cumulative Threshold A (ECT)\" "
+            + "(data 0x0CEE60). Inputs: Coolant Temperature [6350]. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AD3ECL, "desc_tip_in_enrichment_disable_throttle_cumulative_threshold_b_ect",
+            "[TRACED] record: Record of \"Tip-in Enrichment Disable Throttle Cumulative Threshold B (ECT)\" "
+            + "(data 0x0CEE80). Inputs: Coolant Temperature [6350]. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AD470L, "desc_cl_trim_7AF4_coolant_flat",
+            "[TRACED] record: Record without a definition. 0 at every coolant temperature. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AD55CL, "desc_cranking_fuel_ipw_comp_imm_non_cruise_rpm",
+            "[TRACED] record: Record of \"Cranking Fuel IPW Compensation Imm. Non-Cruise (RPM)\" (data "
+            + "0x0CF6B0). Inputs: Engine Speed [6624]; Coolant Temperature [6350]. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AD578L, "desc_cranking_fuel_ipw_comp_imm_cruise_rpm",
+            "[TRACED] record: Record of \"Cranking Fuel IPW Compensation Imm. Cruise (RPM)\" (data 0x0CF704). "
+            + "Inputs: Engine Speed [6624]; Coolant Temperature [6350]. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AD5E8L, "desc_min_primary_base_enrichment_1_non_cruise",
+            "[TRACED] record: Record of \"Min Primary Base Enrichment 1 Non-Cruise\" (data 0x0CF8B8). Inputs: "
+            + "Coolant Temperature [6350]; Engine Load [63F8]. (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
+        count += labelComment(0x000AD604L, "desc_min_primary_base_enrichment_1_cruise",
+            "[TRACED] record: Record of \"Min Primary Base Enrichment 1 Cruise\" (data 0x0CF95C). Inputs: "
+            + "Coolant Temperature [6350]; Engine Load [63F8]. (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
+        count += labelComment(0x000AD63CL, "desc_cl_target_warmup_by_coolant",
+            "[TRACED] record: Record without a definition. Closed-loop warm-up limit, up to 0.031, by coolant "
+            + "and a worked-out value. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AD658L, "desc_cl_target_warmup_by_load_rpm",
+            "[TRACED] record: Record without a definition. Share of the closed-loop warm-up limit by load and "
+            + "rpm. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AD674L, "desc_primary_open_loop_fueling_kca_alternate_mode",
+            "[TRACED] record: Record of \"Primary Open Loop Fueling (KCA Alternate Mode)\" (data 0x0CFD30). "
+            + "Inputs: Engine Load [63F8]; Engine Speed [6624]. (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
+        count += labelComment(0x000AD690L, "desc_primary_open_loop_fueling_failsafe_kca_alternate_mode",
+            "[TRACED] record: Record of \"Primary Open Loop Fueling (Failsafe)(KCA Alternate Mode)\" (data "
+            + "0x0CFEF0). Inputs: Engine Load [63F8]; Engine Speed [6624]. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AD6ACL, "desc_ol_enrichment_addend_flat",
+            "[TRACED] record: Record without a definition. Addend to the open loop enrichment map, 0 in every "
+            + "cell. Not a cam map. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AD6C8L, "desc_primary_open_loop_fueling_kca_additive_b_low",
+            "[TRACED] record: Record of \"Primary Open Loop Fueling (KCA Additive B Low)\" (data 0x0D0244). "
+            + "Never read. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AD6E4L, "desc_primary_open_loop_fueling_kca_additive_b_high",
+            "[TRACED] record: Record of \"Primary Open Loop Fueling (KCA Additive B High)\" (data 0x0D0404). "
+            + "Never read. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AD700L, "desc_primary_open_loop_fueling_failsafe",
+            "[TRACED] record: Record of \"Primary Open Loop Fueling (Failsafe)\" (data 0x0D05C4). Never read. "
+            + "(item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AD738L, "desc_per_injector_pulse_width_comp_a",
+            "[TRACED] record: Record of \"Per Injector Pulse Width Compensation A\" (data 0x0D07E8). Inputs: "
+            + "Last Calculated Base Pulse Width [7324]; Engine Speed [6624]. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AD754L, "desc_per_injector_pulse_width_comp_b",
+            "[TRACED] record: Record of \"Per Injector Pulse Width Compensation B\" (data 0x0D0994). Inputs: "
+            + "Last Calculated Base Pulse Width [7324]; Engine Speed [6624]. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AD770L, "desc_per_injector_pulse_width_comp_c",
+            "[TRACED] record: Record of \"Per Injector Pulse Width Compensation C\" (data 0x0D0B40). Inputs: "
+            + "Last Calculated Base Pulse Width [7324]; Engine Speed [6624]. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AD78CL, "desc_per_injector_pulse_width_comp_d",
+            "[TRACED] record: Record of \"Per Injector Pulse Width Compensation D\" (data 0x0D0CEC). Inputs: "
+            + "Last Calculated Base Pulse Width [7324]; Engine Speed [6624]. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AD7E0L, "desc_injector_latency",
+            "[TRACED] record: Record of \"Injector Latency_\" (data 0x0D106C). Inputs: Battery Output [4130]; "
+            + "Manifold Pressure [6210]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AD864L, "desc_afc_model_factor_airflow_rpm",
+            "[TRACED] record: Record without a definition. [76F0]: 2.0 to 8.75, used once the front sensor is "
+            + "hot and no start is running. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
         count += labelComment(0x000AD8B8L, "desc_cl_target_comp_A_manual",
             "[TRACED] Record of \"CL Fueling Target Compensation A (Load)\", normal driving. (item 345) Trace: "
             + "catalyst_test_trace.txt (corrections item 345).");
@@ -20238,6 +20199,19 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000AD9D0L, "desc_exhaust_temp_lag_slow",
             "[TRACED] Record: lag share of the second stage, 0.01 everywhere. (item 409) Trace: "
             + "names_open_loop_trace.txt (corrections item 409).");
+        count += labelComment(0x000ADA24L, "desc_boost_limit_fuel_cut",
+            "[TRACED] record: Record of \"Boost Limit (Fuel Cut)_\" (data 0x0D2560). Inputs: Atmospheric "
+            + "Pressure [6898]; Engine Speed [6624]. (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
+        count += labelComment(0x000ADAFCL, "desc_timing_bound_over_12000_rpm",
+            "[TRACED] record: Record without a definition. Only from 12000 rpm, so never used (item 118). "
+            + "(item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000ADB10L, "desc_clutch_lift_retard_by_pressure",
+            "[TRACED] record: Record without a definition. [7EC8]: 7.4 to 20 degrees taken off on a clutch "
+            + "lift. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000ADB38L, "desc_base_timing_idle_minimum",
+            "[TRACED] record: Record of \"Base Timing Idle Minimum\" (data 0x0D319D). Inputs: Engine Speed "
+            + "[6624]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
         count += labelComment(0x000ADB4CL, "base_timing_idle_a_in_gear",
             "[TRACED] Record of Base Timing Idle A (In-Gear): in gear, both tumble valves shut. (item 434) "
             + "Trace: definition_timing_tables_trace.txt (corrections item 434).");
@@ -20250,6 +20224,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000ADB88L, "base_timing_idle_b_neutral",
             "[TRACED] Record of Base Timing Idle B (Neutral): neutral, tumble valves open. (item 434) Trace: "
             + "definition_timing_tables_trace.txt (corrections item 434).");
+        count += labelComment(0x000ADB9CL, "desc_coast_timing_7F20_flat",
+            "[TRACED] record: Record without a definition. [7F20]: no effect as shipped. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000ADBB0L, "desc_closed_throttle_timing_coolant",
+            "[TRACED] record: Record without a definition. [7F18]: 0.04 to 8.1 by coolant, pedal released. "
+            + "(item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
         count += labelComment(0x000ADBC4L, "timing_ect_non_cruise_a",
             "[TRACED] Record of Timing Compensation Imm. Non-Cruise A (ECT): throttle closed. (item 434) "
             + "Trace: definition_timing_tables_trace.txt (corrections item 434).");
@@ -20262,18 +20242,108 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000ADC00L, "timing_ect_cruise_b",
             "[TRACED] Record of Timing Compensation Imm. Cruise B (ECT): throttle open. (item 434) Trace: "
             + "definition_timing_tables_trace.txt (corrections item 434).");
+        count += labelComment(0x000ADC14L, "desc_timing_comp_a_iat",
+            "[TRACED] record: Record of \"Timing Compensation A (IAT)\" (data 0x0D3288). Inputs: Intake "
+            + "Temperature [6364]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000ADDE0L, "desc_timing_ramp_step_by_rpm",
+            "[TRACED] record: Record without a definition. Step of the timing ramp [8000] in state 2. (item "
+            + "853) Trace: table_record_labels_trace.txt (corrections item 853).");
         count += labelComment(0x000ADE08L, "desc_1D_ECT_u8_16_ADE08",
             "[TRACED] Record, data 0x0D3437; no definition name. The other name claimed a use. (item 406) "
             + "Trace: two_names_trace.txt (corrections item 406).");
+        count += labelComment(0x000ADFACL, "desc_timing_comp_b_iat",
+            "[TRACED] record: Record of \"Timing Compensation B (IAT)\" (data 0x0D38A0). Inputs: Intake "
+            + "Temperature [6364]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000ADFC0L, "desc_one_call_timing_rpm_flat",
+            "[TRACED] record: Record without a definition. [80D0]: dead timing term. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000ADFD4L, "desc_one_call_timing_load_limit_flat",
+            "[TRACED] record: Record without a definition. [80CC]: load limit of the dead timing term, by "
+            + "rpm, not load. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000ADFF4L, "desc_speed_change_history_index_flat",
+            "[TRACED] record: Record without a definition. [80E4]: whole numbers, 0 in every cell. (item 853) "
+            + "Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AE000L, "desc_low_pulse_width_fuel_injector_comp",
+            "[TRACED] record: Record of \"Low Pulse Width Fuel Injector Compensation\" (data 0x0D39A8). Its "
+            + "counter [80EC] is never read. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AE00CL, "desc_knock_step_factor_lagged_load_flat",
+            "[TRACED] record: Record without a definition. [81C8]: 1.0 in every cell. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AE020L, "desc_knock_step_factor_load_change_flat",
+            "[TRACED] record: Record without a definition. [81CC]: 1.0 in every cell. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AE134L, "desc_rough_correction_learning_delay_increasing",
+            "[TRACED] record: Record of \"Rough Correction Learning Delay (Increasing)_\" (data 0x0D3C2C). "
+            + "Inputs: Engine Speed [6624]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AE164L, "desc_enrichment_timing_factor_flat",
+            "[TRACED] record: Record without a definition. [8008]: 1.0 in every cell. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
         count += labelComment(0x000AE170L, "desc_1D_RPM_f32_6_AE170",
             "[TRACED] Record, data 0x0D3D48; no definition name. The other name claimed a use. (item 406) "
             + "Trace: two_names_trace.txt (corrections item 406).");
         count += labelComment(0x000AE17CL, "desc_1D_RPM_f32_6_AE17C",
             "[TRACED] Record, data 0x0D3D78; no definition name. The other name claimed a use. (item 406) "
             + "Trace: two_names_trace.txt (corrections item 406).");
+        count += labelComment(0x000AE26CL, "desc_knock_window_start_flat",
+            "[TRACED] record: Record without a definition. [8124]: 20 degrees at every rpm. Not a retard "
+            + "limit. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AE278L, "desc_knock_window_length",
+            "[TRACED] record: Record without a definition. [8128]: 35 to 50 degrees by rpm. Not a retard "
+            + "scale. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
         count += labelComment(0x000AE2CCL, "flkc_cell_to_iam_weight",
             "[TRACED] Record, 35 cells, all 0: share of a fine correction step passed on to IAM. (item 426) "
             + "Trace: undefined_numbers_timing_knock_trace.txt (corrections item 426).");
+        count += labelComment(0x000AE31CL, "desc_base_timing_primary_cruise",
+            "[TRACED] record: Record of \"Base Timing Primary Cruise\" (data 0x0D4714). Inputs: Engine Load "
+            + "[63F8]; Engine Speed [679C]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AE338L, "desc_base_timing_primary_non_cruise",
+            "[TRACED] record: Record of \"Base Timing Primary Non-Cruise\" (data 0x0D48D4). Inputs: Engine Load "
+            + "[63F8]; Engine Speed [679C]. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AE354L, "desc_base_timing_reference_cruise_avcs_related",
+            "[TRACED] record: Record of \"Base Timing Reference Cruise (AVCS related)\" (data 0x0D4A94). "
+            + "Inputs: Engine Load [63F8]; Engine Speed [679C]. (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
+        count += labelComment(0x000AE370L, "desc_base_timing_reference_non_cruise_avcs_related",
+            "[TRACED] record: Record of \"Base Timing Reference Non-Cruise (AVCS related)\" (data 0x0D4C54). "
+            + "Inputs: Engine Load [63F8]; Engine Speed [679C]. (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
+        count += labelComment(0x000AE38CL, "desc_timing_comp_a_iat_activation",
+            "[TRACED] record: Record of \"Timing Compensation A (IAT) Activation\" (data 0x0D4DC8). Inputs: "
+            + "Engine Speed [6624]; Engine Load [63F8]. (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
+        count += labelComment(0x000AE450L, "desc_timing_ramp_coolant_load_b",
+            "[TRACED] record: Record without a definition. [8018]: up to 4.9, coolant by load. (item 853) "
+            + "Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AE46CL, "desc_timing_ramp_coolant_load_a",
+            "[TRACED] record: Record without a definition. [8018]: up to 20, coolant by load. (item 853) "
+            + "Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AE530L, "desc_one_call_timing_temps_flat",
+            "[TRACED] record: Record without a definition. [80D4]: dead timing term, coolant and intake air. "
+            + "(item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AE54CL, "desc_timing_comp_per_gear_1st",
+            "[TRACED] record: Record of \"Timing Compensation Per Gear (1st)\" (data 0x0D5394). Inputs: Engine "
+            + "Load [63F8]; Engine Speed [6624]. (item 853) Trace: table_record_labels_trace.txt (corrections "
+            + "item 853).");
+        count += labelComment(0x000AE568L, "desc_timing_comp_per_gear_2nd",
+            "[TRACED] record: Record of \"Timing Compensation Per Gear (2nd)\" (data 0x0D53C4). Inputs: Engine "
+            + "Load [63F8]; Engine Speed [6624]. (item 853) Trace: table_record_labels_trace.txt (corrections "
+            + "item 853).");
+        count += labelComment(0x000AE584L, "desc_timing_comp_per_gear_3rd",
+            "[TRACED] record: Record of \"Timing Compensation Per Gear (3rd)\" (data 0x0D53F4). Inputs: Engine "
+            + "Load [63F8]; Engine Speed [6624]. (item 853) Trace: table_record_labels_trace.txt (corrections "
+            + "item 853).");
+        count += labelComment(0x000AE5A0L, "desc_timing_comp_per_gear_4th",
+            "[TRACED] record: Record of \"Timing Compensation Per Gear (4th)\" (data 0x0D5424). Inputs: Engine "
+            + "Load [63F8]; Engine Speed [6624]. (item 853) Trace: table_record_labels_trace.txt (corrections "
+            + "item 853).");
+        count += labelComment(0x000AE5BCL, "desc_timing_comp_per_gear_5th",
+            "[TRACED] record: Record of \"Timing Compensation Per Gear (5th)\" (data 0x0D5454). Inputs: Engine "
+            + "Load [63F8]; Engine Speed [6624]. (item 853) Trace: table_record_labels_trace.txt (corrections "
+            + "item 853).");
         count += labelComment(0x000AE5D8L, "desc_percyl_corr_A",
             "[TRACED] timing trim of cylinder 1 (all 0) (item 441) Trace: fourth_firing_slot_trace.txt "
             + "(corrections item 441).");
@@ -20286,6 +20356,33 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000AE62CL, "desc_percyl_corr_D",
             "[TRACED] timing trim of cylinder 4, up to 1.05 degrees (item 441) Trace: "
             + "fourth_firing_slot_trace.txt (corrections item 441).");
+        count += labelComment(0x000AE648L, "desc_knock_probe_air_pressure_flat",
+            "[TRACED] record: Record without a definition. [8204]: switched-off knock advance probe, 0 in "
+            + "every cell. Not a threshold. (item 853) Trace: table_record_labels_trace.txt (corrections item "
+            + "853).");
+        count += labelComment(0x000AE664L, "desc_knock_probe_load_rpm_flat",
+            "[TRACED] record: Record without a definition. [826C]: same probe, 0 in every cell. Not a retard "
+            + "map. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AE680L, "desc_knock_correction_advance_max_cruise",
+            "[TRACED] record: Record of \"Knock Correction Advance Max Cruise\" (data 0x0D5904). Inputs: Engine "
+            + "Load [63F8]; Engine Speed [7F4C]. (item 853) Trace: table_record_labels_trace.txt (corrections "
+            + "item 853).");
+        count += labelComment(0x000AE69CL, "desc_knock_correction_advance_max_non_cruise",
+            "[TRACED] record: Record of \"Knock Correction Advance Max Non-Cruise\" (data 0x0D5AC4). Inputs: "
+            + "Engine Load [63F8]; Engine Speed [7F4C]. (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
+        count += labelComment(0x000AEB20L, "desc_idle_speed_target_a",
+            "[TRACED] record: Record of \"Idle Speed Target A\" (data 0x0D6F34). Inputs: Coolant Temperature "
+            + "[6350]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AEB48L, "desc_idle_speed_target_b",
+            "[TRACED] record: Record of \"Idle Speed Target B\" (data 0x0D6F74). Inputs: Coolant Temperature "
+            + "[6350]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AEB70L, "desc_idle_speed_target_c",
+            "[TRACED] record: Record of \"Idle Speed Target C\" (data 0x0D6FB4). Inputs: Coolant Temperature "
+            + "[6350]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AEBD4L, "desc_idle_speed_target_d",
+            "[TRACED] record: Record of \"Idle Speed Target D\" (data 0x0D7054). Inputs: Coolant Temperature "
+            + "[6350]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
         count += labelComment(0x000AEFE4L, "desc_pullaway_line_fall_by_rpm",
             "[TRACED] Record: 10 to 100 rpm per step by rpm. No boost. (item 412) Trace: "
             + "names_idle_air_trace.txt (corrections item 412).");
@@ -20295,9 +20392,120 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000AEFFCL, "desc_pullaway_air_by_rpm_drop",
             "[TRACED] Record: idle air 0 to 10 by rpm under the line. No boost. (item 412) Trace: "
             + "names_idle_air_trace.txt (corrections item 412).");
+        count += labelComment(0x000AF0ACL, "desc_idle_speed_stability_a",
+            "[TRACED] record: Record of \"Idle Speed Stability A\" (data 0x0D7EE8). Inputs: Idle Speed Error "
+            + "[895C]; Engine Speed Delta [6634]. (item 853) Trace: table_record_labels_trace.txt (corrections "
+            + "item 853).");
+        count += labelComment(0x000AF0C8L, "desc_idle_speed_stability_b",
+            "[TRACED] record: Record of \"Idle Speed Stability B\" (data 0x0D8084). Inputs: Idle Speed Error "
+            + "[895C]; Engine Speed Delta [6634]. (item 853) Trace: table_record_labels_trace.txt (corrections "
+            + "item 853).");
+        count += labelComment(0x000AF144L, "desc_torque_request_base_rpm",
+            "[TRACED] record: Record of \"Requested Torque Base (RPM)\" (data 0x0F8B54). Inputs: Engine Speed "
+            + "[679C]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AF22CL, "desc_throttle_target_cruise_torque_request_ratio",
+            "[TRACED] record: Record of \"Target Throttle Plate Position Cruise (Requested Torque Ratio)\" "
+            + "(data 0x0F9004). Inputs: Requested Torque (Accelerator Pedal) [8558]; Engine Speed [679C]. (item "
+            + "853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AF238L, "ptr_data_of_throttle_target_cruise_torque_request_ratio",
+            "[TRACED] pointer: Not a record: the data pointer inside record 0x0AF22C of \"Target Throttle "
+            + "Plate Position Cruise (Requested Torque Ratio)\". (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
+        count += labelComment(0x000AF248L, "desc_throttle_target_non_cruise_torque_request_ratio",
+            "[TRACED] record: Record of \"Target Throttle Plate Position Non-Cruise (Requested Torque Ratio)\" "
+            + "(data 0x0F9284). Inputs: Requested Torque (Accelerator Pedal) [8558]; Engine Speed [679C]. (item "
+            + "853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AF254L, "ptr_data_of_throttle_target_non_cruise_torque_request_ratio",
+            "[TRACED] pointer: Not a record: the data pointer inside record 0x0AF248 of \"Target Throttle "
+            + "Plate Position Non-Cruise (Requested Torque Ratio)\". (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AF264L, "desc_throttle_target_maximum_torque_request_ratio",
+            "[TRACED] record: Record of \"Target Throttle Plate Position Maximum (Requested Torque Ratio)\" "
+            + "(data 0x0F9504). Inputs: Requested Torque (Accelerator Pedal) [8558]; Engine Speed [679C]. (item "
+            + "853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AF270L, "ptr_data_of_throttle_target_maximum_torque_request_ratio",
+            "[TRACED] pointer: Not a record: the data pointer inside record 0x0AF264 of \"Target Throttle "
+            + "Plate Position Maximum (Requested Torque Ratio)\". (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AF29CL, "desc_torque_request_limit_a_per_gear_engine_speed",
+            "[TRACED] record: Record of \"Requested Torque Limit A (Per Gear/Engine Speed)\" (data 0x0F9788). "
+            + "Inputs: Engine Speed [679C]; Gear [5FC0]. (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
+        count += labelComment(0x000AF2A8L, "ptr_data_of_torque_request_limit_a_per_gear_engine_speed",
+            "[TRACED] pointer: Not a record: the data pointer inside record 0x0AF29C of \"Requested Torque "
+            + "Limit A (Per Gear/Engine Speed)\". (item 853) Trace: table_record_labels_trace.txt (corrections "
+            + "item 853).");
+        count += labelComment(0x000AF2B8L, "desc_torque_request_limit_b_per_gear_engine_speed",
+            "[TRACED] record: Record of \"Requested Torque Limit B (Per Gear/Engine Speed)\" (data 0x0F98A0). "
+            + "Inputs: Engine Speed [679C]; Gear [5FC0]. (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
+        count += labelComment(0x000AF2C4L, "ptr_data_of_torque_request_limit_b_per_gear_engine_speed",
+            "[TRACED] pointer: Not a record: the data pointer inside record 0x0AF2B8 of \"Requested Torque "
+            + "Limit B (Per Gear/Engine Speed)\". (item 853) Trace: table_record_labels_trace.txt (corrections "
+            + "item 853).");
+        count += labelComment(0x000AF2D4L, "desc_torque_request_pedal_si_drive_sport",
+            "[TRACED] record: Record of \"Requested Torque (Accelerator Pedal) SI-DRIVE Sport\" (data "
+            + "0x0F99E0). Inputs: Accelerator Pedal Angle [64D8]; Engine Speed [679C]. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AF2E0L, "ptr_data_of_torque_request_pedal_si_drive_sport",
+            "[TRACED] pointer: Not a record: the data pointer inside record 0x0AF2D4 of \"Requested Torque "
+            + "(Accelerator Pedal) SI-DRIVE Sport\". (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
+        count += labelComment(0x000AF2F0L, "desc_torque_request_pedal_si_drive_sport_sharp",
+            "[TRACED] record: Record of \"Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp\" (data "
+            + "0x0F9C60). Inputs: Accelerator Pedal Angle [64D8]; Engine Speed [679C]. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AF2FCL, "ptr_data_of_torque_request_pedal_si_drive_sport_sharp",
+            "[TRACED] pointer: Not a record: the data pointer inside record 0x0AF2F0 of \"Requested Torque "
+            + "(Accelerator Pedal) SI-DRIVE Sport Sharp\". (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
+        count += labelComment(0x000AF30CL, "desc_torque_request_pedal_si_drive_intelligent",
+            "[TRACED] record: Record of \"Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent\" (data "
+            + "0x0F9EE0). Inputs: Accelerator Pedal Angle [64D8]; Engine Speed [679C]. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AF318L, "ptr_data_of_torque_request_pedal_si_drive_intelligent",
+            "[TRACED] pointer: Not a record: the data pointer inside record 0x0AF30C of \"Requested Torque "
+            + "(Accelerator Pedal) SI-DRIVE Intelligent\". (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
+        count += labelComment(0x000AF45CL, "desc_maf_sensor_scaling",
+            "[TRACED] record: Record of \"MAF Sensor Scaling\" (data 0x0D8C9C). Inputs: MAF sensor [4000]. "
+            + "(item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AF468L, "desc_front_oxygen_sensor_scaling",
+            "[TRACED] record: Record of \"Front Oxygen Sensor Scaling\" (data 0x0D8DA8). Inputs: Front Oxygen "
+            + "Sensor [40E0]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AF480L, "desc_intake_temp_sensor_scaling",
+            "[TRACED] record: Record of \"Intake Temp Sensor Scaling\" (data 0x0D8F34). Inputs: Intake Temp "
+            + "Sensor. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AF4B0L, "desc_ignition_dwell",
+            "[TRACED] record: Record of \"Ignition Dwell\" (data 0x0D91E0). Inputs: Engine Speed [4150]; "
+            + "Battery Volts [4130]. (item 853) Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AF5CCL, "desc_rev_output_share_coolant_flat",
+            "[TRACED] record: Record without a definition. [9080]: share of each new rpm value, 1.0 at every "
+            + "temperature. No readiness test. (item 853) Trace: table_record_labels_trace.txt (corrections "
+            + "item 853).");
         count += labelComment(0x000AF6D8L, "desc_cam_coolant_gate",
             "[TRACED] cams stay parked below this coolant temperature: 60 C at every rpm; no definition (item "
             + "442) Trace: docs_against_findings_trace.txt (corrections item 442).");
+        count += labelComment(0x000AF830L, "desc_cam_1_error_duty",
+            "[TRACED] record: Record without a definition. [91FC]: -10.5 to 4.7. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AF84CL, "desc_cam_1_error_duty_coast",
+            "[TRACED] record: Record without a definition. [9200]: pedal released and car slow. (item 853) "
+            + "Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AF868L, "desc_cam_2_error_duty",
+            "[TRACED] record: Record without a definition. [9204]: -10.5 to 4.7. (item 853) Trace: "
+            + "table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AF884L, "desc_cam_2_error_duty_coast",
+            "[TRACED] record: Record without a definition. [9208]: pedal released and car slow. (item 853) "
+            + "Trace: table_record_labels_trace.txt (corrections item 853).");
+        count += labelComment(0x000AF8D8L, "desc_intake_cam_advance_angle_cruise_avcs",
+            "[TRACED] record: Record of \"Intake Cam Advance Angle Cruise (AVCS)\" (data 0x0DA96C). Inputs: "
+            + "Engine Load [63F8]; Engine Speed [6624]. (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
+        count += labelComment(0x000AF8F4L, "desc_intake_cam_advance_angle_non_cruise_avcs",
+            "[TRACED] record: Record of \"Intake Cam Advance Angle Non-Cruise (AVCS)\" (data 0x0DAC34). Inputs: "
+            + "Engine Load [63F8]; Engine Speed [6624]. (item 853) Trace: table_record_labels_trace.txt "
+            + "(corrections item 853).");
         count += labelComment(0x000BB400L, "gearbox_request_ignored_flag",
             "[DECODED] Mode r4 = 0 live, 1 and 2 fixed test inputs. [5D86] := 1 when the gearbox request is "
             + "to be ignored or allowed only below max([7C78], 8000 rpm); see the trace. (item 301) Trace: "
@@ -20464,6 +20672,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000BE524L, "sat_add_s32",
             "[DECODED] r0 = r4 + r5 saturated to signed 32 bits (0x7FFFFFFF on positive overflow, 0x80000000 "
             + "on negative). Clobbers r0 r5. Trace: helpers_arith_trace.txt (corrections item 107).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels18 {
+        int apply() {
+        int count = 0;
         count += labelComment(0x000BE53CL, "uint8_add_sat",
             "[DECODED] r0 = min((r4 & 0xFF) + (r5 & 0xFF), 255). Unsigned, add only; upper 24 input bits "
             + "ignored. Clobbers r0 r3 r4 r5. Trace: helpers_arith_trace.txt (corrections item 107).");
@@ -20931,13 +21146,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000CC028L, "afl_coolant_to",
             "[TRACED] f32 95, and under this one. (item 424) Trace: undefined_numbers_fuel_trace.txt "
             + "(corrections item 424).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels18 {
-        int apply() {
-        int count = 0;
         count += labelComment(0x000CC05CL, "afl_learn_step",
             "[TRACED] f32 0.001; a cell = limit((? - it), -0.25 to 0.25); read by 0x034884 afl_learning_step. "
             + "(item 430) Trace: calibration_names_trace.txt (corrections item 430).");
@@ -21471,6 +21679,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] scale: Scale for Engine Speed (10 points) of \"Rough Correction Learning Delay "
             + "(Increasing)_\". Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections "
             + "item 851).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels19 {
+        int apply() {
+        int count = 0;
         count += labelComment(0x000D4688L, "axis_load_of_base_timing_primary_cruise",
             "[TRACED] scale: Scale for Engine Load (17 points) of \"Base Timing Primary Cruise\". Input: "
             + "engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
@@ -21918,13 +22133,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF20A0L, "trap_log_last_code",
             "[TRACED] u16 pair, code of the last program error. (item 423) Trace: kept_cells_named_trace.txt "
             + "(corrections item 423).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels19 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF20A4L, "trap_log_last_value",
             "[TRACED] u32 value stored with the last program error. (item 423) Trace: "
             + "kept_cells_named_trace.txt (corrections item 423).");
@@ -22466,6 +22674,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2450L, "front_test_balance_low_not_done",
             "[TRACED] u8 pair: Kept: 0 = [23B8] is filled in, 1 = not done since the last clear. Written by "
             + "0x0677B8, 0x06B258. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels20 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF2452L, "front_test_balance_low_not_done_copy",
             "[TRACED] u8 pair: Copy of [2450]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
             + "front_oxygen_cells_trace.txt (corrections item 810).");
@@ -22918,13 +23133,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2D9CL, "misfire_average_cyl1_copy",
             "[TRACED] u32 pair: Copy of [2D98], used to repair it. Written by 0x074E30, 0x0752D4. (item 813) "
             + "Trace: misfire_cells_trace.txt (corrections item 813).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels20 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF2DA0L, "misfire_last_drive_cyl1",
             "[TRACED] u32 pair: Kept: misfires of cylinder 1 in the last finished drive, stored at key-off. "
             + "Written by 0x074E30, 0x07515E. (item 813) Trace: misfire_cells_trace.txt (corrections item 813).");
@@ -23467,6 +23675,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2FACL, "p2441_swing_limit",
             "[TRACED] u16 pair: Kept: lowest allowed value of [2FA4]. Written by 0x088E54, 0x08C0F8. (item "
             + "814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels21 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF2FB0L, "p2441_swing_limit_copy",
             "[TRACED] u16 pair: Copy of [2FAC], used to repair it. Written by 0x088F72, 0x08C0F8. (item 814) "
             + "Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
@@ -23909,13 +24124,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF31F8L, "tank_pressure_check_kept_raw",
             "[TRACED] f32 kept copy of [7E64]. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels21 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF3200L, "crank_count_since_good_start",
             "[TRACED] u16 pair, value byte: crank counts; zeroed at power-up only after a start that worked. "
             + "(item 227) Trace: cold_restart_no_spark_trace.txt (corrections item 227).");
@@ -24459,6 +24667,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF35FAL, "p2610_wakeup_bad_copy",
             "[TRACED] u8 pair: Copy of [35F8]. Written by 0x096718, 0x0967D2, 0x096AB0. (item 816) Trace: "
             + "leak_scan_cells_trace.txt (corrections item 816).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels22 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF35FCL, "p2610_chip_steps_good",
             "[TRACED] u8 pair: Kept, P2610: 1 = the chip counted right at the fixed moments of a start. (item "
             + "816) Trace: leak_scan_cells_trace.txt (corrections item 816).");
@@ -24924,13 +25139,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 pair: Kept: stored with a code: fuel level, 255 = 64 litres. Written by 0x0A40C0, "
             + "0x0A4576, 0x0A47A8 and 2 more. (item 832) Trace: late_driver_helper_cells_trace.txt (corrections "
             + "item 832).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels22 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF3744L, "snapshot_throttle_from_rest",
             "[TRACED] u8 pair: Kept: stored with a code: throttle from its learned rest, 255 = 100 %. Written "
             + "by 0x0A40C0, 0x0A4576, 0x0A47A8 and 2 more. (item 832) Trace: late_driver_helper_cells_trace.txt "
@@ -25467,6 +25675,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF40F8L, "front_sensor_ohms_started",
             "[TRACED] u8: 1 = a first resistance is stored. Written by 0x004C68. (item 830) Trace: "
             + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels23 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF4101L, "front_sensor_reading_allowed",
             "[TRACED] u8: 1 = the zero reading was done, so the current may be worked out. Written by "
             + "0x004C68. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
@@ -25907,13 +26122,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF43C0L, "cam_valve_2_duty_sent",
             "[UNVERIFIED] f32: Duty cam oil valve output 2 has now, 0 to 1. Written by 0x00C148. (item 831) "
             + "Trace: crank_injector_network_driver_cells_trace.txt (corrections item 831).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels23 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF43C4L, "cam_valve_3_duty_sent",
             "[UNVERIFIED] f32: Duty cam oil valve output 3 has now, 0 to 1. Written by 0x00C148. (item 831) "
             + "Trace: crank_injector_network_driver_cells_trace.txt (corrections item 831).");
@@ -26438,6 +26646,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5BFAL, "ac_on_passes",
             "[TRACED] u8: Passes (64 ms) the compressor is on. Written by 0x01229E. (item 821) Trace: "
             + "boost_network_cells_trace.txt (corrections item 821).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels24 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF5BFBL, "ac_start_allowed_passes",
             "[TRACED] u8: Passes with rpm at 3000 or more, or [6634] over its limit. The compressor may come "
             + "on after a few. Written by 0x01200A. (item 835) Trace: boost_network_helper_cells_trace.txt "
@@ -26875,13 +27090,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5D34L, "frame_411_cruise_speed",
             "[TRACED] u8: Frame 0x411 byte 5. Cruise set value [5D6C]. Written by 0x01469A. (item 821) Trace: "
             + "boost_network_cells_trace.txt (corrections item 821).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels24 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF5D35L, "frame_411_cruise_flags",
             "[TRACED] u8: Frame 0x411 byte 6. Bits 7 to 0: [61B8] [61B9] [6154] [5FCD] [5FD9] [5FD8] [6155] "
             + "[5FCA]. Written by 0x01469A. (item 821) Trace: boost_network_cells_trace.txt (corrections item "
@@ -27397,6 +27605,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5E52L, "start_delay_count_copy",
             "[UNVERIFIED] u8: Spare copy of the call count [5E50]. Written by 0x0166BA. (item 821) Trace: "
             + "boost_network_cells_trace.txt (corrections item 821).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels25 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF5E53L, "start_delay_on",
             "[UNVERIFIED] u8: 1 for the first 189 calls after the start. Written by 0x0166BA. (item 821) Trace: "
             + "boost_network_cells_trace.txt (corrections item 821).");
@@ -27825,13 +28040,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5F12L, "rx514_missing_passes",
             "[TRACED] u8: Passes without frame 0x514. 63 = lost. Written by 0x016FAA, 0x01777E, 0x01783A. "
             + "(item 821) Trace: boost_network_cells_trace.txt (corrections item 821).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels25 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF5F13L, "rx620_missing_passes",
             "[TRACED] u8: Passes without frame 0x620. 63 = lost. Written by 0x016FAA, 0x01777E, 0x01783A. "
             + "(item 821) Trace: boost_network_cells_trace.txt (corrections item 821).");
@@ -28352,6 +28560,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF60A8L, "cruise_pedal_value_always_0",
             "[TRACED] f32: Old pedal output. 0 on this car. Written by 0x019F12. (item 836) Trace: "
             + "cruise_sensor_helper_cells_trace.txt (corrections item 836).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels26 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF60ACL, "hold_ctl_torque_floor",
             "[TRACED] f32 = clamp([6088] * 7018.759 / [6064], 0, 350), written by 0x019F8E; floor of the "
             + "requested torque in 0x0BCB2A. Trace: fns_01AF24_01991A_trace.txt (corrections item 125).");
@@ -28777,13 +28992,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF61CCL, "cruise_off_reason_switches",
             "[TRACED] u8: 0x40 brake, 0x20 / 0x08 cancel, 0x10 neutral, 0x01 monitor. (item 287) (item 287) "
             + "Trace: cruise_off_reasons_trace.txt (corrections item 287).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels26 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF61CDL, "cruise_off_reason_driving",
             "[TRACED] u8: 0x10 rpm or gear, 0x08 speed, 0x02 pedal 75 s, 0x01 speed away 75 s. (item 287) "
             + "(item 287) Trace: cruise_off_reasons_trace.txt (corrections item 287).");
@@ -29302,6 +29510,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6394L, "fuel_level_sample_passes",
             "[TRACED] u16: Passes to the next fuel level sample. 12. Written by 0x01FAFC, 0x01FBF2, 0x01FBFA. "
             + "(item 822) Trace: cruise_sensor_cells_trace.txt (corrections item 822).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels27 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF6396L, "fuel_level_samples",
             "[TRACED] u16: Fuel level samples taken. 64 make a mean. Written by 0x01FAFC, 0x01FBF2, 0x01FBFA. "
             + "(item 822) Trace: cruise_sensor_cells_trace.txt (corrections item 822).");
@@ -29742,13 +29957,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Front lambda without the outside-pressure correction, 0.75 to 2.0. For the "
             + "rear-sensor monitor. Written by 0x021A3C, 0x021D7C. (item 806) Trace: sensor_cells_trace.txt "
             + "(corrections item 806).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels27 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF6550L, "front_lean_length_6550",
             "[TRACED] u16 passes of the current [6554] episode. Trace: closed_loop_gate_bytes_trace.txt "
             + "(corrections item 152).");
@@ -30271,6 +30479,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF67FCL, "start_stumbled",
             "[TRACED] byte: 1 after a stumble in the first 10 s; holds until the engine stops. (item 234) "
             + "Trace: purge_permission_trace.txt (corrections item 234).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels28 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF67FDL, "start_stumble_latch",
             "[TRACED] byte: result of 0x023BA4. (item 234) Trace: purge_permission_trace.txt (corrections "
             + "item 234).");
@@ -30754,13 +30969,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] u8: 1 = the heat from standing still is driven away: counter [691C] is 0 and 7500 "
             + "passes since the start. Written by 0x0258D0, 0x0258DE. (item 808) Trace: "
             + "fault_memory_cells_trace.txt (corrections item 808).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels28 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF6920L, "outside_air_rise_step",
             "[UNVERIFIED] f32: How much the outside air estimate may rise in a pass, table 0x0AAF28 by air flow. "
             + "Written by 0x0258D4, 0x025B28. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections "
@@ -31273,6 +31481,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6B24L, "cat_heat_high_500_ms",
             "[UNVERIFIED] f32: The same in ms. 120 s end the after-start reduction [6BB3]. Written by 0x02ACD4. "
             + "(item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels29 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF6B28L, "cat_heat_low_260_ms",
             "[UNVERIFIED] f32: The same in ms. From 120 s on the added part is a fixed 30. Written by 0x02ACD4. "
             + "(item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -31702,13 +31917,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF71EFL, "misfire_save_over",
             "[TRACED] u8: 1 = saving the misfire counts is over, or there was nothing to save. Written by "
             + "0x02C270. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels29 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF71F0L, "misfire_cells_write_state",
             "[TRACED] u8: 0 idle, 1 written again after a wrong read-back, 2 finished, 3 wrong three times. "
             + "Written by 0x02C47C, 0x02C7C0. (item 808) Trace: fault_memory_cells_trace.txt (corrections item "
@@ -32210,6 +32418,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32 CL-side FFB addend = AD594*[7358]*[7364](*[7360]), written by 0x0304BE. Seeded "
             + "while [726C]==1, decays afterwards. Range [0, 4.53125]. Trace: ffb_cl_side_trace.txt "
             + "(corrections item 114).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels30 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF7358L, "post_start_a_state",
             "[TRACED] f32 seed of [7354] (0x030454 while [726C]==1). Multiplied by 0.8984375 per N calls "
             + "while [67EC]>38; zero latch. Trace: ffb_cl_side_trace.txt (corrections item 114).");
@@ -32624,13 +32839,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF77B9L, "afc_test_rpm_over_11000",
             "[UNVERIFIED] u8: 1 = 11,000 rpm or more, 0 under 10,000. Never on the road. Written by 0x032D52. "
             + "(item 817) Trace: fuel_inner_cells_trace.txt (corrections item 817).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels30 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF77BAL, "afc_test_rpm_under_12000",
             "[UNVERIFIED] u8: 1 = under 12,000 rpm, 0 from 13,000. Written by 0x032D52. (item 817) Trace: "
             + "fuel_inner_cells_trace.txt (corrections item 817).");
@@ -33140,6 +33348,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF79E4L, "ol_enrich_low_iam_map",
             "[TRACED] f32 low knock multiplier map before it is weighted. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels31 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF79E8L, "ol_delay_word_a",
             "[TRACED] u16 work word of the open loop delay. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
@@ -33547,13 +33762,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7B60L, "steadiest_cylinder",
             "[TRACED] u8 index of the steadiest cylinder at idle. No fuel trim. (item 410) Trace: "
             + "names_fuel_cut_trace.txt (corrections item 410).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels31 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF7B61L, "idle_roughest_cylinder_7B61",
             "[UNVERIFIED] u8: Cylinder 0 to 3 with the largest scatter [6774]; it gets more fuel. 255 = none, or "
             + "two scatters closer than 0.2. Written by 0x0389C4, 0x038D16. (item 800) Trace: "
@@ -34057,6 +34265,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7CE8L, "boost_limit_cut",
             "[TRACED] u8 cut byte (0x03BD38 at 03BDAC). Trace: boost_control_trace.txt (corrections item "
             + "125).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels32 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF7CE9L, "boost_limit_cut_count",
             "[UNVERIFIED] u8 pass count (03BD9C). Trace: boost_control_trace.txt (corrections item 125).");
         count += labelComment(0xFFFF7CECL, "boost_limit_value",
@@ -34482,13 +34697,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7EE0L, "timing_add_scan_tool_mode_2",
             "[TRACED] f32: Degrees added to the timing only in scan tool timing mode 2. No writer found, so "
             + "0. (item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels32 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF7EE4L, "timing_floor",
             "[TRACED] 0x03F00C: -20.0 on every path with shipped tables. Trace: overrun_timing_trace.txt "
             + "(corrections item 114).");
@@ -34997,6 +35205,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF808CL, "idle_balance_timing_1",
             "[UNVERIFIED] f32 idle timing trim, slot 1. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels33 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8090L, "idle_balance_timing_2",
             "[UNVERIFIED] f32 idle timing trim, slot 2. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
@@ -35417,13 +35632,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8264L, "knock_advance_extra_table",
             "[UNVERIFIED] f32 table 0x0AE6B8, all 0. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels33 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF8268L, "knock_advance_extra",
             "[TRACED] f32 [8264] times [8200], 0 as shipped. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
@@ -35930,6 +36138,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: The floor the slow fall gives. The result [85E4] is the larger of it and [8564]. "
             + "Written by 0x0BC87C. (item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections "
             + "item 833).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels34 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8570L, "request_after_knock_cap",
             "[TRACED] f32: [8574], at most table 0x0AF280 by ignition multiplier and rpm: 500, so no change. "
             + "Written by 0x0BCAA0. (item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections "
@@ -36404,13 +36619,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u32: Address of the table in use: Sport Sharp map. In the self-test a fixed test table. "
             + "Written by 0x0BCEA4. (item 832) Trace: late_driver_helper_cells_trace.txt (corrections item "
             + "832).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels34 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF877CL, "table_in_use_sport_share",
             "[TRACED] u32: Address of the table in use: share of the Sport request by speed and pedal. In the "
             + "self-test a fixed test table. Written by 0x0BCEA4. (item 832) Trace: "
@@ -36929,6 +37137,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8A10L, "rpm_reached_target_8A10",
             "[TRACED] u8: 1 = rpm has reached the idle target since the start. Written by 0x052084. (item "
             + "819) Trace: throttle_inner_cells_trace.txt (corrections item 819).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels35 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8A11L, "rpm_over_slow_mean",
             "[TRACED] u8: 1 = rpm has been 10 over its slow mean [6628] since the start. Written by 0x052084. "
             + "(item 819) Trace: throttle_inner_cells_trace.txt (corrections item 819).");
@@ -37363,13 +37578,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8B9CL, "battery_max2_8B9C",
             "[TRACED] Max of the last two battery readings. Trace: idle_air_term_8b60_trace.txt (corrections "
             + "item 154).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels35 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF8BA0L, "anti_stall_key_on_mark",
             "[TRACED] u8: 255 at key-on. Written by 0x054822, 0x054BF2. (item 819) Trace: "
             + "throttle_inner_cells_trace.txt (corrections item 819).");
@@ -37877,6 +38085,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8D40L, "throttle_command_limited",
             "[TRACED] u16 motor command after the voltage limit, 2048 = 100 %. (item 427) Trace: "
             + "undefined_numbers_throttle_idle_trace.txt (corrections item 427).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels36 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8D44L, "throttle_gain_i_in_use",
             "[TRACED] u32: I gain in use, with its inverse. Written by 0x056E78, 0x0571A4, 0x05721E and 1 "
             + "more. (item 819) Trace: throttle_inner_cells_trace.txt (corrections item 819).");
@@ -38302,13 +38517,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8E5CL, "start_request_last_pass_air_pump",
             "[TRACED] u8: [65C2] of the last pass. Written by 0x05951C. (item 838) Trace: "
             + "fan_key_off_helper_cells_trace.txt (corrections item 838).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels36 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF8E5DL, "cooled_25c_before_a",
             "[TRACED] u8: [8E48] of the last pass. Written by 0x05951C. (item 803) Trace: "
             + "throttle_cells_trace.txt (corrections item 803).");
@@ -38818,6 +39026,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9074L, "passes_since_starter_off",
             "[TRACED] u16: Passes since the starter output went off. 65535 at the start. Written by 0x060044, "
             + "0x0601F8. (item 838) Trace: fan_key_off_helper_cells_trace.txt (corrections item 838).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels37 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF9076L, "starter_second_output_passes",
             "[UNVERIFIED] u16: Passes the second starter output is on while the starter itself is off. Written by "
             + "0x060044. (item 818) Trace: timing_inner_cells_trace.txt (corrections item 818).");
@@ -39255,13 +39470,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF91ECL, "cam_2_duty_from_error",
             "[UNVERIFIED] f32: Duty of cam 2 from its error and rpm. 0 within half a degree. Written by 0x0623FE. "
             + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels37 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF91F0L, "cam_1_duty_from_error_speed",
             "[TRACED] f32: Duty of cam 1 from the speed of its error. Always 0. Written by 0x0623FE. (item "
             + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
@@ -39770,6 +39978,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF94A2L, "front_mean_passes_restart",
             "[TRACED] u8: Passes of averaging since the last restart. Written by 0x067136. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels38 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF94A3L, "front_mean_passes_all",
             "[TRACED] u8: Passes of averaging in all. Written by 0x067136. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
@@ -40197,13 +40412,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] u16: Passes without the fault [5EBE], body unit counter stuck. Enough of them pass "
             + "U0422. Written by 0x06D20C, 0x06D4C0. (item 824) Trace: self_test_inner_cells_trace.txt "
             + "(corrections item 824).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels38 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF95E8L, "u0073_fault_state_now",
             "[TRACED] u8: Network fault state [5E40] of this pass, for U0073. Written by 0x06D27A. (item 839) "
             + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
@@ -40783,6 +40991,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9745L, "throttle_no_good_sensor",
             "[TRACED] u8: 1 = both throttle sensors out of range, or they disagree, stored. Written by "
             + "0x06FC8A. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels39 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF9746L, "pedal_first_sensor_bad",
             "[TRACED] u8: 1 = first pedal sensor out of range, stored (P2122, P2123). Pedal level 1: drive on "
             + "with the other sensor. Written by 0x06FE28. (item 809) Trace: fault_group_cells_trace.txt "
@@ -41214,13 +41429,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF985BL, "catalyst_scan_long_trim_bank2",
             "[TRACED] u8: Always 128 (0 %): no second bank. Written by 0x073164, 0x074770. (item 812) Trace: "
             + "output_line_cells_trace.txt (corrections item 812).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels39 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF985CL, "catalyst_scan_manifold_kpa",
             "[TRACED] u8: Manifold pressure, kPa; for the stored values of P0420. Written by 0x074770. (item "
             + "813) Trace: misfire_cells_trace.txt (corrections item 813).");
@@ -41735,6 +41943,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9F90L, "misfire_1000_shares",
             "[TRACED] f32 x 4, misfire share of each cylinder in 1000 turns. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels40 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF9F94L, "misfire_1000_share_2",
             "[UNVERIFIED] f32: The same share at the end of 1000 turns, slot 2. Emptied in the same pass: a log "
             + "shows 0. Written by 0x079F8E. (item 824) Trace: self_test_inner_cells_trace.txt (corrections "
@@ -42172,13 +42387,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA184L, "coil_3_off_by_test",
             "[TRACED] u8: Bit 0: 1 = coil 3 stays off for its next firing (shop tool cylinder test). Written "
             + "by 0x07BF3C. (item 825) Trace: cylinder_throttle_inner_cells_trace.txt (corrections item 825).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels40 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFA185L, "coil_4_off_by_test",
             "[TRACED] u8: Bit 0: 1 = coil 4 stays off for its next firing (shop tool cylinder test). Written "
             + "by 0x07BF3C. (item 825) Trace: cylinder_throttle_inner_cells_trace.txt (corrections item 825).");
@@ -42717,6 +42925,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = comparison 19 of 26 was wrong in the last round: [8660] + [8664] + [8668]. One "
             + "wrong answer makes the round bad; 16 bad rounds set P0606. Written by 0x07E2D8, 0x07E31C. (item "
             + "825) Trace: cylinder_throttle_inner_cells_trace.txt (corrections item 825).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels41 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFA31FL, "torque_test_20_wrong_gearbox_request",
             "[TRACED] u8: 1 = comparison 20 of 26 was wrong in the last round: gearbox torque request flag. "
             + "One wrong answer makes the round bad; 16 bad rounds set P0606. Written by 0x07E2D8, 0x07E31C. "
@@ -43160,13 +43375,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = the opening spring test failed. Cannot happen: 0 passes are wanted. Written by "
             + "0x082804, 0x08284E, 0x082974. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections "
             + "item 826).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels41 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFA450L, "rear_test_fuel_flow",
             "[TRACED] f32 fuel flow of the rear sensor test, ms x rpm / 60. (item 416) Trace: "
             + "injector_swap_sweep_trace.txt (corrections item 416).");
@@ -43694,6 +43902,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA5AFL, "drive_count_allowed",
             "[TRACED] byte: 1 = none of the 19 sensor codes fails. (item 359) Trace: "
             + "inspection_drive_counts_trace.txt (corrections item 359).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels42 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFA5B0L, "start_count_allowed",
             "[UNVERIFIED] u8: 1 = neither P0335 nor P0336 is stored: engine starts may be counted. Written by "
             + "0x0870F4. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
@@ -44122,13 +44337,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA746L, "air_pulse_valve_2_done",
             "[TRACED] u8: 1 = the pulses with valve 2 shut were judged in this drive. Written by 0x089D28, "
             + "0x08B2FC. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels42 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFA747L, "air_pulse_valve_2_airflow_ok",
             "[TRACED] u8: 1 = airflow was 30 g/s or less for 16 passes in step 4. Written by 0x089D28. (item "
             + "827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
@@ -44652,6 +44860,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Passes in a row with the intake air line at 4.71 V or more. 8, then one more, set "
             + "P0113. Written by 0x08D912. (item 828) Trace: starter_thermostat_sensor_cells_trace.txt "
             + "(corrections item 828).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels43 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFA879L, "p0112_passes",
             "[TRACED] u8: Passes in a row with the intake air line under 0.40 V. 8, then one more, set P0112. "
             + "Written by 0x08D908, 0x08D982. (item 828) Trace: starter_thermostat_sensor_cells_trace.txt "
@@ -45086,13 +45301,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAC1AL, "cam_1_test_ratio",
             "[TRACED] u16: Drives with the cam 1 test finished / drives counted, 8192 = 1. 65535 = none yet. "
             + "(item 846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels43 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFAC1EL, "cam_track_mon_single_fault_ch0",
             "[TRACED] u8 fault flag of the single-pass test 0x090B38, channel 0. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
@@ -45621,6 +45829,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] u8: 1 = the first failure of P0175 was noted in this drive. The code is stored only "
             + "when it fails in a later drive. Written by 0x0A267C. (item 832) Trace: "
             + "late_driver_helper_cells_trace.txt (corrections item 832).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels44 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFAF33L, "misfire_catalyst_first_failure_this_drive",
             "[TRACED] u8: 1 = the same for the misfire that harms the catalyst. Written by 0x0A2C68. (item "
             + "832) Trace: late_driver_helper_cells_trace.txt (corrections item 832).");
@@ -46064,13 +46279,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFB019L, "obd_access_passed",
             "[TRACED] 1 = the access step was passed. (item 380) Trace: flash_request_services_trace.txt "
             + "(corrections item 380).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels44 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFB01AL, "no_other_unit_heard",
             "[TRACED] u8: 1 = no frame of a gearbox, body, brake or cruise unit in the first 250 passes with "
             + "the key on. Written by 0x0983E4. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "

@@ -133377,6 +133377,1376 @@
    "item": 851,
    "cluster": "table_scale_labels",
    "decoded_name": "cal_Requested_Torque_Accelerator_Pedal_SI_DRIVE_Intelligent"
+  },
+  {
+   "address": "0x0AA888",
+   "kind": "rom",
+   "name": "desc_initial_max_wastegate_duty_comp_iat",
+   "comment": "record: Record of \"Initial/Max Wastegate Duty Compensation (IAT)\" (data 0x0C0C94). Inputs: Intake Temperature [6364]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_initial_max_wastegate_duty_comp_iat"
+  },
+  {
+   "address": "0x0AA8B0",
+   "kind": "rom",
+   "name": "desc_initial_max_wastegate_duty_comp_ect",
+   "comment": "record: Record of \"Initial/Max Wastegate Duty Compensation (ECT)\" (data 0x0C0CB4). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_initial_max_wastegate_duty_comp_ect"
+  },
+  {
+   "address": "0x0AA8C4",
+   "kind": "rom",
+   "name": "desc_td_proportional_comp_iat",
+   "comment": "record: Record of \"TD Proportional Compensation (IAT)\" (data 0x0C0CC4). Inputs: Intake Temperature [6364]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_td_proportional_comp_iat"
+  },
+  {
+   "address": "0x0AA8D8",
+   "kind": "rom",
+   "name": "desc_td_integral_negative_comp_iat",
+   "comment": "record: Record of \"TD Integral Negative Compensation (IAT)\" (data 0x0C0CD4). Inputs: Intake Temperature [6364]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_td_integral_negative_comp_iat"
+  },
+  {
+   "address": "0x0AA8EC",
+   "kind": "rom",
+   "name": "desc_td_integral_positive_comp_iat",
+   "comment": "record: Record of \"TD Integral Positive Compensation (IAT)\" (data 0x0C0CE4). Inputs: Intake Temperature [6364]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_td_integral_positive_comp_iat"
+  },
+  {
+   "address": "0x0AA900",
+   "kind": "rom",
+   "name": "desc_target_boost_comp_ect",
+   "comment": "record: Record of \"Target Boost Compensation (ECT)\" (data 0x0C0CF4). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_target_boost_comp_ect"
+  },
+  {
+   "address": "0x0AA914",
+   "kind": "rom",
+   "name": "desc_turbo_dynamics_proportional",
+   "comment": "record: Record of \"Turbo Dynamics Proportional\" (data 0x0C0D28). Inputs: Boost Error [5CA0]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_turbo_dynamics_proportional"
+  },
+  {
+   "address": "0x0AA928",
+   "kind": "rom",
+   "name": "desc_turbo_dynamics_integral_negative",
+   "comment": "record: Record of \"Turbo Dynamics Integral Negative\" (data 0x0C0D60). Inputs: Boost Error [5CA0]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_turbo_dynamics_integral_negative"
+  },
+  {
+   "address": "0x0AA93C",
+   "kind": "rom",
+   "name": "desc_turbo_dynamics_integral_positive",
+   "comment": "record: Record of \"Turbo Dynamics Integral Positive\" (data 0x0C0D98). Inputs: Boost Error [5CA0]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_turbo_dynamics_integral_positive"
+  },
+  {
+   "address": "0x0AA980",
+   "kind": "rom",
+   "name": "desc_initial_max_wastegate_duty_comp_atm_pressure",
+   "comment": "record: Record of \"Initial/Max Wastegate Duty Compensation (Atm. Pressure)\" (data 0x0C0E7C). Inputs: Atmospheric Pressure [6898]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_initial_max_wastegate_duty_comp_atm_pressure"
+  },
+  {
+   "address": "0x0AA99C",
+   "kind": "rom",
+   "name": "desc_target_boost_comp_atm_pressure",
+   "comment": "record: Record of \"Target Boost Compensation (Atm. Pressure)_\" (data 0x0C0EC4). Inputs: Atmospheric Pressure [6898]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_target_boost_comp_atm_pressure"
+  },
+  {
+   "address": "0x0AA9B8",
+   "kind": "rom",
+   "name": "desc_max_wastegate_duty",
+   "comment": "record: Record of \"Max Wastegate Duty_\" (data 0x0C0F58). Inputs: Requested Torque [8558]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_max_wastegate_duty"
+  },
+  {
+   "address": "0x0AA9D4",
+   "kind": "rom",
+   "name": "desc_initial_wastegate_duty",
+   "comment": "record: Record of \"Initial Wastegate Duty_\" (data 0x0C1150). Inputs: Requested Torque [8558]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_initial_wastegate_duty"
+  },
+  {
+   "address": "0x0AA9F0",
+   "kind": "rom",
+   "name": "desc_target_boost",
+   "comment": "record: Record of \"Target Boost_\" (data 0x0C1340). Inputs: Requested Torque [8558]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_target_boost"
+  },
+  {
+   "address": "0x0AAE8C",
+   "kind": "rom",
+   "name": "desc_front_oxygen_sensor_comp_atm_pressure",
+   "comment": "record: Record of \"Front Oxygen Sensor Compensation (Atm. Pressure)\" (data 0x0C3708). Inputs: Atmospheric Pressure [6898]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_front_oxygen_sensor_comp_atm_pressure"
+  },
+  {
+   "address": "0x0AB004",
+   "kind": "rom",
+   "name": "desc_engine_load_comp_cruise_mp",
+   "comment": "record: Record of \"Engine Load Compensation Cruise (MP)\" (data 0x0C3C3C). Inputs: Manifold Pressure [620C]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_engine_load_comp_cruise_mp"
+  },
+  {
+   "address": "0x0AB020",
+   "kind": "rom",
+   "name": "desc_engine_load_comp_non_cruise_mp",
+   "comment": "record: Record of \"Engine Load Compensation Non-Cruise (MP)\" (data 0x0C3D3C). Inputs: Manifold Pressure [620C]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_engine_load_comp_non_cruise_mp"
+  },
+  {
+   "address": "0x0AC338",
+   "kind": "rom",
+   "name": "desc_min_primary_base_enrichment_1_non_primary_ol",
+   "comment": "record: Record of \"Min Primary Base Enrichment 1 (Non-Primary OL)_\" (data 0x0CC830). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_min_primary_base_enrichment_1_non_primary_ol"
+  },
+  {
+   "address": "0x0AC45C",
+   "kind": "rom",
+   "name": "desc_afc_model_factor_coolant_flat",
+   "comment": "record: Record without a definition. [76EC]: coolant factor of the closed-loop model time constant. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_afc_model_factor_coolant_flat"
+  },
+  {
+   "address": "0x0AC484",
+   "kind": "rom",
+   "name": "desc_afc_model_start_factor_coolant_flat",
+   "comment": "record: Record without a definition. [76F4]: coolant factor of the same model. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_afc_model_start_factor_coolant_flat"
+  },
+  {
+   "address": "0x0AC498",
+   "kind": "rom",
+   "name": "desc_afc_model_start_factor_time_flat",
+   "comment": "record: Record without a definition. Factor of the same model by the count since the start [67EC] x 8. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_afc_model_start_factor_time_flat"
+  },
+  {
+   "address": "0x0AC4AC",
+   "kind": "rom",
+   "name": "desc_afc_model_start_factor_rpm_flat",
+   "comment": "record: Record without a definition. Factor of the same model by rpm. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_afc_model_start_factor_rpm_flat"
+  },
+  {
+   "address": "0x0AC4E8",
+   "kind": "rom",
+   "name": "desc_cl_target_warmup_by_plate",
+   "comment": "record: Record without a definition. Share of the closed-loop warm-up limit by plate opening. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cl_target_warmup_by_plate"
+  },
+  {
+   "address": "0x0AC5A8",
+   "kind": "rom",
+   "name": "desc_primary_open_loop_fueling_comp_timing_comp",
+   "comment": "record: Record of \"Primary Open Loop Fueling Compensation (Timing Compensation)_\" (data 0x0CCD30). Inputs: Timing Compensation (MRP) [7F6C]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_primary_open_loop_fueling_comp_timing_comp"
+  },
+  {
+   "address": "0x0AC5BC",
+   "kind": "rom",
+   "name": "desc_cl_to_ol_transition_with_delay_throttle",
+   "comment": "record: Record of \"CL to OL Transition with Delay (Throttle)\" (data 0x0CCD78). Inputs: Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cl_to_ol_transition_with_delay_throttle"
+  },
+  {
+   "address": "0x0AC5D0",
+   "kind": "rom",
+   "name": "desc_minimum_primary_open_loop_enrichment_throttle",
+   "comment": "record: Record of \"Minimum Primary Open Loop Enrichment (Throttle)\" (data 0x0CCDA0). Inputs: Throttle Plate Opening Angle [62DC]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_minimum_primary_open_loop_enrichment_throttle"
+  },
+  {
+   "address": "0x0AC5E4",
+   "kind": "rom",
+   "name": "desc_minimum_primary_open_loop_enrichment_accelerator",
+   "comment": "record: Record of \"Minimum Primary Open Loop Enrichment (Accelerator)\" (data 0x0CCDC0). Inputs: Accelerator Pedal Angle [64D8]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_minimum_primary_open_loop_enrichment_accelerator"
+  },
+  {
+   "address": "0x0AC7B0",
+   "kind": "rom",
+   "name": "desc_tip_in_enrichment_comp_rpm",
+   "comment": "record: Record of \"Tip-in Enrichment Compensation (RPM)\" (data 0x0CD118). Inputs: Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_tip_in_enrichment_comp_rpm"
+  },
+  {
+   "address": "0x0AC7C4",
+   "kind": "rom",
+   "name": "desc_tip_in_enrichment_comp_boost_error",
+   "comment": "record: Record of \"Tip-in Enrichment Compensation (Boost Error)\" (data 0x0CD14C). Inputs: Boost Error [620C]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_tip_in_enrichment_comp_boost_error"
+  },
+  {
+   "address": "0x0AC7D8",
+   "kind": "rom",
+   "name": "desc_tip_in_enrichment_comp_a_ect",
+   "comment": "record: Record of \"Tip-in Enrichment Compensation A (ECT)\" (data 0x0CD155). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_tip_in_enrichment_comp_a_ect"
+  },
+  {
+   "address": "0x0AC7EC",
+   "kind": "rom",
+   "name": "desc_tip_in_enrichment_disable_applied_counter_threshold_a_ect",
+   "comment": "record: Record of \"Tip-in Enrichment Disable Applied Counter Threshold A (ECT)\" (data 0x0CD165). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_tip_in_enrichment_disable_applied_counter_threshold_a_ect"
+  },
+  {
+   "address": "0x0AC8D0",
+   "kind": "rom",
+   "name": "desc_cranking_fuel_injector_pulse_width_a_ect",
+   "comment": "record: Record of \"Cranking Fuel Injector Pulse Width A (ECT)\" (data 0x0CD2E6). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cranking_fuel_injector_pulse_width_a_ect"
+  },
+  {
+   "address": "0x0AC8E4",
+   "kind": "rom",
+   "name": "desc_cranking_fuel_injector_pulse_width_b_ect",
+   "comment": "record: Record of \"Cranking Fuel Injector Pulse Width B (ECT)\" (data 0x0CD306). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cranking_fuel_injector_pulse_width_b_ect"
+  },
+  {
+   "address": "0x0AC8F8",
+   "kind": "rom",
+   "name": "desc_cranking_fuel_injector_pulse_width_c_ect",
+   "comment": "record: Record of \"Cranking Fuel Injector Pulse Width C (ECT)\" (data 0x0CD326). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cranking_fuel_injector_pulse_width_c_ect"
+  },
+  {
+   "address": "0x0AC90C",
+   "kind": "rom",
+   "name": "desc_cranking_fuel_injector_pulse_width_d_ect",
+   "comment": "record: Record of \"Cranking Fuel Injector Pulse Width D (ECT)\" (data 0x0CD346). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cranking_fuel_injector_pulse_width_d_ect"
+  },
+  {
+   "address": "0x0AC920",
+   "kind": "rom",
+   "name": "desc_cranking_fuel_injector_pulse_width_e_ect",
+   "comment": "record: Record of \"Cranking Fuel Injector Pulse Width E (ECT)\" (data 0x0CD366). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cranking_fuel_injector_pulse_width_e_ect"
+  },
+  {
+   "address": "0x0AC934",
+   "kind": "rom",
+   "name": "desc_cranking_fuel_injector_pulse_width_f_ect",
+   "comment": "record: Record of \"Cranking Fuel Injector Pulse Width F (ECT)\" (data 0x0CD386). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cranking_fuel_injector_pulse_width_f_ect"
+  },
+  {
+   "address": "0x0ACE0C",
+   "kind": "rom",
+   "name": "desc_afc_model_factor_by_time_constant_flat",
+   "comment": "record: Record without a definition. [76F0]: 1.9 whatever the time constant [7480]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_afc_model_factor_by_time_constant_flat"
+  },
+  {
+   "address": "0x0ACE6C",
+   "kind": "rom",
+   "name": "desc_cl_target_vapour_lag_flat",
+   "comment": "record: Record without a definition. [77EC] by tank vapour share. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cl_target_vapour_lag_flat"
+  },
+  {
+   "address": "0x0ACF64",
+   "kind": "rom",
+   "name": "desc_rear_trim_window_low_by_airflow",
+   "comment": "record: Record without a definition. Low edge band of two windows round a learned trim. No evap pressure, no coolant. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_rear_trim_window_low_by_airflow"
+  },
+  {
+   "address": "0x0ACF78",
+   "kind": "rom",
+   "name": "desc_rear_trim_window_high_by_airflow",
+   "comment": "record: Record without a definition. High edge band of the same windows. No evap pressure, no coolant. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_rear_trim_window_high_by_airflow"
+  },
+  {
+   "address": "0x0AD0A4",
+   "kind": "rom",
+   "name": "desc_cl_to_ol_transition_with_delay_base_pulse_width",
+   "comment": "record: Record of \"CL to OL Transition with Delay (Base Pulse Width)\" (data 0x0CE5F8). Inputs: Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cl_to_ol_transition_with_delay_base_pulse_width"
+  },
+  {
+   "address": "0x0AD0B8",
+   "kind": "rom",
+   "name": "desc_cl_to_ol_transition_counter_step_value_maf",
+   "comment": "record: Record of \"CL to OL Transition Counter Step Value (MAF)\" (data 0x0CE640). Inputs: Mass Airflow [63C4]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cl_to_ol_transition_counter_step_value_maf"
+  },
+  {
+   "address": "0x0AD37C",
+   "kind": "rom",
+   "name": "desc_throttle_tip_in_enrichment_b",
+   "comment": "record: Record of \"Throttle Tip-in Enrichment B\" (data 0x0CEDBC). Inputs: Throttle Angle Change [62E4]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_throttle_tip_in_enrichment_b"
+  },
+  {
+   "address": "0x0AD390",
+   "kind": "rom",
+   "name": "desc_tip_in_enrichment_comp_b_ect",
+   "comment": "record: Record of \"Tip-in Enrichment Compensation B (ECT)\" (data 0x0CEDE0). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_tip_in_enrichment_comp_b_ect"
+  },
+  {
+   "address": "0x0AD3A4",
+   "kind": "rom",
+   "name": "desc_tip_in_enrichment_comp_c_ect",
+   "comment": "record: Record of \"Tip-in Enrichment Compensation C (ECT)\" (data 0x0CEE00). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_tip_in_enrichment_comp_c_ect"
+  },
+  {
+   "address": "0x0AD3D8",
+   "kind": "rom",
+   "name": "desc_tip_in_enrichment_disable_throttle_cumulative_threshold_a_ect",
+   "comment": "record: Record of \"Tip-in Enrichment Disable Throttle Cumulative Threshold A (ECT)\" (data 0x0CEE60). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_tip_in_enrichment_disable_throttle_cumulative_threshold_a_ect"
+  },
+  {
+   "address": "0x0AD3EC",
+   "kind": "rom",
+   "name": "desc_tip_in_enrichment_disable_throttle_cumulative_threshold_b_ect",
+   "comment": "record: Record of \"Tip-in Enrichment Disable Throttle Cumulative Threshold B (ECT)\" (data 0x0CEE80). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_tip_in_enrichment_disable_throttle_cumulative_threshold_b_ect"
+  },
+  {
+   "address": "0x0AD470",
+   "kind": "rom",
+   "name": "desc_cl_trim_7AF4_coolant_flat",
+   "comment": "record: Record without a definition. 0 at every coolant temperature. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cl_trim_7AF4_coolant_flat"
+  },
+  {
+   "address": "0x0AD55C",
+   "kind": "rom",
+   "name": "desc_cranking_fuel_ipw_comp_imm_non_cruise_rpm",
+   "comment": "record: Record of \"Cranking Fuel IPW Compensation Imm. Non-Cruise (RPM)\" (data 0x0CF6B0). Inputs: Engine Speed [6624]; Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cranking_fuel_ipw_comp_imm_non_cruise_rpm"
+  },
+  {
+   "address": "0x0AD578",
+   "kind": "rom",
+   "name": "desc_cranking_fuel_ipw_comp_imm_cruise_rpm",
+   "comment": "record: Record of \"Cranking Fuel IPW Compensation Imm. Cruise (RPM)\" (data 0x0CF704). Inputs: Engine Speed [6624]; Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cranking_fuel_ipw_comp_imm_cruise_rpm"
+  },
+  {
+   "address": "0x0AD5E8",
+   "kind": "rom",
+   "name": "desc_min_primary_base_enrichment_1_non_cruise",
+   "comment": "record: Record of \"Min Primary Base Enrichment 1 Non-Cruise\" (data 0x0CF8B8). Inputs: Coolant Temperature [6350]; Engine Load [63F8]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_min_primary_base_enrichment_1_non_cruise"
+  },
+  {
+   "address": "0x0AD604",
+   "kind": "rom",
+   "name": "desc_min_primary_base_enrichment_1_cruise",
+   "comment": "record: Record of \"Min Primary Base Enrichment 1 Cruise\" (data 0x0CF95C). Inputs: Coolant Temperature [6350]; Engine Load [63F8]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_min_primary_base_enrichment_1_cruise"
+  },
+  {
+   "address": "0x0AD63C",
+   "kind": "rom",
+   "name": "desc_cl_target_warmup_by_coolant",
+   "comment": "record: Record without a definition. Closed-loop warm-up limit, up to 0.031, by coolant and a worked-out value. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cl_target_warmup_by_coolant"
+  },
+  {
+   "address": "0x0AD658",
+   "kind": "rom",
+   "name": "desc_cl_target_warmup_by_load_rpm",
+   "comment": "record: Record without a definition. Share of the closed-loop warm-up limit by load and rpm. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cl_target_warmup_by_load_rpm"
+  },
+  {
+   "address": "0x0AD674",
+   "kind": "rom",
+   "name": "desc_primary_open_loop_fueling_kca_alternate_mode",
+   "comment": "record: Record of \"Primary Open Loop Fueling (KCA Alternate Mode)\" (data 0x0CFD30). Inputs: Engine Load [63F8]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_primary_open_loop_fueling_kca_alternate_mode"
+  },
+  {
+   "address": "0x0AD690",
+   "kind": "rom",
+   "name": "desc_primary_open_loop_fueling_failsafe_kca_alternate_mode",
+   "comment": "record: Record of \"Primary Open Loop Fueling (Failsafe)(KCA Alternate Mode)\" (data 0x0CFEF0). Inputs: Engine Load [63F8]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_primary_open_loop_fueling_failsafe_kca_alternate_mode"
+  },
+  {
+   "address": "0x0AD6AC",
+   "kind": "rom",
+   "name": "desc_ol_enrichment_addend_flat",
+   "comment": "record: Record without a definition. Addend to the open loop enrichment map, 0 in every cell. Not a cam map. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_ol_enrichment_addend_flat"
+  },
+  {
+   "address": "0x0AD6C8",
+   "kind": "rom",
+   "name": "desc_primary_open_loop_fueling_kca_additive_b_low",
+   "comment": "record: Record of \"Primary Open Loop Fueling (KCA Additive B Low)\" (data 0x0D0244). Never read. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_primary_open_loop_fueling_kca_additive_b_low"
+  },
+  {
+   "address": "0x0AD6E4",
+   "kind": "rom",
+   "name": "desc_primary_open_loop_fueling_kca_additive_b_high",
+   "comment": "record: Record of \"Primary Open Loop Fueling (KCA Additive B High)\" (data 0x0D0404). Never read. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_primary_open_loop_fueling_kca_additive_b_high"
+  },
+  {
+   "address": "0x0AD700",
+   "kind": "rom",
+   "name": "desc_primary_open_loop_fueling_failsafe",
+   "comment": "record: Record of \"Primary Open Loop Fueling (Failsafe)\" (data 0x0D05C4). Never read. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_primary_open_loop_fueling_failsafe"
+  },
+  {
+   "address": "0x0AD738",
+   "kind": "rom",
+   "name": "desc_per_injector_pulse_width_comp_a",
+   "comment": "record: Record of \"Per Injector Pulse Width Compensation A\" (data 0x0D07E8). Inputs: Last Calculated Base Pulse Width [7324]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_per_injector_pulse_width_comp_a"
+  },
+  {
+   "address": "0x0AD754",
+   "kind": "rom",
+   "name": "desc_per_injector_pulse_width_comp_b",
+   "comment": "record: Record of \"Per Injector Pulse Width Compensation B\" (data 0x0D0994). Inputs: Last Calculated Base Pulse Width [7324]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_per_injector_pulse_width_comp_b"
+  },
+  {
+   "address": "0x0AD770",
+   "kind": "rom",
+   "name": "desc_per_injector_pulse_width_comp_c",
+   "comment": "record: Record of \"Per Injector Pulse Width Compensation C\" (data 0x0D0B40). Inputs: Last Calculated Base Pulse Width [7324]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_per_injector_pulse_width_comp_c"
+  },
+  {
+   "address": "0x0AD78C",
+   "kind": "rom",
+   "name": "desc_per_injector_pulse_width_comp_d",
+   "comment": "record: Record of \"Per Injector Pulse Width Compensation D\" (data 0x0D0CEC). Inputs: Last Calculated Base Pulse Width [7324]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_per_injector_pulse_width_comp_d"
+  },
+  {
+   "address": "0x0AD7E0",
+   "kind": "rom",
+   "name": "desc_injector_latency",
+   "comment": "record: Record of \"Injector Latency_\" (data 0x0D106C). Inputs: Battery Output [4130]; Manifold Pressure [6210]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_injector_latency"
+  },
+  {
+   "address": "0x0AD864",
+   "kind": "rom",
+   "name": "desc_afc_model_factor_airflow_rpm",
+   "comment": "record: Record without a definition. [76F0]: 2.0 to 8.75, used once the front sensor is hot and no start is running. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_afc_model_factor_airflow_rpm"
+  },
+  {
+   "address": "0x0ADA24",
+   "kind": "rom",
+   "name": "desc_boost_limit_fuel_cut",
+   "comment": "record: Record of \"Boost Limit (Fuel Cut)_\" (data 0x0D2560). Inputs: Atmospheric Pressure [6898]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_boost_limit_fuel_cut"
+  },
+  {
+   "address": "0x0ADAFC",
+   "kind": "rom",
+   "name": "desc_timing_bound_over_12000_rpm",
+   "comment": "record: Record without a definition. Only from 12000 rpm, so never used (item 118). (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_timing_bound_over_12000_rpm"
+  },
+  {
+   "address": "0x0ADB10",
+   "kind": "rom",
+   "name": "desc_clutch_lift_retard_by_pressure",
+   "comment": "record: Record without a definition. [7EC8]: 7.4 to 20 degrees taken off on a clutch lift. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_clutch_lift_retard_by_pressure"
+  },
+  {
+   "address": "0x0ADB38",
+   "kind": "rom",
+   "name": "desc_base_timing_idle_minimum",
+   "comment": "record: Record of \"Base Timing Idle Minimum\" (data 0x0D319D). Inputs: Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_base_timing_idle_minimum"
+  },
+  {
+   "address": "0x0ADB9C",
+   "kind": "rom",
+   "name": "desc_coast_timing_7F20_flat",
+   "comment": "record: Record without a definition. [7F20]: no effect as shipped. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_coast_timing_7F20_flat"
+  },
+  {
+   "address": "0x0ADBB0",
+   "kind": "rom",
+   "name": "desc_closed_throttle_timing_coolant",
+   "comment": "record: Record without a definition. [7F18]: 0.04 to 8.1 by coolant, pedal released. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_closed_throttle_timing_coolant"
+  },
+  {
+   "address": "0x0ADC14",
+   "kind": "rom",
+   "name": "desc_timing_comp_a_iat",
+   "comment": "record: Record of \"Timing Compensation A (IAT)\" (data 0x0D3288). Inputs: Intake Temperature [6364]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_timing_comp_a_iat"
+  },
+  {
+   "address": "0x0ADDE0",
+   "kind": "rom",
+   "name": "desc_timing_ramp_step_by_rpm",
+   "comment": "record: Record without a definition. Step of the timing ramp [8000] in state 2. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_timing_ramp_step_by_rpm"
+  },
+  {
+   "address": "0x0ADFAC",
+   "kind": "rom",
+   "name": "desc_timing_comp_b_iat",
+   "comment": "record: Record of \"Timing Compensation B (IAT)\" (data 0x0D38A0). Inputs: Intake Temperature [6364]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_timing_comp_b_iat"
+  },
+  {
+   "address": "0x0ADFC0",
+   "kind": "rom",
+   "name": "desc_one_call_timing_rpm_flat",
+   "comment": "record: Record without a definition. [80D0]: dead timing term. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_one_call_timing_rpm_flat"
+  },
+  {
+   "address": "0x0ADFD4",
+   "kind": "rom",
+   "name": "desc_one_call_timing_load_limit_flat",
+   "comment": "record: Record without a definition. [80CC]: load limit of the dead timing term, by rpm, not load. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_one_call_timing_load_limit_flat"
+  },
+  {
+   "address": "0x0ADFF4",
+   "kind": "rom",
+   "name": "desc_speed_change_history_index_flat",
+   "comment": "record: Record without a definition. [80E4]: whole numbers, 0 in every cell. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_speed_change_history_index_flat"
+  },
+  {
+   "address": "0x0AE000",
+   "kind": "rom",
+   "name": "desc_low_pulse_width_fuel_injector_comp",
+   "comment": "record: Record of \"Low Pulse Width Fuel Injector Compensation\" (data 0x0D39A8). Its counter [80EC] is never read. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_low_pulse_width_fuel_injector_comp"
+  },
+  {
+   "address": "0x0AE00C",
+   "kind": "rom",
+   "name": "desc_knock_step_factor_lagged_load_flat",
+   "comment": "record: Record without a definition. [81C8]: 1.0 in every cell. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_knock_step_factor_lagged_load_flat"
+  },
+  {
+   "address": "0x0AE020",
+   "kind": "rom",
+   "name": "desc_knock_step_factor_load_change_flat",
+   "comment": "record: Record without a definition. [81CC]: 1.0 in every cell. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_knock_step_factor_load_change_flat"
+  },
+  {
+   "address": "0x0AE134",
+   "kind": "rom",
+   "name": "desc_rough_correction_learning_delay_increasing",
+   "comment": "record: Record of \"Rough Correction Learning Delay (Increasing)_\" (data 0x0D3C2C). Inputs: Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_rough_correction_learning_delay_increasing"
+  },
+  {
+   "address": "0x0AE164",
+   "kind": "rom",
+   "name": "desc_enrichment_timing_factor_flat",
+   "comment": "record: Record without a definition. [8008]: 1.0 in every cell. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_enrichment_timing_factor_flat"
+  },
+  {
+   "address": "0x0AE26C",
+   "kind": "rom",
+   "name": "desc_knock_window_start_flat",
+   "comment": "record: Record without a definition. [8124]: 20 degrees at every rpm. Not a retard limit. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_knock_window_start_flat"
+  },
+  {
+   "address": "0x0AE278",
+   "kind": "rom",
+   "name": "desc_knock_window_length",
+   "comment": "record: Record without a definition. [8128]: 35 to 50 degrees by rpm. Not a retard scale. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_knock_window_length"
+  },
+  {
+   "address": "0x0AE31C",
+   "kind": "rom",
+   "name": "desc_base_timing_primary_cruise",
+   "comment": "record: Record of \"Base Timing Primary Cruise\" (data 0x0D4714). Inputs: Engine Load [63F8]; Engine Speed [679C]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_base_timing_primary_cruise"
+  },
+  {
+   "address": "0x0AE338",
+   "kind": "rom",
+   "name": "desc_base_timing_primary_non_cruise",
+   "comment": "record: Record of \"Base Timing Primary Non-Cruise\" (data 0x0D48D4). Inputs: Engine Load [63F8]; Engine Speed [679C]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_base_timing_primary_non_cruise"
+  },
+  {
+   "address": "0x0AE354",
+   "kind": "rom",
+   "name": "desc_base_timing_reference_cruise_avcs_related",
+   "comment": "record: Record of \"Base Timing Reference Cruise (AVCS related)\" (data 0x0D4A94). Inputs: Engine Load [63F8]; Engine Speed [679C]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_base_timing_reference_cruise_avcs_related"
+  },
+  {
+   "address": "0x0AE370",
+   "kind": "rom",
+   "name": "desc_base_timing_reference_non_cruise_avcs_related",
+   "comment": "record: Record of \"Base Timing Reference Non-Cruise (AVCS related)\" (data 0x0D4C54). Inputs: Engine Load [63F8]; Engine Speed [679C]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_base_timing_reference_non_cruise_avcs_related"
+  },
+  {
+   "address": "0x0AE38C",
+   "kind": "rom",
+   "name": "desc_timing_comp_a_iat_activation",
+   "comment": "record: Record of \"Timing Compensation A (IAT) Activation\" (data 0x0D4DC8). Inputs: Engine Speed [6624]; Engine Load [63F8]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_timing_comp_a_iat_activation"
+  },
+  {
+   "address": "0x0AE450",
+   "kind": "rom",
+   "name": "desc_timing_ramp_coolant_load_b",
+   "comment": "record: Record without a definition. [8018]: up to 4.9, coolant by load. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_timing_ramp_coolant_load_b"
+  },
+  {
+   "address": "0x0AE46C",
+   "kind": "rom",
+   "name": "desc_timing_ramp_coolant_load_a",
+   "comment": "record: Record without a definition. [8018]: up to 20, coolant by load. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_timing_ramp_coolant_load_a"
+  },
+  {
+   "address": "0x0AE530",
+   "kind": "rom",
+   "name": "desc_one_call_timing_temps_flat",
+   "comment": "record: Record without a definition. [80D4]: dead timing term, coolant and intake air. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_one_call_timing_temps_flat"
+  },
+  {
+   "address": "0x0AE54C",
+   "kind": "rom",
+   "name": "desc_timing_comp_per_gear_1st",
+   "comment": "record: Record of \"Timing Compensation Per Gear (1st)\" (data 0x0D5394). Inputs: Engine Load [63F8]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_timing_comp_per_gear_1st"
+  },
+  {
+   "address": "0x0AE568",
+   "kind": "rom",
+   "name": "desc_timing_comp_per_gear_2nd",
+   "comment": "record: Record of \"Timing Compensation Per Gear (2nd)\" (data 0x0D53C4). Inputs: Engine Load [63F8]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_timing_comp_per_gear_2nd"
+  },
+  {
+   "address": "0x0AE584",
+   "kind": "rom",
+   "name": "desc_timing_comp_per_gear_3rd",
+   "comment": "record: Record of \"Timing Compensation Per Gear (3rd)\" (data 0x0D53F4). Inputs: Engine Load [63F8]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_timing_comp_per_gear_3rd"
+  },
+  {
+   "address": "0x0AE5A0",
+   "kind": "rom",
+   "name": "desc_timing_comp_per_gear_4th",
+   "comment": "record: Record of \"Timing Compensation Per Gear (4th)\" (data 0x0D5424). Inputs: Engine Load [63F8]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_timing_comp_per_gear_4th"
+  },
+  {
+   "address": "0x0AE5BC",
+   "kind": "rom",
+   "name": "desc_timing_comp_per_gear_5th",
+   "comment": "record: Record of \"Timing Compensation Per Gear (5th)\" (data 0x0D5454). Inputs: Engine Load [63F8]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_timing_comp_per_gear_5th"
+  },
+  {
+   "address": "0x0AE648",
+   "kind": "rom",
+   "name": "desc_knock_probe_air_pressure_flat",
+   "comment": "record: Record without a definition. [8204]: switched-off knock advance probe, 0 in every cell. Not a threshold. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_knock_probe_air_pressure_flat"
+  },
+  {
+   "address": "0x0AE664",
+   "kind": "rom",
+   "name": "desc_knock_probe_load_rpm_flat",
+   "comment": "record: Record without a definition. [826C]: same probe, 0 in every cell. Not a retard map. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_knock_probe_load_rpm_flat"
+  },
+  {
+   "address": "0x0AE680",
+   "kind": "rom",
+   "name": "desc_knock_correction_advance_max_cruise",
+   "comment": "record: Record of \"Knock Correction Advance Max Cruise\" (data 0x0D5904). Inputs: Engine Load [63F8]; Engine Speed [7F4C]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_knock_correction_advance_max_cruise"
+  },
+  {
+   "address": "0x0AE69C",
+   "kind": "rom",
+   "name": "desc_knock_correction_advance_max_non_cruise",
+   "comment": "record: Record of \"Knock Correction Advance Max Non-Cruise\" (data 0x0D5AC4). Inputs: Engine Load [63F8]; Engine Speed [7F4C]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_knock_correction_advance_max_non_cruise"
+  },
+  {
+   "address": "0x0AEB20",
+   "kind": "rom",
+   "name": "desc_idle_speed_target_a",
+   "comment": "record: Record of \"Idle Speed Target A\" (data 0x0D6F34). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_idle_speed_target_a"
+  },
+  {
+   "address": "0x0AEB48",
+   "kind": "rom",
+   "name": "desc_idle_speed_target_b",
+   "comment": "record: Record of \"Idle Speed Target B\" (data 0x0D6F74). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_idle_speed_target_b"
+  },
+  {
+   "address": "0x0AEB70",
+   "kind": "rom",
+   "name": "desc_idle_speed_target_c",
+   "comment": "record: Record of \"Idle Speed Target C\" (data 0x0D6FB4). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_idle_speed_target_c"
+  },
+  {
+   "address": "0x0AEBD4",
+   "kind": "rom",
+   "name": "desc_idle_speed_target_d",
+   "comment": "record: Record of \"Idle Speed Target D\" (data 0x0D7054). Inputs: Coolant Temperature [6350]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_idle_speed_target_d"
+  },
+  {
+   "address": "0x0AF0AC",
+   "kind": "rom",
+   "name": "desc_idle_speed_stability_a",
+   "comment": "record: Record of \"Idle Speed Stability A\" (data 0x0D7EE8). Inputs: Idle Speed Error [895C]; Engine Speed Delta [6634]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_idle_speed_stability_a"
+  },
+  {
+   "address": "0x0AF0C8",
+   "kind": "rom",
+   "name": "desc_idle_speed_stability_b",
+   "comment": "record: Record of \"Idle Speed Stability B\" (data 0x0D8084). Inputs: Idle Speed Error [895C]; Engine Speed Delta [6634]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_idle_speed_stability_b"
+  },
+  {
+   "address": "0x0AF144",
+   "kind": "rom",
+   "name": "desc_torque_request_base_rpm",
+   "comment": "record: Record of \"Requested Torque Base (RPM)\" (data 0x0F8B54). Inputs: Engine Speed [679C]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_torque_request_base_rpm"
+  },
+  {
+   "address": "0x0AF22C",
+   "kind": "rom",
+   "name": "desc_throttle_target_cruise_torque_request_ratio",
+   "comment": "record: Record of \"Target Throttle Plate Position Cruise (Requested Torque Ratio)\" (data 0x0F9004). Inputs: Requested Torque (Accelerator Pedal) [8558]; Engine Speed [679C]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_throttle_target_cruise_torque_request_ratio"
+  },
+  {
+   "address": "0x0AF238",
+   "kind": "rom",
+   "name": "ptr_data_of_throttle_target_cruise_torque_request_ratio",
+   "comment": "pointer: Not a record: the data pointer inside record 0x0AF22C of \"Target Throttle Plate Position Cruise (Requested Torque Ratio)\". (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "ptr_data_of_throttle_target_cruise_torque_request_ratio"
+  },
+  {
+   "address": "0x0AF248",
+   "kind": "rom",
+   "name": "desc_throttle_target_non_cruise_torque_request_ratio",
+   "comment": "record: Record of \"Target Throttle Plate Position Non-Cruise (Requested Torque Ratio)\" (data 0x0F9284). Inputs: Requested Torque (Accelerator Pedal) [8558]; Engine Speed [679C]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_throttle_target_non_cruise_torque_request_ratio"
+  },
+  {
+   "address": "0x0AF254",
+   "kind": "rom",
+   "name": "ptr_data_of_throttle_target_non_cruise_torque_request_ratio",
+   "comment": "pointer: Not a record: the data pointer inside record 0x0AF248 of \"Target Throttle Plate Position Non-Cruise (Requested Torque Ratio)\". (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "ptr_data_of_throttle_target_non_cruise_torque_request_ratio"
+  },
+  {
+   "address": "0x0AF264",
+   "kind": "rom",
+   "name": "desc_throttle_target_maximum_torque_request_ratio",
+   "comment": "record: Record of \"Target Throttle Plate Position Maximum (Requested Torque Ratio)\" (data 0x0F9504). Inputs: Requested Torque (Accelerator Pedal) [8558]; Engine Speed [679C]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_throttle_target_maximum_torque_request_ratio"
+  },
+  {
+   "address": "0x0AF270",
+   "kind": "rom",
+   "name": "ptr_data_of_throttle_target_maximum_torque_request_ratio",
+   "comment": "pointer: Not a record: the data pointer inside record 0x0AF264 of \"Target Throttle Plate Position Maximum (Requested Torque Ratio)\". (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "ptr_data_of_throttle_target_maximum_torque_request_ratio"
+  },
+  {
+   "address": "0x0AF29C",
+   "kind": "rom",
+   "name": "desc_torque_request_limit_a_per_gear_engine_speed",
+   "comment": "record: Record of \"Requested Torque Limit A (Per Gear/Engine Speed)\" (data 0x0F9788). Inputs: Engine Speed [679C]; Gear [5FC0]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_torque_request_limit_a_per_gear_engine_speed"
+  },
+  {
+   "address": "0x0AF2A8",
+   "kind": "rom",
+   "name": "ptr_data_of_torque_request_limit_a_per_gear_engine_speed",
+   "comment": "pointer: Not a record: the data pointer inside record 0x0AF29C of \"Requested Torque Limit A (Per Gear/Engine Speed)\". (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "ptr_data_of_torque_request_limit_a_per_gear_engine_speed"
+  },
+  {
+   "address": "0x0AF2B8",
+   "kind": "rom",
+   "name": "desc_torque_request_limit_b_per_gear_engine_speed",
+   "comment": "record: Record of \"Requested Torque Limit B (Per Gear/Engine Speed)\" (data 0x0F98A0). Inputs: Engine Speed [679C]; Gear [5FC0]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_torque_request_limit_b_per_gear_engine_speed"
+  },
+  {
+   "address": "0x0AF2C4",
+   "kind": "rom",
+   "name": "ptr_data_of_torque_request_limit_b_per_gear_engine_speed",
+   "comment": "pointer: Not a record: the data pointer inside record 0x0AF2B8 of \"Requested Torque Limit B (Per Gear/Engine Speed)\". (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "ptr_data_of_torque_request_limit_b_per_gear_engine_speed"
+  },
+  {
+   "address": "0x0AF2D4",
+   "kind": "rom",
+   "name": "desc_torque_request_pedal_si_drive_sport",
+   "comment": "record: Record of \"Requested Torque (Accelerator Pedal) SI-DRIVE Sport\" (data 0x0F99E0). Inputs: Accelerator Pedal Angle [64D8]; Engine Speed [679C]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_torque_request_pedal_si_drive_sport"
+  },
+  {
+   "address": "0x0AF2E0",
+   "kind": "rom",
+   "name": "ptr_data_of_torque_request_pedal_si_drive_sport",
+   "comment": "pointer: Not a record: the data pointer inside record 0x0AF2D4 of \"Requested Torque (Accelerator Pedal) SI-DRIVE Sport\". (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "ptr_data_of_torque_request_pedal_si_drive_sport"
+  },
+  {
+   "address": "0x0AF2F0",
+   "kind": "rom",
+   "name": "desc_torque_request_pedal_si_drive_sport_sharp",
+   "comment": "record: Record of \"Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp\" (data 0x0F9C60). Inputs: Accelerator Pedal Angle [64D8]; Engine Speed [679C]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_torque_request_pedal_si_drive_sport_sharp"
+  },
+  {
+   "address": "0x0AF2FC",
+   "kind": "rom",
+   "name": "ptr_data_of_torque_request_pedal_si_drive_sport_sharp",
+   "comment": "pointer: Not a record: the data pointer inside record 0x0AF2F0 of \"Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp\". (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "ptr_data_of_torque_request_pedal_si_drive_sport_sharp"
+  },
+  {
+   "address": "0x0AF30C",
+   "kind": "rom",
+   "name": "desc_torque_request_pedal_si_drive_intelligent",
+   "comment": "record: Record of \"Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent\" (data 0x0F9EE0). Inputs: Accelerator Pedal Angle [64D8]; Engine Speed [679C]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_torque_request_pedal_si_drive_intelligent"
+  },
+  {
+   "address": "0x0AF318",
+   "kind": "rom",
+   "name": "ptr_data_of_torque_request_pedal_si_drive_intelligent",
+   "comment": "pointer: Not a record: the data pointer inside record 0x0AF30C of \"Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent\". (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "ptr_data_of_torque_request_pedal_si_drive_intelligent"
+  },
+  {
+   "address": "0x0AF45C",
+   "kind": "rom",
+   "name": "desc_maf_sensor_scaling",
+   "comment": "record: Record of \"MAF Sensor Scaling\" (data 0x0D8C9C). Inputs: MAF sensor [4000]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_maf_sensor_scaling"
+  },
+  {
+   "address": "0x0AF468",
+   "kind": "rom",
+   "name": "desc_front_oxygen_sensor_scaling",
+   "comment": "record: Record of \"Front Oxygen Sensor Scaling\" (data 0x0D8DA8). Inputs: Front Oxygen Sensor [40E0]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_front_oxygen_sensor_scaling"
+  },
+  {
+   "address": "0x0AF480",
+   "kind": "rom",
+   "name": "desc_intake_temp_sensor_scaling",
+   "comment": "record: Record of \"Intake Temp Sensor Scaling\" (data 0x0D8F34). Inputs: Intake Temp Sensor. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_intake_temp_sensor_scaling"
+  },
+  {
+   "address": "0x0AF4B0",
+   "kind": "rom",
+   "name": "desc_ignition_dwell",
+   "comment": "record: Record of \"Ignition Dwell\" (data 0x0D91E0). Inputs: Engine Speed [4150]; Battery Volts [4130]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_ignition_dwell"
+  },
+  {
+   "address": "0x0AF5CC",
+   "kind": "rom",
+   "name": "desc_rev_output_share_coolant_flat",
+   "comment": "record: Record without a definition. [9080]: share of each new rpm value, 1.0 at every temperature. No readiness test. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_rev_output_share_coolant_flat"
+  },
+  {
+   "address": "0x0AF830",
+   "kind": "rom",
+   "name": "desc_cam_1_error_duty",
+   "comment": "record: Record without a definition. [91FC]: -10.5 to 4.7. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cam_1_error_duty"
+  },
+  {
+   "address": "0x0AF84C",
+   "kind": "rom",
+   "name": "desc_cam_1_error_duty_coast",
+   "comment": "record: Record without a definition. [9200]: pedal released and car slow. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cam_1_error_duty_coast"
+  },
+  {
+   "address": "0x0AF868",
+   "kind": "rom",
+   "name": "desc_cam_2_error_duty",
+   "comment": "record: Record without a definition. [9204]: -10.5 to 4.7. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cam_2_error_duty"
+  },
+  {
+   "address": "0x0AF884",
+   "kind": "rom",
+   "name": "desc_cam_2_error_duty_coast",
+   "comment": "record: Record without a definition. [9208]: pedal released and car slow. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_cam_2_error_duty_coast"
+  },
+  {
+   "address": "0x0AF8D8",
+   "kind": "rom",
+   "name": "desc_intake_cam_advance_angle_cruise_avcs",
+   "comment": "record: Record of \"Intake Cam Advance Angle Cruise (AVCS)\" (data 0x0DA96C). Inputs: Engine Load [63F8]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_intake_cam_advance_angle_cruise_avcs"
+  },
+  {
+   "address": "0x0AF8F4",
+   "kind": "rom",
+   "name": "desc_intake_cam_advance_angle_non_cruise_avcs",
+   "comment": "record: Record of \"Intake Cam Advance Angle Non-Cruise (AVCS)\" (data 0x0DAC34). Inputs: Engine Load [63F8]; Engine Speed [6624]. (item 853)",
+   "trace": "disassembly/analysis/table_record_labels_trace.txt",
+   "item": 853,
+   "cluster": "table_record_labels",
+   "decoded_name": "desc_intake_cam_advance_angle_non_cruise_avcs"
   }
  ]
 }
