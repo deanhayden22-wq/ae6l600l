@@ -16368,7 +16368,7 @@ Trace: `disassembly/analysis/knock_by_gear_trace.txt`. Checks: `scripts/trace/kn
 * **Steady driving, knocks against the average of the same rpm and pressure:** 2nd 3.6, 3rd 2.6, 4th 3.0, 5th 0.7.
 * **So not the swapped gears:** the stock 2nd is no quieter.
 * **No gear has a noise band** by engine speed that the numbers can carry.
-* **Open:** why gears 2 to 4 have about 3 times their share even when steady (37 knocks, wide ranges).
+* **Closed by item 982:** gears 2 to 4 had about 3 times their share even when steady because of the first 3 s after a change.
 * **For comparing tunes:** compare within one gear.
 
 ---
@@ -16565,3 +16565,14 @@ Trace: `disassembly/analysis/cam_by_drives_trace.txt`. Checks: `scripts/trace/ca
 * **By what the map asks for:** 9 to 12° 0.8 %, 12 to 15° 1.4 %, 18° and more 9.4 %. Only 10 changes between 15 and 18°.
 * **20.19e and f** (14°): 2 of 91, no sign of harm.
 * **To prove a new map** takes about 98 changes through these cells, roughly 20 logs.
+
+---
+
+## 982. The extra knock of gears 2 to 4 in steady driving is the tail of the gear change: 9 of 15 events come in the first 3 s in the gear, and after that they knock no more than 5th (6 against 4.7 expected) — **CAR LOGS; ANSWERS plan row 782; CLOSES the open point of item 965; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/middle_gears_knock_trace.txt`. Checks: `scripts/trace/middle_gears_knock.py` (5, all PASS).
+
+* **By event:** 15 in 20 minutes in 2nd to 4th, 6.2 expected from 5th.
+* **First 3 s in the gear:** 9 of the 15. **After that** 6 against 4.7, by chance 32 %.
+* **12 of the 15** are from tunes before 20.18a, which ended the knock after changes (items 968, 981).
+* **So no gear is louder than another,** swapped or stock.
