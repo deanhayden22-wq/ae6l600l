@@ -15888,3 +15888,14 @@ Trace: `disassembly/analysis/learned_kept_value_cells_trace.txt`. Emulation: `sc
 - **Never learns:** `0xFFFF20EC` needs 200 C coolant (constant `0x0C33B0`), so the throttle zero is not corrected from idle air. Observed in the emulator at 199 and 201 C.
 - **Reset:** the scan-tool sums start at 0 when the codes are cleared; the learned throttle and pedal values do not.
 - **Lever:** none for the tune. These are measurements of the car.
+
+---
+
+## 843. 26 analog converter inputs: which sensor each one is (row 643)
+
+Trace: `disassembly/analysis/converter_input_cells_trace.txt`. Emulation: `scripts/trace/emu_converter_input_cells.py` (18 checks, all PASS).
+
+- **Use:** to see a sensor before any filter or fault value, log its u16 here; volts = value x 5 / 65536 (battery: x 20 / 65536). A noisy or loose wire shows here first. Example: coolant `0xFFFF405E`, intake air `0xFFFF4060`, pedal `0xFFFF4036` and `0xFFFF4038`.
+- **No reader found:** inputs 6, 23 and 24. Inputs 26 and 28 are read and turned into numbers nobody uses. A reader through a pointer cannot be ruled out. They are possible places for an added sensor, but whether the pins are wired on this board is not known from the ROM.
+- **Not known:** what is wired to input 1.
+- **Lever:** none.

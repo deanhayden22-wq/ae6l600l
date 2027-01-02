@@ -2071,7 +2071,33 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF4024L, "ATU_primary_ctrl");
         n += drop(0xFFFF4024L, "knock_adc_working");
         n += drop(0xFFFF4024L, "sensor_group_base");
+        n += drop(0xFFFF4026L, "adc_result_01_4026");
+        n += drop(0xFFFF4028L, "adc_result_02_4028");
+        n += drop(0xFFFF402AL, "adc_result_03_402A");
+        n += drop(0xFFFF402CL, "adc_result_04_402C");
+        n += drop(0xFFFF402EL, "adc_result_05_402E");
+        n += drop(0xFFFF4030L, "adc_result_06_4030");
+        n += drop(0xFFFF4034L, "adc_result_08_4034");
+        n += drop(0xFFFF4036L, "adc_result_09_4036");
+        n += drop(0xFFFF4038L, "adc_result_10_4038");
+        n += drop(0xFFFF403AL, "adc_result_11_403A");
+        n += drop(0xFFFF403CL, "adc_result_12_403C");
+        n += drop(0xFFFF403EL, "adc_result_13_403E");
         n += drop(0xFFFF4042L, "maf_sensor_adc_counts");
+        n += drop(0xFFFF4044L, "adc_result_16_4044");
+        n += drop(0xFFFF4046L, "adc_result_17_4046");
+        n += drop(0xFFFF4048L, "adc_result_18_4048");
+        n += drop(0xFFFF404AL, "adc_result_19_404A");
+        n += drop(0xFFFF404CL, "adc_result_20_404C");
+        n += drop(0xFFFF404EL, "adc_result_21_404E");
+        n += drop(0xFFFF4050L, "adc_result_22_4050");
+        n += drop(0xFFFF4052L, "adc_result_23_4052");
+        n += drop(0xFFFF4054L, "adc_result_24_4054");
+        n += drop(0xFFFF4056L, "adc_result_25_4056");
+        n += drop(0xFFFF4058L, "adc_result_26_4058");
+        n += drop(0xFFFF405CL, "adc_result_28_405C");
+        n += drop(0xFFFF405EL, "adc_result_29_405E");
+        n += drop(0xFFFF4060L, "adc_result_30_4060");
         n += drop(0xFFFF4064L, "knock_adc_group0");
         n += drop(0xFFFF4066L, "adc_group0_store_work_4066");
         n += drop(0xFFFF4068L, "adc_16tick_count_copy_4068");
@@ -7165,7 +7191,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 7101 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 7127 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

@@ -24637,111 +24637,98 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF4024L, "adc_results_32",
             "[TRACED] Start of the 32 converter results (u16), written by the converter read 0x0040D4. Not "
             + "knock, not a chip register. (item 406) Trace: two_names_trace.txt (corrections item 406).");
-        count += labelComment(0xFFFF4026L, "adc_result_01_4026",
-            "[TRACED] u16: converter channel 1 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x01D700. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF4028L, "adc_result_02_4028",
-            "[TRACED] u16: converter channel 2 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x00D64C, 0x00D658, 0x00D718 and 3 more. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF402AL, "adc_result_03_402A",
-            "[TRACED] u16: converter channel 3 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x0588F0, 0x05891C, 0x058992. (item 448) Trace: cells_without_store_trace.txt (corrections "
-            + "item 448).");
-        count += labelComment(0xFFFF402CL, "adc_result_04_402C",
-            "[TRACED] u16: converter channel 4 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x004CF8, 0x004F5E, 0x00515C and 2 more. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF402EL, "adc_result_05_402E",
-            "[TRACED] u16: converter channel 5 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x0056EC, 0x0056F4, 0x021F34 and 9 more. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF4030L, "adc_result_06_4030",
-            "[TRACED] u16: converter channel 6 of 32, copied by 0x0040D4 and the converter interrupts; no "
-            + "reader with a known address. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
+        count += labelComment(0xFFFF4026L, "adc_in_01_throttle_sensor_neighbour",
+            "[TRACED] u16: Converter input 1: Copied to [623E] beside the throttle sensors. What is wired "
+            + "there is not known. 65536 = 5 V. (item 843) Trace: converter_input_cells_trace.txt (corrections "
+            + "item 843).");
+        count += labelComment(0xFFFF4028L, "adc_in_02_throttle_sensor_2",
+            "[TRACED] u16: Converter input 2: throttle sensor 2. 65536 = 5 V. (item 843) Trace: "
+            + "converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF402AL, "adc_in_03_converter_reference",
+            "[TRACED] u16: Converter input 3: a fixed voltage, used to check the converter ([8DE8]). 65536 = "
+            + "5 V. (item 843) Trace: converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF402CL, "adc_in_04_battery",
+            "[TRACED] u16: Converter input 4: battery voltage, a quarter of it: 20 V = 65536. 65536 = 5 V. "
+            + "(item 843) Trace: converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF402EL, "adc_in_05_air_pump_pressure",
+            "[TRACED] u16: Converter input 5: air pump pressure sensor. 65536 = 5 V. (item 843) Trace: "
+            + "converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF4030L, "adc_in_06_not_used_a",
+            "[TRACED] u16: Converter input 6: nothing reads it. 65536 = 5 V. (item 843) Trace: "
+            + "converter_input_cells_trace.txt (corrections item 843).");
         count += labelComment(0xFFFF4032L, "adc_tank_pressure",
             "[TRACED] u16: tank pressure sensor, 65536 = 5 V. (item 366) Trace: tank_sensor_codes_trace.txt "
             + "(corrections item 366).");
-        count += labelComment(0xFFFF4034L, "adc_result_08_4034",
-            "[TRACED] u16: converter channel 8 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x02262C, 0x04B358. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF4036L, "adc_result_09_4036",
-            "[TRACED] u16: converter channel 9 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x005834, 0x005840, 0x005900 and 4 more. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF4038L, "adc_result_10_4038",
-            "[TRACED] u16: converter channel 10 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x005834, 0x005840, 0x005900 and 3 more. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF403AL, "adc_result_11_403A",
-            "[TRACED] u16: converter channel 11 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x00D4EC, 0x00D4FC, 0x00D592 and 2 more. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF403CL, "adc_result_12_403C",
-            "[TRACED] u16: converter channel 12 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x005376. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF403EL, "adc_result_13_403E",
-            "[TRACED] u16: converter channel 13 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x06C00A. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF4034L, "adc_in_08_throttle_motor_supply",
+            "[TRACED] u16: Converter input 8: supply voltage of the throttle motor control, copied to [659E]. "
+            + "65536 = 5 V. (item 843) Trace: converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF4036L, "adc_in_09_pedal_sensor_1",
+            "[TRACED] u16: Converter input 9: pedal sensor 1. 65536 = 5 V. (item 843) Trace: "
+            + "converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF4038L, "adc_in_10_pedal_sensor_2",
+            "[TRACED] u16: Converter input 10: pedal sensor 2. 65536 = 5 V. (item 843) Trace: "
+            + "converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF403AL, "adc_in_11_tumble_valve_1",
+            "[TRACED] u16: Converter input 11: tumble valve 1 position. 65536 = 5 V. (item 843) Trace: "
+            + "converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF403CL, "adc_in_12_front_sensor_current",
+            "[TRACED] u16: Converter input 12: front oxygen sensor current signal. 65536 = 5 V. (item 843) "
+            + "Trace: converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF403EL, "adc_in_13_front_sensor_pin_b",
+            "[TRACED] u16: Converter input 13: front oxygen sensor pin, checked for a broken wire. 65536 = 5 "
+            + "V. (item 843) Trace: converter_input_cells_trace.txt (corrections item 843).");
         count += labelComment(0xFFFF4040L, "manifold_pressure_raw",
             "[TRACED] u16 sensor count, 65536 = 5 V. (item 418) Trace: map_sensor_limits_trace.txt "
             + "(corrections item 418).");
         count += labelComment(0xFFFF4042L, "maf_sensor_counts",
             "[TRACED] u16 airflow sensor count, 65536 = 5 V. (item 419) Trace: raw_sensor_cells_trace.txt "
             + "(corrections item 419).");
-        count += labelComment(0xFFFF4044L, "adc_result_16_4044",
-            "[TRACED] u16: converter channel 16 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x005004. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF4046L, "adc_result_17_4046",
-            "[TRACED] u16: converter channel 17 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x00D4EC, 0x00D4FC, 0x00D592 and 2 more. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF4048L, "adc_result_18_4048",
-            "[TRACED] u16: converter channel 18 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x00C36C, 0x00C374, 0x0207D0 and 1 more. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF404AL, "adc_result_19_404A",
-            "[TRACED] u16: converter channel 19 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x00C36C, 0x00C374, 0x0207D0 and 1 more. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF404CL, "adc_result_20_404C",
-            "[TRACED] u16: converter channel 20 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x00C36C, 0x00C374. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF404EL, "adc_result_21_404E",
-            "[TRACED] u16: converter channel 21 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x00C36C, 0x00C374. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF4050L, "adc_result_22_4050",
-            "[TRACED] u16: converter channel 22 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x00C5FC, 0x00C612. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF4052L, "adc_result_23_4052",
-            "[TRACED] u16: converter channel 23 of 32, copied by 0x0040D4 and the converter interrupts; no "
-            + "reader with a known address. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF4054L, "adc_result_24_4054",
-            "[TRACED] u16: converter channel 24 of 32, copied by 0x0040D4 and the converter interrupts; no "
-            + "reader with a known address. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF4056L, "adc_result_25_4056",
-            "[TRACED] u16: converter channel 25 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x004CF8, 0x004F5E, 0x00515C and 1 more. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF4058L, "adc_result_26_4058",
-            "[TRACED] u16: converter channel 26 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x0081C0, 0x0081C8. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF4044L, "adc_in_16_front_sensor_resistance",
+            "[TRACED] u16: Converter input 16: front oxygen sensor resistance pulse. 65536 = 5 V. (item 843) "
+            + "Trace: converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF4046L, "adc_in_17_tumble_valve_2",
+            "[TRACED] u16: Converter input 17: tumble valve 2 position. 65536 = 5 V. (item 843) Trace: "
+            + "converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF4048L, "adc_in_18_cam_valve_current_1",
+            "[TRACED] u16: Converter input 18: current of cam valve output 1. 65536 = 5 V. (item 843) Trace: "
+            + "converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF404AL, "adc_in_19_cam_valve_current_2",
+            "[TRACED] u16: Converter input 19: current of cam valve output 2. 65536 = 5 V. (item 843) Trace: "
+            + "converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF404CL, "adc_in_20_cam_valve_current_3",
+            "[TRACED] u16: Converter input 20: current of cam valve output 3. 65536 = 5 V. (item 843) Trace: "
+            + "converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF404EL, "adc_in_21_cam_valve_current_4",
+            "[TRACED] u16: Converter input 21: current of cam valve output 4. 65536 = 5 V. (item 843) Trace: "
+            + "converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF4050L, "adc_in_22_rear_sensor",
+            "[TRACED] u16: Converter input 22: rear oxygen sensor. 65536 = 5 V. (item 843) Trace: "
+            + "converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF4052L, "adc_in_23_not_used_b",
+            "[TRACED] u16: Converter input 23: nothing reads it. 65536 = 5 V. (item 843) Trace: "
+            + "converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF4054L, "adc_in_24_not_used_c",
+            "[TRACED] u16: Converter input 24: nothing reads it. 65536 = 5 V. (item 843) Trace: "
+            + "converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF4056L, "adc_in_25_front_sensor_pin_a",
+            "[TRACED] u16: Converter input 25: front oxygen sensor pin, checked for a broken wire and used "
+            + "for the zero reading. 65536 = 5 V. (item 843) Trace: converter_input_cells_trace.txt "
+            + "(corrections item 843).");
+        count += labelComment(0xFFFF4058L, "adc_in_26_fuel_temperature",
+            "[TRACED] u16: Converter input 26: fuel temperature sensor, whose result nothing reads. 65536 = 5 "
+            + "V. (item 843) Trace: converter_input_cells_trace.txt (corrections item 843).");
         count += labelComment(0xFFFF405AL, "adc_ch27_cruise_stalk",
             "[TRACED] u16 A/D channel 27: the cruise stalk resistor ladder. Read only by 0x00D0C0. (item 217) "
             + "Trace: raw_switch_inputs_trace.txt (corrections item 217).");
-        count += labelComment(0xFFFF405CL, "adc_result_28_405C",
-            "[TRACED] u16: converter channel 28 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x005790, 0x005798. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF405EL, "adc_result_29_405E",
-            "[TRACED] u16: converter channel 29 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x006584, 0x00658C. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF4060L, "adc_result_30_4060",
-            "[TRACED] u16: converter channel 30 of 32, copied by 0x0040D4 and the converter interrupts; used "
-            + "by 0x005978, 0x005980, 0x01F97C and 1 more. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
+        count += labelComment(0xFFFF405CL, "adc_in_28_result_not_used",
+            "[TRACED] u16: Converter input 28: turned into [4110], which nothing reads. 65536 = 5 V. (item "
+            + "843) Trace: converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF405EL, "adc_in_29_coolant_temperature",
+            "[TRACED] u16: Converter input 29: coolant temperature sensor. 65536 = 5 V. (item 843) Trace: "
+            + "converter_input_cells_trace.txt (corrections item 843).");
+        count += labelComment(0xFFFF4060L, "adc_in_30_intake_air_temperature",
+            "[TRACED] u16: Converter input 30: intake air temperature sensor. 65536 = 5 V. (item 843) Trace: "
+            + "converter_input_cells_trace.txt (corrections item 843).");
         count += labelComment(0xFFFF4062L, "knock_line_voltage_raw",
             "[TRACED] u16 raw A/D reading of the knock sensor line. (item 327) Trace: "
             + "knock_coil_codes_trace.txt (corrections item 327).");
