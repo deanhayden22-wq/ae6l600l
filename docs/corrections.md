@@ -22297,3 +22297,27 @@ Script: `scripts/loud_cylinder.py "logs/<folder>"`. Trace: `disassembly/analysis
 - **Needs** a log with `logs/logcfg.txt` as it is, 10 minutes or more with pulls and light load. `after_a_drive.py` runs it too. Add `--against "logs/<older>"` later to compare with itself.
 - **Limits:** no such log exists yet, so the normal spread of this engine is not known. Loud is a reason to look at that cylinder, not proof of knock.
 - **The limit:** Item 1773 (another branch) asks for 40 counts before calling a raw KnkThr high, because single values wander. This script compares medians of many rows with the other cylinders and with light load; without knock it moved 3 counts at most in the made-up drives, so 15 is enough here. Under 40, drive again before acting.
+---
+
+## 1781. Every "over / under" limit of the tuned code is now proven by a run; the checker had been testing nothing since the name column came in — **ANSWERS plan row 1823; CLOSES the 13 open statements of item 1160; 2027-01-02; EMULATION**
+
+Trace: `disassembly/analysis/constants_sides_last_trace.txt`. Script: `scripts/trace/constants_sides_last.py`.
+
+* **The 13 left by item 1160** all hold: fuel aim, AFC lower bound, cam smoothing, idle feedback, plate heat, front heater. None is a timing, boost or knock limit.
+* **The 41 proven only by direction** now have their cell proven too.
+* **Broken check repaired:** `constants_sides.py` found 0 statements after item 871 changed the pages, and reported no error. It now stops if it finds too few.
+* **857 statements on `docs/constants/self-tests.md` had never been run.** 821 hold, 0 are wrong, 36 are open (8 of them with the direction proven). All are self-test limits.
+* No tune number moves.
+
+---
+
+## 1792. In a stall one coil stays on in 1 of 6 stop positions, for 100 ms at most; after key-off never — **ANSWERS plan row 1905; ADDS to item 1755; 2027-01-02; SINGLE READER; EMULATION WITH MODELLED TIMERS; 89 STOPS FROM CAR LOGS**
+
+Trace: `disassembly/analysis/coil_left_on_trace.txt`. Script: `scripts/trace/coil_left_on.py` (4 checks, ALL PASS).
+
+* **Stall:** if the crank stops between "coil on" and the next 30° step, the off time never comes. The timer then ends it after 100 ms. Nothing stays on for good.
+* **Second limit, new:** in starting mode it is 246 ms (`0xF000` x 4 us, `0x008744`). "100 ms at most" in item 1755 holds for the running engine only.
+* **This engine** stops too fast to reach starting mode in most stalls: 1200 rpm per second in the logs, 3.4 turns from 700 rpm.
+* **Key-off:** the coils are held off after 0.5 s, before the crank stops: 0 of 18.
+
+Not covered: where a real engine tends to stop, and it rocking back. No tune number is involved.

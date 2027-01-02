@@ -5,7 +5,7 @@ Same test as constants_sides.py.  The difference: every conditional branch on th
 instruction that loads the number.  From there on nothing is touched.
 Where the function gets the cell from its caller in a register, the value goes into each argument register in turn.  So the compare under test and what follows it is the ROM's own.
 
-    python3 scripts/trace/constants_sides_steered.py"""
+    python3 scripts/trace/constants_sides_steered.py [LIST]       LIST as written by constants_sides.py since ...; without it the list of item 1146"""
 import os, sys, random, struct, collections, time
 from multiprocessing import get_context
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H]
@@ -105,12 +105,13 @@ LEFT = os.path.join(H, 'constants_sides_left.txt')       # the rows item 1146 le
 
 
 if __name__ == '__main__':
-    left = {tuple(l.split()) for l in open(LEFT)}; R = [r for r in C.rows() if (f'0x{r[1]:06X}', r[2], r[3], r[4], f'{r[5]:04X}') in left]
-    assert len(R) >= 270, 'only %d of the 276 statements found in docs/constants/' % len(R)
-    with get_context('fork').Pool(4) as p: o = p.map(test, R, chunksize=2)
+    left = {tuple(l.split()) for l in open(sys.argv[1] if len(sys.argv) > 1 else LEFT)}; R = [r for r in C.rows() if (f'0x{r[1]:06X}', r[2], r[3], r[4], f'{r[5]:04X}') in left]
+    assert len({r[1:6] for r in R}) >= len(left), 'statements of the list are not in the pages any more: has their form changed?'
+    with get_context('fork').Pool(int(os.environ.get('WORKERS', 4))) as p: o = p.map(test, R, chunksize=2)
     n = collections.Counter(x[1] for x in o); print(f'{len(R)} statements left by item 1146, now with the branches steered: {dict(n)}')
     for x in o:
         if x[1] == 'DIFFERENT': print('   ', f'0x{x[0][1]:06X}', x[0][2:6], [hex(f) for f in x[0][6]], x[2])
     print('not reached, by reason:', dict(collections.Counter(x[2] for x in o if x[1] == 'not reached')))
     print('not reached: ' + ', '.join(f'0x{x[0][1]:06X} [{x[0][5]:04X}]' for x in o if x[1] == 'not reached'))
+    if os.environ.get('OPEN'): open(os.environ['OPEN'], 'w').writelines(f'0x{x[0][1]:06X} {x[0][2]} {x[0][3]} {x[0][4]} {x[0][5]:04X}\n' for x in o if x[1] != 'same')     # not proven with the cell itself
     print('ALL PASS' if not n['DIFFERENT'] else 'CHECK THE DIFFERENT ONES'); sys.exit(bool(n['DIFFERENT']))

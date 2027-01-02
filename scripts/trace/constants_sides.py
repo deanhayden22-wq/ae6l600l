@@ -7,8 +7,10 @@ branches are flipped at random; the compare under test is not touched.  The numb
 many numbers are 0 or equal to a neighbour, and then the wrong compare would be watched.  What is not reached that way runs again with the real value.
 
     python3 scripts/trace/constants_sides.py          (every row, about 25 minutes on 4 processes)
-    python3 scripts/trace/constants_sides.py 20       (every 20th row, about a minute)"""
-import os, sys, re, glob, random, struct, collections, time
+    python3 scripts/trace/constants_sides.py 20       (every 20th row, about a minute)
+    python3 scripts/trace/constants_sides.py since a49add3c LEFT.txt      (only statements that were not in the pages at that commit; what was not reached goes to LEFT.txt,
+                                                                          for constants_sides_steered.py LEFT.txt)"""
+import os, sys, re, glob, subprocess, random, struct, collections, time
 from multiprocessing import get_context
 H = os.path.dirname(os.path.abspath(__file__)); os.chdir(os.path.join(H, '..', '..')); sys.path[:0] = [H, os.path.join(H, '..')]
 import sh2e_emu as E                                   # noqa: E402
@@ -39,22 +41,17 @@ class Probe(E.Emu):
         return r
 
 
-TYPES = ('f32', 'u8', 's8', 'u16', 's16', 'u32', 's32')
-
-
-def rows():
+def rows(at=None):
     out = []
     for f in sorted(glob.glob('docs/constants/*.md')):
-        for l in open(f, encoding='utf-8'):
+        for l in (subprocess.run(['git', 'show', at + ':' + f], capture_output=True, text=True).stdout.splitlines() if at else open(f, encoding='utf-8')):
             if not l.startswith('| `0x0'): continue
-            p = l.rstrip('\n').split(' | '); a = int(p[0].strip('| `'), 16); fn = [int(x, 16) for x in re.findall(r'`(0x[0-9A-F]{6})`', p[-1])]
-            k = 1 if p[1] in TYPES else 2; typ = p[k]               # since item 1162 was joined the pages have a name column before the type
-            if typ not in TYPES: continue
-            for u in ' | '.join(p[k + 3:-1]).split('<br>'):
+            p = l.rstrip('\n').split(' | '); p[1:] = p[1:] if p[1] in OWN else p[2:]           # the pages got a name column (item 871); the type comes after it
+            a = int(p[0].strip('| `'), 16); fn = [int(x, 16) for x in re.findall(r'`(0x[0-9A-F]{6})`', p[-1])]
+            for u in ' | '.join(p[4:-1]).split('<br>'):
                 m = re.fullmatch(r'\*\*it\*\* (>=|>) \[(\w{4})\]', u.strip()); k = re.fullmatch(r'\[(\w{4})\] (>=|>) \*\*it\*\*', u.strip())
-                if m: out.append((os.path.basename(f), a, typ, 'it', m[1], int(m[2], 16), fn))
-                elif k: out.append((os.path.basename(f), a, typ, 'cell', k[2], int(k[1], 16), fn))
-    assert len(out) > 1000, 'docs/constants/ has another layout: only %d statements read' % len(out)
+                if m: out.append((os.path.basename(f), a, p[1], 'it', m[1], int(m[2], 16), fn))
+                elif k: out.append((os.path.basename(f), a, p[1], 'cell', k[2], int(k[1], 16), fn))
     return out
 
 
@@ -144,9 +141,11 @@ if __name__ == '__main__':
         g = steps(*a); bad += g != want; print('note', 'PASS' if g == want else 'FAIL', text, '| values', a[2], '-> [%04X]' % a[3], g)
     R = [r for r in rows() if r[2] in ('f32', 'u8', 's8', 'u16', 's16', 'u32')]
     if os.environ.get('ONLY'): R = [r for r in R if '0x%06X' % r[1] in os.environ['ONLY'].split(',')]
-    if len(sys.argv) > 1: R = R[::int(sys.argv[1])]
+    assert len(R) > 1000 or os.environ.get('ONLY'), f'only {len(R)} statements found: has the form of the pages changed?'
+    if sys.argv[1:2] == ['since']: old = {(r[1], r[3], r[4], r[5]) for r in rows(sys.argv[2])}; R = [r for r in R if (r[1], r[3], r[4], r[5]) not in old]
+    elif len(sys.argv) > 1: R = R[::int(sys.argv[1])]
     out = []
-    with get_context('fork').Pool(4) as p:
+    with get_context('fork').Pool(int(os.environ.get('WORKERS', 4))) as p:
         for o in p.imap(test, R, chunksize=4):
             out.append(o)
             if len(out) % 100 == 0: print('  ...', len(out), 'of', len(R), file=sys.stderr, flush=True)
@@ -158,4 +157,5 @@ if __name__ == '__main__':
     for k, v in sorted(pg.items()): print('  ', k, dict(v))
     for o in out:
         if o[1] not in ('same', 'not reached'): print('  %s 0x%06X %s: %s %s [%04X] in %s: %s' % (o[1], o[0][1], o[0][2], o[0][3], o[0][4], o[0][5], [hex(x) for x in o[0][6]], {hex(k): v for k, v in o[2].items()}))
+    if sys.argv[1:2] == ['since']: open(sys.argv[3], 'w').writelines(f'0x{o[0][1]:06X} {o[0][2]} {o[0][3]} {o[0][4]} {o[0][5]:04X}\n' for o in out if o[1] != 'same')
     sys.exit(c['DIFFERENT'] > 0 or bad > 0)
