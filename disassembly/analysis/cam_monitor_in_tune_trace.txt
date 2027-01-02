@@ -1,0 +1,56 @@
+====================================================================================================================
+DO THE CAM MONITORS STILL JUDGE IN THE TUNE
+====================================================================================================================
+Date           : 2027-01-02 (Batch 77 row 569, corrections item 764)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/cam_monitor_in_tune.py (cam model of item 476; a list, no pass/fail checks)
+Builds on      : items 140, 476, 708, 750
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 569): item 750 found cells of the cam monitor standing still in the tune. Does it still judge?
+
+SHORT ANSWER: yes. With one cam stuck at rest P0011 comes in the tune at four of the five points up to 3600 rpm, after 29 to 39 s, and in stock at two. What counts is the size of the target: the average gap must be over 16.93 degrees.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+One cam held at its rest stop, the other free, 70 s at each steady point, stock and 20.19e, codes of the setup off.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    program, (rpm, load), cam 1 stuck at | target, angle read | % of the time: allowed, target steady, enough cam work since start | codes at s
+    stock (1900, 0.55) 0.0 | 37.5 0.0 | 82 78 82 | [('P0011', 24)]
+    20.19e (1900, 0.55) 0.0 | 18.0 0.0 | 62 57 62 | [('P0011', 38)]
+    stock (2400, 0.8) 0.0 | 29.7 0.0 | 77 73 77 | [('P0011', 27)]
+    20.19e (2400, 0.8) 0.0 | 17.5 0.0 | 61 56 61 | [('P0011', 39)]
+    stock (2800, 1.0) 0.0 | 15.0 0.0 | 55 50 55 | none
+    20.19e (2800, 1.0) 0.0 | 14.7 0.0 | 53 49 53 | none
+    stock (3200, 1.6) 0.0 | 15.0 0.0 | 55 50 55 | none
+    20.19e (3200, 1.6) 0.0 | 22.86 0.0 | 70 66 70 | [('P0011', 32)]
+    stock (3600, 2.2) 0.0 | 11.67 0.0 | 42 37 42 | none
+    20.19e (3600, 2.2) 0.0 | 26.9 0.0 | 74 70 74 | [('P0011', 29)]
+    stock (5000, 2.4) 0.0 | 0.0 0.0 | 0 0 0 | none
+    20.19e (5000, 2.4) 0.0 | 5.0 0.0 | 0 0 0 | none
+    20.19e (2800, 1.0) None | 14.7 14.7 | 53 49 53 | none
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, target of stock / 20.19e and P0011: 1900 rpm / 0.55: 37.5 at 24 s / 18.0 at 38 s. 2400 / 0.8: 29.7 at 27 s / 17.5 at 39 s. 2800 / 1.0: 15.0 none / 14.7 none. 3200 / 1.6: 15.0 none / 22.9 at 32 s. 3600 / 2.2: 11.7 none / 26.9 at 29 s.
+- So the still cells of item 750 only mean that the target did not change in those runs.
+- OBSERVED: at light cruise the tune is only 0.6 to 1.1 degrees over the limit. A cam that hangs at 2 degrees would pass there.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The times count from the change to the point; the cam had been at a target before.
+- The sooner sign of a stuck cam is the drop of the target to 0 without a code (item 140).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

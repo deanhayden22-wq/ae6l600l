@@ -5,6 +5,19 @@ seen in a log says so. Numbers in brackets are item numbers in `corrections.md`.
 20.19f is on the car since 2026-12-31: 20.19e with new MAF, load compensation and open loop cells. The limits and tables behind "Look at these first" are
 byte-identical in 20.19e and 20.19f.
 
+What a tenth more or less on each table does, measured: `what-each-table-moves.md` (item 662).
+The other way round, which table for which effect: `which-table-for-which-effect.md` (item 669).
+How long the car really spends in each cell: `cells-used-in-logs.md` (item 673).
+What a new file does on the running program, one command: `python3 scripts/compare_on_engine.py OLD NEW` (item 674).
+Which script answers which question: `docs/emulation-tools.md` (item 691).
+After a gear change timing is lower than in steady driving, mostly in the first half second; the lag of load adds only 0.2 to 0.5 degrees: items 709 and 711. AFC at +25 % within seconds on a rough engine is a missing cylinder; clear learned fuel after that repair: item 725.
+Full load for a minute: the ECU has no timer and no heat estimate, only coolant and intake air act (item 700).
+After a fill with another fuel the first full-pedal pulls miss the whole difference. Only closed loop over 40 g/s teaches it: items 505 and 706.
+How much timing heat takes out by table, for reading hot logs: item 692.
+What each past revision changed there: `docs/what-each-revision-changed.md` (item 685). Run `scripts/check_tune.py` as well: each of the two misses mistakes the other sees (item 684).
+
+20.19g is built and not flashed yet (2027-01-01). What the program says about it: `next-steps-with-the-car.md`, section "What the program says about 20.19g".
+
 ## Look at these first
 
 1. **The boost-limit fuel cut cannot act in the tune near sea level above about 2300 rpm.** Its limit (`0x0D2560`) is 25.6 psi of boost for 2.02 s. The code for a high
@@ -45,6 +58,7 @@ After the edit, before the flash: `python scripts/check_tune.py "rom/NEW.bin"` n
 | MAF | the MAF limit of 475 g/s does nothing; the curve ends at 440.6 (114) |
 | Highway mixture | 30 % of steady driving is open loop at 13.8 or richer, switching up to 14 times a minute near load 0.9. The cells are `0x0CFD30` at load 1.0 and under; tried in a copy only (491, 494). 20.19f already moves the edge to load 1.0 at 3000 and 3500 rpm (was 0.93 and 0.85); 2000 and 2500 rpm are as before. Its first log agrees: open loop at 2800 to 3200 rpm and load 0.9 to 1.0 fell from 80 to 3 % (note in 491). Knock steps on the highway come just at this change-over while load rises, so move it in two steps and watch FBKC and FLKC (541) |
 | Injectors | 100 % open at load 3.4 at 5500 rpm, 3.05 at 6000, 2.8 at 6500; above that fuel is lost without a code. Logs show no leaning up to 99 % (493). The log shows cylinder 1; cylinders 2 to 4 are 3 to 4 % wider from 5600 rpm up, so 96 % in the log is the end (514). In boost at 80 F air: about 23 psi at 5200 rpm, 19 at 5600, 15.5 at 6000 and 6400, 2 psi less at 50 F (519). That is with the injectors 100 % open; at 90 % it is 19 / 16 / 12 / 12 (562); boost follows a falling target 0.8 to 1.9 psi late, so start the fall 400 rpm early (525) |
+| Tables without a definition | 823 tables and 2517 numbers were tried in nine situations: none gives more power that a defined table does not (636, 637, 644 to 659). Six are worth a definition: `tables-worth-a-definition.md` (651). **Never touch the 18 self-test tables of item 644**: P0606 and a fuel cut |
 | Declared limits in ECUFlash | too narrow for 40 tables, Rev Limit and Target Boost among them; read a cell again after the edit (450) |
 
 ## Injector swap
@@ -86,6 +100,7 @@ What to log next, with ready channel groups: `car-log-list.md` (443).
 | Fuel or knock learning gone | "clear codes" wipes AFR learning, IAM and FLKC at the next start (124); so does one damaged kept value (244) |
 | Wastegate duty 0 | a MAP, wastegate, P2257 or tumble valve code does this (300) |
 | Timing 5° lower everywhere | knock sensor code (300) |
+| Airflow sensor code, or its plug off | drive gently, no boost: load is worked out from pressure, 10 to 16 % too low in boost on this car (646, 653) |
 | Launch limiter does not work | speed signal lost: the ECU then uses 10 km/h until restart or "clear codes" (300, 388) |
 | Cruise refuses | check-engine lamp on, whatever the code (393); reason in byte `0xFFFF20DA` (287) |
 | A fault but no code on the scan tool | 34 codes are off in the tune and never show (344, 368) |

@@ -1,0 +1,100 @@
+====================================================================================================================
+A HEALTH CHECK FROM ONE LOG
+====================================================================================================================
+Date           : 2027-01-02 (Batch 75 row 554, corrections item 749)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/health_check.py (11 values, tested on 12 days left out one by one and on the older drives)
+Builds on      : items 733, 739, 744, 745
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 554): can one ordinary log show whether the engine is as it was?
+
+SHORT ANSWER: yes. `health_check.py` compares eleven values with the range of 12 drive days. Leaving out one day at a time, 9 of 12 are all ok and the other three are named for one to three values. The June leak drives are caught.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Medians per drive day: trims at four airflows, four idle values, the wideband in closed loop, and load at the same pressure in two ranges, corrected for intake air temperature.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    12 days
+    | AFC + AFL at 2 to 5 g/s, % | 2.3 | -2.3 to 3.1 | 12 |
+    | AFC + AFL at 8 to 13 g/s, % | 0.8 | -3.1 to 4.7 | 12 |
+    | AFC + AFL at 24 to 33 g/s, % | -1.6 | -3.1 to 0.0 | 12 |
+    | AFC + AFL at 38 to 55 g/s, % | -1.6 | -3.1 to 0.8 | 12 |
+    | warm idle, rpm | 803.4 | 802.8 to 807.5 | 12 |
+    | warm idle, airflow g/s | 3.8 | 3.6 to 5.2 | 12 |
+    | warm idle, throttle % | 4.1 | 2.0 to 5.5 | 12 |
+    | warm idle, timing deg | 12.2 | 12.0 to 13.0 | 12 |
+    | wideband AFR in closed loop at 24 to 33 g/s | 14.5 | 14.3 to 14.6 | 12 |
+    | load at the same pressure, under 10 psi absolute, % | 0.1 | -0.9 to 1.3 | 12 |
+    | load at the same pressure, 10 to 16 psi absolute, % | 0.0 | -0.9 to 2.0 | 12 |
+    day left out 11-20 20.19c : 11 values, all ok
+    day left out 11-24 20.19e : 11 values, all ok
+    day left out 11-28 20.19e : 11 values, all ok
+    day left out 12-31 20.19f : 11 values, all ok
+    day left out 12-9 20.19e : 11 values, LOOK at trim1 -3.1
+    day left out 7-29 20.19c : 11 values, all ok
+    day left out 8-14 weekend 20.19c : 11 values, all ok
+    day left out 8-2 20.19c : 11 values, all ok
+    day left out 8-22 20.19c : 11 values, all ok
+    day left out 8-4 2 20.19c : 11 values, LOOK at trim0 -2.3, idle air 5.2, idle plate 5.5
+    day left out 8-4 20.19c : 11 values, LOOK at load_hi 2.2
+    day left out 8-8 20.19c : 11 values, all ok
+    older drive 5-10 20.11 : 0 values, all ok
+    older drive 5-11 20.11 : 0 values, all ok
+    older drive 5-17 20.12 : 0 values, all ok
+    older drive 5-22 20.13 : 0 values, all ok
+    older drive 5-23 20.14 : 0 values, all ok
+    older drive 5-25 20.15 : 0 values, all ok
+    older drive 5-26 20.15 : 0 values, all ok
+    older drive 5-28 20.15 : 11 values, trim0 -4.7
+    older drive 5-30 20.16 : 11 values, trim0 -4.7
+    older drive 6-13 17a leak fix : 11 values, trim0 -11.7, idle plate 0.4, load_lo 3.3
+    older drive 6-15 : 6 values, load_lo 3.8
+    older drive 6-3 20.17 : 11 values, all ok
+    older drive 6-5 20.17a : 11 values, all ok
+    older drive 7-12 20.18 : 11 values, all ok
+    older drive 7-15 20.18a : 11 values, lam 13.9
+    older drive 7-16 20.18a : 11 values, trim0 -3.9, idle rpm 915.8
+    older drive 7-17 2 20.18a : 11 values, all ok
+    older drive 7-17 20.18a : 11 values, all ok
+    older drive 7-18 20.18a : 11 values, trim0 4.7
+    older drive 7-19 20.19 : 11 values, all ok
+    older drive 7-26 20.19b : 11 values, idle air 5.6, idle plate 5.9
+
+    ok    AFC + AFL at 2 to 5 g/s, %                                     3.1   normal -2.3 to 3.1
+    ok    AFC + AFL at 8 to 13 g/s, %                                    0.0   normal -3.1 to 4.7
+    ok    AFC + AFL at 24 to 33 g/s, %                                   0.0   normal -3.1 to 0.0
+    ok    AFC + AFL at 38 to 55 g/s, %                                  -2.3   normal -3.1 to 0.8
+    ok    warm idle, rpm                                               806.0   normal 802.8 to 807.5
+    ok    warm idle, airflow g/s                                         3.8   normal 3.6 to 5.2
+    ok    warm idle, throttle %                                          2.0   normal 2.0 to 5.5
+    ok    warm idle, timing deg                                         12.5   normal 12.0 to 13.0
+    ok    wideband AFR in closed loop at 24 to 33 g/s                   14.6   normal 14.3 to 14.6
+    ok    load at the same pressure, under 10 psi absolute, %            1.3   normal -0.9 to 1.3
+    ok    load at the same pressure, 10 to 16 psi absolute, %            0.7   normal -0.9 to 2.0
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, left out one by one: 9 of 12 all ok. 9 December -3.1 % at 8 to 13 g/s; the second drive of 4 August idled with more air (5.2 g/s, A/C likely); the first one +2.2 % load.
+- OBSERVED, older drives: 13 June is named for idle trim, idle throttle 0.4 % and load; 15 June for load.
+- OBSERVED, 31 December: all ok.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- It was built on the same logs that it is tested on, apart from the leave-one-out runs.
+- Blind to one weak cylinder and to a leak between turbo and throttle.
+- Rebuild it after a change of the airflow curve, injector numbers or cam maps.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

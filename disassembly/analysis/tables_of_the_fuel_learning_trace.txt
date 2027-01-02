@@ -1,0 +1,47 @@
+====================================================================================================================
+WHAT THE FUEL LEARNING TABLES MOVE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 65 row 471, corrections item 667)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/emu_what_tables_move_more.py learning
+Builds on      : items 116, 287, 662
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 471): learning takes many seconds. Which tables steer it?
+
+SHORT ANSWER: nine of the 45 fuel, airflow and sensor tables, and all nine are the ordinary ones: airflow, injector flow, load compensation and the
+closed loop target. None of the tables named "Learning" or "Closed Loop ... Limits" acts in 40 s.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e in the whole running program. Every table or number with a definition, trouble code switches left out (316), is raised and lowered by a tenth of its largest value, one at a time. The highest and lowest value of the watched outputs is compared with an untouched copy. Stored ROM sums are corrected. Here: closed loop at 2800 rpm, 28 g/s, airflow sensor 5 % low, 40 s, engine model of item 287, only the fuel, airflow and sensor tables. Also watched: AFC, AFL, closed loop target.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: untouched: AFC rises to 1.06, AFL learns to +0.05 in 40 s.
+- OBSERVED: 10 % on the injector flow number moves AFC by -0.06 / +0.12.
+- OBSERVED: "CL Fueling Target Compensation Imm. Non-Cruise (ECT)" and "Compensation A (Load)" move the closed loop target by up to 0.07.
+- OBSERVED: "A/F Learning #1 Limits" (25 %) and "Airflow Ranges" do nothing at 28 g/s: neither border is near.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- A tenth of the largest value is a lot for small cells of the same table.
+- Cylinder 1 is watched. Dead time and the tables of cylinders 2 to 4 therefore do not show; see item 668.
+- One airflow only. Nearer to 6, 23 or 40 g/s the ranges decide which cell learns (item 116).
+- The model hands the ECU a front sensor value directly, so its scaling tables are not tested.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

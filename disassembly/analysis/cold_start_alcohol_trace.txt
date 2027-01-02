@@ -62,3 +62,5 @@ LIMITS
 FUNCTIONS
 ====================================================================================================================
   0x034B1C applied learned value, 0x034D52 cell choice (both decoded in afl_learning_trace.txt, item 116); nothing new named.
+
+CORRECTION 2027-01-01 (item 661): these starts ran with the cranking flag pinned at 0; lambda numbers of the first seconds are too lean.

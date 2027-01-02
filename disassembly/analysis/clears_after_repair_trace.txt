@@ -1,0 +1,60 @@
+====================================================================================================================
+WHAT CLEARS THE EIGHT CODES THAT STAY AFTER A REPAIR
+====================================================================================================================
+Date           : 2027-01-02 (Batch 71 row 517, corrections item 712)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/clears_after_repair.py (12 drives; a list, no pass/fail checks)
+Builds on      : items 141, 271, 346, 348, 352, 702
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 517): what must the driver do so that each test passes?
+
+SHORT ANSWER: P0101 and P0068 need two things in one drive: a loaded part and an idle part of 5 s each. P0245 and P0246 clear at once when the driver chip answers good. P2257 never clears by its own test: its code has to be erased.
+P0116 needs 6 hours off, P0125 the next cold start, P0111 a drive with stops.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The kept bit set, good sensors, the drive each test asks for. Codes this setup causes itself (no cams, heaters, network or fuel level) are switched off in the copy, since a stored one blocks other tests. For P0068 the permission byte [A574] is held
+at 1, because the setup has no learned throttle stop. The answers of the driver chip are fed as 0 where marked.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    code | drive | chip answers good | cleared after s, during | set again
+    P0068 | idle only | no | not cleared | [] | lists 32, 66, 102 clear: 1 0 1
+    P0068 | pull under 2500 rpm | no | not cleared | [] | lists 32, 66, 102 clear: 1 0 1
+    P0068 | pull, then idle | no | (17.1, 'idle') | [] | lists 32, 66, 102 clear: 1 1 1
+    P0101 | idle only | no | not cleared | [] | lists 32, 66, 102 clear: 1 1 1
+    P0101 | 2700 rpm, plate open | no | not cleared | [] | lists 32, 66, 102 clear: 1 1 1
+    P0101 | 2700 rpm, then idle | no | (15.6, 'idle') | [] | lists 32, 66, 102 clear: 1 1 1
+    P0245 | idle only | no | not cleared | [] | lists 32, 66, 102 clear: 1 1 1
+    P0245 | idle only | yes | (0.1, 'idle') | [] | lists 32, 66, 102 clear: 1 1 1
+    P0246 | idle only | no | not cleared | [] | lists 32, 66, 102 clear: 1 1 1
+    P0246 | idle only | yes | (0.1, 'idle') | [] | lists 32, 66, 102 clear: 1 1 1
+    P2257 | idle only | no | not cleared | [] | lists 32, 66, 102 clear: 1 1 1
+    P2257 | idle only | yes | not cleared | [] | lists 32, 66, 102 clear: 1 1 1
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, P0101: cleared 15.6 s after the start of the drive: 15 s at 2700 rpm with the plate open, then idle. Neither part alone does it.
+- OBSERVED, P0068: 15 s at 2300 rpm and load 2, then idle. Neither part alone does it. The idle must be under load 0.4, 600 to 900 rpm, with the tumble valves closed.
+- OBSERVED, P0245, P0246: within 0.1 s with a good answer, never with none.
+- OBSERVED, P2257: not even with a good answer. Its routine 0x06CAFE looks at its own kept bit (record 191) and skips the "passed" report while that is set (06CB3A to 06CB56).
+- OBSERVED: a stored cam or P0068 code keeps P0101 from being tested.
+- FROM EARLIER ITEMS: P0116 is judged once at key-on after 6 hours or more (346). P0125 and P0111: item 352.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Whether another routine clears the bit of P2257 after many drives was not searched. Erasing the codes does (item 124), and that also wipes learned fuel and knock values.
+- P0116, P0125 and P0111 were not run here.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

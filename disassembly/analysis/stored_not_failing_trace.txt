@@ -1,0 +1,110 @@
+====================================================================================================================
+AFTER A REPAIR: WHEN IS THE ENGINE BACK TO NORMAL?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 70 row 507, corrections item 702)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/stored_not_failing.py, scripts/trace/code_bit_after_repair.py (lists, no pass/fail checks)
+Builds on      : items 138, 350, 694
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 507): does a code that is only stored, not failing now, still change the engine?
+
+SHORT ANSWER: yes, until its test has passed once. Nearly all effects hang on the kept bit "last test failed" [3836 + 2 slot]. A passing test clears it, and most tests do that at once. The lamp and the code stay much longer and
+change nothing.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Each acting code set in one status array only, then in both (warm running program of 20.19e, 4 places). Then the unchanged program with good sensors and the kept bit set as a last drive would leave it: 40 s idle, 40 s light cruise, 20 s at 3000 rpm / load 1.5.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    idle done
+    light cruise 2600 / 0.5 done
+    boost 3000 / 1.5 done
+    full pedal 4400 / 2.4 done
+    P0327  only as kept
+    P0328  only as kept
+    P0117  only as kept
+    P0118  only as kept
+    P0116  only as kept
+    P0125  only as kept
+    P0111  only as kept
+    P0112  only as kept
+    P0113  only as kept
+    P0107  only as kept
+    P0108  only as kept
+    P0068  only as kept
+    P0244  only as kept
+    P0245  only as kept
+    P0246  only as kept
+    P2257  only as kept
+    P0101  only as kept
+    P0102  only as kept
+    P0103  only as kept
+    P2006  only while failing
+    P2007  only while failing
+    P2017  only as kept
+    P2022  only as kept
+    P0031  no effect in any way
+    P0032  no effect in any way
+    P0131  no effect in any way
+    P0132  no effect in any way
+    P0134  no effect in any way
+    P0500  no effect in any way
+    P0011  no effect in any way
+    P0021  no effect in any way
+    P0340  no effect in any way
+    P0345  no effect in any way
+    P0506  no effect in any way
+    P0507  no effect in any way
+    code: (record, cleared at s, while)
+    P0327  [(6, (0.0, 'idle'))]
+    P0328  [(7, (0.0, 'idle'))]
+    P0117  [(10, (0.0, 'idle'))]
+    P0118  [(11, (0.0, 'idle'))]
+    P0116  [(176, 'not in 100 s')]
+    P0125  [(12, 'not in 100 s')]
+    P0111  [(47, 'not in 100 s')]
+    P0112  [(45, (0.0, 'idle'))]
+    P0113  [(46, (0.0, 'idle'))]
+    P0107  [(52, (0.0, 'idle'))]
+    P0108  [(53, (0.0, 'idle'))]
+    P0068  [(59, 'not in 100 s')]
+    P0244  [(57, (0.0, 'idle'))]
+    P0245  [(55, 'not in 100 s')]
+    P0246  [(56, 'not in 100 s')]
+    P2257  [(191, 'not in 100 s')]
+    P0101  [(60, 'not in 100 s')]
+    P0102  [(3, (0.0, 'idle'))]
+    P0103  [(4, (0.0, 'idle'))]
+    P2006  [(95, (44.7, 'light cruise 2600 / 0.5'))]
+    P2007  [(97, (44.7, 'light cruise 2600 / 0.5'))]
+    P2017  [(100, (0.0, 'idle'))]
+    P2022  [(102, (0.0, 'idle'))]
+    P0031  [(51, (0.0, 'idle'))]
+    P0032  [(49, 'not in 100 s')]
+    P0500  [(5, 'not in 100 s')]
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 21 of the 23 acting codes work from the kept bit alone. P2006 and P2007 work from the "failing now" bit alone.
+- OBSERVED: with a good sensor these clear within 20 ms while the test runs: P0327, P0328, P0117, P0118, P0112, P0113, P0107, P0108, P0102, P0103, P0244, P2017, P2022.
+- OBSERVED: these did not clear in 100 s: P0116, P0125, P0111, P0068, P0101, P0245, P0246, P2257.
+- INFERRED: their tests need something this run did not give (a cold start, a long stop, a chip answer, moving air). Item 346 has the 6-hour stop of P0116.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The run started with a running engine. How long after key-on each test first runs was not measured.
+- Clearing codes with a scan tool also resets learned fuel and knock values (item 124).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

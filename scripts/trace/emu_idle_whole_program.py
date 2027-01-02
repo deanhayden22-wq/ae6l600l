@@ -9,10 +9,15 @@ from emu_knock_whole_program import volts
 bits=lambda v: struct.unpack('>I',struct.pack('>f',v))[0]
 class Idle(W.Car):
     """Engine at a standstill.  Air through the plate 1.77 + 0.94 g/s per % (logs), manifold 6 l, cylinder fill from the logs' idle points, torque 190 Nm per g/rev times a spark factor,
-    friction 45 Nm at 805 rpm, inertia 0.18 kgm2, 100 ms from air to torque.  start = coolant C at the start: runs from second 0 of a start at that temperature (item 485); without it the engine counts as long running."""
-    def __init__(s,name='20.19e',rpm=1100.,flags=None,leak=0.,start=None):
+    friction 45 Nm at 805 rpm, inertia 0.18 kgm2, 100 ms from air to torque.  start = coolant C at the start: runs from second 0 of a start at that temperature (item 485); without it the engine counts as long running.  A start begins with 1.2 s of cranking at 200 rpm inside __init__ (before batch 65 it did not, and the after-start fuel was missing)."""
+    def __init__(s,name='20.19e',rpm=1100.,flags=None,leak=0.,start=None,crank=1200):
         s.name=name; s.map=300.; s.load=0.; s.maf=4.; s.q=deque([.3]*100); s.leak=leak; s.pedal=1.0
         super().__init__(name,dict(rpm=rpm,speed=0.,pedal=s.pedal_v(0),map=300.,maf=volts(name,4.)),gear=0,force=None if start is None else {a:start for a in(0x6354,0x6350,0x4144)}); s.true=float(rpm); s.hold(0x6354,4,bits(90. if start is None else start)); s.hold(0x65C0,1,1)
+        if start is not None and crank:   # the ECU loads the after-start fuel [7354], [7374] only while [726C] = 1, which log_replay.NORMAL pins at 0 (emu_real_start.py)
+            s.hold(0x726C,1,1)
+            def turn(c,t): s.engine(); s.true=s.rpm=200.; s.e.set({0x6624:200.,0x679C:200.})
+            s.drive(crank,turn); s.hold(0x726C,1,0)
+        s.t0=s.t   # from here the engine runs by itself
     def pedal_v(s,x): return PED0+x
     def hold(s,a,n,v): s.e.c.flen[a]=n; s.e.c.fval[a]=v; s.e.put(a,n,v)
     def engine(s,x=0.):

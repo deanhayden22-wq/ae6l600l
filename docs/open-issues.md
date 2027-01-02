@@ -573,6 +573,9 @@ worked.**
 
 ### Cruise pedal hunting at 12–22% APP / 2700–3300 RPM
 
+- **2027-01-01 (item 680):** the cliff described below is gone in 20.19e. The plate moves 0.6 to 0.9 points per 1 % pedal from 0 to 25 % pedal
+  (stock up to 1.7). Whether the hunting is gone from the logs was not counted.
+
 - **Symptom:** `4-24/log0004.csv` (50.9k samples) shows constant pedal
   correction in cruise zone. Heatmap of APP-direction-reversal events
   from 13 logs (656k samples, 12,202 events): worst cell APP 15–18% /

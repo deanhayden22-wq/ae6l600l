@@ -1,0 +1,326 @@
+====================================================================================================================
+WHICH STORED CODE SILENCES WHICH TEST
+====================================================================================================================
+Date           : 2027-01-02 (Batch 78 row 572, corrections item 766)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/code_hides_test.py (lists and callers from ROM bytes; 110 call sites and 67 lists, the same counts as item 207)
+Builds on      : items 140, 207, 758
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 572): which tests stay silent while a code is stored?
+
+SHORT ANSWER: the 20 throttle, pedal and ECU self-test codes that are switched on silence most tests. A fuel level, speed or cam sensor code silences more than one would think: misfire, P0171 / P0172 or the idle codes among them.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The 111 lists at 0x0AA3E4 read to their end mark 0xC3, then every call of 0x0582D2 with the list number it passes, named from the repo's labels. Codes switched off in 20.19e are left out.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    lists equal in stock and 20.19e: True
+      0 | 60 entries | P2195 P2196 P0131 P0132 P015B P015A P014D P014C P0134 P0031 P0032 P0030 P013F P013E P013B P013A P0107 P0108 P0068 P0112 P0113 P0111 P0117 P0118 P0125 P0462 P0463 P0461 P0500 P0102 P0103 P0101 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+      1 | 87 entries | P0171 P0172 P2195 P2196 P0131 P0132 P015B P015A P014D P014C P0134 P0031 P0032 P0030 P0107 P0108 P0068 P0112 P0113 P0111 P0117 P0118 P0125 P0335 P0336 P0462 P0463 P0461 P0616 P0851 P0852 P0102 P0103 P0101 P2009 P2008 P2012 P2011 P2004 P2006 P2005 P2007 P2016 P2017 P2021 P2022 P0340 P0345 P0341 P0346 P2088 P2089 P2092 P2093 P0011 P0021 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+      2 | 44 entries | P0131 P0132 P0134 P1400 P1420 P04AC P04AD P0107 P0108 P0068 P0112 P0113 P0111 P0117 P0118 P0462 P0463 P0461 P0500 P0230 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+      3 | 44 entries | P0131 P0132 P0134 P1400 P1420 P04AC P04AD P0107 P0108 P0068 P0112 P0113 P0111 P0117 P0118 P0462 P0463 P0461 P0500 P0230 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+      4 | 61 entries | P2195 P2196 P015B P015A P014D P014C P0030 P0107 P0108 P0068 P0112 P0113 P0111 P0117 P0118 P0462 P0463 P0461 P0102 P0103 P2009 P2008 P2012 P2011 P2004 P2006 P2005 P2007 P2016 P2017 P2021 P2022 P2088 P2089 P2092 P2093 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+      5 | 61 entries | P2195 P2196 P015B P015A P014D P014C P0030 P0107 P0108 P0068 P0112 P0113 P0111 P0117 P0118 P0462 P0463 P0461 P0102 P0103 P2009 P2008 P2012 P2011 P2004 P2006 P2005 P2007 P2016 P2017 P2021 P2022 P2088 P2089 P2092 P2093 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+      6 | 31 entries | P0171 P0172 P013F P013E P013B P013A P2119 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+      7 | 31 entries | P0171 P0172 P013F P013E P013B P013A P2119 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+      8 | 56 entries | P0171 P0172 P015B P015A P014D P014C P0030 P013F P013E P013B P013A P0107 P0108 P0068 P0112 P0113 P0111 P0117 P0118 P0462 P0463 P0461 P0500 P0102 P0103 P0101 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+      9 | 54 entries | P0171 P0172 P2195 P2196 P0030 P013F P013E P013B P013A P0107 P0108 P0068 P0112 P0113 P0111 P0117 P0118 P0462 P0463 P0461 P0500 P0102 P0103 P0101 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     10 | 0 entries | 
+     11 | 42 entries | P0171 P0172 P0107 P0108 P0068 P0112 P0113 P0111 P0117 P0118 P0462 P0463 P0461 P0500 P0102 P0103 P0101 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     12 | 42 entries | P0171 P0172 P0107 P0108 P0068 P0112 P0113 P0111 P0117 P0118 P0462 P0463 P0461 P0500 P0102 P0103 P0101 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     13 | 0 entries | 
+     14 | 0 entries | 
+     15 | 23 entries | P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     16 | 0 entries | 
+     17 | 23 entries | P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     18 | 47 entries | P2195 P2196 P015B P015A P014D P014C P0030 P013F P013E P013B P013A P0107 P0108 P0068 P0112 P0113 P0111 P0117 P0118 P0102 P0103 P0101 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     19 | 0 entries | 
+     20 | 33 entries | P2195 P2196 P015B P015A P014D P014C P0030 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     21 | 34 entries | P0107 P0108 P0068 P0112 P0113 P0111 P0117 P0118 P0102 P0103 P0101 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     22 | 0 entries | 
+     23 | 21 entries | P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     24 | 0 entries | 
+     25 | 47 entries | P2195 P2196 P0131 P0132 P015B P015A P014D P014C P0134 P0031 P0032 P0030 P0107 P0108 P0068 P0117 P0118 P0125 P0462 P0463 P0461 P0500 P0851 P0852 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     26 | 0 entries | 
+     27 | 0 entries | 
+     28 | 0 entries | 
+     29 | 0 entries | 
+     30 | 21 entries | P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     31 | 0 entries | 
+     32 | 28 entries | P0107 P0108 P0112 P0113 P0111 P0117 P0118 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     33 | 0 entries | 
+     34 | 27 entries | P0112 P0113 P0117 P0118 P0125 P0500 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     35 | 0 entries | 
+     36 | 26 entries | P0117 P0118 P0500 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     37 | 6 entries | P0112 P0113 P0117 P0118 P0462 P0463
+     38 | 2 entries | P0616 P0617
+     39 | 22 entries | P0335 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     40 | 0 entries | 
+     41 | 23 entries | P0335 P0336 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     42 | 15 entries | P2195 P2196 P0131 P0132 P015B P015A P014D P014C P0134 P0031 P0032 P0030 P0500
+     43 | 24 entries | P0462 P0463 P0461 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     44 | 0 entries | 
+     45 | 30 entries | P0107 P0108 P0068 P0112 P0113 P0111 P0462 P0463 P0500 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     46 | 25 entries | P0462 P0463 P0461 P0500 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     47 | 3 entries | PC073 PC140 PC422
+     48 | 33 entries | P0107 P0108 P0068 P0112 P0113 P0111 P0462 P0463 P0500 PC073 PC140 PC422 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     49 | 28 entries | P0462 P0463 P0461 P0500 PC073 PC140 PC422 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     50 | 0 entries | 
+     51 | 36 entries | P0107 P0108 P0068 P0112 P0113 P0111 P0117 P0118 P0125 P0462 P0463 P0461 P0102 P0103 P0101 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     52 | 23 entries | P0616 P0617 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     53 | 3 entries | PC073 PC122 PC416
+     54 | 0 entries | 
+     55 | 25 entries | P0107 P0108 P0068 P0500 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     56 | 0 entries | 
+     57 | 0 entries | 
+     58 | 1 entries | P0500
+     59 | 5 entries | P0616 P0617 PC073 PC101 PC402
+     60 | 1 entries | P0500
+     61 | 0 entries | 
+     62 | 0 entries | 
+     63 | 40 entries | P0506 P0507 P0107 P0108 P0068 P0117 P0118 P0125 P0335 P0336 P0500 P0851 P0852 P0340 P0345 P0341 P0346 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     64 | 53 entries | P0112 P0113 P0111 P0117 P0118 P0125 P0335 P0336 P0500 P0102 P0103 P0101 P2009 P2008 P2012 P2011 P2004 P2006 P2005 P2007 P2016 P2017 P2021 P2022 P0340 P0345 P0341 P0346 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     65 | 0 entries | 
+     66 | 39 entries | P0506 P0507 P0107 P0108 P0068 P0117 P0118 P0125 P0335 P0336 P0102 P0103 P0340 P0345 P0341 P0346 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     67 | 0 entries | 
+     68 | 29 entries | P2009 P2008 P2012 P2011 P2016 P2017 P2021 P2022 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     69 | 0 entries | 
+     70 | 0 entries | 
+     71 | 2 entries | P0245 P0246
+     72 | 0 entries | 
+     73 | 0 entries | 
+     74 | 0 entries | 
+     75 | 10 entries | P0340 P0345 P0341 P0346 P2088 P2089 P2092 P2093
+     76 | 0 entries | 
+     77 | 0 entries | 
+     78 | 0 entries | 
+     79 | 0 entries | 
+     80 | 6 entries | 
+     81 | 0 entries | 
+     82 | 0 entries | 
+     83 | 0 entries | 
+     84 | 0 entries | 
+     85 | 0 entries | 
+     86 | 26 entries | P0112 P0113 P0117 P0118 P0125 P2119 P2101 P2102 P1160 P2109 P0122 P0123 P0222 P0223 P2135 P2122 P2123 P2127 P2128 P2138 P0606 P0604 P0605 P062F P060B P060A
+     87 | 0 entries | 
+     88 | 0 entries | 
+     89 | 10 entries | P0112 P0113 P0117 P0118 P0125 P0335 P0336 P0340 P0341
+     90 | 10 entries | P0112 P0113 P0117 P0118 P0125 P0335 P0336 P0345 P0346
+     91 | 0 entries | 
+     92 | 6 entries | PC122 PC416 PC101 PC402 PC140 PC422
+     93 | 6 entries | PC073 PC416 PC101 PC402 PC140 PC422
+     94 | 6 entries | PC073 PC122 PC101 PC402 PC140 PC422
+     95 | 6 entries | PC073 PC122 PC416 PC402 PC140 PC422
+     96 | 6 entries | PC073 PC122 PC416 PC101 PC140 PC422
+     97 | 6 entries | PC073 PC122 PC416 PC101 PC402 PC422
+     98 | 6 entries | PC073 PC122 PC416 PC101 PC402 PC140
+     99 | 5 entries | PC073 PC122 PC416 PC101 PC402
+    100 | 5 entries | PC073 PC122 PC416 PC101 PC402
+    101 | 3 entries | PC073 PC101 PC402
+    102 | 0 entries | 
+    103 | 0 entries | 
+    104 | 0 entries | 
+    105 | 0 entries | 
+    106 | 0 entries | 
+    107 | 0 entries | 
+    108 | 0 entries | 
+    109 | 0 entries | 
+    110 | 0 entries | 
+
+    list | functions that ask for it
+    0 | 073A74 cat_monitor_enable_984C, 074568 cat_monitor_enable_984C_A5, 074850 catalyst_drive_counts
+    1 | 077774 misfire_conditions
+    4 | 071B58 lean_rich_judge_allowed
+    6 | 08C442 rear_trim_code_allowed
+    8 | 06665E front_stuck_conditions, 066D20 front_stuck_run_count_a, 066DEC front_stuck_run_count_b
+    9 | 067D18 front_o2_data_conditions, 0693EC front_o2_test_gate, 06AFD4 front_o2_test_counts
+    10 | 06C00A front_sensor_pin_check, 06C2A8 dtc_P0134_front_o2_cold
+    12 | 0693EC front_o2_test_gate, 06AFD4 front_o2_test_counts
+    14 | 06B872 front_heater_line_allowed
+    15 | 06B4CE p0030_conditions
+    16 | 06B872 front_heater_line_allowed
+    18 | 080C7C p0140_done_counters, 080E92 p0140_enable_A3FA, 081038 p0140_low_arm, 081240 p0140_enable_A3FB, 08138A p0140_high_arm
+    19 | 08054A rear_o2_enable_A3AE
+    20 | 081C84 rear_response_done_counters, 082CF4 rear_fall_allowed, 083ADC rear_rise_allowed, 08447A rear_stuck_rich_arm, 084AC2 rear_stuck_lean_inputs
+    24 | 0822DE rear_heater_codes_allowed
+    25 | 07F106 idle_code_conditions
+    26 | 084E80 p1400_check, 085068 p1420_check
+    27 | 06E5F2 purge_line_allowed
+    28 | 06E486 valve_line_p04ac, 06E50E valve_line_p04ad
+    31 | 085F96 p0108_map_high, 085FFC p0107_map_low
+    32 | 085D9A p0068_allowed
+    33 | 08D912 intake_air_high_p0113, 08D982 intake_air_low_p0112
+    34 | 08D5EE p0111_allowed, 08D720 p0111_drive_counts_step
+    35 | 08FC1A p0118_coolant_high, 08FC8A p0117_coolant_low
+    36 | 08FAEC p0125_allowed
+    38 | 06EFE4 crank_no_signal_p0335, 09F0BC complete_drive_flag
+    39 | 06F0CE crank_count_allowed, 09F0BC complete_drive_flag
+    47 | 0710D2 p0463_check, 071152 p0462_check
+    48 | 07132C p0461_check, 071564 p0461_ratio_counts
+    53 | 091246 p0500_allowed, 09F0BC complete_drive_flag
+    56 | 07F58E knock_line_high_code, 07F5EE knock_line_low_code
+    58 | 08D09E starter_signal_low_test, 08D1DE starter_signal_high_test
+    59 | 080054 neutral_code_allowed
+    60 | 080054 neutral_code_allowed
+    61 | 06CD00 supply_p0560
+    64 | 08EA56 p0128_verdict_early, 08EB70 p0128_allowed, 08EDAA p0128_drive_counts_step
+    65 | 06BAE2 maf_volts_high_p0103, 06BB52 maf_volts_low_p0102
+    66 | 06BC1A maf_check_allowed, 06BDFE maf_check_allowed_test_mode
+    67 | 08DC3E tumble_motor_codes_allowed
+    68 | 08DE94 tumble_position_codes_allowed, 08E020 tumble_statistics_drive_counts
+    69 | 08E2AE tumble_sensor_codes_allowed
+    70 | 08DA52 wg_duty_monitor_enable
+    71 | 08DBC0 record57_from_boost_cut
+    72 | 0900D2 cam_missing_running_check, 09021A cam_missing_cranking_check
+    73 | 090408 cam_count_check
+    74 | 07267E cam_valve_mon_full_duty, 0727F0 cam_valve_mon_zero_duty
+    75 | 090966 cam_track_mon_enable_steady, 090E8A cam_monitor_ratio_both
+    76 | 06EA58 cam_rest_mon_cam_still
+    83 | 0718C8 fuel_pump_relay_p0230
+    84 | 06CC48 crankcase_line_p04db
+    91 | 09F0BC complete_drive_flag
+    92 | 06D27A u0073_judge
+    93 | 06D2DE u0122_u0416_judge
+    94 | 06D2DE u0122_u0416_judge
+    95 | 06D3A8 u0101_u0402_judge
+    96 | 06D3A8 u0101_u0402_judge
+    97 | 06D4C0 dtc_U0140_U0422_judge
+    98 | 06D4C0 dtc_U0140_U0422_judge
+    102 | 06CAFE dtc_P2257_check, 06CB98 air_pump_state_p2258
+    103 | 06F29E air_valve_line_low_judge, 06F356 air_valve_line_high_judge
+    104 | 08827A sai_pressure_sensor_low_p2432, 088350 sai_pressure_sensor_high_p2433
+    105 | 0860B2 p2431_allowed
+    106 | 089286 air_pump_test_allowed, 08BDB8 air_pump_drive_counts
+    107 | 06D95C air_valve_test_allowed
+    108 | 02B334 cold_start_monitor_enables, 07D1D0 cold_start_group_iumpr
+    109 | 08CD78 starter_relay_high_test, 08CE14 starter_relay_low_test
+    110 | 08CFBA clutch_interlock_verdict
+    110 call sites, 67 different lists
+
+    code (enabled in 20.19e) | number of lists it is in | lists
+    P2119 | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P2102 | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P1160 | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P2109 | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P0122 | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P0123 | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P0222 | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P0223 | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P2135 | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P2122 | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P2123 | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P2127 | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P2128 | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P2138 | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P0606 | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P0604 | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P0605 | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P062F | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P060B | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P060A | 38 | 0 1 2 3 4 5 6 7 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P2101 | 36 | 0 1 2 3 4 5 8 9 11 12 15 17 18 20 21 23 25 30 32 34 36 39 41 43 45 46 48 49 51 52 55 63 64 66 68 86
+    P0117 | 24 | 0 1 2 3 4 5 8 9 11 12 18 21 25 32 34 36 37 51 63 64 66 86 89 90
+    P0118 | 24 | 0 1 2 3 4 5 8 9 11 12 18 21 25 32 34 36 37 51 63 64 66 86 89 90
+    P0112 | 22 | 0 1 2 3 4 5 8 9 11 12 18 21 32 34 37 45 48 51 64 86 89 90
+    P0113 | 22 | 0 1 2 3 4 5 8 9 11 12 18 21 32 34 37 45 48 51 64 86 89 90
+    P0107 | 20 | 0 1 2 3 4 5 8 9 11 12 18 21 25 32 45 48 51 55 63 66
+    P0108 | 20 | 0 1 2 3 4 5 8 9 11 12 18 21 25 32 45 48 51 55 63 66
+    P0500 | 20 | 0 2 3 8 9 11 12 25 34 36 42 45 46 48 49 55 58 60 63 64
+    P0068 | 19 | 0 1 2 3 4 5 8 9 11 12 18 21 25 45 48 51 55 63 66
+    P0462 | 18 | 0 1 2 3 4 5 8 9 11 12 25 37 43 45 46 48 49 51
+    P0463 | 18 | 0 1 2 3 4 5 8 9 11 12 25 37 43 45 46 48 49 51
+    P0111 | 17 | 0 1 2 3 4 5 8 9 11 12 18 21 32 45 48 51 64
+    P0461 | 15 | 0 1 2 3 4 5 8 9 11 12 25 43 46 49 51
+    PC073 | 14 | 47 48 49 53 59 93 94 95 96 97 98 99 100 101
+    P0102 | 13 | 0 1 4 5 8 9 11 12 18 21 51 64 66
+    P0103 | 13 | 0 1 4 5 8 9 11 12 18 21 51 64 66
+    P0125 | 11 | 0 1 25 34 51 63 64 66 86 89 90
+    P0030 | 10 | 0 1 4 5 8 9 18 20 25 42
+    P0101 | 10 | 0 1 8 9 11 12 18 21 51 64
+    PC101 | 10 | 59 92 93 94 96 97 98 99 100 101
+    PC402 | 10 | 59 92 93 94 95 97 98 99 100 101
+    P2195 | 9 | 0 1 4 5 9 18 20 25 42
+    P2196 | 9 | 0 1 4 5 9 18 20 25 42
+    P015B | 9 | 0 1 4 5 8 18 20 25 42
+    P015A | 9 | 0 1 4 5 8 18 20 25 42
+    P014D | 9 | 0 1 4 5 8 18 20 25 42
+    P014C | 9 | 0 1 4 5 8 18 20 25 42
+    PC140 | 9 | 47 48 49 92 93 94 95 96 98
+    PC422 | 9 | 47 48 49 92 93 94 95 96 97
+    PC122 | 9 | 53 92 94 95 96 97 98 99 100
+    PC416 | 9 | 53 92 93 95 96 97 98 99 100
+    P0335 | 8 | 1 39 41 63 64 66 89 90
+    P0171 | 7 | 1 6 7 8 9 11 12
+    P0172 | 7 | 1 6 7 8 9 11 12
+    P0336 | 7 | 1 41 63 64 66 89 90
+    P0131 | 6 | 0 1 2 3 25 42
+    P0132 | 6 | 0 1 2 3 25 42
+    P0134 | 6 | 0 1 2 3 25 42
+    P013F | 6 | 0 6 7 8 9 18
+    P013E | 6 | 0 6 7 8 9 18
+    P013B | 6 | 0 6 7 8 9 18
+    P013A | 6 | 0 6 7 8 9 18
+    P0340 | 6 | 1 63 64 66 75 89
+    P0345 | 6 | 1 63 64 66 75 90
+    P0341 | 6 | 1 63 64 66 75 89
+    P0346 | 6 | 1 63 64 66 75 90
+    P2009 | 5 | 1 4 5 64 68
+    P2008 | 5 | 1 4 5 64 68
+    P2012 | 5 | 1 4 5 64 68
+    P2011 | 5 | 1 4 5 64 68
+    P2016 | 5 | 1 4 5 64 68
+    P2017 | 5 | 1 4 5 64 68
+    P2021 | 5 | 1 4 5 64 68
+    P2022 | 5 | 1 4 5 64 68
+    P0031 | 4 | 0 1 25 42
+    P0032 | 4 | 0 1 25 42
+    P0616 | 4 | 1 38 52 59
+    P2004 | 4 | 1 4 5 64
+    P2006 | 4 | 1 4 5 64
+    P2005 | 4 | 1 4 5 64
+    P2007 | 4 | 1 4 5 64
+    P2088 | 4 | 1 4 5 75
+    P2089 | 4 | 1 4 5 75
+    P2092 | 4 | 1 4 5 75
+    P2093 | 4 | 1 4 5 75
+    P0851 | 3 | 1 25 63
+    P0852 | 3 | 1 25 63
+    P0617 | 3 | 38 52 59
+    P1400 | 2 | 2 3
+    P1420 | 2 | 2 3
+    P04AC | 2 | 2 3
+    P04AD | 2 | 2 3
+    P0230 | 2 | 2 3
+    P0506 | 2 | 63 66
+    P0507 | 2 | 63 66
+    P0011 | 1 | 1
+    P0021 | 1 | 1
+    P0245 | 1 | 71
+    P0246 | 1 | 71
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: lists equal in stock and 20.19e. 110 call sites, 67 different lists.
+- OBSERVED: list 1 belongs to the misfire test, 4 to P0171 / P0172, 8 to P2195 / P2196, 25 to P0506 / P0507, 64 to P0128, 66 to the airflow check P0101, 75 to P0011 / P0021.
+- CORRECTION to item 758: list 25 has 47 entries, not about 25. The second word of a table entry is the list number plus one, not a length. Missing there: the throttle, pedal and self-test codes.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Names of the asking functions come from labels of earlier traces, not read again here.
+- Network codes show in the list in their raw form (C073 = U0073).
+- A test can have further conditions that depend on a code by another way.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

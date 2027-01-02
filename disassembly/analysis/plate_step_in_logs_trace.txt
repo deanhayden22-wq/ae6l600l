@@ -1,0 +1,79 @@
+====================================================================================================================
+THE STEP IN THE THROTTLE PLATE MAP AT THE TORQUE CAP, IN THE LOGS
+====================================================================================================================
+Date           : 2027-01-01 (Batch 67 row 483, corrections item 678)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/plate_jump_in_logs.py (61 raw logs, 16.3 hours warm; counts, no pass/fail checks)
+Builds on      : items 130, 676
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 483): how often does the car cross the step from 54 to 102 in the throttle plate map, and does the plate go back and forth there?
+
+SHORT ANSWER: 94 times in 16.3 hours, and 75 of those are short stabs of the pedal, as in a downshift. Most of the other 19 are pulls where the pedal passed about 75 %.
+In four touches at 1700 to 2550 rpm the request fell back although the pedal was steady; the plate never passed 47 % there. No hunting was found.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Ratio = logged torque request over "Requested Torque Base (RPM)". A crossing is from under 0.97 to 0.995 or more.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    61 logs, 16.3 h warm; 17 s at or over ratio 0.995; 94 crossings, 5.8 an hour; 87 went back under 0.97 within a second
+    rpm band | crossings | pedal at the crossing: lowest, middle, highest | plate before, highest within 1 s (middle) | psi absolute before, highest within 1 s (middle) | back and forth
+     700-1600 |   2 | 92 93 93 | 33 100 | 14.4 14.8 | 2
+    1600-2400 |  29 | 42 79 96 | 25 94 | 11.9 14.2 | 29
+    2400-3000 |  42 | 45 82 100 | 26 100 | 12.3 14.4 | 40
+    3000-3600 |  10 | 76 87 96 | 23 100 | 13.3 14.6 | 10
+    3600-4400 |   5 | 76 81 89 | 39 100 | 19.4 33.6 | 3
+    4400-7000 |   6 | 75 78 91 | 41 100 | 17.3 35.2 | 3
+    crossings under 70 % pedal: 4; under 60 %: 4
+    throttle blips (pedal back to 0 within 0.7 s, as in a downshift): 75; the other 19:
+       1708 rpm, pedal 49 -> 47 %, plate 36 -> 37, psi 14.4 -> 14.9, back under 0.97 within a second
+       2389 rpm, pedal 42 -> 42 %, plate 44 -> 47, psi 15.2 -> 15.8, back under 0.97 within a second
+       2537 rpm, pedal 47 -> 45 %, plate 40 -> 44, psi 14.1 -> 15.1, back under 0.97 within a second
+       2554 rpm, pedal 39 -> 45 %, plate 26 -> 45, psi 15.4 -> 15.8, back under 0.97 within a second
+       2746 rpm, pedal 64 -> 75 %, plate 55 -> 100, psi 16.8 -> 21.0
+       2848 rpm, pedal 66 -> 77 %, plate 53 -> 100, psi 16.5 -> 30.7
+       3132 rpm, pedal 60 -> 82 %, plate 45 -> 100, psi 15.4 -> 18.7, back under 0.97 within a second
+       3448 rpm, pedal 35 -> 85 %, plate 17 -> 100, psi 18.6 -> 25.2, back under 0.97 within a second
+       3676 rpm, pedal 50 -> 81 %, plate 33 -> 100, psi 19.6 -> 27.6, back under 0.97 within a second
+       3723 rpm, pedal 56 -> 89 %, plate 33 -> 100, psi 13.6 -> 29.0
+       4195 rpm, pedal 64 -> 76 %, plate 55 -> 100, psi 19.4 -> 33.6, back under 0.97 within a second
+       4314 rpm, pedal 64 -> 78 %, plate 45 -> 100, psi 20.2 -> 33.9, back under 0.97 within a second
+       4317 rpm, pedal 48 -> 82 %, plate 39 -> 100, psi 19.1 -> 34.5
+       4653 rpm, pedal 62 -> 76 %, plate 49 -> 100, psi 19.7 -> 35.2, back under 0.97 within a second
+       4900 rpm, pedal 57 -> 75 %, plate 44 -> 100, psi 16.5 -> 30.7, back under 0.97 within a second
+       5000 rpm, pedal 41 -> 91 %, plate 22 -> 100, psi 14.4 -> 36.5
+       5118 rpm, pedal 52 -> 75 %, plate 41 -> 100, psi 19.7 -> 34.7, back under 0.97 within a second
+       5194 rpm, pedal 30 -> 82 %, plate 18 -> 100, psi 11.5 -> 30.2
+       5496 rpm, pedal 44 -> 78 %, plate 29 -> 100, psi 17.3 -> 35.5
+    fell back under 0.97 although the pedal had not come up by 3 points: 4 of 87
+        2537 rpm, pedal 45 %, highest plate 44
+        1708 rpm, pedal 47 %, highest plate 37
+        2554 rpm, pedal 45 %, highest plate 45
+        2389 rpm, pedal 42 %, highest plate 47
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: only 17 s in all were spent at a ratio of 0.995 or more.
+- OBSERVED: 87 of 94 were back under 0.97 within a second; in all but four the pedal had come up by 3 points or more.
+- OBSERVED: over 2800 rpm no crossing happened under 75 % pedal.
+- OBSERVED in two pulls looked at row by row: with the pedal eased from 75 to 69 % the plate went from 100 to 62 to 74 %, while boost went on rising.
+- INFERRED: the four steady ones come from the torque cap itself, which rises from 250 to 320 between 2000 and 2400 rpm, so rpm alone moves the ratio.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- "Stab" means the pedal was back at 0 within 0.7 s. The clutch was not logged, so "downshift" is inferred.
+- A row every 0.04 s can miss a short touch.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

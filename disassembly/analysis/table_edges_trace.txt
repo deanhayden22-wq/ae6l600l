@@ -1,0 +1,104 @@
+====================================================================================================================
+WHERE THE TABLES END AGAINST WHAT THE CAR DOES
+====================================================================================================================
+Date           : 2027-01-01 (Batch 68 row 491, corrections item 686)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/table_edges.py (19.0 h of raw logs of 20.19c, e and f; a list, no pass/fail checks)
+Builds on      : items 535, 673
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 491): does the car run past the end of a map that matters?
+
+SHORT ANSWER: no. The base timing, open loop fuel, boost target, cam, pedal and plate maps all reach further than the car went in 19 hours. A few correction tables end earlier, and what
+their last cell says is what should apply there.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Axis ends of every defined table with rpm, load, pressure, temperature, pedal, torque or airflow on an axis, against the time the logs spent beyond them. Sensor curves, cranking and idle
+stability tables are left out.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    rpm     lowest 500.0, 0.1 % 687.0, 99.9 % 4785.0, highest 6626.0   (19.0 h)
+    map     lowest 2.5, 0.1 % 3.0, 99.9 % 22.5, highest 36.5   (19.0 h)
+    ect     lowest 27.0, 0.1 % 37.0, 99.9 % 205.0, highest 210.0   (19.0 h)
+    iat     lowest 25.0, 0.1 % 27.0, 99.9 % 160.0, highest 165.0   (19.0 h)
+    mph     lowest 0.0, 0.1 % 0.0, 99.9 % 94.0, highest 98.0   (19.0 h)
+    pedal   lowest 0.0, 0.1 % 0.0, 99.9 % 55.0, highest 100.0   (19.0 h)
+    torque  lowest 0.0, 0.1 % 0.0, 99.9 % 309.0, highest 382.0   (19.0 h)
+    maf     lowest 2.0, 0.1 % 3.0, 99.9 % 154.0, highest 306.0   (19.0 h)
+    atm     lowest 13.9, 0.1 % 13.9, 99.9 % 14.8, highest 14.8   (19.0 h)
+    rel     lowest -12.2, 0.1 % -11.5, 99.9 % 8.1, highest 22.3   (19.0 h)
+    load    lowest 0.1, 0.1 % 0.2, 99.9 % 2.3, highest 3.5   (19.0 h)
+
+    atm        10.13 to 14.0      above  67923 s, below      0 s  1 tables: Front Oxygen Sensor Compensation (Atm. Pressure)
+    atm         8.51 to 14.7      above   4442 s, below      0 s  3 tables: Target Boost Compensation (Atm. Pressure)_; Boost Limit (Fuel Cut)_; Initial/Max Wastegate Duty Compensation (Atm. Pressure)
+    ect        -40.0 to 230.0     above      0 s, below      0 s  41 tables: Target Boost Compensation (ECT); Initial/Max Wastegate Duty Compensation (ECT); Primary Open Loop Fueling Compensation (ECT); Tip-in Enrichment Compensation A (ECT); Tip-in Enrichment Compensation B (ECT); Tip-in Enrichment Compensation C (ECT); Tip-in Enrichment Compensation D (ECT); Tip-in Enrichment Disable Applied Counter Th
+    ect        122.0 to 140.0     above  62345 s, below   3953 s  1 tables: Idle Airflow Min Target Decel Adder (RPM x ECT)
+    iat        -22.0 to 176.0     above      0 s, below      0 s  1 tables: MAF Compensation (IAT)
+    iat         -4.0 to 104.0     above   8496 s, below      0 s  1 tables: Target Boost Compensation (IAT)_
+    iat        -40.0 to 230.0     above      0 s, below      0 s  6 tables: Initial/Max Wastegate Duty Compensation (IAT); TD Proportional Compensation (IAT); TD Integral Positive Compensation (IAT); TD Integral Negative Compensation (IAT); Timing Compensation A (IAT); Timing Compensation B (IAT)
+    load         0.2 to 1.6       above    247 s, below      6 s  3 tables: CL Fueling Target Compensation A (Load); CL Fueling Target Compensation B (Load); Timing Compensation A (IAT) Activation
+    load         0.2 to 2.5       above     40 s, below      6 s  4 tables: Calculated Engine Torque A; Calculated Engine Torque B; Calculated Engine Torque C; Calculated Engine Torque D
+    load         0.2 to 4.0       above      0 s, below      6 s  2 tables: Intake Cam Advance Angle Cruise (AVCS); Intake Cam Advance Angle Non-Cruise (AVCS)
+    load        0.27 to 3.7       above      0 s, below   8528 s  1 tables: Primary Open Loop Fueling (KCA Additive B Low)
+    load        0.27 to 4.0       above      0 s, below   8528 s  10 tables: Primary Open Loop Fueling (KCA Additive B High); Primary Open Loop Fueling (Failsafe); Primary Open Loop Fueling (KCA Alternate Mode); Primary Open Loop Fueling (Failsafe)(KCA Alternate Mode); Base Timing Primary Cruise; Base Timing Reference Cruise (AVCS related); Base Timing Primary Non-Cruise; Base Timing Reference Non-Cruise
+    load        0.35 to 1.8       above    164 s, below  27010 s  2 tables: Min Primary Base Enrichment 1 Cruise; Min Primary Base Enrichment 1 Non-Cruise
+    load         0.5 to 2.2       above     74 s, below  37776 s  3 tables: Timing Compensation Per Cylinder A; Timing Compensation Per Cylinder B; Timing Compensation Per Cylinder C
+    load         0.5 to 2.3       above     61 s, below  37776 s  1 tables: Timing Compensation Per Cylinder D
+    load         1.0 to 3.0       above     14 s, below  61662 s  5 tables: Timing Compensation Per Gear (1st); Timing Compensation Per Gear (2nd); Timing Compensation Per Gear (3rd); Timing Compensation Per Gear (4th); Timing Compensation Per Gear (5th)
+    load         1.4 to 8.0       above      0 s, below  67600 s  1 tables: Tau Input A Rising Load Activation
+    maf          1.0 to 10.0      above  41868 s, below      0 s  1 tables: CL to OL Transition Counter Step Value (MAF)
+    maf          1.6 to 90.0      above    278 s, below      0 s  1 tables: MAF Compensation (IAT)
+    maf          4.0 to 80.0      above    484 s, below     71 s  2 tables: AFC Model Dead Time (MAF x RPM); AFC Model Time Constant (MAF x RPM)
+    pedal        0.0 to 100.0     above      0 s, below      0 s  4 tables: Minimum Primary Open Loop Enrichment (Accelerator); Requested Torque (Accelerator Pedal) SI-DRIVE Sport; Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp; Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent
+    rel        -10.6 to 3.87      above    234 s, below   3450 s  2 tables: Engine Load Compensation Cruise (MP); Engine Load Compensation Non-Cruise (MP)
+    rel       -19.34 to 19.34     above      4 s, below      0 s  1 tables: Injector Latency_
+    rpm          0.0 to 6000.0    above      3 s, below      0 s  3 tables: CL to OL Transition with Delay (Throttle); CL to OL Transition with Delay (Base Pulse Width); Idle Airflow Min Target Decel Adder (RPM x ECT)
+    rpm          0.0 to 6400.0    above      1 s, below      0 s  1 tables: Tip-in Enrichment Compensation (RPM)
+    rpm          0.0 to 7000.0    above      0 s, below      0 s  1 tables: Timing Compensation A (IAT) Activation
+    rpm          0.0 to 8000.0    above      0 s, below      0 s  1 tables: Primary Open Loop Enrichment Ramp Step (RPM)
+    rpm       1000.0 to 5500.0    above      8 s, below  11900 s  2 tables: Intake Cam Advance Angle Cruise (AVCS); Intake Cam Advance Angle Non-Cruise (AVCS)
+    rpm       1000.0 to 6000.0    above      3 s, below  11900 s  2 tables: Target Boost Compensation (Atm. Pressure)_; Boost Limit (Fuel Cut)_
+    rpm       1200.0 to 4000.0    above    512 s, below  14143 s  2 tables: Engine Load Compensation Cruise (MP); Engine Load Compensation Non-Cruise (MP)
+    rpm       1200.0 to 6400.0    above      1 s, below  14143 s  4 tables: Timing Compensation Per Cylinder A; Timing Compensation Per Cylinder B; Timing Compensation Per Cylinder C; Timing Compensation Per Cylinder D
+    rpm       1600.0 to 6400.0    above      1 s, below  20903 s  2 tables: Initial Wastegate Duty_; Max Wastegate Duty_
+    rpm       2000.0 to 6000.0    above      3 s, below  25231 s  5 tables: Timing Compensation Per Gear (1st); Timing Compensation Per Gear (2nd); Timing Compensation Per Gear (3rd); Timing Compensation Per Gear (4th); Timing Compensation Per Gear (5th)
+    rpm        400.0 to 2000.0    above  43210 s, below      0 s  1 tables: Base Timing Idle Minimum
+    rpm        400.0 to 4000.0    above    512 s, below      0 s  1 tables: Rough Correction Learning Delay (Increasing)_
+    rpm       4000.0 to 7000.0    above      0 s, below  67948 s  1 tables: Initial/Max Wastegate Duty Compensation (Atm. Pressure)
+    rpm        500.0 to 8000.0    above      0 s, below      0 s  1 tables: Ignition Dwell
+    rpm        650.0 to 3600.0    above   1709 s, below     41 s  2 tables: AFC Model Dead Time (MAF x RPM); AFC Model Time Constant (MAF x RPM)
+    rpm        700.0 to 6000.0    above      3 s, below     81 s  4 tables: Per Injector Pulse Width Compensation A; Per Injector Pulse Width Compensation B; Per Injector Pulse Width Compensation C; Per Injector Pulse Width Compensation D
+    rpm        800.0 to 5000.0    above     37 s, below   3716 s  2 tables: CL Fueling Target Compensation A (Load); CL Fueling Target Compensation B (Load)
+    rpm        800.0 to 6400.0    above      1 s, below   3716 s  1 tables: Target Boost_
+    rpm        800.0 to 6800.0    above      0 s, below   3716 s  10 tables: Requested Torque Base (RPM); Target Throttle Plate Position Cruise (Requested Torque Ratio); Target Throttle Plate Position Non-Cruise (Requested Torque Ratio); Target Throttle Plate Position Maximum (Requested Torque Ratio); Calculated Engine Torque A; Calculated Engine Torque B; Calculated Engine Torque C; Calculated Engine To
+    rpm        800.0 to 7000.0    above      0 s, below   3716 s  12 tables: Primary Open Loop Fueling (KCA Additive B Low); Primary Open Loop Fueling (KCA Additive B High); Primary Open Loop Fueling (KCA Alternate Mode); Base Timing Primary Cruise; Base Timing Reference Cruise (AVCS related); Base Timing Primary Non-Cruise; Base Timing Reference Non-Cruise (AVCS related); Knock Correction Advance Max Cr
+    rpm        800.0 to 7600.0    above      0 s, below   3716 s  2 tables: Primary Open Loop Fueling (Failsafe); Primary Open Loop Fueling (Failsafe)(KCA Alternate Mode)
+    torque       0.0 to 360.0     above      6 s, below      0 s  3 tables: Target Boost_; Initial Wastegate Duty_; Max Wastegate Duty_
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: highest values in the logs: 6626 rpm, load 3.5, 22.3 psi of boost, 98 mph, coolant 210 F, intake air 165 F, torque request 382. Half of them lasted only seconds.
+- OBSERVED: the cam maps end at 5500 rpm. The car was above that for 8 s.
+- OBSERVED: the duty and boost target maps end at torque 360. 6 s were above.
+- OBSERVED: the load compensation ends at 4000 rpm in 20.19e (512 s above) and at 4300 in 20.19g. Its last row is 0, so nothing is corrected above.
+- OBSERVED: "Target Boost Compensation (IAT)" ends at 104 F with 0. 8,496 s were hotter. This table never lowers the boost target in hot air.
+- OBSERVED: the closed loop target tables end at load 1.6 and 5000 rpm. 247 s were above that load, mostly in open loop (inferred).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Load is the log's column, which is a few per cent lower than the ECU's own in places.
+- Time is counted from rows up to half a second apart.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

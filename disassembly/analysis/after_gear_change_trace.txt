@@ -1,0 +1,155 @@
+====================================================================================================================
+THE FIRST 1.5 S AFTER A FULL-PEDAL GEAR CHANGE
+====================================================================================================================
+Date           : 2027-01-02 (Batch 70 row 514, corrections item 709)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/after_gear_change.py (20.19e and 20.19g, 3 shift speeds, 2 shift times; a list, no pass/fail checks)
+Builds on      : items 226, 490, 565; branch lane3-lines-together-2027-01-01 (items 961, 964, 968)
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 514): which terms of the program are different in the moment where the logs show a quarter of all knock?
+
+SHORT ANSWER: load lags behind the air. While boost comes back the load the program uses is 0.2 to 0.3 too low, so it picks 1 to 1.7 degrees more timing than it would for the same air held steady. The transient term adds 0.13 to 0.14 of fuel in
+the same moment. After 1.5 s timing is equal.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+An upshift from 3rd to 4th at 3500, 4800 and 6000 rpm with the pedal up for 0.4 or 0.8 s. At eight moments after the pedal is down the values are compared with a second run that stood at the same rpm, pressure and airflow for 50 s.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    20.19e, shift at 3500 rpm, pedal up 400 ms: after the shift (held steady)
+        50 ms  2659 rpm -11.4 psi | timing 21.73 (28.55), base 22.61 (28.55), cam target 20.00 (16.69), fuel factor 0.77 (1.11), plate 67.50 (86.00), load 0.51 (0.28), pulse 1928.00 (1567.50)
+       100 ms  2672 rpm -10.1 psi | timing 23.32 (28.30), base 23.57 (28.37), fuel factor 1.22 (1.11), pulse 2549.00 (2235.75)
+       200 ms  2698 rpm  -4.4 psi | timing 23.51 (18.44), base 24.50 (19.77), cam target 20.00 (15.00), fuel factor 1.22 (1.11), load 0.57 (0.95), pulse 3398.75 (5193.50)
+       300 ms  2724 rpm  -1.9 psi | timing 20.31 (17.93), base 21.76 (14.34), cam target 16.99 (14.00), load 0.85 (1.19), pulse 4972.75 (6792.00)
+       500 ms  2776 rpm   3.1 psi | timing 17.41 (15.83), base 13.58 (12.00), cam target 16.85 (26.05), fuel factor 1.23 (1.17), load 1.37 (1.68), pulse 8418.00 (9715.25)
+       700 ms  2828 rpm   8.1 psi | timing 14.72 (13.07), base 10.89 (9.24), cam target 28.61 (29.77), fuel factor 1.33 (1.20), load 1.85 (2.13), pulse 12125.25 (12696.25)
+      1000 ms  2906 rpm  15.6 psi | timing 12.19 (10.69), base 7.86 (6.87), fuel factor 1.40 (1.25), load 2.54 (2.85)
+      1500 ms  3036 rpm  18.6 psi | fuel factor 1.36 (1.27), pulse 21461.00 (19920.00)
+    20.19e, shift at 3500 rpm, pedal up 800 ms: after the shift (held steady)
+        50 ms  2659 rpm -11.6 psi | timing 20.51 (28.57), base 20.60 (28.57), cam target 18.57 (16.33), fuel factor 0.77 (1.11), plate 67.43 (86.00), load 0.40 (0.27), pulse 1551.75 (1464.50)
+       100 ms  2672 rpm -12.7 psi | timing 21.52 (28.58), base 21.52 (28.58), cam target 17.59 (15.00), fuel factor 0.78 (1.11), load 0.34 (0.16), pulse 1317.00 (848.75)
+       200 ms  2698 rpm  -7.9 psi | timing 23.22 (24.90), base 23.22 (26.35), cam target 17.53 (20.00), fuel factor 1.28 (1.11), load 0.36 (0.62), pulse 2239.50 (3352.25)
+       300 ms  2724 rpm  -5.4 psi | timing 23.00 (20.25), base 24.05 (21.70), cam target 20.00 (16.17), fuel factor 1.19 (1.11), load 0.57 (0.85), pulse 3293.75 (4715.25)
+       500 ms  2776 rpm  -0.4 psi | timing 18.39 (17.43), base 17.90 (13.60), cam target 14.65 (16.74), fuel factor 1.20 (1.16), load 1.04 (1.37), pulse 6158.75 (7958.50)
+       700 ms  2828 rpm   4.6 psi | timing 16.76 (15.04), base 12.93 (11.21), cam target 20.40 (28.53), fuel factor 1.30 (1.18), load 1.54 (1.81), pulse 9843.00 (10496.00)
+      1000 ms  2906 rpm  12.1 psi | timing 13.42 (11.78), base 9.09 (7.95), fuel factor 1.38 (1.23), load 2.21 (2.52)
+      1500 ms  3036 rpm  19.2 psi | fuel factor 1.38 (1.27), pulse 22137.00 (20317.00)
+    20.19g, shift at 3500 rpm, pedal up 400 ms: after the shift (held steady)
+        50 ms  2659 rpm -11.4 psi | timing 21.77 (28.55), base 22.63 (28.55), cam target 20.00 (16.69), fuel factor 0.77 (1.11), plate 67.50 (86.00), load 0.50 (0.28), pulse 1918.75 (1567.50)
+       100 ms  2672 rpm -10.1 psi | timing 23.34 (28.30), base 23.57 (28.37), fuel factor 1.22 (1.11), pulse 2538.75 (2233.75)
+       200 ms  2698 rpm  -4.4 psi | timing 23.58 (18.49), base 24.54 (19.93), cam target 20.00 (15.00), fuel factor 1.22 (1.11), load 0.57 (0.94), pulse 3374.00 (5154.25)
+       300 ms  2724 rpm  -1.9 psi | timing 20.45 (17.96), base 21.90 (14.60), cam target 17.15 (14.00), fuel factor 1.18 (1.15), load 0.84 (1.18), pulse 4934.50 (6686.00)
+       500 ms  2776 rpm   3.1 psi | timing 17.49 (15.95), base 13.66 (12.12), cam target 16.29 (25.48), fuel factor 1.23 (1.17), load 1.35 (1.67), pulse 8304.25 (9609.00)
+       700 ms  2828 rpm   8.1 psi | timing 14.76 (13.06), base 10.93 (9.24), cam target 28.58 (29.77), fuel factor 1.33 (1.20), load 1.84 (2.13), pulse 12090.00 (12697.00)
+      1000 ms  2906 rpm  15.6 psi | timing 12.19 (10.69), base 7.86 (6.87), fuel factor 1.40 (1.25), load 2.54 (2.85)
+      1500 ms  3036 rpm  18.6 psi | fuel factor 1.36 (1.27), pulse 21461.25 (19919.75)
+    20.19g, shift at 3500 rpm, pedal up 800 ms: after the shift (held steady)
+        50 ms  2659 rpm -11.6 psi | timing 20.51 (28.57), base 20.60 (28.57), cam target 18.56 (16.33), fuel factor 0.77 (1.11), plate 67.43 (86.00), load 0.40 (0.27), pulse 1549.50 (1464.50)
+       100 ms  2672 rpm -12.7 psi | timing 21.52 (28.58), base 21.52 (28.58), cam target 17.59 (15.00), fuel factor 0.78 (1.11), load 0.34 (0.16), pulse 1315.50 (848.75)
+       200 ms  2698 rpm  -7.9 psi | timing 23.22 (25.02), base 23.22 (26.46), cam target 17.52 (20.00), fuel factor 1.28 (1.11), load 0.35 (0.61), pulse 2232.50 (3312.00)
+       300 ms  2724 rpm  -5.4 psi | timing 23.08 (20.41), base 24.10 (21.85), cam target 20.00 (16.36), fuel factor 1.19 (1.11), load 0.57 (0.85), pulse 3263.75 (4674.75)
+       500 ms  2776 rpm  -0.4 psi | timing 18.42 (17.53), base 18.21 (13.70), cam target 14.79 (16.02), fuel factor 1.20 (1.16), load 1.02 (1.34), pulse 6076.75 (7761.00)
+       700 ms  2828 rpm   4.6 psi | timing 16.84 (15.03), base 13.01 (11.21), cam target 19.86 (28.53), fuel factor 1.30 (1.18), load 1.52 (1.81), pulse 9732.50 (10496.25)
+      1000 ms  2906 rpm  12.1 psi | timing 13.43 (11.78), base 9.10 (7.95), fuel factor 1.38 (1.23), load 2.21 (2.52)
+      1500 ms  3036 rpm  19.2 psi | fuel factor 1.38 (1.27), pulse 22137.00 (20316.75)
+    20.19e, shift at 4800 rpm, pedal up 400 ms: after the shift (held steady)
+        50 ms  3638 rpm -10.5 psi | timing 22.08 (29.37), base 23.00 (29.37), cam target 14.02 (11.69), fuel factor 0.90 (1.11), plate 69.84 (86.00), load 0.51 (0.37), pulse 2319.50 (2051.00)
+       100 ms  3651 rpm  -9.0 psi | timing 23.71 (27.75), base 24.10 (28.69), cam target 12.70 (13.92), fuel factor 1.21 (1.11), load 0.45 (0.53), pulse 2480.75 (2921.00)
+       200 ms  3677 rpm  -3.3 psi | timing 21.86 (19.78), base 23.30 (17.84), cam target 15.87 (13.11), fuel factor 1.22 (1.16), load 0.72 (1.11), pulse 4296.25 (6218.25)
+       300 ms  3703 rpm  -0.8 psi | base 19.23 (15.71), cam target 13.20 (14.33), load 1.04 (1.31), pulse 6017.00 (7404.75)
+       500 ms  3755 rpm   4.2 psi | timing 19.19 (18.06), base 15.36 (14.23), cam target 18.81 (26.11), fuel factor 1.28 (1.22), load 1.53 (1.76), pulse 9388.25 (10212.50)
+       700 ms  3807 rpm   9.2 psi | timing 16.32 (14.91), base 12.49 (11.08), fuel factor 1.37 (1.25), load 2.01 (2.24)
+      1000 ms  3885 rpm  16.5 psi | timing 13.24 (11.82), base 8.91 (7.99), fuel factor 1.44 (1.34), load 2.74 (2.94)
+      1500 ms  4015 rpm  18.1 psi | fuel factor 1.39 (1.34), pulse 20377.00 (19495.25)
+    20.19e, shift at 4800 rpm, pedal up 800 ms: after the shift (held steady)
+        50 ms  3638 rpm -10.9 psi | timing 20.74 (29.42), base 20.80 (29.42), cam target 12.19 (11.29), fuel factor 0.99 (1.11), plate 68.93 (86.00), load 0.40 (0.34)
+       100 ms  3651 rpm -11.5 psi | timing 21.82 (29.52), base 21.82 (29.52), cam target 11.73 (10.02), fuel factor 0.98 (1.11), load 0.36 (0.28), pulse 1716.50 (1548.75)
+       200 ms  3677 rpm  -7.3 psi | base 23.54 (25.27), cam target 11.52 (15.87), fuel factor 1.28 (1.11), load 0.42 (0.72), pulse 2702.25 (3899.75)
+       300 ms  3703 rpm  -4.8 psi | timing 21.70 (20.01), base 23.14 (20.93), cam target 15.73 (13.22), fuel factor 1.19 (1.13), load 0.70 (0.97), pulse 4090.25 (5289.00)
+       500 ms  3755 rpm   0.2 psi | base 16.17 (15.68), cam target 13.27 (16.48), fuel factor 1.28 (1.19), load 1.19 (1.41), pulse 7323.25 (8010.50)
+       700 ms  3807 rpm   5.2 psi | timing 19.00 (17.40), base 15.17 (13.57), cam target 22.36 (25.87), fuel factor 1.33 (1.23), load 1.63 (1.87), pulse 10261.75 (10811.50)
+      1000 ms  3885 rpm  12.7 psi | timing 15.02 (13.35), base 10.69 (9.52), fuel factor 1.39 (1.27), load 2.36 (2.58)
+      1500 ms  4015 rpm  18.4 psi | fuel factor 1.41 (1.34), pulse 20831.75 (19639.75)
+    20.19e, shift at 6000 rpm, pedal up 400 ms: after the shift (held steady)
+        50 ms  4548 rpm -10.3 psi | timing 22.67 (29.88), base 23.26 (29.88), cam target 3.77 (2.64), fuel factor 1.01 (1.11), plate 56.10 (86.00), load 0.47 (0.38), pulse 2383.75 (2125.00)
+       100 ms  4561 rpm -10.9 psi | timing 24.03 (29.97), base 24.21 (29.97), cam target 2.99 (1.95), fuel factor 0.99 (1.11), load 0.42 (0.33), pulse 2056.00 (1845.50)
+       200 ms  4587 rpm  -6.6 psi | timing 25.65 (24.24), cam target 3.03 (6.27), fuel factor 1.19 (1.11), load 0.49 (0.74), pulse 2861.50 (4045.25)
+       300 ms  4613 rpm  -4.1 psi | timing 22.90 (21.42), base 24.34 (22.13), cam target 6.22 (6.80), load 0.77 (0.98), pulse 4378.00 (5515.00)
+       500 ms  4665 rpm   0.9 psi | cam target 6.77 (7.61), load 1.26 (1.45), pulse 7331.25 (8196.00)
+       700 ms  4717 rpm   5.9 psi | timing 19.77 (18.66), base 15.94 (14.83), fuel factor 1.32 (1.25), load 1.75 (1.93), pulse 10625.25 (11315.00)
+      1000 ms  4795 rpm  13.4 psi | timing 15.77 (14.94), base 11.94 (11.11), fuel factor 1.40 (1.29), load 2.45 (2.64)
+      1500 ms  4925 rpm  17.8 psi | fuel factor 1.39 (1.34), pulse 19937.00 (19175.50)
+    20.19e, shift at 6000 rpm, pedal up 800 ms: after the shift (held steady)
+        50 ms  4548 rpm -10.7 psi | timing 20.60 (29.93), base 20.69 (29.93), cam target 2.90 (2.28), fuel factor 1.01 (1.11), plate 56.01 (86.00), load 0.41 (0.35), pulse 2044.75 (1949.25)
+       100 ms  4561 rpm -11.2 psi | timing 21.77 (30.01), base 21.77 (30.01), cam target 2.42 (1.64), fuel factor 0.99 (1.11), load 0.37 (0.31), pulse 1818.75 (1692.50)
+       200 ms  4587 rpm  -6.2 psi | timing 23.18 (23.69), base 23.55 (25.14), cam target 3.06 (6.43), fuel factor 1.26 (1.11), load 0.49 (0.78), pulse 3077.50 (4259.25)
+       300 ms  4613 rpm  -3.7 psi | base 22.66 (21.29), cam target 6.38 (6.88), load 0.81 (1.02), pulse 4546.50 (5802.50)
+       500 ms  4665 rpm   1.3 psi | base 17.21 (16.86), cam target 6.95 (7.76), fuel factor 1.24 (1.22), load 1.31 (1.49), pulse 7486.25 (8436.50)
+       700 ms  4717 rpm   6.3 psi | timing 19.56 (18.36), base 15.73 (14.53), fuel factor 1.31 (1.26), load 1.78 (1.97), pulse 10906.75 (11573.75)
+      1000 ms  4795 rpm  13.8 psi | timing 15.61 (14.77), base 11.78 (10.94), fuel factor 1.40 (1.30), load 2.49 (2.68)
+      1500 ms  4925 rpm  17.8 psi | fuel factor 1.39 (1.34), pulse 19910.50 (19165.50)
+    20.19g, shift at 4800 rpm, pedal up 400 ms: after the shift (held steady)
+        50 ms  3638 rpm -10.5 psi | timing 22.08 (29.37), base 23.00 (29.37), cam target 14.01 (11.69), fuel factor 0.90 (1.11), plate 69.84 (86.00), load 0.51 (0.37), pulse 2318.00 (2051.00)
+       100 ms  3651 rpm  -9.0 psi | timing 23.71 (27.80), base 24.10 (28.72), cam target 12.70 (13.87), fuel factor 1.21 (1.11), load 0.45 (0.53), pulse 2479.50 (2911.00)
+       200 ms  3677 rpm  -3.3 psi | timing 21.80 (19.75), base 23.25 (17.50), cam target 15.89 (13.16), fuel factor 1.22 (1.12), load 0.72 (1.12), pulse 4325.25 (6067.75)
+       300 ms  3703 rpm  -0.8 psi | base 18.94 (15.69), cam target 13.17 (14.57), load 1.06 (1.32), pulse 6093.00 (7424.25)
+       500 ms  3755 rpm   4.2 psi | timing 19.23 (18.16), base 15.40 (14.33), cam target 18.89 (26.11), fuel factor 1.28 (1.22), load 1.53 (1.76), pulse 9399.25 (10211.75)
+       700 ms  3807 rpm   9.2 psi | timing 16.38 (14.91), base 12.56 (11.08), fuel factor 1.37 (1.25), load 2.01 (2.24)
+      1000 ms  3885 rpm  16.5 psi | timing 13.24 (11.82), base 8.91 (7.99), fuel factor 1.44 (1.34), load 2.74 (2.94)
+      1500 ms  4015 rpm  18.1 psi | fuel factor 1.39 (1.34), pulse 20377.00 (19495.25)
+    20.19g, shift at 4800 rpm, pedal up 800 ms: after the shift (held steady)
+        50 ms  3638 rpm -10.9 psi | timing 20.74 (29.42), base 20.80 (29.42), cam target 12.19 (11.29), fuel factor 0.99 (1.11), plate 68.93 (86.00), load 0.40 (0.34)
+       100 ms  3651 rpm -11.5 psi | timing 21.82 (29.52), base 21.82 (29.52), cam target 11.72 (10.02), fuel factor 0.98 (1.11), load 0.36 (0.28), pulse 1716.25 (1548.75)
+       200 ms  3677 rpm  -7.3 psi | base 23.54 (25.24), cam target 11.52 (15.86), fuel factor 1.28 (1.11), load 0.42 (0.72), pulse 2700.25 (3907.75)
+       300 ms  3703 rpm  -4.8 psi | timing 21.63 (19.99), base 23.07 (20.54), cam target 15.67 (13.27), fuel factor 1.19 (1.11), load 0.71 (0.98), pulse 4132.00 (5290.25)
+       500 ms  3755 rpm   0.2 psi | cam target 13.32 (16.53), fuel factor 1.25 (1.19), load 1.20 (1.41), pulse 7254.25 (8027.00)
+       700 ms  3807 rpm   5.2 psi | timing 19.20 (17.54), base 15.37 (13.71), cam target 22.40 (25.87), fuel factor 1.33 (1.23), load 1.63 (1.87), pulse 10270.25 (10811.50)
+      1000 ms  3885 rpm  12.7 psi | timing 15.02 (13.35), base 10.69 (9.52), fuel factor 1.39 (1.27), load 2.36 (2.58)
+      1500 ms  4015 rpm  18.4 psi | fuel factor 1.41 (1.34), pulse 20831.75 (19639.75)
+    20.19g, shift at 6000 rpm, pedal up 400 ms: after the shift (held steady)
+        50 ms  4548 rpm -10.3 psi | timing 22.67 (29.88), base 23.26 (29.88), cam target 3.77 (2.64), fuel factor 1.01 (1.11), plate 56.10 (86.00), load 0.47 (0.38), pulse 2383.75 (2124.75)
+       100 ms  4561 rpm -10.9 psi | timing 24.03 (29.97), base 24.21 (29.97), cam target 2.99 (1.95), fuel factor 0.99 (1.11), load 0.42 (0.33), pulse 2056.00 (1845.50)
+       200 ms  4587 rpm  -6.6 psi | timing 25.65 (24.24), cam target 3.03 (6.27), fuel factor 1.19 (1.11), load 0.49 (0.74), pulse 2861.50 (4045.25)
+       300 ms  4613 rpm  -4.1 psi | timing 22.90 (21.42), base 24.35 (22.13), cam target 6.22 (6.80), fuel factor 1.16 (1.13), load 0.77 (0.98), pulse 4378.00 (5419.25)
+       500 ms  4665 rpm   0.9 psi | cam target 6.77 (7.61), load 1.26 (1.45), pulse 7331.00 (8195.25)
+       700 ms  4717 rpm   5.9 psi | timing 20.70 (19.29), base 16.87 (15.46), fuel factor 1.32 (1.25), load 1.75 (1.93), pulse 10625.25 (11315.25)
+      1000 ms  4795 rpm  13.4 psi | timing 15.77 (14.94), base 11.94 (11.11), fuel factor 1.40 (1.29), load 2.45 (2.64)
+      1500 ms  4925 rpm  17.8 psi | fuel factor 1.39 (1.34), pulse 19937.00 (19175.50)
+    20.19g, shift at 6000 rpm, pedal up 800 ms: after the shift (held steady)
+        50 ms  4548 rpm -10.7 psi | timing 20.60 (29.93), base 20.69 (29.93), cam target 2.90 (2.28), fuel factor 1.01 (1.11), plate 56.01 (86.00), load 0.41 (0.35), pulse 2044.75 (1949.25)
+       100 ms  4561 rpm -11.2 psi | timing 21.77 (30.01), base 21.77 (30.01), cam target 2.42 (1.64), fuel factor 0.99 (1.11), load 0.37 (0.31), pulse 1818.75 (1692.50)
+       200 ms  4587 rpm  -6.2 psi | timing 23.18 (23.69), base 23.55 (25.14), cam target 3.06 (6.43), fuel factor 1.26 (1.11), load 0.49 (0.78), pulse 3077.50 (4259.75)
+       300 ms  4613 rpm  -3.7 psi | base 22.66 (21.28), cam target 6.38 (6.88), fuel factor 1.17 (1.14), load 0.81 (1.02), pulse 4546.50 (5698.50)
+       500 ms  4665 rpm   1.3 psi | cam target 6.95 (7.76), fuel factor 1.24 (1.22), load 1.31 (1.49), pulse 7486.25 (8437.00)
+       700 ms  4717 rpm   6.3 psi | timing 20.44 (18.87), base 16.61 (15.05), fuel factor 1.31 (1.26), load 1.78 (1.97), pulse 10906.75 (11574.25)
+      1000 ms  4795 rpm  13.8 psi | timing 15.61 (14.77), base 11.78 (10.94), fuel factor 1.40 (1.30), load 2.49 (2.68)
+      1500 ms  4925 rpm  17.8 psi | fuel factor 1.39 (1.34), pulse 19910.50 (19165.50)
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, 4800 rpm, 0.4 s: 0.5 s after: load 1.53 against 1.76, timing 19.2 against 18.1. 0.7 s: 2.01 / 2.24, 16.3 / 14.9. 1.0 s: 2.74 / 2.94, 13.2 / 11.8. 1.5 s: timing equal.
+- OBSERVED, 3500 rpm: 1.5 to 1.7 degrees more at 0.5 to 1.0 s, load 0.3 behind.
+- OBSERVED: in the first 0.3 s, still without boost, timing differs by -9 to +5 degrees.
+- OBSERVED: cam target 0.5 s after: 17 to 19 degrees against 26 steady. It lags load too.
+- OBSERVED: fuel factor 0.06 to 0.15 higher from 0.5 to 1.0 s. At 1.0 s the transient term [73B4] is 0.143 and steady 0; enrichment [798C] is 0.036 behind.
+- OBSERVED: no tip-in pull and no feedback knock correction in these shifts. 20.19g gives the same within 0.2 degrees.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- It is the quick rise of air that does it, not the shift itself; any fast rise of load does the same (inferred).
+- Boost follows a model, and airflow follows boost at once. On the car the airflow sensor may lead or lag.
+- The other line of work found in the logs that shifts that knock have 2.6 degrees more cam and not more timing. So this is a small part of it at most.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

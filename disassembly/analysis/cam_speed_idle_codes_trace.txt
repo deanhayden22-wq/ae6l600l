@@ -1,0 +1,105 @@
+====================================================================================================================
+CAM, SPEED AND IDLE SPEED CODES
+====================================================================================================================
+Date           : 2027-01-02 (Batch 70 row 513, corrections item 708)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/cam_speed_idle_codes.py (48 runs; a list, no pass/fail checks)
+Builds on      : items 140, 300, 388, 694
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 513): which of the codes that item 694 could not test change cam, timing, fuel or throttle?
+
+SHORT ANSWER: all ten cam codes park both cams at 0 degrees, and timing, fuel and the cam target stay as if nothing had happened. The speed code opens the plate by 1.8 points at idle. The idle speed and network codes change nothing here.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Cams that answer the valve duty (model of item 289), at 2500 rpm / load 1.0 and 3200 / 2.0; coasting, standing with rising rpm, and idle 150 rpm under and over the target.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    {'P0011': [(12, 4, 1)], 'P0021': [(12, 8, 1)], 'P0016': [(57, 128, 1)], 'P0018': [(57, 64, 1)], 'P0340': [(46, 16, 1)], 'P0345': [(46, 8, 1)], 'P2088': [(47, 128, 1)], 'P2089': [(47, 64, 1)], 'P2092': [(47, 32, 1)], 'P2093': [(47, 16, 1)], 'P0500': [(1, 16, 1)], 'U0122': [(72, 32, 1)], 'U0140': [(72, 2, 1)], 'P0506': [(10, 8, 1)], 'P0507': [(10, 16, 1)], 'P1560': None, 'P0700': [(48, 128, 0)]}
+
+    cam 2500 / 1.0: {'timing': 17.86, 'cam target': 14.79, 'fuel factor': 1.11, 'load': 1.02, 'duty': 75.0, 'plate': 86.0, 'FBKC': 0.0, 'speed used': 71.43, 'IAM': 1.0, 'cam angle': 14.7}
+       P0011  {'cam angle': (14.7, 0.0)}
+       P0021  {'cam angle': (14.7, 0.0)}
+       P0016  {'cam angle': (14.7, 0.0)}
+       P0018  {'cam angle': (14.7, 0.0)}
+       P0340  {'cam angle': (14.7, 0.0)}
+       P0345  {'cam angle': (14.7, 0.0)}
+       P2088  {'cam angle': (14.7, 0.0)}
+       P2089  {'cam angle': (14.7, 0.0)}
+       P2092  {'cam angle': (14.7, 0.0)}
+       P2093  {'cam angle': (14.7, 0.0)}
+
+    cam 3200 / 2.0: {'timing': 14.88, 'cam target': 28.25, 'fuel factor': 1.22, 'load': 2.0, 'duty': 77.69, 'plate': 86.0, 'FBKC': 0.0, 'speed used': 91.43, 'IAM': 1.0, 'cam angle': 28.0}
+       P0011  {'cam angle': (28.0, 0.0)}
+       P0021  {'cam angle': (28.0, 0.0)}
+       P0016  {'cam angle': (28.0, 0.0)}
+       P0018  {'cam angle': (28.0, 0.0)}
+       P0340  {'cam angle': (28.0, 0.0)}
+       P0345  {'cam angle': (28.0, 0.0)}
+       P2088  {'cam angle': (28.0, 0.0)}
+       P2089  {'cam angle': (28.0, 0.0)}
+       P2092  {'cam angle': (28.0, 0.0)}
+       P2093  {'cam angle': (28.0, 0.0)}
+
+    coasting: {'timing': 20.08, 'cam target': 0.0, 'fuel factor': 1.08, 'load': 0.13, 'duty': 0.0, 'plate': 5.93, 'FBKC': 0.0, 'speed used': 70.0, 'IAM': 1.0, 'cut': 0}
+       P0500  no change
+       U0122  no change
+       U0140  no change
+       P0506  no change
+       P0507  no change
+       P1560  no change
+       P0700  no change
+
+    standing, rpm up: {'first cut at rpm': 4000}
+       P0500  no change
+       U0122  no change
+       U0140  no change
+       P0506  no change
+       P0507  no change
+       P1560  no change
+       P0700  no change
+
+    idle 150 under target: {'timing': 11.07, 'cam target': 0.0, 'fuel factor': 1.08, 'load': 0.23, 'duty': 0.0, 'plate': 0.24, 'FBKC': 0.0, 'speed used': 0.0, 'IAM': 1.0, 'idle target': 800}
+       P0500  {'plate': (0.24, 2.0)}
+       U0122  no change
+       U0140  no change
+       P0506  no change
+       P0507  no change
+       P1560  no change
+       P0700  no change
+
+    idle 150 over target: {'timing': 9.59, 'cam target': 0.0, 'fuel factor': 1.06, 'load': 0.17, 'duty': 0.0, 'plate': 0.24, 'FBKC': 0.0, 'speed used': 0.0, 'IAM': 1.0, 'idle target': 800}
+       P0500  {'plate': (0.24, 2.0)}
+       U0122  no change
+       U0140  no change
+       P0506  no change
+       P0507  no change
+       P1560  no change
+       P0700  no change
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: P0011, P0021, P0016, P0018, P0340, P0345, P2088, P2089, P2092, P2093: cam 14.7 to 0 and 28.0 to 0 degrees. Timing 17.9 and 14.9 as before, fuel factor 1.11 and 1.22 as before.
+- OBSERVED: the cam target in RAM stays at 28.25, so a log of the target alone hides it.
+- OBSERVED: P0500 at idle: plate 2.0 instead of 0.24.
+- OBSERVED: P0506, P0507, P1560, P0700 and the network codes U0122, U0140: no change.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Load was fed in. With the cam parked a real engine fills differently, so load, and with it timing and fuel, would move.
+- The speed cells were fed behind the point where P0500 and the network codes put 10 km/h (items 300, 388). What that does to the launch limit is in item 300, not here.
+- No engine model for rpm: idle speed itself was held.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

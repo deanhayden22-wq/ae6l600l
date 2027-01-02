@@ -6,12 +6,13 @@
 
 Reads only.  TRAP = an edit that does not do what the editor shows, or does harm.  LOOK = fine if you meant it.  Numbers in brackets are items
 in docs/corrections.md.  "No trap found" means only that none of THESE traps is in the file; it is not a safety check.  Tests: scripts/trace/emu_check_tune.py (item 547)."""
-import os,re,struct,sys
+import os,re,statistics as st,struct,sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,os.path.join(ROOT,'scripts'))
-import defs,injector_rescale as INJ,rom_checksum
+import defs,desc_types as DT,injector_rescale as INJ,rom_checksum
 D=defs.load(); PSI=51.71493; ATM=14.4
 FEED=((5200,23.1),(5600,19.2),(6000,15.5),(6400,15.3))                 # psi the present injectors feed at 80 F (item 519)
-NAMED={0xCBC0D:'boost cut wait byte',0xD2D48:'gear timing factor',0xD2EDC:'IAM knock advance border',0xC3BB0:'MAF Compensation (IAT)'}
+NAMED={0xCBC0D:'boost cut wait byte',0xD2D48:'gear timing factor',0xD2EDC:'IAM knock advance border',0xC3BB0:'MAF Compensation (IAT)',0xD2C9C:'tip-in timing pull step 1',0xD2CA4:'tip-in timing pull step 2',0xD29C4:'cold start retard window'}
+SELFTEST=(0xAB6C4,0xAB6D0,0xAB6DC,0xAB70C,0xAB718,0xAB724,0xAB730,0xAB73C,0xAB748,0xABBC8,0xABBE4,0xABC00,0xABC84,0xABCA0,0xABCBC,0xABCD8,0xABCF4,0xABD10)   # records of the torque self-test (item 644)
 f4=lambda r,a:struct.unpack_from('>f',r,a)[0]
 def grid(r,n):
     t=D.get(n); v=t.read(r); return [float(x) for x in t.x_axis.read(r)],[float(y) for y in t.y_axis.read(r)],v
@@ -40,6 +41,14 @@ def changed(new,old):
         if o and i-o[-1][1]<=4: o[-1][1]=i
         else: o.append([i,i])
     return names,o
+def selftest(new,old):
+    """records of the torque self-test whose table, axis or record bytes differ"""
+    o=[]
+    for a in SELFTEST:
+        try: same=DT.read_table(new,a)==DT.read_table(old,a) and new[a:a+28 if DT.is_2d(old,a) else a+12]==old[a:a+28 if DT.is_2d(old,a) else a+12]
+        except Exception: same=False
+        if not same: o.append(a)
+    return o
 def dead():
     """addresses listed in docs/tables-without-effect.md"""
     o=set()
@@ -49,6 +58,36 @@ def dead():
         o|={int(x,16) for x in re.findall(r'0x0[0-9A-F]{5}',c[2])}
         for a,b in re.findall(r'`(0x0[0-9A-F]{5})`\.\.`(0x0[0-9A-F]{5})`',c[2]): o|={t.address for t in D.tables if t.address and int(a,16)<=t.address<=int(b,16)}
     return o
+def cells_of(t,r):
+    v=t.read(r); a=[x.read(r) for x in t.axes]
+    return v if v and isinstance(v[0],list) else [v],a
+def spikes(t,r,K=6,part=.03,peak=True):
+    """{(row, column): (value, neighbours, x, y, range)} of cells that are a peak or a hole in every direction, over 6 times the usual bend and 3 % of the range (items 687, 698)"""
+    v,a=cells_of(t,r); R=len(v); N=len(v[0]); f=lambda s:all(isinstance(x,(int,float)) for x in s)
+    if R*N<9: return {}
+    XX=YY=None
+    for q in a:
+        if len(q)==N and XX is None: XX=q
+        elif len(q)==R: YY=q
+    up=lambda q,n:q if q and f(q) and all(b<c for b,c in zip(q,q[1:])) else range(n)
+    X,Y=up(XX,N),up(YY,R)
+    al=[x for w in v for x in w]
+    if not f(al) or max(al)==min(al): return {}
+    rng=max(al)-min(al); dx={}; dy={}
+    for j in range(R):
+        for i in range(1,N-1): k=(X[i]-X[i-1])/(X[i+1]-X[i-1]); dx[j,i]=v[j][i]-(v[j][i-1]+(v[j][i+1]-v[j][i-1])*k)
+    for i in range(N):
+        for j in range(1,R-1): k=(Y[j]-Y[j-1])/(Y[j+1]-Y[j-1]); dy[j,i]=v[j][i]-(v[j-1][i]+(v[j+1][i]-v[j-1][i])*k)
+    mx=st.median(map(abs,dx.values())) if dx else 0; my=st.median(map(abs,dy.values())) if dy else 0; o={}
+    for j in range(R):
+        for i in range(N):
+            g=[(d[j,i],m) for d,m in((dx,mx),(dy,my)) if (j,i) in d]
+            if len(g)<(2 if R>2 and N>2 else 1): continue
+            if all(abs(z)>K*m and abs(z)>part*rng for z,m in g) and len({z>0 for z,_ in g})==1:
+                # both neighbours on the same side: a spike
+                n=[v[j][i-1],v[j][i+1]] if 0<i<N-1 else []; n+=[v[j-1][i],v[j+1][i]] if 0<j<R-1 else []
+                if not peak or all(v[j][i]>q for q in n) or all(v[j][i]<q for q in n): o[j,i]=(v[j][i],n,X[i],Y[j],rng)
+    return o
 def check(new,old):
     """list of (TRAP or LOOK, short key, text)"""
     o=[]; T=lambda k,t:o.append(('TRAP',k,t)); L=lambda k,t:o.append(('LOOK',k,t))
@@ -57,6 +96,8 @@ def check(new,old):
     if p: T('checksum','checksum wrong; the throttle motor stays off at key-on (299): '+'; '.join(p[:2]))
     names,left=changed(new,old); has=lambda n:n in names
     if left: T('unnamed','bytes changed that no definition names: '+', '.join('0x%05X..%05X'%(a,b) for a,b in left[:6])+(' and %d more'%(len(left)-6) if len(left)>6 else ''))
+    q=selftest(new,old)
+    if q: T('selftest','questions of the torque self-test changed: P0606 and a fuel cut within a second (644). Put them back: records '+', '.join('0x%06X'%a for a in q))
     for t in D.tables:
         for a in t.axes if t.address else ():
             try: v=[float(x) for x in a.read(new)]
@@ -143,6 +184,13 @@ def check(new,old):
         do=flat(tn('Injector Latency_').read(old))[3]; d1=dt[0][3]
         if abs(d1-do)>.3 and not abs(k-1)>.01: T('deadbig','dead time at 14 V goes from %.2f to %.2f ms with the same injector flow; 0.3 ms wrong is a cold start at lambda 1.2 (554)'%(do,d1))
         if not .3<=d1<=1.6: T('deadsize','dead time %.2f ms at 14 V; 0.3 to 1.6 is normal. Microseconds typed in?'%d1)
+    for t in D.tables:
+        if not t.address or t.n_cells<9 or new[t.address:t.address+t.byte_length]==old[t.address:t.address+t.byte_length]: continue
+        try: q,z=spikes(t,new),spikes(t,old)
+        except Exception: continue
+        was=cells_of(t,old)[0]
+        for p,(v,nb,x,y,_) in q.items():
+            if p not in z and v!=was[p[0]][p[1]]: L('oddcell','%s: cell %.4g / %.4g holds %.3g between %s. Typing error? (687, 698)'%(t.name,x,y,v,', '.join('%.3g'%k for k in nb)))
     return o
 def main():
     a=sys.argv[1:]

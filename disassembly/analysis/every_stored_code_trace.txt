@@ -1,0 +1,100 @@
+====================================================================================================================
+EVERY STORED CODE IN THE RUNNING PROGRAM
+====================================================================================================================
+Date           : 2027-01-01 (Batch 69 row 499, corrections item 694)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/every_stored_code.py (195 code records, 4 driving states; a list, no pass/fail checks)
+Builds on      : items 138, 300, 394, 646
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 499): which trouble codes change something at the engine?
+
+SHORT ANSWER: 28 of 195 records do, in eight groups. The knock sensor codes cost most: 10.3 degrees of timing in boost, not only the 5.0 that FBKC shows, because the knock advance goes as well. Coolant sensor codes
+stop closed loop and add 10 % fuel. A pressure sensor code takes fuel out for about 0.2 s and sets duty to 0.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Each record's bit was set in both status arrays (failing now, and stored) of a warm running program of 20.19e, and 3 s were compared with an untouched copy. Codes the model car would set by itself were switched off in the copy.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    idle codes before: [(864, 'P0340'), (864, 'P0345'), (1536, 'U0122'), (1536, 'U0140'), (2260, 'P0032'), (3560, 'P0038'), (5632, 'P0462'), (11824, 'P2089'), (11824, 'P2093'), (12544, 'P0138')]
+    idle done
+    light cruise 2600 / 0.5 codes before: [(416, 'P0340'), (416, 'P0345'), (1536, 'U0122'), (1536, 'U0140'), (2260, 'P0032'), (3560, 'P0038'), (5632, 'P0462'), (11824, 'P2089'), (11824, 'P2093'), (12544, 'P0138')]
+    light cruise 2600 / 0.5 done
+    boost 3000 / 1.5 codes before: [(384, 'P0340'), (384, 'P0345'), (1536, 'U0122'), (1536, 'U0140'), (2260, 'P0032'), (5632, 'P0462'), (11824, 'P2089'), (11824, 'P2093'), (12544, 'P0138')]
+    boost 3000 / 1.5 done
+    full pedal 4400 / 2.4 codes before: [(320, 'P0340'), (320, 'P0345'), (1536, 'U0122'), (1536, 'U0140'), (2260, 'P0032'), (5632, 'P0462'), (11824, 'P2089'), (11824, 'P2093'), (12544, 'P0138')]
+    full pedal 4400 / 2.4 done
+    195 records, 138 switched on in this file; 28 change something
+
+    P0327 (6), P0328 (7), P0000 off (194)
+       boost 3000 / 1.5           timing -10.27
+       full pedal 4400 / 2.4      timing -10.27
+
+    P0117 (10), P0118 (11), P0116 (176), P0125 (12)
+       light cruise 2600 / 0.5    mixture factor +0.10, pulse us -361.75
+       boost 3000 / 1.5           mixture factor +0.10, pulse us +741.75
+       full pedal 4400 / 2.4      mixture factor +0.10, pulse us +1124.50
+
+    P0112 (45), P0113 (46), P0111 (47)
+       boost 3000 / 1.5           timing +0.39
+       full pedal 4400 / 2.4      timing +0.39
+
+    P0107 (52), P0108 (53), P0068 (59)
+       idle                       mixture factor -0.43, pulse us -492.00
+       light cruise 2600 / 0.5    mixture factor -0.17, pulse us -527.25, duty -75.00
+       boost 3000 / 1.5           mixture factor -0.09, pulse us -605.50, duty -80.00
+       full pedal 4400 / 2.4      mixture factor -0.12, pulse us -1326.75, duty -63.45
+
+    P0245 (55), P2431 off (110), P0246 (56), P2433 off (111), P2257 (191), P0244 (57), P2444 off (107), P2432 off (112)
+       light cruise 2600 / 0.5    duty -75.00
+       boost 3000 / 1.5           duty -80.00
+       full pedal 4400 / 2.4      duty -63.45
+
+    P0101 (60), P0102 (3), P0103 (4)
+       idle                       load +0.16, mixture factor -0.01, pulse us +983.50
+       light cruise 2600 / 0.5    load +0.15, timing -3.25, pulse us +1013.50
+       boost 3000 / 1.5           load +0.27, timing -1.55, mixture factor +0.02, pulse us +1717.00, cam target +8.36
+       full pedal 4400 / 2.4      load +0.38, timing -2.00, mixture factor +0.04, pulse us +2828.75
+
+    P2006 (95), P2007 (97)
+       light cruise 2600 / 0.5    mixture factor -0.02, pulse us -46.75, duty -75.00
+       boost 3000 / 1.5           timing -10.27, pulse us -43.25, duty -80.00
+       full pedal 4400 / 2.4      timing -10.27, duty -63.45
+
+    P2017 (100), P2022 (102)
+       boost 3000 / 1.5           timing -10.27, pulse us +49.00, duty -80.00
+       full pedal 4400 / 2.4      timing -10.27, duty -63.45
+
+    real	4m43.482s
+    user	14m29.538s
+    sys	0m3.658s
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: P0327, P0328: timing -10.27 degrees at 3000 rpm / load 1.5 and at 4400 / 2.4. FBKC reads -5.0, the other 5.27 is the knock advance.
+- OBSERVED: P0117, P0118, P0116, P0125: after about 1.5 s open loop and a fuel factor 0.10 higher, also in boost. The ECU uses 70 C.
+- OBSERVED: P0107, P0108, P0068: duty 0. The fuel factor dips by 0.09 to 0.43 for about 0.2 s, deepest at idle, then comes back.
+- OBSERVED: P0244, P0245, P0246, P2257: duty 0, nothing else.
+- OBSERVED: P0101 to P0103: load from pressure.
+- OBSERVED: P2006, P2007, P2017, P2022 (tumble valves): duty 0 and -10.27 degrees in boost. The condition of item 300 (a valve reads under 20 %) was met here (inferred from the effect).
+- OBSERVED: front oxygen sensor codes: no effect here, because the sensor was held at lambda 1. In a first run with the sensor off they ended closed loop.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Not seen because of the setup: cam codes (no cam is fed), speed and idle codes (fixed engine speed), throttle faults (the program handles them in another place, item 300).
+- The load from pressure is higher than the load from airflow in this model. On the car it is 10 to 16 % lower in boost (item 646). Use item 646 for that.
+- Whether a record acts when it is only stored and not failing was not separated.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

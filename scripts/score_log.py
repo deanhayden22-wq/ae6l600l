@@ -5,14 +5,16 @@
 
 Reads only.  A step is a fall of FBKC by more than 0.2 or of FLKC by one full 1.0; steps within 3 s are one incident.  The verdict compares with the
 count before, chance included both ways (one in ten): "not enough yet" is the normal answer for the first hours.  Zones and numbers: items 581, 582,
-588, 589, 592 and 606 in docs/corrections.md; page docs/staged-20.19f.md (the December plan, item 607).  Test: scripts/trace/emu_score_log.py."""
+588, 589, 592, 606, 622 and 643 in docs/corrections.md; page docs/staged-20.19f.md (the December plan, item 607).  Test: scripts/trace/emu_score_log.py."""
 import csv,glob,math,os,sys
 NEED=('time','RPM','MPH','MAF','FBKC','FLKC','Accelerator','ECT','IAT','Trgt_Boost')
 # name, rpm, log load, mph per 1000 rpm, seconds after a closed pedal that do not count, least intake air F, minutes and incidents before, from where
 ZONES=(('highway, 5th gear, 3100 to 3600 rpm, load 0.90 to 1.15',3100,3600,.90,1.15,23.,27.,1.5,-99,52.,17,'20.19 to 20.19e'),
        ('pull-away, 1st to 3rd gear, 1600 to 2400 rpm, load 1.0 to 1.3',1600,2400,1.,1.3,0.,14.,.5,-99,1.24,6,'20.19e'),
        ('rolling on, 4th and 5th gear, 1600 to 2400 rpm, load 1.0 to 1.3',1600,2400,1.,1.3,14.,27.,.5,-99,3.3,0,'20.19e'),
-       ('warm days, all gears, 2400 to 3000 rpm, load 1.0 to 1.2, intake air over 95 F',2400,3000,1.,1.2,0.,99.,.5,95,3.94,1,'20.18a to 20.19c'))
+       ('warm days, all gears, 2400 to 3000 rpm, load 1.0 to 1.2, intake air over 95 F',2400,3000,1.,1.2,0.,99.,.5,95,3.94,1,'20.18a to 20.19c'),
+       ('part pedal, all gears, 4000 to 5200 rpm, load 1.45 to 1.95: the added timing of 20.19g',4000,5200,1.45,1.95,0.,99.,0.,-99,1.3,0,'20.18a to 20.19f'))
+ADDED=4; ENOUGH=2.3        # the zone of item 622; minutes without an incident that rule out one a minute (item 643)
 def files(a):
     o=[]
     for x in a: o+=sorted(glob.glob(os.path.join(x,'**','*.csv'),recursive=True)) if os.path.isdir(x) else [x]
@@ -74,6 +76,8 @@ def main(a):
     print('%d log file(s)'%n+(', %d rows that were in an earlier file too are counted once'%twice if twice else ''))
     for (name,*_,M,N,src),(s,st,k,ev) in zip(ZONES,T):
         m=s/60; v=verdict(k,m,N,M); print('%s\n   %.1f min, %d incidents (%d steps)%s; before (%s): %.2f a minute -> %s'%(name,m,k,st,', %.2f a minute'%(k/m) if m>=.5 else '',src,N/M,v))
+        if name==ZONES[ADDED][0] and m>0:
+            print('   '+('two or more incidents: take the added timing out again (item 643)' if k>1 else 'one incident: a warning, drive no more of this zone before the log is read' if k else 'no knock: rules out more than %.1f a minute'%(ENOUGH/m)+('' if m>=ENOUGH else '; %.1f more minutes without an incident would rule out one a minute'%(ENOUGH-m))))
         if v=='not enough yet' and N:
             x,y=still(k,m,N,M); w=lambda q:'over 600' if q is None else '%.0f'%q if q>=10 else '%.1f'%q; print('   could say FEWER after %s more minutes in this zone without an incident, %s at half the old pace'%(w(x),w(y)))
         for e in ev: print('      %s at %.1f s: %d rpm, load %.2f, intake %d F'%e)

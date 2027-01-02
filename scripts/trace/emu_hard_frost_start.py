@@ -6,7 +6,8 @@ from multiprocessing import Pool
 H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,os.path.join(H,'..')]
 import defs,emu_editor_limits as M
 from emu_idle_whole_program import Idle,bits
-QUIET={'P0340','P0345','U0122','P0032','P0038','P0462','P2089','P2093','P0138'}
+QUIET={'P0616','P0340','P0345','U0122','P0032','P0038','P0462','P2089','P2093','P0138'}
+# P0616 = starter signal: the model turns the engine without one
 TEMP=(-20.,-10.,0.,20.); AT=(1,2,5,10,20,30,45,60,90,120); NAMES=('20.19e','20.19c','stock')
 def tables():
     """defined tables with a coolant axis whose cells at 32 F or colder differ between stock and 20.19e: name, axis there, stock, tune"""
@@ -24,6 +25,7 @@ def tables():
 def start(k):
     n,ect=k; c=Idle(n,1200.,start=ect); [c.hold(a,4,bits(ect)) for a in(0x6364,)]; c.hold(0x6552,1,1); o={}; cl=[None]
     def e(cc,t):
+        t-=c.t0
         if cl[0] is None and c.b(0x7452): cl[0]=t/1000
         if t%1000==0 and t//1000 in AT: o[t//1000]=(round(c.true),round(c.f(0x895C)),round(c.f(0x7E90),1),round(c.f(0x62DC)/.84,1),round(14.7/c.f(0x7310),1),round(c.f(0x7D94)/1000,1))
     c.run(120000,e); return k,o,cl[0],[q for q in c.said(0)],dict(c.e.bad)

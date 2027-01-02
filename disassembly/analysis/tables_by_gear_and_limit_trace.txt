@@ -1,0 +1,45 @@
+====================================================================================================================
+THE SAME IN 1ST AND 5TH GEAR, AT THE REV LIMIT AND AT TOP SPEED
+====================================================================================================================
+Date           : 2027-01-01 (Batch 65 row 470, corrections item 666)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/emu_what_tables_move_more.py gear1, gear5, revlimit, topspeed
+Builds on      : items 240, 497, 558, 662
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 470): which tables act only in some gear or at a limit?
+
+SHORT ANSWER: only "Speed Limiting B (Throttle)", the two rev limit numbers and two tip-in numbers. 1st and 5th gear use the same tables.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e in the whole running program. Every table or number with a definition, trouble code switches left out (316), is raised and lowered by a tenth of its largest value, one at a time. The highest and lowest value of the watched outputs is compared with an untouched copy. Stored ROM sums are corrected. Here: 1st gear 4600 rpm and 5th gear 4000 rpm at load 2.0; 6600 to 6800 rpm and back in 2nd; 215 to 245 km/h in 5th with the CAN network healthy (item 558).
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: top speed: between 228 and 230 km/h (141.6 to 142.8 mph) the plate goes from 96 to 34 %. "Speed Limiting B" raised by a tenth removes that.
+  "Speed Limiting A" does nothing here.
+- OBSERVED: in 1st gear no table of its own acts; "Target Boost Compensation (1st Gear) Speed Disable" is 0.
+- OBSERVED: rev limit: "Rev Limit (Fuel Cut)" and "Rev Limit On" are the same number under two names.
+- OBSERVED: with a silent network the pedal is limited from about 5000 rpm (item 558), which hid the speed limit in the first try.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- A tenth of the largest value is a lot for small cells of the same table.
+- Cylinder 1 is watched. Dead time and the tables of cylinders 2 to 4 therefore do not show; see item 668.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

@@ -1,0 +1,86 @@
+====================================================================================================================
+TABLES AND NUMBERS WITHOUT A DEFINITION WITH ONE SENSOR LOST
+====================================================================================================================
+Date           : 2027-01-01 (Batch 63 row 454, corrections item 646)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : 5857 changes one at a time with one of five sensors dead, scripts/trace/emu_undefined_levers_more.py faults (a list, 90 seconds), and scripts/trace/load_without_airflow_in_logs.py (needs the raw logs); neither has pass/fail checks
+Builds on      : items 300, 429, 467, 637
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 454): which of them set what the ECU uses in place of a lost sensor?
+
+SHORT ANSWER: four numbers. Without the airflow sensor load is pressure x 0.001751 - 0.0834; without the pressure sensor pressure is (load + 0.130) / 0.001653. On this car the first is right within
+7 % up to load 1.5 and below 4000 rpm, and 10 to 16 % too low in boost: the engine runs lean by that much. So no boost with an airflow code.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e at 4400 rpm / load 2.4. One sensor reads 0 V or 5 V for 6 s, then one change at a time, 0.3 s. Then the first formula was worked out from logged pressure and compared with logged load in 67 logs of 20.19
+to 20.19f: warm, pedal down, speed and pressure steady.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    air flow lost codes ['0'] [2.78, 13.33, 1.31, 17127.0, 96.38, 350.0, 63.45, 946.0, 13.54]
+    pressure lost codes ['0'] [2.4, 15.33, 1.27, 14298.25, 96.38, 350.0, 0.0, 946.0, 13.54]
+    intake air lost codes ['0'] [2.4, 15.71, 1.27, 14298.25, 96.38, 350.0, 63.45, 946.0, 13.54]
+    coolant lost codes ['0', '2'] [2.4, 15.33, 1.27, 14298.25, 96.38, 350.0, 63.45, 946.0, 13.54]
+    pedal 2 lost codes ['0', '2'] [2.4, 15.33, 1.27, 0.0, 30.32, 112.12, 65.62, -145.52, 13.54]
+    5857 changes tried, 25 move an output
+      0x0ACCA8 table air flow lost: mixture factor +0.03, pulse us +403.25 ; pressure lost: mixture factor +0.03, pulse us +348 ; intake air lost: mixture factor +0.03, pulse us +348 ; coolant lost: mixture factor +0.06, pulse us +690.5 ; pedal 2 lost: mixture factor +0.03 | 
+      0x0AD440 table air flow lost: pulse us -17127 ; pressure lost: pulse us -14298.2 ; intake air lost: pulse us -14298.2 ; coolant lost: pulse us -14298.2 | 
+      0x0AE7C4 table pedal 2 lost: plate +0.62 | 
+      0x0AF194 table pedal 2 lost: plate +0.85 | 
+      0x0AF1CC table pedal 2 lost: plate +2.32 | 
+      0x0AF764 table air flow lost: cam target +1.38 ; pressure lost: cam target +1.38 ; intake air lost: cam target +1.38 ; coolant lost: cam target +1.38 ; pedal 2 lost: cam target +1.38 | 
+      0x0C30D0 down  pressure lost: pulse us -70.25 | ('f32', ['0.130244', '0.130244', [('[61FC] = (([63F8] + **it**) / 0.001653)', 118656), ('returns 0x003190() or (([63F8] + **it**) / 0.001653)', 118656
+      0x0C30D4 down  pressure lost: mixture factor +0.37, pulse us +4120.5 | ('f32', ['0.001653', '0.001653', [('[61FC] = (([63F8] + 0.130244) / **it**)', 118656), ('returns 0x003190() or (([63F8] + 0.130244) / **it**)', 118656
+      0x0C30D4 up    pressure lost: mixture factor -0.14, pulse us -1546 | ('f32', ['0.001653', '0.001653', [('[61FC] = (([63F8] + 0.130244) / **it**)', 118656), ('returns 0x003190() or (([63F8] + 0.130244) / **it**)', 118656
+      0x0C312C down  air flow lost: load -0.29, timing +1.57, mixture factor -0.04, pulse us -2210.25 | ('f32', ['0.001751', '0.001751', [('[63F8] = max((([620C] * **it**) - 0.0834), 0)', 130630)]])
+      0x0C312C up    air flow lost: load +0.29, timing -1.73, mixture factor +0.02, pulse us +2075.25 | ('f32', ['0.001751', '0.001751', [('[63F8] = max((([620C] * **it**) - 0.0834), 0)', 130630)]])
+      0x0C3130 down  air flow lost: pulse us +71.25 | ('f32', ['0.0834', '0.0834', [('[63F8] = max((([620C] * 0.001751) - **it**), 0)', 130630)]])
+      0x0C3130 up    air flow lost: pulse us -71.25 | ('f32', ['0.0834', '0.0834', [('[63F8] = max((([620C] * 0.001751) - **it**), 0)', 130630)]])
+      0x0CBBD4 down  air flow lost: mixture factor -1.31, pulse us -16827 ; pressure lost: mixture factor -1.27, pulse us -13998.2 ; intake air lost: mixture factor -1.27, pulse us -13998.2 ; coolant lost: mixture factor -1.27, pulse us -13998.2 ; pedal 2 lost: mixture factor -1.27 | ('u8', ['0', '0', [('**it** = 1', 201404), ('returns **it**', 201404)]])
+      0x0CBBD4 up    air flow lost: mixture factor -1.31, pulse us -16827 ; pressure lost: mixture factor -1.27, pulse us -13998.2 ; intake air lost: mixture factor -1.27, pulse us -13998.2 ; coolant lost: mixture factor -1.27, pulse us -13998.2 ; pedal 2 lost: mixture factor -1.27 | ('u8', ['0', '0', [('**it** = 1', 201404), ('returns **it**', 201404)]])
+      0x0CBC70 up    coolant lost: mixture factor -0.1, pulse us -1124.5 | ('u16', ['1250', '1250', [('[67EC] >= **it**', 224902)]])
+      0x0CC288 down  coolant lost: mixture factor -0.01, pulse us -112.5 | ('f32', ['0.1', '0.1', [('[7A20] = **it** or 0.1', 224864), ('[7A38] = **it** or 0.1', 224902)]])
+      0x0CC288 up    coolant lost: pulse us +112.5 | ('f32', ['0.1', '0.1', [('[7A20] = **it** or 0.1', 224864), ('[7A38] = **it** or 0.1', 224902)]])
+      0x0D2D10 down  air flow lost: timing -4.4 ; pressure lost: timing -4.4 ; intake air lost: timing -4.4 ; coolant lost: timing -4.4 ; pedal 2 lost: timing -4.4 | ('f32', ['0', '0', [('[80C4] = min(([80C4] + **it**), 0)', 274864), ('returns min(([80C4] + **it**), 0) or table 0AE530', 274864)]])
+      0x0D2D30 down  air flow lost: timing -4.4 ; pressure lost: timing -4.4 ; intake air lost: timing -4.4 ; coolant lost: timing -4.4 ; pedal 2 lost: timing -4.4 | ('f32', ['0', '0', [('[80E8] = max(([80E8] - **it**), 0)', 275698), ('returns max(([80E8] - **it**), 0)', 275698)]])
+      0x0D617D down  pedal 2 lost: plate +1.09 | ('u8', ['1', '1', [('**it** = 0', 327168), ('**it** = 1', 327168)]])
+      0x0D617D up    pedal 2 lost: plate +1.09 | ('u8', ['1', '1', [('**it** = 0', 327168), ('**it** = 1', 327168)]])
+      0x0D668C down  pedal 2 lost: plate +0.97 | ('f32', ['0', '0', [('[8A64] = max(([8A64] - **it**), 0)', 340958)]])
+      0x0D9E5E down  air flow lost: cam target -13.54 ; pressure lost: cam target -13.54 ; intake air lost: cam target -13.54 ; coolant lost: cam target -13.54 ; pedal 2 lost: cam target -13.54 | ('u8', ['0', '0', [('**it** = 1', 403742), ('**it** = 2', 403742)]])
+      0x0D9E5E up    air flow lost: cam target -13.54 ; pressure lost: cam target -13.54 ; intake air lost: cam target -13.54 ; coolant lost: cam target -13.54 ; pedal 2 lost: cam target -13.54 | ('u8', ['0', '0', [('**it** = 1', 403742), ('**it** = 2', 403742)]])
+    67 logs; load worked out from pressure against logged load, middle (and the middle 80 %), rows; MAP = psi absolute
+      load 0.0 to 0.5 | 1000: +12 % (-5..+26) 16859 | 2000:  +7 % (-3..+17) 161911 | 3000:  +7 % (-4..+19) 54180 | 4000:  -8 % (-15..-2) 241
+      load 0.5 to 1.0 | 1000:  +6 % (-5..+15) 32502 | 2000:  +3 % (-4..+10) 265304 | 3000:  +5 % (-2..+10) 306586 | 4000:  -6 % (-14..+3) 1934 | 5000:  -5 % (-11..+0) 81
+      load 1.0 to 1.5 | 1000:  +1 % (-6..+7) 5309 | 2000:  +2 % (-4..+8) 54380 | 3000:  +1 % (-5..+10) 81272 | 4000:  -8 % (-15..-2) 1948 | 5000: -13 % (-16..-2) 80
+      load 1.5 to 2.0 | 2000:  -5 % (-8..-2) 1679 | 3000:  -2 % (-11..+2) 6434 | 4000: -16 % (-20..-11) 1150 | 5000: -14 % (-16..-9) 50
+      load 2.0 to 2.5 | 3000: -12 % (-16..-9) 1696 | 4000: -16 % (-21..-11) 412 | 5000: -10 % (-14..-7) 47
+      load 2.5 to 3.0 | 3000: -11 % (-15..-4) 591 | 4000: -11 % (-15..-7) 379 | 5000:  -9 % (-14..-5) 124
+      load 3.0 to 3.5 | 3000: -11 % (-15..-7) 107 | 4000: -10 % (-14..-7) 362 | 5000:  -7 % (-9..-3) 83
+      load 3.5 to 4.0 |
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 0x0C312C = 0.001751 and 0x0C3130 = 0.0834: load without the airflow sensor. 0x0C30D4 = 0.001653 and 0x0C30D0 = 0.130244: pressure without the pressure sensor.
+- OBSERVED: with the pressure sensor lost, duty is 0 and the pedal limit does not change. With one pedal sensor lost the plate goes to 30 % and the torque request falls.
+- OBSERVED: coolant lost counts as hot: 0x0CC288 (extra fuel of a hot engine, 0.1) acts then, after 0x0CBC70 = 1250 passes.
+- OBSERVED: flipping byte 0x0CBBD4 at this point takes the fuel away. It is 0 in every file: leave it.
+- INFERRED: fuel follows load, so load 10 to 16 % too low means a mixture that much leaner. Closed loop cannot repair it at high load.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The comparison needs no knowledge of what the injectors do, but it trusts the logged airflow, which has its own error (items 581 to 584).
+- Whether the throttle is also limited after some time with an airflow code was settled in items 300 and 467, not here.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

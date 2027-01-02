@@ -1,0 +1,62 @@
+====================================================================================================================
+SIGNS OF A SLOW FRONT SENSOR IN THE LOGS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 71 row 520, corrections item 715)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/front_sensor_swing_in_logs.py (raw logs, not in the repo; a list, no pass/fail checks)
+Builds on      : items 689, 705
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 520): does AFC swing at steady cruise, and has it grown?
+
+SHORT ANSWER: no growth from May to December. AFC moves by 3 to 5 % within 5 s of steady cruise in every tune, two or three times around its middle. There is no sign of a front sensor getting slower.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+All logs: warm, closed loop, 5 s with the pedal within 2 points, rpm within 200 and airflow within 20 %. Folders with at least 15 such windows.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    folder | windows of 5 s | AFC peak to peak %: median, 90 % | crossings of the mean in 5 s: median | windows over 6 % with 4 or more crossings
+    5-28 20.15                      16 | 3.1 7.0 | 3 | 6.2 %
+    5-30 20.16                      17 | 2.4 3.9 | 4 | 0.0 %
+    6-3 20.17                       28 | 3.5 7.0 | 3 | 10.7 %
+    7-12 20.18                      82 | 3.9 7.8 | 2 | 3.7 %
+    7-17 2 20.18a                   24 | 5.1 8.6 | 2 | 8.3 %
+    7-17 20.18a                     22 | 4.7 7.8 | 2 | 18.2 %
+    7-18 20.18a                     30 | 3.1 9.4 | 2 | 3.3 %
+    8-2 20.19c                     111 | 3.1 5.5 | 2 | 2.7 %
+    8-4 20.19c                      15 | 3.9 6.2 | 2 | 6.7 %
+    8-4 2 20.19c                    20 | 4.7 8.6 | 2 | 5.0 %
+    8-14 weekend 20.19c             34 | 3.9 6.2 | 2 | 2.9 %
+    11-20 20.19c                    31 | 3.1 7.0 | 1 | 3.2 %
+    12-9 20.19e                     52 | 3.9 6.2 | 3 | 5.8 %
+    12-31 20.19f                    33 | 3.1 4.7 | 2 | 3.0 %
+    all, 0 to 10 g/s: 63 windows, median 4.7 %, 90 % 8.6 %
+    all, 10 to 20 g/s: 144 windows, median 3.5 %, 90 % 7.0 %
+    all, 20 to 40 g/s: 281 windows, median 3.9 %, 90 % 6.2 %
+    all, 40 to 99 g/s: 27 windows, median 3.9 %, 90 % 7.0 %
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, median peak to peak: 3.1 (20.15), 2.4, 3.5, 3.9 (20.18), 5.1 and 4.7 and 3.1 (20.18a), 3.1 to 4.7 (20.19c), 3.9 (20.19e, 9 December), 3.1 % (20.19f, 31 December).
+- OBSERVED: windows with over 6 % and four or more swings: 0 to 18 %, 3 to 6 % in December.
+- OBSERVED: no pattern with airflow: 4.7 % under 10 g/s, 3.5 to 3.9 % above.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- There is no log with a new sensor, so "normal" is not known. Only change over time can be seen.
+- AFC is logged in steps of 0.78 %, and the road is never as steady as the model of item 705. The numbers of the two cannot be compared.
+- 515 windows in all, 15 to 111 a folder.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

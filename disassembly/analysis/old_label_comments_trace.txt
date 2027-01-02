@@ -1,0 +1,45 @@
+====================================================================================================================
+LABEL COMMENTS THAT STILL SAY "NOT DECODED"
+====================================================================================================================
+Date           : 2027-01-01 (Batch 64 row 462, corrections item 656)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : read from bytes: 0x015AD2 (148 instructions, emulator not needed); the rest from the items that answered them
+Builds on      : items 108, 114, 120, 140, 146, 156, 222, 228, 322, 389, 399, 424, 427, 440
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 462): comments written early say "not decoded" or "meaning not known". Which are answered by now?
+
+SHORT ANSWER: fifteen comments are completed. One new answer came with it: bit 1 of frame 0x600 is a lamp for economical driving. It is set after light driving has lasted for 20 calls.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Every comment in decoded_labels.json with such words was compared with the later items and the census. 0x015AD2 was read in full.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 0x015AD2: window = speed under 107 km/h (0x0C1590), rpm under 0x0AAA0C(speed) = 5000 to 3500, load under 0x0AAA20(rpm) = 0.8 to 1.0, 0.2 at 4400 rpm.
+- OBSERVED: outside the window [5D24] := 20 (0x0C1496) and the flag [5D8A] is 0. Inside it counts down; at 0 the flag is 1 (015BA4..015BB6).
+- OBSERVED: [5D84] = 1 needs also: manual gearbox [65C5], ignition on, cruise main button off (015BC0..015BE0), and a unit that asks for it: [5EDE] not 0 or [5ED9] = 3.
+- INFERRED: an economy lamp. Whether this car's dash has one is not known.
+- Completed: functions 0x02EF0C, 0x034488, 0x038E30, 0x0578CE, 0x09083C, 0x0908B6, 0x015AD2, 0x00A638; cells [7484], [7D68], [6458], [972C], [972D], [76D4], [8EDC].
+- OBSERVED: 0x00FACA never returns (item 399), so the path in 0x047C40 that calls it ends there: the open point in the comment of 0x034488 is closed.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Comments on diagnostic counters 0x02B68E, 0x02B7C0 and the message flag [5DBC] stay open: nothing in the tune depends on them.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Comments of fifteen labels completed (decoded_labels.json, ImportAE5L600L.java).

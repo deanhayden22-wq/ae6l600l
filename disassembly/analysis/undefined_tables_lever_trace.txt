@@ -1,0 +1,75 @@
+====================================================================================================================
+WHICH TABLES WITHOUT A DEFINITION MOVE THE ENGINE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 62 row 442, corrections item 636)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : 823 tables raised in memory one at a time in the running whole program, four states, scripts/trace/emu_undefined_tables_lever.py (a list, no pass/fail checks; half a minute)
+Builds on      : items 369, 370, 451, 635
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 442): items 369 and 370 say what feeds the 947 undefined tables. How much does each matter for timing, fuel, throttle, boost and cam?
+
+SHORT ANSWER: thirteen of 823 move something within half a second when raised by a tenth. At 4400 rpm and load 2.4 only three act:
+warm-up fuel (2 %), the cam target and a cut pattern. The rest are idle air, idle timing, warm-up fuel and the pedal scale. So no undefined table is a missing lever for power.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e runs at 2800 rpm / load 1.0, 4400 rpm / load 2.4, warm idle and idle at 20 C coolant (with the small engine model of item 482's idle
+work). In a copy every cell of one table is raised by a tenth of its largest value, and nine outputs are compared after 0.5 s.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    823 tables tried, 123 left out (zeros)
+    13 move an output within half a second
+      0x0AB0B8 2 values 0.2031 to 1 | read by 0x0BB9EA pedal_speed_limit_factor
+           2800/1.0: torque request +13.16, boost target mm +59.2
+      0x0AB134 10 values 0 to 100 | read by 0x0BB5C8 pedal_percent_calc
+           2800/1.0: torque request +13.16, boost target mm +59.2 ; idle warm: load +0.3, timing -4.47, mixture factor +0.4, pulse us +1605.5, plate +6.83, torque request +106.4, duty +75, boost target mm +203.35, cam target +4.12 ; idle 20 C: load +0.16, timing +15.02, mixture factor +1.18, pulse us +2649.75, plate +6.42, torque request +103.01, duty +75, boost target mm +169.35, cam target +19.07
+      0x0ACB68 x16 | 0.25 to 3.4 | `[6350]` coolant_temp | `0x030C38` transient_residual_writer | `[73B8]`, `[73B4]`
+           idle warm: mixture factor +0.03
+      0x0ACCA8 x13 | -0.2998 to 2 | `[73EC]` | `0x030F02` | `[73F0]`, `[7418]`
+           2800/1.0: mixture factor +0.02, pulse us +108.25 ; 4400/2.4: mixture factor +0.02, pulse us +202.25 ; idle warm: mixture factor +0.06, pulse us +85.25 ; idle 20 C: mixture factor +0.63, pulse us +1113.75
+      0x0AD440 x9 | 0 to 255 | worked out in the code | `0x03C516` torque_cut_pattern_flags | `[7D08]` torque_cut_pattern_7D08, `[7D0A]`
+           2800/1.0: pulse us -5676.75 ; 4400/2.4: pulse us -14298.2 ; idle warm: pulse us -1230.75 ; idle 20 C: pulse us -1943.75
+      0x0AD82C 3x16 | 1 to 12.11 | `[6350]` coolant_temp x `[620C]` manifold_pressure | `0x030C38` transient_residual_writer | `[73BC]`, `[73B4]`
+           idle warm: mixture factor +0.01
+      0x0AE3A8 3x9 | -4.531 to 5.938 | worked out in the code x worked out in the code | `0x040528` idle_ign_offset_7F74_calc | idle timing `[7F74]`; not reached by the random runs, live by hand trace (`timing_04052
+           idle 20 C: timing +0.59
+      0x0AE418 2x9 | -8.594 to 6.562 | `[6624]` rpm and `[6630]` rpm_lag_6630 x `[895C]` idle_speed_target_final | `0x040528` idle_ign_offset_7F74_calc | `[7F9C]`, `[7F74]` idle_ign_offset_7F74
+           idle warm: timing +0.94
+      0x0AF074 6x8 | 0 to 1.281 | `[7FBC]` integ_7FBC and `[8000]` ramp_out_8000 x `[895C]` idle_speed_target_final | `0x053ED8` idle_air_timing_term | `[8B00]`, `[8B04]`
+           idle 20 C: timing -0.49, mixture factor +0.01, pulse us +73.75
+      0x0AF194 5 values 1 to 1.44 | read by 0x0BD7C0 idle_air_plate_8798
+           idle warm: mixture factor +0.02, pulse us +89.5 ; idle 20 C: timing -1.25, mixture factor +0.03, pulse us +167.5, plate +0.59
+      0x0AF1CC 24 values 0.21 to 23.15 | read by 0x0BD7C0 idle_air_plate_8798
+           idle warm: load +0.1, mixture factor +0.16, pulse us +548.25, plate +2.07 ; idle 20 C: load +0.07, timing -3.08, mixture factor +0.2, pulse us +627.5, plate +2.3
+      0x0AF398 208 values 4.59 to 1207 | read by 0x0BD7C0 idle_air_plate_8798
+           idle warm: load +0.02, mixture factor +0.03, pulse us +126 ; idle 20 C: timing -0.53, mixture factor +0.01, pulse us +78.75
+      0x0AF764 16 values 1 to 1 | read by 0x062C42 cam_target_from_maps
+           2800/1.0: cam target +1.49 ; 4400/2.4: cam target +1.38
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 0x0AB134 and 0x0AB0B8 are steps of the pedal scale: raising them raises pedal, torque request and throttle.
+- OBSERVED: 0x0AF764 moves the cam target, 1.4 to 1.5 degrees for a tenth.
+- OBSERVED: 0x0ACCA8 and 0x0ACB68, 0x0AD82C move warm-up and transient fuel by 1 to 6 %, and up to 60 % at 20 C for 0x0ACCA8.
+- OBSERVED: 0x0AE3A8, 0x0AE418, 0x0AF074, 0x0AF194, 0x0AF1CC, 0x0AF398 are idle air and idle timing.
+- OBSERVED: 0x0AD440 is a pattern of cylinders to cut. Raised, it cuts injectors, because its bytes are bit patterns: not a number to raise.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- A table that acts only in a fault, at start, during a press or after some seconds does not show. Knock and boost control tables with a slow
+  answer can be missed.
+- 123 tables hold only zeros and were not tried. A tenth is a small step: a limit further away does not show.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

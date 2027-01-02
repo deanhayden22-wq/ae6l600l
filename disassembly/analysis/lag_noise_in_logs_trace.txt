@@ -1,0 +1,49 @@
+====================================================================================================================
+AIRFLOW NOISE AND A SHORTER LOAD LAG
+====================================================================================================================
+Date           : 2027-01-02 (Batch 72 row 526, corrections item 721)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/lag_noise_in_logs.py (raw logs, not in the repo; a list, no pass/fail checks)
+Builds on      : items 689, 710
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 526): what would a shorter lag cost in uneven timing?
+
+SHORT ANSWER: little: logged airflow is so steady that timing would scatter by 0.04 to 0.07 degrees in place of 0.03 with two to four times the number, and by 0.14 without any lag.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+24,021 steady stretches of 15 rows from the logs of 20.19c, e and f. The scatter comes from the differences between rows. What a lag lets through is calculated, and turned into timing with the 20.19e map.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    24021 steady stretches of 15 rows
+    psi absolute | stretches | load | scatter of load, median and 90 % | timing per 0.1 load | scatter of timing (one standard deviation) with k 0.09 0.18 0.36 1.0
+    vacuum under 8 psi absolute | 10548 | 0.46 | 0.004 0.006 | 0.74 | 0.01 0.01 0.01 0.03
+    8 to 13 | 11563 | 0.83 | 0.006 0.010 | 1.99 | 0.03 0.04 0.06 0.13
+    13 to 18 | 1888 | 1.16 | 0.009 0.018 | 1.56 | 0.03 0.04 0.07 0.14
+    18 to 24 | 21 | 1.64 | 0.010 0.019 | 0.44 | 0.01 0.01 0.02 0.04
+    over 24 | 1 too few
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, scatter of load: 0.004 at load 0.46, 0.006 at 0.83, 0.009 at 1.16, 0.010 at 1.64. At most one stretch in ten has more than twice that.
+- CALCULATED, timing at 8 to 13 psi absolute, where the map is steepest: 0.03 degrees now, 0.04 with 0.18, 0.06 with 0.36, 0.13 without lag.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Steady boost is rare in the logs: 21 stretches from 18 to 24 psi absolute and one above. Nothing is said about high boost.
+- The logged airflow may already be smoothed. Pulsing faster than the log cannot be seen in it.
+- The gain is small too (item 711), so there is still no reason for the edit.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

@@ -1,0 +1,53 @@
+====================================================================================================================
+THE 123 TABLES THAT HOLD ONLY ZEROS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 72 row 524, corrections item 719)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/zero_tables_filled.py (292 tries in seven states; a list, no pass/fail checks)
+Builds on      : items 114, 634, 644
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 524): what would each of them do if it were filled?
+
+SHORT ANSWER: 119 of the 123 do nothing in any of the seven states. Four act: a fuel limit, an idle air floor, a throttle adder and a timing term. None is a useful lever: each only has a side that adds throttle, takes timing or takes fuel.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+All cells of one table filled with 5 % and 25 % of the range of its cells (5 % below zero too where the cell can be negative; 0.1, 5 and -0.1 for float tables), 20.19e in memory. States: 2800 rpm and load 1.0, 4400 and 2.4, idle at 90 and 20 C,
+a pedal press with a lift at 85 and 20 C, and the first seconds of a start at 20 C.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    123 tables of zeros, 292 tries
+    4 tables move an output
+    0AD154 -0.05 | 29491 | 2800/1.0: mixture factor -0.4, pulse us -2047 ; idle warm: mixture factor -0.4, pulse us -452.75 ; idle 20 C: mixture factor -0.4, pulse us -872.25 ; press and lift 85 C: mixture factor -0.4, pulse us -3194.5 ; press and lift 20 C: mixture factor -0.4, pulse us -2347.25 ; start at 20 C: mixture factor -0.4, pulse us -188.75
+    0AE170 -0.05 | -0.1 | 2800/1.0: timing -9.3 ; 4400/2.4: timing -14.6 ; idle warm: timing -0.63 ; idle 20 C: timing -1.93, mixture factor +0.02, pulse us +126.25 ; press and lift 85 C: timing -9.16 ; press and lift 20 C: timing -9.16 ; start at 20 C: load +0.15, timing -10.34, mixture factor +0.27
+    0AE88C 0.05 | 3277 | idle warm: load +0.1, timing -9.81, mixture factor +0.16, pulse us +562.25, plate +2.1
+    0AE88C 0.25 | 16384 | idle warm: load +0.43, timing -11.2, mixture factor +0.5, pulse us +2562.5, plate +11.81, boost target mm +16.95 ; idle 20 C: plate +5.62 ; press and lift 85 C: plate +7.28 ; press and lift 20 C: plate +6.13 ; start at 20 C: load +0.2, timing -8.24, mixture factor +0.16, plate +5.71
+    0AF37C 0.05 | 3277 | idle warm: load +0.3, timing -3.01, mixture factor +0.36, pulse us +1605.75, plate +6.56, boost target mm -26.78 ; idle 20 C: load +0.19, timing -2.73, mixture factor +1.07, pulse us +2869, plate +6.38, boost target mm -51 ; press and lift 85 C: mixture factor -0.01, plate +6.25 ; press and lift 20 C: plate +6.25 ; start at 20 C: load +0.17, timing -6.05, pulse us +673.5, plate +6.89
+    0AF37C 0.25 | 16384 | idle warm: load +0.63, timing -3.18, mixture factor +0.48, pulse us +4156.75, plate +31.56, boost target mm -32 ; idle 20 C: load +0.54, timing -4.05, mixture factor +4.89, pulse us +12444.5, plate +31.53, boost target mm -51 ; press and lift 85 C: mixture factor -0.01, plate +31.25 ; press and lift 20 C: plate +31.25 ; start at 20 C: load +0.36, timing +1.4, mixture factor -0.19, pulse us -2320, plate +32.35
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, 0x0AD154: -0.4 takes 0.4 off the mixture factor in every state but the 4400 rpm one. Above zero it does nothing. It is the upper limit of a transient fuel term that otherwise only takes fuel away.
+- OBSERVED, 0x0AE170: -0.1 takes 9 to 15 degrees of timing in all driving states. It is added again and again to [8024], with 0 as the upper limit (item 114).
+- OBSERVED, 0x0AE88C: a floor for the idle air by coolant. Filled, the plate opens by 2 to 12 points at idle.
+- OBSERVED, 0x0AF37C: throttle by torque request and rpm. Filled, the plate opens by 6 to 32 points at idle and after a lift.
+- OBSERVED: all four are 0 in stock too.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Faults, high ground, limiters and launch control were not run, so "nothing" holds for the seven states only.
+- All cells were filled at once.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

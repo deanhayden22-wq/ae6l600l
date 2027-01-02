@@ -54,7 +54,14 @@ BAD={'checksum':bytes(BASE[:TIP])+bytes([BASE[TIP]^1])+bytes(BASE[TIP+1:]),
  'deadshape':ed(lambda r:lat(r,lambda v,i,j:1.2 if i==3 else v)),
  'deadbig':ed(lambda r:lat(r,lambda v,i,j:v+.35)),
  'deadsize':ed(lambda r:lat(r,lambda v,i,j:v*.25)),
- 'halfswap':None}
+ 'halfswap':None,'selftest':None}
+def quest(a):
+    """one self-test table of item 644 with its largest cell a tenth higher"""
+    import emu_undefined_tables_lever as L
+    def g(r):
+        for p,b in L.raised(BASE,a): r[p:p+len(b)]=b
+    return ed(g)
+BAD['selftest']=quest(0xAB73C)
 def half():
     r=bytearray(SW.swap('f124')); r[0xCBE0C:0xCBE10]=BASE[0xCBE0C:0xCBE10]; t=D.get('Injector Latency_'); r[t.address:t.address+30]=BASE[t.address:t.address+30]; return fix(r)
 BAD['halfswap']=half()
@@ -62,7 +69,8 @@ def three(r):
     for n in('Sport','Sport Sharp','Intelligent'):
         t=D.get('Requested Torque (Accelerator Pedal) SI-DRIVE '+n); w=t.byte_length//t.n_cells; r[t.address+w*(15*3+9):t.address+w*(15*3+10)]=bytes(w)
 BAD['zero']=ed(three)
-ALSO={'twin':{'fourmaps'},'injectors':{'deadtime','feed'},'p0108':{'dutywith','feed'},'lowtarget':{'dutywith'},'column':{'dutywith'},'deadsize':{'deadbig'},'deadshape':{'deadbig'}}
+BAD['oddcell']=tab('Target Boost_',lambda x,y,v:v-4 if x==300 and y==4000 else v)   # 4 psi too low in one cell, as a typing error would be
+ALSO={'oddcell':{'dutywith'},'maf':{'oddcell'},'zero':{'oddcell'},'twin':{'fourmaps'},'injectors':{'deadtime','feed'},'p0108':{'dutywith','feed'},'lowtarget':{'dutywith'},'column':{'dutywith'},'deadsize':{'deadbig'},'deadshape':{'deadbig'},'selftest':{'unnamed'}}
 def four(r=None):
     a=bytearray(BASE)
     for n in('Primary Cruise','Primary Non-Cruise','Reference Cruise (AVCS related)','Reference Non-Cruise (AVCS related)'):
@@ -92,4 +100,6 @@ if __name__=='__main__':
     R={os.path.basename(f)[:-4].replace('AE5L600L 20g ',''):[k for l,k,_ in C.check(open(f,'rb').read(),BASE) if l=='TRAP'] for f in sorted(glob.glob(os.path.join(C.ROOT,'rom','AE5*.bin')))}
     for k,v in R.items(): print('   rev',k,v)
     say('C6',all('checksum' not in v and 'axis' not in v and 'maf' not in v for v in R.values()),'%d tune files read, no checksum, axis or airflow curve trap in any'%len(R))
+    mi=['0x%06X'%a for a in C.SELFTEST if 'selftest' not in {k for _,k,_ in C.check(quest(a),BASE)}]; say('C7',not mi,'each of the %d self-test tables (item 644) is seen when changed; missed: %s'%(len(C.SELFTEST),mi))
+    u=[k for k,v in R.items() if 'selftest' in v]; g={k:v for k,v in R.items() if '20.19g' in k or '20.19f' in k}; say('C8',not u and all('unnamed' not in v for v in g.values()),'no tune file changes them; 20.19f and 20.19g give no false alarm for unnamed bytes: %s'%g)
     print('ALL PASS' if all(ok) else 'FAIL',len(ok)); sys.exit(not all(ok))

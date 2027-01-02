@@ -1,0 +1,101 @@
+====================================================================================================================
+THE HEALTH CHECK WITH THE NEW VALUES
+====================================================================================================================
+Date           : 2027-01-02 (Batch 76 row 562, corrections item 757)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/health_check.py (13 values, tested on 12 days left out one by one and on the older drives)
+Builds on      : items 749, 752, 755
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 562): can the one tool find what tonight needed six scripts for?
+
+SHORT ANSWER: yes. It now also gives the air past the throttle and the difference of the two lambda sensors. All five drives since 20 November get a LOOK for the air, both June leak drives too, and no drive from May or from 21 June to August.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Two values added to the eleven of item 749. Normal for the air past the throttle is the range of the 20 drives of May and of 21 June to August, not that of the winter drives.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    12 days
+    | AFC + AFL at 2 to 5 g/s, % | 2.3 | -2.3 to 3.1 | 12 |
+    | AFC + AFL at 8 to 13 g/s, % | 0.8 | -3.1 to 4.7 | 12 |
+    | AFC + AFL at 24 to 33 g/s, % | -1.6 | -3.1 to 0.0 | 12 |
+    | AFC + AFL at 38 to 55 g/s, % | -1.6 | -3.1 to 0.8 | 12 |
+    | warm idle, rpm | 803.4 | 802.8 to 807.5 | 12 |
+    | warm idle, airflow g/s | 3.8 | 3.6 to 5.2 | 12 |
+    | warm idle, throttle % | 4.1 | 2.0 to 5.5 | 12 |
+    | warm idle, timing deg | 12.2 | 12.0 to 13.0 | 12 |
+    | wideband AFR in closed loop at 24 to 33 g/s | 14.5 | 14.3 to 14.6 | 12 |
+    | air past the throttle, g/s (0 in May and from 21 June to August) | 0.0 | -0.1 to 0.4 | 20 |
+    | wideband minus front sensor in closed loop, AFR | 0.1 | -0.0 to 0.1 | 12 |
+    | load at the same pressure, under 10 psi absolute, % | 0.1 | -0.9 to 1.3 | 12 |
+    | load at the same pressure, 10 to 16 psi absolute, % | 0.0 | -0.9 to 2.0 | 12 |
+    day left out 11-20 20.19c : 13 values, LOOK at past 1.4
+    day left out 11-24 20.19e : 13 values, LOOK at past 1.6
+    day left out 11-28 20.19e : 13 values, LOOK at past 1.2
+    day left out 12-31 20.19f : 13 values, LOOK at past 1.8
+    day left out 12-9 20.19e : 13 values, LOOK at trim1 -3.1, past 1.8
+    day left out 7-29 20.19c : 13 values, all ok
+    day left out 8-14 weekend 20.19c : 13 values, all ok
+    day left out 8-2 20.19c : 13 values, all ok
+    day left out 8-22 20.19c : 13 values, all ok
+    day left out 8-4 2 20.19c : 13 values, LOOK at trim0 -2.3, idle air 5.2, idle plate 5.5
+    day left out 8-4 20.19c : 13 values, LOOK at load_hi 2.2
+    day left out 8-8 20.19c : 13 values, all ok
+    older drive 5-10 20.11 : 0 values, all ok
+    older drive 5-11 20.11 : 0 values, all ok
+    older drive 5-17 20.12 : 0 values, all ok
+    older drive 5-22 20.13 : 0 values, all ok
+    older drive 5-23 20.14 : 0 values, all ok
+    older drive 5-25 20.15 : 0 values, all ok
+    older drive 5-26 20.15 : 0 values, all ok
+    older drive 5-28 20.15 : 13 values, trim0 -4.7
+    older drive 5-30 20.16 : 13 values, trim0 -4.7
+    older drive 6-13 17a leak fix : 13 values, trim0 -11.7, idle plate 0.4, past 2.9, load_lo 3.3
+    older drive 6-15 : 8 values, past 2.2, load_lo 3.8
+    older drive 6-3 20.17 : 13 values, all ok
+    older drive 6-5 20.17a : 13 values, all ok
+    older drive 7-12 20.18 : 13 values, all ok
+    older drive 7-15 20.18a : 13 values, lam 13.9
+    older drive 7-16 20.18a : 13 values, trim0 -3.9, idle rpm 915.8
+    older drive 7-17 2 20.18a : 13 values, all ok
+    older drive 7-17 20.18a : 13 values, all ok
+    older drive 7-18 20.18a : 13 values, trim0 4.7
+    older drive 7-19 20.19 : 13 values, all ok
+    older drive 7-26 20.19b : 13 values, idle air 5.6, idle plate 5.9
+
+    ok    AFC + AFL at 2 to 5 g/s, %                                     3.1   normal -2.3 to 3.1
+    ok    AFC + AFL at 8 to 13 g/s, %                                    0.0   normal -3.1 to 4.7
+    ok    AFC + AFL at 24 to 33 g/s, %                                   0.0   normal -3.1 to 0.0
+    ok    AFC + AFL at 38 to 55 g/s, %                                  -2.3   normal -3.1 to 0.8
+    ok    warm idle, rpm                                               806.0   normal 802.8 to 807.5
+    ok    warm idle, airflow g/s                                         3.8   normal 3.6 to 5.2
+    ok    warm idle, throttle %                                          2.0   normal 2.0 to 5.5
+    ok    warm idle, timing deg                                         12.5   normal 12.0 to 13.0
+    ok    wideband AFR in closed loop at 24 to 33 g/s                   14.6   normal 14.3 to 14.6
+    LOOK  air past the throttle, g/s (0 in May and from 21 June to August)     1.8   normal -0.1 to 0.4
+    ok    wideband minus front sensor in closed loop, AFR                0.1   normal -0.0 to 0.1
+    ok    load at the same pressure, under 10 psi absolute, %            1.3   normal -0.9 to 1.3
+    ok    load at the same pressure, 10 to 16 psi absolute, %            0.7   normal -0.9 to 2.0
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, air past the throttle: 20 November 1.4, 24 November 1.6, 28 November 1.2, 9 December 1.8, 31 December 1.8, 13 June 2.9, 15 June 2.2: LOOK. All other drives with enough rows: ok.
+- OBSERVED, 31 December: 12 of 13 values ok. Item 749 had called that drive all ok; it did not have this value.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The reference for the air is the throttle body as it was in summer.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

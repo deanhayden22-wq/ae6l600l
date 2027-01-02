@@ -217,7 +217,7 @@ and coolant at 60 or more. It reads the real engine speed, not the patched one. 
 
 After any rev cut, the launch limit included, being back under the resume speed is not enough. The cut also
 stays on until manifold pressure is under "Rev Limit Fuel Resume (Boost)" (`0x0CC518`), 1260 mmHg = 9.67 psi
-boost, the same in stock and in every ROM here (`0x03B72C`; byte `[7CB8]`). Seen in the code and in the emulator,
+boost, the same in stock and in every ROM here (`0x03B72C`; byte `[7CB8]`). The cut itself comes 1 to 5 ms after the limit (item 716). Seen in the code and in the emulator,
 not looked for in a log.
 
 ## When launch control works, on one page (item 454)

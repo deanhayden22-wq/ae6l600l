@@ -1,0 +1,70 @@
+====================================================================================================================
+HOW FAST LEARNED FUEL GOES BACK AFTER A REPAIR
+====================================================================================================================
+Date           : 2027-01-02 (Batch 74 row 545, corrections item 740)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/learned_fuel_goes_back.py (11 runs, engine model of item 287; a list, no pass/fail checks)
+Builds on      : items 116, 538, 725
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 545): is clearing needed after a repair, or is a normal drive enough?
+
+SHORT ANSWER: each of the four airflow cells needs about two minutes of its own closed loop to forget +22 %, and under a minute for +10 %. The cell over 40 g/s, the one full pedal uses, is rarely visited. So clear it, or pulls stay up to 15 % rich.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+All four learned cells are set to +22 or +10 % in a healthy engine, which then runs at one airflow for up to five minutes, and then a full pull.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    FULL PEDAL AT ONCE: learned, AFC, AFL, lambda
+      +0 %: +0.0 +0.0 0.811
+      +10 %: +0.0 +8.0 0.751
+      +22 %: +0.0 +17.6 0.691
+    idle air, 850 rpm, learned +22 % (cells [22.0, 22.0, 22.0, 22.0])
+       s, AFC, AFL, lambda: [(10, -21.3, 21.1, 0.974), (30, -17.6, 17.4, 0.974), (60, -12.1, 11.9, 0.974)]
+       half gone after 65 s, nine tenths after 113 s; cells then [2.1, 22.0, 22.0, 22.0]; full pedal AFC +0.0 AFL +17.5 lambda 0.674
+    cruise 10 g/s, 2000 rpm, learned +22 % (cells [22.0, 22.0, 22.0, 22.0])
+       s, AFC, AFL, lambda: [(10, -21.1, 21.1, 0.991), (30, -17.4, 17.4, 0.992), (60, -11.9, 11.9, 0.991)]
+       half gone after 65 s, nine tenths after 113 s; cells then [22.0, 2.1, 22.0, 22.0]; full pedal AFC +0.0 AFL +17.5 lambda 0.693
+    cruise 28 g/s, 2800 rpm, learned +22 % (cells [22.0, 22.0, 22.0, 22.0])
+       s, AFC, AFL, lambda: [(10, -21.1, 21.1, 0.987), (30, -17.4, 17.4, 0.987), (60, -11.9, 11.9, 0.987)]
+       half gone after 65 s, nine tenths after 113 s; cells then [22.0, 22.0, 2.1, 22.0]; full pedal AFC +0.0 AFL +17.5 lambda 0.691
+    cruise 43 g/s, 4000 rpm, learned +22 % (cells [22.0, 22.0, 22.0, 22.0])
+       s, AFC, AFL, lambda: [(10, -21.1, 21.1, 0.985), (30, -17.4, 17.4, 0.985), (60, -11.9, 11.9, 0.985)]
+       half gone after 65 s, nine tenths after 113 s; cells then [22.0, 22.0, 22.0, 2.1]; full pedal AFC +0.0 AFL +2.1 lambda 0.794
+    idle air, 850 rpm, learned +10 % (cells [10.0, 10.0, 10.0, 10.0])
+       s, AFC, AFL, lambda: [(10, -9.2, 9.0, 0.974), (30, -5.5, 5.3, 0.974), (60, -0.4, 0.4, 0.973)]
+       half gone after 32 s, nine tenths after 54 s; cells then [0.4, 10.0, 10.0, 10.0]; full pedal AFC +0.0 AFL +7.8 lambda 0.734
+    cruise 10 g/s, 2000 rpm, learned +10 % (cells [10.0, 10.0, 10.0, 10.0])
+       s, AFC, AFL, lambda: [(10, -8.8, 8.8, 0.991), (30, -5.1, 5.1, 0.992), (60, -0.7, 0.7, 0.99)]
+       half gone after 31 s, nine tenths after 52 s; cells then [10.0, 0.7, 10.0, 10.0]; full pedal AFC +0.0 AFL +7.9 lambda 0.754
+    cruise 28 g/s, 2800 rpm, learned +10 % (cells [10.0, 10.0, 10.0, 10.0])
+       s, AFC, AFL, lambda: [(10, -8.8, 8.8, 0.987), (30, -5.1, 5.1, 0.987), (60, -0.8, 0.8, 0.986)]
+       half gone after 31 s, nine tenths after 52 s; cells then [10.0, 10.0, 0.8, 10.0]; full pedal AFC +0.0 AFL +7.9 lambda 0.751
+    cruise 43 g/s, 4000 rpm, learned +10 % (cells [10.0, 10.0, 10.0, 10.0])
+       s, AFC, AFL, lambda: [(10, -8.8, 8.8, 0.985), (30, -5.1, 5.1, 0.985), (60, -0.9, 0.9, 0.985)]
+       half gone after 31 s, nine tenths after 52 s; cells then [10.0, 10.0, 10.0, 0.9]; full pedal AFC +0.0 AFL +0.9 lambda 0.804
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: AFC takes the error out within seconds, so cruise is right at once.
+- OBSERVED: AFL falls by about 1.8 points in 10 s, at every airflow the same. +22 % is down to 2.1 % after 113 s, +10 % to 0.9 or less after 60 s.
+- OBSERVED: only the cell of that airflow moves. After two minutes at idle, 10 or 28 g/s full pedal still gets +17.5 % and lambda 0.67 to 0.69. After two minutes at 43 g/s +2.1 % and 0.794.
+- OBSERVED, full pedal at once: +17.6 % and 0.691 with +22 % learned, +8.0 % and 0.751 with +10 %, 0.811 when right.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The model follows at once. On the car AFL learns only in steady running and under 70 C intake air (items 116, 149), so it takes longer.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

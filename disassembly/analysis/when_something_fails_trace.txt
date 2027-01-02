@@ -1,0 +1,43 @@
+====================================================================================================================
+ONE PAGE: WHAT THE CAR DOES WHEN SOMETHING FAILS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 73 row 538, corrections item 733)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/when_something_fails.py (checks items, codes and RAM cells of the page; PASS)
+Builds on      : items 300, 469, 487, 694 to 732
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 538): where does one look first when the car does something odd?
+
+SHORT ANSWER: in the new page docs/when-something-fails.md: from what is seen to the likely cause, what looks like a fault and is none, and what is needed after the repair.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Collected from finished items. The script checks that every item it cites exists, that every code has a record in the ROM and is switched on in the tune, and that every RAM cell has a label.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    26 items cited, missing: none
+    9 codes named, not in the code list: none | switched off in 20.19e: none
+    4 RAM cells named, without a label: none
+    PASS
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: all cited items, codes and cells are found.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The page adds no finding. Most of its lines were run in the emulator and not tried on the car.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

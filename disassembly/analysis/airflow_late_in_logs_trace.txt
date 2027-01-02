@@ -1,0 +1,49 @@
+====================================================================================================================
+HOW LATE IS THE AIRFLOW SIGNAL ON THIS CAR
+====================================================================================================================
+Date           : 2027-01-02 (Batch 73 row 532, corrections item 727)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/airflow_late_in_logs.py (raw logs, not in the repo; a list, no pass/fail checks)
+Builds on      : items 689, 720, 909 of another line
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 532): is logged airflow late against pressure in quick presses?
+
+SHORT ANSWER: no. In 362 presses airflow and pressure fit together best with a shift of 0 to 20 ms, which is less than one log row. So a late airflow sensor is not what makes a press lean here.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Airflow per turn for each pressure and rpm is taken from steady rows. In a press it is compared with logged airflow, with a term for the air that fills the pipes, and moved in steps of 20 ms until it fits best.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    111 cells from steady rows, 362 presses
+    rpm at the press | presses | time of airflow after pressure ms: a quarter below, middle, a quarter above | rest with that time, with 0 | pipe volume term b
+    1500-2500 | 76 | 0 0 20 | 0.051 0.060 | 0.289
+    2500-3500 | 175 | 0 0 20 | 0.045 0.051 | 0.254
+    3500-5000 | 111 | 0 20 20 | 0.045 0.054 | 0.297
+    0-9999 | 362 | 0 0 20 | 0.046 0.053 | 0.289
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, middle value: 0 ms at 1500 to 3500 rpm, 20 ms from 3500. Half of the presses lie between 0 and 20 ms.
+- OBSERVED: the term for filling fits a volume of about 3.7 litres, a sensible size for manifold and pipes (my conversion at 37 C).
+- OBSERVED: what is left over is 0.046 g per turn, against 0.053 without any shift.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Both signals could be late by the same time. This compares them with each other only.
+- The logger reads the channels of a row one after the other, a few ms apart.
+- Steps are 20 ms and rows about 40 ms, so 10 ms cannot be seen.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

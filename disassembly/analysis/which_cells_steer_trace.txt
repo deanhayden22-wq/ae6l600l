@@ -1,0 +1,132 @@
+====================================================================================================================
+WHICH OF THE CELLS NAMED ONLY BY THEIR WRITER STEER THE ENGINE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 61 row 441, corrections item 635)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : 2377 cells held at another value one at a time in the running whole program, scripts/trace/emu_which_cells_steer.py (a count, no pass/fail checks; 40 seconds)
+Builds on      : items 444, 445, 156, 415
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 441): the names of items 444 to 449 mostly say who writes a cell. Which of those cells are behind timing, fuel, throttle or boost without a trace that says so?
+
+SHORT ANSWER: 71 of 2377 change an output, and all 71 belong to paths that are already described: the boost target and duty chain, the pedal and
+torque request chain, sensor fault groups, the airflow sensor check, the load limit, the cams, and the service tool's timing retard. No hidden
+lever turned up. Twelve cells named after the knock sensor are really limits and scales of the pedal, throttle and tumble valve sensors; renamed.
+
+CORRECTED THE SAME DAY: the first version of the script took every cell's present value as 0 and so held all of them at 1, 200 or 1.0. A flag
+that already was 1 was not tested. It found 63 cells. The script now reads the value first; the list below is from the corrected run.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The whole program of 20.19e runs warm at 2800 rpm / load 1.0 and 4400 rpm / load 2.4. In a copy of the running machine one cell is held at
+another value for 0.4 s and nine outputs are compared with an untouched copy. Cells of items 444 and 445 only (sensors, messages, throttle, boost,
+cams), 0xFFFF4000 and up. Readers of the odd ones were looked up with the static pass of ram_writers.py.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    2377 cells tried
+    71 cells change an output; 35 of them are in no item of corrections.md
+          [5CA8] target_boost_final_out_5CA8 | 2800/1.0: boost target mm +790.9 ; 4400/2.4: duty +1.55, boost target mm +846.5 | 32 bit: worked out in the writer. Written by 0x0139F0; read by 0x013B88, 0x014DEE, 0x0243B6 and 1 more. Trace 
+      NEW [5CCC] wastegate_duty_table_5CCC | 4400/2.4: duty +16.55 | 32 bit: result of table 0x0AA980. Written by 0x013D58; used only there. Trace boost_control_trace.txt: "[5CCC]
+          [5CD0] wastegate_duty_table_5CD0 | 4400/2.4: duty +16.55 | 32 bit: result of table 0x0AA888. Written by 0x013D58; used only there. Trace boost_control_trace.txt: "[5CCC]
+      NEW [5CD8] wastegate_duty_table_5CD8 | 4400/2.4: duty +16.55 | 32 bit: result of table 0x0AA8B0. Written by 0x013D58; used only there. Trace boost_control_trace.txt: "[5CCC]
+          [5CDC] wastegate_duty_work_5CDC | 2800/1.0: duty +20 ; 4400/2.4: duty +32.73 | 32 bit: the store was not reached in the runs. Written by 0x013D58; used only there. Trace boost_control_trace
+      NEW [5CE8] target_boost_final_table_5CE8 | 2800/1.0: boost target mm +790.9 ; 4400/2.4: duty +1.55, boost target mm +846.5 | 32 bit: result of table 0x0AA9F0. Written by 0x0139F0; used only there. Trace requested_torque_trace.txt: "CON
+      NEW [5CEC] target_boost_final_table_5CEC | 2800/1.0: boost target mm +2369.69 ; 4400/2.4: duty +1.55, boost target mm +2536.5 | 32 bit: result of table 0x0AA900. Written by 0x0139F0; used only there. (item 444)
+      NEW [5CF8] target_boost_final_table_5CF8 | 2800/1.0: boost target mm +2369.69 ; 4400/2.4: duty +1.55, boost target mm +2536.5 | 32 bit: result of table 0x0AA974. Written by 0x0139F0; used only there. (item 444)
+      NEW [5CFC] target_boost_gear_factor_13B1A_limit_5CFC | 2800/1.0: boost target mm +2369.69 ; 4400/2.4: duty +1.55, boost target mm +2536.5 | 32 bit: result of min(). Written by 0x013B1A; used only there. Trace boost_control_trace.txt: "CONTRACT  if by
+          [5DB8] clear_two_bytes_out_5DB8 | 4400/2.4: torque request +22.2, duty +4.99 | u8: worked out in the writer. Written by 0x015BFA; read by 0x0243AC, 0x02487C, 0x03AB94 and 4 more. Trace fns_
+      NEW [6204] manifold_pressure_highest_copy_6204 | 2800/1.0: load -0.02, mixture factor +0.23, pulse us +1172.25 ; 4400/2.4: mixture factor +0.26, pulse us +2929.5, duty -25.87 | 32 bit: copy of [6214] (follows it in 100% of the runs). Written by 0x01CF80, 0x01D0E0, 0x01D114; used only th
+      NEW [6208] manifold_pressure_lowest_copy_6208 | 2800/1.0: load -0.02, mixture factor +0.23, pulse us +1172.25 ; 4400/2.4: mixture factor +0.26, pulse us +2929.5, duty -25.87 | 32 bit: copy of [6218] (follows it in 100% of the runs). Written by 0x01CF80, 0x01D0E0, 0x01D114; used only th
+          [6250] tipin_g3_gate_6254_work_6250 | 2800/1.0: timing -1.82 ; 4400/2.4: timing -5.27 | u16: worked out in the writer. Written by 0x01DA98, 0x01DAAE; used only there. Trace idle_speed_trace.txt: "CO
+          [6253] tipin_g3_gate_6254_work_6253 | 2800/1.0: timing -1.82 ; 4400/2.4: timing -5.27 | u8: worked out in the writer. Written by 0x01DA98, 0x01DAAE; used only there. Trace idle_speed_trace.txt: "CON
+          [6255] tipin_g3_gate_6254_work_6255 | 2800/1.0: timing -1.82 ; 4400/2.4: timing -5.27 | u8: worked out in the writer. Written by 0x01DA98, 0x01DAAE; used only there. Trace idle_speed_trace.txt: "CON
+          [627E] throttle_stop_learn_store_out_627E | 2800/1.0: mixture factor -0.02, pulse us -5676.75 ; 4400/2.4: pulse us -14298.2 | u8: the store was not reached in the runs. Written by 0x01E360; read by 0x07F71A. Trace throttle_zero_trace.tx
+          [63E4] airflow_cap_load_and_lift_latch_table_63E4 | 2800/1.0: load +1.5, timing -6.92, mixture factor +0.12, pulse us +9425.5, cam target +15.29 ; 4400/2.4: load +2.19, timing -7.24, mixture factor +0.06, pulse us +14437.8 | 32 bit: result of table 0x0AAE50. Written by 0x01FE46, 0x020678, 0x020726; used only there. Trace fn_01FE46_tr
+          [63E8] airflow_cap_load_and_lift_latch_table_63E8 | 2800/1.0: load +1.47, timing -6.81, mixture factor +0.11, pulse us +9228.5, cam target +15.29 ; 4400/2.4: load +2.19, timing -7.24, mixture factor +0.06, pulse us +14437.8 | 32 bit: result of table 0x0AAE50. Written by 0x01FE46, 0x020678, 0x020726; read by 0x0129E6, 0x057FCC. Trace f
+          [63F0] airflow_cap_load_and_lift_latch_table_63F0 | 2800/1.0: load +1.5, timing -6.92, mixture factor +0.12, pulse us +9425.5, cam target +15.29 ; 4400/2.4: load +3.58, timing -7.24, mixture factor +0.06, pulse us +23164.5 | 32 bit: result of table 0x0AAFE8. Written by 0x01FE46; used only there. Trace fn_01FE46_trace.txt: "[63F0] = M
+          [6408] airflow_cap_load_and_lift_latch_table_6408 | 2800/1.0: load +1.47, timing -6.81, mixture factor +0.11, pulse us +9228.5, cam target +15.29 ; 4400/2.4: load +2.19, timing -7.24, mixture factor +0.06, pulse us +14437.8 | 32 bit: result of table 0x0AAE50. Written by 0x01FE46, 0x020678, 0x020726; used only there. (item 444)
+      NEW [6414] airflow_cap_load_and_lift_latch_table_6414 | 2800/1.0: load +1.5, timing -6.92, mixture factor +0.12, pulse us +9425.5, cam target +15.29 ; 4400/2.4: load +3.58, timing -7.24, mixture factor +0.06, pulse us +23164.5 | 32 bit: result of table 0x0AB020. Written by 0x01FE46; used only there. Trace fn_01FE46_trace.txt: "[6414] = c
+      NEW [6455] at_0207FA_flag_6455 | 2800/1.0: cam target -14.7 ; 4400/2.4: cam target -13.54 | u8: 0 or 1 (or a step from 0 to 1). Written by 0x0207D0, 0x0207FA; read by 0x061522, 0x062116. Trace avcs_targ
+          [64A4] pedal_percent_calc_limit_64A4 | 4400/2.4: pulse us -14298.2, plate -76.54, torque request -318.6, duty +2.16, boost target mm -1332 | 32 bit: result of max(). Written by 0x0BB5C8; read by 0x06C414, 0x06C4A2. (item 445)
+          [64A8] pedal_percent_calc_out_64A8 | 2800/1.0: torque request +13.16, boost target mm +59.2 | 32 bit: worked out in the writer. Written by 0x0BB5C8; read by 0x01912E, 0x01A1B8, 0x02121C and 3 more. Trace 
+      NEW [64B8] pedal_percent_calc_limit_64B8 | 2800/1.0: torque request +13.16, boost target mm +59.2 | 32 bit: result of max(). Written by 0x0BB5C8; read by 0x02121C, 0x08641C. (item 445)
+          [64C0] pedal1_scaled_copy_64C0 | 2800/1.0: mixture factor -0.02, pulse us -86.5, plate -79.63, torque request -293.37, duty -5, boost target mm -1246.8 ; 4400/2.4: pulse us -14298.2, plate -76.54, torque request -318.6, duty +2.16, boost target mm -1332 | 32 bit: copy of [4118] (follows it in 100% of the runs). Written by 0x02121C, 0x021338; read by 0x021416, 0x06
+          [64C4] pedal2_scaled_copy_64C4 | 2800/1.0: mixture factor -0.02, pulse us -86.5, plate -79.63, torque request -293.37, duty -5, boost target mm -1246.8 ; 4400/2.4: pulse us -14298.2, plate -76.54, torque request -318.6, duty +2.16, boost target mm -1332 | 32 bit: copy of [411C] (follows it in 100% of the runs). Written by 0x02121C, 0x021338; read by 0x06C414, 0x06
+      NEW [659C] supply_volts_first_value_out_659C | 2800/1.0: mixture factor -0.02, pulse us -5676.75 ; 4400/2.4: pulse us -14298.2 | u16: worked out in the writer. Written by 0x02260C, 0x022636; read by 0x01D6D0, 0x01DA36. (item 444)
+      NEW [659E] supply_volts_adc_copy_out_659E | 2800/1.0: mixture factor -0.02, pulse us -5676.75 ; 4400/2.4: pulse us -14298.2 | u16: worked out in the writer. Written by 0x02262C; read by 0x02260C, 0x022636. Trace small_leftovers_020000_t
+      NEW [67C4] rec8_rpm_lag_k_0AAFAC_copy_67C4 | 2800/1.0: timing -0.5 | 32 bit: copy of [6794] (follows it in 100% of the runs). Written by 0x023282, 0x023434; used only there. Trace
+          [8558] request_rpm_cap_500_limit_8558 | 2800/1.0: torque request +169.42, boost target mm +111.2 ; 4400/2.4: torque request +176, duty +4.99 | 32 bit: result of min(). Written by 0x0BC57C; read by 0x0139F0, 0x013D58, 0x014DEE and 4 more. Trace rpm_679C_
+      NEW [855C] requested_torque_after_ramps_copy_855C | 2800/1.0: torque request +163.16, boost target mm +111.2 ; 4400/2.4: torque request +150, duty +4.99 | 32 bit: copy of [85E4] (follows it in 80% of the runs of 0x0BC608). Written by 0x0BC608; read by 0x04F574, 0x0
+      NEW [8564] request_rise_ramp_limit_8564 | 2800/1.0: torque request +163.16, boost target mm +111.2 ; 4400/2.4: torque request +150, duty +4.99 | 32 bit: result of min(). Written by 0x0BC728; read by 0x02362C, 0x04F574, 0x08641C and 1 more. Trace torque_ma
+      NEW [8570] request_table_cap_500_limit_8570 | 2800/1.0: torque request +163.16, boost target mm +111.2 ; 4400/2.4: torque request +150, duty +4.99 | 32 bit: result of min(). Written by 0x0BCAA0; read by 0x02362C, 0x04F574, 0x04F9D8 and 2 more. Trace requested
+          [85B8] requested_torque_from_pedal_table_85B8 | 2800/1.0: torque request +163.16, boost target mm +111.2 ; 4400/2.4: torque request +150, duty +4.99 | 32 bit: result of table 0x0AF30C. Written by 0x0BCEA4; read by 0x04F574, 0x08641C, 0x0BCD46. Trace requested_t
+          [8CA2] throttle_keyoff_phases_out_8CA2 | 2800/1.0: mixture factor -0.02, pulse us -86.5, plate -84 ; 4400/2.4: plate -84 | u8: worked out in the writer. Written by 0x05604E; read by 0x01DF06, 0x055D10, 0x055E5E and 2 more. Trace thro
+          [8CA3] throttle_keyoff_phases_out_8CA3 | 2800/1.0: mixture factor -0.02, pulse us -86.5, plate -77.22 ; 4400/2.4: plate -77.22 | u8: worked out in the writer. Written by 0x05604E; read by 0x01D540, 0x01DF06, 0x01E816 and 6 more. Trace thro
+          [8CA4] throttle_keyoff_phases_out_8CA4 | 2800/1.0: mixture factor -0.02, pulse us -86.5, plate -79 ; 4400/2.4: plate -79 | u8: worked out in the writer. Written by 0x05604E; read by 0x056220, 0x0BBBF4, 0x0BD914. Trace throttle_zero_t
+      NEW [8CCC] throttle_keyoff_phases_out_8CCC | 2800/1.0: mixture factor -0.02, pulse us -86.5, plate -79 ; 4400/2.4: plate -79 | u8: worked out in the writer. Written by 0x05604E; read by 0x0568D8, 0x05698A. (item 445)
+          [8DA4] pedal_check_number_copy_8DA4 | 2800/1.0: mixture factor -0.02, pulse us -86.5, plate -79.63, torque request -293.37, duty -5, boost target mm -1246.8 ; 4400/2.4: pulse us -14298.2, plate -76.54, torque request -318.6, duty +2.16, boost target mm -1332 | f32: copy of 0x0D8AEC (6.6) made by 0x058800; held at another value the pedal is taken as faulty. Unit not dec
+          [8DAA] pedal_sensor_high_limit_copy_8DAA | 2800/1.0: mixture factor -0.02, pulse us -86.5, plate -69.83, torque request -204.62, duty -5, boost target mm -987.1 ; 4400/2.4: pulse us -14298.2, plate -66.06, torque request -237.88, duty +2.16, boost target mm -1091.52 | u16: copy of 0x0D8AC6 (62692 = 4.78 V) made by 0x058800; held at 0 the pedal is taken as faulty. (item 635)
+          [8DB8] throttle_sensor_high_limit_copy_8DB8 | 2800/1.0: mixture factor -0.02, pulse us -86.5 ; 4400/2.4: pulse us -14298.2 | u16: copy of 0x0D8ABA (63675 = 4.86 V) made by 0x058800; held at 0 it acts like a throttle sensor fault. (item
+          [8DBA] throttle_sensor_high_limit_copy_8DBA | 2800/1.0: mixture factor -0.02, pulse us -86.5 ; 4400/2.4: pulse us -14298.2 | u16: copy of 0x0D8ABE (63675 = 4.86 V) made by 0x058800; held at 0 it acts like a throttle sensor fault. (item
+          [8F04] value_8F04_set_out_8F04 | 2800/1.0: timing -1 ; 4400/2.4: timing -1 | 32 bit: worked out in the writer. Written by 0x05D032, 0x05E774; read by 0x041DA8, 0x05DC6E. Trace flags_415C_
+          [9126] cam_enable_state_out_9126 | 2800/1.0: cam target -14.7 ; 4400/2.4: cam target -13.54 | u8: worked out in the writer. Written by 0x061522; read by 0x0623FE, 0x06290C, 0x06291E. Trace avcs_target_tra
+          [9136] cam_enable_limits_out_9136 | 2800/1.0: cam target -14.7 ; 4400/2.4: cam target -13.54 | u8: worked out in the writer. Written by 0x061514, 0x0616F0; read by 0x061522. (item 445)
+      NEW [9137] cam_enable_limits_out_9137 | 2800/1.0: cam target -14.7 ; 4400/2.4: cam target -13.54 | u8: worked out in the writer. Written by 0x061514, 0x0616F0; read by 0x061522. (item 445)
+      NEW [9138] cam_enable_limits_out_9138 | 2800/1.0: cam target -14.7 ; 4400/2.4: cam target -13.54 | u8: worked out in the writer. Written by 0x061514, 0x0616F0; read by 0x061522. (item 445)
+          [9139] cam_enable_limits_out_9139 | 2800/1.0: cam target -14.7 ; 4400/2.4: cam target -13.54 | u8: worked out in the writer. Written by 0x061514, 0x0616F0; read by 0x061522. Trace avcs_target_trace.txt: "(
+          [924C] cam_target_from_maps_limit_924C | 2800/1.0: cam target +8.35 ; 4400/2.4: cam target +7.77 | 32 bit: result of max(). Written by 0x06290C, 0x06291E, 0x062C42; read by 0x0623EC, 0x0623FE. Trace avcs_targe
+          [9259] cam_gate_9259_out_9259 | 2800/1.0: cam target -14.7 ; 4400/2.4: cam target -13.54 | u8: worked out in the writer. Written by 0x062A46; read by 0x06290C, 0x06291E, 0x062C42. Trace avcs_target_tra
+      NEW [9260] cam_target_from_maps_table_9260 | 2800/1.0: cam target +22.06 ; 4400/2.4: cam target +20.31 | 32 bit: result of table 0x0AF764. Written by 0x06290C, 0x06291E, 0x062C42; used only there. Trace avcs_target_
+          [9268] at_06297E_06291E_table_9268 | 2800/1.0: cam target +8.35 ; 4400/2.4: cam target +7.77 | 32 bit: result of table 0x0AF8F4. Written by 0x06290C, 0x06291E, 0x062C42; used only there. Trace avcs_target_
+          [9555] maf_check_p0101_timer_9555 | 2800/1.0: load +0.18, timing -0.39, mixture factor +0.05, pulse us +1312.25, cam target -0.58 ; 4400/2.4: load +0.38, timing -2, mixture factor +0.04, pulse us +2828.75 | u8: steps down by 1. Written by 0x06BBEC, 0x06BC5C, 0x06BE98 and 1 more; used only there. (item 445)
+          [9557] maf_check_p0101_timer_9557 | 2800/1.0: load +0.18, timing -0.39, mixture factor +0.05, pulse us +1312.25, cam target -0.58 ; 4400/2.4: load +0.38, timing -2, mixture factor +0.04, pulse us +2828.75 | u8: steps down by 1. Written by 0x06BBEC, 0x06BC5C, 0x06BE98 and 1 more; used only there. (item 445)
+          [9730] throttle_sensor_fault_groups_work_9730 | 2800/1.0: mixture factor -0.02, pulse us -86.5 ; 4400/2.4: pulse us -14298.2 | u8: worked out in the writer. Written by 0x06FC8A; used only there. (item 445)
+      NEW [9731] throttle_sensor_fault_groups_work_9731 | 2800/1.0: mixture factor -0.02, pulse us -86.5 ; 4400/2.4: pulse us -14298.2 | u8: worked out in the writer. Written by 0x06FC8A; used only there. (item 445)
+      NEW [9732] throttle_sensor_fault_groups_work_9732 | 2800/1.0: mixture factor -0.02, pulse us -86.5 ; 4400/2.4: pulse us -14298.2 | u8: worked out in the writer. Written by 0x06FC8A; used only there. (item 445)
+      NEW [9733] throttle_sensor_fault_groups_out_9733 | 2800/1.0: mixture factor -0.02, pulse us -86.5 ; 4400/2.4: pulse us -14298.2 | u8: worked out in the writer. Written by 0x06FC8A; read by 0x0704AC. (item 445)
+      NEW [9736] pedal_sensor_fault_groups_out_9736 | 2800/1.0: mixture factor -0.02, pulse us -86.5, plate -75.41, torque request -293.37, duty -5, boost target mm -1246.8 ; 4400/2.4: plate -71.71, torque request -319.28, duty +2.16, boost target mm -1333.42 | u8: worked out in the writer. Written by 0x06FE28; read by 0x029AF0, 0x07E6D2, 0x07E714. (item 445)
+      NEW [973C] throttle_fault_actions_out_973C | 2800/1.0: pulse us -5676.75 ; 4400/2.4: pulse us -14298.2 | u8: worked out in the writer. Written by 0x06FF7C; read by 0x029B10. (item 445)
+      NEW [973D] pedal_fault_actions_out_973D | 2800/1.0: mixture factor -0.02, pulse us -86.5, plate -89.63 ; 4400/2.4: plate -89.63 | u8: worked out in the writer. Written by 0x06FFDC; read by 0x029B20. Trace throttle_idle_leftovers_trace.txt: 
+      NEW [9743] throttle_sensor_fault_groups_out_9743 | 2800/1.0: mixture factor -0.02, pulse us -86.5 ; 4400/2.4: pulse us -14298.2 | u8: worked out in the writer. Written by 0x06FC8A; read by 0x070482. Trace tipin_enrichment_trace.txt: "byte [
+      NEW [9744] throttle_sensor_fault_groups_out_9744 | 2800/1.0: mixture factor -0.02, pulse us -86.5 ; 4400/2.4: pulse us -14298.2 | u8: worked out in the writer. Written by 0x06FC8A; read by 0x070488. Trace tipin_enrichment_trace.txt: "byte [
+          [9745] throttle_sensor_fault_groups_out_9745 | 2800/1.0: mixture factor -0.02, pulse us -86.5 ; 4400/2.4: pulse us -14298.2 | u8: worked out in the writer. Written by 0x06FC8A; read by 0x07048E. (item 445)
+      NEW [9746] pedal_sensor_fault_groups_out_9746 | 2800/1.0: mixture factor -0.02, pulse us -86.5, plate -69.83, torque request -204.62, duty -5, boost target mm -987.1 ; 4400/2.4: pulse us -14298.2, plate -66.06, torque request -237.88, duty +2.16, boost target mm -1091.52 | u8: worked out in the writer. Written by 0x06FE28; read by 0x07045E. (item 445)
+      NEW [9747] pedal_sensor_fault_groups_out_9747 | 2800/1.0: mixture factor -0.02, pulse us -86.5, plate -69.83, torque request -204.62, duty -5, boost target mm -987.1 ; 4400/2.4: pulse us -14298.2, plate -66.06, torque request -237.88, duty +2.16, boost target mm -1091.52 | u8: worked out in the writer. Written by 0x06FE28; read by 0x070464. (item 445)
+      NEW [9748] pedal_sensor_fault_groups_out_9748 | 2800/1.0: mixture factor -0.02, pulse us -86.5, plate -79.63 ; 4400/2.4: pulse us -14298.2, plate -76.54 | u8: worked out in the writer. Written by 0x06FE28; read by 0x07046A. (item 445)
+      NEW [9749] self_test_groups_ram_rom_cpu_out_9749 | 2800/1.0: mixture factor -0.02, pulse us -86.5 ; 4400/2.4: pulse us -14298.2 | u8: worked out in the writer. Written by 0x06FEB8; read by 0x070470. (item 445)
+      NEW [974A] self_test_groups_ram_rom_cpu_out_974A | 2800/1.0: mixture factor -0.02, pulse us -86.5 ; 4400/2.4: pulse us -14298.2 | u8: worked out in the writer. Written by 0x06FEB8; read by 0x070476. (item 445)
+      NEW [974B] self_test_groups_ram_rom_cpu_out_974B | 2800/1.0: mixture factor -0.02, pulse us -86.5 ; 4400/2.4: pulse us -14298.2 | u8: worked out in the writer. Written by 0x06FEB8; read by 0x07047C. (item 445)
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 0x058800 copies the limits and scales of three sensors into RAM, next to the knock constants, which is where the old names came from.
+  Each was held at another value and the sensor reading or its fault flag watched:
+    [8DA0], [8DA4]   pedal sensor 1 and 2, 6.6 per volt (0x0D8AE8, 0x0D8AEC)      [4118] / [411C] move
+    [8DA8], [8DAA]   pedal high limit, 62692 = 4.78 V ([8DA8]: item 340)          under the reading: pedal taken as faulty
+    [8DAC], [8DAE]   pedal low limit, 3945 = 0.30 V ([8DAC]: item 340)            over the reading: pedal taken as faulty
+    [8DB8], [8DBA]   throttle high limit, 63675 = 4.86 V (0x0D8ABA, 0x0D8ABE)     [9730] / [9731] become 1
+    [8DBC], [8DBE]   throttle low limit, 3539 = 0.27 V and 15073 = 1.15 V         [9730] / [9731] become 1
+    [8DD0], [8DD4]   tumble valve position, 31.94 per volt (0x0D8AE0)             [6458] / [645C] move
+    [8DD8], [8DDC]   tumble valve position offset, 0 (0x0D8AE4)                   [6458] / [645C] move
+- OBSERVED: [8F04] moves timing one to one: the service tool's timing retard (docs/ssm-writable-settings.md), 0 in driving.
+- OBSERVED: [9555] and [9557] are timers of the P0101 check; held, the ECU stops trusting the airflow signal.
+- 35 of the 71 are not mentioned by address in corrections.md, but the traces named in their comments describe their functions.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Two warm, steady points and 0.4 s. A cell that matters only at start, at idle, in a fault or after some seconds is not found.
+- One other value per cell. A cell that only acts from some limit up can be missed.
+- Cells of the self-tests (items 446, 447) and kept cells (448) were not tried.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. 12 cells renamed and the comment of 0x058800 completed (decoded_labels.json, ImportAE5L600L.java).

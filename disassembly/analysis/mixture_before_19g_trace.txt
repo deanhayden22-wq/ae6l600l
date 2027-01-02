@@ -1,0 +1,72 @@
+====================================================================================================================
+LEARNED FUEL AND MIXTURE ACROSS THE CHANGE TO 20.19G
+====================================================================================================================
+Date           : 2027-01-01 (Batch 60 row 429, corrections item 623)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : the raw logs of 20.19e and 20.19f, scripts/trace/mixture_before_19g_in_logs.py (needs the raw logs; not a check)
+Builds on      : items 116, 379, 480, 571, 607
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 429): the airflow curve of 20.19g is up to 2.6 % lower from 2.83 to 3.52 V. What does learned fuel from 20.19f do
+with that on the first drive?
+
+SHORT ANSWER: nothing, because the flash wipes learned fuel (items 379, 480). Without any trim the open loop mixture of 20.19g
+should be 0.8 to 3.9 % richer than the command at every voltage that was logged, so closer to it than now and not lean.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Steady open loop rows. Error = wideband over command, with the trims taken out. Each row is then moved by the ratio of the two
+airflow curves at its own voltage.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    files: ['12-9 20.19e/12-9 20.19e day4.csv', '12-9 20.19e/12-9 20.19e day3.csv', '12-9 20.19e/12-9 20.19e day1.csv', '12-9 20.19e/12-9 20.19e day2.csv', '11-24 20.19e/11-24 20.19e.csv', '11-28 20.19e/11-28 20.19e day1.csv', '11-28 20.19e/11-28 20.19e day2.csv', '12-31 20.19f/12-31 20.19f.csv']
+    airflow curve, g/s: volts | 20.19e 20.19f 20.19g | g against f % | both g files alike: True
+       2.7 | 55.5 56.8 56.8 | +0.0
+       2.8 | 69.1 67.6 66.4 | -1.8
+       2.9 | 76.2 75.2 74.9 | -0.3
+       3.0 | 84.9 84.4 84.4 | +0.0
+       3.1 | 97.5 96.8 95.9 | -0.9
+       3.2 | 116.8 113.8 111.6 | -1.9
+       3.3 | 129.2 126.8 125.2 | -1.3
+       3.4 | 137.8 137.6 137.5 | -0.1
+       3.5 | 159.0 159.0 154.9 | -2.6
+       3.6 | 171.1 171.1 170.4 | -0.4
+       3.7 | 177.3 177.3 177.3 | +0.0
+    open loop error without trims, %, minus = rich | volts | 20.19f: rows, passes, as logged > with the curve of 20.19g | 20.19e: the same (its load compensation is the old one)
+       2.6 |   733  72  -2.4 >  -2.4 | 25212 844  -1.1 >  -2.4
+       2.7 |  2340  47  -2.7 >  -2.6 | 22847 631  +0.3 >  -1.8
+       2.8 |   809  20  -5.2 >  -3.7 | 11851 324  -4.5 >  -1.4
+       2.9 |   288   3  -2.8 >  -2.2 |  5109 144  -3.7 >  -1.2
+       3.0 |    34   3  -2.1 >  -2.1 |  1034  54  -1.6 >  -1.1
+       3.1 |    58   4  -1.9 >  -0.8 |   368  24  -1.9 >  -1.0
+       3.2 |    48   2  -3.6 >  -1.8 |   152  11  -5.7 >  -1.3
+       3.3 |    46   4  -3.5 >  -2.4 |    68  12  -5.2 >  -2.1
+       3.4 |    44   2  -1.6 >  -1.2 |    72   6  -2.3 >  -1.7
+       3.5 |   too few |    38   5  -6.3 >  -3.9
+       3.6 |   too few |   too few
+       3.7 |   too few |    31   2  -2.8 >  -2.8
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+Above 3.0 V the 20.19f log has 34 to 58 rows in 2 to 4 passes per step, which is thin. 20.19e has more, and says the same
+within about 1.5 %, but its load compensation is the old one.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Above 3.55 V there is next to nothing; the curve is almost unchanged there.
+- The logs are from 25 to 72 F air. The sensor reads differently in summer at 1.5 to 1.8 V (items 528, 594); whether it does so
+  from 2.8 V up is not known.
+- That the wideband itself is right is assumed.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

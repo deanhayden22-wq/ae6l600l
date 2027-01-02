@@ -1,0 +1,48 @@
+====================================================================================================================
+WHAT THE KNOCK CONTROL TABLES MOVE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 65 row 469, corrections item 665)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/emu_what_tables_move_more.py knock
+Builds on      : items 147, 156, 632, 662
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 469): what do the 22 knock control tables do when it knocks?
+
+SHORT ANSWER: six of them change the answer to six knock events directly. The other 16 are limits, borders and delays that these events did not reach.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e in the whole running program. Every table or number with a definition, trouble code switches left out (316), is raised and lowered by a tenth of its largest value, one at a time. The highest and lowest value of the watched outputs is compared with an untouched copy. Stored ROM sums are corrected. Here: one knock, 3 s later five more, at 4400 rpm / load 1.8 (fine correction answers) and at 3500 / 1.2 (feedback correction answers); 3 s each. Also watched: FBKC, FLKC, IAM.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: untouched: six knocks give FLKC -4.05 and IAM 0.75 at 4400 rpm; FBKC -7.0 at 3500 rpm.
+- OBSERVED: a tenth of 1.4 degrees on "Feedback Correction Retard Value" changes FBKC by 0.7 after five knocks.
+- OBSERVED: "Fine Correction Retard Value" a tenth either way: FLKC 0.5 lower.
+- OBSERVED: "Fine Correction Range (Load)" lowered by a tenth of its largest value takes load 1.2 into the range: FLKC answers there instead of FBKC.
+- OBSERVED: "Advance Multiplier (Initial)" and its step set IAM.
+- OBSERVED: with one of the two changes of the fine step IAM does not drop in these events.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- A tenth of the largest value is a lot for small cells of the same table.
+- Cylinder 1 is watched. Dead time and the tables of cylinders 2 to 4 therefore do not show; see item 668.
+- Knock is fed in as an event; the signal path is not part of this test.
+- Recovery over minutes (advance values) is not in it.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

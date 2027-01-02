@@ -1,0 +1,44 @@
+====================================================================================================================
+WHICH TABLE FOR WHICH EFFECT
+====================================================================================================================
+Date           : 2027-01-01 (Batch 65 row 473, corrections item 669)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/which_table_for_which_effect.py (reads the results of items 662 to 667)
+Builds on      : items 127, 662 to 668
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 473): to change timing, mixture, plate, boost or cam in a given situation, which tables do it, strongest first?
+
+SHORT ANSWER: a second page answers that: docs/which-table-for-which-effect.md, 17 outputs, each by situation, at most eight tables per line.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The measurements are sorted by the larger of the two changes (table a tenth up, a tenth down). Sensor curves and the airflow curve are left out: they move almost everything and are there to make the reading true.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: timing at high load: coolant timing B (5.6 degrees), the base timing pair (5.3, lowering one is enough), intake air A and cylinder trims (4.6), knock advance (1.05).
+- OBSERVED: mixture at high load: open loop map (4 %), its coolant factor (2 to 3 %), its timing factor (2 %).
+- OBSERVED: boost target: the map and its three factors are equally strong.
+- OBSERVED: plate in cruise: pedal map and throttle plate target.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Strength compares a tenth of each table's own largest value. It is no rank of how good an edit is.
+- Same limits as item 662: cylinder 1, 20.19e, the situations run.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

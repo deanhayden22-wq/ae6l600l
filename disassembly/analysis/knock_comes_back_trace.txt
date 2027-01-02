@@ -1,0 +1,100 @@
+====================================================================================================================
+HOW KNOCK VALUES COME BACK
+====================================================================================================================
+Date           : 2027-01-01 (Batch 66 row 478, corrections item 677)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/emu_knock_comes_back.py (4 cases, 22 tables halved and raised by half; a list, no pass/fail checks)
+Builds on      : items 286, 492, 665
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 478): after the last knock, how long is timing missing, and which table sets that?
+
+SHORT ANSWER: one knock costs 1 to 1.4 degrees for 2.2 s (quick correction) or 3.6 s (learned). Three knocks cost 3 degrees for 9.4 s. After thirty knocks it takes 44 s for FLKC and
+56 s for IAM. The time is set by two numbers per correction: the delay and the step of the way back.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e, steady 3500 rpm, load 2.0 (learned table) and 1.2 (quick correction). Then 20 or 60 s without knock. "Lost" is the timing missing, added up over time.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    3500 rpm, load 2.0, 1 knock(s), 20 s
+       as it is: FLKC -1.01, 3.6 s; lost 1.8 degree-seconds, still +0.00 at the end
+       Feedback Correction Range (RPM) | half                              lost 0.0 degree-seconds, still +0.00 at the end
+       Fine Correction Advance Delay | half                               FLKC -1.01, 1.8 s; lost 0.9 degree-seconds, still +0.00 at the end
+       Fine Correction Advance Delay | x1.5                               FLKC -1.01, 5.4 s; lost 2.8 degree-seconds, still +0.00 at the end
+       Fine Correction Advance Value | half                               FLKC -1.01, 6.5 s; lost 3.3 degree-seconds, still +0.00 at the end
+       Fine Correction Advance Value | x1.5                               FLKC -1.01, 2.2 s; lost 1.4 degree-seconds, still +0.00 at the end
+       Fine Correction Range (Load) | half                                 lost 0.0 degree-seconds, still +0.00 at the end
+       Fine Correction Range (RPM) | half                                  lost 0.0 degree-seconds, still +0.00 at the end
+       Fine Correction Retard Value | half                                FLKC -0.50, 2.2 s; lost 0.6 degree-seconds, still +0.00 at the end
+       Fine Correction Retard Value | x1.5                                FLKC -1.51, 5.0 s; lost 3.9 degree-seconds, still +0.00 at the end
+    3500 rpm, load 1.2, 1 knock(s), 20 s
+       as it is: FBKC -1.40, 2.2 s; lost 2.0 degree-seconds, still +0.00 at the end
+       Feedback Correction Minimum Load | x1.5                             lost 0.0 degree-seconds, still +0.00 at the end
+       Feedback Correction Negative Advance Delay | half                  FBKC -1.40, 1.1 s; lost 1.0 degree-seconds, still +0.00 at the end
+       Feedback Correction Negative Advance Delay | x1.5                  FBKC -1.40, 3.4 s; lost 3.0 degree-seconds, still +0.00 at the end
+       Feedback Correction Negative Advance Value | half                  FBKC -1.40, 4.5 s; lost 3.5 degree-seconds, still +0.00 at the end
+       Feedback Correction Negative Advance Value | x1.5                  FBKC -1.40, 1.7 s; lost 1.5 degree-seconds, still +0.00 at the end
+       Feedback Correction Range (RPM) | half                              lost 0.0 degree-seconds, still +0.00 at the end
+       Feedback Correction Retard Value | half                            FBKC -0.70, 1.1 s; lost 0.6 degree-seconds, still +0.00 at the end
+       Feedback Correction Retard Value | x1.5                            FBKC -2.10, 3.4 s; lost 4.1 degree-seconds, still +0.00 at the end
+       Fine Correction Range (Load) | half                                FBKC -1.40, 0.0 s; lost 0.0 degree-seconds, still +0.00 at the end
+    3500 rpm, load 2.0, 3 knock(s), 20 s
+       as it is: FLKC -3.03, 9.4 s; lost 14.5 degree-seconds, still +0.00 at the end
+       Feedback Correction Range (RPM) | half                              lost 0.0 degree-seconds, still +0.00 at the end
+       Fine Correction Advance Delay | half                               FLKC -3.03, 4.8 s; lost 7.3 degree-seconds, still +0.00 at the end
+       Fine Correction Advance Delay | x1.5                               FLKC -3.03, 14.1 s; lost 21.6 degree-seconds, still +0.00 at the end
+       Fine Correction Advance Value | half                               FLKC -3.03, 18.1 s; lost 27.7 degree-seconds, still +0.00 at the end
+       Fine Correction Advance Value | x1.5                               FLKC -3.03, 6.6 s; lost 10.1 degree-seconds, still +0.00 at the end
+       Fine Correction Range (Load) | half                                FBKC -2.80, 4.6 s; lost 7.1 degree-seconds, still +0.00 at the end
+       Fine Correction Range (RPM) | half                                 FBKC -2.80, 4.6 s; lost 7.1 degree-seconds, still +0.00 at the end
+       Fine Correction Retard Value | half                                FLKC -1.51, 5.1 s; lost 3.9 degree-seconds, still +0.00 at the end
+       Fine Correction Retard Value | x1.5                                FLKC -4.54, 1.2 s; lost 2.0 degree-seconds, still +0.00 at the end
+    3500 rpm, load 2.0, 30 knock(s), 60 s
+       as it is: FLKC -15.00, 44.2 s; IAM 0.00, 55.7 s; lost 608.3 degree-seconds, still +0.00 at the end
+       Advance Multiplier (Initial) | half                                FLKC -15.00, 44.2 s; IAM 0.00, 56.3 s; lost 609.7 degree-seconds, still +0.00 at the end
+       Advance Multiplier (Initial) | x1.5                                FLKC -15.00, 44.2 s; IAM 0.00, 55.7 s; lost 606.9 degree-seconds, still +0.00 at the end
+       Advance Multiplier Step Value | half                               FLKC -15.00, 44.2 s; IAM 0.00, 55.7 s; lost 605.9 degree-seconds, still +0.00 at the end
+       Advance Multiplier Step Value | x1.5                               FLKC -15.00, 44.2 s; IAM 0.00, 55.7 s; lost 609.0 degree-seconds, still +0.00 at the end
+       Feedback Correction Range (RPM) | half                              lost 0.0 degree-seconds, still +0.00 at the end
+       Fine Correction Advance Delay | half                               FLKC -15.00, 22.6 s; IAM 0.00, 28.4 s; lost 310.1 degree-seconds, still +0.00 at the end
+       Fine Correction Advance Delay | x1.5                               FLKC -15.00, 60.0 s; IAM 0.00, 60.0 s; lost 812.5 degree-seconds, still -6.77 at the end
+       Fine Correction Advance Value | half                               FLKC -15.00, 60.0 s; IAM 0.00, 60.0 s; lost 909.6 degree-seconds, still -10.15 at the end
+       Fine Correction Advance Value | x1.5                               FLKC -15.00, 29.8 s; IAM 0.00, 37.8 s; lost 412.7 degree-seconds, still +0.00 at the end
+       Fine Correction Range (Load) | half                                FBKC -11.80, 20.0 s; lost 124.6 degree-seconds, still +0.00 at the end
+       Fine Correction Range (RPM) | half                                 FBKC -11.80, 20.0 s; lost 124.6 degree-seconds, still +0.00 at the end
+       Fine Correction Retard Limit | half                                FLKC -7.50, 22.6 s; IAM 0.00, 34.1 s; lost 246.0 degree-seconds, still +0.00 at the end
+       Fine Correction Retard Limit | x1.5                                FLKC -22.22, 60.0 s; IAM 0.00, 60.0 s; lost 1037.9 degree-seconds, still -7.24 at the end
+       Fine Correction Retard Value | half                                FLKC -9.09, 27.6 s; IAM 0.00, 38.5 s; lost 306.0 degree-seconds, still +0.00 at the end
+       Fine Correction Retard Value | x1.5                                FLKC -15.00, 44.2 s; IAM 0.00, 55.7 s; lost 610.2 degree-seconds, still +0.00 at the end
+       Rough Correction Minimum KC Advance Map Value | x1.5               FBKC -11.80, 20.0 s; FLKC -4.04, 60.0 s; lost 365.6 degree-seconds, still -4.04 at the end
+       Rough Correction Range (RPM) | half                                FLKC -15.00, 44.2 s; lost 340.8 degree-seconds, still +0.00 at the end
+    478 489.99s
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: halving "Fine Correction Advance Delay" halves the time: 3.6 to 1.8 s, 9.4 to 4.8 s, 44 to 23 s.
+- OBSERVED: halving "Fine Correction Advance Value" doubles it: 9.4 to 18.1 s.
+- OBSERVED: the same pair exists for the quick correction: "Feedback Correction Negative Advance Delay" and "... Value".
+- OBSERVED: 30 knocks drive FLKC to its limit of -15 and IAM to 0. IAM is back 11 s after FLKC.
+- OBSERVED: IAM waits for FLKC. A faster way back of FLKC brings IAM back earlier too (28 s with half the delay).
+- OBSERVED: with a retard step of 1.5, three knocks end after 1.2 s: FLKC passes -4 and the ECU changes from learning the cell to the IAM mode.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The engine stays in one cell. On the road another cell is read as soon as load or rpm change; the learned value stays behind in its cell until the car comes back.
+- The knocks are put in as flags. Whether less timing stops real knock is not in the program.
+- No proposal. A faster way back also means the next knock comes sooner if the cause is still there.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.
