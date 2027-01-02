@@ -17079,6 +17079,8 @@ Trace: `disassembly/analysis/health_check_more_trace.txt`. Page: [`docs/health-c
 
 ## 758. The high-idle code works: it needs about 3 g/s of air past the throttle, and a stored front sensor, pressure, coolant, fuel level or speed code keeps it quiet — **ANSWERS plan row 563; CORRECTS "no code" in item 751; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
 
+> **Corrected:** the list of codes that keep P0506 / P0507 quiet has 47 entries. The throttle, pedal and self-test codes were missing here: item 766.
+
 Trace: `disassembly/analysis/idle_high_code_trace.txt`. Script: `scripts/trace/idle_high_code.py`.
 
 | More air than in winter | Idle | P0507 test fails after |
@@ -17177,3 +17179,23 @@ Trace: `disassembly/analysis/findings_on_small_throttle_trace.txt`.
 * **Item 475:** 2.0 % throttle at warm idle is the winter state. In May and from 21 June to August the car had 3.9 to 4.3 %.
 * **Rule for reading logs:** about 4 % at 3.7 g/s is a tight engine, 2 % has 1.2 to 1.8 g/s past the throttle, under 1 % is the June leak.
 * **Everything else** uses larger openings, where the shift is under half a point.
+
+---
+
+## 766. One stored code can hide others: a fuel level code silences misfire, P0171 / P0172 and the idle codes — **ANSWERS plan row 572; ADDS to item 207; CORRECTS the code list in item 758; 2027-01-02; SINGLE READER; ROM BYTES**
+
+Trace: `disassembly/analysis/code_hides_test_trace.txt`. Script: `scripts/trace/code_hides_test.py` (prints all lists).
+
+| Stored code | Tests that stay silent, among others |
+|---|---|
+| Throttle, pedal and ECU self-test (P2101 to P2138, P0122, P0123, P0222, P0223, P0604 to P0606) | misfire, P0171 / P0172, P0506 / P0507, front sensor, P0068, P0125, P0128, P0101 |
+| P0117, P0118 coolant; P0107, P0108 pressure | misfire, P0171 / P0172, P0506 / P0507, P2195 / P2196, P0068 or P0101 |
+| P0462, P0463 fuel level | misfire, P0171 / P0172, P0506 / P0507, P2195 / P2196 |
+| P0500 speed | P0506 / P0507, P2195 / P2196, P0111, P0125, P0128 |
+| P0340, P0345 cam sensors | misfire, P0101, P0128, P0011 or P0021 |
+| P0011, P0021 | misfire |
+| P0171, P0172 | misfire, P2195 / P2196 |
+
+* **For the car:** repair the stored code first, clear, drive, then look again. "Only one code" does not mean only one fault.
+* **The test starts again** as soon as the stored bit is cleared by a pass or by erasing (item 207).
+* **Correction to item 758:** the list for P0506 / P0507 has 47 entries, not about 25.
