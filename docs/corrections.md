@@ -21509,7 +21509,7 @@ Trace: `disassembly/analysis/which_code_hides_which_trace.txt`. Script: `scripts
 * **21 lists that hold codes are asked by nothing found,** and six only feed the readiness byte of the scan tool.
 * Lists and switches are the same in 20.19e, f and g. Nothing in the tune moves.
 
-Not settled: for six gates the last step, flag to code, rests on the older item named in the trace, because the random runs did not reach the flag.
+Not settled: for six gates the last step, flag to code, rests on the older item named in the trace, because the random runs did not reach the flag. **Since run, all hold (item 1770).**
 
 ---
 
@@ -21648,3 +21648,14 @@ Trace: `disassembly/analysis/slow_cam_trace.txt`. Script: `scripts/trace/slow_ca
 * **The cam that is not logged:** its drop-out takes the logged one to 0 as well (item 1723), so it shows from about 2° per second down. Between that and normal speed it stays unseen.
 
 Not established: a cam that is slow only with cold or hot oil.
+
+---
+
+## 1770. The six fault-test gates that were only read hold: a stored code alone keeps each test quiet — **CONFIRMS items 1134 and 1601; EMULATION; ANSWERS plan row 1824; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/gates_to_their_flag_trace.txt`. Checks: `scripts/trace/gates_to_their_flag.py`.
+
+* **P0420, P2195 / P2196, P014C to P015B and P013F** were brought to the point where the test may run. One stored code from their list then switches each off, all else equal.
+* **Misfire and the front sensor response test** had been run that way before (items 323 and 254), as had the other points of item 1134 (item 1144).
+* **The page `docs/which-code-hides-which.md` holds** for these tests too.
+* Limits measured just under and just over are in the trace. No tune number is involved.
