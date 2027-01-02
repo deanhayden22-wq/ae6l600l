@@ -1,0 +1,38 @@
+====================================================================================================================
+DOES KNOCK COME AT THE SAME HILLS ON REPEATED ROADS?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 99 row 1248, corrections item 1248)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 32 legs of the repeat routes of docs/drive-routes.md (on main), 20.18a to 20.19f: miles since the start of the leg for every knock step, against the steps of the other legs of the same route and direction.
+Builds on      : items 1224, 1228
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1248): road or chance
+
+CANNOT BE SAID. A FEW MORE MEET THAN CHANCE GIVES, NOT ENOUGH TO CLAIM IT.
+  1. 32 steps; 6 within 0.15 miles of a step of another leg, 3.3 by chance (as many by chance in 18 %).
+  2. THE PLACES FIT: load by half mile agrees between legs (r 0.74), so a clear link would have shown.
+  3. MOST LEGS HAVE NO STEP AT ALL, 17 of 32. Nothing to gain from looking further with these logs.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/knock_by_place.py)
+====================================================================================================================
+         legs found: 32, not found: none
+         unknown A out: 5 legs of 7.2 miles, steps 4.4, 6.7 / none / none / 0.4, 3.0, 3.3 / none
+         unknown A back: 3 legs of 7.2 miles, steps none / 0.3, 0.6, 0.9 / none
+         unknown B out: 7 legs of 3.5 miles, steps 1.2 / none / none / 1.8, 2.6 / 0.4 / 0.3, 1.2 / none
+         unknown B back: 7 legs of 3.6 miles, steps 0.5 / 0.3 / none / none / none / none / 1.5
+         unknown C out: 2 legs of 26.0 miles, steps 15.6, 21.0 / 7.2, 8.7, 9.5
+         unknown C back: 2 legs of 27.0 miles, steps 10.3, 12.2 / 10.4, 13.5, 16.2, 18.8, 20.2, 23.3
+         movies out: 2 legs of 27.4 miles, steps none / 9.5
+         movies back: 2 legs of 27.6 miles, steps 24.2 / none
+    P1 PASS 32 steps, 6 within 0.15 miles of one of another leg, 3.3 by chance; as many by chance 18 %
+    P2 PASS load by half mile agrees between legs: r 0.74 in the middle of 59 pairs
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

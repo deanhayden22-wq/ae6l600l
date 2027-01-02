@@ -17187,3 +17187,12 @@ Trace: `disassembly/analysis/knock_by_rpm_and_cost_trace.txt`. Checks: `scripts/
 * **Cost at load 1.0 and more:** 0.022 degrees on average, something out 2.0 % of the time, over 3 degrees for 3 s in 29 hours.
 * **By load:** 1.0 to 1.5 0.017, 1.5 to 2.0 0.042, over 2.0 0.086 degrees.
 * **So** no edit against knock is worth making now: 1 degree less in the maps costs about 50 times as much.
+
+---
+
+## 1248. Knock at the same places of repeated roads: 6 of 32 steps meet one of another drive, 3.3 by chance; not enough to say — **CAR LOGS; ANSWERS plan row 1248; NO RESULT; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/knock_by_place_trace.txt`. Checks: `scripts/trace/knock_by_place.py` (2, all PASS).
+
+* **32 steps on 32 legs:** 6 within 0.15 miles of a step of another leg, 3.3 by chance (18 %).
+* **The places fit:** load by half mile agrees, r 0.74.
