@@ -22879,9 +22879,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16 pair: Kept: drives that counted, rear oxygen sensor tests, the one of two with the "
             + "lower ratio. Sent in service 09. Written by 0x087094, 0x0875E4, 0x087AD0. (item 814) Trace: "
             + "drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFF2F40L, "setpair_2F40_0_work_2F40",
-            "[TRACED] u16: worked out in the writer. Written by 0x087084, 0x087094, 0x0877CE; used only "
-            + "there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF2F40L, "drive_conditions_reached",
+            "[TRACED] u8 pair: Kept: 1 = all three drive times were reached with the engine running. Also "
+            + "when a sensor code blocks the count. Written by 0x087084, 0x087094, 0x0877CE. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFF2F44L, "p0605_whole_rom",
             "[TRACED] Kept: whole-ROM checksum bad at key-on, P0605. (item 299) Trace: "
             + "second_chip_answers_trace.txt (corrections item 299).");
@@ -22942,9 +22943,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16 pair: Kept: drives that met the standard conditions with the pump on for 10 s. "
             + "Lower number of the air pump ratio. Written by 0x088818, 0x08BDB8, 0x08BFEC. (item 814) Trace: "
             + "drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFF2F7CL, "air_pump_ratio_work_2F7C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x088818, 0x08C034; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF2F7CL, "air_pump_tests_done_share",
+            "[TRACED] u16 pair: Kept: [2F74] / [2F78], steps of 1/8192: share of drives with the pump tests "
+            + "done. 65535 = no drive counted. Written by 0x088818, 0x08C034. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFF2F80L, "air_pump_off_passes",
             "[TRACED] u16 pair: 32 ms passes with the pump off. (item 360) Trace: air_pump_tests_trace.txt "
             + "(corrections item 360).");
@@ -43384,36 +43386,41 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA53CL, "p0441_valve_wanted",
             "[TRACED] f32: vapour valve opening asked by the test. (item 357) Trace: "
             + "vapour_flow_test_trace.txt (corrections item 357).");
-        count += labelComment(0xFFFFA540L, "p0441_active_test_table_A540",
-            "[UNVERIFIED] 32 bit: result of table 0x0ABF8C. Written by 0x085A10; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA544L, "p0441_active_test_work_A544",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x085A10; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA548L, "p0441_active_test_work_A548",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x08522C, 0x085A10; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA54CL, "p0441_active_test_clear_A54C",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x085A10; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA550L, "p0441_time",
-            "[TRACED] s32 time count of the passive vapour flow test. (item 422) Trace: "
-            + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFFA554L, "p0441_passive_task_count_A554",
-            "[TRACED] u16: steps up by 1. Written by 0x08522C, 0x08523E, 0x0853B6 and 1 more; used only "
-            + "there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA556L, "p0441_passive_task_clear_A556",
-            "[TRACED] u16: only 0 was stored in the runs. Written by 0x0853B6, 0x085500; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA558L, "p0441_passive_task_clear_A558",
-            "[TRACED] u16: only 0 was stored in the runs. Written by 0x0853B6, 0x085500; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA55AL, "p0441_passive_task_clear_A55A",
-            "[TRACED] u16: only 0 was stored in the runs. Written by 0x0853B6, 0x085500; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA55CL, "p0441_passive_test_work_A55C",
-            "[TRACED] u16: worked out in the writer. Written by 0x08523E, 0x0853B6, 0x085500; used only "
-            + "there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA540L, "p0441_valve_ceiling",
+            "[UNVERIFIED] f32: Largest valve opening of the active test, table 0x0ABF8C by vacuum and fuel level. "
+            + "Written by 0x085A10. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item "
+            + "827).");
+        count += labelComment(0xFFFFA544L, "p0441_valve_ramp",
+            "[UNVERIFIED] f32: Ramp of that opening: up 0.0128 a pass to 1. Written by 0x085A10. (item 827) "
+            + "Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA548L, "p0441_shut_mean_pressure",
+            "[UNVERIFIED] f32: Mean tank pressure with the valve shut, mmHg. 1000 while the test is off. Written "
+            + "by 0x08522C, 0x085A10. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item "
+            + "827).");
+        count += labelComment(0xFFFFA54CL, "p0441_shut_sum_pressure",
+            "[UNVERIFIED] f32: Sum for that mean. Written by 0x085A10. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA550L, "p0441_no_purge_sum",
+            "[TRACED] u32: Sum of the tank pressure sensor word [4032] over the passes without purge. [A55C] "
+            + "is its mean. The old name called it a time. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA554L, "p0441_passes_since_mean",
+            "[TRACED] u16: Passes of 32 ms since the last mean without purge. Over 875 with the test off, the "
+            + "readings with purge are kept. Written by 0x08522C, 0x08523E, 0x0853B6 and 1 more. (item 827) "
+            + "Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA556L, "p0441_no_purge_readings",
+            "[TRACED] u16: Readings in [A550]. 156 (5 s) make a mean. Written by 0x0853B6, 0x085500. (item "
+            + "827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA558L, "p0441_purge_readings",
+            "[TRACED] u16: Readings with purge on. 94 (3 s) let the test judge. Written by 0x0853B6, "
+            + "0x085500. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA55AL, "p0441_purge_low_readings",
+            "[TRACED] u16: Readings of these that were at least 59 sensor counts under the mean without "
+            + "purge. 63 of 94 = the vapour flow works. Written by 0x0853B6, 0x085500. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA55CL, "p0441_no_purge_mean",
+            "[TRACED] u16: Mean tank sensor word without purge. Written by 0x08523E, 0x0853B6, 0x085500. "
+            + "(item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA55EL, "p0441_passive_poor_count",
             "[TRACED] u16: Count of a passive vapour flow test that was too low. Kept aside until the active "
             + "test decides; goes to [2EF4] on a fail. Written by 0x0853B6, 0x085500. (item 814) Trace: "
@@ -43424,12 +43431,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA562L, "p0441_wait",
             "[TRACED] u16 wait before the active vapour flow test. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFFA564L, "p0441_active_test_work_A564",
-            "[TRACED] u16: worked out in the writer. Written by 0x085A10; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA566L, "p0441_active_test_work_A566",
-            "[TRACED] u16: worked out in the writer. Written by 0x085A10; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA564L, "p0441_active_passes",
+            "[TRACED] u16: Passes of 128 ms of the active test: 23 waiting, 23 for the mean, then up to 234 "
+            + "with the valve opening. Written by 0x085A10. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA566L, "p0441_shut_readings",
+            "[TRACED] u16: Readings in [A54C]. Written by 0x085A10. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA568L, "p0441_active_wanted",
             "[TRACED] byte: 1 = the passive test saw nothing, active test wanted. (item 357) Trace: "
             + "vapour_flow_test_trace.txt (corrections item 357).");
@@ -43445,39 +43453,45 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA56CL, "p0441_vent_line_request",
             "[TRACED] byte: request for the vent valve line at 0xFFFFF74E bit 15. (item 357) Trace: "
             + "vapour_flow_test_trace.txt (corrections item 357).");
-        count += labelComment(0xFFFFA56EL, "p0441_passive_task_work_A56E",
-            "[TRACED] u16: worked out in the writer. Written by 0x0853B6, 0x085500; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA570L, "p0441_passive_task_work_A570",
-            "[TRACED] u16: worked out in the writer. Written by 0x0853B6, 0x085500; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA572L, "p0441_active_allowed_work_A572",
-            "[TRACED] u8: worked out in the writer. Written by 0x08578C; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA573L, "p0441_active_task_clear_A573",
-            "[TRACED] u8: only 0 was stored in the runs. Written by 0x0853D6; read by 0x085938, 0x085A10. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA56EL, "p0441_no_purge_passes",
+            "[TRACED] u16: Passes in a row without purge and with 100 mmHg or more of vacuum. Readings count "
+            + "from 31 on. Written by 0x0853B6, 0x085500. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA570L, "p0441_purge_passes",
+            "[TRACED] u16: Passes in a row with a vapour flow of 0.6 g/s and the valve 35 % open or more. "
+            + "Readings count from 31 on. Written by 0x0853B6, 0x085500. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA572L, "p0441_speed_72_reached",
+            "[TRACED] u8: 1 = the car reached 72 km/h since this start. Written by 0x08578C. (item 827) "
+            + "Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA573L, "p0441_active_last",
+            "[TRACED] u8: Active test allowed [A56A] at the last pass. Written by 0x0853D6. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA574L, "p0068_test_on",
             "[TRACED] u8: 1 = P0068 test allowed. (item 348) Trace: intake_flap_codes_trace.txt (corrections "
             + "item 348).");
-        count += labelComment(0xFFFFA575L, "at_085D9A_085EE2_clear_A575",
-            "[TRACED] u8: only 0 was stored in the runs. Written by 0x085D88, 0x085DE8, 0x085EE2; used only "
-            + "there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA576L, "at_085D9A_085EE2_work_A576",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x085D88, 0x085DE8, 0x085EE2; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA577L, "at_085D9A_085EE2_timer_A577",
-            "[UNVERIFIED] u8: steps down by 1. Written by 0x085D88, 0x085E5C, 0x085EE2; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA578L, "at_085D9A_085EE2_work_A578",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x085D88, 0x085E5C, 0x085EE2; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA57AL, "p0068_low_count_work_A57A",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x085DE8; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA57CL, "p0068_high_count_work_A57C",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x085E5C; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA575L, "p0068_low_failed",
+            "[TRACED] u8: 1 = the pressure line was too low for 78 passes: P0068. Written by 0x085D88, "
+            + "0x085DE8, 0x085EE2. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item "
+            + "827).");
+        count += labelComment(0xFFFFA576L, "p0068_low_good",
+            "[UNVERIFIED] u8: 1 = the pressure line was not too low. Written by 0x085D88, 0x085DE8, 0x085EE2. "
+            + "(item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA577L, "p0068_high_failed",
+            "[UNVERIFIED] u8: 1 = the pressure line was too high for 78 passes: P0068. Written by 0x085D88, "
+            + "0x085E5C, 0x085EE2. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item "
+            + "827).");
+        count += labelComment(0xFFFFA578L, "p0068_high_good",
+            "[UNVERIFIED] u8: 1 = the pressure line was not too high. Written by 0x085D88, 0x085E5C, 0x085EE2. "
+            + "(item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA57AL, "p0068_low_passes",
+            "[CITED] u16: Passes of 64 ms in a row with the line under 1.00 V at open throttle under 2500 "
+            + "rpm. 78 (5 s) fail. Written by 0x085DE8. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt "
+            + "(corrections item 827).");
+        count += labelComment(0xFFFFA57CL, "p0068_high_passes",
+            "[CITED] u16: Passes of 64 ms in a row with the line at 2.36 V or more at a closed-throttle "
+            + "idle. 78 (5 s) fail. Written by 0x085E5C. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA580L, "p0108_checks",
             "[TRACED] byte: checks in a row with the pressure reading too high. (item 358) Trace: "
             + "sensor_range_codes_trace.txt (corrections item 358).");
@@ -43490,34 +43504,35 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA588L, "p2431_allowed_flag",
             "[TRACED] byte: 1 = air pump pressure sensor check may run. (item 358) Trace: "
             + "sensor_range_codes_trace.txt (corrections item 358).");
-        count += labelComment(0xFFFFA589L, "set4_A589_0_work_A589",
-            "[TRACED] u8: worked out in the writer. Written by 0x086096, 0x0860A4, 0x08614E; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA58AL, "set4_A589_0_work_A58A",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x086096, 0x0860A4, 0x08614E; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA58BL, "p2431_key_on_pressure_count_A58B",
-            "[UNVERIFIED] u8: steps up by 1. Written by 0x08611A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA58CL, "set4_A589_0_work_A58C",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x086096, 0x0860A4, 0x08614E; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA58DL, "set4_A589_0_work_A58D",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x086096, 0x0860A4, 0x08614E; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA589L, "p2431_bad_passes",
+            "[TRACED] u8: Passes with the pump sensor 200 mmHg or more away from manifold pressure. 10 fail. "
+            + "Written by 0x086096, 0x0860A4, 0x08614E. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt "
+            + "(corrections item 827).");
+        count += labelComment(0xFFFFA58AL, "p2431_good_passes",
+            "[UNVERIFIED] u8: Passes with it nearer. 8 are good. Written by 0x086096, 0x0860A4, 0x08614E. (item "
+            + "827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA58BL, "p2431_key_on_pressure_taken",
+            "[UNVERIFIED] u8: 1 = the second key-on pressure is averaged into [A584]. Written by 0x08611A. (item "
+            + "827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA58CL, "p2431_failed",
+            "[UNVERIFIED] u8: 1 = the pump sensor disagrees with manifold pressure. Written by 0x086096, "
+            + "0x0860A4, 0x08614E. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item "
+            + "827).");
+        count += labelComment(0xFFFFA58DL, "p2431_good",
+            "[UNVERIFIED] u8: 1 = it agrees. Written by 0x086096, 0x0860A4, 0x08614E. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA590L, "ram_test_good",
             "[TRACED] u8: 1 = the power-on RAM test was good. Written by 0x086394. (item 814) Trace: "
             + "drive_air_pump_cells_trace.txt (corrections item 814).");
         count += labelComment(0xFFFFA591L, "double_values_test_passed",
             "[TRACED] 1 after 63 good rounds of the double-kept values. (item 302) Trace: "
             + "double_kept_values_trace.txt (corrections item 302).");
-        count += labelComment(0xFFFFA592L, "p0604_ram_test_copy_A592",
-            "[TRACED] u8: copy of [2F1C] (follows it in 60% of the runs of 0x08641C). Written by 0x086310, "
-            + "0x086374, 0x086394 and 1 more; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA593L, "p0604_sum_key_on_work_A593",
-            "[TRACED] u8: worked out in the writer. Written by 0x086310, 0x0863C4, 0x08641C; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA592L, "p0604_ram_test_repair",
+            "[TRACED] u8: Copy of [2F1C], used to repair it. Written by 0x086310, 0x086374, 0x086394 and 1 "
+            + "more. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA593L, "p0604_double_values_repair",
+            "[TRACED] u8: Copy of [2F1E], used to repair it. Written by 0x086310, 0x0863C4, 0x08641C. (item "
+            + "827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA594L, "double_value_answer_ready",
             "[TRACED] u8: 1 = a new answer of the double value check waits to be sent; 0 once sent. Written "
             + "by 0x086362, 0x08641C. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
@@ -43559,34 +43574,36 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA5A3L, "drive_counts_blocked",
             "[TRACED] u8: 1 = one of 19 sensor codes fails: no drive, test or ratio is counted. Written by "
             + "0x0876DC. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFFA5A6L, "drive_conditions_step_count_A5A6",
-            "[UNVERIFIED] u16: steps up by 1. Written by 0x0876DC; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA5A8L, "drive_conditions_step_count_A5A8",
-            "[UNVERIFIED] u16: steps up by 1. Written by 0x0876DC; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA5AAL, "drive_conditions_step_work_A5AA",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x0876DC; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA5ACL, "drive_conditions_step_count_A5AC",
-            "[UNVERIFIED] u16: steps up by 1. Written by 0x0876DC; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA5AEL, "engine_has_run_copy_A5AE",
-            "[TRACED] u8: copy of [AF3B] (follows it in 60% of the runs of 0x08785A). Written by 0x08785A; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA5A6L, "drive_seconds_running",
+            "[UNVERIFIED] u16: Engine running in this drive at -6.67 C and 563 mmHg outside or more, steps of "
+            + "1.024 s. 586 (600 s) are wanted. Written by 0x0876DC. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA5A8L, "drive_seconds_over_40_kmh",
+            "[UNVERIFIED] u16: Of these at 40 km/h or more. 293 (300 s) are wanted. Written by 0x0876DC. (item "
+            + "827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA5AAL, "drive_seconds_idling",
+            "[UNVERIFIED] u16: On end with the pedal released at 1.6 km/h or less. 29 (30 s) are wanted. Written "
+            + "by 0x0876DC. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA5ACL, "drive_seconds_mild_start",
+            "[UNVERIFIED] u16: Engine running with the coldest temperature since the start between 4.4 and 35 C. "
+            + "586 are wanted. Written by 0x0876DC. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt "
+            + "(corrections item 827).");
+        count += labelComment(0xFFFFA5AEL, "start_count_run_last",
+            "[TRACED] u8: Copy of [AF3B], engine has run. Its change from 0 to 1 counts a start in [2F20]. "
+            + "Written by 0x08785A. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item "
+            + "827).");
         count += labelComment(0xFFFFA5AFL, "drive_count_allowed",
             "[TRACED] byte: 1 = none of the 19 sensor codes fails. (item 359) Trace: "
             + "inspection_drive_counts_trace.txt (corrections item 359).");
         count += labelComment(0xFFFFA5B0L, "start_count_allowed",
             "[UNVERIFIED] u8: 1 = neither P0335 nor P0336 is stored: engine starts may be counted. Written by "
             + "0x0870F4. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFFA5B1L, "drive_count_step_count_A5B1",
-            "[TRACED] u8: steps up by 1. Written by 0x0870F4, 0x087898; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA5B2L, "drive_conditions_met_copy_A5B2",
-            "[TRACED] u8: copy of [A59D] (follows it in 60% of the runs of 0x087898). Written by 0x0870F4, "
-            + "0x087898; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
+        count += labelComment(0xFFFFA5B1L, "drive_counted",
+            "[TRACED] u8: 1 = this drive is counted in [2F24]. Written by 0x0870F4, 0x087898. (item 827) "
+            + "Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA5B2L, "drive_conditions_met_last",
+            "[TRACED] u8: [A59D] at the last pass. Written by 0x0870F4, 0x087898. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA5B4L, "rom_whole_check_good",
             "[TRACED] u8: 1 = the checksum of the whole ROM was good at key-on. Written by 0x087C9E. (item "
             + "814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
@@ -43596,10 +43613,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA5B6L, "rom_sum_copy",
             "[TRACED] u8 working copy of kept byte [2F44]. (item 422) Trace: check_and_code_cells_trace.txt "
             + "(corrections item 422).");
-        count += labelComment(0xFFFFA5B7L, "p0605_region_copy_A5B7",
-            "[TRACED] u8: copy of [2F46] (follows it in 60% of the runs of 0x087C0E). Written by 0x087BBC, "
-            + "0x087C0E, 0x087D08 and 1 more; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA5B7L, "p0605_region_repair",
+            "[TRACED] u8: Copy of [2F46], used to repair it. Written by 0x087BBC, 0x087C0E, 0x087D08 and 1 "
+            + "more. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA5B8L, "rom_check_answer_ready",
             "[TRACED] u8: 1 = a new answer of the ROM check waits to be sent; 0 once sent. Written by "
             + "0x087C64, 0x087C9E, 0x087D28. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item "
@@ -43607,24 +43623,26 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA5B9L, "rom_sum_answer",
             "[TRACED] 90 = checksum good, 255 = bad. (item 299) Trace: second_chip_answers_trace.txt "
             + "(corrections item 299).");
-        count += labelComment(0xFFFFA5BCL, "rom_region_bad_work_A5BC",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x087E78; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA5D2L, "rom_sum_while_running_work_A5D2",
-            "[TRACED] u16: worked out in the writer. Written by 0x087C76, 0x087D28; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA5D4L, "rom_sum_while_running_count_A5D4",
-            "[TRACED] u16: steps up by 1. Written by 0x087D28; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA5D6L, "rom_sum_while_running_work_A5D6",
-            "[TRACED] u16: worked out in the writer. Written by 0x087D28; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA5BCL, "rom_region_sum",
+            "[TRACED] u32: Sum of the ROM region just checked, with its correction word. Good = 0x5AA5A55A. "
+            + "Written by 0x087E78. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item "
+            + "827).");
+        count += labelComment(0xFFFFA5D2L, "rom_region_number",
+            "[TRACED] u16: ROM region checked next, 1 to 11. Stays on a bad region. Written by 0x087C76, "
+            + "0x087D28. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA5D4L, "rom_region_good_checks",
+            "[TRACED] u16: Good region checks in a row. 125 = all good. Written by 0x087D28. (item 827) "
+            + "Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA5D6L, "rom_region_bad_checks",
+            "[TRACED] u16: Bad region checks in a row. 32 set P0605. Written by 0x087D28. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA5D8L, "return_spring_start_position",
             "[UNVERIFIED] f32: Throttle plate position at pass 224, where the return spring test starts. Written "
             + "by 0x087F7A. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFFA5DCL, "return_spring_task_work_A5DC",
-            "[TRACED] u16: worked out in the writer. Written by 0x087EF8, 0x087F4A, 0x08804A; used only "
-            + "there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA5DCL, "return_spring_passes_fallen",
+            "[TRACED] u16: Key-off passes with the plate 2 or more under its start. 3 = the return spring "
+            + "works. Written by 0x087EF8, 0x087F4A, 0x08804A. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA5DEL, "return_spring_test_running",
             "[TRACED] u8: 1 = the return spring test at key-off runs: from pass 224, when the plate is within "
             + "2 of its target. Written by 0x087EF0, 0x087F7A. (item 814) Trace: drive_air_pump_cells_trace.txt "
@@ -43632,44 +43650,43 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA5DFL, "throttle_return_spring_ok",
             "[TRACED] byte: 1 = return spring pulled the plate back in this key-off test. (item 261) Trace: "
             + "throttle_spring_test_trace.txt (corrections item 261).");
-        count += labelComment(0xFFFFA5E0L, "setpair_2F48_0_out_copy_A5E0",
-            "[TRACED] u8: copy of [2F48] (follows it in 60% of the runs of 0x087F4A). Written by 0x087EF8, "
-            + "0x087F4A, 0x08804A; used only there. (item 447) Trace: cells_self_tests_second_trace.txt "
-            + "(corrections item 447).");
-        count += labelComment(0xFFFFA5E1L, "ignition_switch_gated_copy_A5E1",
-            "[UNVERIFIED] u8: copy of [65A9] (follows it in 60% of the runs of 0x08804A). Written by 0x087EF8, "
-            + "0x087F4A, 0x08804A; used only there. (item 447) Trace: cells_self_tests_second_trace.txt "
-            + "(corrections item 447).");
-        count += labelComment(0xFFFFA5E4L, "sai_pressure_sensor_low_p2432_work_A5E4",
-            "[TRACED] u16: worked out in the writer. Written by 0x08827A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA5E6L, "at_08827A_then_088350_work_A5E6",
-            "[TRACED] u16: worked out in the writer. Written by 0x088270, 0x088350; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA5E8L, "sai_pressure_sensor_low_p2432_work_A5E8",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x08827A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA5E9L, "at_08827A_then_088350_work_A5E9",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x088270, 0x088350; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA5E0L, "return_spring_bad",
+            "[TRACED] u8: Copy of [2F48], used to repair it: 1 = the spring did not pull the plate back by "
+            + "pass 424. Written by 0x087EF8, 0x087F4A, 0x08804A. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA5E1L, "return_spring_ignition_last",
+            "[UNVERIFIED] u8: Ignition switch [65A9] at the last pass. Written by 0x087EF8, 0x087F4A, 0x08804A. "
+            + "(item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA5E4L, "p2432_limit_mv",
+            "[TRACED] u16: Low limit of the pump sensor for P2432, mV: 573. Written by 0x08827A. (item 827) "
+            + "Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA5E6L, "p2433_limit_mv",
+            "[TRACED] u16: High limit of the pump sensor for P2433, mV: 4916. Written by 0x088270, 0x088350. "
+            + "(item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA5E8L, "p2432_bad_passes",
+            "[UNVERIFIED] u8: Passes in a row under the low limit. Written by 0x08827A. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA5E9L, "p2433_bad_passes",
+            "[UNVERIFIED] u8: Passes in a row over the high limit. Written by 0x088270, 0x088350. (item 827) "
+            + "Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA5ECL, "air_line_volts_48ms_ago",
             "[TRACED] f32: Air line pressure sensor volts 12 samples of 4 ms ago. Written by 0x08922C. (item "
             + "814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFFA5F0L, "air_line_volts_lag_lag_A5F0",
-            "[TRACED] 32 bit: result of lag(). Written by 0x089268; read by 0x08A20C, 0x08A44C. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA5F0L, "air_line_volts_smoothed",
+            "[TRACED] f32: Smoothed pump sensor volts of 48 ms ago. Written by 0x089268. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA5F4L, "air_line_pressure_pump_start",
             "[TRACED] f32: Air line pressure when the pump came on, mmHg. [A5F8] is the rise over it. Written "
             + "by 0x089340. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
         count += labelComment(0xFFFFA5F8L, "air_pump_pressure_rise_now",
             "[TRACED] f32: line pressure over its value before the pump came on. (item 360) Trace: "
             + "air_pump_tests_trace.txt (corrections item 360).");
-        count += labelComment(0xFFFFA5FCL, "p0410_pressure_rise_work_A5FC",
-            "[UNVERIFIED] 32 bit: the store was not reached in the runs. Written by 0x08942E; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA600L, "p0410_pressure_rise_work_A600",
-            "[TRACED] 32 bit: the store was not reached in the runs. Written by 0x08942E; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA5FCL, "p0410_rise_kept",
+            "[UNVERIFIED] f32: Pressure rise at the moment P0410 was judged, mmHg. Written by 0x08942E. (item "
+            + "827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA600L, "p0410_rise_limit",
+            "[TRACED] f32: Its limit, 7 mmHg. Written by 0x08942E. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA604L, "air_pump_expected_pressure",
             "[TRACED] f32 pressure the air pump should make, from a table. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
@@ -43679,15 +43696,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA60CL, "air_pulse_valve_1_limit",
             "[UNVERIFIED] f32: Lowest allowed value of [A608]. Written by 0x089AB6. (item 814) Trace: "
             + "drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFFA610L, "air_pulse_valve_1_sum_work_A610",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x089C18; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA610L, "air_pulse_valve_1_sum_now",
+            "[UNVERIFIED] f32: Running sum of the sensor movements with valve 1 shut, V. Written by 0x089C18. "
+            + "(item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA614L, "air_pulse_valve_1_window_sum",
             "[UNVERIFIED] f32: Sum of the sensor movements of the last finished window with valve 1 shut, V. "
             + "Written by 0x089C18. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFFA618L, "air_pulse_valve_1_sum_work_A618",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x089C18; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA618L, "air_pulse_valve_1_limit_sum",
+            "[UNVERIFIED] f32: Running sum of the table limit. Written by 0x089C18. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA61CL, "air_pulse_valve_1_window_limit",
             "[TRACED] f32: Mean of a limit table over that window. The table holds only zeros. Written by "
             + "0x089C18. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
@@ -43697,24 +43714,24 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA624L, "air_pulse_valve_2_limit",
             "[UNVERIFIED] f32: Lowest allowed value of [A620]. Written by 0x089D28. (item 814) Trace: "
             + "drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFFA628L, "air_pulse_valve_2_sum_work_A628",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x089F12; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA628L, "air_pulse_valve_2_sum_now",
+            "[UNVERIFIED] f32: Running sum of the sensor movements with valve 2 shut, V. Written by 0x089F12. "
+            + "(item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA62CL, "air_pulse_valve_2_window_sum",
             "[UNVERIFIED] f32: Sum of the sensor movements of the last finished window with valve 2 shut, V. "
             + "Written by 0x089F12. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFFA630L, "air_pulse_valve_2_mean",
-            "[TRACED] f32 pressure pulse mean, valve 2. (item 422) Trace: check_and_code_cells_trace.txt "
-            + "(corrections item 422).");
+        count += labelComment(0xFFFFA630L, "air_pulse_valve_2_limit_sum",
+            "[TRACED] f32: Running sum of the table limit. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA634L, "air_pulse_valve_2_window_limit",
             "[TRACED] f32: Mean of a limit table over that window. The table holds only zeros. Written by "
             + "0x089F12. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFFA638L, "air_swing_valve_1_judge_clear_A638",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x08A028, 0x08B2FC; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA63CL, "air_swing_valve_1_judge_work_A63C",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x08A028, 0x08B2FC; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA638L, "air_swing_valve_1_airflow_high",
+            "[UNVERIFIED] f32: Highest airflow with valve 1 shut (step 2), g/s. Written by 0x08A028, 0x08B2FC. "
+            + "(item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA63CL, "air_swing_valve_1_battery_low",
+            "[UNVERIFIED] f32: Lowest battery volts with valve 1 shut (step 2). Written by 0x08A028, 0x08B2FC. "
+            + "(item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA640L, "air_swing_valve_1_last",
             "[UNVERIFIED] f32: Swing of the line pressure when valve 2 shuts as well (state 2 to 3), last "
             + "judgement. Written by 0x08A028. (item 815) Trace: air_valve_range_cells_trace.txt (corrections "
@@ -43722,22 +43739,21 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA644L, "air_swing_valve_1_limit",
             "[TRACED] f32: Lowest allowed value of [A640]: three or four tables multiplied. Written by "
             + "0x08A028. (item 815) Trace: air_valve_range_cells_trace.txt (corrections item 815).");
-        count += labelComment(0xFFFFA648L, "air_line_volts_lag_lag_copy_A648",
-            "[UNVERIFIED] 32 bit: copy of [A5F0] (follows it in 88% of the runs of 0x08A20C). Written by "
-            + "0x08A20C; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
+        count += labelComment(0xFFFFA648L, "air_swing_valve_1_high",
+            "[UNVERIFIED] f32: Highest smoothed sensor voltage of this measurement. Written by 0x08A20C. (item "
+            + "827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA64CL, "air_swing_valve_1_low",
             "[TRACED] f32 lowest pressure, valve 1. (item 422) Trace: check_and_code_cells_trace.txt "
             + "(corrections item 422).");
         count += labelComment(0xFFFFA650L, "air_swing_valve_1",
             "[TRACED] f32 highest minus lowest pressure, valve 1. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFFA654L, "air_swing_valve_2_most",
-            "[TRACED] f32 largest swing, valve 2. (item 422) Trace: check_and_code_cells_trace.txt "
-            + "(corrections item 422).");
-        count += labelComment(0xFFFFA658L, "air_swing_valve_2_judge_work_A658",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x08A27C, 0x08B2FC; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA654L, "air_swing_valve_2_airflow_high",
+            "[TRACED] f32: Highest airflow with both valves shut (step 3), g/s. The old name called it a "
+            + "swing. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA658L, "air_swing_valve_2_battery_low",
+            "[TRACED] f32: Lowest battery volts with both valves shut (step 3). Written by 0x08A27C, "
+            + "0x08B2FC. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA65CL, "air_swing_valve_2_last",
             "[UNVERIFIED] f32: Swing of the line pressure when valve 1 opens again (state 3 to 4), last "
             + "judgement. Written by 0x08A27C. (item 815) Trace: air_valve_range_cells_trace.txt (corrections "
@@ -43748,10 +43764,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA664L, "air_swing_valve_2_high",
             "[TRACED] f32 highest pressure, valve 2. (item 422) Trace: check_and_code_cells_trace.txt "
             + "(corrections item 422).");
-        count += labelComment(0xFFFFA668L, "air_line_volts_lag_lag_copy_A668",
-            "[UNVERIFIED] 32 bit: copy of [A5F0] (follows it in 88% of the runs of 0x08A44C). Written by "
-            + "0x08A44C; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
+        count += labelComment(0xFFFFA668L, "air_swing_valve_2_low",
+            "[UNVERIFIED] f32: Lowest smoothed sensor voltage of this measurement. Written by 0x08A44C. (item "
+            + "827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA66CL, "air_swing_valve_2_now",
             "[TRACED] f32: Highest less lowest pressure of this measurement so far. Written by 0x08A44C. "
             + "(item 815) Trace: air_valve_range_cells_trace.txt (corrections item 815).");
@@ -43761,12 +43776,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA674L, "air_pulse_both_shut_limit",
             "[TRACED] f32: Limit of [A670] before the last table. Written by 0x08A8AC. (item 815) Trace: "
             + "air_valve_range_cells_trace.txt (corrections item 815).");
-        count += labelComment(0xFFFFA678L, "air_pulse_both_shut_judge_clear_A678",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x08A8AC; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA67CL, "air_pulse_both_shut_high",
-            "[TRACED] f32 highest pressure in the both-shut window. (item 422) Trace: "
-            + "check_and_code_cells_trace.txt (corrections item 422).");
+        count += labelComment(0xFFFFA678L, "air_pulse_both_shut_limit_high",
+            "[UNVERIFIED] f32: Largest table limit by load of this measurement, V. Written by 0x08A8AC. (item "
+            + "827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA67CL, "air_pulse_both_shut_sum_now",
+            "[TRACED] f32: Running sum of the sensor movements with both valves shut, V. The old name called "
+            + "it a highest pressure. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item "
+            + "827).");
         count += labelComment(0xFFFFA680L, "air_pulse_both_shut_smallest",
             "[TRACED] f32: Smallest sum of sensor movements of the windows with both valves shut; 327680 = "
             + "none yet. Written by 0x088520, 0x08A9F2. (item 814) Trace: drive_air_pump_cells_trace.txt "
@@ -43774,12 +43790,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA684L, "air_step_1_sum",
             "[TRACED] f32 pressure sum of step 1. (item 422) Trace: check_and_code_cells_trace.txt "
             + "(corrections item 422).");
-        count += labelComment(0xFFFFA688L, "air_pressure_step_1_clear_A688",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x08AA8A; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA68CL, "air_pressure_step_1_clear_A68C",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x08AA8A; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA688L, "air_step_1_airflow_sum",
+            "[UNVERIFIED] f32: Airflow sum of step 1 (valve 1 shut). Written by 0x08AA8A. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA68CL, "air_step_1_battery_sum",
+            "[UNVERIFIED] f32: Battery volt sum of step 1. Written by 0x08AA8A. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA690L, "air_step_1_mean",
             "[TRACED] f32 mean pressure of step 1. (item 422) Trace: check_and_code_cells_trace.txt "
             + "(corrections item 422).");
@@ -43792,9 +43808,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA69CL, "air_step_2_sum",
             "[TRACED] f32 pressure sum of step 2. (item 422) Trace: check_and_code_cells_trace.txt "
             + "(corrections item 422).");
-        count += labelComment(0xFFFFA6A0L, "air_pressure_step_2_clear_A6A0",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x08ABC4; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA6A0L, "air_step_2_battery_sum",
+            "[UNVERIFIED] f32: Battery volt sum with both valves shut. Written by 0x08ABC4. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA6A4L, "air_both_shut_pressure",
             "[UNVERIFIED] f32: Mean line pressure with both valves shut, mmHg. Written by 0x08ABC4. (item 815) "
             + "Trace: air_valve_range_cells_trace.txt (corrections item 815).");
@@ -43804,12 +43820,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA6ACL, "air_step_3_sum",
             "[TRACED] f32 pressure sum of step 3. (item 422) Trace: check_and_code_cells_trace.txt "
             + "(corrections item 422).");
-        count += labelComment(0xFFFFA6B0L, "air_pressure_step_3_clear_A6B0",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x08AD02; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA6B4L, "air_pressure_step_3_clear_A6B4",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x08AD02; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA6B0L, "air_step_3_airflow_sum",
+            "[UNVERIFIED] f32: Airflow sum with valve 2 shut. Written by 0x08AD02. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA6B4L, "air_step_3_battery_sum",
+            "[UNVERIFIED] f32: Battery volt sum with valve 2 shut. Written by 0x08AD02. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA6B8L, "air_valve_2_shut_pressure",
             "[UNVERIFIED] f32: Mean line pressure with valve 2 shut, mmHg. Written by 0x08AD02. (item 815) Trace: "
             + "air_valve_range_cells_trace.txt (corrections item 815).");
@@ -43819,12 +43835,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA6C0L, "air_valve_2_shut_volts",
             "[UNVERIFIED] f32: Mean battery volts with valve 2 shut. Written by 0x08AD02. (item 815) Trace: "
             + "air_valve_range_cells_trace.txt (corrections item 815).");
-        count += labelComment(0xFFFFA6C4L, "air_flow_estimate_work_A6C4",
-            "[UNVERIFIED] 32 bit: the store was not reached in the runs. Written by 0x08ADF6; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA6C8L, "air_flow_estimate_work_A6C8",
-            "[UNVERIFIED] 32 bit: the store was not reached in the runs. Written by 0x08ADF6; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA6C4L, "air_flow_in_step_pressure",
+            "[UNVERIFIED] f32: Working input of table 0x0ABF00: line pressure of the step, mmHg. Written by "
+            + "0x08ADF6. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA6C8L, "air_flow_in_shut_pressure",
+            "[UNVERIFIED] f32: Working input of table 0x0ABF00: line pressure with both valves shut, mmHg, "
+            + "brought to the battery volts of the step. Written by 0x08ADF6. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA6CCL, "air_flow_valve_1_shut",
             "[UNVERIFIED] f32: Air flow with valve 1 shut, from the line pressures and battery volts. Held at 4 "
             + "or more. Written by 0x08ADF6. (item 815) Trace: air_valve_range_cells_trace.txt (corrections "
@@ -43887,27 +43904,27 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA716L, "air_pulse_valve_1_count",
             "[TRACED] u16 readings in the valve 1 pulse window. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFFA718L, "air_pulse_valve_1_sum_work_A718",
-            "[TRACED] u16: worked out in the writer. Written by 0x089C18; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA718L, "air_pulse_valve_1_limit_readings",
+            "[TRACED] u16: Passes in that sum. Written by 0x089C18. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA71AL, "air_pulse_valve_2_count",
             "[TRACED] u16 readings in the valve 2 pulse window. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFFA71CL, "air_pulse_valve_2_sum_work_A71C",
-            "[TRACED] u16: worked out in the writer. Written by 0x089F12; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA71CL, "air_pulse_valve_2_limit_readings",
+            "[TRACED] u16: Passes in that sum. Written by 0x089F12. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA71EL, "air_pulse_both_shut_passes",
             "[TRACED] u16: Passes of this window; 208 make one. Written by 0x08A9F2. (item 815) Trace: "
             + "air_valve_range_cells_trace.txt (corrections item 815).");
-        count += labelComment(0xFFFFA720L, "air_pressure_step_1_clear_A720",
-            "[TRACED] u16: only 0 was stored in the runs. Written by 0x08AA8A; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA722L, "air_pressure_step_2_clear_A722",
-            "[TRACED] u16: only 0 was stored in the runs. Written by 0x08ABC4; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA724L, "air_pressure_step_3_clear_A724",
-            "[TRACED] u16: only 0 was stored in the runs. Written by 0x08AD02; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA720L, "air_step_1_readings",
+            "[TRACED] u16: Readings in the sums of step 1. Written by 0x08AA8A. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA722L, "air_step_2_readings",
+            "[TRACED] u16: Readings in the sums with both valves shut. Written by 0x08ABC4. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA724L, "air_step_3_readings",
+            "[TRACED] u16: Readings in the sums with valve 2 shut. Written by 0x08AD02. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA726L, "air_pump_service_passes",
             "[TRACED] u16 passes the air pump ran for the service test. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
@@ -43928,9 +43945,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA72DL, "air_pulse_valve_2_windows",
             "[TRACED] u8: Finished measuring windows with valve 2 shut. Written by 0x089F12. (item 814) "
             + "Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFFA72EL, "air_swing_valve_1_range_count_A72E",
-            "[TRACED] u8: steps up by 1. Written by 0x08A20C; read by 0x08A028. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA72EL, "air_swing_valve_1_passes",
+            "[TRACED] u8: Passes of this measurement. Written by 0x08A20C. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA72FL, "air_swing_valve_2_passes",
             "[TRACED] u8: Passes of this measurement; 50 are needed. Written by 0x08A44C. (item 815) Trace: "
             + "air_valve_range_cells_trace.txt (corrections item 815).");
@@ -43975,18 +43992,19 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA73CL, "air_both_shut_test_load_ok",
             "[TRACED] u8: 1 = 31 passes at load 0.2 or more without a fuel cut. Written by 0x089830. (item "
             + "814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFFA73DL, "air_pump_test_steps_work_A73D",
-            "[TRACED] u8: worked out in the writer. Written by 0x089948, 0x08B2FC; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA73DL, "air_valve_steps_begun",
+            "[TRACED] u8: 1 = the four valve steps were begun in this drive. They run once. Written by "
+            + "0x089948, 0x08B2FC. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item "
+            + "827).");
         count += labelComment(0xFFFFA73EL, "air_valve_steps_finished",
             "[TRACED] u8: 1 = all four valve steps of this drive are over; the results may be judged. Written "
             + "by 0x089948, 0x08B2FC. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
         count += labelComment(0xFFFFA73FL, "air_pulse_valve_1_measuring",
             "[TRACED] u8: 1 = pulses are measured now with valve 1 shut. Never, because [A73B] is always 0. "
             + "Written by 0x089AB6. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFFA740L, "air_pulse_valve_1_judge_work_A740",
-            "[TRACED] u8: worked out in the writer. Written by 0x089AB6, 0x089C18, 0x08B2FC; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA740L, "air_pulse_valve_1_window_full",
+            "[TRACED] u8: 1 = 208 readings taken: the window is closed. Written by 0x089AB6, 0x089C18, "
+            + "0x08B2FC. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA741L, "air_pulse_valve_1_good",
             "[TRACED] u8: 1 = the pulses with valve 1 shut reached their limit. Written by 0x089AB6, "
             + "0x08B2FC. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
@@ -43996,18 +44014,18 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA743L, "air_pulse_valve_2_measuring",
             "[TRACED] u8: 1 = pulses are measured now with valve 2 shut. Never, because [A73B] is always 0. "
             + "Written by 0x089D28. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFFA744L, "air_pulse_valve_2_judge_work_A744",
-            "[TRACED] u8: worked out in the writer. Written by 0x089D28, 0x089F12, 0x08B2FC; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA744L, "air_pulse_valve_2_window_full",
+            "[TRACED] u8: 1 = 208 readings taken: the window is closed. Written by 0x089D28, 0x089F12, "
+            + "0x08B2FC. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA745L, "air_pulse_valve_2_good",
             "[TRACED] u8: 1 = the pulses with valve 2 shut reached their limit. Written by 0x089D28, "
             + "0x08B2FC. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
         count += labelComment(0xFFFFA746L, "air_pulse_valve_2_done",
             "[TRACED] u8: 1 = the pulses with valve 2 shut were judged in this drive. Written by 0x089D28, "
             + "0x08B2FC. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFFA747L, "air_pulse_valve_2_judge_work_A747",
-            "[TRACED] u8: worked out in the writer. Written by 0x089D28; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA747L, "air_pulse_valve_2_airflow_ok",
+            "[TRACED] u8: 1 = airflow was 30 g/s or less for 16 passes in step 4. Written by 0x089D28. (item "
+            + "827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA748L, "air_swing_valve_1_measuring",
             "[TRACED] u8: 1 = the swing when valve 2 shuts as well (state 2 to 3) is measured now. Written by "
             + "0x08A028. (item 815) Trace: air_valve_range_cells_trace.txt (corrections item 815).");
@@ -44035,9 +44053,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA750L, "air_pulse_both_shut_measuring",
             "[TRACED] u8: 1 = pulses with both valves shut are measured now. Written by 0x08A8AC. (item 815) "
             + "Trace: air_valve_range_cells_trace.txt (corrections item 815).");
-        count += labelComment(0xFFFFA751L, "air_pulse_both_shut_judge_work_A751",
-            "[TRACED] u8: worked out in the writer. Written by 0x08A8AC, 0x08A9F2, 0x08B2FC; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA751L, "air_pulse_both_shut_window_full",
+            "[TRACED] u8: 1 = 208 passes taken: the window is closed. Written by 0x08A8AC, 0x08A9F2, "
+            + "0x08B2FC. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA752L, "air_pulse_both_shut_done",
             "[TRACED] u8: 1 = measured in this drive. Written by 0x08A8AC, 0x08B2FC. (item 815) Trace: "
             + "air_valve_range_cells_trace.txt (corrections item 815).");
@@ -44122,57 +44140,62 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA76DL, "air_service_step_3_judged",
             "[TRACED] u8: 1 = step 3, both valves shut against step 2, is judged. Written by 0x08B8BE, "
             + "0x08BD5A. (item 815) Trace: air_valve_range_cells_trace.txt (corrections item 815).");
-        count += labelComment(0xFFFFA770L, "air_pulse_valve_1_judge_table_A770",
-            "[UNVERIFIED] 32 bit: result of table 0x0ABB14. Written by 0x089AB6, 0x089D28; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA774L, "air_pulse_valve_1_judge_table_A774",
-            "[UNVERIFIED] 32 bit: result of table 0x0ABB20. Written by 0x089AB6, 0x089D28; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA778L, "air_pulse_valve_1_judge_table_A778",
-            "[TRACED] 32 bit: result of table 0x0ABB2C. Written by 0x089AB6, 0x089D28; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA77CL, "air_pulse_valve_1_sum_clear_A77C",
-            "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x089C18; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA780L, "air_pulse_valve_2_sum_clear_A780",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x089F12; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA784L, "air_swing_valve_1_judge_table_A784",
-            "[UNVERIFIED] 32 bit: result of table 0x0AC244. Written by 0x08A028; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA788L, "air_swing_valve_1_judge_table_A788",
-            "[UNVERIFIED] 32 bit: result of table 0x0ABB38. Written by 0x08A028; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA78CL, "air_swing_valve_1_judge_table_A78C",
-            "[UNVERIFIED] 32 bit: result of table 0x0ABB44. Written by 0x08A028; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA790L, "air_swing_valve_1_judge_table_A790",
-            "[UNVERIFIED] 32 bit: result of table 0x0ABB50. Written by 0x08A028; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA794L, "air_swing_valve_2_judge_table_A794",
-            "[UNVERIFIED] 32 bit: result of table 0x0AC258. Written by 0x08A27C; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA798L, "air_swing_valve_2_judge_table_A798",
-            "[UNVERIFIED] 32 bit: result of table 0x0ABB38. Written by 0x08A27C; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA79CL, "air_swing_valve_2_judge_table_A79C",
-            "[UNVERIFIED] 32 bit: result of table 0x0ABB44. Written by 0x08A27C; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7A0L, "air_swing_valve_2_judge_table_A7A0",
-            "[UNVERIFIED] 32 bit: result of table 0x0ABB50. Written by 0x08A27C; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7A4L, "air_pulse_both_shut_judge_table_A7A4",
-            "[UNVERIFIED] 32 bit: result of table 0x0ABB68. Written by 0x08A8AC; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7A8L, "air_pulse_both_shut_judge_table_A7A8",
-            "[UNVERIFIED] 32 bit: result of table 0x0ABB5C. Written by 0x08A8AC; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7ACL, "air_flow_estimate_work_A7AC",
-            "[UNVERIFIED] 32 bit: the store was not reached in the runs. Written by 0x08ADF6; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7B0L, "air_flow_estimate_work_A7B0",
-            "[TRACED] 32 bit: the store was not reached in the runs. Written by 0x08ADF6; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA770L, "air_pulse_limit_start_pressure",
+            "[UNVERIFIED] f32: Factor of the pulse limits by line pressure before the pump came on, table "
+            + "0x0ABB14. Written by 0x089AB6, 0x089D28. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt "
+            + "(corrections item 827).");
+        count += labelComment(0xFFFFA774L, "air_pulse_limit_start_coolant",
+            "[UNVERIFIED] f32: Factor by start coolant, table 0x0ABB20. Written by 0x089AB6, 0x089D28. (item 827) "
+            + "Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA778L, "air_pulse_limit_pump_time",
+            "[TRACED] f32: Factor by kept pump time [365C], table 0x0ABB2C. 1 everywhere. Written by "
+            + "0x089AB6, 0x089D28. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item "
+            + "827).");
+        count += labelComment(0xFFFFA77CL, "air_pulse_valve_1_limit_airflow",
+            "[TRACED] f32: Limit from a table by airflow and rpm. The table holds only zeros. Written by "
+            + "0x089C18. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA780L, "air_pulse_valve_2_limit_airflow",
+            "[UNVERIFIED] f32: Limit from a table by airflow and rpm. The table holds only zeros. Written by "
+            + "0x089F12. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA784L, "air_swing_valve_1_limit_base",
+            "[UNVERIFIED] f32: Swing wanted by that airflow and voltage, V. Written by 0x08A028. (item 827) "
+            + "Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA788L, "air_swing_valve_1_limit_start_pressure",
+            "[UNVERIFIED] f32: Factor of the limit by line pressure before the pump came on, table 0x0ABB38. "
+            + "Written by 0x08A028. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item "
+            + "827).");
+        count += labelComment(0xFFFFA78CL, "air_swing_valve_1_limit_coolant",
+            "[UNVERIFIED] f32: Factor by start coolant. 1 everywhere. Written by 0x08A028. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA790L, "air_swing_valve_1_limit_pump_time",
+            "[UNVERIFIED] f32: Factor by kept pump time. 1 everywhere. Written by 0x08A028. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA794L, "air_swing_valve_2_limit_base",
+            "[UNVERIFIED] f32: Swing wanted by that airflow and voltage, V. Written by 0x08A27C. (item 827) "
+            + "Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA798L, "air_swing_valve_2_limit_start_pressure",
+            "[UNVERIFIED] f32: Factor of the limit by line pressure before the pump came on, table 0x0ABB38. "
+            + "Written by 0x08A27C. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item "
+            + "827).");
+        count += labelComment(0xFFFFA79CL, "air_swing_valve_2_limit_coolant",
+            "[UNVERIFIED] f32: Factor by start coolant. 1 everywhere. Written by 0x08A27C. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7A0L, "air_swing_valve_2_limit_pump_time",
+            "[UNVERIFIED] f32: Factor by kept pump time. 1 everywhere. Written by 0x08A27C. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7A4L, "air_pulse_both_shut_limit_load",
+            "[UNVERIFIED] f32: Limit by load now, table 0x0ABB68: 3.25 to 13 V. Written by 0x08A8AC. (item 827) "
+            + "Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7A8L, "air_pulse_both_shut_limit_start_pressure",
+            "[UNVERIFIED] f32: Factor by line pressure before the pump came on. 1 everywhere. Written by "
+            + "0x08A8AC. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7ACL, "air_flow_valve_1_raw",
+            "[UNVERIFIED] f32: Air flow with valve 1 shut before the limits 4 to 999. [A6CC] is the result. "
+            + "Written by 0x08ADF6. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item "
+            + "827).");
+        count += labelComment(0xFFFFA7B0L, "air_flow_valve_2_raw",
+            "[TRACED] f32: The same with valve 2 shut. [A6D0] is the result. Written by 0x08ADF6. (item 827) "
+            + "Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA7B4L, "p2440_p2442_valve_open_table_A7B4",
             "[UNVERIFIED] 32 bit: result of table 0x0ABB74. Written by 0x08B00E; used only there. (item 447) "
             + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
@@ -44191,69 +44214,69 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA7C0L, "air_valve_state_4_passes",
             "[TRACED] u16: Passes on end with valve 2 shut. Written by 0x08B366. (item 815) Trace: "
             + "air_valve_range_cells_trace.txt (corrections item 815).");
-        count += labelComment(0xFFFFA7C2L, "air_line_volts_history_work_A7C2",
-            "[TRACED] u16: worked out in the writer. Written by 0x08922C; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA7C2L, "air_line_word_newest",
+            "[TRACED] u16: Newest of 12 samples of the pump sensor word, 4 ms apart. Written by 0x08922C. "
+            + "(item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA7D8L, "air_line_volts_history_elem_A7D8",
             "[UNVERIFIED] u16: element of a table or record. Stored through a pointer or index in 0x08922C; used "
             + "by 0x08922C. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFFA7DAL, "p0410_pressure_rise_work_A7DA",
-            "[TRACED] u16: worked out in the writer. Written by 0x08942E; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7DCL, "p0410_pressure_rise_count_A7DC",
-            "[TRACED] u16: steps up by 1. Written by 0x08942E; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7DEL, "p0410_pressure_rise_work_A7DE",
-            "[TRACED] u16: worked out in the writer. Written by 0x08942E; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7E0L, "p0410_pressure_rise_work_A7E0",
-            "[TRACED] u16: worked out in the writer. Written by 0x08942E; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7E2L, "air_pump_condition_a_count_A7E2",
-            "[TRACED] u16: steps up by 1. Written by 0x089678; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7E4L, "air_pump_condition_a_work_A7E4",
-            "[TRACED] u16: worked out in the writer. Written by 0x089678; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7E6L, "air_pump_condition_b_count_A7E6",
-            "[TRACED] u16: steps up by 1. Written by 0x089770; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7E8L, "air_pump_condition_b_work_A7E8",
-            "[TRACED] u16: worked out in the writer. Written by 0x089770; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7EAL, "air_pump_ready_state_1_count_A7EA",
-            "[TRACED] u16: steps up by 1. Written by 0x089830; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7ECL, "air_pump_ready_state_1_work_A7EC",
-            "[TRACED] u16: worked out in the writer. Written by 0x089830; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7EEL, "air_pump_test_steps_work_A7EE",
-            "[TRACED] u16: worked out in the writer. Written by 0x089948; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7F0L, "air_pulse_valve_1_judge_work_A7F0",
-            "[TRACED] u16: worked out in the writer. Written by 0x089AB6; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7F2L, "air_pulse_valve_2_judge_work_A7F2",
-            "[TRACED] u16: worked out in the writer. Written by 0x089D28; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7F4L, "air_pulse_valve_2_judge_count_A7F4",
-            "[TRACED] u16: steps up by 1. Written by 0x089D28; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7F6L, "air_swing_valve_1_judge_work_A7F6",
-            "[TRACED] u16: worked out in the writer. Written by 0x08A028; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7F8L, "air_swing_valve_2_judge_work_A7F8",
-            "[TRACED] u16: worked out in the writer. Written by 0x08A27C; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7FAL, "air_pulse_both_shut_judge_work_A7FA",
-            "[TRACED] u16: worked out in the writer. Written by 0x08A8AC; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7FCL, "air_pressure_step_1_work_A7FC",
-            "[TRACED] u16: worked out in the writer. Written by 0x08AA8A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA7FEL, "air_pressure_step_1_work_A7FE",
-            "[TRACED] u16: worked out in the writer. Written by 0x08AA8A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA7DAL, "p0410_pump_passes",
+            "[TRACED] u16: Passes with pump and air valves on. Judging starts at 63. Written by 0x08942E. "
+            + "(item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7DCL, "p0410_airflow_passes",
+            "[TRACED] u16: Passes with 2 g/s or more. Judging starts at 63. Written by 0x08942E. (item 827) "
+            + "Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7DEL, "p0410_poor_passes",
+            "[TRACED] u16: Passes with a rise under 7 mmHg. 88 (2.8 s) fail. Written by 0x08942E. (item 827) "
+            + "Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7E0L, "p0410_good_passes",
+            "[TRACED] u16: Passes with a rise of 7 mmHg or more. 88 are good. Written by 0x08942E. (item 827) "
+            + "Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7E2L, "air_valve_test_no_cut_passes",
+            "[TRACED] u16: Passes without a fuel cut, for [A73A]. Written by 0x089678. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7E4L, "air_valve_test_airflow_passes",
+            "[TRACED] u16: Passes with everything right for the valve tests. 31 set [A73A]. Written by "
+            + "0x089678. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7E6L, "air_pulse_test_no_cut_passes",
+            "[TRACED] u16: Passes without a fuel cut, for [A73B]. Written by 0x089770. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7E8L, "air_pulse_test_passes",
+            "[TRACED] u16: Would set [A73B] at 16. Always 0: table 0x0AC208 holds only zeros. Written by "
+            + "0x089770. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7EAL, "air_both_shut_test_no_cut_passes",
+            "[TRACED] u16: Passes without a fuel cut, for [A73C]. Written by 0x089830. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7ECL, "air_both_shut_test_load_passes",
+            "[TRACED] u16: Passes with load 0.2 or more and no fuel cut. 31 set [A73C]. Written by 0x089830. "
+            + "(item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7EEL, "air_valve_steps_airflow_passes",
+            "[TRACED] u16: Passes with [A73A] = 1. Written by 0x089948. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7F0L, "air_pulse_valve_1_state_passes",
+            "[TRACED] u16: Passes in step 2, valve 1 shut. Pulses would count from 4 on. Written by 0x089AB6. "
+            + "(item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7F2L, "air_pulse_valve_2_state_passes",
+            "[TRACED] u16: Passes in step 4, valve 2 shut. Written by 0x089D28. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7F4L, "air_pulse_low_airflow_passes",
+            "[TRACED] u16: Passes with airflow 30 g/s or less. Written by 0x089D28. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7F6L, "air_swing_valve_1_airflow_passes",
+            "[TRACED] u16: Passes with [A73A] = 1. Written by 0x08A028. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7F8L, "air_swing_valve_2_airflow_passes",
+            "[TRACED] u16: Passes with [A73A] = 1. Written by 0x08A27C. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7FAL, "air_pulse_both_shut_state_passes",
+            "[TRACED] u16: Passes with both valves shut. Pulses count from 4 on. Written by 0x08A8AC. (item "
+            + "827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7FCL, "air_step_1_pump_passes",
+            "[TRACED] u16: Passes with the pump on. Written by 0x08AA8A. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA7FEL, "air_step_1_state_passes",
+            "[TRACED] u16: Passes with valve 1 shut and the pump on long enough. Written by 0x08AA8A. (item "
+            + "827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA800L, "air_service_test_steps_work_A800",
             "[TRACED] u16: worked out in the writer. Written by 0x08B5AA; used only there. (item 447) Trace: "
             + "cells_self_tests_second_trace.txt (corrections item 447).");
@@ -44270,58 +44293,63 @@ public class ImportAE5L600L extends GhidraScript {
     private class DecodedLabels41 {
         int apply() {
         int count = 0;
-        count += labelComment(0xFFFFA806L, "air_service_test_steps_work_A806",
-            "[TRACED] u16: worked out in the writer. Written by 0x088584, 0x08B5AA; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA808L, "air_service_test_steps_work_A808",
-            "[TRACED] u16: worked out in the writer. Written by 0x088584, 0x08B5AA; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA80AL, "air_service_test_steps_work_A80A",
-            "[TRACED] u16: worked out in the writer. Written by 0x088584, 0x08B5AA; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA80CL, "air_service_test_steps_work_A80C",
-            "[TRACED] u16: worked out in the writer. Written by 0x088584, 0x08B5AA; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA806L, "air_service_step_1_good_passes",
+            "[TRACED] u16: Workshop test, passes in a row, step 1 (both valves open): rise at or over the "
+            + "limit. 63 (2 s) judge. Written by 0x088584, 0x08B5AA. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA808L, "air_service_step_1_bad_passes",
+            "[TRACED] u16: Workshop test, passes in a row, step 1: rise under the limit. 63 (2 s) judge. "
+            + "Written by 0x088584, 0x08B5AA. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt "
+            + "(corrections item 827).");
+        count += labelComment(0xFFFFA80AL, "air_service_step_2_good_passes",
+            "[TRACED] u16: Workshop test, passes in a row, step 2 (valve 2 shut): rise at or over its limit. "
+            + "63 (2 s) judge. Written by 0x088584, 0x08B5AA. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA80CL, "air_service_step_2_bad_passes",
+            "[TRACED] u16: Workshop test, passes in a row, step 2: rise under the limit. 63 (2 s) judge. "
+            + "Written by 0x088584, 0x08B5AA. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt "
+            + "(corrections item 827).");
         count += labelComment(0xFFFFA80EL, "air_service_test_judge_work_A80E",
             "[TRACED] u16: worked out in the writer. Written by 0x08B8BE; used only there. (item 447) Trace: "
             + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA810L, "air_service_test_judge_work_A810",
-            "[TRACED] u16: worked out in the writer. Written by 0x088584, 0x08B8BE; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA812L, "air_service_test_judge_work_A812",
-            "[TRACED] u16: worked out in the writer. Written by 0x088584, 0x08B8BE; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA814L, "air_service_test_judge_work_A814",
-            "[TRACED] u16: worked out in the writer. Written by 0x088584, 0x08B8BE; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA816L, "air_service_test_judge_work_A816",
-            "[TRACED] u16: worked out in the writer. Written by 0x088584, 0x08B8BE; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA818L, "air_pump_test_allowed_count_A818",
-            "[TRACED] u8: steps up by 1. Written by 0x088520, 0x089286; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA819L, "air_pump_valve_state_now_copy_A819",
-            "[TRACED] u8: copy of [A72A] (follows it in 60% of the runs of 0x08A028). Written by 0x08A028; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA81AL, "air_pump_valve_state_now_copy_A81A",
-            "[TRACED] u8: copy of [A72A] (follows it in 60% of the runs of 0x08A27C). Written by 0x08A27C; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA81BL, "sai_cooled_down_copy_A81B",
-            "[TRACED] u8: copy of [8E48] (follows it in 60% of the runs of 0x089124). Written by 0x088520, "
-            + "0x089124; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFA81CL, "sai_pump_on_copy_A81C",
-            "[TRACED] u8: copy of [8E46] (follows it in 60% of the runs of 0x0891F2). Written by 0x088520, "
-            + "0x0891F2; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFA81DL, "sai_pump_on_copy_A81D",
-            "[TRACED] u8: copy of [8E46] (follows it in 60% of the runs of 0x089286). Written by 0x088520, "
-            + "0x089286; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFA81EL, "sai_pump_on_copy_A81E",
-            "[TRACED] u8: copy of [8E46] (follows it in 60% of the runs of 0x089340). Written by 0x088520, "
-            + "0x089340; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
+        count += labelComment(0xFFFFA810L, "air_service_shut_good_passes",
+            "[TRACED] u16: Workshop test, passes in a row, both valves shut: rise at or over table 0x0AB64C "
+            + "(90 mmHg). 63 judge. Written by 0x088584, 0x08B8BE. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA812L, "air_service_shut_bad_passes",
+            "[TRACED] u16: Workshop test, passes in a row, both valves shut: rise under that table. 63 judge. "
+            + "Written by 0x088584, 0x08B8BE. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt "
+            + "(corrections item 827).");
+        count += labelComment(0xFFFFA814L, "air_service_step_3_good_passes",
+            "[TRACED] u16: Workshop test, passes in a row, both valves shut: rise at least 6 mmHg over step "
+            + "2. 63 judge. Written by 0x088584, 0x08B8BE. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA816L, "air_service_step_3_bad_passes",
+            "[TRACED] u16: Workshop test, passes in a row, both valves shut: less than 6 mmHg over step 2. 63 "
+            + "judge. Written by 0x088584, 0x08B8BE. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt "
+            + "(corrections item 827).");
+        count += labelComment(0xFFFFA818L, "air_pump_passes_since_on",
+            "[TRACED] u8: Passes since the pump last came on. Written by 0x088520, 0x089286. (item 827) "
+            + "Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA819L, "air_swing_valve_1_state_last",
+            "[TRACED] u8: Valve state [A72A] at the last pass. Written by 0x08A028. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA81AL, "air_swing_valve_2_state_last",
+            "[TRACED] u8: Valve state [A72A] at the last pass. Written by 0x08A27C. (item 827) Trace: "
+            + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA81BL, "air_pump_cold_start_last",
+            "[TRACED] u8: Cold start [8E48] at the last pass. Its first pass puts the kept pump times to 0. "
+            + "Written by 0x088520, 0x089124. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt "
+            + "(corrections item 827).");
+        count += labelComment(0xFFFFA81CL, "air_pump_on_last_off_time",
+            "[TRACED] u8: Pump on at the last pass, for the off time [2F80]. Written by 0x088520, 0x0891F2. "
+            + "(item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA81DL, "air_pump_on_last_allowed",
+            "[TRACED] u8: Pump on at the last pass, for [A818]. Written by 0x088520, 0x089286. (item 827) "
+            + "Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        count += labelComment(0xFFFFA81EL, "air_pump_on_last_rise",
+            "[TRACED] u8: Pump on at the last pass, for the start of the pressure rise. Written by 0x088520, "
+            + "0x089340. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
         count += labelComment(0xFFFFA820L, "code_values_3060_flag",
             "[TRACED] u8 0 after \"clear codes\". (item 422) Trace: check_and_code_cells_trace.txt (corrections "
             + "item 422).");

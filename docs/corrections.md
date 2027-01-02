@@ -15657,3 +15657,20 @@ Trace: `disassembly/analysis/rear_sensor_inner_cells_trace.txt`. Emulation: `scr
 * **P0606 from an output chip:** `[A43E]` and `[A440]` climb to 20 first.
 
 Lever: none. A log of the two times is optional.
+
+---
+
+## 827. 135 more cells of the vapour, memory and air pump tests have a meaning now: in the tune only four of these counts lead to a code, P0068 (`[A57A]`, `[A57C]`) and P0605 (`[A5D6]`) and the return spring (`[A5DC]`) — **ANSWERS plan row 627; ADDS to items 299, 302, 348, 357, 359, 360, 367, 814, 815; CORRECTS three names of item 422; REPLACES names of item 447; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/vapour_air_pump_inner_cells_trace.txt`. Emulation: `scripts/trace/emu_vapour_air_pump_inner_cells.py` (78 checks, all PASS).
+
+* **P0068 shows before it sets.** Two counts, 78 (5 s) is the code:
+  - u16 `0xFFFFA57A`: pressure line under 1.00 V at open throttle under 2500 rpm.
+  - u16 `0xFFFFA57C`: pressure line at 2.36 V or more at a closed-throttle idle.
+* **After a flash,** u16 `0xFFFFA5D6` should be 0 and u16 `0xFFFFA5D4` should climb to 125: the ROM regions check good. 32 bad ones are P0605, and u16 `0xFFFFA5D2` says which region.
+* **Return spring:** u16 `0xFFFFA5DC` reaches 3 at key-off when the spring pulls the plate back. Byte `0xFFFFA5E0` = 1 means it did not.
+* **These counts lead to no code in the tune:** P0441, P2431, P2432, P2433 and P0410 are switched off.
+* **When a drive counts for the scan tool:** 600 s running, 300 s at 40 km/h or more and 30 s of idle on end (`[A5A6]`, `[A5A8]`, `[A5AA]`).
+* **Three names were wrong:** `[A550]` is a sum of tank readings, `[A654]` the highest airflow, `[A67C]` a running sum.
+
+Lever: none. No log is needed.
