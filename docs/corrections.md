@@ -12689,6 +12689,8 @@ To test a MAF edit: hold each range for 30 s, then read AFC + AFL; note AFL at t
 
 ## 475. Idle: timing catches the speed within 0.1 s, the plate follows in seconds; the program settles by itself at the car's 800 rpm, 12° and 2 % throttle — **ANSWERS plan row 288; SECOND PROOF of items 120, 130 and 309; 2026-12-30; SINGLE READER; EMULATION WITH AN ENGINE MODEL, REST POINT AND TIMING CONFIRMED BY LOGS**
 
+> **The 2 % throttle is the winter state** with 1.2 to 1.8 g/s of air past the throttle (item 752). In May and from 21 June to August it was 3.9 to 4.3 %.
+
 Trace: `disassembly/analysis/idle_whole_program_trace.txt`. Check: `scripts/trace/emu_idle_whole_program.py` (5 checks, all PASS).
 
 * **Rest point:** 796 rpm, 12.1°, 2.0 % throttle, 3.7 g/s in the program; 805, 11.5°, 2.0 %, 3.75 g/s in the logs. Speed and timing were not put in.
@@ -17165,3 +17167,13 @@ Trace: `disassembly/analysis/cam_monitor_in_tune_trace.txt`. Script: `scripts/tr
 
 * **The limit** is an average gap of 16.93° over 20 s (item 140). Under that target a stuck cam is never reported.
 * **For a cam-map edit:** lowering the light-cruise cells by one more degree takes them under the limit. Then only boost driving would find a stuck cam.
+
+---
+
+## 765. Only the idle model of item 475 carries the winter air; no other finding changes — **ANSWERS plan row 570; ADDS a note to item 475; 2027-01-02; SINGLE READER; SEARCH**
+
+Trace: `disassembly/analysis/findings_on_small_throttle_trace.txt`.
+
+* **Item 475:** 2.0 % throttle at warm idle is the winter state. In May and from 21 June to August the car had 3.9 to 4.3 %.
+* **Rule for reading logs:** about 4 % at 3.7 g/s is a tight engine, 2 % has 1.2 to 1.8 g/s past the throttle, under 1 % is the June leak.
+* **Everything else** uses larger openings, where the shift is under half a point.
