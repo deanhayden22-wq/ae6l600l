@@ -1367,8 +1367,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF4118L, "atu_output_timing_chA");
         n += drop(0xFFFF4120L, "atu_output_timing_chB");
         n += drop(0xFFFF4124L, "atu_counter_threshold");
+        n += drop(0xFFFF412CL, "copyw_4060_412C_fallthru_out_412C");
         n += drop(0xFFFF4138L, "baro_correction_factor");
         n += drop(0xFFFF4144L, "ect_output_fmac");
+        n += drop(0xFFFF4148L, "copyw_405E_4148_fallthru_out_4148");
         n += drop(0xFFFF4150L, "rpm_from_tooth_period");
         n += drop(0xFFFF4168L, "filtered_charge");
         n += drop(0xFFFF41D0L, "monitoring_state");
@@ -1474,6 +1476,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF620CL, "manifold_pressure_map");
         n += drop(0xFFFF6210L, "dt_lookup_input2");
         n += drop(0xFFFF6228L, "maf_voltage");
+        n += drop(0xFFFF6242L, "throttle_position_counts_out_6242");
         n += drop(0xFFFF6254L, "flag_6254");
         n += drop(0xFFFF6270L, "gbr_adc_6270");
         n += drop(0xFFFF6298L, "gbr_adc_6298");
@@ -1513,6 +1516,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF655CL, "gbr_adc_655C");
         n += drop(0xFFFF6578L, "gbr_adc_6578");
         n += drop(0xFFFF6598L, "adc_processed_temp");
+        n += drop(0xFFFF659CL, "supply_volts_first_value_out_659C");
+        n += drop(0xFFFF659EL, "supply_volts_adc_copy_out_659E");
         n += drop(0xFFFF65A2L, "engine_state_var_A");
         n += drop(0xFFFF65A8L, "gbr_adc_65A8");
         n += drop(0xFFFF65A9L, "device_reg17_bit1_gated");
@@ -1804,6 +1809,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF7CCAL, "gbr_tim_7CCA");
         n += drop(0xFFFF7D04L, "fuel_timing_state_B");
         n += drop(0xFFFF7D08L, "gbr_tim_7D08");
+        n += drop(0xFFFF7D0AL, "at_03C3A4_work_7D0A");
         n += drop(0xFFFF7D11L, "gbr_tim_7D11");
         n += drop(0xFFFF7D18L, "sched_status_R1");
         n += drop(0xFFFF7D28L, "gbr_tim_7D28");
@@ -2359,7 +2365,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2295 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2301 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

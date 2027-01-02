@@ -16627,3 +16627,14 @@ Trace: `disassembly/analysis/start_only_flags_trace.txt`. Checks: `scripts/trace
 * **P0606:** the 26 bytes `0xFFFFA30C` to `0xFFFFA325` are the results of the 26 parts of the torque self-test. If that code ever comes, log them: the one at 1 names the part. Items 301 and 1126 list which value each part compares.
 * **After a fuel cut** six cells act, all known. Nothing hidden shapes the fuel there.
 * **Not covered:** starts at other temperatures, effects after 3 s, values other than 0 and 1.
+
+---
+
+## 1125. Of 892 two-byte cells only 22 act on the engine within 0.4 s: sensor counts, the fuel cut counters, the cut masks and the boost fault counters, all known — **EMULATION; DECODED; ANSWERS plan row 925; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/every_two_byte_cell_trace.txt`. Checks: `scripts/trace/every_flag_byte.py`.
+
+* **22 of 892 act:** seven sensor counts, seven cells of the fuel cuts, six timers, two boost fault counters. All were known.
+* **Worth a log when an injector seems to be missing:** u16 `0xFFFF7D80` (0 = all four run) and `0xFFFF7D08` (255 = no torque cut).
+* **Six labels completed** that said only who writes the cell.
+* **Not covered:** counters that need more than 0.4 s, or act only in a start.

@@ -85561,22 +85561,22 @@
   {
    "address": "0xFFFF659C",
    "kind": "ram",
-   "name": "supply_volts_first_value_out_659C",
-   "comment": "u16: worked out in the writer. Written by 0x02260C, 0x022636; read by 0x01D6D0, 0x01DA36. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "supply_volts_first_value_out_659C"
+   "name": "sensor_supply_counts",
+   "comment": "u16: sensor supply voltage in counts. Held at 0: no injector pulse. Written by 0x02260C, 0x022636; read by 0x01D6D0, 0x01DA36. (item 1125)",
+   "trace": "disassembly/analysis/every_two_byte_cell_trace.txt",
+   "item": 1125,
+   "cluster": "every_two_byte_cell",
+   "decoded_name": "sensor_supply_counts"
   },
   {
    "address": "0xFFFF659E",
    "kind": "ram",
-   "name": "supply_volts_adc_copy_out_659E",
-   "comment": "u16: worked out in the writer. Written by 0x02262C; read by 0x02260C, 0x022636. Trace small_leftovers_020000_trace.txt: \"CONTRACT   [659E] := ADC word.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "supply_volts_adc_copy_out_659E"
+   "name": "sensor_supply_counts_raw",
+   "comment": "u16: sensor supply voltage, A/D word. Written by 0x02262C; read by 0x02260C, 0x022636. (item 1125)",
+   "trace": "disassembly/analysis/every_two_byte_cell_trace.txt",
+   "item": 1125,
+   "cluster": "every_two_byte_cell",
+   "decoded_name": "sensor_supply_counts_raw"
   },
   {
    "address": "0xFFFF65A0",
@@ -114221,12 +114221,12 @@
   {
    "address": "0xFFFF412C",
    "kind": "ram",
-   "name": "copyw_4060_412C_fallthru_out_412C",
-   "comment": "u16: worked out in the writer. Written by 0x005978, 0x005980; read by 0x0059C0. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "copyw_4060_412C_fallthru_out_412C"
+   "name": "intake_air_sensor_counts",
+   "comment": "u16: intake air temperature sensor, copy of A/D input [4060]. Held at 0 timing drops 5 degrees at full pedal. Written by 0x005978, 0x005980; read by 0x0059C0. (item 1125)",
+   "trace": "disassembly/analysis/every_two_byte_cell_trace.txt",
+   "item": 1125,
+   "cluster": "every_two_byte_cell",
+   "decoded_name": "intake_air_sensor_counts"
   },
   {
    "address": "0xFFFF4134",
@@ -114251,12 +114251,12 @@
   {
    "address": "0xFFFF4148",
    "kind": "ram",
-   "name": "copyw_405E_4148_fallthru_out_4148",
-   "comment": "u16: worked out in the writer. Written by 0x006584, 0x00658C; read by 0x0065CC. Trace throttle_plate_trace.txt: \"CONTRACT   0x006584 (task 10 call 22 at 00DF9E; it has no rts): word [4148] = word [405E], then execution continues\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "copyw_405E_4148_fallthru_out_4148"
+   "name": "coolant_sensor_counts",
+   "comment": "u16: coolant temperature sensor, copy of A/D input [405E]. Written by 0x006584, 0x00658C; read by 0x0065CC. (item 1125)",
+   "trace": "disassembly/analysis/every_two_byte_cell_trace.txt",
+   "item": 1125,
+   "cluster": "every_two_byte_cell",
+   "decoded_name": "coolant_sensor_counts"
   },
   {
    "address": "0xFFFF414C",
@@ -126171,12 +126171,12 @@
   {
    "address": "0xFFFF6242",
    "kind": "ram",
-   "name": "throttle_position_counts_out_6242",
-   "comment": "u16: worked out in the writer. Written by 0x01D742; used by 0x01D6D0, 0x01D85A, 0x01D8F4 and 5 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_position_counts_out_6242"
+   "name": "throttle_plate_counts",
+   "comment": "u16: throttle plate position in counts, 0 at the low stop value. A wrong value ends in the limp mode without fuel. Written by 0x01D742; used by 0x01D6D0, 0x01D85A, 0x01D8F4 and 5 more. (item 1125)",
+   "trace": "disassembly/analysis/every_two_byte_cell_trace.txt",
+   "item": 1125,
+   "cluster": "every_two_byte_cell",
+   "decoded_name": "throttle_plate_counts"
   },
   {
    "address": "0xFFFF62AF",
@@ -127301,12 +127301,12 @@
   {
    "address": "0xFFFF7D0A",
    "kind": "ram",
-   "name": "at_03C3A4_work_7D0A",
-   "comment": "u16: worked out in the writer. Written by 0x03C374, 0x03C392, 0x03C3A4 and 1 more; used by 0x03C392, 0x03C516. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_03C3A4_work_7D0A"
+   "name": "torque_cut_pattern_next_7D0A",
+   "comment": "u16: pattern of the torque cut beside [7D08]; 255 = no cut. Written by 0x03C374, 0x03C392, 0x03C3A4 and 1 more; used by 0x03C392, 0x03C516. (item 1125)",
+   "trace": "disassembly/analysis/every_two_byte_cell_trace.txt",
+   "item": 1125,
+   "cluster": "every_two_byte_cell",
+   "decoded_name": "torque_cut_pattern_next_7D0A"
   },
   {
    "address": "0xFFFF7D12",

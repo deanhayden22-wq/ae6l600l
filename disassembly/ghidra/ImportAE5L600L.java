@@ -24887,9 +24887,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "0x01FA16, 0x05D396 and 4 more. Trace sensor_filters_trace.txt: \"CONTRACT   [4128] := intake air "
             + "C from the table 0x0AF480, lag 1/4 every 128 ms.\" (item 447) Trace: "
             + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF412CL, "copyw_4060_412C_fallthru_out_412C",
-            "[TRACED] u16: worked out in the writer. Written by 0x005978, 0x005980; read by 0x0059C0. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF412CL, "intake_air_sensor_counts",
+            "[TRACED] u16: intake air temperature sensor, copy of A/D input [4060]. Held at 0 timing drops 5 "
+            + "degrees at full pedal. Written by 0x005978, 0x005980; read by 0x0059C0. (item 1125) Trace: "
+            + "every_two_byte_cell_trace.txt (corrections item 1125).");
         count += labelComment(0xFFFF4130L, "battery_voltage",
             "[TRACED] f32 battery volts, filtered. (item 419) Trace: raw_sensor_cells_trace.txt (corrections "
             + "item 419).");
@@ -24912,11 +24913,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32 record 0x0AF474 ('Coolant Temp Sensor Scaling') of the filtered ADC word [4148]; "
             + "only store found 0065C2 (0x00658C); source of [6350] at init. Trace: throttle_plate_trace.txt "
             + "(corrections item 125).");
-        count += labelComment(0xFFFF4148L, "copyw_405E_4148_fallthru_out_4148",
-            "[TRACED] u16: worked out in the writer. Written by 0x006584, 0x00658C; read by 0x0065CC. Trace "
-            + "throttle_plate_trace.txt: \"CONTRACT   0x006584 (task 10 call 22 at 00DF9E; it has no rts): word "
-            + "[4148] = word [405E], then execution continues\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF4148L, "coolant_sensor_counts",
+            "[TRACED] u16: coolant temperature sensor, copy of A/D input [405E]. Written by 0x006584, "
+            + "0x00658C; read by 0x0065CC. (item 1125) Trace: every_two_byte_cell_trace.txt (corrections item "
+            + "1125).");
         count += labelComment(0xFFFF414CL, "power_chip_test_and_start_out_414C",
             "[TRACED] u8: the store was not reached in the runs. Written by 0x006CD0; read by 0x02A428. (item "
             + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
@@ -28483,9 +28483,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6240L, "throttle_volts_out_6240",
             "[UNVERIFIED] u16: worked out in the writer. Written by 0x01D700; read by 0x01D742. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6242L, "throttle_position_counts_out_6242",
-            "[TRACED] u16: worked out in the writer. Written by 0x01D742; used by 0x01D6D0, 0x01D85A, "
-            + "0x01D8F4 and 5 more. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF6242L, "throttle_plate_counts",
+            "[TRACED] u16: throttle plate position in counts, 0 at the low stop value. A wrong value ends in "
+            + "the limp mode without fuel. Written by 0x01D742; used by 0x01D6D0, 0x01D85A, 0x01D8F4 and 5 "
+            + "more. (item 1125) Trace: every_two_byte_cell_trace.txt (corrections item 1125).");
         count += labelComment(0xFFFF6244L, "throttle_position_counts_out_6244",
             "[TRACED] u16: worked out in the writer. Written by 0x01D742; read by 0x01D85A, 0x01D8F4, "
             + "0x08F864. Trace throttle_servo_trace.txt: \"[6244] = the same count from w1 = [4026], ((w1 & ~63) "
@@ -29447,13 +29448,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Float volts = lagged converter word [4034] * 20 / 65536. SSM getter index 0xFB reads it "
             + "/ 0.08, which the RomRaider logger definition names Throttle Motor Voltage. The servo scales its "
             + "output by 14 / this. Trace: throttle_servo_trace.txt (corrections item 139).");
-        count += labelComment(0xFFFF659CL, "supply_volts_first_value_out_659C",
-            "[TRACED] u16: worked out in the writer. Written by 0x02260C, 0x022636; read by 0x01D6D0, "
-            + "0x01DA36. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF659EL, "supply_volts_adc_copy_out_659E",
-            "[TRACED] u16: worked out in the writer. Written by 0x02262C; read by 0x02260C, 0x022636. Trace "
-            + "small_leftovers_020000_trace.txt: \"CONTRACT   [659E] := ADC word.\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF659CL, "sensor_supply_counts",
+            "[TRACED] u16: sensor supply voltage in counts. Held at 0: no injector pulse. Written by "
+            + "0x02260C, 0x022636; read by 0x01D6D0, 0x01DA36. (item 1125) Trace: every_two_byte_cell_trace.txt "
+            + "(corrections item 1125).");
+        count += labelComment(0xFFFF659EL, "sensor_supply_counts_raw",
+            "[TRACED] u16: sensor supply voltage, A/D word. Written by 0x02262C; read by 0x02260C, 0x022636. "
+            + "(item 1125) Trace: every_two_byte_cell_trace.txt (corrections item 1125).");
         count += labelComment(0xFFFF65A0L, "pin_F746_bit7_copy_out_65A0",
             "[TRACED] u8: the store was not reached in the runs. Written by 0x022688; read by 0x02269A. Trace "
             + "small_leftovers_020000_trace.txt: \"CONTRACT   [65A0] := pin bit 7.\" (item 444) Trace: "
@@ -33742,9 +33743,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7D08L, "torque_cut_pattern_7D08",
             "[TRACED] Pattern cell of the torque cut 0x03C516. (item 410) Trace: names_fuel_cut_trace.txt "
             + "(corrections item 410).");
-        count += labelComment(0xFFFF7D0AL, "at_03C3A4_work_7D0A",
-            "[TRACED] u16: worked out in the writer. Written by 0x03C374, 0x03C392, 0x03C3A4 and 1 more; used "
-            + "by 0x03C392, 0x03C516. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7D0AL, "torque_cut_pattern_next_7D0A",
+            "[TRACED] u16: pattern of the torque cut beside [7D08]; 255 = no cut. Written by 0x03C374, "
+            + "0x03C392, 0x03C3A4 and 1 more; used by 0x03C392, 0x03C516. (item 1125) Trace: "
+            + "every_two_byte_cell_trace.txt (corrections item 1125).");
         count += labelComment(0xFFFF7D0CL, "no_cut_hold",
             "[TRACED] u16 counts down. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections item "
             + "439).");
