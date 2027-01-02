@@ -16079,3 +16079,19 @@ Trace: `disassembly/analysis/boost_cut_high_ground_trace.txt`. Script: `scripts/
 * **P0244** is stored with it. Duty comes back when boost has fallen.
 * **For a trip into the mountains:** no full pedal for more than 4 s in the high gears (5th was run, 4th was not), or a file with the boost cut of item 517 and a lower target there.
 * **Limits:** the turbo model comes from logs near sea level.
+
+---
+
+## 697. Another fuel is learned in about a minute of steady cruise, and boost gets what was learned; 1 % is left over — **ANSWERS plan row 502; USES item 480; 2027-01-01; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/other_fuel_trace.txt`. Script: `scripts/trace/other_fuel_and_sensor_error.py`.
+
+| Fuel needs | AFC / AFL after 10 s | after 60 s | In boost: AFL used, mixture (12.18 before) |
+|---|---|---|---|
+| 3 % more | +1.1 / +1.6 | +0.8 / +1.9 | +2.0, 12.27 |
+| 6 % more | +3.6 / +1.7 | +0.8 / +4.5 | +5.0, 12.27 |
+| 10 % more | +7.1 / +1.7 | +0.9 / +7.9 | +9.0, 12.31 |
+| 3 % less | −1.6 / −1.7 | −0.8 / −2.4 | −2.2, 12.12 |
+
+* **After filling up with a different fuel** cruise a few minutes before full pedal. Until then the whole difference is missing in boost.
+* **For logs:** AFL that moves by some per cent in all ranges after a fill is the fuel, not the airflow curve.
