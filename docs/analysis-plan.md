@@ -909,7 +909,7 @@ the journal on another model. About 3 hours.
 | 677 | ✓ **What the lookup tables of idle speed and idle air are for** — done 2027-01-02 (batch 79) | table records still named after their size and address, read at `0x051000`..`0x057FFF` | item 877: 79 tables named; 71 seen working in the emulator, 18 are flat |
 | 678 | ✓ **What the lookup tables of boost, cams, fans and pumps are for** — done 2027-01-02 (batch 79) | table records still named after their size and address, read at `0x058000`..`0x065FFF` | item 878: 46 tables named; 42 seen working in the emulator, 27 are flat |
 | 679 | ✓ **What the lookup tables of sensors, boost duty, cruise and network are for** — done 2027-01-02 (batch 79) | table records still named after their size and address, read below `0x02E000` | item 879: 118 tables named; 110 seen working in the emulator, 48 are flat |
-| 680 | **What the lookup tables of the self-tests are for** (batch 79) | table records still named after their size and address, read from `0x066000` on | the same |
+| 680 | ✓ **What the lookup tables of the self-tests are for** — done 2027-01-02 (batch 79) | table records still named after their size and address, read from `0x066000` on | item 880: 208 tables named; 187 seen working in the emulator, 62 are flat |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

@@ -16413,3 +16413,16 @@ Trace: `disassembly/analysis/sensor_table_names_trace.txt`. Emulation: `scripts/
 - **Not reached in the runs:** 8: `0x0AA79C`, `0x0AD44C`, `0x0AAC04`, `0x0AAC10`, `0x0AAD94`, `0x0AAFC4`, `0x0AB074`, `0x0AB1E0`. Their labels say that the input was not measured.
 - **Care:** "moves" is the next cell, not the end effect. Follow that cell before editing a table.
 - **Lever:** none new. No table here was tried on the car.
+
+---
+
+## 880. 208 lookup tables of the self-tests are named after what they move and what they follow (row 680)
+
+Trace: `disassembly/analysis/self_test_table_names_trace.txt`. Emulation: `scripts/trace/emu_self_test_table_names.py` (3 checks, all PASS).
+
+- **Method:** every routine that reads a table ran on random states in which each RAM float carries its own address. The value at the lookup names the cell it came from. Then the looked-up value was changed, and the cells that moved are the effect.
+- **Flat:** 62 tables hold one value in every cell: `0x0AB594`, `0x0AB5A8`, `0x0AB4D4`, `0x0AB97C`, `0x0AB408`, `0x0AB778`, `0x0AB784`, `0x0AB9D0`, `0x0ABEB4`, `0x0AB9B8`, `0x0AB2B0`, `0x0AB2C4`, `0x0AB8BC`, `0x0AB8D4`, `0x0AB928`, `0x0AB988` and 46 more. Their input does not matter as shipped.
+- **Changed by the tune:** 1: `0x0AB0E0`.
+- **Not reached in the runs:** 21: `0x0AB594`, `0x0AB4D4`, `0x0AB9A0`, `0x0AB9B8`, `0x0ABDD4`, `0x0ABE28`, `0x0AC17C`, `0x0AB638`, `0x0AC1E0`, `0x0AB5FC`, `0x0ABA78`, `0x0ABA84`, `0x0ABA90`, `0x0AEBE8`, `0x0AB0CC`, `0x0AB0E0` and 5 more. Their labels say that the input was not measured.
+- **Care:** "moves" is the next cell, not the end effect. Follow that cell before editing a table.
+- **Lever:** none new. No table here was tried on the car.
