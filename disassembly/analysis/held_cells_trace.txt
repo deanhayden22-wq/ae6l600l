@@ -1,0 +1,78 @@
+====================================================================================================================
+WHAT THE WHOLE PROGRAM HOLDS STILL
+====================================================================================================================
+Date           : 2027-01-01 (Batch 66 row 475, corrections item 670)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/emu_held_cells.py (17 situations; a list, no pass/fail checks)
+Builds on      : items 216, 245, 661
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 475): item 661 came from one cell held at a wrong value. Does another held cell hide something?
+
+SHORT ANSWER: no other one was found. 13 held cells change nothing when they are let go. The others are switches and sensors the emulation does not wire
+up; they are held at the value they have on a healthy car.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+In each situation one held cell at a time is let go and the run compared with an untouched copy. The converter channels nothing feeds were
+put near 0 and near 5 V in the same way.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    [36E8] held 510 | let go: 255,510 | moves something in 1 of 6
+    [4144] held 0.0,20.0,40.0,50.0 | let go: 0.0,20.0,40.0,50.0,88.0,90.002 | moves something in 0 of 13
+    [415C] held 0 | let go: 0 | moves something in 0 of 19
+    [5FC0] held 0,1,2,3 | let go: 0,1,2,3,4,5 | moves something in 0 of 19
+    [6350] held 0.0,20.0,40.0,50.0 | let go: 0.0,20.0,40.0,50.0,88.0 | moves something in 0 of 13
+    [6354] held 0.0,108.0,20.0,40.0 | let go: 0.0,108.0,20.0,40.0,50.0,90.0 | moves something in 0 of 19
+    [6364] held 26.7,65.0 | let go: 25.535,26.7,65.0 | moves something in 1 of 2
+    [65A2] held 0 | let go: 0 | moves something in 0 of 19
+    [65A9] held 1 | let go: 0,1 | moves something in 18 of 19
+    [65AD] held 0 | let go: 0,1 | moves something in 0 of 19
+    [65B4] held 0 | let go: 0,1 | moves something in 0 of 19
+    [65BD] held 1 | let go: 0,1 | moves something in 18 of 19
+    [65BF] held 0 | let go: 0,1 | moves something in 1 of 19
+    [65C0] held 0,1 | let go: 0,1 | moves something in 7 of 19
+    [65C1] held 0 | let go: 0,1 | moves something in 14 of 19
+    [65D0] held 0 | let go: 0,1 | moves something in 3 of 19
+    [65F6] held 0 | let go: 0 | moves something in 0 of 19
+    [6810] held 0,1,2,3 | let go: 0,1,2,3,4,5,6 | moves something in 0 of 19
+    [6898] held 744.695,745.0 | let go: 400.0,401.25,402.495,403.735,404.97,545.271,545.939,546.606 | moves something in 19 of 19
+    [689C] held 744.695,745.0 | let go: 0.0,249.375,411.469,516.83,585.314,712.5,744.695,745.0 | moves something in 0 of 19
+    [726C] held 0,1 | let go: 0,1 | moves something in 0 of 19
+    [7CF4] held 0 | let go: 0,1 | moves something in 18 of 19
+    [8E98] held 0 | let go: 0 | moves something in 0 of 19
+    [9704] held 0 | let go: 0 | moves something in 0 of 3
+    [971C] held 0 | let go: 0,1 | moves something in 3 of 3
+
+    Converter channels nothing feeds, near 0 and near 5 V, and the pin [65A2] at 1:
+    [4050 low] lift {'mixture factor': 0.15, 'pulse us': 445.75}
+    [4062 high] pull {'timing': -10.27}
+    [4062 low] pull {'timing': -10.27}
+    [65A2 1] press {'load': -0.44, 'timing': 0.39, 'pulse us': -8382.25, 'cam target': -1.2}; lift {'pulse us': -261.25, 'tip-in pulse': -258.59}; cruise {'pulse us': -3122.25}; cruise maps {'pulse us': -2548.0, 'tip-in pulse': 851.83}; idle {'load': 0.42, 'timing': -9.67,
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, harmless: [415C] [5FC0] [6350] [6354] [4144] [65AD] [65B4] [65F6] [6810] [689C] [726C] [8E98] [9704].
+- OBSERVED, needed: ignition on [65A9] [65BD], anti-theft cut [7CF4] = 0, test connector [65C1] = 0, clutch [65D0], neutral [65C0], steering pump [65BF]. Let go, they take the value of an unconnected wire.
+- OBSERVED, needed: pin [65A2] = 0. With 1 the fuel stops.
+- OBSERVED: outside pressure [6898] let go falls to 400 mmHg, because its sensor (the air pump's, item 245) is not fed.
+- OBSERVED: of the unfed converter channels only two matter: 0x4050 near 0 in the lift, and the knock sensor 0x4062 in the full pull.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Letting a cell go after the warm-up does not show what it would have done during the warm-up. Item 661 was of that kind and is fixed.
+- The ECU's checks of its own chips are left out on purpose.
+- The network is silent unless a run says otherwise (item 558).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

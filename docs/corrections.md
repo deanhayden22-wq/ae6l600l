@@ -15690,3 +15690,13 @@ Trace: `disassembly/analysis/which_table_for_which_effect_trace.txt`. Script: `s
 * **Mixture at high load:** open loop map 4 %, its coolant factor 2 to 3 %, its timing factor 2 %.
 * **Boost target:** the map and its pressure, coolant and intake air factors are equally strong, so check all four before blaming the map.
 * **Not a ranking of good edits.** It says what acts, not what is safe.
+
+---
+
+## 670. The emulation holds 24 cells still; apart from the cranking flag of item 661 none was found to hide anything — **ANSWERS plan row 475; FOLLOWS item 661; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/held_cells_trace.txt`. Script: `scripts/trace/emu_held_cells.py`.
+
+* **No effect when let go:** 13 cells, among them gear, coolant and the cranking flag outside a start.
+* **Needed:** ignition, anti-theft, test connector, clutch, neutral, steering pump, outside pressure and pin `[65A2]`. They are wires and sensors the emulation does not have; each is held at the value of a healthy car.
+* **Limit:** tested after the warm-up only.
