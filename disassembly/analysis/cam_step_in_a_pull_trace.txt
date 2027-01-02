@@ -1,0 +1,111 @@
+====================================================================================================================
+THE CAM STEP BETWEEN 2200 AND 2500 RPM IN A PULL
+====================================================================================================================
+Date           : 2027-01-01 (Batch 60 row 421, corrections item 617; second reading)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/AE5L600L 20g rev 20.19f.bin (md5 45d10ecbe5f87e04f62bd8796f1bcc1a)
+                 and rom/AE5L600L 20g rev 20.19g.bin (md5 a49efe02ae3e82fde2afa0da2498f08c)
+Method         : scripts/trace/emu_cam_step_in_a_pull.py (5 checks, all PASS); scripts/trace/cam_step_in_logs.py on the raw logs.
+Builds on      : items 127, 140, 476, 604, 607, 611
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 421): the cam target climbs by some degrees within 300 rpm. Does that show in load, timing or a cam code in a pull?
+
+SHORT ANSWER: no. The cam is at most 1.6 degrees late, timing, load and fuel stay the same, and no cam code comes near. The step is real since 20.19g.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19g in the whole program against the same file with the two cam maps of 20.19f, with the cam model of item 476. Load is held and rpm rises as fast as the logs show for each gear.
+The logs give two things: how fast rpm rises at 2100 to 2700 rpm by gear, and how far the real cam lags when its target moves.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    0DA96C: 11 cells differ between 20.19g and 20.19f
+    0DAC34: 11 cells differ between 20.19g and 20.19f
+    1st, 1170 rpm/s, load 1.1: rpm | target, cam with the step | without
+        2017 | 10.02  9.97 | 13.96 13.91
+        2251 | 10.40  9.97 | 14.02 13.91
+        2368 | 11.99 10.50 | 14.03 13.91
+        2544 | 14.04 12.88 | 14.04 13.91
+        2602 | 14.03 13.63 | 14.03 13.91
+        2836 | 14.00 14.35 | 14.00 13.91
+        3128 | 13.85 14.27 | 13.85 13.91
+       furthest behind: 1.6 with the step, 0.1 without; highest valve duty 42.3 (the program gives up after 7 s above 56)
+       largest difference: {'timing': 0.0, 'load': 0.0, 'mixture': 0.0, 'pulse': 0.0, 'torque': 0.0, 'boost': 0.0, 'wgdc': 0.0}
+    2nd, 456 rpm/s, load 1.1: rpm | target, cam with the step | without
+        2014 | 10.03  9.97 | 13.97 13.91
+        2219 | 10.14  9.97 | 14.00 13.91
+        2356 | 11.98 11.37 | 14.01 13.91
+        2516 | 14.02 13.71 | 14.02 13.91
+        2607 | 14.00 14.15 | 14.00 13.91
+        2812 | 14.00 14.54 | 14.00 13.91
+        3108 | 13.87 14.41 | 13.87 13.91
+       furthest behind: 0.7 with the step, 0.1 without; highest valve duty 40.9 (the program gives up after 7 s above 56)
+       largest difference: {'timing': 0.0, 'load': 0.0, 'mixture': 0.0, 'pulse': 0.0, 'torque': 0.0, 'boost': 0.0, 'wgdc': 0.0}
+    3rd, 319 rpm/s, load 1.2: rpm | target, cam with the step | without
+        2012 | 10.74 10.68 | 13.97 13.91
+        2203 | 10.76 10.68 | 14.01 13.91
+        2363 | 12.51 11.98 | 14.04 13.91
+        2506 | 14.05 13.65 | 14.06 13.91
+        2602 | 14.06 14.19 | 14.06 13.91
+        2809 | 14.06 14.43 | 14.06 13.91
+        3112 | 13.94 14.37 | 13.94 13.91
+       furthest behind: 0.7 with the step, 0.2 without; highest valve duty 40.7 (the program gives up after 7 s above 56)
+       largest difference: {'timing': 0.0, 'load': 0.0, 'mixture': 0.0, 'pulse': 0.0, 'torque': 0.0, 'boost': 0.0, 'wgdc': 0.0}
+    4th, 157 rpm/s, load 1.1: rpm | target, cam with the step | without
+        2002 | 10.04  9.97 | 13.97 13.91
+        2206 | 10.08  9.97 | 14.00 13.91
+        2355 | 12.04 11.60 | 14.01 13.91
+        2504 | 14.00 13.55 | 14.00 13.91
+        2606 | 14.00 14.31 | 14.00 13.91
+        2803 | 14.00 14.52 | 14.00 13.91
+        3101 | 13.88 14.30 | 13.88 13.91
+       furthest behind: 0.5 with the step, 0.1 without; highest valve duty 40.6 (the program gives up after 7 s above 56)
+       largest difference: {'timing': 0.0, 'load': 0.0, 'mixture': 0.0, 'pulse': 0.0, 'torque': 0.0, 'boost': 0.0, 'wgdc': 0.0}
+    S0 PASS every function ran
+    S1 PASS timing, load, mixture and injector time are the same with and without the step
+    S2 PASS the cam is never given up (latch [9128] stays 0)
+    S3 PASS no code
+    S4 PASS the cam is at most 1.6 degrees behind
+    ALL PASS 5
+
+    rpm gained a second at 2100 to 2700 rpm, load 1.0 to 1.3 | the 4 degree step takes (s)
+       1st:  231 half-overlapping seconds, median  826, fastest 5 % 1171 | 0.4, 0.3
+       2nd:  726 half-overlapping seconds, median  336, fastest 5 %  456 | 0.9, 0.7
+       3rd:  309 half-overlapping seconds, median  200, fastest 5 %  319 | 1.5, 0.9
+       4th:  907 half-overlapping seconds, median   74, fastest 5 %  157 | 4.1, 1.9
+       5th: 4117 half-overlapping seconds, median   22, fastest 5 %   57 | 13.3, 5.3
+    how fast the target moved (degrees a second) | rows | cam behind it: median, 5 % and 95 %  (positive = less advance than asked)
+        -40 to -15 |     622 | -1.9  -13.9  +1.0
+        -15 to  -8 |    9191 | -0.8  -7.6  +2.0
+         -8 to  -4 |   44228 | -0.4  -4.0  +2.0
+         -4 to  -2 |   91970 | -0.3  -2.7  +1.6
+         -1 to   1 |  903281 | +0.0  -1.0  +1.3
+          2 to   4 |  101966 | +0.6  -1.2  +2.8
+          4 to   8 |   44171 | +0.8  -1.5  +4.4
+          8 to  15 |    7677 | +1.0  -1.5  +6.0
+         15 to  40 |     313 | +1.4  -0.8  +6.1
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. WHERE THE STEP IS: 20.19g takes 11 cells of each cam map at 1600, 1900 and 2200 rpm back to 20.19c and leaves 2500 rpm up. At load 1.1 the target goes from 10 to 14 degrees.
+2. HOW FAST: 0.3 s in 1st, about 1 s in 2nd, 1 to 1.5 s in 3rd, 2 to 4 s in 4th. Older maps already move the target that fast in normal driving, 50,000 rows of it, and the cam keeps up within about 4 to 6 degrees.
+3. AIR: 3 degrees more cam take about 0.5 % more air (item 611), so 4 degrees take about 0.7 %. That is too little to feel.
+4. THE PROGRAM GIVES THE CAM UP after 7 to 8 s too far behind (item 140). The step is over long before.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The cam model is fitted to logs, not measured with cold or old oil.
+- The model engine takes the same air whatever the cam does, so the 0.7 % comes from item 611, not from this run.
+- 20.19g has not been driven.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

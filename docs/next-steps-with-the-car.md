@@ -2,6 +2,7 @@
 
 > **20.19g (built 2027-01-01, flashed and driven) has its own section below,** "What the program says about 20.19g". Sections 1 to 4 were written for 20.19f. It is 20.19f plus the airflow curve, the cam half of the plan and up to 1.05 degrees MORE base timing at 4000 to 5200 rpm, load 1.44 to 1.9, half the tip-in timing pull, 2 to 6 points more throttle plate at 2400 to 3200 rpm from 40 to 75 % pedal, radiator fans about 5 °F earlier, 7 % instead of 15 % extra fuel after a fuel cut, and 2 to 7 points more throttle at 37 to 64 % pedal from 2800 to 4800 rpm.
 > Once it is flashed, score against 20.19f drives and read section 1 as "the tune on the car". Anything further from section 2 goes on top of 20.19g, not 20.19f.
+> For this page (item 617): the highway zone stays as in 20.19f; the pull-away zone gets up to 3.7° less cam; the timing it adds lies at part pedal and is not tried by a full pedal pull (616).
 
 From items 545 and 580 to 595. **Corrected 2027-01-01 (item 607): the car runs the real 20.19f (MAF curve, load compensation, open loop fuel) since 2026-12-31.** The timing and cam edits below are
 the owner's list of 2026-12-11, here "the December plan"; this page used to call them 20.19f. The cam half is now in 20.19g, built 2027-01-01 (`docs/tune-state.md`); the timing half is not built. Details: `staged-20.19f.md`. Channels for a special test: `logs/logcfg_car_groups.txt`, letter in the table, in place of the SWAP block of `logs/logcfg.txt`.
@@ -44,9 +45,9 @@ After each drive: `python3 scripts/after_a_drive.py "logs/<day>"` gives the shor
 |---|---|
 | Pull: boost 18 to 19 psi, duty 54 to 64 %, no knock | the boost tables are right; the next limit is injector size (from about 5600 rpm) |
 | Pull: duty stands at the maximum table and boost is short | that table holds it, not the turbo |
-| Pull-aways: FEWER | the cam was it; leave it there |
+| Pull-aways: FEWER | with 20.19g: the cam was it; leave it there. With 20.19f the cam is still that of 20.19e, so it was not the cam |
 | Pull-aways: not enough yet after 5 minutes in the zone | the gain is small; fuel and load rise are next (541) |
-| Highway: FEWER | real knock, and timing is the lever. A next small step down is justified |
+| Highway: FEWER | with 20.19f or g: fuel and load did it, and the timing half may not be needed. Only after the timing half is built: real knock, and timing is the lever |
 | Highway: not enough yet after 60 minutes in the zone | 0.7° does little. Do not take more out before the knock cells have been logged (every log has them since item 610) |
 | Mixture follows the defrost | electrical. Do not touch fuel tables |
 

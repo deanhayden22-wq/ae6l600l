@@ -15168,6 +15168,21 @@ Page: `docs/next-steps-with-the-car.md`. Trace: `disassembly/analysis/batch_60_a
 | Airflow sensor cleaned or changed | 602, 613 |
 
 ---
+## 617. A second, separate reading of plan rows 421 to 425 agrees with items 612 to 616, and adds four points: real cams follow such a step, repeated knock hides itself, cold air does not explain the better roll-on knock, and two lines of the next-drives page were wrong — **ADDS to items 603, 612, 615 and 616; CORRECTS `docs/next-steps-with-the-car.md`; 2027-01-01; EMULATION AND LOGS**
+
+Two sessions answered the same rows at the same time without seeing each other. Traces: `cam_step_in_a_pull_trace.txt`, `less_sensitive_knock_trace.txt`, `open_points_595_to_603_trace.txt` in `disassembly/analysis/`.
+Checks, all PASS: `scripts/trace/emu_cam_step_in_a_pull.py` (5), `emu_less_sensitive_knock.py` (5), `emu_19g_in_the_score_zones.py` (4). Logs: `cam_step_in_logs.py`, `open_points_in_logs_2.py` (need the raw logs).
+
+* **Cam step (612):** at the rates the logs show for each gear the model cam is 1.6° late at most; item 612 has 2.3° at full pedal. In the logs, targets that moved 4 to 15° a second (about 52,000 rows) left the real cam about 1° behind, 4 to 6° at the edge.
+* **Detector (615), not covered there:** knock that goes on lifts its own baseline. One cylinder at 3 times the signal on every firing: today 3.8 of the first 10 seen, none of the last 20. With a factor 20 % higher 2.0 and none.
+* **Roll-on knock (603):** in air under 80 °F cam 21 gave 4 incidents in 2.7 minutes, 20.19e and f none in 4.9 (1.6 % by chance). So cold air is not the reason. The one cam-21 log after the June repairs (7-12) has 13 in 5.3 minutes, so the repairs are not it either.
+* **2400 to 3000 rpm at 80 to 95 °F (601):** 0.63 a minute with cam 10, 1.15 with cam 21. A hint only.
+* **20.19g in the score zones (599):** highway as 20.19f, within 0.05° of timing; pull-away up to 3.7° less cam.
+* **The page:** "Highway: FEWER = timing is the lever" was for the timing half, which is not built; with 20.19f or g it is fuel and load. "Pull-aways: FEWER = the cam" holds from 20.19g on, not for 20.19f.
+* **File:** read with the second 20.19g (md5 `a49efe02...`). The checks pass the same on the file of 2027-01-02 (md5 `ac54adbc...`).
+
+---
+
 ## 620. At full pedal the real 20.19f and 20.19g pull like 20.19e; the timing added in 20.19g is not reached there, because load is over 3 — **ANSWERS plan row 426; CLOSES "a pull with it has not been emulated" of item 607's pages; FOLLOWS items 545, 551 and 587; 2027-01-01; SINGLE READER; EMULATION**
 
 Trace: `disassembly/analysis/full_pedal_19f_19g_trace.txt`. Check: `scripts/trace/emu_full_pedal_19f_19g.py` (3 checks, all PASS). Both files named 20.19g are fetched by commit (`scripts/trace/files_19g.py`).
