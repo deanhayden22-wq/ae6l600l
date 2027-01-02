@@ -941,10 +941,19 @@ the journal on another model. About 3 hours.
 | 793 | ✓ **How many drives does it take to test 20.19g?** — done 2027-01-02 (batch 92) | minutes per drive in each of its zones (items 622, 643, 981, 980), by route and day | item 991: the added timing needs its own drive (3rd gear, steady 20 to 24 % pedal, 52 to 60 mph); the rest comes with a few hours of usual driving |
 | 794 | ✓ **How often are the injectors over 90 % open at part pedal?** — done 2027-01-02 (batch 92) | injector time and rpm in all logs, by pedal, rpm and air temperature; items 482, 630, 902 | item 992: 14 s in 52 hours, more than at full pedal; the mixture holds within 0.5 %; 20.19g adds seconds at most |
 | 795 | ✓ **Do the four files named 20.19g leave wrong numbers in the docs?** — done 2027-01-02 (batch 92) | pages and items that quote 20.19g: items 620 to 648, 944, 968, 975; the fourth file on main | item 994: nearly all hold; items 628 and 642 need new plate figures, and the 0.3 s rule of item 642 was wrong |
+| 796 | **What makes a pedal press knock?** (batch 93) | item 987: 15 events in 365 s; cam, timing, mixture, pressure, air and load of knocking presses against quiet ones at the same rpm and load | one thing that differs, or "only the load"; decides what to put back first if 20.19g knocks more |
+| 797 | **One page for the first drives with 20.19g** (batch 93) | items 980 to 994; old and new value of each changed cell | a page that says what to drive, what to read, and which cells to put back for each result |
+| 798 | **Is highway knock about heat or about the tune?** (batch 93) | item 974: 9 an hour under 60 °F, 25 over 80; compare inside one tune | the share of heat, with its uncertainty |
+| 799 | **Does more plate at half pedal bring more air?** (batch 93) | 20.19g opens the plate 2 to 7 points more; pairs of presses at the same rpm and seconds after the press | load per 5 points of plate; if none, the edit does little |
+| 1200 | **What does the knock flag show that FBKC does not?** (batch 93) | `KNOCK_FLAG` in 10 % of presses, FBKC blind for the first half second (items 122, 990, 994) | is there knock in the blind half second, or is it noise |
+| 1201 | **Do the four lines of work contradict each other?** (batch 93) | items on the same subject in `lane3-`, `lane4-`, `tandem-` and the first line: 987 and 1109, 988 and 1111, 989 and 1110, others found by address | a list of contradictions, each settled, before the merge |
+| 1202 | **Would the December timing plan reach the presses that knock?** (batch 93) | items 580, 624: up to 0.7 degrees less at 3000 to 3800 rpm; item 987: 2400 to 3600 rpm | the share of knocking presses inside its cells |
+| 1203 | **Do some days or tanks knock more than others?** (batch 93) | knock events by drive at equal rpm and load, same tune | spread beyond chance, or not |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
 is wrong or already settled, say so and tick it.
+Batch 93 goes on with rows 1200 to 1203 (items from 1200) because rows 800 to 999 belong to other lines of work.
 Rows 1 to 5 were decoded twice, on two branches merged 2026-12-28; item 215 says where the two reads differed.
 
 **Logs that settle more than a trace** (each from key-on): `0xFFFF6252`, `0xFFFF6254`, `0xFFFF2170`,

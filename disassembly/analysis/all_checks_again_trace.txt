@@ -115,6 +115,10 @@ OBSERVED: what the check script printed (scripts/check_car.py)
     row 792 ALL PASS 6
     row 793 ALL PASS 4
     row 794 ALL PASS 4
+    check_car.py --test: C1 PASS false alarms: 4 of 158 figures of past days
+    check_car.py --test: C2 PASS 9 of 9 planted faults found
+    check_car.py --test: C3 PASS 12-9 as it is: no LOOK
+    check_car.py --test: ALL PASS 3
     Both files split:
     900 scripts/trace/second_read_boost_cut.py 29 ALL PASS 18
     901 scripts/trace/rev_cut_in_logs.py 41 ALL PASS 9
