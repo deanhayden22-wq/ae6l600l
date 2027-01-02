@@ -21421,7 +21421,7 @@ Trace: `disassembly/analysis/faults_read_points_trace.txt`. Checks: `scripts/tra
 * **Brake contacts (`0x06CE8A`):** eight bad stops in one run set `[24A4]` and keep cruise off, but only if the silent contact never moves. A brake switch that fails now and then is not found.
 * **Front sensor test:** 7.5 s on, 7.5 s off, by itself.
 * **Crank learning, falling and rising time, coil test:** all three hold as read.
-* Not run: `[A188]`. No tune number is involved.
+* `[A188]` was run later: item 1785. No tune number is involved.
 
 ---
 
@@ -21651,3 +21651,13 @@ Trace: `disassembly/analysis/cam_rise_over_a_year_trace.txt`. Script: `scripts/t
 * **To watch:** no code comes for a slow cam (item 1730). In a normal warm drive this number should be over 35; under 25 means a slow cam (inferred). The script prints a new folder as one more line.
 
 Not separated: why rises under 2000 rpm are slower (oil pressure or small map values). One cam only.
+
+---
+
+## 1785. Byte `[A188]` keeps one misfire from being counted twice; its bits are cylinder 1, 3, 2, 4 — **ANSWERS plan row 1904; CLOSES "Not run: `[A188]`"; CONFIRMS items 322 and 1158; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/misfire_counted_once_trace.txt`. Script: `scripts/trace/misfire_counted_once.py` (6 checks, ALL PASS).
+
+* **How:** `0x0792A2` counts what tests B and C found and sets the cylinder's bit. `0x079108` counts test A one firing later and leaves a cylinder out whose bit is set. A cycle later the bit is gone.
+* **Without it** the same misfire counts twice.
+* **So** `[9FD1]` to `[9FD4]` are true numbers of misfires of cylinders 1 to 4. No tune number is involved.
