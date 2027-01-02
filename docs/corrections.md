@@ -16139,3 +16139,19 @@ Trace: `disassembly/analysis/full_load_minute_trace.txt`. Script: `scripts/trace
 * **After 3 to 5 s** load, timing, fuel, plate, duty, target and cam stand still for 60 s at 3200, 4000 and 5000 rpm.
 * **Hot coolant helps twice:** at 219 °F timing is 2.8° lower and fuel 8 % richer than at 190 °F.
 * **So on a long hill or a track** the ECU does not protect against exhaust heat. The driver has to: full pedal in short pieces.
+
+---
+
+## 701. A front oxygen sensor that reads 2 to 3 % off puts 1 to 2 % into boost fuel; 1 % is never learned — **ANSWERS plan row 506; COMPLETES item 690; 2027-01-01; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/front_sensor_error_trace.txt`. Script: `scripts/trace/other_fuel_and_sensor_error.py`.
+
+| Sensor reads | True lambda in cruise (0.986 before) | AFL | Mixture in boost (12.18 before) |
+|---|---|---|---|
+| 1 % lean | 0.977 | 0.0 | 12.18 |
+| 2 % lean | 0.967 | +1.0 | 12.05 |
+| 3 % lean | 0.958 | +1.9 | 11.91 |
+| 2 % rich | 1.007 | −1.3 | 12.35 |
+
+* **How to see it:** compare logged AFR with the wideband in steady closed loop. They should differ by the same amount everywhere.
+* **Rule from both items:** learned fuel keeps back about 1 %.
