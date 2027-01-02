@@ -26,7 +26,7 @@ THE QUESTION (row 41): at what coolant temperature does each fan run, and is the
      load under 1.2 and not over 1.0 for 7 s, intake air under 40 C, [2270] under 35.
      Over 106 km/h any demand is level 2.
      With A/C on [F2]: level 1 standing and cool, level 2 when moving over 20 km/h or when the pressure switch [65C3] is set.
-     Coasting [F4]: foot off, over 20 km/h, over 1100 rpm and coolant 90 C or more -> level 2 at once, if the last coast ended over 2 s ago.  Off at once (item 1136).
+     Coasting [F4]: foot off, over 20 km/h, over 1100 rpm and coolant 90 C or more -> level 2 asked at once (second fan 3 s later, item 1164), if the last coast ended over 2 s ago.  Off at once (item 1136).
      A coolant-sensor or speed-sensor trouble code -> level 2.
 
   3. WHAT IT MEANS FOR A LOG: warm cruise coolant sits between 91 and 102 C by this rule, so a slow swing there is the fan, not a fault.

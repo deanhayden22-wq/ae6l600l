@@ -803,6 +803,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00058518L, "diag_read_indexed_table");
         n += drop(0x00058524L, "diag_read_state_E");
         n += drop(0x00058902L, "frontO2_scaling_lookup");
+        n += drop(0x00058F08L, "fan_level_out");
         n += drop(0x00059348L, "timer_registers_start");
         n += drop(0x00059862L, "request_byte_8E44");
         n += drop(0x00059AE2L, "request_byte_8E45");
@@ -2136,8 +2137,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8DF0L, "fan_on_temp_1");
         n += drop(0xFFFF8DF0L, "gbr_tim_8DF0");
         n += drop(0xFFFF8DF8L, "fan_temp_and_speed_steps_work_8DF8");
+        n += drop(0xFFFF8E00L, "fan_level_out_count_8E00");
         n += drop(0xFFFF8E02L, "gbr_sched_8E02");
         n += drop(0xFFFF8E06L, "gbr_sched_8E06");
+        n += drop(0xFFFF8E09L, "fan_level_out_out_8E09");
         n += drop(0xFFFF8E0EL, "gbr_sched_8E0E");
         n += drop(0xFFFF8E34L, "gbr_sched_8E34");
         n += drop(0xFFFF8E38L, "knock_level_accum");
@@ -2200,6 +2203,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF9240L, "gbr_sched_9240");
         n += drop(0xFFFF9258L, "gbr_sched_9258");
         n += drop(0xFFFF9280L, "gbr_sched_9280");
+        n += drop(0xFFFF92C0L, "cam_error_split_ch1_out_92C0");
         n += drop(0xFFFF9314L, "evap_pressure_delta");
         n += drop(0xFFFF9318L, "evap_pressure_sum");
         n += drop(0xFFFF933CL, "evap_diag_state_GBR");
@@ -2414,7 +2418,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2350 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2354 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

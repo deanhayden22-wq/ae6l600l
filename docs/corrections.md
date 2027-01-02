@@ -16788,7 +16788,7 @@ Trace: `disassembly/analysis/front_limits_trace.txt`. Checks: `scripts/trace/fro
 Trace: `disassembly/analysis/blind_idle_trace.txt`. Checks: `scripts/trace/blind_idle.py`.
 
 * **The rules stand:** idle target, idle air sum and learning, fuel pump levels, torque rise limits. 24 of 36 agree completely.
-* **Fans while coasting** (90 °C coolant, over 1,100 rpm) come on and go off **at once**; the 2 s are the least time since the last coast (corrects item 236).
+* **Fans while coasting** (90 °C coolant, over 1,100 rpm) come on and go off **at once** (from fans off the second fan follows after 3 s, item 1164); the 2 s are the least time since the last coast (corrects item 236).
 * **Rear sensor heater:** the warm-up steps are skipped whenever the coolant kept at the last stop is less than 5 °C over the start coolant. **After a battery disconnect the rear sensor heats slowly on the first start** (30 % duty), which is normal (corrects item 256).
 * **Key-off:** the plate is pressed shut under 200 rpm, not 300 (corrects item 246). The kept throttle list holds the readings of its last entry, not its first.
 * **Anti-stall air `[8B60]`:** the peak is taken on one pass, then fades; limits unchanged (item 154).
@@ -17094,3 +17094,13 @@ Trace: `disassembly/analysis/lines_joined_again_trace.txt`. Checks: `scripts/joi
 * **Joined at 04:45 in a scratch copy, every check clean.** Nothing was merged in the repo.
 * **`scripts/join_lines.py`** now joins traces too and joins labels field by field; the version of item 1123 stops at two traces.
 * **Nine places stand there twice, none contradicts.** Twice two lines had found the same correction on their own (808 and 1154, 824 and 1145). The trace says which version to keep.
+
+---
+
+## 1164. The small functions of idle, throttle, torque and cams: 134 of 150 read blind agree; the second radiator fan follows 3 s after the first — **CORRECTS items 236, 305 and 1136 in part; EMULATION; ANSWERS plan row 965; 2027-01-02; FOUR BLIND READERS, FIVE POINTS RUN**
+
+Trace: `disassembly/analysis/blind_small_idle_trace.txt`. Checks: `scripts/trace/blind_small_idle.py`.
+
+* **Second radiator fan:** with both asked for and the fans off, it follows the first after 95 passes, about 3 s (`0x0D9322`). Off is at once.
+* **U codes** are set only over 10.9 V with the starter off, but can clear at low battery too.
+* **134 of 150** functions agree, 14 were thin, 2 old trace lines were wrong. Nothing in the tune moves.
