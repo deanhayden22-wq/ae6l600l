@@ -16449,3 +16449,19 @@ Trace: `disassembly/analysis/kept_mark_ways_out_trace.txt`. Script: `scripts/tra
 
 * **For the car:** after a repair behind P2257 use "clear codes". Until then wastegate duty stays 0 and boost at spring pressure (item 300).
 * **Not tried:** taking the battery off. A second memory chip holds a copy of the codes.
+
+---
+
+## 719. 119 of the 123 all-zero tables do nothing when filled; the four that act can only open the throttle, take timing or take fuel — **ANSWERS plan row 524; COMPLETES item 634; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/zero_tables_filled_trace.txt`. Script: `scripts/trace/zero_tables_filled.py`.
+
+| Table | What a filled cell does |
+|---|---|
+| `0x0AD154` (coolant) | upper limit of a transient fuel term; below 0 it takes fuel at any time, above 0 nothing |
+| `0x0AE170` (rpm) | with −0.1 it takes 9 to 15° of timing; above 0 nothing |
+| `0x0AE88C` (coolant) | floor for idle air; the plate opens at idle |
+| `0x0AF37C` (rpm × torque request) | adds throttle, at idle and after a lift too |
+
+* **Leave all four at 0,** as in stock.
+* **The other 119** are no hidden levers in normal driving. Faults, high ground and launch control were not run.
