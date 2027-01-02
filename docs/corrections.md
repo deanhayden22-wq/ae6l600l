@@ -15643,3 +15643,16 @@ Trace: `disassembly/analysis/second_read_timing_sum_trace.txt`. Checks: `scripts
 * **The knock-advance table is worth 5.26°** under load in the logs and the intake air term 1.6° in warm air. A base map cell alone never matches.
 * **The per-gear tables do nothing:** their factor `0x0D2D48` is 0.0 in stock, 20.11, 20.19c, e and g.
 * **Not searched:** flag bytes that choose idle, overrun or test mode. Rows with changing rpm, load or pedal were left out.
+
+---
+
+## 905. The wastegate duty law read a second time: eight switches and no more; 99.9 % of 394,209 log rows fit, the correction never worked under a 12 psi target — **CAR LOGS; ANSWERS plan row 705; CONFIRMS items 126, 511 and 530; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_duty_trace.txt`. Checks: `scripts/trace/second_read_duty.py` (10, all PASS).
+
+* **The law fits the car:** 99.9 % of 394,209 steady log rows within 1.5 points, 99.8 % with intake air under 50 °F.
+* **The 80 % cap holds:** the highest duty in 57 logs is 80.0. In 3,922 rows the law without limits asked for more.
+* **The boost correction is off below a 12 psi target:** it did nothing in all 387,315 rows with a target under 11.5 psi and worked in all 5,296 rows over 13.3 psi.
+* **Only eight things switch the duty off:** pedal released, engine stopped, the IAM latch, the fuel-cut flag (never set) and four fault groups `[9707]` `[9718]` `[971A]` `[9721]`. Found by trying every byte of working memory.
+* **The IAM latch in numbers:** duty 0 once IAM is under 0.5 and two learned knock cells are under −2.0, back at IAM 0.65. It never happened in the logs.
+* **Duty 0 with the pedal down** occurs in three log rows, all at 6,500 rpm and more while the torque request was falling. That is the table.
