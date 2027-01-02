@@ -21493,3 +21493,20 @@ Trace: `disassembly/analysis/blind_small_air_network_cruise_trace.txt`. Checks: 
 * **Cruise:** after a resume request the buttons do nothing for 38 passes from its start, not its end.
 * **Air conditioning:** the 120 °C cut `0x01278C` can never come; the one at 112 °C is always first. A coolant sensor code keeps the compressor off.
 * **90 of 106** functions agree, 13 were thin. Nothing in the tune moves.
+
+---
+
+## 1601. Every stored code and the tests that wait for it, on one page — **ANSWERS plan row 571; COMPLETES item 766; 2027-01-02; SINGLE READER; ROM BYTES, 10 OF 16 GATES RUN**
+
+Trace: `disassembly/analysis/which_code_hides_which_trace.txt`. Script: `scripts/trace/which_code_hides_which.py` (`--check` compares the page).
+
+**New page: `docs/which-code-hides-which.md`**, both ways round: what a stored code keeps quiet, and why a code does not come.
+
+* **Misfire is silenced most easily:** 77 codes stop it, also cam codes P0011 / P0021 and the front heater codes P0031 / P0032.
+* **P0171 / P0172** wait for 57 codes. P0500 is not one of them.
+* **Never silenced by these lists:** sensor wire codes (except fuel level), knock sensor, injectors, coils, cam sensors, P0018, P0116, boost valve P0245 / P0246.
+* **P0851 / P0852** (neutral switch) wait only for P0500 on this manual car. The longer list 59 is for automatics.
+* **21 lists that hold codes are asked by nothing found,** and six only feed the readiness byte of the scan tool.
+* Lists and switches are the same in 20.19e, f and g. Nothing in the tune moves.
+
+Not settled: for six gates the last step, flag to code, rests on the older item named in the trace, because the random runs did not reach the flag.

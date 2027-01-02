@@ -54,4 +54,5 @@ By sensor instead of by symptom: [sensor-failures.md](sensor-failures.md).
 
 * **Lamp and stored code** stay longer than the effect: 3 good drives and 40 warm-ups (item 350).
 * **Clearing the codes, or taking the battery off,** also wipes learned fuel, IAM and FLKC (items 124, 726).
+* **One stored code keeps other tests quiet:** [which-code-hides-which.md](which-code-hides-which.md) (item 1601). Look again after the repair.
 * **The tune switches 34 codes off** (item 344). A scan without codes does not prove that those parts are good.
