@@ -60631,12 +60631,12 @@
   {
    "address": "0x039668",
    "kind": "function",
-   "name": "rear_o2_rich_hold_7BB0",
-   "comment": "[7BB0] = 1 after 0x0CBC8C calls of rear voltage above a limit with closed loop on and learning paused. (item 410)",
-   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
-   "item": 410,
-   "cluster": "names_fuel_cut",
-   "decoded_name": "rear_o2_rich_hold_7BB0"
+   "name": "cl_hold_off_7BB0_writer",
+   "comment": "[7BB0] = 1 at the first call with closed loop on [7448], [7453] = 0, rear sensor ready and its voltage at most 1.0 V (wait 0x0CBC8C = 0). Cleared when [7453] = 1 again and the front sensor is warm. Not a rich test. (item 1131)",
+   "trace": "disassembly/analysis/unrun_statements_trace.txt",
+   "item": 1131,
+   "cluster": "unrun_statements",
+   "decoded_name": "cl_hold_off_7BB0_writer"
   },
   {
    "address": "0x0399EE",
@@ -60901,22 +60901,22 @@
   {
    "address": "0xFFFF7BB0",
    "kind": "ram",
-   "name": "rear_o2_rich_hold",
-   "comment": "1 = rear sensor voltage long enough above its limit; holds closed loop off (0x03161E). (item 410)",
-   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
-   "item": 410,
-   "cluster": "names_fuel_cut",
-   "decoded_name": "rear_o2_rich_hold"
+   "name": "cl_hold_off",
+   "comment": "1 = closed loop held off because the strict flag [7453] went to 0 while it was on: at light load above about 4550 rpm. Written by 0x039668, read by 0x03161E. (item 1131)",
+   "trace": "disassembly/analysis/unrun_statements_trace.txt",
+   "item": 1131,
+   "cluster": "unrun_statements",
+   "decoded_name": "cl_hold_off"
   },
   {
    "address": "0xFFFF7BB2",
    "kind": "ram",
-   "name": "rear_o2_rich_count",
-   "comment": "u16 calls for [7BB0]. (item 410)",
-   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
-   "item": 410,
-   "cluster": "names_fuel_cut",
-   "decoded_name": "rear_o2_rich_count"
+   "name": "cl_hold_off_count",
+   "comment": "u16 calls before [7BB0] may come; the limit 0x0CBC8C is 0, so there is no wait. (item 1131)",
+   "trace": "disassembly/analysis/unrun_statements_trace.txt",
+   "item": 1131,
+   "cluster": "unrun_statements",
+   "decoded_name": "cl_hold_off_count"
   },
   {
    "address": "0xFFFF7BB8",

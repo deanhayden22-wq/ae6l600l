@@ -30,7 +30,7 @@ THE QUESTION (analysis-plan row 25): the full list of conditions that let closed
     7  vacuum (atmosphere - manifold) <= 570 (off above 580), or rpm <= 1000 (off above 1100), or manifold >= 3000 (cannot be)
     8  engine not stopped, and THE HOLD [7464] = 0
     9  [7BA8] < 0.11
-   10  byte [7BB0] = 0
+   10  byte [7BB0] = 0      (it is 1 above about 4550 rpm at light load, item 1131)
    11  four passes since [A56B] went 1 -> 0 and since [ACF0] went 0 -> 1 (two diagnostic test bytes)
    12  bit 3 of [61F4] = 0; and [7828] = 0 or 0.5 <= [77C0] < 5 (true for the values 1.0 and 1.2 it takes, item 108)
 

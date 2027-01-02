@@ -1,0 +1,53 @@
+====================================================================================================================
+STATEMENTS READ BUT NEVER RUN: THE TUNED CODE
+====================================================================================================================
+Date           : 2027-01-02 (Batch 97 row 932, corrections item 1131)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the constants of 0x039668 and of [7453] in all 22 files; the runs on 20.19c
+Method         : each statement written as a formula and compared with the ROM routine on random memory; the closed-loop case also in the whole program (whole_car.py) with the front sensor held warm
+Builds on      : items 220, 406, 410; the traces named in the script
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 932): 121 statements in 64 traces are marked "read, not emulated".  Do those about the tuned code hold when they are run?
+
+THE ONES TURNED INTO A RULE AND RUN: 13 checks over ten traces.  Twelve statements hold as written (pedal value with cruise, the fuel factor [7AB4], the cranking flag, the engine-stopped
+   values, the rear trim window, the timing limits reset with the engine standing, the counter [89E8], the measured throttle plate, the scan tool flag, and others).
+ONE WAS WRONG, AND IT MATTERS A LITTLE.  0x039668 was described as "the rear sensor has been rich long enough" (item 410).  OBSERVED from the bytes and by running:
+   it sets [7BB0] = 1 at its FIRST call (count limit 0x0CBC8C = 0) when closed loop is on [7448], the strict closed-loop flag [7453] is 0, the rear sensor is ready [63A4] and has no fault,
+   [7BA8] >= 0.0 (0x0CC3F4; always true) and the rear voltage is at most 1.0 V (0x0CC3F8).  It does not ask for a rich reading.  Same numbers in all 22 files.
+WHAT THAT DOES.  [7BB0] = 1 is condition 10 of the closed-loop permission (item 220): closed loop goes off.  [7453] drops to 0 while closed loop is still on when the target part
+   [77DC] is richer than -0.03 (0x0CBE7C).  That table (0x0AD8B8 / D4 / F0 / 90C) goes from -0.02 at 4200 rpm to -0.05 and more at 5000.  So:
+   ABOVE ABOUT 4550 rpm AT LIGHT LOAD (4300 to 4350 at load 1.0 to 1.2) CLOSED LOOP IS SWITCHED OFF, EVEN WITHOUT ANY OPEN-LOOP ENRICHMENT.  It comes back by itself when the speed falls.
+   Fuel learning (AFL) needs the same strict flag for 128 passes, so nothing is learned up there either [inferred from afl_learning_trace.txt].
+   Ran in the whole program with a warm front sensor: on at 4400, off at 4800, on again at cruise (S13).
+IN THE LOGS.  178 logs, warm, no enrichment, no fuel cut in the last 1.2 s: 289 of 331 rows at 4200 to 4299 rpm are in closed loop, 14 of 67 from 4500 up.  That fits, but these are short
+   moments while the speed changes, so the logs do not prove it.  Steady light throttle over 4600 rpm is not in any log.
+NOTHING TO CHANGE.  At those speeds the base fuel map decides, as at full pedal.
+
+NOT RUN HERE: statements about codes, sensors, network and cruise (row 933), and statements that only say who reads a cell.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/unrun_statements.py)
+====================================================================================================================
+    S1 PASS pedal [64D8] = [64A8] x [64DC]; with cruise on the larger of [64A8] and the cruise request [60A8] (200 cases)
+    S2 PASS 0x037ABA leaves the fuel factor [7AB4] at 1.0 on all 32 cases: {1.0}
+    S3 PASS cranking flag [726C]: off above 500 rpm, on at 300 rpm and less, kept between (300 cases)
+    S4 PASS engine stopped: [72C8] [726C] [726F]..[7272] = 1, [72D1] = 0
+    S5 PASS rear trim window: [9314] = [318C] - table 0x0ACF64, [9318] = [318C] + table 0x0ACF78, by [63CC] (60 cases)
+    S6 PASS timing limits are reset only while the engine stands, to the values the trace lists (60 cases)
+    S7 PASS [89E8] counts the passes with [8A0F] = 1, back to 0 otherwise
+    S8 PASS measured plate [6246], [624C], [6228], [624A] as the throttle trace writes them (300 cases)
+    S9 PASS [7BB0] comes at the FIRST call at any rear voltage up to 1.0 V (not "rich long enough"), with closed loop on [7448], [7453] = 0 and the rear sensor ready [63A4]
+    S10 PASS it goes away only when [7453] is 1 and the front sensor is warm; closed loop off alone does not end it
+    S11 PASS scan tool flag [8F24]: [1, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+    S12 PASS engine speed from which [7453] is 0, by load and [22CF4] answer: {(0.3, 0): 4610, (0.3, 1): 4550, (0.5, 0): 4550, (0.5, 1): 4550, (0.8, 0): 4520, (0.8, 1): 4520, (1.0, 0): 4350, (1.0, 1): 4350, (1.2, 0): 4300, (1.2, 1): 4300}
+        cruise      closed loop on 1, allowed 1, strict 1, hold-off [7BB0] 0, load 0.26, enrichment 0.000
+        4400 rpm    closed loop on 1, allowed 1, strict 1, hold-off [7BB0] 0, load 0.42, enrichment 0.000
+        4800 rpm    closed loop on 0, allowed 0, strict 0, hold-off [7BB0] 1, load 0.42, enrichment 0.000
+        back        closed loop on 1, allowed 1, strict 1, hold-off [7BB0] 0, load 0.26, enrichment 0.000
+        full pedal  closed loop on 0, allowed 0, strict 0, hold-off [7BB0] 0, load 2.21, enrichment 0.243
+        back again  closed loop on 1, allowed 1, strict 1, hold-off [7BB0] 0, load 0.26, enrichment 0.000
+    S13 PASS whole program: closed loop is held off at 4800 rpm with light throttle, and comes back by itself below
+    ALL PASS 13

@@ -10923,9 +10923,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0003961CL, "rich_target_part_from_trims",
             "[DECODED] [r4] = clamp(1 / (1 + r4 part + r5 part) - 1, 0, 0x0CC3E8). (item 410) Trace: "
             + "names_fuel_cut_trace.txt (corrections item 410).");
-        count += labelComment(0x00039668L, "rear_o2_rich_hold_7BB0",
-            "[DECODED] [7BB0] = 1 after 0x0CBC8C calls of rear voltage above a limit with closed loop on and "
-            + "learning paused. (item 410) Trace: names_fuel_cut_trace.txt (corrections item 410).");
+        count += labelComment(0x00039668L, "cl_hold_off_7BB0_writer",
+            "[DECODED] [7BB0] = 1 at the first call with closed loop on [7448], [7453] = 0, rear sensor ready "
+            + "and its voltage at most 1.0 V (wait 0x0CBC8C = 0). Cleared when [7453] = 1 again and the front "
+            + "sensor is warm. Not a rich test. (item 1131) Trace: unrun_statements_trace.txt (corrections item "
+            + "1131).");
         count += labelComment(0x000397ACL, "small_pulse_factor_F",
             "[DECODED] Below 4000 rpm and a base pulse under 600 us: factor [7BC4] from record 0x0AC760, 0.5 "
             + "to 1.5; else 1.0. (item 414) Trace: names_start_trace.txt (corrections item 414).");
@@ -33295,12 +33297,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7BACL, "rich_target_part_raw",
             "[TRACED] f32 same before the open-loop test. (item 410) Trace: names_fuel_cut_trace.txt "
             + "(corrections item 410).");
-        count += labelComment(0xFFFF7BB0L, "rear_o2_rich_hold",
-            "[TRACED] 1 = rear sensor voltage long enough above its limit; holds closed loop off (0x03161E). "
-            + "(item 410) Trace: names_fuel_cut_trace.txt (corrections item 410).");
-        count += labelComment(0xFFFF7BB2L, "rear_o2_rich_count",
-            "[TRACED] u16 calls for [7BB0]. (item 410) Trace: names_fuel_cut_trace.txt (corrections item "
-            + "410).");
+        count += labelComment(0xFFFF7BB0L, "cl_hold_off",
+            "[TRACED] 1 = closed loop held off because the strict flag [7453] went to 0 while it was on: at "
+            + "light load above about 4550 rpm. Written by 0x039668, read by 0x03161E. (item 1131) Trace: "
+            + "unrun_statements_trace.txt (corrections item 1131).");
+        count += labelComment(0xFFFF7BB2L, "cl_hold_off_count",
+            "[TRACED] u16 calls before [7BB0] may come; the limit 0x0CBC8C is 0, so there is no wait. (item "
+            + "1131) Trace: unrun_statements_trace.txt (corrections item 1131).");
         count += labelComment(0xFFFF7BB4L, "rear_o2_rich_hold_jump_work_7BB4",
             "[TRACED] 32 bit: worked out in the writer. Written by 0x039528, 0x039668; no reader with a known "
             + "address. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");

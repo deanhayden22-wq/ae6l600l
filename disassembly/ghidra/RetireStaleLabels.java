@@ -621,6 +621,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0003952CL, "afr_deviation_calc");
         n += drop(0x0003961CL, "afr_deviation_clamp");
         n += drop(0x00039668L, "afr_deviation_init");
+        n += drop(0x00039668L, "rear_o2_rich_hold_7BB0");
         n += drop(0x000399EEL, "default_fuel_multiplier_writer");
         n += drop(0x0003A222L, "percyl_fuel_trim");
         n += drop(0x0003AB20L, "check_engine_status");
@@ -1780,7 +1781,9 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF7BA8L, "afr_deviation_metric");
         n += drop(0xFFFF7BACL, "afr_deviation_input");
         n += drop(0xFFFF7BB0L, "afr_fault_flag");
+        n += drop(0xFFFF7BB0L, "rear_o2_rich_hold");
         n += drop(0xFFFF7BB2L, "afr_fault_counter");
+        n += drop(0xFFFF7BB2L, "rear_o2_rich_count");
         n += drop(0xFFFF7BB8L, "afr_init_flag_A");
         n += drop(0xFFFF7BB9L, "afr_init_flag_B");
         n += drop(0xFFFF7BBAL, "afr_init_flag_C");
@@ -2365,7 +2368,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2301 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2304 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

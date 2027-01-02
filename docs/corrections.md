@@ -16661,3 +16661,15 @@ Trace: `disassembly/analysis/blind_sample_3_trace.txt`. Checks: `scripts/trace/b
 * **Completed:** `0x030F02` (third transient term always 0) and `0x042506`; **new label:** `0x04F368`, the self-test run of the torque request.
 * **Set aside:** two functions of access-lock code.
 * **All three samples together:** 78 functions, 2 labels wrong, 6 incomplete or missing.
+
+---
+
+## 1131. Above about 4,550 rpm the ECU leaves closed loop even at light throttle; twelve other statements that were never run hold — **CORRECTS item 410; EMULATION; ANSWERS plan row 932; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/unrun_statements_trace.txt`. Checks: `scripts/trace/unrun_statements.py`.
+
+* **Wrong, now corrected:** `0x039668` / `[7BB0]` was "the rear sensor has been rich long enough". Its voltage test passes at anything up to 1.0 V and its wait is 0 calls. It acts when closed loop is on but the strict flag `[7453]` is 0.
+* **What you would see:** at light throttle closed loop switches off above about 4,550 rpm (4,300 to 4,350 at load 1.0 to 1.2) and comes back below, with no enrichment asked. The cause is the target table part `[77DC]` passing -0.03. Same in all 22 files. Fuel learning stops there too (inferred).
+* **Logs:** 289 of 331 warm rows at 4,200 rpm are closed loop, 14 of 67 from 4,500 rpm. They are short moments, so this fits but does not prove it. A log of a few steady seconds at 4,700 rpm with light throttle would: `0xFFFF7BB0`, `0xFFFF7453`, CL/OL.
+* **Twelve other statements hold** when run on random memory. No tune number changes.
+* **Not run here:** codes, sensors, network and cruise (row 933).
