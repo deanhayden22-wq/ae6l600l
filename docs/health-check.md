@@ -29,4 +29,5 @@ It prints `ok` or `LOOK` for fourteen values. Twenty minutes with the usual chan
 * **Several logs at once:** `health_check.py --logs` prints the two values of air past the throttle for every log.
 * **It does not see** one weak cylinder (items 736, 742) or a leak between turbo and throttle at cruise (item 739).
 * **After a repair of the air path:** clear codes once, 4 minutes of warm idle, one key-off (item 1702). Not before the repair: that makes warm starts worse (item 1707).
+* **Cams:** with the pedal held still, avcs should never fall to 0 and come back. If it does, the other cam hangs (item 1723, `scripts/trace/cam_drops_in_logs.py`).
 * **Warm starts dip from one day to the next, cold starts are fine:** air got blocked at once, not slow dirt (item 1707).

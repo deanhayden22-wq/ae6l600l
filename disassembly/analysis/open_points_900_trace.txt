@@ -1,0 +1,149 @@
+====================================================================================================================
+Item 1731 (plan row 1725). Which open points of items 900 to 1721 can the ROM code still answer?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 108 row 1725, corrections item 1731)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Method         : every sentence with "not established", "not run", "not covered" and the like in docs/corrections.md, and every LIMITS / NOT ... section of the traces of
+                 these items, read and put into one of four groups; scripts/trace/open_points_900.py (2 checks: no item forgotten, none too many).
+Builds on      : items 1114, 1223, 1249 and 1256, which did this for the older items
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+111 of the 238 items say that something is open, in 158 places. 9 are left that the code can still answer. None of the 9 is a lever for the tune.
+  - 40 need a log or the car. Most of them need the first log of 20.19g or an address of docs/car-log-list.md.
+  - 25 are answered since, or stand as a plan row of their own.
+  - 37 hold nothing to find out: limits of a method, small samples, chips outside the program, access-lock code.
+SO THE WORK ON THE ROM IS CLOSE TO ITS END: what is left for the code are checks by running of things that were only read, and two questions about behaviour
+(1218: is lasting knock taken for normal; 1128: key off and on while rolling).
+Three of the points were closed here, from records that already existed:
+  - [7AF4] (item 906) is a fuel addend that is never on: items 108 and 863. Its label said "meaning not established"; put right.
+  - [24F6] (item 1154) is set by the tank pressure jump test P1449: item 809.
+  - The lamp for P050A and P050E (item 1107) comes on at the second failing drive in a row: both are in the list of 40 in code_storing_trace.txt line 25 (item 349).
+LIMITS: found by words; an open point worded otherwise is missed. The groups are my reading. Items after 1721 and items that stand only on branches not joined here are not in it.
+
+====================================================================================================================
+OUTPUT OF scripts/trace/open_points_900.py --all
+====================================================================================================================
+  O1 PASS 111 items hold 158 such sentences; not in the table: none
+  O2 PASS in the table without such a sentence: none
+    the code can still answer: 9
+    only a log or the car: 40
+    answered since, or a plan row has it: 25
+    nothing to find out: 37
+  the code can still answer:
+     1108  whole-program peak boost for the newest 20.19g
+     1125  two-byte counters that need over 0.4 s or act only in a start
+     1128  key off and on while rolling
+     1134  four fault-test points that were only read
+     1146  15 quoted limits whose compare was never reached
+     1159  [A188] as one bit per cylinder
+     1218  is lasting knock taken for normal by the knock level
+     1601  six gates not run to their flag
+     1706  front sensor test in the whole program
+  only a log or the car:
+     902  which injector on the engine is channel 0
+     915  0xFFFF805C, bytes 0xFFFF64F5, 0xFFFF8075
+     918  0xFFFF7C3C, byte 0xFFFF7C5C
+     921  a full pedal pull
+     924  0xFFFF6458, 0xFFFF645C, byte 0xFFFF647C
+     925  start under 27 F
+     926  0xFFFF8000, byte 0xFFFF5BE3
+     928  0xFFFF77D8, 0xFFFF43FC
+     930  0xFFFF345C, 0xFFFF8A14
+     932  0xFFFF43FC, byte 0xFFFFA4DD, u16 0xFFFF7824
+     933  0xFFFF345C, u16 0xFFFF346C, byte 0xFFFF3470
+     938  byte 0xFFFF5BE3
+     943  few rows over 90 % duty
+     948  full-pedal half of the pulse tables
+     950  few seconds at high load
+     956  more winter days
+     967  first 0.35 s after a gear change
+     970  mixture of the first half minute
+     975  first log of 20.19g
+     980  first log of 20.19g
+     997  20.19e in heat
+     1110  rear sensor after a cut
+     1111  which relay each fan step drives
+     1114  the list of item 594
+     1116  how fast the real plate moves
+     1120  knock and learning in a real drive
+     1130  does the supply hold for the 3.6 s after key-off
+     1205  real knock or noise after a press
+     1222  first log with the new channels
+     1229  real injected fuel
+     1232  first log of 20.19g
+     1239  would it cut knock
+     1244  neutral and clutch bytes 0xFFFF65C0, 0xFFFF65D0
+     1252  air conditioning
+     1268  air past the sensor at idle
+     1269  second fan step with the air conditioning on
+     1276  first log with the new channels
+     1286  heater
+     1702  see its list
+     1707  real dirt
+  answered since, or a plan row has it:
+     904  flag bytes: items 1118, 1126
+     906  [7AF4] is a fuel addend that is never on: items 108, 863
+     907  fault bytes at idle and in a start: 1118, 1126
+     908  the 426 rows: item 949
+     914  tumble valves: item 924; log 0xFFFF6458, 0xFFFF645C
+     920  the odd starts: item 926
+     952  item 956
+     1106  chip registers: items 1722 and 365; single byte write: chip manual
+     1107  lamp for P050A / P050E at the second failing start in a row: list of item 349
+     1109  throttle self-tests: item 1116
+     1118  starts and slow effects: items 1125, 1126
+     1121  sensors a little wrong: row 1721
+     1123  the joining was done
+     1126  other temperatures: row 1722
+     1131  row 933
+     1133  second and third tip-in timing pull: item 1709 (branch repeated-tip-in-pull-2027-01-02)
+     1135  row 1723
+     1137  item 1142
+     1145  item 1159
+     1154  who sets [24F6]: item 809, the P1449 test
+     1163  the joining was done
+     1223  item 1249
+     1240  items 1249, 1256
+     1250  item 1253
+     1600  item 1729
+  nothing to find out:
+     905  pairs of bytes: too many to try
+     923  other tables do not decide which tune it is
+     936  no open point
+     940  no open point
+     966  no open point
+     983  no fixed point at the rich end
+     985  which starts were a flash
+     990  small sample
+     995  small sample
+     998  pairs cannot part pedal and plate
+     1102  labels outside the function list
+     1104  the reader was not fresh
+     1105  random states are no proof
+     1112  method
+     1113  method
+     1115  method
+     1117  method
+     1122  method
+     1127  method
+     1129  method
+     1132  serial memory and switched-off cuts
+     1136  access lock
+     1138  method
+     1140  no open point
+     1142  no open point
+     1150  access lock
+     1152  no open point
+     1161  no open point
+     1224  small sample
+     1237  method
+     1245  small sample
+     1246  method
+     1248  no open point
+     1249  method
+     1253  method
+     1264  method
+     1292  method
+  ALL PASS 2

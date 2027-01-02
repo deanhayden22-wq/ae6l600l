@@ -53974,8 +53974,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF7AF4L, "fn382C2_x_out",
             "[TRACED] f32 output of 0x0382C2: clamp(A_ACC+B_ACC[*RAMP], LO, HI) when EN==1, else dead "
-            + "band/decay; +0.0 on FORCE0. Read by 0x02FFE0 at 0x03004A. Physical meaning not established. "
-            + "Trace: fn_0382C2_trace.txt (corrections item 108).");
+            + "band/decay; +0.0 on FORCE0. Read by 0x02FFE0 at 0x03004A. A fuel addend that is never on in any "
+            + "bin: always 0 (items 108, 863). Trace: fn_0382C2_trace.txt (corrections item 108).");
         count += labelComment(0xFFFF7AF8L, "fn382C2_ofs",
             "[TRACED] f32 subtrahend of DIFF. Only writer found: 0x03817C at 0x03828E ([895C] - K364, only "
             + "when EN==1). Trace: fn_0382C2_trace.txt (corrections item 108).");

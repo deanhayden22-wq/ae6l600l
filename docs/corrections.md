@@ -7967,7 +7967,7 @@ Tracer, adversarial review, then settled by a third decode.
 * **Labels:** 83 records in `disassembly/maps/decoded_labels.json`, applied to the repo scripts with
   `sync_decoded_labels.py`. **NOT yet applied in Ghidra** (planned for 2026-12-24 on the laptop).
 
-Not established: what position this car's cam reaches, and whether the latch has ever tripped on it (needs the log);
+Not established: what position this car's cam reaches, and whether the latch has ever tripped on it (needs the log); **answered by item 1723: not in 24 h of logs;**
 whether the first or second P0011 detection parks the cams; which engine side channel 0 is; what `[AE09]`, `[65BD]`,
 `[65BF]`, `[65C0]`, `[67EE]` and `[8E98]` are; what sets `[36F4]` = 0xA5 (tighter 6.40° limit); the 1 ms tick behind all times. **Answered later:** `[67EE]` counts 1.024 s steps since the start (item 449); the switches are in item 216.
 
@@ -18824,6 +18824,7 @@ Trace: `disassembly/analysis/limit_pairs_trace.txt`. Emulation: `scripts/trace/e
 - **Moved apart:** the gap grows. A cut of 7200 with the resume left at 6680 rpm holds fuel off for 520 rpm.
 - **20 more pairs** have a third limit on the cell or a timer behind the flag; there a flag can stick. They are listed in the trace.
 - **Not run one by one:** pairs that go through the helper `0x0BE800` as limit and gap (the lower rpm end of Feedback Correction, the lower ends of Rough Correction, the lower load end of Fine Correction). For the helper itself the upper number decides. Run since: item 1728.
+- **Not run one by one:** pairs that go through the helper `0x0BE800` as limit and gap (the lower rpm end of Feedback Correction, the lower ends of Rough Correction, the lower load end of Fine Correction). For the helper itself the upper number decides. **Run since: item 1729, the upper number decides in all of them.**
 - **Lever:** none. Rule for an edit: move both numbers by the same amount.
 
 ---
@@ -22052,5 +22053,61 @@ Trace: `disassembly/analysis/kept_values_checked_trace.txt`. Checks: `scripts/tr
 * **Repaired:** 616 bytes. Each number has two check words; one damaged check word is put right and nothing is lost.
 * **Not noticed:** byte `0xFFFF3440`. Damaged from 1 to 0 it sets the learned idle air to 0 at the next learning pass; the ECU then learns it again. The rest are spare copies, counters and the distance, which is read again from the memory chip.
 * **No lever, nothing to log.** A value damaged while the engine runs is another case (item 1708).
+## 1723. A hanging cam shows only in the "avcs" column, and that column also tells on the cam that is not logged; 24 hours of logs are clean — **ANSWERS plan row 1712; CLOSES an open point of item 140; ADDS to item 1603; 2027-01-02; SINGLE READER; EMULATION AND CAR LOGS**
+
+Trace: `disassembly/analysis/stuck_cam_signs_trace.txt`. Scripts: `scripts/trace/stuck_cam_signs.py`, `cam_drops_in_logs.py`, `cam_air_in_logs.py`.
+
+| One cam hangs at 5° | What the log shows |
+|---|---|
+| the logged one (channel 1, `0xFFFF9168`) | avcs stands at 5 while the map asks for 17 to 23 |
+| the other one | avcs falls to 0 for about 1.1 s with the pedal held still, once per pedal press, after 7 s or more |
+
+* **The ECU corrects nothing:** timing, injector time, duty, throttle and torque stay the same at the same rpm and load.
+* **This car:** no such fall in 24.3 h of warm driving. Neither cam hung by more than about 3 to 4.6° (inferred from the limits of item 140).
+* **Air is no sign:** in the logs one degree is worth 0.14 to 0.37 % at light cruise, so 13° is 2 to 5 %, 15 % at the far end of the day-to-day range.
+* **Idle:** no change at 5 or 8°. At 20° the target is 837 rpm instead of 800.
+
+Not established: a cam that is only slow; the air effect on boost, where the logs do not agree.
+
+## 1729. Limit pairs that use the shared helper `0x0BE800`: the upper number decides in all of them, also at the bottom ends of the knock windows (row 1720; closes an open point of item 1600)
+
+Trace: `disassembly/analysis/limit_pairs_helper_trace.txt`. Emulation: `scripts/trace/limit_pairs_helper.py` (5 checks, all PASS).
+
+- **Run one by one:** all 11 routines that call the helper, 20 calls. Each flag goes on at the upper number and off below the lower one. None flutters with the value held still.
+- **Crossed by an edit, either way:** the flag goes on and off at the upper number. The lower one does nothing.
+- **Knock limits this covers** (20.19c, same in e and g):
+
+| table | off below | on from | decides |
+|---|---|---|---|
+| Feedback Correction Range (RPM), bottom | 1100 (`0x0D2DAC`) | 1200 (`0x0D2DB0`) | 1200 |
+| Rough Correction Range (RPM), bottom | 1700 (`0x0D2EBC`) | 1800 (`0x0D2EC0`) | 1800 |
+| Rough Correction Range (Load), bottom | 0.95 (`0x0D2ECC`) | 1.00 (`0x0D2ED0`) | 1.00 |
+| Fine Correction Range (RPM), bottom | 1500 (`0x0D2F6C`) | 1600 (`0x0D2F70`) | 1600 |
+| Fine Correction Range (Load), bottom | 1.25 (`0x0D2F7C`) | 1.30 (`0x0D2F80`) | 1.30 |
+
+- **The other ends are the opposite:** at the top ends of these windows, and in "Feedback Correction Minimum Load", the lower number decides (item 1600).
+- **Fine Correction bottom rpm has two readers.** The learning window (`0x046A4A`, `[82AD]`) uses the helper: the upper number decides. A second flag (`0x0457D2`, `[824D]`) tests the lower number first: there the lower one decides (item 1600). If the two are crossed, the two flags switch at different rpm. So never cross this pair.
+- **Three pairs are stored as limit and gap:** boost-limit fuel cut (`0x0CC534`), tip-in speed trigger (`0x0D2C84`), throttle run-down (`0x0D6798`). There the off point moves along with the limit.
+- **Lever:** none new. Move both numbers by the same amount.
+
+## 1731. Of 111 items between 900 and 1721 that leave something open, 9 hold a point the ROM code can still answer, and none of them is a lever (row 1725; adds to items 1114, 1223, 1249)
+
+Trace: `disassembly/analysis/open_points_900_trace.txt`. Check: `scripts/trace/open_points_900.py` (2 checks: no item forgotten, none too many; `--all` prints the whole list).
+
+- **Read:** 158 places in 111 items that say "not established", "not run" or the like.
+- **40 need a log or the car,** mostly the first log of 20.19g or an address of `docs/car-log-list.md`.
+- **25 are answered since,** or have a plan row. **37 hold nothing to find out:** small samples, limits of a method, chips outside the program.
+- **9 are left for the code:** peak boost of the newest 20.19g in the whole program (1108), slow two-byte counters (1125), key off and on while rolling (1128), fault tests that were only read (1134, 1159, 1601), 15 quoted limits never reached by running (1146), whether lasting knock is taken for normal (1218), the front sensor test in the whole program (1706).
+- **Closed here from older records:** `0xFFFF7AF4` is a fuel addend that is never on (items 108, 863; label put right). `0xFFFF24F6` comes from the tank pressure test P1449 (item 809). The lamp for P050A and P050E comes at the second failing drive in a row (item 349).
+- **Limit:** found by words, sorted by reading. Branches not joined here are not in it.
+
+## 1750. A cold start at -10 °C and a hot one at 100 °C hide no switch that was missed: 27 more one-byte cells act, all with a known meaning — **ANSWERS plan row 1722; COMPLETES items 1118, 1126; EMULATION; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/cold_hot_start_flags_trace.txt`. Checks: `scripts/trace/cold_hot_start_flags.py` (2 checks, all pass), `scripts/trace/every_flag_byte.py` with `start:-10 start:100`.
+
+* **Cold only:** the switches of the cold-start retard (without it up to 13.5 degrees more timing) and of the tumble valves.
+* **Both:** which after-start fuel table is taken, and when the idle control may begin.
+* **One fault result:** byte `0xFFFF8CAE`, the throttle plate stood still while the motor pushed. It sets P2109 and switches the throttle motor off.
+* **Not covered:** effects later than 3 s after the start, cells of two or four bytes. No tune number changes, nothing to log.
 
 ---
