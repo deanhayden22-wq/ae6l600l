@@ -16478,7 +16478,7 @@ Trace: `disassembly/analysis/knock_left_trace.txt`. Checks: `scripts/trace/knock
 * **By place, events (an hour there):** highway 69 (17.5), after a gear change 26 (60), pull-away 19 (48), full load 3, other 7 (8).
 * **How deep:** 110 of 124 are one step of 1.4°, the deepest 4.2°.
 * **Highway:** rises with load (23 an hour from 1.0, 36 from 1.25), the same from 2400 to 3600 rpm.
-* **Spread like chance** over ten minute pieces.
+* **Spread like chance** over ten minute pieces. *(Inside a drive they come while load is rising: item 1224.)*
 * **Air:** 9 an hour under 60 °F, 25 over 80 °F; heat and tune cannot be told apart.
 * **Light load says nothing:** under 0.95 to 1.0 the ECU takes no FBKC step.
 
@@ -16968,3 +16968,15 @@ Trace: `disassembly/analysis/which_cylinder_trace.txt`. Checks: `scripts/trace/e
 * **Counter and FBKC** move in the same pass (emulator, 6 of 6).
 * **Needs** 5 steps for one cylinder alone, 11 for three quarters of all steps, 32 for half: about 1, 3 and 8 hours at the present pace.
 * **Tried** on made-up counters only; no real log has them yet.
+
+---
+
+## 1224. Highway knock comes while load is rising: at load 1.0 to 1.2 0.3 a minute when steady, 1.9 when load rises by over 0.1 in 0.3 s; timing, cam and mixture do not differ — **CAR LOGS; ANSWERS plan row 1224; ADDS to items 974 and 1212; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/before_a_highway_step_trace.txt`. Checks: `scripts/trace/before_a_highway_step.py` (2, all PASS).
+
+* **Load 1.0 to 1.2, knocks a minute by rise in 0.3 s:** steady 0.3, 0.02 to 0.05 0.5, 0.05 to 0.1 0.9, over 0.1 1.9. Rising against not: x 2.9, chance 0.6 %.
+* **Load 1.2 and more** looks the same but proves nothing: FBKC answers there only while load moves.
+* **Timing, cam and mixture** are as in other moments with load rising as fast.
+* **Inferred:** the steps in the first second after a press (item 1212) have the same cause, as load rises fast there too.
+* **Driving:** roll into the pedal. No edit follows yet. 49 steps in all, 25 in the band that counts.

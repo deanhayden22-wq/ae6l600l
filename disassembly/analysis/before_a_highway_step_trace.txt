@@ -1,0 +1,74 @@
+====================================================================================================================
+WHAT COMES JUST BEFORE A KNOCK STEP ON THE HIGHWAY?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 96 row 1224, corrections item 1224)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Steps of FBKC or FLKC over 60 mph, load 1.0 and more, pedal open for 5 s and more, in the logs of 20.18a to 20.19f (49 steps). Thirteen figures of the second before each step against rows of the same log at the same rpm and load; then knocks a minute by how fast load was rising.
+Builds on      : items 927, 974, 1212, 1220
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1224): a trigger, or plain chance
+
+THE LOAD WAS RISING. THE FASTER IT ROSE, THE MORE OFTEN IT KNOCKED.
+  1. AT LOAD 1.0 TO 1.2, knocks a minute by the rise of load in the 0.3 s before: steady or falling 0.3, rising 0.02 to 0.05 0.5, 0.05 to 0.1 0.9, over 0.1 1.9. Rising against not rising: 15 in 17 minutes against 10 in 34, 2.9 times as often (chance 0.6 %).
+  2. AT LOAD 1.2 AND MORE it looks the same (0.4 to 2.5), but there the ECU uses FBKC only while load moves, which would give this picture by itself. So only the lower band counts as proof.
+  3. NOT THE REASON, as far as logged: timing, cam and mixture are as in other moments of the same drive with load rising as fast. Pedal movement, intake air and rpm are plain too.
+  4. FITS THE PRESSES: the first second after a press, where steps are 7 times as frequent (item 1212), is also a second of fast rising load. That both have one cause is inferred.
+
+WHAT TO DO: nothing in a table yet. In driving: roll into the pedal on the highway. Knock that real or false follows the change of load, not its height, so a steady log says little about it.
+LIMIT: 49 steps; the band that counts holds 25.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/before_a_highway_step.py)
+====================================================================================================================
+    H1 PASS 49 steps, 43 with at least 30 like rows in their log
+       all: 43
+         pedal moved in 1 s: place 0.60 in the middle, mean 0.53, chance 46.0%
+         pedal moved in 0.3 s: place 0.59 in the middle, mean 0.53, chance 45.0%
+         load gained in 1 s: place 0.64 in the middle, mean 0.58, chance 6.5%
+         load gained in 0.3 s: place 0.81 in the middle, mean 0.70, chance 0.0%
+         timing now: place 0.51 in the middle, mean 0.52, chance 68.7%
+         timing gained in 1 s: place 0.51 in the middle, mean 0.47, chance 54.3%
+         rpm gained in 1 s: place 0.38 in the middle, mean 0.45, chance 28.8%
+         roughness of rpm in 1 s: place 0.45 in the middle, mean 0.47, chance 50.7%
+         wideband AFR: place 0.66 in the middle, mean 0.57, chance 12.3%
+         intake air: place 0.48 in the middle, mean 0.42, chance 8.7%
+         cam less its middle: place 0.47 in the middle, mean 0.49, chance 74.6%
+         seconds since the last step: place 0.61 in the middle, mean 0.59, chance 3.9%
+         leanest wideband AFR in the next 0.5 s: place 0.65 in the middle, mean 0.58, chance 5.9%
+       load under 1.2 (FBKC answers there, load moving or not): 24
+         load gained in 1 s: place 0.51 in the middle, mean 0.48, chance 76.9%
+         load gained in 0.3 s: place 0.78 in the middle, mean 0.66, chance 0.7%
+       load 1.2 and more: 19
+         load gained in 1 s: place 0.79 in the middle, mean 0.71, chance 0.2%
+         load gained in 0.3 s: place 0.84 in the middle, mean 0.75, chance 0.0%
+       steps of FBKC: 39
+         load gained in 1 s: place 0.68 in the middle, mean 0.61, chance 1.6%
+         load gained in 0.3 s: place 0.84 in the middle, mean 0.74, chance 0.0%
+       steps of FLKC: 4
+         load gained in 1 s: place 0.28 in the middle, mean 0.29, chance 14.6%
+         load gained in 0.3 s: place 0.35 in the middle, mean 0.33, chance 24.5%
+       load 1.0 to 1.2, falling over 0.02 in 0.3 s: 4 steps in 13.3 min = 0.30 a minute
+       load 1.0 to 1.2, steady in 0.3 s: 6 steps in 20.2 min = 0.30 a minute
+       load 1.0 to 1.2, rising 0.02 to 0.05 in 0.3 s: 4 steps in 8.2 min = 0.49 a minute
+       load 1.0 to 1.2, rising 0.05 to 0.1 in 0.3 s: 5 steps in 5.7 min = 0.88 a minute
+       load 1.0 to 1.2, rising over 0.1 in 0.3 s: 6 steps in 3.2 min = 1.89 a minute
+       load 1.2 and more, falling over 0.02 in 0.3 s: 2 steps in 8.7 min = 0.23 a minute
+       load 1.2 and more, steady in 0.3 s: 6 steps in 13.7 min = 0.44 a minute
+       load 1.2 and more, rising 0.02 to 0.05 in 0.3 s: 2 steps in 5.0 min = 0.40 a minute
+       load 1.2 and more, rising 0.05 to 0.1 in 0.3 s: 5 steps in 3.7 min = 1.34 a minute
+       load 1.2 and more, rising over 0.1 in 0.3 s: 9 steps in 3.7 min = 2.45 a minute
+    H2 PASS load 1.0 to 1.2: rising 15 in 17.1 min, not rising 10 in 33.5 min; x 2.9, chance 0.64%
+       23 steps with load rising over 0.03, against rows of the same log rising as fast:
+         timing now: mean place 0.47, chance 65.9%
+         wideband AFR now: mean place 0.49, chance 87.3%
+         leanest wideband AFR in the next 0.5 s: mean place 0.55, chance 45.3%
+         cam: mean place 0.49, chance 83.1%
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
