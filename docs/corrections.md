@@ -16370,3 +16370,16 @@ Trace: `disassembly/analysis/knock_by_gear_trace.txt`. Checks: `scripts/trace/kn
 * **No gear has a noise band** by engine speed that the numbers can carry.
 * **Open:** why gears 2 to 4 have about 3 times their share even when steady (37 knocks, wide ranges).
 * **For comparing tunes:** compare within one gear.
+
+---
+
+## 964. Gear changes that knock have 2.6 degrees more intake cam than others of the same tune at the same rpm and pressure, less timing and the same mixture: the cam map is the table for knock after shifts — **CAR LOGS; ANSWERS plan row 764; BUILDS ON items 557 and 961; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/knocking_shifts_trace.txt`. Checks: `scripts/trace/knocking_shifts.py` (7, all PASS).
+
+* **Cam:** +2.6° (uncertainty 0.4) at the knock. 61 of 72 knocks came with more cam than the average of their cell.
+* **Knocks per 1000 rows:** 0.7 with 3 to 6° less cam, 2.2, 5.0, and 7.6 with 3 to 6° more.
+* **Not timing** (1.2° less) **and not mixture** (0.00 to 0.06 AFR).
+* **Steady driving:** no such difference; the cam stands on its map there.
+* **Agrees with item 557,** where less cam alone ended the knock of 20.18.
+* **So:** for knock after shifts look at the intake cam map first. Cause inferred, no edit proposed.
