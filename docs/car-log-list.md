@@ -193,9 +193,6 @@ Overnight cold engine; once with the compressor off, once with defrost on. 12 by
 | `0xFFFF7FBC` | float | ColdTim2 | When does the cold-start retard end? | half a second after the pedal is pressed | 920, 926 |
 | `0xFFFF63D4` | float | AirSum | same | grams of air since the start | 920 |
 | `0xFFFF8000` | float | ColdTim3 | Is the second retard hidden by the compressor? | 4.92 with the compressor off, 0 with it on | 926, 938 |
-| `0xFFFF63D4` | float | AirSum | same | grams of air since the start, held during fuel cuts | 920 |
-| `0xFFFF8000` | float | ColdTim3 | Is the second retard hidden by the compressor? | 4.92 with the compressor off, 0 with it on | 938 |
-| `0xFFFF5BE3` | byte | ACon2 | same | 1 = compressor asked for | 938 |
 
 ## N. Town driving with shifts and lifts: sudden timing drops
 
@@ -216,6 +213,7 @@ Fifteen minutes, warm. 12 bytes.
 | A full pull in air under 45 F | Does the smaller duty limit cost spool? | 511 |
 | A normal summer drive with the car as it is | Is the light load tilt the season or a change to the car? | 528 |
 | An hour of mixed driving with lifts and presses, `logcfg.txt` as it is | Is the knock in the first second after a pedal press real? `python3 scripts/knock_or_noise.py "logs/<folder>"` says it | 1209 |
+| The same hour of driving | Is one cylinder loud all the time under load? `python3 scripts/loud_cylinder.py "logs/<folder>"` says it | 1790 |
 
 ## Parked reads
 
@@ -228,7 +226,7 @@ Fifteen minutes, warm. 12 bytes.
 | With a misfire code, before clearing | `0xFFFF259C` | float | Where did it misfire? | rpm; load % at `0xFFFF25A4`, coolant at `0xFFFF25AC` | 342 |
 | When logged speed stands at 6.2 mph | `0xFFFF5E40` | byte | Is it the network fault? | 1 = yes; needs a restart | 388 |
 | When the CRUISE lamp blinks | `0xFFFF20DA` | byte | Why is cruise refused? | reason number, see item 287 | 333 |
-| Once, before the first RAM patch: `scripts/liveview/ram_test.py` parked, then one normal drive, then `ram_test.py drive` before switching off | `0xFFFFB740` | 1,984 bytes, and 736 from `0xFFFF3D20` | Is the free RAM really unused, and does writing it work? | every line PASS. It reads every byte, so it replaces `logs/logcfg_ram_check.txt`, which watches 9 spots. Key-off survival is `keep_test.py` | 472 |
+| Once, before the first RAM patch: one drive with a key-off, `logs/logcfg_ram_check.txt` | `0xFFFFB740` | float | Is the free RAM really unused? | 0, and `0xFFFFB900`, `0xFFFFBC00`, `0xFFFFBEF0` too; the file also reads five cells from `0xFFFF3D20` to `0xFFFF3FE4`, which must never change | 472 |
 | Warm, engine off | `0xFFFF2150` | float | Does the throttle rest position move? | compare on two days with `0xFFFF2158`, `0xFFFF625C` | 338 |
 
 ## Not on this list

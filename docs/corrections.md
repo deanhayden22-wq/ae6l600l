@@ -21648,3 +21648,14 @@ Trace: `disassembly/analysis/key_off_while_rolling_trace.txt`. Emulation: `scrip
 - **No code, and no learned value lost.**
 - **Not covered:** the time the reset itself takes, and whether codes set during that drive survive.
 - **Lever:** none. Do not try it on the road: the steering can lock.
+
+## 1790. A script for the next log finds a cylinder that is loud all the time, which FBKC and the knock counters cannot show (row 1901; follows item 1735)
+
+Script: `scripts/loud_cylinder.py "logs/<folder>"`. Trace: `disassembly/analysis/loud_cylinder_trace.txt`. Its `--test` runs the ECU's own detector on made-up signals (9 checks, all PASS).
+
+- **Why:** steady knock in one cylinder is flagged once or twice, then the ECU takes it for normal (item 1735).
+- **How:** each cylinder against the other three at the same rpm, light load against load 1.0 and more. A change of 15 counts (1.4 times) is called loud.
+- **Tested:** finds a cylinder 1.5, 2 and 4 times as loud and a spell of 15 s; no false call without knock.
+- **Needs** a log with `logs/logcfg.txt` as it is, 10 minutes or more with pulls and light load. `after_a_drive.py` runs it too. Add `--against "logs/<older>"` later to compare with itself.
+- **Limits:** no such log exists yet, so the normal spread of this engine is not known. Loud is a reason to look at that cylinder, not proof of knock.
+- **The limit:** Item 1773 (another branch) asks for 40 counts before calling a raw KnkThr high, because single values wander. This script compares medians of many rows with the other cylinders and with light load; without knock it moved 3 counts at most in the made-up drives, so 15 is enough here. Under 40, drive again before acting.

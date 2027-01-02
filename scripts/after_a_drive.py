@@ -4,11 +4,11 @@
     python3 scripts/after_a_drive.py "logs/<folder>"            short answer, then everything
     python3 scripts/after_a_drive.py "logs/<folder>" --short    the short answer only
 
-Runs check_19g.py (is every edit in and does it act), check_car.py (is the car in order), score_log.py (knock by zone), knock_or_noise.py and which_cylinder.py (need the knock channels of logs/logcfg.txt), alarms.py (what means stop and look, item 1292), and looks at the warm idle itself
+Runs check_19g.py (is every edit in and does it act), check_car.py (is the car in order), score_log.py (knock by zone), knock_or_noise.py, which_cylinder.py and loud_cylinder.py (need the knock channels of logs/logcfg.txt), alarms.py (what means stop and look, item 1292), and looks at the warm idle itself
 (items 1258 and 1263: airflow under 4.35 g/s = air conditioning off).  Logs are only read.  Plan row 1276, item 1276.
 """
 import csv, glob, os, re, statistics as st, subprocess, sys
-H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H]; RUN = ('check_19g', 'check_car', 'score_log', 'knock_or_noise', 'which_cylinder')
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H]; RUN = ('check_19g', 'check_car', 'score_log', 'knock_or_noise', 'which_cylinder', 'loud_cylinder')
 WANT = (('timing', 11.9, 1.0), ('airflow', 3.77, .3), ('plate', 1.98, .6), ('trim', 1.6, 4.5))   # 20.19e, air conditioning off, item 1263; the width is the middle 80 of 100, rounded up
 
 
@@ -66,7 +66,7 @@ def main(a):
         if ' min, ' in l and i: print(f'  knock, {s[i - 1].split(",")[0]}: {l.strip()}')
     c = O['check_car'].splitlines(); print('  car: ' + (c[-1] if c else 'no answer')); [print('    ' + x.strip()) for x in c if re.match(r'\s*look', x, re.I)]; print('  ' + idle(F))
     print('  ' + new_bytes(F))
-    for n in ('knock_or_noise', 'which_cylinder'): print(f'  {n}: ' + (O[n].splitlines() or ['no answer'])[-1])
+    for n in ('knock_or_noise', 'which_cylinder', 'loud_cylinder'): print(f'  {n}: ' + (O[n].splitlines() or ['no answer'])[-1])
     if bad: print('  STOPPED WITH AN ERROR: ' + ', '.join(bad))
     if not short:
         for n in RUN: print(f'\n===== {n}.py\n{O[n]}')
