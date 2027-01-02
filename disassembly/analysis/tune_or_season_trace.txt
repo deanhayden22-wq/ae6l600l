@@ -1,0 +1,46 @@
+====================================================================================================================
+IS THE DROP IN LEAN AND KNOCK MOMENTS AFTER 20.18 THE TUNE OR THE SEASON?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 106 rows 1303, corrections item 1303)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : none (logs of 20.15 to 20.19f)
+Method         : Hits of scripts/alarms.py against time under load, 20.15 to 20.18 and 20.18a to 20.19f, compared only inside boxes of equal load, intake air (20 F) and rpm (1000). Ranges from drawing whole logs again.
+Builds on      : items 557, 1203, 1292, 1300
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (rows 1303): Is the drop in lean and knock moments after 20.18 the tune or the season?
+
+NOT THE SEASON AND NOT CALMER DRIVING. At equal load, air and rpm the drop is as large as it looks.
+  1. DEEP KNOCK: 8.8 times as frequent before (range 3.8 to 26). In air of 60 to 100 F alone 7.4, over 80 F alone 11.8.
+  2. LEAN UNDER LOAD: about 20 times (range 1.7 to 191, so the size is not known well). Over 80 F alone 8.9.
+  3. WHEN IT CHANGED: lean moments fell before 20.18 was replaced: 40 in about 8 minutes of load 1.3 and more with 20.15 to 20.17a, 3 in 5 minutes with 20.18, 8 in 44 since. Deep knock fell with 20.18a: 14 in 37 minutes of 20.18, 2 in 79 of 20.18a. 20.18a changed only the cam maps (item 557).
+TUNE OR REPAIR, FOR THE LEAN PART: cannot be split. Between 20.17a and 20.18 a leak and the PCV valve were also fixed (folders 6-13 and 6-21), together with new airflow and load tables.
+LIMITS: the pairs 20.18 against 20.18a and against the earlier ones have too few logs for a range.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/tune_or_season.py)
+====================================================================================================================
+    T1 knock PASS 20.15 to 20.18 37 in 93 min at load 0.9 and more = 23.9 an hour; later 13 in 276 min = 2.8; x 8.4
+    T1 lean PASS 20.15 to 20.18 43 in 12 min at load 1.3 and more = 207.5 an hour; later 8 in 44 min = 11.0; x 18.8
+    T2 knock PASS early against later at equal load, air and rpm: x 8.8 (3.8 to 25.9), 37 and 12 hits in boxes both have
+    T2 lean PASS early against later at equal load, air and rpm: x 19.8 (1.7 to 190.9), 43 and 8 hits in boxes both have
+         T3 knock, air 60 to 100 F: x 7.4 (3.3 to 65.3), 25 and 7 hits
+         T3 knock, air 80 F and more: x 11.8 (4.5 to 52.1), 24 and 5 hits
+         T3 knock, without 20.18: x 8.6 (2.5 to 41.7), 23 and 12 hits
+         T3 knock, 20.18 against 20.18a: x 10.7 (0.0 to inf), 13 and 2 hits
+         T3 knock, 20.18 against 20.15 to 20.17a: x 0.6 (0.1 to inf), 13 and 19 hits
+         T3 lean, air 60 to 100 F: x 26.1 (1.3 to 235.7), 31 and 7 hits
+         T3 lean, air 80 F and more: x 8.9 (1.5 to 82.2), 21 and 8 hits
+         T3 lean, without 20.18: x 56.9 (0.0 to 884.8), 40 and 6 hits
+         T3 lean, 20.18 against 20.18a: x 2.9 (0.0 to inf), 3 and 2 hits
+         T3 lean, 20.18 against 20.15 to 20.17a: x 0.1 (0.0 to inf), 3 and 40 hits
+         T4 knock: 20.15 7 in 42 min, 20.16 6 in 4 min, 20.17 4 in 8 min, 20.17a 6 in 2 min, 20.18 14 in 37 min, 20.18a 2 in 79 min, 20.19 1 in 48 min, 20.19b 0 in 2 min, 20.19c 2 in 58 min, 20.19e 8 in 76 min, 20.19f 0 in 12 min
+         T4 lean: 20.15 27 in 6 min, 20.16 0 in 1 min, 20.17 9 in 1 min, 20.17a 4 in 0 min, 20.18 3 in 5 min, 20.18a 2 in 15 min, 20.19 1 in 9 min, 20.19b 0 in 1 min, 20.19c 5 in 8 min, 20.19e 0 in 10 min, 20.19f 0 in 1 min
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+    none: logs and pages only

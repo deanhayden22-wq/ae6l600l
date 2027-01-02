@@ -21430,6 +21430,11 @@ Trace: `disassembly/analysis/constants_sides_steered_trace.txt`. Checks: `script
 * **222** hold with the cell read from memory, **41** only with the value put into a register by hand (the direction is proven, the cell rests on earlier traces), **0** wrong.
 * **13 not reached:** `0x0D9FB4`, `0x0CBC36`, `0x0CBF00`, `0x0CBF04`, `0x0CBF08`, `0x0CBF74`, `0x0CBF78`, `0x0CBFA0`, `0x0CBFA4`, `0x0CBBFD`, `0x0C0356`, `0x0C30A0`, `0x0D6236`.
 * With item 1146 the directions of all but these are run. No tune number moves.
+* **SETTLED by item 1302:** it is the sensor curve of the tune, not air past the sensor.
+* **Tank vapour:** none at idle. `0x027032` takes table `0x0AB230` (air conditioning on) or `0x0AB244` (off) with the throttle closed; both are 0 everywhere. Open: 7 %.
+* **Heat while standing:** trim holds within 0.4 % for three minutes, in both states.
+* **Pulse length:** a guess that failed its test (`scripts/trace/trim_by_pulse.py`).
+* **Left:** the sensor curve at 1.25 to 1.40 V, or air past the sensor (about 0.6 g/s). Not settled.
 
 ---
 
@@ -21440,6 +21445,10 @@ Trace: `disassembly/analysis/blind_small_sensors_trace.txt`. Checks: `scripts/tr
 * **Outside air estimate `0xFFFF2270`:** falls at once, climbs 0.5 °C in 100 s at 30 g/s and not at all at 15 g/s or less. Do not read it as the weather.
 * **`0x05CA42`** resets the wake-up timer when it is about to run out; **`0x059348`** sets port registers, not timers.
 * **42 of 52** functions agree, 8 were thin. Nothing in the tune moves.
+* **CORRECTED by item 1302:** the cause is known now, bumps in the airflow curve. Smoothing it is possible; it would steady the trim, not add power.
+* **Fan on less off (5 logs):** airflow +0.02 g/s, trim 0.0 % (−0.4 to +0.5).
+* **No airflow edit for idle:** closed loop holds it (wideband 14.47) and the cause is not known.
+* **Not tested:** the second fan step with the air conditioning on.
 
 ---
 
@@ -21531,3 +21540,40 @@ Trace: `disassembly/analysis/idle_airflow_bump_trace.txt`. Checks: `scripts/trac
 * **The humps of "MAF Sensor Scaling":** +8 % over stock at 1.36 V, +16 % at 1.48 V, +11 % at 1.59 V. The same in 20.18a to 20.19g.
 * **Rests on** the stock curve having the right shape here. A cubic through the tune's own curve finds the humps while driving but not the idle step (−0.8 %).
 * **For the tune:** smoothing 1.2 to 1.8 V is a candidate edit, not worked out.
+* **Run:** 6 scripts, all pass.
+* **Page:** `docs/findings-for-the-tune.md`.
+
+---
+
+## 1300. Of the 8 lean moments since 20.18a five are load rises, mostly the 0.24 s delay of the wideband; three with load held have no cause in the logs. Deep knocks are a second knock within a cycle or two, mostly at low rpm — **CAR LOGS; ANSWERS plan rows 1300 and 1301; ADDS to items 522, 1237 and 1292; 2027-01-02; SECOND READER**
+
+Trace: `disassembly/analysis/alarm_causes_trace.txt`. Checks: `scripts/trace/alarm_causes.py` (5, all PASS).
+
+* **Lean in a load rise (5 of 8):** with the delay out only one still lasts 0.4 s. 590 rises as large brought 3 alarms.
+* **Lean with load held (3 of 8):** 7-17, 7-19 and 8-14. No cut, map cell and airflow fit. Fuel delivery or the wideband is what is left; not settled, the logs hold no fuel pressure.
+* **Deep knocks (13):** the second follows within 2.5 cycles in 10 of 13; chance gives about 1 within 0.2 s, seen are 11. One cylinder again is inferred, not logged.
+* **Low rpm:** middle 2310 against 3106 for the 111 single ones. Load, load rise, air and coolant are not shown to differ.
+* **To name the cylinder:** `0xFFFF81AD` to `0xFFFF81B0`, in `logs/logcfg.txt` since item 610.
+
+---
+
+## 1302. The idle trim steps down with the air conditioning on because the tuned airflow curve has bumps: 1.35 V sits on one, 1.25 V in a dip; the same bumps move the trim by 4 to 9 points in light driving — **CAR LOGS AND BINS; ANSWERS plan row 1302; CLOSES the open point of items 1263 and 1268; CORRECTS item 1269; 2027-01-02; SECOND READER**
+
+Trace: `disassembly/analysis/curve_bumps_trace.txt`. Checks: `scripts/trace/curve_bumps.py` (6, all PASS, and leak_or_curve.py (2, all PASS)).
+
+* **Idle:** the bumps give a step of −5.5 %, seen is −5.2 % (11 logs).
+* **1.2 to 1.9 V:** trim against bump, correlation −0.72; no other of 35 positions fits as well. Worst point 1.480 V, 15 % over stock, neighbours 6 and 7 %.
+* **When the curve changed** (20.18a to c, 1.38 to 1.42 V, −2.0 %), the trim moved by +2.0 % there.
+* **No leak:** it would show as 7.3 points on the road, seen are 2.9.
+* **20.19g has the same curve** under 2.0 V.
+* **Candidate values** for 1.22 to 1.91 V are in the trace. Not built, not a proposal yet: it needs smoothing by hand. Gain is a steadier trim at idle and light load, not power.
+
+---
+
+## 1303. The drop in deep knock and lean moments after 20.18 is not the season: at equal load, air and rpm deep knock was 8.8 times as frequent before (3.8 to 26), lean about 20 times — **CAR LOGS; ANSWERS plan row 1303; SUPPORTS items 557 and 1292; 2027-01-02; SECOND READER**
+
+Trace: `disassembly/analysis/tune_or_season_trace.txt`. Checks: `scripts/trace/tune_or_season.py` (4, all PASS).
+
+* **Deep knock:** x 8.8 (3.8 to 26); in air over 80 °F alone x 11.8. It fell with 20.18a, the cam maps.
+* **Lean under load:** x 20 (1.7 to 191). It fell between 20.17a and 20.18.
+* **Not split:** in that second step a leak and the PCV valve were fixed at the same time as the airflow and load tables changed.
