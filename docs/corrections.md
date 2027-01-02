@@ -17343,3 +17343,12 @@ Trace: `disassembly/analysis/idle_with_ac_trace.txt`. Checks: `scripts/trace/idl
 * **Part goes with airflow, part with standing still.** Why standing differs at equal airflow is open.
 * **Before 20.19g, air conditioning off (20.19e, 41 minutes):** timing 11.9, airflow 3.77 g/s, plate 1.98 %, AFL +1.6 %.
 * **Script for the trims:** `scripts/trace/trim_with_ac.py` (2, all PASS).
+
+---
+
+## 1267. The checks of batch 101 pass together; the first-drive page now has a warm idle to compare 20.19g with — **CHECK OF THE CHECKS; ANSWERS plan rows 1265 and 1267; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/batch_101_checks_trace.txt`. Checks: `scripts/trace/run_checks.py` (8 scripts, all PASS).
+
+* **Run:** 8 scripts, all pass.
+* **Pages:** `docs/first-drives-20.19g.md`, `docs/findings-for-the-tune.md`.

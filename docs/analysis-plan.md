@@ -1010,9 +1010,9 @@ the journal on another model. About 3 hours.
 | 1262 | ✓ **Does the car knock more with the air conditioning on?** — done 2027-01-02 (batch 101) | item 1258: stretches between two idles of the same state, July and August | item 1262: too little data: 2 steps in 6 minutes on, 1 in 1 off |
 | 1263 | ✓ **Is the warm idle mixture different with the air conditioning on?** — done 2027-01-02 (batch 101) | item 1258: AFC, AFL and wideband in both groups | item 1263: trim about 5 to 7 % lower with it on, timing the same; compare off with off |
 | 1264 | ✓ **Do the four lines of the night still fit together?** — done 2027-01-02 (batch 101) | `scripts/check_lines.py` with the newest branches | item 1264: yes; about 77 double names, one real contradiction, settled |
-| 1265 | **Does the first-drive page need anything from items 1239 to 1262?** (batch 101) | `docs/first-drives-20.19g.md`, `docs/next-steps-with-the-car.md` | lines added, each with its item |
+| 1265 | ✓ **Does the first-drive page need anything from items 1239 to 1262?** — done 2027-01-02 (batch 101) | `docs/first-drives-20.19g.md`, `docs/next-steps-with-the-car.md` | item 1267: a warm idle to compare with and the air conditioning rule added |
 | 1266 | ✓ **Do idle timing and idle airflow after the 20.19g flash have a fair "before"?** — done 2027-01-02 (batch 101) | item 1258: warm idle of 20.19c, e, f with the air conditioning off | item 1263: 20.19e, air conditioning off: timing 11.9, airflow 3.77 g/s, plate 1.98 %, AFL +1.6 % |
-| 1267 | **Do the checks of batch 101 pass together, and do the pages agree?** (batch 101) | `scripts/trace/run_checks.py`, `docs/findings-for-the-tune.md` | one line that says what was run and passed |
+| 1267 | ✓ **Do the checks of batch 101 pass together, and do the pages agree?** — done 2027-01-02 (batch 101) | `scripts/trace/run_checks.py`, `docs/findings-for-the-tune.md` | item 1267: 8 scripts pass; two pages up to date |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
