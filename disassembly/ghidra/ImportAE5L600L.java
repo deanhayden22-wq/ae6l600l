@@ -237,8 +237,6 @@ public class ImportAE5L600L extends GhidraScript {
         // =====================================================================
         // DTC TABLE
         // =====================================================================
-        count += labelComment(0x0009A770, "DTC_EnableFlags",
-            "[TRACED] 93-byte DTC enable/disable table. 0x01=enabled, 0x00=disabled. Indexed by DTC slot (0-92).");
         count += labelComment(0x0009A834, "DTC_DefinitionTable",
             "[TRACED] 93-entry DTC struct table. 20 bytes/entry: [W0:class][W1:monitor_id][P-code][W3:subtype][params]. "
             + "P-codes: P0335(CKP), P0102(MAF-Lo), P0103(MAF-Hi), P0327(Knock-Lo), P0328(Knock-Hi), "
@@ -2449,308 +2447,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Min battery voltage (8.0V) before pump duty reduction is allowed.");
         count += label(0x000D6018, "cal_FuelPump_RunTimeGateA");
         count += label(0x000D601A, "cal_FuelPump_RunTimeGateB");
-        count += labelComment(0x0009A771, "cal_P0336_CRANKSHAFT_POS_SENSOR_A_RANGE_PERF",
-            "[UNVERIFIED] RomRaider: (P0336) CRANKSHAFT POS. SENSOR A RANGE/PERF");
-        count += labelComment(0x0009A772, "cal_P0604_CONTROL_MODULE_RAM_ERROR",
-            "[UNVERIFIED] RomRaider: (P0604) CONTROL MODULE RAM ERROR");
-        count += labelComment(0x0009A773, "cal_P0102_MAF_SENSOR_LOW_INPUT",
-            "[TRACED] RomRaider: (P0102) MAF SENSOR LOW INPUT");
-        count += labelComment(0x0009A774, "cal_P0103_MAF_SENSOR_HIGH_INPUT",
-            "[TRACED] RomRaider: (P0103) MAF SENSOR HIGH INPUT");
-        count += labelComment(0x0009A775, "cal_P0500_VEHICLE_SPEED_SENSOR_A",
-            "[UNVERIFIED] RomRaider: (P0500) VEHICLE SPEED SENSOR A");
-        count += labelComment(0x0009A776, "cal_P0327_KNOCK_SENSOR_1_LOW_INPUT",
-            "[UNVERIFIED] RomRaider: (P0327) KNOCK SENSOR 1 LOW INPUT");
-        count += labelComment(0x0009A777, "cal_P0328_KNOCK_SENSOR_1_HIGH_INPUT",
-            "[UNVERIFIED] RomRaider: (P0328) KNOCK SENSOR 1 HIGH INPUT");
-        count += labelComment(0x0009A778, "cal_P0122_TPS_A_LOW_INPUT",
-            "[UNVERIFIED] RomRaider: (P0122) TPS A LOW INPUT");
-        count += labelComment(0x0009A779, "cal_P0123_TPS_A_HIGH_INPUT",
-            "[UNVERIFIED] RomRaider: (P0123) TPS A HIGH INPUT");
-        count += labelComment(0x0009A77A, "cal_P0117_COOLANT_TEMP_SENSOR_LOW_INPUT",
-            "[UNVERIFIED] RomRaider: (P0117) COOLANT TEMP SENSOR LOW INPUT");
-        count += labelComment(0x0009A77B, "cal_P0118_COOLANT_TEMP_SENSOR_HIGH_INPUT",
-            "[UNVERIFIED] RomRaider: (P0118) COOLANT TEMP SENSOR HIGH INPUT");
-        count += labelComment(0x0009A77C, "cal_P0125_INSUFFICIENT_COOLANT_TEMP_FUELING",
-            "[UNVERIFIED] RomRaider: (P0125) INSUFFICIENT COOLANT TEMP (FUELING)");
-        count += labelComment(0x0009A77D, "cal_P0462_FUEL_LEVEL_SENSOR_LOW_INPUT",
-            "[UNVERIFIED] RomRaider: (P0462) FUEL LEVEL SENSOR LOW INPUT");
-        count += labelComment(0x0009A77E, "cal_P0463_FUEL_LEVEL_SENSOR_HIGH_INPUT",
-            "[UNVERIFIED] RomRaider: (P0463) FUEL LEVEL SENSOR HIGH INPUT");
-        count += labelComment(0x0009A77F, "cal_P0461_FUEL_LEVEL_SENSOR_RANGE_PERF",
-            "[UNVERIFIED] RomRaider: (P0461) FUEL LEVEL SENSOR RANGE/PERF");
-        count += labelComment(0x0009A780, "cal_P0851_NEUTRAL_SWITCH_INPUT_LOW",
-            "[UNVERIFIED] RomRaider: (P0851) NEUTRAL SWITCH INPUT LOW");
-        count += labelComment(0x0009A781, "cal_P0852_NEUTRAL_SWITCH_INPUT_HIGH",
-            "[UNVERIFIED] RomRaider: (P0852) NEUTRAL SWITCH INPUT HIGH");
-        count += labelComment(0x0009A782, "cal_P0506_IDLE_CONTROL_RPM_LOWER_THAN_EXPECTED",
-            "[UNVERIFIED] RomRaider: (P0506) IDLE CONTROL RPM LOWER THAN EXPECTED");
-        count += labelComment(0x0009A783, "cal_P0507_IDLE_CONTROL_RPM_HIGH_THAN_EXPECTED",
-            "[UNVERIFIED] RomRaider: (P0507) IDLE CONTROL RPM HIGH THAN EXPECTED");
-        count += labelComment(0x0009A784, "cal_P0011_CAMSHAFT_POS_TIMING_OVER_ADVANCED_1",
-            "[UNVERIFIED] RomRaider: (P0011) CAMSHAFT POS. - TIMING OVER-ADVANCED 1");
-        count += labelComment(0x0009A785, "cal_P0021_CAMSHAFT_POS_TIMING_OVER_ADVANCED_2",
-            "[UNVERIFIED] RomRaider: (P0021) CAMSHAFT POS. - TIMING OVER-ADVANCED 2");
-        count += labelComment(0x0009A786, "cal_P1400_FUEL_TANK_PRESSURE_SOL_LOW",
-            "[UNVERIFIED] RomRaider: (P1400) FUEL TANK PRESSURE SOL. LOW");
-        count += labelComment(0x0009A787, "cal_P1420_FUEL_TANK_PRESSURE_SOL_HIGH_INPUT",
-            "[UNVERIFIED] RomRaider: (P1420) FUEL TANK PRESSURE SOL. HIGH INPUT");
-        count += labelComment(0x0009A788, "cal_P0458_EVAP_PURGE_VALVE_CIRCUIT_LOW",
-            "[TRACED] RomRaider: (P0458) EVAP PURGE VALVE CIRCUIT LOW");
-        count += labelComment(0x0009A789, "cal_P0459_EVAP_PURGE_VALVE_CIRCUIT_HIGH",
-            "[TRACED] RomRaider: (P0459) EVAP PURGE VALVE CIRCUIT HIGH");
-        count += labelComment(0x0009A78A, "cal_P0141_REAR_O2_SENSOR_MALFUNCTION",
-            "[UNVERIFIED] RomRaider: (P0141) REAR O2 SENSOR MALFUNCTION");
-        count += labelComment(0x0009A78D, "cal_P0420_CAT_EFFICIENCY_BELOW_THRESHOLD",
-            "[UNVERIFIED] RomRaider: (P0420) CAT EFFICIENCY BELOW THRESHOLD");
-        count += labelComment(0x0009A78E, "cal_P0456_EVAP_LEAK_DETECTED_VERY_SMALL",
-            "[UNVERIFIED] RomRaider: (P0456) EVAP LEAK DETECTED (VERY SMALL)");
-        count += labelComment(0x0009A78F, "cal_P0171_SYSTEM_TOO_LEAN",
-            "[TRACED] RomRaider: (P0171) SYSTEM TOO LEAN");
-        count += labelComment(0x0009A790, "cal_P0172_SYSTEM_TOO_RICH",
-            "[TRACED] RomRaider: (P0172) SYSTEM TOO RICH");
-        count += labelComment(0x0009A791, "cal_P0301_MISFIRE_CYLINDER_1",
-            "[UNVERIFIED] RomRaider: (P0301) MISFIRE CYLINDER 1");
-        count += labelComment(0x0009A792, "cal_P0302_MISFIRE_CYLINDER_2",
-            "[UNVERIFIED] RomRaider: (P0302) MISFIRE CYLINDER 2");
-        count += labelComment(0x0009A793, "cal_P0303_MISFIRE_CYLINDER_3",
-            "[UNVERIFIED] RomRaider: (P0303) MISFIRE CYLINDER 3");
-        count += labelComment(0x0009A794, "cal_P0304_MISFIRE_CYLINDER_4",
-            "[UNVERIFIED] RomRaider: (P0304) MISFIRE CYLINDER 4");
-        count += labelComment(0x0009A797, "cal_P0000_PASS_CODE_NO_DTC_DETECTED",
-            "[UNVERIFIED] RomRaider: (P0000) PASS CODE (NO DTC DETECTED)");
-        count += labelComment(0x0009A798, "cal_P0000_PASS_CODE_NO_DTC_DETECTED",
-            "[UNVERIFIED] RomRaider: (P0000) PASS CODE (NO DTC DETECTED)_");
-        count += labelComment(0x0009A799, "cal_P0137_REAR_O2_SENSOR_LOW_VOLTAGE",
-            "[UNVERIFIED] RomRaider: (P0137) REAR O2 SENSOR LOW VOLTAGE");
-        count += labelComment(0x0009A79A, "cal_P0131_FRONT_O2_SENSOR_LOW_INPUT",
-            "[TRACED] RomRaider: (P0131) FRONT O2 SENSOR LOW INPUT");
-        count += labelComment(0x0009A79B, "cal_P0132_FRONT_O2_SENSOR_HIGH_INPUT",
-            "[TRACED] RomRaider: (P0132) FRONT O2 SENSOR HIGH INPUT");
-        count += labelComment(0x0009A79C, "cal_P0138_REAR_O2_SENSOR_HIGH_VOLTAGE",
-            "[UNVERIFIED] RomRaider: (P0138) REAR O2 SENSOR HIGH VOLTAGE");
-        count += labelComment(0x0009A79D, "cal_P0112_IAT_SENSOR_LOW_INPUT",
-            "[UNVERIFIED] RomRaider: (P0112) IAT SENSOR LOW INPUT");
-        count += labelComment(0x0009A79E, "cal_P0113_IAT_SENSOR_HIGH_INPUT",
-            "[UNVERIFIED] RomRaider: (P0113) IAT SENSOR HIGH INPUT");
-        count += labelComment(0x0009A79F, "cal_P0111_IAT_SENSOR_RANGE_PERF",
-            "[UNVERIFIED] RomRaider: (P0111) IAT SENSOR RANGE/PERF");
-        count += labelComment(0x0009A7A0, "cal_P0038_REAR_O2_SENSOR_HIGH_INPUT",
-            "[UNVERIFIED] RomRaider: (P0038) REAR O2 SENSOR HIGH INPUT");
-        count += labelComment(0x0009A7A1, "cal_P0032_FRONT_O2_SENSOR_HIGH_INPUT",
-            "[UNVERIFIED] RomRaider: (P0032) FRONT O2 SENSOR HIGH INPUT");
-        count += labelComment(0x0009A7A2, "cal_P0037_REAR_O2_SENSOR_LOW_INPUT",
-            "[UNVERIFIED] RomRaider: (P0037) REAR O2 SENSOR LOW INPUT");
-        count += labelComment(0x0009A7A3, "cal_P0031_FRONT_O2_SENSOR_LOW_INPUT",
-            "[UNVERIFIED] RomRaider: (P0031) FRONT O2 SENSOR LOW INPUT");
-        count += labelComment(0x0009A7A4, "cal_P0107_MAP_SENSOR_LOW_INPUT",
-            "[UNVERIFIED] RomRaider: (P0107) MAP SENSOR LOW INPUT");
-        count += labelComment(0x0009A7A5, "cal_P0108_MAP_SENSOR_HIGH_INPUT",
-            "[UNVERIFIED] RomRaider: (P0108) MAP SENSOR HIGH INPUT");
-        count += labelComment(0x0009A7A6, "cal_P0128_THERMOSTAT_MALFUNCTION",
-            "[UNVERIFIED] RomRaider: (P0128) THERMOSTAT MALFUNCTION");
-        count += labelComment(0x0009A7A7, "cal_P0245_WASTEGATE_SOLENOID_A_LOW",
-            "[UNVERIFIED] RomRaider: (P0245) WASTEGATE SOLENOID A LOW");
-        count += labelComment(0x0009A7A8, "cal_P0246_WASTEGATE_SOLENOID_A_HIGH",
-            "[UNVERIFIED] RomRaider: (P0246) WASTEGATE SOLENOID A HIGH");
-        count += labelComment(0x0009A7A9, "cal_P0244_WASTEGATE_SOLENOID_A_RANGE_PERF",
-            "[UNVERIFIED] RomRaider: (P0244) WASTEGATE SOLENOID A RANGE/PERF");
-        count += labelComment(0x0009A7AA, "cal_P0230_FUEL_PUMP_PRIMARY_CIRCUIT",
-            "[UNVERIFIED] RomRaider: (P0230) FUEL PUMP PRIMARY CIRCUIT");
-        count += labelComment(0x0009A7AB, "cal_P0068_MAP_SENSOR_RANGE_PERF",
-            "[UNVERIFIED] RomRaider: (P0068) MAP SENSOR RANGE/PERF");
-        count += labelComment(0x0009A7AC, "cal_P0101_MAF_SENSOR_RANGE_PERF",
-            "[TRACED] RomRaider: (P0101) MAF SENSOR RANGE/PERF");
-        count += labelComment(0x0009A7AD, "cal_P0134_FRONT_O2_SENSOR_NO_ACTIVITY",
-            "[UNVERIFIED] RomRaider: (P0134) FRONT O2 SENSOR NO ACTIVITY");
-        count += labelComment(0x0009A7AE, "cal_P0030_FRONT_O2_SENSOR_RANGE_PERF",
-            "[UNVERIFIED] RomRaider: (P0030) FRONT O2 SENSOR RANGE/PERF");
-        count += labelComment(0x0009A7AF, "cal_P2109_TPS_A_MINIMUM_STOP_PERF",
-            "[UNVERIFIED] RomRaider: (P2109) TPS A MINIMUM STOP PERF");
-        count += labelComment(0x0009A7B0, "cal_P0222_TPS_B_LOW_INPUT",
-            "[UNVERIFIED] RomRaider: (P0222) TPS B LOW INPUT");
-        count += labelComment(0x0009A7B1, "cal_P0223_TPS_B_HIGH_INPUT",
-            "[UNVERIFIED] RomRaider: (P0223) TPS B HIGH INPUT");
-        count += labelComment(0x0009A7B2, "cal_P1160_ABNORMAL_RETURN_SPRING",
-            "[UNVERIFIED] RomRaider: (P1160) ABNORMAL RETURN SPRING");
-        count += labelComment(0x0009A7B3, "cal_P2102_THROTTLE_ACTUATOR_CIRCUIT_LOW",
-            "[UNVERIFIED] RomRaider: (P2102) THROTTLE ACTUATOR CIRCUIT LOW");
-        count += labelComment(0x0009A7B4, "cal_P2103_THROTTLE_ACTUATOR_CIRCUIT_HIGH",
-            "[UNVERIFIED] RomRaider: (P2103) THROTTLE ACTUATOR CIRCUIT HIGH");
-        count += labelComment(0x0009A7B5, "cal_P2101_THROTTLE_ACTUATOR_CIRCUIT_RANGE_PERF",
-            "[UNVERIFIED] RomRaider: (P2101) THROTTLE ACTUATOR CIRCUIT RANGE/PERF");
-        count += labelComment(0x0009A7B6, "cal_P2096_POST_CATALYST_TOO_LEAN_B1",
-            "[TRACED] RomRaider: (P2096) POST CATALYST TOO LEAN B1");
-        count += labelComment(0x0009A7B7, "cal_P2138_TPS_D_E_VOLTAGE",
-            "[UNVERIFIED] RomRaider: (P2138) TPS D/E VOLTAGE");
-        count += labelComment(0x0009A7B8, "cal_P2127_TPS_E_CIRCUIT_LOW_INPUT",
-            "[UNVERIFIED] RomRaider: (P2127) TPS E CIRCUIT LOW INPUT");
-        count += labelComment(0x0009A7B9, "cal_P2128_TPS_E_CIRCUIT_HIGH_INPUT",
-            "[UNVERIFIED] RomRaider: (P2128) TPS E CIRCUIT HIGH INPUT");
-        count += labelComment(0x0009A7BA, "cal_P2122_TPS_D_CIRCUIT_LOW_INPUT",
-            "[UNVERIFIED] RomRaider: (P2122) TPS D CIRCUIT LOW INPUT");
-        count += labelComment(0x0009A7BB, "cal_P2123_TPS_D_CIRCUIT_HIGH_INPUT",
-            "[UNVERIFIED] RomRaider: (P2123) TPS D CIRCUIT HIGH INPUT");
-        count += labelComment(0x0009A7BC, "cal_P2135_TPS_A_B_VOLTAGE",
-            "[UNVERIFIED] RomRaider: (P2135) TPS A/B VOLTAGE");
-        count += labelComment(0x0009A7BD, "cal_P2097_POST_CATALYST_TOO_RICH_B1",
-            "[TRACED] RomRaider: (P2097) POST CATALYST TOO RICH B1");
-        count += labelComment(0x0009A7C0, "cal_P0345_CAMSHAFT_POS_SENSOR_A_BANK_2",
-            "[UNVERIFIED] RomRaider: (P0345) CAMSHAFT POS. SENSOR A BANK 2");
-        count += labelComment(0x0009A7C1, "cal_P0340_CAMSHAFT_POS_SENSOR_A_MALFUNCTION",
-            "[UNVERIFIED] RomRaider: (P0340) CAMSHAFT POS. SENSOR A MALFUNCTION");
-        count += labelComment(0x0009A7C2, "cal_P0605_CONTROL_MODULE_ROM_ERROR",
-            "[UNVERIFIED] RomRaider: (P0605) CONTROL MODULE ROM ERROR");
-        count += labelComment(0x0009A7C7, "cal_P2093_OCV_SOLENOID_A2_CIRCUIT_SHORT",
-            "[UNVERIFIED] RomRaider: (P2093) OCV SOLENOID A2 CIRCUIT SHORT");
-        count += labelComment(0x0009A7C8, "cal_P2092_OCV_SOLENOID_A2_CIRCUIT_OPEN",
-            "[UNVERIFIED] RomRaider: (P2092) OCV SOLENOID A2 CIRCUIT OPEN");
-        count += labelComment(0x0009A7C9, "cal_P2089_OCV_SOLENOID_A1_CIRCUIT_SHORT",
-            "[UNVERIFIED] RomRaider: (P2089) OCV SOLENOID A1 CIRCUIT SHORT");
-        count += labelComment(0x0009A7CA, "cal_P2088_OCV_SOLENOID_A1_CIRCUIT_OPEN",
-            "[UNVERIFIED] RomRaider: (P2088) OCV SOLENOID A1 CIRCUIT OPEN");
-        count += labelComment(0x0009A7CE, "cal_P2004_TGV_INTAKE_MANIFOLD_RUNNER_1_STUCK_OPEN",
-            "[UNVERIFIED] RomRaider: (P2004) TGV - INTAKE MANIFOLD RUNNER 1 STUCK OPEN");
-        count += labelComment(0x0009A7CF, "cal_P2006_TGV_INTAKE_MANIFOLD_RUNNER_1_STUCK_CLOSED",
-            "[UNVERIFIED] RomRaider: (P2006) TGV - INTAKE MANIFOLD RUNNER 1 STUCK CLOSED");
-        count += labelComment(0x0009A7D0, "cal_P2005_TGV_INTAKE_MANIFOLD_RUNNER_2_STUCK_OPEN",
-            "[UNVERIFIED] RomRaider: (P2005) TGV - INTAKE MANIFOLD RUNNER 2 STUCK OPEN");
-        count += labelComment(0x0009A7D1, "cal_P2007_TGV_INTAKE_MANIFOLD_RUNNER_2_STUCK_CLOSED",
-            "[UNVERIFIED] RomRaider: (P2007) TGV - INTAKE MANIFOLD RUNNER 2 STUCK CLOSED");
-        count += labelComment(0x0009A7D3, "cal_P2016_TGV_INTAKE_MANIFOLD_RUNNER_1_POS_SENSOR_LOW",
-            "[UNVERIFIED] RomRaider: (P2016) TGV - INTAKE MANIFOLD RUNNER 1 POS. SENSOR LOW");
-        count += labelComment(0x0009A7D4, "cal_P2017_TGV_INTAKE_MANIFOLD_RUNNER_1_POS_SENSOR_HIGH",
-            "[UNVERIFIED] RomRaider: (P2017) TGV - INTAKE MANIFOLD RUNNER 1 POS. SENSOR HIGH");
-        count += labelComment(0x0009A7D5, "cal_P2021_TGV_INTAKE_MANIFOLD_RUNNER_2_POS_SENSOR_LOW",
-            "[UNVERIFIED] RomRaider: (P2021) TGV - INTAKE MANIFOLD RUNNER 2 POS. SENSOR LOW");
-        count += labelComment(0x0009A7D6, "cal_P2022_TGV_INTAKE_MANIFOLD_RUNNER_2_POS_SENSOR_HIGH",
-            "[UNVERIFIED] RomRaider: (P2022) TGV - INTAKE MANIFOLD RUNNER 2 POS. SENSOR HIGH");
-        count += labelComment(0x0009A7D7, "cal_P2009_TGV_INTAKE_MANIFOLD_RUNNER_1_CIRCUIT_LOW",
-            "[UNVERIFIED] RomRaider: (P2009) TGV - INTAKE MANIFOLD RUNNER 1 CIRCUIT LOW");
-        count += labelComment(0x0009A7D8, "cal_P2012_TGV_INTAKE_MANIFOLD_RUNNER_2_CIRCUIT_LOW",
-            "[UNVERIFIED] RomRaider: (P2012) TGV - INTAKE MANIFOLD RUNNER 2 CIRCUIT LOW");
-        count += labelComment(0x0009A7D9, "cal_P2008_TGV_INTAKE_MANIFOLD_RUNNER_1_CIRCUIT_OPEN",
-            "[UNVERIFIED] RomRaider: (P2008) TGV - INTAKE MANIFOLD RUNNER 1 CIRCUIT OPEN");
-        count += labelComment(0x0009A7DA, "cal_P2011_TGV_INTAKE_MANIFOLD_RUNNER_2_CIRCUIT_OPEN",
-            "[UNVERIFIED] RomRaider: (P2011) TGV - INTAKE MANIFOLD RUNNER 2 CIRCUIT OPEN");
-        count += labelComment(0x0009A7DB, "cal_P2444_SECONDARY_AIR_PUMP_1_STUCK_ON_B1",
-            "[UNVERIFIED] RomRaider: (P2444) SECONDARY AIR PUMP 1 STUCK ON B1");
-        count += labelComment(0x0009A7DC, "cal_P0411_SECONDARY_AIR_PUMP_INCORRECT_FLOW",
-            "[UNVERIFIED] RomRaider: (P0411) SECONDARY AIR PUMP INCORRECT FLOW");
-        count += labelComment(0x0009A7DD, "cal_P0410_SECONDARY_AIR_PUMP_SYSTEM",
-            "[UNVERIFIED] RomRaider: (P0410) SECONDARY AIR PUMP SYSTEM");
-        count += labelComment(0x0009A7DE, "cal_P2431_SECONDARY_AIR_PUMP_CIRCUIT_RANGE_PERF",
-            "[UNVERIFIED] RomRaider: (P2431) SECONDARY AIR PUMP CIRCUIT RANGE/PERF");
-        count += labelComment(0x0009A7DF, "cal_P2433_SECONDARY_AIR_PUMP_CIRCUIT_HIGH",
-            "[TRACED] RomRaider: (P2433) SECONDARY AIR PUMP CIRCUIT HIGH");
-        count += labelComment(0x0009A7E0, "cal_P2432_SECONDARY_AIR_PUMP_CIRCUIT_LOW",
-            "[TRACED] RomRaider: (P2432) SECONDARY AIR PUMP CIRCUIT LOW");
-        count += labelComment(0x0009A7E1, "cal_P0413_SECONDARY_AIR_PUMP_A_OPEN",
-            "[UNVERIFIED] RomRaider: (P0413) SECONDARY AIR PUMP A OPEN");
-        count += labelComment(0x0009A7E2, "cal_P0140_REAR_O2_SENSOR_NO_ACTIVITY",
-            "[UNVERIFIED] RomRaider: (P0140) REAR O2 SENSOR NO ACTIVITY");
-        count += labelComment(0x0009A7E3, "cal_P0414_SECONDARY_AIR_PUMP_A_SHORTED",
-            "[UNVERIFIED] RomRaider: (P0414) SECONDARY AIR PUMP A SHORTED");
-        count += labelComment(0x0009A7E4, "cal_P0018_CRANKSHAFT_CAMSHAFT_CORRELATION_2A",
-            "[UNVERIFIED] RomRaider: (P0018) CRANKSHAFT/CAMSHAFT CORRELATION 2A");
-        count += labelComment(0x0009A7E5, "cal_P0016_CRANKSHAFT_CAMSHAFT_CORRELATION_1A",
-            "[UNVERIFIED] RomRaider: (P0016) CRANKSHAFT/CAMSHAFT CORRELATION 1A");
-        count += labelComment(0x0009A7E6, "cal_P1410_SECONDARY_AIR_PUMP_VALVE_STUCK_OPEN",
-            "[UNVERIFIED] RomRaider: (P1410) SECONDARY AIR PUMP VALVE STUCK OPEN");
-        count += labelComment(0x0009A7E7, "cal_P2443_SECONDARY_AIR_PUMP_2_STUCK_CLOSED",
-            "[UNVERIFIED] RomRaider: (P2443) SECONDARY AIR PUMP 2 STUCK CLOSED");
-        count += labelComment(0x0009A7E8, "cal_P2442_SECONDARY_AIR_PUMP_VALVE_2_STUCK_OPEN",
-            "[UNVERIFIED] RomRaider: (P2442) SECONDARY AIR PUMP VALVE 2 STUCK OPEN");
-        count += labelComment(0x0009A7E9, "cal_P2441_SECONDARY_AIR_PUMP_VALVE_1_STUCK_CLOSED",
-            "[UNVERIFIED] RomRaider: (P2441) SECONDARY AIR PUMP VALVE 1 STUCK CLOSED");
-        count += labelComment(0x0009A7EA, "cal_P2440_SECONDARY_AIR_PUMP_VALVE_1_STUCK_OPEN",
-            "[UNVERIFIED] RomRaider: (P2440) SECONDARY AIR PUMP VALVE 1 STUCK OPEN");
-        count += labelComment(0x0009A7EB, "cal_P0417_SECONDARY_AIR_PUMP_B_SHORTED",
-            "[UNVERIFIED] RomRaider: (P0417) SECONDARY AIR PUMP B SHORTED");
-        count += labelComment(0x0009A7EC, "cal_P0416_SECONDARY_AIR_PUMP_B_OPEN",
-            "[UNVERIFIED] RomRaider: (P0416) SECONDARY AIR PUMP B OPEN");
-        count += labelComment(0x0009A7F2, "cal_P0201_INJECTOR_CIRCUIT_MALFUNCTION_CYLINDER_1",
-            "[TRACED] RomRaider: (P0201) INJECTOR CIRCUIT MALFUNCTION CYLINDER 1");
-        count += labelComment(0x0009A7F3, "cal_P0204_INJECTOR_CIRCUIT_MALFUNCTION_CYLINDER_4",
-            "[UNVERIFIED] RomRaider: (P0204) INJECTOR CIRCUIT MALFUNCTION CYLINDER 4");
-        count += labelComment(0x0009A7F4, "cal_P0203_INJECTOR_CIRCUIT_MALFUNCTION_CYLINDER_3",
-            "[UNVERIFIED] RomRaider: (P0203) INJECTOR CIRCUIT MALFUNCTION CYLINDER 3");
-        count += labelComment(0x0009A7F5, "cal_P0202_INJECTOR_CIRCUIT_MALFUNCTION_CYLINDER_2",
-            "[UNVERIFIED] RomRaider: (P0202) INJECTOR CIRCUIT MALFUNCTION CYLINDER 2");
-        count += labelComment(0x0009A7F6, "cal_U0422_CAN_INVALID_DATA_RECEIVED_FROM_BIU",
-            "[UNVERIFIED] RomRaider: (U0422) CAN INVALID DATA RECEIVED FROM BIU");
-        count += labelComment(0x0009A7F7, "cal_U0140_CAN_LOST_COMMUNICATION_WITH_BIU",
-            "[UNVERIFIED] RomRaider: (U0140) CAN LOST COMMUNICATION WITH BIU");
-        count += labelComment(0x0009A7F8, "cal_U0402_CAN_INVALID_DATA_RECEIVED_FROM_TCM",
-            "[UNVERIFIED] RomRaider: (U0402) CAN INVALID DATA RECEIVED FROM TCM");
-        count += labelComment(0x0009A7F9, "cal_U0101_CAN_LOST_COMMUNICATION_WITH_TCM",
-            "[UNVERIFIED] RomRaider: (U0101) CAN LOST COMMUNICATION WITH TCM");
-        count += labelComment(0x0009A7FA, "cal_U0416_CAN_INVALID_DATA_RECEIVED_FROM_VDC",
-            "[UNVERIFIED] RomRaider: (U0416) CAN INVALID DATA RECEIVED FROM VDC");
-        count += labelComment(0x0009A7FB, "cal_U0122_CAN_LOST_COMMUNICATION_WITH_VDC",
-            "[UNVERIFIED] RomRaider: (U0122) CAN LOST COMMUNICATION WITH VDC");
-        count += labelComment(0x0009A7FC, "cal_U0073_CAN_COMMUNICATION_BUS_A_OFF",
-            "[UNVERIFIED] RomRaider: (U0073) CAN COMMUNICATION BUS A OFF");
-        count += labelComment(0x0009A7FD, "cal_P050B_COLD_START_IGNITION_TIMING_PERFORMANCE",
-            "[UNVERIFIED] RomRaider: (P050B) COLD START IGNITION TIMING PERFORMANCE");
-        count += labelComment(0x0009A7FE, "cal_P050A_COLD_START_IDLE_AIR_CONTROL_SYSTEM_PERFORMANCE",
-            "[UNVERIFIED] RomRaider: (P050A) COLD START IDLE AIR CONTROL SYSTEM PERFORMANCE");
-        count += labelComment(0x0009A7FF, "cal_P2610_ECM_PCM_INTERNAL_ENGINE_OFF_TIMER_PERFORMANCE",
-            "[UNVERIFIED] RomRaider: (P2610) ECM/PCM INTERNAL ENGINE OFF TIMER PERFORMANCE");
-        count += labelComment(0x0009A800, "cal_P2420_EVAP_SWITCHING_VALVE_HIGH",
-            "[UNVERIFIED] RomRaider: (P2420) EVAP SWITCHING VALVE HIGH");
-        count += labelComment(0x0009A801, "cal_P2419_EVAP_SWITCHING_VALVE_LOW",
-            "[UNVERIFIED] RomRaider: (P2419) EVAP SWITCHING VALVE LOW");
-        count += labelComment(0x0009A802, "cal_P2401_EVAP_LEAK_DETECTION_PUMP_CONTROL_CIRCUIT_LOW",
-            "[UNVERIFIED] RomRaider: (P2401) EVAP LEAK DETECTION PUMP CONTROL CIRCUIT LOW");
-        count += labelComment(0x0009A803, "cal_P0453_EVAP_PRESSURE_SENSOR_HIGH_INPUT",
-            "[UNVERIFIED] RomRaider: (P0453) EVAP PRESSURE SENSOR HIGH INPUT");
-        count += labelComment(0x0009A804, "cal_P0452_EVAP_PRESSURE_SENSOR_LOW_INPUT",
-            "[UNVERIFIED] RomRaider: (P0452) EVAP PRESSURE SENSOR LOW INPUT");
-        count += labelComment(0x0009A805, "cal_P015B_O2_SENSOR_DELAYED_RESPONSE_LEAN_TO_RICH_B1_S1",
-            "[UNVERIFIED] RomRaider: (P015B) O2 SENSOR DELAYED RESPONSE LEAN TO RICH B1 S1");
-        count += labelComment(0x0009A806, "cal_P015A_O2_SENSOR_DELAYED_RESPONSE_RICH_TO_LEAN_B1_S1",
-            "[UNVERIFIED] RomRaider: (P015A) O2 SENSOR DELAYED RESPONSE RICH TO LEAN B1 S1");
-        count += labelComment(0x0009A807, "cal_P014D_O2_SENSOR_SLOW_RESPONSE_LEAN_TO_RICH_B1_S1",
-            "[UNVERIFIED] RomRaider: (P014D) O2 SENSOR SLOW RESPONSE LEAN TO RICH B1 S1");
-        count += labelComment(0x0009A808, "cal_P014C_O2_SENSOR_SLOW_RESPONSE_RICH_TO_LEAN_B1_S1",
-            "[UNVERIFIED] RomRaider: (P014C) O2 SENSOR SLOW RESPONSE RICH TO LEAN B1 S1");
-        count += labelComment(0x0009A809, "cal_P1451_EVAPORATIVE_EMISSION_CONT_SYS",
-            "[UNVERIFIED] RomRaider: (P1451) EVAPORATIVE EMISSION CONT. SYS.");
-        count += labelComment(0x0009A80A, "cal_P1449_EVAPORATIVE_EMISSION_CONT_SYS_AIR_FILTER_CLOG",
-            "[UNVERIFIED] RomRaider: (P1449) EVAPORATIVE EMISSION CONT. SYS. AIR FILTER CLOG");
-        count += labelComment(0x0009A80B, "cal_P0455_EVAP_EMISSION_CONTROL_SYSTEM_LEAK_DETECTED_GROSS_L",
-            "[UNVERIFIED] RomRaider: (P0455) EVAP EMISSION CONTROL SYSTEM LEAK DETECTED (GROSS LEAK)");
-        count += labelComment(0x0009A80C, "cal_P0451_EVAP_PRESSURE_SENSOR_RANGE_PERF",
-            "[TRACED] RomRaider: (P0451) EVAP PRESSURE SENSOR RANGE/PERF");
-        count += labelComment(0x0009A80D, "cal_P0441_EVAP_INCORRECT_PURGE_FLOW",
-            "[TRACED] RomRaider: (P0441) EVAP INCORRECT PURGE FLOW");
-        count += labelComment(0x0009A80F, "cal_P219A_BANK_1_AFR_IMBALANCE",
-            "[UNVERIFIED] RomRaider: (P219A) BANK 1 AFR IMBALANCE");
-        count += labelComment(0x0009A810, "cal_P2404_EVAP_LEAK_DETECTION_PUMP_SENSE_CIRCUIT_RANGE_PERF",
-            "[UNVERIFIED] RomRaider: (P2404) EVAP LEAK DETECTION PUMP SENSE CIRCUIT RANGE/PERF");
-        count += labelComment(0x0009A811, "cal_P2402_EVAP_LEAK_DETECTION_PUMP_CONTROL_CIRCUIT_HIGH",
-            "[UNVERIFIED] RomRaider: (P2402) EVAP LEAK DETECTION PUMP CONTROL CIRCUIT HIGH");
-        count += labelComment(0x0009A812, "cal_P013F_O2_SENSOR_DELAYED_RESPONSE_LEAN_TO_RICH_B1_S2",
-            "[UNVERIFIED] RomRaider: (P013F) O2 SENSOR DELAYED RESPONSE LEAN TO RICH B1 S2");
-        count += labelComment(0x0009A813, "cal_P013E_O2_SENSOR_DELAYED_RESPONSE_RICH_TO_LEAN_B1_S2",
-            "[UNVERIFIED] RomRaider: (P013E) O2 SENSOR DELAYED RESPONSE RICH TO LEAN B1 S2");
-        count += labelComment(0x0009A814, "cal_P013B_O2_SENSOR_SLOW_RESPONSE_LEAN_TO_RICH_B1_S2",
-            "[UNVERIFIED] RomRaider: (P013B) O2 SENSOR SLOW RESPONSE LEAN TO RICH B1 S2");
-        count += labelComment(0x0009A815, "cal_P013A_O2_SENSOR_SLOW_RESPONSE_RICH_TO_LEAN_B1_S2",
-            "[UNVERIFIED] RomRaider: (P013A) O2 SENSOR SLOW RESPONSE RICH TO LEAN B1 S2");
-        count += labelComment(0x0009A816, "cal_P0354_IGNITION_COIL_D_PRIMARY_SECONDARY_CIRCUIT_MALFUNCT",
-            "[UNVERIFIED] RomRaider: (P0354) IGNITION COIL D PRIMARY/SECONDARY CIRCUIT MALFUNCTION");
-        count += labelComment(0x0009A817, "cal_P0353_IGNITION_COIL_C_PRIMARY_SECONDARY_CIRCUIT_MALFUNCT",
-            "[UNVERIFIED] RomRaider: (P0353) IGNITION COIL C PRIMARY/SECONDARY CIRCUIT MALFUNCTION");
-        count += labelComment(0x0009A818, "cal_P0352_IGNITION_COIL_B_PRIMARY_SECONDARY_CIRCUIT_MALFUNCT",
-            "[UNVERIFIED] RomRaider: (P0352) IGNITION COIL B PRIMARY/SECONDARY CIRCUIT MALFUNCTION");
-        count += labelComment(0x0009A819, "cal_P0351_IGNITION_COIL_A_PRIMARY_SECONDARY_CIRCUIT_MALFUNCT",
-            "[UNVERIFIED] RomRaider: (P0351) IGNITION COIL A PRIMARY/SECONDARY CIRCUIT MALFUNCTION");
-        count += labelComment(0x0009A81A, "cal_P0512_STARTER_REQUEST_CIRCUIT",
-            "[UNVERIFIED] RomRaider: (P0512) STARTER REQUEST CIRCUIT");
-        count += labelComment(0x0009A82B, "cal_P0341_CAMSHAFT_POS_SENSOR_A_RANGE_PERF",
-            "[UNVERIFIED] RomRaider: (P0341) CAMSHAFT POS. SENSOR A RANGE/PERF");
         count += labelComment(0x000C0BAD, "cal_Boost_Control_Disable_Delay_Fine_Correction",
             "[TRACED] RomRaider: Boost Control Disable Delay (Fine Correction)");
         count += labelComment(0x000C0BD4, "cal_TD_Activation_Thresholds_Target_Boost",
@@ -19103,6 +18799,648 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] r4 = index; r0 = 0 if index == u32[0x09CA0C] (= 0x60), else 1. List length is the "
             + "immediate 1 at 0x09A712, which is also the not-found result. Trace: stub_tables_trace.txt "
             + "(corrections item 107).");
+        count += labelComment(0x0009A770L, "code_switch_P0335",
+            "[TRACED] u8: Switch of trouble code P0335 (crankshaft pos. sensor a malfunction), record 0: 1 = "
+            + "on. Stock on, tune on. First of 196 switches. (item 850) Trace: trouble_code_switches_trace.txt "
+            + "(corrections item 850).");
+        count += labelComment(0x0009A771L, "code_switch_P0336",
+            "[TRACED] u8: Switch of trouble code P0336 (crankshaft pos. sensor a range/perf), record 1: 1 = "
+            + "on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A772L, "code_switch_P0604",
+            "[TRACED] u8: Switch of trouble code P0604 (control module ram error), record 2: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A773L, "code_switch_P0102",
+            "[TRACED] u8: Switch of trouble code P0102 (maf sensor low input), record 3: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A774L, "code_switch_P0103",
+            "[TRACED] u8: Switch of trouble code P0103 (maf sensor high input), record 4: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A775L, "code_switch_P0500",
+            "[TRACED] u8: Switch of trouble code P0500 (vehicle speed sensor a), record 5: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A776L, "code_switch_P0327",
+            "[TRACED] u8: Switch of trouble code P0327 (knock sensor 1 low input), record 6: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A777L, "code_switch_P0328",
+            "[TRACED] u8: Switch of trouble code P0328 (knock sensor 1 high input), record 7: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A778L, "code_switch_P0122",
+            "[TRACED] u8: Switch of trouble code P0122 (tps a low input), record 8: 1 = on. Stock on, tune "
+            + "on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A779L, "code_switch_P0123",
+            "[TRACED] u8: Switch of trouble code P0123 (tps a high input), record 9: 1 = on. Stock on, tune "
+            + "on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A77AL, "code_switch_P0117",
+            "[TRACED] u8: Switch of trouble code P0117 (coolant temp sensor low input), record 10: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A77BL, "code_switch_P0118",
+            "[TRACED] u8: Switch of trouble code P0118 (coolant temp sensor high input), record 11: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A77CL, "code_switch_P0125",
+            "[TRACED] u8: Switch of trouble code P0125 (insufficient coolant temp (fueling)), record 12: 1 = "
+            + "on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A77DL, "code_switch_P0462",
+            "[TRACED] u8: Switch of trouble code P0462 (fuel level sensor low input), record 13: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A77EL, "code_switch_P0463",
+            "[TRACED] u8: Switch of trouble code P0463 (fuel level sensor high input), record 14: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A77FL, "code_switch_P0461",
+            "[TRACED] u8: Switch of trouble code P0461 (fuel level sensor range/perf), record 15: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A780L, "code_switch_P0851",
+            "[TRACED] u8: Switch of trouble code P0851 (neutral switch input low), record 16: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A781L, "code_switch_P0852",
+            "[TRACED] u8: Switch of trouble code P0852 (neutral switch input high), record 17: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A782L, "code_switch_P0506",
+            "[TRACED] u8: Switch of trouble code P0506 (idle control rpm lower than expected), record 18: 1 = "
+            + "on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A783L, "code_switch_P0507",
+            "[TRACED] u8: Switch of trouble code P0507 (idle control rpm high than expected), record 19: 1 = "
+            + "on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A784L, "code_switch_P0011",
+            "[TRACED] u8: Switch of trouble code P0011 (camshaft pos. - timing over-advanced 1), record 20: 1 "
+            + "= on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item "
+            + "850).");
+        count += labelComment(0x0009A785L, "code_switch_P0021",
+            "[TRACED] u8: Switch of trouble code P0021 (camshaft pos. - timing over-advanced 2), record 21: 1 "
+            + "= on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item "
+            + "850).");
+        count += labelComment(0x0009A786L, "code_switch_P1400",
+            "[TRACED] u8: Switch of trouble code P1400 (fuel tank pressure sol. low), record 22: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A787L, "code_switch_P1420",
+            "[TRACED] u8: Switch of trouble code P1420 (fuel tank pressure sol. high input), record 23: 1 = "
+            + "on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A788L, "code_switch_P0458",
+            "[TRACED] u8: Switch of trouble code P0458 (evap purge valve circuit low), record 24: 1 = on. "
+            + "Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A789L, "code_switch_P0459",
+            "[TRACED] u8: Switch of trouble code P0459 (evap purge valve circuit high), record 25: 1 = on. "
+            + "Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A78AL, "code_switch_P0141",
+            "[TRACED] u8: Switch of trouble code P0141 (rear o2 sensor malfunction), record 26: 1 = on. Stock "
+            + "on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A78BL, "code_switch_P0174",
+            "[TRACED] u8: Switch of trouble code P0174 (not in the definition), record 27: 1 = on. Stock off, "
+            + "tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A78CL, "code_switch_P0175",
+            "[TRACED] u8: Switch of trouble code P0175 (not in the definition), record 28: 1 = on. Stock off, "
+            + "tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A78DL, "code_switch_P0420",
+            "[TRACED] u8: Switch of trouble code P0420 (cat efficiency below threshold), record 29: 1 = on. "
+            + "Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A78EL, "code_switch_P0456",
+            "[TRACED] u8: Switch of trouble code P0456 (evap leak detected (very small)), record 30: 1 = on. "
+            + "Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A78FL, "code_switch_P0171",
+            "[TRACED] u8: Switch of trouble code P0171 (system too lean), record 31: 1 = on. Stock on, tune "
+            + "on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A790L, "code_switch_P0172",
+            "[TRACED] u8: Switch of trouble code P0172 (system too rich), record 32: 1 = on. Stock on, tune "
+            + "on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A791L, "code_switch_P0301",
+            "[TRACED] u8: Switch of trouble code P0301 (misfire cylinder 1), record 33: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A792L, "code_switch_P0302",
+            "[TRACED] u8: Switch of trouble code P0302 (misfire cylinder 2), record 34: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A793L, "code_switch_P0303",
+            "[TRACED] u8: Switch of trouble code P0303 (misfire cylinder 3), record 35: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A794L, "code_switch_P0304",
+            "[TRACED] u8: Switch of trouble code P0304 (misfire cylinder 4), record 36: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A795L, "code_switch_P0305",
+            "[TRACED] u8: Switch of trouble code P0305 (not in the definition), record 37: 1 = on. Stock off, "
+            + "tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A796L, "code_switch_P0306",
+            "[TRACED] u8: Switch of trouble code P0306 (not in the definition), record 38: 1 = on. Stock off, "
+            + "tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A797L, "code_switch_P0000_record_39",
+            "[TRACED] u8: Switch of record 39, which has no code of its own. Stock on, tune on. (item 850) "
+            + "Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A798L, "code_switch_P0000_record_40",
+            "[TRACED] u8: Switch of record 40, which has no code of its own. Stock on, tune on. (item 850) "
+            + "Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A799L, "code_switch_P0137",
+            "[TRACED] u8: Switch of trouble code P0137 (rear o2 sensor low voltage), record 41: 1 = on. Stock "
+            + "on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A79AL, "code_switch_P0131",
+            "[TRACED] u8: Switch of trouble code P0131 (front o2 sensor low input), record 42: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A79BL, "code_switch_P0132",
+            "[TRACED] u8: Switch of trouble code P0132 (front o2 sensor high input), record 43: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A79CL, "code_switch_P0138",
+            "[TRACED] u8: Switch of trouble code P0138 (rear o2 sensor high voltage), record 44: 1 = on. "
+            + "Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A79DL, "code_switch_P0112",
+            "[TRACED] u8: Switch of trouble code P0112 (iat sensor low input), record 45: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A79EL, "code_switch_P0113",
+            "[TRACED] u8: Switch of trouble code P0113 (iat sensor high input), record 46: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A79FL, "code_switch_P0111",
+            "[TRACED] u8: Switch of trouble code P0111 (iat sensor range/perf), record 47: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7A0L, "code_switch_P0038",
+            "[TRACED] u8: Switch of trouble code P0038 (rear o2 sensor high input), record 48: 1 = on. Stock "
+            + "on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7A1L, "code_switch_P0032",
+            "[TRACED] u8: Switch of trouble code P0032 (front o2 sensor high input), record 49: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7A2L, "code_switch_P0037",
+            "[TRACED] u8: Switch of trouble code P0037 (rear o2 sensor low input), record 50: 1 = on. Stock "
+            + "on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7A3L, "code_switch_P0031",
+            "[TRACED] u8: Switch of trouble code P0031 (front o2 sensor low input), record 51: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7A4L, "code_switch_P0107",
+            "[TRACED] u8: Switch of trouble code P0107 (map sensor low input), record 52: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7A5L, "code_switch_P0108",
+            "[TRACED] u8: Switch of trouble code P0108 (map sensor high input), record 53: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7A6L, "code_switch_P0128",
+            "[TRACED] u8: Switch of trouble code P0128 (thermostat malfunction), record 54: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7A7L, "code_switch_P0245",
+            "[TRACED] u8: Switch of trouble code P0245 (wastegate solenoid a low), record 55: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7A8L, "code_switch_P0246",
+            "[TRACED] u8: Switch of trouble code P0246 (wastegate solenoid a high), record 56: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7A9L, "code_switch_P0244",
+            "[TRACED] u8: Switch of trouble code P0244 (wastegate solenoid a range/perf), record 57: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7AAL, "code_switch_P0230",
+            "[TRACED] u8: Switch of trouble code P0230 (fuel pump primary circuit), record 58: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7ABL, "code_switch_P0068",
+            "[TRACED] u8: Switch of trouble code P0068 (map sensor range/perf), record 59: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7ACL, "code_switch_P0101",
+            "[TRACED] u8: Switch of trouble code P0101 (maf sensor range/perf), record 60: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7ADL, "code_switch_P0134",
+            "[TRACED] u8: Switch of trouble code P0134 (front o2 sensor no activity), record 61: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7AEL, "code_switch_P0030",
+            "[TRACED] u8: Switch of trouble code P0030 (front o2 sensor range/perf), record 62: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7AFL, "code_switch_P2109",
+            "[TRACED] u8: Switch of trouble code P2109 (tps a minimum stop perf), record 63: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7B0L, "code_switch_P0222",
+            "[TRACED] u8: Switch of trouble code P0222 (tps b low input), record 64: 1 = on. Stock on, tune "
+            + "on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7B1L, "code_switch_P0223",
+            "[TRACED] u8: Switch of trouble code P0223 (tps b high input), record 65: 1 = on. Stock on, tune "
+            + "on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7B2L, "code_switch_P1160",
+            "[TRACED] u8: Switch of trouble code P1160 (abnormal return spring), record 66: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7B3L, "code_switch_P2102",
+            "[TRACED] u8: Switch of trouble code P2102 (throttle actuator circuit low), record 67: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7B4L, "code_switch_P2103",
+            "[TRACED] u8: Switch of trouble code P2103 (throttle actuator circuit high), record 68: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7B5L, "code_switch_P2101",
+            "[TRACED] u8: Switch of trouble code P2101 (throttle actuator circuit range/perf), record 69: 1 = "
+            + "on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7B6L, "code_switch_P2096",
+            "[TRACED] u8: Switch of trouble code P2096 (post catalyst too lean b1), record 70: 1 = on. Stock "
+            + "on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7B7L, "code_switch_P2138",
+            "[TRACED] u8: Switch of trouble code P2138 (tps d/e voltage), record 71: 1 = on. Stock on, tune "
+            + "on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7B8L, "code_switch_P2127",
+            "[TRACED] u8: Switch of trouble code P2127 (tps e circuit low input), record 72: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7B9L, "code_switch_P2128",
+            "[TRACED] u8: Switch of trouble code P2128 (tps e circuit high input), record 73: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7BAL, "code_switch_P2122",
+            "[TRACED] u8: Switch of trouble code P2122 (tps d circuit low input), record 74: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7BBL, "code_switch_P2123",
+            "[TRACED] u8: Switch of trouble code P2123 (tps d circuit high input), record 75: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7BCL, "code_switch_P2135",
+            "[TRACED] u8: Switch of trouble code P2135 (tps a/b voltage), record 76: 1 = on. Stock on, tune "
+            + "on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7BDL, "code_switch_P2097",
+            "[TRACED] u8: Switch of trouble code P2097 (post catalyst too rich b1), record 77: 1 = on. Stock "
+            + "on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7BEL, "code_switch_P0390",
+            "[TRACED] u8: Switch of trouble code P0390 (not in the definition), record 78: 1 = on. Stock off, "
+            + "tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7BFL, "code_switch_P0365",
+            "[TRACED] u8: Switch of trouble code P0365 (not in the definition), record 79: 1 = on. Stock off, "
+            + "tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7C0L, "code_switch_P0345",
+            "[TRACED] u8: Switch of trouble code P0345 (camshaft pos. sensor a bank 2), record 80: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7C1L, "code_switch_P0340",
+            "[TRACED] u8: Switch of trouble code P0340 (camshaft pos. sensor a malfunction), record 81: 1 = "
+            + "on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7C2L, "code_switch_P0605",
+            "[TRACED] u8: Switch of trouble code P0605 (control module rom error), record 82: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7C3L, "code_switch_P2095",
+            "[TRACED] u8: Switch of trouble code P2095 (not in the definition), record 83: 1 = on. Stock off, "
+            + "tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7C4L, "code_switch_P2094",
+            "[TRACED] u8: Switch of trouble code P2094 (not in the definition), record 84: 1 = on. Stock off, "
+            + "tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7C5L, "code_switch_P2091",
+            "[TRACED] u8: Switch of trouble code P2091 (not in the definition), record 85: 1 = on. Stock off, "
+            + "tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7C6L, "code_switch_P2090",
+            "[TRACED] u8: Switch of trouble code P2090 (not in the definition), record 86: 1 = on. Stock off, "
+            + "tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7C7L, "code_switch_P2093",
+            "[TRACED] u8: Switch of trouble code P2093 (ocv solenoid a2 circuit short), record 87: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7C8L, "code_switch_P2092",
+            "[TRACED] u8: Switch of trouble code P2092 (ocv solenoid a2 circuit open), record 88: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7C9L, "code_switch_P2089",
+            "[TRACED] u8: Switch of trouble code P2089 (ocv solenoid a1 circuit short), record 89: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7CAL, "code_switch_P2088",
+            "[TRACED] u8: Switch of trouble code P2088 (ocv solenoid a1 circuit open), record 90: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7CBL, "code_switch_P2099",
+            "[TRACED] u8: Switch of trouble code P2099 (not in the definition), record 91: 1 = on. Stock off, "
+            + "tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7CCL, "code_switch_P2098",
+            "[TRACED] u8: Switch of trouble code P2098 (not in the definition), record 92: 1 = on. Stock off, "
+            + "tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7CDL, "code_switch_P0700",
+            "[TRACED] u8: Switch of trouble code P0700 (not in the definition), record 93: 1 = on. Stock off, "
+            + "tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7CEL, "code_switch_P2004",
+            "[TRACED] u8: Switch of trouble code P2004 (tgv - intake manifold runner 1 stuck open), record "
+            + "94: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections "
+            + "item 850).");
+        count += labelComment(0x0009A7CFL, "code_switch_P2006",
+            "[TRACED] u8: Switch of trouble code P2006 (tgv - intake manifold runner 1 stuck closed), record "
+            + "95: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections "
+            + "item 850).");
+        count += labelComment(0x0009A7D0L, "code_switch_P2005",
+            "[TRACED] u8: Switch of trouble code P2005 (tgv - intake manifold runner 2 stuck open), record "
+            + "96: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections "
+            + "item 850).");
+        count += labelComment(0x0009A7D1L, "code_switch_P2007",
+            "[TRACED] u8: Switch of trouble code P2007 (tgv - intake manifold runner 2 stuck closed), record "
+            + "97: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections "
+            + "item 850).");
+        count += labelComment(0x0009A7D2L, "code_switch_P2227",
+            "[TRACED] u8: Switch of trouble code P2227 (not in the definition), record 98: 1 = on. Stock off, "
+            + "tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7D3L, "code_switch_P2016",
+            "[TRACED] u8: Switch of trouble code P2016 (tgv - intake manifold runner 1 pos. sensor low), "
+            + "record 99: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt "
+            + "(corrections item 850).");
+        count += labelComment(0x0009A7D4L, "code_switch_P2017",
+            "[TRACED] u8: Switch of trouble code P2017 (tgv - intake manifold runner 1 pos. sensor high), "
+            + "record 100: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt "
+            + "(corrections item 850).");
+        count += labelComment(0x0009A7D5L, "code_switch_P2021",
+            "[TRACED] u8: Switch of trouble code P2021 (tgv - intake manifold runner 2 pos. sensor low), "
+            + "record 101: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt "
+            + "(corrections item 850).");
+        count += labelComment(0x0009A7D6L, "code_switch_P2022",
+            "[TRACED] u8: Switch of trouble code P2022 (tgv - intake manifold runner 2 pos. sensor high), "
+            + "record 102: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt "
+            + "(corrections item 850).");
+        count += labelComment(0x0009A7D7L, "code_switch_P2009",
+            "[TRACED] u8: Switch of trouble code P2009 (tgv - intake manifold runner 1 circuit low), record "
+            + "103: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections "
+            + "item 850).");
+        count += labelComment(0x0009A7D8L, "code_switch_P2012",
+            "[TRACED] u8: Switch of trouble code P2012 (tgv - intake manifold runner 2 circuit low), record "
+            + "104: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections "
+            + "item 850).");
+        count += labelComment(0x0009A7D9L, "code_switch_P2008",
+            "[TRACED] u8: Switch of trouble code P2008 (tgv - intake manifold runner 1 circuit open), record "
+            + "105: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections "
+            + "item 850).");
+        count += labelComment(0x0009A7DAL, "code_switch_P2011",
+            "[TRACED] u8: Switch of trouble code P2011 (tgv - intake manifold runner 2 circuit open), record "
+            + "106: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections "
+            + "item 850).");
+        count += labelComment(0x0009A7DBL, "code_switch_P2444",
+            "[TRACED] u8: Switch of trouble code P2444 (secondary air pump 1 stuck on b1), record 107: 1 = "
+            + "on. Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item "
+            + "850).");
+        count += labelComment(0x0009A7DCL, "code_switch_P0411",
+            "[TRACED] u8: Switch of trouble code P0411 (secondary air pump incorrect flow), record 108: 1 = "
+            + "on. Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item "
+            + "850).");
+        count += labelComment(0x0009A7DDL, "code_switch_P0410",
+            "[TRACED] u8: Switch of trouble code P0410 (secondary air pump system), record 109: 1 = on. Stock "
+            + "on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7DEL, "code_switch_P2431",
+            "[TRACED] u8: Switch of trouble code P2431 (secondary air pump circuit range/perf), record 110: 1 "
+            + "= on. Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item "
+            + "850).");
+        count += labelComment(0x0009A7DFL, "code_switch_P2433",
+            "[TRACED] u8: Switch of trouble code P2433 (secondary air pump circuit high), record 111: 1 = on. "
+            + "Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7E0L, "code_switch_P2432",
+            "[TRACED] u8: Switch of trouble code P2432 (secondary air pump circuit low), record 112: 1 = on. "
+            + "Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7E1L, "code_switch_P0413",
+            "[TRACED] u8: Switch of trouble code P0413 (secondary air pump a open), record 113: 1 = on. Stock "
+            + "on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7E2L, "code_switch_P0140",
+            "[TRACED] u8: Switch of trouble code P0140 (rear o2 sensor no activity), record 114: 1 = on. "
+            + "Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7E3L, "code_switch_P0414",
+            "[TRACED] u8: Switch of trouble code P0414 (secondary air pump a shorted), record 115: 1 = on. "
+            + "Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7E4L, "code_switch_P0018",
+            "[TRACED] u8: Switch of trouble code P0018 (crankshaft/camshaft correlation 2a), record 116: 1 = "
+            + "on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7E5L, "code_switch_P0016",
+            "[TRACED] u8: Switch of trouble code P0016 (crankshaft/camshaft correlation 1a), record 117: 1 = "
+            + "on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7E6L, "code_switch_P1410",
+            "[TRACED] u8: Switch of trouble code P1410 (secondary air pump valve stuck open), record 118: 1 = "
+            + "on. Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item "
+            + "850).");
+        count += labelComment(0x0009A7E7L, "code_switch_P2443",
+            "[TRACED] u8: Switch of trouble code P2443 (secondary air pump 2 stuck closed), record 119: 1 = "
+            + "on. Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item "
+            + "850).");
+        count += labelComment(0x0009A7E8L, "code_switch_P2442",
+            "[TRACED] u8: Switch of trouble code P2442 (secondary air pump valve 2 stuck open), record 120: 1 "
+            + "= on. Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item "
+            + "850).");
+        count += labelComment(0x0009A7E9L, "code_switch_P2441",
+            "[TRACED] u8: Switch of trouble code P2441 (secondary air pump valve 1 stuck closed), record 121: "
+            + "1 = on. Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item "
+            + "850).");
+        count += labelComment(0x0009A7EAL, "code_switch_P2440",
+            "[TRACED] u8: Switch of trouble code P2440 (secondary air pump valve 1 stuck open), record 122: 1 "
+            + "= on. Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item "
+            + "850).");
+        count += labelComment(0x0009A7EBL, "code_switch_P0417",
+            "[TRACED] u8: Switch of trouble code P0417 (secondary air pump b shorted), record 123: 1 = on. "
+            + "Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7ECL, "code_switch_P0416",
+            "[TRACED] u8: Switch of trouble code P0416 (secondary air pump b open), record 124: 1 = on. Stock "
+            + "on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7EDL, "code_switch_P0024",
+            "[TRACED] u8: Switch of trouble code P0024 (not in the definition), record 125: 1 = on. Stock "
+            + "off, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7EEL, "code_switch_P0014",
+            "[TRACED] u8: Switch of trouble code P0014 (not in the definition), record 126: 1 = on. Stock "
+            + "off, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7EFL, "code_switch_P050E",
+            "[TRACED] u8: Switch of trouble code P050E (not in the definition), record 127: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7F0L, "code_switch_P0019",
+            "[TRACED] u8: Switch of trouble code P0019 (not in the definition), record 128: 1 = on. Stock "
+            + "off, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7F1L, "code_switch_P0017",
+            "[TRACED] u8: Switch of trouble code P0017 (not in the definition), record 129: 1 = on. Stock "
+            + "off, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7F2L, "code_switch_P0201",
+            "[TRACED] u8: Switch of trouble code P0201 (injector circuit malfunction cylinder 1), record 130: "
+            + "1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item "
+            + "850).");
+        count += labelComment(0x0009A7F3L, "code_switch_P0204",
+            "[TRACED] u8: Switch of trouble code P0204 (injector circuit malfunction cylinder 4), record 131: "
+            + "1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item "
+            + "850).");
+        count += labelComment(0x0009A7F4L, "code_switch_P0203",
+            "[TRACED] u8: Switch of trouble code P0203 (injector circuit malfunction cylinder 3), record 132: "
+            + "1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item "
+            + "850).");
+        count += labelComment(0x0009A7F5L, "code_switch_P0202",
+            "[TRACED] u8: Switch of trouble code P0202 (injector circuit malfunction cylinder 2), record 133: "
+            + "1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item "
+            + "850).");
+        count += labelComment(0x0009A7F6L, "code_switch_U0422",
+            "[TRACED] u8: Switch of trouble code U0422 (can invalid data received from biu), record 134: 1 = "
+            + "on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7F7L, "code_switch_U0140",
+            "[TRACED] u8: Switch of trouble code U0140 (can lost communication with biu), record 135: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7F8L, "code_switch_U0402",
+            "[TRACED] u8: Switch of trouble code U0402 (can invalid data received from tcm), record 136: 1 = "
+            + "on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7F9L, "code_switch_U0101",
+            "[TRACED] u8: Switch of trouble code U0101 (can lost communication with tcm), record 137: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7FAL, "code_switch_U0416",
+            "[TRACED] u8: Switch of trouble code U0416 (can invalid data received from vdc), record 138: 1 = "
+            + "on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7FBL, "code_switch_U0122",
+            "[TRACED] u8: Switch of trouble code U0122 (can lost communication with vdc), record 139: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7FCL, "code_switch_U0073",
+            "[TRACED] u8: Switch of trouble code U0073 (can communication bus a off), record 140: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A7FDL, "code_switch_P050B",
+            "[TRACED] u8: Switch of trouble code P050B (cold start ignition timing performance), record 141: "
+            + "1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item "
+            + "850).");
+        count += labelComment(0x0009A7FEL, "code_switch_P050A",
+            "[TRACED] u8: Switch of trouble code P050A (cold start idle air control system performance), "
+            + "record 142: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt "
+            + "(corrections item 850).");
+        count += labelComment(0x0009A7FFL, "code_switch_P2610",
+            "[TRACED] u8: Switch of trouble code P2610 (ecm/pcm internal engine off timer performance), "
+            + "record 143: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt "
+            + "(corrections item 850).");
+        count += labelComment(0x0009A800L, "code_switch_P2420",
+            "[TRACED] u8: Switch of trouble code P2420 (evap switching valve high), record 144: 1 = on. Stock "
+            + "on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A801L, "code_switch_P2419",
+            "[TRACED] u8: Switch of trouble code P2419 (evap switching valve low), record 145: 1 = on. Stock "
+            + "on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A802L, "code_switch_P2401",
+            "[TRACED] u8: Switch of trouble code P2401 (evap leak detection pump control circuit low), record "
+            + "146: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections "
+            + "item 850).");
+        count += labelComment(0x0009A803L, "code_switch_P0453",
+            "[TRACED] u8: Switch of trouble code P0453 (evap pressure sensor high input), record 147: 1 = on. "
+            + "Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A804L, "code_switch_P0452",
+            "[TRACED] u8: Switch of trouble code P0452 (evap pressure sensor low input), record 148: 1 = on. "
+            + "Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A805L, "code_switch_P015B",
+            "[TRACED] u8: Switch of trouble code P015B (o2 sensor delayed response lean to rich b1 s1), "
+            + "record 149: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt "
+            + "(corrections item 850).");
+        count += labelComment(0x0009A806L, "code_switch_P015A",
+            "[TRACED] u8: Switch of trouble code P015A (o2 sensor delayed response rich to lean b1 s1), "
+            + "record 150: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt "
+            + "(corrections item 850).");
+        count += labelComment(0x0009A807L, "code_switch_P014D",
+            "[TRACED] u8: Switch of trouble code P014D (o2 sensor slow response lean to rich b1 s1), record "
+            + "151: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections "
+            + "item 850).");
+        count += labelComment(0x0009A808L, "code_switch_P014C",
+            "[TRACED] u8: Switch of trouble code P014C (o2 sensor slow response rich to lean b1 s1), record "
+            + "152: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections "
+            + "item 850).");
+        count += labelComment(0x0009A809L, "code_switch_P1451",
+            "[TRACED] u8: Switch of trouble code P1451 (evaporative emission cont. sys.), record 153: 1 = on. "
+            + "Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels16 {
+        int apply() {
+        int count = 0;
+        count += labelComment(0x0009A80AL, "code_switch_P1449",
+            "[TRACED] u8: Switch of trouble code P1449 (evaporative emission cont. sys. air filter clog), "
+            + "record 154: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt "
+            + "(corrections item 850).");
+        count += labelComment(0x0009A80BL, "code_switch_P0455",
+            "[TRACED] u8: Switch of trouble code P0455 (evap emission control system leak detected (gross "
+            + "leak)), record 155: 1 = on. Stock on, tune off. (item 850) Trace: "
+            + "trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A80CL, "code_switch_P0451",
+            "[TRACED] u8: Switch of trouble code P0451 (evap pressure sensor range/perf), record 156: 1 = on. "
+            + "Stock on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A80DL, "code_switch_P0441",
+            "[TRACED] u8: Switch of trouble code P0441 (evap incorrect purge flow), record 157: 1 = on. Stock "
+            + "on, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A80EL, "code_switch_P219B",
+            "[TRACED] u8: Switch of trouble code P219B (not in the definition), record 158: 1 = on. Stock "
+            + "off, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A80FL, "code_switch_P219A",
+            "[TRACED] u8: Switch of trouble code P219A (bank 1 afr imbalance), record 159: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A810L, "code_switch_P2404",
+            "[TRACED] u8: Switch of trouble code P2404 (evap leak detection pump sense circuit range/perf), "
+            + "record 160: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt "
+            + "(corrections item 850).");
+        count += labelComment(0x0009A811L, "code_switch_P2402",
+            "[TRACED] u8: Switch of trouble code P2402 (evap leak detection pump control circuit high), "
+            + "record 161: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt "
+            + "(corrections item 850).");
+        count += labelComment(0x0009A812L, "code_switch_P013F",
+            "[TRACED] u8: Switch of trouble code P013F (o2 sensor delayed response lean to rich b1 s2), "
+            + "record 162: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt "
+            + "(corrections item 850).");
+        count += labelComment(0x0009A813L, "code_switch_P013E",
+            "[TRACED] u8: Switch of trouble code P013E (o2 sensor delayed response rich to lean b1 s2), "
+            + "record 163: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt "
+            + "(corrections item 850).");
+        count += labelComment(0x0009A814L, "code_switch_P013B",
+            "[TRACED] u8: Switch of trouble code P013B (o2 sensor slow response lean to rich b1 s2), record "
+            + "164: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections "
+            + "item 850).");
+        count += labelComment(0x0009A815L, "code_switch_P013A",
+            "[TRACED] u8: Switch of trouble code P013A (o2 sensor slow response rich to lean b1 s2), record "
+            + "165: 1 = on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections "
+            + "item 850).");
+        count += labelComment(0x0009A816L, "code_switch_P0354",
+            "[TRACED] u8: Switch of trouble code P0354 (ignition coil d primary/secondary circuit "
+            + "malfunction), record 166: 1 = on. Stock on, tune on. (item 850) Trace: "
+            + "trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A817L, "code_switch_P0353",
+            "[TRACED] u8: Switch of trouble code P0353 (ignition coil c primary/secondary circuit "
+            + "malfunction), record 167: 1 = on. Stock on, tune on. (item 850) Trace: "
+            + "trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A818L, "code_switch_P0352",
+            "[TRACED] u8: Switch of trouble code P0352 (ignition coil b primary/secondary circuit "
+            + "malfunction), record 168: 1 = on. Stock on, tune on. (item 850) Trace: "
+            + "trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A819L, "code_switch_P0351",
+            "[TRACED] u8: Switch of trouble code P0351 (ignition coil a primary/secondary circuit "
+            + "malfunction), record 169: 1 = on. Stock on, tune on. (item 850) Trace: "
+            + "trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A81AL, "code_switch_P0512",
+            "[TRACED] u8: Switch of trouble code P0512 (starter request circuit), record 170: 1 = on. Stock "
+            + "on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A81BL, "code_switch_P0616",
+            "[TRACED] u8: Switch of trouble code P0616 (not in the definition), record 171: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A81CL, "code_switch_P0617",
+            "[TRACED] u8: Switch of trouble code P0617 (not in the definition), record 172: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A81DL, "code_switch_P2195",
+            "[TRACED] u8: Switch of trouble code P2195 (not in the definition), record 173: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A81EL, "code_switch_P2196",
+            "[TRACED] u8: Switch of trouble code P2196 (not in the definition), record 174: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A81FL, "code_switch_P0560",
+            "[TRACED] u8: Switch of trouble code P0560 (not in the definition), record 175: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A820L, "code_switch_P0116",
+            "[TRACED] u8: Switch of trouble code P0116 (not in the definition), record 176: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A821L, "code_switch_P081A",
+            "[TRACED] u8: Switch of trouble code P081A (not in the definition), record 177: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A822L, "code_switch_P062F",
+            "[TRACED] u8: Switch of trouble code P062F (not in the definition), record 178: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A823L, "code_switch_P060B",
+            "[TRACED] u8: Switch of trouble code P060B (not in the definition), record 179: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A824L, "code_switch_P060A",
+            "[TRACED] u8: Switch of trouble code P060A (not in the definition), record 180: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A825L, "code_switch_P0606",
+            "[TRACED] u8: Switch of trouble code P0606 (not in the definition), record 181: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A826L, "code_switch_P2119",
+            "[TRACED] u8: Switch of trouble code P2119 (not in the definition), record 182: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A827L, "code_switch_P145A",
+            "[TRACED] u8: Switch of trouble code P145A (not in the definition), record 183: 1 = on. Stock "
+            + "off, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A828L, "code_switch_P0391",
+            "[TRACED] u8: Switch of trouble code P0391 (not in the definition), record 184: 1 = on. Stock "
+            + "off, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A829L, "code_switch_P0366",
+            "[TRACED] u8: Switch of trouble code P0366 (not in the definition), record 185: 1 = on. Stock "
+            + "off, tune off. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A82AL, "code_switch_P0346",
+            "[TRACED] u8: Switch of trouble code P0346 (not in the definition), record 186: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A82BL, "code_switch_P0341",
+            "[TRACED] u8: Switch of trouble code P0341 (camshaft pos. sensor a range/perf), record 187: 1 = "
+            + "on. Stock on, tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A82CL, "code_switch_P0300",
+            "[TRACED] u8: Switch of trouble code P0300 (not in the definition), record 188: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A82DL, "code_switch_P04AC",
+            "[TRACED] u8: Switch of trouble code P04AC (not in the definition), record 189: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A82EL, "code_switch_P04AD",
+            "[TRACED] u8: Switch of trouble code P04AD (not in the definition), record 190: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A82FL, "code_switch_P2257",
+            "[TRACED] u8: Switch of trouble code P2257 (not in the definition), record 191: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A830L, "code_switch_P2258",
+            "[TRACED] u8: Switch of trouble code P2258 (not in the definition), record 192: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A831L, "code_switch_P04DB",
+            "[TRACED] u8: Switch of trouble code P04DB (not in the definition), record 193: 1 = on. Stock on, "
+            + "tune on. (item 850) Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A832L, "code_switch_P0000_record_194",
+            "[TRACED] u8: Switch of record 194, which has no code of its own. Stock off, tune off. (item 850) "
+            + "Trace: trouble_code_switches_trace.txt (corrections item 850).");
+        count += labelComment(0x0009A833L, "code_switch_P0000_record_195",
+            "[TRACED] u8: Switch of record 195, which has no code of its own. Stock off, tune off. (item 850) "
+            + "Trace: trouble_code_switches_trace.txt (corrections item 850).");
         count += labelComment(0x0009CA10L, "set_B450_0",
             "[DECODED] Shape class 46: u8[A] = V (V = 0 in every member). Member parameters: A=0xffffb450 "
             + "V=0. Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item "
@@ -19582,13 +19920,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000A1B46L, "dtc_this_drive_start_FF",
             "[DECODED] Start-up in service mode 0xFF: clears or sets the this-drive bits by record +8. (item "
             + "349) Trace: code_storing_trace.txt (corrections item 349).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels16 {
-        int apply() {
-        int count = 0;
         count += labelComment(0x000A1BF8L, "dtc_this_drive_start_A5",
             "[DECODED] Start-up in service mode 0xA5: the same by record +9. (item 349) Trace: "
             + "code_storing_trace.txt (corrections item 349).");
@@ -19916,6 +20247,13 @@ public class ImportAE5L600L extends GhidraScript {
             + "item 371).");
         count += labelComment(0x000A8916L, "scan_rear_o2_volts",
             "[DECODED] Id 15 byte 1. (item 371) Trace: code_snapshot_values_trace.txt (corrections item 371).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels17 {
+        int apply() {
+        int count = 0;
         count += labelComment(0x000A892EL, "scan_rear_trim",
             "[DECODED] Id 15 byte 2: [7904]. (item 371) Trace: code_snapshot_values_trace.txt (corrections "
             + "item 371).");
@@ -20555,13 +20893,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Busy-wait: counts r5 from 0 to (8*r4 mod 2^32), 3 instructions per count. No result; "
             + "r0 untouched. 12 call sites, all constant (2..10000). Trace: helpers_wrap_trace.txt (corrections "
             + "item 107).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels17 {
-        int apply() {
-        int count = 0;
         count += labelComment(0x000BEACCL, "interp_1d_float32",
             "[DECODED] r0 = cell index, r1 = data pointer (float32 cells), fr0 = fraction -> fr2 = cell[i] "
             + "when fr0 == 0.0 (cell[i+1] not read), else cell[i] + fr0*(cell[i+1]-cell[i]) via fsub + fmac. "
@@ -20905,6 +21236,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000CC22CL, "drive_off_enrich_speed_max",
             "[TRACED] f32 0; it > [65FC]; read by 0x036AB2 drive_off_enrich_trigger_7A0C. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels18 {
+        int apply() {
+        int count = 0;
         count += labelComment(0x000CC230L, "drive_off_enrich_step_down",
             "[TRACED] f32 0.004; [7A08] = max(([7A08] - it), 0); read by 0x036B48 drive_off_enrich_7A08. "
             + "(item 430) Trace: calibration_names_trace.txt (corrections item 430).");
@@ -21521,13 +21859,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2160L, "keyon_sample_rec_b",
             "[TRACED] Kept guarded float record: clamped mean of [622C] stored at key-on (01F200); 22.0 "
             + "default. Trace: tipin_gate_trace.txt (corrections item 125).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels18 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF2168L, "throttle_spring_rest_keyoff_second",
             "[TRACED] The same from the second sensor. (item 338) Trace: kept_positions_trace.txt "
             + "(corrections item 338).");
@@ -21871,6 +22202,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2410L, "front_test_rich_side_time_slow_limit",
             "[TRACED] u32 pair: Kept: largest good value for [2408]: 150. Written by 0x0677B8, 0x06B258. "
             + "(item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels19 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF2414L, "front_test_rich_side_time_slow_limit_copy",
             "[TRACED] u32 pair: Copy of [2410]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
             + "front_oxygen_cells_trace.txt (corrections item 810).");
@@ -22513,13 +22851,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2E24L, "p0606_torque_self_test",
             "[TRACED] Kept: 16 bad rounds of the 26 comparisons, P0606. (item 301) Trace: "
             + "torque_self_tests_trace.txt (corrections item 301).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels19 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF2E28L, "cpu_self_test_failed",
             "[TRACED] Kept byte: CPU self-test failed twice in a row; reported as P0606. (item 306) Trace: "
             + "wake_timer_kept_values_trace.txt (corrections item 306).");
@@ -22868,6 +23199,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16 pair: Kept: 32 ms passes with the air pump on. Back to 0 at the next start of the "
             + "count. Written by 0x088818, 0x089124. (item 814) Trace: drive_air_pump_cells_trace.txt "
             + "(corrections item 814).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels20 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF2F68L, "air_pump_passes_over_25gs",
             "[TRACED] u16 pair: Kept: 32 ms passes of these with airflow over 25 g/s. Back to 0 at the next "
             + "start of the count. Written by 0x088818, 0x089124. (item 814) Trace: "
@@ -23504,13 +23842,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 pair: Kept: 1 = the minimum idle air [345C] has been learned at a key-off at least "
             + "once. Afterwards its steps and the learning limits are smaller. Written by 0x054FD6, 0x05504C, "
             + "0x055062. (item 804) Trace: idle_cells_trace.txt (corrections item 804).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels20 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF3474L, "throttle_proven_pair",
             "[TRACED] 1 = four throttle self-tests passed. (item 319) Trace: last_leftovers_047000_trace.txt "
             + "(corrections item 319).");
@@ -23863,6 +24194,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 pair: Kept: the P2401 check was good with the key off. Written by 0x095DDC, "
             + "0x095E6C, 0x095F42. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item "
             + "829).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels21 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF35D4L, "p0453_parked_fault",
             "[TRACED] u16 pair: P0453 seen while parked. (item 366) Trace: tank_sensor_codes_trace.txt "
             + "(corrections item 366).");
@@ -24528,13 +24866,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF3CA0L, "cold_or_high_drives_3CA0",
             "[TRACED] KEPT u8 pair: drives in a row that never were. (item 371) Trace: "
             + "code_snapshot_values_trace.txt (corrections item 371).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels21 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF3CA2L, "cold_or_high_drives_3CA0_copy",
             "[TRACED] u8 pair: Copy of [3CA0] for key-off. Written by 0x0A6908, 0x0A6C68, 0x0A6F3C. (item "
             + "816) Trace: leak_scan_cells_trace.txt (corrections item 816).");
@@ -24875,6 +25206,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Resistance of the front oxygen sensor at the last reading, ohms, 17.6 to 760.7. "
             + "High = cold. Written by 0x004C68. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
             + "(corrections item 830).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels22 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF40C4L, "front_sensor_ohms_stepped",
             "[TRACED] f32: The same after a step limit of 800 ohms, which never limits. Written by 0x004C68. "
             + "(item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
@@ -25498,13 +25836,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF4433L, "rev_counter_output_running_key",
             "[UNVERIFIED] u8: 90 = the output runs, 165 = it is off. Written by 0x00D140, 0x00D268. (item 831) "
             + "Trace: crank_injector_network_driver_cells_trace.txt (corrections item 831).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels22 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF4434L, "pwm_period_word_ch0",
             "[TRACED] u16 x4 ([4434]..[443A]). Copy of ROM word [0C00D2] = 0x1A0A, written by 0x00C33E "
             + "(00C34A/00C356/00C35E/00C36A) in task 0's loop together with peripheral 0xFFFFF508+2ch. Factor "
@@ -25843,6 +26174,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5BDFL, "ac_brake_presses",
             "[TRACED] u8 brake presses at a stop; always 0 (speed limit 0 km/h). (item 420) Trace: "
             + "network_input_cells_trace.txt (corrections item 420).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels23 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF5BE0L, "ac_brake_presses_b_5BE0",
             "[TRACED] u8: Second count of brake presses at a stop. Always 0: it needs a speed under 0 km/h. "
             + "Written by 0x0124F0. (item 801) Trace: boost_ac_cells_trace.txt (corrections item 801).");
@@ -26466,13 +26804,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5D7AL, "msg_very_cold",
             "[TRACED] u8 coolant under -40 C on an automatic; always 0 on this car. (item 420) Trace: "
             + "network_input_cells_trace.txt (corrections item 420).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels23 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF5D7BL, "msg_throttle_sensor_fault",
             "[TRACED] u8: 1 = throttle sensor fault flag [972C] or [972D] is set. Sent in 0x411. Written by "
             + "0x0155A0. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
@@ -26805,6 +27136,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5E32L, "gear_last_pass_hint_end",
             "[TRACED] u8: [6812] of the last pass. Written by 0x0142CC, 0x0158EC. (item 835) Trace: "
             + "boost_network_helper_cells_trace.txt (corrections item 835).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels24 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF5E34L, "shift_hint_rpm_by_load",
             "[UNVERIFIED] f32: Shift-up speed by load. Written by 0x015820. (item 835) Trace: "
             + "boost_network_helper_cells_trace.txt (corrections item 835).");
@@ -27423,13 +27761,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 pair: 1 = the counter in 0x501 stood still for 250 passes. Leads to U0416. Written "
             + "by 0x017F1C, 0x018302, 0x01832E. (item 807) Trace: torque_cruise_cells_trace.txt (corrections "
             + "item 807).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels24 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF5F5CL, "rx_501_torque_request",
             "[TRACED] f32 number from frame 0x501, 1.6 per bit, used by the idle air floor. Meaning inferred "
             + "from its use. (item 420) Trace: network_input_cells_trace.txt (corrections item 420).");
@@ -27752,6 +28083,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6054L, "cruise_speed_change_smoothed",
             "[TRACED] f32: [6050] smoothed. Input of the cruise tables. Written by 0x018DC0. (item 836) "
             + "Trace: cruise_sensor_helper_cells_trace.txt (corrections item 836).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels25 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF6058L, "wheel_speed_mean_rx513",
             "[UNVERIFIED] f32: Mean of the two wheel speeds from the brake unit, km/h. 0 when they cannot be "
             + "used. Written by 0x018DC0. (item 822) Trace: cruise_sensor_cells_trace.txt (corrections item "
@@ -28369,13 +28707,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6214L, "manifold_pressure_highest",
             "[UNVERIFIED] f32 highest reading since the last crank sample. (item 337) Trace: "
             + "sensor_pass_trace.txt (corrections item 337).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels25 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF6218L, "manifold_pressure_lowest",
             "[TRACED] f32 lowest reading since the last crank sample. (item 337) Trace: sensor_pass_trace.txt "
             + "(corrections item 337).");
@@ -28708,6 +29039,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Coolant when the starter was last asked for; 70 C with a coolant sensor code. "
             + "Written by 0x01F6E0, 0x01F870. (item 836) Trace: cruise_sensor_helper_cells_trace.txt "
             + "(corrections item 836).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels26 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF635CL, "coolant_at_start_request",
             "[TRACED] f32: The same, always the reading. Written by 0x01F6E0, 0x01F870. (item 836) Trace: "
             + "cruise_sensor_helper_cells_trace.txt (corrections item 836).");
@@ -29333,13 +29671,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF65ADL, "test_mode_connector_raw",
             "[TRACED] Same value as [65C1]. 1 when the engine first runs makes [36F4] = 0xFF (0x0A61C4). "
             + "Trace: switch_status_block_trace.txt (corrections item 216).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels26 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF65AEL, "crank_request",
             "[TRACED] [69A9] == 0: starter switch and [69AA]; else [65D6]. Trace: "
             + "switch_status_block_trace.txt (corrections item 216).");
@@ -29676,6 +30007,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF67C8L, "k_copy_of_0AAFAC_lookup",
             "[TRACED] f32, the k returned by record 0x0AAFAC([6624]) at 023328. Trace: rpm_679C_trace.txt "
             + "(corrections item 125).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels27 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF67CCL, "half_turn_time_us",
             "[TRACED] f32: Time of the last half turn, microseconds. Written by 0x0232A6. (item 822) Trace: "
             + "cruise_sensor_cells_trace.txt (corrections item 822).");
@@ -30344,13 +30682,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF69F0L, "vapour_valve_share",
             "[TRACED] f32 0 to 1: fuel tank vapour valve opening. Not a temperature. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels27 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF69F4L, "vapour_flow_gps",
             "[TRACED] f32 fuel tank vapour flow. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
@@ -30681,6 +31012,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6ADCL, "plate_moved_in_cutoff_passes",
             "[TRACED] u16: Passes the plate moved although it was cut off. The 4th is a fault. Written by "
             + "0x02A0C0. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels28 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF6ADEL, "plate_stayed_in_cutoff_passes",
             "[TRACED] u16: Passes the plate stayed during the cut-off. 10 pass the test. Written by 0x02A0C0. "
             + "(item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -31291,13 +31629,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7231L, "permanent_codes_save_failed_last",
             "[TRACED] u8: 1 = the last save of the permanent codes failed. Written by 0x02D77A, 0x02D7BC, "
             + "0x02DF98. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels28 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF7232L, "key_state_last_pass_permanent",
             "[UNVERIFIED] u8: [8E98] of the last pass. Written by 0x02D7BC, 0x02D9B8. (item 837) Trace: "
             + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
@@ -31617,6 +31948,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF730CL, "ffb_cylinder_2",
             "[TRACED] f32 fuel factor of the second cylinder slot, 0 to 32. (item 424) Trace: "
             + "undefined_numbers_fuel_trace.txt (corrections item 424).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels29 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF7310L, "ffb_cylinder_3",
             "[TRACED] f32 fuel factor of the third cylinder slot, 0 to 32. (item 424) Trace: "
             + "undefined_numbers_fuel_trace.txt (corrections item 424).");
@@ -32218,13 +32556,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7848L, "cl_special_add_b_ect",
             "[UNVERIFIED] f32 table part of [7808] (0). (item 408) Trace: names_closed_loop_trace.txt "
             + "(corrections item 408).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels29 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF784CL, "cl_special_add_b_air",
             "[UNVERIFIED] f32 table part of [7808] (0). (item 408) Trace: names_closed_loop_trace.txt "
             + "(corrections item 408).");
@@ -32549,6 +32880,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF79A8L, "exhaust_temp_estimate_slow",
             "[TRACED] f32 second, slower lag of [79A4]; its limits are 10000, so it does nothing. (item 409) "
             + "Trace: names_open_loop_trace.txt (corrections item 409).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels30 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF79ACL, "exhaust_temp_steady",
             "[TRACED] f32 value [79A4] moves toward: table by load and rpm x factor. (item 409) Trace: "
             + "names_open_loop_trace.txt (corrections item 409).");
@@ -33137,13 +33475,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7BDCL, "cl_target_max",
             "[TRACED] f32 upper limit of the closed-loop target. No multiplier. (item 410) Trace: "
             + "names_fuel_cut_trace.txt (corrections item 410).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels30 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF7BE0L, "plate_window_by_air",
             "[TRACED] u8 plate opening above table 0x0AD26C. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
@@ -33467,6 +33798,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections item 439).");
         count += labelComment(0xFFFF7CD2L, "parked_limit_armed",
             "[TRACED] u8. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections item 439).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels31 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF7CD3L, "speed_signal_suspect",
             "[TRACED] u8: 1 = speed reads 0 while the engine looks driven. (item 223) Trace: "
             + "five_fuel_cuts_trace.txt (corrections item 223).");
@@ -34070,13 +34408,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32, written by 0x04004A: [679C], or lagged [804C] under the [8075]/[7F60] gate; "
             + "+8-axis input of the base maps and of the knock-advance records. Trace: timing_sum_trace.txt "
             + "(corrections item 125).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels31 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF7F50L, "coast_timing_rpm_table",
             "[UNVERIFIED] f32 table 0x0ADB24. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections "
             + "item 439).");
@@ -34405,6 +34736,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8054L, "pull_lag_band",
             "[UNVERIFIED] f32 constant. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections item "
             + "439).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels32 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8058L, "pull_lag_step",
             "[UNVERIFIED] f32 constant. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections item "
             + "439).");
@@ -35006,13 +35344,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF82ADL, "flkc_window_rpm_low",
             "[TRACED] 1 = rpm above the lower limit. (item 411) Trace: names_knock_timing_trace.txt "
             + "(corrections item 411).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels32 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF82AEL, "flkc_window_rpm_high",
             "[TRACED] 1 = rpm below the upper limit. (item 411) Trace: names_knock_timing_trace.txt "
             + "(corrections item 411).");
@@ -35333,6 +35664,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Result of the routine on fixed test numbers: always 0.0. Anything else means the "
             + "processor does not calculate right. Written by 0x0BC328. (item 833) Trace: "
             + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels33 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8460L, "self_test_result_start_plate_2",
             "[TRACED] f32: Result of the routine on fixed test numbers: always 0.0. Anything else means the "
             + "processor does not calculate right. Written by 0x0BC328. (item 833) Trace: "
@@ -36003,13 +36341,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8818L, "idle_air_auto_state_4_valves_closed",
             "[UNVERIFIED] f32: The same for an automatic, idle state 4, tumble valves closed. Table 0x0AEA6C. "
             + "(item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels33 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF881CL, "idle_air_manual_state_8_valves_closed",
             "[UNVERIFIED] f32: Base idle air by coolant, manual car, idle state 8, tumble valves closed. Table "
             + "0x0AE9F4. (item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
@@ -36338,6 +36669,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF89E8L, "idle_steady_passes",
             "[TRACED] 8 ms passes steady at idle. (item 309) Trace: idle_pressure_regulator_trace.txt "
             + "(corrections item 309).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels34 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF89EAL, "idle_feedback_hold_flag",
             "[TRACED] u8 1 = a hold test fired (0x052084 0524A6); 89EB / 89EC / 89ED = lower limit / upper "
             + "limit / cap applied. Trace: throttle_plate_trace.txt (corrections item 125).");
@@ -36951,13 +37289,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8C24L, "idle_air_less_sum",
             "[TRACED] f32: Idle air to take away. Written by 0x0556F0. (item 834) Trace: "
             + "throttle_idle_helper_cells_trace.txt (corrections item 834).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels34 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF8C28L, "at_air_takeoff_base",
             "[UNVERIFIED] f32: Air to take off: part by coolant. 0 on a manual car. Written by 0x0558AC. (item "
             + "804) Trace: idle_cells_trace.txt (corrections item 804).");
@@ -37284,6 +37615,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8D1CL, "throttle_motor_error",
             "[TRACED] s16: Target less the looked-ahead plate position [8D16], counts. The motor control acts "
             + "on this. Written by 0x056FB0. (item 804) Trace: idle_cells_trace.txt (corrections item 804).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels35 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8D1EL, "throttle_gain_p_by_error",
             "[TRACED] s16: P gain by plate error, 704 to 768. Written by 0x05721E. (item 819) Trace: "
             + "throttle_inner_cells_trace.txt (corrections item 819).");
@@ -37891,13 +38229,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8E95L, "old_serial_speed_last",
             "[UNVERIFIED] u8: Last speed choice [8E94]. Written by 0x05A97C. (item 820) Trace: "
             + "fan_key_off_cells_trace.txt (corrections item 820).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels35 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF8E96L, "old_serial_speed_waits",
             "[UNVERIFIED] u8: 1 = a change of speed waits for the line to be idle. Written by 0x05A97C. (item "
             + "820) Trace: fan_key_off_cells_trace.txt (corrections item 820).");
@@ -38227,6 +38558,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF905AL, "starter_output",
             "[TRACED] byte: 1 = ECU starter output on (identity inferred). (item 264) Trace: "
             + "starter_control_trace.txt (corrections item 264).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels36 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF905BL, "starter_engine_running",
             "[TRACED] byte: 1 = engine runs, starter output off. (item 264) Trace: starter_control_trace.txt "
             + "(corrections item 264).");
@@ -38849,13 +39187,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9278L, "cam_hot_stop_hold_passes",
             "[TRACED] u16: Passes the cams stay at 0 after a hot stop: 0 in every cell. Written by 0x06291A, "
             + "0x062A8E. (item 818) Trace: timing_inner_cells_trace.txt (corrections item 818).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels36 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF927AL, "start_request_last_pass_cam",
             "[TRACED] u8: [65C2] of the last pass. Written by 0x06291A, 0x062A8E. (item 839) Trace: "
             + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
@@ -39176,6 +39507,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9418L, "o2test_swing_centre_shift",
             "[TRACED] f32: shift added to the centre of the fuel swing. (item 274) Trace: "
             + "fuel_swing_control_trace.txt (corrections item 274).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels37 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF945EL, "front_sharp_calls",
             "[TRACED] u16: Calls collected for the sharpness test of the front sensor. Written by 0x067136. "
             + "(item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
@@ -39787,13 +40125,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9642L, "cruise_button_flag_copy",
             "[TRACED] u8: Spare copy of the kept flag [24E4]: a cruise button is stuck. Written by 0x06E26A, "
             + "0x06E2C6. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels37 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF9644L, "p04ac_bad_passes",
             "[TRACED] u16: Bad passes for P04AC. Written by 0x06E486. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
@@ -40190,6 +40521,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = a throttle sensor test is bad right now, no code needed. Alone it gives level "
             + "3: throttle motor off. Written by 0x06FC8A. (item 809) Trace: fault_group_cells_trace.txt "
             + "(corrections item 809).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels38 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF9734L, "throttle_doubt_now_or_stored",
             "[TRACED] u8: 1 = a throttle sensor test is bad now or stored. Stops learning and the key-off "
             + "plate test. Written by 0x06FC8A. (item 809) Trace: fault_group_cells_trace.txt (corrections item "
@@ -40804,13 +41142,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF989BL, "catalyst_measure_ended",
             "[TRACED] u8: 1 = this pass ended the measurement. Written by 0x0734E6, 0x0737F4, 0x074208. (item "
             + "824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels38 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF989CL, "catalyst_test_speed_ok",
             "[TRACED] u8: 1 = 60 km/h or more, one of the conditions for measuring. Written by 0x0734E6. "
             + "(item 812) Trace: output_line_cells_trace.txt (corrections item 812).");
@@ -41139,6 +41470,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9A68L, "misfire_c_neighbour_share_1",
             "[TRACED] f32: Test C: share of this loss one neighbour may have lost, by rpm. Written by "
             + "0x077FA0. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels39 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF9A6CL, "misfire_c_neighbour_share_2",
             "[TRACED] f32: Test C: the same for the other neighbour. Written by 0x077FA0. (item 840) Trace: "
             + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
@@ -41763,13 +42101,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA1F6L, "misfire_wait_starter",
             "[TRACED] u8: passes since the starter. (item 341) Trace: misfire_learned_cells_trace.txt "
             + "(corrections item 341).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels39 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFA1F7L, "misfire_wait_cut",
             "[TRACED] u8: passes since a fuel cut. (item 341) Trace: misfire_learned_cells_trace.txt "
             + "(corrections item 341).");
@@ -42108,6 +42439,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = comparison 1 of 26 was wrong in the last round: raw pedal input. One wrong "
             + "answer makes the round bad; 16 bad rounds set P0606. Written by 0x07E2D8, 0x07E31C. (item 825) "
             + "Trace: cylinder_throttle_inner_cells_trace.txt (corrections item 825).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels40 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFA30DL, "torque_test_02_wrong_pedal_percent",
             "[TRACED] u8: 1 = comparison 2 of 26 was wrong in the last round: pedal percent. One wrong answer "
             + "makes the round bad; 16 bad rounds set P0606. Written by 0x07E2D8, 0x07E31C. (item 825) Trace: "
@@ -42755,13 +43093,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA4BFL, "rear_fall_not_masked",
             "[TRACED] u8: 1 = no other code holds the fall test back. Written by 0x082CF4. (item 826) Trace: "
             + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels40 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFA4C0L, "rear_fall_front_state",
             "[TRACED] u8: Front sensor state for the fall test; 2 is needed. Written by 0x082CF4. (item 826) "
             + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
@@ -43098,6 +43429,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA594L, "double_value_answer_ready",
             "[TRACED] u8: 1 = a new answer of the double value check waits to be sent; 0 once sent. Written "
             + "by 0x086362, 0x08641C. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels41 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFA595L, "double_values_sum",
             "[TRACED] One-byte sum of the 43 values. (item 302) Trace: double_kept_values_trace.txt "
             + "(corrections item 302).");
@@ -43709,13 +44047,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA774L, "air_pulse_limit_start_coolant",
             "[UNVERIFIED] f32: Factor by start coolant, table 0x0ABB20. Written by 0x089AB6, 0x089D28. (item 827) "
             + "Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels41 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFA778L, "air_pulse_limit_pump_time",
             "[TRACED] f32: Factor by kept pump time [365C], table 0x0ABB2C. 1 everywhere. Written by "
             + "0x089AB6, 0x089D28. (item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item "
@@ -44055,6 +44386,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA855L, "p0617_passed",
             "[TRACED] u8: 1 = the start signal is off with the engine running. Written by 0x08D1D4, 0x08D1DE, "
             + "0x08D2E0. (item 815) Trace: air_valve_range_cells_trace.txt (corrections item 815).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels42 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFA856L, "p0617_signal_passes",
             "[UNVERIFIED] u16: Passes of 64 ms in a row with the start signal on and no crank. After 469 (30 s) "
             + "P0617. Written by 0x08D1DE. (item 828) Trace: starter_thermostat_sensor_cells_trace.txt "
@@ -44680,13 +45018,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFACC4L, "leak_test_time_s",
             "[TRACED] u16: about seconds of leak test since the wake-up. (item 354) Trace: "
             + "tank_leak_codes_trace.txt (corrections item 354).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels42 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFACC6L, "leak_step_passes",
             "[TRACED] u16: Passes of 64 ms in this step of the parked test. Written by 0x091876, 0x091AA4. "
             + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
@@ -45025,6 +45356,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Cylinder bits of the last emission misfire failure in this drive. Written by "
             + "0x09E96C, 0x0A0344, 0x0A1CC0 and 2 more. (item 832) Trace: late_driver_helper_cells_trace.txt "
             + "(corrections item 832).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels43 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFAD52L, "dtc_status_bits_base",
             "[TRACED] First of 90 DTC status bytes, set by 0x09ED90 with the kept array [3836]. Not a session "
             + "state. Trace: avcs_monitors_trace.txt (corrections item 140).");
@@ -45651,13 +45989,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFB214L, "obd_test_value_low",
             "[TRACED] u8: Test result as sent: value, low byte. Written by 0x0992A4. (item 829) Trace: "
             + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels43 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFB215L, "obd_test_lowest_high",
             "[TRACED] u8: Test result as sent: lowest allowed, high byte. Written by 0x0992A4. (item 829) "
             + "Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");

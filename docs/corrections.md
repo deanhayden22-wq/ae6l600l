@@ -15970,3 +15970,15 @@ Trace: `disassembly/analysis/old_ram_labels_trace.txt`. Emulation: `scripts/trac
 - **Right:** the 13 task records at `0xFFFF11C8`. The times in the old comments were not checked here and are gone from the labels.
 - **`0xFFFF7C10` to `0xFFFF7C16`:** rough firings per cylinder while the start fuel, the air pump fuel or a cylinder's own fuel term is over 1.0. The limit `0x0CBDAC` is 65535, so the counts never act. A log of them would still show which cylinder runs rough after a cold start.
 - **Lever:** none.
+
+---
+
+## 850. all 196 trouble code switches match the code they are named after; 34 are off in the tune and 20 that are on have no entry in the definition (row 650)
+
+Trace: `disassembly/analysis/trouble_code_switches_trace.txt`. Emulation: `scripts/trace/emu_trouble_code_switches.py` (3 checks, all PASS).
+
+- **What off does:** the code is never stored, so it lights no lamp and holds no other test off. The test itself still runs. Anything that acts on its own failure count and not on the stored code still acts.
+- **Off in the tune, on in stock (34):** P0458, P0459, P0141, P0420, P0456, P0137, P0138, P0038, P0037, P2096, P2097, P2444, P0411, P0410, P2431, P2433, P2432, P0413, P0140, P0414, P1410, P2443, P2442, P2441, P2440, P0417, P0416, P2420, P2419, P0453, P0452, P0455, P0451, P0441.
+- **On, but not in the definition (20):** P050E, P0616, P0617, P2195, P2196, P0560, P0116, P081A, P062F, P060B, P060A, P0606, P2119, P0346, P0300, P04AC, P04AD, P2257, P2258, P04DB. The editor cannot show these. Among them are P0300 (misfire), P2195 and P2196 (front oxygen sensor stuck) and P0116 (coolant sensor).
+- **Size:** there are 196 switches, one byte each, not 93.
+- **Lever:** the switches only hide codes. They change no fuel, timing or boost by themselves.
