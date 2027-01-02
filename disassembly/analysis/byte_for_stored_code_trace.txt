@@ -1,0 +1,40 @@
+====================================================================================================================
+ONE BYTE THAT SHOWS A STORED TROUBLE CODE
+====================================================================================================================
+Date           : 2027-01-02 (row 1710, corrections item 1707)
+Reference bin  : rom/AE5L600L 20g rev 20.19e.bin
+Method         : scripts/trace/byte_for_stored_code.py (5 checks, all PASS): the report, key-on, key-off, lamp and effect (0x028210) routines of the ECU, all 137 codes that are switched on in 20.19e
+Builds on      : items 138, 300, 349, 371, 393, 1704
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1710): which one channel in a log would show that a trouble code is stored?
+
+SHORT ANSWER: byte 0xFFFFAD44, the check-engine lamp. It is 1 within one lamp pass of the first failure for 87 codes, among them nearly all that change how the engine runs. 44 more show only when they fail in a
+second drive, and they also act on the engine only then, because the ECU works out most effects only while this byte is 1. So 0 in a log means: no code is changing fuel, timing, boost or cams, except
+the front oxygen sensor group [9709].
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+- OBSERVED: 87 codes set [AD44] right after the first failure, 44 only in the second failing drive. P0300 to P0304 and P2610 do neither with one plain report a drive; misfire has its own path (item 349).
+- OBSERVED: a test that passes again in the same drive does not clear it, and it is still 1 at the next key-on. So 1 means "a code is or was stored", not "the fault is there now".
+- OBSERVED: codes that change the engine: at once P0107, P0108, P0244 to P0246, P2257, P0327, P0328, P0340, P0345, P0102, P0103, P0112, P0113, P0117, P0118, P0500, P2006, P2007, P2009, P2011, P2012,
+  P2101 to P2103, P2109, P2138; second drive P0068, P0011, P0021, P0101; switched off P2010, P0010, P0020, P0365, P0390, P0638.
+- OBSERVED: the 33 effect bytes [9704]..[9724] after one failure with [AD44] = 0: only [9709] (P0030, P014C, P014D, P015A, P015B, P2195, P2196) and [9724] (P1449, P1451, P2404, tank vapour) are set. For P0011,
+  P0021, P0068, P0101, P0171, P0172, P0506, P0507, P0116, P0125 and ten others the byte is 0 in the first failing drive and 1 in the second. Same reason as in item 138: 24 of the bytes need [AD44] = 1.
+- OBSERVED: [AF70] (bit 7 lamp, bits 0 to 6 the number of codes) is worked out only when a scan tool asks for it. In a log without one it stands still: 00 before, 81 after.
+- READ: standard SSM id 0x196 bit 7 is the same byte (docs/ssm-ids.md), so a logger can show it without the address patch.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The lamp routine was called once after each report. How long the ECU waits between its own calls was not measured.
+- Not seen on the car: no log has this channel yet.
+- Single reader.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

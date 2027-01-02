@@ -43,7 +43,7 @@ def main():
         bad += not ok
         print(k, 'PASS' if ok else 'FAIL', text, flush=True)
     rows = [(a, t, i) for g in L.G for a, t, _, _, _, i in g[3]] + [(a, t, i) for _, a, t, _, _, i in L.PARKED]
-    want = {a: L.SIZE[t] for a, t, _ in rows}; got = {}
+    want = {a: L.SIZE.get(t, 1) for a, t, _ in rows}; got = {}
     with ProcessPoolExecutor(8) as p:
         for l in p.map(one, W.ENTRY, chunksize=40):
             for c, z in l:

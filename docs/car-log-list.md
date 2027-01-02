@@ -21,13 +21,14 @@ Two pulls to 6000 rpm. The most useful drive. 16 bytes.
 
 ## B1. Normal mixed drive with lifts and shifts
 
-Twenty minutes, warm engine. 12 bytes.
+Twenty minutes, warm engine. 13 bytes.
 
 | Address | Type | Channel | Question | What the answer means | Item |
 |---|---|---|---|---|---|
 | `0xFFFF77C8` | float | CL_tgt | What does closed loop aim at? | about 1.0 warm | 408 |
 | `0xFFFF805C` | float | TipPull | Is the short timing drop after a pedal press the stock pull? | equals the drop: yes | 224 |
 | `0xFFFF7C3C` | float | TipAmt | How much fuel does a tip-in pulse add? | microseconds added per pulse; TipCount goes up with each and is 0 again 0.18 s after the last; expect about 5 on a stab | 495 |
+| `0xFFFFAD44` | byte | CodeLamp | Is a trouble code stored? | 1 = yes, or it was and three good drives have not passed. 0 = no code is changing timing, boost or cams; the front sensor codes can show as 0 | 1707 |
 
 ## B2. Normal mixed drive: load, engine speed and torque the maps use
 
@@ -191,11 +192,8 @@ Overnight cold engine; once with the compressor off, once with defrost on. 12 by
 | Address | Type | Channel | Question | What the answer means | Item |
 |---|---|---|---|---|---|
 | `0xFFFF7FBC` | float | ColdTim2 | When does the cold-start retard end? | half a second after the pedal is pressed | 920, 926 |
-| `0xFFFF63D4` | float | AirSum | same | grams of air since the start | 920 |
-| `0xFFFF8000` | float | ColdTim3 | Is the second retard hidden by the compressor? | 4.92 with the compressor off, 0 with it on | 926, 938 |
 | `0xFFFF63D4` | float | AirSum | same | grams of air since the start, held during fuel cuts | 920 |
-| `0xFFFF8000` | float | ColdTim3 | Is the second retard hidden by the compressor? | 4.92 with the compressor off, 0 with it on | 938 |
-| `0xFFFF5BE3` | byte | ACon2 | same | 1 = compressor asked for | 938 |
+| `0xFFFF8000` | float | ColdTim3 | Is the second retard hidden by the compressor? | 4.92 with the compressor off, 0 with it on (ACon in logcfg.txt) | 926, 938 |
 
 ## N. Town driving with shifts and lifts: sudden timing drops
 

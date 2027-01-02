@@ -21584,3 +21584,19 @@ Trace: `disassembly/analysis/alarm_limits_ecu_trace.txt`. Script: `scripts/trace
 * **A steady FBKC of −5.0** is a fault code of the knock sensor or the tumble valves (item 300), not knock. The alarm shows both the same way.
 
 Not established: codes are not logged, so "never set" is inferred from the times.
+
+---
+
+## 1707. One byte shows a stored trouble code in a log: `0xFFFFAD44` is 1 from the first failure of 87 codes; the two-drive codes such as P0011 act on the engine only once it is on too — **ANSWERS plan row 1710; CLOSES the open point of item 1704; ADDS to items 349 and 393; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/byte_for_stored_code_trace.txt`. Script: `scripts/trace/byte_for_stored_code.py` (5 checks, all PASS).
+
+* **Log `0xFFFFAD44`** (byte, channel `CodeLamp`, now in group B1 of `docs/car-log-list.md`), or bit 7 of the standard id `0x196`. 1 = the check-engine lamp is on.
+* **At once** for 87 of the 137 codes in use. Most of those that change the engine are among them: P0108 (boost off), P0327 (timing down), the throttle codes.
+* **Only in the second failing drive** for 44, among them P0011, P0021 (cams parked), P0068 (boost off), P0101, P0171. **They also change the engine only from then on:** most effects are worked out only while this byte is 1 (item 138).
+* **So 0 in a log is a real answer:** no code is changing timing, boost or cams. Left out: the front oxygen sensor codes (P2195, P2196, P0030, P014C to P015B) and the tank vapour codes P1449, P1451 and P2404, whose bytes `0xFFFF9709` and `0xFFFF9724` are set without the lamp.
+* **1 does not mean the fault is there now.** It stays 1 when the test passes again, and until three good drives are over.
+* **`0xFFFFAF70`**, lamp and number of codes, is no use in a log: it changes only when a scan tool asks.
+* **Repaired on the way:** `docs/car-log-list.md` had two channels twice since a merge, and running its script would have lost two edits made by hand. Both agree again.
+
+Not established: no log has the channel yet.
