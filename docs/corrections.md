@@ -10874,7 +10874,7 @@ Trace: `disassembly/analysis/crank_window_trace.txt`. Emulation: `scripts/trace/
 
 * **Unit:** `[4330]` reads 3000.0 at a steady 3000 rpm. The log that item 143 asked for is not needed.
 * **Span:** each value covers 270 degrees and there are four per two turns, so they overlap. A drop lasting one half turn shows at two thirds of its size. The limits of item 331 apply to these averaged values.
-* **Lost tooth:** if the tooth at a window start is missed, one window reads far too low (818 instead of 3000 rpm), because the old start time is used again. Whether the crank decoder stops that first was not run.
+* **Lost tooth:** if the tooth at a window start is missed, one window reads far too low (818 instead of 3000 rpm), because the old start time is used again. The crank decoder does not stop it at 3 of 30 teeth; most teeth change the window by 4 % or not at all (item 1725).
 * **Second set** of windows: only above 8000 rpm, so never used.
 * **Limits:** invented speed traces.
 
@@ -21169,7 +21169,7 @@ Trace: `disassembly/analysis/blind_ignition_trace.txt`. Checks: `scripts/trace/b
 * **FBKC while IAM is learned:** a knock from 0 shows as **−1.4**, then −1.05, −0.7, −0.35, 0 in four passes, not −1.05 (corrects item 903).
 * **`0xFFFF8290` is not the last FLKC step.** As tuned nothing writes it. Do not log it (corrects item 411).
 * **Knock window:** 35° up to 3,600 rpm, 40° at 4,000, 45° at 4,400, 50° from 4,800 (corrects item 156). Two pages said the knock counters miss none; they miss one on the very next firing (item 532).
-* **Tip-in timing pull:** the second pull in a window is about half the first, the third nearly nothing (from the bytes, not run).
+* **Tip-in timing pull:** the second pull in a window is about half the first, the third nearly nothing (run and seen in the logs in item 1720; each new press starts again with a whole pull).
 * **Three more wrong sentences** were about code that never runs. No tune number changes.
 
 ---
@@ -21694,3 +21694,101 @@ Trace: `disassembly/analysis/blind_fault_tests_2_trace.txt`. Check: `scripts/tra
 * **Live throttle bytes:** `[9732]` = both sensors bad or disagreeing, `[9733]` = any of them.
 
 Not settled: functions over 200 instructions were not read.
+## 1603. In the tune the cam code finds a cam stuck at rest on every longer drive, but not one that hangs 3 degrees or more off rest — **ANSWERS plan row 577; ADDS to items 204 and 764; 2027-01-02; SINGLE READER; MODEL CHECKED AGAINST ITEM 764, AND CAR LOGS**
+
+`stuck_cam_blind_area_trace.txt`, `scripts/trace/stuck_cam_blind_area.py` (map, model, drives; under a minute).
+
+* **P0011 / P0021 need an average gap of over 16.93 degrees** at 1300 rpm or more. In 20.19e and g 95 of 252 cells ask for that much: light cruise (load 0.3 to 0.8, 1900 to 3400 rpm) and
+  boost (load 1.5 up, to 4150 rpm). Between them (load 0.9 to 1.3) and from 4450 rpm up a stuck cam is never seen.
+* **105 logs through the monitor:** with a cam at rest the code would have come in all 33 logs with over 20 minutes warm, after 4.2 minutes in the middle. With the cam hanging at 2 degrees in 31 (e) and 32 (g),
+  at 3 degrees in 5 and 7, at 5 or 10 degrees in none. Stock's Non-Cruise map: 30, 23, 22, 18 and 9 of 33 at 0, 2, 3, 5 and 10.
+* **The next cam edit:** nine cells are over the limit by less than 1 degree, seventeen by less than 2, most at light cruise. Taking 2 to 3 degrees of cam out there would leave little but boost to find a stuck cam.
+  20.19g changed eleven cells, none across the limit.
+* **Without the code:** compare the logged cam angle with the map in steady driving. In the logs of 20.19e the gap is within about 2 degrees. A standing gap of more than that is the sign.
+
+Not established: a cam that moves but slowly; the change in load that a stuck cam itself makes.
+
+---
+
+## 1604. Health check: coasting gives a second value for the air past the throttle, and it says the same: 1.4 to 1.6 g/s since 20 November — **ANSWERS plan row 578; ADDS to items 757 and 762; 2027-01-02; SINGLE READER; CAR LOGS**
+
+`coasting_air_check_trace.txt`, `scripts/trace/health_check.py` (now 14 values; new word `--logs`), page [`docs/health-check.md`](health-check.md).
+
+* **Pedal closed, in gear, rpm falling:** airflow minus what the plate passes at that angle. Normal days −0.5 to +0.1 g/s (19), since 20 November 1.4 to 1.6 (5), June leak 2.6 (2).
+* **Log by log** it flags 27 of 27 logs with extra air and 0 of 61 others. The older value flags 30 of 31 and 0 of 69.
+* **It does not rescue short logs:** no log had a coasting value without the other one. It is a cross-check, not a replacement.
+* **31 December: both say LOOK** (1.8 and 1.5).
+
+Not established: hose or plate. Both values lean on the same throttle table, so a dirty or cleaned plate would move both.
+
+---
+
+## 1703. Too little idle air is hidden up to about 8 g/s; the warm start suffers long before P0506 comes — **ANSWERS plan row 576; ADDS to items 326, 751 and 758; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/idle_too_little_air_trace.txt`. Script: `scripts/trace/idle_too_little_air.py`.
+
+| Less air (dirty plate, blocked path) | Idle | Throttle | Lowest after a warm start |
+|---|---|---|---|
+| 0 | 804 rpm | 2.1 % | 796 rpm |
+| 2 g/s | 809 | 4.2 % | 650 |
+| 3 g/s | | | 439 |
+| 4 g/s | 836 | 6.5 % | stalls |
+| 8 g/s | 833 | 10.8 % | |
+| 10 g/s | 437, P0506 | 10.6 % | |
+
+* **P0506 is no early warning.** It needs the feedback air `0xFFFF8998` at its ceiling of 10.0 (`[89ED]` = 1), and then idle is already near 440 rpm.
+* **The early signs:** warm idle throttle well over 5.5 %, and a dip or a stall just after a warm start that catches itself with a little pedal.
+* **The two directions differ:** too much air shows at idle from 2 g/s (item 751), too little only from about 10.
+* **No sign of it on this car:** warm idle throttle was 2.0 to 5.5 % on all normal days.
+
+Not established: real starts, which also have what was learned in the drive before (`0xFFFF345C`), will be better than these. The model takes the same air away at every throttle angle; real dirt takes less as the plate opens.
+
+---
+
+## 1704. The ECU acts on its own on boost, knock, learning and heat, but never on a lean mixture under load — **ANSWERS plan row 1305; ADDS to item 1292; 2027-01-02; SINGLE READER; ROM LIMITS AND CAR LOGS**
+
+Trace: `disassembly/analysis/alarm_limits_ecu_trace.txt`. Script: `scripts/trace/alarm_limits_ecu.py`.
+
+| Alarm of `scripts/alarms.py` | The ECU's own limit | What the ECU does | Nearest in 125 logs |
+|---|---|---|---|
+| boost over 20 psi, 0.5 s | 36.48 psi absolute (22.1 psi of boost at 14.4 outside) for 0.58 s (item 358) | code P0108, wastegate duty 0 | over it for 0.08 s |
+| FBKC −2.8 | none at −2.8: each knock takes 1.4° off, down to −11.8 | less timing | −11.8 (5-30, 20.16) |
+| FLKC −2.0 under load | two cells under −2.0, and IAM under 0.5 and no longer being learned (item 492); one cell at −3.8 (item 243) | duty 0; the learned table is wiped | −2.5 (5-17, 20.12) |
+| IAM under 1.0 | 1.0, then 0.5 | less timing at once; under 0.5 also richer | never under 1.0 |
+| **lean under load** | **none** | **nothing** | |
+| duty 0 under boost | this is the answer, not the cause | codes of items 126 and 300 | |
+| coolant over 225 °F | 194, 214, 221, 234 and 239 °F (item 487) | less timing, +10 % fuel, +20 % fuel, air conditioning off, cams parked; **boost stays** | 210 °F |
+
+* **Lean is the one that only you can catch.** At full pedal the fuel is not corrected, the lean code P0171 only looks in closed loop (item 328), and the ECU does not see the wideband.
+* **Hot is next:** the ECU takes timing and adds fuel, but it never lowers boost and sets no code.
+* **The limits fit.** Boost warns 2 psi before the ECU and 1.7 over what 20.19e and g ask for. Coolant at 225 °F comes after the ECU's first steps; over 214 °F the car has never been.
+* **A steady FBKC of −5.0** is a fault code of the knock sensor or the tumble valves (item 300), not knock. The alarm shows both the same way.
+
+Not established: codes are not logged, so "never set" is inferred from the times.
+
+---
+
+## 1720. Every new press of the pedal gets a whole tip-in timing pull again; only inside one press is the second half as deep — **ANSWERS plan row 1715; ADDS to items 224 and 1133; 2027-01-02; SINGLE READER; EMULATION; CAR LOGS**
+
+Trace: `disassembly/analysis/second_tip_in_pull_trace.txt`. Check: `scripts/trace/second_tip_in_pull.py` (6 checks, ALL PASS; `logs` for the car logs).
+
+* **Inside one press:** 23.7°, then 11.9°, then none (3rd gear, 20.19c to f). In 1st gear 29.6, 17.8, 5.9.
+* **Seen on the car:** 600 presses with two timing drops and no knock; the second is 0.50 of the first.
+* **After a lift** the count starts again, however short the lift was. In the logs the first drop is 15° after 0.15 to 0.5 s and 16° after more than 5 s.
+* **A long pull** ends by itself after 0.2 s, and the next is whole again if engine speed still runs away and the plate still opens.
+* **20.19g** halves all of it: 11.9° and 5.9°. That is the lever for jerky on-off driving.
+
+Not settled: nothing is logged with 20.19g yet. To see the term itself: f32 `0xFFFF805C`.
+
+---
+
+## 1725. One lost crank tooth makes one spark 10° late and sets no code; next to a gap in the wheel it is worse — **ANSWERS plan row 1714; CLOSES the open point of item 335; 2027-01-02; SINGLE READER; EMULATION; CAR LOGS**
+
+Trace: `disassembly/analysis/lost_crank_tooth_trace.txt`. Check: `scripts/trace/lost_crank_tooth.py` (11 checks, ALL PASS), `lost_crank_tooth_logs.py` for the logs. Same in stock and 20.19e.
+
+* **26 of the 30 teeth:** one spark (two for one tooth) comes 10° late. The ECU shows 2571 in place of 3000 rpm for a moment. All is right again within 210° of crank.
+* **The other 4 sit next to a gap:** one gives a spark 20° too early, one a spark half a turn out, two lose the position (one after a spark at 128° before top). Then no sparks are set up for 160° to 240°.
+* **No code.** P0336 (`0x06F114`) needs 11 wrong turns in a row, below 3000 rpm; one lost tooth gives one or two. It counts at most two misfires.
+* **Car logs:** no dip that needs a lost tooth in 7.8 million rows. Engine speed does swing 6 to 15 % at tip-in, up as often as down: that is the drivetrain.
+
+What it would look like: engine speed 5 to 14 % low for one row at steady pedal, with normal logged timing. Byte `0xFFFF4192` under 255 shows a lost position only. Not run: the injectors, and a coil that is charging when the position is lost.

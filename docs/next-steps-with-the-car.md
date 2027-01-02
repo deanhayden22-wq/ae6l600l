@@ -85,4 +85,4 @@ After each drive: `python3 scripts/after_a_drive.py "logs/<day>"` gives the shor
 * Learning below load 1.25 (593): takes off nothing more than now.
 * The airflow curve at 8 to 12 g/s (528, 594): the signal itself moved between summer and November. Look at the sensor first.
 
-The stop limits for FBKC and the wideband in step 3, and how to tell noise from knock in step 1, are judgement, not measured on this car.
+The stop limits for FBKC and the wideband in step 3, and how to tell noise from knock in step 1, are judgement, not measured on this car. The ECU has no answer of its own to a lean mixture at full pedal; to boost, knock and heat it has (item 1704).

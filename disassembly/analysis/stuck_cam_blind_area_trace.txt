@@ -1,0 +1,50 @@
+====================================================================================================================
+WHERE A STUCK CAM IS NEVER REPORTED
+====================================================================================================================
+Date           : 2027-01-02 (row 577, corrections item 1603)
+Reference bin  : rom/ae5l600l.bin, AE5L600L 20g rev 20.19e.bin, AE5L600L 20g rev 20.19g.bin
+Method         : scripts/trace/stuck_cam_blind_area.py (map, model, drives): cam maps and limits read from each bin; the monitor 0x090930 as a short model, checked against the whole-program runs of item 764; 105 car logs, 42.2 h with the engine running, pass by pass
+Builds on      : items 140, 204, 764
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 577): at which points does a cam that does not move never set P0011 / P0021, and what does the next cam edit have to keep?
+
+SHORT ANSWER: a cam stuck fully at rest is found on every longer warm drive, with the maps of 20.19e and of 20.19g. A cam that hangs 3 degrees or more off rest is as good as never found in the tune, because the
+cruise targets are only 17 to 20 degrees and the code needs an average gap of over 16.93. Stock found part of those too.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+- OBSERVED, limits: sum 5300 over 313 passes = 16.93 degrees in stock, 20.19e and 20.19g; never under 1300 rpm.
+- OBSERVED, the model: same verdict as item 764 at all eight points compared; its times are 12 to 14 s longer, the run-in that item left out.
+- OBSERVED, cells from 1300 rpm up with a target over the limit: stock Non-Cruise 42 of 252, stock Cruise 40, 20.19e 95, 20.19g 95. In the tune they are two islands:
+    light cruise   load 0.3 to 0.8, 1900 to 3400 rpm, targets 17 to 20
+    boost          load 1.5 and up, 1350 to 4150 rpm, targets 17 to 30
+  Blind in between (load 0.9 to 1.3, targets 10 to 15), and everywhere from 4450 rpm up.
+- OBSERVED, thin cells: 9 cells of the tune are over the limit by less than 1 degree, 17 by less than 2. Most of them are in the cruise island, the rest at load 1.5, the edge of boost.
+- OBSERVED, 20.19e to g: 11 cells lowered (load 1.0 to 1.3, 1600 to 2200 rpm). All were under the limit before, so the blind area is the same.
+- OBSERVED, replay of 105 logs, share of the 33 logs with over 20 minutes warm in which the code would have come:
+    cam hangs at        0      1      2      3      5     10 degrees
+    stock Non-Cruise   30     28     23     22     18      9   of 33
+    20.19e             33     33     31      5      0      0
+    20.19g             33     33     32      7      0      0
+  First code with the cam at rest: middle 4.2 minutes of running, quickest 1.4 (both tune maps).
+- OBSERVED, with the target taken away for 1.5 s once per pedal press (the duty latch of item 140): 33, 33, 31, 2, 0, 0 for 20.19e. The picture does not change.
+- OBSERVED: the real cam follows. In steady driving on 20.19e target minus logged angle has its middle within 0.2 degrees of 0 and 5 to 95 % within -2.0 to +1.6 in the twelve logs printed.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The replay uses the rpm and load of the real drives. With a stuck cam the engine would breathe differently, so load would differ a little.
+- The stock rows use this car's driving with stock's map, Non-Cruise only. Stock also has its Cruise map, with higher targets, so stock finds more than shown (32 of 33 with that map alone).
+- Logs are sampled slower than the 64 ms pass and filled in by straight lines. This makes the target look a little calmer than it is.
+- The duty latch is a fixed stand-in (8 s after the pedal goes down), not its real rule.
+- One cam angle is logged. Which cam it is was not looked at here.
+- Single reader.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.
