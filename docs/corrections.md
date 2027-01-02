@@ -16322,3 +16322,16 @@ Trace: `disassembly/analysis/names_without_address_trace.txt`. Emulation: `scrip
 - **How sure:** this changes names only. What each cell is was settled in the item its comment names.
 - **Kept on purpose:** spare timers, switches that are always 0 or 1, check words of the torque calculation and the area of the anti-theft code. Their address is the only thing that tells them apart.
 - **Lever:** none new.
+
+---
+
+## 873. 131 lookup tables of fuel, closed loop and learning are named after what they move and what they follow (row 673)
+
+Trace: `disassembly/analysis/fuel_table_names_trace.txt`. Emulation: `scripts/trace/emu_fuel_table_names.py` (3 checks, all PASS).
+
+- **Method:** every routine that reads a table ran on random states in which each RAM float carries its own address. The value at the lookup names the cell it came from. Then the looked-up value was changed, and the cells that moved are the effect.
+- **Flat:** 73 tables hold one value in every cell: `0x0AC2A4`, `0x0AC804`, `0x0AD4D0`, `0x0AC2BC`, `0x0AC324`, `0x0AD4EC`, `0x0AD508`, `0x0AC2DC`, `0x0AC2E8`, `0x0AC2F4`, `0x0AC300`, `0x0AC30C`, `0x0AC318`, `0x0AC8C4`, `0x0AC3B8`, `0x0AC3CC` and 57 more. Their input does not matter as shipped.
+- **Changed by the tune:** 0.
+- **Not reached in the runs:** 3: `0x0ACE54`, `0x0ACE60`, `0x0ACE8C`. Their labels say that the input was not measured.
+- **Care:** "moves" is the next cell, not the end effect. Follow that cell before editing a table.
+- **Lever:** none new. No table here was tried on the car.
