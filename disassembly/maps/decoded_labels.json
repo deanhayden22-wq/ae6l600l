@@ -34756,10 +34756,10 @@
    "address": "0x0073F2",
    "kind": "function",
    "name": "crank_gap_decoder",
-   "comment": "Once per tooth: finds the gaps in the crank wheel and keeps the slot number [4165]. [4171] = 1 (cold cranking): a confirmed position is kept without testing the kind of gap again. (item 303)",
-   "trace": "disassembly/analysis/crank_decoder_cold_trace.txt",
-   "item": 303,
-   "cluster": "crank_decoder_cold",
+   "comment": "Once per tooth: finds the gaps in the crank wheel and keeps the slot number [4165]. [4171] = 1 (cold cranking): a confirmed position is kept without testing the kind of gap again. (item 303) One missing tooth is not noticed: 10 degrees late until the next gap, or position lost next to a gap. (item 1725)",
+   "trace": "disassembly/analysis/lost_crank_tooth_trace.txt",
+   "item": 1725,
+   "cluster": "lost_crank_tooth",
    "decoded_name": "crank_gap_decoder"
   },
   {
@@ -37366,10 +37366,10 @@
    "address": "0x06F114",
    "kind": "function",
    "name": "crank_count_p0336",
-   "comment": "P0336 after wrong revolutions in a row. (item 315)",
-   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
-   "item": 315,
-   "cluster": "crank_and_valve_line_tests",
+   "comment": "P0336 after wrong revolutions in a row. (item 315) Needs 11 wrong turns in a row; once per turn. (item 1725)",
+   "trace": "disassembly/analysis/lost_crank_tooth_trace.txt",
+   "item": 1725,
+   "cluster": "lost_crank_tooth",
    "decoded_name": "crank_count_p0336"
   },
   {

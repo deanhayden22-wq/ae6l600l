@@ -3001,7 +3001,8 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000073F2L, "crank_gap_decoder",
             "[DECODED] Once per tooth: finds the gaps in the crank wheel and keeps the slot number [4165]. "
             + "[4171] = 1 (cold cranking): a confirmed position is kept without testing the kind of gap again. "
-            + "(item 303) Trace: crank_decoder_cold_trace.txt (corrections item 303).");
+            + "(item 303) One missing tooth is not noticed: 10 degrees late until the next gap, or position "
+            + "lost next to a gap. (item 1725) Trace: lost_crank_tooth_trace.txt (corrections item 1725).");
         count += labelComment(0x000075DEL, "position_chain_enable",
             "[DECODED] When byte [418C]==0: [418C]:=1, [4193]:=0, [418F]:=0; then tail 0x007886 unless "
             + "[4170]==2. Called from 0x007368 only when [4165] is 0 (r4=0) or 18 (r4=6). Only found store of 1 "
@@ -13552,8 +13553,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [96A4]: 8 V or more and under 3000 rpm. (item 315) Trace: "
             + "crank_and_valve_line_tests_trace.txt (corrections item 315).");
         count += labelComment(0x0006F114L, "crank_count_p0336",
-            "[DECODED] P0336 after wrong revolutions in a row. (item 315) Trace: "
-            + "crank_and_valve_line_tests_trace.txt (corrections item 315).");
+            "[DECODED] P0336 after wrong revolutions in a row. (item 315) Needs 11 wrong turns in a row; once "
+            + "per turn. (item 1725) Trace: lost_crank_tooth_trace.txt (corrections item 1725).");
         count += labelComment(0x0006F1ACL, "scan_test_state",
             "[DECODED] [96A8] test mode engine off, [96A9] engine running. (item 315) Trace: "
             + "crank_and_valve_line_tests_trace.txt (corrections item 315).");

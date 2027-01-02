@@ -10873,7 +10873,7 @@ Trace: `disassembly/analysis/crank_window_trace.txt`. Emulation: `scripts/trace/
 
 * **Unit:** `[4330]` reads 3000.0 at a steady 3000 rpm. The log that item 143 asked for is not needed.
 * **Span:** each value covers 270 degrees and there are four per two turns, so they overlap. A drop lasting one half turn shows at two thirds of its size. The limits of item 331 apply to these averaged values.
-* **Lost tooth:** if the tooth at a window start is missed, one window reads far too low (818 instead of 3000 rpm), because the old start time is used again. Whether the crank decoder stops that first was not run.
+* **Lost tooth:** if the tooth at a window start is missed, one window reads far too low (818 instead of 3000 rpm), because the old start time is used again. The crank decoder does not stop it at 3 of 30 teeth; most teeth change the window by 4 % or not at all (item 1725).
 * **Second set** of windows: only above 8000 rpm, so never used.
 * **Limits:** invented speed traces.
 
@@ -21598,3 +21598,16 @@ Trace: `disassembly/analysis/second_tip_in_pull_trace.txt`. Check: `scripts/trac
 * **20.19g** halves all of it: 11.9° and 5.9°. That is the lever for jerky on-off driving.
 
 Not settled: nothing is logged with 20.19g yet. To see the term itself: f32 `0xFFFF805C`.
+
+---
+
+## 1725. One lost crank tooth makes one spark 10° late and sets no code; next to a gap in the wheel it is worse — **ANSWERS plan row 1714; CLOSES the open point of item 335; 2027-01-02; SINGLE READER; EMULATION; CAR LOGS**
+
+Trace: `disassembly/analysis/lost_crank_tooth_trace.txt`. Check: `scripts/trace/lost_crank_tooth.py` (11 checks, ALL PASS), `lost_crank_tooth_logs.py` for the logs. Same in stock and 20.19e.
+
+* **26 of the 30 teeth:** one spark (two for one tooth) comes 10° late. The ECU shows 2571 in place of 3000 rpm for a moment. All is right again within 210° of crank.
+* **The other 4 sit next to a gap:** one gives a spark 20° too early, one a spark half a turn out, two lose the position (one after a spark at 128° before top). Then no sparks are set up for 160° to 240°.
+* **No code.** P0336 (`0x06F114`) needs 11 wrong turns in a row, below 3000 rpm; one lost tooth gives one or two. It counts at most two misfires.
+* **Car logs:** no dip that needs a lost tooth in 7.8 million rows. Engine speed does swing 6 to 15 % at tip-in, up as often as down: that is the drivetrain.
+
+What it would look like: engine speed 5 to 14 % low for one row at steady pedal, with normal logged timing. Byte `0xFFFF4192` under 255 shows a lost position only. Not run: the injectors, and a coil that is charging when the position is lost.

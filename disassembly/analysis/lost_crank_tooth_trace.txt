@@ -1,0 +1,101 @@
+====================================================================================================================
+ONE LOST CRANK TOOTH: ONE SPARK ABOUT 10 DEGREES LATE, NO CODE; AT FOUR PLACES ON THE WHEEL IT IS WORSE
+====================================================================================================================
+Date           : 2027-01-02 (batch 107, row 1714, corrections item 1725)
+Reference      : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock and 20.19e: the same code and limits [I1]
+Method         : scripts/trace/lost_crank_tooth.py (11 checks, ALL PASS, about 50 s).  Position decoder 0x007110, windows 0x00BB6C, coil driver 0x0471E8, misfire
+                 detector 0x0758DE and P0336 run on a modelled crank wheel.  Each of the 60 teeth of two turns is left out once, at 3000 rpm.
+                 scripts/trace/lost_crank_tooth_logs.py looks for the same thing in the car logs.
+Builds on      : items 233 (coil driver), 303 (decoder), 315 (P0336), 320 (cam pulses), 322, 331 (misfire), 335 (windows)
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1714): does one lost crank tooth cut, retard or set a code, and does the decoder stop the false 818 rpm of item 335?
+
+SHORT ANSWER: It retards one spark by 10 degrees, and that is nearly all.  No code: P0336 wants 11 wrong turns in a row.
+Only 4 of the 30 teeth do more, because they sit next to a gap in the wheel:
+   tooth at 110   the position is lost for 240 degrees of crank: no sparks are set up, then it is found again
+   tooth at 160   half a turn out for 170 degrees: one coil fires 160 degrees after its top dead centre, the next 43 degrees late
+   tooth at 290   one spark 20 degrees too EARLY (39.8 in place of 20), the next 3 late
+   tooth at 330   one spark at 127.6 degrees before top dead centre, one 33 late, then the position is lost for 160 degrees
+The 818 rpm is not stopped by the decoder at 3 of those places.  For the other teeth the window reads 2893 or is not touched.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+  The decoder counts teeth.  It has no check for a missing one: the tooth after a hole of 20 degrees takes the next slot number, so the position is one tooth
+  behind.  A tooth time of 2.0 times the one before does count as a gap (over 1.66), but only in state 2, next to a real gap:
+
+0074E8: D160  mov.l @(0x00766C),r1          ; = 0x000D8AF8 CAL
+0074EA: B08E  bsr 0x00760A
+0074EC: F418  fmov.s @r1,fr4
+
+  At the next real gap the slot is set right by the gap itself (18 or 34), and the 24-step counter jumps to its place.
+
+  P0336 is looked at once per turn (crank list 0x04AA58, steps 0 and 2) and needs the count at the limit 10 before it reports:
+
+06F13A: D518  mov.l @(0x06F19C),r5          ; = 0x000D8A40 CAL
+06F13E: 3022  cmp/hs r2,r0
+06F15E: E000  mov #0,r0                     ; one good turn: the count starts again
+
+  I1  PASS  decoder, windows, coil driver and P0336 are the same in every bin compared
+  B1  PASS  no tooth missing: position right, sparks at 20.1 degrees, windows at 3000 rpm
+  P1  PASS  52 of the 60 teeth: the position is one tooth (10 degrees) late until the next gap in the wheel puts it right, 30 to 180 degrees later
+          tooth 110: position lost; degrees late at the steps [150]; lost after [190], found after [430]
+          tooth 160: half a turn out; degrees late at the steps [170, 180]; lost after [], found after []
+          tooth 290: 10 degrees early; degrees late at the steps [-30, -10]; lost after [], found after []
+          tooth 330: far out, then lost; degrees late at the steps [-150, -130, 30]; lost after [230], found after [390]
+  P2  PASS  position lost for 4 of 60; gone for [160, 240] degrees: no crank steps, so no spark is set up in that time
+  R1  PASS  engine speed [4150] at a true 3000 rpm: lowest 2348, highest 3177; the 52 plain teeth give 2571
+  S1  PASS  52 plain teeth: 50 times one spark and 2 times two sparks 10 degrees late (about 10 instead of 20), the rest right
+          tooth 110: (coil, fired at degrees before its top dead centre) []
+          tooth 160: (coil, fired at degrees before its top dead centre) [(0, -159.9), (2, -22.5)]
+          tooth 290: (coil, fired at degrees before its top dead centre) [(2, 39.8), (1, 16.7)]
+          tooth 330: (coil, fired at degrees before its top dead centre) [(2, -13.3), (1, 127.6)]
+  S2  PASS  the one tooth that makes a spark too EARLY: [[39.8, 16.7], [39.8, 16.7]]
+  W1  PASS  misfire windows: below 1000 rpm for 6 of 60 teeth, 2893 for 50, no change for 4
+          windows (1929.0, 818.0) then 3000: misfires counted 0, rough 0
+          windows (942.0, 1929.0) then 3000: misfires counted 1, rough 0
+          windows (1841.0, 818.0) then 3000: misfires counted 0, rough 0
+          windows (2893.0,) then 3000: misfires counted 1, rough 0
+          windows (2893.0, 3115.0) then 3000: misfires counted 2, rough 0
+          windows (3115.0, 2893.0) then 3000: misfires counted 1, rough 0
+          windows (2940.0,) then 3000: misfires counted 1, rough 0
+  M1  PASS  one lost tooth counts at most two misfires (a code needs 17 in 2000 firings, item 322)
+  C1  PASS  P0336: wrong turns after one lost tooth [1, 2]; wrong turns in a row, then one good -> code: {1: None, 2: None, 5: None, 10: None, 11: ('P0336', 23)}
+          900 rpm, tooth 60: lowest speed shown 771, lost False, sparks off [(0, -2.5)]
+          900 rpm, tooth 110: lowest speed shown 900, lost True, sparks off []
+          900 rpm, tooth 160: lowest speed shown 853, lost False, sparks off [(0, -160.0), (2, -2.5)]
+          900 rpm, tooth 290: lowest speed shown 771, lost False, sparks off [(2, 32.5), (1, 16.7)]
+          900 rpm, tooth 330: lowest speed shown 704, lost True, sparks off [(2, -13.3), (1, 147.5)]
+          6000 rpm, tooth 60: lowest speed shown 5143, lost False, sparks off [(0, 9.7)]
+          6000 rpm, tooth 110: lowest speed shown 6000, lost True, sparks off []
+          6000 rpm, tooth 160: lowest speed shown 5684, lost False, sparks off [(0, -159.8), (2, -38.7)]
+          6000 rpm, tooth 290: lowest speed shown 5143, lost False, sparks off [(2, 39.7), (1, 16.8)]
+          6000 rpm, tooth 330: lowest speed shown 4696, lost True, sparks off [(2, -13.2), (1, 111.2)]
+  ALL PASS
+
+====================================================================================================================
+CAR LOGS
+====================================================================================================================
+  178 files, 7.8 million rows above 1500 rpm (some drives are in two files).  127 different single dips of 6 % or more.  Those looked at come with the pedal
+  moving and swing up as well as down: single peaks are as many (211) as dips (218).  That is the drivetrain swinging, not the sensor (inferred).
+  No dip was found that needs a lost tooth.  Rows are 40 ms apart and the false speed lasts 30 ms at 3000 rpm, so about one in four would be missed.
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+  * Logged timing does not show the late spark: [7E90] is the timing asked for.  The sign is engine speed 5 to 14 % low for one row at steady pedal.
+  * Byte 0xFFFF4192 stays at 255 unless the position was lost, so it shows only the teeth at 110 and 330.
+  * One early spark under high load could knock once.  The knock window is tied to the same step count, so the count for that firing is not to be trusted
+    (inferred).
+  * A dirty or loose sensor that loses a tooth now and then gives no code at all.  Above 3000 rpm P0336 is not judged at all (item 315).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+  * The wheel pattern and the place of the cam pulses are inferred from the code (items 303, 320).
+  * A tooth is fully missing here and the engine turns evenly.
+  * Not run: the injectors in the same case (they use the same step count), and what happens to a coil that is charging when the position is lost.
