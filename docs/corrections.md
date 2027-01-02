@@ -16474,6 +16474,8 @@ Trace: `disassembly/analysis/zero_tables_filled_trace.txt`. Script: `scripts/tra
 
 ## 720. In a press a wrong airflow reading shows only after about a second; a lean first moment points to a late signal, not to a wrong one — **ANSWERS plan row 525; EXTENDS items 690 and 701; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
 
+> **On this car** airflow and pressure come together within 20 ms: item 727.
+
 Trace: `disassembly/analysis/press_wrong_sensor_trace.txt`. Script: `scripts/trace/press_wrong_sensor.py sensor`.
 
 | Error | First 0.3 s | 0.3 to 1 s | 1 to 2.5 s |
@@ -16579,3 +16581,18 @@ Trace: `disassembly/analysis/battery_off_codes_trace.txt`. Script: `scripts/trac
 * **Same result as "clear codes",** which is the better way: learned fuel, IAM and FLKC go in both cases (item 124), but idle air and the throttle zero points only with the battery (item 244).
 * **What stays:** permanent codes in the chip (item 293). They change nothing at the engine.
 * **Not known:** how long the battery has to be off.
+
+---
+
+## 727. On this car airflow and pressure answer a pedal press together, within 20 ms: a late airflow sensor is not what makes a press lean — **ANSWERS plan row 532; CLOSES the open point of item 720; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/airflow_late_in_logs_trace.txt`. Script: `scripts/trace/airflow_late_in_logs.py`.
+
+| Rpm at the press | Presses | Airflow after pressure, middle (half of the presses) |
+|---|---|---|
+| 1500 to 2500 | 76 | 0 ms (0 to 20) |
+| 2500 to 3500 | 175 | 0 ms (0 to 20) |
+| 3500 to 5000 | 111 | 20 ms (0 to 20) |
+
+* **With item 720:** 100 ms would cost 16 % fuel in the first 0.3 s. 0 to 20 ms costs little. A lean first moment is then a matter of tip-in fuel, not of this sensor.
+* **Limit:** both signals could be late by the same time.
