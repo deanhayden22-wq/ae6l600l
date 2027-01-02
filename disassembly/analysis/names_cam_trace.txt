@@ -18,7 +18,7 @@ THE QUESTION (row 223): how does the cam error become valve duty; which "vvt_err
              The table is the same for both cams, and for pedal pressed and released.  The second part is 0 [V4].
   HOLD DUTY  starts at 40 % at every start-up and learns in RAM that is lost at key-off.  It moves only after 63 passes with target and
              position both still and the target above 3 degrees; then 1.2 % of the error part per pass [V5].
-             So there is no integral while the target moves: a wrong hold duty shows as a lasting cam error.
+             "Still" means under 2 degrees per pass, so it also learns while the target sweeps (corrected by item 1140; item 140 had it right).
   THE CELLS  [920C] [9210] [9220] [9228] are coolant factors (1.0), not errors.  The errors are [9184] and [9188].
 
 ====================================================================================================================

@@ -25,7 +25,7 @@ FUEL USE [F1, F2]
 
 SWITCHED OFF OR EMPTY
   Shift-up hint [S1]: complete code (1500..3000 rpm by load), but the gear limit 0x0C1495 is 0, and no code sends the result.
-  SI-DRIVE count 0x015DB6: needs 120 % pedal, so it never counts (read, not emulated).
+  SI-DRIVE count 0x015DB6: needs 120 % pedal, so it never counts (run: item 1134).
 
 STORED CODES [D1]: up to four stored codes go round in frame 0x411, as plain code numbers.
 
@@ -1008,6 +1008,7 @@ LISTING
 
 ==== 0x015672 ====
 CONTRACT   [5DD9]: engine speed under the fuel-cut resume speed plus a band (sent in 0x411; "above" here before was wrong, item 807).
+CONTRACT   [5DD9]: engine speed BELOW the fuel-cut resume range (sent in 0x411; item 1166).
 LISTING
 ; function 0x015672..0x0156CE  46 instructions  rom AE5L600L 20g rev 20.19c.bin
 015672: 2FE6  mov.l r14,@-r15

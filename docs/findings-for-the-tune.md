@@ -51,6 +51,8 @@ After the edit, before the flash: `python scripts/check_tune.py "rom/NEW.bin"` n
 | Cylinder 4 | gets up to 1.05° more timing than the log shows, at 1600 rpm / load 1.0 and 4000 rpm / load 1.8; factory setting (441) |
 | FLKC | one cell at −3.8° inside the IAM window clears the whole learned table and restarts IAM (243) |
 | "Tau Input A Rising Load Activation" (`0x0CD6E6`; now two "Load Rise Fuel" tables) | no load axis: row 2 is normal driving, row 3 is with both tumble valves shut, row 1 is never used (433) |
+| FLKC window | learns only from 1600 to 6400 rpm and load 1.30 to 3.5; knock above that shows in FBKC and in the knock counts, not in FLKC (1155) |
+| "Tau Input A Rising Load Activation" (`0x0CD6E6`) | no load axis: row 2 is normal driving, row 3 is with both tumble valves shut, row 1 is never used (433) |
 | "CL Fueling Target Compensation" | table A (`0x0D14D0`) works, table B (`0x0D1740`) does nothing (345, 356) |
 | Tip-in | the B tables are used, never the A tables (121) |
 | Requested torque | the Sport map and Limit A are used; keep the three SI-DRIVE maps and both limits equal (120). No zeros beyond the first pedal column (385) |
@@ -80,9 +82,11 @@ is 14 % at idle and 1.3 % at full pedal: trims that are off only at idle mean de
 | AFR stuck at 11.14 | the end of the sensor table; the mixture may be richer (239) |
 | timing 0 to 4° for 20 to 60 s after a cold start, FBKC 0 | the cold-start retard; it ends by air used, not by time (464) |
 | AFR exactly 14.70 after a start | a stand-in until the sensor is hot, up to 47 s (248) |
+| AFR stays at 14.70 while driving | can be a stored front sensor code (P0131, P0132, P0134, P0031, P0032): read the codes (1158) |
+| a start right at freezing richer than one at 50 °F | one factory cell, +17 % fuel for three seconds (650) |
 | about 15 % richer for a while after a fuel cut (7 % in 20.19g) | on purpose, while the catalyst recovers (220) |
 | fuel swinging ±3 % once a second at cruise | the front sensor test (254) |
-| timing drops about 15° for one to three rows just after the pedal goes down, FBKC 0 | an anti-shunt term, not knock (224) |
+| timing drops about 15° (half that in 20.19g) for one to three rows just after the pedal goes down, FBKC 0 | an anti-shunt term, not knock (224) |
 | timing drops 7 to 20° with the clutch in and rpm rising | the same kind of term, about 0.9 s (226) |
 | plate stays open half a second after a lift in gear | torque request running down (385) |
 | logged pressure stops at 36.98 psi absolute (about 22.3 psi of boost) | column MAP, SSM id `0x00D`, ends there; id `0x024` already at 18.4 psi of boost. Log f32 `0xFFFF620C` instead (418, 572) |
@@ -225,7 +229,7 @@ Cold intake air takes wastegate duty: 7 % less at 41 F, 13 % at 32 F, and the li
 Cold coolant adds timing at full pedal: 2.1 degrees at 104 F, 3.9 at 68 F, 0 from 122 F (486). In the first 100 s after a cool start 4.9 degrees are missing at part load; that is not knock (486).
 Full wastegate duty is allowed from 68 F coolant. From 140 F the program treats the engine as warm.
 
-Hot coolant: 1.3 degrees less timing at 207 F is normal. From 214 F the ECU adds 10 to 20 % fuel, at cruise too, but it never lowers boost and sets no code (487). Watch the gauge: the program does not back off for you.
+Hot coolant: 1.3 degrees less timing at 207 F is normal. From 214 F the ECU adds 10 to 20 % fuel, at cruise too from about 2800 rpm (1135), but it never lowers boost and sets no code (487). Watch the gauge: the program does not back off for you.
 
 Low boost: a "Target Boost" of 12.5 psi or less on its own gives MORE boost, 18 to 22 psi, because the correction switches off (530). Down to 13.5 psi is fine. Lower needs the 4 / 5 psi threshold and a lower start duty too, or both duty tables at 0.
 

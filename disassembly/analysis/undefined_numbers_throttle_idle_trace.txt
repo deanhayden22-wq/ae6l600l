@@ -25,7 +25,7 @@ FUNCTIONS
 ====================================================================================================================
 
 ==== 0x05149A ====
-CONTRACT   Idle speed floor [8968] while a cam works outside its window; times it in [898C].
+CONTRACT   Idle speed floor [8954]: 0 on a manual car in gear with no fault, else down by 800 to 0 (items 1136, 1164).
 LISTING
 ; function 0x05149A..0x0514E4  37 instructions  rom AE5L600L 20g rev 20.19c.bin
 05149A: 4F22  sts.l pr,@-r15
@@ -697,7 +697,7 @@ LISTING
 ;   pool 0x057118: .long 0xFFFF8D63  RAM
 
 ==== 0x056ED4 ====
-CONTRACT   Starts the plate speed estimate [8D18] from target and position.
+CONTRACT   Starts the plate position filter [8D18] from target and position (items 1113, 1164).
 LISTING
 ; function 0x056ED4..0x056F40  54 instructions  rom AE5L600L 20g rev 20.19c.bin
 056ED4: 2FE6  mov.l r14,@-r15

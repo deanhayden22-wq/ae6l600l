@@ -1,3 +1,4 @@
+LATER: item 956 narrows this (docs/corrections.md): No boost leak and no tired turbo: pressure at equal airflow is the same within 0.5 psi from May to December, and boost climbs as fast in December; wastegate duty itself cannot be used for this
 ====================================================================================================================
 DOES THE TURBO SPOOL THE SAME ALL YEAR?
 ====================================================================================================================

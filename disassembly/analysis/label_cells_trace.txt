@@ -1,0 +1,34 @@
+====================================================================================================================
+EVERY CELL AND TABLE A FUNCTION LABEL NAMES, AGAINST THE CODE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 90 row 901, corrections item 1102)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : none (the labels describe the code of 20.19c)
+Method         : Every [XXXX] and every 0x address in the comment of each of the 4,997 function labels was looked up in the function: addresses the code forms, literals, the ROM lists of pointers it is given, and the functions it calls and is called by. The names found nowhere were looked up again in a run of every function in the emulator, and the rest were read one by one.
+Builds on      : items 105, 448, 1101
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 901): does any function label speak of a cell or table that its function does not touch?
+
+NONE WAS FOUND.
+  Of about 8,500 names, 184 were in none of the places the script looks.
+  Some of those the emulator run does reach.  The rest were read one by one: each is a deliberate mention of something else (an interrupt vector, a caller, a twin function,
+  the end of a range, a stack address, another writer) or an address the code works out.
+
+A FIRST PASS FLAGGED 384.  Two habits of this code explain the other 200, and a future check must know them:
+  lists of pointers   many monitors load one ROM address and read all their cells through the list there (0x063608, 0x063A88, 0x0975xx, 0x0980xx).
+                      A search of the function's own literals does not see those cells.
+  short literals      peripheral registers are loaded as 16-bit constants that the chip extends to 0xFFFFxxxx.
+
+HOW GOOD THE CHECK IS.  With each comment tested on another function (700 records away) 94 % of the names are flagged, so a label on the wrong function would show.
+
+WHAT IT DOES NOT SAY.  That the address is right does not make the meaning right.  Row 903 tests that on a sample.  17 labels sit on addresses the function list does not hold, and were not tested.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/label_cells.py)
+====================================================================================================================
+    4997 function labels; names in their comments: {'near': 199, 'own': 7590, 'NONE': 184, 'callee': 192, 'caller': 231, 'function not in the census': 17, 'list': 93}
+    control (each comment tested on the function 700 records away):
+    4997 function labels; names in their comments: {'NONE': 7943, 'callee': 103, 'caller': 219, 'function not in the census': 17, 'near': 126, 'own': 16, 'list': 16}

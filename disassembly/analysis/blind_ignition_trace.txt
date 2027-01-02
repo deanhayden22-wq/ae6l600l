@@ -1,0 +1,35 @@
+====================================================================================================================
+THE LARGE IGNITION AND KNOCK FUNCTIONS READ BLIND
+====================================================================================================================
+Date           : 2027-01-02 (Batch 97 row 936, corrections item 1133)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 27 functions of 0x03D2FC to 0x0463BA given to three readers who had only the listing and the ROM numbers; then compared with label and trace.  The points called wrong that touch a logged value or a cell to log were run here; the rest is from the bytes
+Builds on      : items 1132, 148, 156, 157, 224, 226, 411, 532, 903
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 936): the same test for spark timing and knock.
+
+THE RULES STAND.  17 of 27 agree completely, among them base timing, the sum of logged timing, IAM, when FBKC and FLKC may act, and the knock limit.
+SIX HAD ONE WRONG SENTENCE.  Three matter for reading a log:
+  0x04438C  While IAM is being learned, a knock from 0 shows as -1.4 in FBKC, then -1.05, -0.7, -0.35, 0 in four passes.  Item 903 said -1.05 at once.
+  0x0463BA  [8290] is not the last FLKC step; as tuned nobody writes it.  Do not log it.
+  0x043D68  The knock window is 35 degrees up to 3600 rpm, 40 at 4000, 45 at 4400, 50 from 4800, not 35 up to 4000.  And the knock counters [81AD]..[81B0] miss a knock on the very next
+            firing (known since item 532; two pages still said they miss none).
+  The other three touch nothing that runs: a timing cap in 0x03F00C that two headlines still called live (it needs 200 C coolant, item 226), a fixed gain of 5, and the switched-off knock probe.
+FOUR WERE THIN: the tip-in timing pull (0x04209A) counts its rises: by the amounts listed in fn_042506_trace.txt the second pull in a window is about half the first and the third nearly nothing;
+  the idle timing balance needs all four cylinders ready and under 2000 rpm; the tank vent output; the knock probe.
+ALSO FIXED: two lines on the tables 0x0ADDE0 and 0x0AE488, which scale the target of the cold-start retard, not its step; the old note that the second knock limit is reached in quiet running (never).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_ignition.py)
+====================================================================================================================
+    K1 PASS FBKC while IAM is learned: a knock from 0 shows -1.4 (not -1.05), from -2.0 it goes to -3.05; then [-1.05, -0.7, -0.35, 0.0]
+    K2 PASS [8233] keeps its old value while the knock steps are not allowed ([8234] = 0)
+        cell and [8290] (77 before): knock (-2.01, 77.0), quiet (-0.75, 77.0), [970E] = 1 (-1.0, 77.0), knock with a knock advance of 150 (-2.01, -1.4)
+    K3 PASS [8290] is NOT the last FLKC step: as tuned nobody writes it.  Any [970E] other than 0 blocks the step
+    K4 PASS three knocks, two of them on firings right after each other: the counters [81AD]..[81B0] count 2
+    K5 PASS knock window in degrees by rpm: {3000: 35.0, 3600: 35.0, 3800: 37.5, 4000: 40.0, 4400: 45.0, 4800: 50.0, 6000: 50.0}
+    ALL PASS 5

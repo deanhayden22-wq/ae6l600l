@@ -18,7 +18,7 @@ ANSWER: no hidden condition.  One thing to know when reading the raw bytes:
   The live counts 0xFFFF9FD1..9FD4 are already in cylinder order 1, 2, 3, 4 [C1].
   A window counts when it is marked now ([A186]), or was marked as a candidate ([A170]) and is not cleared by both later checks ([A173] and [A171]) [C2].
   Every one adds to the total too [C3].
-  After start the crank pattern learning waits 31 steps of two turns, 62 turns [C4, C5].
+  A round of the crank pattern learning lasts 31 steps of two turns, 62 turns [C4, C5] (not a wait: item 1145).
   Same in all three bins [C6].
 
 ====================================================================================================================

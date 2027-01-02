@@ -1,0 +1,47 @@
+====================================================================================================================
+THE LARGE BOOST, NETWORK AND CRUISE FUNCTIONS READ BLIND
+====================================================================================================================
+Date           : 2027-01-02 (Batch 99 row 942, corrections item 1141)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 43 functions of 0x01229E to 0x01FE46 given to three readers who had only the listing and the ROM numbers; then compared with label and trace.  What they called wrong was run here again; the additions marked (read) were only read by them
+Builds on      : items 126, 146, 252, 287, 332, 333, 348, 420, 656
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 942): the same blind test for boost, messages, cruise control and load.
+
+BOOST AND LOAD STAND: wastegate duty 0x013D58, its P and I parts 0x013B98, engine load 0x01FE46, air flow and pressure.  27 of 43 agree completely.
+WRONG IN ONE POINT:
+  0x012B16  Front sensor heater: warm, it is a loop on the sensor's resistance with target 31 ohm.  At 20 ohm (too hot) its duty is 0, also with a good battery [B1].
+  0x013534  [5C75] says "do not judge the motor lines now", at 20 of 24 on-time or more; it is not a motor line [B2].
+  0x015AD2  The indicator bit of frame 0x600 comes on after 20 passes with speed, rpm AND load all under their limits; the old trace said outside [B3].
+  0x017AB8  A silent cruise unit is counted without the unit too, only not stored [N1].
+  0x018DC0  Cruise speed is updated every 4th call (32 ms), not every 2nd [N3].
+  0x019720  The extra cruise step repeats while road load is over the integral by more than 8; no jump of the target is needed [N4].
+  0x01AB1A  [6158] is the climb after one resume press; no button is held [N5].
+  0x01CF80  [61FC] is half of highest plus lowest pressure since the last call, not a mean of samples [N8].
+THIN: 0x01229E (the pedal cut of the A/C compressor needs 2 s of running first [B4]); 0x017F1C (at low battery two sender bytes read 1 [N2]); 0x01B828 (ramps of the cruise target:
+  up 2 and then 0.2 km/h per pass, down 3 per 16 passes [N6]); the reason lists 0x01C32C, 0x01C578, 0x01C7DE (two more bits; resume without a set speed gives [61CD] = 0x08 [N7]);
+  0x0153D0 and 0x01511C (when the dash shows a code; a second torque byte [5DB4]; both read), 0x01E816 (read).
+
+WHY CRUISE DROPPED OUT: a brake drop leaves [61CC] = 0x40 and [20DA] = 0 [N7].  [20DA] only tells why the MAIN SWITCH was refused.  CLAUDE.md names [20DA] for both; that page is
+Dean's, so it is left for the owner to change.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_boost_cruise.py)
+====================================================================================================================
+    N1 PASS silent cruise unit, no unit fitted: counts and fault byte after 70 passes (70, 70, 0); on the first pass with the unit byte set: 1
+    N2 PASS bytes [5F95]..[5F9A]: battery at 8 V [1, 1, 0, 0, 0, 0], frames lost [0, 0, 0, 0, 0, 0]
+    N3 PASS cruise speed changes on calls [4, 8, 12, 16]
+    N4 PASS step [6098] with road load 12 and the integral at 0, 3, 6, 3.9, 4.1, target unchanged: [0.6, 0.6, 0.0, 0.6, 0.0]
+    N5 PASS [6158] after one resume press, no button held, set speed 110, car at 80, 95, 107, 108 km/h: [1, 1, 1, 0]
+    N6 PASS cruise target going up [82.0, 82.2, 82.4, 82.6, 82.8]; going down by pass 1, 17, 33: 97.0, 94.0, 91.0
+    N7 PASS [61CC] [61CD] [61CE] and [20DA]: {'brake': (['40', '00', '00'], 0), 'resume with no set speed': (['00', '08', '00'], 0)}
+    N8 PASS [61FC] from extremes 300 and 500 with 410 now: 400; both extremes restart at [410, 410]
+    B1 PASS heater duty after 60 passes by sensor resistance in ohm (target 31): {20.0: 0.0, 31.0: 40.0, 45.0: 75.0}
+    B2 PASS [5C75] by motor on-time of 24: {0: 0, 10: 0, 19: 0, 20: 1, 24: 1}
+    B3 PASS indicator bit comes on at pass (0 = never), count left: 80 km/h (21, 0), 130 km/h (0, 20)
+    B4 PASS pedal to 90 %: cut timer [5BDA] (0 = cut starts) with the compressor on for 5, 20, 40 passes of 64 ms: {5: 501, 20: 501, 40: 0}
+    ALL PASS 12

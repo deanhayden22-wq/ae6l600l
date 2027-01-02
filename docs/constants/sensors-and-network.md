@@ -1284,6 +1284,25 @@
 | `[6BD0]` | p050a_low_rpm_sum |
 | `[6BD4]` | cold_idle_low_ms |
 | `[6BD8]` | p050a_idle_low_ms |
+| `[6B34]` |  |
+| `[6B38]` |  |
+| `[6B3C]` |  |
+| `[6B40]` |  |
+| `[6B44]` |  |
+| `[6B48]` |  |
+| `[6B4C]` |  |
+| `[6B50]` |  |
+| `[6B54]` |  |
+| `[6B58]` |  |
+| `[6B5C]` |  |
+| `[6B90]` |  |
+| `[6BC0]` |  |
+| `[6BC4]` |  |
+| `[6BC8]` |  |
+| `[6BCC]` |  |
+| `[6BD0]` | p050a_idle_good_ms |
+| `[6BD4]` |  |
+| `[6BD8]` |  |
 | `[6BDC]` | timing_under_reference_time |
 | `[6BE0]` | p050b_timing_over_ms |
 | `[6C40]` | second_chip_fault_looks |

@@ -1,0 +1,39 @@
+====================================================================================================================
+THE MEDIUM INJECTOR TIME AND IGNITION FUNCTIONS READ BLIND
+====================================================================================================================
+Date           : 2027-01-02 (Batch 101 row 950, corrections item 1149)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 20 functions of 0x03C82E to 0x043368 given to one reader who had only the listing and the ROM numbers, then compared with label and trace.  What did not agree was run here, except the two additions marked (read)
+Builds on      : items 104, 225, 226, 227, 242, 253, 423
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 950): is a description wrong in the medium-size injector time and ignition functions?
+
+AGREE (13): 0x03C972 0x03CBB4 0x03CFDA 0x03D0B8 0x03D708 0x03ED56 0x03FACE 0x03FBBC 0x0409C0 0x041A7E 0x042368 0x0430DC 0x043368.
+
+WRONG (1 label)
+  0x042A78  idle cylinder balance: the 5 s counts from the last change of the switch bit, not from when the idle conditions began [I1].
+            With a steady switch, balancing starts on the first pass the engine idles under 850 rpm.
+
+INCOMPLETE (6)
+  0x041E00  item 104 asked for a log to see whether another unit's request makes the timing stabs after a shift.
+            The permit [5DD8] is always 0 on a manual car [I5, I6]: it cannot.  The clutch-lift pull (item 226) and the tip-in pull (item 224) remain.
+  0x042F48  the stored timing term [322C] (at most 1 degree) is added for the first 0.3 s of a phase at any IAM from 0.6 [I4].
+  0x03EEB2  the clutch-lift request also ends with the pedal still closed once the pull itself has ended [I3].
+  0x03C82E  a second way into the gearbox cut exists [I2]; the messages it needs never come on this car (item 807).
+  0x03E8DC  spark or no spark in cranking is decided at one of six crank steps only (read).
+  0x03E54C  a tank pressure sensor fault also holds the second leak-test output off (read).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_medium_ignition.py)
+====================================================================================================================
+    I1 PASS idle balance gate on the FIRST pass the idle conditions hold, by passes since the switch bit changed: {600: 0, 625: 0, 626: 1, 3000: 1}
+    I2 PASS gearbox message 3: [5E68] -> (cut asked, firings of eight kept), at 5 % and 900 rpm: {0.5: (0, 8.0), 1.5: (1, 0.0)}
+    I3 PASS clutch lift request [7EEC] with the pedal closed and rpm no longer rising, by [7EED] = pull still running: {1: 1, 0: 0}
+    I4 PASS term [80B8] with a kept advance of 0.8, by (IAM, count since [7BE2] came on): {(0.5, 10): 0.0, (0.5, 60): 0.0, (0.7, 10): 0.8, (0.7, 60): 1.0, (1.0, 10): 0.8, (1.0, 60): 0.0}
+    I5 PASS asked retard [803C] with the permit [5DD8] = 1 forced: -12.74; the permit is never given on a manual car (0x014EB6)
+    I6 PASS permit [5DD8] after 0x014EB6 on a manual car: 0
+    ALL PASS 6

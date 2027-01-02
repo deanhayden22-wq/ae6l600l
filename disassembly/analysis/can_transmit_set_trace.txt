@@ -63,7 +63,7 @@ THE QUESTION (analysis-plan Batch 7 row 8): what the ECU broadcasts (item 133).
      unit.  0x600 byte 1-2 is injector channel 0's open time ([7D94], item 114) times engine speed: a fuel-flow
      signal, the shape a trip computer needs, with coolant and a counter beside it.  0x601 sends atmospheric and
      manifold pressure and IAM.  Bit 1 of 0x600 byte 6 ([5D84], 0x015AD2) is 1 only when a count [5D24] runs out
-     while speed [65FC], engine speed and load [63F8] are outside the windows of records 0x0AAA0C / 0x0AAA20 and
+     while speed [65FC], engine speed and load [63F8] are all UNDER the limits (item 1141) of records 0x0AAA0C / 0x0AAA20 and
      0x0C1590 and [5FCA] != 1: not identified (bytes; its count logic was not emulated on its own).
   4. The packers only read the inputs and write the buffers; no calibration a tune edits is read except the
      unedited constants above.  Whether other code reads the buffers back was not searched.

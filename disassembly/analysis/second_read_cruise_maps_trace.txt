@@ -1,3 +1,4 @@
+LATER: item 924 narrows this (docs/corrections.md): Under 14 km/h with the pedal closed the idle-speed term `[7F74]` moves timing by +4.6 to -8.2 degrees; with it the coasting rule fits 94 % of rows instead of 26 %, and it shows the tumble valves read as shut
 ====================================================================================================================
 SECOND READING: WHEN THE CRUISE MAPS ARE USED
 ====================================================================================================================

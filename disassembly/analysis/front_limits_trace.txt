@@ -1,0 +1,51 @@
+====================================================================================================================
+LIMITS ON THE FRONT PAGES, EACH RUN JUST UNDER AND JUST OVER
+====================================================================================================================
+Date           : 2027-01-02 (Batch 97 row 934, corrections item 1135)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : whole program with the simple car around it; the one value is held just under and then just over the quoted limit, everything else the same; the output is read after 2.5 to 33 s
+Builds on      : items 1101, 1131, 487, 116, 151, 223, 358
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 934): item 1101 checked the NUMBER of every limit.  Is the DIRECTION right: above or below, more or less?
+
+NONE IS REVERSED.  Run just under and just over, in the whole program:
+  launch limiter: on at 7.9 km/h, off at 8.2; cuts at 4050 rpm, not at 3950        rev limit: cuts at 6750, not at 6650
+  parked rev limit: cuts within 33 s at 5700 rpm, not at 5500                      P0108: set at 36.7 psi absolute, not at 36.3
+  radiator fan: on from 95 C coolant                                               Cruise maps: on at 44 g/s, off at 51
+  hot engine: +10 % fuel from 101 C, +20 % from 105 C                              fuel learning: only under 70 C intake air, and only from 75 to 95 C coolant
+  wastegate duty: less in air under 50 F, full from there up; half at 15 C coolant, full from 20 C
+  timing: more in coolant under 50 C, nothing from there up; less in air over 50 F, nothing below
+
+ONE THING ADDED.  "Extra fuel from 214 F, at cruise too" needs about 2800 rpm with the throttle some 12 degrees open (item 487 had this, the front page had not).  At 2800 rpm with a small throttle
+  opening nothing was added within 4 s; at 3200 rpm it came.  It also waits until the engine has run about 12 s in this model.
+
+NOT RUN HERE, direction taken from their own items: tip-in's 0.85, the cam follow limits, the boost cut, fuel after a rev cut, the flash voltages, the cold-start retard's 70 C.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/front_limits.py)
+====================================================================================================================
+    PASS fan          20.19c: fans 1st step from 95 C coolant                 at 94.5: 0   at 95.5: 1
+    PASS hot          extra fuel from 214 F = 101 C coolant, at cruise too    at 100.5: 0   at 101.5: 0.1
+    PASS hot2         20 % from 105 C                                         at 104.5: 0.1   at 105.5: 0.2
+    PASS air duty     50 F air: no duty taken from there up                   at 5: 66.378   at 11: 71.129
+    PASS air duty+    same, 11 against 25 C                                   at 11: 71.129   at 25: 71.129
+    PASS cold duty    full duty from 68 F = 20 C coolant                      at 15: 35.564   at 20.5: 71.129
+    PASS cold duty+   same, 20.5 against 80 C                                 at 20.5: 71.129   at 80: 71.129
+    PASS cold spark   cold coolant adds timing under 122 F = 50 C             at 45: 18.367   at 50.5: 17.313
+    PASS cold spark+  same, 50.5 against 80 C                                 at 50.5: 17.313   at 80: 17.313
+    PASS air spark    warm air takes timing from 50 F = 10 C up               at 9: 18.756   at 20: 17.701
+    PASS air spark-   same, 0 against 9 C                                     at 0: 18.756   at 9: 18.756
+    PASS launch       launch limiter under 8.05 km/h: cut at 4000             at 7.9: 1   at 8.2: 0
+    PASS rev          rev limit 6700                                          at 6650: 0   at 6750: 1
+    PASS launch rpm   launch limiter cuts at 4000                             at 3950: 0   at 4050: 1
+    PASS cruise air   Cruise maps end at 50 g/s                               at 44: 1   at 51: 0
+    PASS learn        fuel learning only under 70 C intake air                at 69: 1   at 71: 0
+    PASS learn hot    fuel learning stops at 95 C coolant                     at 94: 1   at 96: 0
+    PASS learn cool   fuel learning only from 75 C coolant                    at 74: 0   at 76: 1
+    PASS parked       parked rev limit: after 30 s at 5600, not under         at 5500: 0   at 5700: 1
+    PASS MAP code     P0108 from 36.48 psi absolute                           at 36.3: 0   at 36.7: 1
+    ALL PASS 20

@@ -1,3 +1,4 @@
+LATER: item 333 completes this (docs/corrections.md): Cruise buttons: a tap is 1 mph, a hold takes the speed at release, and a blinking CRUISE lamp means the ECU refused the main switch
 ====================================================================================================================
 WHY CRUISE CONTROL SWITCHED OFF: THE ECU WRITES THE REASON DOWN, AND IT CAN BE READ
 ====================================================================================================================
@@ -24,11 +25,12 @@ THE QUESTION (row 92): what is the full list of reasons?
                  0x08   cancel [5FCF]
                  0x01   monitor [616A]
          [61CD]  0x10   gear not 2 to 6, rpm 6600 or more, or rpm change limit
-                 0x08   speed under 32 km/h (20 mph) or outside the range
+                 0x08   speed under 32 km/h (20 mph) or outside the range; for RESUME also: no set speed stored (item 1141)
                  0x40   main permit [5FD2] = 0
                  0x02   driver on the pedal for 75 s ([616F])
                  0x01   speed away from the set speed for 75 s ([6170])
          [61CE]  0x80   another unit asks for less torque ([5FB5], item 221), or [5F97], [5F98], [5F99]
+                 0x02   the other unit asks to stop ([5F00] and [5F40], item 1141)
                  0x01   monitor [616D]
      The 75 s are 9375 passes of 8 ms (items 132 and 153).
   2. MAIN SWITCH REFUSED: kept byte [20DA] [B1]
@@ -36,7 +38,8 @@ THE QUESTION (row 92): what is the full list of reasons?
          0x40  neutral switch code [971D]                              0x08  trouble-code condition [AD44], or 0x029B40
          0x20  [6168]                                                  0x10  [6167]
      These bits are only added.  They are cleared by the first-start set-up 0x01C036 (called by 0x048732), so [20DA] still tells the reason on a later day (code read).
-  3. Engine stopped, main switched off and a few message causes go to other bits in 0x01C2A0 (code read, not run).
+  3. Engine stopped, main switched off and a few message causes go to other bits in 0x01C2A0 (run: item 1134):
+         [61CC] 0x04 ignition going off   [61CE] 0x20 frame 0x512 lost or [6068]   0x04 frame 0x520 bit or frames disagree   0x08 / 0x10 two bits of frame 0x514   [61D0] 0x02 [5E97] = 2
   4. READING.  RAM bytes 0xFFFF61CC..0xFFFF61D0 and 0xFFFF20DA.  The ECU's own scan-tool table also has them as entries 0x133..0x136, 0x1BA and 0x13A.
 
 A READ HELPS only if cruise control drops or refuses: then read these six bytes before switching off.

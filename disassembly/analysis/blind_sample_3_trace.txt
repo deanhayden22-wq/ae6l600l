@@ -1,0 +1,65 @@
+====================================================================================================================
+TWENTY LARGE FUNCTIONS READ BLIND
+====================================================================================================================
+Date           : 2027-01-02 (Batch 95 row 927, corrections item 1130)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the sample on 20.19c; the key-off sequence on all 22 files
+Method         : 20 functions drawn at random (seed 20270102) from the 210 of over 130 instructions in 0x02E000 to 0x06FFFF; 18 read by four separate readers who had only the listing and the ROM numbers; then compared with label and trace. The one that differed was run with its two callers at their own rates.
+Builds on      : items 1104, 1113, 222
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 927): items 1104 and 1113 read 60 small and middle functions blind.  Are the labels of the large ones, which carry the formulas, right and complete?
+
+14 OF 18 AGREE, among them the fuel cut delay ladder (0x03AF88), the retard at the end of a fuel cut (0x041BE4), the spark driver (0x0471E8), the minimum idle air (0x050720) and the
+   exhaust temperature estimate (0x036848).  The readers named the same inputs, the same calibration numbers and the same polarity without seeing the labels.
+ONE WAS WRONG.  0x061294, the tumble valves after key-off.  The trace of item 222 said "for at most 50 counts".  The ROM says the reverse: cmp/gt r6,r2 at 0x0612B8 with r6 = 50, then bf/s to the
+   exit, so it starts only when the count [9122] has PASSED 50.  Run: key off, 0.2 s of nothing, closing at 35 % for 0.4 s and at 15 % for 2.8 s, opening at 25.1 % for 0.2 s, done after 3.6 s [V1 V2 V3].
+   The same in all 22 files [V4].  Key back on within 0.1 s: it never starts [V5].  It happens with the engine off, so no fuel, timing or boost answer changes.
+TWO WERE THIN.  0x030F02: the third transient term is always 0, and a falling value weighs 15 times a rising one.  0x042506: the label now gives the formula.
+ONE HAD NO LABEL.  0x04F368: runs the twelve parts of the torque request in their self-test modes.
+
+TWO SET ASIDE.  0x04E476 and 0x04EC06 turned out to be access-lock code, which stays undescribed on purpose.
+
+WITH ITEMS 1104 AND 1113: 78 functions read blind, 2 labels wrong, 6 incomplete or missing.
+
+LIMITS.  The comparison of a reading with a label is a judgement.  The interrupt lock and the message call 0x00DCE4 were stubbed in the run.  That the ECU keeps its supply for the 3.6 s was not checked.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_sample_3.py)
+====================================================================================================================
+    210 functions of that size, 20 drawn, 18 read, 3966 instructions
+      0x030F02 transient_fuel_terms               INCOMPLETE: the third term is always 0
+      0x03110C transient_multiplier_seed_decay    same
+      0x032B5E afc_hi_bound_select                same
+      0x033DBE write_77F4_always_0                same
+      0x036848 exhaust_temp_estimate              same
+      0x03AF88 rpm_banded_count_threshold_ladder  same
+      0x03DE6E sched_mask_change                  same
+      0x041BE4 cut_exit_retard_8028               same
+      0x042506 tip_in_pull_run                    INCOMPLETE: label names no numbers (they are in fn_042506_trace.txt)
+      0x043FE0 knock_estimator_reset              same
+      0x0471E8 spark_driver_step                  same
+      0x04E476 (access-lock code, set aside)      
+      0x04EC06 (access-lock code, set aside)      
+      0x04F368 torque_request_self_test_run       NO LABEL: the self-test run of the torque request parts
+      0x050720 min_idle_air_target_and_slew       same
+      0x054640 idle_air_drift_sample              same
+      0x05A26E request_byte_8E68                  same
+      0x05BB38 wake_timer_next_wait               same
+      0x061294 tgv_key_off_sequence               WRONG: it starts only after 50 counts of key-off, not "for at most 50"; and the closing step was left out
+      0x06EA58 cam_rest_mon_cam_still             same
+      ms after key-off, duty %, direction [90BB], running [90C0], done [90BF], count [9122]
+        (0, 15.0, 1, 0, 0, 1)
+        (200, 35.0, 0, 1, 0, 51)
+        (584, 15.0, 0, 1, 0, 147)
+        (3392, 0.0, 0, 1, 0, 255)
+        (3400, 25.1, 1, 1, 0, 255)
+        (3592, 0.0, 1, 0, 1, 255)
+    V1 PASS nothing moves until the count [9122] has passed 50; first drive 200 ms after key-off
+    V2 PASS the order of duties is [35.0, 15.0, 0.0, 25.1]
+    V3 PASS then done, motor at 0, at 3592 ms
+    V4 PASS the same in 22 of 22 files
+    V5 PASS key on again after 100 ms: the sequence never starts
+    ALL PASS 5

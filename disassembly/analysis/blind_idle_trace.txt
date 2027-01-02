@@ -1,0 +1,40 @@
+====================================================================================================================
+THE LARGE THROTTLE, IDLE AND FAN FUNCTIONS READ BLIND
+====================================================================================================================
+Date           : 2027-01-02 (Batch 97 row 937, corrections item 1136)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 36 functions of 0x047018 to 0x058CA4 given to four readers who had only the listing and the ROM numbers; then compared with label and trace.  What they called wrong was run here again, except the peak rule of 0x054CA2 and the fan test modes, which the reader ran
+Builds on      : items 1132, 1133, 235, 236, 246, 256, 154, 412
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 937): the same test for throttle, idle, fuel pump and fans.
+
+THE RULES STAND: the idle target and its floors, the idle air sum, its learning, its feedback, the fuel pump levels and the torque rise limits.
+FIVE HAD ONE WRONG SENTENCE:
+  0x058CA4  Fans while coasting (90 C coolant, over 1100 rpm, over 20 km/h) come on at once and go off at once.  The 2 s are the least time since the LAST coast, not a wait.
+  0x057FCC  Rear sensor heater: the warm-up steps are skipped when the coolant kept at the last stop is less than 5 C over the start coolant, or under it.  The page said "within 5 C".
+            So on the first start after a battery disconnect (kept value -40) the heater runs at 30 % and not near 100 %: the rear sensor warms slower that once.
+  0x05604E  The plate is pressed shut at key-off under 200 rpm, not 300.
+  0x04B358  The kept throttle list stores the readings of its LAST entry, not the first, and one lasting cause fills all ten places in ten passes.
+  0x054CA2  Anti-stall air: the peak is taken on one pass only, then it fades.  Limits unchanged.
+SEVEN WERE THIN.  Worth knowing: an after-start idle floor of 650 rpm in [8950] that fades in about 5 s; byte [8A9D] is always 1 on a manual car (an open question of idle_speed_trace.txt);
+  after a memory loss the slow idle air value learns 50 times faster at its first step; a coil already charging still fires after a cut.
+
+LEFT OUT: seven plain call lists, three functions read in item 1130, and the access-lock code.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_idle.py)
+====================================================================================================================
+    T1 PASS kept throttle list: one lasting cause fills all ten places in ten passes, and the readings are those of the LAST entry: [1.0, 2.0, 3.0]
+    T2 PASS the second set is stored once, at the first pass with [2508] = 1, also without a cause
+    T3 PASS after-start idle floor [8950]: 650 rpm in the start, held 93 passes, 0 after 758 passes
+    T4 PASS byte [8A9D] is always 1 on a manual car
+    T5 PASS fans on full while coasting: on at pass 2 after a long time on the pedal, off at pass 1, and 33 passes when the last coast ended 30 passes ago (32 ms each)
+        duty at a 20 C start by kept coolant {-40.0: 29.6, 0.0: 29.6, 20.0: 29.6, 24.0: 29.6, 26.0: 98.8, 90.0: 98.8}  at -20 C coolant 0.0
+    T6 PASS rear sensor heater: the warm-up steps are skipped whenever the kept coolant is less than 5 C over the start coolant, also when it is far under it (-40 after a battery disconnect)
+    T7 PASS the "still turning" flag [8CCC] of the plate sequence clears under 200 rpm, not 300: {800.0: 1, 299.0: 1, 250.0: 1, 205.0: 1, 199.0: 0}
+    T8 PASS slow idle air value: first learning goes by 0.100 of the gap per step, later by 0.002
+    ALL PASS 8

@@ -325,7 +325,7 @@ RAM CELLS (writer decoded here unless a trace is named)
 ;   0xFFFF20F4  rec   kept record subtracted from the sensor cell [44B4] and added to the plate target: default
 ;                     10.384, stored within 9.355 .. 20.645                        0x01DC28 01DC30; 0x01DC9E 01DDEC
 ;   0xFFFF20FC  rec   its twin for [44B8] (same default and bounds)                0x01DC28 01DC46; 0x01DC9E 01DDFC
-;   0xFFFF2138  rec   kept record: upper limit of the motor target, default 105.616, never stored above it
+;   0xFFFF2138  rec   kept record: upper limit of the motor target, default 105.616; a learning step can store more (item 1158)
 ;                                                                                  0x01E77C 01E782; 0x01EACA 01EB4E
 ;   0xFFFF2150  rec   kept record: limit of the [8CA5] override arm, default 22.0  0x01EC2A 01EC3C; 0x01F148 01F162 / 01F1F0
 ;   0xFFFF4144  f32   coolant temperature from the ADC word: the source of [6350]  0x00658C 0065C2
@@ -1323,7 +1323,7 @@ LISTING
 CONTRACT   void; GBR = 0xFFFF87A8 inside, restored.  Writes [87CC], bytes [87E0] [87E1] [87E2] [87D8], [87A8], and
            [87D0] only when the limiter is active.
 MECHANISM  S = [87E8] + [88EC] + [8A14] + [8A40] + [8A50] + [8AFC] + [8B5C] + [8B60] + [345C] + [8BF4] + [8B14] + 0.0
-               (twelve fadd in that order, each rounded toward zero)
+               (eleven fadd in that order, each rounded toward zero)
            [87E0] = 1 if [7D68] >= 110; = 0 if [7D68] < 100; else unchanged.     [87E1] = 0
            [87E2] = 1 if [6624] >= 11000; = 0 if [6624] < 10000; else unchanged
            lim = [65FC] >= 255 and [6350] >= 119 and s8 [64F6] == 0 and [87E0] == 1 and [6364] >= 119 and [87E2] == 1

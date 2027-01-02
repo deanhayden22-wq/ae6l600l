@@ -1,0 +1,77 @@
+====================================================================================================================
+THIRTY RANDOM FUNCTIONS OF SENSORS, BOOST, THROTTLE, IDLE AND CAMS, READ WITHOUT THEIR LABELS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 92 row 912, corrections item 1113)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : every bin in rom/ for 0x057492; 20.19c for the rest
+Method         : 30 of the 659 labelled functions of 0x020000..0x02DFFF and 0x047000..0x06FFFF with 15 to 100 instructions were drawn with a fixed seed. The listings were read without names, then the labels were opened. One was wrong, so the other labels of the item it came from (427) were checked against the older traces of the same code. What differed was run in the emulator.
+Builds on      : items 120, 139, 282, 427, 1104
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 912): how many labels are wrong in the code for sensors, boost, throttle, idle and cams?
+
+IN THIS SAMPLE ONE OF 30.  30 functions, 1,462 instructions: 28 readings said the same as the label, one label was wrong, one left something out.
+With items 1104 and this one together: 1 wrong in 60.
+
+THE WRONG ONE  0x057492 was called a step help that bumps the I term of the throttle motor.  It does the opposite: it sets the I term to 0.
+  When: the target moved by more than 10 counts in one step and is now on the other side of the spring's rest position, or on it.
+  Two older traces (items 139 and its second read) had this right.  Item 427 went through the code for its constants and wrote a new, shorter and wrong label.
+
+THREE MORE FROM ITEM 427  (its other throttle and idle labels were compared with the older traces)
+  0x05703C  was a plate speed estimate; it is a filter on the plate POSITION.  Plate held still at 1000 counts: [8D18] = 5189, not 0.
+  0x05763E  was said to change the base [8D32]; it only reads it and writes the I part of the command, [8D34].
+  0x05149A  was said to write the cam idle floor [8968]; it writes [8954], another floor, always 0 as shipped.
+  Completed: 0x056ED4, 0x05721E, 0x057738, and the cells [8D18], [8D1A], [8D34], [8954].
+
+LEFT OUT BY ITS LABEL  0x02BF54 (the count behind P0606) also sets the good mark [6C46] after 251 good calls.
+
+FOR THE TUNE  nothing changes: no table or number was described wrongly on the pages.
+
+LESSON  a label written later is not always better.  The labels of other items that went over already traced code should be compared with the older traces.
+
+LIMITS.  The same reader has worked on this ROM all night.  Functions over 100 instructions were not drawn.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_sample_2.py)
+====================================================================================================================
+    659 labelled functions of that size, 30 read, 1462 instructions
+      0x020580 latch_hold_counter_20580           same
+      0x021D7C front_o2_lambda_start              same
+      0x022636 supply_volts_mean                  same
+      0x022CB6 device_bit1_to_65A9                same
+      0x023016 speed_history_shift                same
+      0x026410 unused_block_conditions            same
+      0x027C20 adc_self_test_start                same
+      0x02A6A0 ecu_test_p060a                     same
+      0x02BF54 second_chip_fault_count            INCOMPLETE: leaves out the good count, [6C46] := 1 after 250 calls
+      0x049A7A task_8ms_list_second               same
+      0x04A94C task_crank_30deg_list              same
+      0x05390A idle_in_gear_term_8A98             same
+      0x055F62 count_passes_65A9                  same
+      0x057492 throttle_i_drop_at_rest            WRONG: the I term is set to 0, not bumped
+      0x0578CE motor_duty_output_stage            same
+      0x05B158 wake_timer_results_clear           same
+      0x05E0F4 ssm_id_101                         same
+      0x06081C cruise_decision_init               same
+      0x0616F0 cam_enable_limits                  same
+      0x06297E cam_gate_9258                      same
+      0x0665C0 front_stuck_kept_start             same
+      0x066DEC front_stuck_run_count_b            same
+      0x068096 o2mon_airflow_smooth               same
+      0x068722 o2mon_sharpness_every_16           same
+      0x06B1D8 front_o2_counts_halve              same
+      0x06B4A4 kept_2474_save                     same
+      0x06BAE2 maf_volts_high_p0103               same
+      0x06D770 air_test_kept_save                 same
+      0x06F356 air_valve_line_high_judge          same
+      0x06FEB8 self_test_groups_ram_rom_cpu       same
+    T1 PASS 0x057492, 22 files: the I term [8D48] is either kept or set to 0, never anything else (8 and 48 of 56 cases)
+    T2 PASS only with [2172] = 1, a target change [8D5C] over 10 counts and [8D52] = 0
+    T3 PASS a negative I term goes when the target [8D3C] is at or above the spring rest position [8D60] (kept [2150]), a positive one when it is at or below
+    T4 PASS 0x02BF54: call of the first fault mark and the first good mark, second chip line high: [7, None], low: [None, 251]
+    T5 PASS 0x05703C: with the plate held still at 1000 counts [8D18] settles at 5189, not 0: a filter state of the position, not a speed
+    T6 PASS 0x05763E: writes the I term [8D34] = ([8D48] + [8D32]) * 240 / 4096 and leaves [8D32] alone
+    T7 PASS 0x05149A: takes 800 from [8954]; [8968] and [898C] are not touched
+    ALL PASS 7

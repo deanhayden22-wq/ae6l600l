@@ -28,7 +28,7 @@ THE QUESTION (row 97): what do frames 0x515 and 0x520 bring, and what are [5F95]
      set speed [20CC].  While [5F38] is not 0, and for 125 passes (1 s) after, [616C] = 1 and the brake lamp switch no longer cancels cruise.
      That is what a radar or camera cruise control needs [inferred from what the ECU does with it; the ROM does not name the unit].
   4. All of it needs [5F00] = 1, which is bit 7 of byte 0 of the body unit's frame 0x514 (item 291).  So that bit says "this car has the unit" [inferred].
-     With [5F00] = 0 a silent or stuck unit is not even counted [B1, B2].
+     With [5F00] = 0 a silent or stuck unit is counted but nothing is stored [B1, B2] (corrected by item 1141).
   5. Lost: 63 passes without either frame -> [5F4A] = 1.  Counter still for 63 passes -> [5F4C] = 1.  CAN hardware fault: both at once.  Below 9.0 V nothing
      is counted.  In all cases the fixed values are 0: no request [B1-B3].  No reader of [5F4A] or [5F4C] outside this block was found (no pool holds
      their address), so no code is stored for this unit here.

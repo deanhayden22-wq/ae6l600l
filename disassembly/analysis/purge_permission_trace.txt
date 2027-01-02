@@ -1,3 +1,4 @@
+LATER: item 308 narrows this (docs/corrections.md): Tank vapour is also burned in open loop at light load; four other "who sets this" points closed
 ====================================================================================================================
 PURGE PERMISSION [6A29] AND THE START STUMBLE FLAG [67FC]: VAPOUR IS BURNED ONLY IN CLOSED LOOP WITH THE THROTTLE OPEN; A STUMBLE AFTER A START ADDS FUEL
 ====================================================================================================================
@@ -32,7 +33,7 @@ THE QUESTION (row 39): what do bit 7 of [6A29] and the bytes [67F0]..[6808] mean
 
   2. [67FC] = THE ENGINE STUMBLED AFTER THIS START [S1] [S2] [S4]
      [67FD] sets when, 0.5 to 10 s after cranking, coolant 0 C or more, foot off, standing, neutral, manifold pressure over 200 mmHg, the rpm first
-     rose 100 over the idle target and then fell more than 400 under it.  450 under is enough in 4 calls.  It holds until the engine stops.
+     rose 100 over the idle target and then fell more than 400 under it.  450 under is enough in 4 calls.  It holds until the engine stops or a listed fault code comes (item 1161).
      [67FC] copies it unless there is a trouble code or this was a restart ([3158]).
      Readers (cited): idle timing and fuel terms that then use other tables, up to twice the after-start fuel term at 0..10 C (ffb_cl_side_trace.txt).
      Meaning (inferred): guard against poor or stale fuel.

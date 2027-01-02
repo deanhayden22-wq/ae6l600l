@@ -1,3 +1,4 @@
+LATER: item 448 completes this (docs/corrections.md): The RAM cells without a direct store have a name now: 275 kept values, table elements and message bytes
 ====================================================================================================================
 NAMES FOR THE RAM CELLS OF THE SENSOR AND MESSAGE CODE
 ====================================================================================================================

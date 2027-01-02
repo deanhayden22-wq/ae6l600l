@@ -14,7 +14,8 @@ ANSWER
 THE QUESTION (row 89): do these terms move the idle target or the idle air on this car?
 
   1. NONE OF THEM MOVES THE IDLE SPEED TARGET.  All only read [895C].
-  2. 0x053CEA AND 0x053D78 ADD IDLE AIR AFTER A START.  While cranking [8AEC] is taken from a coolant table [A1]:
+  2. (THE NUMBERS BELOW ARE THOSE OF THE AUTOMATIC; for this car see item 1156: 1.75 at 50 C, 6.5 at -20 C after a repeated start.)
+     0x053CEA AND 0x053D78 ADD IDLE AIR AFTER A START.  While cranking [8AEC] is taken from a coolant table [A1]:
          coolant C      -20    0     20    50    80    90
          air added      11.0   5.0   3.0   2.5   2.75  2.75      (units of the idle-air sum, item 130)
      A stalled or repeated start (kind 1) at -20 C gets 7.0 instead of 11.0.
@@ -23,7 +24,7 @@ THE QUESTION (row 89): do these terms move the idle target or the idle air on th
      The tables are the same in stock and in the tune [I1], and no definition names them.
   3. 0x055716 AND 0x0558AC PREPARE A TERM THAT IS SUBTRACTED FROM IDLE AIR, [8C20].  It stays 0 while byte [8C41] is 0 [B1], and item 120 found that byte always 0
      on this ROM.  So they do nothing here.
-  4. A LEVER?  Only for the first ten seconds after a start.  If the engine flares or sags right after starting, the cranking tables 0x0AED48..0x0AEDAC are the place
+  4. A LEVER?  Only for the first ten seconds after a start.  If the engine flares or sags right after starting, the cranking tables 0x0AED70, 0x0AED84 and 0x0AEDAC (the other three do nothing on a manual car, item 1156) are the place
      for air.  Nothing suggests that they need a change.
 
 NOTHING HERE NEEDS A LOG.

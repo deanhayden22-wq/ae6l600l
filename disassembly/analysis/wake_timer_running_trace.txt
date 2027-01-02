@@ -1,3 +1,4 @@
+LATER: item 289 completes this (docs/corrections.md): P2610: the key-off timer may be 24 % out before the code is set
 ====================================================================================================================
 0x05BE18, 0x05C0C0, 0x05C538: THEY SET AND TEST THE ECU'S WAKE-UP TIMER AND TOUCH NOTHING THE ENGINE USES
 ====================================================================================================================

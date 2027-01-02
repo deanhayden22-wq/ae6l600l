@@ -13,7 +13,7 @@ ANSWER
 ====================================================================================================================
 THE QUESTION (row 85): what makes kept byte [24E4] switch cruise control off?
 
-  1. Every 8 ms 0x06E26A looks at five inputs: main switch [5FC1], set [5FC2], resume [5FC3], cancel [5FD5] and the lowest step of the resistor ladder [5FD6].
+  1. Every 8 ms 0x06E26A looks at five inputs: main switch [5FC1], set [5FC2], resume [5FC3], distance (inferred) [5FD5] and cancel [5FD6], the lowest step of the resistor ladder (item 1115).
      One of them on without a break for 16,251 calls = 130.0 s sets [24E4] = 1 [A1].  One call with the button released starts the count again [A2].
   2. [24E4] = 1 keeps the cruise main switch latch [5FCA] at 0 [B1].  Letting go of the button does not help [C1].
   3. IT ENDS WITH THE NEXT NORMAL KEY-OFF.  0x06E250 clears it at a start when kept byte [366C] = 1 [C1].  [366C] is set to 1 when the ECU sees the key go off

@@ -1,0 +1,61 @@
+====================================================================================================================
+DO TONIGHT'S LANES CONTRADICT EACH OTHER
+====================================================================================================================
+Date           : 2027-01-02 (Batch 92 row 914, corrections item 1115)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the newest branch of each of the four lines of 2027-01-01/02: batch-70, tandem (to item 836), lane3 (to item 992), lane4 (to item 1114)
+Method         : All 208 new items of the four lines were listed and their headlines read; the full text of about 35 that touch the same subject was compared. The label files were compared address by address. CLAUDE.md was compared line by line. The two real contradictions were then run or counted in logs. scripts/check_lines.py (item 971, lane3) was run on the four branches.
+Builds on      : items 480, 505, 538, 542, 697, 807, 913, 971, 1113, 1114
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 914): four lines of work ran side by side.  Do their findings, labels and pages disagree?
+
+IN TWO PLACES, BOTH SETTLED.
+
+1. FUEL LEARNED IN CRUISE AND BOOST.  Item 697: "cruise a few minutes after a fill, boost gets what was learned".  Item 913 (logs): the value used in boost never
+   passed 0.8 %, while cruise had learned -4 to -5 %.  Both ran correctly; 697 had driven its model for 90 s at 43 g/s as well, and did not say that this was needed.
+   Without that part: fuel that needs 6 % more, learned in full at 28 g/s, boost gets 0.0 % and runs at 12.9 instead of 12.3.
+   Over 40 g/s in closed loop means about 75 to 80 mph.
+   In the settled rows of the logs that value stayed between -1.6 and +0.8 %.
+   The car was there 2 minutes an hour with 20.19c, 6 with 20.19e, 9 with 20.19f, in pieces of 31 s at most.
+   Items 480, 505 and 538 had said this before.
+2. CRUISE STALK.  Item 217 called the step of 30 to 50 % "cancel"; item 807 the one below 10 %.  Item 807 is right: only the lowest step sets [5FCF], and the hold
+   permit needs [5FCF] = 0 (item 145).  No effect on the tune.
+
+WHAT AGREES, although it was worked out separately
+   Newest 20.19g: more throttle at mid pedal and knock there (987 and 1109), 7 % fuel after a cut (989 and 1110), fans (988 and 1111).
+   Boost: duty law (835 and 905), plate in the way at part pedal (921, 929 and 1109).  Torque: nothing but Limit A caps it (833 and 911).
+   Another control unit cannot cut cylinders (270 and 1104; no other line says it can).
+
+FOR THE MERGE
+   Numbers: none used twice.  CLAUDE.md was changed by lane4 only.
+   Labels: 74 addresses had two texts, 2 of them with different meaning.  lane4 now carries the names of the tandem line; take lane4's text for 0x02B7C0, 0x02B940,
+   [6BC4], [6BC8], [6BCC], [6BD0], [6BD8], [8D08] and the functions 0x0570xx to 0x0576xx (items 1107, 1112, 1113 are newer than the tandem names).
+   docs/findings-for-the-tune.md of the first line has the sentence "After a fill with another fuel, cruise a few minutes before full pedal: item 697".  Add
+   "over 40 g/s (75 to 80 mph)" to it.
+   Plan rows 442 to 449 and 761 to 763 will stand there twice after joining; keep the ticked one.
+
+ALSO CORRECTED: the list of open work in item 1114; a press, a start, a hot engine and 5 s of waiting had been done (items 644, 645, 650, 659).
+
+LIMITS.  Items that disagree without touching the same words or the same address can be missed.  The engine model of L1 is simple; what counts is which of the four cells is used.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/lanes_compare.py)
+====================================================================================================================
+       needs 6 % more, 28 g/s only: four kept values [0.0, 0.0, 4.5, 0.0] %, AFL in boost 0.0 %, mixture in boost 12.92
+       needs 6 % more, 28 then 43 g/s: four kept values [0.0, 0.0, 4.5, 5.0] %, AFL in boost 5.0 %, mixture in boost 12.27
+    L1 PASS learned at 28 g/s only (4.5 %): boost gets 0.0 %
+    L2 PASS with 90 s at 43 g/s: boost gets 5.0 %
+       20.19c: 42 files, 13.8 h warm driving; over 40 g/s 116 min, of it closed loop 26.7 min = 1.93 min an hour; longest stay 8 s; speed there 27 to 83 mph, middle 60; settled AFL there +0.00 to +0.78
+       20.19e: 32 files, 15.7 h warm driving; over 40 g/s 335 min, of it closed loop 89.2 min = 5.67 min an hour; longest stay 13 s; speed there 62 to 89 mph, middle 81; settled AFL there -1.56 to +0.00
+       20.19f: 5 files, 2.0 h warm driving; over 40 g/s 28 min, of it closed loop 17.0 min = 8.69 min an hour; longest stay 31 s; speed there 50 to 83 mph, middle 77; settled AFL there -0.78 to +0.00
+    L3 PASS AFL stays within 2 % in every log once the airflow has been over 40 g/s for 3 s
+       stalk step: [5FC2] set, [5FC3] resume, [5FD5], [5FD6], [5FCF]
+       below 10 % [0, 0, 0, 1, 1]
+       10 to 30 % [1, 0, 0, 0, 0]
+       30 to 50 % [0, 0, 1, 0, 0]
+       50 to 70 % [0, 1, 0, 0, 0]
+    L4 PASS [5FCF], which the hold permit needs at 0 (item 145), follows the lowest step only
+    ALL PASS 4

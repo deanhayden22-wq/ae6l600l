@@ -1,3 +1,4 @@
+LATER: item 926 completes this (docs/corrections.md): The cold-start retard ends half a second after the pedal is pressed, which explains every start item 920 left over; and a second term, 4.92 degrees at light load, stays for 80 to 130 s of driving after a cold start
 ====================================================================================================================
 SECOND READING: EVERY COLD START IN THE LOGS
 ====================================================================================================================

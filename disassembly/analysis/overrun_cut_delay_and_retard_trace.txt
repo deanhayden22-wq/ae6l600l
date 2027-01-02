@@ -1,3 +1,4 @@
+LATER: item 113 corrects this (docs/corrections.md): The overrun retard arm fires at the cut exit, not through the cut, and the "Overrun Fuel Cut Delay" cells reach one channel
 ================================================================================
 OVERRUN FUEL CUT: LIFT-TO-CUT DELAY TABLES AND THE FUEL-CUT TIMING RETARD
 Traced 2026-11-21.  Reference bin: rom/AE5L600L 20g rev 20.19c.bin

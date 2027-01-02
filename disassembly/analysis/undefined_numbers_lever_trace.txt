@@ -1,3 +1,5 @@
+LATER: item 659 completes this (docs/corrections.md): No undefined table or number acts slowly in cruise; at idle only the known idle control numbers do
+LATER: item 649 completes this (docs/corrections.md): In a full pull no undefined table or number moves boost; the levers on a pull all have a definition
 ====================================================================================================================
 WHICH SINGLE NUMBERS WITHOUT A DEFINITION MOVE THE ENGINE
 ====================================================================================================================

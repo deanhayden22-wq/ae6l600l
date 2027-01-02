@@ -62,6 +62,7 @@ After each drive: `python3 scripts/after_a_drive.py "logs/<day>"` gives the shor
 * **Mixture (623):** learned fuel starts at 0 after the flash. At 3.1 to 3.5 V the wideband should read 0.1 to 0.4 AFR richer than FFB. Leaner than FFB there: the airflow curve went too far.
 * **The timing half of the December plan (624)** does the same on 20.19g as before and shares no cell with its added timing.
 * **Which 20.19g is in the car (625):** an OBD app shows the calibration number (CVN): `739D B4AC` is the one on `main` (1225), `42AA B4AC` and `214E B4AC` are older files of that name, `EEB9 B4AC` is 20.19f.
+* **Which 20.19g is in the car (625):** an OBD app shows the calibration number (CVN): **`739D B4AC` is the newest file (2027-01-02), the one to flash** (item 1108), `EBA9 B4AC` the third, `42AA B4AC` the second, `214E B4AC` the first one, `EEB9 B4AC` is 20.19f.
 * **Scoring (626):** in the highway zone compare with 17 incidents in 58.5 minutes, not in 52; the other zones stay as they are.
 * **Load compensation (627):** no new steps. One cold drive asked for 1 to 6 % less at 2850 to 3450 rpm; check it on a warm log before touching the map.
 * **More throttle in the rebuilt file (628):** up to 5.9 points more plate at 31 to 72 % pedal, 2100 to 3400 rpm; boost target and duty unchanged.

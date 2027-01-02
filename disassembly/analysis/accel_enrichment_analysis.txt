@@ -426,7 +426,7 @@ ADDRESS       TYPE    VALUE        NAME / DESCRIPTION
 0x000CC52C    float   1260.0       rpm_threshold    (RPM gate for deactivation)
 0x000CC530    float   10000.0      decay_gain       (saturation sentinel value)
 
-Calibration region context (0xCC500-0xCC538 float dump):
+Calibration region context (0xCC500-0xCC538 float dump; STOCK values, the tunes have 6680.0 for 6650.0, item 1101):
   0xCC500: 6700.0   0xCC504: 6650.0   0xCC508: 6700.0   0xCC50C: 6650.0
   0xCC510: 6700.0   0xCC514: 6650.0   0xCC518: 1260.0   [rpm_threshold start]
   0xCC51C: 510.0    0xCC520: 510.0    0xCC524: 505.0    0xCC528: 505.0

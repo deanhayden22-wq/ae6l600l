@@ -596,6 +596,8 @@ Renamed `dtc_maturation_counter_67EC`. Barometric pressure is `0xFFFF6898`
 
 ## 16. `0xFFFF65C0` is a diagnostic precondition BYTE flag, not throttle position — **FIXED 2026-07-26**
 
+> **Later:** item 216 corrects this: The block `0xFFFF65A8`..`65E5` is the car's switches: `[65C0]` is the neutral switch, `[65D0]` the clutch switch.
+
 Left flagged CONFLICT by item 9 ("the NAME may still be right"). It is not.
 
 **Width:** 89 of 89 dereferences are `mov.b`, zero float.
@@ -2971,6 +2973,8 @@ invalidated when any other instruction writes it.
 
 ## 62. Item 4b — `0xFFFF77D8` / `0xFFFF77DC` writers still not found, but the question they gate is now CLOSED — **2026-08-16**
 
+> **Later:** item 70 corrects this: Logged `AFC`/`AFL` are `0xFFFF76D4`/`0xFFFF7878`, NOT `0xFFFF77D8`/`0xFFFF77DC` — item 62's "log question" is unanswerable as posed.
+
 After fixing both tool bugs above, all four addressing forms still find **no
 writer** for either address. Stated plainly rather than concluded away: the tool
 cannot resolve a base register loaded from memory or built by register
@@ -3577,6 +3581,8 @@ else was additive or in-place correction. Backed by git; the pre-state is commit
 
 ## 70. Logged `AFC`/`AFL` are `0xFFFF76D4`/`0xFFFF7878`, NOT `0xFFFF77D8`/`0xFFFF77DC` — item 62's "log question" is unanswerable as posed — **CORRECTS ITEM 62, 2026-08-17**
 
+> **Later:** item 345 corrects this: "CL Fueling Target Compensation B (Load)" is only used while the catalyst test P0420 runs, so in the tune it is never used.
+
 Reference bin for every byte claim below: `rom/AE5L600L 20g rev 20.19c.bin`,
 md5 `92cae8275cd4f9b473a3a9e36efe6449` (re-verified from disk this session).
 
@@ -4087,6 +4093,10 @@ uint8_data / rom_hole`, and parses 522 blocks.
 
 ## 74. `task37_timing_multiaxis` identified — a ONE-SHOT timing retard feeding the knock workspace, with three neutered gates — **NEW, 2026-08-18**
 
+> **Later:** item 118 corrects this: The timing terms around the overrun cut: the cut-exit retard `[8028]`, the post-sum bounds of `0x03F00C`, and "Map Switching" scalars that switch nothing.
+
+> **Later:** item 103 corrects this: The overrun retard is HELD for the whole fuel cut, tier 4 is on the dwell ladder, and the lift-to-cut delay tables are found.
+
 Found while sweeping descriptors that no definition XML covers (the "option B"
 sweep). `task37_timing_multiaxis` at `0x000419BA` had **19 descriptors and zero
 definitions**. It is a dispatcher:
@@ -4422,6 +4432,10 @@ the bytes-per-hit ratio separates the two cleanly, and did here.
 ---
 
 ## 79. `task37`'s trigger is the DECEL FUEL-CUT dwell tier, and its sibling channel is inert — **EXTENDS ITEM 74, 2026-08-18**
+
+> **Later:** item 113 corrects this: The overrun retard arm fires at the cut exit, not through the cut, and the "Overrun Fuel Cut Delay" cells reach one channel.
+
+> **Later:** item 103 corrects this: The overrun retard is HELD for the whole fuel cut, tier 4 is on the dwell ladder, and the lift-to-cut delay tables are found.
 
 Item 74 left two things open: what the `0xFFFF7C9A` tiers mean, and what drives
 the `gbr_kflk_8024` channel that `0xFFFF8028 = float_min(8020, 8024)` arbitrates
@@ -4826,6 +4840,8 @@ Recorded and verified. No ROM bytes changed, no XML edited.
 
 ## 83. `0xFFFF77D8` has NO writer, and the branch it feeds is a +3%-capped fuel trim — **CLOSES OPEN-HOLE 3, 2026-08-19**
 
+> **Later:** item 152 corrects this: `[7830]` is a coolant copy and `[7868]` is "engine stopped"; the task they gate WRITES `[77D8]` — −0.06 into the closed-loop target after a lean episode.
+
 Settled statically, without the drive that option 1 of the hole called for. Full
 trace: `disassembly/analysis/ffff77d8_trace.txt` (88/88 instruction lines verify).
 
@@ -4912,6 +4928,8 @@ not decoded) or merely never written — either way it is constant per power cyc
 ---
 
 ## 84. The scheduler DOES have a walker — a 5-slot coalescing event queue that silently drops overflow — **CLOSES OPEN-HOLE 5, 2026-08-19**
+
+> **Later:** item 107 corrects this: Function programme batch 1: the runtime library, the RTOS core, the diagnostic tables, open-holes #9 and `0x042506` decoded.
 
 Item 63 was right that nothing walks the unrolled call runs. What it left open —
 "what calls the enclosing functions" — resolves to a real RTOS post/dispatch
@@ -5043,6 +5061,12 @@ after pushing so it reloads. Files were edited byte-safely; both keep LF endings
 ---
 
 ## 86. The undefined-ROM programme, slice 1: 786 descriptors have no definition; the 41 RPM x load ones triaged — **NEW, 2026-08-19**
+
+> **Later:** item 137 corrects this: The two all-zero tables `0xAD6AC` and `0xAE664` are not a dormant FLKC feature: one is an open-loop enrichment adder on a switched-off path, the other feeds an FBKC enable gate and would NOT be inert if populated.
+
+> **Later:** item 136 corrects this: The 11 "diagnostic monitor" tables are misfire-monitor thresholds plus the thresholds of a second monitor that reports DTC record 159 (code field 219A); `0xABC1C` is a real table.
+
+> **Later:** item 87 corrects this: Item 86's join was wrong (147/947, not 308/786) — and slice 2: 157 unnamed COOLANT-indexed tables.
 
 `docs/open-holes.md` was empty after items 1-6 closed. This opens the successor
 programme. Full slice: `disassembly/analysis/unnamed_tables_rpm_load.txt`.
@@ -5281,6 +5305,8 @@ Recorded. No ROM bytes changed, no XML edited, no table named.
 
 ## 89. The `0xAD960` cluster is a two-stage thermal-lag model with a 930.0 trip — **CLOSES open-holes #7 next-move 1, 2026-08-19**
 
+> **Later:** item 95 corrects this: The 930.0 trip feeds a DTC maturation counter, not enrichment.
+
 Full trace: `disassembly/analysis/thermal_lag_model_trace.txt` (72/72 lines
 verify).
 
@@ -5447,6 +5473,8 @@ They are not one family — each needs its own evidence. See open-holes #8.
 
 ## 92. The auto-generated flag-reader labels were RIGHT; the hand-written "helper" names were wrong — **2026-08-19**
 
+> **Later:** item 138 corrects this: The `diag_check_Pxxxx` flag readers are named by position: 32 of 32 P-numbers are not a code of the byte they read; `[9704..9724]` are per-group DTC fault flags.
+
 Item 91 left 83 conflicts and predicted that the `check_*` / `diag_*` family —
 headed in the file as *"FLAG READER LABELS (auto-generated from ROM byte pattern
 scan)"* — was "the same shape of error as the one just retired" and should be
@@ -5506,6 +5534,8 @@ conflicts: 83 (item 91) -> 76
 `javac` exit 0. 2,595 labels. **76 conflicts remain.**
 
 ## 93. The four `desc_*` vs semantic conflicts resolved — item 85's axis fix settles two of them — **2026-08-19**
+
+> **Later:** item 123 corrects this: OL enrichment `0xFFFF798C` never exceeds its map; the "AFL Ramp Rate" is the OL enrichment ramp; two OL maps are dead.
 
 | address | verdict |
 |---|---|
@@ -5586,6 +5616,8 @@ them, not read from a definition; `0xFFFF2240` and `fn_0x29AA0` are undecoded;
 nothing is named.
 
 ## 95. The 930.0 trip feeds a DTC maturation counter, not enrichment — **CORRECTS ITEM 89, 2026-08-19**
+
+> **Later:** item 123 corrects this: OL enrichment `0xFFFF798C` never exceeds its map; the "AFL Ramp Rate" is the OL enrichment ramp; two OL maps are dead.
 
 Full trace: `disassembly/analysis/thermal_trip_consumer_trace.txt` (28/28 lines
 verify).
@@ -6133,6 +6165,8 @@ inputs or output are rescaled. No doc or analysis file was found citing it
 
 ## 103. The overrun retard is HELD for the whole fuel cut, tier 4 is on the dwell ladder, and the lift-to-cut delay tables are found — **CORRECTS ITEMS 74 AND 79, 2026-11-21**
 
+> **Later:** item 113 corrects this: The overrun retard arm fires at the cut exit, not through the cut, and the "Overrun Fuel Cut Delay" cells reach one channel.
+
 Full trace: `disassembly/analysis/overrun_cut_delay_and_retard_trace.txt` (77 instruction lines, verifier clean).
 
 **Item 74 called the task37 retard "one-shot ... applies for exactly ONE call". Wrong.** The arm at
@@ -6183,11 +6217,13 @@ up to 20.04 deg at 20-50 degC. It is a cold-running retard, relevant to warm-up 
 retard is excluded by observation (no retard during the short shift cut, so nothing to ramp out). `0xFFFF803C`
 fits the shape (stab size follows a small request; recovery is fast). **NOT established:** that frame `0x421` is
 present on this car, which module sends it, or that the channel is what fires. Settle by logging floats
-`0xFFFF803C`, `0xFFFF8028` and `0xFFFF5E64` through a shift.
+`0xFFFF803C`, `0xFFFF8028` and `0xFFFF5E64` through a shift. **Settled since (item 1149):** on a manual car the permit `[5DD8]` is always 0 (`0x014EB6`), so this retard never starts here; no log is needed.
 
 ---
 
 ## 105. The coverage figures were wrong in both halves, `[TRACED]` means "mentioned", and there is now a function census — **NEW, 2026-11-27**
+
+> **Later:** item 106 corrects this: Four tools were wrong: the emulator rounds the wrong way, the census mis-resolved calls, and 48 table records are not the type their byte says.
 
 Tool: `scripts/mapping/function_census.py` -> `disassembly/maps/function_census.json`. Reference bin 20.19c.
 
@@ -6650,6 +6686,8 @@ still open.
 
 ## 111. Function programme batch 3: logged AFC is a live closed-loop integrator the hole #9 trim reaches, the SPECIAL exit and the FFB residual traced, the timing integrator latches to 0, the `0xFFFF8EDC` gate is set at most once per reset — **CORRECTS the labels at `0x032AA8`, `0x032892`, `0xFFFF7730`, `0xFFFF8EDC`, `0x00DCE4`, `0x04793C`, `0xFFFF90BE`, `0xFFFF90A8` and the status of `0xFFFF7FBC`, 2026-11-27**
 
+> **Later:** item 114 corrects this: Function programme batch 4: the injector pulse, AFL learning, the post-start FFB addends, the MAF/load cap, the overrun timing terms, power-on RAM, the FBKC step enable and the angle scheduler.
+
 Seven clusters, same method as items 107/108 (blind trace from `fn_dump.py` → independent reviewer with its
 own emulation → settle; the FFB residual and the SPECIAL-exit gate also got a fourth, independent audit).
 Files in `disassembly/analysis/`, all verifier clean; emulation in `scripts/trace/emu_<cluster>.py`, all
@@ -7054,6 +7092,8 @@ in `0x03D856`. All 13,201 code and calibration bytes involved are identical in s
 
 ## 116. How AFL learns: four airflow cells, stepped from the AFC lag W0, kept across warm resets — **CORRECTS the labels at `0x034884`, `0x03452A`, `0x0345A4`, `0x034D52`; NEW, 2026-11-27**
 
+> **Later:** item 124 corrects this: A scan-tool "clear codes" wipes the learned values at the next start; `0xFFFF65F6` is "engine stopped".
+
 `afl_learning_trace.txt` (1,366 lines; audited; 424,219 checks).
 
 * **The learned values are four float cells** in guarded 8-byte records at `0xFFFF316C`/`3174`/`317C`/`3184`
@@ -7323,6 +7363,8 @@ names retired (393 in `RetireStaleLabels.java`). **Run `RetireStaleLabels.java` 
 
 ## 121. Tip-in enrichment is extra injector time handed to the driver, and one gate decides whether it ever fires — **NEW, 2026-11-29**
 
+> **Later:** item 129 corrects this: The tip-in override is a start-of-run state the code ends by itself.
+
 `tipin_enrichment_trace.txt` (1,998 lines; audited).
 
 * **Where it enters fuelling:** nowhere in the pulse-width computation and nowhere in the FFB sum. `0x03A684`
@@ -7406,7 +7448,7 @@ names retired (393 in `RetireStaleLabels.java`). **Run `RetireStaleLabels.java` 
 * The five records `0x0AD674`..`0x0AD6E4` are OL fuel maps, not "intake cam advance" descriptors. `[7990]` caps
   `[798C]` from above (`0x0BE970` is min) — two more unswept leftovers of the BE960/BE970 swap.
 * `0x039B1E` writes an engine-speed-step flag `[7BE1]` (threshold flat 19.92); it touches no fuel directly but can
-  pull the closed-loop target clamp `[7BDC]` from 1.05 to 0.95.
+  pull the closed-loop target clamp `[7BDC]` from 1.05 to 0.95, with cold intake air to 0.85 (item 1148).
 
 ---
 
@@ -7793,6 +7835,8 @@ being set. "Not a lever" means no reader of the loader outputs was found outside
 
 ## 137. The two all-zero tables `0xAD6AC` and `0xAE664` are not a dormant FLKC feature: one is an open-loop enrichment adder on a switched-off path, the other feeds an FBKC enable gate and would NOT be inert if populated — **CORRECTS item 86 and open-holes #7 move 3 on `0xAD6AC` / `0xAE664`; SINGLE READER, 2026-12-18**
 
+> **Later:** item 147 corrects this: The unread part of the knock task is a switched-off knock-advance probe with every step zero: `[8214]`, `[8204]`, `[8208]`, `[8200]` are 0.0 on every pass.
+
 `zero_tables_AD6AC_AE664_note.txt` (206 lines, 89 instruction lines, verifier 0 mismatches) and
 `scripts/trace/emu_zero_tables_AD6AC_AE664.py` (3,432 checks, exit 0). Both consumers were already decoded and
 emulated by the function programme (`ol_enrichment_trace.txt`, `fn_0448F4_trace.txt`); this item adds the populated
@@ -8134,6 +8178,8 @@ Not established: `0x044E04` beyond its final store; `0x04530A`; the writers of `
 
 ## 148. The knock baseline follows the signal at 2 % per firing in steady rpm (6 % with rpm changing), and the spread at 0.05 count per firing; the offset step has a floor of 1 count, not a ceiling — **ANSWERS Batch 7 row 10; CORRECTS `knock_threshold_trace.txt` BLOCK C ("min(1.0, …)") and the name of `[813C]`; 2026-12-26; SINGLE READER**
 
+> **Later:** item 156 corrects this: One knock count is a factor 2^(1/32) of a single A/D read of the knock channel, gated over 35..50° that start 20° after the arm-step edge; the ECU auto-ranges each cylinder's gain from its own threshold headroom and undoes it in t.
+
 `knock_baseline_tracking_trace.txt` (810 instruction lines, verifier 0 mismatches) and
 `scripts/trace/emu_knock_baseline_tracking.py` (12 checks PASS, about 22,000 emulated calls, three bins). Code,
 constants `0x0D2D4C`..`0x0D2D94` and the 16 tables read are byte-identical in stock, 20.19c and 20.19e.
@@ -8250,6 +8296,8 @@ in code the region map calls data). `[90A0]` is written by `0x060608` (item 317)
 
 ## 152. `[7830]` is a coolant copy and `[7868]` is "engine stopped"; the task they gate WRITES `[77D8]` — −0.06 into the closed-loop target after a lean episode — **CORRECTS ITEM 83 ("no writer"); ANSWERS Batch 7 row 14; 2026-12-27; SINGLE READER**
 
+> **Later:** item 1132 corrects this: 46 large fuel functions read blind: 37 agree, two were wrong in one point, seven were thin.
+
 `closed_loop_gate_bytes_trace.txt` (verifier 0 mismatches) and `scripts/trace/emu_closed_loop_gate_bytes.py` (7 checks
 PASS, about 3,600 emulated calls, three bins). Code `0x033380`..`0x033CBF`, the pointer tables `0x063A2C`..`0x063A6B`,
 the constants and the records `0x0ACE54` / `0x0ACE60` are identical in stock, 20.19c and 20.19e; none is defined.
@@ -8296,8 +8344,8 @@ are identical in stock, 20.19c and 20.19e.
   `0x00CFB0` from `0x00D0C0`, a port read not decoded here.
 * **Debounce:** set `[5FCB]` and resume `[5FCC]` = input held 3 passes, and only while `[5FD0]` (all buttons released
   for 3 passes, `0x018BD2`); cancel inputs `[5FCD]` `[5FCE]` `[5FD1]` = held 2, `[5FD7]` = `[5FD5]` held 3, `[5FD4]` =
-  byte `[65C0]` held 6; all only while `[5FF5]` and `[5FF6]`, which `0x0187F0` sets 38 passes after the latch `[6155]` /
-  the resume request `[6157]` last ended. Main: `[5FC9]` = `[5FC1]` held 6 (`0x0187B0`), and `0x0188A8` toggles `[5FCA]`
+  byte `[65C0]` held 6; all only while `[5FF5]` and `[5FF6]`, which `0x0187F0` sets 38 passes after the latch `[6155]`
+  ended / the resume request `[6157]` began (item 1166). Main: `[5FC9]` = `[5FC1]` held 6 (`0x0187B0`), and `0x0188A8` toggles `[5FCA]`
   on each rising edge.
 * Retired: "sensor_io_state_secondary" (`[5FC0]`), "io_peripheral_workspace" (`[5FC2]`), "gbr_io_5FC9" (`[5FC9]`),
   "atu_timer_period" (`[447C]`).
@@ -8309,6 +8357,8 @@ Not followed: `[5FCF]` (`0x018BC6`), `[5FF9]` (`0x018C5E`), and the writers of `
 `0xFFFF5FCA` / `5FCB` / `5FCC` while pressing each cruise button, the brake and the clutch.
 
 ## 154. The last idle-air SUM term `[8B60]` is an anti-stall bump, 0 .. 3.0, that acts only at a standstill with the pedal released and is 0 within 8 passes once the car moves; `0x0549FA` / `0x0549D4` are not boost code — **ANSWERS Batch 7 row 16 (items 130 / 142's open term); CORRECTS the "Task 52" boost labels; 2026-12-27; SINGLE READER**
+
+> **Later:** item 1136 corrects this: 36 large throttle, idle and fan functions read blind: the rules stand, five sentences were wrong.
 
 `idle_air_term_8b60_trace.txt` (verifier 0 mismatches) and `scripts/trace/emu_idle_air_term_8b60.py` (8 checks PASS,
 about 35,000 emulated calls, three bins). Code `0x0549D4`..`0x054FC3`, its constants and the records `0x0AEE1C`..
@@ -8382,7 +8432,7 @@ reads and the records `0x0AE26C` / `0x0AE278` / `0x0AE284` are identical in stoc
 * **Window.** It starts at `[416C]` (the step edge) + `[4318]` × `[4158]`/180 and lasts `[4314]` × `[4158]`/180
   counts of 4 MHz (`[4158]` = the last 180°, item 133). Both are programmed into the compare channel `0xFFFFF4C2` (1/16
   rate), opened in mode 1 and closed in mode 2 by the interrupt `0x00A70E`. `[4318]` = 20° at every rpm and `[4314]` =
-  35° up to 4000 rpm, then 40/45/50° (`0x0AE26C` / `0x0AE278`, item 148), the same at every load.
+  35° up to 3600 rpm, 40° at 4000, 45° at 4400, 50° from 4800 (`0x0AE26C` / `0x0AE278`, items 148 and 1133), the same at every load.
 * **Sample.** At the window end, one A/D read (`0x004912`, data word `0xFFFFF840`): `[4304]` = 5 − 5 × A/D/65536 V,
   so 0.0048828 V = one 10-bit code. The detector's `0x0AE284` makes it 32·log2(N), with N the codes below 5 V (0..320
   counts), then S = that − 32 × `[81D0+c]` + `[81B6+c]`. **One count is ×2^(1/32) = +2.2 %, and 32 counts are a doubling.**
@@ -9070,7 +9120,7 @@ three bins identical).
 * **Port D pins 0 to 4** are starter, brake, cruise main, clutch and neutral (names from item 216). The brake switch and the
   stop light switch therefore arrive by two separate routes: a chip pin and the external device.
 * **The stalk is a resistor ladder on A/D channel 27** (`[405A]`, register `0xFFFFF846`). `0x00D0C0`: 10 to 30 % of full scale = set,
-  30 to 50 % = cancel, 50 to 70 % = resume, below 10 % = its own input `[5FD6]`, 70 to 90 % = no button, 90 % and up = the
+  30 to 50 % = ~~cancel~~ another button (distance, inferred), 50 to 70 % = resume, below 10 % = **cancel** `[5FD6]` (corrected by item 1115), 70 to 90 % = no button, 90 % and up = the
   connected flag `[5FD3]` drops, which blocks the main switch.
 * **Filter:** a bit changes after two equal reads, so 4 to 8 ticks for a switch; the stalk is sampled every 16 ticks and takes
   up to 34.
@@ -9081,7 +9131,7 @@ three bins identical).
 Named 15 functions and 5 RAM cells (cluster `raw_switch_inputs`).
 
 Not established: the connector pins and the stalk voltages on this car — log `0xFFFF447C`, `0xFFFF4482`, `0xFFFF4484` and `0xFFFF405A`
-while pressing each button and pedal; port F pin 8; which button is the "below 10 %" one.
+while pressing each button and pedal; port F pin 8; which button is the "below 10 %" one (cancel, item 1115).
 
 ---
 
@@ -9298,7 +9348,7 @@ and 20.19e.
 * **Row 32's question:** besides AFL and FLKC only the idle fuel balance `[31BC]` (item 225) is learned into fuelling. `0x03E8DC` is not fuel.
 * **`0x03E8DC` sets the spark mode `[7E88]`:** 2 running, 1 cranking, 0 cranking with every coil masked. Mode 0 needs a restart (`[3158]` = 1) and
   coolant from -25 to -3; it lasts 4 counts below -15 and 3 above. Purpose (inferred): clear wet plugs.
-* **`[3158]`** = this crank follows a run, or a long crank, with the key off for less than 2 to 60 s since. `[3202]` = the last start worked.
+* **`[3158]`** = this crank follows a run, or a long crank, with the key off for less than 2 to 60 s since (2 s with the battery under 11.0 V, item 1147). `[3202]` = the last start worked.
   `[3200]` = counts since then, kept over a reset.
 * **`0x03EB8C`** masks all coils 0.5 s after the key goes off.
 * Two old names were wrong: "afl_diagnostic_flag" (`[3158]`) and "fuel_overrun_cutoff" (`0x03EB8C`).
@@ -9312,7 +9362,7 @@ Named 7 functions and 4 cells (cluster `cold_restart_no_spark`). Not established
 `disassembly/analysis/throttle_fault_bytes_trace.txt`; `scripts/trace/emu_throttle_fault_bytes.py` (8 checks PASS). Same in stock, 20.19c
 and 20.19e.
 
-* **`[972C]`..`[9737]`** are ORs of kept fault bytes for the two throttle and two pedal sensors. `0x0707A8` reports a code for each of 29 kept bytes.
+* **`[972C]`..`[9737]`** are ORs of kept fault bytes for the two throttle and two pedal sensors. `0x0707A8` reports a code for each of 30 kept bytes (item 1145).
 * **Levels** come from a 22-row table at `0x0979F0`. One bad throttle sensor is enough to switch the motor off (`[973A]`) and start the limp fuel
   cuts; one bad pedal sensor is not.
 * **Silent case:** throttle sensors that differ by more than 5 to 12 (by opening) for 24 ms switch the motor off and cut fuel from 3000 rpm.
@@ -9376,7 +9426,7 @@ Named 4 functions and 2 cells (cluster `cl_target_helpers`); "cl_afr_bound" and 
 * **`[7AE4]`** is a trim by number of trips. Its mode byte `0x0CBBFC` is 0 and its four targets are 0. Only its kept trip count `[31B8]` still runs.
 * **`[7A78 + 4i]`** (cited from `ffb_cl_side_trace.txt`): up to +0.8 and +0.6 of the basic fuel on two cylinders, only at rough hot idle 0.6 to 60 s
   after a start. Not on the road.
-* **Off as well:** `[7C1C]` (load over 5.0 at over 301 km/h, amount 0), `[7C04]` / `[7C05]` / `[7BEC]`, the event counts `[7C10 + 2i]`, the gate `[7ADC]`.
+* **Off as well:** `[7C1C]` (load 4.9 to 5.0 at 300 to 301 km/h, item 1148, amount 0), `[7C04]` / `[7C05]` / `[7BEC]`, the event counts `[7C10 + 2i]`, the gate `[7ADC]`.
 
 Named 8 functions and 3 cells (cluster `neutral_fuel_terms`); "fuel_enrichment_C" on `[7AE4]` was wrong.
 
@@ -9410,7 +9460,7 @@ the coil requests. `[82B4]` is the anti-theft spark stop (item 241).
   not a gate of fuel learning (item 116), so whether vapour is kept away from learning is not proven.
 * **For logs:** in light-load closed loop, AFC can move because the valve opened. Byte `0xFFFF6A29` of 128 or more shows it.
 * **`[67FC]`** = 1 when rpm rose 100 over the idle target and then fell over 400 under it, 0.5 to 10 s after cranking, at 0 C or warmer, standing in
-  neutral. It holds until the engine stops and switches idle timing and after-start fuel to other tables. A guard against poor fuel (inferred).
+  neutral. It holds until the engine stops (or a fault code comes, item 1161) and switches idle timing and after-start fuel to other tables. A guard against poor fuel (inferred).
 
 Named 14 functions and 5 cells (cluster `purge_permission`). `[682C]` is not a fuel level (item 237).
 
@@ -9433,6 +9483,8 @@ Named 11 functions and 3 cells (cluster `idle_load_air`). Not established: `[8E4
 
 ## 236. The air-conditioning compressor is cut at 75 % pedal for up to 18 s, and the radiator fans start at 95 and 97 C, or 100 and 102 C in calm cruise — **ANSWERS plan row 41; CLOSES the `[5BE3]`, `[8E0A]`, `[8E0B]` points of items 212 and 235; 2026-12-30; SINGLE READER**
 
+> **Later:** item 1136 corrects this: 36 large throttle, idle and fan functions read blind: the rules stand, five sentences were wrong.
+
 `disassembly/analysis/ac_and_fans_trace.txt`; `scripts/trace/emu_ac_and_fans.py` (9 checks PASS). Same in stock, 20.19c and 20.19e.
 
 * **`[5BE3]`** = compressor allowed (old label "peripheral_status"). Cut by the pedal at 75 % (30 % under about 36 km/h while moving), by 5800 rpm
@@ -9451,7 +9503,7 @@ Named 12 functions and 4 cells (cluster `ac_and_fans`). Not established: that th
 
 * **`[682C]`** (C) = the lowest of coolant and intake air since the start; it only falls. A warm restart begins at the kept value + 2 at most.
   It blocks some monitors in the cold (under -7 C, item 211), and under 40 C, so nearly always, the vapour valve takes its fast steps.
-* **`[2270]`** (C, kept) = outside air: intake air less the heat `[2260]` it picks up at a standstill. Limit 35 for the calm-cruise fan rule (item 236).
+* **`[2270]`** (C, kept) = outside air: intake air less the heat `[2260]` it picks up at a standstill. It climbs very slowly, 0.5 °C in 100 s at 30 g/s (item 1161). Limit 35 for the calm-cruise fan rule (item 236).
 * Old label "adc_processed_misc" of `[682C]` was wrong.
 
 Named 7 functions and 3 cells (cluster `outside_air_estimate`). Not established: `[637C]`, an average of `[6374]` with the key on. **Answered later:** `[637C]` is the fuel level in litres, 12 s average (item 257).
@@ -9491,7 +9543,7 @@ Named 6 functions and 3 cells (cluster `front_afr_path`). What clears byte `[5C4
 
 `disassembly/analysis/pedal_zero_and_speed_cut_trace.txt`; `scripts/trace/emu_pedal_zero_and_speed_cut.py` (8 checks PASS). Same in stock, 20.19c and 20.19e.
 
-* **Zero `[21D4]`, `[21DC]`:** moves down only on a steady release at a standstill, by at most 0.0645 sensor units (about 0.5 % pedal) each time;
+* **Zero `[21D4]`, `[21DC]`:** moves down only on a steady release at a standstill, by at most 0.0645 sensor units (about 0.5 % pedal) each time (the first release after a memory loss learns it in one go, item 1139);
   up by 0.0322 at most once per start. One false low reading adds about 0.5 % pedal; a released pedal still reads 0.0.
 * **Throttle speed limit:** at 5082 rpm and over, `0x0BB9EA` cuts the pedal percent to 20 % between 228 and 230 km/h (141.6 to 142.8 mph). These are
   the defined tables "Speed Limiting ... (Throttle)" (`0xF8948`, `0xF8954`, `0xF8960`), at stock values. The factory
@@ -9541,7 +9593,7 @@ Named 7 functions and 2 cells (cluster `gearbox_cut`). Nothing here needs a log.
   tune, −11.75 stock. Inside them −4.0 and −11.4 both arm it [E4]. The −11.45 in the logs is FBKC (5-30, 6-15, 6-21), not FLKC.
 * **Reading logs:** going from −3 to 0 can be this wipe, and with IAM restarting at 1.0 it does not show in the IAM
   column. 172 logs: lowest FLKC −3.0 (some of the owner's logs may not be on this machine); one event that fits (4-24, rev 20.8, 5523 rpm, load 3.28); inferred, the cells were not read.
-* `[8068]` is always 1.0; `0x0458A0` / `0x046104` only check the kept records at key-on; `0x046A4A` is the learned table's rpm / load window.
+* `[8068]` is always 1.0 up to 20.19c (two numbers a tune may change, items 625, 1155); `0x0458A0` / `0x046104` only check the kept records at key-on; `0x046A4A` is the learned table's rpm / load window.
 
 Worth a log: byte `0xFFFF3244` and f32 `0xFFFF323C` beside FLKC and IAM. Named 10 functions and 2 cells (cluster `knock_wipe`).
 
@@ -9581,7 +9633,7 @@ Named 7 functions and 2 cells (cluster `air_pressure`). Nothing here needs a log
 `disassembly/analysis/throttle_zero_trace.txt`; `scripts/trace/emu_throttle_zero.py` (7 checks PASS). Same in stock, 20.19c and 20.19e. Settles
 the open reading in `tipin_gate_trace.txt` that `[20F4]` is a learned zero.
 
-* **Key-off:** once under 300 rpm, within 5 s, the motor pushes the plate shut; a steady reading goes into kept `[211C]`. First time whole, later a
+* **Key-off:** once under 200 rpm (300 corrected by item 1136), within 5 s, the motor pushes the plate shut; a steady reading goes into kept `[211C]`. First time whole, later a
   quarter of the difference. Range 9.355 to 20.645 units (1 unit = 1.25 points of logged throttle). Key-on does it only if nothing was learned.
 * **Check:** a reading within 0.887 of the spring's rest position (`[2150]`, about 22) means the motor did not move the plate; default 10.384.
 * **While driving:** idle air sitting at its limit moves the zero 0.03 at a time, at most 0.5 (`[2104]`).
@@ -9614,7 +9666,7 @@ Named 4 functions and 4 cells (cluster `tumble_valve_position`). **Two parked re
 `disassembly/analysis/logged_afr_1470_trace.txt`; `scripts/trace/emu_logged_afr_1470.py` (5 checks PASS). Same in stock, 20.19c and 20.19e. Closes
 the open point of item 239.
 
-* Byte `[5C44]` = 0 (logged AFR forced to 14.70) needs battery under 9 V or over 16 V, coolant under −40 °C, or cranking.
+* Byte `[5C44]` = 0 (logged AFR forced to 14.70) needs battery under 9 V or over 16 V, coolant under −40 °C, cranking, or a front sensor code (`[9708]`, item 1158).
 * A cold sensor passes no current and also reads 14.70, with no flag in the log. Files start with 5 to 8 s of it mostly; 36 and 47 s at 43 °F.
 * **Rule for logs:** drop AFR from a start until the first value other than 14.70. The log's AFR step is about 0.115, so 14.70 later is ordinary.
 * The five stretches over 2 s at 14.70 while moving agree with the wideband column.
@@ -9632,6 +9684,7 @@ Named 3 functions and 3 cells (cluster `logged_afr_1470`). Nothing here needs a 
 * `0x02ACD4` turns manifold pressure `[61FC]` into `[6B30]`: 30 with the engine stopped, 480 at 400 mmHg, 764 at 760, 800 under boost. It rises in
   tens of seconds and falls over minutes. That it is the catalyst temperature in °C is **inferred**.
 * `[6B62]` = hot for a while, no long fuel cut (25 s in one piece, item 808), pedal not released for over two minutes.
+* `[6B62]` = hot, no single fuel cut over 25 s, pedal not released for over two minutes; after either it needs 90 s of heat (item 1154).
 * Readers found: four monitor functions, one of them the enable of P0420, which is off in the tune. No fuel, spark, boost or throttle code.
 * **So it is not an exhaust-temperature protection.** `[61FC]` is manifold pressure (mean of crank samples), not a spare A/D input.
 
@@ -9723,6 +9776,8 @@ Named 2 functions and 2 cells (cluster `throttle_stop_moves`). Nothing here need
 ---
 
 ## 256. `[8D7C]` is a heater duty, very likely of the rear oxygen sensor: 30 % in cruise, off under load — **ANSWERS plan row 61; 2026-12-30; SINGLE READER**
+
+> **Later:** item 1136 corrects this: 36 large throttle, idle and fan functions read blind: the rules stand, five sentences were wrong.
 
 `disassembly/analysis/rear_sensor_heater_trace.txt`; `scripts/trace/emu_rear_sensor_heater.py` (5 checks PASS). Same code in stock, 20.19c and 20.19e.
 
@@ -9941,7 +9996,7 @@ Named 5 functions and 1 cell (cluster `maf_voltage_check`). Nothing here needs a
 `disassembly/analysis/pedal_and_brake_checks_trace.txt`; `scripts/trace/emu_pedal_and_brake_checks.py` (all PASS). Same in stock, 20.19c and 20.19e.
 
 * **Brake contacts** (`0x06CE8A`): after 40 km/h, a stop with one of `[5FC4]` / `[5FC5]` on and the other off for 5 s is a bad stop. Eight of them set kept
-  byte `[24A4]`, which keeps cruise control's main switch off until the next normal key-off (item 280). No trouble code was found for it. That these two are the brake contacts is inferred.
+  byte `[24A4]` (all in one run, and the contact that stayed off must not move once, item 1159), which keeps cruise control's main switch off until the next normal key-off (item 280). No trouble code was found for it. That these two are the brake contacts is inferred.
 * **P2138** (`0x06C4A2`): the two pedal sensors, each less its rest value, differ by more than 1.47 (closed) to 3.12 (open) for 120 ms.
 * Neither touches fuel or timing.
 
@@ -9995,8 +10050,8 @@ Named 15 functions and 2 cells (cluster `air_pump_checks`). Optional log, warm a
 
 * **Dip:** "Min Primary Base Enrichment 1 Cruise" gives 11 % at −10 °C (14 °F), 27 % at −20 °C and 30 % at 0 °C (load 0.6; the same dip in every load column). The
   Non-Cruise table is smooth: 34, 29, 26 %. Same in stock, 20.19c and 20.19e. Other cold terms add to it. The coldest coolant in the logs is 2 °C, so no log covers it.
-* **Fine knock learning window** (`0x045F9A`, "Rough Correction Range"): 1800 to 6550 rpm and load 1.0 to 3.95 in the tune, 1600 to 5500 and 1.0 to 2.95 in stock.
-  Outside it FLKC cannot move.
+* **Window of IAM learning, not of FLKC (corrected by item 1155)** (`0x045F9A`, "Rough Correction Range"): 1800 to 6550 rpm and load 1.0 to 3.95 in the tune, 1600 to 5500 and 1.0 to 2.95 in stock.
+  FLKC has its own window, `0x046A4A`: 1600 to 6350 rpm, load 1.30 to 3.45 in 20.19c.
 * `0x03817C` is dead: it never allows the idle correction `0x0382C2` (window 0/0). `0x03CBB4` is the scan tool's one-injector cut, pedal closed only.
 * `0x042DB8`, `0x038CA6` clear the idle trims of item 225; `0x03C238`..`0x03C314` belong to the throttle-fault cut of item 223.
 
@@ -10108,7 +10163,7 @@ Named 5 functions (cluster `kline_frames`). Not established: how fast it is agai
 
 `disassembly/analysis/after_start_idle_air_trace.txt`; `scripts/trace/emu_after_start_idle_air.py` (5 checks PASS). Code and tables same in stock, 20.19c and 20.19e.
 
-* `[8AE4]`, one term of the idle-air sum of item 130, starts at 2.5 to 11 by coolant temperature and halves in 1 to 3 s.
+* `[8AE4]`, one term of the idle-air sum of item 130, starts at 1.75 to 11 by coolant temperature and halves in 2 to 3 s (manual car, tables `0x0AED70`, `0x0AED84`, `0x0AEDAC`; item 1156).
 * An engine that stays below its idle target keeps the full extra air.
 * `0x055716` and `0x0558AC` serve the subtracted term `[8C20]`, which stays 0 because byte `[8C41]` is 0 (item 120).
 * None of these functions changes the idle speed target `[895C]`.
@@ -10293,7 +10348,7 @@ Limits: sensors and the memory chip read as zero in that run. Named 1 function a
 
 * **`[6812]` is the gear, not a cylinder number:** the estimate `[6811]` after it has stood 0.5 s with the neutral switch off. It picks the per-gear timing table, which is dead
   (multiplier 0.0, item 128).
-* **P2101 (throttle motor circuit):** input `[65A1]` = 1 for 0.5 s while the motor drive is on sets kept `[2560]`. Not a tune matter.
+* **P2101 (throttle motor circuit):** input `[65A1]` = 1 for 0.5 s in all, not in one piece (item 1165), while the motor drive is on sets kept `[2560]`. Not a tune matter.
 * **P060A after key-on:** three of its causes start fresh; the two tests that run during key-off keep their last result until they pass at a later key-off.
 * **`[65F7]` / `[4171]`:** cranking with coolant under -10 °C; read only by the crank signal decoder `0x0073F2`.
 * After a learned-value reset the three kept air pressures start at the pressure measured at that moment.
@@ -10465,7 +10520,7 @@ Named 5 functions and 3 cells (cluster `open_setters`). No lever. Nothing here n
 
 Trace: `disassembly/analysis/idle_pressure_regulator_trace.txt`. Emulation: `scripts/trace/emu_idle_pressure_regulator.py` (8 checks, all PASS). Same in stock, 20.19c and 20.19e.
 
-* **How it works:** every 8 ms the regulator adds a table value to the measured manifold pressure (`0x051D70`, result `[89B8]`), then turns the pressure difference into air (`0x051E34`).
+* **How it works:** every 64 ms (each 8th pass, clock `[8912]` = 8, item 1150) the regulator adds a table value to the measured manifold pressure (`0x051D70`, result `[89B8]`), then turns the pressure difference into air (`0x051E34`).
 * **The table** is "Idle Speed Stability B" (`0xD8084`), in mmHg, by speed error and speed change. "A" (`0xD7EE8`) is never read: `[65C5]` is always 1. Both are stock in the tune.
 * **Catch against stalling:** 300 rpm over target and falling fast it already adds 35 mmHg. Steady at 150 under target it adds 9.5.
 * **A real lever** for an idle that hangs or dips, not yet tried. The definition's minimum of 0 is wrong for this table: about a third of its cells are negative, so an editor may clamp them.
@@ -10654,7 +10709,7 @@ Trace: `disassembly/analysis/misfire_learning_trace.txt`. Emulation: `scripts/tr
 * **Cuts do not look like misfires.** Any fuel cut stops the counting, and it stays off for about 1 s or 255 firings after it, whichever comes first.
 * Counting runs from 550 to 6700 rpm, above a least manifold pressure (about 190 mmHg at 3000 rpm, 380 at 6500) that is worked out from the real timing, so retard is allowed for.
 * Not counted either: fuel below 9.6 l, battery below 8.0 V, fast load, throttle or rpm changes, tank leak test, cold start below −6.67 °C until 21.11 °C.
-* **Cams and injectors:** 78 cells (rpm × load) per cylinder learn the normal crank speed difference; 30 samples per cell and run, then 1/8 steps. A steady change is learned away (inferred).
+* **Cams and injectors:** 78 cells (rpm × load) per cylinder learn the normal crank speed difference; 30 samples per cell, added up over rounds (item 1145), then 1/8 steps. A steady change is learned away (inferred).
 * A run with one misfire or one rough pass is thrown away, so a real misfire is not learned as normal.
 * After "clear codes" the tables start again (item 294); until then the check is less exact (inferred).
 
@@ -10861,7 +10916,7 @@ Trace: `disassembly/analysis/kept_positions_trace.txt`. Emulation: `scripts/trac
 * **Key-off:** 3.6 s after key-off the spring rest position of the plate goes into kept `[2158]`. Skipped with the key back on, a throttle fault, a failed spring test or an odd reading.
 * **Next start:** the closed position is moved by (rest at key-on − rest at key-off), at most 0.5 units.
 * **Battery disconnect:** closed position 10.384 and "not learned", rest 22; the closed stop is learned again as item 246 describes.
-* **Coolant:** `[217C]` is the first reading of this wake-up; `[2184]`, `[218C]` are the value when the engine stopped (−40 after a disconnect).
+* **Coolant:** `[217C]` is the value when the ignition was last switched off (items 201 and 1158; this item first said "first reading of this wake-up"); `[2184]`, `[218C]` are the value when the engine stopped (−40 after a disconnect).
 * **Only the car can tell:** how far the rest position really moves. Parked read of f32 `0xFFFF2150`, `0xFFFF2158`, `0xFFFF625C`.
 
 Named 28 functions and 11 cells (cluster `kept_positions`). No lever.
@@ -11583,7 +11638,7 @@ Trace: `disassembly/analysis/factory_frame_and_open_points_trace.txt`. Emulation
 * **`[5DFD]` bit 0:** five sensor and switch states that never occur together (coolant -30 to -20 °C with intake air 100 to 120 °C, MAF at most 3.07 V, starter on, test mode connector in). Then network frame 0x410 carries fixed ROM bytes.
 * **`[97F5]`:** status of one output line (chip 1, line 10), used by P2257 / P2258. `0x072F5E` copies 17 such bytes every 8 ms.
 * **`[6167]`, `[6168]`:** answered in item 292. **`[5C4B]`, bit 5 of `[6A29]`:** answered in item 308.
-* **Vapour valve `[6A45]`:** a stored code of the vapour system or key-off closes it before any other rule.
+* **Vapour valve `[6A45]`:** a stored code of the vapour system or key-off closes it before the driving rules (two test modes, `[6A27]` = 90 and `[ACDF]` = 1, come first, item 1154).
 
 Named 12 functions and 3 cells (cluster `factory_frame_and_open_points`). No lever, no log needed.
 
@@ -11839,9 +11894,11 @@ Named 22 functions, 42 cells and 7 table records (cluster `names_open_loop`). No
 
 ## 410. Cells around the fuel cut: "transient fuel" `[7BE4]` is the extra fuel of the cold-start air pump, "AFR deviation" `[7BA8]` is not a measurement — **ANSWERS plan row 220, ADDS to item 109; 2026-12-30; SINGLE READER; EMULATION ONLY**
 
+> **Later:** item 1131 corrects this: Above about 4,550 rpm the ECU leaves closed loop even at light throttle; twelve other statements that were never run hold.
+
 Trace: `disassembly/analysis/names_fuel_cut_trace.txt`. Emulation: `scripts/trace/emu_names_fuel_cut.py` (6 checks, all PASS). The code and constants run here are the same in stock, 20.19c and 20.19e.
 
-* **`0x039F42` adds fuel while the cold-start air pump runs:** f32 `[7BE4]`, up to about +0.21 between about 2 and 18 s after a start at 20 °C or more, nothing from 0 °C down. When the pump stops it runs off by 0.02 per call, or 0.03 with the pedal released.
+* **`0x039F42` adds fuel while the cold-start air pump runs:** f32 `[7BE4]`, up to about +0.21 (corrected in item 1132: 0.21 is at 5 s, the top is +0.297 from 11.5 to 18 s) after a start at 20 °C or more, nothing from 10 °C down. When the pump stops it runs off by 0.02 per call, or 0.03 with the pedal released.
 * **`0x03952C` adds at most 0.03** when the closed-loop target is richer than 1.0, and nothing once open-loop enrichment runs. It is a request, not a measured error.
 * **Do not log these by their old names:** `[7BE2]` was "cl_enable_final" and is a flag for the lower target limit; the closed-loop switch is byte `[7448]`. `[7BE4]` was "transient fuel"; tip-in is `[7C30]`. `[7CBC]` and `[7CC8]` were "torque" cells and are the key-off cut and a speed-signal count.
 * **Not run to its end:** `[7BB0]` (rear sensor rich for long). My inputs did not set it.
@@ -11851,6 +11908,8 @@ Named 22 functions and 33 cells (cluster `names_fuel_cut`). No lever.
 ---
 
 ## 411. Which knock and timing cells to log; one cylinder runs up to 1.05° more timing than the log shows; 48 names settled — **ANSWERS plan row 221, ADDS to items 128, 148 and 156; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+> **Later:** item 1133 corrects this: 27 large ignition and knock functions read blind: the timing and knock rules stand, six sentences were wrong.
 
 Trace: `disassembly/analysis/names_knock_timing_trace.txt`. Emulation: `scripts/trace/emu_names_knock_timing.py` (4 checks, all PASS). The results in checks 1 and 2 are the same in stock, 20.19c and 20.19e; checks 0 and 3 were run on 20.19c.
 
@@ -11881,7 +11940,7 @@ Named 10 functions, 28 cells and 3 table records (cluster `names_idle_air`). No 
 Trace: `disassembly/analysis/names_cam_trace.txt`; listings in `avcs_target_trace.txt`. Emulation: `scripts/trace/emu_names_cam.py` (5 checks, all PASS). The code and tables run here are the same in stock, 20.19c and 20.19e.
 
 * **Duty = hold duty `[9288]` + error part `[91E0]`.** At 3000 rpm the error part is +3.3 % for a cam 3° short of target, +4.7 % at most, and −9.0 % for a cam 10° too far. Both cams and both pedal states use the same numbers.
-* **The hold duty is learned anew on every drive.** It starts at 40 %, moves only while target and cam stand still for 63 passes and the target is above 3°, and stays within 24.4 to 52.8 %. While the target moves, nothing corrects a wrong hold duty, so the cam then lags or overshoots by a steady amount.
+* **The hold duty is learned anew on every drive.** It starts at 40 %, moves only while target and cam stand still for 63 passes and the target is above 3°, and stays within 24.4 to 52.8 %. (Corrected by item 1140: it also learns while the target moves by under 2° per pass.) While the target moves, nothing corrects a wrong hold duty, so the cam then lags or overshoots by a steady amount.
 * **For a log of cam following** take the error f32 `0xFFFF9184` and the hold duty f32 `0xFFFF9288`. Compare cam error late in a drive, not in the first minutes. How large the error is on the car is not established; only a log shows it.
 * **Wrong old names:** `[920C]` `[9210]` `[9220]` `[9228]` were "vvt error feedback" and are coolant factors, all 1.0. `[9314]` `[9318]` were "evap pressure" and are a band around the kept rear sensor trim; no reader was found.
 
@@ -11981,7 +12040,7 @@ Trace: `disassembly/analysis/raw_sensor_cells_trace.txt` (old and new names side
 
 Trace: `disassembly/analysis/network_input_cells_trace.txt`. Emulation: `scripts/trace/emu_network_input_cells.py` (7 checks, all PASS).
 
-* **Wrong names, now fixed:** `[20AC]` A/C run time, `[5BE2]` A/C compressor output, `[5C75]` tumble motor line, `[5E94]` gearbox torque request (0 on a manual car), `[5F97]`..`[5F99]` three bits of frame 0x512 that block cruise control, `[5FFC]` cruise control speed.
+* **Wrong names, now fixed:** `[20AC]` A/C run time, `[5BE2]` A/C compressor output, `[5C75]` tumble motor line (really "do not judge the lines now", item 1141), `[5E94]` gearbox torque request (0 on a manual car), `[5F97]`..`[5F99]` three bits of frame 0x512 that block cruise control, `[5FFC]` cruise control speed.
 * **Factory A/C run:** with the test connector plugged in and over 2000 rpm the compressor may run without its normal conditions, for 60 s in all. The count is kept with the key off. Without the connector it does nothing.
 * **Brake-press count for the A/C** is switched off by a speed limit of 0 km/h.
 * **No tuning use:** the cells here that touch throttle or fuel stay 0 on this car. Nothing here needs a log.
@@ -12022,7 +12081,7 @@ Trace: `disassembly/analysis/kept_cells_named_trace.txt`. Emulation: `scripts/tr
 * **Wrong names:** `[3C90]` "knock_status_shadow" is km driven with the lamp on; `[36F0]` "diag_mode_status" is the cylinder bits of the last misfire code; `[323C]` "FLKC_BASE_STEP" belongs to IAM; `[3D08]`..`[3D1C]` "inj_..." only test the memory at key-on; `[2368]` "evap_..." is the front O2 sensor.
 * **`[3654]`** = coolant temperature when the engine stopped, used at the next start for the air pump.
 * **Left out on purpose:** `[33F4]`, `[341A]`, `[341C]`, `[3420]` (anti-theft).
-* **`[322C]`** is a learned timing term, 0 to 1.0 degree, added to timing only while IAM is under 1 and falling 0.1 per call on knock (`0x042F48`, `timing_sum_trace.txt`). At IAM = 1 it adds nothing.
+* **`[322C]`** is a learned timing term, 0 to 1.0 degree, added to timing only while IAM is under 1 and falling 0.1 per call on knock (`0x042F48`, `timing_sum_trace.txt`). At IAM = 1 it adds nothing after the first 40 passes (0.3 s) of a phase; in those the stored value, 1 degree at most, is added at any IAM from 0.6 (item 1149).
 
 ---
 
@@ -12078,7 +12137,7 @@ Trace: `disassembly/analysis/undefined_numbers_throttle_idle_trace.txt`. List: `
 Trace: `disassembly/analysis/undefined_numbers_cams_fans_trace.txt`. List: `docs/constants/boost-cams-pump.md`. Check: `scripts/trace/emu_constants.py`: 189 plain comparisons in this area, 155 reached and right, 0 wrong, 34 not reached.
 
 * **Cams** work from 0 to 5 °C up to 110 to 115 °C coolant, and from 200 to 300 up to 8500 to 8600 rpm.
-* **Cam control:** the direct correction is 0 within 5° of error, then 1.25 (positive) or 1.5 (negative) times two tables; learned holding duty 24.4 to 52.8 %; learned zero angle 0 to 50°.
+* **Cam control:** the direct correction is a short kick for a jump of the error (over about 12.5° in one pass, item 1157); a cam that stays short gets nothing from it. Its gain is 1.25 for a positive jump and 1.5 for a negative one; learned holding duty 24.4 to 52.8 %; learned zero angle 0 to 50°.
 * **Cruise / non-cruise blend** needs 125 passes from one side to the other.
 * **Left out on purpose:** the anti-theft code.
 * **Limits of the list:** as item 424.
@@ -12513,7 +12572,7 @@ Trace: `disassembly/analysis/log_replay_boost_trace.txt`. Checks: `scripts/trace
 * **It fits.** 44,550 rows from the logs of 2026-11-20 (20.19c) and 2026-12-09 (20.19e). Middle difference with the pedal down: boost target 0.06 to 0.14 psi, wastegate duty 0.1 to 0.2 %, timing 0.13 to 0.24 degrees, injector time 0.07 to 0.11 ms (the log stores steps of 0.256), commanded mixture 0.01 to 0.05 AFR in 20.19e.
 * **Use:** give it an edited `.bin` and it shows what that ROM would have commanded in the same drive. It does not show how the engine would answer: airflow, boost and knock stay as logged.
 * **Does not fit:** closed-loop mixture on 2026-11-20 (log 0.4 to 0.9 AFR leaner; probably fuel taken out for tank vapour, `[7A44]`, item 229, inferred), idle timing (0.5 to 3 degrees), lift-off (row 275).
-* **After a start** the program adds fuel by `[7A14]`: 0.30 at first, 0 after about 33 s with a warm engine. A replay must run that long first.
+* **After a start** the program adds fuel by `[7A14]`: 0.30 at first, 0 after about 33 s with a warm engine and a ready front sensor (without one 0.20 stays up to 90 s, item 1148). A replay must run that long first.
 * New tool: `scripts/trace/fast_emu.py` runs the whole program about 1000 times faster than before; it was compared with `scripts/sh2e_emu.py` over 1.57 million instructions without a difference.
 
 Limits: AFC and AFL come from the log; IAM is 1.0; knock correction is taken off the logged timing.
@@ -12737,7 +12796,7 @@ Trace: `disassembly/analysis/after_start_fuel_trace.txt`. Check: `scripts/trace/
 
 (Base fuel in AFR at idle, from the first turn of the starter.)
 
-* **Hot restart:** coolant from 79 °C (`0x0CC234`) and intake air from 0 °C give `0xFFFF7A14` = 0.30 (`0x0CC244`), full for about 10 s, gone before 40 s, at most 0.15 with the pedal pressed a little later. The logs show the jump between 76 and 83 °C.
+* **Hot restart:** coolant from 79 °C (`0x0CC234`) and intake air from 0 °C give `0xFFFF7A14` = 0.30 (`0x0CC244`), full for about 10 s, gone before 40 s (if the front sensor is not ready, 0.20 of it stays up to 90 s, item 1148), at most 0.15 with the pedal pressed a little later. The logs show the jump between 76 and 83 °C.
 * **So a rich mixture in the first half minute after a hot restart is asked for by the program.** It says nothing about the injectors or the MAF table.
 * **When to judge fuel from a log:** 40 s after a start from 35 °C or more; from colder, only when the engine is warm.
 * **Correction of item 469:** a MAP drop-out of 20 ms at full pedal gives up to 1.9 times the fuel for 1.1 s, not 2.7 times. That run was made seconds after a start. Items 467, 470 and 474 were run again: same results, except that a coolant sensor fault costs no timing at cruise.
@@ -15216,6 +15275,7 @@ Trace: `disassembly/analysis/which_19g_file_trace.txt`. Tool: `scripts/trace/whi
 | 20.19g, first file (commit a78722c) | `214E B4AC` |
 | 20.19g, rebuilt (commit a21d01e, on main until fb8cf11; the file there now gives `739D B4AC`, item 1225) | `42AA B4AC` |
 
+* **Added 2027-01-02 (item 1108): there are two more: `EBA9 B4AC` (third, commit d22d4a1) and** `739D B4AC` **(fourth, commit fb8cf11), the newest on 2027-01-02.** Before a flash, take the number in `docs/tune-state.md` on main as the last word.
 * **No two different files in `rom/` share a number.**
 * **The two files differ in 58 bytes:** 12 cells in each throttle target map (at most 7.6 points more plate, at torque ratio 0.96 to 0.99), the two tip-in pull steps `0x0D2C9C` and `0x0D2CA4` (1.0 to 0.5), and the checksum.
 * **`check_tune.py` prints the trap "unnamed" for the rebuilt file.** That is those two steps, which have no definition. It is the intended edit, not an error.
@@ -15769,6 +15829,12 @@ Trace: `disassembly/analysis/tables_on_a_cold_engine_trace.txt`. Script: `script
 * **Driving at 40 °C:** 32 tables act, all of them known from the warm engine.
 * **Start at 0 or 50 °C:** "Cranking Fuel Injector Pulse Width A" with its four factors; `Table_Post_Start_Enrich` High_Speed Start_1A, Start_2A and Low_Speed 2A; "Base Timing Idle A" and "B (Neutral)"; "Idle Speed Target A".
 * **No effect at 0, 20 or 50 °C:** the B and C cranking tables.
+* **Confirmed by emulation in five bins:** step sizes, return counts, limits, IAM steps and the conditions of the table wipe.
+* **In the logs:** 463 of 467 FBKC steps are exactly −1.4, two are −2.8 (two knocks between rows) and two are −0.6, both ending at −11.8, the floor. 25 FLKC steps of −1.0. None came together with an FBKC step.
+* **So −11.45 and −11.8 in the 5-30 and 6-15 logs mean FBKC was out of room,** with more knock going on than it could answer.
+* **IAM never left 1.0** in 4.8 million rows, apart from two damaged rows.
+* **While IAM is being learned** a knock shows as −1.05 in FBKC and is gone in the next passes. No log has such a step. (Corrected in item 1133: from 0 it shows as −1.4, then −1.05, −0.7, −0.35, 0.)
+* **Old notes corrected:** IAM is written by `0x045BFE` and `0x045B44`; one knock flag does not move FBKC and FLKC at the same time.
 
 ---
 
@@ -20653,3 +20719,779 @@ Trace: `disassembly/analysis/batch_104_checks_trace.txt`. Checks: `scripts/trace
 
 * **Run:** 6 scripts, all pass.
 * **Page:** `docs/findings-for-the-tune.md`.
+* **15 to 30 s after a hot start:** 6 % richer than told; closed loop takes 14 to 17 % out.
+* **From 60 s on** it is right within 1 %.
+* **Heat soak:** none in the fuel. Intake air over 110 °F gives the same as under 95 °F (uncertainty 1.5 %).
+* **For log work:** leave out the first 60 s after every start when trims are used.
+
+---
+
+## 1101. Of 2,119 numbers quoted beside a ROM address one was wrong: a CAN debounce is 10 passes, not 1; two old notes quote stock values without saying so — **CHECK OF THE NOTES; CORRECTS the label of `0x0179C8`; EXTENDS item 98; ANSWERS plan row 900; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/quoted_numbers_trace.txt`. Checks: `scripts/trace/quoted_numbers.py`.
+
+* **Wrong:** byte `0x0C21B8` is 10 in every bin. Byte 7 of frame `0x514` counts only after 10 equal readings. No tune use.
+* **Stock values in old notes:** rev limit resume 6650 (the tunes have 6680), `0x0D2ADC`, `0x0D2CD8`, `0x0D2D38`. Now marked.
+* **Everything else holds,** the front pages and the corrections included.
+* **Limit:** the check flags 70 % of addresses moved by 4 bytes. It only reads numbers that stand right beside an address.
+
+---
+
+## 1102. Every RAM cell and table named in the 4,997 function labels belongs to the function it is written on; no label had to change — **CHECK OF THE NOTES; ANSWERS plan row 901; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/label_cells_trace.txt`. Checks: `scripts/trace/label_cells.py`.
+
+* **Result:** about 8,500 cell and table names in 4,997 labels. None names a cell its function has nothing to do with.
+* **Trap for later checks:** many monitors read all their cells through a ROM list of pointers (`0x063608`, `0x063A88`, `0x0975xx`, `0x0980xx`), so a search of the function's own literals misses them.
+* **Strength:** with labels swapped between functions, 94 % of names are flagged.
+* **Limit:** this proves addresses, not meanings. 17 labels on addresses outside the function list were not tested.
+
+---
+
+## 1103. The writers named in the RAM cell labels are right; four labels left out a second writer, two of them the cam valve duty — **CHECK OF THE NOTES; EXTENDS items 140, 428; ANSWERS plan row 902; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/cell_writers_trace.txt`. Checks: `scripts/trace/cell_writers.py`.
+
+* **Result:** 8,158 writers and 3,696 readers named in the labels. 28 were not seen by the script, and reading them found no false one.
+* **Cam valve duty `[91C4]` / `[91C8]`** has more writers than its label said: 9.36 % while parked, and 95 / 9.36 % in turn in the cleaning strokes (`0x0622F0`, `0x062310`). A logged 95 % is the cleaning, not the control loop.
+* **Also completed:** `[984C]` (cleared after each catalyst verdict) and `[A3AE]` (changed by the test step).
+* **Left alone:** about 75 labels that leave out a start-up or engine-stopped reset.
+* **Limit:** about 1,600 hand-written cell labels name no function and could not be tested.
+
+---
+
+## 1104. Thirty random functions of the fuel, timing and knock code read blind: no label was wrong, three were incomplete, and one of those had kept a false line on the front page — **CHECK OF THE NOTES; CORRECTS the front page line of item 221 (already corrected by item 270) and three labels; ANSWERS plan row 903; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/blind_sample_trace.txt`. Checks: `scripts/trace/blind_sample.py`.
+
+* **Result:** 27 of 30 readings said the same as the label, 3 labels were incomplete, none was wrong. So at most about 1 in 10 labels of this size is wrong (95 % bound).
+* **Front page corrected:** another control unit can lower the torque request, but it can **never cut cylinders** on this car. `0x03C440` tests byte `[5DE0]` first, and that is 1 in all 22 bins from −50 to 130 °C. Item 270 had found this; CLAUDE.md and the label had kept the old line.
+* **Two other labels completed:** `0x03740C` (the vapour flow sum restarts after 720 s with the engine off), `0x038940` (also needs neutral or a manual car).
+* **Limits:** the reader had seen some of these labels before. Functions over 130 instructions were not drawn.
+
+---
+
+## 1105. All 59 "always 0 / always 1 / never written" cells tested keep their value, and the list of tables that do nothing is complete for "never read" — **CHECK OF THE NOTES; CORRECTS a switch value in `docs/tables-without-effect.md` and the label of `[A224]`; ADDS two automatic-gearbox numbers; ANSWERS plan row 904; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/never_always_trace.txt`. Checks: `scripts/trace/never_always.py`.
+
+* **Cells:** 59 of 59 hold: bench switches, SI-DRIVE bytes, manual gearbox, cylinder cut, knock probe and the fuel terms that are off. Each writer was run on 600 random states with all 59 held at the value in the notes.
+* **Tables:** 17 of 311 are never read. 15 were on `docs/tables-without-effect.md`; the other two are for an automatic gearbox (`0x0D2A8C`, `0x0D29AE`) and are now added. Another 7 (FBKC and FLKC steps) were not reached either, but the logs show them working.
+* **Corrected:** that page gave `[5DB5]` as 1. It is 0, and then byte `[5DB8]` decides between the torque maps. That one is always 0 too, so the Sport map and Limit A are used, as the notes say. `[A224]` does have a writer.
+* **New tool:** `never_always.py`. A random search finds what is reached, so this is strong evidence, not proof.
+
+---
+
+## 1106. A log request of 25 four-byte values can hold an injector open for 0.24 s or restart the ECU: one byte, always 0xE8, goes to a register chosen by the 25th value; today's logging cannot do it — **ANSWERS plan row 905; SETTLES the open part of item 386; ANSWERS plan row 905; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/stray_log_byte_trace.txt`. Checks: `scripts/trace/stray_log_byte.py`.
+
+* **Today's logging cannot do it:** it asks for single bytes. This is about F4 tags only.
+* **What is written:** one byte per request, always `0xE8`, at `0xFFFFB45A` + the top half of the 25th value.
+* **The worst case:** a 25th value of 28.75 to 29.75 (a timing of 29 degrees, for example) hits the open time of one injector. If it is open at that moment it stays open for 0.24 s.
+* **Other values:** 20.75 to 21.25, 14.4 to 14.5 and five small ranges below 4.3 hit a timer that must stay in step, and the ECU restarts (item 365). 21.25 to 22.25, 23.25 to 24.25 and 30.75 to 31.75 hit one coil.
+* **How likely:** 10 to 22 % of the possible values of coolant, timing, airflow, intake air and battery voltage hit something; rpm and pressure never.
+* **Rule, unchanged:** single-byte items, or at most 22 four-byte items.
+* **Assumed:** that the chip accepts a single byte in a 16-bit timer register. Not checked in the chip manual.
+
+---
+
+## 1107. Cold start codes: P050A comes after 5 s of idle 150 to 300 rpm under the target, P050E only if manifold pressure and timing retard are both low 14 s after a start; the car passes both with room — **ANSWERS plan row 906; SETTLES the open points of items 144 and 656; ANSWERS plan row 906; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/idle_codes_trace.txt`. Checks: `scripts/trace/emu_idle_codes.py`.
+
+* **P050A (idle speed)** fails when rpm stays under the idle target for 5.0 s in a row: by 150 rpm up to 10 °C coolant, by 300 rpm from 20 °C. Before any cold start retard, 100 rpm is enough. Over the target never fails.
+* **An idle edit can set P050A:** cold Idle Speed Target cells raised more than the idle air can follow, or less idle air.
+* **P050E (exhaust warm-up)** gives one verdict 14 s after a start, at 0 to 40 °C. It fails only with low manifold pressure and little retard together: 250 mmHg needs about 3 degrees of retard, 300 mmHg none. Retard here is the base map minus the final timing, so an edit of the base map does not change it.
+* **The car, three logged cold starts:** at most 56 rpm under the target, and 140 to 144 against a limit of 81 to 82. Both far from failing.
+* **Same numbers** in all 22 files; both codes are on.
+* **Set by hand in the replay:** the list of codes still to test and the idle feedback switch `[8910]`. Not looked at: on which failed start the lamp comes on.
+
+---
+
+## 1108. The front pages hold on 20.19g except for four numbers, now corrected; and FOUR files have had the name 20.19g; the newest shows check number 739D — **CHECK OF THE NOTES; EXTENDS item 625 (a third and a fourth file); CORRECTS front page lines of items 128, 158, 220, 224; ANSWERS plan row 907; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/front_page_revs_trace.txt`. Checks: `scripts/trace/front_page_revs.py`.
+
+* **Four files have had the name 20.19g.** Check number (CVN) in an OBD app: `214E B4AC`, `42AA B4AC`, `EBA9 B4AC`, and **the newest, `739D B4AC`**, on main since 2027-01-02 00:08 (sha256 `2434179d4b430fdb`). Flash only the newest; `docs/tune-state.md` on main says which that is. Item 625 knew two.
+* **Different in the third and fourth file:** extra fuel after a fuel cut 7 % instead of 15 % (`0x0CC410`..`0x0CC41C`); tip-in timing pull half; fans 5 to 14 °F earlier.
+* **Different since 20.19e:** the two Knock Correction Advance Max tables have the same rpm axis, so switching between Cruise and Non-Cruise no longer moves timing (0.79° in 20.19c).
+* **Load compensation** runs from 0.973 to 1.078 in 20.19f and g.
+* **Still true in 20.19g:** SI-DRIVE maps the same, Torque Limit A = B, Cruise maps = Non-Cruise maps, base timing = reference twin, top airflow 440.6 g/s, boost target 18.0 psi, duty cap 80. Of 127 places with a ROM address on the front pages, 3 point at changed values.
+* **Also corrected in CLAUDE.md:** the richer step `[77D8]` can last 140 s after a long fuel cut (item 932), not 15.
+* **Not done:** whole-program results were not run again for the newest file. The fourth file also asks more torque from mid pedal; that was not checked here.
+
+---
+
+## 1109. The newest 20.19g opens the throttle 2 to 7 points further between about 40 and 65 % pedal from 2800 to 4800 rpm, and changes nothing at full pedal; that zone is rarely driven and has knocked about twice a minute — **EXTENDS items 620 and 628 to the fourth file; EMULATION AND LOGS; ANSWERS plan row 908; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/newest_19g_part_pedal_trace.txt`. Checks: `scripts/trace/emu_mid_pedal_newest_19g.py`.
+
+* **More throttle at half pedal:** 4 to 7 points from 2800 to 4400 rpm, about 2 at 4800, between 41 and 62 % pedal. Torque asked for up to 10 higher. Against 20.19f.
+* **Full pedal is the same** in torque, throttle, boost target and duty.
+* **Why it can be felt:** the boost target is at its full 18.3 psi from 41 % pedal at 3200 rpm and up, in 20.19f too. The throttle plate was holding the air back (inferred).
+* **Logs:** in this zone 504 s since 20.18a with 17 knock steps, and 191 s with 20.19c to f with 6. About 2 a minute, before the edit. No stay of 3 s with 20.19c to f.
+* **Needs the car:** four or five steady stays of 3 s at 50 % pedal, 4th gear, 2800 to 4400 rpm, with FBKC and FLKC.
+* **Not done:** the rise in load itself (air flow was held fixed).
+
+---
+
+## 1110. 7 % instead of 15 % extra fuel after a cut costs the catalyst about half a second: this short phase gives only a seventh of the extra fuel after a cut, the richer aim behind it gives the rest — **ANSWERS an open point of the newest 20.19g; EMULATION AND LOGS; ANSWERS plan row 909; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/less_fuel_after_cut_19g_trace.txt`. Checks: `scripts/trace/less_fuel_after_cut_19g.py`.
+
+* **In the program:** commanded 13.62 instead of 12.68 after a cut. The phase is as long as before, and closed loop returns at the same moment.
+* **Small part of the whole:** in 472 logged cuts this phase gave 14 % of the extra fuel. The richer closed-loop aim behind it (items 152, 928) gave the rest.
+* **Cost:** the richer aim then lasts about 0.5 s longer.
+* **Codes:** P013F needs 2 minutes under 0.3 V, so 0.5 s does not matter. P013B times a later part, which is the same (inferred).
+* **Estimate:** the logs do not hold the rear sensor; the amounts are good to about a third.
+* **Log to settle:** f32 `0xFFFF43FC` and f32 `0xFFFF77D8` over a few lifts with each file.
+
+---
+
+## 1111. The earlier fans of the newest 20.19g come on at 198 and 201 °F and go off at 190, moving or not; they change nothing else but a trace of idle air — **CHECK OF AN EDIT; FOLLOWS item 236; EMULATION AND LOGS; ANSWERS plan row 910; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/earlier_fans_19g_trace.txt`. Checks: `scripts/trace/earlier_fans_19g.py`.
+
+* **Temperatures, air conditioning off:** on at 92 and 94 °C (198 and 201 °F), off under 88 °C (190 °F). 20.19f: on at 95 and 97, off under 91, and 5 °C later in calm cruise. The new file has no later setting in cruise.
+* **Side effect:** only the idle air for the fans, +0.06 or +0.3 units at a standstill (item 235), as before but sooner. Idle target, timing and mixture at the same coolant are equal.
+* **How often, by the old logs:** standing warm 23 % of the time instead of 10; driving 3.4 % instead of 0.6. An upper limit: earlier fans keep the coolant lower.
+* **Needs the car:** that the fans go off at a long warm idle with the air conditioning off. Scan tool id `0x065`, bits 4 and 5, shows both steps.
+
+---
+
+## 1112. Of 154 page lines that cite a corrected finding, 5 had gone stale and are completed; 5 labels too, two of them swapped by item 1107 — **CHECK OF THE NOTES; CORRECTS two labels of item 1107 (`[6BD0]`, `[6BD8]`) and the name of `[6BD0]` in item 421; ANSWERS plan row 911; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/stale_quotes_trace.txt`. Checks: `scripts/trace/stale_quotes.py`.
+
+* **81 of 679 items were corrected later.** 154 page lines cite one of them without the later item. All were read; nearly all quote a part that still holds.
+* **Completed:** one more gate for the Cruise maps (317); the 5° second cold start retard needs the air conditioning compressor off (938); wrong P-numbers in old flag names (138); the tip-in timing drop is half as deep in 20.19g (629).
+* **Labels completed:** `[7D10]`, `[7D18]` (that cut never happens here, 270) and `0x083F48` (932).
+* **Swapped by item 1107, now right:** `[6BD0]` counts passes with good idle speed, `[6BD8]` those with low idle speed. Run in the emulator. The findings of item 1107 stand.
+* **Tool:** `stale_quotes.py --lines` gives the reading list again after new corrections.
+* **Not covered:** a wrong number quoted without its item number.
+
+---
+
+## 1113. Thirty more random functions read blind: one label wrong, one incomplete; the wrong one led to three more wrong labels from the same item — **CHECK OF THE NOTES; CORRECTS four function labels of item 427; ANSWERS plan row 912; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/blind_sample_2_trace.txt`. Checks: `scripts/trace/blind_sample_2.py`.
+
+* **Result:** 28 of 30 readings agree with the label, 1 label was wrong, 1 incomplete. With item 1104: 1 wrong in 60.
+* **Wrong:** `0x057492` sets the I term of the throttle motor to 0 when a big target step crosses the spring's rest position. The label said it bumps it.
+* **Three more wrong labels of the same item (427):** `0x05703C` is a filter on the plate position, not a speed estimate; `0x05763E` writes `[8D34]`, not `[8D32]`; `0x05149A` writes the idle floor `[8954]` (always 0), not `[8968]`.
+* **Why:** item 427 relabelled code that older traces had already described correctly.
+* **For the tune:** nothing changes.
+* **Limits:** same reader as the rest of the night; functions over 100 instructions were not drawn.
+
+---
+
+## 1114. Of 484 addresses once left open, 428 already had an answer; 46 more had one in a trace that never reached the label; what is left needs the car or has no use — **CHECK OF THE NOTES; NEW NAMES for 47 memory cells and 3 small functions; ANSWERS plan row 913; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/open_points_trace.txt`. Checks: `scripts/trace/open_points.py`.
+
+* **451 sentences** of this file leave something open; they name 484 addresses. 428 had an answer already.
+* **46 more** had only "written by ..." as label although a trace said what they are. Named now, among them `[3470]` (idle air learned once), `[5E96]` (gearbox message, 0 on this car), `[8584]` (torque request as pedal), `[9954]` (crank slowing for the misfire test).
+* **One text for the merge:** cells that the tandem line named tonight too (items 801 to 832) carry its name here.
+* **Left:** six functions and one cell of the lock code (unread on purpose) and three chip registers.
+* **The program can still settle:** effects that need minutes, edits with a fault present, and single flag bytes that choose a mode. (A press, a start, a hot engine and 5 s of waiting were done in items 644, 645, 650 and 659; corrected the same night.)
+* **Only the car can settle:** the list in item 594 still holds.
+* **Limits:** sentences are found by their wording.
+
+---
+
+## 1115. The four lines of this night agree except in two places: boost does NOT get what ordinary cruise has learned (697 left out its condition), and the lowest step of the cruise stalk is cancel, not the one of 30 to 50 % — **CHECK OF THE NOTES; CORRECTS items 217 and 697; LABELS made the same in the lanes; ANSWERS plan row 914; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/lanes_compare_trace.txt`. Checks: `scripts/trace/lanes_compare.py`.
+
+* **Boost does not get what ordinary cruise learned.** Item 697 had driven its model 90 s at 43 g/s too. Without that, with a fuel that needs 6 % more: learned 4.5 % at 28 g/s, boost gets 0.0 and runs at 12.9 instead of 12.3.
+* **After a fill with another fuel:** about a minute of calm driving over 40 g/s (75 to 80 mph) before the first pull; AFL there must have moved. `docs/after-a-flash.md` says so now.
+* **The car is there** 2 minutes an hour with 20.19c, 6 with 20.19e, 9 with 20.19f, at most 31 s in one piece.
+* **Cruise stalk:** the lowest step (below 10 %) is cancel; 30 to 50 % is another button (distance, inferred). Item 217 had them the other way.
+* **All else agrees,** among it six findings on the newest 20.19g that two lines worked out separately.
+* **Labels:** 74 addresses had two texts; lane4 now has the tandem names. What to take in the merge is in the trace.
+
+---
+
+## 1116. The higher torque request of the newest 20.19g brings no throttle check nearer to a limp mode than full pedal does today — **CHECK OF AN EDIT; EMULATION; ANSWERS plan row 915; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/throttle_checks_newest_19g_trace.txt`. Checks: `scripts/trace/throttle_checks_newest_19g.py`.
+
+* **No check compares the pedal with the torque request or the plate.** P2138 and P2135 compare two sensors of the same kind, P0606 tests the processor on fixed tasks (all 26 right on the newest file), P0068 is moved away from, not towards.
+* **P0605:** the edited pedal map lies in the memory that is summed while driving. The sums of the newest file are right; one changed bit there would be found. Always let the editor write the checksums.
+* **P2119, plate not where it was told to go,** is the only one the edit touches. It needs 31 counts in a row. Letting go of half pedal gives 2 to 3 (20.19f: 2), letting go of full pedal 4 to 5 with both files.
+* **A plate ten times slower** still passes after half pedal and fails after full pedal, with both files. So the new file finds no fault that full pedal would not find today.
+* **Limit:** how fast the real plate moves was not measured.
+
+---
+
+## 1117. None of 40 new cell names read blind was wrong; but 324 cells name the routine that empties them, not the one that fills them — **CHECK OF THE NOTES; ANSWERS plan row 916; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/new_cell_names_trace.txt`. Checks: `scripts/trace/new_cell_names.py`.
+
+* **Names:** 40 random cells, writer read first, name looked at afterwards: 40 agree. That still allows about 7 % wrong in the whole set.
+* **Writers:** in 4,361 lists no named writer is false.
+* **Trap:** 324 cells are filled through a list of pointers in ROM (`0x097000` to `0x09AFFF`). Their labels name only the routine that sets them to 0. Read "Written by" there as "set to 0 by". The trace lists each with the place of its pointer.
+* **None of them** is a fuel, timing, boost or throttle value; they are counters of the code checks and scan tool answers.
+* **Not changed:** the labels are on the tandem line, not in this branch.
+
+---
+
+## 1118. Of 3,128 one-byte cells 164 change timing, fuel, throttle, boost or cam; 163 were described before, the last one is a fuel cut by two network bits at the start — **EMULATION; ANSWERS plan row 918; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/every_flag_byte_trace.txt`. Checks: `scripts/trace/every_flag_byte.py`.
+
+* **164 of 3,128** bytes change timing, fuel, throttle, boost or cam within 0.4 s, in cruise, at full pedal, at idle or with the pedal closed at speed.
+* **All but one were described.** They are fuel cuts, fault flags, the "pedal released" flag, cam permissions and boost gates. None is a hidden switch for tuning.
+* **New: `0xFFFF7D48`** turns all injectors off while `[5F07]` is 1, which takes start bits from network frames 0x514 and 0x620. The front page sentence "can never cut cylinders" now names this exception.
+* **At idle** lights, blower, rear window heater, fans and air conditioning each move timing by 0.36°. When the compressor switches off, timing drops 7.9° for a short time (standing, warm); that is not knock.
+* **Not covered:** slower effects, starts, and the meaning of the two start bits (theft protection code is left unread).
+* **Log to confirm:** `0xFFFF7D48` should read 0 in every running log.
+
+---
+
+## 1119. The newest 20.19g changes nothing but what its edits are for: idle, all starts, full pull, lift and rev limit are untouched — **CHECK OF AN EDIT; EMULATION; ANSWERS plan row 917; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/newest_19g_every_situation_trace.txt`. Checks: `scripts/trace/tipin_newest_19g.py`.
+
+* **Untouched:** idle, cranking, starts at 0, 20 and 50 °C, light cruise, highway at 3000 to 3300 rpm, full pull, lift, rev limit.
+* **Throttle:** +1 to +6.5 points at 2200 to 5000 rpm and load 0.5 to 0.9. **Cam:** −1.4 to −4° at 1600 to 2200 rpm, load 1.1 to 1.3. **Timing:** +0.3 to +1.1° at 3800 to 5000 rpm, load 1.5 to 1.9.
+* **Fuel:** injector time about 1 to 3 % shorter at high airflow, from the airflow curve. The mixture asked for does not move, so the wideband at full pedal is the thing to watch on the first drive.
+* **Tip-in fuel** is the same in a real press, or slightly more. The "−1739" in the list comes from swapping tables on a running engine.
+* **Not shown here:** fans (item 1111), fuel after a cut (item 1110) and knock.
+
+---
+
+## 1121. A failed sensor does the same with the newest 20.19g as with 20.19f: same codes, same limp mode, same fuel cut — **CHECK OF AN EDIT; EMULATION; ANSWERS plan row 920; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/sensor_faults_newest_19g_trace.txt`. Checks: `scripts/trace/sensor_faults_newest_19g.py`.
+
+* **72 sensor faults, both files:** same codes, same order, same time to limp mode and fuel cut. The edits touch tables, not fault limits.
+* **Plate or pedal sensor:** injectors off at these rpm, plate at 7 % or about 17 %. **Pressure sensor:** spring boost only. **Knock sensor:** 10.3° less timing.
+* **Airflow sensor:** boost stays on while load is worked out from pressure. Item 646 stands: no boost with an airflow code.
+* **Not covered:** a sensor that reads a little wrong, and the 5 % more air the engine takes in at half pedal (item 998).
+
+---
+
+## 1122. The cam, added-timing and mid-pedal findings hold in direction, but the cam proof is weaker than item 981 says: 7 of 60 gear changes against 4 of 97 — **CAR LOGS; SECOND COUNT; NARROWS item 981; ANSWERS plan row 921; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/second_way_three_findings_trace.txt`. Checks: `scripts/trace/second_way_three_findings.py`.
+
+* **Cam cells of 20.18a:** 7 of 60 gear changes knocked with 20.18, 4 of 97 with 20.18a. By the count alone chance gives that in 7 %, not 0.03 %.
+* **The size is clearer:** 20.18 had runs of 3 to 6 steps (4 to 8°) in five of seven, 20.18a only single steps (chance 0.7 %). Less cam ended the long knocks, not every single step.
+* **Added timing of 20.19g:** 2.3 minutes in the changed cells, no knock, but only 9 s at the new timing. The test drive is still needed.
+* **Mid pedal of 20.19g:** 94 knock events an hour against 15 elsewhere under load. Look there first after the flash, as item 987 says.
+* **The run-length and 1.5 s figures** were added after the first count.
+
+---
+
+## 1123. All overnight lines join cleanly in the order first line, tandem, lane3, lane4, and every check passes on the joined copy; six text lines are left to choose by hand — **TOOL; REPO; ANSWERS plan row 922; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/lines_joined_rehearsal_trace.txt`. Checks: `scripts/join_lines.py`.
+
+* **The joined copy passes every check**, in the order first line, tandem, lane3, lane4. Nothing was merged in the repo.
+* **To repeat it:** `python3 scripts/join_lines.py <new empty folder>` after `git fetch`, then `scripts/check.sh` in that folder.
+* **A trap it avoids:** taking one line's `RetireStaleLabels.java` whole would lose about 4,800 old label names of the others.
+* **16 plan rows** stood there twice, open in one line and done in another. The done one is kept.
+* **By hand:** six text lines it prints, and the label `0xFFFF6BD4` (name of tandem, comment of lane4).
+* **The newest 20.19g** is the one in `rom/` after the merge.
+
+---
+
+## 1120. In ten minutes of steady running nothing at the engine drifts: load, timing, mixture, fuel, throttle, boost and cam stay the same to the last digit — **EMULATION; ANSWERS plan row 919; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/ten_minutes_trace.txt`. Checks: `scripts/trace/ten_minutes.py`.
+
+* **Nothing drifts:** load, timing, mixture, fuel, throttle, boost and cam keep the same value from 60 s to 600 s, in cruise, at idle and at 4000 rpm full load.
+* **For logs:** a slow change at steady rpm and pedal comes from an input (coolant, intake air, airflow, outside pressure), from learned fuel or from knock. There is no hidden timer.
+* **Tumble valves** get a 0.1 s pulse toward closed about every 10 s of holding open (item 805). Fuel and timing do not see it.
+* **P0230, P0016 and P0018** in the trace come from the simple car model, which lacks those signals.
+* **Not covered:** knock, drifting sensors and learning, which had nothing to correct.
+
+---
+
+## 1124. A wrong network message cannot shut the injectors on the road: the start bits are only accepted in the first two seconds after key-on — **DECODED; EMULATION; CORRECTS a label of item 291; ANSWERS plan row 924; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/start_bits_on_the_road_trace.txt`. Checks: `scripts/trace/start_bits_on_the_road.py`.
+
+* **Not on the road:** the start bits of frames 0x514 and 0x620 are only accepted in the first 2.0 s after key-on. A later message does nothing.
+* **Once on,** the cut lasts while both bits stay on and ends with the first pass without one of them. It cannot come back before the next key-on.
+* **One corner:** if both messages stop while the bits are on, the cut stays until the next key-on. That is a failed start.
+* **Corrected:** the count starts at 250 passes, not 60 as the label of `0x017758` said (item 291).
+* **Log for a start that does not catch:** `0xFFFF7D48`, `0xFFFF5F05`, `0xFFFF5F06`. Should be 0 with the engine running.
+
+---
+
+## 1127. Of the 1,048,576 bytes of the ROM all but 441 have a known job, and scrambling those 441 changes nothing at the engine — **DECODED; EMULATION; ANSWERS plan row 929; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/what_every_byte_is_trace.txt`. Checks: `scripts/trace/what_every_byte_is.py`.
+
+* **Every byte has a class now:** code and its constants 64.7 %, empty 18.6 %, tables, numbers and lists 16 %, the rest small.
+* **Read by nobody:** 441 bytes in 48 pieces, spare list entries and single numbers between used ones. Scrambled at cruise, full pedal and a start, they change nothing.
+* **The 79.7 % "claimed by nothing" in the older notes** counts only definitions and record cells. It is not a measure of what is unknown.
+* **Not covered:** a self-test limit could still be among the 441; a class says who reads a byte, not what it means.
+
+---
+
+## 1128. A stall while rolling can be restarted at once: fuel is the same as at a standstill, and letting the clutch out brings fuel 21 ms after the engine turns — **EMULATION; CAR LOGS; ANSWERS plan row 930; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/stall_while_rolling_trace.txt`. Checks: `scripts/trace/stall_while_rolling.py`.
+
+* **Nothing waits for the car to stop.** Starter: same fuel as at a standstill. Clutch let out in gear: fuel 21 ms after the engine turns.
+* **Pedal:** no effect until engine speed is over 500 rpm, normal after that.
+* **Missing while rolling:** the idle control does not move timing above walking pace. It stays at 12 to 13 degrees, so a falling engine speed is caught by air and fuel only.
+* **Logs:** no stall while rolling. Lowest 309 rpm at 11 mph and 312 at 27 mph, on 20.15. The ECU counts a stall at 300.
+* **Not shown:** that the engine catches. The model shows what the ECU asks for.
+
+---
+
+## 1126. 74 more one-byte cells act only in a start or in the second after a fuel cut: 51 are fault results that switch the throttle motor off, the others were described — **EMULATION; DECODED; ANSWERS plan row 926; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/start_only_flags_trace.txt`. Checks: `scripts/trace/start_only_flags.py`.
+
+* **74 cells more** than item 1118, and none of them an unknown lever: 51 fault results, 2 that set another code, 20 known switches in a start, and [9136], [ABD1], [6155], [647C] after a cut.
+* **P0606:** the 26 bytes `0xFFFFA30C` to `0xFFFFA325` are the results of the 26 parts of the torque self-test. If that code ever comes, log them: the one at 1 names the part. Items 301 and 1126 list which value each part compares.
+* **After a fuel cut** six cells act, all known. Nothing hidden shapes the fuel there.
+* **Not covered:** starts at other temperatures, effects after 3 s, values other than 0 and 1.
+
+---
+
+## 1125. Of 892 two-byte cells only 22 act on the engine within 0.4 s: sensor counts, the fuel cut counters, the cut masks and the boost fault counters, all known — **EMULATION; DECODED; ANSWERS plan row 925; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/every_two_byte_cell_trace.txt`. Checks: `scripts/trace/every_flag_byte.py`.
+
+* **22 of 892 act:** seven sensor counts, seven cells of the fuel cuts, six timers, two boost fault counters. All were known.
+* **Worth a log when an injector seems to be missing:** u16 `0xFFFF7D80` (0 = all four run) and `0xFFFF7D08` (255 = no torque cut).
+* **Six labels completed** that said only who writes the cell.
+* **Not covered:** counters that need more than 0.4 s, or act only in a start.
+
+---
+
+## 1129. For 207 of the 324 cells reached through pointer lists the filling routine is known now; for 117 it is not — **EMULATION; DECODED; ANSWERS plan row 928; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/who_fills_the_lists_trace.txt`. Checks: `scripts/trace/who_fills_the_lists.py`.
+
+* **207 of 324** cells now have the routine and the instruction that fills them; the trace lists them.
+* **23** showed only the store of 0, **94** none: front sensor test results (answered since, item 1137), wake-up timer, driver chip lines, scan tool answers.
+* **No effect on the tune:** these are test results and answers, not fuel, timing or boost.
+* **Left for after the join:** the labels themselves and the 157 comments of item 1117, since they are on the tandem line.
+
+---
+
+## 1130. Of 18 large functions read blind, 14 labels agree, one was wrong, two were thin and one had none — **DECODED; EMULATION; ANSWERS plan row 927; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/blind_sample_3_trace.txt`. Checks: `scripts/trace/blind_sample_3.py`.
+
+* **14 of 18** agree in inputs, numbers and polarity, among them the fuel cut delays, the retard after a cut, the spark driver and the minimum idle air.
+* **Wrong:** `0x061294` starts only once key-off has lasted 50 counts (0.2 s), not "for at most 50". Then the tumble valves close for 3.2 s and open for 0.2 s. Engine off, so nothing in the tune changes. The trace of item 222 is corrected.
+* **Completed:** `0x030F02` (third transient term always 0) and `0x042506`; **new label:** `0x04F368`, the self-test run of the torque request.
+* **Set aside:** two functions of access-lock code.
+* **All three samples together:** 78 functions, 2 labels wrong, 6 incomplete or missing.
+
+---
+
+## 1131. Above about 4,550 rpm the ECU leaves closed loop even at light throttle; twelve other statements that were never run hold — **CORRECTS item 410; EMULATION; ANSWERS plan row 932; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/unrun_statements_trace.txt`. Checks: `scripts/trace/unrun_statements.py`.
+
+* **Wrong, now corrected:** `0x039668` / `[7BB0]` was "the rear sensor has been rich long enough". Its voltage test passes at anything up to 1.0 V and its wait is 0 calls. It acts when closed loop is on but the strict flag `[7453]` is 0.
+* **What you would see:** at light throttle closed loop switches off above about 4,550 rpm (4,300 to 4,350 at load 1.0 to 1.2) and comes back below, with no enrichment asked. The cause is the target table part `[77DC]` passing -0.03. Same in all 22 files. Fuel learning stops there too (inferred).
+* **Logs:** 289 of 331 warm rows at 4,200 rpm are closed loop, 14 of 67 from 4,500 rpm. They are short moments, so this fits but does not prove it. A log of a few steady seconds at 4,700 rpm with light throttle would: `0xFFFF7BB0`, `0xFFFF7453`, CL/OL.
+* **Twelve other statements hold** when run on random memory. No tune number changes.
+* **Not run here:** codes, sensors, network and cruise (row 933).
+
+---
+
+## 1132. 46 large fuel functions read blind: 37 agree, two were wrong in one point, seven were thin — **CORRECTS items 410 and 152; EMULATION; ANSWERS plan row 935; 2027-01-02; SEPARATE READERS, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_fuel_trace.txt`. Checks: `scripts/trace/blind_fuel.py`.
+
+* **37 of 46 agree**, among them the injector time, the closed-loop controller, fuel learning and tip-in fuel.
+* **Wrong size:** the extra fuel while the cold-start air pump runs (`0x039F42`, `[7BE4]`) reaches **+0.297** from 11.5 to 18 s, not 0.21. Cold starts only.
+* **Wrong in one point:** the counter `[7824]` behind the extra 6 % after a cut waits while the hold `[7464]` runs, and a second cut adds 234 passes, up to 654 (42 s). The 15 s of item 152 is for a single cut.
+* **Idle fuel balance:** both picked cylinders share one step, which becomes 0 as soon as either reaches 3 %. In an idle log a cell that stands still may be held by the other one. `[7B64]` is a hold flag, not a slot.
+* **A torque cut asked from outside** always takes the same cylinders (`0x03C516`). Not reachable on this car (item 1104).
+* **Left out:** five functions that handle the VIN and the serial memory. No tune number changes.
+
+---
+
+## 1133. 27 large ignition and knock functions read blind: the timing and knock rules stand, six sentences were wrong — **CORRECTS items 156, 411 and 903; EMULATION; ANSWERS plan row 936; 2027-01-02; SEPARATE READERS, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_ignition_trace.txt`. Checks: `scripts/trace/blind_ignition.py`.
+
+* **The rules stand:** base timing, the timing sum, IAM and the FBKC / FLKC gates agree with a reader who had not seen them. 17 of 27 agree completely.
+* **FBKC while IAM is learned:** a knock from 0 shows as **−1.4**, then −1.05, −0.7, −0.35, 0 in four passes, not −1.05 (corrects item 903).
+* **`0xFFFF8290` is not the last FLKC step.** As tuned nothing writes it. Do not log it (corrects item 411).
+* **Knock window:** 35° up to 3,600 rpm, 40° at 4,000, 45° at 4,400, 50° from 4,800 (corrects item 156). Two pages said the knock counters miss none; they miss one on the very next firing (item 532).
+* **Tip-in timing pull:** the second pull in a window is about half the first, the third nearly nothing (from the bytes, not run).
+* **Three more wrong sentences** were about code that never runs. No tune number changes.
+
+---
+
+## 1134. Eight more read-only statements run: all hold — **CONFIRMS; EMULATION; ANSWERS plan row 933; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/unrun_codes_trace.txt`. Checks: `scripts/trace/unrun_codes.py`.
+
+* **Eight statements about codes, network and cruise that were only read were run, and all hold.**
+* **After a network fault cruise control cannot be set:** it wants 32 km/h (20 mph) and the ECU then uses a fixed 10 km/h. Cruise refusing while logged speed stands at 6 mph is one fault, not two.
+* **Cruise switched off by the ignition or a message** leaves one bit in `0xFFFF61CC`, `0xFFFF61CE` or `0xFFFF61D0`; the list is now in `cruise_off_reasons_trace.txt`.
+* **Permanent codes** are emptied in both copies by the tool setting 0xA5 in `[36B8]`.
+* **Still only read:** a few start-up resets, the misfire short cut `0x079D7C`, P0137 / P0140 and the service-tool paths.
+
+---
+
+## 1135. No limit on the front pages is written the wrong way round (20 pairs of runs) — **CONFIRMS; EMULATION; ANSWERS plan row 934; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/front_limits_trace.txt`. Checks: `scripts/trace/front_limits.py`.
+
+* **No limit is reversed.** 20 pairs of runs in the whole program, just under and just over: launch and rev limiter, parked limiter, P0108, fan, Cruise maps, hot-engine fuel, fuel learning, wastegate duty and timing by air and coolant temperature.
+* **Added to the front page:** the extra fuel of a hot engine at cruise needs about 2,800 rpm with the throttle some 12° open (item 487).
+* **Fuel learning** also wants coolant between 75 and 95 °C, not only intake air under 70 °C.
+* **Not run here:** tip-in 0.85, cam follow limits, the boost cut, fuel after a rev cut, flash voltages, the 70 °C of the cold-start retard. Their own items ran them or read them.
+
+---
+
+## 1136. 36 large throttle, idle and fan functions read blind: the rules stand, five sentences were wrong — **CORRECTS items 154, 236, 246 and 256; EMULATION; ANSWERS plan row 937; 2027-01-02; SEPARATE READERS, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_idle_trace.txt`. Checks: `scripts/trace/blind_idle.py`.
+
+* **The rules stand:** idle target, idle air sum and learning, fuel pump levels, torque rise limits. 24 of 36 agree completely.
+* **Fans while coasting** (90 °C coolant, over 1,100 rpm) come on and go off **at once** (from fans off the second fan follows after 3 s, item 1164); the 2 s are the least time since the last coast (corrects item 236).
+* **Rear sensor heater:** the warm-up steps are skipped whenever the coolant kept at the last stop is less than 5 °C over the start coolant. **After a battery disconnect the rear sensor heats slowly on the first start** (30 % duty), which is normal (corrects item 256).
+* **Key-off:** the plate is pressed shut under 200 rpm, not 300 (corrects item 246). The kept throttle list holds the readings of its last entry, not its first.
+* **Anti-stall air `[8B60]`:** the peak is taken on one pass, then fades; limits unchanged (item 154).
+* **Settled:** byte `[8A9D]` is always 1 on a manual car. **Added:** an after-start idle floor of 650 rpm in `0xFFFF8950`.
+* **Left out:** seven plain call lists, three functions of item 1130, the access-lock code. No tune number changes.
+
+---
+
+## 1138. No two traces contradict each other on a limit, its direction or its unit; 41 older traces did not say that a later item had corrected or completed them — **CHECK OF THE NOTES; ANSWERS plan row 939; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/old_statements_trace.txt`. Checks: `scripts/trace/old_statements.py`.
+
+* **No contradiction:** of 585 limits written as cell, direction and number, 51 appear with both directions; all 51 were read and are the two sides of one rule. No cell has two units.
+* **Fixed:** 41 older traces and 26 items did not say that a later item corrects, narrows or completes them. Each now has a "Later" line naming it.
+* **Keep it so:** `scripts/trace/old_statements.py --write` adds the line for new ones.
+* **Limit:** a contradiction written in words alone is not found this way. No tune number changes.
+
+---
+
+## 1137. All 33 kept results of the front sensor test have their writer, and in the whole program a sensor about 300 ms late sets the "delayed" code — **CLOSES an open group of item 1129; EMULATION; ANSWERS plan row 938; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/front_test_whole_trace.txt`. Checks: `scripts/trace/front_test_whole.py`.
+
+* **Writer found:** one call of `0x06A61C` fills all 33 kept results `0xFFFF2398`..`2470` (11 results, 11 limits, 11 done marks). Item 1129 counted them as "no store seen".
+* **When:** after about 170 s of suitable cruise; the swinging itself lasts about 5 s. The verdict also waits for 50 rises and 50 falls of normal mixture swing.
+* **What `[2438]` means:** it reads about 95 to 140 ms more than the sensor's own delay. The limit of 432 is reached at about 300 ms true delay (P015A, P015B).
+* **Optional health check:** parked after ten minutes of cruise, u16 `0xFFFF2438` in ms; a good sensor should read roughly 200 to 250 by this model.
+* **Limit of the model:** it has no cam signals, so the question "is another code stored" was answered by hand. No tune number changes.
+
+---
+
+## 1139. 23 large sensor functions read blind: the rules stand, six sentences or labels were wrong, none with an effect on the tune — **CORRECTS items 153, 239, 240, 247 and 421; EMULATION; ANSWERS plan row 940; 2027-01-02; SEPARATE READERS, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_sensors_trace.txt`. Checks: `scripts/trace/blind_sensors.py`.
+
+* **The rules stand:** 13 of 23 agree completely.
+* **Pedal zero:** 0.0645 per release holds only after the first learning; after a memory loss the first release learns it in one go (corrects item 240). `[21E4]`, `[21EC]` are kept lowest values.
+* **Tumble valve sensor at 0 V** reads "closed" until the code is stored; then the last command counts (corrects item 247; item 468 had it right).
+* **Gear:** `[6810]` = 6 and `[6811]` = 0 in neutral and with a speed fault, while `[5FC0]` goes on (adds to item 153).
+* **Names:** `[2210]`, `[2218]` are the slow pump pressure, not offsets (item 239); `[67F0]` is a score, not a count (item 421).
+* **Thin, now complete:** the reference voltage fault `[233A]` needs no jumps, one steady step of 0.03 V is enough; the catalyst estimate remembers that the engine has pulled.
+* **Checked by the reader only:** the scan tool pulses of `0x02796C` and `0x027AB8`. No tune number changes.
+
+---
+
+## 1140. The cam hold duty is also learned while the cam target moves; of 14 large functions two sentences were wrong — **CORRECTS items 264 and 413; EMULATION; ANSWERS plan row 941; 2027-01-02; SEPARATE READERS, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_cams_trace.txt`. Checks: `scripts/trace/blind_cams.py`.
+
+* **Cam hold duty** learns whenever target and cam move by less than 2° per pass, so also during normal sweeps (corrects item 413; item 140 had it right). A cam that lags for long is therefore not explained by "the target was moving".
+* **Starter:** on a manual car neutral is not looked at, and the 10 s limit does not act with this car's equipment bits (corrects item 264). The second starter output is always 0.
+* **Air pump on a cold start:** 22.6 s is the longest run. Air flow of 30 g/s or more ends it earlier, so a brisk pull-away does too (adds to item 238).
+* **The rest agrees:** the cruise map switch, the cam targets, the tumble valve motor, the pump valves.
+* No tune number changes.
+
+---
+
+## 1141. 43 large boost, network and cruise functions read blind: boost and load stand, eight points about heater, lamp and cruise control were wrong — **CORRECTS items 146, 249, 252, 332, 333, 420 and 421; EMULATION; ANSWERS plan row 942; 2027-01-02; SEPARATE READERS, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_boost_cruise_trace.txt`. Checks: `scripts/trace/blind_boost_cruise.py`.
+
+* **Boost and load stand:** wastegate duty, its P and I parts, engine load, air flow and pressure agree completely.
+* **Why cruise dropped out** is in `0xFFFF61CC`..`61CE`, lost at key-off; `0xFFFF20DA` only tells why the main switch was refused. CLAUDE.md names `[20DA]` for both: **one line for the owner to correct.**
+* **Front sensor heater:** in normal driving a loop on the sensor's resistance, target 31 ohm; 0 % duty with a hot sensor is normal (corrects item 252).
+* **Cruise control:** speed is updated every 32 ms, not 16 (item 332); the extra step repeats while road load is ahead of the integral; `[6158]` is the climb after a resume press, no button held (items 333, 421).
+* **Indicator bit of frame 0x600** comes on after 20 passes with speed, rpm and load all under their limits (corrects item 146). `[5C75]` is "do not judge the tumble motor lines now" (corrects item 420).
+* **`[61FC]`** is half of the highest plus the lowest pressure since the last call (corrects item 249).
+* **Added:** the pedal cut of the A/C compressor needs 2 s of running first; the ramps of the cruise target; two more reason bits.
+* No tune number changes.
+
+---
+
+## 1142. The front sensor test runs in nearly every drive of ten minutes or more, and the sensor is healthy — **LOG REPLAY; ANSWERS plan row 946; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/front_test_in_logs_trace.txt`. Checks: `scripts/trace/front_test_in_logs.py`.
+
+* **The test runs by itself** in nearly every drive of ten minutes or more (55 of 58), never in one under five (0 of 21). The median first run is 476 s after the start.
+* **The front sensor is healthy:** it turns about 60 ms after the fuel step, unchanged from July to 31 December. The code needs about 300 ms (item 1137). Rows are 40 ms apart, so read 60 ms as "one or two rows".
+* **No special drive or read is needed.** `0xFFFF2438` would only repeat this.
+* Inferred: the test finishes, because a long drive shows one run and no more. No log holds the verdict itself.
+
+---
+
+## 1144. The last statements that were read but never run: four hold, two about the rear sensor were wrong — **CORRECTS item 329; EMULATION; ANSWERS plan row 944; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/unrun_last_trace.txt`. Checks: `scripts/trace/unrun_last.py`.
+
+* **P0137 and P0140 are on in stock** and off in all 21 tuned bins (corrects item 329, which said off in stock as well).
+* **P0140, corrected:** `0x081120` stores when the highest rear voltage never reached 0.55 V, `0x081468` when the lowest never fell under 0.15 V. The names had them the other way round.
+* **Hold:** `0x06E760` forgets the learned cam rest angles; the wake-up timer bookkeeping of `0x09710C`; one bad short misfire window is enough once record 39 or 40 is stored; P0137 after 20 s.
+* No tune number changes.
+
+---
+
+## 1145. 44 large fault-test functions read blind: no limit of the tune moves, five had a wrong sentence — **CORRECTS items 228, 254, 260, 273, 323 and 362; EMULATION; ANSWERS plan row 947; 2027-01-02; SEPARATE READERS, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_faults_trace.txt`. Checks: `scripts/trace/blind_faults.py`.
+
+* **No tune number moves.** 19 of 44 agree, 20 were thin, 5 had a wrong sentence.
+* **Front sensor delay (corrects item 260):** the table `0x0ABED0` (0 to 21 passes of 8 ms) is added to the counted delay, not taken off. `[94B4]` is the side of the fuel step, not of the sensor (corrects item 254).
+* **Crank learning for misfires (corrects items 323 and 362):** a cell keeps its samples until it has 30, so short stays at one speed add up; `[9FAC]` is the length of a round, not a wait.
+* **Misfire sign A** works while driving only above about 260 mmHg at low rpm and 380 mmHg at 6000, so not at very light load.
+* **P0131** can also mean the two front sensor wires touch each other: neither pin reads low then.
+* **30 kept throttle fault bytes**, not 29, store a code, and so does `[96B0]` (corrects item 228).
+* **`0x068F62`** compares rising with falling time of the sensor (corrects item 273; read only).
+
+---
+
+## 1143. 33 of the last 62 list cells have their filling routine; the other 29 are scan tool answer lengths, wake-up timer tries and "unit heard" marks — **CLOSES part of item 1129; EMULATION; ANSWERS plan row 943; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/lists_again_trace.txt`. Checks: `scripts/trace/lists_again.py`.
+
+* **33 of 62 cells** now have the routine that fills them (table in the trace). The output driver states `0xFFFF97F3`..`9801` (injectors, coils, valves) come from `0x072F5E`: 0, 1 or 2 per line.
+* **29 left:** 8 showed only a 0, 21 no store at all. By their names they are answer lengths for the scan tool, wake-up timer tries and "unit heard" marks.
+* A search that finds no store does not prove there is none. No tune number changes.
+
+---
+
+## 1147. 21 medium fuel functions read blind: 17 agree, two labels were wrong, two were incomplete; a weak battery makes the ECU forget the last start after 2 seconds — **CORRECTS item 424 and a label of item 440; EMULATION; ANSWERS plan row 948; 2027-01-02; SEPARATE READER, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_medium_fuel_trace.txt`. Checks: `scripts/trace/blind_medium_fuel.py`.
+
+* **17 of 21 agree** with what was written. Nothing that feeds a tune number was wrong.
+* **Corrected:** `0x02E968` compares the kept block, it does not write it. `0x02F57E`: over 800 rpm (or 500 passes of cranking) is a condition for the restart mark, it does not end it.
+* **Added:** with the battery under 11.0 V (`0x0CC5F0`) the last start is forgotten after 2 s with the key off at any coolant, not after up to 60 s. The next crank then uses the first-start fuel tables.
+
+---
+
+## 1148. 23 medium open loop and fuel cut functions read blind: 17 agree, two sentences were wrong, four were incomplete; after a hot restart 20 % extra fuel can stay up to 90 seconds — **CORRECTS items 232 and 409; EMULATION; ANSWERS plan row 949; 2027-01-02; SEPARATE READER, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_medium_open_loop_trace.txt`. Checks: `scripts/trace/blind_medium_open_loop.py`.
+
+* **17 of 23 agree.** The two wrong sentences (`0x03A4FE`, `0x037E70`) have no effect on the car.
+* **After a hot restart** the extra fuel `0xFFFF7A14` goes down to 0.20 and stays there until the front sensor is ready, 90 s at most. With a ready sensor it goes to 0.
+* **Accelerating with cold intake air:** the limit of the closed-loop target `0xFFFF7BDC` goes to 0.85 at 10 °C and under, 0.95 from 20 °C; it needs 2.1 s or 0.5 s to come back.
+* **Speed signal suspect `[7CD3]`:** several short clutch slips at standstill add up to the 1 s. Driving off clears it.
+
+---
+
+## 1149. 20 medium injector and ignition functions read blind: 13 agree, one label was wrong, six were incomplete; the timing stab after a shift cannot be a request from another unit — **CORRECTS item 104 and a label of item 225; EMULATION; ANSWERS plan row 950; 2027-01-02; SEPARATE READER, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_medium_ignition_trace.txt`. Checks: `scripts/trace/blind_medium_ignition.py`.
+
+* **13 of 20 agree.** Nothing that feeds a tune number was wrong.
+* **Item 104 is settled without a log:** the retard `0xFFFF803C` that another unit can ask for needs the permit `0xFFFF5DD8`, which is always 0 on a manual car. Timing stabs after a shift are the clutch-lift pull (item 226) or the tip-in pull (item 224).
+* **Idle cylinder balance** starts as soon as the engine idles under 850 rpm; the 5 s counts from the last change of a switch bit.
+* **Learned timing term `[322C]`:** at most 1 degree, added for 0.3 s at any IAM from 0.6 up. Afterwards nothing at IAM 1.
+
+---
+
+## 1150. 22 medium knock learning, throttle and idle functions read blind: 14 agree, three sentences were wrong, four labels were incomplete; idle control steps every 64 ms, not every 8 — **CORRECTS items 243, 255 and 309; EMULATION; ANSWERS plan row 951; 2027-01-02; SEPARATE READER, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_medium_knock_idle_trace.txt`. Checks: `scripts/trace/blind_medium_knock_idle.py`.
+
+* **14 of 22 agree.**
+* **Idle control steps every 64 ms,** not every 8 ms: clock `0xFFFF8912`. Only the smoothing before it runs every 8 ms.
+* **Knock learning starts over** when a fine-learning cell is 3.8 degrees or more UP, at any IAM. Downward the old rule stands (IAM 0.35 or more). Second way: four or more raised cells with IAM 0.31 to 0.69.
+* **Closed throttle stop at key-off:** the motor starts from the last target, at most 8.8 above the stop, not from where the plate is. No effect in driving.
+
+---
+
+## 1151. 23 medium fan, key-off timer and cam functions read blind: no description wrong, 20 agree, three were incomplete; two cell names said the opposite — **CORRECTS labels of items 415 and 423; EMULATION; ANSWERS plan row 952; 2027-01-02; SEPARATE READER, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_medium_fan_cam_trace.txt`. Checks: `scripts/trace/blind_medium_fan_cam.py`.
+
+* **20 of 23 agree,** among them the cruise map switch and the cam functions. No function description was wrong.
+* **Two cell names said the opposite:** `0xFFFF366E` is 1 when the key-off has finished (not "unfinished"); `0xFFFF8DF0` is the fan OFF temperature (91 °C), on is `0xFFFF8DF8` (95 °C).
+* **Cold-start air pump:** after one early stop it may run again in the same cold start; after the second it is done.
+* **Rev counter on the dash:** rolling with the pedal up it can lag upward too, not only downward. The logged rpm is not touched.
+
+---
+
+## 1152. The points the blind readers had only read hold for the starter, the torque bytes, the stored codes on the network and the throttle stop; those about fault tests are still only read — **CONFIRMS items 1140 and 1141; EMULATION; ANSWERS plan row 953; 2027-01-02; CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_read_points_trace.txt`. Checks: `scripts/trace/blind_read_points.py`.
+
+* **Starter:** no time limit in the program on this car (`0x05F954`). The output stays on as long as the key asks and the engine does not run.
+* **Stored codes on the network:** message 0x411 carries at most four, the first four in the order of the ROM table. A scan tool on the plug should see all (inferred).
+* **"Cannot give the torque asked for"** is two bytes, `0xFFFF5DDF` and `0xFFFF5DB4`; only the first looks at coolant.
+* **Five functions and one cell of item 1145** keep points that were only read. They are about fault tests.
+
+---
+
+## 1153. 16 sentences corrected tonight searched in every page and label: five copies were still standing and are marked now — **CLEAN-UP; ANSWERS plan row 954; 2027-01-02; CHECKED BY SEARCH**
+
+Trace: `disassembly/analysis/copies_of_corrections_trace.txt`. Checks: `scripts/trace/copies_of_corrections.py`.
+
+* **Five copies** of sentences corrected tonight still stood in older items and in `docs/definition-names-checked.md`. They point to the correction now.
+* `scripts/trace/copies_of_corrections.py` repeats the search; it fails when one of the 16 old statements comes back unmarked.
+* **For Dean:** one line in CLAUDE.md still says `0xFFFF20DA` tells why cruise dropped out. That is in `0xFFFF61CC`..`61CE`; `[20DA]` only says why the main switch was refused (item 1141).
+
+---
+
+## 1154. Of 48 sensor and housekeeping functions read blind, 39 agree, four had a wrong sentence and five were thin; no tune number moves — **CORRECTS items 240, 247, 248, 249; EMULATION; ANSWERS plan row 955; 2027-01-02; TWO BLIND READERS, DIFFERENCES RUN**
+
+Trace: `disassembly/analysis/blind_medium_sensors_trace.txt`. Checks: `scripts/trace/blind_medium_sensors.py`.
+
+* **Agree:** 39 of 48. One more is anti-theft code and was left alone.
+* **Wrong, corrected:** the pedal block at a start takes the live readings (`0x02121C`); `[6557]` means the front sensor reading has left the target (`0x021B64`); the tumble valve ends move only after new learning (`0x020E6A`); "catalyst hot" `[6B62]` is blocked by one cut over 25 s and needs 90 s of heat to return (`0x02B0D0`).
+* **Thin, completed:** `0x021338`, `0x024EE8`, `0x0250FC`, `0x028210`, `0x0224DA`.
+* **For the tune:** nothing moves.
+
+---
+
+## 1146. 974 of 1,249 "over / under" statements in the pages of single numbers hold when run on both sides of the number, none is wrong, 275 could not be reached — **CONFIRMS items 424 to 429; EMULATION; ANSWERS plan row 945; 2027-01-02; CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/constants_sides_trace.txt`. Checks: `scripts/trace/constants_sides.py`.
+
+* **974 of 1,249** statements "cell over / under its number" in `docs/constants/` hold just under, on and just over the number. None is wrong. 275 were not reached.
+* **11 of 11** hand-written notes hold in a full up and down movement.
+* `python3 scripts/trace/constants_sides.py` repeats it all in about 10 minutes; with `20` it takes every 20th statement.
+
+---
+
+## 1155. Fine knock learning works from 1600 to 6350 rpm at load 1.30 to 3.45; the window item 276 gave it belongs to IAM; 36 of 46 functions read blind agree — **CORRECTS item 276; EMULATION; ANSWERS plan row 956; 2027-01-02; TWO BLIND READERS, DIFFERENCES RUN**
+
+Trace: `disassembly/analysis/blind_rest_tuned_trace.txt`. Checks: `scripts/trace/blind_rest_tuned.py`.
+
+* **FLKC learns from 1600 to 6350 rpm at load 1.30 to 3.45** in 20.19c (`0x046A4A`, "Fine Correction Range"). The window of item 276 (1800 to 6550 rpm, load 1.0 to 3.95) is that of IAM (`0x045F9A`, "Rough Correction Range").
+* **Reading a log:** knock above 6400 rpm or load 3.5 shows in FBKC only. It is not written into the learned table.
+* **36 of 46** functions agree. Nine were thin and are completed.
+* The exhaust temperature estimate `[79A8]` takes about half a minute at full load.
+
+---
+
+## 1156. The extra idle air after a start comes from three tables on this car, not from the six that item 284 named; 27 of 32 functions read blind agree — **CORRECTS item 284; EMULATION; ANSWERS plan row 957; 2027-01-02; BLIND READER, DIFFERENCES RUN**
+
+Trace: `disassembly/analysis/blind_rest_idle_trace.txt`. Checks: `scripts/trace/blind_rest_idle.py`.
+
+* **Extra idle air after a start, manual car:** `0x0AED70` (normal start), `0x0AED84` (normal start, other maps) and `0x0AEDAC` (stalled or repeated start). `0x0AED48`, `0x0AED5C` and `0x0AED98` do nothing on this car.
+* At 50 °C the air is 1.75, not 2.5. It halves in 2 to 3 s and is gone after 10 to 13 s.
+* **27 of 32** functions agree. Nothing in the tune moves.
+
+---
+
+## 1157. The "direct correction" of the cams is a kick that comes only when the error jumps; it never helps a cam that stays short; 15 of 20 functions read blind agree — **CORRECTS item 428; EMULATION; ANSWERS plan row 958; 2027-01-02; BLIND READER, DIFFERENCES RUN**
+
+Trace: `disassembly/analysis/blind_rest_cams_trace.txt`. Checks: `scripts/trace/blind_rest_cams.py`.
+
+* **The cams' "direct correction"** (`0x063150`, `0x0631FC`, numbers `0x0D9F44`..`0x0D9F60`) is a kick of one or a few passes when the error jumps by over 12.5° at once. A cam that stays 4, 8 or 12° short gets nothing from it.
+* **For a lagging cam** look at the learned hold duty `0xFFFF9288`, its limits and the error table, not at these numbers.
+* **15 of 20** functions agree. Nothing in the tune moves.
+
+---
+
+## 1158. A logged AFR of exactly 14.70 while driving can be a stored front sensor code; 47 of 71 functions read blind agree — **ANSWERS plan row 960 too; CORRECTS items 248, 338 and 420; EMULATION; ANSWERS plan row 959; 2027-01-02; THREE BLIND READERS, DIFFERENCES RUN**
+
+Trace: `disassembly/analysis/blind_cruise_network_trace.txt`. Checks: `scripts/trace/blind_cruise_network.py`.
+
+* **AFR at exactly 14.70 while driving:** a front sensor code (`[9708]`) also clears `[5C44]`. Item 248 had left that out. Read the codes before trusting such a log.
+* **Air conditioning:** after rpm falls under 500 the compressor stays off for 4 s (`[5BDE]`).
+* **`[217C]`** is the coolant at the last key-off (corrects item 338, agrees with item 201).
+* **Kept upper throttle stop `[2138]`** can go above 105.616; **`[5BE4]`** is a level, not a pulse; the cruise main switch counts from the 4th pass.
+* **47 of 71** functions agree, 19 were thin. Nothing in the tune moves.
+
+---
+
+## 1159. Five fault-test points that were only read now ran and hold: the brake contact check needs eight bad stops in one run — **CLOSES the open points of item 1145; EMULATION; ANSWERS plan row 962; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/faults_read_points_trace.txt`. Checks: `scripts/trace/faults_read_points.py`.
+
+* **Brake contacts (`0x06CE8A`):** eight bad stops in one run set `[24A4]` and keep cruise off, but only if the silent contact never moves. A brake switch that fails now and then is not found.
+* **Front sensor test:** 7.5 s on, 7.5 s off, by itself.
+* **Crank learning, falling and rising time, coil test:** all three hold as read.
+* Not run: `[A188]`. No tune number is involved.
+
+---
+
+## 1160. 263 of the last 276 "over / under" statements of docs/constants/ hold too; none is wrong, 13 were not reached — **CLOSES most of the open part of item 1146; EMULATION; ANSWERS plan row 961; 2027-01-02; EVERY STATEMENT RUN**
+
+Trace: `disassembly/analysis/constants_sides_steered_trace.txt`. Checks: `scripts/trace/constants_sides_steered.py`.
+
+* **222** hold with the cell read from memory, **41** only with the value put into a register by hand (the direction is proven, the cell rests on earlier traces), **0** wrong.
+* **13 not reached:** `0x0D9FB4`, `0x0CBC36`, `0x0CBF00`, `0x0CBF04`, `0x0CBF08`, `0x0CBF74`, `0x0CBF78`, `0x0CBFA0`, `0x0CBFA4`, `0x0CBBFD`, `0x0C0356`, `0x0C30A0`, `0x0D6236`.
+* With item 1146 the directions of all but these are run. No tune number moves.
+
+---
+
+## 1161. The outside air estimate falls at once but climbs very slowly, so it can read far below the weather; 42 of 52 functions read blind agree — **CORRECTS items 237, 318 and 319; EMULATION; ANSWERS plan row 963; 2027-01-02; TWO BLIND READERS, DIFFERENCES RUN**
+
+Trace: `disassembly/analysis/blind_small_sensors_trace.txt`. Checks: `scripts/trace/blind_small_sensors.py`.
+
+* **Outside air estimate `0xFFFF2270`:** falls at once, climbs 0.5 °C in 100 s at 30 g/s and not at all at 15 g/s or less. Do not read it as the weather.
+* **`0x05CA42`** resets the wake-up timer when it is about to run out; **`0x059348`** sets port registers, not timers.
+* **42 of 52** functions agree, 8 were thin. Nothing in the tune moves.
+
+---
+
+## 1162. The small functions of the tuned area: 114 of 131 read blind agree, four had a wrong name or sentence, no tune number moves — **CORRECTS items 245, 409, 425 and 431; EMULATION; ANSWERS plan row 964; 2027-01-02; THREE BLIND READERS, DIFFERENCES RUN**
+
+Trace: `disassembly/analysis/blind_small_tuned_trace.txt`. Checks: `scripts/trace/blind_small_tuned.py`.
+
+* **114 of 131** functions of 30 to 60 instructions agree, 13 were thin. **Nothing in the tune moves.**
+* **Wrong:** `0x045A3E` is the window of IAM, not FLKC; `[7E75]` needs 119 °C or more, not less; `0x035DE4` is a counter, not the learning step; `[7E68]` follows `[7E64]` after 16 passes.
+* **Log:** the rear sensor target `0xFFFF78B8` reads 0.70 V, and 0.68 only in the catalyst test.
+
+---
+
+## 1163. The four overnight lines still join and every check passes; where two lines corrected the same sentence, they agree — **TOOL; REPO; UPDATES item 1123; ANSWERS plan row 931; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/lines_joined_again_trace.txt`. Checks: `scripts/join_lines.py`.
+
+* **Joined at 04:45 in a scratch copy, every check clean.** Nothing was merged in the repo.
+* **`scripts/join_lines.py`** now joins traces too and joins labels field by field; the version of item 1123 stops at two traces.
+* **Nine places stand there twice, none contradicts.** Twice two lines had found the same correction on their own (808 and 1154, 824 and 1145). The trace says which version to keep.
+
+---
+
+## 1164. The small functions of idle, throttle, torque and cams: 134 of 150 read blind agree; the second radiator fan follows 3 s after the first — **CORRECTS items 236, 305 and 1136 in part; EMULATION; ANSWERS plan row 965; 2027-01-02; FOUR BLIND READERS, FIVE POINTS RUN**
+
+Trace: `disassembly/analysis/blind_small_idle_trace.txt`. Checks: `scripts/trace/blind_small_idle.py`.
+
+* **Second radiator fan:** with both asked for and the fans off, it follows the first after 95 passes, about 3 s (`0x0D9322`). Off is at once.
+* **U codes** are set only over 10.9 V with the starter off, but can clear at low battery too.
+* **134 of 150** functions agree, 14 were thin, 2 old trace lines were wrong. Nothing in the tune moves.
+
+---
+
+## 1165. The small functions of the sensor area: 65 of 77 read blind agree; short throttle motor faults add up to code P2101 — **CORRECTS items 297, 307 and 440 in part; EMULATION; ANSWERS plan row 966; 2027-01-02; THREE BLIND READERS, FOUR POINTS RUN**
+
+Trace: `disassembly/analysis/blind_small_sensor_area_trace.txt`. Checks: `scripts/trace/blind_small_sensor_area.py`.
+
+* **P2101 (throttle motor circuit)** adds up short faults: 32 bad passes of 16 ms in all, cleared only by 2 s without a fault. A loose contact is enough.
+* **Grams since the start `0xFFFF63D4`** stand still while cranking and during fuel cuts.
+* **Wrong:** `0x021F90` averages as the key-off state ends, not at key-off; `0x02A428` marks every kind of reset, not the last; `0x025F76` copies the wheel speeds unsmoothed.
+* **65 of 77** functions agree, 9 were thin. Nothing in the tune moves.
+
+---
+
+## 1166. The small functions of air conditioning, network and cruise: 90 of 106 read blind agree; one flag to the dash was written down the wrong way round — **CORRECTS items 153, 339, 420 and 440 in part; EMULATION; ANSWERS plan row 967; 2027-01-02; FOUR BLIND READERS, SIX POINTS RUN**
+
+Trace: `disassembly/analysis/blind_small_air_network_cruise_trace.txt`. Checks: `scripts/trace/blind_small_air_network_cruise.py`.
+
+* **Wrong way round:** `0xFFFF5DD9` (frame 0x411) is 1 **below** the speed at which fuel comes back, not above.
+* **Flags, not counts:** `0xFFFF5DDD` = four or more injectors cut, `0xFFFF5DDE` = two or three. One cut injector shows in neither.
+* **Cruise:** after a resume request the buttons do nothing for 38 passes from its start, not its end.
+* **Air conditioning:** the 120 °C cut `0x01278C` can never come; the one at 112 °C is always first. A coolant sensor code keeps the compressor off.
+* **90 of 106** functions agree, 13 were thin. Nothing in the tune moves.

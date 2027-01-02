@@ -24,7 +24,7 @@ THE QUESTION (row 134): the test needs a rich-to-lean step.  Does the ECU change
   P013B   rises 0.3 -> 0.5 V too slowly when the fuel is back     4.0 s [B1]     fuel back, front lambda on target, load over about 0.22 to 0.25
   P013F   still under 0.3 V after the cut                         2 min [F1]     cut of over 5 s that ended under 0.15 V
 
-  Each is judged once per drive and then left alone.  All four are ON in stock, 20.19c and 20.19e [I1]; P0137 and P0140, whose code is read here too, are OFF in all three.
+  Each is judged once per drive and then left alone.  All four are ON in stock, 20.19c and 20.19e [I1]; P0137 and P0140, whose code is read here too, are ON in stock and OFF in the tuned bins (corrected by item 1144).
   A rear voltage that is never over 0.55 V before a cut gives no P013A result at all [A2].
 
 OBSERVED: the limits, conditions and the write list, by emulation with the shared gates (0x0584BE, 0x0584C8, 0x0582D2, 0x058504, 0x021D9A) answered by hand.
@@ -52,7 +52,7 @@ LISTING
 ;   pool 0x0807C8: .long 0xFFFFA3D4  RAM
 
 ==== 0x08070E ====
-CONTRACT   P0137 low-voltage test (record 41, switched off in every bin): settle timers, zone bits, verdict.
+CONTRACT   P0137 low-voltage test (record 41, switched off in every tuned bin, on in stock): settle timers, zone bits, verdict.
 LISTING
 ; function 0x08070E..0x080762  42 instructions  rom AE5L600L 20g rev 20.19c.bin
 08070E: 2FC6  mov.l r12,@-r15
@@ -718,7 +718,7 @@ LISTING
 ;   pool 0x080FE0: .long 0x000582AC  ROM
 
 ==== 0x081038 ====
-CONTRACT   Arms the "goes low" half after a long enough lean cut that began over 1600 rpm.
+CONTRACT   Arms the "reaches 0.55 V" half (item 1144) after a long enough lean cut that began over 1600 rpm.
 LISTING
 ; function 0x081038..0x0810F6  95 instructions  rom AE5L600L 20g rev 20.19c.bin
 081038: 4F22  sts.l pr,@-r15
@@ -859,7 +859,7 @@ LISTING
 ;   pool 0x0812D0: .long 0x00097FA0  ROM
 
 ==== 0x081120 ====
-CONTRACT   Lowest rear voltage of the cut against the limit; keeps the value.
+CONTRACT   HIGHEST rear voltage (item 1144) against the limit 0.55 V; keeps the value.
 LISTING
 ; function 0x081120..0x081240  144 instructions  rom AE5L600L 20g rev 20.19c.bin
 081120: D174  mov.l @(0x0812F4),r1          ; = 0xFFFFADAC RAM
@@ -1019,7 +1019,7 @@ LISTING
 ;   pool 0x081314: .long 0x000582E0  ROM
 
 ==== 0x08138A ====
-CONTRACT   Same arming for the "goes high" half.
+CONTRACT   Same arming for the "falls to 0.15 V" half (item 1144).
 LISTING
 ; function 0x08138A..0x08143E  90 instructions  rom AE5L600L 20g rev 20.19c.bin
 08138A: 4F22  sts.l pr,@-r15
@@ -1153,7 +1153,7 @@ LISTING
 ;   pool 0x081574: .long 0x00097FA0  ROM
 
 ==== 0x081468 ====
-CONTRACT   Highest rear voltage against the limit; keeps the value.
+CONTRACT   LOWEST rear voltage (item 1144) against the limit 0.15 V; keeps the value.
 LISTING
 ; function 0x081468..0x081566  127 instructions  rom AE5L600L 20g rev 20.19c.bin
 081468: D74B  mov.l @(0x081598),r7          ; = 0xFFFF2E60 RAM
@@ -1292,7 +1292,7 @@ LISTING
 ;   pool 0x0815AC: .long 0x000582E0  ROM
 
 ==== 0x0815B4 ====
-CONTRACT   Sets or clears record 114 (P0140, switched off in every bin) from the two halves.
+CONTRACT   Sets or clears record 114 (P0140, switched off in every tuned bin, on in stock) from the two halves.
 LISTING
 ; function 0x0815B4..0x081608  42 instructions  rom AE5L600L 20g rev 20.19c.bin
 0815B4: D48A  mov.l @(0x0817E0),r4          ; = 0x00097FD4 ROM

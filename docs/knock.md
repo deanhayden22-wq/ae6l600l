@@ -49,7 +49,7 @@ A separate task (`task11_knock_flag_read @ 0x4438C`) reads the knock
 flag from a different path.
 
 **The sampled signal (item 156).** Each cylinder's sample is one A/D read of the knock channel, gated over
-35° (to 4000 rpm) .. 50° starting 20° after the edge of crank step 0 / 6 / 12 / 18. The detector's scale is
+35° (to 3600 rpm, 40° at 4000) .. 50° starting 20° after the edge of crank step 0 / 6 / 12 / 18. The detector's scale is
 32 × log2 of the codes below 5 V, so one count is ×2^(1/32). The gain is auto-ranged per cylinder by `0x043B7C` and
 undone as 32 × `[81D0+c]` − `[81B6+c]`; see `disassembly/analysis/knock_acquisition_trace.txt`.
 

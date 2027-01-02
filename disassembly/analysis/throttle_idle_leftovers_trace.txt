@@ -23,7 +23,7 @@ THE QUESTION (row 115): what is still unread between idle air and the throttle m
      0x056502   three "tests allowed" bytes.  [8CAA] and [8CAC] need 6 V or more and no fault [AF3D]; [8CAB] needs ignition and motor drive on [B1].
      0x055E5E   [8C8E]: under 550 rpm long enough while the engine is being stopped, 0.19 s cold to 0.44 s hot [C1].
      0x056762   [8CAF]: motor at 95 % or more for 40 ms while the engine is being stopped [C2].
-     0x055F18   switches the motor supply output (bit 0x0200 of port 0xFFFFF75E) off once at start-up (read, not run).
+     0x055F18   switches the motor supply output (bit 0x0200 of port 0xFFFFF75E) off once at start-up (run: item 1134).
      0x052EE8, 0x0541CE, 0x055000   answer 1 when a kept idle air value no longer matches its check copy; 0x054194 writes defaults [D1].
      0x052E62, 0x054228, 0x054822   start-up values for idle air learning and the anti-stall step [E1].
 

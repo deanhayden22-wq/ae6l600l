@@ -45,7 +45,7 @@ closed-loop fuel.
         [7824] > 0 and [43FC] >= 0.25                                   ->  kept (and the counter is cleared, 3)
         otherwise                                                       ->  [77D8] := min([77D8] + 0.015, 0) in
                                                                          [-0.5, 0.5], byte [782B] := 0
-     So after a lean episode [77D8] = -0.06 for up to 234 passes (15 s; 2188 = 140 s on the [A4DD] side) or until
+     So after ONE lean episode (a second adds 234 more, up to 654 passes or 42 s, item 1132) [77D8] = -0.06 for up to 234 passes (15 s; 2188 = 140 s on the [A4DD] side) or until
      [43FC] reaches 0.25, then returns to 0 in four passes.
   5. DOES IT HOLD OFF OR BOUND CLOSED-LOOP FUEL?  It ADDS to it.  [77D8]'s readers (item 83) are the closed-loop target
      sum of 0x033460 (min([77D8], [781C]) is an addend, hole9_identity_trace.txt), the +3 %-capped trim [7BAC] =

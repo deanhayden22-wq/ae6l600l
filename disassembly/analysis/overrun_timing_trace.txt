@@ -51,7 +51,7 @@ Q: What lowers timing during an overrun fuel cut?
    The subtracted retard [7EC8] of 0x03F00C, which sits AFTER the sum's clamps, is not a cut term: its trigger
    r10/r11 is byte [7EED] (03F08A / 03F090, the load in the delay slot of the call to 0x03AB20), written by
    0x03EF58 from [6254], [7EEC] and x.  No cut byte reaches it.
-   NOT cut-gated, but a live LOWERING bound the first decode did not evaluate: the [7EC0] cap LOAD (point 5).
+   NOT cut-gated: the [7EC0] cap LOAD (point 5).  NOT live: [7EEA] is never 1, it needs coolant of 200 C (items 226, 1133).
 
 2. THE CUT-GATED TERM IS [8028] = min([8020], [8024]) AND IT FIRES AT THE CUT EXIT.  [8024] is 0.0 in practice
    (1b), so [8028] = [8020] (always <= 0).  0x041BE4, run once per pass of task 0x04AA58 after 0x03AAA4 and
@@ -130,7 +130,7 @@ Q: What lowers timing during an overrun fuel cut?
    predicts [7F10] -> 0 while [85D7] == 1 and [7E90] ~ [7F18]; [8028] non-zero only after (a), and visible in
    [7E90] only with [8F16] / [8F24] / [7D18] off the four non-sum paths; [7EC8] tracking [7EED], not [7C9A].
 
-5. A LIVE LOWERING BOUND THAT IS NOT CUT-GATED: THE [7EC0] CAP LOAD.  In 0x03F00C a falling edge of byte
+5. A LOWERING BOUND THAT IS NOT CUT-GATED, AND IS DEAD (items 226, 1133): THE [7EC0] CAP LOAD.  In 0x03F00C a falling edge of byte
    [85D7] ([7F05] == 1 and [85D7] == 0) sets the latch r13 / [7F09].  While the latch is set, no OFF condition
    holds and [7EEA] == 1, [7EC0] := [7ECC] on EVERY call; a call with [7EEA] == 0 ramps [7EC0] by +0.7 but
    keeps the latch; only an OFF condition (any of [8F16] == 1, [85D7] == 1, [62FC] >= 120, [62F8] >= 60, the

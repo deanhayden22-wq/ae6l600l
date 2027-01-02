@@ -1,3 +1,4 @@
+LATER: item 305 completes this (docs/corrections.md): Second P0101 check looks at voltage too; P0030, seven network codes and the tank pressure gate
 ====================================================================================================================
 CODE P0101: THE AIRFLOW METER VOLTAGE CHECK, AND HOW FAR THIS CAR IS FROM IT; FRONT SENSOR PIN CHECK P0131 / P0132
 ====================================================================================================================
@@ -20,7 +21,7 @@ THE QUESTION (row 76): boost valve and pressure sensor checks - what sets the co
        idle            600 to 900 rpm, plate <= 4.1, manifold <= 395 mmHg:      1.95 V or more for 79 calls = fault [B1]
      With a code of index 32 or 28 (fuel trim codes) both stored and set, the idle limit is 1.70 V.
   2. THIS CAR'S MARGIN (170 logs).  Lowest loaded voltage 1.88 V in 2.7 million rows; highest idle voltage 1.52 V in 0.53 million rows.  No row is past a limit.
-  3. 0x06C00A = THE FRONT SENSOR'S PINS.  Two pin readings [4056] and [403E]: too high for 9 calls = P0132 (index 43), too low = P0131 (index 42) [C1].
+  3. 0x06C00A = THE FRONT SENSOR'S PINS.  Two pin readings [4056] and [403E]: too high for 9 calls = P0132 (index 43), too low, or the two nearly equal (item 1145) = P0131 (index 42) [C1].
      That is a wiring or sensor fault (inferred from the test being on the pins and not on lambda).
 
 WHAT IT MEANS

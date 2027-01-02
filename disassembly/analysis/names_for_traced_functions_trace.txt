@@ -3248,7 +3248,7 @@ LISTING
 ;   pool 0x015084: .long 0xFFFF5E98  RAM
 
 ==== 0x015624 ====
-CONTRACT   counts the cut channels of [7D80] into [5DDD] and [5DDE].
+CONTRACT   [5DDD] = 1 with 4 or more channels of [7D80] cut, [5DDE] = 1 with 2 or 3 (item 1166).
 LISTING
 ; function 0x015624..0x015672  39 instructions  rom AE5L600L 20g rev 20.19c.bin
 015624: 2FE6  mov.l r14,@-r15
@@ -3872,7 +3872,7 @@ LISTING
 01FBF8: 4F26  lds.l @r15+,pr
 
 ==== 0x0204F8 ====
-CONTRACT   [63D4] adds the smoothed airflow each pass, with a limit.
+CONTRACT   [63D4] adds the smoothed airflow each pass, with a limit; held while cranking and during any cut (item 1165).
 LISTING
 ; function 0x0204F8..0x02053E  35 instructions  rom AE5L600L 20g rev 20.19c.bin
 0204F8: 4F22  sts.l pr,@-r15
@@ -4113,7 +4113,7 @@ LISTING
 ;   pool 0x0220C0: .long 0xFFFF6586  RAM
 
 ==== 0x021F90 ====
-CONTRACT   averages the pressure at key-off.
+CONTRACT   averages two pressures once, as [8E98] goes back to 0 (item 1165).
 LISTING
 ; function 0x021F90..0x021FE0  40 instructions  rom AE5L600L 20g rev 20.19c.bin
 ; GBR is set once in this function: 0xFFFF6578
@@ -4876,7 +4876,7 @@ LISTING
 ;   pool 0x02E48C: .long 0xFFFF7234  RAM
 
 ==== 0x02E968 ====
-CONTRACT   writes the kept block step by step while the chip is free.
+CONTRACT   compares the kept block with the chip and marks the words that differ (item 1147; "writes" stood here).
 LISTING
 ; function 0x02E968..0x02EA40  108 instructions  rom AE5L600L 20g rev 20.19c.bin
 02E968: 2FC6  mov.l r12,@-r15

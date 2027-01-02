@@ -1,3 +1,4 @@
+LATER: item 653 completes this (docs/corrections.md): No pair of numbers makes the load formula for a dead airflow sensor right everywhere on this car; leave it and stay out of boost
 ====================================================================================================================
 TABLES AND NUMBERS WITHOUT A DEFINITION WITH ONE SENSOR LOST
 ====================================================================================================================

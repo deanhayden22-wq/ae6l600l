@@ -1,0 +1,112 @@
+====================================================================================================================
+WHAT THE STRAY BYTE OF A LOG REQUEST THAT IS TOO LONG DOES
+====================================================================================================================
+Date           : 2027-01-01 (Batch 90 row 905, corrections item 1106)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c
+Method         : The real read service was run with 25 four-byte values, and every store in the chip register area was noted. Each address the stray byte can reach was then matched with the functions that write that register and with the driver tables for injectors and coils.
+Builds on      : items 115, 218, 233, 365, 386
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 905): item 386 found that 25 four-byte values in one log request write a stray byte into a chip register.  What does that do?
+
+TODAY'S LOGGING CANNOT DO IT.  It asks for single bytes only.  This is about a tool or a hand-made request with F4 tags.
+
+WHAT IS WRITTEN.  One byte per request, always 0xE8 (the reply id), at 0xFFFFB45A + the top half of the 25th value [S1].
+  A negative value points into ROM, and a store there is not allowed: what the chip then does was not traced.
+
+WHICH VALUES HURT (the 25th item, as a float) [S2]
+  1.67-1.70, 1.80-1.83, 3.09-3.13, 3.59-3.63, 4.19-4.25, 14.4-14.5, 20.75-21.25   a timer that must stay in step: the background check stops the program and the ECU restarts (item 365)
+  28.75-29.75   the open time of one injector.  The top byte 0xE8 is 59,392 counts of 4 us: 0.24 s.  If that injector is open just then, it stays open that long.
+                Written between two pulses it does nothing: the next pulse loads the register again.
+  1.83-1.89     the start moment of one injector
+  21.25-22.25, 23.25-24.25, 30.75-31.75   switch-on, switch-off or guard time of one coil: one spark at a wrong moment, or none
+  102-160, in 1 to 2 wide steps           the level of a group of output pins, until each is next written
+  others        registers the background check puts back within one pass (item 365), or nothing known
+
+HOW LIKELY [S3].  Of the values a channel can take, the share that hits something: coolant 22 %, timing 13 %, airflow 13 %, intake air 11 %, battery 10 %, load 6 %, lambda 1 %,
+  rpm and pressure in mmHg 0 %.  At 25 requests a second a bad value is met within seconds.
+
+THE RULE OF ITEM 386 STANDS, AND IS NOT A DETAIL: single-byte items only, or 22 four-byte items at most.
+
+LIMITS.  That the chip takes a single byte in a 16-bit timer register is assumed, not proven: the chip manual was not read for it.  If it does not, the effect is different or none.
+The pin groups were not split into single outputs.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/stray_log_byte.py)
+====================================================================================================================
+    S1 PASS nine values: each time one single byte, always 0xE8 (the reply id), at 0xFFFFB45A + top half of the value
+       value   0.0 -> []
+       value   0.5 -> [(62298, 1, 232)]
+       value  -5.0 -> write to ROM 0x0074fa (pc 09CD2C)
+    S2 which value hits what (register, value range of the 25th item):
+       F400-F40B      1.297 to     1.391  put back by the check    
+       F430-F433      1.672 to     1.703  STOPS THE PROGRAM        main timer, also the time base of crank and injectors
+       F440-F443      1.797 to     1.828  STOPS THE PROGRAM        timer that must stay in step
+       F444-F445      1.828 to     1.844  INJECTOR                 injector 0 compare
+       F446-F447      1.844 to     1.859  INJECTOR                 injector 1 compare
+       F448-F449      1.859 to     1.875  INJECTOR                 injector 2 compare
+       F44A-F44B      1.875 to     1.891  INJECTOR                 injector 3 compare
+       F466-F467      2.188 to     2.219  put back by the check    
+       F4A0-F4A1      3.094 to     3.125  STOPS THE PROGRAM        timer that must stay in step
+       F4AC-F4AD      3.281 to     3.312  put back by the check    
+       F4C0-F4C1      3.594 to     3.625  STOPS THE PROGRAM        timer that must stay in step
+       F4CC-F4CD      3.781 to     3.812  put back by the check    
+       F4E0-F4E1      4.188 to     4.250  STOPS THE PROGRAM        timer that must stay in step
+       F4EC-F4ED      4.562 to     4.625  put back by the check    
+       F520-F521      6.188 to     6.250  put back by the check    
+       F5A0-F5A1     12.375 to    12.500  put back by the check    
+       F5C0-F5C1     14.375 to    14.500  STOPS THE PROGRAM        timer that must stay in step
+       F5C8-F5C9     14.875 to    15.000  put back by the check    
+       F600-F603     20.750 to    21.250  STOPS THE PROGRAM        timer that must stay in step
+       F604-F605     21.250 to    21.500  COIL                     coil 0 coil on
+       F606-F607     21.500 to    21.750  COIL                     coil 1 coil on
+       F608-F609     21.750 to    22.000  COIL                     coil 2 coil on
+       F60A-F60B     22.000 to    22.250  COIL                     coil 3 coil on
+       F614-F615     23.250 to    23.500  COIL                     coil 0 coil off
+       F616-F617     23.500 to    23.750  COIL                     coil 1 coil off
+       F618-F619     23.750 to    24.000  COIL                     coil 2 coil off
+       F61A-F61B     24.000 to    24.250  COIL                     coil 3 coil off
+       F640-F641     28.750 to    29.000  INJECTOR                 injector 0 width
+       F642-F643     29.000 to    29.250  INJECTOR                 injector 1 width
+       F644-F645     29.250 to    29.500  INJECTOR                 injector 2 width
+       F646-F647     29.500 to    29.750  INJECTOR                 injector 3 width
+       F650-F651     30.750 to    31.000  COIL                     coil 0 guard time
+       F652-F653     31.000 to    31.250  COIL                     coil 1 guard time
+       F654-F655     31.250 to    31.500  COIL                     coil 2 guard time
+       F656-F657     31.500 to    31.750  COIL                     coil 3 guard time
+       F668-F669     35.500 to    36.000  put back by the check    
+       F720-F725     99.000 to   102.000  put back by the check    
+       F726-F727    102.000 to   103.000  OUTPUT PINS              port level word F726
+       F728-F729    103.000 to   104.000  put back by the check    
+       F72C-F72D    105.000 to   106.000  OUTPUT PINS              port level word F72C
+       F730-F731    107.000 to   108.000  put back by the check    port level word F730
+       F732-F737    108.000 to   111.000  put back by the check    
+       F738-F739    111.000 to   112.000  OUTPUT PINS              port level word F738
+       F73A-F73D    112.000 to   114.000  put back by the check    
+       F73E-F73F    114.000 to   115.000  OUTPUT PINS              port level word F73E
+       F740-F741    115.000 to   116.000  put back by the check    
+       F746-F747    118.000 to   119.000  OUTPUT PINS              port level word F746
+       F748-F74B    119.000 to   121.000  put back by the check    
+       F74E-F74F    122.000 to   123.000  OUTPUT PINS              port level word F74E
+       F750-F751    123.000 to   124.000  put back by the check    
+       F754-F755    125.000 to   126.000  OUTPUT PINS              port level word F754
+       F756-F75B    126.000 to   130.000  put back by the check    
+       F75E-F75F    132.000 to   134.000  OUTPUT PINS              port level word F75E
+       F764-F765    138.000 to   140.000  OUTPUT PINS              port level word F764
+       F766-F767    140.000 to   142.000  put back by the check    
+       F76C-F76D    146.000 to   148.000  OUTPUT PINS              port level word F76C
+       F770-F775    150.000 to   156.000  put back by the check    
+       F778-F779    158.000 to   160.000  OUTPUT PINS              port level word F778
+    S3 channels one would log as four-byte values:
+       load g/rev        0.2 to    3.0: no known register 94 %, put back by the check 3 %, STOPS THE PROGRAM 2 %, INJECTOR 2 %
+       lambda            0.7 to    1.3: no known register 99 %, put back by the check 1 %
+       coolant C        80.0 to  105.0: no known register 78 %, put back by the check 16 %, OUTPUT PINS 6 %
+       intake air C      5.0 to   50.0: no known register 89 %, COIL 6 %, put back by the check 2 %, INJECTOR 2 %, STOPS THE PROGRAM 1 %
+       battery V        12.0 to   14.6: no known register 90 %, put back by the check 5 %, STOPS THE PROGRAM 5 %
+       timing deg        1.0 to   45.0: no known register 87 %, put back by the check 4 %, COIL 3 %, STOPS THE PROGRAM 3 %, INJECTOR 2 %
+       airflow g/s       3.0 to  440.0: no known register 87 %, put back by the check 6 %, COIL 3 %, OUTPUT PINS 2 %, STOPS THE PROGRAM 1 %, INJECTOR 1 %
+       pressure mmHg   250.0 to 1900.0: no known register 100 %
+       rpm             700.0 to 6700.0: no known register 100 %

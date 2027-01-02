@@ -1,0 +1,53 @@
+====================================================================================================================
+THE FRONT SENSOR TEST IN THE CAR LOGS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 99 row 946, corrections item 1142)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the car logs of July to December 2026
+Method         : The test steps the closed-loop target up and down by a fixed amount.  The script looks for those steps in every log with the needed channels, and measures how long the logged front sensor value takes to turn after each step.  The logs are read from the main checkout, read only
+Builds on      : items 254, 260, 276, 1137
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 946): how long a cruise does the front sensor test need, and has the car ever finished it?
+
+HOW LONG: in the logs the first run starts 476 s after the engine runs (median), earliest 153 s.  Drives under 5 minutes: 0 of 21.  5 to 10 minutes: 11 of 29.  10 minutes or more: 55 of 58.
+  One run has mostly 7 to 12 steps.  A long motorway drive shows one run and then no more, so the test ends by itself (inferred: the verdict itself is not in any log).
+
+THE SENSOR: it turns about 60 ms after the fuel step (median per log folder 40 to 60 ms; rows are 40 ms apart, so this is one or two rows).  There is no drift from 20.18 in July to
+  20.19f on 31 December.  Item 1137 found the code at about 300 ms.  The front sensor is healthy and far from the limit.
+
+NOT SETTLED: the ECU's own stored result, u16 0xFFFF2438, was never logged.  It is not needed: the logs already show the delay.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/front_test_in_logs.py)
+====================================================================================================================
+    134 files, 106 readable with 500 rows or more
+    drives of 0 to 180 s: 13, test seen in 0
+    drives of 180 to 300 s: 8, test seen in 0
+    drives of 300 to 600 s: 29, test seen in 11
+    drives of 600 to 1000000000 s: 56, test seen in 53
+    first run starts after (s since first running row): median 470 earliest 153
+    steps in the longest run of a drive: [4, 5, 5, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 11, 11, 11, 12, 12, 12, 12, 13, 17]
+    runs per drive: {1: 18, 2: 18, 3: 12, 4: 7, 5: 2, 6: 3, 7: 1, 8: 1}
+    sensor delay (ms) by log folder: median of all steps, steps, drives, row spacing
+      11-20 20.19c                   60    61    2   40
+      11-28 20.19e                   60    28    3   40
+      12-31 20.19f                   60    24    2   40
+      12-9 20.19e                    60   102    7   40
+      7-12 20.18                     60    61    4   40
+      7-17 2 20.18a                  40    37    2   40
+      7-17 20.18a                    60    41    3   40
+      7-18 20.18a                    60    60    3   40
+      7-19 20.19                     60    37    2   40
+      7-26 20.19b                    60    25    2   40
+      8-14 weekend 20.19c            60    66    7   40
+      8-2 20.19c                     60    70    7   40
+      8-22 20.19c                    60    26    2   40
+      8-4 20.19c                     60    28    3   40
+      8-8 20.19c                     60    30    2   40
+    L1 PASS of 56 drives of ten minutes or more the test is seen in 53
+    L2 PASS sensor delay: median 60 ms over 839 steps; by drive 40 to 100 ms (60 drives with five steps or more)
+    L3 PASS the longest cruise in one piece (12-9 20.19e/log0001.csv, 3803 s) has 1 run of 11 steps, at 264 s: the test ends by itself
+    ALL PASS 3

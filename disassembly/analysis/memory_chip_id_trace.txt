@@ -27,7 +27,7 @@ WHAT IT MEANS
 NOTHING HERE NEEDS A LOG.
 
 NOT ESTABLISHED
-  * What the 18th byte is for.  0x057C1A also reads the request byte [7234]; not followed.
+  * What the 18th byte is for.  0x057C1A also asks for a request byte [7234] (written by 0x02E34E); not followed.
 
 ====================================================================================================================
 FUNCTIONS

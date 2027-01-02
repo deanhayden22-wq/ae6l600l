@@ -1,3 +1,4 @@
+LATER: item 657 completes this (docs/corrections.md): `check_tune.py` now warns about the 18 self-test tables and no longer raises a false alarm on 20.19g
 ====================================================================================================================
 NUMBERS WITHOUT A DEFINITION THAT THE TUNES CHANGED
 ====================================================================================================================

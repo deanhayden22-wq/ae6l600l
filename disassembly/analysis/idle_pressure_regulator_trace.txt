@@ -13,7 +13,7 @@ ANSWER
 ====================================================================================================================
 THE QUESTION (row 114): what do these five steps add to idle control, and which constants are levers?
 
-  ANSWER: They are the first half of the idle regulator.  It does not turn a speed error into throttle directly: it turns it into a WANTED MANIFOLD PRESSURE, and then into air.  Every 8 ms, only while idle feedback is on [F1]:
+  ANSWER: They are the first half of the idle regulator.  It does not turn a speed error into throttle directly: it turns it into a WANTED MANIFOLD PRESSURE, and then into air.  Step 1 runs every 8 ms, the others every 64 ms (item 1150) and only while idle feedback is on [F1]:
 
   1. 0x051B06  steadies manifold pressure ([89A0]: 1/8 per pass, a change of 20 mmHg or more at once) and speed ([89AC]: 1/4 per pass) [C1].
   2. 0x051BCE  picks the speed to aim for on the way down ([89B0]): over target + 700 it is now minus 40; below that a slower and slower approach [B1].

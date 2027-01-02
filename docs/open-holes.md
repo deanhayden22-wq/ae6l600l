@@ -383,6 +383,7 @@ They are **not one family** — each needs its own evidence. Three rough groups:
    flag-reader names were accurate; the hand-written "helper" names
    (`float_load_from_desc`, `float_store_to_ram`, `sensor_scale_helper`,
    `dwell_calculator`, `fuel_desc_reader`) were wrong. All five retired.
+   *(Item 138 later: the P-numbers in those flag-reader names are wrong, 32 of 32; only "reads a flag" held.)*
    **Judge a label by whether the bytes support it, not by how it was produced.**
 
 ### Rules
@@ -517,7 +518,7 @@ transport ring header at `0xFFFFB454`.** Stock could not pass `0xFFFFB447`.
 **What happens after the overwrite (item 386, 2026-12-30):** from 24 four-byte or 47
 two-byte items the scan-tool services stop answering until the next key cycle; with 25
 four-byte items one stray byte goes to an address set by the logged value, which can be
-a chip register. Safe limits: 84 one-byte, 44 two-byte or 22 four-byte items.
+a chip register. Safe limits: 84 one-byte, 44 two-byte or 22 four-byte items. What that byte does is in item 1106: at worst one injector open for 0.24 s, or a restart.
 
 ---
 

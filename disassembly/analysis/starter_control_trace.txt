@@ -12,9 +12,9 @@ ANSWER
 ====================================================================================================================
 THE QUESTION (row 69): what does this 8 ms block decide, and does it touch fuel, timing or the throttle?
 
-  1. IT WORKS THE STARTER (inferred).  0x05F954 decides byte [905A] and puts it on bit 0 of port 17.  It wants the neutral switch or a request byte, counts
+  1. IT WORKS THE STARTER (inferred).  0x05F954 decides byte [905A] and puts it on bit 0 of port 17.  On an automatic it wants the neutral switch or a request byte; on a manual car neither is looked at (item 1140).  It counts
      cranking time and cool-down in kept words, and stops as soon as byte [905B] = 1.  [905B] = "the engine runs": 650 rpm for 6 passes (48 ms) or 1000 rpm at once
-     (0x05FE7C).  0x060044 drives a second output, port F bit 12, beside it.  A fault monitor compares the output with input [65D6] (0x08CD78).
+     (0x05FE7C).  0x060044 drives a second output, port F bit 12, beside it (always 0 with this car's equipment bits, item 1140).  A fault monitor compares the output with input [65D6] (0x08CD78).
   2. ONLY WITH THE EQUIPMENT.  With both equipment bits [69A9] and [69AA] = 0 the output is always off [A1].  With [69AA] = 1 it goes on in the first pass and off
      with [905B] [B1].  Whether they are set on this car is not known.  A key-operated starter does not need them.
   3. NO FUEL, TIMING OR THROTTLE CELL IS WRITTEN HERE.  Calibration is the same in stock and in the tune.
