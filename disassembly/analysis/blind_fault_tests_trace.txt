@@ -17,7 +17,7 @@ THE QUESTION (row 969): do these functions do what their labels say: which code 
 
 WRONG
   0x08B11E  P0411 sets when the air flow is OVER its limit, with either valve shut [Q2].  The label said under.  Its code is off in the tune.
-  0x083F8E  Byte [A4D5] = 1 ENDS the rise test of the rear sensor (P013B): 78 passes in which the front lambda is 0.1 off target, or the load is under 0.22 to 0.25 [Q3].
+  0x083F8E  Byte [A4D5] = 1 ENDS the rise test of the rear sensor (P013B): once it has waited 5 s (78 passes), the first pass with the front lambda 0.1 off target or the load under 0.22 to 0.25 [Q3].
             The label had it as the good state.  New name rear_rise_give_up.
   0x08340C  [A488] is the last fall time of the rear sensor, [A48A] the smallest since the test last started over [Q1].  The label had them the other way round.
   0x08477C  Byte [A50E] marks a rear voltage that comes back UP by more than 1 V after its lowest point in the cut [Q5], not a fall.  On a sensor that stays under about 1 V

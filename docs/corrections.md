@@ -21546,7 +21546,7 @@ Row 969. Ten readers had only the listing and the ROM numbers; then compared wit
 
 * **No number in the tune moves.**
 * **`0x08B11E`, P0411:** sets when the air flow is over its limit, not under. The code is off in the tune.
-* **`0x083F8E`:** byte `[A4D5]` = 1 ends the rise test of the rear sensor (P013B), when the front lambda is 0.1 off target or the load is under 0.22 to 0.25 for 78 passes. The label had it as the good state.
+* **`0x083F8E`:** byte `[A4D5]` = 1 ends the rise test of the rear sensor (P013B): after 5 s of waiting, the first pass with the front lambda 0.1 off target or the load under 0.22 to 0.25. The label had it as the good state.
 * **`0x08340C`:** u16 `[A488]` is the last fall time, `[A48A]` the smallest. They were swapped in the label; the cell to log stays `0xFFFFA48A`.
 * **`0x08477C`:** marks a rear voltage that comes back up by over 1 V, not a fall.
 * **`0x09CA18`:** picks a refusal code but never sends it.
