@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 04:31",
+ "generated": "2027-01-02 04:52",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 711
+  "disassembly_corpus_files": 712
  },
  "taxonomy": [
   {
@@ -17478,7 +17478,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/limits_after_swap_trace.txt, disassembly/analysis/p0108_limit_moved_trace.txt, disassembly/analysis/sensor_range_codes_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/codes_switched_off_trace.txt, disassembly/analysis/limits_after_swap_trace.txt, disassembly/analysis/p0108_limit_moved_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",

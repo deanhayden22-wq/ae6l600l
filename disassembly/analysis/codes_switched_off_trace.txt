@@ -1,0 +1,60 @@
+====================================================================================================================
+CODES THE TUNE SWITCHED OFF WITHOUT MEANING TO
+====================================================================================================================
+Date           : 2027-01-02 (Batch 76 row 555, corrections item 750)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/codes_switched_off.py (12 runs of the whole program; a list, no pass/fail checks)
+Builds on      : items 358, 513, 707, 742
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 555): P219A went silent because another function was zeroed. Are there more?
+
+SHORT ANSWER: none found. Two limits of tests differ from stock, both on purpose: P0107 and P0108 come after 8 checks in place of 31. Nine RAM cells move in stock and stand still in the tune; no test names one of them. P219A, P2096 and P2097 stay the only codes lost with the rear trim.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+All 114 functions that report a code: their constants and tables in stock against 20.19e. Then every RAM cell from 0x2000 to 0xBF9F in both programs, in six situations: 60 s of cruise 6 % lean, 60 s 6 % rich, idle, cruise, a pull and a lift.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    114 functions report codes
+
+    1. constants and tables of a test that differ from stock
+       085068 0D8A38 | codes on in both: P0335, P0336, P1420
+       085F96 0D8A39 | codes on in both: P0108, P0171
+       085FFC 0D8A3A | codes on in both: P0107, P0171
+
+    2. cells that move in stock and stand still in 20.19e
+       3860 : stock 2.34356e-38 to 5.97471, 20.19e 2.34298e-38 | functions naming it: 0, of tests: none
+       5D0C turbo_dynamics_p_i_work_5D0C: stock -0.278328 to 0, 20.19e 0 | functions naming it: 0, of tests: none
+       5D94 f32_5D94_map_excess: stock 0 to 13.6524, 20.19e 0 | functions naming it: 1, of tests: none
+       6C08 p050e_counter_work_6C08: stock 0 to 1.18005, 20.19e 0 | functions naming it: 0, of tests: none
+       7F74 idle_ign_offset_7F74: stock -1.5625 to 0, 20.19e 0 | functions naming it: 3, of tests: none
+       7F94 idle_timing_map_a: stock -1.5625 to 0, 20.19e 0 | functions naming it: 0, of tests: none
+       820C knock_probe_pedal_rpm: stock 0 to 4500, 20.19e 0 | functions naming it: 0, of tests: none
+       AC08 cam_mon_target_change_elem_AC08: stock -0.207204 to 2.20863, 20.19e 0 | functions naming it: 0, of tests: none
+       AC24 cam_mon_target_change_elem_AC24: stock -0.207204 to 2.20863, 20.19e 0 | functions naming it: 0, of tests: none
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 0x0D8A39 and 0x0D8A3A are 31 in stock and 8 in the tune (items 358). 0x0D8A38 shows in the list only because two bytes are compared; it is 20 in both.
+- OBSERVED, still cells: [3860], [5D0C], [5D94], [6C08], [7F74], [7F94], [820C], [AC08], [AC24].
+- FROM THE LABELS: [5D0C] and [5D94] are boost control, [7F74] and [7F94] idle timing, [820C] the knock probe. [6C08] is a work cell of P050E, which item 707 ran in the tune. [AC08] and [AC24] hold the change of the cam target for the cam monitors.
+- CONCLUSION: in these runs the tune's cam target did not move, so the cam monitors had less to judge. Item 708 shows that the cam codes themselves still work.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- [318C] does not appear here: it needs about five minutes and a rear sensor that answers (item 513). Another slow test could hide in the same way.
+- Cells read through a base register are not in the list of names, so "no test names it" is weaker than "no test reads it".
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

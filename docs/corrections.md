@@ -16849,6 +16849,8 @@ Trace: `disassembly/analysis/trims_against_code_limits_trace.txt`. Script: `scri
 
 ## 742. P219A, the code for one bad cylinder, cannot come in the tune: switching off the rear trim switched it off too — **ANSWERS plan row 547; ADDS to items 343 and 513; 2027-01-02; SINGLE READER; EMULATION**
 
+> **Others like it?** None found: item 750.
+
 Trace: `disassembly/analysis/one_cylinder_code_trace.txt`. Check: `scripts/trace/one_cylinder_code.py` (PASS).
 
 | Slow rear trim `0xFFFF318C` | One lean cylinder | One rich cylinder |
@@ -16958,3 +16960,13 @@ python3 scripts/trace/health_check.py "logs/<day>"
 * **Tested:** each of 12 days against the other 11: 9 all ok, 3 named for small things. The June leak drives are caught.
 * **31 December (20.19f): all ok.**
 * **Blind spots:** one weak cylinder; a leak between turbo and throttle.
+
+---
+
+## 750. No further code was switched off by accident: only P219A, P2096 and P2097 went with the rear trim — **ANSWERS plan row 555; ADDS to item 742; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/codes_switched_off_trace.txt`. Script: `scripts/trace/codes_switched_off.py`.
+
+* **114 tests compared with stock:** only the waiting times of P0107 and P0108 differ (31 checks, 8 in the tune), on purpose.
+* **Nine RAM cells** move in stock and stand still in 20.19e. None is named by a test. Two belong to the cam monitors, whose codes still work (item 708).
+* **Limit:** tests that need more than a minute, or a rear sensor that answers, were not reached this way.
