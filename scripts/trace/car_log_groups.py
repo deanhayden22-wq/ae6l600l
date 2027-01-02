@@ -93,6 +93,7 @@ PLAIN = [
  ('A full pull in air under 45 F', 'Does the smaller duty limit cost spool?', 511),
  ('A normal summer drive with the car as it is', 'Is the light load tilt the season or a change to the car?', 528),
  ('An hour of mixed driving with lifts and presses, `logcfg.txt` as it is', 'Is the knock in the first second after a pedal press real? `python3 scripts/knock_or_noise.py "logs/<folder>"` says it', 1209),
+ ('The same hour of driving', 'Is one cylinder loud all the time under load? `python3 scripts/loud_cylinder.py "logs/<folder>"` says it', 1790),
 ]
 PARKED = [
  ('Engine off, key on', 0x2060, 'u1', 'Has the ECU ever had an internal fault?', '0 = none since the battery was connected; else read 12 bytes per entry from `0xFFFF2064`', 372),

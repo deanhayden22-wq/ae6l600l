@@ -22259,3 +22259,41 @@ Row 1817. `disassembly/analysis/batch_109_checks_trace.txt`. Rows 1811, 1815 and
 * **Two items carry the number 1742:** this one's and the one on `one-disturbed-output-edge-2027-01-02`. Row 1811 is item 1752 on `self-tests-on-one-page-2027-01-02`.
 
 ---
+## 1745. The newest 20.19g makes the same highest boost as 20.19f at full pedal; at half pedal boost comes earlier and peaks up to 0.9 psi higher, still under the full-pedal peak (row 1825; closes an open point of item 1108)
+
+Trace: `disassembly/analysis/highest_boost_19g_trace.txt`. Emulation with a turbo model: `scripts/trace/highest_boost_19g.py` (4 checks, all PASS).
+
+| highest boost, psi | 2nd | 3rd | 4th |
+|---|---|---|---|
+| full pedal, both files | 19.0 | 19.2 | 19.5 |
+| half pedal, 20.19f / 20.19g | 16.9 / 16.9 | 17.2 / 17.9 | 17.6 / 18.5 |
+
+- **On the way up at half pedal:** up to 2 psi more (3rd gear, 3600 rpm: 17.3 instead of 15.2).
+- **Why:** no boost table differs. The throttle opens 6 to 7 points further there and lets the same target be reached sooner.
+- **A turbo that makes 3 psi more:** 20.1 to 20.2 psi at full pedal in both files. That is over the 20 psi mark of item 1292, which means "look", without a fault in the tune.
+- **No code** in any of the 24 pulls.
+- **Limit:** the gain at half pedal hangs on a guess of what a part-open plate takes away. The ceiling does not.
+- **Lever:** none needed.
+
+## 1760. Key off and on again while rolling: back within 0.2 s the engine just goes on; later the ECU restarts itself and gives fuel and spark again about 0.2 s after its program runs, at any speed (row 1822; closes an open point of item 1128)
+
+Trace: `disassembly/analysis/key_off_while_rolling_trace.txt`. Emulation: `scripts/trace/key_off_while_rolling.py` (6 checks, all PASS), 20.19c and stock.
+
+- **Key off:** fuel stops after 24 ms, spark after 0.54 s, the plate closes at once.
+- **Key back within about 0.2 s:** fuel is back in 13 to 28 ms. No restart.
+- **Later:** the ECU resets itself (item 269). The new start holds fuel and spark for 0.2 s (word `0xFFFF2220` = 25 passes), then pedal and timing are as before within 1 s.
+- **Mixture after it:** that of a hot start, pulse 12 % longer after 1 s and about a third after 5 s. A short black puff or an AFR near 11 there is normal.
+- **No code, and no learned value lost.**
+- **Not covered:** the time the reset itself takes, and whether codes set during that drive survive.
+- **Lever:** none. Do not try it on the road: the steering can lock.
+
+## 1790. A script for the next log finds a cylinder that is loud all the time, which FBKC and the knock counters cannot show (row 1901; follows item 1735)
+
+Script: `scripts/loud_cylinder.py "logs/<folder>"`. Trace: `disassembly/analysis/loud_cylinder_trace.txt`. Its `--test` runs the ECU's own detector on made-up signals (9 checks, all PASS).
+
+- **Why:** steady knock in one cylinder is flagged once or twice, then the ECU takes it for normal (item 1735).
+- **How:** each cylinder against the other three at the same rpm, light load against load 1.0 and more. A change of 15 counts (1.4 times) is called loud.
+- **Tested:** finds a cylinder 1.5, 2 and 4 times as loud and a spell of 15 s; no false call without knock.
+- **Needs** a log with `logs/logcfg.txt` as it is, 10 minutes or more with pulls and light load. `after_a_drive.py` runs it too. Add `--against "logs/<older>"` later to compare with itself.
+- **Limits:** no such log exists yet, so the normal spread of this engine is not known. Loud is a reason to look at that cylinder, not proof of knock.
+- **The limit:** Item 1773 (another branch) asks for 40 counts before calling a raw KnkThr high, because single values wander. This script compares medians of many rows with the other cylinders and with light load; without knock it moved 3 counts at most in the made-up drives, so 15 is enough here. Under 40, drive again before acting.

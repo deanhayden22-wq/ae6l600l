@@ -1,0 +1,86 @@
+====================================================================================================================
+Item 1790 (plan row 1901). A check of the next log for a cylinder that is loud all the time
+====================================================================================================================
+Date           : 2027-01-02 (Batch 111 row 1901, corrections item 1790)
+Reference bin  : rom/AE5L600L 20g rev 20.19e.bin (the detector and its numbers are the same in every bin, item 148)
+Method         : scripts/loud_cylinder.py reads KnkSig, KnkThr, KnkCyl, RPM, MAF and FBKC of a log made with logs/logcfg.txt.  Its --test runs the ECU's own detector (0x043782, 0x043B7C,
+                 0x043D68, 0x043F78) on made-up signals, one row every 40 ms as a log has it (9 checks, all PASS, 15 s).
+Builds on      : items 148, 156, 441 (order of the cylinders), 533, 1204, 1221; item 1735 (branch lasting-knock-2027-01-02) asked for it
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+WHY IT IS NEEDED   Item 1735: knock at every firing of one cylinder is flagged once or twice, then the level has followed and nothing is flagged.  FBKC and the knock counters then look clean.
+WHAT IT DOES   Each cylinder is compared with the middle of the other three at the same rpm, at light load and at load 1.0 and more.  Cylinders differ by nature, so only the CHANGE counts.
+               15 counts (1.4 times) in two rpm boxes, or over all, is called loud.  Shorter spells of 0.8 s and more are listed with their time.
+               With --against <older logs> each cylinder is compared with itself: the only way to see all four louder together.
+HOW WELL (made-up signals, 150 s of driving)   1.5 times as loud is found (+21 of 19 counts given), so are 2 and 4 times, and a spell of 15 s.  No false call without knock, nor with more noise (14 counts).
+LIMITS
+  No log with these channels exists yet, so what is normal on this engine is not known.  A cylinder may by nature rise more with load than the others (inferred); the first log sets what is usual.
+  At a steady 3000 rpm four firings take as long as one log row, so a log sees the same cylinder for a while; the script wants 12 rows of every cylinder in a box and says so if there are fewer.
+  The size of a knock in counts on this engine is not known.  Loud is not proof of knock: piston noise or a loose sensor does it too.
+  Item 1773 (another branch) asks for 40 counts before calling a raw KnkThr high, because single values wander. This script compares medians of many rows with the other cylinders and with light load; without knock it moved 3 counts at most in the made-up drives, so 15 is enough here. Under 40, drive again before acting.
+  The signal is made up; the detector that answers it is the ECU's own code.
+
+====================================================================================================================
+OUTPUT OF --test
+====================================================================================================================
+  PASS compiled and slow emulator give the same signal, level, threshold and flag for 60 firings
+  PASS made up: none -> no cylinder is loud all the time
+         rows by cylinder 1, 2, 3, 4: load 1.0 and more 552 494 461 518; light load 419 434 460 413
+         cylinder 1: by nature -11 counts against the others; under load -1 more, threshold -2
+         cylinder 2: by nature -19 counts against the others; under load -2 more, threshold -6
+         cylinder 3: by nature +11 counts against the others; under load +1 more, threshold +2
+         cylinder 4: by nature +19 counts against the others; under load +1 more, threshold -1
+         against the older logs, all cylinders at load 1.0 and more: +0 counts (28 boxes)
+         spells of a loud cylinder without an answer: 0
+  PASS made up: noisy -> no cylinder is loud all the time
+         rows by cylinder 1, 2, 3, 4: load 1.0 and more 503 451 505 575; light load 404 473 421 419
+         cylinder 1: by nature -12 counts against the others; under load +3 more, threshold +2
+         cylinder 2: by nature -20 counts against the others; under load +2 more, threshold +1
+         cylinder 3: by nature +12 counts against the others; under load -3 more, threshold -2
+         cylinder 4: by nature +18 counts against the others; under load +0 more, threshold -1
+         against the older logs, all cylinders at load 1.0 and more: +1 counts (28 boxes)
+         spells of a loud cylinder without an answer: 0
+  PASS made up: steady x1.5 -> cylinder 2 loud under load, +21 counts = 1.6 times
+         rows by cylinder 1, 2, 3, 4: load 1.0 and more 515 473 495 547; light load 423 442 443 413
+         cylinder 1: by nature -13 counts against the others; under load +2 more, threshold -0
+         cylinder 2: by nature -21 counts against the others; under load +21 more, threshold +17; most at 2000 to 4400 rpm: +27
+         cylinder 3: by nature +13 counts against the others; under load -16 more, threshold -10
+         cylinder 4: by nature +22 counts against the others; under load -12 more, threshold -11
+         against the older logs, all cylinders at load 1.0 and more: +1 counts (28 boxes)
+         spells of a loud cylinder without an answer: 0
+  PASS made up: steady x2 -> cylinder 2 loud under load, +31 counts = 2.0 times
+         rows by cylinder 1, 2, 3, 4: load 1.0 and more 534 560 513 524; light load 399 397 421 403
+         cylinder 1: by nature -12 counts against the others; under load -8 more, threshold -7
+         cylinder 2: by nature -21 counts against the others; under load +31 more, threshold +28; most at 2000 to 4400 rpm: +39
+         cylinder 3: by nature +12 counts against the others; under load -18 more, threshold -20
+         cylinder 4: by nature +18 counts against the others; under load -12 more, threshold -13
+         against the older logs, all cylinders at load 1.0 and more: +1 counts (28 boxes)
+         spells of a loud cylinder without an answer: 0
+  PASS made up: steady x4 -> cylinder 2 loud under load, +64 counts = 4.0 times
+         rows by cylinder 1, 2, 3, 4: load 1.0 and more 489 501 499 479; light load 436 450 451 446
+         cylinder 1: by nature -12 counts against the others; under load -8 more, threshold -11
+         cylinder 2: by nature -17 counts against the others; under load +64 more, threshold +59; most at 2000 to 4400 rpm: +67
+         cylinder 3: by nature +12 counts against the others; under load -18 more, threshold -22
+         cylinder 4: by nature +19 counts against the others; under load -10 more, threshold -12
+         against the older logs, all cylinders at load 1.0 and more: +1 counts (28 boxes)
+         spells of a loud cylinder without an answer: 0
+  PASS made up: one spell -> 3 loud spells, look at them
+         rows by cylinder 1, 2, 3, 4: load 1.0 and more 540 496 528 520; light load 415 386 462 404
+         cylinder 1: by nature -11 counts against the others; under load -2 more, threshold -1
+         cylinder 2: by nature -20 counts against the others; under load +1 more, threshold -3
+         cylinder 3: by nature +11 counts against the others; under load +2 more, threshold +1
+         cylinder 4: by nature +21 counts against the others; under load -1 more, threshold -0
+         against the older logs, all cylinders at load 1.0 and more: +1 counts (24 boxes)
+         spells of a loud cylinder without an answer: 3; cylinder 2 at 60.0 to 61.9 s; cylinder 2 at 69.2 to 72.1 s; cylinder 2 at 72.8 to 73.9 s
+  PASS made up: all x2 -> no cylinder is loud all the time
+         rows by cylinder 1, 2, 3, 4: load 1.0 and more 448 496 501 465; light load 488 428 490 435
+         cylinder 1: by nature -12 counts against the others; under load -1 more, threshold +0
+         cylinder 2: by nature -21 counts against the others; under load +1 more, threshold -2
+         cylinder 3: by nature +12 counts against the others; under load +1 more, threshold -0
+         cylinder 4: by nature +19 counts against the others; under load +0 more, threshold -1
+         against the older logs, all cylinders at load 1.0 and more: +32 counts (28 boxes): LOUDER, look
+         spells of a loud cylinder without an answer: 0
+  PASS 8 s only -> too few rows: needs two rpm boxes of 400 with 12 rows of every cylinder, at light load and at load 1.0
+  ALL PASS 9
