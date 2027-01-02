@@ -16586,3 +16586,16 @@ Trace: `disassembly/analysis/find_label_trace.txt`. Emulation: `scripts/trace/em
 - **Checked:** every label is found by its address, 400 taken at random by the words of their name, and every RAM cell gets the right width.
 - **Limit:** it finds words, not meanings. A few words have a second one (wastegate also finds `wg_`). The answer is as good as the label.
 - **Lever:** none.
+
+---
+
+## 893. 25 names stood for two or three addresses; 28 labels got a name of their own, so a name now means one address (row 693)
+
+Trace: `disassembly/analysis/one_name_one_thing_trace.txt`. Emulation: `scripts/trace/emu_one_name_one_thing.py` (3 checks, all PASS).
+
+**25 names were used for two or three addresses**, mostly a routine and the cell it writes, such as `fan_level`. Now each name stands for one address.
+
+- **28 new names.** The cell keeps the name; the routine gets one that says what it does, such as `fan_level_choose`. The list is in the trace.
+- **Two cells that looked like one:** the exhaust temperature estimate `0xFFFF79A4` is the one the fuel code uses. `0xFFFFA484` is a second one, for the rear sensor test. Coolant at engine stop is kept twice as well: `0xFFFF2184`, and `0xFFFF3654` for the air pump.
+- **Followed:** comments and the pages in `docs/constants/`. Older items and traces keep the old names.
+- **Lever:** none.

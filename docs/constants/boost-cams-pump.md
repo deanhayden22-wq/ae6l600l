@@ -135,8 +135,8 @@
 | `0x0D931E` | fan_coasting_level_fan_passes_since_coasting_limit_high | u16 | 63 | same | [8E02] >= **it** | `0x058CA4` fan_coasting_level |
 | `0x0D9320` | fan_coasting_level_fan_passes_since_coasting_limit_low | u16 | 0 | same | [8E04] >= **it** | `0x058CA4` fan_coasting_level |
 | `0x0D9322` | fan_level_out_fan_level_1_passes_limit | u16 | 95 | same | [8E00] >= **it** | `0x058F08` fan_level_out |
-| `0x0D9324` | fan_level_rx514_temperature_limit_low | f32 | 119 | same | **it** > [5EC4] | `0x058AC2` fan_level |
-| `0x0D9328` | fan_level_rx514_temperature_limit_high | f32 | 120 | same | **it** > [5EC4] | `0x058AC2` fan_level |
+| `0x0D9324` | fan_level_rx514_temperature_limit_low | f32 | 119 | same | **it** > [5EC4] | `0x058AC2` fan_level_choose |
+| `0x0D9328` | fan_level_rx514_temperature_limit_high | f32 | 120 | same | **it** > [5EC4] | `0x058AC2` fan_level_choose |
 | `0x0D9364` | fan_calm_cruise_speed_limit_1 | f32 | 40 | same | **it** > [65FC] | `0x059080` fan_calm_cruise |
 | `0x0D9368` | fan_calm_cruise_speed_limit_2 | f32 | 45 | same | **it** > [65FC] | `0x059080` fan_calm_cruise |
 | `0x0D936C` | fan_calm_cruise_speed_limit_3 | f32 | 90 | same | **it** > [65FC] | `0x059080` fan_calm_cruise |

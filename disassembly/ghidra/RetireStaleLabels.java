@@ -576,6 +576,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00014278L, "bit_test_nz");
         n += drop(0x00014540L, "pack_buffer_5D27_and_hand_record_0636C0");
         n += drop(0x00014D20L, "msg_heater_request_5DBC");
+        n += drop(0x00014DA8L, "own_torque_total");
         n += drop(0x00014DEEL, "compute_5D8C_from_8558_pressure_term_floor_addend");
         n += drop(0x00014E58L, "lookup_0AAA34_at_6624_to_5D90");
         n += drop(0x00014E8AL, "msg_cold_5DD7");
@@ -583,6 +584,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00014EB6L, "gearbox_torque_permit_5DD8");
         n += drop(0x00014F8EL, "msg_cold_start_5D79");
         n += drop(0x000150D0L, "msg_very_cold_5D7A");
+        n += drop(0x0001511CL, "torque_cap_not_able");
+        n += drop(0x000152A4L, "cylinder_cut_not_able");
         n += drop(0x00015400L, "dtc_readout_loop");
         n += drop(0x000155CAL, "float_copy_155CA");
         n += drop(0x000155F8L, "engine_fault_lamp_5DE1");
@@ -635,6 +638,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0001856AL, "gear_set_select_5FB8");
         n += drop(0x000186C4L, "cruise_switch_bits_447C");
         n += drop(0x0001871EL, "cruise_switch_bits_4484");
+        n += drop(0x00018BD2L, "cruise_buttons_released");
         n += drop(0x00018FFEL, "hold_ctl_word_start_FFFF");
         n += drop(0x000190B0L, "hold_ctl_init_records_and_window");
         n += drop(0x0001912AL, "thunk_to_0193F0");
@@ -663,9 +667,12 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0001A694L, "hold_ctl_setpoint_bounds_load");
         n += drop(0x0001A6B8L, "hold_ctl_unit_target_low_616D");
         n += drop(0x0001A946L, "hold_ctl_setpoint_steps_load");
+        n += drop(0x0001A96EL, "hold_set_request");
+        n += drop(0x0001AA7EL, "hold_resume_request");
         n += drop(0x0001AF24L, "hold_ctl_setpoint_records_20CC_20C4_update");
         n += drop(0x0001B640L, "hold_ctl_setpoint_records_reseed");
         n += drop(0x0001B828L, "hold_ctl_target_speed_61B0");
+        n += drop(0x0001BBF0L, "cruise_refused_for_code");
         n += drop(0x0001BC34L, "thunk_to_01BBF0");
         n += drop(0x0001BC4CL, "cruise_unit_fault_61C4");
         n += drop(0x0001C13EL, "cruise_reason_main_refused");
@@ -702,7 +709,9 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0001F3D8L, "throttle_sensor_lag_6308");
         n += drop(0x0001F478L, "plate_minus_20F4");
         n += drop(0x0001FA78L, "zero_rec_219C");
+        n += drop(0x0001FCF0L, "rear_o2_at_state_start");
         n += drop(0x0001FD16L, "copyf_43FC_63A0");
+        n += drop(0x0001FD3AL, "rear_o2_high_count");
         n += drop(0x0001FD8CL, "ret0_01FD8C");
         n += drop(0x0001FDF2L, "copyf_4130_63B0");
         n += drop(0x0001FE10L, "zero_rec_21A4");
@@ -1189,6 +1198,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00036322L, "cl_ol_delay_counter_79C2");
         n += drop(0x0003643AL, "ol_condition_checker");
         n += drop(0x0003644EL, "fn_3644E_threshold_bank");
+        n += drop(0x00036848L, "exhaust_temp_estimate");
         n += drop(0x0003684AL, "fn_3684A_rpm_load_pair_select");
         n += drop(0x00036962L, "ol_target_multiplier_79A0");
         n += drop(0x0003697AL, "clol_hysteresis_sub");
@@ -1220,6 +1230,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0003726AL, "vapour_flow_share_7A48");
         n += drop(0x0003735AL, "vapour_flow_lag_7A54");
         n += drop(0x0003740CL, "vapour_flow_sum_3194");
+        n += drop(0x00037450L, "vapour_drawn_keyoff_copy");
         n += drop(0x00037450L, "vapour_flow_keyoff_copy");
         n += drop(0x00037492L, "vapour_flow_lag_gain_7A58");
         n += drop(0x0003756CL, "injector_trim_init");
@@ -1676,6 +1687,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00056AA4L, "thunk_to_0BD914_mode0");
         n += drop(0x00056DB8L, "throttle_driver_enable_8D04");
         n += drop(0x00056EB4L, "servo_enable_8D54");
+        n += drop(0x0005703CL, "throttle_speed_estimate");
         n += drop(0x0005782CL, "servo_output_negative_8D53");
         n += drop(0x000579B4L, "motor_target_count_8D5E");
         n += drop(0x00057AD6L, "empty_fn_057AD6");
@@ -1716,6 +1728,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00058A8CL, "jmp_to_0983E4");
         n += drop(0x00058A9CL, "ret0_058A9C");
         n += drop(0x00058AA0L, "set_8E17_1");
+        n += drop(0x00058AC2L, "fan_level");
         n += drop(0x0005940AL, "set_8E30_1");
         n += drop(0x000594F8L, "latch_8E38_from_4144");
         n += drop(0x0005979CL, "relatch_8E38_on_65C2_edge");
@@ -2050,6 +2063,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0006B864L, "chain3_06B872_06B93C");
         n += drop(0x0006BA6AL, "kept_2480_defaults");
         n += drop(0x0006BAD8L, "call_06BAE2_then_06BB52");
+        n += drop(0x0006BC1AL, "maf_check_allowed");
         n += drop(0x0006C000L, "call_06C00A_then_06C2A8");
         n += drop(0x0006C3CEL, "set_9584_0");
         n += drop(0x0006C3D6L, "setpair_2498_0");
@@ -2063,6 +2077,9 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0006D20CL, "chain5_06D222_06D4C0");
         n += drop(0x0006D5EAL, "thunk_to_06D8A2");
         n += drop(0x0006D890L, "chain4_06DA84_06DB80");
+        n += drop(0x0006D92CL, "air_pump_off_time");
+        n += drop(0x0006DB50L, "air_pressure_change_sum");
+        n += drop(0x0006DE44L, "air_pump_test_allowed");
         n += drop(0x0006E224L, "setpair_24E4_0");
         n += drop(0x0006E234L, "pair_24E4_bad");
         n += drop(0x0006E47CL, "call_06E486_then_06E50E");
@@ -2082,6 +2099,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0006F844L, "set4_96F5_0");
         n += drop(0x0006F8B2L, "thunk_to_06F968");
         n += drop(0x0006F8B6L, "chain3_06F8C4_06FBAA");
+        n += drop(0x0006F968L, "key_on_pressure_mean");
         n += drop(0x0006FC04L, "setpair_2504_0");
         n += drop(0x0006FC14L, "call_06FC70_then_06FC56");
         n += drop(0x0006FC56L, "self_test_kept_2504_clear");
@@ -2165,6 +2183,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000734E0L, "jmp_to_07494E");
         n += drop(0x00073A74L, "cat_monitor_enable_984C");
         n += drop(0x00074568L, "cat_monitor_enable_984C_A5");
+        n += drop(0x00074900L, "catalyst_drive_ratio");
         n += drop(0x00074A54L, "read_and_clear_byte_98F4");
         n += drop(0x000757C6L, "setpair_2BEC_0");
         n += drop(0x000757D6L, "setpair_2BEE_0");
@@ -2191,6 +2210,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00079F70L, "misfire_limit_load_2000");
         n += drop(0x00079F8EL, "misfire_mon_2000_report_record39");
         n += drop(0x0007A192L, "misfire_rpm_8000_flags");
+        n += drop(0x0007A708L, "misfire_learn_wait");
         n += drop(0x0007B7A8L, "eeprom_conditional_adapt_writer");
         n += drop(0x0007BF3CL, "egr_sub_a_maturation");
         n += drop(0x0007C242L, "egr_sub_b_completion");
@@ -2200,6 +2220,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0007CB16L, "thunk_to_07CDCE");
         n += drop(0x0007CB1AL, "chain3_07CB30_07CCD0");
         n += drop(0x0007CB28L, "set_A232_1");
+        n += drop(0x0007CB30L, "injector_check_allowed");
         n += drop(0x0007CB30L, "sensor_rationality_check");
         n += drop(0x0007CC30L, "sensor_maturation_update");
         n += drop(0x0007CCD0L, "sensor_dtc_dispatch");
@@ -2325,6 +2346,9 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00088BD2L, "diag_sensor_threshold_multi");
         n += drop(0x00088E54L, "diag_desc_unpack_18field");
         n += drop(0x00089090L, "air_pump_valve_state");
+        n += drop(0x000891F2L, "air_pump_off_time");
+        n += drop(0x00089286L, "air_pump_test_allowed");
+        n += drop(0x00089340L, "air_pump_pressure_rise");
         n += drop(0x0008C0F8L, "diag_desc_unpack_30field");
         n += drop(0x0008C2C4L, "kept_3060_bad");
         n += drop(0x0008C31EL, "byte_A827_set_2");
@@ -2388,6 +2412,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0009123CL, "call_091246_then_091292");
         n += drop(0x0009148EL, "code_mode_ACF6_if_woken_by_timer");
         n += drop(0x0009148EL, "set_ACF6_when_V1");
+        n += drop(0x0009438EL, "leak_test_large_limit");
         n += drop(0x000951F8L, "code_mode_ACF6_set");
         n += drop(0x00095A90L, "call_095AA4_then_095C10");
         n += drop(0x00095A9AL, "call_095B7E_then_095D28");
@@ -2607,6 +2632,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000A6102L, "gate_AE0D_update");
         n += drop(0x000A6122L, "battery_over_10_9_AE0E");
         n += drop(0x000A61C4L, "dtc_mode_36F4_update");
+        n += drop(0x000A6396L, "lean_rich_conditions_forget");
         n += drop(0x000A6728L, "engine_running_state_eval");
         n += drop(0x000A67CCL, "copyb_34DC_AFBF");
         n += drop(0x000A67D6L, "jmp_to_0A84A4");
@@ -4797,6 +4823,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF3649L, "p2610_results_restore_out_copy_3649");
         n += drop(0xFFFF364CL, "sai_valve_time_left_kept_364C");
         n += drop(0xFFFF3654L, "cal_mirror_cache_A");
+        n += drop(0xFFFF3654L, "coolant_at_engine_stop");
         n += drop(0xFFFF365CL, "cal_mirror_timer");
         n += drop(0xFFFF3660L, "sai_pump_time_limits_out_3660");
         n += drop(0xFFFF3664L, "sai_pump_time_used_out_3664");
@@ -9787,6 +9814,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFA478L, "exhaust_temp_estimate_task_lag_A478");
         n += drop(0xFFFFA47CL, "exhaust_temp_estimate_task_work_A47C");
         n += drop(0xFFFFA480L, "exhaust_temp_estimate_task_table_A480");
+        n += drop(0xFFFFA484L, "exhaust_temp_estimate");
         n += drop(0xFFFFA48EL, "rear_heater_on_timer_elem_A48E");
         n += drop(0xFFFFA492L, "rear_heater_low_timer_out_A492");
         n += drop(0xFFFFA494L, "gbr_diag_A494");
@@ -10714,7 +10742,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFFFFF69E6L, "cold_start_retard_allowed");
         n += drop(0xFFFFFFFF7FBCL, "cold_start_retard");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 10650 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 10678 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

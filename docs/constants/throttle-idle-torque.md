@@ -52,11 +52,11 @@ The access lock code (service 27) is left out of this page on purpose.
 | `0x0D6187` | idle_target_ramp_anti_stall_key_on_mark_limit | u8 | 125 | same | [8BA0] > **it** | `0x054BF2` idle_target_ramp_step |
 | `0x0D6188` | throttle_rundown_target_limit | u8 | 1 | same | **it** = 1 | `0x055D10` throttle_rundown_target |
 | `0x0D6189` | idle_air_rpm_falls_term_limit | u8 | 0 | same | **it** = 0 | `0x05408C` idle_air_rpm_falls_term |
-| `0x0D618A` | throttle_speed_estimate_factor | u16 | 2883 | same | ([8D18] * **it**) >= 0<br>argument r4 of 0x0BDD5A: ([624A] * **it**)<br>([624A] * **it**) | `0x05703C` throttle_speed_estimate<br>`0x056ED4` throttle_observer_start |
+| `0x0D618A` | throttle_speed_estimate_factor | u16 | 2883 | same | ([8D18] * **it**) >= 0<br>argument r4 of 0x0BDD5A: ([624A] * **it**)<br>([624A] * **it**) | `0x05703C` throttle_speed_estimate_calc<br>`0x056ED4` throttle_observer_start |
 | `0x0D618C` | throttle_observer_start_argument | u16 | 61288 | same | argument r5 of 0x0BE654: ?<br>shll16 of **it** | `0x056ED4` throttle_observer_start |
 | `0x0D618E` | throttle_control_reset_throttle_integrator_value | u16 | 0 | same | [8D48] = **it**<br>[8D32] = **it**<br>[8D48] = 0x0BDD5A() or **it** | `0x056E78` throttle_control_reset<br>`0x056ED4` throttle_observer_start<br>`0x05755A` throttle_i_update |
-| `0x0D6190` | throttle_speed_estimate_plate_speed_last_pass_factor_high | u16 | 63317 | same | ([8D1A] * **it**) >= 0 | `0x05703C` throttle_speed_estimate |
-| `0x0D6192` | throttle_speed_estimate_plate_speed_last_pass_factor_low | u16 | 62850 | same | ([8D1A] * **it**) >= 0 | `0x05703C` throttle_speed_estimate |
+| `0x0D6190` | throttle_speed_estimate_plate_speed_last_pass_factor_high | u16 | 63317 | same | ([8D1A] * **it**) >= 0 | `0x05703C` throttle_speed_estimate_calc |
+| `0x0D6192` | throttle_speed_estimate_plate_speed_last_pass_factor_low | u16 | 62850 | same | ([8D1A] * **it**) >= 0 | `0x05703C` throttle_speed_estimate_calc |
 | `0x0D6194` | throttle_gains_settled_argument_1 | u16 | 768 | same | argument r4 of 0x0BDD1C: (**it** + 32768)<br>(**it** + 32768) | `0x0571A4` throttle_gains_settled |
 | `0x0D6196` | throttle_gains_settled_argument_2 | u16 | 1280 | same | argument r4 of 0x0BDD1C: (**it** + 32768)<br>(**it** + 32768) | `0x0571A4` throttle_gains_settled |
 | `0x0D6198` | throttle_control_reset_servo_p_gain_hold_value | u16 | 768 | same | [8D22] = **it**<br>[8D26] = **it** | `0x056E78` throttle_control_reset |

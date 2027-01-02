@@ -132,7 +132,7 @@
 | `0x0CC218` | ol_delay_word_exhaust_temp_estimate_margin | f32 | 0 | same | (930 - **it**) or (930 or 930 - **it**) > [79A4] | `0x03643A` ol_delay_word_update |
 | `0x0CC21C` | exhaust_hot_exhaust_temp_estimate_slow_limit_1 | f32 | 10000 | same | **it** > [79A8] | `0x03643A` ol_delay_word_update |
 | `0x0CC220` | exhaust_hot_exhaust_temp_estimate_slow_limit_2 | f32 | 10000 | same | **it** > [79A8] | `0x03643A` ol_delay_word_update |
-| `0x0CC224` | exhaust_temp_step_limit | f32 | 20 | same | [79AC] > ([79AC] + **it**)<br>\|[79AC] - [79AC]\| > **it**<br>([79AC] - **it**) > [79AC] | `0x036848` exhaust_temp_estimate |
+| `0x0CC224` | exhaust_temp_step_limit | f32 | 20 | same | [79AC] > ([79AC] + **it**)<br>\|[79AC] - [79AC]\| > **it**<br>([79AC] - **it**) > [79AC] | `0x036848` exhaust_temp_estimate_calc |
 | `0x0CC228` | drive_off_enrich_rpm_max | f32 | 2000 | same | **it** > [6624] | `0x036AB2` drive_off_enrich_trigger_check |
 | `0x0CC22C` | drive_off_enrich_speed_max | f32 | 0 | same | **it** > [65FC] | `0x036AB2` drive_off_enrich_trigger_check |
 | `0x0CC230` | drive_off_enrich_step_down | f32 | 0.004 | same | [7A08] = max(([7A08] - **it**), 0)<br>returns table 0AC620 or max(([7A08] - **it**), 0) | `0x036B48` drive_off_enrich_calc |

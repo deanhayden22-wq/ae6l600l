@@ -1,0 +1,47 @@
+====================================================================================================================
+Item 893 (plan row 693). Names that stood for two addresses.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 81 row 693, corrections item 893)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : all names counted, each shared one settled from the comments of both labels;
+                 scripts/trace/emu_one_name_one_thing.py (all PASS); fn_dump listings.
+Builds on      : items 145 to 427
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+25 names were carried by two or three addresses, mostly a routine and the cell it writes. 28 labels got a new name. A name now stands for one address. No meaning changed.
+
+====================================================================================================================
+THE NEW NAMES
+====================================================================================================================
+  0x01A96E: hold_set_request -> hold_set_request_update
+  0x01AA7E: hold_resume_request -> hold_resume_request_update
+  0x018BD2: cruise_buttons_released -> cruise_buttons_released_check
+  0x01FD3A: rear_o2_high_count -> rear_o2_high_count_step
+  0x058AC2: fan_level -> fan_level_choose
+  0x014DA8: own_torque_total -> own_torque_total_sum
+  0x01511C: torque_cap_not_able -> torque_cap_not_able_check
+  0x0152A4: cylinder_cut_not_able -> cylinder_cut_not_able_set
+  0x06BC1A: maf_check_allowed -> maf_check_permission
+  0x06D92C: air_pump_off_time -> air_pump_off_time_count
+  0x06DB50: air_pressure_change_sum -> air_pressure_change_sum_add
+  0x06DE44: air_pump_test_allowed -> air_pump_test_permission
+  0x06F968: key_on_pressure_mean -> key_on_pressure_mean_calc
+  0xFFFFA484: exhaust_temp_estimate -> exhaust_temp_estimate_rear_sensor_test
+  0x0A6396: lean_rich_conditions_forget -> lean_rich_conditions_forget_after_80_drives
+  0x09438E: leak_test_large_limit -> leak_test_large_limit_calc
+  0x074900: catalyst_drive_ratio -> catalyst_drive_ratio_calc
+  0x0891F2: air_pump_off_time -> air_pump_off_time_kept_count
+  0x089286: air_pump_test_allowed -> air_pump_test_permission_by_codes
+  0x089340: air_pump_pressure_rise -> air_pump_pressure_rise_since_start
+  0x07A708: misfire_learn_wait -> misfire_learn_wait_step
+  0x01BBF0: cruise_refused_for_code -> cruise_refused_for_code_check
+  0x01FCF0: rear_o2_at_state_start -> rear_o2_at_state_start_take
+  0x037450: vapour_drawn_keyoff_copy -> vapour_drawn_keyoff_copy_save
+  0x036848: exhaust_temp_estimate -> exhaust_temp_estimate_calc
+  0x07CB30: injector_check_allowed -> injector_check_permission
+  0xFFFF3654: coolant_at_engine_stop -> coolant_at_engine_stop_for_air_pump
+  0x05703C: throttle_speed_estimate -> throttle_speed_estimate_calc

@@ -23245,22 +23245,22 @@
   {
    "address": "0x01A96E",
    "kind": "function",
-   "name": "hold_set_request",
+   "name": "hold_set_request_update",
    "comment": "[6156] = rising edge of [5FCB] with [6155]==0, [6134] <= S < [6138], permit on; else reject byte [615D].",
    "trace": "disassembly/analysis/hold_controller_permit_trace.txt",
    "item": 145,
    "cluster": "hold_controller_permit",
-   "decoded_name": "hold_set_request"
+   "decoded_name": "hold_set_request_update"
   },
   {
    "address": "0x01AA7E",
    "kind": "function",
-   "name": "hold_resume_request",
+   "name": "hold_resume_request_update",
    "comment": "[6157] = rising edge of [5FCC] with [6155]==0, S >= 32, set-point [20CC] non-zero, permit on; else reject [615E].",
    "trace": "disassembly/analysis/hold_controller_permit_trace.txt",
    "item": 145,
    "cluster": "hold_controller_permit",
-   "decoded_name": "hold_resume_request"
+   "decoded_name": "hold_resume_request_update"
   },
   {
    "address": "0x019D7A",
@@ -24265,12 +24265,12 @@
   {
    "address": "0x018BD2",
    "kind": "function",
-   "name": "cruise_buttons_released",
+   "name": "cruise_buttons_released_check",
    "comment": "[5FD0] := 1 after [5FD3] = 1 with [5FD6] [5FC2] [5FD5] [5FC3] all 0 for 3 passes; 0 while [5FCF] [5FCB] [5FD7] [5FCC].",
    "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
    "item": 153,
    "cluster": "gear_byte_cruise_switches",
-   "decoded_name": "cruise_buttons_released"
+   "decoded_name": "cruise_buttons_released_check"
   },
   {
    "address": "0xFFFF5FC0",
@@ -25375,12 +25375,12 @@
   {
    "address": "0x01FD3A",
    "kind": "function",
-   "name": "rear_o2_high_count",
+   "name": "rear_o2_high_count_step",
    "comment": "r0 = (fr4 >= 0.45) ? min(r4 + 1, 255) : 0. (item 158)",
    "trace": "disassembly/analysis/lean_step_7912_trace.txt",
    "item": 158,
    "cluster": "lean_step_7912",
-   "decoded_name": "rear_o2_high_count"
+   "decoded_name": "rear_o2_high_count_step"
   },
   {
    "address": "0x01FD58",
@@ -28175,12 +28175,12 @@
   {
    "address": "0x058AC2",
    "kind": "function",
-   "name": "fan_level",
+   "name": "fan_level_choose",
    "comment": "[8E06] := 0..2 from table 0x0640F8 (speed step, A/C, pressure switch, coolant step) or [8E08]. (item 236)",
    "trace": "disassembly/analysis/ac_and_fans_trace.txt",
    "item": 236,
    "cluster": "ac_and_fans",
-   "decoded_name": "fan_level"
+   "decoded_name": "fan_level_choose"
   },
   {
    "address": "0x058F08",
@@ -30635,32 +30635,32 @@
   {
    "address": "0x014DA8",
    "kind": "function",
-   "name": "own_torque_total",
+   "name": "own_torque_total_sum",
    "comment": "[5D98] := [5D50] + friction [5D90]; [5DA8] := the same x cut index / 8, 0 while any fuel cut is on. (item 270)",
    "trace": "disassembly/analysis/torque_not_able_trace.txt",
    "item": 270,
    "cluster": "torque_not_able",
-   "decoded_name": "own_torque_total"
+   "decoded_name": "own_torque_total_sum"
   },
   {
    "address": "0x01511C",
    "kind": "function",
-   "name": "torque_cap_not_able",
+   "name": "torque_cap_not_able_check",
    "comment": "[5DDF] := 1 while cranking, battery < 8 V, throttle fault, coolant >= 140 C or another listed condition holds. (item 270)",
    "trace": "disassembly/analysis/torque_not_able_trace.txt",
    "item": 270,
    "cluster": "torque_not_able",
-   "decoded_name": "torque_cap_not_able"
+   "decoded_name": "torque_cap_not_able_check"
   },
   {
    "address": "0x0152A4",
    "kind": "function",
-   "name": "cylinder_cut_not_able",
+   "name": "cylinder_cut_not_able_set",
    "comment": "[5DE0] := 1; its coolant conditions (> -39 C or < -5 C) are true at every temperature. (item 270)",
    "trace": "disassembly/analysis/torque_not_able_trace.txt",
    "item": 270,
    "cluster": "torque_not_able",
-   "decoded_name": "cylinder_cut_not_able"
+   "decoded_name": "cylinder_cut_not_able_set"
   },
   {
    "address": "0x01628A",
@@ -30755,12 +30755,12 @@
   {
    "address": "0x06BC1A",
    "kind": "function",
-   "name": "maf_check_allowed",
+   "name": "maf_check_permission",
    "comment": "[9554] := 1 with no blocking code and coolant >= 70 C. (item 271)",
    "trace": "disassembly/analysis/maf_voltage_check_trace.txt",
    "item": 271,
    "cluster": "maf_voltage_check",
-   "decoded_name": "maf_check_allowed"
+   "decoded_name": "maf_check_permission"
   },
   {
    "address": "0x06BC5C",
@@ -31225,12 +31225,12 @@
   {
    "address": "0x06D92C",
    "kind": "function",
-   "name": "air_pump_off_time",
+   "name": "air_pump_off_time_count",
    "comment": "[9620]: passes with pump [8E46] and valves [8E7E] off. (item 275)",
    "trace": "disassembly/analysis/air_pump_checks_trace.txt",
    "item": 275,
    "cluster": "air_pump_checks",
-   "decoded_name": "air_pump_off_time"
+   "decoded_name": "air_pump_off_time_count"
   },
   {
    "address": "0x06D95C",
@@ -31275,12 +31275,12 @@
   {
    "address": "0x06DB50",
    "kind": "function",
-   "name": "air_pressure_change_sum",
+   "name": "air_pressure_change_sum_add",
    "comment": "[95F0] += [95EC], at most 1275. (item 275)",
    "trace": "disassembly/analysis/air_pump_checks_trace.txt",
    "item": 275,
    "cluster": "air_pump_checks",
-   "decoded_name": "air_pressure_change_sum"
+   "decoded_name": "air_pressure_change_sum_add"
   },
   {
    "address": "0x06DB80",
@@ -31325,12 +31325,12 @@
   {
    "address": "0x06DE44",
    "kind": "function",
-   "name": "air_pump_test_allowed",
+   "name": "air_pump_test_permission",
    "comment": "[960E] := 1 with the key on, battery >= 7 V and the engine running. (item 275)",
    "trace": "disassembly/analysis/air_pump_checks_trace.txt",
    "item": 275,
    "cluster": "air_pump_checks",
-   "decoded_name": "air_pump_test_allowed"
+   "decoded_name": "air_pump_test_permission"
   },
   {
    "address": "0x06DE82",
@@ -37525,12 +37525,12 @@
   {
    "address": "0x06F968",
    "kind": "function",
-   "name": "key_on_pressure_mean",
+   "name": "key_on_pressure_mean_calc",
    "comment": "[96F0] := mean of 20 readings of [42FC]. (item 315)",
    "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
    "item": 315,
    "cluster": "crank_and_valve_line_tests",
-   "decoded_name": "key_on_pressure_mean"
+   "decoded_name": "key_on_pressure_mean_calc"
   },
   {
    "address": "0xFFFF41D0",
@@ -41245,12 +41245,12 @@
   {
    "address": "0xFFFFA484",
    "kind": "ram",
-   "name": "exhaust_temp_estimate",
+   "name": "exhaust_temp_estimate_rear_sensor_test",
    "comment": "f32: exhaust or catalyst temperature estimate, C (inferred). (item 329)",
    "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
    "item": 329,
    "cluster": "rear_sensor_response",
-   "decoded_name": "exhaust_temp_estimate"
+   "decoded_name": "exhaust_temp_estimate_rear_sensor_test"
   },
   {
    "address": "0xFFFFA48A",
@@ -46765,12 +46765,12 @@
   {
    "address": "0x0A6396",
    "kind": "function",
-   "name": "lean_rich_conditions_forget",
+   "name": "lean_rich_conditions_forget_after_80_drives",
    "comment": "Clears the kept failure conditions after 80 other good drives, or once healed with nothing pending. (item 350)",
    "trace": "disassembly/analysis/code_healing_trace.txt",
    "item": 350,
    "cluster": "code_healing",
-   "decoded_name": "lean_rich_conditions_forget"
+   "decoded_name": "lean_rich_conditions_forget_after_80_drives"
   },
   {
    "address": "0xFFFF3714",
@@ -47595,12 +47595,12 @@
   {
    "address": "0x09438E",
    "kind": "function",
-   "name": "leak_test_large_limit",
+   "name": "leak_test_large_limit_calc",
    "comment": "[ACA4] = 0.377 x (pressure at the pump's own hole) + 0.341: the line between small and large leak. (item 354)",
    "trace": "disassembly/analysis/tank_leak_codes_trace.txt",
    "item": 354,
    "cluster": "tank_leak_codes",
-   "decoded_name": "leak_test_large_limit"
+   "decoded_name": "leak_test_large_limit_calc"
   },
   {
    "address": "0x0943C8",
@@ -48375,12 +48375,12 @@
   {
    "address": "0x074900",
    "kind": "function",
-   "name": "catalyst_drive_ratio",
+   "name": "catalyst_drive_ratio_calc",
    "comment": "[9848] = finished / possible drives, for the scan tool. (item 356)",
    "trace": "disassembly/analysis/catalyst_test_start_trace.txt",
    "item": 356,
    "cluster": "catalyst_test_start",
-   "decoded_name": "catalyst_drive_ratio"
+   "decoded_name": "catalyst_drive_ratio_calc"
   },
   {
    "address": "0x07494E",
@@ -49085,32 +49085,32 @@
   {
    "address": "0x0891F2",
    "kind": "function",
-   "name": "air_pump_off_time",
+   "name": "air_pump_off_time_kept_count",
    "comment": "[2F80] counts passes with the pump off. (item 360)",
    "trace": "disassembly/analysis/air_pump_tests_trace.txt",
    "item": 360,
    "cluster": "air_pump_tests",
-   "decoded_name": "air_pump_off_time"
+   "decoded_name": "air_pump_off_time_kept_count"
   },
   {
    "address": "0x089286",
    "kind": "function",
-   "name": "air_pump_test_allowed",
+   "name": "air_pump_test_permission_by_codes",
    "comment": "[A735] = 1: no stored code of list 106, over 4.4 C, battery, air pressure and engine running. (item 360)",
    "trace": "disassembly/analysis/air_pump_tests_trace.txt",
    "item": 360,
    "cluster": "air_pump_tests",
-   "decoded_name": "air_pump_test_allowed"
+   "decoded_name": "air_pump_test_permission_by_codes"
   },
   {
    "address": "0x089340",
    "kind": "function",
-   "name": "air_pump_pressure_rise",
+   "name": "air_pump_pressure_rise_since_start",
    "comment": "[A5F8] = line pressure over its value just before the pump came on. (item 360)",
    "trace": "disassembly/analysis/air_pump_tests_trace.txt",
    "item": 360,
    "cluster": "air_pump_tests",
-   "decoded_name": "air_pump_pressure_rise"
+   "decoded_name": "air_pump_pressure_rise_since_start"
   },
   {
    "address": "0x08942E",
@@ -49595,12 +49595,12 @@
   {
    "address": "0x07A708",
    "kind": "function",
-   "name": "misfire_learn_wait",
+   "name": "misfire_learn_wait_step",
    "comment": "Countdown [9FAC], one step per two turns. (item 362)",
    "trace": "disassembly/analysis/misfire_count_parts_trace.txt",
    "item": 362,
    "cluster": "misfire_count_parts",
-   "decoded_name": "misfire_learn_wait"
+   "decoded_name": "misfire_learn_wait_step"
   },
   {
    "address": "0xFFFF9FAC",
@@ -55395,12 +55395,12 @@
   {
    "address": "0x01BBF0",
    "kind": "function",
-   "name": "cruise_refused_for_code",
+   "name": "cruise_refused_for_code_check",
    "comment": "[61C0] := one of three fault bytes, unless [AE0F] = 1. (item 392)",
    "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
    "item": 392,
    "cluster": "start_up_pieces_below_020000",
-   "decoded_name": "cruise_refused_for_code"
+   "decoded_name": "cruise_refused_for_code_check"
   },
   {
    "address": "0x01BFEC",
@@ -55425,12 +55425,12 @@
   {
    "address": "0x01FCF0",
    "kind": "function",
-   "name": "rear_o2_at_state_start",
+   "name": "rear_o2_at_state_start_take",
    "comment": "[639C] := rear O2 value on the first pass with [7C9D] on, 0 when off. (item 392)",
    "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
    "item": 392,
    "cluster": "start_up_pieces_below_020000",
-   "decoded_name": "rear_o2_at_state_start"
+   "decoded_name": "rear_o2_at_state_start_take"
   },
   {
    "address": "0x01FD20",
@@ -57875,12 +57875,12 @@
   {
    "address": "0x037450",
    "kind": "function",
-   "name": "vapour_drawn_keyoff_copy",
+   "name": "vapour_drawn_keyoff_copy_save",
    "comment": "Copies [3194] to [319C] when the engine stops or at key-off; nothing reads [319C]. (item 407)",
    "trace": "disassembly/analysis/last_sensor_pieces_trace.txt",
    "item": 407,
    "cluster": "last_sensor_pieces",
-   "decoded_name": "vapour_drawn_keyoff_copy"
+   "decoded_name": "vapour_drawn_keyoff_copy_save"
   },
   {
    "address": "0xFFFF6574",
@@ -59945,12 +59945,12 @@
   {
    "address": "0x036848",
    "kind": "function",
-   "name": "exhaust_temp_estimate",
+   "name": "exhaust_temp_estimate_calc",
    "comment": "Estimate from load, rpm, timing held back and enrichment on/off; two lags [79A4], [79A8]. 128 ms. (item 409)",
    "trace": "disassembly/analysis/names_open_loop_trace.txt",
    "item": 409,
    "cluster": "names_open_loop",
-   "decoded_name": "exhaust_temp_estimate"
+   "decoded_name": "exhaust_temp_estimate_calc"
   },
   {
    "address": "0x036AB2",
@@ -62975,12 +62975,12 @@
   {
    "address": "0x07CB30",
    "kind": "function",
-   "name": "injector_check_allowed",
+   "name": "injector_check_permission",
    "comment": "Injector circuit test only for pulses over 1 ms with dead time and at least 1 ms of gap. (item 416)",
    "trace": "disassembly/analysis/injector_swap_sweep_trace.txt",
    "item": 416,
    "cluster": "injector_swap_sweep",
-   "decoded_name": "injector_check_allowed"
+   "decoded_name": "injector_check_permission"
   },
   {
    "address": "0x03D648",
@@ -65745,12 +65745,12 @@
   {
    "address": "0xFFFF3654",
    "kind": "ram",
-   "name": "coolant_at_engine_stop",
+   "name": "coolant_at_engine_stop_for_air_pump",
    "comment": "f32 record, coolant temperature when the engine stopped; compared at the next start for the air pump. (item 423)",
    "trace": "disassembly/analysis/kept_cells_named_trace.txt",
    "item": 423,
    "cluster": "kept_cells_named",
-   "decoded_name": "coolant_at_engine_stop"
+   "decoded_name": "coolant_at_engine_stop_for_air_pump"
   },
   {
    "address": "0xFFFF365C",
@@ -66485,12 +66485,12 @@
   {
    "address": "0x05703C",
    "kind": "function",
-   "name": "throttle_speed_estimate",
+   "name": "throttle_speed_estimate_calc",
    "comment": "Plate speed estimate [8D18] / [8D1A] from the position [624A]. (item 427)",
    "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
    "item": 427,
    "cluster": "undefined_numbers_throttle_idle",
-   "decoded_name": "throttle_speed_estimate"
+   "decoded_name": "throttle_speed_estimate_calc"
   },
   {
    "address": "0x0571A4",
@@ -67736,7 +67736,7 @@
    "address": "0x0CC224",
    "kind": "rom",
    "name": "exhaust_temp_step_limit",
-   "comment": "f32 20; [79AC] > ([79AC] + it); read by 0x036848 exhaust_temp_estimate. (item 430)",
+   "comment": "f32 20; [79AC] > ([79AC] + it); read by 0x036848 exhaust_temp_estimate_calc. (item 430)",
    "trace": "disassembly/analysis/calibration_names_trace.txt",
    "item": 430,
    "cluster": "calibration_names",
@@ -146226,7 +146226,7 @@
    "address": "0x0D618A",
    "kind": "rom",
    "name": "throttle_speed_estimate_factor",
-   "comment": "u16: 2883 (stock the same). Use: ([8D18] * this) >= 0 in 0x05703C throttle_speed_estimate; argument r4 of 0x0BDD5A: ([624A] * this) in 0x056ED4 throttle_observer_start. [8D18] = throttle_speed_estimate. Changing it changes the result in the emulator. (item 868)",
+   "comment": "u16: 2883 (stock the same). Use: ([8D18] * this) >= 0 in 0x05703C throttle_speed_estimate_calc; argument r4 of 0x0BDD5A: ([624A] * this) in 0x056ED4 throttle_observer_start. [8D18] = throttle_speed_estimate. Changing it changes the result in the emulator. (item 868)",
    "trace": "disassembly/analysis/throttle_idle_torque_number_names_trace.txt",
    "item": 868,
    "cluster": "throttle_idle_torque_number_names",
@@ -146256,7 +146256,7 @@
    "address": "0x0D6190",
    "kind": "rom",
    "name": "throttle_speed_estimate_plate_speed_last_pass_factor_high",
-   "comment": "u16: 63317 (stock the same). Use: ([8D1A] * this) >= 0 in 0x05703C throttle_speed_estimate. [8D1A] = plate_speed_last_pass. Changing it changes the result in the emulator. (item 868)",
+   "comment": "u16: 63317 (stock the same). Use: ([8D1A] * this) >= 0 in 0x05703C throttle_speed_estimate_calc. [8D1A] = plate_speed_last_pass. Changing it changes the result in the emulator. (item 868)",
    "trace": "disassembly/analysis/throttle_idle_torque_number_names_trace.txt",
    "item": 868,
    "cluster": "throttle_idle_torque_number_names",
@@ -146266,7 +146266,7 @@
    "address": "0x0D6192",
    "kind": "rom",
    "name": "throttle_speed_estimate_plate_speed_last_pass_factor_low",
-   "comment": "u16: 62850 (stock the same). Use: ([8D1A] * this) >= 0 in 0x05703C throttle_speed_estimate. [8D1A] = plate_speed_last_pass. Changing it changes the result in the emulator. (item 868)",
+   "comment": "u16: 62850 (stock the same). Use: ([8D1A] * this) >= 0 in 0x05703C throttle_speed_estimate_calc. [8D1A] = plate_speed_last_pass. Changing it changes the result in the emulator. (item 868)",
    "trace": "disassembly/analysis/throttle_idle_torque_number_names_trace.txt",
    "item": 868,
    "cluster": "throttle_idle_torque_number_names",
@@ -151256,7 +151256,7 @@
    "address": "0x0D9324",
    "kind": "rom",
    "name": "fan_level_rx514_temperature_limit_low",
-   "comment": "f32: 119 (stock the same). Use: this > [5EC4] in 0x058AC2 fan_level. [5EC4] = rx514_temperature. Seen in a comparison in the emulator. (item 869)",
+   "comment": "f32: 119 (stock the same). Use: this > [5EC4] in 0x058AC2 fan_level_choose. [5EC4] = rx514_temperature. Seen in a comparison in the emulator. (item 869)",
    "trace": "disassembly/analysis/boost_cam_pump_number_names_trace.txt",
    "item": 869,
    "cluster": "boost_cam_pump_number_names",
@@ -151266,7 +151266,7 @@
    "address": "0x0D9328",
    "kind": "rom",
    "name": "fan_level_rx514_temperature_limit_high",
-   "comment": "f32: 120 (stock the same). Use: this > [5EC4] in 0x058AC2 fan_level. [5EC4] = rx514_temperature. Seen in a comparison in the emulator. (item 869)",
+   "comment": "f32: 120 (stock the same). Use: this > [5EC4] in 0x058AC2 fan_level_choose. [5EC4] = rx514_temperature. Seen in a comparison in the emulator. (item 869)",
    "trace": "disassembly/analysis/boost_cam_pump_number_names_trace.txt",
    "item": 869,
    "cluster": "boost_cam_pump_number_names",
@@ -151616,7 +151616,7 @@
    "address": "0x0D93D8",
    "kind": "rom",
    "name": "sai_cold_soak_flag_coolant_at_engine_stop_limit_1",
-   "comment": "f32: 25 (stock the same). Use: this > ([3654] - [8E38]) in 0x0597D4 sai_cold_soak_flag. [3654] = coolant_at_engine_stop, [8E38] = sai_coolant_at_start. Changing it changes the result in the emulator. (item 869)",
+   "comment": "f32: 25 (stock the same). Use: this > ([3654] - [8E38]) in 0x0597D4 sai_cold_soak_flag. [3654] = coolant_at_engine_stop_for_air_pump, [8E38] = sai_coolant_at_start. Changing it changes the result in the emulator. (item 869)",
    "trace": "disassembly/analysis/boost_cam_pump_number_names_trace.txt",
    "item": 869,
    "cluster": "boost_cam_pump_number_names",
@@ -151626,7 +151626,7 @@
    "address": "0x0D93DC",
    "kind": "rom",
    "name": "sai_cold_soak_flag_coolant_at_engine_stop_limit_2",
-   "comment": "f32: 25 (stock the same). Use: this > ([3654] - [8E38]) in 0x0597D4 sai_cold_soak_flag. [3654] = coolant_at_engine_stop, [8E38] = sai_coolant_at_start. Changing it changes the result in the emulator. (item 869)",
+   "comment": "f32: 25 (stock the same). Use: this > ([3654] - [8E38]) in 0x0597D4 sai_cold_soak_flag. [3654] = coolant_at_engine_stop_for_air_pump, [8E38] = sai_coolant_at_start. Changing it changes the result in the emulator. (item 869)",
    "trace": "disassembly/analysis/boost_cam_pump_number_names_trace.txt",
    "item": 869,
    "cluster": "boost_cam_pump_number_names",
@@ -152926,7 +152926,7 @@
    "address": "0x0D9F20",
    "kind": "rom",
    "name": "cam_target_zero_hot_stop_coolant_at_engine_stop_limit",
-   "comment": "f32: 40 (stock the same). Use: this > ([3654] - [8E38]) in 0x062A8E cam_target_zero_hot_stop_check. [3654] = coolant_at_engine_stop, [8E38] = sai_coolant_at_start. Changing it changes the result in the emulator. (item 869)",
+   "comment": "f32: 40 (stock the same). Use: this > ([3654] - [8E38]) in 0x062A8E cam_target_zero_hot_stop_check. [3654] = coolant_at_engine_stop_for_air_pump, [8E38] = sai_coolant_at_start. Changing it changes the result in the emulator. (item 869)",
    "trace": "disassembly/analysis/boost_cam_pump_number_names_trace.txt",
    "item": 869,
    "cluster": "boost_cam_pump_number_names",
@@ -154806,7 +154806,7 @@
    "address": "0x0C1538",
    "kind": "rom",
    "name": "torque_cap_not_able_coolant_margin_low",
-   "comment": "f32: 139 (stock the same). Use: hysteresis([6350], 140, (140 - this)) = 1 in 0x01511C torque_cap_not_able; [5D9E] = ? in 0x01511C torque_cap_not_able. [6350] = coolant_temp. Changing it changes the result in the emulator. (item 870)",
+   "comment": "f32: 139 (stock the same). Use: hysteresis([6350], 140, (140 - this)) = 1 in 0x01511C torque_cap_not_able_check; [5D9E] = ? in 0x01511C torque_cap_not_able_check. [6350] = coolant_temp. Changing it changes the result in the emulator. (item 870)",
    "trace": "disassembly/analysis/sensor_network_number_names_trace.txt",
    "item": 870,
    "cluster": "sensor_network_number_names",
@@ -154816,7 +154816,7 @@
    "address": "0x0C153C",
    "kind": "rom",
    "name": "torque_cap_not_able_coolant_margin_high",
-   "comment": "f32: 140 (stock the same). Use: hysteresis([6350], this, (this - 139)) = 1 in 0x01511C torque_cap_not_able; [5D9E] = ? in 0x01511C torque_cap_not_able. [6350] = coolant_temp. Changing it changes the result in the emulator. (item 870)",
+   "comment": "f32: 140 (stock the same). Use: hysteresis([6350], this, (this - 139)) = 1 in 0x01511C torque_cap_not_able_check; [5D9E] = ? in 0x01511C torque_cap_not_able_check. [6350] = coolant_temp. Changing it changes the result in the emulator. (item 870)",
    "trace": "disassembly/analysis/sensor_network_number_names_trace.txt",
    "item": 870,
    "cluster": "sensor_network_number_names",
@@ -154866,7 +154866,7 @@
    "address": "0x0C1550",
    "kind": "rom",
    "name": "cylinder_cut_not_able_coolant_margin_low",
-   "comment": "f32: -40 (stock the same). Use: hysteresis([6350], -39, (-39 - this)) = 1 in 0x0152A4 cylinder_cut_not_able. [6350] = coolant_temp. Changing it changes the result in the emulator. (item 870)",
+   "comment": "f32: -40 (stock the same). Use: hysteresis([6350], -39, (-39 - this)) = 1 in 0x0152A4 cylinder_cut_not_able_set. [6350] = coolant_temp. Changing it changes the result in the emulator. (item 870)",
    "trace": "disassembly/analysis/sensor_network_number_names_trace.txt",
    "item": 870,
    "cluster": "sensor_network_number_names",
@@ -154876,7 +154876,7 @@
    "address": "0x0C1554",
    "kind": "rom",
    "name": "cylinder_cut_not_able_coolant_margin_high",
-   "comment": "f32: -39 (stock the same). Use: hysteresis([6350], this, (this - -40)) = 1 in 0x0152A4 cylinder_cut_not_able. [6350] = coolant_temp. Changing it changes the result in the emulator. (item 870)",
+   "comment": "f32: -39 (stock the same). Use: hysteresis([6350], this, (this - -40)) = 1 in 0x0152A4 cylinder_cut_not_able_set. [6350] = coolant_temp. Changing it changes the result in the emulator. (item 870)",
    "trace": "disassembly/analysis/sensor_network_number_names_trace.txt",
    "item": 870,
    "cluster": "sensor_network_number_names",
@@ -154906,7 +154906,7 @@
    "address": "0x0C1560",
    "kind": "rom",
    "name": "cylinder_cut_not_able_manifold_pressure_margin_low",
-   "comment": "f32: 1700 (stock the same). Use: hysteresis([620C], 1720, (1720 - this)) = 1 in 0x0152A4 cylinder_cut_not_able. [620C] = manifold_pressure. Changing it changes the result in the emulator. (item 870)",
+   "comment": "f32: 1700 (stock the same). Use: hysteresis([620C], 1720, (1720 - this)) = 1 in 0x0152A4 cylinder_cut_not_able_set. [620C] = manifold_pressure. Changing it changes the result in the emulator. (item 870)",
    "trace": "disassembly/analysis/sensor_network_number_names_trace.txt",
    "item": 870,
    "cluster": "sensor_network_number_names",
@@ -154916,7 +154916,7 @@
    "address": "0x0C1564",
    "kind": "rom",
    "name": "cylinder_cut_not_able_manifold_pressure_margin_high",
-   "comment": "f32: 1720 (stock the same). Use: hysteresis([620C], this, (this - 1700)) = 1 in 0x0152A4 cylinder_cut_not_able. [620C] = manifold_pressure. Changing it changes the result in the emulator. (item 870)",
+   "comment": "f32: 1720 (stock the same). Use: hysteresis([620C], this, (this - 1700)) = 1 in 0x0152A4 cylinder_cut_not_able_set. [620C] = manifold_pressure. Changing it changes the result in the emulator. (item 870)",
    "trace": "disassembly/analysis/sensor_network_number_names_trace.txt",
    "item": 870,
    "cluster": "sensor_network_number_names",
@@ -154926,7 +154926,7 @@
    "address": "0x0C1568",
    "kind": "rom",
    "name": "cylinder_cut_not_able_torque_cap_percent_margin_low",
-   "comment": "f32: 99.2 (stock the same). Use: hysteresis([7D04], 99.61, (99.61 - this)) = 1 in 0x0152A4 cylinder_cut_not_able; [5DA3] = ? in 0x0152A4 cylinder_cut_not_able. [7D04] = torque_cap_percent. Changing it changes the result in the emulator. (item 870)",
+   "comment": "f32: 99.2 (stock the same). Use: hysteresis([7D04], 99.61, (99.61 - this)) = 1 in 0x0152A4 cylinder_cut_not_able_set; [5DA3] = ? in 0x0152A4 cylinder_cut_not_able_set. [7D04] = torque_cap_percent. Changing it changes the result in the emulator. (item 870)",
    "trace": "disassembly/analysis/sensor_network_number_names_trace.txt",
    "item": 870,
    "cluster": "sensor_network_number_names",
@@ -154936,7 +154936,7 @@
    "address": "0x0C156C",
    "kind": "rom",
    "name": "cylinder_cut_not_able_torque_cap_percent_margin_high",
-   "comment": "f32: 99.61 (stock the same). Use: hysteresis([7D04], this, (this - 99.2)) = 1 in 0x0152A4 cylinder_cut_not_able; [5DA3] = ? in 0x0152A4 cylinder_cut_not_able. [7D04] = torque_cap_percent. Changing it changes the result in the emulator. (item 870)",
+   "comment": "f32: 99.61 (stock the same). Use: hysteresis([7D04], this, (this - 99.2)) = 1 in 0x0152A4 cylinder_cut_not_able_set; [5DA3] = ? in 0x0152A4 cylinder_cut_not_able_set. [7D04] = torque_cap_percent. Changing it changes the result in the emulator. (item 870)",
    "trace": "disassembly/analysis/sensor_network_number_names_trace.txt",
    "item": 870,
    "cluster": "sensor_network_number_names",
@@ -155296,7 +155296,7 @@
    "address": "0x0C21D8",
    "kind": "rom",
    "name": "cruise_buttons_released_cruise_buttons_free_passes_limit",
-   "comment": "u16: 3 (stock the same). Use: [5FF0] >= this in 0x018BD2 cruise_buttons_released. [5FF0] = cruise_buttons_free_passes. Read from the bytes only. (item 870)",
+   "comment": "u16: 3 (stock the same). Use: [5FF0] >= this in 0x018BD2 cruise_buttons_released_check. [5FF0] = cruise_buttons_free_passes. Read from the bytes only. (item 870)",
    "trace": "disassembly/analysis/sensor_network_number_names_trace.txt",
    "item": 870,
    "cluster": "sensor_network_number_names",
@@ -156456,7 +156456,7 @@
    "address": "0x0C2388",
    "kind": "rom",
    "name": "hold_resume_request_cruise_speed_limit",
-   "comment": "f32: 32 (stock the same). Use: this > [5FFC] in 0x01AA7E hold_resume_request. [5FFC] = cruise_speed. Changing it changes the result in the emulator. (item 870)",
+   "comment": "f32: 32 (stock the same). Use: this > [5FFC] in 0x01AA7E hold_resume_request_update. [5FFC] = cruise_speed. Changing it changes the result in the emulator. (item 870)",
    "trace": "disassembly/analysis/sensor_network_number_names_trace.txt",
    "item": 870,
    "cluster": "sensor_network_number_names",
@@ -157616,7 +157616,7 @@
    "address": "0x0C30F8",
    "kind": "rom",
    "name": "rear_o2_high_count_rear_o2_volts_limit",
-   "comment": "f32: 0.45 (stock the same). Use: this > [43FC] in 0x01FD3A rear_o2_high_count. [43FC] = rear_o2_volts_raw. Seen in a comparison in the emulator. (item 870)",
+   "comment": "f32: 0.45 (stock the same). Use: this > [43FC] in 0x01FD3A rear_o2_high_count_step. [43FC] = rear_o2_volts_raw. Seen in a comparison in the emulator. (item 870)",
    "trace": "disassembly/analysis/sensor_network_number_names_trace.txt",
    "item": 870,
    "cluster": "sensor_network_number_names",
@@ -163286,7 +163286,7 @@
    "address": "0x0C47B7",
    "kind": "rom",
    "name": "air_pump_test_allowed_air_pump_passes_since_on_limit",
-   "comment": "u8: 0 (stock the same). Use: [A818] > this in 0x089286 air_pump_test_allowed. [A818] = air_pump_passes_since_on. Changing it changes the result in the emulator. (item 871)",
+   "comment": "u8: 0 (stock the same). Use: [A818] > this in 0x089286 air_pump_test_permission_by_codes. [A818] = air_pump_passes_since_on. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -163396,7 +163396,7 @@
    "address": "0x0C47C8",
    "kind": "rom",
    "name": "key_on_pressure_mean_tank_pressure_key_on_limit",
-   "comment": "u8: 20 (stock the same). Use: [2500] >= this in 0x06F968 key_on_pressure_mean. [2500] = tank_pressure_key_on_readings. Seen in a comparison in the emulator. (item 871)",
+   "comment": "u8: 20 (stock the same). Use: [2500] >= this in 0x06F968 key_on_pressure_mean_calc. [2500] = tank_pressure_key_on_readings. Seen in a comparison in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -165796,7 +165796,7 @@
    "address": "0x0C49D8",
    "kind": "rom",
    "name": "air_pump_pressure_rise_air_pump_off_passes_limit_no2",
-   "comment": "u16: 94 (stock the same). Use: [2F80] > this in 0x089340 air_pump_pressure_rise. [2F80] = air_pump_off_passes. Seen in a comparison in the emulator. (item 871)",
+   "comment": "u16: 94 (stock the same). Use: [2F80] > this in 0x089340 air_pump_pressure_rise_since_start. [2F80] = air_pump_off_passes. Seen in a comparison in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -169056,7 +169056,7 @@
    "address": "0x0C4E8C",
    "kind": "rom",
    "name": "cat_monitor_exhaust_temp_estimate_limit",
-   "comment": "f32: 450 (stock the same). Use: this > [A484] in 0x073A74 cat_monitor_permit; (this - 50) > [A484] in 0x073A74 cat_monitor_permit. [A484] = exhaust_temp_estimate. Seen in a comparison in the emulator. (item 871)",
+   "comment": "f32: 450 (stock the same). Use: this > [A484] in 0x073A74 cat_monitor_permit; (this - 50) > [A484] in 0x073A74 cat_monitor_permit. [A484] = exhaust_temp_estimate_rear_sensor_test. Seen in a comparison in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -169066,7 +169066,7 @@
    "address": "0x0C4E90",
    "kind": "rom",
    "name": "cat_monitor_exhaust_temp_estimate_margin",
-   "comment": "f32: 50 (stock the same). Use: (450 - this) > [A484] in 0x073A74 cat_monitor_permit. [A484] = exhaust_temp_estimate. Changing it changes the result in the emulator. (item 871)",
+   "comment": "f32: 50 (stock the same). Use: (450 - this) > [A484] in 0x073A74 cat_monitor_permit. [A484] = exhaust_temp_estimate_rear_sensor_test. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -171996,7 +171996,7 @@
    "address": "0x0C53A0",
    "kind": "rom",
    "name": "rear_stuck_rich_arm_exhaust_temp_estimate_limit_high",
-   "comment": "f32: 450 (stock the same). Use: [A484] > this or -1000 in 0x08447A rear_stuck_rich_arm. [A484] = exhaust_temp_estimate. Read from the bytes only. (item 871)",
+   "comment": "f32: 450 (stock the same). Use: [A484] > this or -1000 in 0x08447A rear_stuck_rich_arm. [A484] = exhaust_temp_estimate_rear_sensor_test. Read from the bytes only. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -172006,7 +172006,7 @@
    "address": "0x0C53A4",
    "kind": "rom",
    "name": "rear_stuck_rich_arm_exhaust_temp_estimate_limit_low",
-   "comment": "f32: -1000 (stock the same). Use: [A484] > 450 or this in 0x08447A rear_stuck_rich_arm. [A484] = exhaust_temp_estimate. Read from the bytes only. (item 871)",
+   "comment": "f32: -1000 (stock the same). Use: [A484] > 450 or this in 0x08447A rear_stuck_rich_arm. [A484] = exhaust_temp_estimate_rear_sensor_test. Read from the bytes only. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -172116,7 +172116,7 @@
    "address": "0x0C53D0",
    "kind": "rom",
    "name": "rear_stuck_lean_arm_exhaust_temp_estimate_limit_high",
-   "comment": "f32: 450 (stock the same). Use: [A484] > this or -1000 in 0x084B1A rear_stuck_lean_arm. [A484] = exhaust_temp_estimate. Read from the bytes only. (item 871)",
+   "comment": "f32: 450 (stock the same). Use: [A484] > this or -1000 in 0x084B1A rear_stuck_lean_arm. [A484] = exhaust_temp_estimate_rear_sensor_test. Read from the bytes only. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -172126,7 +172126,7 @@
    "address": "0x0C53D4",
    "kind": "rom",
    "name": "rear_stuck_lean_arm_exhaust_temp_estimate_limit_low",
-   "comment": "f32: -1000 (stock the same). Use: [A484] > 450 or this in 0x084B1A rear_stuck_lean_arm. [A484] = exhaust_temp_estimate. Read from the bytes only. (item 871)",
+   "comment": "f32: -1000 (stock the same). Use: [A484] > 450 or this in 0x084B1A rear_stuck_lean_arm. [A484] = exhaust_temp_estimate_rear_sensor_test. Read from the bytes only. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -172506,7 +172506,7 @@
    "address": "0x0C546C",
    "kind": "rom",
    "name": "maf_check_allowed_coolant_limit",
-   "comment": "f32: 70 (stock the same). Use: this > [6350] in 0x06BC1A maf_check_allowed. [6350] = coolant_temp. Read from the bytes only. (item 871)",
+   "comment": "f32: 70 (stock the same). Use: this > [6350] in 0x06BC1A maf_check_permission. [6350] = coolant_temp. Read from the bytes only. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -173156,7 +173156,7 @@
    "address": "0x0C558C",
    "kind": "rom",
    "name": "air_pump_test_allowed_coldest_temp_since_start_limit",
-   "comment": "f32: 4.4 (stock the same). Use: this > [682C] in 0x089286 air_pump_test_allowed. [682C] = coldest_temp_since_start_cell. Seen in a comparison in the emulator. (item 871)",
+   "comment": "f32: 4.4 (stock the same). Use: this > [682C] in 0x089286 air_pump_test_permission_by_codes. [682C] = coldest_temp_since_start_cell. Seen in a comparison in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -173166,7 +173166,7 @@
    "address": "0x0C5590",
    "kind": "rom",
    "name": "air_pump_test_allowed_battery_limit_1",
-   "comment": "f32: 10.9 (stock the same). Use: this > [4130] in 0x089286 air_pump_test_allowed. [4130] = battery_voltage. Seen in a comparison in the emulator. (item 871)",
+   "comment": "f32: 10.9 (stock the same). Use: this > [4130] in 0x089286 air_pump_test_permission_by_codes. [4130] = battery_voltage. Seen in a comparison in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -173176,7 +173176,7 @@
    "address": "0x0C5594",
    "kind": "rom",
    "name": "air_pump_test_allowed_outside_pressure_limit",
-   "comment": "f32: 563 (stock the same). Use: this > [6898] in 0x089286 air_pump_test_allowed. [6898] = atm_pressure_current. Seen in a comparison in the emulator. (item 871)",
+   "comment": "f32: 563 (stock the same). Use: this > [6898] in 0x089286 air_pump_test_permission_by_codes. [6898] = atm_pressure_current. Seen in a comparison in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -173186,7 +173186,7 @@
    "address": "0x0C5598",
    "kind": "rom",
    "name": "air_pump_test_allowed_battery_limit_2",
-   "comment": "f32: 7 (stock the same). Use: this > [4130] in 0x089286 air_pump_test_allowed. [4130] = battery_voltage. Seen in a comparison in the emulator. (item 871)",
+   "comment": "f32: 7 (stock the same). Use: this > [4130] in 0x089286 air_pump_test_permission_by_codes. [4130] = battery_voltage. Seen in a comparison in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -173486,7 +173486,7 @@
    "address": "0x0C5610",
    "kind": "rom",
    "name": "air_pump_test_allowed_battery_limit_3",
-   "comment": "f32: 7 (stock the same). Use: this > [4130] in 0x06DE44 air_pump_test_allowed. [4130] = battery_voltage. Seen in a comparison in the emulator. (item 871)",
+   "comment": "f32: 7 (stock the same). Use: this > [4130] in 0x06DE44 air_pump_test_permission. [4130] = battery_voltage. Seen in a comparison in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -173966,7 +173966,7 @@
    "address": "0x0C5728",
    "kind": "rom",
    "name": "leak_test_large_limit_leak_limit_any_step_down",
-   "comment": "f32: 0 (stock the same). Use: [ACA0] = ([AC84] - this) or (? - this) in 0x09438E leak_test_large_limit; [ACA4] = ((([AC84] - this) * 0.377) - -0.341) in 0x09438E leak_test_large_limit. [ACA0] = leak_limit_any, [AC84] = leak_hole_pressure_1. Changing it changes the result in the emulator. (item 871)",
+   "comment": "f32: 0 (stock the same). Use: [ACA0] = ([AC84] - this) or (? - this) in 0x09438E leak_test_large_limit_calc; [ACA4] = ((([AC84] - this) * 0.377) - -0.341) in 0x09438E leak_test_large_limit_calc. [ACA0] = leak_limit_any, [AC84] = leak_hole_pressure_1. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -173976,7 +173976,7 @@
    "address": "0x0C572C",
    "kind": "rom",
    "name": "leak_test_large_limit_leak_test_small_large_line_factor",
-   "comment": "f32: 0.377 (stock the same). Use: [ACA4] = ((([AC84] - 0) * this) - -0.341) in 0x09438E leak_test_large_limit. [ACA4] = leak_test_small_large_line, [AC84] = leak_hole_pressure_1. Changing it changes the result in the emulator. (item 871)",
+   "comment": "f32: 0.377 (stock the same). Use: [ACA4] = ((([AC84] - 0) * this) - -0.341) in 0x09438E leak_test_large_limit_calc. [ACA4] = leak_test_small_large_line, [AC84] = leak_hole_pressure_1. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -173986,7 +173986,7 @@
    "address": "0x0C5730",
    "kind": "rom",
    "name": "leak_test_large_limit_leak_test_small_large_line_step_down",
-   "comment": "f32: -0.341 (stock the same). Use: [ACA4] = ((([AC84] - 0) * 0.377) - this) in 0x09438E leak_test_large_limit. [ACA4] = leak_test_small_large_line, [AC84] = leak_hole_pressure_1. Changing it changes the result in the emulator. (item 871)",
+   "comment": "f32: -0.341 (stock the same). Use: [ACA4] = ((([AC84] - 0) * 0.377) - this) in 0x09438E leak_test_large_limit_calc. [ACA4] = leak_test_small_large_line, [AC84] = leak_hole_pressure_1. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -183106,7 +183106,7 @@
    "address": "0x0AC190",
    "kind": "rom",
    "name": "desc_exhaust_temp_estimate_by_worked_out_value_and_coldest_temp_since_start",
-   "comment": "record: Record without a definition (data 0x0CB428). 18 cells, -60 to 20. Read by 0x0832F8 exhaust_temp_step3. Measured: in a value worked out in the code x [682C] coldest_temp_since_start_cell; moves [A484] exhaust_temp_estimate. (item 880)",
+   "comment": "record: Record without a definition (data 0x0CB428). 18 cells, -60 to 20. Read by 0x0832F8 exhaust_temp_step3. Measured: in a value worked out in the code x [682C] coldest_temp_since_start_cell; moves [A484] exhaust_temp_estimate_rear_sensor_test. (item 880)",
    "trace": "disassembly/analysis/self_test_table_names_trace.txt",
    "item": 880,
    "cluster": "self_test_table_names",

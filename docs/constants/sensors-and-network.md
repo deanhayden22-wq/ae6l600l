@@ -148,20 +148,20 @@
 | `0x0C152C` | battery_low_limit_low | f32 | 9 | same | **it** > [4130] | `0x016558` battery_low |
 | `0x0C1530` | battery_low_limit_high | f32 | 9.5 | same | **it** > [4130] | `0x016558` battery_low |
 | `0x0C1534` | msg_cold_coolant_limit | f32 | 10 | same | **it** > [6350] | `0x014E8A` msg_cold_check |
-| `0x0C1538` | torque_cap_not_able_coolant_margin_low | f32 | 139 | same | hysteresis([6350], 140, (140 - **it**)) = 1<br>[5D9E] = ? | `0x01511C` torque_cap_not_able |
-| `0x0C153C` | torque_cap_not_able_coolant_margin_high | f32 | 140 | same | hysteresis([6350], **it**, (**it** - 139)) = 1<br>[5D9E] = ? | `0x01511C` torque_cap_not_able |
+| `0x0C1538` | torque_cap_not_able_coolant_margin_low | f32 | 139 | same | hysteresis([6350], 140, (140 - **it**)) = 1<br>[5D9E] = ? | `0x01511C` torque_cap_not_able_check |
+| `0x0C153C` | torque_cap_not_able_coolant_margin_high | f32 | 140 | same | hysteresis([6350], **it**, (**it** - 139)) = 1<br>[5D9E] = ? | `0x01511C` torque_cap_not_able_check |
 | `0x0C1540` | coolant_very_cold_limit_low | f32 | -40 | same | **it** > [6350] | `0x0164BA` coolant_very_cold_check |
 | `0x0C1544` | coolant_very_cold_limit_high | f32 | -39 | same | **it** > [6350] | `0x0164BA` coolant_very_cold_check |
 | `0x0C1548` | rpm_too_low_limit_low | f32 | 1350 | same | **it** > [6624] | `0x0164DC` rpm_too_low_check |
 | `0x0C154C` | rpm_too_low_limit_high | f32 | 1375 | same | **it** > [6624] | `0x0164DC` rpm_too_low_check |
-| `0x0C1550` | cylinder_cut_not_able_coolant_margin_low | f32 | -40 | same | hysteresis([6350], -39, (-39 - **it**)) = 1 | `0x0152A4` cylinder_cut_not_able |
-| `0x0C1554` | cylinder_cut_not_able_coolant_margin_high | f32 | -39 | same | hysteresis([6350], **it**, (**it** - -40)) = 1 | `0x0152A4` cylinder_cut_not_able |
+| `0x0C1550` | cylinder_cut_not_able_coolant_margin_low | f32 | -40 | same | hysteresis([6350], -39, (-39 - **it**)) = 1 | `0x0152A4` cylinder_cut_not_able_set |
+| `0x0C1554` | cylinder_cut_not_able_coolant_margin_high | f32 | -39 | same | hysteresis([6350], **it**, (**it** - -40)) = 1 | `0x0152A4` cylinder_cut_not_able_set |
 | `0x0C1558` | coolant_cold_limit_low | f32 | -5 | same | **it** > [6350] | `0x0164FE` coolant_cold_check |
 | `0x0C155C` | coolant_cold_limit_high | f32 | 0 | same | **it** > [6350] | `0x0164FE` coolant_cold_check |
-| `0x0C1560` | cylinder_cut_not_able_manifold_pressure_margin_low | f32 | 1700 | same | hysteresis([620C], 1720, (1720 - **it**)) = 1 | `0x0152A4` cylinder_cut_not_able |
-| `0x0C1564` | cylinder_cut_not_able_manifold_pressure_margin_high | f32 | 1720 | same | hysteresis([620C], **it**, (**it** - 1700)) = 1 | `0x0152A4` cylinder_cut_not_able |
-| `0x0C1568` | cylinder_cut_not_able_torque_cap_percent_margin_low | f32 | 99.2 | same | hysteresis([7D04], 99.61, (99.61 - **it**)) = 1<br>[5DA3] = ? | `0x0152A4` cylinder_cut_not_able |
-| `0x0C156C` | cylinder_cut_not_able_torque_cap_percent_margin_high | f32 | 99.61 | same | hysteresis([7D04], **it**, (**it** - 99.2)) = 1<br>[5DA3] = ? | `0x0152A4` cylinder_cut_not_able |
+| `0x0C1560` | cylinder_cut_not_able_manifold_pressure_margin_low | f32 | 1700 | same | hysteresis([620C], 1720, (1720 - **it**)) = 1 | `0x0152A4` cylinder_cut_not_able_set |
+| `0x0C1564` | cylinder_cut_not_able_manifold_pressure_margin_high | f32 | 1720 | same | hysteresis([620C], **it**, (**it** - 1700)) = 1 | `0x0152A4` cylinder_cut_not_able_set |
+| `0x0C1568` | cylinder_cut_not_able_torque_cap_percent_margin_low | f32 | 99.2 | same | hysteresis([7D04], 99.61, (99.61 - **it**)) = 1<br>[5DA3] = ? | `0x0152A4` cylinder_cut_not_able_set |
+| `0x0C156C` | cylinder_cut_not_able_torque_cap_percent_margin_high | f32 | 99.61 | same | hysteresis([7D04], **it**, (**it** - 99.2)) = 1<br>[5DA3] = ? | `0x0152A4` cylinder_cut_not_able_set |
 | `0x0C1570` | shift_hint_rpm_shift_hint_rpm_by_load_value | f32 | 1 | same | [5E34] = table 0AAA4C<br>[5DCC] = ([63F8] * **it**) or [5DCC] or ([63F8] * **it** or 1) | `0x015820` shift_hint_rpm |
 | `0x0C157C` | shift_hint_rpm_load_number_1 | f32 | 1 | same | ([63F8] * 1 or 1 or 1 or **it**) | `0x015820` shift_hint_rpm |
 | `0x0C1580` | shift_hint_rpm_load_number_2 | f32 | 1 | same | ([63F8] * 1 or 1 or **it** or 1) | `0x015820` shift_hint_rpm |
@@ -197,7 +197,7 @@
 | `0x0C21D2` | cruise_button_debounce_cruise_set_pressed_passes_limit | u16 | 3 | same | [5FE0] >= **it** | `0x01895A` cruise_button_debounce |
 | `0x0C21D4` | cruise_button_debounce_cruise_resume_button_held_limit | u16 | 3 | same | [5FE2] >= **it** | `0x01895A` cruise_button_debounce |
 | `0x0C21D6` | cruise_button_debounce_distance_button_pressed_limit | u16 | 3 | same | [5FEA] >= **it** | `0x01895A` cruise_button_debounce |
-| `0x0C21D8` | cruise_buttons_released_cruise_buttons_free_passes_limit | u16 | 3 | same | [5FF0] >= **it** | `0x018BD2` cruise_buttons_released |
+| `0x0C21D8` | cruise_buttons_released_cruise_buttons_free_passes_limit | u16 | 3 | same | [5FF0] >= **it** | `0x018BD2` cruise_buttons_released_check |
 | `0x0C21DA` | cruise_flags_and_16pass_scheduler_cruise_half_a_passes_left_value | u16 | 16 | same | [6114] = **it** | `0x01912E` hold_ctl_flags_and_16pass_scheduler |
 | `0x0C21DC` | cruise_gain_climb_target_steady_passes_a_limit | u16 | 375 | same | [611A] >= **it** | `0x019460` cruise_gain_climb |
 | `0x0C21DE` | cruise_flags_and_16pass_scheduler_cruise_half_b_passes_left_value | u16 | 16 | same | [6116] = **it** | `0x01912E` hold_ctl_flags_and_16pass_scheduler |
@@ -313,7 +313,7 @@
 | `0x0C237C` | cruise_speed_steps_load_cruise_set_speed_value_2 | f32 | 6.8 | same | [613C] = **it** or 6.8 | `0x01A946` cruise_speed_steps_load |
 | `0x0C2380` | cruise_speed_steps_load_cruise_step_up_kmh_value | f32 | 1.6 | same | [6140] = **it** | `0x01A946` cruise_speed_steps_load |
 | `0x0C2384` | cruise_speed_steps_load_cruise_step_down_kmh_value | f32 | 1.6 | same | [6144] = **it** | `0x01A946` cruise_speed_steps_load |
-| `0x0C2388` | hold_resume_request_cruise_speed_limit | f32 | 32 | same | **it** > [5FFC] | `0x01AA7E` hold_resume_request |
+| `0x0C2388` | hold_resume_request_cruise_speed_limit | f32 | 32 | same | **it** > [5FFC] | `0x01AA7E` hold_resume_request_update |
 | `0x0C238C` | cruise_hold_buttons_cruise_setpoint_A_rec_limit | f32 | 2.5 | same | **it** > ([20CC] - [5FFC])<br>**it** > -([20CC] - [5FFC]) | `0x01AB1A` cruise_hold_buttons |
 | `0x0C2390` | cruise_set_speeds_cruise_target_B_rec_ceiling | f32 | 230 | same | [20C4] = limit(?, 0 to **it**) | `0x01AF24` cruise_set_speeds_update |
 | `0x0C2394` | cruise_set_speeds_cruise_speed_margin_1 | f32 | 0.241 | same | a cell = (limit((limit((limit([5FFC], [6134] to [6138]) - [6144]), [6134] to [6138]) + [6140]), [6134] to [6138]) - **it**) | `0x01AF24` cruise_set_speeds_update |
@@ -434,7 +434,7 @@
 | `0x0C30EC` | manifold_pressure_average_rpm_limit_high | f32 | 11000 | same | [6624] > **it** | `0x01CF80` manifold_pressure_average |
 | `0x0C30F0` | intake_air_cells_adc_30_volts_smoothed_smoothing | f32 | 0.0625 | same | [636C] = smooth([6370], [636C], **it**)<br>returns smooth([6370], [636C], **it**) | `0x01F97C` intake_air_cells |
 | `0x0C30F4` | fuel_level_average_fuel_level_slow_smoothing | f32 | 0.125 | same | [6380] = smooth([637C], [6380], **it**) | `0x01FAFC` fuel_level_average |
-| `0x0C30F8` | rear_o2_high_count_rear_o2_volts_limit | f32 | 0.45 | same | **it** > [43FC] | `0x01FD3A` rear_o2_high_count |
+| `0x0C30F8` | rear_o2_high_count_rear_o2_volts_limit | f32 | 0.45 | same | **it** > [43FC] | `0x01FD3A` rear_o2_high_count_step |
 | `0x0C30FC` | rear_o2_active_latch_rear_o2_volts_smoothing | f32 | 0.25 | same | [63A0] = smooth([43FC], [63A0], **it**)<br>returns smooth([43FC], [63A0], **it**) | `0x01FC90` rear_o2_active_latch |
 | `0x0C3104` | airflow_cap_load_and_lift_latch_factor_high | f32 | 1 | same | [63C4] = min((([69F4] * **it**) + [63C0] * [63F0]), 475) | `0x01FE46` airflow_cap_load_and_lift_latch |
 | `0x0C3108` | airflow_lags_airflow_half_lag_32ms_smoothing | f32 | 0.5 | same | [63CC] = smooth([63C4], [63CC], **it**) | `0x020468` airflow_lags |

@@ -142,7 +142,7 @@
 | `0x0C47B4` | neutral_code_verdict_neutral_trips_stuck_off_limit_2 | u8 | 3 | same | [A399] >= **it** | `0x08034C` neutral_code_verdict |
 | `0x0C47B5` | p2431_verdict_p2431_bad_passes_limit | u8 | 10 | same | [A589] >= **it** | `0x08614E` p2431_verdict |
 | `0x0C47B6` | p2431_verdict_p2431_good_passes_limit | u8 | 8 | same | [A58A] >= **it** | `0x08614E` p2431_verdict |
-| `0x0C47B7` | air_pump_test_allowed_air_pump_passes_since_on_limit | u8 | 0 | same | [A818] > **it** | `0x089286` air_pump_test_allowed |
+| `0x0C47B7` | air_pump_test_allowed_air_pump_passes_since_on_limit | u8 | 0 | same | [A818] > **it** | `0x089286` air_pump_test_permission_by_codes |
 | `0x0C47B8` | air_pulse_valve_1_judge_air_pulse_valve_1_windows_limit | u8 | 1 | same | [A72C] >= **it**<br>[A72D] >= **it** | `0x089AB6` air_pulse_valve_1_judge<br>`0x089D28` air_pulse_valve_2_judge |
 | `0x0C47B9` | air_swing_valve_1_judge_air_swing_valve_1_passes_limit | u8 | 50 | same | [A72E] >= **it**<br>[A72F] >= **it** | `0x08A028` air_swing_valve_1_judge<br>`0x08A27C` air_swing_valve_2_judge |
 | `0x0C47BA` | air_pulse_both_shut_judge_air_pulse_both_shut_windows_limit | u8 | 1 | same | [A730] >= **it** | `0x08A8AC` air_pulse_both_shut_judge |
@@ -155,7 +155,7 @@
 | `0x0C47C5` | leak_test_allowed_limit_high | u8 | 1 | same | **it** = 1 | `0x09155E` leak_test_allowed |
 | `0x0C47C6` | leak_test_allowed_limit_low | u8 | 0 | same | **it** = 1<br>[AD03] = **it** | `0x09155E` leak_test_allowed<br>`0x091368` leak_test_start_up |
 | `0x0C47C7` | leak_test_steps_limit_1 | u8 | 0 | same | **it** = 0 | `0x091AA4` leak_test_steps |
-| `0x0C47C8` | key_on_pressure_mean_tank_pressure_key_on_limit | u8 | 20 | same | [2500] >= **it** | `0x06F968` key_on_pressure_mean |
+| `0x0C47C8` | key_on_pressure_mean_tank_pressure_key_on_limit | u8 | 20 | same | [2500] >= **it** | `0x06F968` key_on_pressure_mean_calc |
 | `0x0C47C9` | dtc_P1449_tank_pressure_jump_p1449_bad_passes_limit | u8 | 2 | same | [96B8] >= **it** | `0x06F6E2` dtc_P1449_tank_pressure_jump |
 | `0x0C47CA` | dtc_P1449_tank_pressure_jump_limit | u8 | 4 | same | ? >= **it** | `0x06F6E2` dtc_P1449_tank_pressure_jump |
 | `0x0C47CB` | injector_codes_set_clear_injector_1_bad_count_limit | u8 | 10 | same | [A229] >= **it**<br>[A22A] >= **it**<br>[A22B] >= **it** | `0x07CCD0` injector_codes_set_clear |
@@ -394,7 +394,7 @@
 | `0x0C49D2` | cam_rest_angle_learn_limit_1 | u16 | 625 | same | [9678] >= **it** | `0x06EDC6` cam_rest_angle_learn |
 | `0x0C49D4` | fuel_pump_relay_p0230_run_passes_limit | u16 | 22500 | same | [67EC] >= **it** | `0x0718C8` fuel_pump_relay_p0230 |
 | `0x0C49D6` | p2431_allowed_air_pump_off_passes_limit | u16 | 93 | same | [2F80] > **it** | `0x0860B2` p2431_allowed |
-| `0x0C49D8` | air_pump_pressure_rise_air_pump_off_passes_limit_no2 | u16 | 94 | same | [2F80] > **it** | `0x089340` air_pump_pressure_rise |
+| `0x0C49D8` | air_pump_pressure_rise_air_pump_off_passes_limit_no2 | u16 | 94 | same | [2F80] > **it** | `0x089340` air_pump_pressure_rise_since_start |
 | `0x0C49DA` | p0410_pressure_rise_p0410_poor_passes_limit | u16 | 88 | same | [A7DE] >= **it**<br>[A7E0] >= **it** | `0x08942E` p0410_pressure_rise |
 | `0x0C49DC` | p0410_pressure_rise_seconds_since_start_limit | u16 | 20 | same | [67EE] > **it** | `0x08942E` p0410_pressure_rise |
 | `0x0C49DE` | p0410_pressure_rise_p0410_pump_passes_limit | u16 | 63 | same | [A7DA] >= **it** | `0x08942E` p0410_pressure_rise |
@@ -970,7 +970,7 @@
 | `0x0C5460` | p0128_verdict_early_speed_limit | f32 | 30 | same | **it** > [65FC] | `0x08EA56` p0128_verdict_early |
 | `0x0C5464` | p0128_verdict_early_start_coolant_limit | f32 | 57 | same | **it** > [6354] | `0x08EA56` p0128_verdict_early |
 | `0x0C5468` | p0128_verdict_early_p0128_outside_temp_limit | f32 | -7 | same | **it** > [30A0] | `0x08EA56` p0128_verdict_early |
-| `0x0C546C` | maf_check_allowed_coolant_limit | f32 | 70 | same | **it** > [6350] | `0x06BC1A` maf_check_allowed |
+| `0x0C546C` | maf_check_allowed_coolant_limit | f32 | 70 | same | **it** > [6350] | `0x06BC1A` maf_check_permission |
 | `0x0C5470` | maf_check_counters_rpm_limit_1 | f32 | 2500 | same | **it** > [6624] | `0x06BC5C` maf_check_counters |
 | `0x0C5474` | maf_check_counters_throttle_plate_angle_limit_high | f32 | 15 | same | **it** > [62DC] | `0x06BC5C` maf_check_counters |
 | `0x0C5478` | maf_check_counters_manifold_pressure_limit_high | f32 | 400 | same | **it** > [620C] | `0x06BC5C` maf_check_counters |
@@ -1035,10 +1035,10 @@
 | `0x0C5580` | air_pump_time_counters_airflow_half_lag_32ms_limit_high | f32 | 40 | same | [63CC] > **it** | `0x089124` air_pump_time_counters |
 | `0x0C5584` | air_pump_time_counters_battery_voltage_lag_limit | f32 | 15 | same | [63B0] > **it** | `0x089124` air_pump_time_counters |
 | `0x0C5588` | air_line_volts_lag_air_line_volts_smoothed_smoothing | f32 | 0.5 | same | [A5F0] = smooth([A5EC], [A5F0], **it**)<br>returns smooth([A5EC], [A5F0], **it**) | `0x089268` air_line_volts_lag |
-| `0x0C558C` | air_pump_test_allowed_coldest_temp_since_start_limit | f32 | 4.4 | same | **it** > [682C] | `0x089286` air_pump_test_allowed |
-| `0x0C5590` | air_pump_test_allowed_battery_limit_1 | f32 | 10.9 | same | **it** > [4130] | `0x089286` air_pump_test_allowed |
-| `0x0C5594` | air_pump_test_allowed_outside_pressure_limit | f32 | 563 | same | **it** > [6898] | `0x089286` air_pump_test_allowed |
-| `0x0C5598` | air_pump_test_allowed_battery_limit_2 | f32 | 7 | same | **it** > [4130] | `0x089286` air_pump_test_allowed |
+| `0x0C558C` | air_pump_test_allowed_coldest_temp_since_start_limit | f32 | 4.4 | same | **it** > [682C] | `0x089286` air_pump_test_permission_by_codes |
+| `0x0C5590` | air_pump_test_allowed_battery_limit_1 | f32 | 10.9 | same | **it** > [4130] | `0x089286` air_pump_test_permission_by_codes |
+| `0x0C5594` | air_pump_test_allowed_outside_pressure_limit | f32 | 563 | same | **it** > [6898] | `0x089286` air_pump_test_permission_by_codes |
+| `0x0C5598` | air_pump_test_allowed_battery_limit_2 | f32 | 7 | same | **it** > [4130] | `0x089286` air_pump_test_permission_by_codes |
 | `0x0C559C` | p0410_pressure_rise_airflow_limit | f32 | 2 | same | **it** > [63C4] | `0x08942E` p0410_pressure_rise |
 | `0x0C55A0` | p0410_pressure_rise_air_pump_pressure_rise_now_limit | f32 | 7 | same | **it** > [A5F8]<br>[A600] = **it** | `0x08942E` p0410_pressure_rise |
 | `0x0C55A4` | air_pump_condition_a_airflow_limit_low | f32 | 2 | same | [63C4] > **it** | `0x089678` air_pump_condition_a |
@@ -1068,7 +1068,7 @@
 | `0x0C5604` | air_pressure_moved_200_air_pressure_reference_limit | f32 | 200 | same | **it** > \|[9618] - [961C]\| | `0x06DBC6` air_pressure_moved_200 |
 | `0x0C5608` | air_valve_window_judge_pump_line_volt_max_limit | f32 | 0.05 | same | ([95F4] - [95F8]) > **it**<br>word(**it**) | `0x06DC40` air_valve_window_judge<br>`0x06DD20` air_valve_p1410_result |
 | `0x0C560C` | air_valve_window_judge_air_pressure_change_sum_limit | f32 | 5 | same | [95F0] > **it**<br>word(**it**) | `0x06DC40` air_valve_window_judge<br>`0x06DD20` air_valve_p1410_result |
-| `0x0C5610` | air_pump_test_allowed_battery_limit_3 | f32 | 7 | same | **it** > [4130] | `0x06DE44` air_pump_test_allowed |
+| `0x0C5610` | air_pump_test_allowed_battery_limit_3 | f32 | 7 | same | **it** > [4130] | `0x06DE44` air_pump_test_permission |
 | `0x0C5614` | air_pump_p2444_running_air_pump_line_pressure_margin | f32 | 50 | same | [6570] > ([95FC] + **it**) | `0x06DEB2` air_pump_p2444_running |
 | `0x0C5618` | air_pump_p2444_key_off_air_pump_line_pressure_limit | f32 | 850 | same | [6570] > **it** | `0x06E0D4` air_pump_p2444_key_off |
 | `0x0C5664` | p0441_passive_allowed_fn_out_limit | f32 | 0.2 | same | **it** > [7D68] | `0x0853FE` p0441_passive_allowed |
@@ -1116,9 +1116,9 @@
 | `0x0C571C` | leak_test_steps_leak_pressure_highest_limit_2 | f32 | 2.355 | same | \|[AC78] - [AC74]\| > **it**<br>32767 > ((**it** * 133.322) / 0.25)<br>((**it** * 133.322) / 0.25) > -32768 | `0x091AA4` leak_test_steps |
 | `0x0C5720` | leak_test_steps_limit_26 | f32 | 7.058 | same | \|? - ?\| > **it**<br>32767 > ((**it** * 133.322) / 0.25)<br>((**it** * 133.322) / 0.25) > -32768 | `0x091AA4` leak_test_steps |
 | `0x0C5724` | leak_test_steps_limit_27 | f32 | 1500 | same | **it** > \|? - ?\| | `0x091AA4` leak_test_steps |
-| `0x0C5728` | leak_test_large_limit_leak_limit_any_step_down | f32 | 0 | same | [ACA0] = ([AC84] - **it**) or (? - **it**)<br>[ACA4] = ((([AC84] - **it**) * 0.377) - -0.341) | `0x09438E` leak_test_large_limit |
-| `0x0C572C` | leak_test_large_limit_leak_test_small_large_line_factor | f32 | 0.377 | same | [ACA4] = ((([AC84] - 0) * **it**) - -0.341) | `0x09438E` leak_test_large_limit |
-| `0x0C5730` | leak_test_large_limit_leak_test_small_large_line_step_down | f32 | -0.341 | same | [ACA4] = ((([AC84] - 0) * 0.377) - **it**) | `0x09438E` leak_test_large_limit |
+| `0x0C5728` | leak_test_large_limit_leak_limit_any_step_down | f32 | 0 | same | [ACA0] = ([AC84] - **it**) or (? - **it**)<br>[ACA4] = ((([AC84] - **it**) * 0.377) - -0.341) | `0x09438E` leak_test_large_limit_calc |
+| `0x0C572C` | leak_test_large_limit_leak_test_small_large_line_factor | f32 | 0.377 | same | [ACA4] = ((([AC84] - 0) * **it**) - -0.341) | `0x09438E` leak_test_large_limit_calc |
+| `0x0C5730` | leak_test_large_limit_leak_test_small_large_line_step_down | f32 | -0.341 | same | [ACA4] = ((([AC84] - 0) * 0.377) - **it**) | `0x09438E` leak_test_large_limit_calc |
 | `0x0C5734` | scan_leak_test_allowed_fuel_level_avg_limit | f32 | 20 | same | **it** > [637C] | `0x094542` scan_leak_test_allowed |
 | `0x0C5738` | scan_leak_test_allowed_rpm_limit | f32 | 2000 | same | **it** > [6624] | `0x094542` scan_leak_test_allowed |
 | `0x0C573C` | scan_leak_test_allowed_outside_pressure_limit | f32 | 200 | same | **it** > ([6898] - [61FC]) | `0x094542` scan_leak_test_allowed |
