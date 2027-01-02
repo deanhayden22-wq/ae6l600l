@@ -7540,8 +7540,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "B=0x017A72 C=0x017A7C. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x00017758L, "can514_620_init",
-            "[DECODED] Start-up: clears [5EBC], [5EBE], sets [5EF5] = 60, then all outputs to their fixed "
-            + "values. (item 291) Trace: unit_messages_trace.txt (corrections item 291).");
+            "[DECODED] Start-up: clears [5EBC], [5EBE], sets [5EF5] = 250 (2.0 s, item 1124), then all "
+            + "outputs to their fixed values. (item 291) Trace: unit_messages_trace.txt (corrections item 291).");
         count += labelComment(0x0001777EL, "can514_620_faults_clear",
             "[DECODED] Clears the fault words [5EBC], [5EBE] and their counters. (item 291) Trace: "
             + "unit_messages_trace.txt (corrections item 291).");
@@ -27190,10 +27190,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: the store was not reached in the runs. Written by 0x016FAA; read by 0x0983E4. (item "
             + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
         count += labelComment(0xFFFF5EF5L, "can514_620_init_timer_5EF5",
-            "[TRACED] u8: steps down by 1. Written by 0x017704, 0x017758; read by 0x016FAA. Trace "
-            + "unit_messages_trace.txt: \"CONTRACT   countdown for the start-up condition: [5EF5] counts down by "
-            + "1 a pass while the battery is over 8 V.\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
+            "[TRACED] u8: start bit window: 250 at key-on, minus 1 per pass of 8 ms with the battery at 8 V "
+            + "or more; the start bits count only while it is over 0. Written by 0x017704, 0x017758; read by "
+            + "0x016FAA. (items 291, 1124) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
         count += labelComment(0xFFFF5EF6L, "rx620_blower_select_work_5EF6",
             "[TRACED] u8: worked out in the writer. Written by 0x017A46; used only there. Trace "
             + "switch_status_block_trace.txt: \"CONTRACT   blower: 0x0C1499 == 0 -> [5EF9] := [5EFA] and [5EF6] "
@@ -31068,7 +31067,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "coolant); over 156 x 32 passes P050A. (item 1112) Trace: sensor_area_cells_trace.txt "
             + "(corrections item 1112).");
         count += labelComment(0xFFFF6BD4L, "p050a_counter_clear_6BD4",
-            "[UNVERIFIED] f32 32 x passes in a row with rpm over 100 under the target before any cold start "
+            "[TRACED] f32 32 x passes in a row with rpm over 100 under the target before any cold start "
             + "retard; over 156 x 32 fails P050A. (item 1107) Trace: cells_sensor_messages_trace.txt "
             + "(corrections item 444).");
         count += labelComment(0xFFFF6BD8L, "p050a_idle_low_ms",
@@ -33867,9 +33866,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: worked out in the writer. Written by 0x03C972, 0x03CABE, 0x03CB46; used by "
             + "0x03CABE. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
         count += labelComment(0xFFFF7D48L, "cut_start_request_can",
-            "[TRACED] u8: 1 = all injectors off while [5F07] is 1 (two bits from frames 0x514 and 0x620, used "
-            + "at the start). Written by 0x03CB90; read by 0x03AAA4, 0x03D2FC. (item 1118) Trace: "
-            + "every_flag_byte_trace.txt (corrections item 1118).");
+            "[TRACED] u8: 1 = all injectors off while [5F07] is 1 (two bits from frames 0x514 and 0x620, "
+            + "accepted only in the first 2 s after key-on). Written by 0x03CB90; read by 0x03AAA4, 0x03D2FC. "
+            + "(items 1118, 1124) Trace: every_flag_byte_trace.txt (corrections item 1118).");
         count += labelComment(0xFFFF7D4CL, "scan_tool_injector_cut_on",
             "[TRACED] u8 one injector cut on scan-tool order; logger id 0x193. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
@@ -37595,7 +37594,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "still. Not a speed. (items 139, 1113) Trace: undefined_numbers_throttle_idle_trace.txt "
             + "(corrections item 427).");
         count += labelComment(0xFFFF8D1AL, "throttle_position_filter_old",
-            "[UNVERIFIED] s16 the value of [8D18] one pass before. (items 139, 1113) Trace: "
+            "[TRACED] s16 the value of [8D18] one pass before. (items 139, 1113) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
         count += labelComment(0xFFFF8D1CL, "throttle_servo_pass_out_8D1C",
             "[TRACED] u16: worked out in the writer. Written by 0x056FB0; read by 0x0572FE, 0x057738. Trace "

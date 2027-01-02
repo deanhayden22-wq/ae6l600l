@@ -1032,7 +1032,7 @@ LISTING
 ;   pool 0x017958: .long 0xFFFF5EF5  RAM
 
 ==== 0x017758 ====
-CONTRACT   start-up: Start-up: clears [5EBC], [5EBE], sets [5EF5] = 60, then all outputs to their fixed values.
+CONTRACT   start-up: Start-up: clears [5EBC], [5EBE], sets [5EF5] = 250 (not 60, item 1124), then all outputs to their fixed values.
 LISTING
 ; function 0x017758..0x01777E  19 instructions  rom AE5L600L 20g rev 20.19c.bin
 017758: 4F22  sts.l pr,@-r15

@@ -16581,3 +16581,15 @@ Trace: `disassembly/analysis/ten_minutes_trace.txt`. Checks: `scripts/trace/ten_
 * **Tumble valves** get a 0.1 s pulse toward closed about every 10 s of holding open (item 805). Fuel and timing do not see it.
 * **P0230, P0016 and P0018** in the trace come from the simple car model, which lacks those signals.
 * **Not covered:** knock, drifting sensors and learning, which had nothing to correct.
+
+---
+
+## 1124. A wrong network message cannot shut the injectors on the road: the start bits are only accepted in the first two seconds after key-on — **DECODED; EMULATION; CORRECTS a label of item 291; ANSWERS plan row 924; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/start_bits_on_the_road_trace.txt`. Checks: `scripts/trace/start_bits_on_the_road.py`.
+
+* **Not on the road:** the start bits of frames 0x514 and 0x620 are only accepted in the first 2.0 s after key-on. A later message does nothing.
+* **Once on,** the cut lasts while both bits stay on and ends with the first pass without one of them. It cannot come back before the next key-on.
+* **One corner:** if both messages stop while the bits are on, the cut stays until the next key-on. That is a failed start.
+* **Corrected:** the count starts at 250 passes, not 60 as the label of `0x017758` said (item 291).
+* **Log for a start that does not catch:** `0xFFFF7D48`, `0xFFFF5F05`, `0xFFFF5F06`. Should be 0 with the engine running.
