@@ -16032,7 +16032,7 @@ Trace: `disassembly/analysis/front_sensor_wideband_trace.txt`. Checks: `scripts/
 Trace: `disassembly/analysis/where_fuel_goes_trace.txt`. Checks: `scripts/trace/where_fuel_goes.py` (3, all PASS).
 
 * **Steady speed:** 24 to 25 mpg from 30 to 75 mph, 22.3 at 75 to 80, 19.6 at 80 to 85, 18.2 at 85 to 90.
-* **Extra fuel over 14.7:** open loop 5.9 % of all fuel, half of it at a load under 1.2; richer aim after cuts 0.9 %; warm-up 0.2 %; the second after a cut nothing.
+* **Extra fuel over 14.7:** open loop 5.9 % of all fuel, half of it at a load under 1.2 (why: item 940); richer aim after cuts 0.9 %; warm-up 0.2 %; the second after a cut nothing.
 * **By tune:** 23.1 to 23.8 mpg at steady 65 to 75 mph from 20.16 to 20.19e, 25.6 in May. Roads, weather and the airflow curve differ, so this does not rank the tunes.
 * **Limits:** fuel = airflow over mixture; with 10 % ethanol all numbers are about 4 % lower; hills and wind not taken out.
 
@@ -16071,3 +16071,15 @@ Trace: `disassembly/analysis/learned_knock_year_trace.txt`. Checks: `scripts/tra
 * **The logged FLKC is filtered** (`0x046296`, `0x0D2F3C` = 0.02 per call, the last 0.35 in one jump). Steps of −0.25 just after entering a cell are the glide to an old value: all 565 in the logs. **A new learned knock is one fall of 1.0.**
 * **Item 50 corrected:** on 8-14 only the three falls of 1.00 were learning.
 * **After a flash** all five comparable cells read 0.
+
+---
+
+## 940. At light load the open loop map itself ends closed loop: its line lies at load 0.76 to 0.85 over 3000 rpm in 20.19c, 1.0 in 20.19f and g, 1.35 to 1.48 in stock; the CL/OL column is up to 2.4 s late in logs up to 8-2 — **CAR LOGS; BINS; ANSWERS plan row 740; CONFIRMS items 123 and 220; ADDS to item 936; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/open_loop_light_load_trace.txt`. Checks: `scripts/trace/open_loop_light_load.py` (7, all PASS).
+
+* **Causes of open loop under load 1.2:** map 72 %, hold after a fuel cut 17 %, start and warm-up 11 %, unexplained 0.5 %.
+* **The line** ("Primary Open Loop Fueling (KCA Alternate Mode)" over 0.0637) at 3200 to 4000 rpm: load 0.84 to 0.76 in 20.19c, 0.87 to 0.85 in 20.19e, 1.01 in 20.19f and g. Stock: 1.35 to 1.48 up to 3600 rpm, and a wait of 4 to 5 s.
+* **Cost at 75 to 90 mph**, worked out from 9.9 h: extra fuel 9.7 % with 20.19c, 9.2 % with 20.19e, 5.6 % with 20.19g, 1.7 % with stock.
+* **Back in closed loop** 0.12 s after the map falls under the limit.
+* **CL/OL column:** read once in 60 rows (2.4 s) in all logs up to 8-2, fresh from 8-4 on. In old logs use AFC: exactly 0 means open loop.
