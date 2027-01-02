@@ -120,6 +120,8 @@ Knock was put into the whole 20.19e program one half turn at a time. The FBKC ti
 
 * The two "Advance Delay" numbers are **time**, 8 ms each, not crank turns. Stock 125 is 1.0 s. One false knock is gone after 4 steps: 4.0 s at 125, 2.3 s at 70, 1.2 s at 35. When the knock is real, 35 means nearly twice as many knocks and no more timing (item 523).
 * When learning opens again, FBKC comes back 0.35° every half turn, so even -4° is gone in 0.1 s. A fast return does not prove the knock has stopped.
+* **Steady knock goes quiet for the ECU (item 1735):** knock at every firing is flagged for 0.1 to 0.7 s, then counts as normal, because the level follows the signal. Knock now and then stays flagged.
+  One weak, steadily knocking cylinder gives one or two FBKC steps and then none. To see it, compare KnkThr by KnkCyl (both in `logcfg.txt`): 15 counts or more above the usual value at that rpm means loud all the time.
 * **Who answers (steady running, 20.19e):** load under 0.95: nobody. Up to about load 1.25, or while learning is held off: FBKC. Load 1.3 and more, 1600 to 6000 rpm: FLKC.
 * **Above 6100 rpm nothing new is taken off** in 20.19e and 20.18 ("Feedback Correction Range (RPM)" ends at 6000/6100; stock 6300/6400). FLKC may
   learn up to 6300 by its own range, but did not at 6200. What was taken off before stays as it is.

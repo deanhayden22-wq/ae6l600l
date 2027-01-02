@@ -20157,7 +20157,7 @@ Trace: `disassembly/analysis/stop_press_flags_trace.txt`. Checks: `scripts/trace
 * **Rising signal:** last false flag at firing 46; 24 of 28 early steps in the logs come later. The doubt left in item 1212 is gone.
 * **Best single number:** `0x0D2D74` (how fast the level follows) 0.02 to 0.15: a fifth of the false flags, steady running flags at 2.5 times normal instead of 2.7.
 * **Worse:** thresholds x 1.25 (3.5 times normal, most flags stay), `0x0D2D6C` x 4 (half the flags, 3.0 times).
-* **Not measured:** whether lasting knock would then be taken for normal. No edit advised: the steps cost little (item 1217) and may be real.
+* **Lasting knock** is taken for normal within a second even as shipped: item 1735. No edit advised: the steps cost little (item 1217) and may be real.
 
 ---
 
@@ -21648,3 +21648,23 @@ Trace: `disassembly/analysis/slow_cam_trace.txt`. Script: `scripts/trace/slow_ca
 * **The cam that is not logged:** its drop-out takes the logged one to 0 as well (item 1723), so it shows from about 2° per second down. Between that and normal speed it stays unseen.
 
 Not established: a cam that is slow only with cold or hot oil.
+
+---
+
+## 1735. Knock at every firing is flagged for less than a second, then the ECU takes it for normal; knock now and then stays flagged — **ANSWERS plan row 1820; CLOSES the open point of item 1218; 2027-01-02; SINGLE READER; EMULATION WITH A MADE-UP SIGNAL**
+
+Trace: `disassembly/analysis/lasting_knock_trace.txt`. Script: `scripts/trace/lasting_knock.py` (3 checks, ALL PASS).
+
+| Who knocks | Flags | Last flag after |
+|---|---|---|
+| all cylinders, every firing, 4 to 20 times normal | 7 to 23 | 0.1 to 0.3 s |
+| one cylinder, each of its firings, 4 times normal | 1 to 2 | 0.1 s |
+| one cylinder, each of its firings, 8 to 20 times | 5 to 11 | 0.2 to 0.7 s |
+| one firing in four or in two, 8 times and more | most of them | never stops |
+
+* **Why:** the level follows the signal, and a knock must be about three times as loud as the level.
+* **Mostly harmless:** loud lasting knock takes out 7 to 12° within 0.3 s, and that normally ends it.
+* **The weak spot:** weak, steady knock in one cylinder gives one or two FBKC steps. Then timing comes back while it knocks on (inferred).
+* **So** a quiet FBKC does not prove a quiet cylinder. The next log shows it: `logcfg.txt` already holds KnkSig, KnkThr and KnkCyl. A cylinder whose KnkThr stands 15 counts or more above its usual value at that rpm is loud all the time.
+
+Needs a log: how loud real knock is on this engine, and whether one cylinder's level stands higher than the others. No edit advised.
