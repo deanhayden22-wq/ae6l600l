@@ -16070,6 +16070,8 @@ Trace: `disassembly/analysis/speed_stuck_at_zero_trace.txt`. Scripts: `scripts/t
 
 ## 696. On high ground a long full-pedal pull in 5th reaches the boost-limit fuel cut; a pull in 3rd is over too soon — **ANSWERS plan row 501; CONFIRMS the note under item 418; 2027-01-01; SINGLE READER; EMULATION WITH A TURBO MODEL**
 
+> **4th gear is cut too, and which edits help:** item 703.
+
 Trace: `disassembly/analysis/boost_cut_high_ground_trace.txt`. Script: `scripts/trace/boost_cut_high_ground.py`.
 
 | Outside | 3rd gear | 5th gear |
@@ -16169,3 +16171,20 @@ Trace: `disassembly/analysis/stored_not_failing_trace.txt`. Scripts: `scripts/tr
 * **Needs more than 100 s of warm driving:** P0116, P0125, P0111, P0068, P0101, P0245, P0246, P2257. Until then the limits of item 694 stay.
 * **Lamp and stored code** stay for 3 good drives and 40 warm-ups (item 350) and have no effect on the engine.
 * **So** it is not necessary to clear codes for the sake of power. Clearing also wipes learned fuel and knock values (item 124).
+
+---
+
+## 703. The high-ground cut comes in 4th gear as well; lowering the target there does not stop it, raising the limit does — **ANSWERS plan row 508; COMPLETES item 696; 2027-01-02; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/boost_cut_high_ground_edits_trace.txt`. Script: `scripts/trace/boost_cut_high_ground_edits.py`.
+
+| 20.19e, full pedal from 2800 rpm | 4th gear | 5th gear |
+|---|---|---|
+| as it is, 13.3 psi outside | no cut | cut at 6.1 s |
+| as it is, 12.9 and 12.2 psi | cut at 5.0 s, 4240 rpm | cut at 5.7 s, 3550 rpm |
+| target −10 % at 12.96 psi, −20 % at 11.22 | cut at 12.9 only | cut at 12.9 and 12.2 |
+| limit columns filled with the 14.7 psi values | no cut | no cut |
+
+* **Why the target does not help:** boost stands 2.4 to 4.5 psi over the target; wastegate duty decides there.
+* **The price of the second edit:** no boost cut on high ground, as the tune has none near sea level.
+* **Without an edit:** no full pedal for over 4 s in 5th above about 2,700 ft and in 4th above about 3,500 ft.

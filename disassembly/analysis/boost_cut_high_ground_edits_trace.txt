@@ -1,0 +1,82 @@
+====================================================================================================================
+THE HIGH-GROUND CUT IN 4TH GEAR, AND TWO EDITS AGAINST IT
+====================================================================================================================
+Date           : 2027-01-02 (Batch 70 row 508, corrections item 703)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/boost_cut_high_ground_edits.py (36 pulls with the turbo model of item 478; a list, no pass/fail checks)
+Builds on      : items 418, 517, 696
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 508): what about 4th gear, and what is the smallest edit that keeps a pull in the mountains free of the cut?
+
+SHORT ANSWER: 4th gear is cut too, after 5 s near 4240 rpm, at 12.9 psi outside and less. Taking the target down by 10 to 20 % on high ground does not help by itself. Filling the high-ground columns of "Boost Limit (Fuel Cut)_"
+with the values for 14.7 psi does, and leaves no cut there.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Full pedal from 2800 rpm in 20.19e and two copies of it in memory. 4th gear gains 290 rpm per second: assumed, between the logged 3rd and 5th.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    edit, gear, outside psi | highest boost psi, psi absolute, highest target, first cut (s, rpm, psi), codes
+    as it is 3 14.4 | top 18.9, absolute 33.3, target 18.3, cut None, codes []
+    as it is 3 13.3 | top 21.1, absolute 34.4, target 19.4, cut None, codes []
+    as it is 3 12.9 | top 21.8, absolute 34.7, target 19.7, cut None, codes []
+    as it is 3 12.2 | top 21.4, absolute 33.6, target 19.1, cut None, codes []
+    as it is 4 14.4 | top 19.3, absolute 33.7, target 18.3, cut None, codes []
+    as it is 4 13.3 | top 21.4, absolute 34.7, target 19.4, cut None, codes []
+    as it is 4 12.9 | top 22.4, absolute 35.3, target 19.7, cut (5.0, 4238, 18.4), codes ['P0244']
+    as it is 4 12.2 | top 22.0, absolute 34.2, target 19.1, cut (5.0, 4247, 17.7), codes ['P0244']
+    as it is 5 14.4 | top 19.8, absolute 34.2, target 18.3, cut None, codes []
+    as it is 5 13.3 | top 21.8, absolute 35.1, target 19.4, cut (6.1, 3594, 19.9), codes ['P0244']
+    as it is 5 12.9 | top 22.8, absolute 35.7, target 19.7, cut (5.7, 3544, 20.8), codes ['P0244']
+    as it is 5 12.2 | top 22.3, absolute 34.5, target 19.1, cut (5.8, 3549, 20.1), codes ['P0244']
+    target -10 % at 12.96 psi, -20 % at 11.22 3 14.4 | top 18.9, absolute 33.3, target 18.3, cut None, codes []
+    target -10 % at 12.96 psi, -20 % at 11.22 3 13.3 | top 19.7, absolute 33.0, target 17.3, cut None, codes []
+    target -10 % at 12.96 psi, -20 % at 11.22 3 12.9 | top 19.7, absolute 32.6, target 16.4, cut None, codes []
+    target -10 % at 12.96 psi, -20 % at 11.22 3 12.2 | top 19.2, absolute 31.4, target 15.7, cut None, codes []
+    target -10 % at 12.96 psi, -20 % at 11.22 4 14.4 | top 19.3, absolute 33.7, target 18.3, cut None, codes []
+    target -10 % at 12.96 psi, -20 % at 11.22 4 13.3 | top 19.9, absolute 33.2, target 17.3, cut None, codes []
+    target -10 % at 12.96 psi, -20 % at 11.22 4 12.9 | top 20.0, absolute 32.9, target 16.4, cut (5.0, 4238, 15.9), codes []
+    target -10 % at 12.96 psi, -20 % at 11.22 4 12.2 | top 19.5, absolute 31.7, target 15.7, cut None, codes []
+    target -10 % at 12.96 psi, -20 % at 11.22 5 14.4 | top 19.8, absolute 34.2, target 18.3, cut None, codes []
+    target -10 % at 12.96 psi, -20 % at 11.22 5 13.3 | top 20.2, absolute 33.5, target 17.3, cut None, codes []
+    target -10 % at 12.96 psi, -20 % at 11.22 5 12.9 | top 20.5, absolute 33.4, target 16.4, cut (5.7, 3544, 17.4), codes ['P0244']
+    target -10 % at 12.96 psi, -20 % at 11.22 5 12.2 | top 20.2, absolute 32.4, target 15.7, cut (5.8, 3549, 16.7), codes ['P0244']
+    limit at 12.96 psi as at 14.7 psi 3 14.4 | top 18.9, absolute 33.3, target 18.3, cut None, codes []
+    limit at 12.96 psi as at 14.7 psi 3 13.3 | top 21.1, absolute 34.4, target 19.4, cut None, codes []
+    limit at 12.96 psi as at 14.7 psi 3 12.9 | top 21.8, absolute 34.7, target 19.7, cut None, codes []
+    limit at 12.96 psi as at 14.7 psi 3 12.2 | top 21.4, absolute 33.6, target 19.1, cut None, codes []
+    limit at 12.96 psi as at 14.7 psi 4 14.4 | top 19.3, absolute 33.7, target 18.3, cut None, codes []
+    limit at 12.96 psi as at 14.7 psi 4 13.3 | top 21.4, absolute 34.7, target 19.4, cut None, codes []
+    limit at 12.96 psi as at 14.7 psi 4 12.9 | top 22.4, absolute 35.3, target 19.7, cut None, codes []
+    limit at 12.96 psi as at 14.7 psi 4 12.2 | top 22.0, absolute 34.2, target 19.1, cut None, codes []
+    limit at 12.96 psi as at 14.7 psi 5 14.4 | top 19.8, absolute 34.2, target 18.3, cut None, codes []
+    limit at 12.96 psi as at 14.7 psi 5 13.3 | top 21.8, absolute 35.1, target 19.4, cut None, codes []
+    limit at 12.96 psi as at 14.7 psi 5 12.9 | top 22.8, absolute 35.7, target 19.7, cut None, codes []
+    limit at 12.96 psi as at 14.7 psi 5 12.2 | top 22.3, absolute 34.5, target 19.1, cut None, codes []
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 4th gear, 12.9 and 12.2 psi outside: cut at 5.0 s, P0244. None at 13.3 and 14.4.
+- OBSERVED: target 10 % lower at 12.96 psi outside and 20 % at 11.22: boost falls only 1.5 to 2.5 psi and is 2.4 to 4.5 psi over its target, so the wastegate duty decides, not the target. The cut still comes in 4th and 5th at 12.9 psi and in 5th at 12.2.
+- OBSERVED: limit columns filled: no cut in any of 12 pulls.
+- OBSERVED: the limit table asks for less than 40 psi absolute only under 13.9 psi outside or under 2400 rpm.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- With the limit filled there is no working boost cut on high ground, as near sea level now (item 418). A wastegate that stays shut would then be caught by P0108 only.
+- The turbo model overshoots on high ground because it was set near sea level. A real turbo may hold less boost there, and then there is no cut.
+- Not a proposal. The car was never driven under 13.9 psi outside.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.
