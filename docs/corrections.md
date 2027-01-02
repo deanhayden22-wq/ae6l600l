@@ -7967,7 +7967,7 @@ Tracer, adversarial review, then settled by a third decode.
 * **Labels:** 83 records in `disassembly/maps/decoded_labels.json`, applied to the repo scripts with
   `sync_decoded_labels.py`. **NOT yet applied in Ghidra** (planned for 2026-12-24 on the laptop).
 
-Not established: what position this car's cam reaches, and whether the latch has ever tripped on it (needs the log);
+Not established: what position this car's cam reaches, and whether the latch has ever tripped on it (needs the log); **answered by item 1723: not in 24 h of logs;**
 whether the first or second P0011 detection parks the cams; which engine side channel 0 is; what `[AE09]`, `[65BD]`,
 `[65BF]`, `[65C0]`, `[67EE]` and `[8E98]` are; what sets `[36F4]` = 0xA5 (tighter 6.40° limit); the 1 ms tick behind all times. **Answered later:** `[67EE]` counts 1.024 s steps since the start (item 449); the switches are in item 216.
 
@@ -21570,3 +21570,21 @@ Lowest speed after a warm start, rpm (797 with nothing wrong):
 * **Do not clear codes before the repair:** it empties the learned air and makes the next warm start the worst one.
 
 Not established: real dirt takes less air as the plate opens, so the car will do somewhat better than the model. No log of this car shows too little air.
+
+---
+
+## 1723. A hanging cam shows only in the "avcs" column, and that column also tells on the cam that is not logged; 24 hours of logs are clean — **ANSWERS plan row 1712; CLOSES an open point of item 140; ADDS to item 1603; 2027-01-02; SINGLE READER; EMULATION AND CAR LOGS**
+
+Trace: `disassembly/analysis/stuck_cam_signs_trace.txt`. Scripts: `scripts/trace/stuck_cam_signs.py`, `cam_drops_in_logs.py`, `cam_air_in_logs.py`.
+
+| One cam hangs at 5° | What the log shows |
+|---|---|
+| the logged one (channel 1, `0xFFFF9168`) | avcs stands at 5 while the map asks for 17 to 23 |
+| the other one | avcs falls to 0 for about 1.1 s with the pedal held still, once per pedal press, after 7 s or more |
+
+* **The ECU corrects nothing:** timing, injector time, duty, throttle and torque stay the same at the same rpm and load.
+* **This car:** no such fall in 24.3 h of warm driving. Neither cam hung by more than about 3 to 4.6° (inferred from the limits of item 140).
+* **Air is no sign:** in the logs one degree is worth 0.14 to 0.37 % at light cruise, so 13° is 2 to 5 %, 15 % at the far end of the day-to-day range.
+* **Idle:** no change at 5 or 8°. At 20° the target is 837 rpm instead of 800.
+
+Not established: a cam that is only slow; the air effect on boost, where the logs do not agree.
