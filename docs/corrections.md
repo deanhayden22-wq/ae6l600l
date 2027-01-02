@@ -21525,7 +21525,7 @@ Not settled: for six gates the last step, flag to code, rests on the older item 
   20.19g changed eleven cells, none across the limit.
 * **Without the code:** compare the logged cam angle with the map in steady driving. In the logs of 20.19e the gap is within about 2 degrees. A standing gap of more than that is the sign.
 
-Not established: a cam that moves but slowly; the change in load that a stuck cam itself makes.
+A cam that moves but slowly: item 1730. Not established: the change in load that a stuck cam itself makes.
 
 ---
 
@@ -21626,3 +21626,23 @@ Trace: `disassembly/analysis/fault_modes_in_a_log_trace.txt`. Use: `python3 scri
 * **Not visible:** an intake air sensor code, and the many codes that change nothing at the engine.
 
 Not established: a real fault in a log. The search was tried on good logs with the numbers changed.
+
+---
+
+## 1730. A slow cam sets no code, not even at a hundredth of its normal speed; the 1.5 s drop-out comes first, and the logged angle shows it best — **ANSWERS plan row 1724; CLOSES the open point of item 1603; 2027-01-02; SINGLE READER; EMULATION WITH A CAM MODEL, AND CAR LOGS**
+
+Trace: `disassembly/analysis/slow_cam_trace.txt`. Script: `scripts/trace/slow_cam.py` (5 checks, ALL PASS).
+
+| Cam speed, degrees per second | Drop-out of item 140 | P0011 / P0021 in 42 h of this car's drives |
+|---|---|---|
+| 48 to 84 (this car) | none | none |
+| 5 to 10 | none | none |
+| 1 to 2 | on long pulls on boost, from 11.5 s on | none |
+| 0.5 | also at light cruise | none |
+| 0.15 | in nearly every drive | only if it still goes back fast: 32 of 33 long drives |
+
+* **Why:** the code wants 16.93° of gap on average over 20 s with a steady target. A slow cam catches up before that.
+* **How to see it:** the fastest rise of the logged cam angle. This car reaches 48° per second or more in every one of 46 logs. Under about 20 in a whole drive means a slow cam (inferred).
+* **This car's cam is healthy** in all logs of 20.19c, e and f.
+
+Not established: the second cam, which is not in the log; a cam that is slow only with cold or hot oil.

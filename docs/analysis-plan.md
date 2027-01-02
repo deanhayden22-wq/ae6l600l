@@ -1357,7 +1357,7 @@ the journal on another model. About 3 hours.
 | 1721 | **Sensors that read a little wrong, with the newest 20.19g** (batch 108) | item 470 on the newest file, item 1121 | item 1121 left it open: airflow, pressure, coolant and intake air a few percent off, fuel and timing against 20.19f |
 | 1722 | **One-byte cells in a cold and in a hot start** (batch 108) | items 1118, 1126; starts at −10, 20 and 100 °C | only one start temperature was tried; a switch that acts only in the cold would have been missed |
 | 1723 | **Front-page limits that were only read: fuel after a rev cut, tip-in 0.85, the 70 °C of the cold-start retard** (batch 108) | item 1135, `scripts/trace/front_limits.py` | left open there; each just under and just over |
-| 1724 | **A cam that moves, but slowly** (batch 108) | items 140, 1603; monitor `0x090930` | left open by item 1603: how slow may it be before a code comes, and does the 1.5 s drop-out of item 140 show first |
+| 1724 | ✓ **A cam that moves, but slowly** — done 2027-01-02 (batch 108) | items 140, 1603; monitor `0x090930` | item 1730: no code in 42 h of driving down to 0.5 degrees per second; the drop-out comes first, from about 2 down. Healthy is 48 or more |
 | 1725 | **Which open points in items 900 to 1721 can the code still answer?** (batch 108) | "Not established", "Not covered", "Not run" in `docs/corrections.md` | says whether the work on the ROM is finished or what is left, as a list: code, log, or never |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
