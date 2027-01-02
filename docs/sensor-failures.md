@@ -25,6 +25,8 @@ From the whole program run in the emulator with 20.19e, one sensor wire at 0 V o
 
 **How to use it on a log**
 
+`python3 scripts/fault_modes.py LOG.csv` looks for these marks and four more (item 1721).
+
 * FBKC stuck at exactly −5.0 under load: knock sensor (or tumble valve) code, not knock.
 * In that state the timing has no knock advance and no FLKC either (`0x044296`), although the log still shows their usual values.
 * Wastegate duty 0 with the pedal down: look for a MAP or tumble valve code first.

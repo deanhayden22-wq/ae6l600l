@@ -21613,3 +21613,16 @@ Trace: `disassembly/analysis/repeated_tip_in_pull_trace.txt`. Script: `scripts/t
 * **20.19g** halves all of them, first and later.
 
 Not established: `0xFFFF805C` is in no log, so the depth in the logs also holds the step down from the coasting timing.
+
+---
+
+## 1721. Eight marks in the ordinary channels show whether a stored code is changing the engine; none is in 102 logs — **ANSWERS plan row 1716; ADDS to items 300, 467, 694 and 1707; NEW TOOL `scripts/fault_modes.py`; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/fault_modes_in_a_log_trace.txt`. Use: `python3 scripts/fault_modes.py LOG.csv`; `--test` runs the checks (8, all PASS).
+
+* **The marks:** FBKC standing at −5.00; duty 0 with boost asked for; cam at 0 under load; speed 0 while driving; plate not following the pedal; AFR standing at 14.70; CL/OL 14; warm cruise in open loop.
+* **In the logs:** none stood long enough. So no knock sensor, cam, speed, throttle or front oxygen sensor code was active where the log had the driving to show it.
+* **Pressure and wastegate codes** can be judged in 16 logs only, because duty 0 shows only when boost is asked for.
+* **Not visible:** an intake air sensor code, and the many codes that change nothing at the engine.
+
+Not established: a real fault in a log. The search was tried on good logs with the numbers changed.
