@@ -16647,3 +16647,14 @@ Trace: `disassembly/analysis/fans_19g_trace.txt`. Checks: `scripts/trace/fans_19
 * **One round:** 0.6 minutes on, 0.6 off (now 0.4 and 0.6).
 * **If the fans never stop** at a warm idle with the A/C off after the flash, look for another cause than the limits.
 * **Not in the logs:** the A/C switch, and very hot days.
+
+---
+
+## 989. With 7 % extra fuel after a cut in place of 15 the mixture should read 14.4 in the middle at 0.8 s and be unchanged from 1 s on; over 15.5 for 0.2 s in 14 % of cuts (now 6 %), under load 3 % — **CAR LOGS; ANSWERS plan row 791; FORECAST FOR 20.19g; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/fuel_after_cut_19g_trace.txt`. Checks: `scripts/trace/fuel_after_cut_19g.py` (5, all PASS).
+
+* **Middle of 3,250 cuts:** now 13.5 at 0.8 s, forecast 14.4. From 1.0 s on no difference.
+* **Over 15.5 for 0.2 s:** 6 % now, 14 % then; from 1.0 s on 2 % both. Under load 1 % and 3 %.
+* **Most after cuts of over 5 s:** 26 %. A stumble would show when coming back on the pedal after a long coast.
+* **441 cuts already had no extra fuel** in the command and read about 14.0.
