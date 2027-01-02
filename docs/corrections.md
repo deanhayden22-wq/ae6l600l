@@ -11830,7 +11830,7 @@ Named 22 functions, 42 cells and 7 table records (cluster `names_open_loop`). No
 
 Trace: `disassembly/analysis/names_fuel_cut_trace.txt`. Emulation: `scripts/trace/emu_names_fuel_cut.py` (6 checks, all PASS). The code and constants run here are the same in stock, 20.19c and 20.19e.
 
-* **`0x039F42` adds fuel while the cold-start air pump runs:** f32 `[7BE4]`, up to about +0.21 between about 2 and 18 s after a start at 20 °C or more, nothing from 0 °C down. When the pump stops it runs off by 0.02 per call, or 0.03 with the pedal released.
+* **`0x039F42` adds fuel while the cold-start air pump runs:** f32 `[7BE4]`, up to about +0.21 (corrected in item 1132: 0.21 is at 5 s, the top is +0.297 from 11.5 to 18 s) after a start at 20 °C or more, nothing from 10 °C down. When the pump stops it runs off by 0.02 per call, or 0.03 with the pedal released.
 * **`0x03952C` adds at most 0.03** when the closed-loop target is richer than 1.0, and nothing once open-loop enrichment runs. It is a request, not a measured error.
 * **Do not log these by their old names:** `[7BE2]` was "cl_enable_final" and is a flag for the lower target limit; the closed-loop switch is byte `[7448]`. `[7BE4]` was "transient fuel"; tip-in is `[7C30]`. `[7CBC]` and `[7CC8]` were "torque" cells and are the key-off cut and a speed-signal count.
 * **Not run to its end:** `[7BB0]` (rear sensor rich for long). My inputs did not set it.
@@ -16673,3 +16673,16 @@ Trace: `disassembly/analysis/unrun_statements_trace.txt`. Checks: `scripts/trace
 * **Logs:** 289 of 331 warm rows at 4,200 rpm are closed loop, 14 of 67 from 4,500 rpm. They are short moments, so this fits but does not prove it. A log of a few steady seconds at 4,700 rpm with light throttle would: `0xFFFF7BB0`, `0xFFFF7453`, CL/OL.
 * **Twelve other statements hold** when run on random memory. No tune number changes.
 * **Not run here:** codes, sensors, network and cruise (row 933).
+
+---
+
+## 1132. 46 large fuel functions read blind: 37 agree, two were wrong in one point, seven were thin — **CORRECTS items 410 and 152; EMULATION; ANSWERS plan row 935; 2027-01-02; SEPARATE READERS, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_fuel_trace.txt`. Checks: `scripts/trace/blind_fuel.py`.
+
+* **37 of 46 agree**, among them the injector time, the closed-loop controller, fuel learning and tip-in fuel.
+* **Wrong size:** the extra fuel while the cold-start air pump runs (`0x039F42`, `[7BE4]`) reaches **+0.297** from 11.5 to 18 s, not 0.21. Cold starts only.
+* **Wrong in one point:** the counter `[7824]` behind the extra 6 % after a cut waits while the hold `[7464]` runs, and a second cut adds 234 passes, up to 654 (42 s). The 15 s of item 152 is for a single cut.
+* **Idle fuel balance:** both picked cylinders share one step, which becomes 0 as soon as either reaches 3 %. In an idle log a cell that stands still may be held by the other one. `[7B64]` is a hold flag, not a slot.
+* **A torque cut asked from outside** always takes the same cylinders (`0x03C516`). Not reachable on this car (item 1104).
+* **Left out:** five functions that handle the VIN and the serial memory. No tune number changes.

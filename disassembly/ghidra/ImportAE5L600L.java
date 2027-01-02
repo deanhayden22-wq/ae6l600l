@@ -10342,8 +10342,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "Every exit leaves [77C8] in [0.75,1.25], and at >= 0.8499756 once [7BDC] holds a stored value. "
             + "Trace: hole9_identity_trace.txt (corrections item 108).");
         count += labelComment(0x00033658L, "cl_target_step_on_enable_77CC",
-            "[DECODED] [77CC]: step taken over when closed loop switches on (contract in "
-            + "hole9_identity_trace). (item 406) Trace: two_names_trace.txt (corrections item 406).");
+            "[DECODED] [77CC]: step taken over when closed loop switches on, only if the two targets differ "
+            + "by 1.0 lambda or more (0x0CBF6C), so it stays 0 as shipped; runs off by 0.0005 a call. (item "
+            + "1132) Trace: blind_fuel_trace.txt (corrections item 1132).");
         count += labelComment(0x0003388CL, "cl_target_steady_counters",
             "[DECODED] [7858], [785A] := passes of 8 ms since [6254] / [65C0] last changed. (item 231) Trace: "
             + "cl_target_helpers_trace.txt (corrections item 231).");
@@ -10359,9 +10360,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "and [43FC]<0.25 (byte [782B]:=1); else min([77D8]+0.015,0). Item 83 missed it. Trace: "
             + "closed_loop_gate_bytes_trace.txt (corrections item 152).");
         count += labelComment(0x00033AD4L, "post_lean_counter_7824",
-            "[DECODED] u16 [7824] += T16(0x0ACE60/0x0ACE54, 64x[6550]) capped 2188/654 on a 1->0 edge of "
-            + "[6554]; 0 when ECT<70, [786B]!=1, engine stopped or [43FC]>=0.25; -1 per pass otherwise. Trace: "
-            + "closed_loop_gate_bytes_trace.txt (corrections item 152).");
+            "[DECODED] u16 [7824] += T16(0x0ACE60/0x0ACE54, 64x[6550]) capped 2188/654 when a lean episode "
+            + "ends; 0 when ECT<70, [786B]!=1, engine stopped, or not lean and [43FC]>=0.25; -1 per pass only "
+            + "while not lean AND the hold after a cut [7464] is 0, else it waits. (item 1132) Trace: "
+            + "blind_fuel_trace.txt (corrections item 1132).");
         count += labelComment(0x00033CC0L, "cl_target_load_table",
             "[DECODED] Closed-loop target change by load and rpm: Compensation A, or Compensation B while "
             + "[984D] = 1. (item 345) Trace: catalyst_test_trace.txt (corrections item 345).");
@@ -10838,8 +10840,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "and neutral or a manual car [65C5]. (item 225) Trace: idle_cylinder_balance_trace.txt "
             + "(corrections item 225).");
         count += labelComment(0x000389C4L, "idle_balance_fuel_pick",
-            "[DECODED] Finds the roughest [7B61] and steadiest [7B60] cylinder and the step [7B54] (0.001). "
-            + "(item 225) Trace: idle_cylinder_balance_trace.txt (corrections item 225).");
+            "[DECODED] Finds the roughest [7B61] and steadiest [7B60] cylinder and ONE step [7B54] for both: "
+            + "0.001, or 0 once either is at its limit of 0.03; [7B64] = 1 means no step. (item 1132) Trace: "
+            + "blind_fuel_trace.txt (corrections item 1132).");
         count += labelComment(0x00038BD2L, "idle_balance_fuel_trims",
             "[DECODED] Kept trims [31BC+8j]: roughest +0.001, steadiest -0.001, limits +/-0.03. (item 225) "
             + "Trace: idle_cylinder_balance_trace.txt (corrections item 225).");
@@ -10986,8 +10989,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [7C04], [7C05], [7BEC]; conditions cannot be met in this calibration. (item 232) "
             + "Trace: neutral_fuel_terms_trace.txt (corrections item 232).");
         count += labelComment(0x00039F42L, "air_pump_fuel_7BE4",
-            "[DECODED] [7BE4]: extra fuel while the cold-start air pump runs, by coolant at start and "
-            + "seconds; stepped up and down. (item 410) Trace: names_fuel_cut_trace.txt (corrections item 410).");
+            "[DECODED] [7BE4]: extra fuel while the cold-start air pump runs: 0.21 at 5 s, top 0.297 from "
+            + "11.5 to 18 s at 20 C and up, 0 at 10 C and below; scaled by pump pressure [6574] and flow "
+            + "[68D0]. (item 1132) Trace: blind_fuel_trace.txt (corrections item 1132).");
         count += labelComment(0x0003A196L, "air_pump_fuel_other_formula",
             "[DECODED] Other formula for [7BE4]; never runs (byte 0x0CBC06 = 1). (item 410) Trace: "
             + "names_fuel_cut_trace.txt (corrections item 410).");
@@ -11213,8 +11217,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "270). Without it: 2 of 8 firings keep fuel when the 0x501 request bit is on and [7D04] <= 0. "
             + "(item 221) Trace: torque_request_cap_trace.txt (corrections item 221).");
         count += labelComment(0x0003C516L, "torque_cut_pattern_flags",
-            "[DECODED] Per crank step: [7D10] -> cut flags [7D14]..[7D17] through 0x0AD440. (item 221) Trace: "
-            + "torque_request_cap_trace.txt (corrections item 221).");
+            "[DECODED] Per crank step: [7D10] -> cut flags [7D14]..[7D17] through 0x0AD440. The same "
+            + "cylinders are cut every time: index 2 leaves one cylinder fuelled, 4 two, 6 three, 8 all. (item "
+            + "1132) Trace: blind_fuel_trace.txt (corrections item 1132).");
         count += labelComment(0x0003C67AL, "torque_cut_count_7D0C",
             "[DECODED] Count after the cut index changes. (item 410) Trace: names_fuel_cut_trace.txt "
             + "(corrections item 410).");
@@ -32105,17 +32110,19 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] 0, 1 or 2 from 0x021D9A. (item 408) Trace: names_closed_loop_trace.txt (corrections "
             + "item 408).");
         count += labelComment(0xFFFF7450L, "cl_ready_byte_7450",
-            "[TRACED] One of four readiness bytes of 0x03161E; read by the rear sensor tests. (item 408) "
-            + "Trace: names_closed_loop_trace.txt (corrections item 408).");
+            "[TRACED] Closed-loop readiness without the vacuum test and without the hold after a cut: "
+            + "coolant, start delay, no enrichment, engine running. Read by the rear sensor tests. (item 1132) "
+            + "Trace: blind_fuel_trace.txt (corrections item 1132).");
         count += labelComment(0xFFFF7451L, "cl_ready_byte_7451",
-            "[TRACED] One of four readiness bytes of 0x03161E; read by the P0441 test. (item 408) Trace: "
-            + "names_closed_loop_trace.txt (corrections item 408).");
+            "[TRACED] Closed-loop readiness with the vacuum test and the hold after a cut, without the target "
+            + "tests. Read by the P0441 test. (item 1132) Trace: blind_fuel_trace.txt (corrections item 1132).");
         count += labelComment(0xFFFF7452L, "closed_loop_permission",
             "[TRACED] u8: 1 = every closed-loop condition holds (0x03161E). (item 220) Trace: "
             + "closed_loop_permission_trace.txt (corrections item 220).");
         count += labelComment(0xFFFF7453L, "cl_ready_byte_7453",
-            "[TRACED] Readiness byte used by the learned fuel correction and the rear trim. (item 408) Trace: "
-            + "names_closed_loop_trace.txt (corrections item 408).");
+            "[TRACED] Strict closed-loop readiness: as [7451], with [7BA8] under 0.11, target part [77DC] "
+            + "from -0.03 to under 0 and [7800] from -5 to 5. Fuel learning and the rear trim need it; 0 above "
+            + "about 4550 rpm. (item 1132) Trace: blind_fuel_trace.txt (corrections item 1132).");
         count += labelComment(0xFFFF7454L, "cl_start_delay_passes",
             "[TRACED] Start delay from tables 0x0ACDF4 / 0x0ACE00, in 8 ms passes. Not a speed. (item 408) "
             + "Trace: names_closed_loop_trace.txt (corrections item 408).");
@@ -33209,8 +33216,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] f32 idle fuel trim of slot 3. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
         count += labelComment(0xFFFF7B54L, "idle_balance_fuel_step_now",
-            "[UNVERIFIED] f32 smallest of [7B58], [7B5C] and constant 0x0CC3B0. (item 439) Trace: "
-            + "cells_fuel_timing_names_trace.txt (corrections item 439).");
+            "[UNVERIFIED] f32 step for both picked cylinders: smallest of room to -0.03 of the steadiest, room to "
+            + "+0.03 of the roughest, and 0.001. (item 1132) Trace: blind_fuel_trace.txt (corrections item "
+            + "1132).");
         count += labelComment(0xFFFF7B58L, "idle_balance_step_a",
             "[UNVERIFIED] f32 constant at key-on. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
@@ -33218,8 +33226,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] f32 constant at key-on. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
         count += labelComment(0xFFFF7B60L, "steadiest_cylinder",
-            "[TRACED] u8 index of the steadiest cylinder at idle. No fuel trim. (item 410) Trace: "
-            + "names_fuel_cut_trace.txt (corrections item 410).");
+            "[TRACED] u8 index of the steadiest cylinder at idle, 255 = none; 0x038BD2 takes the step off its "
+            + "fuel trim. (item 1132) Trace: blind_fuel_trace.txt (corrections item 1132).");
         count += labelComment(0xFFFF7B61L, "idle_balance_fuel_pick_out_7B61",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x0389C4, 0x038D16; used by 0x0389C4, "
             + "0x038BD2, 0x038D16. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
@@ -33229,9 +33237,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7B63L, "idle_balance_fuel_pick_work_7B63",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x0389C4; used by 0x0389C4. (item 449) Trace: "
             + "small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7B64L, "idle_balance_slot",
-            "[UNVERIFIED] u8 cylinder slot being trimmed. (item 439) Trace: cells_fuel_timing_names_trace.txt "
-            + "(corrections item 439).");
+        count += labelComment(0xFFFF7B64L, "idle_balance_hold",
+            "[UNVERIFIED] u8 hold flag: 1 = no fuel trim step this time (gate closed, a reading not ready, or two "
+            + "cylinders within 0.2). Not a slot number. (item 1132) Trace: blind_fuel_trace.txt (corrections "
+            + "item 1132).");
         count += labelComment(0xFFFF7B68L, "idle_balance_limit",
             "[TRACED] f32 table 0x0AC6FC. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections "
             + "item 439).");

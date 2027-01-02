@@ -13,7 +13,7 @@ ANSWER
 ====================================================================================================================
 THE QUESTION (row 220): which guessed names are wrong; what do 0x03952C and 0x039F42 decide?
 
-  0x039F42   extra fuel [7BE4] while the cold-start air pump runs [C3 C4].  Up to about 0.21 at normal coolant, between about 2 and 18 s
+  0x039F42   extra fuel [7BE4] while the cold-start air pump runs [C3 C4].  Up to 0.297 (0.21 is the value at 5 s; corrected, item 1132) at normal coolant, until 18 s
              after the start, 0 at 0 C and below.  Grows 0.03 per call; falls 0.02 with the pedal pressed, 0.03 with it released.
   0x03952C   extra fuel [7BA8] when the closed-loop target is richer than 1.0, at most 0.03; 0 as soon as open-loop enrichment runs [C2].
              Nothing here is a measured deviation or a fault: "afr_deviation..." and "afr_fault..." were guesses.
