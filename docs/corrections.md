@@ -15958,3 +15958,15 @@ Trace: `disassembly/analysis/messages_scan_wake_cells_trace.txt`. Emulation: `sc
 - **Tank pressure:** P1449 compares the pressure now with the one 5.1 s ago (`0xFFFF96B4`).
 - **Not known:** what sets `0xFFFF904A`.
 - **Lever:** none here.
+
+---
+
+## 849. 45 old RAM labels checked: no chip registers among them, and the "idle" and "knock workspace" names belong to the anti-theft code (row 649) - **CORRECTS the labels at `0xFFFF0020`, `0xFFFF12B0`..`0xFFFF12C8`, `0xFFFF7C10` and 22 more**
+
+Trace: `disassembly/analysis/old_ram_labels_trace.txt`. Emulation: `scripts/trace/emu_old_ram_labels.py` (9 checks, all PASS).
+
+- **Wrong kind of address:** the names `SH7058_SYSCR` and `SH7058_SCI_...` sat on RAM. Real chip registers this ROM writes lie much higher, for example `0xFFFFF630`.
+- **Wrong owner:** 22 labels (`gbr_idle_...`, `knock_workspace_...`, `cal_mirror_...`, `injection_state_flag`) belong to the anti-theft code. Every routine that names one lies in that code, or is its fuel cut, its spark stop or a scan tool reader. What the cells do is left out on purpose.
+- **Right:** the 13 task records at `0xFFFF11C8`. The times in the old comments were not checked here and are gone from the labels.
+- **`0xFFFF7C10` to `0xFFFF7C16`:** rough firings per cylinder while the start fuel, the air pump fuel or a cylinder's own fuel term is over 1.0. The limit `0x0CBDAC` is 65535, so the counts never act. A log of them would still show which cylinder runs rough after a cold start.
+- **Lever:** none.

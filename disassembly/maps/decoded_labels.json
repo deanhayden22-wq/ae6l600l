@@ -129517,6 +129517,456 @@
    "item": 532,
    "cluster": "knock_counters",
    "decoded_name": "knock_count_pointers"
+  },
+  {
+   "address": "0xFFFF11C8",
+   "kind": "ram",
+   "name": "rtos_TCB_task0",
+   "comment": "8 bytes: Record of task 0 (code 0x00E1B0): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "rtos_TCB_task0"
+  },
+  {
+   "address": "0xFFFF11D0",
+   "kind": "ram",
+   "name": "rtos_TCB_task1",
+   "comment": "8 bytes: Record of task 1 (code 0x00DD52): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "rtos_TCB_task1"
+  },
+  {
+   "address": "0xFFFF11D8",
+   "kind": "ram",
+   "name": "rtos_TCB_task2",
+   "comment": "8 bytes: Record of task 2 (code 0x00DDAC): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "rtos_TCB_task2"
+  },
+  {
+   "address": "0xFFFF11E0",
+   "kind": "ram",
+   "name": "rtos_TCB_task3",
+   "comment": "8 bytes: Record of task 3 (code 0x00DE38): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "rtos_TCB_task3"
+  },
+  {
+   "address": "0xFFFF11E8",
+   "kind": "ram",
+   "name": "rtos_TCB_task4",
+   "comment": "8 bytes: Record of task 4 (code 0x00DE92): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "rtos_TCB_task4"
+  },
+  {
+   "address": "0xFFFF11F0",
+   "kind": "ram",
+   "name": "rtos_TCB_task5",
+   "comment": "8 bytes: Record of task 5 (code 0x00E486): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "rtos_TCB_task5"
+  },
+  {
+   "address": "0xFFFF11F8",
+   "kind": "ram",
+   "name": "rtos_TCB_task6",
+   "comment": "8 bytes: Record of task 6 (code 0x00E4BA): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "rtos_TCB_task6"
+  },
+  {
+   "address": "0xFFFF1200",
+   "kind": "ram",
+   "name": "rtos_TCB_task7",
+   "comment": "8 bytes: Record of task 7 (code 0x00E2FC): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "rtos_TCB_task7"
+  },
+  {
+   "address": "0xFFFF1208",
+   "kind": "ram",
+   "name": "rtos_TCB_task8",
+   "comment": "8 bytes: Record of task 8 (code 0x00E3B2): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "rtos_TCB_task8"
+  },
+  {
+   "address": "0xFFFF1210",
+   "kind": "ram",
+   "name": "rtos_TCB_task9",
+   "comment": "8 bytes: Record of task 9 (code 0x00E448): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "rtos_TCB_task9"
+  },
+  {
+   "address": "0xFFFF1218",
+   "kind": "ram",
+   "name": "rtos_TCB_task10",
+   "comment": "8 bytes: Record of task 10 (code 0x00DF14): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "rtos_TCB_task10"
+  },
+  {
+   "address": "0xFFFF1220",
+   "kind": "ram",
+   "name": "rtos_TCB_task11",
+   "comment": "8 bytes: Record of task 11 (code 0x00E3E4): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "rtos_TCB_task11"
+  },
+  {
+   "address": "0xFFFF1228",
+   "kind": "ram",
+   "name": "rtos_TCB_task12",
+   "comment": "8 bytes: Record of task 12 (code 0x00E4E6): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "rtos_TCB_task12"
+  },
+  {
+   "address": "0xFFFF0020",
+   "kind": "ram",
+   "name": "resource_records_never_used",
+   "comment": "-: Not a chip register: on-chip RAM. Only two kernel routines name it (0x002D10, 0x002DE4) and nothing calls them. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "resource_records_never_used"
+  },
+  {
+   "address": "0xFFFF1288",
+   "kind": "ram",
+   "name": "highest_ready_task_level",
+   "comment": "u8: First byte of the kernel block: highest level with a task waiting, 0xFF = none. The block runs to [12AF] (rtos_core_trace.txt). (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "highest_ready_task_level"
+  },
+  {
+   "address": "0xFFFF12B0",
+   "kind": "ram",
+   "name": "stack_pointer_before_kernel",
+   "comment": "long: Not a chip register: stack pointer when the task system started; 0x003354 goes back to it. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "stack_pointer_before_kernel"
+  },
+  {
+   "address": "0xFFFF12B4",
+   "kind": "ram",
+   "name": "never_read_zero_12B4",
+   "comment": "u8: Not a chip register: set to 0 once, never read. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "never_read_zero_12B4"
+  },
+  {
+   "address": "0xFFFF12B5",
+   "kind": "ram",
+   "name": "never_read_zero_12B5",
+   "comment": "u8: Not a chip register: set to 0 once, never read. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "never_read_zero_12B5"
+  },
+  {
+   "address": "0xFFFF12C8",
+   "kind": "ram",
+   "name": "task_stack_top_never_used",
+   "comment": "long: Not a chip register: stack top from table 0x003F40. Its only reader is a routine nothing calls. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "task_stack_top_never_used"
+  },
+  {
+   "address": "0xFFFF7C10",
+   "kind": "ram",
+   "name": "rough_firings_fuel_added_cyl1",
+   "comment": "u16: Rough firings of cylinder 1 while fuel is being added. 0 with the engine stopped. Changes nothing: its limit is 65535. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "rough_firings_fuel_added_cyl1"
+  },
+  {
+   "address": "0xFFFF7C12",
+   "kind": "ram",
+   "name": "rough_firings_fuel_added_cyl2",
+   "comment": "u16: Rough firings of cylinder 2 while fuel is being added. 0 with the engine stopped. Changes nothing: its limit is 65535. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "rough_firings_fuel_added_cyl2"
+  },
+  {
+   "address": "0xFFFF7C14",
+   "kind": "ram",
+   "name": "rough_firings_fuel_added_cyl3",
+   "comment": "u16: Rough firings of cylinder 3 while fuel is being added. 0 with the engine stopped. Changes nothing: its limit is 65535. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "rough_firings_fuel_added_cyl3"
+  },
+  {
+   "address": "0xFFFF7C16",
+   "kind": "ram",
+   "name": "rough_firings_fuel_added_cyl4",
+   "comment": "u16: Rough firings of cylinder 4 while fuel is being added. 0 with the engine stopped. Changes nothing: its limit is 65535. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "rough_firings_fuel_added_cyl4"
+  },
+  {
+   "address": "0xFFFF33F4",
+   "kind": "ram",
+   "name": "anti_theft_area_33F4",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_33F4"
+  },
+  {
+   "address": "0xFFFF341A",
+   "kind": "ram",
+   "name": "anti_theft_area_341A",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_341A"
+  },
+  {
+   "address": "0xFFFF341C",
+   "kind": "ram",
+   "name": "anti_theft_area_341C",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_341C"
+  },
+  {
+   "address": "0xFFFF3420",
+   "kind": "ram",
+   "name": "anti_theft_area_3420",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_3420"
+  },
+  {
+   "address": "0xFFFF4254",
+   "kind": "ram",
+   "name": "anti_theft_area_4254",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_4254"
+  },
+  {
+   "address": "0xFFFF425F",
+   "kind": "ram",
+   "name": "anti_theft_area_425F",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_425F"
+  },
+  {
+   "address": "0xFFFF69AC",
+   "kind": "ram",
+   "name": "anti_theft_area_69AC",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_69AC"
+  },
+  {
+   "address": "0xFFFF8378",
+   "kind": "ram",
+   "name": "anti_theft_area_8378",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_8378"
+  },
+  {
+   "address": "0xFFFF837B",
+   "kind": "ram",
+   "name": "anti_theft_area_837B",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_837B"
+  },
+  {
+   "address": "0xFFFF837C",
+   "kind": "ram",
+   "name": "anti_theft_area_837C",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_837C"
+  },
+  {
+   "address": "0xFFFF837E",
+   "kind": "ram",
+   "name": "anti_theft_area_837E",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_837E"
+  },
+  {
+   "address": "0xFFFF8387",
+   "kind": "ram",
+   "name": "anti_theft_area_8387",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_8387"
+  },
+  {
+   "address": "0xFFFF8389",
+   "kind": "ram",
+   "name": "anti_theft_area_8389",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_8389"
+  },
+  {
+   "address": "0xFFFF8391",
+   "kind": "ram",
+   "name": "anti_theft_area_8391",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_8391"
+  },
+  {
+   "address": "0xFFFF83A5",
+   "kind": "ram",
+   "name": "anti_theft_area_83A5",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_83A5"
+  },
+  {
+   "address": "0xFFFF83AA",
+   "kind": "ram",
+   "name": "anti_theft_area_83AA",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_83AA"
+  },
+  {
+   "address": "0xFFFF83AB",
+   "kind": "ram",
+   "name": "anti_theft_area_83AB",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_83AB"
+  },
+  {
+   "address": "0xFFFF83AC",
+   "kind": "ram",
+   "name": "anti_theft_area_83AC",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_83AC"
+  },
+  {
+   "address": "0xFFFF83CC",
+   "kind": "ram",
+   "name": "anti_theft_area_83CC",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_83CC"
+  },
+  {
+   "address": "0xFFFF83E3",
+   "kind": "ram",
+   "name": "anti_theft_area_83E3",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_83E3"
+  },
+  {
+   "address": "0xFFFF8408",
+   "kind": "ram",
+   "name": "anti_theft_area_8408",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_8408"
+  },
+  {
+   "address": "0xFFFF840C",
+   "kind": "ram",
+   "name": "anti_theft_area_840C",
+   "comment": "-: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data. (item 849)",
+   "trace": "disassembly/analysis/old_ram_labels_trace.txt",
+   "item": 849,
+   "cluster": "old_ram_labels",
+   "decoded_name": "anti_theft_area_840C"
   }
  ]
 }
