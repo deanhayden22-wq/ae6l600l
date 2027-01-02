@@ -16980,3 +16980,14 @@ Trace: `disassembly/analysis/before_a_highway_step_trace.txt`. Checks: `scripts/
 * **Timing, cam and mixture** are as in other moments with load rising as fast.
 * **Inferred:** the steps in the first second after a press (item 1212) have the same cause, as load rises fast there too.
 * **Driving:** roll into the pedal. No edit follows yet. 49 steps in all, 25 in the band that counts.
+
+---
+
+## 1223. Of 756 open points in the old traces 140 need a log, 78 are about wiring or units and 211 name only cells that have a meaning by now; 61 of the other 310 were read and none bears on the tune — **CHECK OF THE NOTES; ANSWERS plan row 1223; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/open_points_trace.txt`. Checks: `scripts/trace/open_points.py` (1, PASS).
+
+* **Count:** 17 settled, 140 log, 78 wiring or units, 211 all addresses named since, 310 none of these.
+* **Read by eye:** 61 of the 310 (all 37 from items 215 on, 24 older ones by chance): nothing an edit of the tune depends on.
+* **Not read:** the other 249. The sorting goes by words and addresses and is rough.
+* **List them:** `python3 scripts/trace/open_points.py --list left` (or log, wiring, named, settled).

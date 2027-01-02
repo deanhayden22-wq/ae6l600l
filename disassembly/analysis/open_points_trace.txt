@@ -1,0 +1,34 @@
+====================================================================================================================
+WHICH OPEN POINTS OF THE OLD TRACES ARE ANSWERED BY NOW?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 96 row 1223, corrections item 1223)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Every point under a heading NOT ESTABLISHED in disassembly/analysis/ sorted by a script: the trace says it is settled, it asks for a log, it asks about a pin or chip, every address in it has a meaning by now, or none of these. Of the last group (310) the 37 from items 215 on were read by eye, and 24 drawn by chance from the 260 older ones.
+Builds on      : items 105 to 999
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1223): the points that are really left, in three groups: code, log, wiring
+
+NOTHING WAS FOUND LEFT IN THE CODE THAT WOULD CHANGE THE TUNE. BUT NOT EVERY POINT WAS READ.
+  1. THE COUNT: 756 points. 17 are marked settled, 140 need a log, 78 ask about wiring, chips or physical units, 211 name only addresses that have a meaning by now, 310 fit none of these.
+  2. READ BY EYE, 61 of the 310: no open point on fuel, timing, boost or throttle that an edit depends on. They are limits of method ("a search is a lower bound"), names of bits on a stalk or a relay, questions later items answered (the tick is 1 ms, item 218; the switches, item 216; cruise control, item 145), and inner details of monitors.
+  3. NOT READ: 236 older points and 13 on subjects left alone on purpose or already confirmed in their own text.
+  4. THE SORTING IS ROUGH: it goes by words and addresses. "Every address has a meaning" does not prove the question was answered.
+USE: scripts/trace/open_points.py --list log prints the 140 that need the car; docs/car-log-list.md holds those that matter.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/open_points.py)
+====================================================================================================================
+    settled: 17
+    log: 140
+    wiring: 78
+    named: 211
+    left: 310
+    ALL PASS 1 756 points
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
