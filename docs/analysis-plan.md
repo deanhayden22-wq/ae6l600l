@@ -939,7 +939,7 @@ the journal on another model. About 3 hours.
 | 557 | ✓ **Throttle at warm idle, drive by drive** — done 2027-01-02 (batch 76) | items 744, 749; warm idle in neutral, all logs, by airflow and intake air | item 752: yes, half of it: since 20 November 1.2 to 1.8 g/s of measured air goes past the throttle in every drive; 0 in all 20 drives of May and of 21 June to August |
 | 558 | ✓ **Boost per duty, drive by drive** — done 2027-01-02 (batch 76) | items 126, 739; logs with boost by rpm and logged duty | item 753: not this way: 20 to 90 % scatter; the drives since November are low (-11 to -36 %), a hint only |
 | 559 | ✓ **The pressure sensor against the outside pressure** — done 2027-01-02 (batch 76) | items 696, 732; logged pressure with the engine stopped or at wide throttle and low rpm, against logged outside pressure | item 754: none over about 0.3 psi: 55 rows wide open at low rpm within -0.44 to +0.14; no row with the engine stopped |
-| 560 | **Wideband against the front sensor, drive by drive** (batch 76) | items 498, 701; closed loop, steady, 24 to 33 g/s | nothing in the ECU warns of a front sensor that drifts; item 701 says what 2 to 3 % would do |
+| 560 | ✓ **Wideband against the front sensor, drive by drive** — done 2027-01-02 (batch 76) | items 498, 701; closed loop, steady, 24 to 33 g/s | item 755: no: the wideband is 0.00 to 0.19 AFR leaner in all 27 drives, mostly 0.02 to 0.1, without a trend |
 | 561 | **Warm-up time of all drives** (batch 76) | items 634, 722; coolant from start to 160 F against intake air | a thermostat that stays open shows here first, and cold fuel lasts as long as the warm-up |
 | 562 | **The health check with the new values** (batch 76) | items 749 and the rows above | one tool instead of six scripts |
 

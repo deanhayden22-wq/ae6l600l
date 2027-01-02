@@ -17029,3 +17029,12 @@ Trace: `disassembly/analysis/pressure_sensor_check_trace.txt`. Script: `scripts/
 
 * **55 rows** wide open under 2200 rpm in 10 drives: −0.44 to +0.14 psi against the outside pressure; 0.00 on the best filled day.
 * **Better:** start one log ten seconds before the engine. `MAP` and `ATM(psi)` must then be equal. Any difference goes straight into boost.
+
+---
+
+## 755. The front sensor has not drifted: within 0.2 AFR of the wideband in all 27 drives — **ANSWERS plan row 560; ADDS to items 513 and 701; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/front_sensor_by_month_trace.txt`. Script: `scripts/trace/drive_by_drive.py front`.
+
+* **Difference** 0.00 to +0.19 AFR from 28 May to 31 December, mostly 0.02 to 0.1, no trend. 31 December: +0.06.
+* **Good to know** because no code would report a drift in this tune (item 513).
