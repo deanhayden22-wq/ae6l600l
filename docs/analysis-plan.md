@@ -996,7 +996,7 @@ the journal on another model. About 3 hours.
 | 1248 | ✓ **Does knock come at the same hills on repeated roads?** — done 2027-01-02 (batch 99) | `docs/drive-routes.md`, `scripts/analysis/route_sort.py`, load rise of item 1224 | item 1248: not enough to say: 6 meet, 3.3 by chance |
 | 1249 | ✓ **The old open points that name none of fuel, timing, boost or throttle** — done 2027-01-02 (batch 99) | `scripts/trace/old_open_points.py --list left`, about 180 from before item 215 | item 1249: none |
 | 1250 | ✓ **Is the lean moment deeper in one tune than another?** — done 2027-01-02 (batch 99) | items 1229, 1238: 20.17 to 20.19f at equal rise, load, rpm and a warm engine | item 1250: cannot be told; differences under 1 point do not show, and the control failed |
-| 1251 | **Do the checks of batch 99 pass together, and do the pages agree?** (batch 99) | `scripts/trace/run_checks.py`, `docs/knock.md`, `docs/findings-for-the-tune.md` | one line that says what was run and passed |
+| 1251 | ✓ **Do the checks of batch 99 pass together, and do the pages agree?** — done 2027-01-02 (batch 99) | `scripts/trace/run_checks.py`, `docs/knock.md`, `docs/findings-for-the-tune.md` | item 1251: 9 scripts pass; the control of 1250 failed and is reported |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

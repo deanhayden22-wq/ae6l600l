@@ -17216,3 +17216,12 @@ Trace: `disassembly/analysis/lean_rise_by_tune_trace.txt`. Checks: `scripts/trac
 * **Differences between tunes:** -0.9 to +0.4 points; random sets of as many logs differ as much in 20 to 94 %.
 * **The control failed:** every second log against the rest differs by 0.6 to 0.8 points, which chance gives in 4 %. The cause was not looked for.
 * **So** a change of 1 point or less would not be seen. This is no proof that nothing changed.
+
+---
+
+## 1251. The checks of batch 99 pass together, except the control of item 1250, which failed and is reported — **CHECK OF THE CHECKS; ANSWERS plan row 1251; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/batch_99_checks_trace.txt`. Checks: `scripts/trace/run_checks.py` (9 scripts, all PASS).
+
+* **Run:** 9 scripts, all pass. The control of item 1250 failed and is printed as such.
+* **Pages:** `docs/knock.md`, `docs/findings-for-the-tune.md`.
