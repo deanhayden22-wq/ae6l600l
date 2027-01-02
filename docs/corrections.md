@@ -16802,3 +16802,15 @@ Trace: `disassembly/analysis/knock_by_day_trace.txt`. Checks: `scripts/trace/kno
 * **8-8:** 5 events for 1.4 expected, the only day that stands out, about what chance gives among 18.
 * **May and June** spread more (5-30, 6-5), with one-day tunes and leaks.
 * **So** a new tune can be judged by counting, without extra margin for the day.
+
+---
+
+## 1204. The knock baseline is down to the new level after half a second of fuel cut, but the flag comes up only if the signal then returns about four times as strong; flags end after 20 firings on average, 45 at most — **EMULATION WITH A MADE-UP SIGNAL; ANSWERS plan row 1204; ADDS to items 148 and 1200; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/baseline_in_a_cut_trace.txt`. Checks: `scripts/trace/emu_baseline_in_a_cut.py` (4, all PASS).
+
+* **Sinks quickly:** the full difference within 0.5 s.
+* **Threshold:** about 46 counts over the baseline. A signal that doubles raises almost no flag; four times as strong 1 to 16 in 30 firings; eight times 5 to 25.
+* **Over after** 20 firings on average, 45 at most: 0.23 and 0.52 s at 2600 rpm.
+* **So** the cause named in item 1200 is possible, not shown.
+* **To settle:** log `0xFFFF8138` and `0xFFFF8148` through some lifts and presses; 64 counts of rise would confirm it.
