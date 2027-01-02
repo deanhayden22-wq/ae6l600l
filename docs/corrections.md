@@ -16340,6 +16340,8 @@ Trace: `disassembly/analysis/after_shift_in_logs_trace.txt`. Script: `scripts/tr
 
 ## 712. After a repair P0101 and P0068 clear once the car has been driven under load and then idled; P2257 has to be erased — **ANSWERS plan row 517; COMPLETES item 702; 2027-01-02; SINGLE READER; EMULATION**
 
+> **P2257 never heals by itself,** lamp and code stay too: item 718.
+
 Trace: `disassembly/analysis/clears_after_repair_trace.txt`. Script: `scripts/trace/clears_after_repair.py`.
 
 | Code | What makes its test pass |
@@ -16432,3 +16434,18 @@ Trace: `disassembly/analysis/shift_pedal_down_trace.txt`. Script: `scripts/trace
 * **No code and no timing pull.**
 * **If boost falls slowly the cut lasts into the next gear.** The cell for that is "Rev Limit Fuel Resume (Boost)" (`0x0CC518`, stock value).
 * **Not in the program:** what it does to clutch and gearbox. Not a recommendation.
+
+---
+
+## 718. A mark without a new test result stays for good: P2257 never heals by itself, its lamp stays on until the codes are cleared — **ANSWERS plan row 523; COMPLETES item 712; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/kept_mark_ways_out_trace.txt`. Script: `scripts/trace/kept_mark_ways_out.py`.
+
+| After the fault is repaired | Mark that acts on the engine | Lamp | Stored code |
+|---|---|---|---|
+| test passes in every drive | gone in the next drive | off after 3 good drives | gone after 40 |
+| test gives no answer (always so for P2257) | stays | stays | stays |
+| "clear codes" | gone at once | off | gone |
+
+* **For the car:** after a repair behind P2257 use "clear codes". Until then wastegate duty stays 0 and boost at spring pressure (item 300).
+* **Not tried:** taking the battery off. A second memory chip holds a copy of the codes.
