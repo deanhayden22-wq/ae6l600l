@@ -16630,6 +16630,7 @@ Trace: `disassembly/analysis/new_ground_19g_trace.txt`. Checks: `scripts/trace/n
 
 Trace: `disassembly/analysis/mid_pedal_19g_trace.txt`. Checks: `scripts/trace/mid_pedal_19g.py` (9, all PASS).
 
+* **CORRECTED by item 1205:** the excess comes from the time after the press, not from this pedal range; at the same seconds after the press and load 9.6 FBKC events are expected, 11 seen.
 * **How often:** 14 s in an hour, mostly passing through on a press (0.4 s in the middle).
 * **Knock there since 20.18a:** 15 events in 365 s, 3.2 expected from the other driving under load; in 12 of 72 logs.
 * **When:** mostly 0.5 to 2 s after the press, while boost rises. **How bad:** single steps of 1.4°, none grew.
@@ -16765,6 +16766,7 @@ Trace: `disassembly/analysis/put_back_19g_trace.txt`. Checks: `scripts/trace/put
 
 Trace: `disassembly/analysis/knock_flag_trace.txt`. Checks: `scripts/trace/knock_flag.py` (4, all PASS).
 
+* **CORRECTED by item 1205:** this holds for light load. At load 1.0 and more the detector fires often in the blind time and FBKC steps bunch right after it; knock or noise is open there.
 * **How often:** 672 of 6,467 presses, about 30 times the steady rate.
 * **Not like knock:** 13 % at load 0.4 to 0.6 but 5 % over 1.1; 12 % with 8° of timing pulled, 10 % with none; 0.8 % over 3500 rpm.
 * **After a fuel cut** 14 to 15 %, without one 7 to 8 %: the baseline sinks while nothing burns (inferred).
@@ -16814,3 +16816,15 @@ Trace: `disassembly/analysis/baseline_in_a_cut_trace.txt`. Checks: `scripts/trac
 * **Over after** 20 firings on average, 45 at most: 0.23 and 0.52 s at 2600 rpm.
 * **So** the cause named in item 1200 is possible, not shown.
 * **To settle:** log `0xFFFF8138` and `0xFFFF8148` through some lifts and presses; 64 counts of rise would confirm it.
+
+---
+
+## 1205. FBKC is blind for 0.52 s after the pedal leaves closed, at every rpm, and right after that it takes ten times as many steps as later; this, not the pedal range, explains the knock of item 987 — **EMULATION AND CAR LOGS; ANSWERS plan row 1205; CORRECTS items 987 and 1200; ADDS to item 122; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/blind_time_after_press_trace.txt`. Checks: `scripts/trace/blind_time_after_press.py` (6, all PASS).
+
+* **Blind time:** 523 to 535 ms at 1600 to 4500 rpm, set by float `0x0D2AD4` (0.0156 per 8 ms), which also brings timing back from the coasting plateau. None if the pedal was a little open before.
+* **Right after it,** at load 1.0 and more: 15 steps a minute from 0.5 to 0.7 s, 6.8 to 1 s, 2.4 to 2 s, 1.6 later.
+* **More after a fuel cut:** 17 a minute, 27 after a cut of 1 s and more, 3 (two steps) without one.
+* **Item 987:** 11 events seen at 37 to 66 % pedal, 9.6 expected at the same seconds after the press and load. The pedal range is not special.
+* **Real knock or noise is open.** Log `0xFFFF8138`, `0xFFFF8148`, `0xFFFF8154` through some 20 lifts and presses.
