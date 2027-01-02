@@ -578,7 +578,7 @@ wrong answer. Import them; do not re-derive.
 | `scripts/mapping/reconcile_ram_labels.py` | Harvest and rank conflicting RAM-address label claims across the artifacts. Reports; does not adjudicate. |
 | `scripts/mapping/sync_import_java_labels.py` | Sync descriptor labels into `ImportAE5L600L.java`. Address-keyed, additive, idempotent. **Use this, not `update_import_java.py`** (insert-only, would duplicate every label). |
 | `scripts/mapping/dedupe_import_java_labels.py` | Resolve addresses carrying two `desc_*` labels. |
-| `scripts/liveview/` | **Live view**: gauges, live cell on any ROM table, CSV recording, from the car over CAN (OpenPort) or replaying a log. Reads only over CAN; the only writes are the three K-line ECU adjustments (timing retard, idle A/C off/on), allow-listed in the bridge itself. Searchable channel picker built from `logs/logcfg.txt` + RomRaider's logger def, with ECU support read from the ROM's 0xAA info block (0x0D97ED). See its `README.md`. Not yet tested on the car. |
+| `scripts/liveview/` | **Live view**: gauges, live cell on any ROM table, CSV recording, from the car over CAN (OpenPort) or replaying a log. Reads only over CAN; the only writes are the three K-line ECU adjustments (timing retard, idle A/C off/on) and the 4-byte kept-memory test of `keep_test.py`, allow-listed in the bridge itself. Searchable channel picker built from `logs/logcfg.txt` + RomRaider's logger def, with ECU support read from the ROM's 0xAA info block (0x0D97ED). See its `README.md`. Not yet tested on the car. |
 | `scripts/rom_checksum.py` | Validate the checksum table exactly as the ECU does (`0x01002A`); `--fix OUT` writes a repaired copy, never in place. Proven on all 19 bins + mutation controls (`--selftest`). |
 | `scripts/rom_allocation.py` | The ROM/RAM allocation registry `docs/allocation.json`: `--audit` proves every off-table byte in a bin is claimed, `--free` lists free ROM, `--check-claims` tests a new patch's ranges. |
 | `scripts/patch_lint.py` | Flash-safety gates 1-5 (diff whitelist, checksum, never-touch, SH-2E legality, calling convention). `--live` lints the two patches on the car from `docs/patch-specs/`. |
@@ -664,6 +664,8 @@ completes the switching-off of the rear-O2 fuel trim -- open-holes item 9):
    (the patch offset reaches both; item 108). The whole latch freezes while byte `0xFFFF8EDC` != 0 —
    "woken by the timer", never 1 in a drive (items 266, 269, 281).
    See [`docs/rev-limit-patch.md`](docs/rev-limit-patch.md).
+
+A third, **valet mode**, is built but not on the car: `scripts/patchbuild/valet_mode.py`, [`docs/plans/valet-limiter.md`](docs/plans/valet-limiter.md).
 
 > When diffing revs, do **not** filter to code-classified regions only. Injected
 > code lives in `rom_hole` (0xFF) space by definition, and will be missed.

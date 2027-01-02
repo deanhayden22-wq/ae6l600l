@@ -94,166 +94,151 @@ def launch_oracle(rom, p):
     return {0xFFFF7CB9: stage(0x0CC500, 0x0CC504), 0xFFFF7CBA: stage(0x0CC510, 0x0CC514)}
 
 
-# ------------------------------------------------------------------ valet limiter
-# Written from docs/plans/valet-limiter.md (Design, Activation, Acceptance criteria).
-#   ON  <=> state+0 == 0xA5 AND state+1 == 0x5A; anything else is OFF.
-#   ON  : offset = max(launch offset, [0xCC500] - VALET_LIMIT)   (LIVE)
-#         offset = launch offset                                 (SHADOW: limiter unchanged)
-#         state+3 = 1 in both; OFF: state+3 = 0
-#   hold: CANCEL pressed AND speed < MAX_SPEED AND not latched -> counter += 1 per host call;
-#         at HOLD_TICKS -> toggle (OFF/garbage -> A5 5A, ON -> 00 00), latch, counter = 0.
-#         released -> latch = 0, counter = 0.  moving while pressed -> counter = 0, latch kept.
-# Placeholders are taken from the build script, so the oracle follows a settled value.
-def _valet_build():
-    sys.path.insert(0, os.path.join(HERE, 'patchbuild'))
-    import valet_limiter as V
-    return V
-
-
-def valet_grid(mode):
-    g = dict(LAUNCH_GRID)
-    g['flag'] = ['on', 'off', 'a500', 'ffff']
-    return g
-
-
-VALET_FLAGS = {'on': (0xA5, 0x5A), 'off': (0, 0), 'a500': (0xA5, 0x00), 'ffff': (0xFF, 0xFF)}
+# ------------------------------------------------------------------ valet mode
+# Written from docs/plans/valet-limiter.md (section "The build"), not from the patch source.
+#   REV  : valet in force AND launch offset > 0 -> the cut comes at 3000 rpm; else exactly launch control.
+#   TICK : valet_model() below is the whole rule, one step per 8 ms call.
+V_STATE, V_WORK, V_ON, V_OFF, V_HOLD = 0xFFFF3FD0, 0xFFFFB740, 0x56A7E701, 0x0FF50FF5, 625
+V_BTN, V_IGN, V_SPEED = 0xFFFF5FD6, 0xFFFF65BD, 0xFFFF65FC
+V_STOCK4 = (0xFFFF5DB5, 0xFFFF5DB6, 0xFFFF5DB7, 0xFFFF5D7D)          # what 0x015C14 clears
+V_GRID = dict(LAUNCH_GRID, rpm=[2979.0, 2980.0, 2990.0, 2999.9, 3000.0, 3999.9, 4000.0, 6690.0, 6700.0], mode=[0, 1, 2, 255])
 
 
 def valet_setup(emu, p):
-    V = _valet_build()
     launch_setup(emu, p)
-    st = V.PLACEHOLDERS['STATE'][0]
-    a, b = VALET_FLAGS[p['flag']]
-    for i, v in enumerate((a, b, 0, 0)):
-        emu.ram_u8(st + i, v)
-    emu.ram_f32(st + 4, 0.0)
-    emu.ram_u8(V.PLACEHOLDERS['BUTTON'][0], 0)
+    emu.ram_u8(V_WORK, p['mode'])
 
 
-def valet_oracle_for(mode):
-    def oracle(rom, p):
-        V = _valet_build()
-        st = V.PLACEHOLDERS['STATE'][0]
-        want = dict(launch_oracle(rom, p))          # what launch alone would do
-        on = p['flag'] == 'on'
-        if on and mode == 'live':
-            thr, spd = f32(rom, 0x0F104C), r32(_speed(rom, p))
-            if p['flag_65d0'] == 1:
-                loff = f32(rom, 0x0F1050) if thr > spd else f32(rom, 0x0F1054)
-            else:
-                loff = 0.0 if spd > thr else f32(rom, 0x0F1050)
-            voff = r32(f32(rom, 0x0CC500) - V.VALET_LIMIT)
-            eff = r32(r32(p['rpm']) + r32(max(loff, voff)))
+def valet_oracle(rom, p):
+    thr, spd = f32(rom, 0x0F104C), r32(_speed(rom, p))
+    if p['flag_65d0'] == 1:
+        off = f32(rom, 0x0F1050) if thr > spd else f32(rom, 0x0F1054)
+    else:
+        off = f32(rom, 0x0F1048) if spd > thr else f32(rom, 0x0F1050)
+    if p['mode'] != 1 or off <= 0:
+        return dict(launch_oracle(rom, p))
+    eff = r32(r32(p['rpm']) + r32(f32(rom, 0x0CC500) - 3000.0))
 
-            def stage(cut, res):
-                if eff >= f32(rom, cut):
-                    return 1
-                if eff < f32(rom, res):
-                    return 0
-                return p['prior']
-            want = {0xFFFF7CB9: stage(0x0CC500, 0x0CC504), 0xFFFF7CBA: stage(0x0CC510, 0x0CC514)}
-        want[st + 3] = 1 if on else 0
-        want[st + 2] = 0                             # button up: latch cleared
-        return want
-    return oracle
+    def stage(cut, res):
+        return 1 if eff >= f32(rom, cut) else 0 if eff < f32(rom, res) else p['prior']
+    return {0xFFFF7CB9: stage(0x0CC500, 0x0CC504), 0xFFFF7CBA: stage(0x0CC510, 0x0CC514)}
 
 
-def valet_sequences(rom, mode):
-    """Multi-call hold tests on one persistent RAM. Returns failure strings."""
-    V = _valet_build()
-    st, btn, n = V.PLACEHOLDERS['STATE'][0], V.PLACEHOLDERS['BUTTON'][0], int(V.PLACEHOLDERS['HOLD_TICKS'][0])
+def _u32(emu, a):
+    return int.from_bytes(bytes(emu.read_u8(a + i) for i in range(4)), 'big')
+
+
+def _put32(emu, a, v):
+    for i, b in enumerate(v.to_bytes(4, 'big')):
+        emu.ram_u8(a + i, b)
+
+
+class ValetModel:
+    def __init__(s, word, comp):
+        s.word, s.comp, s.force, s.armed, s.count, s.first = word, comp, 0, 0, 0, True
+
+    def says(s):
+        good = s.word ^ s.comp == 0xFFFFFFFF
+        return 1 if good and s.word == V_ON else 0 if good and s.word == V_OFF else 2
+
+    def step(s, btn, ign, speed):
+        still = speed < 1.0
+        if not ign:
+            s.armed = s.count = 0
+        elif not btn:
+            s.armed, s.count = 1, 0
+        elif not still or not s.armed:
+            s.armed = s.count = 0
+        else:
+            s.count += 1
+            if s.count == V_HOLD:
+                s.word = V_OFF if s.says() == 1 else V_ON
+                s.comp, s.armed, s.count = s.word ^ 0xFFFFFFFF, 0, 0
+        if s.first or still:
+            s.force = int(s.says() == 1)
+        s.first = False
+
+
+def valet_sequences(rom):
+    """TICK against the model over whole button histories, each from a fresh start. Returns failure strings."""
+    import random
+    tick = struct.unpack_from('>I', rom, 0x0144F0)[0]
     fails = []
+    ok = lambda v: (v, v ^ 0xFFFFFFFF)
+    H = V_HOLD
 
-    def fresh(flag='off'):
-        emu = E.Emu(rom)
-        launch_setup(emu, {'rpm': 3000.0, 'speed': 0.0, 'flag_65d0': 0, 'prior': 0, 'path': 'A'})
-        a, b = VALET_FLAGS[flag]
-        for i, v in enumerate((a, b, 0, 0)):
-            emu.ram_u8(st + i, v)
-        emu.ram_f32(st + 4, 0.0)
-        emu.ram_u8(btn, 0)
-        for other in (0xFFFF5FC1, 0xFFFF5FC2, 0xFFFF5FC3, 0xFFFF5FD5, 0xFFFF5FD6):
-            if other != btn:
-                emu.ram_u8(other, 0)
-        return emu
-
-    def tick(emu, pressed, speed=0.0, other=None):
-        emu.ram_u8(btn, 1 if pressed else 0)
-        if other:
-            emu.ram_u8(other, 1)
-        emu.ram_f32(0xFFFF65FC, speed)
-        emu.call(0x03B668, stop_at={0x03D2FC})
-
-    def flag(emu):
-        return 'on' if (emu.read_u8(st), emu.read_u8(st + 1)) == (0xA5, 0x5A) else 'off'
-
-    def check(cond, what):
-        if not cond:
-            fails.append(what)
-
-    emu = fresh()
-    for _ in range(n - 1):
-        tick(emu, True)
-    check(flag(emu) == 'off', f'toggled before {n} ticks')
-    tick(emu, True)
-    check(flag(emu) == 'on', f'did not toggle ON at tick {n}')
-    for _ in range(3 * n):
-        tick(emu, True)
-    check(flag(emu) == 'on', 'toggled again while still held (latch)')
-    tick(emu, False)
-    check(emu.read_u8(st + 2) == 0, 'latch not cleared on release')
-    for _ in range(n):
-        tick(emu, True)
-    check(flag(emu) == 'off', 'second hold did not toggle OFF')
-    emu = fresh()
-    for _ in range(n // 2):
-        tick(emu, True)
-    tick(emu, True, speed=5.0)
-    for _ in range(n // 2 + 1):
-        tick(emu, True)
-    check(flag(emu) == 'off', 'speed > MAX_SPEED mid-hold did not restart the count')
-    emu = fresh()
-    for _ in range(3 * n):
-        tick(emu, True, speed=20.0)
-    check(flag(emu) == 'off', 'toggled while moving')
-    emu = fresh('a500')
-    for _ in range(n):
-        tick(emu, True)
-    check(flag(emu) == 'on', 'garbage flag + hold did not become ON')
-    emu = fresh()
-    for _ in range(2 * n):
-        tick(emu, False, other=0xFFFF5FC2 if btn != 0xFFFF5FC2 else 0xFFFF5FC3)
-    check(flag(emu) == 'off', 'another cruise button toggled valet')
-    emu = fresh('on')                                  # ON survives: a new Emu = a "warm start" of RAM
-    tick(emu, False, speed=0.0)
-    check(flag(emu) == 'on' and emu.read_u8(st + 3) == 1, 'ON state not honoured on a later call')
+    def play(name, kept, script, want=None):
+        emu, m = E.Emu(rom), ValetModel(*kept)
+        _put32(emu, V_STATE, kept[0]); _put32(emu, V_STATE + 4, kept[1])
+        for i in range(8):
+            emu.ram_u8(V_WORK + i, 0)
+        for a in V_STOCK4:
+            emu.ram_u8(a, 0x55)
+        n = 0
+        for calls, btn, ign, speed in script:
+            emu.ram_u8(V_BTN, btn); emu.ram_u8(V_IGN, ign); emu.ram_f32(V_SPEED, speed)
+            for _ in range(calls):
+                n += 1
+                emu.call(tick)
+                m.step(btn == 1, ign == 1, speed)
+                got = (_u32(emu, V_STATE), _u32(emu, V_STATE + 4), [emu.read_u8(V_WORK + i) for i in range(4)],
+                       emu.read_u8(V_WORK + 4) << 8 | emu.read_u8(V_WORK + 5), [emu.read_u8(a) for a in V_STOCK4])
+                exp = (m.word, m.comp, [m.force, m.armed, m.says(), 1], m.count, [3 if m.force else 0, 0, 0, 0])
+                if got != exp:
+                    fails.append(f'{name}: call {n}: {got} expected {exp}'); return
+        mine = {*range(V_STATE, V_STATE + 8), *range(V_WORK, V_WORK + 8), *V_STOCK4}
+        stray = [hex(a) for a in sorted(emu.writes) if a not in mine]
+        if stray:
+            fails.append(f'{name}: stray writes {stray[:6]}')
+        if emu.uninit_reads:
+            fails.append(f'{name}: reads RAM nobody set {[hex(a) for a in emu.uninit_reads]}')
+        if want is not None and m.force != want:
+            fails.append(f'{name}: ends with valet {m.force}, wanted {want}')
+    up, off, on = (3, 0, 1, 0.0), ok(V_OFF), ok(V_ON)
+    play('4.99 s is not enough', off, [up, (H - 1, 1, 1, 0.0), up], 0)
+    play('5.0 s turns it on, holding on does not turn it off', off, [up, (2 * H + 5, 1, 1, 0.0), up], 1)
+    play('a second hold turns it off', off, [up, (H, 1, 1, 0.0), up, (H, 1, 1, 0.0), up], 0)
+    play('first use after a flash', (0, 0), [up, (H, 1, 1, 0.0)], 1)
+    play('moving', off, [(3, 0, 1, 30.0), (H + 9, 1, 1, 30.0)], 0)
+    play('pressed moving, then stopped', off, [(3, 0, 1, 30.0), (9, 1, 1, 30.0), (H + 9, 1, 1, 0.0)], 0)
+    play('rolls off during the hold', off, [up, (H - 5, 1, 1, 0.0), (1, 1, 1, 1.0), (H + 9, 1, 1, 0.0)], 0)
+    play('held since the key went on (shorted wire)', on, [(H + 9, 1, 1, 0.0)], 1)
+    play('key off with the wire at 0 V', on, [up, (H + 9, 1, 0, 0.0)], 1)
+    play('key off during the hold, back on', on, [up, (H - 5, 1, 1, 0.0), (3, 1, 0, 0.0), (H + 9, 1, 1, 0.0)], 1)
+    for name, k in {'zeros': (0, 0), 'ones': (0xFFFFFFFF, 0xFFFFFFFF), 'word without complement': (V_ON, 0), 'half a write to on': (V_OFF, V_ON ^ 0xFFFFFFFF),
+                    'half a write to off': (V_ON, V_OFF ^ 0xFFFFFFFF), 'one bit': (V_ON ^ 1, V_ON ^ 0xFFFFFFFF), 'good complement, unknown word': ok(0x12345678)}.items():
+        play(f'kept word {name}', k, [up], 0)
+    play('kept on', on, [up], 1)
+    play('kept on, first pass while rolling', on, [(3, 0, 1, 60.0)], 1)
+    for seed in range(6):
+        r = random.Random(seed)
+        play(f'random {seed}', r.choice([on, off, (0, 0)]),
+             [(r.choice([1, 2, 30, H - 1, H, H + 1]), r.choice([0, 1, 1, 1]), r.choice([0, 1, 1, 1, 1, 1]), r.choice([0.0, 0.0, 0.0, 0.999, 1.0, 50.0])) for _ in range(12)])
+    # the word goes bad while driving: what is in force stays until the car stops
+    emu = E.Emu(rom)
+    _put32(emu, V_STATE, V_ON); _put32(emu, V_STATE + 4, V_ON ^ 0xFFFFFFFF)
+    for i in range(8):
+        emu.ram_u8(V_WORK + i, 0)
+    emu.ram_u8(V_BTN, 0); emu.ram_u8(V_IGN, 1)
+    seen = []
+    for speed, word in ((0.0, V_ON), (50.0, V_ON), (50.0, 0), (0.0, 0)):
+        emu.ram_f32(V_SPEED, speed); _put32(emu, V_STATE, word); emu.call(tick); seen.append(emu.read_u8(V_STOCK4[0]))
+    if seen != [3, 3, 3, 0]:
+        fails.append(f'mode while moving: {seen}, wanted [3, 3, 3, 0]')
     return fails
-
-
-def valet_entry(mode):
-    V = _valet_build()
-    st = V.PLACEHOLDERS['STATE'][0]
-    return dict(entry=0x03B668, stop_at={0x03D2FC}, grid=valet_grid(mode), setup=valet_setup,
-                oracle=valet_oracle_for(mode), outputs={0xFFFF7CB8, 0xFFFF7CB9, 0xFFFF7CBA} | set(range(st, st + 8)),
-                sequences=lambda rom: valet_sequences(rom, mode))
 
 
 ORACLES = {
     'launch_control': dict(entry=0x03B668, stop_at={0x03D2FC}, grid=LAUNCH_GRID,
                            setup=launch_setup, oracle=launch_oracle,
                            outputs={0xFFFF7CB8, 0xFFFF7CB9, 0xFFFF7CBA}),
-    'valet_limiter@live': 'valet:live',
-    'valet_limiter@shadow': 'valet:shadow',
+    'valet_mode': dict(entry=0x03B668, stop_at={0x03D2FC}, grid=V_GRID, setup=valet_setup, oracle=valet_oracle,
+                       outputs={0xFFFF7CB8, 0xFFFF7CB9, 0xFFFF7CBA}, sequences=valet_sequences),
 }
 
 
-def oracle_for(key):
-    o = ORACLES[key]
-    return valet_entry(o.split(':')[1]) if isinstance(o, str) else o
-
-
 def run(spec_id, rom, verbose=False):
-    o = oracle_for(spec_id)
+    o = ORACLES[spec_id]
     keys = list(o['grid'])
     fails, n, uninit, notes = [], 0, set(), set()
     for vals in itertools.product(*(o['grid'][k] for k in keys)):
