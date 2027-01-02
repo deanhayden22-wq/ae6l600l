@@ -17029,7 +17029,7 @@ Trace: `disassembly/analysis/rising_load_everywhere_trace.txt`. Checks: `scripts
 
 * **All driving:** 0.55 knocks a minute with load not rising, 2.4 when it rises by over 0.1 in 0.28 s; x 2.5 at equal place, rpm and tune (1.2 to 5.2).
 * **After a press:** x 3.9, at equal rise x 2.0 (0.7 to 5.3, 9 steps).
-* **After a gear change:** x 2.3 either way; 10 of 14 steps came with load not rising. A cause of its own (item 964).
+* **After a gear change:** x 2.3 either way; 10 of 14 steps came with load not rising. A cause of its own (item 964): the cam map of 20.18, changed since (item 1245).
 * **20.18 against 20.18a to c:** x 4.4 rising, x 6.2 not rising, ranges too wide to prove anything here.
 
 ---
@@ -17166,3 +17166,13 @@ Trace: `disassembly/analysis/window_b_in_logs_trace.txt`. Checks: `scripts/trace
 * **Where 438 and 0 differ** (17 s in seven starts): logged timing 0.4 degrees off with 438, 6.0 with 0.
 * **Clearest:** 11-20 at 104 F 0.2 against 6.8, 12-9 at 79 F 0.2 against 3.5.
 * **Three warmer starts** fit neither value and decide nothing.
+
+---
+
+## 1245. Knock after a gear change with load not rising was mostly tune 20.18: 7 steps in 1.2 minutes, 3 in 5.4 since; the intake cam was moving forward before it — **CAR LOGS; ANSWERS plan row 1245; EXPLAINS the open point of item 1228; SUPPORTS items 964 and 968; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/shift_knock_no_rise_trace.txt`. Checks: `scripts/trace/shift_knock_no_rise.py` (2, all PASS).
+
+* **By tune:** 20.18 7 steps in 1.2 minutes; all since 3 in 5.4.
+* **Different before the knock:** the intake cam had moved further forward in 0.5 s (chance 1 %, 13 figures looked at). Nothing else.
+* **So** it is the cam map of 20.18, changed in 20.18a. Nothing to do now.
