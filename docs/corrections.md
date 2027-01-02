@@ -16309,3 +16309,14 @@ Trace: `disassembly/analysis/knock_moments_trace.txt`. Checks: `scripts/trace/kn
 * **Timing is not the reason:** it is 1.1° lower after a shift.
 * **Probably real knock:** 20.18 has 2.1 times as many of them, as it has in steady driving.
 * **For comparing tunes:** count knocks after shifts apart.
+
+---
+
+## 962. No temperature makes this engine knock more for certain: coolant 170 to 195 F is average, over 195 F gives twice as many, but nearly all in 20.18; intake air makes no difference — **CAR LOGS; ANSWERS plan row 762; ADDS to items 552 and 931; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/knock_and_heat_trace.txt`. Checks: `scripts/trace/knock_and_heat.py` (5, all PASS).
+
+* **Coolant 170 to 195 °F:** average. **Over 195 °F:** 2.1 times (1.3 to 3.5), nearly all in 20.18; without it 1.6 (0.2 to 2.8).
+* **Warming up:** 150 to 170 °F 2.5 times and the first minute 2.0 times, both with ranges that include no effect.
+* **Intake air:** no effect from under 60 to over 110 °F.
+* **Not seen:** boost with coolant under 120 °F.
