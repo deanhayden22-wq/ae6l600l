@@ -1,0 +1,43 @@
+====================================================================================================================
+HOW MUCH KNOCK DOES ONE DEGREE OF TIMING OR CAM BRING?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 88 row 766, corrections item 966)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Tune steps were used as experiments. For each row of the logs before and after a step both maps were read at its rpm and load, so the change at that point is known. A first try compared rows inside one tune; it said more timing goes with fewer knocks. That is no measure of a cause, as the ECU itself moves the timing there, and was dropped.
+Builds on      : items 557, 931, 964, 968
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 766): a rate per degree, to weigh an edit before it is driven
+
+CAM: ABOUT 1.2 TIMES PER DEGREE OR MORE, ABOVE ABOUT 15 DEGREES. TIMING: THE LOGS CANNOT SAY.
+  1. CAM DOWN, 20.18 to 20.18a, knocks per 1000 rows over 12 psi absolute:
+       12 degrees less   4.23 to 0.43   (27 and 6 knocks)     ten times fewer
+        9 degrees less   2.56 to 0.48   (44 and 17)           five times fewer
+        6 degrees less   0.63 to 0.51   (7 and 17)            no clear change
+        no change        0.00 to 0.66   (0 and 5)
+     Taken as they are, 12 and 9 degrees give x 1.2 for each degree. Allowing for what changed everywhere: x 1.53 (1.18 to 2.23).
+  2. CAM UP 2 TO 4, 20.19c to 20.19e: 0.28 to 0.39 (11 and 21 knocks) where the cam went up, 0.66 to 0.58 where it did not. x 1.40 per degree, but the range is 0.87 to 2.43, so it is no proof.
+  3. BASE TIMING: only 20.18a to 20.19 changed it at points that were driven, by one degree and with 3 knocks in those cells. No rate can be had (range 0 to 7.9).
+
+FOR WEIGHING AN EDIT: count on 20 % more knock for each degree of cam added at 1800 to 3200 rpm and load 0.85 to 1.35, up to 50 %. Four degrees then double it at least. From today's 0.4 per 1000 rows that is still few.
+FOR TIMING: to learn its rate, change timing alone by 2 degrees or more in cells that are driven daily, and drive both for 5 hours.
+OBSERVED: logs and bins. The method was tried on planted rates: right on average, but with as few knocks as here one try scatters by 15 %.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/knock_per_degree.py)
+====================================================================================================================
+       knocks per 1000 rows before and after, by change of the map at that rpm and load (knocks)
+    D1 PASS 20.18 to 20.18a, cam: one degree more x 1.53 (1.18 to 2.23);  -12 deg 4.23 to 0.43 (27 and 6); -9 deg 2.56 to 0.48 (44 and 17); -6 deg 0.63 to 0.51 (7 and 17); +0 deg 0.00 to 0.66 (0 and 5)
+    D2 PASS 20.19c to 20.19e, cam: one degree more x 1.40 (0.87 to 2.43);  +0 deg 0.66 to 0.58 (15 and 16); +3 deg 0.28 to 0.39 (11 and 21)
+    D3 PASS 20.18a to 20.19, base timing: one degree more x 1.27 (0.00 to 7.88);  -1 deg 1.01 to 0.39 (2 and 1); +0 deg 0.47 to 0.37 (43 and 21)
+    D4 PASS planted x 1.22 for each degree, 8 times: found 1.22 with many knocks (spread 0.02), 1.30 with as few as in the logs (spread 0.14)
+    D5 PASS control, 20.18a in two halves: x 0.66 (0.26 to 1.65)
+    D6 PASS inside one cell of one tune the timing before a knock is -0.12 (0.05) degrees against the other rows: no sign that more timing brings knock, and no proof against it
+    ALL PASS 6
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

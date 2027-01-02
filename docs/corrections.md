@@ -16444,3 +16444,15 @@ Trace: `disassembly/analysis/lines_together_trace.txt`. Checks: `scripts/check_l
 * **Keep both sides** in corrections, plan and `decoded_labels.json`.
 * **Make again, do not join:** the two Ghidra scripts (`sync_decoded_labels.py --apply`), census, verification status.
 * **Not done:** no merge, and no `check.sh` on the joined state.
+
+---
+
+## 966. One degree more intake cam brings at least 1.2 times the knock where the map is over about 15 degrees (20.18 to 20.18a); for timing the logs hold no usable step — **CAR LOGS AND BINS; ANSWERS plan row 766 for the cam; OPEN for timing; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/knock_per_degree_trace.txt`. Checks: `scripts/trace/knock_per_degree.py` (6, all PASS).
+
+* **Cam, 20.18 to 20.18a, knocks per 1000 rows:** 12° less 4.23 to 0.43, 9° less 2.56 to 0.48, 6° less 0.63 to 0.51.
+* **Rate:** ×1.2 per degree taken as it is; ×1.53 (1.18 to 2.23) when what changed everywhere is allowed for.
+* **20.19e, 2 to 4° more cam:** 0.28 to 0.39, where the cam did not change 0.66 to 0.58. Points the same way, no proof (×1.40, 0.87 to 2.43).
+* **Timing:** no tune step changed base timing enough at points that are driven. To learn it: change timing alone by 2° or more and drive both for 5 hours.
+* **Trap:** inside one tune less timing goes with more knock, because the ECU moves the timing itself. Do not read a rate from that.
