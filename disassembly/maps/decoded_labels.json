@@ -40242,10 +40242,10 @@
    "address": "0x08070E",
    "kind": "function",
    "name": "p0137_step",
-   "comment": "P0137 low-voltage test (record 41, switched off in every bin): settle timers, zone bits, verdict. (item 329)",
-   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
-   "item": 329,
-   "cluster": "rear_sensor_response",
+   "comment": "P0137 low-voltage test (record 41; on in stock, off in every tuned bin): settle timers, zone bits, verdict. (item 1144)",
+   "trace": "disassembly/analysis/unrun_last_trace.txt",
+   "item": 1144,
+   "cluster": "unrun_last",
    "decoded_name": "p0137_step"
   },
   {
@@ -40341,12 +40341,12 @@
   {
    "address": "0x081038",
    "kind": "function",
-   "name": "p0140_low_arm",
-   "comment": "Arms the \"goes low\" half after a long enough lean cut that began over 1600 rpm. (item 329)",
-   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
-   "item": 329,
-   "cluster": "rear_sensor_response",
-   "decoded_name": "p0140_low_arm"
+   "name": "p0140_highest_arm",
+   "comment": "Arms the half that wants the rear voltage to reach 0.55 V, after a long enough lean cut that began over 1600 rpm. (item 1144)",
+   "trace": "disassembly/analysis/unrun_last_trace.txt",
+   "item": 1144,
+   "cluster": "unrun_last",
+   "decoded_name": "p0140_highest_arm"
   },
   {
    "address": "0x0810F6",
@@ -40361,22 +40361,22 @@
   {
    "address": "0x081120",
    "kind": "function",
-   "name": "p0140_low_verdict",
-   "comment": "Lowest rear voltage of the cut against the limit; keeps the value. (item 329)",
-   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
-   "item": 329,
-   "cluster": "rear_sensor_response",
-   "decoded_name": "p0140_low_verdict"
+   "name": "p0140_highest_verdict",
+   "comment": "Highest rear voltage [A3E4] under 0.55 V = bad; keeps the value. (item 1144)",
+   "trace": "disassembly/analysis/unrun_last_trace.txt",
+   "item": 1144,
+   "cluster": "unrun_last",
+   "decoded_name": "p0140_highest_verdict"
   },
   {
    "address": "0x08138A",
    "kind": "function",
-   "name": "p0140_high_arm",
-   "comment": "Same arming for the \"goes high\" half. (item 329)",
-   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
-   "item": 329,
-   "cluster": "rear_sensor_response",
-   "decoded_name": "p0140_high_arm"
+   "name": "p0140_lowest_arm",
+   "comment": "Same arming for the half that wants the rear voltage to fall to 0.15 V. (item 1144)",
+   "trace": "disassembly/analysis/unrun_last_trace.txt",
+   "item": 1144,
+   "cluster": "unrun_last",
+   "decoded_name": "p0140_lowest_arm"
   },
   {
    "address": "0x08143E",
@@ -40391,21 +40391,21 @@
   {
    "address": "0x081468",
    "kind": "function",
-   "name": "p0140_high_verdict",
-   "comment": "Highest rear voltage against the limit; keeps the value. (item 329)",
-   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
-   "item": 329,
-   "cluster": "rear_sensor_response",
-   "decoded_name": "p0140_high_verdict"
+   "name": "p0140_lowest_verdict",
+   "comment": "Lowest rear voltage [A3E8] over 0.15 V = bad; keeps the value. (item 1144)",
+   "trace": "disassembly/analysis/unrun_last_trace.txt",
+   "item": 1144,
+   "cluster": "unrun_last",
+   "decoded_name": "p0140_lowest_verdict"
   },
   {
    "address": "0x0815B4",
    "kind": "function",
    "name": "p0140_report",
-   "comment": "Sets or clears record 114 (P0140, switched off in every bin) from the two halves. (item 329)",
-   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
-   "item": 329,
-   "cluster": "rear_sensor_response",
+   "comment": "Sets or clears record 114 (P0140; on in stock, off in every tuned bin) from the two halves. (item 1144)",
+   "trace": "disassembly/analysis/unrun_last_trace.txt",
+   "item": 1144,
+   "cluster": "unrun_last",
    "decoded_name": "p0140_report"
   },
   {

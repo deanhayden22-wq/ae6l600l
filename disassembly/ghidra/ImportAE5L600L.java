@@ -17114,8 +17114,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] reports the P0138 result. (item 440) Trace: names_for_traced_functions_trace.txt "
             + "(corrections item 440).");
         count += labelComment(0x0008070EL, "p0137_step",
-            "[DECODED] P0137 low-voltage test (record 41, switched off in every bin): settle timers, zone "
-            + "bits, verdict. (item 329) Trace: rear_sensor_response_trace.txt (corrections item 329).");
+            "[DECODED] P0137 low-voltage test (record 41; on in stock, off in every tuned bin): settle "
+            + "timers, zone bits, verdict. (item 1144) Trace: unrun_last_trace.txt (corrections item 1144).");
         count += labelComment(0x000807F0L, "p0137_since_cut_timer",
             "[DECODED] [A3B4]: 64 ms passes since the last fuel cut ended. (item 329) Trace: "
             + "rear_sensor_response_trace.txt (corrections item 329).");
@@ -17186,30 +17186,30 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00080E92L, "p0140_enable_A3FA",
             "[DECODED] Byte [A3FA] = 1 after 3125 passes of the record-114 (P0140) preconditions, incl. u16 "
             + "[9FA8] < 65535. Trace: misfire_signal_writer_trace.txt (corrections item 143).");
-        count += labelComment(0x00081038L, "p0140_low_arm",
-            "[DECODED] Arms the \"goes low\" half after a long enough lean cut that began over 1600 rpm. (item "
-            + "329) Trace: rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00081038L, "p0140_highest_arm",
+            "[DECODED] Arms the half that wants the rear voltage to reach 0.55 V, after a long enough lean "
+            + "cut that began over 1600 rpm. (item 1144) Trace: unrun_last_trace.txt (corrections item 1144).");
         count += labelComment(0x000810F6L, "p0140_low_ready",
             "[DECODED] Ready once the wanted number of cuts was seen. (item 329) Trace: "
             + "rear_sensor_response_trace.txt (corrections item 329).");
-        count += labelComment(0x00081120L, "p0140_low_verdict",
-            "[DECODED] Lowest rear voltage of the cut against the limit; keeps the value. (item 329) Trace: "
-            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00081120L, "p0140_highest_verdict",
+            "[DECODED] Highest rear voltage [A3E4] under 0.55 V = bad; keeps the value. (item 1144) Trace: "
+            + "unrun_last_trace.txt (corrections item 1144).");
         count += labelComment(0x00081240L, "p0140_enable_A3FB",
             "[DECODED] Twin of 0x080E92: byte [A3FB], count [A3EE]. Trace: misfire_signal_writer_trace.txt "
             + "(corrections item 143).");
-        count += labelComment(0x0008138AL, "p0140_high_arm",
-            "[DECODED] Same arming for the \"goes high\" half. (item 329) Trace: rear_sensor_response_trace.txt "
-            + "(corrections item 329).");
+        count += labelComment(0x0008138AL, "p0140_lowest_arm",
+            "[DECODED] Same arming for the half that wants the rear voltage to fall to 0.15 V. (item 1144) "
+            + "Trace: unrun_last_trace.txt (corrections item 1144).");
         count += labelComment(0x0008143EL, "p0140_high_ready",
             "[DECODED] Ready flag of that half. (item 329) Trace: rear_sensor_response_trace.txt (corrections "
             + "item 329).");
-        count += labelComment(0x00081468L, "p0140_high_verdict",
-            "[DECODED] Highest rear voltage against the limit; keeps the value. (item 329) Trace: "
-            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00081468L, "p0140_lowest_verdict",
+            "[DECODED] Lowest rear voltage [A3E8] over 0.15 V = bad; keeps the value. (item 1144) Trace: "
+            + "unrun_last_trace.txt (corrections item 1144).");
         count += labelComment(0x000815B4L, "p0140_report",
-            "[DECODED] Sets or clears record 114 (P0140, switched off in every bin) from the two halves. "
-            + "(item 329) Trace: rear_sensor_response_trace.txt (corrections item 329).");
+            "[DECODED] Sets or clears record 114 (P0140; on in stock, off in every tuned bin) from the two "
+            + "halves. (item 1144) Trace: unrun_last_trace.txt (corrections item 1144).");
         count += labelComment(0x00081608L, "p0140_service",
             "[DECODED] Service-mode version of the test. (item 329) Trace: rear_sensor_response_trace.txt "
             + "(corrections item 329).");

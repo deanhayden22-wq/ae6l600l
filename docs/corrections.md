@@ -16869,3 +16869,14 @@ Trace: `disassembly/analysis/front_test_in_logs_trace.txt`. Checks: `scripts/tra
 * **The front sensor is healthy:** it turns about 60 ms after the fuel step, unchanged from July to 31 December. The code needs about 300 ms (item 1137). Rows are 40 ms apart, so read 60 ms as "one or two rows".
 * **No special drive or read is needed.** `0xFFFF2438` would only repeat this.
 * Inferred: the test finishes, because a long drive shows one run and no more. No log holds the verdict itself.
+
+---
+
+## 1144. The last statements that were read but never run: four hold, two about the rear sensor were wrong — **CORRECTS item 329; EMULATION; ANSWERS plan row 944; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/unrun_last_trace.txt`. Checks: `scripts/trace/unrun_last.py`.
+
+* **P0137 and P0140 are on in stock** and off in all 21 tuned bins (corrects item 329, which said off in stock as well).
+* **P0140, corrected:** `0x081120` stores when the highest rear voltage never reached 0.55 V, `0x081468` when the lowest never fell under 0.15 V. The names had them the other way round.
+* **Hold:** `0x06E760` forgets the learned cam rest angles; the wake-up timer bookkeeping of `0x09710C`; one bad short misfire window is enough once record 39 or 40 is stored; P0137 after 20 s.
+* No tune number changes.
