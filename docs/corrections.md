@@ -17445,3 +17445,13 @@ Trace: `disassembly/analysis/batch_105_checks_trace.txt`. Checks: `scripts/trace
 
 * **Run:** 5 scripts, all pass.
 * **Page:** `docs/first-drives-20.19g.md`.
+
+---
+
+## 1284. The clutch does not slip: at high load rpm per mph is at most 0.4 % higher in any gear or month of 2026, with no trend — **CAR LOGS; ANSWERS plan row 1284; ADDS to item 484; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/clutch_slip_trace.txt`. Checks: `scripts/trace/clutch_slip.py` (1, PASS).
+
+* **High load against low load:** 0.1 to 0.4 % more rpm per mph, 5th gear 0.0 to 0.2 %.
+* **No trend** from May to December.
+* **Little data since November:** 35 s in all.
