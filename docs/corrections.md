@@ -15656,3 +15656,16 @@ Trace: `disassembly/analysis/second_read_duty_trace.txt`. Checks: `scripts/trace
 * **Only eight things switch the duty off:** pedal released, engine stopped, the IAM latch, the fuel-cut flag (never set) and four fault groups `[9707]` `[9718]` `[971A]` `[9721]`. Found by trying every byte of working memory.
 * **The IAM latch in numbers:** duty 0 once IAM is under 0.5 and two learned knock cells are under −2.0, back at IAM 0.65. It never happened in the logs.
 * **Duty 0 with the pedal down** occurs in three log rows, all at 6,500 rpm and more while the torque request was falling. That is the table.
+
+---
+
+## 906. Fuel at full pedal read a second time: 15 terms and no more, and only the open loop map is left in a steady warm pull; 95.7 % of 18,363 steady rows are the map within 0.15 AFR — **CAR LOGS; ANSWERS plan row 706; CONFIRMS items 121, 123, 477 and 556; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_full_pedal_fuel_trace.txt`. Checks: `scripts/trace/second_read_full_pedal_fuel.py` (7, all PASS).
+
+* **Nothing is missing:** a search over working memory finds 15 cells in the commanded mixture, all known.
+* **Steady full pedal, warm:** the command is 14.7 / (1 + open loop map) and nothing else. In the logs 95.7 % of 18,363 steady rows are the map within 0.15 AFR.
+* **While load changes** the command is richer than the map, 0.47 AFR in the middle. That is the rising-load term `[73B4]`, not the map.
+* **Learned fuel in a pull:** AFC is 0 in open loop. AFL was 0 in 287 of 376 rows with the pedal over 75 % and +0.8 % in 69.
+* **Tip-in** is stopped only by throttle at idle, cranking and a fuel cut. In full boost it gives nothing, because boost is at its target.
+* **Not enough data:** full pedal over 75 % is only 376 rows in 57 logs.
