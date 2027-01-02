@@ -1,0 +1,38 @@
+====================================================================================================================
+WHAT DOES A COLD START COST IN FUEL?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 88 row 770, corrections item 970)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 111 starts with a coolant column (from June on). Fuel from injector time and rpm, set against what the warm engine uses at the same speed and pedal. A first run added up 12 minutes; after minute 5 cold and warm starts differ by traffic only, so the sums now run over 5 minutes. The limit of check V3 was moved with it.
+Builds on      : items 925, 936, 969
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 770): how much does a cold start cost, and for how long?
+
+ABOUT 58 GRAMS, 0.02 GALLONS. HALF OF IT IN THE FIRST MINUTE.
+  1. COLD STARTS (49, coolant under 120 F after 30 s): 34 g more than warm in minute 1, 12 in minute 2, 6, 5, then nothing: 58 g. That is about 0.4 miles of driving at 20 miles per gallon.
+  2. WARM STARTS (45): 11 g.
+  3. BY COOLANT 30 s after the start: under 50 F 123 g (only 4 starts), 50 to 80 F 71 g, 80 to 120 F 36 g, 120 to 165 F 16 g.
+  4. WHERE IT GOES: to the fast idle while standing, all of it within the accuracy of this look. Driving while cold costs no more than warm at the same speed and pedal.
+  5. IN ALL: 1.3 % of the fuel of these logs, 21 % of the fuel of the first 5 minutes.
+
+WHAT FOLLOWS: driving off gently early costs less than letting it idle. Nothing in the tune to change for fuel.
+OBSERVED: logs. NOT CHECKED: the share of the richer mixture in the first half minute, when the wideband itself is still cold. No logs of winter mornings under 30 F.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/cold_start_fuel.py)
+====================================================================================================================
+    V1 PASS 111 starts; over 10 minutes after a start: -0.0%
+    V2 PASS 49 cold starts, extra grams in minute 1 to 12: 34, 12, 6, 5, 1, 3, 3, 0, -1, -0, 1, -0; first five together 58 g = 0.020 gallons
+    V3 PASS 45 warm starts: 5, 2, -1, 1, 4, 4, 6, 4, 1, 4, 7, 3; first five together 11 g
+    V4 PASS by coolant 30 s after the start: under 50 F 123 g (4), 50 to 80 71 g (21), 80 to 120 36 g (24), 120 to 165 16 g (17), over 165 11 g (45)
+    V5 PASS of the extra: richer mixture -1%, more air standing (fast idle) 101%, more air driving 0%
+    V6 PASS 1.3% of all fuel of these logs, 21% of the fuel of the first 5 minutes
+    ALL PASS 6
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

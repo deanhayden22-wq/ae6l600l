@@ -16419,3 +16419,15 @@ Trace: `disassembly/analysis/lift_fuel_trace.txt`. Checks: `scripts/trace/lift_f
 * **Half the wait:** saves 0.56 %, 19.90 to about 20.0 miles per gallon.
 * **More is burned standing and rolling under 12 mph** with the pedal closed: 4.14 %.
 * **So:** choose the overrun delay by feel, not for fuel.
+
+---
+
+## 970. A cold start costs about 58 g of fuel (0.02 gallons), 34 g of it in the first minute and nothing after the fifth; it goes to the fast idle while standing — **CAR LOGS; ANSWERS plan row 770; ADDS to items 925 and 936; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/cold_start_fuel_trace.txt`. Checks: `scripts/trace/cold_start_fuel.py` (6, all PASS).
+
+* **Extra fuel by minute, cold:** 34, 12, 6, 5, 1 g, then none. Warm starts 11 g in all.
+* **By coolant:** 123 g under 50 °F (4 starts), 71 g at 50 to 80, 36 g at 80 to 120, 16 g at 120 to 165.
+* **It goes to the fast idle while standing;** driving cold costs no more at the same speed and pedal.
+* **In all** 1.3 % of the fuel of these logs.
+* **Not checked:** the mixture of the first half minute (the wideband is still cold) and mornings under 30 °F.
