@@ -15844,3 +15844,15 @@ Plate points per 1 % pedal at 3000 rpm, steepest place in the band:
 
 * **If the pedal still hunts at light cruise,** the pedal and plate maps are not the reason. Closed loop hops (item 491) are the next suspect.
 * **Near 75 % pedal** the plate goes from about 56 to 100 within 5 % of pedal.
+
+---
+
+## 681. The finished timing is steepest at load 0.5 to 0.6, where the base map starts to fall and the intake air correction comes in — **ANSWERS plan row 487; 2027-01-01; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/timing_steepness_trace.txt`. Script: `scripts/trace/emu_timing_steepness.py`.
+
+* **At 3000 rpm, load 0.5 to 0.6:** 1.6° less timing with intake air at 10 °C, 2.3° at 25 °C, 3.4° at 55 °C.
+* **Why:** "Timing Compensation A (IAT) Activation" goes from nothing at load 0.4 to all at 0.6, on top of the falling base map.
+* **What it means on the road:** at steady light cruise a small change of load moves timing by 1 to 2°. Such a swing in a log is this, not knock.
+* **If it should be smoother:** let the activation table come in over load 0.4 to 0.8 instead. Not proposed, only the lever.
+* **Against rpm** nothing is steeper than 0.7° per 100 rpm, and 20.19g adds no steep place.
