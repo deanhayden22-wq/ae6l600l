@@ -11568,7 +11568,7 @@ Trace: `disassembly/analysis/log_request_limit_trace.txt`. Emulation: `scripts/t
 * **Today's logging is safe.** `logs/logcfg.txt` asks for 46 single bytes of 84 possible. Room for 38 more, or 9 float channels.
 * **Tags F2 and F4** (two and four bytes per item) are safe up to 44 and 22 items. The length check admits 84.
 * **From 24 four-byte items** the scan-tool services stop answering until the next key cycle.
-* **With 25** one stray byte goes to `0xFFFFB45A` + the top half of the logged value, for floats from 1 to 3000 a chip register. A logged 30.0 hits `0xFFFFF64A`, an injector pulse register.
+* **With 25** one stray byte goes to `0xFFFFB45A` + the top half of the logged value, for floats from 1 to 3000 a chip register. A logged 30.0 hits `0xFFFFF64A`, a counter nothing uses; 28.75 to 29.75 hits an injector (item 1106).
 * **Rule:** keep single-byte items. A rebuilt patch needs a limit. What the stray byte does to the engine was not traced.
 
 Named 1 function (cluster `log_request_limit`).
@@ -19221,6 +19221,7 @@ Trace: `disassembly/analysis/lean_step_without_cut_trace.txt`. Checks: `scripts/
 * **Item 158 called that branch dead** (no store found) **and item 329 said the ECU only waits.** Both are wrong on this point.
 * **On the car:** 13 steps of over 42 s, 12 of them explained by a cut of 5 s or more; the longest 141 s. Lean spells without a cut are 31 of 2978 and not the reason.
 * **Worth a look:** the step only runs on while the rear sensor stays under 0.25 V, and it did so for about 2 minutes in three drives. In the emulator that sets code P013F. Read the codes once.
+* **What ends it early:** item 1732.
 * **Log:** `0xFFFF43FC`, byte `0xFFFFA4DD`, u16 `0xFFFF7824` over a long lift and 2 minutes after.
 
 ---
@@ -21582,5 +21583,18 @@ Row 1717; answers what item 365 left open. `disassembly/analysis/chip_registers_
 * **Outputs are written again even when nothing changed:** throttle motor duty every 2 ms, intake cam valves and fuel pump every 16 ms, other switched outputs every 4 to 128 ms.
 * **Inferred:** a disturbed wastegate edge costs up to 0.26 s, an injector or coil edge one firing.
 * **For the tune:** nothing. An output that is wrong for seconds has another cause.
+
+---
+
+## 1732. The 140 s of richer mixture after a long lift: the next short lift cuts it to 42 s, the rear sensor ends it at once (2027-01-02)
+
+Row 1810; adds to item 932. `disassembly/analysis/richer_step_end_trace.txt`, `scripts/trace/richer_step_end.py` (5 checks, all pass).
+
+* **The give-up byte `[A4D5]` ends only the rear sensor test.** The richer aim has its own counter `[7824]` and runs on.
+* **Rear sensor at 0.25 V or more:** the richer aim ends at once.
+* **Next short lift:** what is left becomes at most 42 s. A short lift within 5 s of the long one, or a second long one, starts 140 s again.
+* **Logs:** 225 short lifts with over 60 s left. The step then ended at 42 s thirteen times, earlier 212 times, never later.
+* **For the car:** the full 140 s need a road without another lift. It costs fuel, nothing else, and is the same in stock.
+* **Needs a log:** f32 `0xFFFF43FC` and u16 `0xFFFF7824`, to see how often the rear sensor ends it.
 
 ---

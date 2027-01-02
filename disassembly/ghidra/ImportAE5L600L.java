@@ -53119,8 +53119,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: [0x0CC01C] (0.0 in three revs) while 0 < [79C2] < [79C4] and byte [7872]==1, else "
             + "0.0 (0x0343CE) Trace: ol_enrichment_trace.txt (corrections item 120).");
         count += labelComment(0xFFFF7824L, "post_lean_passes_left",
-            "[TRACED] u16: Passes left of the post-lean step (0x033AD4). From item 152. (item 856) Trace: "
-            + "old_address_names_trace.txt (corrections item 856).");
+            "[TRACED] u16 Passes of 64 ms the richer aim after a fuel cut still has: 234 after a short cut, "
+            + "2188 after one of over 5 s, at most 654 after a short cut that follows; 0 as soon as the rear "
+            + "sensor reads 0.25 V. (item 1732) Trace: old_address_names_trace.txt (corrections item 1732).");
         count += labelComment(0xFFFF7826L, "start_target_passes_used",
             "[TRACED] u16: Passes the start part of the target was used: stays 0. Written by 0x033DBE. (item "
             + "817) Trace: fuel_inner_cells_trace.txt (corrections item 817).");
@@ -64517,9 +64518,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 result byte of the rear O2 rising test. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
         count += labelComment(0xFFFFA4D5L, "rear_rise_steady_value",
-            "[TRACED] u8: Worked out in 0x083F8E rear_rise_steady. Read by 0x083F48 through a pointer. "
-            + "Written by 0x083F8E. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item "
-            + "884).");
+            "[TRACED] u8 1 = the rise test of the rear sensor (P013B) is given up: after 5 s the front lambda "
+            + "is 0.1 off target or the load is low. It does not end the richer aim after a long lift. (item "
+            + "1732) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item 1732).");
         count += labelComment(0xFFFFA4D6L, "rear_rise_allowed_value",
             "[TRACED] u8: Worked out in 0x083ADC rear_rise_allowed. Test: it = 1. Written by 0x083ADC. (item "
             + "884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
