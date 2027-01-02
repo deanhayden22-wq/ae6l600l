@@ -21641,3 +21641,15 @@ Row 1812. `disassembly/analysis/after_long_lift_trace.txt`, `scripts/trace/after
 * **Inferred:** the rear sensor ends it. It is in no log yet (`0xFFFF43FC`).
 
 ---
+
+## 1753. Kept values are tested at key-on before anything writes them again, so damage from key-off time is never hidden (2027-01-02)
+
+Row 1816; closes the open point of item 1708. `disassembly/analysis/kept_checked_first_trace.txt`, `scripts/trace/kept_checked_first.py` (4 checks, all pass).
+
+* **Order:** from the kernel start to the check `0x04793C` there is no write to kept memory (three bins, six memory fillings).
+* **It catches them:** 160 values damaged one at a time gave 160 cold starts; with all good the start is warm.
+* **1588 values are compared**, 17 more than item 244 found. The request word `[36BE]` is tested as well.
+* **Not caught:** a value damaged while the engine runs and then written anew.
+* **For the car:** if AFL, FLKC and IAM are still there after a start, the kept memory was whole.
+
+---
