@@ -16556,3 +16556,16 @@ Trace: `disassembly/analysis/second_way_three_findings_trace.txt`. Checks: `scri
 * **Added timing of 20.19g:** 2.3 minutes in the changed cells, no knock, but only 9 s at the new timing. The test drive is still needed.
 * **Mid pedal of 20.19g:** 94 knock events an hour against 15 elsewhere under load. Look there first after the flash, as item 987 says.
 * **The run-length and 1.5 s figures** were added after the first count.
+
+---
+
+## 1123. All overnight lines join cleanly in the order first line, tandem, lane3, lane4, and every check passes on the joined copy; six text lines are left to choose by hand — **TOOL; REPO; ANSWERS plan row 922; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/lines_joined_rehearsal_trace.txt`. Checks: `scripts/join_lines.py`.
+
+* **The joined copy passes every check**, in the order first line, tandem, lane3, lane4. Nothing was merged in the repo.
+* **To repeat it:** `python3 scripts/join_lines.py <new empty folder>` after `git fetch`, then `scripts/check.sh` in that folder.
+* **A trap it avoids:** taking one line's `RetireStaleLabels.java` whole would lose about 4,800 old label names of the others.
+* **16 plan rows** stood there twice, open in one line and done in another. The done one is kept.
+* **By hand:** six text lines it prints, and the label `0xFFFF6BD4` (name of tandem, comment of lane4).
+* **The newest 20.19g** is the one in `rom/` after the merge.
