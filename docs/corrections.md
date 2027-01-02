@@ -21706,3 +21706,23 @@ Trace: `disassembly/analysis/batch_111_checks_trace.txt`.
 * **Done twice without knowing:** rows 1903 (items 1788, 1791) and 1906 (items 1773, 1786). They agree. Only item 1786 finds P0011 with a slow cam and pulls in a row.
 * **Two items carry the number 1790:** steady knock on `steady-weak-knock-2027-01-02`, the script for a loud cylinder on `loud-cylinder-check-2027-01-02`. Name the branch with it until the lines are joined.
 * **Corrected:** lasting knock goes quiet in a pull as fast as in steady running.
+
+---
+
+## 1825. A wrong airflow sensor never shows in the cruise mixture: it shows as the same trim in every range, and boost keeps the full error until closed loop has run over 40 g/s — **ANSWERS plan row 1934; CLOSES the open point of item 1729; ADDS to items 690 and 706; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/wrong_sensor_corrected_trace.txt`. Script: `scripts/trace/wrong_sensor_corrected.py` (8 checks, ALL PASS). File: newest 20.19g.
+
+| Sensor reads | AFC + AFL at 10 / 28 / 43 g/s | Boost mixture at first | after 60 s at 43 g/s |
+|---|---|---|---|
+| airflow 5 % low | +5.2 / +5.3 / +5.2 | 6.8 % leaner | 2.0 % leaner |
+| airflow 5 % high | −4.8 / −4.8 / −4.8 | 5.3 % richer | 1.3 % richer |
+| airflow 2 % low | +2.0 / +2.0 / +2.0 | 2.6 % leaner | 1.6 % leaner |
+| battery 0.5 V low | −3.5 / −2.3 / −1.9 | 0.7 % richer | 0.8 % leaner |
+
+* **Cruise:** the true mixture stays within 0.1 % with every sensor error. Good cruise AFR proves nothing about the airflow sensor.
+* **In a log:** the same trim in all ranges means airflow sensor, a leak after it (item 739) or another fuel. Load at the same pressure tells: unchanged with a fuel, off by the error with sensor or leak. Most trim at low airflow points to the battery reading.
+* **Pressure, intake air, coolant:** trims move by 1.2 % at most. Intake air 8 °C off is 0.5 to 0.7° of timing, coolant read 7 °C too hot 1.6° less.
+* No trouble code comes from any of these.
+
+Not covered: the car itself.
