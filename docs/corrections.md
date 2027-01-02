@@ -15679,3 +15679,14 @@ Trace: `disassembly/analysis/tables_that_seem_idle_trace.txt`. Script: `scripts/
 * **Working after all:** dead time, the tables of cylinders 2 to 4, gear thresholds, fan by speed, overrun fuel cut delays, knock ranges and columns, the AFC model.
 * **Changed nothing:** limits that were not reached, or states that were not run (faults, launch control, low IAM). That is no proof that they are dead; `docs/tables-without-effect.md` is the list for that.
 * **Ignition Dwell** works (item 233), in code the whole program leaves out.
+
+---
+
+## 669. The same measurements the other way round: `docs/which-table-for-which-effect.md` — **ANSWERS plan row 473; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/which_table_for_which_effect_trace.txt`. Script: `scripts/trace/which_table_for_which_effect.py`.
+
+* **Timing at high load, per tenth:** coolant timing B 5.6°, base timing pair 5.3° (lowering), intake air A and cylinder trims 4.6°, knock advance 1.05°.
+* **Mixture at high load:** open loop map 4 %, its coolant factor 2 to 3 %, its timing factor 2 %.
+* **Boost target:** the map and its pressure, coolant and intake air factors are equally strong, so check all four before blaming the map.
+* **Not a ranking of good edits.** It says what acts, not what is safe.
