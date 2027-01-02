@@ -42605,8 +42605,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x07A324; used only there. (item 446) Trace: "
             + "cells_self_tests_first_trace.txt (corrections item 446).");
         count += labelComment(0xFFFFA224L, "unused_A224",
-            "[TRACED] u8 no reader or writer found. (item 422) Trace: check_and_code_cells_trace.txt "
-            + "(corrections item 422).");
+            "[TRACED] u8: 0x07A324 clears its bit 0 each call (store 0x07A4F8); no other use found. (items "
+            + "422, 1105) Trace: check_and_code_cells_trace.txt (corrections item 422).");
         count += labelComment(0xFFFFA226L, "misfire_mon_chain_caller_ch0_timer_A226",
             "[TRACED] u8: steps down by 1. Written by 0x0758DE; used only there. Trace fn_077FA0_trace.txt: "
             + "\"if bit 0 of [A226]:                      [A21D] |= 1; [A205] = [A204]; [A226] &= 0xFE\" (item "

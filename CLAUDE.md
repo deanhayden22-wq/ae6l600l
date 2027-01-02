@@ -565,6 +565,7 @@ wrong answer. Import them; do not re-derive.
 | `scripts/mapping/table_triage.py` | Triage every ROM descriptor no definition names: geometry, cell type, scale, data range, flat?, axis names where an axis is shared with a defined table, consumers, RAM context, subsystem hint. `--live` drops flat and diagnostic. **947 unnamed → 73 worth looking at.** Built 2026-08-19; see `docs/analysis-plan.md`. |
 | `scripts/mapping/find_writers.py` | Find every WRITE to a RAM address. Handles direct, displacement, indexed `@(r0,Rn)` and GBR-relative forms, and tracks `r0` through `add`/`extu`. |
 | `scripts/trace/ram_writers.py` | Run every function and record which RAM cells it reads and writes. Finds writes through a pointer argument that `find_writers.py` misses. |
+| `scripts/trace/never_always.py` | Tests "always 0 / never written / never read" claims: runs every writer, and lists the defined tables no function reads (item 1105). |
 | `scripts/trace/table_probe.py` | Which RAM cell arrives at a table's axis and where the result goes, measured in the emulator (items 369, 370, 451). |
 | `scripts/trace/definition_tables.py` | A defined table against the code that reads it: axes, shown numbers, input cells (items 433-435). |
 | `scripts/mapping/constant_uses.py` | Every use of a single calibration number (items 424-429). |

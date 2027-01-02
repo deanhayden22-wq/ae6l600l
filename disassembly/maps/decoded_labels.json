@@ -64662,7 +64662,7 @@
    "address": "0xFFFFA224",
    "kind": "ram",
    "name": "unused_A224",
-   "comment": "u8 no reader or writer found. (item 422)",
+   "comment": "u8: 0x07A324 clears its bit 0 each call (store 0x07A4F8); no other use found. (items 422, 1105)",
    "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
    "item": 422,
    "cluster": "check_and_code_cells",

@@ -1,0 +1,117 @@
+====================================================================================================================
+THE CLAIMS ALWAYS 0, NEVER WRITTEN AND NEVER READ, TESTED
+====================================================================================================================
+Date           : 2027-01-01 (Batch 90 row 904, corrections item 1105)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : nothing else; the code is the same in all revisions, switch bytes were compared in the items quoted
+Method         : Cells: every function that writes one of 59 cells was run on 600 random states while all 59 cells were held at the value the notes give. A cell that then still gets only that value keeps it for ever, once it has it. Tables: every function of the ROM was run on random states and every calibration byte it read was kept; functions with a pointer to a table nobody read were run on 2,900 more states.
+Builds on      : items 120, 270, 417, 420, 437, 442
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 904): the notes lean on lines such as 'always 0', 'never written', 'never read'.  Older ones were wrong several times.  Are today's right?
+
+CELLS.  59 of 59 hold: the bench switches, the SI-DRIVE bytes, 'manual gearbox', the cylinder cut, the knock probe, the unused request and the fuel terms that are off.
+  Two start with another value that the next pass replaces or that means the same: [5DBA] (1 until the first 8 ms pass) and [8200] (minus zero).
+
+TABLES.  Of 311 defined tables and numbers in the calibration, 24 were not read.
+  7 of these are live and only sit behind gates random states do not open (the FBKC and FLKC steps, readers 0x04438C and 0x0463BA; the logs show them at work).
+  17 are never read.  15 were known.  New: 'Map Switching Base RPM Threshold' 0x0D2A8C and 'Map Switching Cruise Switch Min Delay A' 0x0D29AE, for an automatic gearbox.
+  The page also lists tables that are off because of a state (catalyst test, test connector, start-up choice).  Those are read here because random states include it; item 417 covers them.
+
+CORRECTED.  docs/tables-without-effect.md gave the switch [5DB5] as 1.  It is only ever written 0.  At 0 a second byte, [5DB8], picks the torque map: 0 takes Sport, anything else Intelligent.
+  [5DB8] is only ever written 0 too, so Sport and Limit A are used and the page's result stands.  The check of item 417 left [5DB8] free, which is why it fails if [5DB5] is set to 0 alone.
+  [A224] 'no reader or writer': 0x07A324 clears its bit 0 on every call.
+
+LIMITS.  Random states are not a proof.  A cell held at its value is a proof by induction only for the paths that were reached.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/never_always.py)
+====================================================================================================================
+    1 CELLS: 59, 94 functions write them, each on 600 states
+      [5BDF] 0    item 420         2 writers holds
+      [5D00] 0    item 437         no writer holds
+      [5D03] 0    item 437         no writer holds
+      [5D7A] 0    item 420         2 writers holds
+      [5D7D] 0    item 420         2 writers holds
+      [5D7E] 0    item 420         2 writers holds
+      [5D80] 0    item 420         2 writers holds
+      [5DB5] 0    item 120         2 writers holds
+      [5DB6] 0    item 120         2 writers holds
+      [5DB7] 0    item 120         2 writers holds
+      [5DB8] 0    items 120, 639   2 writers holds
+      [5DBA] 0    item 420         4 writers holds
+      [5DD8] 0    item 440         2 writers holds
+      [5DE0] 1    item 270         4 writers holds
+      [5E96] 0    item 440         5 writers holds
+      [65B1] 1    item 136         4 writers holds
+      [65C5] 1    item 107         4 writers holds
+      [69A9] 0    found here       2 writers holds
+      [69AA] 1    item 236         2 writers holds
+      [69D0] 0    item 304         6 writers holds
+      [69D2] 0    item 304         2 writers holds
+      [69D5] 1    item 304         3 writers holds
+      [69D6] 1    item 304         3 writers holds
+      [69E0] 0    item 304         2 writers holds
+      [6A27] 0    item 437         no writer holds
+      [72A3] 0    item 402         no writer holds
+      [73AC] 0    item 414         1 writers holds
+      [77F4] 0    item 408         4 writers holds
+      [781C] 0    item 406         2 writers holds
+      [7856] 0    item 439         1 writers holds
+      [79C6] 0    item 437         no writer holds
+      [7AE4] 0    item 232         4 writers holds
+      [7AF4] 0    item 108         5 writers holds
+      [7B38] 0    item 108         2 writers holds
+      [7C1C] 0    item 232         5 writers holds
+      [7D10] 8    item 270         7 writers holds
+      [7D11] 0    item 270         7 writers holds
+      [7D18] 0    item 270         3 writers holds
+      [7D22] 0    found here       2 writers holds
+      [7D23] 0    found here       3 writers holds
+      [7D24] 8.0  item 242         8 writers holds
+      [7D2C] 8    item 242         6 writers holds
+      [7D54] 0    item 304         1 writers holds
+      [7DA4] 1.0  item 115         2 writers holds
+      [8068] 1.0  item 243         1 writers holds
+      [80EC] 0    item 411         3 writers holds
+      [8200] 0    item 147         1 writers holds
+      [8204] 0    item 147         1 writers holds
+      [8208] 0    item 147         1 writers holds
+      [8214] 0    item 147         1 writers holds
+      [8218] 0    item 157         1 writers holds
+      [822D] 0    item 157         1 writers holds
+      [844C] 0    item 437         no writer holds
+      [844F] 0    item 121         2 writers holds
+      [8C20] 0    item 412         2 writers holds
+      [8C41] 0    item 412         2 writers holds
+      [907C] 0    item 317         1 writers holds
+      [A56A] 0    item 357         2 writers holds
+      [A8C8] 0    item 390         2 writers holds
+      59 of 59 hold
+    2 TABLES: 311 in the definition; with the cells of part 1 at their value 234 are read at once, 53 only after more states, 24 never:
+      0x0CBC5C CL to OL Delay/Switch SI-DRIVE Intelligent                     3643A
+      0x0CC508 Rev Limit On (2)                                               3B6B2
+      0x0CC50C Rev Limit Off (2)                                              no function loads it
+      0x0CD165 Tip-in Enrichment Disable Applied Counter Threshold A (ECT)    3A684
+      0x0CED50 Throttle Tip-in Enrichment A                                   3A9B8
+      0x0CEDE0 Tip-in Enrichment Compensation B (ECT)                         3A9B8
+      0x0CEE60 Tip-in Enrichment Disable Throttle Cumulative Threshold A (ECT 3A684
+      0x0D0244 Primary Open Loop Fueling (KCA Additive B Low)                 3606C
+      0x0D0404 Primary Open Loop Fueling (KCA Additive B High)                3606C
+      0x0D05C4 Primary Open Loop Fueling (Failsafe)                           3606C
+      0x0D29AE Map Switching Cruise Switch Min Delay A                        3EBD8 3ED56
+      0x0D29DE Feedback Correction Negative Advance Delay                     4438C
+      0x0D29EE Fine Correction Advance Delay                                  463BA
+      0x0D2A8C Map Switching Base RPM Threshold                               3EBD8
+      0x0D2B14 Timing Blend RPM Limit                                         4004A
+      0x0D2D2C Low pulse width fuel injector compensation maximum IPW         4346E
+      0x0D2DC8 Feedback Correction Retard Limit                               4438C
+      0x0D2DCC Feedback Correction Retard Value                               4438C
+      0x0D2DD0 Feedback Correction Negative Advance Value                     4438C
+      0x0D2DD8 Extended Feedback Correction High RPM Compensation             4438C
+      0x0D2F48 Fine Correction Advance Value                                  463BA
+      0x0D39A8 Low Pulse Width Fuel Injector Compensation                     4346E
+      0x0D7EE8 Idle Speed Stability A                                         51D70
+      0x0F8954 Speed Limiting (Throttle) SI-DRIVE Intelligent                 BB9EA

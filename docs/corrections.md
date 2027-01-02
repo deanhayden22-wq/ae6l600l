@@ -16341,3 +16341,14 @@ Trace: `disassembly/analysis/blind_sample_trace.txt`. Checks: `scripts/trace/bli
 * **Front page corrected:** another control unit can lower the torque request, but it can **never cut cylinders** on this car. `0x03C440` tests byte `[5DE0]` first, and that is 1 in all 22 bins from −50 to 130 °C. Item 270 had found this; CLAUDE.md and the label had kept the old line.
 * **Two other labels completed:** `0x03740C` (the vapour flow sum restarts after 720 s with the engine off), `0x038940` (also needs neutral or a manual car).
 * **Limits:** the reader had seen some of these labels before. Functions over 130 instructions were not drawn.
+
+---
+
+## 1105. All 59 "always 0 / always 1 / never written" cells tested keep their value, and the list of tables that do nothing is complete for "never read" — **CHECK OF THE NOTES; CORRECTS a switch value in `docs/tables-without-effect.md` and the label of `[A224]`; ADDS two automatic-gearbox numbers; ANSWERS plan row 904; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/never_always_trace.txt`. Checks: `scripts/trace/never_always.py`.
+
+* **Cells:** 59 of 59 hold: bench switches, SI-DRIVE bytes, manual gearbox, cylinder cut, knock probe and the fuel terms that are off. Each writer was run on 600 random states with all 59 held at the value in the notes.
+* **Tables:** 17 of 311 are never read. 15 were on `docs/tables-without-effect.md`; the other two are for an automatic gearbox (`0x0D2A8C`, `0x0D29AE`) and are now added. Another 7 (FBKC and FLKC steps) were not reached either, but the logs show them working.
+* **Corrected:** that page gave `[5DB5]` as 1. It is 0, and then byte `[5DB8]` decides between the torque maps. That one is always 0 too, so the Sport map and Limit A are used, as the notes say. `[A224]` does have a writer.
+* **New tool:** `never_always.py`. A random search finds what is reached, so this is strong evidence, not proof.
