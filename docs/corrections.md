@@ -15960,3 +15960,16 @@ Trace: `disassembly/analysis/deep_idle_dips_trace.txt`. Checks: `scripts/trace/d
 * **Not the maps:** 20.18a to 20.19 changed no idle table. In the cold little learned air does no harm (3 %).
 * **What to do after a flash:** let the warm engine stand at idle for about 4 minutes, then switch off; repeat on a few stops. That a flash clears the learned air is inferred.
 * **To settle:** f32 `0xFFFF345C` and `0xFFFF8A14` on the first and a later drive after a flash.
+
+---
+
+## 931. Like for like, 20.18 knocked 2.1 to 2.5 times as often as the other tunes and 20.19c less than half as often; 20.18a, 20.19 and 20.19e cannot be told from the average — **CAR LOGS; ANSWERS plan row 731; CONFIRMS items 552 and 557; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/knock_by_tune_trace.txt`. Checks: `scripts/trace/knock_by_tune.py` (5, all PASS).
+
+* **20.18:** 2.08 by load, 2.45 by pressure (range 1.5 to 3.9). Its timing maps equal the neighbours', so the cam maps of item 557 stay the cause.
+* **20.19c:** 0.44 and 0.46 (0.22 to 0.80).
+* **20.19e and f:** 0.65 to 0.75, but one drive holds 11 of the events (0.21 to 2.83): no sign of more knock, no proof of less.
+* **20.12 to 20.15, 20.18a, 20.19 to 20.19b:** not different from the average. The extra timing of 20.19 did not bring knock back.
+* **Where:** 250 of 308 events at load 1.0 to 1.6.
+* **Not split:** fuel, gear and repairs between the dates.
