@@ -16726,3 +16726,14 @@ Trace: `disassembly/analysis/press_knock_trace.txt`. Checks: `scripts/trace/pres
 * **Cam between tunes:** x 3.5 for 16° and more, but x 1.3 without 20.18, whose cam map is already put right.
 * **So** less load or less timing are the ways left; no single table is the cause.
 * **Limit:** 50 knocks.
+
+---
+
+## 997. Highway knock shows no heat effect inside any tune (x 0.95 for 10 F, 0.65 to 1.34); the quiet cool-weather logs are all 20.19e, so a better tune and winter cannot be told apart yet — **CAR LOGS; ANSWERS plan row 798 as far as the logs go; NARROWS item 974; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/heat_or_tune_trace.txt`. Checks: `scripts/trace/heat_or_tune.py` (2, all PASS).
+
+* **Inside a tune:** 10 °F more intake air, x 0.95 knock (0.65 to 1.34).
+* **20.19e:** 10 events where rpm and load give 18; all its logs are from November and December.
+* **So** the 9 against 25 an hour of item 974 is 20.19e against the older tunes, not proven heat.
+* **Settles it:** highway logs of 20.19e, f or g in warm weather, several drives.
