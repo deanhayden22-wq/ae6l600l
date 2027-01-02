@@ -1,0 +1,41 @@
+====================================================================================================================
+IS THE DROP IN LEAN AND KNOCK MOMENTS AFTER 20.18 THE TUNE OR THE SEASON?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 106 row 1303, corrections item 1301)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : no other bin: car logs only
+Method         : Hits of scripts/alarms.py against the minutes in which each alarm can come at all, by intake air and load; the late time weighted with the early rate; July alone, where the heat is the same.
+Builds on      : items 552, 557, 1292, 1300
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1303): a number with its range
+
+KNOCK: THE TUNE, NOT THE SEASON. LEAN: NOT THE SEASON EITHER, BUT THE NUMBER IS LOOSE.
+  1. KNOCK: 13 hits after 20.18 where about 92 would have come at the early rate with the same intake air and load: 0.14 times, range 0.02 to 0.33.
+  2. JULY ALONE: 20.18 on 7-12 had 12 in 36.5 min (hits under 60 s apart counted once), 20.18a and 20.19 from 7-15 to 7-19 had 3 in 125.6 min. Chance 4 in a million. Between 20.18 and 20.18a only the two intake cam maps changed (docs/tune-state.md), and the days are a week apart.
+  3. HEAT: at 80 to 100 F intake air 15 knocks in 33 min before and 4 in 115 min after; at 100 F and over 8 in 16 and 1 in 17.
+  4. LEAN: 0.04 times at equal air and load, range 0.00 to 0.39. 27 of the 43 early hits are one day (5-28, 20.15). In July 3 in 4.4 min against 3 in 23.9, chance 5 %.
+  5. NOT SPLIT for lean: two boost leaks and the PCV leak were repaired between 6-13 and 6-21, and the airflow curve changed in 20.18. Which of them did it the logs cannot say.
+LIMIT: the same intake air is not the same fuel or road. Deep knock only; most steps are one of -1.4.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/tune_or_season.py)
+====================================================================================================================
+         P1 knock, 20.15 to 20.18: under 80 F 12 in 42.3 min, 80 to 100 F 15 in 33.4 min, 100 F and over 8 in 16.0 min
+         P1 knock, 20.18a to 20.19f: under 80 F 8 in 140.2 min, 80 to 100 F 4 in 115.3 min, 100 F and over 1 in 16.9 min
+    P2 PASS knock: 13 late hits where 92.1 would have come at the early rate, same intake air and load (269 min): 0.14 times (range 0.02 to 0.33)
+         P3 knock by day, hits / min: 5-25 20.15 0/1.7, 5-26 20.15 0/2.3, 5-28 20.15 5/37.8, 5-30 20.16 6/4.3, 6-3 20.17 4/7.4, 6-5 20.17a 6/1.8, 7-12 20.18 14/36.5, 7-15 20.18a 0/2.9, 7-16 20.18a 0/2.2, 7-17 20.18a 2/14.9, 7-17 2 20.18a 0/13.7, 7-18 20.18a 0/44.3, 7-19 20.19 1/47.6, 7-26 20.19b 0/2.4, 7-29 20.19c 0/1.6, 8-2 20.19c 1/14.8, 8-4 2 20.19c 0/4.6, 8-4 20.19c 0/4.2, 8-8 20.19c 0/2.2, 8-14 weekend 20.19c 1/17.0, 8-22 20.19c 0/2.4, 11-20 20.19c 0/10.0, 11-24 20.19e 0/1.9, 11-28 20.19e 2/3.8, 12-9 20.19e 6/69.5, 12-31 20.19f 0/12.3
+         P1 lean, 20.15 to 20.18: under 80 F 22 in 6.2 min, 80 to 100 F 9 in 3.9 min, 100 F and over 12 in 2.0 min
+         P1 lean, 20.18a to 20.19f: under 80 F 0 in 18.8 min, 80 to 100 F 7 in 21.5 min, 100 F and over 1 in 2.4 min
+    P2 PASS lean: 5 late hits where 140.2 would have come at the early rate, same intake air and load (39 min): 0.04 times (range 0.00 to 0.39)
+         P3 lean by day, hits / min: 5-25 20.15 0/0.3, 5-26 20.15 0/0.2, 5-28 20.15 27/5.1, 5-30 20.16 0/0.9, 6-3 20.17 9/0.8, 6-5 20.17a 4/0.3, 7-12 20.18 3/4.4, 7-15 20.18a 1/0.9, 7-16 20.18a 0/0.3, 7-17 20.18a 0/2.0, 7-17 2 20.18a 1/2.0, 7-18 20.18a 0/9.4, 7-19 20.19 1/9.3, 7-26 20.19b 0/0.5, 7-29 20.19c 0/0.2, 8-2 20.19c 0/1.5, 8-4 2 20.19c 0/0.9, 8-4 20.19c 0/0.5, 8-8 20.19c 1/0.7, 8-14 weekend 20.19c 2/2.3, 8-22 20.19c 2/0.7, 11-20 20.19c 0/0.9, 11-24 20.19e 0/0.5, 11-28 20.19e 0/0.7, 12-9 20.19e 0/8.6, 12-31 20.19f 0/0.8
+    P4 PASS July, knock: 20.18 12 in 36.5 min, 20.18a and 20.19 3 in 125.6 min; chance 4e-06
+    P4 PASS July, lean: 20.18 3 in 4.4 min, 20.18a and 20.19 3 in 23.9 min; chance 0.05
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+None: no ROM code was read for this item.

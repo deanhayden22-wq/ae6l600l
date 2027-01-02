@@ -17496,3 +17496,13 @@ Trace: `disassembly/analysis/alarm_causes_trace.txt`. Checks: `scripts/trace/ala
 * **Knock:** 15.3 an hour within 2.5 s of a closed pedal, 1.3 later, at load 0.9 to 1.6 and 1500 to 3500 rpm. Windows of 1.5, 4 and 6 s say the same.
 * **Not in common:** rpm, intake air and mixture.
 * **Limit:** FBKC steps only while `0xFFFF8234` is 1, and moving load helps to set it, so part of the difference can be how knock is reported. Knock or noise stays open (item 1209).
+
+---
+
+## 1301. The drop in knock after 20.18 is the tune, not the season: a seventh of the hits at equal intake air and load (range 0.02 to 0.33), and 12 in 37 minutes against 3 in 126 within July — **CAR LOGS; ANSWERS plan row 1303; ADDS to items 552, 557 and 1292; 2027-01-02**
+
+Trace: `disassembly/analysis/tune_or_season_trace.txt`. Checks: `scripts/trace/tune_or_season.py` (4, all PASS).
+
+* **Knock at equal intake air and load:** 0.14 times the early rate (0.02 to 0.33), 13 hits where about 92 were due.
+* **July alone:** 7-12 on 20.18 12 in 37 minutes, 7-15 to 7-19 on 20.18a and 20.19 3 in 126. Only the intake cam maps changed between 20.18 and 20.18a.
+* **Lean:** 0.04 times (0.00 to 0.39), but 27 of 43 early hits are one day, and the leaks were repaired in June. Tune and repair cannot be told apart.
