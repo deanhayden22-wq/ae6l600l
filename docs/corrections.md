@@ -15804,3 +15804,14 @@ Trace: `disassembly/analysis/second_read_idle_trace.txt`. Checks: `scripts/trace
 * **Coming to a stop:** 5 of 126 dip under 600 rpm (440 at the lowest) and recover. 6 more end with the engine off; key or stall is not in the log.
 * **Timing** 12° (10 to 14) and the mixture on the command, warm.
 * **Open:** at 40 to 80 °F coolant the wideband reads 0.8 leaner than the command at idle.
+
+---
+
+## 922. Coasting timing is on its rule from 12 mph up; the 25-degree pull when fuel comes back is left out when rpm falls fast (clutch in); 27 of the 51 open drops of item 915 are the clutch-lift pull at its smallest size — **CAR LOGS AND BYTES; ANSWERS plan row 722 in part; ADDS to items 113, 122, 226 and 915; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_closed_pedal_timing_trace.txt`. Checks: `scripts/trace/second_read_closed_pedal_timing.py` (4, all PASS).
+
+* **Coasting at 12 mph or more:** 97.7 % of rows follow "Base Timing Idle Minimum" within 1.2°. At 6 to 12 mph only 54 % do; not solved.
+* **Fuel back after a coast:** 20 to -5 degrees in one row, over 10 again after 0.4 s. `0x041C70` leaves it out when `[6634]` is under -20 (`0x0D2C08`): in the logs 214 pulls with rpm falling slowly, none in 107 with rpm falling fast.
+* **The 51 open drops of item 915:** 27 have the size of the clutch-lift pull at low manifold pressure, 7.4°. 14 at walking pace, 6 single-row jumps and 4 others stay open.
+* **Not knock:** -5 to 5° near 1800 rpm for half a second after a coast.

@@ -867,7 +867,7 @@ the journal on another model. About 3 hours.
 | 719 | ✓ **Second reading: idle speed, idle air and idle timing** — done 2027-01-01 (batch 82) | `0xFFFF895C`, `0xFFFF8A14`, `0xFFFF345C`, idle timing records | item 919: 804 rpm against 800 warm, on "Idle Speed Target A" from cold; 5 of 126 stops dip under 600 and recover |
 | 720 | **Second reading: every cold start in the logs** (batch 82) | `0xFFFF7FBC`, `0xFFFF63D4`, `0x0AAF5C`, after-start fuel | items 464, 661: three starts were compared so far; do the others follow the same rule? |
 | 721 | **Second reading: boost against its target in every pull** (batch 82) | `0xFFFF5C98`, P and I parts, hold band | items 126, 525, 905: overshoot and shortfall by gear and tune, and which part of the duty causes them |
-| 722 | **Second reading: timing with the pedal closed** (batch 82) | `0xFFFF85D7`, "Base Timing Idle Minimum", `0xD2ADC` | item 122: when does the 20 degree floor start and end, and how fast is the step at each end? Item 915 left 51 closed-pedal drops over |
+| 722 | ✓ **Second reading: timing with the pedal closed** — done 2027-01-01 (batch 82) | `0xFFFF85D7`, "Base Timing Idle Minimum", `0xD2ADC` | item 922: coasting timing on its rule from 12 mph up; the pull at the end of a cut is left out with the clutch in; 27 of the 51 open drops are the clutch-lift pull; walking pace not solved |
 | 723 | **Which tune was in the car for each log** (batch 82) | constants that show in the logs: airflow curve, pedal map, timing map | item 901 found two folders whose tune is probably written down wrong; every later comparison rests on that list |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
