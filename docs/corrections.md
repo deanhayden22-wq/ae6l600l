@@ -17010,3 +17010,13 @@ Trace: `disassembly/analysis/air_past_throttle_in_logs_trace.txt`. Scripts: `scr
 * **Where to look (inferred):** PCV valve and hoses, catch can plumbing and its check valve, any hose from the inlet or intercooler pipe to the manifold. Under boost the same path can work backwards and press air into the crankcase.
 * **Harmless explanation:** the throttle body was cleaned or changed between 22 August and 20 November.
 * **Catch can idea in `logs/REVIEW_LOG.md`:** this fits a path through the can, but it does not step at the Concord stop, so it does not explain that change.
+
+---
+
+## 753. Boost per duty from ordinary drives is too uneven to find a leak after the turbo — **ANSWERS plan row 558; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/boost_per_duty_trace.txt`. Script: `scripts/trace/drive_by_drive.py duty`.
+
+* **Scatter:** 20 to 90 % at the same rpm between drives.
+* **Hint only:** all five drives since 20 November are low, −11 to −36 %. Cold air, duty maps and part throttle can do that too.
+* **The fair test** is one full pedal pull in 4th from 2500 rpm on the same road, or a smoke test. Worth joining with the search of item 752.
