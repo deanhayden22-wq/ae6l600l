@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 03:08",
+ "generated": "2027-01-02 03:09",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 755
+  "disassembly_corpus_files": 756
  },
  "taxonomy": [
   {
@@ -31884,7 +31884,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "14 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/ignition_timing_raw.txt ..."
+     "detail": "15 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/ignition_timing_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -68380,7 +68380,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/fn_038E64_trace.txt, disassembly/analysis/second_read_cruise_maps_trace.txt, disassembly/analysis/tumble_valve_control_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/fn_038E64_trace.txt, disassembly/analysis/points_a_log_answers_trace.txt, disassembly/analysis/second_read_cruise_maps_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -68397,7 +68397,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fn_038E64_trace.txt, disassembly/analysis/second_read_cruise_maps_trace.txt, disassembly/analysis/tumble_valve_control_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fn_038E64_trace.txt, disassembly/analysis/points_a_log_answers_trace.txt, disassembly/analysis/second_read_cruise_maps_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -87351,7 +87351,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "22 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/closed_loop_gate_bytes_trace.txt, disassembly/analysis/cranking_fuel_trace.txt ..."
+     "detail": "23 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/closed_loop_gate_bytes_trace.txt, disassembly/analysis/cranking_fuel_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

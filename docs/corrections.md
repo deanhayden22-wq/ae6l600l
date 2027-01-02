@@ -17137,3 +17137,13 @@ Trace: `disassembly/analysis/window_b_works_trace.txt`. Checks: `scripts/trace/e
 * **No reason to change it.** It is not a knock window.
 * **Old points read:** 50 that name fuel, timing, boost or throttle; the other 49 are settled or no matter for the tune. About 180 others were not read.
 * **Log to confirm:** f32 `0xFFFF7FBC`, byte `0xFFFF85D7` in a cold start with one pedal press.
+
+---
+
+## 1241. The new `logcfg.txt` answers none of the 140 old points that need a log; three of them are worth a second log: tumble valves, cylinder trims at idle, tip-in pull — **CHECK OF THE NOTES; ANSWERS plan row 1241; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/points_a_log_answers_trace.txt`. Checks: `scripts/trace/points_a_log_answers.py` (2, all PASS).
+
+* **In `logcfg.txt`:** none. **In a group of `docs/car-log-list.md`:** 7. **In neither:** 106. **No cell named:** 27.
+* **Worth a second log:** tumble valves (`0xFFFF6458`, `0xFFFF645C`, `0xFFFF90BE`), cylinder trims at idle (`0xFFFF320C` and seven more), tip-in pull (`0xFFFF805C`).
+* **No change** to `logcfg.txt`.
