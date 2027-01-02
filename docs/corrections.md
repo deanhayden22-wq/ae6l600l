@@ -11940,7 +11940,7 @@ Trace: `disassembly/analysis/tables_without_effect_trace.txt`. Emulation: `scrip
 * **At 13.7 psi outside or more, above about 2300 rpm:** as written, P0108 comes first and the cut cannot come. Logs that record outside pressure read 14.07 to 14.95.
 * **At 2200 rpm and under the cut still works:** from about 12 psi of boost at 2000 rpm, 19 at 2200.
 * **At 13.3 psi outside or less (high ground) it works at every rpm:** from about 19 psi of boost at 12.9 psi outside. 20.19e and 20.19f ask for 32.7 psi
-  absolute up to 4000 rpm there, over the 31.9 in the table, so a car that meets its target for 2.02 s could be cut. Worked out from the tables, not run.
+  absolute up to 4000 rpm there, over the 31.9 in the table, so a car that meets its target for 2.02 s could be cut. Worked out from the tables, not run. **Run since: in 5th gear yes, in 3rd no (item 696).**
 
 Trace: `disassembly/analysis/map_sensor_limits_trace.txt` (all limits in order). Emulation: `scripts/trace/emu_map_sensor_limits.py` (6 checks, all PASS).
 
@@ -16063,3 +16063,19 @@ Trace: `disassembly/analysis/speed_stuck_at_zero_trace.txt`. Scripts: `scripts/t
 * **Stock** is not affected. It comes from the launch patch.
 * **How to know it:** the speedometer or logged MPH at 0 while the car moves, and a hard cut at 4000 rpm. Lift, and keep under 4000 rpm.
 * **No false 0** between two moving rows in 134 logs.
+
+---
+
+## 696. On high ground a long full-pedal pull in 5th reaches the boost-limit fuel cut; a pull in 3rd is over too soon — **ANSWERS plan row 501; CONFIRMS the note under item 418; 2027-01-01; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/boost_cut_high_ground_trace.txt`. Script: `scripts/trace/boost_cut_high_ground.py`.
+
+| Outside | 3rd gear | 5th gear |
+|---|---|---|
+| 13.7 psi and more | no cut | no cut |
+| 13.3 psi | no cut | cut with the stronger turbo, at 6.1 s |
+| 12.9 psi and less (about 3,500 ft and up) | no cut | cut at 5.7 to 5.8 s, near 3550 rpm, 19 to 21 psi |
+
+* **P0244** is stored with it. Duty comes back when boost has fallen.
+* **For a trip into the mountains:** no full pedal for more than 4 s in the high gears (5th was run, 4th was not), or a file with the boost cut of item 517 and a lower target there.
+* **Limits:** the turbo model comes from logs near sea level.
