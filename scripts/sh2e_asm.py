@@ -116,6 +116,17 @@ def encode(mn, ops, pc, sym):
         v = _imm(o[0])
         if not -128 <= v <= 127: raise AsmError('cmp/eq #imm out of range')
         return 0x8800 | (v & 0xFF)
+    if mn == 'sts.l' and o == ['pr', '@-r15']: return 0x4F22
+    if mn == 'lds.l' and o == ['@r15+', 'pr']: return 0x4F26
+    if mn == 'movt': return 0x0029 | _r(o[0]) << 8
+    if mn == 'not': return 0x6007 | _r(o[1]) << 8 | _r(o[0]) << 4
+    if mn == 'mov.l' and len(o) == 2:                              # @(disp,Rm),Rn and Rm,@(disp,Rn)
+        for k in (0, 1):
+            m = re.fullmatch(r'@\((\d+),(r\d+)\)', o[k])
+            if m:
+                d, b = int(m.group(1)), _r(m.group(2))
+                if d % 4 or d > 60: raise AsmError('displacement out of range')
+                return 0x5000 | _r(o[1]) << 8 | b << 4 | d // 4 if k == 0 else 0x1000 | b << 8 | _r(o[0]) << 4 | d // 4
     if mn == 'dt': return 0x4010 | _r(o[0]) << 8
     if mn in ('mov.l', 'mov.w') and re.fullmatch(r'@\([^,]+\)', o[0]) and o[1].startswith('r'):
         t = target(o[0])

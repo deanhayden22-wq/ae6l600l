@@ -128,13 +128,13 @@ def program():
     u = Ecu(rom=True); t = go(u); d = go(u, 'drive'); k = go(u, 'kept')
     report('P1', not (t.bad or d.bad or k.bad) and u.stored == free and not any(u.ram(0xFFB740, 1984)) and len(t.lines) > 18, f'{len(t.lines)} + {len(d.lines)} + {len(k.lines)} result lines, no FAIL; wrote {len(u.stored)} addresses, all in the spare block: {u.stored <= free}')
     out = {}
-    u = Ecu(); out['idle'] = fails(go(u, tick=lambda: u.put(0xFFB803, b'\0')))
+    u = Ecu(); out['idle'] = fails(go(u, tick=lambda: u.put(0xFFBA03, b'\0')))
     u = Ecu(); out['kept'] = fails(go(u, tick=lambda: u.put(0xFF3FD2, b'\x77')))
     u = Ecu(); go(u); u.put(0xFFB741, b'\x01'); out['drive'] = fails(go(u, 'drive'))
     u = Ecu(); go(u); u.put(0xFF3FE4, bytes(4)); out['key-off'] = fails(go(u, 'kept'))
     u = Ecu(); u.fault = 'lost write'; out['lost write'] = fails(go(u))
     u = Ecu(); u.fault = 'acts on damage'; out['damaged'] = fails(go(u))
-    want = {'idle': 'live tuning timing table', 'kept': 'valet setting', 'drive': 'valet working bytes', 'key-off': 'keep_test bytes', 'lost write': 'wrong', 'damaged': 'cut off'}
+    want = {'idle': 'live timing table', 'kept': 'valet setting', 'drive': 'valet working bytes', 'key-off': 'keep_test bytes', 'lost write': 'wrong', 'damaged': 'cut off'}
     report('P2', all(any(want[n] in x for x in out[n]) for n in want), '; '.join(f'{n}: {len(v)} FAIL' for n, v in out.items()))
     u = Ecu(780.0); a = go(u); v = Ecu(); b = go(v, start=lambda: v.put(0xFFB740, bytes(1984))); w = Ecu(); w.both = False; c = go(w)
     report('P3', 'nothing was written' in fails(a)[0] and not u.stored and not b.bad and any('restarted while cranking' in x for x in b.lines) and not c.bad and 'REQ' not in w.log, 'refused with the engine running; restart and one-line cable handled')

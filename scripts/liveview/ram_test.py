@@ -31,8 +31,8 @@ import kline  # noqa: E402
 from keep_test import Bridge, LOG as KEEP_LOG  # noqa: E402
 
 FREE, KEPT, RPM = (0xFFB740, 1984), (0xFF3D20, 736), 0xFF6624
-TABLE = (0xFFB800, 306)                                     # a 17 x 18 table of one-byte cells, the planned timing change table
-PARTS = [("valet working bytes", 0xFFB740, 6), ("live tuning master byte", 0xFFB7F0, 1), ("live tuning timing table", *TABLE),
+TABLE = (0xFFBA00, 306)                                     # a 17 x 18 table of one-byte cells, the timing change table (live_timing.py)
+PARTS = [("valet working bytes", 0xFFB740, 6), ("live timing switch", 0xFFB9F0, 12), ("live timing table", *TABLE),
          ("rest of the spare block", *FREE)]
 KEPT_PARTS = [("valet setting", 0xFF3FD0, 8), ("room next to it for a map switch setting", 0xFF3FC0, 16), ("keep_test bytes", 0xFF3FE4, 4),
               ("rest of the kept block", *KEPT)]
@@ -175,7 +175,9 @@ class Test:
         self.b.cmd("KOPEN")
         if drive:
             if not self.rpm() > 400: raise RuntimeError("the engine is off, and the spare block is cleared at the next start. This check only works before the engine is switched off")
-            self.same(bytes(FREE[1]), FREE, PARTS, "Spare block after the drive, should be all 0")
+            want, mark = bytearray(FREE[1]), self.read(0xFFB9F4, 8)
+            if mark[4:6] == b"LT": want[0x2B4:0x2BC] = mark                 # the live timing ROM keeps its own 8 bytes here
+            self.same(bytes(want), FREE, PARTS, "Spare block after the drive, should be all 0")
         self.same(bytes.fromhex(snap["kept"]), KEPT, KEPT_PARTS, "Kept memory since the snapshot of " + snap["time"])
 
 
