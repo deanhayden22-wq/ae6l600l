@@ -875,7 +875,7 @@ the journal on another model. About 3 hours.
 | 727 | ✓ **Lean moment of a slow pedal press** — done 2027-01-01 (batch 83) | `0xFFFF7B8C`, `0xFFFF73B4`, `0xFFFF7BCC` | item 927: 4 to 12 % lean for 0.4 s, growing with the pressure rise; load-rise fuel gives only about 2 %, in stock too |
 | 728 | ✓ **The lean step of item 152 on the car** — done 2027-01-01 (batch 83) | `0xFFFF77D8`, `0xFFFF7912`, `0xFFFF43FC` | item 928: yes: near 13.8 for up to 15 s a cut, in 18 % of warm closed-loop driving; it is the ECU's own aim |
 | 729 | ✓ **Plate opening and boost at a quarter pedal** — done 2027-01-01 (batch 83) | plate tables, `0xFFFF8558`, "Target Boost_" | item 929: from torque 205 the target asks 9 to 15 psi with the plate at 27 to 32 %, which gives 0 to 3; over 10 psi needs 42 % |
-| 730 | **Stops that dip under 600 rpm** (batch 83) | `0xFFFF89C8`, `0xFFFF8B60`, `0xFFFF7C78` | item 919: 5 deep dips and 6 stops with the engine off. What did they have in common that the other 121 did not? |
+| 730 | ✓ **Stops that dip under 600 rpm** — done 2027-01-01 (batch 83) | `0xFFFF89C8`, `0xFFFF8B60`, `0xFFFF7C78` | item 930: little learned idle air on a hot day, as after a flash: 44 % of returns dip, otherwise 5 %; all recover |
 | 731 | **Knock by tune, like for like** (batch 83) | FBKC and FLKC steps, load, rpm, intake air | items 903, 915, 922, 923: with the timing drops that are not knock left out, which tune had how many knock steps per minute in the same load, rpm and air temperature? |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the

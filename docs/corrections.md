@@ -15947,3 +15947,16 @@ Trace: `disassembly/analysis/quarter_pedal_plate_trace.txt`. Checks: `scripts/tr
 * **The cells:** "Target Boost_" at torque 200 to 240 from 3200 rpm (3 to 15 psi), against plate map values of 16 to 20 % at a torque ratio of 0.6 to 0.8.
 * **The plate** stands 9.6 points over its map in 20.19e and f, the same in all rows within 3.
 * **Effect:** duty stands at 73 and boost comes as fast as the plate allows. No overshoot follows. Not a proposal.
+
+---
+
+## 930. Engine speed dips under 600 rpm on a clutch-in when the learned idle air is low on a hot day, as on the first drives after a flash: 44 % of returns against 5 % — **CAR LOGS; ANSWERS plan row 730; ADDS to items 235, 910 and 919; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/deep_idle_dips_trace.txt`. Checks: `scripts/trace/deep_idle_dips.py` (5, all PASS).
+
+* **How often:** 49 of 730 warm returns to idle (7 %), 299 rpm at the lowest, all recover.
+* **Learned air:** five hot-weather logs with under 1.4 units dip in 44 % of returns, the other 49 in 5 %. First log on 20.19: 6 of 6.
+* **Same at equal speed of fall,** so not only the clutch foot. A fast fall adds to it.
+* **Not the maps:** 20.18a to 20.19 changed no idle table. In the cold little learned air does no harm (3 %).
+* **What to do after a flash:** let the warm engine stand at idle for about 4 minutes, then switch off; repeat on a few stops. That a flash clears the learned air is inferred.
+* **To settle:** f32 `0xFFFF345C` and `0xFFFF8A14` on the first and a later drive after a flash.
