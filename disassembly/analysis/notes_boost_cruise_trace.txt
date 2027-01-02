@@ -1,3 +1,4 @@
+LATER: item 575 completes this (docs/corrections.md): The tune history read line by line: 13 statements about the program no longer hold, 9 open points have an answer; 28 of the 147 table edits since 20.8 sit in tables the program never uses
 ====================================================================================================================
 FIVE NOTES AGAINST THE FINDINGS, LINE BY LINE
 ====================================================================================================================

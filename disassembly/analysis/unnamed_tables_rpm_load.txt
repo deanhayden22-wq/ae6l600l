@@ -1,3 +1,5 @@
+LATER: item 137 corrects this (docs/corrections.md): The two all-zero tables `0xAD6AC` and `0xAE664` are not a dormant FLKC feature: one is an open-loop enrichment adder on a switched-off path, the other feeds an FBKC enable gate and would NOT be inert if populated
+LATER: item 136 corrects this (docs/corrections.md): The 11 "diagnostic monitor" tables are misfire-monitor thresholds plus the thresholds of a second monitor that reports DTC record 159 (code field 219A); `0xABC1C` is a real table
 [NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
 The text below is older than these names.  Where they disagree, the settled name and its trace win.
   [798C]     ol_enrichment_accum                      now ol_enrichment

@@ -1,3 +1,4 @@
+LATER: item 123 corrects this (docs/corrections.md): OL enrichment `0xFFFF798C` never exceeds its map; the "AFL Ramp Rate" is the OL enrichment ramp; two OL maps are dead
 ================================================================================
 THE 930.0 TRIP FLAG FEEDS A DTC MATURATION COUNTER, NOT ENRICHMENT
 Traced 2026-08-19. CORRECTS the inference in corrections item 89.

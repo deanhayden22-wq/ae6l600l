@@ -1,3 +1,4 @@
+LATER: item 648 completes this (docs/corrections.md): `scripts/score_log.py` now scores the zone with the added timing of 20.19g
 ====================================================================================================================
 HOW LONG THE PART PEDAL DRIVE OF 20.19G MUST LAST
 ====================================================================================================================

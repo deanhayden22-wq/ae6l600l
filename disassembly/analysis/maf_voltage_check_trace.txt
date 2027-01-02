@@ -1,3 +1,4 @@
+LATER: item 305 completes this (docs/corrections.md): Second P0101 check looks at voltage too; P0030, seven network codes and the tank pressure gate
 ====================================================================================================================
 CODE P0101: THE AIRFLOW METER VOLTAGE CHECK, AND HOW FAR THIS CAR IS FROM IT; FRONT SENSOR PIN CHECK P0131 / P0132
 ====================================================================================================================

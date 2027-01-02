@@ -1,3 +1,4 @@
+LATER: item 333 completes this (docs/corrections.md): Cruise buttons: a tap is 1 mph, a hold takes the speed at release, and a blinking CRUISE lamp means the ECU refused the main switch
 ====================================================================================================================
 WHY CRUISE CONTROL SWITCHED OFF: THE ECU WRITES THE REASON DOWN, AND IT CAN BE READ
 ====================================================================================================================

@@ -596,6 +596,8 @@ Renamed `dtc_maturation_counter_67EC`. Barometric pressure is `0xFFFF6898`
 
 ## 16. `0xFFFF65C0` is a diagnostic precondition BYTE flag, not throttle position — **FIXED 2026-07-26**
 
+> **Later:** item 216 corrects this: The block `0xFFFF65A8`..`65E5` is the car's switches: `[65C0]` is the neutral switch, `[65D0]` the clutch switch.
+
 Left flagged CONFLICT by item 9 ("the NAME may still be right"). It is not.
 
 **Width:** 89 of 89 dereferences are `mov.b`, zero float.
@@ -2971,6 +2973,8 @@ invalidated when any other instruction writes it.
 
 ## 62. Item 4b — `0xFFFF77D8` / `0xFFFF77DC` writers still not found, but the question they gate is now CLOSED — **2026-08-16**
 
+> **Later:** item 70 corrects this: Logged `AFC`/`AFL` are `0xFFFF76D4`/`0xFFFF7878`, NOT `0xFFFF77D8`/`0xFFFF77DC` — item 62's "log question" is unanswerable as posed.
+
 After fixing both tool bugs above, all four addressing forms still find **no
 writer** for either address. Stated plainly rather than concluded away: the tool
 cannot resolve a base register loaded from memory or built by register
@@ -3577,6 +3581,8 @@ else was additive or in-place correction. Backed by git; the pre-state is commit
 
 ## 70. Logged `AFC`/`AFL` are `0xFFFF76D4`/`0xFFFF7878`, NOT `0xFFFF77D8`/`0xFFFF77DC` — item 62's "log question" is unanswerable as posed — **CORRECTS ITEM 62, 2026-08-17**
 
+> **Later:** item 345 corrects this: "CL Fueling Target Compensation B (Load)" is only used while the catalyst test P0420 runs, so in the tune it is never used.
+
 Reference bin for every byte claim below: `rom/AE5L600L 20g rev 20.19c.bin`,
 md5 `92cae8275cd4f9b473a3a9e36efe6449` (re-verified from disk this session).
 
@@ -4087,6 +4093,10 @@ uint8_data / rom_hole`, and parses 522 blocks.
 
 ## 74. `task37_timing_multiaxis` identified — a ONE-SHOT timing retard feeding the knock workspace, with three neutered gates — **NEW, 2026-08-18**
 
+> **Later:** item 118 corrects this: The timing terms around the overrun cut: the cut-exit retard `[8028]`, the post-sum bounds of `0x03F00C`, and "Map Switching" scalars that switch nothing.
+
+> **Later:** item 103 corrects this: The overrun retard is HELD for the whole fuel cut, tier 4 is on the dwell ladder, and the lift-to-cut delay tables are found.
+
 Found while sweeping descriptors that no definition XML covers (the "option B"
 sweep). `task37_timing_multiaxis` at `0x000419BA` had **19 descriptors and zero
 definitions**. It is a dispatcher:
@@ -4422,6 +4432,10 @@ the bytes-per-hit ratio separates the two cleanly, and did here.
 ---
 
 ## 79. `task37`'s trigger is the DECEL FUEL-CUT dwell tier, and its sibling channel is inert — **EXTENDS ITEM 74, 2026-08-18**
+
+> **Later:** item 113 corrects this: The overrun retard arm fires at the cut exit, not through the cut, and the "Overrun Fuel Cut Delay" cells reach one channel.
+
+> **Later:** item 103 corrects this: The overrun retard is HELD for the whole fuel cut, tier 4 is on the dwell ladder, and the lift-to-cut delay tables are found.
 
 Item 74 left two things open: what the `0xFFFF7C9A` tiers mean, and what drives
 the `gbr_kflk_8024` channel that `0xFFFF8028 = float_min(8020, 8024)` arbitrates
@@ -4826,6 +4840,8 @@ Recorded and verified. No ROM bytes changed, no XML edited.
 
 ## 83. `0xFFFF77D8` has NO writer, and the branch it feeds is a +3%-capped fuel trim — **CLOSES OPEN-HOLE 3, 2026-08-19**
 
+> **Later:** item 152 corrects this: `[7830]` is a coolant copy and `[7868]` is "engine stopped"; the task they gate WRITES `[77D8]` — −0.06 into the closed-loop target after a lean episode.
+
 Settled statically, without the drive that option 1 of the hole called for. Full
 trace: `disassembly/analysis/ffff77d8_trace.txt` (88/88 instruction lines verify).
 
@@ -4912,6 +4928,8 @@ not decoded) or merely never written — either way it is constant per power cyc
 ---
 
 ## 84. The scheduler DOES have a walker — a 5-slot coalescing event queue that silently drops overflow — **CLOSES OPEN-HOLE 5, 2026-08-19**
+
+> **Later:** item 107 corrects this: Function programme batch 1: the runtime library, the RTOS core, the diagnostic tables, open-holes #9 and `0x042506` decoded.
 
 Item 63 was right that nothing walks the unrolled call runs. What it left open —
 "what calls the enclosing functions" — resolves to a real RTOS post/dispatch
@@ -5043,6 +5061,12 @@ after pushing so it reloads. Files were edited byte-safely; both keep LF endings
 ---
 
 ## 86. The undefined-ROM programme, slice 1: 786 descriptors have no definition; the 41 RPM x load ones triaged — **NEW, 2026-08-19**
+
+> **Later:** item 137 corrects this: The two all-zero tables `0xAD6AC` and `0xAE664` are not a dormant FLKC feature: one is an open-loop enrichment adder on a switched-off path, the other feeds an FBKC enable gate and would NOT be inert if populated.
+
+> **Later:** item 136 corrects this: The 11 "diagnostic monitor" tables are misfire-monitor thresholds plus the thresholds of a second monitor that reports DTC record 159 (code field 219A); `0xABC1C` is a real table.
+
+> **Later:** item 87 corrects this: Item 86's join was wrong (147/947, not 308/786) — and slice 2: 157 unnamed COOLANT-indexed tables.
 
 `docs/open-holes.md` was empty after items 1-6 closed. This opens the successor
 programme. Full slice: `disassembly/analysis/unnamed_tables_rpm_load.txt`.
@@ -5281,6 +5305,8 @@ Recorded. No ROM bytes changed, no XML edited, no table named.
 
 ## 89. The `0xAD960` cluster is a two-stage thermal-lag model with a 930.0 trip — **CLOSES open-holes #7 next-move 1, 2026-08-19**
 
+> **Later:** item 95 corrects this: The 930.0 trip feeds a DTC maturation counter, not enrichment.
+
 Full trace: `disassembly/analysis/thermal_lag_model_trace.txt` (72/72 lines
 verify).
 
@@ -5447,6 +5473,8 @@ They are not one family — each needs its own evidence. See open-holes #8.
 
 ## 92. The auto-generated flag-reader labels were RIGHT; the hand-written "helper" names were wrong — **2026-08-19**
 
+> **Later:** item 138 corrects this: The `diag_check_Pxxxx` flag readers are named by position: 32 of 32 P-numbers are not a code of the byte they read; `[9704..9724]` are per-group DTC fault flags.
+
 Item 91 left 83 conflicts and predicted that the `check_*` / `diag_*` family —
 headed in the file as *"FLAG READER LABELS (auto-generated from ROM byte pattern
 scan)"* — was "the same shape of error as the one just retired" and should be
@@ -5506,6 +5534,8 @@ conflicts: 83 (item 91) -> 76
 `javac` exit 0. 2,595 labels. **76 conflicts remain.**
 
 ## 93. The four `desc_*` vs semantic conflicts resolved — item 85's axis fix settles two of them — **2026-08-19**
+
+> **Later:** item 123 corrects this: OL enrichment `0xFFFF798C` never exceeds its map; the "AFL Ramp Rate" is the OL enrichment ramp; two OL maps are dead.
 
 | address | verdict |
 |---|---|
@@ -5586,6 +5616,8 @@ them, not read from a definition; `0xFFFF2240` and `fn_0x29AA0` are undecoded;
 nothing is named.
 
 ## 95. The 930.0 trip feeds a DTC maturation counter, not enrichment — **CORRECTS ITEM 89, 2026-08-19**
+
+> **Later:** item 123 corrects this: OL enrichment `0xFFFF798C` never exceeds its map; the "AFL Ramp Rate" is the OL enrichment ramp; two OL maps are dead.
 
 Full trace: `disassembly/analysis/thermal_trip_consumer_trace.txt` (28/28 lines
 verify).
@@ -6133,6 +6165,8 @@ inputs or output are rescaled. No doc or analysis file was found citing it
 
 ## 103. The overrun retard is HELD for the whole fuel cut, tier 4 is on the dwell ladder, and the lift-to-cut delay tables are found — **CORRECTS ITEMS 74 AND 79, 2026-11-21**
 
+> **Later:** item 113 corrects this: The overrun retard arm fires at the cut exit, not through the cut, and the "Overrun Fuel Cut Delay" cells reach one channel.
+
 Full trace: `disassembly/analysis/overrun_cut_delay_and_retard_trace.txt` (77 instruction lines, verifier clean).
 
 **Item 74 called the task37 retard "one-shot ... applies for exactly ONE call". Wrong.** The arm at
@@ -6188,6 +6222,8 @@ present on this car, which module sends it, or that the channel is what fires. S
 ---
 
 ## 105. The coverage figures were wrong in both halves, `[TRACED]` means "mentioned", and there is now a function census — **NEW, 2026-11-27**
+
+> **Later:** item 106 corrects this: Four tools were wrong: the emulator rounds the wrong way, the census mis-resolved calls, and 48 table records are not the type their byte says.
 
 Tool: `scripts/mapping/function_census.py` -> `disassembly/maps/function_census.json`. Reference bin 20.19c.
 
@@ -6650,6 +6686,8 @@ still open.
 
 ## 111. Function programme batch 3: logged AFC is a live closed-loop integrator the hole #9 trim reaches, the SPECIAL exit and the FFB residual traced, the timing integrator latches to 0, the `0xFFFF8EDC` gate is set at most once per reset — **CORRECTS the labels at `0x032AA8`, `0x032892`, `0xFFFF7730`, `0xFFFF8EDC`, `0x00DCE4`, `0x04793C`, `0xFFFF90BE`, `0xFFFF90A8` and the status of `0xFFFF7FBC`, 2026-11-27**
 
+> **Later:** item 114 corrects this: Function programme batch 4: the injector pulse, AFL learning, the post-start FFB addends, the MAF/load cap, the overrun timing terms, power-on RAM, the FBKC step enable and the angle scheduler.
+
 Seven clusters, same method as items 107/108 (blind trace from `fn_dump.py` → independent reviewer with its
 own emulation → settle; the FFB residual and the SPECIAL-exit gate also got a fourth, independent audit).
 Files in `disassembly/analysis/`, all verifier clean; emulation in `scripts/trace/emu_<cluster>.py`, all
@@ -7054,6 +7092,8 @@ in `0x03D856`. All 13,201 code and calibration bytes involved are identical in s
 
 ## 116. How AFL learns: four airflow cells, stepped from the AFC lag W0, kept across warm resets — **CORRECTS the labels at `0x034884`, `0x03452A`, `0x0345A4`, `0x034D52`; NEW, 2026-11-27**
 
+> **Later:** item 124 corrects this: A scan-tool "clear codes" wipes the learned values at the next start; `0xFFFF65F6` is "engine stopped".
+
 `afl_learning_trace.txt` (1,366 lines; audited; 424,219 checks).
 
 * **The learned values are four float cells** in guarded 8-byte records at `0xFFFF316C`/`3174`/`317C`/`3184`
@@ -7322,6 +7362,8 @@ names retired (393 in `RetireStaleLabels.java`). **Run `RetireStaleLabels.java` 
 ---
 
 ## 121. Tip-in enrichment is extra injector time handed to the driver, and one gate decides whether it ever fires — **NEW, 2026-11-29**
+
+> **Later:** item 129 corrects this: The tip-in override is a start-of-run state the code ends by itself.
 
 `tipin_enrichment_trace.txt` (1,998 lines; audited).
 
@@ -7791,6 +7833,8 @@ being set. "Not a lever" means no reader of the loader outputs was found outside
 
 ## 137. The two all-zero tables `0xAD6AC` and `0xAE664` are not a dormant FLKC feature: one is an open-loop enrichment adder on a switched-off path, the other feeds an FBKC enable gate and would NOT be inert if populated — **CORRECTS item 86 and open-holes #7 move 3 on `0xAD6AC` / `0xAE664`; SINGLE READER, 2026-12-18**
 
+> **Later:** item 147 corrects this: The unread part of the knock task is a switched-off knock-advance probe with every step zero: `[8214]`, `[8204]`, `[8208]`, `[8200]` are 0.0 on every pass.
+
 `zero_tables_AD6AC_AE664_note.txt` (206 lines, 89 instruction lines, verifier 0 mismatches) and
 `scripts/trace/emu_zero_tables_AD6AC_AE664.py` (3,432 checks, exit 0). Both consumers were already decoded and
 emulated by the function programme (`ol_enrichment_trace.txt`, `fn_0448F4_trace.txt`); this item adds the populated
@@ -8130,6 +8174,8 @@ Not established: `0x044E04` beyond its final store; `0x04530A`; the writers of `
 
 ## 148. The knock baseline follows the signal at 2 % per firing in steady rpm (6 % with rpm changing), and the spread at 0.05 count per firing; the offset step has a floor of 1 count, not a ceiling — **ANSWERS Batch 7 row 10; CORRECTS `knock_threshold_trace.txt` BLOCK C ("min(1.0, …)") and the name of `[813C]`; 2026-12-26; SINGLE READER**
 
+> **Later:** item 156 corrects this: One knock count is a factor 2^(1/32) of a single A/D read of the knock channel, gated over 35..50° that start 20° after the arm-step edge; the ECU auto-ranges each cylinder's gain from its own threshold headroom and undoes it in t.
+
 `knock_baseline_tracking_trace.txt` (810 instruction lines, verifier 0 mismatches) and
 `scripts/trace/emu_knock_baseline_tracking.py` (12 checks PASS, about 22,000 emulated calls, three bins). Code,
 constants `0x0D2D4C`..`0x0D2D94` and the 16 tables read are byte-identical in stock, 20.19c and 20.19e.
@@ -8246,6 +8292,8 @@ in code the region map calls data). `[90A0]` is written by `0x060608` (item 317)
 
 ## 152. `[7830]` is a coolant copy and `[7868]` is "engine stopped"; the task they gate WRITES `[77D8]` — −0.06 into the closed-loop target after a lean episode — **CORRECTS ITEM 83 ("no writer"); ANSWERS Batch 7 row 14; 2026-12-27; SINGLE READER**
 
+> **Later:** item 1132 corrects this: 46 large fuel functions read blind: 37 agree, two were wrong in one point, seven were thin.
+
 `closed_loop_gate_bytes_trace.txt` (verifier 0 mismatches) and `scripts/trace/emu_closed_loop_gate_bytes.py` (7 checks
 PASS, about 3,600 emulated calls, three bins). Code `0x033380`..`0x033CBF`, the pointer tables `0x063A2C`..`0x063A6B`,
 the constants and the records `0x0ACE54` / `0x0ACE60` are identical in stock, 20.19c and 20.19e; none is defined.
@@ -8305,6 +8353,8 @@ Not followed: `[5FCF]` (`0x018BC6`), `[5FF9]` (`0x018C5E`), and the writers of `
 `0xFFFF5FCA` / `5FCB` / `5FCC` while pressing each cruise button, the brake and the clutch.
 
 ## 154. The last idle-air SUM term `[8B60]` is an anti-stall bump, 0 .. 3.0, that acts only at a standstill with the pedal released and is 0 within 8 passes once the car moves; `0x0549FA` / `0x0549D4` are not boost code — **ANSWERS Batch 7 row 16 (items 130 / 142's open term); CORRECTS the "Task 52" boost labels; 2026-12-27; SINGLE READER**
+
+> **Later:** item 1136 corrects this: 36 large throttle, idle and fan functions read blind: the rules stand, five sentences were wrong.
 
 `idle_air_term_8b60_trace.txt` (verifier 0 mismatches) and `scripts/trace/emu_idle_air_term_8b60.py` (8 checks PASS,
 about 35,000 emulated calls, three bins). Code `0x0549D4`..`0x054FC3`, its constants and the records `0x0AEE1C`..
@@ -9424,6 +9474,8 @@ Named 11 functions and 3 cells (cluster `idle_load_air`). Not established: `[8E4
 
 ## 236. The air-conditioning compressor is cut at 75 % pedal for up to 18 s, and the radiator fans start at 95 and 97 C, or 100 and 102 C in calm cruise — **ANSWERS plan row 41; CLOSES the `[5BE3]`, `[8E0A]`, `[8E0B]` points of items 212 and 235; 2026-12-30; SINGLE READER**
 
+> **Later:** item 1136 corrects this: 36 large throttle, idle and fan functions read blind: the rules stand, five sentences were wrong.
+
 `disassembly/analysis/ac_and_fans_trace.txt`; `scripts/trace/emu_ac_and_fans.py` (9 checks PASS). Same in stock, 20.19c and 20.19e.
 
 * **`[5BE3]`** = compressor allowed (old label "peripheral_status"). Cut by the pedal at 75 % (30 % under about 36 km/h while moving), by 5800 rpm
@@ -9714,6 +9766,8 @@ Named 2 functions and 2 cells (cluster `throttle_stop_moves`). Nothing here need
 ---
 
 ## 256. `[8D7C]` is a heater duty, very likely of the rear oxygen sensor: 30 % in cruise, off under load — **ANSWERS plan row 61; 2026-12-30; SINGLE READER**
+
+> **Later:** item 1136 corrects this: 36 large throttle, idle and fan functions read blind: the rules stand, five sentences were wrong.
 
 `disassembly/analysis/rear_sensor_heater_trace.txt`; `scripts/trace/emu_rear_sensor_heater.py` (5 checks PASS). Same code in stock, 20.19c and 20.19e.
 
@@ -11828,6 +11882,8 @@ Named 22 functions, 42 cells and 7 table records (cluster `names_open_loop`). No
 
 ## 410. Cells around the fuel cut: "transient fuel" `[7BE4]` is the extra fuel of the cold-start air pump, "AFR deviation" `[7BA8]` is not a measurement — **ANSWERS plan row 220, ADDS to item 109; 2026-12-30; SINGLE READER; EMULATION ONLY**
 
+> **Later:** item 1131 corrects this: Above about 4,550 rpm the ECU leaves closed loop even at light throttle; twelve other statements that were never run hold.
+
 Trace: `disassembly/analysis/names_fuel_cut_trace.txt`. Emulation: `scripts/trace/emu_names_fuel_cut.py` (6 checks, all PASS). The code and constants run here are the same in stock, 20.19c and 20.19e.
 
 * **`0x039F42` adds fuel while the cold-start air pump runs:** f32 `[7BE4]`, up to about +0.21 (corrected in item 1132: 0.21 is at 5 s, the top is +0.297 from 11.5 to 18 s) after a start at 20 °C or more, nothing from 10 °C down. When the pump stops it runs off by 0.02 per call, or 0.03 with the pedal released.
@@ -11840,6 +11896,8 @@ Named 22 functions and 33 cells (cluster `names_fuel_cut`). No lever.
 ---
 
 ## 411. Which knock and timing cells to log; one cylinder runs up to 1.05° more timing than the log shows; 48 names settled — **ANSWERS plan row 221, ADDS to items 128, 148 and 156; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+> **Later:** item 1133 corrects this: 27 large ignition and knock functions read blind: the timing and knock rules stand, six sentences were wrong.
 
 Trace: `disassembly/analysis/names_knock_timing_trace.txt`. Emulation: `scripts/trace/emu_names_knock_timing.py` (4 checks, all PASS). The results in checks 1 and 2 are the same in stock, 20.19c and 20.19e; checks 0 and 3 were run on 20.19c.
 
@@ -16736,3 +16794,14 @@ Trace: `disassembly/analysis/blind_idle_trace.txt`. Checks: `scripts/trace/blind
 * **Anti-stall air `[8B60]`:** the peak is taken on one pass, then fades; limits unchanged (item 154).
 * **Settled:** byte `[8A9D]` is always 1 on a manual car. **Added:** an after-start idle floor of 650 rpm in `0xFFFF8950`.
 * **Left out:** seven plain call lists, three functions of item 1130, the access-lock code. No tune number changes.
+
+---
+
+## 1138. No two traces contradict each other on a limit, its direction or its unit; 41 older traces did not say that a later item had corrected or completed them — **CHECK OF THE NOTES; ANSWERS plan row 939; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/old_statements_trace.txt`. Checks: `scripts/trace/old_statements.py`.
+
+* **No contradiction:** of 585 limits written as cell, direction and number, 51 appear with both directions; all 51 were read and are the two sides of one rule. No cell has two units.
+* **Fixed:** 41 older traces and 26 items did not say that a later item corrects, narrows or completes them. Each now has a "Later" line naming it.
+* **Keep it so:** `scripts/trace/old_statements.py --write` adds the line for new ones.
+* **Limit:** a contradiction written in words alone is not found this way. No tune number changes.

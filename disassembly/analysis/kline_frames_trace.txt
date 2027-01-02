@@ -1,3 +1,4 @@
+LATER: item 311 completes this (docs/corrections.md): The chain `0x057A9A`..`0x05ED62` is the receiving half of the old serial scan-tool line
 ====================================================================================================================
 STATE MACHINE [8F34], [903C]: THE OLD SERIAL (K-LINE) SCAN-TOOL CONNECTION; IT CAN READ AND WRITE RAM
 ====================================================================================================================

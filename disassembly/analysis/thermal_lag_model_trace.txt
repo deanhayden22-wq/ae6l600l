@@ -1,3 +1,4 @@
+LATER: item 95 corrects this (docs/corrections.md): The 930.0 trip feeds a DTC maturation counter, not enrichment
 ================================================================================
 THE 0xAD960 CLUSTER IS A TWO-STAGE THERMAL-LAG MODEL WITH A 930 PROTECTION TRIP
 Traced 2026-08-19. Closes open-holes #7 next-move 1.

@@ -1,3 +1,4 @@
+LATER: item 647 completes this (docs/corrections.md): The last sixteen "knock" bytes of the copied block `[8DC0]`..`[8DCF]` are cam sensor numbers
 ====================================================================================================================
 WHICH OF THE CELLS NAMED ONLY BY THEIR WRITER STEER THE ENGINE
 ====================================================================================================================

@@ -1,3 +1,4 @@
+LATER: item 643 completes this (docs/corrections.md): The part pedal test of 20.19g needs about 2.5 minutes inside the zone: some 50 held stays of 3 seconds
 ====================================================================================================================
 WHAT THE ECU LEARNS FROM KNOCK IN THE ADDED ZONE OF 20.19G
 ====================================================================================================================

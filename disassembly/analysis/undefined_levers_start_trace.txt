@@ -1,3 +1,4 @@
+LATER: item 652 completes this (docs/corrections.md): No single undefined number is worth an edit for the start
 ====================================================================================================================
 TABLES WITHOUT A DEFINITION IN THE FIRST SECONDS OF A START
 ====================================================================================================================

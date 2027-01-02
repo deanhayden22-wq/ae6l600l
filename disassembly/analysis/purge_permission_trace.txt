@@ -1,3 +1,4 @@
+LATER: item 308 narrows this (docs/corrections.md): Tank vapour is also burned in open loop at light load; four other "who sets this" points closed
 ====================================================================================================================
 PURGE PERMISSION [6A29] AND THE START STUMBLE FLAG [67FC]: VAPOUR IS BURNED ONLY IN CLOSED LOOP WITH THE THROTTLE OPEN; A STUMBLE AFTER A START ADDS FUEL
 ====================================================================================================================

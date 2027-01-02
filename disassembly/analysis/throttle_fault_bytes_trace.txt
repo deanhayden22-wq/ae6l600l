@@ -1,3 +1,4 @@
+LATER: item 310 completes this (docs/corrections.md): With a serious pedal-sensor fault the throttle plate goes to its spring position; the other idle and throttle leftovers do not move it
 ====================================================================================================================
 THE THROTTLE-SYSTEM FAULT BYTES [972A]..[9742]: WHAT SETS EACH ONE, WHICH TROUBLE CODE IT STORES, AND THE ONE FAULT THAT CAN ACT BEFORE ITS CODE
 ====================================================================================================================

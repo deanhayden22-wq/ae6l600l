@@ -948,7 +948,7 @@ the journal on another model. About 3 hours.
 | 936 | ✓ **The large ignition and knock functions read blind** — done 2027-01-02 (batch 97) | the same for 0x03D000 to 0x046FFF | item 1133: 17 of 27 agree, 6 had one wrong sentence, 4 were thin; a knock while IAM is learned shows as -1.4, not -1.05; `0xFFFF8290` is not the last FLKC step |
 | 937 | ✓ **The large boost, throttle and idle functions read blind** — done 2027-01-02 (batch 97) | the same for 0x047000 to 0x058FFF | item 1136: 24 of 36 agree, 5 had one wrong sentence, 7 were thin; after a battery disconnect the rear sensor heats slowly on the first start; fans come on at once when coasting |
 | 938 | **What fills the results of the front sensor test** (batch 97) | `0x06A61C` (1,112 instructions), cells `[2398]` to `[2470]`, `[9492]` to `[950C]` | the 41 cells of this test are the largest group item 1129 left open. What does the test measure and when does it run? |
-| 939 | **Contradictions inside the trace folder** (batch 97) | each ROM number or cell with two different limits, units or directions in two traces | the traces were written over five weeks. Later ones corrected earlier ones, but the earlier text often stayed |
+| 939 | ✓ **Contradictions inside the trace folder** — done 2027-01-02 (batch 97) | each ROM number or cell with two different limits, units or directions in two traces | item 1138: 585 limits compared, no contradiction; 41 older traces and 26 items now name the later item that corrected or completed them |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

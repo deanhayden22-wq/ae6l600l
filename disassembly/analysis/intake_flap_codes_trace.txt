@@ -1,3 +1,4 @@
+LATER: item 468 narrows this (docs/corrections.md): Six of the 12 tumble valve codes take the boost away: stuck shut (P2006, P2007) and motor line (P2008, P2009, P2011, P2012); the other six do not
 ====================================================================================================================
 CODES OF THE TUMBLE VALVES (INTAKE FLAPS) AND P0068
 ====================================================================================================================
