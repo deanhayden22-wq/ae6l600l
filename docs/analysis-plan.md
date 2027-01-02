@@ -907,7 +907,7 @@ the journal on another model. About 3 hours.
 | 675 | ✓ **What the lookup tables of timing and knock are for** — done 2027-01-02 (batch 79) | table records still named after their size and address, read at `0x040000`..`0x047FFF` | item 875: 72 tables named; 57 seen working in the emulator, 47 are flat |
 | 676 | ✓ **What the lookup tables of throttle and torque are for** — done 2027-01-02 (batch 79) | table records still named after their size and address, read at `0x048000`..`0x050FFF` | item 876: 37 tables named; 34 seen working in the emulator, 10 are flat |
 | 677 | ✓ **What the lookup tables of idle speed and idle air are for** — done 2027-01-02 (batch 79) | table records still named after their size and address, read at `0x051000`..`0x057FFF` | item 877: 79 tables named; 71 seen working in the emulator, 18 are flat |
-| 678 | **What the lookup tables of boost, cams, fans and pumps are for** (batch 79) | table records still named after their size and address, read at `0x058000`..`0x065FFF` | the same |
+| 678 | ✓ **What the lookup tables of boost, cams, fans and pumps are for** — done 2027-01-02 (batch 79) | table records still named after their size and address, read at `0x058000`..`0x065FFF` | item 878: 46 tables named; 42 seen working in the emulator, 27 are flat |
 | 679 | **What the lookup tables of sensors, boost duty, cruise and network are for** (batch 79) | table records still named after their size and address, read below `0x02E000` | the same |
 | 680 | **What the lookup tables of the self-tests are for** (batch 79) | table records still named after their size and address, read from `0x066000` on | the same |
 

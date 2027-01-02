@@ -179721,6 +179721,466 @@
    "item": 877,
    "cluster": "idle_table_names",
    "decoded_name": "desc_rear_heater_duty_normal_by_rpm_and_load_before_last_smoothing_flat"
+  },
+  {
+   "address": "0x0AF4C4",
+   "kind": "rom",
+   "name": "desc_front_afr_lag_share_cell_by_airflow_half_lag_32ms_and_load",
+   "comment": "record: Record without a definition (data 0x0D92A0). 16 cells, 0.05 to 0.9. Read by 0x058944 front_afr_lag_share. Measured: in [63CC] airflow_half_lag_32ms x [63F8] engine_load; moves [40E4] front_afr_lag_share_cell, [8DE0] front_current_follow_rate. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_front_afr_lag_share_cell_by_airflow_half_lag_32ms_and_load"
+  },
+  {
+   "address": "0x0AF4F0",
+   "kind": "rom",
+   "name": "desc_retard_needed_for_secondary_by_coolant_flat",
+   "comment": "record: Record without a definition (data 0x0D9440). 16 cells, every cell 0. Read by 0x059AE2 sai_valve_window. Measured: in [6350] coolant_temp; moves [8E50] retard_needed_for_secondary_air, [8E45] air_valves_may_open. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_retard_needed_for_secondary_by_coolant_flat"
+  },
+  {
+   "address": "0x0AF504",
+   "kind": "rom",
+   "name": "desc_sai_pump_time_limit_by_intake_air_temp",
+   "comment": "record: Record without a definition (data 0x0D9490). 16 cells, 0 to 719. Read by 0x0596F8 sai_pump_time_limits. Measured: in [6364] intake_air_temp; moves [8E3C] sai_pump_time_limit. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_sai_pump_time_limit_by_intake_air_temp"
+  },
+  {
+   "address": "0x0AF510",
+   "kind": "rom",
+   "name": "desc_air_pump_time_limit_with_by_intake_air_temp",
+   "comment": "record: Record without a definition (data 0x0D94F0). 16 cells, 0 to 313. Read by 0x0596F8 sai_pump_time_limits. Measured: in [6364] intake_air_temp; moves [8E3E] air_pump_time_limit_with_pressure. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_air_pump_time_limit_with_by_intake_air_temp"
+  },
+  {
+   "address": "0x0AF51C",
+   "kind": "rom",
+   "name": "desc_air_pump_airflow_limit_by_rpm_flat",
+   "comment": "record: Record without a definition (data 0x0D9538). 10 cells, every cell 30. Read by 0x05A066 air_pump_start_block_check. Measured: in [6624] rpm; moves [8E6C] air_pump_airflow_limit, [8E79] air_pump_airflow_over_limit. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_air_pump_airflow_limit_by_rpm_flat"
+  },
+  {
+   "address": "0x0AF530",
+   "kind": "rom",
+   "name": "desc_air_pump_vacuum_limit_by_rpm",
+   "comment": "record: Record without a definition (data 0x0D9574). 10 cells, -369 to -19. Read by 0x05A066 air_pump_start_block_check. Measured: in [6624] rpm; moves [8E70] air_pump_vacuum_limit. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_air_pump_vacuum_limit_by_rpm"
+  },
+  {
+   "address": "0x0AF53C",
+   "kind": "rom",
+   "name": "desc_air_valve_time_limit_by_sai_coolant_at_start_and_air_pump_air_total_kept",
+   "comment": "record: Record without a definition (data 0x0D95F0). 110 cells, 0 to 2500. Read by 0x0599FE sai_valve_time_left. Measured: in [8E38] sai_coolant_at_start x [2254] air_pump_air_total_kept; moves [8E54] air_valve_time_limit, [366A] air_valve_time_left. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_air_valve_time_limit_by_sai_coolant_at_start_and_air_pump_air_total_kept"
+  },
+  {
+   "address": "0x0AF550",
+   "kind": "rom",
+   "name": "desc_air_limit_of_secondary_air_by_sai_coolant_at_start_and_air_pump_air_total_kept",
+   "comment": "record: Record without a definition (data 0x0D971C). 99 cells, 5000 to 7.67e+04. Read by 0x0599FE sai_valve_time_left. Measured: in [8E38] sai_coolant_at_start x [2254] air_pump_air_total_kept; moves [8E4C] air_limit_of_secondary_air. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_air_limit_of_secondary_air_by_sai_coolant_at_start_and_air_pump_air_total_kept"
+  },
+  {
+   "address": "0x0AF56C",
+   "kind": "rom",
+   "name": "desc_passes_over_650_rpm_a_by_coolant_flat",
+   "comment": "record: Record without a definition (data 0x0D98AC). 16 cells, every cell 650. Read by 0x05FE7C starter_engine_runs. Measured: in [6350] coolant_temp; moves [9066] passes_over_650_rpm_a. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_passes_over_650_rpm_a_by_coolant_flat"
+  },
+  {
+   "address": "0x0AF580",
+   "kind": "rom",
+   "name": "desc_starter_engine_runs_by_coolant_flat",
+   "comment": "record: Record without a definition (data 0x0D990C). 16 cells, every cell 6. Read by 0x05FE7C starter_engine_runs. Measured: in [6350] coolant_temp; moves nothing in these runs (a limit or a count). As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_starter_engine_runs_by_coolant_flat"
+  },
+  {
+   "address": "0x0AF58C",
+   "kind": "rom",
+   "name": "desc_starter_engine_running_by_coolant_flat_1",
+   "comment": "record: Record without a definition (data 0x0D996C). 16 cells, every cell 650. Read by 0x05FE7C starter_engine_runs. Measured: in [6350] coolant_temp; moves [905B] starter_engine_running, [9068] passes_over_650_rpm_b. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_starter_engine_running_by_coolant_flat_1"
+  },
+  {
+   "address": "0x0AF5A0",
+   "kind": "rom",
+   "name": "desc_starter_engine_running_by_coolant_flat_2",
+   "comment": "record: Record without a definition (data 0x0D99CC). 16 cells, every cell 6. Read by 0x05FE7C starter_engine_runs. Measured: in [6350] coolant_temp; moves [905B] starter_engine_running. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_starter_engine_running_by_coolant_flat_2"
+  },
+  {
+   "address": "0x0AF5AC",
+   "kind": "rom",
+   "name": "desc_starter_wait_count_by_coolant_flat",
+   "comment": "record: Record without a definition (data 0x0D99F4). 2 cells, every cell 0. Read by 0x05F954 starter_output_control. Measured: in [6350] coolant_temp; moves [36C0] starter_wait_count. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_starter_wait_count_by_coolant_flat"
+  },
+  {
+   "address": "0x0AF5B8",
+   "kind": "rom",
+   "name": "desc_passes_over_rpm_starter_by_battery_flat",
+   "comment": "record: Record without a definition (data 0x0D9A24). 11 cells, every cell 1000. Read by 0x05FE7C starter_engine_runs. Measured: in [4130] battery_voltage; moves [906A] passes_over_1000_rpm_starter, [905B] starter_engine_running. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_passes_over_rpm_starter_by_battery_flat"
+  },
+  {
+   "address": "0x0AF5E0",
+   "kind": "rom",
+   "name": "desc_tgv_command_from_cruise_table",
+   "comment": "record: Record without a definition (data 0x0D9B68). 5 cells, 69.92 to 75. Read by 0x060C04 tgv_command_from_cruise. Not reached in the emulator runs: input and effect not measured. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_tgv_command_from_cruise_table"
+  },
+  {
+   "address": "0x0AF5F4",
+   "kind": "rom",
+   "name": "desc_tgv_motor_duty_by_airflow_for_cruise_maps_flat",
+   "comment": "record: Record without a definition (data 0x0D9B84). 5 cells, every cell 39.84. Read by 0x060AC4 tgv_first_position. Measured: in [90F0] airflow_for_cruise_maps; moves [9094] tgv_motor_duty. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_tgv_motor_duty_by_airflow_for_cruise_maps_flat"
+  },
+  {
+   "address": "0x0AF608",
+   "kind": "rom",
+   "name": "desc_tumble_hold_duty_from_higher_by_tumble_valve_1_open_pct",
+   "comment": "record: Record without a definition (data 0x0D9B94). 2 cells, 0 to 12.5. Read by 0x060C04 tgv_command_from_cruise. Measured: in [6458] tumble_valve_1_open_pct; moves [90D0] tumble_hold_duty_from_higher_valve. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_tumble_hold_duty_from_higher_by_tumble_valve_1_open_pct"
+  },
+  {
+   "address": "0x0AF61C",
+   "kind": "rom",
+   "name": "desc_tumble_hold_duty_from_lower_by_tumble_valve_2_open_pct",
+   "comment": "record: Record without a definition (data 0x0D9BA0). 2 cells, 0 to 12.5. Read by 0x060C04 tgv_command_from_cruise. Measured: in [645C] tumble_valve_2_open_pct; moves [90CC] tumble_hold_duty_from_lower_valve. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_tumble_hold_duty_from_lower_by_tumble_valve_2_open_pct"
+  },
+  {
+   "address": "0x0AF630",
+   "kind": "rom",
+   "name": "desc_cruise_maps_torque_enter_by_rpm_for_cruise_maps_1",
+   "comment": "record: Record without a definition (data 0x0D9BE4). 16 cells, 0 to 340. Read by 0x060ECC cruise_condition_dwell. Measured: in [90E8] rpm_for_cruise_maps; moves [90F4] cruise_maps_torque_enter, [9116] cruise_maps_torque_ok. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cruise_maps_torque_enter_by_rpm_for_cruise_maps_1"
+  },
+  {
+   "address": "0x0AF644",
+   "kind": "rom",
+   "name": "desc_cruise_maps_torque_leave_by_rpm_for_cruise_maps_1",
+   "comment": "record: Record without a definition (data 0x0D9C44). 16 cells, 0 to 350. Read by 0x060ECC cruise_condition_dwell. Measured: in [90E8] rpm_for_cruise_maps; moves [90F8] cruise_maps_torque_leave. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cruise_maps_torque_leave_by_rpm_for_cruise_maps_1"
+  },
+  {
+   "address": "0x0AF658",
+   "kind": "rom",
+   "name": "desc_cruise_maps_torque_enter_by_rpm_for_cruise_maps_2",
+   "comment": "record: Record without a definition (data 0x0D9CA4). 16 cells, 0 to 340. Read by 0x060ECC cruise_condition_dwell. Measured: in [90E8] rpm_for_cruise_maps; moves [90F4] cruise_maps_torque_enter, [9116] cruise_maps_torque_ok. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cruise_maps_torque_enter_by_rpm_for_cruise_maps_2"
+  },
+  {
+   "address": "0x0AF66C",
+   "kind": "rom",
+   "name": "desc_cruise_maps_torque_leave_by_rpm_for_cruise_maps_2",
+   "comment": "record: Record without a definition (data 0x0D9D04). 16 cells, 0 to 350. Read by 0x060ECC cruise_condition_dwell. Measured: in [90E8] rpm_for_cruise_maps; moves [90F8] cruise_maps_torque_leave, [9116] cruise_maps_torque_ok. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cruise_maps_torque_leave_by_rpm_for_cruise_maps_2"
+  },
+  {
+   "address": "0x0AF680",
+   "kind": "rom",
+   "name": "desc_cruise_maps_torque_enter_by_rpm_for_cruise_maps_3",
+   "comment": "record: Record without a definition (data 0x0D9D64). 16 cells, 0 to 340. Read by 0x060ECC cruise_condition_dwell. Measured: in [90E8] rpm_for_cruise_maps; moves [90F4] cruise_maps_torque_enter, [9116] cruise_maps_torque_ok. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cruise_maps_torque_enter_by_rpm_for_cruise_maps_3"
+  },
+  {
+   "address": "0x0AF694",
+   "kind": "rom",
+   "name": "desc_cruise_maps_torque_leave_by_rpm_for_cruise_maps_3",
+   "comment": "record: Record without a definition (data 0x0D9DC4). 16 cells, 0 to 350. Read by 0x060ECC cruise_condition_dwell. Measured: in [90E8] rpm_for_cruise_maps; moves [90F8] cruise_maps_torque_leave, [9116] cruise_maps_torque_ok. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cruise_maps_torque_leave_by_rpm_for_cruise_maps_3"
+  },
+  {
+   "address": "0x0AF6A8",
+   "kind": "rom",
+   "name": "desc_cruise_maps_intake_air_limit_by_speed_for_cruise_maps_flat",
+   "comment": "record: Record without a definition (data 0x0D9E10). 11 cells, every cell -40. Read by 0x060ECC cruise_condition_dwell. Measured: in [90EC] speed_for_cruise_maps; moves [90FC] cruise_maps_intake_air_limit, [9118] intake_air_under_minus_40. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cruise_maps_intake_air_limit_by_speed_for_cruise_maps_flat"
+  },
+  {
+   "address": "0x0AF6BC",
+   "kind": "rom",
+   "name": "desc_tumble_motor_duty_factor_by_cruise_decision_coolant_and_battery",
+   "comment": "record: Record without a definition (data 0x0D9E44). 12 cells, 0.809 to 1.99. Read by 0x06089C tgv_motor_duty_out. Measured: in [90E0] cruise_decision_coolant x [4130] battery_voltage; moves [9098] tumble_motor_duty_factor, [90A4] tgv_motor_duty_corrected. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_tumble_motor_duty_factor_by_cruise_decision_coolant_and_battery"
+  },
+  {
+   "address": "0x0AF6EC",
+   "kind": "rom",
+   "name": "desc_cam_feedback_terms_table_flat_1",
+   "comment": "record: Record without a definition (data 0x0DA128). 16 cells, every cell 1. Read by 0x0623FE cam_feedback_terms. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_feedback_terms_table_flat_1"
+  },
+  {
+   "address": "0x0AF700",
+   "kind": "rom",
+   "name": "desc_cam_feedback_terms_table_flat_2",
+   "comment": "record: Record without a definition (data 0x0DA178). 16 cells, every cell 1. Read by 0x0623FE cam_feedback_terms. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_feedback_terms_table_flat_2"
+  },
+  {
+   "address": "0x0AF714",
+   "kind": "rom",
+   "name": "desc_cam_feedback_terms_table_flat_3",
+   "comment": "record: Record without a definition (data 0x0DA1C8). 16 cells, every cell 1. Read by 0x0623FE cam_feedback_terms. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_feedback_terms_table_flat_3"
+  },
+  {
+   "address": "0x0AF728",
+   "kind": "rom",
+   "name": "desc_cam_second_factor_0_by_worked_out_value_flat",
+   "comment": "record: Record without a definition (data 0x0DA1E0). 2 cells, every cell 1. Read by 0x06280C cam_second_part_ch0. Measured: in a value worked out in the code; moves [9220] cam_second_factor_0. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_second_factor_0_by_worked_out_value_flat"
+  },
+  {
+   "address": "0x0AF73C",
+   "kind": "rom",
+   "name": "desc_cam_second_factor_1_by_worked_out_value_flat",
+   "comment": "record: Record without a definition (data 0x0DA1EC). 2 cells, every cell 1. Read by 0x062874 cam_second_part_ch1. Measured: in a value worked out in the code; moves [9228] cam_second_factor_1. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_second_factor_1_by_worked_out_value_flat"
+  },
+  {
+   "address": "0x0AF750",
+   "kind": "rom",
+   "name": "desc_cam_map_extra_factor_by_coolant_flat",
+   "comment": "record: Record without a definition (data 0x0DA1EE). 16 cells, every cell 0. Read by 0x062C42 cam_target_from_maps. Measured: in [6350] coolant_temp; moves [9270] cam_map_extra_factor. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_map_extra_factor_by_coolant_flat"
+  },
+  {
+   "address": "0x0AF764",
+   "kind": "rom",
+   "name": "desc_cam_target_coolant_factor_by_coolant_for_cam_control_flat",
+   "comment": "record: Record without a definition (data 0x0DA240). 16 cells, every cell 1. Read by 0x062C42 cam_target_from_maps. Measured: in [912C] coolant_for_cam_control; moves [9260] cam_target_coolant_factor, [9230] cam_target_lagged_ch0_f32. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_target_coolant_factor_by_coolant_for_cam_control_flat"
+  },
+  {
+   "address": "0x0AF778",
+   "kind": "rom",
+   "name": "desc_cam_1_quick_duty_by_coolant_for_cam_control_flat",
+   "comment": "record: Record without a definition (data 0x0DA290). 16 cells, every cell 1. Read by 0x063150 cam_p_term_ch0. Measured: in [912C] coolant_for_cam_control; moves [92AC] cam_1_quick_duty, [92D4] cam_2_quick_duty_coolant_factor. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_1_quick_duty_by_coolant_for_cam_control_flat"
+  },
+  {
+   "address": "0x0AF78C",
+   "kind": "rom",
+   "name": "desc_cam_angle_smooth_by_coolant_flat_1",
+   "comment": "record: Record without a definition (data 0x0DA2A0). 16 cells, every cell 0. Read by 0x0618A8 cam_angle_smooth. Measured: in [6350] coolant_temp; moves the answer of the routine. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_angle_smooth_by_coolant_flat_1"
+  },
+  {
+   "address": "0x0AF7A0",
+   "kind": "rom",
+   "name": "desc_cam_angle_smooth_by_coolant_flat_2",
+   "comment": "record: Record without a definition (data 0x0DA2C0). 16 cells, every cell 0. Read by 0x0618A8 cam_angle_smooth. Measured: in [6350] coolant_temp; moves the answer of the routine. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_angle_smooth_by_coolant_flat_2"
+  },
+  {
+   "address": "0x0AF7B4",
+   "kind": "rom",
+   "name": "desc_cam_feedback_terms_by_start_coolant_flat",
+   "comment": "record: Record without a definition (data 0x0DA2E0). 16 cells, every cell 1250. Read by 0x0623FE cam_feedback_terms. Measured: in [6354] coolant_at_start; moves nothing in these runs (a limit or a count). As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_feedback_terms_by_start_coolant_flat"
+  },
+  {
+   "address": "0x0AF7C0",
+   "kind": "rom",
+   "name": "desc_cam_hot_stop_hold_passes_by_sai_coolant_at_start_flat",
+   "comment": "record: Record without a definition (data 0x0DA340). 16 cells, every cell 0. Read by 0x062A8E cam_target_zero_hot_stop_check. Measured: in [8E38] sai_coolant_at_start; moves [9278] cam_hot_stop_hold_passes, [925A] cam_target_zero_hot_stop. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_hot_stop_hold_passes_by_sai_coolant_at_start_flat"
+  },
+  {
+   "address": "0x0AF7CC",
+   "kind": "rom",
+   "name": "desc_cam_hot_stop_air_limit_by_sai_coolant_at_start_flat",
+   "comment": "record: Record without a definition (data 0x0DA3A0). 16 cells, every cell 0. Read by 0x062A8E cam_target_zero_hot_stop_check. Measured: in [8E38] sai_coolant_at_start; moves [9274] cam_hot_stop_air_limit. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_hot_stop_air_limit_by_sai_coolant_at_start_flat"
+  },
+  {
+   "address": "0x0AF7E0",
+   "kind": "rom",
+   "name": "desc_cam_1_quick_duty_by_rpm_flat",
+   "comment": "record: Record without a definition (data 0x0DA3FC). 15 cells, every cell 1. Read by 0x063150 cam_p_term_ch0. Measured: in [6624] rpm; moves [92AC] cam_1_quick_duty, [92D0] cam_2_quick_duty_rpm_factor. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_1_quick_duty_by_rpm_flat"
+  },
+  {
+   "address": "0x0AF7F4",
+   "kind": "rom",
+   "name": "desc_cam_valve_2_gain_by_cam_2_valve_current_error",
+   "comment": "record: Record without a definition (data 0x0DA450). 13 cells, 0 to 0.001587. Read by 0x0633F8 cam_valve_gain_correct. Measured: in [92FC] cam_2_valve_current_error; moves [92EC] cam_valve_2_gain_step, [92E4] cam_valve_2_gain. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_valve_2_gain_by_cam_2_valve_current_error"
+  },
+  {
+   "address": "0x0AF808",
+   "kind": "rom",
+   "name": "desc_cam_valve_1_gain_by_cam_1_valve_current_error",
+   "comment": "record: Record without a definition (data 0x0DA4A0). 13 cells, 0 to 0.001587. Read by 0x0633F8 cam_valve_gain_correct. Measured: in [92F8] cam_1_valve_current_error; moves [92E8] cam_valve_1_gain_step, [92E0] cam_valve_1_gain. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_valve_1_gain_by_cam_1_valve_current_error"
+  },
+  {
+   "address": "0x0AF81C",
+   "kind": "rom",
+   "name": "desc_cam_valve_1_current_expected_by_cam_duty_ch0_f32",
+   "comment": "record: Record without a definition (data 0x0DA4EC). 12 cells, 0 to 1.193. Read by 0x063550 cam_valve_expected_current. Measured: in [91C4] cam_duty_ch0_f32; moves [9300] cam_valve_1_current_expected, [9304] cam_valve_2_current_expected. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_valve_1_current_expected_by_cam_duty_ch0_f32"
+  },
+  {
+   "address": "0x0AF8A0",
+   "kind": "rom",
+   "name": "desc_cam_1_error_speed_table_value_by_worked_out_value_flat",
+   "comment": "record: Record without a definition (data 0x0DA8C4). 4 cells, every cell 0. Read by 0x06280C cam_second_part_ch0. Measured: in a value worked out in the code x a value worked out in the code; moves [921C] cam_1_error_speed_table_value. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_1_error_speed_table_value_by_worked_out_value_flat"
+  },
+  {
+   "address": "0x0AF8BC",
+   "kind": "rom",
+   "name": "desc_cam_2_error_speed_table_value_by_worked_out_value_flat",
+   "comment": "record: Record without a definition (data 0x0DA8DC). 4 cells, every cell 0. Read by 0x062874 cam_second_part_ch1. Measured: in a value worked out in the code x a value worked out in the code; moves [9224] cam_2_error_speed_table_value. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_2_error_speed_table_value_by_worked_out_value_flat"
+  },
+  {
+   "address": "0x0AF910",
+   "kind": "rom",
+   "name": "desc_cam_map_extra_value_by_load_and_rpm_flat",
+   "comment": "record: Record without a definition (data 0x0DAE84). 4 cells, every cell 0. Read by 0x062C42 cam_target_from_maps. Measured: in [63F8] engine_load x [6624] rpm; moves [926C] cam_map_extra_value. As shipped the input does not matter. (item 878)",
+   "trace": "disassembly/analysis/boost_cam_fan_table_names_trace.txt",
+   "item": 878,
+   "cluster": "boost_cam_fan_table_names",
+   "decoded_name": "desc_cam_map_extra_value_by_load_and_rpm_flat"
   }
  ]
 }
