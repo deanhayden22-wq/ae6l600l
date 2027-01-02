@@ -942,6 +942,14 @@ the journal on another model. About 3 hours.
 | 560 | ✓ **Wideband against the front sensor, drive by drive** — done 2027-01-02 (batch 76) | items 498, 701; closed loop, steady, 24 to 33 g/s | item 755: no: the wideband is 0.00 to 0.19 AFR leaner in all 27 drives, mostly 0.02 to 0.1, without a trend |
 | 561 | ✓ **Warm-up time of all drives** — done 2027-01-02 (batch 76) | items 634, 722; coolant from start to 160 F against intake air | item 756: it closes: 160 F after 5 to 6 minutes from 65 F and 7 to 9 minutes from 40 F in easy driving, 3 to 5 when driven harder |
 | 562 | ✓ **The health check with the new values** — done 2027-01-02 (batch 76) | items 749 and the rows above | item 757: yes: 13 values now; all 5 drives since 20 November and both June leak drives get a LOOK for air past the throttle, no summer drive does |
+| 563 | **Why P0507 stayed away with idle at 1265 rpm** (batch 77) | items 326, 711, 751; gate of `0x07F054` read while the idle model runs 465 rpm too high | item 751 left it open; is the idle speed code able to come on this car? |
+| 564 | **A start with air past the throttle** (batch 77) | items 661, 752; real start with 1.5 and 3 g/s more | does the engine flare or start too lean? |
+| 565 | **Learned idle air with air past the throttle** (batch 77) | items 142, 246, 751; `[8A14]`, its limits, and what stays after a battery-off | says whether the learned value can serve as a second sign of the hole |
+| 566 | **Everything that reads the slow rear trim** (batch 77) | items 513, 742; all readers of `0xFFFF318C` including those through a base register | are there more silent effects of switching it off? |
+| 567 | **What 1.5 g/s past the throttle changes in driving** (batch 77) | item 752; lift, coast, overrun cut and tip-in with the plate and airflow of November | does the air disturb anything besides idle? |
+| 568 | **The airflow and throttle plausibility codes with air past the throttle** (batch 77) | items 712, 752; P0068, P0101 with 1.5, 3 and 6 g/s | would a larger hole be reported? |
+| 569 | **Do the cam monitors still judge in the tune** (batch 77) | items 140, 708, 750; `[AC08]`, `[AC24]` in a pull with the cam maps of 20.19e and of stock | item 750 found their input standing still |
+| 570 | **Findings that lean on logged throttle at small openings** (batch 77) | items 628 to 752; text search and the 2 points of item 752 | which earlier comparisons between summer and winter drives need a second look? |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
