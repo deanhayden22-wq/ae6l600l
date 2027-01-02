@@ -17147,3 +17147,12 @@ Trace: `disassembly/analysis/points_a_log_answers_trace.txt`. Checks: `scripts/t
 * **In `logcfg.txt`:** none. **In a group of `docs/car-log-list.md`:** 7. **In neither:** 106. **No cell named:** 27.
 * **Worth a second log:** tumble valves (`0xFFFF6458`, `0xFFFF645C`, `0xFFFF90BE`), cylinder trims at idle (`0xFFFF320C` and seven more), tip-in pull (`0xFFFF805C`).
 * **No change** to `logcfg.txt`.
+
+---
+
+## 1243. The checks of batch 98 pass together; the knock, transient fuel and results pages hold its findings — **CHECK OF THE CHECKS; ANSWERS plan row 1243; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/batch_98_checks_trace.txt`. Checks: `scripts/trace/run_checks.py` (9 scripts, all PASS).
+
+* **Run:** 9 scripts, all pass.
+* **Pages:** `docs/knock.md`, `docs/transient-fuel.md`, `docs/findings-for-the-tune.md`.

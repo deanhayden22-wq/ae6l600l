@@ -137,7 +137,9 @@ Checked against the logs, not only the program. The same checks on a new log: `p
 |---|---|
 | Where | mostly single steps of 1.4 degrees on the highway: 69 of 124 events since 20.18a (974) |
 | When | while load is rising: at load 1.0 to 1.2 0.3 a minute when steady, 1.9 when it rises by over 0.1 in 0.3 s (1224) |
-| Best candidate for the cause | the mixture is up to 3.9 % lean while load rises fast; timing is as in steady driving (1229). Not proven, no edit follows |
+| Best candidate for the cause | the mixture is up to 3.9 % lean while load rises fast; timing is as in steady driving (1229). Not proven, no edit follows. Part of the fuel stays in the port (1237), 12.5 % with a cold engine (1238): go easy on the pedal until coolant is over 140 F |
+| Earlier open loop | would not help: 42 of 43 knocks at load 1.0 to 1.2 come with more fuel already asked for (1236) |
+| After a cold start | the edit 0x0D29C4 of 20.18 holds the 20 degree retard off for 4.4 s after each pedal release (1240); no reason to change it |
 | What an edit could be | only less timing or less cam in the cells themselves: no term acts on a rise alone (1231) |
 | 20.19g at mid pedal | the faster rise should add 2 to 7 % knock there, which cannot be seen (1232). A clear increase has another cause |
 | After a pedal press | 7.3 times as frequent from 0.52 to 1 s after it as later (1212), 1.4 degrees for about 2 s, about 16 of 2,349 presses (1217). So no edit for it |

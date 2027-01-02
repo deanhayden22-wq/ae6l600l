@@ -1,0 +1,33 @@
+====================================================================================================================
+DO THE CHECKS OF BATCH 98 PASS TOGETHER, AND DO THE PAGES AGREE?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 98 row 1243, corrections item 1243)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The scripts of items 1236 to 1241 and the page checks run together; docs/knock.md, docs/transient-fuel.md and docs/findings-for-the-tune.md brought up to item 1241.
+Builds on      : items 1236 to 1241
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1243): one line that says what was run and passed
+
+YES. 9 scripts, all PASS (list under OBSERVED). The pages now say: the mixture goes lean in a load rise because part of the fuel stays in the port, deeper with a cold engine; more load-rise fuel would stay on too long; an earlier switch to open loop would not help.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/run_checks.py)
+====================================================================================================================
+    PASS  mixture_where_it_knocks.py: 23 s, ALL PASS 2
+    PASS  late_fuel_or_walls.py: 27 s, ALL PASS 1
+    PASS  emu_more_load_rise_fuel.py: 86 s, ALL PASS 3
+    PASS  lean_rise_by_temperature.py: 106 s, ALL PASS 3
+    PASS  points_a_log_answers.py: 1 s, ALL PASS 2
+    PASS  results_page_2.py: 0 s, ALL PASS 3
+    PASS  year_in_the_logs.py: 0 s, ALL PASS 4
+    PASS  pages_found.py: 0 s, ALL PASS 3
+    PASS  emu_window_b.py: 41 s, ALL PASS 3
+    ALL PASS 9
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

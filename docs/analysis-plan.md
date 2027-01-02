@@ -988,7 +988,7 @@ the journal on another model. About 3 hours.
 | 1240 | ✓ **The 249 old open points nobody has read again** — done 2027-01-02 (batch 98) | `scripts/trace/old_open_points.py --list left` (item 1223), all traces from before item 215 | item 1240: one: `0x0D29C4` = 438 does work after a cold start |
 | 1241 | ✓ **Which of the 140 open points that need a log does the new `logcfg.txt` answer?** — done 2027-01-02 (batch 98) | `scripts/trace/old_open_points.py --list log`, `logs/logcfg.txt`, `docs/car-log-list.md` | item 1241: none; three are worth a second log, the tumble valves first |
 | 1242 | ✓ **Does the lean moment also come after a gear change?** — done 2027-01-02 (batch 98) | items 964, 1228, 1229: wideband against FFB in the 1.5 s after a shift | item 1238: 1.4 points leaner than other rises as fast; not the main cause of knock there |
-| 1243 | **Do the checks of batch 98 pass together, and do the pages agree?** (batch 98) | `scripts/trace/run_checks.py`, `docs/knock.md`, `docs/transient-fuel.md` | one line that says what was run and passed |
+| 1243 | ✓ **Do the checks of batch 98 pass together, and do the pages agree?** — done 2027-01-02 (batch 98) | `scripts/trace/run_checks.py`, `docs/knock.md`, `docs/transient-fuel.md` | item 1243: 9 scripts pass; three pages up to date |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
