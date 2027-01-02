@@ -16306,6 +16306,8 @@ Trace: `disassembly/analysis/after_gear_change_trace.txt`. Script: `scripts/trac
 
 ## 710. The load the maps use is 54 to 135 ms late: one number, 0.09 per half turn, at `0x0C3124` and `0x0C3128`, the same in stock — **ANSWERS plan row 515; EXPLAINS item 709; 2027-01-02; SINGLE READER; EMULATION**
 
+> **The price in steadiness is small** up to zero boost, and not known above: item 721.
+
 Trace: `disassembly/analysis/load_lag_trace.txt`. Script: `scripts/trace/load_lag.py`.
 
 | Rpm | Load is late by | Extra timing while load rises from 1.0 to 2.5 in 0.3 s: most / mean of 1 s | with 0.18 instead of 0.09 |
@@ -16481,3 +16483,19 @@ Trace: `disassembly/analysis/press_wrong_sensor_trace.txt`. Script: `scripts/tra
 | pressure 100 ms late | 5 % lean | 0.9 % rich | 0.2 % rich |
 
 * **Reading a log:** lean only in the first half second = timing of the signals or tip-in fuel. Lean from one second on = airflow curve, leak or injector size.
+
+---
+
+## 721. A shorter load lag would cost almost nothing in steadiness, at least up to zero boost: timing scatter 0.03° now, 0.06° with four times the number — **ANSWERS plan row 526; ANSWERS the open point of item 710 in part; 2027-01-02; SINGLE READER; CAR LOGS AND CALCULATION**
+
+Trace: `disassembly/analysis/lag_noise_in_logs_trace.txt`. Script: `scripts/trace/lag_noise_in_logs.py`.
+
+| Pressure, psi absolute | Stretches | Scatter of load | Scatter of timing now / ×2 / ×4 / no lag |
+|---|---|---|---|
+| under 8 | 10,548 | 0.004 | 0.01 / 0.01 / 0.01 / 0.03° |
+| 8 to 13 | 11,563 | 0.006 | 0.03 / 0.04 / 0.06 / 0.13° |
+| 13 to 18 | 1,888 | 0.009 | 0.03 / 0.04 / 0.07 / 0.14° |
+| 18 to 24 | 21 | 0.010 | 0.01 / 0.01 / 0.02 / 0.04° |
+
+* **Still no reason to edit:** the lag is worth only 0.2 to 0.5° after a gear change (item 711).
+* **Not known:** high boost (too few steady stretches), and pulsing faster than the log.
