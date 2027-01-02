@@ -1269,22 +1269,22 @@
   {
    "address": "0x003774",
    "kind": "function",
-   "name": "empty_fn_003774",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_003774"
+   "name": "os_kernel_start_empty_place",
+   "comment": "Does nothing. An empty place in os_kernel_start (0x0036C4). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "os_kernel_start_empty_place"
   },
   {
    "address": "0x003778",
    "kind": "function",
-   "name": "empty_fn_003778",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_003778"
+   "name": "os_kernel_start_empty_place_b",
+   "comment": "Does nothing. An empty place in os_kernel_start (0x0036C4). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "os_kernel_start_empty_place_b"
   },
   {
    "address": "0x00377C",
@@ -1309,22 +1309,22 @@
   {
    "address": "0x003794",
    "kind": "function",
-   "name": "empty_fn_003794",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_003794"
+   "name": "os_kernel_start_empty_place_c",
+   "comment": "Does nothing. An empty place in os_kernel_start (0x0036C4). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "os_kernel_start_empty_place_c"
   },
   {
    "address": "0x003798",
    "kind": "function",
-   "name": "empty_fn_003798",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_003798"
+   "name": "unused_empty_routine",
+   "comment": "Does nothing. No caller found. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "unused_empty_routine"
   },
   {
    "address": "0x00387C",
@@ -1509,12 +1509,12 @@
   {
    "address": "0x004210",
    "kind": "function",
-   "name": "empty_fn_004210",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_004210"
+   "name": "background_loop_empty_place",
+   "comment": "Does nothing. An empty place in background_loop (0x00E1B0). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "background_loop_empty_place"
   },
   {
    "address": "0x004214",
@@ -1529,32 +1529,32 @@
   {
    "address": "0x0042EC",
    "kind": "function",
-   "name": "empty_fn_0042EC",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_0042EC"
+   "name": "irq_bit7_clear_tail_empty_place",
+   "comment": "Does nothing. An empty place in irq_bit7_clear_tail (0x00F4EC). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "irq_bit7_clear_tail_empty_place"
   },
   {
    "address": "0x004302",
    "kind": "function",
-   "name": "empty_fn_004302",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_004302"
+   "name": "irq_v196_empty_place",
+   "comment": "Does nothing. An empty place in the handler of interrupt 196. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "irq_v196_empty_place"
   },
   {
    "address": "0x004EEA",
    "kind": "function",
-   "name": "empty_fn_004EEA",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_004EEA"
+   "name": "front_heater_two_calls_empty_place",
+   "comment": "Does nothing. An empty place in front_heater_two_calls (0x004CE6). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "front_heater_two_calls_empty_place"
   },
   {
    "address": "0x004F54",
@@ -1649,22 +1649,22 @@
   {
    "address": "0x006624",
    "kind": "function",
-   "name": "empty_fn_006624",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_006624"
+   "name": "task10_startup_sequence_empty_place",
+   "comment": "Does nothing. An empty place in task10_startup_sequence (0x00DF14). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "task10_startup_sequence_empty_place"
   },
   {
    "address": "0x006CE2",
    "kind": "function",
-   "name": "empty_fn_006CE2",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_006CE2"
+   "name": "background_loop_empty_place_b",
+   "comment": "Does nothing. An empty place in background_loop (0x00E1B0). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "background_loop_empty_place_b"
   },
   {
    "address": "0x006FF6",
@@ -1849,12 +1849,12 @@
   {
    "address": "0x009BFC",
    "kind": "function",
-   "name": "empty_fn_009BFC",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_009BFC"
+   "name": "unused_empty_routine_b",
+   "comment": "Does nothing. No caller found. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "unused_empty_routine_b"
   },
   {
    "address": "0x009C00",
@@ -1869,12 +1869,12 @@
   {
    "address": "0x00A690",
    "kind": "function",
-   "name": "empty_fn_00A690",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_00A690"
+   "name": "background_loop_empty_place_c",
+   "comment": "Does nothing. An empty place in background_loop (0x00E1B0). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "background_loop_empty_place_c"
   },
   {
    "address": "0x00AE1C",
@@ -1899,32 +1899,32 @@
   {
    "address": "0x00B072",
    "kind": "function",
-   "name": "empty_fn_00B072",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_00B072"
+   "name": "chip_registers_recheck_empty_place",
+   "comment": "Does nothing. An empty place in chip_registers_recheck (0x00ADD6). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "chip_registers_recheck_empty_place"
   },
   {
    "address": "0x00B2A2",
    "kind": "function",
-   "name": "empty_fn_00B2A2",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_00B2A2"
+   "name": "chip_registers_setup_empty_place",
+   "comment": "Does nothing. An empty place in chip_registers_setup (0x00AD98). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "chip_registers_setup_empty_place"
   },
   {
    "address": "0x00B2A6",
    "kind": "function",
-   "name": "empty_fn_00B2A6",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_00B2A6"
+   "name": "chip_registers_recheck_empty_place_b",
+   "comment": "Does nothing. An empty place in chip_registers_recheck (0x00ADD6). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "chip_registers_recheck_empty_place_b"
   },
   {
    "address": "0x00B2AA",
@@ -1939,62 +1939,62 @@
   {
    "address": "0x00B2E6",
    "kind": "function",
-   "name": "empty_fn_00B2E6",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_00B2E6"
+   "name": "chip_registers_setup_empty_place_b",
+   "comment": "Does nothing. An empty place in chip_registers_setup (0x00AD98). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "chip_registers_setup_empty_place_b"
   },
   {
    "address": "0x00B2EA",
    "kind": "function",
-   "name": "empty_fn_00B2EA",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_00B2EA"
+   "name": "chip_registers_recheck_empty_place_c",
+   "comment": "Does nothing. An empty place in chip_registers_recheck (0x00ADD6). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "chip_registers_recheck_empty_place_c"
   },
   {
    "address": "0x00B364",
    "kind": "function",
-   "name": "empty_fn_00B364",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_00B364"
+   "name": "chip_registers_recheck_empty_place_d",
+   "comment": "Does nothing. An empty place in chip_registers_recheck (0x00ADD6). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "chip_registers_recheck_empty_place_d"
   },
   {
    "address": "0x00B470",
    "kind": "function",
-   "name": "empty_fn_00B470",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_00B470"
+   "name": "chip_registers_setup_empty_place_c",
+   "comment": "Does nothing. An empty place in chip_registers_setup (0x00AD98). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "chip_registers_setup_empty_place_c"
   },
   {
    "address": "0x00B474",
    "kind": "function",
-   "name": "empty_fn_00B474",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_00B474"
+   "name": "chip_registers_recheck_empty_place_e",
+   "comment": "Does nothing. An empty place in chip_registers_recheck (0x00ADD6). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "chip_registers_recheck_empty_place_e"
   },
   {
    "address": "0x00B4DE",
    "kind": "function",
-   "name": "empty_fn_00B4DE",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_00B4DE"
+   "name": "chip_registers_recheck_empty_place_f",
+   "comment": "Does nothing. An empty place in chip_registers_recheck (0x00ADD6). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "chip_registers_recheck_empty_place_f"
   },
   {
    "address": "0x00BC8C",
@@ -2050,22 +2050,22 @@
   {
    "address": "0x00C9CC",
    "kind": "function",
-   "name": "empty_fn_00C9CC",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_00C9CC"
+   "name": "task10_startup_sequence_empty_place_b",
+   "comment": "Does nothing. An empty place in task10_startup_sequence (0x00DF14). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "task10_startup_sequence_empty_place_b"
   },
   {
    "address": "0x00C9D0",
    "kind": "function",
-   "name": "empty_fn_00C9D0",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_00C9D0"
+   "name": "background_loop_empty_place_d",
+   "comment": "Does nothing. An empty place in background_loop (0x00E1B0). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "background_loop_empty_place_d"
   },
   {
    "address": "0x00DF14",
@@ -2090,12 +2090,12 @@
   {
    "address": "0x00E4FA",
    "kind": "function",
-   "name": "empty_fn_00E4FA",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_00E4FA"
+   "name": "os_call_hook_empty_place",
+   "comment": "Does nothing. An empty place in os_call_hook_3F28 (0x002FEC). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "os_call_hook_empty_place"
   },
   {
    "address": "0x00E4FE",
@@ -2130,12 +2130,12 @@
   {
    "address": "0x00E52A",
    "kind": "function",
-   "name": "empty_fn_00E52A",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_00E52A"
+   "name": "unused_empty_routine_c",
+   "comment": "Does nothing. No caller found. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "unused_empty_routine_c"
   },
   {
    "address": "0x00E52E",
@@ -2190,22 +2190,22 @@
   {
    "address": "0x00E5E4",
    "kind": "function",
-   "name": "empty_fn_00E5E4",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_00E5E4"
+   "name": "unused_empty_routine_d",
+   "comment": "Does nothing. No caller found. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "unused_empty_routine_d"
   },
   {
    "address": "0x00E5E8",
    "kind": "function",
-   "name": "empty_fn_00E5E8",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_00E5E8"
+   "name": "unused_empty_routine_e",
+   "comment": "Does nothing. No caller found. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "unused_empty_routine_e"
   },
   {
    "address": "0x00E6C4",
@@ -3353,12 +3353,12 @@
   {
    "address": "0x00F86C",
    "kind": "function",
-   "name": "empty_fn_00F86C",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_00F86C"
+   "name": "task10_startup_sequence_empty_place_c",
+   "comment": "Does nothing. An empty place in task10_startup_sequence (0x00DF14). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "task10_startup_sequence_empty_place_c"
   },
   {
    "address": "0x00FA34",
@@ -3451,12 +3451,12 @@
   {
    "address": "0x00FE58",
    "kind": "function",
-   "name": "empty_fn_00FE58",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_00FE58"
+   "name": "task10_startup_sequence_empty_place_d",
+   "comment": "Does nothing. An empty place in task10_startup_sequence (0x00DF14). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "task10_startup_sequence_empty_place_d"
   },
   {
    "address": "0x00FF82",
@@ -3669,12 +3669,12 @@
   {
    "address": "0x0128BE",
    "kind": "function",
-   "name": "empty_fn_0128BE",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_0128BE"
+   "name": "task_256ms_empty_place",
+   "comment": "Does nothing. An empty place in task_256ms_list (0x04A674). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "task_256ms_empty_place"
   },
   {
    "address": "0x0133CE",
@@ -3699,12 +3699,12 @@
   {
    "address": "0x01382C",
    "kind": "function",
-   "name": "ret0_01382C",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_01382C"
+   "name": "kept_memory_check_all_question_always_0",
+   "comment": "Always answers 0. Asked by kept_memory_check_all (0x04793C). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "kept_memory_check_all_question_always_0"
   },
   {
    "address": "0x01383C",
@@ -3819,12 +3819,12 @@
   {
    "address": "0x014274",
    "kind": "function",
-   "name": "ret0_014274",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_014274"
+   "name": "kept_memory_check_all_question_always_0_b",
+   "comment": "Always answers 0. Asked by kept_memory_check_all (0x04793C). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "kept_memory_check_all_question_always_0_b"
   },
   {
    "address": "0x01430A",
@@ -4579,52 +4579,52 @@
   {
    "address": "0x01F3BC",
    "kind": "function",
-   "name": "empty_fn_01F3BC",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_01F3BC"
+   "name": "sensor_pass_start_empty_place",
+   "comment": "Does nothing. An empty place in sensor_pass_start (0x01D26A). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "sensor_pass_start_empty_place"
   },
   {
    "address": "0x01F3C0",
    "kind": "function",
-   "name": "empty_fn_01F3C0",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_01F3C0"
+   "name": "sensor_pass_start_empty_place_b",
+   "comment": "Does nothing. An empty place in sensor_pass_start (0x01D26A). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "sensor_pass_start_empty_place_b"
   },
   {
    "address": "0x01F3C4",
    "kind": "function",
-   "name": "empty_fn_01F3C4",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_01F3C4"
+   "name": "sensor_pass_start_empty_place_c",
+   "comment": "Does nothing. An empty place in sensor_pass_start (0x01D26A). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "sensor_pass_start_empty_place_c"
   },
   {
    "address": "0x01F3C8",
    "kind": "function",
-   "name": "empty_fn_01F3C8",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_01F3C8"
+   "name": "sensor_pass_start_empty_place_d",
+   "comment": "Does nothing. An empty place in sensor_pass_start (0x01D26A). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "sensor_pass_start_empty_place_d"
   },
   {
    "address": "0x01F3CC",
    "kind": "function",
-   "name": "empty_fn_01F3CC",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_01F3CC"
+   "name": "sensor_pass_start_empty_place_e",
+   "comment": "Does nothing. An empty place in sensor_pass_start (0x01D26A). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "sensor_pass_start_empty_place_e"
   },
   {
    "address": "0x01F3D0",
@@ -4709,12 +4709,12 @@
   {
    "address": "0x01FD8C",
    "kind": "function",
-   "name": "ret0_01FD8C",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_01FD8C"
+   "name": "enable_gate_question_always_0",
+   "comment": "Always answers 0. Asked by enable_gate_7912 (0x034F94). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "enable_gate_question_always_0"
   },
   {
    "address": "0x01FDD4",
@@ -5511,82 +5511,82 @@
   {
    "address": "0x0298B0",
    "kind": "function",
-   "name": "ret0_0298B0",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_0298B0"
+   "name": "fault_question_always_no",
+   "comment": "Always answers no (0). A fault question nobody asks. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no"
   },
   {
    "address": "0x029A14",
    "kind": "function",
-   "name": "ret0_029A14",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_029A14"
+   "name": "fault_question_always_no_b",
+   "comment": "Always answers no (0). Sits among the fault questions, so a fault this car does not check for (inferred). Asked by msg_5DE3_zero (0x015EDC). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_b"
   },
   {
    "address": "0x029A2C",
    "kind": "function",
-   "name": "ret0_029A2C",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_029A2C"
+   "name": "fault_question_always_no_c",
+   "comment": "Always answers no (0). A fault question nobody asks. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_c"
   },
   {
    "address": "0x029A54",
    "kind": "function",
-   "name": "ret0_029A54",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_029A54"
+   "name": "fault_question_always_no_d",
+   "comment": "Always answers no (0). A fault question nobody asks. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_d"
   },
   {
    "address": "0x029A58",
    "kind": "function",
-   "name": "ret0_029A58",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_029A58"
+   "name": "fault_question_always_no_e",
+   "comment": "Always answers no (0). A fault question nobody asks. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_e"
   },
   {
    "address": "0x029A5C",
    "kind": "function",
-   "name": "ret0_029A5C",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_029A5C"
+   "name": "fault_question_always_no_f",
+   "comment": "Always answers no (0). A fault question nobody asks. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_f"
   },
   {
    "address": "0x029A60",
    "kind": "function",
-   "name": "ret0_029A60",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_029A60"
+   "name": "fault_question_always_no_g",
+   "comment": "Always answers no (0). A fault question nobody asks. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_g"
   },
   {
    "address": "0x029A64",
    "kind": "function",
-   "name": "ret0_029A64",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_029A64"
+   "name": "fault_question_always_no_h",
+   "comment": "Always answers no (0). Sits among the fault questions, so a fault this car does not check for (inferred). Asked by timing_integrator_bound_factors (0x040AF6). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_h"
   },
   {
    "address": "0x029BA8",
@@ -6263,12 +6263,12 @@
   {
    "address": "0x031D84",
    "kind": "function",
-   "name": "empty_fn_031D84",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_031D84"
+   "name": "task_16ms_empty_place",
+   "comment": "Does nothing. An empty place in task_16ms_list (0x049BA4). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "task_16ms_empty_place"
   },
   {
    "address": "0x031D88",
@@ -6882,12 +6882,12 @@
   {
    "address": "0x036C44",
    "kind": "function",
-   "name": "empty_fn_036C44",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_036C44"
+   "name": "fuel_8ms_empty_place",
+   "comment": "Does nothing. Called every 8 ms through 0x036C38. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fuel_8ms_empty_place"
   },
   {
    "address": "0x037118",
@@ -7832,12 +7832,12 @@
   {
    "address": "0x03E2B0",
    "kind": "function",
-   "name": "ret0_03E2B0",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_03E2B0"
+   "name": "kept_memory_check_all_question_always_0_c",
+   "comment": "Always answers 0. Asked by kept_memory_check_all (0x04793C). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "kept_memory_check_all_question_always_0_c"
   },
   {
    "address": "0x03E2B4",
@@ -8513,12 +8513,12 @@
   {
    "address": "0x046DCA",
    "kind": "function",
-   "name": "ret0_046DCA",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_046DCA"
+   "name": "spark_extra_dwell_clear_question_always_0",
+   "comment": "Always answers 0. Asked by spark_extra_dwell_clear (0x046DCE), spark_dwell_room_check (0x046F82). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "spark_extra_dwell_clear_question_always_0"
   },
   {
    "address": "0x0471E2",
@@ -9263,12 +9263,12 @@
   {
    "address": "0x055BD4",
    "kind": "function",
-   "name": "empty_fn_055BD4",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_055BD4"
+   "name": "startup_init_empty_place",
+   "comment": "Does nothing. An empty place in startup_init_list (0x047C40). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "startup_init_empty_place"
   },
   {
    "address": "0x055F58",
@@ -9393,12 +9393,12 @@
   {
    "address": "0x057AD6",
    "kind": "function",
-   "name": "empty_fn_057AD6",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_057AD6"
+   "name": "kline_reply_send_empty_place",
+   "comment": "Does nothing. An empty place in kline_reply_send (0x05EE9C). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "kline_reply_send_empty_place"
   },
   {
    "address": "0x057B90",
@@ -9413,12 +9413,12 @@
   {
    "address": "0x057FC8",
    "kind": "function",
-   "name": "empty_fn_057FC8",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_057FC8"
+   "name": "unused_empty_routine_f",
+   "comment": "Does nothing. No caller found. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "unused_empty_routine_f"
   },
   {
    "address": "0x0582AC",
@@ -9523,12 +9523,12 @@
   {
    "address": "0x0587FC",
    "kind": "function",
-   "name": "empty_fn_0587FC",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_0587FC"
+   "name": "knock_cal_copy_jump_empty_place",
+   "comment": "Does nothing. An empty place in knock_cal_copy_jump (0x047B66), startup_init_list (0x047C40), startup_list_end (0x0486EE). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "knock_cal_copy_jump_empty_place"
   },
   {
    "address": "0x0588F0",
@@ -9563,12 +9563,12 @@
   {
    "address": "0x058918",
    "kind": "function",
-   "name": "empty_fn_058918",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_058918"
+   "name": "task_4ms_empty_place",
+   "comment": "Does nothing. An empty place in task_4ms_list (0x048E16). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "task_4ms_empty_place"
   },
   {
    "address": "0x05891C",
@@ -9613,12 +9613,12 @@
   {
    "address": "0x058A9C",
    "kind": "function",
-   "name": "ret0_058A9C",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_058A9C"
+   "name": "kept_memory_check_all_question_always_0_d",
+   "comment": "Always answers 0. Asked by kept_memory_check_all (0x04793C). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "kept_memory_check_all_question_always_0_d"
   },
   {
    "address": "0x058AA0",
@@ -10064,12 +10064,12 @@
   {
    "address": "0x05D3FC",
    "kind": "function",
-   "name": "ret0_05D3FC",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_05D3FC"
+   "name": "scan_tool_number_017_always_0",
+   "comment": "Scan tool number 0x017: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_017_always_0"
   },
   {
    "address": "0x05D420",
@@ -10084,12 +10084,12 @@
   {
    "address": "0x05D43A",
    "kind": "function",
-   "name": "ret0_05D43A",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_05D43A"
+   "name": "scan_tool_number_01B_always_0",
+   "comment": "Scan tool number 0x01B: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_01B_always_0"
   },
   {
    "address": "0x05D43E",
@@ -10174,22 +10174,22 @@
   {
    "address": "0x05D668",
    "kind": "function",
-   "name": "ret0_05D668",
-   "comment": "Shape class 53: returns the CONSTANT 0: 0x0BE5A8(fr4 = 0.0, fr6 = 0.0, fr5 = 1.0) = trunc(0.5) = 0. Member parameters: F=0xbe5a8. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "ret0_05D668"
+   "name": "scan_tool_number_039_always_0",
+   "comment": "Scan tool number 0x039: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_039_always_0"
   },
   {
    "address": "0x05D67A",
    "kind": "function",
-   "name": "ret0_05D67A",
-   "comment": "Shape class 53: returns the CONSTANT 0: 0x0BE5A8(fr4 = 0.0, fr6 = 0.0, fr5 = 1.0) = trunc(0.5) = 0. Member parameters: F=0xbe5a8. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "ret0_05D67A"
+   "name": "scan_tool_number_03A_always_0",
+   "comment": "Scan tool number 0x03A: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_03A_always_0"
   },
   {
    "address": "0x05D68C",
@@ -10284,12 +10284,12 @@
   {
    "address": "0x05D768",
    "kind": "function",
-   "name": "ret0_05D768",
-   "comment": "Shape class 53: returns the CONSTANT 0: 0x0BE5A8(fr4 = 0.0, fr6 = 0.0, fr5 = 1.0) = trunc(0.5) = 0. Member parameters: F=0xbe5a8. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "ret0_05D768"
+   "name": "scan_tool_number_045_always_0",
+   "comment": "Scan tool number 0x045: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_045_always_0"
   },
   {
    "address": "0x05D77A",
@@ -10324,32 +10324,32 @@
   {
    "address": "0x05DC32",
    "kind": "function",
-   "name": "ret0_05DC32",
-   "comment": "Shape class 39: returns r0 = 0. The only other effect: the byte at (caller's r15) - 4 -- below the stack pointer, in a frame Member parameters: S1=-4 V=0 S2=4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "ret0_05DC32"
+   "name": "scan_tool_number_06B_always_0",
+   "comment": "Scan tool number 0x06B: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_06B_always_0"
   },
   {
    "address": "0x05DC3C",
    "kind": "function",
-   "name": "ret0_05DC3C",
-   "comment": "Shape class 39: returns r0 = 0. The only other effect: the byte at (caller's r15) - 4 -- below the stack pointer, in a frame Member parameters: S1=-4 V=0 S2=4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "ret0_05DC3C"
+   "name": "scan_tool_number_06C_always_0",
+   "comment": "Scan tool number 0x06C: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_06C_always_0"
   },
   {
    "address": "0x05DC46",
    "kind": "function",
-   "name": "ret0_05DC46",
-   "comment": "Shape class 39: returns r0 = 0. The only other effect: the byte at (caller's r15) - 4 -- below the stack pointer, in a frame Member parameters: S1=-4 V=0 S2=4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "ret0_05DC46"
+   "name": "scan_tool_number_06D_always_0",
+   "comment": "Scan tool number 0x06D: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_06D_always_0"
   },
   {
    "address": "0x05DC82",
@@ -10474,12 +10474,12 @@
   {
    "address": "0x05DD2A",
    "kind": "function",
-   "name": "ret0_05DD2A",
-   "comment": "Shape class 39: returns r0 = 0. The only other effect: the byte at (caller's r15) - 4 -- below the stack pointer, in a frame Member parameters: S1=-4 V=0 S2=4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "ret0_05DD2A"
+   "name": "scan_tool_number_0D4_always_0",
+   "comment": "Scan tool number 0x0D4: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_0D4_always_0"
   },
   {
    "address": "0x05DEA0",
@@ -10504,12 +10504,12 @@
   {
    "address": "0x05DEC2",
    "kind": "function",
-   "name": "ret0_05DEC2",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_05DEC2"
+   "name": "scan_tool_number_0DE_always_0",
+   "comment": "Scan tool number 0x0DE: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_0DE_always_0"
   },
   {
    "address": "0x05DFBA",
@@ -10584,12 +10584,12 @@
   {
    "address": "0x05DFE8",
    "kind": "function",
-   "name": "ret0_05DFE8",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_05DFE8"
+   "name": "scan_tool_number_0F8_always_0",
+   "comment": "Scan tool number 0x0F8: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_0F8_always_0"
   },
   {
    "address": "0x05DFEC",
@@ -10624,12 +10624,12 @@
   {
    "address": "0x05E160",
    "kind": "function",
-   "name": "ret0_05E160",
-   "comment": "Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: C=7.500634670257568 (0x40F00533 @ 0x05E390). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_05E160"
+   "name": "scan_tool_number_104_always_0",
+   "comment": "Scan tool number 0x104: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_104_always_0"
   },
   {
    "address": "0x05E174",
@@ -10694,122 +10694,122 @@
   {
    "address": "0x05E20A",
    "kind": "function",
-   "name": "ret_const_05E20A",
-   "comment": "Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) clamped: 40 40 50 50 128 40 by member. Member parameters: F=0xbe5a8 OFF=@05E3C0:-40 (C2200000). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "ret_const_05E20A"
+   "name": "scan_tool_number_113_always_40",
+   "comment": "Scan tool number 0x113: always answers 40. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_113_always_40"
   },
   {
    "address": "0x05E21E",
    "kind": "function",
-   "name": "ret0_05E21E",
-   "comment": "Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: C=0.39215683937072754 (0x3EC8C8C8 @ 0x05E3C4). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_05E21E"
+   "name": "scan_tool_number_114_always_0",
+   "comment": "Scan tool number 0x114: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_114_always_0"
   },
   {
    "address": "0x05E232",
    "kind": "function",
-   "name": "ret0_05E232",
-   "comment": "Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: C=0.39215683937072754 (0x3EC8C8C8 @ 0x05E3C4). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_05E232"
+   "name": "scan_tool_number_115_always_0",
+   "comment": "Scan tool number 0x115: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_115_always_0"
   },
   {
    "address": "0x05E246",
    "kind": "function",
-   "name": "ret0_05E246",
-   "comment": "Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: C=0.03199999779462814 (0x3D03126E @ 0x05E3C8). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_05E246"
+   "name": "scan_tool_number_116_always_0",
+   "comment": "Scan tool number 0x116: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_116_always_0"
   },
   {
    "address": "0x05E25A",
    "kind": "function",
-   "name": "ret0_05E25A",
-   "comment": "Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: C=0.03199999779462814 (0x3D03126E @ 0x05E3C8). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_05E25A"
+   "name": "scan_tool_number_117_always_0",
+   "comment": "Scan tool number 0x117: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_117_always_0"
   },
   {
    "address": "0x05E26E",
    "kind": "function",
-   "name": "ret_const_05E26E",
-   "comment": "Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) clamped: 40 40 50 50 128 40 by member. Member parameters: F=0xbe5a8 OFF=@05E3CC:-50 (C2480000). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "ret_const_05E26E"
+   "name": "scan_tool_number_118_always_50",
+   "comment": "Scan tool number 0x118: always answers 50. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_118_always_50"
   },
   {
    "address": "0x05E282",
    "kind": "function",
-   "name": "ret_const_05E282",
-   "comment": "Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) clamped: 40 40 50 50 128 40 by member. Member parameters: F=0xbe5a8 OFF=@05E3CC:-50 (C2480000). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "ret_const_05E282"
+   "name": "scan_tool_number_119_always_50",
+   "comment": "Scan tool number 0x119: always answers 50. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_119_always_50"
   },
   {
    "address": "0x05E296",
    "kind": "function",
-   "name": "ret0_05E296",
-   "comment": "Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: C=0.39215683937072754 (0x3EC8C8C8 @ 0x05E3C4). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_05E296"
+   "name": "scan_tool_number_11A_always_0",
+   "comment": "Scan tool number 0x11A: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_11A_always_0"
   },
   {
    "address": "0x05E2AA",
    "kind": "function",
-   "name": "ret0_05E2AA",
-   "comment": "Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: C=0.39215683937072754 (0x3EC8C8C8 @ 0x05E3C4). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_05E2AA"
+   "name": "scan_tool_number_11B_always_0",
+   "comment": "Scan tool number 0x11B: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_11B_always_0"
   },
   {
    "address": "0x05E2BE",
    "kind": "function",
-   "name": "ret0_05E2BE",
-   "comment": "Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: C=0.03199999779462814 (0x3D03126E @ 0x05E3C8). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_05E2BE"
+   "name": "scan_tool_number_11C_always_0",
+   "comment": "Scan tool number 0x11C: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_11C_always_0"
   },
   {
    "address": "0x05E2D2",
    "kind": "function",
-   "name": "ret0_05E2D2",
-   "comment": "Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: C=0.03199999779462814 (0x3D03126E @ 0x05E3C8). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_05E2D2"
+   "name": "scan_tool_number_11D_always_0",
+   "comment": "Scan tool number 0x11D: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_11D_always_0"
   },
   {
    "address": "0x05E47E",
    "kind": "function",
-   "name": "ret0_05E47E",
-   "comment": "Shape class 39: returns r0 = 0. The only other effect: the byte at (caller's r15) - 4 -- below the stack pointer, in a frame Member parameters: S1=-4 V=0 S2=4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "ret0_05E47E"
+   "name": "scan_tool_number_122_always_0",
+   "comment": "Scan tool number 0x122: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_122_always_0"
   },
   {
    "address": "0x05E488",
@@ -10914,12 +10914,12 @@
   {
    "address": "0x05E4D0",
    "kind": "function",
-   "name": "ret0_05E4D0",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_05E4D0"
+   "name": "scan_tool_number_17B_always_0",
+   "comment": "Scan tool number 0x17B: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_17B_always_0"
   },
   {
    "address": "0x05E4F4",
@@ -11094,32 +11094,32 @@
   {
    "address": "0x05E722",
    "kind": "function",
-   "name": "ret0_05E722",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_05E722"
+   "name": "scan_tool_number_268_always_0",
+   "comment": "Scan tool number 0x268: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_268_always_0"
   },
   {
    "address": "0x05E726",
    "kind": "function",
-   "name": "ret_const_05E726",
-   "comment": "Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) clamped: 40 40 50 50 128 40 by member. Member parameters: F=0xbe5a8 OFF=@05E8E0:-128 (C3000000). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "ret_const_05E726"
+   "name": "scan_tool_number_271_always_128",
+   "comment": "Scan tool number 0x271: always answers 128. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_271_always_128"
   },
   {
    "address": "0x05E73E",
    "kind": "function",
-   "name": "ret_const_05E73E",
-   "comment": "Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) clamped: 40 40 50 50 128 40 by member. Member parameters: F=0xbe5a8 OFF=@05E8E4:-40 (C2200000). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "ret_const_05E73E"
+   "name": "scan_tool_number_273_always_40",
+   "comment": "Scan tool number 0x273: always answers 40. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_273_always_40"
   },
   {
    "address": "0x05E752",
@@ -11205,22 +11205,22 @@
   {
    "address": "0x05E7BA",
    "kind": "function",
-   "name": "empty_fn_05E7BA",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_05E7BA"
+   "name": "scan_tool_setting_0DD_ignored",
+   "comment": "Scan tool setting 0x0DD: taken, but nothing happens. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_setting_0DD_ignored"
   },
   {
    "address": "0x05E7BE",
    "kind": "function",
-   "name": "empty_fn_05E7BE",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_05E7BE"
+   "name": "scan_tool_setting_0DE_ignored",
+   "comment": "Scan tool setting 0x0DE: taken, but nothing happens. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_setting_0DE_ignored"
   },
   {
    "address": "0x05E7DA",
@@ -11728,12 +11728,12 @@
   {
    "address": "0x05F7E2",
    "kind": "function",
-   "name": "ret0_05F7E2",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_05F7E2"
+   "name": "unused_routine_always_0",
+   "comment": "Always answers 0. No caller found. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "unused_routine_always_0"
   },
   {
    "address": "0x05F87A",
@@ -11748,32 +11748,32 @@
   {
    "address": "0x05FE74",
    "kind": "function",
-   "name": "empty_fn_05FE74",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_05FE74"
+   "name": "starter_pass_8ms_empty_place",
+   "comment": "Does nothing. An empty place in starter_pass_8ms (0x05F860). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "starter_pass_8ms_empty_place"
   },
   {
    "address": "0x05FE78",
    "kind": "function",
-   "name": "empty_fn_05FE78",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_05FE78"
+   "name": "starter_pass_8ms_empty_place_b",
+   "comment": "Does nothing. An empty place in starter_pass_8ms (0x05F860). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "starter_pass_8ms_empty_place_b"
   },
   {
    "address": "0x060026",
    "kind": "function",
-   "name": "empty_fn_060026",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_060026"
+   "name": "starter_pass_8ms_empty_place_c",
+   "comment": "Does nothing. An empty place in starter_pass_8ms (0x05F860). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "starter_pass_8ms_empty_place_c"
   },
   {
    "address": "0x06085E",
@@ -11818,42 +11818,42 @@
   {
    "address": "0x0614E4",
    "kind": "function",
-   "name": "ret0_0614E4",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_0614E4"
+   "name": "airflow_cap_load_and_lift_latch_question_always_0",
+   "comment": "Always answers 0. Asked by airflow_cap_load_and_lift_latch (0x01FE46), snapshot_pack_flags (0x02487C). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "airflow_cap_load_and_lift_latch_question_always_0"
   },
   {
    "address": "0x0614E8",
    "kind": "function",
-   "name": "ret0_0614E8",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_0614E8"
+   "name": "idle_target_state_table_floors_question_always_0",
+   "comment": "Always answers 0. Asked by idle_target_state_table_floors (0x050E0C). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "idle_target_state_table_floors_question_always_0"
   },
   {
    "address": "0x0614EC",
    "kind": "function",
-   "name": "ret0_0614EC",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_0614EC"
+   "name": "idle_target_state_table_floors_question_always_0_b",
+   "comment": "Always answers 0. Asked by idle_target_state_table_floors (0x050E0C). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "idle_target_state_table_floors_question_always_0_b"
   },
   {
    "address": "0x0614F0",
    "kind": "function",
-   "name": "ret0_0614F0",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_0614F0"
+   "name": "idle_target_state_table_floors_question_always_0_c",
+   "comment": "Always answers 0. Asked by idle_target_state_table_floors (0x050E0C). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "idle_target_state_table_floors_question_always_0_c"
   },
   {
    "address": "0x061522",
@@ -11878,12 +11878,12 @@
   {
    "address": "0x0616EC",
    "kind": "function",
-   "name": "empty_fn_0616EC",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_0616EC"
+   "name": "unused_empty_routine_g",
+   "comment": "Does nothing. No caller found. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "unused_empty_routine_g"
   },
   {
    "address": "0x061FEA",
@@ -12659,22 +12659,22 @@
   {
    "address": "0x071A8A",
    "kind": "function",
-   "name": "empty_fn_071A8A",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_071A8A"
+   "name": "dtc_key_on_empty_place",
+   "comment": "Does nothing. An empty place in dtc_key_on (0x09EB62). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "dtc_key_on_empty_place"
   },
   {
    "address": "0x071AAE",
    "kind": "function",
-   "name": "empty_fn_071AAE",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_071AAE"
+   "name": "lean_rich_b_forget_empty_place",
+   "comment": "Does nothing. An empty place in lean_rich_b_forget (0x0A6464). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "lean_rich_b_forget_empty_place"
   },
   {
    "address": "0x071AB2",
@@ -13089,12 +13089,12 @@
   {
    "address": "0x07D3E8",
    "kind": "function",
-   "name": "empty_fn_07D3E8",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_07D3E8"
+   "name": "p219a_b_forget_empty_place",
+   "comment": "Does nothing. An empty place in p219a_b_forget (0x0A666E). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "p219a_b_forget_empty_place"
   },
   {
    "address": "0x07D3EC",
@@ -13109,12 +13109,12 @@
   {
    "address": "0x07D3FC",
    "kind": "function",
-   "name": "empty_fn_07D3FC",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_07D3FC"
+   "name": "dtc_key_on_empty_place_b",
+   "comment": "Does nothing. An empty place in dtc_key_on (0x09EB62). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "dtc_key_on_empty_place_b"
   },
   {
    "address": "0x07D506",
@@ -13139,12 +13139,12 @@
   {
    "address": "0x07E268",
    "kind": "function",
-   "name": "empty_fn_07E268",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_07E268"
+   "name": "startup_init_empty_place_b",
+   "comment": "Does nothing. An empty place in startup_init_list (0x047C40). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "startup_init_empty_place_b"
   },
   {
    "address": "0x07E294",
@@ -13739,12 +13739,12 @@
   {
    "address": "0x08C3B8",
    "kind": "function",
-   "name": "empty_fn_08C3B8",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_08C3B8"
+   "name": "dtc_key_on_empty_place_c",
+   "comment": "Does nothing. An empty place in dtc_key_on (0x09EB62). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "dtc_key_on_empty_place_c"
   },
   {
    "address": "0x08C3BC",
@@ -13759,22 +13759,22 @@
   {
    "address": "0x08C3CC",
    "kind": "function",
-   "name": "empty_fn_08C3CC",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_08C3CC"
+   "name": "dtc_key_on_empty_place_d",
+   "comment": "Does nothing. An empty place in dtc_key_on (0x09EB62). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "dtc_key_on_empty_place_d"
   },
   {
    "address": "0x08C3F0",
    "kind": "function",
-   "name": "empty_fn_08C3F0",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_08C3F0"
+   "name": "rear_lambda_b_forget_empty_place",
+   "comment": "Does nothing. An empty place in rear_lambda_b_forget (0x0A65C4). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "rear_lambda_b_forget_empty_place"
   },
   {
    "address": "0x08CD40",
@@ -14350,22 +14350,22 @@
   {
    "address": "0x098864",
    "kind": "function",
-   "name": "empty_fn_098864",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_098864"
+   "name": "unused_empty_routine_h",
+   "comment": "Does nothing. No caller found. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "unused_empty_routine_h"
   },
   {
    "address": "0x098868",
    "kind": "function",
-   "name": "ret0_098868",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_098868"
+   "name": "unused_routine_always_0_b",
+   "comment": "Always answers 0. No caller found. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "unused_routine_always_0_b"
   },
   {
    "address": "0x09894A",
@@ -14547,12 +14547,12 @@
   {
    "address": "0x09CFEA",
    "kind": "function",
-   "name": "empty_fn_09CFEA",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_09CFEA"
+   "name": "unused_empty_routine_i",
+   "comment": "Does nothing. No caller found. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "unused_empty_routine_i"
   },
   {
    "address": "0x09CFEE",
@@ -14590,12 +14590,12 @@
   {
    "address": "0x09D92C",
    "kind": "function",
-   "name": "ret0_09D92C",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret0_09D92C"
+   "name": "scan_build_flow_question_always_0",
+   "comment": "Always answers 0. Asked by scan_build_flow (0x09D8C0). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_build_flow_question_always_0"
   },
   {
    "address": "0x09DDF8",
@@ -14610,22 +14610,22 @@
   {
    "address": "0x09E034",
    "kind": "function",
-   "name": "empty_fn_09E034",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_09E034"
+   "name": "engine_lamp_pattern_empty_place",
+   "comment": "Does nothing. An empty place in engine_lamp_pattern (0x09DF94). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "engine_lamp_pattern_empty_place"
   },
   {
    "address": "0x09E038",
    "kind": "function",
-   "name": "empty_fn_09E038",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_09E038"
+   "name": "engine_lamp_pattern_empty_place_b",
+   "comment": "Does nothing. An empty place in engine_lamp_pattern (0x09DF94). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "engine_lamp_pattern_empty_place_b"
   },
   {
    "address": "0x09E1CA",
@@ -14680,12 +14680,12 @@
   {
    "address": "0x09EF10",
    "kind": "function",
-   "name": "ret1_09EF10",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret1_09EF10"
+   "name": "unused_routine_always_1",
+   "comment": "Always answers 1. No caller found. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "unused_routine_always_1"
   },
   {
    "address": "0x0A1CC0",
@@ -14820,12 +14820,12 @@
   {
    "address": "0x0A9858",
    "kind": "function",
-   "name": "ret2_0A9858",
-   "comment": "Shape class 6: r0 = constant I Member parameters: I=2. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "ret2_0A9858"
+   "name": "unused_routine_always_2",
+   "comment": "Always answers 2. No caller found. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "unused_routine_always_2"
   },
   {
    "address": "0x0BBC5E",
@@ -15395,12 +15395,12 @@
   {
    "address": "0x0BEA3C",
    "kind": "function",
-   "name": "empty_fn_0BEA3C",
-   "comment": "Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "empty_fn_0BEA3C"
+   "name": "unused_empty_routine_j",
+   "comment": "Does nothing. No caller found. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "unused_empty_routine_j"
   },
   {
    "address": "0x0BEA40",
@@ -68495,12 +68495,12 @@
   {
    "address": "0x004CCA",
    "kind": "function",
-   "name": "empty_fn_004CCA",
-   "comment": "rts, nop. No throttle calculation. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "empty_fn_004CCA"
+   "name": "background_loop_empty_place_e",
+   "comment": "Does nothing. An empty place in background_loop (0x00E1B0). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "background_loop_empty_place_e"
   },
   {
    "address": "0x006828",
@@ -68555,12 +68555,12 @@
   {
    "address": "0x009106",
    "kind": "function",
-   "name": "empty_fn_009106",
-   "comment": "rts, nop. No injection state machine. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "empty_fn_009106"
+   "name": "background_loop_empty_place_f",
+   "comment": "Does nothing. An empty place in background_loop (0x00E1B0). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "background_loop_empty_place_f"
   },
   {
    "address": "0x00C36C",
@@ -68585,12 +68585,12 @@
   {
    "address": "0x00CBEE",
    "kind": "function",
-   "name": "empty_fn_00CBEE",
-   "comment": "rts, nop. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "empty_fn_00CBEE"
+   "name": "os_task_9_8ms_empty_place",
+   "comment": "Does nothing. An empty place in os_task_9_8ms (0x00E448). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "os_task_9_8ms_empty_place"
   },
   {
    "address": "0x00D658",
@@ -69175,12 +69175,12 @@
   {
    "address": "0x071A76",
    "kind": "function",
-   "name": "empty_fn_071A76",
-   "comment": "rts, nop. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "empty_fn_071A76"
+   "name": "dtc_key_on_empty_place_e",
+   "comment": "Does nothing. An empty place in dtc_key_on (0x09EB62). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "dtc_key_on_empty_place_e"
   },
   {
    "address": "0x071A7A",
@@ -129015,142 +129015,142 @@
   {
    "address": "0x021DAE",
    "kind": "function",
-   "name": "ret0_021DAE",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_021DAE"
+   "name": "post_start_7A14_count_and_limit_question_always_0",
+   "comment": "Always answers 0. Asked by post_start_7A14_count_and_limit (0x036C48), post_start_7A14_step_down (0x036D14), misfire_learn_allowed (0x07AB36), p0441_active_allowed (0x08578C). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "post_start_7A14_count_and_limit_question_always_0"
   },
   {
    "address": "0x0281C8",
    "kind": "function",
-   "name": "ret0_0281C8",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_0281C8"
+   "name": "fault_question_always_no_i",
+   "comment": "Always answers no (0). Sits among the fault questions, so a fault this car does not check for (inferred). Asked by starter_no_pulse_flag (0x05FE08). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_i"
   },
   {
    "address": "0x0281FC",
    "kind": "function",
-   "name": "ret0_0281FC",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_0281FC"
+   "name": "fault_question_always_no_j",
+   "comment": "Always answers no (0). A fault question nobody asks. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_j"
   },
   {
    "address": "0x0297F0",
    "kind": "function",
-   "name": "ret0_0297F0",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_0297F0"
+   "name": "fault_question_always_no_k",
+   "comment": "Always answers no (0). Sits among the fault questions, so a fault this car does not check for (inferred). Asked by front_o2_use_permit (0x012928), front_o2_hot_flags (0x021B64). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_k"
   },
   {
    "address": "0x029804",
    "kind": "function",
-   "name": "ret0_029804",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_029804"
+   "name": "fault_question_always_no_l",
+   "comment": "Always answers no (0). Sits among the fault questions, so a fault this car does not check for (inferred). Asked by afl_gate_7884 (0x034778), ctl7904_learn_allowed_7950 (0x0358A0). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_l"
   },
   {
    "address": "0x029818",
    "kind": "function",
-   "name": "ret0_029818",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_029818"
+   "name": "fault_question_always_no_m",
+   "comment": "Always answers no (0). Sits among the fault questions, so a fault this car does not check for (inferred). Asked by purge_permission_bit7 (0x0268AE), post_start_7A14_step_down (0x036D14). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_m"
   },
   {
    "address": "0x029824",
    "kind": "function",
-   "name": "ret0_029824",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_029824"
+   "name": "fault_question_always_no_n",
+   "comment": "Always answers no (0). Sits among the fault questions, so a fault this car does not check for (inferred). Asked by afl_gate_7884 (0x034778), idle_air_learn_permit (0x052644). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_n"
   },
   {
    "address": "0x029898",
    "kind": "function",
-   "name": "ret0_029898",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_029898"
+   "name": "fault_question_always_no_o",
+   "comment": "Always answers no (0). Sits among the fault questions, so a fault this car does not check for (inferred). Asked by enable_gate_7912 (0x034F94). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_o"
   },
   {
    "address": "0x0298AC",
    "kind": "function",
-   "name": "ret0_0298AC",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_0298AC"
+   "name": "fault_question_always_no_p",
+   "comment": "Always answers no (0). A fault question nobody asks. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_p"
   },
   {
    "address": "0x0298C4",
    "kind": "function",
-   "name": "ret0_0298C4",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_0298C4"
+   "name": "fault_question_always_no_q",
+   "comment": "Always answers no (0). A fault question nobody asks. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_q"
   },
   {
    "address": "0x0299EC",
    "kind": "function",
-   "name": "ret0_0299EC",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_0299EC"
+   "name": "fault_question_always_no_r",
+   "comment": "Always answers no (0). Sits among the fault questions, so a fault this car does not check for (inferred). Asked by frame_600_byte_zero (0x015C28), frame_600_byte_5D26_zero (0x015EEE), injector_factor_7AB4 (0x037B74). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_r"
   },
   {
    "address": "0x029A10",
    "kind": "function",
-   "name": "ret0_029A10",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_029A10"
+   "name": "fault_question_always_no_s",
+   "comment": "Always answers no (0). A fault question nobody asks. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_s"
   },
   {
    "address": "0x029A28",
    "kind": "function",
-   "name": "ret0_029A28",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_029A28"
+   "name": "fault_question_always_no_t",
+   "comment": "Always answers no (0). A fault question nobody asks. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_t"
   },
   {
    "address": "0x029A50",
    "kind": "function",
-   "name": "ret0_029A50",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_029A50"
+   "name": "fault_question_always_no_u",
+   "comment": "Always answers no (0). A fault question nobody asks. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_u"
   },
   {
    "address": "0x029AE0",
@@ -129215,12 +129215,12 @@
   {
    "address": "0x029BA4",
    "kind": "function",
-   "name": "ret0_029BA4",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_029BA4"
+   "name": "fault_question_always_no_v",
+   "comment": "Always answers no (0). Sits among the fault questions, so a fault this car does not check for (inferred). Asked by purge_permission_bit7 (0x0268AE), vapour_valve_mode_pick (0x0272E2), closed_loop_permission_writer (0x03161E), afl_enable_conjunctions_78A3_7883 (0x0345A4) and 3 more. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_v"
   },
   {
    "address": "0x02B25C",
@@ -129285,12 +129285,12 @@
   {
    "address": "0x02BE38",
    "kind": "function",
-   "name": "ret0_02BE38",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_02BE38"
+   "name": "fault_question_always_no_w",
+   "comment": "Always answers no (0). Sits among the fault questions, so a fault this car does not check for (inferred). Asked by cl_target_addend_781C_const (0x03439E), ctl7904_gain_and_window_select (0x0353BC). (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "fault_question_always_no_w"
   },
   {
    "address": "0x02BE40",
@@ -129335,92 +129335,92 @@
   {
    "address": "0x05D436",
    "kind": "function",
-   "name": "ret0_05D436",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_05D436"
+   "name": "scan_tool_number_01A_always_0",
+   "comment": "Scan tool number 0x01A: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_01A_always_0"
   },
   {
    "address": "0x05DCAA",
    "kind": "function",
-   "name": "ret0_05DCAA",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_05DCAA"
+   "name": "scan_tool_number_08C_always_0",
+   "comment": "Scan tool number 0x08C: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_08C_always_0"
   },
   {
    "address": "0x05DEBE",
    "kind": "function",
-   "name": "ret0_05DEBE",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_05DEBE"
+   "name": "scan_tool_number_0DD_always_0",
+   "comment": "Scan tool number 0x0DD: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_0DD_always_0"
   },
   {
    "address": "0x05DFE4",
    "kind": "function",
-   "name": "ret0_05DFE4",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_05DFE4"
+   "name": "scan_tool_number_0EF_always_0",
+   "comment": "Scan tool number 0x0EF: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_0EF_always_0"
   },
   {
    "address": "0x05E2E6",
    "kind": "function",
-   "name": "ret0_05E2E6",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_05E2E6"
+   "name": "scan_tool_number_11E_always_0",
+   "comment": "Scan tool number 0x11E: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_11E_always_0"
   },
   {
    "address": "0x05E4CC",
    "kind": "function",
-   "name": "ret0_05E4CC",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_05E4CC"
+   "name": "scan_tool_number_174_always_0",
+   "comment": "Scan tool number 0x174: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_174_always_0"
   },
   {
    "address": "0x05E638",
    "kind": "function",
-   "name": "ret0_05E638",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_05E638"
+   "name": "scan_tool_number_1C0_always_0",
+   "comment": "Scan tool number 0x1C0: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_1C0_always_0"
   },
   {
    "address": "0x05E71E",
    "kind": "function",
-   "name": "ret0_05E71E",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_05E71E"
+   "name": "scan_tool_number_263_always_0",
+   "comment": "Scan tool number 0x263: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_263_always_0"
   },
   {
    "address": "0x05E73A",
    "kind": "function",
-   "name": "ret0_05E73A",
-   "comment": "Returns 0 and touches nothing. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "ret0_05E73A"
+   "name": "scan_tool_number_272_always_0",
+   "comment": "Scan tool number 0x272: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_272_always_0"
   },
   {
    "address": "0x0A9D78",
@@ -136445,12 +136445,12 @@
   {
    "address": "0x05D3F8",
    "kind": "function",
-   "name": "return_zero_05D3F8",
-   "comment": "code: Returns 0. (item 854)",
-   "trace": "disassembly/analysis/old_code_labels_trace.txt",
-   "item": 854,
-   "cluster": "old_code_labels",
-   "decoded_name": "return_zero_05D3F8"
+   "name": "scan_tool_number_016_always_0",
+   "comment": "Scan tool number 0x016: always answers 0. No value stands behind it on this car. (item 860)",
+   "trace": "disassembly/analysis/routines_without_work_trace.txt",
+   "item": 860,
+   "cluster": "routines_without_work",
+   "decoded_name": "scan_tool_number_016_always_0"
   },
   {
    "address": "0x09A834",

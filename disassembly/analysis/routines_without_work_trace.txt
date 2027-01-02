@@ -1,0 +1,59 @@
+====================================================================================================================
+Item 860 (plan row 660). 142 small routines that do nothing or always answer the same.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 77 row 660, corrections item 860)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : each meaning written as a rule and compared with the ROM routine on random inputs,
+                 scripts/trace/emu_routines_without_work.py (all PASS); fn_dump listings.
+Builds on      : items 111, 400, 431 and 455
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+65 of them do nothing at all and 77 always give the same number. Most likely they are places where another car with the same program has real code; that is inferred, the ROM only shows that they are empty. 53 are empty places in a list. 23 are fault questions that this car always answers with no, so the code after them never acts on it. 38 answer the scan tool with a fixed number: a logger that shows one of those channels shows nothing about the engine.
+
+====================================================================================================================
+THE 0 CELLS
+====================================================================================================================
+Evidence: a letter and number = the check of that name in the script (OBSERVED).  "bytes" = read from the instructions, not run (OBSERVED in the code).
+"inferred" = the value is observed, the purpose is a conclusion.
+
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+; function 0x029804..0x029808  2 instructions  rom AE5L600L 20g rev 20.19c.bin
+029804: 000B  rts
+029806: E000  mov #0,r0
+
+; function 0x05D3FC..0x05D400  2 instructions  rom AE5L600L 20g rev 20.19c.bin
+05D3FC: 000B  rts
+05D3FE: E000  mov #0,r0
+
+; function 0x05E20A..0x05E21E  10 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E20A: 4F22  sts.l pr,@-r15
+05E20C: D25E  mov.l @(0x05E388),r2          ; = 0x000BE5A8 ROM
+05E20E: C76C  mova @(0x05E3C0),r0           ; -> 0x05E3C0: long 0xC2200000 f32 -40
+05E210: F608  fmov.s @r0,fr6
+05E212: F59D  fldi1 fr5
+05E214: 420B  jsr @r2                       ; -> 0x0BE5A8
+05E216: F48D  fldi0 fr4
+05E218: 4F26  lds.l @r15+,pr
+05E21A: 000B  rts
+05E21C: 600C  extu.b r0,r0
+;   pool 0x05E388: .long 0x000BE5A8  ROM
+
+; function 0x021DAE..0x021DB2  2 instructions  rom AE5L600L 20g rev 20.19c.bin
+021DAE: 000B  rts
+021DB0: E000  mov #0,r0
+
+; function 0x004CCA..0x004CCE  2 instructions  rom AE5L600L 20g rev 20.19c.bin
+004CCA: 000B  rts
+004CCC: 0009  nop
+
+; function 0x046DCA..0x046DCE  2 instructions  rom AE5L600L 20g rev 20.19c.bin
+046DCA: 000B  rts
+046DCC: E000  mov #0,r0

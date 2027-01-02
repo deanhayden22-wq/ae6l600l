@@ -16084,3 +16084,14 @@ Trace: `disassembly/analysis/value_setting_routines_trace.txt`. Emulation: `scri
 - **Scan tool settings:** a setting is stored as sent, with no check of the value. Over the network line only setting 0x060 is accepted; the others need the K-line (`docs/ssm-writable-settings.md`).
 - **Anti-theft:** four of the settings belong to that code. Their names say so and nothing more.
 - **Lever:** none.
+
+---
+
+## 860. 142 routines that do nothing or always give the same answer (row 660)
+
+Trace: `disassembly/analysis/routines_without_work_trace.txt`. Emulation: `scripts/trace/emu_routines_without_work.py` (3 checks, all PASS).
+
+- **Scan tool numbers with a fixed answer:** 0x016, 0x017, 0x01A, 0x01B, 0x039, 0x03A, 0x045, 0x06B, 0x06C, 0x06D, 0x08C, 0x0D4, 0x0DD, 0x0DE, 0x0EF, 0x0F8, 0x104, 0x113 (always 40), 0x114, 0x115, 0x116, 0x117, 0x118 (always 50), 0x119 (always 50), 0x11A, 0x11B, 0x11C, 0x11D, 0x11E, 0x122, 0x174, 0x17B, 0x1C0, 0x263, 0x268, 0x271 (always 128), 0x272, 0x273 (always 40). Every one not marked answers 0. Leave these out of a logger profile.
+- **Fault questions:** the learned fuel (`0x034778`), the idle air learning (`0x052644`) and the purge valve (`0x0268AE`) each ask one or more questions that are always answered with no. So those questions cannot stop them on this car.
+- **`0x021DAE`** is asked by the after-start fuel (`0x036D14`) and is always 0, so the part that depends on it is never used.
+- **Lever:** none.
