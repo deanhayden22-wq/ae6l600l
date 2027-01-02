@@ -1,0 +1,51 @@
+====================================================================================================================
+DOES THE CLUTCH HOLD?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 86 row 750, corrections item 950)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : In one gear rpm divided by mph is a fixed number; a slipping clutch lifts it. The speed reading comes 0.05 s late, which lifts it a little too while the car gains speed; that is fitted on rows without boost and taken off. Rows count when the gear has been in for 0.6 s before and after, so the clutch take-up right after a shift is not judged.
+Builds on      : items 484, 585
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 750): is there any slip under full torque, and did it grow over the year?
+
+IT HOLDS. In 10,180 rows over 24 psi absolute (gears 2 to 5, April to December) the ratio in the middle is within 0.1 % of light driving in every gear.
+  1. BY MONTH (gears 3 to 5): -0.14 to +0.09 %. No trend.
+  2. BY TORQUE: the middle moves by less than 0.1 % from load 1.5 to over 3.5. Slip would grow with torque.
+  3. LONGEST TIME over 2 %: single rows only, in gears 3 to 5. Single rows scatter by 1 to 2 % because the speed reading is coarse.
+  4. THE TEST CAN SEE IT: 3 % slip planted in the December rows shows as +3.1 % and lasts over 3 s.
+  5. GEAR RATIOS: 39.55, 61.75, 82.9 and 101.4 rpm per mph in 5th to 2nd, the same in every month within 0.1 %. Tyre wear or a tyre change would move all four together; none shows.
+
+OBSERVED: logs. NOT SEEN: 1st gear, the take-up right after a shift, and load over 3.5 (62 rows only). A log of a new tune with more torque can be run through the same script.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/clutch_slip.py)
+====================================================================================================================
+       gear 5: rpm per mph 39.54 to 39.56 between the months, lag 0.05 s
+       gear 4: rpm per mph 61.74 to 61.76 between the months, lag 0.05 s
+       gear 3: rpm per mph 82.89 to 82.96 between the months, lag 0.06 s
+       gear 2: rpm per mph 101.38 to 101.48 between the months, lag 0.05 s
+    C1 PASS speed reading late by 0.05, 0.05, 0.06, 0.05 s in gears 5, 4, 3, 2
+       rows over 24 psi absolute: gear, rows, % over the gear ratio: middle, 99 % point, highest
+         5:  6302  +0.03  +1.18  +2.11
+         4:  2182  +0.01  +1.46  +2.27
+         3:   913  -0.10  +1.64  +3.36
+         2:   783  +0.05  +2.94  +4.88
+    C2 PASS middle within 1 % of the ratio of light driving in every gear
+    C3 PASS by month, gears 3 to 5: 4: -0.14 %, 5: +0.01 %, 7: +0.03 %, 8: -0.08 %, 11: -0.06 %, 12: +0.09 %
+       air per turn (g/rev x 60/rpm units of load), gears 3 to 5: rows, middle, 99 %
+         1.5-2.5:  2336  +0.03  +1.15
+         2.5-3:  5059  +0.01  +1.26
+         3-3.5:  1940  +0.01  +1.47
+         3.5-5:    62  -0.05  +1.54
+    C4 PASS from the lowest to the highest torque the middle moves by -0.08 %
+    C5 PASS longest time over 2 %: (0.0, 'April/4-24/log0004.csv', 4, 5090)
+    C6 PASS planted 3 % in month 12: middle +3.09 %, longest 3.24 s
+    ALL PASS 6
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

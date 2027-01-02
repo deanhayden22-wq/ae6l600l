@@ -16153,3 +16153,15 @@ Trace: `disassembly/analysis/warm_intake_air_trace.txt`. Checks: `scripts/trace/
 * **After a stand:** half of the heat is gone in about 40 s. A pull in the first minute loses 1.1° on average.
 * **For log reviews:** wait one minute after a stand before a pull you want to compare.
 * **Not seen:** air temperature after the intercooler.
+
+---
+
+## 950. The clutch holds: in 10,180 rows over 24 psi absolute rpm per mph stays within 0.1 % of light driving in gears 2 to 5, with no trend from April to December or with torque — **CAR LOGS; ANSWERS plan row 750; HEALTH CHECK, can be repeated; ADDS to item 484; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/clutch_slip_trace.txt`. Checks: `scripts/trace/clutch_slip.py` (6, all PASS).
+
+* **No slip:** rpm per mph under boost is within 0.1 % of light driving in gears 2 to 5.
+* **No trend** by month (−0.14 to +0.09 %) or with torque.
+* **The test works:** a planted 3 % slip is found at once.
+* **Ratios for log work:** 39.55, 61.75, 82.9 and 101.4 rpm per mph in 5th, 4th, 3rd and 2nd. Logged speed is 0.05 s late.
+* **Not seen:** 1st gear, the take-up after a shift, load over 3.5.
