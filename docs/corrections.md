@@ -15606,3 +15606,15 @@ Trace: `disassembly/analysis/rev_cut_in_logs_trace.txt`. Checks: `scripts/trace/
 * **The second stage `0x0CC510` / `0x0CC514` does nothing on a manual car:** it is chosen only when `[65C5]` is not 1, and that is 1 in every bin. Only `0x0CC500` / `0x0CC504` count.
 * **Fuel return needs low boost, seen once in a log:** 4282 rpm, MAP 26.2 psi absolute, still no fuel (`Older/4-1.csv`).
 * **The log list is probably wrong for 3-30 and 4-1** ("stock" in `logs/Older/rom_rev_map.csv`): they show patch cuts a stock ROM cannot make.
+
+---
+
+## 902. The injector pulse read a second time and replayed on 57 logs: the logged injector is the one table A cuts by 5 %, so the other three do reach 100 % first — **CAR LOGS; ANSWERS plan row 702; CONFIRMS items 115, 493 and 514; ADDS to item 414; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_injector_pulse_trace.txt`. Checks: `scripts/trace/second_read_injector_pulse.py` (9, all PASS).
+
+* **Confirmed by emulation in five bins and by the car:** the formula with "Per Injector Pulse Width Compensation A" leaves just the dead time, 0.77 to 0.89 ms, from 1 to 14 ms pulse.
+* **Full pedal from 5500 rpm, 17 steady rows:** logged 95 to 104 % open, the widest other injector 99 to 108 %. The log shows 1 row at 100 % or more, in truth 15. **Take 96 % in the log as the end** (item 514).
+* **The small-pulse factor is not in use today:** 19 of 1.2 million warm rows are short enough. With bigger injectors it is (item 414).
+* **To see it directly:** log f32 `0xFFFF7D8C` instead of the normal pulse; at full pedal from 5600 rpm it should read about 0.9 ms more (5600 rpm, load 3: 21.96 against 20.96 ms in the run).
+* Which injector on the engine is channel 0 was not checked; the files here call it cylinder 1.
