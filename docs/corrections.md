@@ -16801,3 +16801,18 @@ Trace: `disassembly/analysis/leaks_trace.txt`. Script: `scripts/trace/leaks.py`.
 * **The dangerous one is the hose before the turbo.** At cruise it is corrected and looks harmless; full pedal is lean until over 40 g/s has been learned (item 706).
 * **A boost leak costs no safety in the mixture** but makes it rich and the turbo work more.
 * **Sizes:** 20 mm split, 5 mm and 3 mm holes. The pattern matters, not the numbers.
+
+---
+
+## 740. After a repair each airflow cell needs up to two minutes of its own to forget; the one for full pedal is the last, so clear the learned fuel — **ANSWERS plan row 545; ADDS to items 538 and 725; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/learned_fuel_goes_back_trace.txt`. Script: `scripts/trace/learned_fuel_goes_back.py`.
+
+| Learned by the fault | Full pedal right after the repair | Time in closed loop to forget nine tenths |
+|---|---|---|
+| +22 % | +17.6 %, lambda 0.69 | 113 s in each cell |
+| +10 % | +8.0 %, lambda 0.75 | 52 to 54 s in each cell |
+| 0 | lambda 0.81 | |
+
+* **Cells:** under 6, 6 to 23, 23 to 40 and over 40 g/s. Full pedal uses the last one.
+* **After a repair:** clear the codes (that wipes the learned fuel too), or hold 45 to 50 g/s in closed loop for two minutes before the first pull.

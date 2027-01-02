@@ -48,6 +48,7 @@ By sensor instead of by symptom: [sensor-failures.md](sensor-failures.md).
 | P0116, P0125, P0111 | after a cold start or a drive with stops | 712 |
 | **P2257** | **never by itself: clear the codes** | 712, 718 |
 | One dead cylinder | clear the learned fuel too, it is about 20 % too high | 725 |
+| Any fault that moved AFC + AFL | clear the learned fuel, or two minutes of closed loop at 45 to 50 g/s | 740 |
 
 * **Lamp and stored code** stay longer than the effect: 3 good drives and 40 warm-ups (item 350).
 * **Clearing the codes, or taking the battery off,** also wipes learned fuel, IAM and FLKC (items 124, 726).
