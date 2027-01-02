@@ -852,6 +852,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00066D20L, "task56_evap_sub_disabled_A");
         n += drop(0x00066DECL, "task56_evap_sub_disabled_B");
         n += drop(0x00066EBCL, "task56_evap_sub_disabled_C");
+        n += drop(0x00068F62L, "o2mon_side_time_compare");
+        n += drop(0x00069B10L, "front_o2_test_sensor_side");
         n += drop(0x0006E224L, "setpair_24E4_0");
         n += drop(0x0006F0B8L, "task58_maf_diag");
         n += drop(0x0006F0CEL, "maf_diag_precondition");
@@ -2186,6 +2188,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF93E8L, "gbr_evap_93E8");
         n += drop(0xFFFF94B1L, "cl_gate_94B1_always_0");
         n += drop(0xFFFF94B3L, "gbr_evap_94B3");
+        n += drop(0xFFFF94B4L, "front_o2_test_sensor_side_elem_94B4");
         n += drop(0xFFFF94BCL, "gbr_evap_94BC");
         n += drop(0xFFFF94C4L, "gbr_evap_94C4");
         n += drop(0xFFFF95B4L, "gbr_learn_95B4");
@@ -2231,6 +2234,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF9FA4L, "egr_timer");
         n += drop(0xFFFF9FA8L, "sched_timer_B");
         n += drop(0xFFFF9FACL, "gbr_sched_9FAC");
+        n += drop(0xFFFF9FACL, "misfire_learn_wait_left");
         n += drop(0xFFFF9FAEL, "egr_init_flag");
         n += drop(0xFFFF9FB0L, "gbr_sched_9FB0");
         n += drop(0xFFFF9FB2L, "egr_timeout_threshold");
@@ -2251,6 +2255,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFA16BL, "gbr_diag_A16B");
         n += drop(0xFFFFA176L, "diag_maturation_counter");
         n += drop(0xFFFFA17DL, "egr_completion_flag");
+        n += drop(0xFFFFA188L, "misfire_mon_count_events_timer_A188");
         n += drop(0xFFFFA198L, "rpm_snapshot_A198");
         n += drop(0xFFFFA19CL, "gbr_diag_A19C");
         n += drop(0xFFFFA1B8L, "gbr_diag_A1B8");
@@ -2389,7 +2394,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2325 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2330 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

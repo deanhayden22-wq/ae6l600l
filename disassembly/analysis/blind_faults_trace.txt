@@ -1,0 +1,42 @@
+====================================================================================================================
+THE LARGE FAULT-TEST FUNCTIONS READ BLIND
+====================================================================================================================
+Date           : 2027-01-02 (Batch 99 row 947, corrections item 1145)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 44 functions of 0x06665E to 0x07F106 given to four readers who had only the listing and the ROM numbers; then compared with label and trace.  The main points they called wrong were run here again; the ones marked (read) were only read by them
+Builds on      : items 228, 254, 260, 273, 323, 331, 341, 1137
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 947): the same blind test for the large fault tests (front sensor, pedal, pump, cams, catalyst, misfire).
+
+19 of 44 agree, 20 were thin, 5 had a wrong sentence.  None touches fuel, timing or boost.
+WRONG:
+  0x06A2E0  Front sensor delay: the table 0x0ABED0 (0 to 21 passes by rpm and air flow) is ADDED, not taken off [F4].  That is why the stored value reads higher than the true delay (item 1137).
+  0x068F62  It compares RISING with FALLING time of the sensor, not rich with lean time (read).
+  0x07B05A  Crank learning: a cell with under 30 samples KEEPS them for the next round; only a spoiled round clears them [F2].  So short stays at one speed add up.
+            [9FAC] is the length of a round (31 steps), not a wait after the start [F2].
+  0x0707A8  30 kept fault bytes, not 29, plus [96B0]: [2EB0] also stores record 181 (P0606), [96B0] stores record 178 [F5].
+  0x07BF3C  Test code for single cylinders, off in this ROM: after the first stop it takes whichever cylinder is next (read).
+ALSO WRONG, outside the list: 0x069B10.  [94B4] is the side the FUEL step is on, not the sensor [F3].  And [A188] is one bit per cylinder, not a timer (read).
+THIN, worth knowing:
+  0x078446  Misfire sign A counts while driving only from about 260 to 270 mmHg manifold pressure at 900 to 2500 rpm, 298 at 4000, 380 at 6000 [F1].  A misfire at lighter load is not seen by it.
+  0x06C00A  P0131 also comes when the two sensor pins read nearly the same, with neither low [F6].  A meter check for a low pin would miss it.
+  0x0693EC  The front sensor test also pauses by itself after about 7.5 s on, for as long again (read).
+  0x06CE8A  [24A4] needs eight bad stops in one run with that contact never changing once (read).
+  0x07B2D2  At 700 to 1500 rpm only samples at light load teach the crank pattern; the two rows above are overwritten (read).
+
+NOT RUN: every point marked (read), and the remaining thin ones, which are only missing side conditions.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_faults.py)
+====================================================================================================================
+    F1 PASS misfire sign A counts from this manifold pressure (mmHg absolute) up, by rpm: {900: 270, 1500: 262, 2500: 268, 4000: 298, 6000: 380, 'standing still, 900': 'any pressure'}
+    F2 PASS crank learning, samples in a cell with 20 / with 30, steps left, kept value: {'round not over': (20, 30, 7, -500.0), 'round over': (20, 0, 31, 2.0), 'round over, spoiled': (0, 0, 31, -500.0)}
+    F3 PASS [94B4] compares the fuel step [950C] (copy of [76DC]) with its middle [9510] (copy of [76D8]): above 0, below 1
+    F4 PASS front sensor delay of 20 passes plus the table 0x0ABED0, by (rpm, g/s): (table, sum) {(1500.0, 12.0): (5, 25), (2500.0, 20.0): (16, 36), (4000.0, 40.0): (21, 41)}
+    F5 PASS 30 kept bytes and [96B0] each store one code; [2EB0] [181], [96B0] [178], 22 different codes
+    F6 PASS front sensor pins, record stored (42 = P0131): {'usual 33000 / 26000': [], 'first low 12000 / 26000': [42], 'equal 30000 / 29000': [42]}
+    ALL PASS 6

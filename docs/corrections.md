@@ -9353,7 +9353,7 @@ Named 7 functions and 4 cells (cluster `cold_restart_no_spark`). Not established
 `disassembly/analysis/throttle_fault_bytes_trace.txt`; `scripts/trace/emu_throttle_fault_bytes.py` (8 checks PASS). Same in stock, 20.19c
 and 20.19e.
 
-* **`[972C]`..`[9737]`** are ORs of kept fault bytes for the two throttle and two pedal sensors. `0x0707A8` reports a code for each of 29 kept bytes.
+* **`[972C]`..`[9737]`** are ORs of kept fault bytes for the two throttle and two pedal sensors. `0x0707A8` reports a code for each of 30 kept bytes (item 1145).
 * **Levels** come from a 22-row table at `0x0979F0`. One bad throttle sensor is enough to switch the motor off (`[973A]`) and start the limp fuel
   cuts; one bad pedal sensor is not.
 * **Silent case:** throttle sensors that differ by more than 5 to 12 (by opening) for 24 ms switch the motor off and cut fuel from 3000 rpm.
@@ -10699,7 +10699,7 @@ Trace: `disassembly/analysis/misfire_learning_trace.txt`. Emulation: `scripts/tr
 * **Cuts do not look like misfires.** Any fuel cut stops the counting, and it stays off for about 1 s or 255 firings after it, whichever comes first.
 * Counting runs from 550 to 6700 rpm, above a least manifold pressure (about 190 mmHg at 3000 rpm, 380 at 6500) that is worked out from the real timing, so retard is allowed for.
 * Not counted either: fuel below 9.6 l, battery below 8.0 V, fast load, throttle or rpm changes, tank leak test, cold start below −6.67 °C until 21.11 °C.
-* **Cams and injectors:** 78 cells (rpm × load) per cylinder learn the normal crank speed difference; 30 samples per cell and run, then 1/8 steps. A steady change is learned away (inferred).
+* **Cams and injectors:** 78 cells (rpm × load) per cylinder learn the normal crank speed difference; 30 samples per cell, added up over rounds (item 1145), then 1/8 steps. A steady change is learned away (inferred).
 * A run with one misfire or one rough pass is thrown away, so a real misfire is not learned as normal.
 * After "clear codes" the tables start again (item 294); until then the check is less exact (inferred).
 
@@ -16880,3 +16880,17 @@ Trace: `disassembly/analysis/unrun_last_trace.txt`. Checks: `scripts/trace/unrun
 * **P0140, corrected:** `0x081120` stores when the highest rear voltage never reached 0.55 V, `0x081468` when the lowest never fell under 0.15 V. The names had them the other way round.
 * **Hold:** `0x06E760` forgets the learned cam rest angles; the wake-up timer bookkeeping of `0x09710C`; one bad short misfire window is enough once record 39 or 40 is stored; P0137 after 20 s.
 * No tune number changes.
+
+---
+
+## 1145. 44 large fault-test functions read blind: no limit of the tune moves, five had a wrong sentence — **CORRECTS items 228, 254, 260, 273, 323 and 362; EMULATION; ANSWERS plan row 947; 2027-01-02; SEPARATE READERS, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_faults_trace.txt`. Checks: `scripts/trace/blind_faults.py`.
+
+* **No tune number moves.** 19 of 44 agree, 20 were thin, 5 had a wrong sentence.
+* **Front sensor delay (corrects item 260):** the table `0x0ABED0` (0 to 21 passes of 8 ms) is added to the counted delay, not taken off. `[94B4]` is the side of the fuel step, not of the sensor (corrects item 254).
+* **Crank learning for misfires (corrects items 323 and 362):** a cell keeps its samples until it has 30, so short stays at one speed add up; `[9FAC]` is the length of a round, not a wait.
+* **Misfire sign A** works while driving only above about 260 mmHg at low rpm and 380 mmHg at 6000, so not at very light load.
+* **P0131** can also mean the two front sensor wires touch each other: neither pin reads low then.
+* **30 kept throttle fault bytes**, not 29, store a code, and so does `[96B0]` (corrects item 228).
+* **`0x068F62`** compares rising with falling time of the sensor (corrects item 273; read only).

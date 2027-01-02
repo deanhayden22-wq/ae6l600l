@@ -27042,10 +27042,10 @@
    "address": "0x0707A8",
    "kind": "function",
    "name": "throttle_system_code_report",
-   "comment": "Reports the trouble code of each of 29 kept fault bytes ([30B4] P0123 ... [307C] P0606). (item 228)",
-   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
-   "item": 228,
-   "cluster": "throttle_fault_bytes",
+   "comment": "Reports the trouble code of each of 30 kept fault bytes ([30B4] P0123 ... [307C], [2EB0] P0606) and of [96B0] (record 178). (item 1145)",
+   "trace": "disassembly/analysis/blind_faults_trace.txt",
+   "item": 1145,
+   "cluster": "blind_faults",
    "decoded_name": "throttle_system_code_report"
   },
   {
@@ -29721,12 +29721,12 @@
   {
    "address": "0x069B10",
    "kind": "function",
-   "name": "front_o2_test_sensor_side",
-   "comment": "[94B4] := 1 while the sensor value is at or below its average. (item 254)",
-   "trace": "disassembly/analysis/front_sensor_test_trace.txt",
-   "item": 254,
-   "cluster": "front_sensor_test",
-   "decoded_name": "front_o2_test_sensor_side"
+   "name": "front_o2_test_fuel_side",
+   "comment": "[94B4] := 1 while the fuel step value [950C] (copy of [76DC]) is at or below its middle [9510] (copy of [76D8]). (item 1145)",
+   "trace": "disassembly/analysis/blind_faults_trace.txt",
+   "item": 1145,
+   "cluster": "blind_faults",
+   "decoded_name": "front_o2_test_fuel_side"
   },
   {
    "address": "0x0724C8",
@@ -30042,10 +30042,10 @@
    "address": "0x06A2E0",
    "kind": "function",
    "name": "front_o2_test_delay_average",
-   "comment": "For each usable swing: delay in 8 ms passes less table 0x0ABED0 joins [9498] (one way) or [94A0] (other way). (item 260)",
-   "trace": "disassembly/analysis/front_sensor_limits_trace.txt",
-   "item": 260,
-   "cluster": "front_sensor_limits",
+   "comment": "For each usable swing: delay in 8 ms passes PLUS table 0x0ABED0 (0..21 by rpm and air flow) joins [9498] (one way) or [94A0] (other way). (item 1145)",
+   "trace": "disassembly/analysis/blind_faults_trace.txt",
+   "item": 1145,
+   "cluster": "blind_faults",
    "decoded_name": "front_o2_test_delay_average"
   },
   {
@@ -31071,12 +31071,12 @@
   {
    "address": "0x068F62",
    "kind": "function",
-   "name": "o2mon_side_time_compare",
-   "comment": "Sums and compares rich and lean time (outline). (item 273)",
-   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
-   "item": 273,
-   "cluster": "front_sensor_sharpness",
-   "decoded_name": "o2mon_side_time_compare"
+   "name": "o2mon_rise_fall_time_compare",
+   "comment": "Sums rising time [9482] and falling time [9476] of the front sensor between crossings of the target and compares them. (item 1145)",
+   "trace": "disassembly/analysis/blind_faults_trace.txt",
+   "item": 1145,
+   "cluster": "blind_faults",
+   "decoded_name": "o2mon_rise_fall_time_compare"
   },
   {
    "address": "0xFFFF9398",
@@ -39192,10 +39192,10 @@
    "address": "0x07B05A",
    "kind": "function",
    "name": "misfire_learn_store",
-   "comment": "End of a learning run: cells with 30 or more samples go to kept table [25CC]; first value as is, later ones 1/8 of the way. A spoiled run is cleared. (item 323)",
-   "trace": "disassembly/analysis/misfire_learning_trace.txt",
-   "item": 323,
-   "cluster": "misfire_learning",
+   "comment": "End of a learning round of [9FAC] steps: cells with 30 or more samples go to kept table [25CC] (first value as is, later 1/8 of the way); cells with fewer keep their samples. A spoiled round clears all. (item 1145)",
+   "trace": "disassembly/analysis/blind_faults_trace.txt",
+   "item": 1145,
+   "cluster": "blind_faults",
    "decoded_name": "misfire_learn_store"
   },
   {
@@ -49601,12 +49601,12 @@
   {
    "address": "0xFFFF9FAC",
    "kind": "ram",
-   "name": "misfire_learn_wait_left",
-   "comment": "u16: two-turn steps left before the crank pattern learning may sample. (item 362)",
-   "trace": "disassembly/analysis/misfire_count_parts_trace.txt",
-   "item": 362,
-   "cluster": "misfire_count_parts",
-   "decoded_name": "misfire_learn_wait_left"
+   "name": "misfire_learn_round_left",
+   "comment": "u16: two-turn steps left in the present learning round of 31; samples are taken while it is not 0. (item 1145)",
+   "trace": "disassembly/analysis/blind_faults_trace.txt",
+   "item": 1145,
+   "cluster": "blind_faults",
+   "decoded_name": "misfire_learn_round_left"
   },
   {
    "address": "0x08C3F4",
@@ -107331,12 +107331,12 @@
   {
    "address": "0xFFFFA188",
    "kind": "ram",
-   "name": "misfire_mon_count_events_timer_A188",
-   "comment": "u8: steps down by 1. Written by 0x076164, 0x0792A2; read by 0x079108. Trace fn_077FA0_trace.txt: \"is clear or the history bit of [A171] is clear); otherwise the bit of [A188] is cleared.  A count adds 1\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_count_events_timer_A188"
+   "name": "misfire_mon_cylinder_bits_A188",
+   "comment": "u8: one bit per cylinder, set and cleared by the misfire count routines 0x0792A2 and 0x076164; read by 0x079108. (item 1145)",
+   "trace": "disassembly/analysis/blind_faults_trace.txt",
+   "item": 1145,
+   "cluster": "blind_faults",
+   "decoded_name": "misfire_mon_cylinder_bits_A188"
   },
   {
    "address": "0xFFFFA189",
@@ -128671,12 +128671,12 @@
   {
    "address": "0xFFFF94B4",
    "kind": "ram",
-   "name": "front_o2_test_sensor_side_elem_94B4",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x069B10; used by 0x067A00. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "front_o2_test_sensor_side_elem_94B4"
+   "name": "front_o2_test_fuel_side_94B4",
+   "comment": "u8: 1 = the fuel step is on its low side. Written by 0x069B10. (item 1145)",
+   "trace": "disassembly/analysis/blind_faults_trace.txt",
+   "item": 1145,
+   "cluster": "blind_faults",
+   "decoded_name": "front_o2_test_fuel_side_94B4"
   },
   {
    "address": "0xFFFF9794",
