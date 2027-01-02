@@ -78,7 +78,7 @@ changed any of them, and there is no reason to start: use the timing maps.
 | `0x0C0BC8`, `0x0C0BCC`, `0x0C0BD0` | Boost disable during fuel cut: boost, load, RPM threshold | yes, but the RPM threshold of 12800 keeps it from ever acting |
 | `0x0CC500`, `0x0CC504` | Rev Limit On, Off | yes; the launch patch adds its offset |
 | `0x0CC508`, `0x0CC50C` | Rev Limit On (2), Off (2) | no effect since the launch patch |
-| `0x0CC510`, `0x0CC514` | Rev Limit On (3), Off (3) | yes, second stage; keep equal to the first |
+| `0x0CC510`, `0x0CC514` | Rev Limit On (3), Off (3) | worked out but never chosen on a manual (item 901); keep equal to the first |
 | `0x0CCDA0` | CL to OL Enrichment Threshold (MAF) | no: the first cell of the table "Minimum Primary Open Loop Enrichment" at the same address; removed from the definition 2027-01-01 |
 | `0x0D6214` | Idle Airflow Min Target Decel Initial Idle Activation Max Mode Counter | yes; also the pass count that starts idle speed feedback |
 | `0x0D6480`, `0x0D6484`, `0x0D64A4`, `0x0D64A8` | Idle Airflow Min Target Decel: Active Veh Speed A, Initial Idle Min Airflow A, Ramping Adder | yes |

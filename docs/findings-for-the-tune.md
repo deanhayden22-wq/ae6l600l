@@ -30,7 +30,7 @@ After the edit, before the flash: `python scripts/check_tune.py "rom/NEW.bin"` n
 | Max Wastegate Duty | cells above 80 act as 80 (`0x014004`) (126). Testing 90 % takes 6 to 40 pulls a side, on 20.19e, logging f32 `0xFFFF620C` (516) |
 | Target Boost | Turbo Dynamics acts only from a 12 to 13 psi target (126). A lower target alone gives no less boost, it can give more: lower the duty tables with it (515) |
 | Boost near a rev cut | after any rev cut, launch included, fuel waits for boost under 9.67 psi (`0x0CC518`) (435) |
-| Rev limit | edit `0x0CC500` / `0x0CC504` and the second stage `0x0CC510` / `0x0CC514` together (108) |
+| Rev limit | edit `0x0CC500` / `0x0CC504`; the second stage `0x0CC510` / `0x0CC514` is never used on a manual, keep it equal for tidiness (108, 901) |
 | Base timing | edit Primary and its "Reference (AVCS related)" twin together (127) |
 | Fuel at full pedal between drives | it takes the value learned at 40 to 50 g/s cruise, about 1.5 % too lean for it once learned (0.16 AFR); −0.8 % in the December logs. Look at AFL during the pull. Limit 50 as in stock (`0x0CC07C`) keeps it out (538, 542) |
 | Several small edits at once | tip-in, pedal line, boost cut, boost target, open loop edge, airflow curve and timing do not disturb each other. Do the airflow curve before timing: it moves the load at which a timing edit begins (540). No other map has to follow it; table to turn old loads into new ones in 548 |

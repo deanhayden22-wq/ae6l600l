@@ -15593,3 +15593,16 @@ Trace: `disassembly/analysis/second_read_boost_cut_trace.txt`. Checks: `scripts/
 * **No stored code can switch the P0108 test off:** its inhibit list is empty in all 22 bins. So nothing hands the job back to the fuel cut.
 * **With a wastegate stuck shut** neither helps: duty 0 does nothing and the cut stays at count 0.
 * Same in 20.19c, e, f and g. Not seen on the car.
+
+---
+
+## 901. The rev limit and the launch patch, read a second time and found in old logs: clutch byte `[65D0]` is 1 with the clutch in; the second stage is never used on a manual — **CAR LOGS; ANSWERS plan row 701; CONFIRMS items 108 and 435; CLOSES the log point of item 216 for `[65D0]`; CORRECTS `docs/rev-limit-patch.md` (flat-foot bins, second stage); 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/rev_cut_in_logs_trace.txt`. Checks: `scripts/trace/rev_cut_in_logs.py` (9, all PASS).
+
+* **Confirmed by emulation in six bins and by 54 cuts in old logs:** 4000 / 3980 standing, 6700 / 6680 moving.
+* **Clutch byte `0xFFFF65D0` = 1 with the clutch pressed.** Revisions 20.8 to 20.11 cut at 4700 rpm only with that byte at 1, and the logs show that cut only when the engine is free of the wheels. `0xFFFF65C0` (neutral) still needs its log.
+* **Flat-foot shifting was in 20.8, 20.9, 20.10 and 20.11**, not only 20.9 and 20.10. Off from 20.12 on.
+* **The second stage `0x0CC510` / `0x0CC514` does nothing on a manual car:** it is chosen only when `[65C5]` is not 1, and that is 1 in every bin. Only `0x0CC500` / `0x0CC504` count.
+* **Fuel return needs low boost, seen once in a log:** 4282 rpm, MAP 26.2 psi absolute, still no fuel (`Older/4-1.csv`).
+* **The log list is probably wrong for 3-30 and 4-1** ("stock" in `logs/Older/rom_rev_map.csv`): they show patch cuts a stock ROM cannot make.
