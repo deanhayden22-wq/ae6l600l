@@ -42,6 +42,7 @@ before making a decision.
 - [first-drives-20.19g.md](first-drives-20.19g.md) — one page for the first drives with 20.19g: which file, what to drive, what to read, and the old value of every changed cell, edit by edit
 - `scripts/check_19g.py "logs/<folder>"` — does each edit of 20.19g show in a log, and how often does it knock there (item 980)
 - `scripts/knock_or_noise.py "logs/<folder>"` — is the knock in the first second after a pedal press real (item 1209)
+- `scripts/which_cylinder.py "logs/<folder>"` — which cylinder knocks, from the new knock counters (item 1221)
 - [car-log-list.md](car-log-list.md) — every open question that only a log can settle, with the channels for it
 - [staged-20.19f.md](staged-20.19f.md) — the December plan (timing and cam) tried in a copy; the cam half is in 20.19g
 - [tune-edits.md](tune-edits.md) — does each edit in the tune reach the engine?

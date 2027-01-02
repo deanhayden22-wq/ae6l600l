@@ -16957,3 +16957,14 @@ Trace: `disassembly/analysis/logcfg_types_trace.txt`. Checks: `scripts/trace/log
 * **Values** in the emulator are as the comments say.
 * **TipCount** counts one press, not the drive: 0 again 0.18 s after the last pulse. Comment corrected.
 * **Not checked:** the real ECU; no log with these channels exists yet.
+
+---
+
+## 1221. `scripts/which_cylinder.py` names the cylinder behind each knock step from the new counters; one bad cylinder alone shows after 5 steps, about an hour of driving — **TOOL, TRIED ON MADE-UP COUNTERS ONLY; ANSWERS plan row 1221; ADDS to items 532 and 533; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/which_cylinder_trace.txt`. Checks: `scripts/trace/emu_count_and_step.py` (2, all PASS).
+
+* **Run** `python3 scripts/which_cylinder.py "logs/<folder>" ...` with several folders at once.
+* **Counter and FBKC** move in the same pass (emulator, 6 of 6).
+* **Needs** 5 steps for one cylinder alone, 11 for three quarters of all steps, 32 for half: about 1, 3 and 8 hours at the present pace.
+* **Tried** on made-up counters only; no real log has them yet.

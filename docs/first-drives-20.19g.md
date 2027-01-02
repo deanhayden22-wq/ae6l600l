@@ -29,7 +29,7 @@ It says which file is in the car, whether each edit shows, and how often it knoc
 python3 scripts/knock_or_noise.py "logs/<folder>"
 ```
 
-It says whether knock in the first second after a press is real or a threshold that sank in the fuel cut (item 1209). It needs about an hour of mixed driving with `logs/logcfg.txt` as it is.
+It says whether knock in the first second after a press is real or a threshold that sank in the fuel cut (item 1209). It needs about an hour of mixed driving with `logs/logcfg.txt` as it is. `scripts/which_cylinder.py` reads the same logs and names the cylinder behind each knock (item 1221).
 
 ## What to put back, and when
 

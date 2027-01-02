@@ -1,0 +1,43 @@
+====================================================================================================================
+WHICH CYLINDER KNOCKS: A READER FOR THE NEW COUNTERS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 96 row 1221, corrections item 1221)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Single knocks in the whole program of 20.19e, to see when the counter and FBKC move; then a new script that names the counter behind each FBKC or FLKC step, tried on the logs of 20.17 and 20.18 with counters made up in four ways.
+Builds on      : items 532, 533, 974, 1222
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1221): a script that names the cylinder behind each step, and how many steps it takes to call one worse
+
+scripts/which_cylinder.py DOES IT, FROM ANY LOG MADE WITH logs/logcfg.txt.
+  1. THE COUNTER GOES UP IN THE SAME PASS as FBKC goes down (6 of 6 in the emulator), so the same log row or the next shows both.
+  2. TRIED: equal cylinders, one cylinder alone, one with half of all steps, and counters that do not move are each told right. No real log has the counters yet.
+  3. HOW MANY STEPS: one cylinder alone shows after 5 steps, one with three quarters of them after 11, with half after about 32. At the pace since 20.18a (about 4 knocks an hour, item 974) that is about 1, 3 and 8 hours of driving. So give it several drives together.
+  4. The totals of the counters say nothing: false flags at light load count too.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/emu_count_and_step.py)
+====================================================================================================================
+         counter up at ms [4499, 4999, 5499, 5999, 6499, 6999] ; FBKC down at ms [4499, 4999, 5499, 5999, 6499, 6999]
+    N1 PASS 6 counts, 6 steps, at most 0 ms apart (one log row = 40 ms)
+    PASS all alike -> no cylinder stands out (the busiest is 3, chance 28%)
+           161 steps of FBKC or FLKC; counter behind it: cylinder 1: 44, cylinder 2: 29, cylinder 3: 49, cylinder 4: 39; two counters at once 0, none 0
+           counted at load 1.0 and more, false flags included: 39, 28, 43, 34
+    PASS cylinder 3 alone -> cylinder 3 knocks more than the others (chance 0.00%)
+           161 steps of FBKC or FLKC; counter behind it: cylinder 1: 0, cylinder 2: 0, cylinder 3: 161, cylinder 4: 0; two counters at once 0, none 0
+           counted at load 1.0 and more, false flags included: 0, 0, 144, 0
+    PASS cylinder 4 half of all -> cylinder 4 knocks more than the others (chance 0.00%)
+           161 steps of FBKC or FLKC; counter behind it: cylinder 1: 31, cylinder 2: 26, cylinder 3: 16, cylinder 4: 88; two counters at once 0, none 0
+           counted at load 1.0 and more, false flags included: 28, 24, 15, 77
+    PASS counters that do not move with the steps -> too few steps (5 at least; one cylinder alone needs 5, half of all steps about 30)
+    ALL PASS 4
+    
+    N2 PASS the reader on made-up logs
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

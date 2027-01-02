@@ -132,7 +132,7 @@ Knock was put into the whole 20.19e program one half turn at a time. The FBKC ti
 
 Bytes `0xFFFF81AD`, `81AE`, `81AF`, `81B0` count the knocks of cylinder 1, 2, 3, 4 since the ECU started. They miss nothing between two log rows and also count
 above 6100 rpm and at light load, where FBKC and FLKC stay 0. They are in `logs/logcfg.txt`, so in every log, since 2027-01-01 (item 610).
-Read which byte goes up when FBKC or FLKC steps down. The totals say nothing: see below.
+Read which byte goes up when FBKC or FLKC steps down; `scripts/which_cylinder.py` does it for whole folders (item 1221). The totals say nothing: see below.
 
 ## Knock in a log: count the steps, not the flag (item 533, 2026-12-31)
 
