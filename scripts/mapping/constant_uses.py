@@ -283,6 +283,7 @@ PAGES = [  # file, title, area of the readers, left out
     ('timing-and-knock', 'Timing and knock', 0x40000, 0x47000, ()),
     ('throttle-idle-torque', 'Throttle, idle speed, requested torque', 0x50000, 0x58000, ((0x57A88, 0x57FB0),)),
     ('boost-cams-pump', 'Boost, cams, fuel pump, fans, air pump', 0x47000, 0x66000, ((0x4B000, 0x4F400), (0x50000, 0x58000), (0x5CD7C, 0x5CDE0))),
+    ('self-tests', 'Self-tests', 0x66000, 0xA9000, ()),
     ('sensors-and-network', 'Sensors and network', 0x11000, 0x2E000, ((0x11D64, 0x11E1F), (0x261B2, 0x2639B))),
 ]
 

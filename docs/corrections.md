@@ -16291,3 +16291,24 @@ Trace: `disassembly/analysis/sensor_network_number_names_trace.txt`. Emulation: 
   - `purge_permission_bit7`: `0x0C4230` (105 %, always under), `0x0C4234` (110 %, always under) for pedal
 - **Ranges used for that:** engine speed 0 to 8000, coolant -40 to 130 C, intake air -40 to 120 C, speed 0 to 270 km/h, load 0 to 4.5, battery 5 to 17 V, throttle and pedal 0 to 100 %, airflow 0 to 450 g/s, outside pressure 400 to 800 mmHg, manifold 50 to 2300 mmHg.
 - **Lever:** none found. No number here has been tried on the car.
+
+---
+
+## 871. 1417 single numbers of the self-tests, the drivers and the shared library have a name; 9 of them are limits no real reading reaches (row 671)
+
+Trace: `disassembly/analysis/self_test_number_names_trace.txt`. Emulation: `scripts/trace/emu_self_test_number_names.py` (3 checks, all PASS).
+
+- **Where:** the code at 0x066000 on and below 0x011000. The page `docs/constants/self-tests.md` is new and shows the name beside each number. The 214 numbers of the drivers and the shared library are labelled but have no page.
+- **How sure:** each label ends with how it was checked. "Read from the bytes only" means the use is certain and the effect was not seen.
+- **Limits no real reading reaches** (longest lists shortened):
+  - `p0461_check`: `0x0C4E70` (10000 rpm, always under), `0x0C4E80` (10000 rpm, always under) for rpm
+  - `vapour_pause_on_trim`: `0x0C50BC` (200 C, always under) for coolant
+  - `vapour_pause_on_trim`: `0x0C50C0` (0 rpm, never under) for rpm
+  - `vapour_pause_on_trim`: `0x0C50C4` (0 g/rev, never under) for load
+  - `front_o2_data_conditions`: `0x0C5148` (0 km/h, never under) for speed
+  - `p0128_drive_counts_step`: `0x0C542C` (200 C, always under) for coolant
+  - `air_valve_test_allowed`: `0x0C55F4` (10000 rpm, never over) for rpm
+  - `p0441_active_allowed`: `0x0C5684` (10000 rpm, always under) for rpm
+- **Correction to the tool and to items 425 and 429:** `constant_uses.py` did not follow `extu.b` on a negative offset, so 40 numbers were given the wrong cell or the wrong compared value. 37 of them are here, and 3 were on the older pages (`0x0D8A6C`, `0x0C1497`, `0x0C220A`). The emulator check of this area showed it. All texts are made again.
+- **Ranges used for that:** engine speed 0 to 8000, coolant -40 to 130 C, intake air -40 to 120 C, speed 0 to 270 km/h, load 0 to 4.5, battery 5 to 17 V, throttle and pedal 0 to 100 %, airflow 0 to 450 g/s, outside pressure 400 to 800 mmHg, manifold 50 to 2300 mmHg.
+- **Lever:** none found. No number here has been tried on the car.
