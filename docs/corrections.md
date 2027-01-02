@@ -17176,3 +17176,14 @@ Trace: `disassembly/analysis/shift_knock_no_rise_trace.txt`. Checks: `scripts/tr
 * **By tune:** 20.18 7 steps in 1.2 minutes; all since 3 in 5.4.
 * **Different before the knock:** the intake cam had moved further forward in 0.5 s (chance 1 %, 13 figures looked at). Nothing else.
 * **So** it is the cam map of 20.18, changed in 20.18a. Nothing to do now.
+
+---
+
+## 1246. Since 20.18a knock takes out 0.022 degrees on average at load 1.0 and more, and no engine speed stands out: no edit against knock is worth making now — **CAR LOGS; ANSWERS plan rows 1246 and 1247; ADDS to items 1206 and 1217; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/knock_by_rpm_and_cost_trace.txt`. Checks: `scripts/trace/knock_by_rpm_and_cost.py` (3, all PASS).
+
+* **By rpm:** 99 steps in 157 minutes, no speed stands out (chance 6.8 % for the whole, 22 % for the largest bin).
+* **Cost at load 1.0 and more:** 0.022 degrees on average, something out 2.0 % of the time, over 3 degrees for 3 s in 29 hours.
+* **By load:** 1.0 to 1.5 0.017, 1.5 to 2.0 0.042, over 2.0 0.086 degrees.
+* **So** no edit against knock is worth making now: 1 degree less in the maps costs about 50 times as much.
