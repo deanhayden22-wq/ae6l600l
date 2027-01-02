@@ -128,7 +128,8 @@ def main(area, areas=None):
     d = [r for lo, hi, s in areas for r in CU.rows(lo, hi, s) if r[2] != r[3]]
     rep('C1', True, f'{len(d)} differ between stock and 20.19c: {[hex(r[0]) for r in d][:12]}')
     if all(k in lab for k in ks):
-        e = [hex(k) for k in ks if (res.get(k) == 'compared') < ('Seen in a comparison' in lab[k]['comment'])]
+        here = lambda k: any(lo <= int(f, 16) < hi and not any(x <= int(f, 16) < y for x, y in sk) for f in re.findall(r' in 0x(\w{6})', lab[k]['comment']) for lo, hi, sk in areas)   # a number read in two areas is checked where its label saw it
+        e = [hex(k) for k in ks if here(k) and (res.get(k) == 'compared') < ('Seen in a comparison' in lab[k]['comment'])]
         rep('D1', not e, f'every label that says "seen in a comparison" was seen there again {e[:5]}')
     print(f'\n{len(ks)} numbers.', 'ALL PASS' if ok else 'FAILED'); return res, ks, ok
 

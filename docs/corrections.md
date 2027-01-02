@@ -16652,3 +16652,17 @@ Trace: `disassembly/analysis/readers_through_pointers_trace.txt`. Emulation: `sc
 - **Not read in any run (54):** probably for the scan tool or for nothing. Not proven.
 - **Tool:** `scripts/trace/cell_readers.py 0xFFFF....` lists the readers of any cell. Use it before calling a cell unused.
 - **Lever:** none.
+
+---
+
+## 895. 96 check scripts run again together: 94 passed at once, 2 failed because their own test was too wide; that is fixed and no label was wrong (row 695)
+
+Trace: `disassembly/analysis/checks_together_trace.txt`. Emulation: `scripts/trace/emu_checks_together.py` (96 scripts; first run 94 passed, the other 2 after the fix).
+
+**94 of 96 check scripts passed at once; 2 failed, and no label was wrong.**
+
+- **The two (870 and 871):** the numbers `0x0D61D4`, `0x0D61D8` and `0x0D61E4` are compared with the test step in the throttle code (item 868). Another area reads them too, without that comparison, and the test wanted to see it there as well. Test D1 in `emu_fuel_number_names.py` now checks a number in the area its label names.
+- **After the fix:** the seven scripts that share this test ran again and passed. The other 89 were not touched.
+- **State tested:** the labels of item 896. After items 897 and 898 only the scripts of items 885 to 898 ran again.
+- **Tool:** `scripts/trace/run_item_checks.py 800 898` runs the scripts of any range of items (about half an hour for all).
+- **Lever:** none.
