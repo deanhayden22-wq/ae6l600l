@@ -32067,9 +32067,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7444L, "transient_residual_writer_out_7444",
             "[TRACED] u8: worked out in the writer. Written by 0x030C38; used by 0x030F02, 0x03110C. (item "
             + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7445L, "transient_residual_writer_out_7445",
-            "[TRACED] u8: worked out in the writer. Written by 0x030C38; used by 0x030C38, 0x03110C, "
-            + "0x0312DE. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7445L, "transient_stalled_copy",
+            "[TRACED] u8: copy of the stall flag [726C]; 1 = no transient fuel. Written by 0x030C38; used by "
+            + "0x030C38, 0x03110C, 0x0312DE. (item 1126) Trace: start_only_flags_trace.txt (corrections item "
+            + "1126).");
         count += labelComment(0xFFFF7446L, "transient_after_start_latch",
             "[TRACED] u8 0 while cranking, 1 after the first qualifying pass. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
@@ -39038,7 +39039,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "word [0D9E6C] and\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
         count += labelComment(0xFFFF9136L, "cam_enable_limits_out_9136",
             "[TRACED] u8: worked out in the writer. Written by 0x061514, 0x0616F0; read by 0x061522. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+            + "445) Held at 1 the cam target goes to 0. (item 1126) Trace: cells_throttle_boost_cams_trace.txt "
+            + "(corrections item 445).");
         count += labelComment(0xFFFF9137L, "cam_enable_limits_out_9137",
             "[TRACED] u8: worked out in the writer. Written by 0x061514, 0x0616F0; read by 0x061522. (item "
             + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
@@ -42807,84 +42809,110 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA304L, "self_test_7ECFC_work_A304",
             "[TRACED] 32 bit: worked out in the writer. Written by 0x07ECFC; used only there. (item 446) "
             + "Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA30CL, "torque_self_test_task_work_A30C",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA30DL, "torque_self_test_task_work_A30D",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA30EL, "torque_self_test_task_work_A30E",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA30FL, "torque_self_test_task_work_A30F",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA310L, "torque_self_test_task_work_A310",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA311L, "torque_self_test_task_work_A311",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA312L, "torque_self_test_task_work_A312",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA313L, "torque_self_test_task_work_A313",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA314L, "torque_self_test_task_work_A314",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA315L, "torque_self_test_task_work_A315",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA316L, "torque_self_test_task_work_A316",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA317L, "torque_self_test_task_work_A317",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA318L, "torque_self_test_task_work_A318",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA319L, "torque_self_test_task_work_A319",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA31AL, "torque_self_test_task_work_A31A",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA31BL, "torque_self_test_task_work_A31B",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA31CL, "torque_self_test_task_work_A31C",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA31DL, "torque_self_test_task_work_A31D",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA31EL, "torque_self_test_task_work_A31E",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA31FL, "torque_self_test_task_work_A31F",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA320L, "torque_self_test_task_work_A320",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA321L, "torque_self_test_task_work_A321",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA322L, "torque_self_test_task_work_A322",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA323L, "torque_self_test_task_work_A323",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA324L, "torque_self_test_task_work_A324",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA325L, "torque_self_test_task_work_A325",
-            "[TRACED] u8: worked out in the writer. Written by 0x07E2D8, 0x07E31C; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA30CL, "self_test_result_7E664",
+            "[TRACED] u8: 1 = self-test part 0x07E664 failed (raw pedal input against the smoothed value "
+            + "[64C0]). Held at 1: P0606, throttle motor off. Written by 0x07E31C; used only there. (item 1126) "
+            + "Trace: start_only_flags_trace.txt (corrections item 1126).");
+        count += labelComment(0xFFFFA30DL, "self_test_result_7E6D2",
+            "[TRACED] u8: 1 = self-test part 0x07E6D2 failed (pedal percent [64F8]+[64FC]). Held at 1: P0606, "
+            + "throttle motor off. Written by 0x07E31C; used only there. (item 1126) Trace: "
+            + "start_only_flags_trace.txt (corrections item 1126).");
+        count += labelComment(0xFFFFA30EL, "self_test_result_7E714",
+            "[TRACED] u8: 1 = self-test part 0x07E714 failed (final pedal percent [6500]+[6504]). Held at 1: "
+            + "P0606, throttle motor off. Written by 0x07E31C; used only there. (item 1126) Trace: "
+            + "start_only_flags_trace.txt (corrections item 1126).");
+        count += labelComment(0xFFFFA30FL, "self_test_result_7E7D0",
+            "[TRACED] u8: 1 = self-test part 0x07E7D0 failed (pedal speed limit factor [6508]+[650C]). Held "
+            + "at 1: P0606, throttle motor off. Written by 0x07E31C; used only there. (item 1126) Trace: "
+            + "start_only_flags_trace.txt (corrections item 1126).");
+        count += labelComment(0xFFFFA310L, "self_test_result_7E82A",
+            "[TRACED] u8: 1 = self-test part 0x07E82A failed ([8604]+[8608]). Held at 1: P0606, throttle "
+            + "motor off. Written by 0x07E31C; used only there. (item 1126) Trace: start_only_flags_trace.txt "
+            + "(corrections item 1126).");
+        count += labelComment(0xFFFFA311L, "self_test_result_7E864",
+            "[TRACED] u8: 1 = self-test part 0x07E864 failed ([862C]+[8630]). Held at 1: P0606, throttle "
+            + "motor off. Written by 0x07E31C; used only there. (item 1126) Trace: start_only_flags_trace.txt "
+            + "(corrections item 1126).");
+        count += labelComment(0xFFFFA312L, "self_test_result_7E890",
+            "[TRACED] u8: 1 = self-test part 0x07E890 failed (requested torque [860C]+[8614]+[861C]). Held at "
+            + "1: P0606, throttle motor off. Written by 0x07E31C; used only there. (item 1126) Trace: "
+            + "start_only_flags_trace.txt (corrections item 1126).");
+        count += labelComment(0xFFFFA313L, "self_test_result_7E8C0",
+            "[TRACED] u8: 1 = self-test part 0x07E8C0 failed (requested torque, second result "
+            + "[8610]+[8618]+[8620]). Held at 1: P0606, throttle motor off. Written by 0x07E31C; used only "
+            + "there. (item 1126) Trace: start_only_flags_trace.txt (corrections item 1126).");
+        count += labelComment(0xFFFFA314L, "self_test_result_7E8F2",
+            "[TRACED] u8: 1 = self-test part 0x07E8F2 failed (plate target from the throttle target maps "
+            + "[8624]+[8628]). Held at 1: P0606, throttle motor off. Written by 0x07E31C; used only there. "
+            + "(item 1126) Trace: start_only_flags_trace.txt (corrections item 1126).");
+        count += labelComment(0xFFFFA315L, "self_test_result_7E91E",
+            "[TRACED] u8: 1 = self-test part 0x07E91E failed (start plate adder [845C]+[8460]). Held at 1: "
+            + "P0606, throttle motor off. Written by 0x07E31C; used only there. (item 1126) Trace: "
+            + "start_only_flags_trace.txt (corrections item 1126).");
+        count += labelComment(0xFFFFA316L, "self_test_result_7E94A",
+            "[TRACED] u8: 1 = self-test part 0x07E94A failed (idle air plate [87BC]+[87C0]). Held at 1: "
+            + "P0606, throttle motor off. Written by 0x07E31C; used only there. (item 1126) Trace: "
+            + "start_only_flags_trace.txt (corrections item 1126).");
+        count += labelComment(0xFFFFA317L, "self_test_result_7E976",
+            "[TRACED] u8: 1 = self-test part 0x07E976 failed (final plate target [8450]+[8454]+[8458]). Held "
+            + "at 1: P0606, throttle motor off. Written by 0x07E31C; used only there. (item 1126) Trace: "
+            + "start_only_flags_trace.txt (corrections item 1126).");
+        count += labelComment(0xFFFFA318L, "self_test_result_7E9B4",
+            "[TRACED] u8: 1 = self-test part 0x07E9B4 failed (motor position target [8CE8]+[8CEC]). Held at "
+            + "1: P0606, throttle motor off. Written by 0x07E31C; used only there. (item 1126) Trace: "
+            + "start_only_flags_trace.txt (corrections item 1126).");
+        count += labelComment(0xFFFFA319L, "self_test_result_7EADC",
+            "[TRACED] u8: 1 = self-test part 0x07EADC failed ([8634]+[8638]). Held at 1: P0606, throttle "
+            + "motor off. Written by 0x07E31C; used only there. (item 1126) Trace: start_only_flags_trace.txt "
+            + "(corrections item 1126).");
+        count += labelComment(0xFFFFA31AL, "self_test_result_7EB08",
+            "[TRACED] u8: 1 = self-test part 0x07EB08 failed (requested torque fall [863C]+[8640]+[8644]). "
+            + "Held at 1: P0606, throttle motor off. Written by 0x07E31C; used only there. (item 1126) Trace: "
+            + "start_only_flags_trace.txt (corrections item 1126).");
+        count += labelComment(0xFFFFA31BL, "self_test_result_7EB38",
+            "[TRACED] u8: 1 = self-test part 0x07EB38 failed ([8648]+[864C]). Held at 1: P0606, throttle "
+            + "motor off. Written by 0x07E31C; used only there. (item 1126) Trace: start_only_flags_trace.txt "
+            + "(corrections item 1126).");
+        count += labelComment(0xFFFFA31CL, "self_test_result_7EB7A",
+            "[TRACED] u8: 1 = self-test part 0x07EB7A failed ([8650]+[8654]). Held at 1: P0606, throttle "
+            + "motor off. Written by 0x07E31C; used only there. (item 1126) Trace: start_only_flags_trace.txt "
+            + "(corrections item 1126).");
+        count += labelComment(0xFFFFA31DL, "self_test_result_7EBA6",
+            "[TRACED] u8: 1 = self-test part 0x07EBA6 failed ([8658]+[865C]). Held at 1: P0606, throttle "
+            + "motor off. Written by 0x07E31C; used only there. (item 1126) Trace: start_only_flags_trace.txt "
+            + "(corrections item 1126).");
+        count += labelComment(0xFFFFA31EL, "self_test_result_7EBD2",
+            "[TRACED] u8: 1 = self-test part 0x07EBD2 failed ([8660]+[8664]+[8668]). Held at 1: P0606, "
+            + "throttle motor off. Written by 0x07E31C; used only there. (item 1126) Trace: "
+            + "start_only_flags_trace.txt (corrections item 1126).");
+        count += labelComment(0xFFFFA31FL, "self_test_result_7EC02",
+            "[TRACED] u8: 1 = self-test part 0x07EC02 failed (gearbox request flag [5DF0]+[5DF1]). Held at 1: "
+            + "P0606, throttle motor off. Written by 0x07E31C; used only there. (item 1126) Trace: "
+            + "start_only_flags_trace.txt (corrections item 1126).");
+        count += labelComment(0xFFFFA320L, "self_test_result_7EC42",
+            "[TRACED] u8: 1 = self-test part 0x07EC42 failed ([866C]+[8670]). Held at 1: P0606, throttle "
+            + "motor off. Written by 0x07E31C; used only there. (item 1126) Trace: start_only_flags_trace.txt "
+            + "(corrections item 1126).");
+        count += labelComment(0xFFFFA321L, "self_test_result_7EC6E",
+            "[TRACED] u8: 1 = self-test part 0x07EC6E failed (cruise switch bits [6171]+[6172]). Held at 1: "
+            + "P0606, throttle motor off. Written by 0x07E31C; used only there. (item 1126) Trace: "
+            + "start_only_flags_trace.txt (corrections item 1126).");
+        count += labelComment(0xFFFFA322L, "self_test_result_7ECAE",
+            "[TRACED] u8: 1 = self-test part 0x07ECAE failed (throttle test permission [6AA6]). Held at 1: "
+            + "P0606, throttle motor off. Written by 0x07E31C; used only there. (item 1126) Trace: "
+            + "start_only_flags_trace.txt (corrections item 1126).");
+        count += labelComment(0xFFFFA323L, "self_test_result_7ECD0",
+            "[TRACED] u8: 1 = self-test part 0x07ECD0 failed (plate above stop [6A9C]+[6AA0]). Held at 1: "
+            + "P0606, throttle motor off. Written by 0x07E31C; used only there. (item 1126) Trace: "
+            + "start_only_flags_trace.txt (corrections item 1126).");
+        count += labelComment(0xFFFFA324L, "self_test_result_7ECFC",
+            "[TRACED] u8: 1 = self-test part 0x07ECFC failed (throttle following test [6AA4]+[6AA5]). Held at "
+            + "1: P0606, throttle motor off. Written by 0x07E31C; used only there. (item 1126) Trace: "
+            + "start_only_flags_trace.txt (corrections item 1126).");
+        count += labelComment(0xFFFFA325L, "self_test_result_7EE00",
+            "[TRACED] u8: 1 = self-test part 0x07EE00 failed ([8674]+[8678]). Held at 1: P0606, throttle "
+            + "motor off. Written by 0x07E31C; used only there. (item 1126) Trace: start_only_flags_trace.txt "
+            + "(corrections item 1126).");
         count += labelComment(0xFFFFA328L, "self_test_7E664_work_A328",
             "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x07E664; used only there. (item 446) "
             + "Trace: cells_self_tests_first_trace.txt (corrections item 446).");

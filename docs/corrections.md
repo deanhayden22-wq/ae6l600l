@@ -16616,3 +16616,14 @@ Trace: `disassembly/analysis/stall_while_rolling_trace.txt`. Checks: `scripts/tr
 * **Missing while rolling:** the idle control does not move timing above walking pace. It stays at 12 to 13 degrees, so a falling engine speed is caught by air and fuel only.
 * **Logs:** no stall while rolling. Lowest 309 rpm at 11 mph and 312 at 27 mph, on 20.15. The ECU counts a stall at 300.
 * **Not shown:** that the engine catches. The model shows what the ECU asks for.
+
+---
+
+## 1126. 74 more one-byte cells act only in a start or in the second after a fuel cut: 51 are fault results that switch the throttle motor off, the others were described — **EMULATION; DECODED; ANSWERS plan row 926; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/start_only_flags_trace.txt`. Checks: `scripts/trace/start_only_flags.py`.
+
+* **74 cells more** than item 1118, and none of them an unknown lever: 51 fault results, 2 that set another code, 20 known switches in a start, and [9136], [ABD1], [6155], [647C] after a cut.
+* **P0606:** the 26 bytes `0xFFFFA30C` to `0xFFFFA325` are the results of the 26 parts of the torque self-test. If that code ever comes, log them: the one at 1 names the part. Items 301 and 1126 list which value each part compares.
+* **After a fuel cut** six cells act, all known. Nothing hidden shapes the fuel there.
+* **Not covered:** starts at other temperatures, effects after 3 s, values other than 0 and 1.

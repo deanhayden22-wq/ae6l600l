@@ -1617,6 +1617,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF73B0L, "gbr_fuel_73B0");
         n += drop(0xFFFF73E0L, "gbr_fuel_73E0");
         n += drop(0xFFFF7400L, "base_fuel_table_output");
+        n += drop(0xFFFF7445L, "transient_residual_writer_out_7445");
         n += drop(0xFFFF7448L, "clol_mode_flag");
         n += drop(0xFFFF7449L, "clol_cond_A");
         n += drop(0xFFFF744AL, "clol_cond_B");
@@ -2232,6 +2233,32 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFA290L, "diag_monitor_state");
         n += drop(0xFFFFA2A0L, "diag_state_D_start");
         n += drop(0xFFFFA2F0L, "gbr_diag_A2F0");
+        n += drop(0xFFFFA30CL, "torque_self_test_task_work_A30C");
+        n += drop(0xFFFFA30DL, "torque_self_test_task_work_A30D");
+        n += drop(0xFFFFA30EL, "torque_self_test_task_work_A30E");
+        n += drop(0xFFFFA30FL, "torque_self_test_task_work_A30F");
+        n += drop(0xFFFFA310L, "torque_self_test_task_work_A310");
+        n += drop(0xFFFFA311L, "torque_self_test_task_work_A311");
+        n += drop(0xFFFFA312L, "torque_self_test_task_work_A312");
+        n += drop(0xFFFFA313L, "torque_self_test_task_work_A313");
+        n += drop(0xFFFFA314L, "torque_self_test_task_work_A314");
+        n += drop(0xFFFFA315L, "torque_self_test_task_work_A315");
+        n += drop(0xFFFFA316L, "torque_self_test_task_work_A316");
+        n += drop(0xFFFFA317L, "torque_self_test_task_work_A317");
+        n += drop(0xFFFFA318L, "torque_self_test_task_work_A318");
+        n += drop(0xFFFFA319L, "torque_self_test_task_work_A319");
+        n += drop(0xFFFFA31AL, "torque_self_test_task_work_A31A");
+        n += drop(0xFFFFA31BL, "torque_self_test_task_work_A31B");
+        n += drop(0xFFFFA31CL, "torque_self_test_task_work_A31C");
+        n += drop(0xFFFFA31DL, "torque_self_test_task_work_A31D");
+        n += drop(0xFFFFA31EL, "torque_self_test_task_work_A31E");
+        n += drop(0xFFFFA31FL, "torque_self_test_task_work_A31F");
+        n += drop(0xFFFFA320L, "torque_self_test_task_work_A320");
+        n += drop(0xFFFFA321L, "torque_self_test_task_work_A321");
+        n += drop(0xFFFFA322L, "torque_self_test_task_work_A322");
+        n += drop(0xFFFFA323L, "torque_self_test_task_work_A323");
+        n += drop(0xFFFFA324L, "torque_self_test_task_work_A324");
+        n += drop(0xFFFFA325L, "torque_self_test_task_work_A325");
         n += drop(0xFFFFA32CL, "diag_state_C_start");
         n += drop(0xFFFFA350L, "gbr_diag_A350");
         n += drop(0xFFFFA3B8L, "gbr_diag_A3B8");
@@ -2332,7 +2359,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2268 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2295 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

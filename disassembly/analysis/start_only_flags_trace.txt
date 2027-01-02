@@ -1,0 +1,113 @@
+====================================================================================================================
+SWITCH BYTES THAT ACT ONLY IN A START OR JUST AFTER A FUEL CUT
+====================================================================================================================
+Date           : 2027-01-02 (Batch 95 row 926, corrections item 1126)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only; the cells are those of item 1118 with two more states
+Method         : every_flag_byte.py with the new states "start" and "after a cut" (9,139 trials; the 164 cells of item 1118 left out), then each cell that acted held alone in a start with the codes written down.
+Builds on      : items 1118, 301, 439, 410, 930
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 926): item 1118 held the switch bytes in four steady states.  Which act only in a start or just after an overrun cut?
+
+FOUND: 73 in a start at 20 C, 6 in the 1.2 s after the pedal comes back, 74 different cells, beside the 164 of item 1118.
+
+WHAT THEY ARE
+   51 are results or copies of fault tests.  Held at the wrong value they set P0606, P0605, P2101, P2102, P2109, P2119 or a throttle sensor code, and the throttle motor is off.  They look "start only" since a start at idle needs the plate, and at steady speed 0.4 s was too short.
+   26 of them, 0xFFFFA30C to 0xFFFFA325, are the answers of the 26 parts of the torque self-test 0x07E31C, in the order of its calls.  Any one at 1 for long enough gives P0606.  So after a P0606 the cell at 1 tells which part failed.
+   2 set another code: [958C] P2138 (pedal sensors disagree) and [7CF0] P0244 (boost limit).
+   20 are switches: idle target, after-start fuel, overrun cut, air pump, crank step, idle timing.  All were described before.
+
+AFTER A CUT: [6155] cruise, [641C] load held, [647C] tumble valves, [7445] no transient fuel, [9136] cam to 0, [ABD1] coolant test allowed.  Nothing else, so nothing unknown shapes the fuel after a cut.
+
+NAMED.  The 26 result cells, and [7445]: it is the copy of the stall flag [726C] that empties the transient fuel (0x030C86).
+
+NOT COVERED
+   A start at another temperature, and effects later than 3 s.  Values other than 0 and 1.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/start_only_flags.py)
+====================================================================================================================
+    self-test parts and their result cells (0x07E368 to 0x07E3D0): 07E664 > A30C, 07E6D2 > A30D, 07E714 > A30E, 07E7D0 > A30F, 07E82A > A310, 07E864 > A311, 07E890 > A312, 07E8C0 > A313, 07E8F2 > A314, 07E91E > A315, 07E94A > A316, 07E976 > A317, 07E9B4 > A318, 07EADC > A319, 07EB08 > A31A, 07EB38 > A31B, 07EB7A > A31C, 07EBA6 > A31D, 07EBD2 > A31E, 07EC02 > A31F, 07EC42 > A320, 07EC6E > A321, 07ECAE > A322, 07ECD0 > A323, 07ECFC > A324, 07EE00 > A325
+    untouched: codes ['P0032', 'P0340', 'P0345', 'U0122'] | motor off ms 0 | rpm 1543 plate 16.4 pulse 1938 timing 19.0
+    
+    THROTTLE MOTOR OFF: 51 cells
+      5DF0=0 gearbox_request_ignored_flag_out_5DF0      codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      5DF1=0 gearbox_request_ignored_flag_out_5DF1      codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      6AA4=0 throttle_follow_test_P2119_out_6AA4        codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      6AA5=0 throttle_follow_test_P2119_out_6AA5        codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      6AA6=0 throttle_follow_test_allowed_out_6AA6      codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      6AB4=1 p2101_test_enable_out_6AB4                 codes ['P2101'] motor off 2485 ms | rpm 2144 plate 16.4 pulse 0 timing 16.2
+      6ABC=1 p2101_kept_copy_6ABC                       codes ['P2101'] motor off 2981 ms | rpm 2146 plate 16.4 pulse 0 timing 16.2
+      6C47=1 second_chip_fault_store_out_copy_6C47      codes ['P0606'] motor off 2989 ms | rpm 2146 plate 16.4 pulse 0 timing 16.2
+      8D54=1 servo_enabled                              codes ['P2101'] motor off 2421 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      973A=1 throttle_motor_off_by_fault                codes ['P2119'] motor off 3000 ms | rpm 2146 plate 16.4 pulse 0 timing 16.2
+      9775=1 p2119_fault_copy_9775                      codes ['P2119'] motor off 2989 ms | rpm 2146 plate 16.4 pulse 0 timing 16.2
+      A30C=1 self_test_result_7E664                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A30D=1 self_test_result_7E6D2                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A30E=1 self_test_result_7E714                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A30F=1 self_test_result_7E7D0                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A310=1 self_test_result_7E82A                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A311=1 self_test_result_7E864                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A312=1 self_test_result_7E890                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A313=1 self_test_result_7E8C0                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A314=1 self_test_result_7E8F2                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A315=1 self_test_result_7E91E                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A316=1 self_test_result_7E94A                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A317=1 self_test_result_7E976                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A318=1 self_test_result_7E9B4                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A319=1 self_test_result_7EADC                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A31A=1 self_test_result_7EB08                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A31B=1 self_test_result_7EB38                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A31C=1 self_test_result_7EB7A                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A31D=1 self_test_result_7EBA6                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A31E=1 self_test_result_7EBD2                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A31F=1 self_test_result_7EC02                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A320=1 self_test_result_7EC42                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A321=1 self_test_result_7EC6E                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A322=1 self_test_result_7ECAE                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A323=1 self_test_result_7ECD0                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A324=1 self_test_result_7ECFC                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A325=1 self_test_result_7EE00                     codes ['P0606'] motor off 2413 ms | rpm 2143 plate 16.4 pulse 0 timing 16.2
+      A340=1 p0606_torque_self_test_copy                codes ['P0606'] motor off 2957 ms | rpm 2146 plate 16.4 pulse 0 timing 16.2
+      A370=1 p2109_task_work_A370                       codes ['P2109'] motor off 2989 ms | rpm 2146 plate 16.4 pulse 0 timing 16.2
+      A380=1 throttle_duty_check_task_work_A380         codes ['P2119'] motor off 2981 ms | rpm 2146 plate 16.4 pulse 0 timing 16.2
+      A391=1 p2102_fault_copy_A391                      codes ['P2102'] motor off 2981 ms | rpm 2146 plate 16.4 pulse 0 timing 16.2
+      A44C=1 setpair_2EB8_0_out_copy_A44C               codes ['P0122', 'P0222', 'P1160', 'P2089', 'P2093'] motor off 2957 ms | rpm 1691 plate 17.9 pulse 0 timing 20.8
+      A5B6=1 rom_sum_copy                               codes ['P0605'] motor off 2989 ms | rpm 2146 plate 16.4 pulse 0 timing 16.2
+      A5B7=1 p0605_region_copy_A5B7                     codes ['P0605'] motor off 2989 ms | rpm 2146 plate 16.4 pulse 0 timing 16.2
+      A5E0=1 setpair_2F48_0_out_copy_A5E0               codes ['P0122', 'P0222', 'P1160', 'P2089', 'P2093'] motor off 2957 ms | rpm 1691 plate 17.9 pulse 0 timing 20.8
+      AB79=1 setpair_30B0_0_out_copy_AB79               codes ['P2089', 'P2093', 'P2135'] motor off 2997 ms | rpm 1691 plate 17.9 pulse 0 timing 20.8
+      AB8C=1 throttle_sensor_main_high_P0123_out_copy_A codes ['P0123', 'P2089', 'P2093'] motor off 2997 ms | rpm 1691 plate 17.9 pulse 0 timing 20.8
+      AB8D=1 main_sensor_low_check_work_AB8D            codes ['P0122', 'P2089', 'P2093'] motor off 2997 ms | rpm 1691 plate 17.9 pulse 0 timing 20.8
+      AB9F=1 p0222_check_out_AB9F                       codes ['P2119'] motor off 2997 ms | rpm 2146 plate 16.4 pulse 0 timing 16.2
+      ABA0=1 p0223_check_out_copy_ABA0                  codes ['P0223', 'P2089', 'P2093'] motor off 2997 ms | rpm 1691 plate 17.9 pulse 0 timing 20.8
+      ABA1=1 p0222_check_out_copy_ABA1                  codes ['P0222', 'P2089', 'P2093'] motor off 2997 ms | rpm 1691 plate 17.9 pulse 0 timing 20.8
+    
+    ANOTHER CODE: 2 cells
+      7CF0=1 boost_limit_state                          codes ['P0244'] motor off 0 ms | rpm 100 plate 19.2 pulse 0 timing 19.3
+      958C=1 kept_pedal_compare_fault_copy_958C         codes ['P2138'] motor off 0 ms | rpm 2036 plate 20.3 pulse 2153 timing 31.9
+    
+    NO CODE, NO LIMP MODE: 20 cells
+      7440=0 transient_mult_hold                        codes [] motor off 0 ms | rpm 1543 plate 16.4 pulse 1896 timing 19.0
+      7446=0 transient_after_start_latch                codes [] motor off 0 ms | rpm 1543 plate 16.4 pulse 1834 timing 19.0
+      7FDC=0 flag_7FDC                                  codes [] motor off 0 ms | rpm 1512 plate 17.0 pulse 2160 timing 12.2
+      8970=0 idle_target_state                          codes [] motor off 0 ms | rpm 629 plate 10.6 pulse 1672 timing 18.8
+      8971=0 idle_target_state_table_floors_work_8971   codes [] motor off 0 ms | rpm 629 plate 10.6 pulse 1672 timing 18.8
+      8A0E=0 idle_feedback_enable_copy_8A0E             codes [] motor off 0 ms | rpm 1538 plate 16.4 pulse 1922 timing 19.3
+      641C=1 lift_latch_641C                            codes [] motor off 0 ms | rpm 1543 plate 16.5 pulse 1691 timing 19.0
+      65F0=1 crank_step_accept_out_65F0                 codes [] motor off 0 ms | rpm 1554 plate 16.6 pulse 300 timing 18.7
+      65F1=1 crank_step_in_half_turn                    codes [] motor off 0 ms | rpm 1554 plate 16.6 pulse 1955 timing 18.7
+      6790=1 rpm_filter_mode_byte                       codes [] motor off 0 ms | rpm 1543 plate 16.4 pulse 1936 timing 19.0
+      7445=1 transient_stalled_copy                     codes [] motor off 0 ms | rpm 1543 plate 16.4 pulse 1834 timing 19.0
+      7452=1 closed_loop_permission                     codes [] motor off 0 ms | rpm 1543 plate 16.4 pulse 1938 timing 19.0
+      7C9D=1 overrun_cut_on                             codes [] motor off 0 ms | rpm 1543 plate 16.4 pulse 1834 timing 19.0
+      7F80=1 idle_ign_latch_7F80                        codes [] motor off 0 ms | rpm 1583 plate 16.5 pulse 1898 timing 21.8
+      7FF3=1 init_7FD4_state_work_7FF3                  codes [] motor off 0 ms | rpm 1512 plate 17.0 pulse 2160 timing 12.2
+      87E4=1 base_idle_air_state7_entry_flag            codes [] motor off 0 ms | rpm 1546 plate 16.4 pulse 1935 timing 18.9
+      8914=1 idle_feedback_enable_50A5A_out_8914        codes [] motor off 0 ms | rpm 1574 plate 16.7 pulse 1963 timing 18.3
+      8E44=1 sai_pump_wanted                            codes [] motor off 0 ms | rpm 1562 plate 16.5 pulse 1908 timing 18.5
+      8E46=1 sai_pump_on                                codes [] motor off 0 ms | rpm 1577 plate 16.8 pulse 1990 timing 18.2
+      90BD=1 tgv_first_position_out_90BD                codes [] motor off 0 ms | rpm 1543 plate 16.4 pulse 1938 timing 19.0
