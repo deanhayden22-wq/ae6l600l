@@ -16265,3 +16265,29 @@ Trace: `disassembly/analysis/boost_cam_pump_number_names_trace.txt`. Emulation: 
   - `cam_target_zero_standing_check`: `0x0D9F1C` (-10 km/h, always over) for speed
 - **Ranges used for that:** engine speed 0 to 8000, coolant -40 to 130 C, intake air -40 to 120 C, speed 0 to 270 km/h, load 0 to 4.5, battery 5 to 17 V, throttle and pedal 0 to 100 %, airflow 0 to 450 g/s, outside pressure 400 to 800 mmHg, manifold 50 to 2300 mmHg.
 - **Lever:** none found. No number here has been tried on the car.
+
+---
+
+## 870. 788 single numbers of sensors, air conditioning, cruise control and network have a name; 23 of them are limits no real reading reaches (row 670)
+
+Trace: `disassembly/analysis/sensor_network_number_names_trace.txt`. Emulation: `scripts/trace/emu_sensor_network_number_names.py` (3 checks, all PASS).
+
+- **Where:** the code at 0x011000 to 0x02DFFF. The page `docs/constants/sensors-and-network.md` now shows the name beside each number.
+- **How sure:** each label ends with how it was checked. "Read from the bytes only" means the use is certain and the effect was not seen.
+- **Limits no real reading reaches** (longest lists shortened):
+  - `ac_brake_press_counts`: `0x0C0264` (0 km/h, never under) for speed
+  - `wastegate_duty_runner`: `0x0C0BB0` (0 km/h, never under) for speed
+  - `sidrive_reset_count`: `0x0C14EC` (120 %, always under) for pedal
+  - `manifold_pressure_average`: `0x0C30E8` (10000 rpm, never over), `0x0C30EC` (11000 rpm, never over) for rpm
+  - `air_pump_pressure_rise`: `0x0C31BC` (10000 rpm, never over), `0x0C31C0` (10000 rpm, never over) for rpm
+  - `sai_cut_recent_flag`: `0x0C327C` (11000 rpm, always under), `0x0C3280` (10000 rpm, always under) for rpm
+  - `sai_cut_recent_flag`: `0x0C3288` (0 g/s, never under) for airflow
+  - `plate_heat_correction`: `0x0C33B0` (200 C, always under) for coolant
+  - `purge_warmup_latch`: `0x0C34D8` (200 C, never over) for coolant
+  - `unused_block_conditions`: `0x0C3514` (200 C, always under), `0x0C351C` (-100 C, always over) for coolant
+  - `airflow_counter_unused`: `0x0C3524` (0 g/s, never under), `0x0C3528` (0 g/s, never under) for airflow
+  - `purge_permission_bit7`: `0x0C4210` (1000 mmHg, always under) for outside pressure
+  - `purge_permission_bit7`: `0x0C4220` (0 rpm, never under), `0x0C4224` (0 rpm, never under), `0x0C4228` (10000 rpm, always under), `0x0C422C` (11000 rpm, always under) for rpm
+  - `purge_permission_bit7`: `0x0C4230` (105 %, always under), `0x0C4234` (110 %, always under) for pedal
+- **Ranges used for that:** engine speed 0 to 8000, coolant -40 to 130 C, intake air -40 to 120 C, speed 0 to 270 km/h, load 0 to 4.5, battery 5 to 17 V, throttle and pedal 0 to 100 %, airflow 0 to 450 g/s, outside pressure 400 to 800 mmHg, manifold 50 to 2300 mmHg.
+- **Lever:** none found. No number here has been tried on the car.
