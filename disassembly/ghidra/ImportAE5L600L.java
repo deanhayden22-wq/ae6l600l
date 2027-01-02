@@ -29576,7 +29576,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: steps up by 1. Written by 0x022230; read by 0x021F34, 0x022292. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
         count += labelComment(0xFFFF658CL, "sai_pressure_highest_658C",
-            "[UNVERIFIED] f32 mmHg: highest slow pressure [655C] since the last pass of 0x021FE0. Used only "
+            "[TRACED] f32 mmHg: highest slow pressure [655C] since the last pass of 0x021FE0. Used only "
             + "there. (item 1139) Trace: blind_sensors_trace.txt (corrections item 1139).");
         count += labelComment(0xFFFF6590L, "sai_pressure_lowest_6590",
             "[TRACED] f32 mmHg: lowest slow pressure [655C] since the last pass of 0x021FE0. Used only there. "
@@ -38087,7 +38087,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x058E28; used only there. (item 445) "
             + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
         count += labelComment(0xFFFF8DF8L, "fan_on_temp_1",
-            "[CITED] f32 coolant from which fan step 1 goes on, 95 or 100 C. The limit to go off is [8DF0]. "
+            "[TRACED] f32 coolant from which fan step 1 goes on, 95 or 100 C. The limit to go off is [8DF0]. "
             + "(item 1151) Trace: blind_medium_fan_cam_trace.txt (corrections item 1151).");
         count += labelComment(0xFFFF8DFCL, "fan_temp_and_speed_steps_work_8DFC",
             "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x058E28; used only there. (item 445) "

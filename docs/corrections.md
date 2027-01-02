@@ -17084,3 +17084,13 @@ Trace: `disassembly/analysis/blind_small_tuned_trace.txt`. Checks: `scripts/trac
 * **114 of 131** functions of 30 to 60 instructions agree, 13 were thin. **Nothing in the tune moves.**
 * **Wrong:** `0x045A3E` is the window of IAM, not FLKC; `[7E75]` needs 119 °C or more, not less; `0x035DE4` is a counter, not the learning step; `[7E68]` follows `[7E64]` after 16 passes.
 * **Log:** the rear sensor target `0xFFFF78B8` reads 0.70 V, and 0.68 only in the catalyst test.
+
+---
+
+## 1163. The four overnight lines still join and every check passes; where two lines corrected the same sentence, they agree — **TOOL; REPO; UPDATES item 1123; ANSWERS plan row 931; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/lines_joined_again_trace.txt`. Checks: `scripts/join_lines.py`.
+
+* **Joined at 04:45 in a scratch copy, every check clean.** Nothing was merged in the repo.
+* **`scripts/join_lines.py`** now joins traces too and joins labels field by field; the version of item 1123 stops at two traces.
+* **Nine places stand there twice, none contradicts.** Twice two lines had found the same correction on their own (808 and 1154, 824 and 1145). The trace says which version to keep.

@@ -6,7 +6,7 @@
     python3 scripts/join_lines.py NEW_EMPTY_FOLDER REF REF [...]    these, in merge order
 
 Makes a clone without the big car logs in the folder, merges the lines there one after the other and settles the clashes like this:
-  corrections.md and the other pages                      both sides kept; a line both sides changed is printed, so that a person can choose
+  corrections.md, the other pages and the traces          both sides kept; a line both sides changed is printed, so that a person can choose
   analysis-plan.md                                       both sides kept, a row that is there twice kept once (the done one)
   decoded_labels.json                                    joined address by address; where two lines renamed the same one, the later line wins
   ImportAE5L600L.java                                    made again by sync_decoded_labels.py and label_provenance.py
@@ -16,6 +16,9 @@ Then run scripts/check.sh in the folder.  Look at the printed lines, then do the
 import collections, json, os, re, subprocess, sys, tempfile
 LANES = ('', 'tandem-', 'lane3-', 'lane4-'); MADE = ('docs/verification-status.json', 'docs/verification-status.md', 'disassembly/maps/function_census.json')   # as in check_lines.py (item 971)
 
+
+# named in two lines on its own: here the earlier line says what the cell does, the later one mostly repeats the address (item 1163)
+EARLIER = {'0xFFFF%04X' % x for x in [0x7450, 0x7451, 0x7453, 0x6BD4, 0x8CCC, 0x7D0A, 0xA188, *range(0xA30C, 0xA326)]}
 
 def git(*a, ok=True):
     r = subprocess.run(('git',) + a, capture_output=True)
@@ -65,12 +68,13 @@ def main(out, L):
                 J = [json.loads(x) for x in (a, o, b)]; A, O, B = ({x['address']: x for x in j['records']} for j in J); n = []
                 for k, x in B.items():
                     if x != O.get(k):
-                        if k in A and A[k] not in (O.get(k), x): n.append('%s %s -> %s' % (k, A[k]['name'], x['name']) if A[k]['name'] != x['name'] else k + ' (same name, other comment)')
-                        A[k] = x
+                        if k in A and A[k] not in (O.get(k), x) and any(A[k].get(f) != x[f] and (O.get(k) or {}).get(f) not in (x[f], A[k].get(f)) for f in ('name', 'comment')): n.append('%s %s -> %s' % (k, A[k]['name'], x['name']) if A[k]['name'] != x['name'] else k + ' (same name, other comment)')
+                        x0, a0 = O.get(k), A.get(k)
+                        A[k] = {**x, **{f: a0[f] for f in a0 if f in x and x[f] == x0.get(f)}} if x0 and a0 else {**x, 'name': a0['name']} if a0 and k in EARLIER else x   # field by field: a new name of one line and a new comment of the other are both kept
                 for k in set(O) - set(B): A.pop(k, None)
                 J[0]['records'] = list(A.values()); t = json.dumps(J[0], indent=1, ensure_ascii='\\u' in a) + ('\n' if a.endswith('\n') else ''); print('   %-46s %d records, %d changed in both (the later line wins)' % (p, len(A), len(n))); [print('        ' + q) for q in n]
             elif p in LATER: t = b; print('   %-46s from the later line, made again below' % p)
-            elif p.startswith(('docs/', 'CLAUDE.md', 'scripts/README')) and p.endswith('.md'):
+            elif p.startswith(('docs/', 'CLAUDE.md', 'scripts/README')) and p.endswith('.md') or p.startswith('disassembly/analysis/') and p.endswith('.txt'):
                 t = union(a, o, b); oa, ob, old = a.split('\n'), b.split('\n'), set(o.split('\n')); gone = [x for x in old if x and x not in oa and x not in ob]; print('   %-46s both sides kept; lines both sides changed: %d' % (p, len(gone)))
                 if p.endswith('analysis-plan.md'): t, n = tidy(t); print('        rows that were there twice, now once: %d' % n); gone = []
                 for x in gone: print('        was: ' + x[:150]); todo.append(p)
