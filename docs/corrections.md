@@ -16156,3 +16156,24 @@ Trace: `disassembly/analysis/jump_routines_trace.txt`. Emulation: `scripts/trace
 - **`0x0A9F5C`** stores one value and makes one comparison before it jumps into the scan tool answer routine. It is more likely a piece of that routine than one of its own.
 - **Anti-theft:** a few lead into that code. Their names follow the names there and say nothing more.
 - **Lever:** none.
+
+---
+
+## 865. 259 single numbers of fuel have a name; 19 of them are limits no real reading reaches (row 665)
+
+Trace: `disassembly/analysis/fuel_number_names_trace.txt`. Emulation: `scripts/trace/emu_fuel_number_names.py` (3 checks, all PASS).
+
+- **Where:** the code at 0x02E000 to 0x035FFF. The page `docs/constants/fuel.md` now shows the name beside each number.
+- **How sure:** each label ends with how it was checked. "Read from the bytes only" means the use is certain and the effect was not seen.
+- **Limits no real reading reaches** (longest lists shortened):
+  - `injection_angle_by_valves`: `0x0CBDBC` (0 %, never under), `0x0CBDC0` (0 %, never under) for pedal
+  - `injection_angle_by_valves`: `0x0CBDC4` (0 %, never under), `0x0CBDC8` (0 %, never under) for throttle
+  - `afc_g2_predicate`: `0x0CBF14` (10000 rpm, always under), `0x0CBF18` (11000 rpm, always under), `0x0CBF1C` (12000 rpm, always under), `0x0CBF20` (13000 rpm, always under) for rpm
+  - `cl_target_step_on_enable`: `0x0CBF70` (140 C, always under) for coolant
+  - `cl_target_part_zero_update`: `0x0CBFD0` (10000 rpm, always under), `0x0CBFD4` (10000 rpm, always under), `0x0CBFD8` (10000 rpm, always under), `0x0CBFDC` (10000 rpm, always under) for rpm
+  - `cl_target_part_zero_update`: `0x0CBFE0` (0 %, never under), `0x0CBFE4` (0 %, never under) for throttle
+  - `cl_target_part_zero_update`: `0x0CBFE8` (0 km/h, never under) for speed
+  - `cl_target_test_part`: `0x0CBFEC` (0 km/h, never under) for speed
+  - `ol_delay_window_term_update`: `0x0CC014` (200 %, always under), `0x0CC018` (190 %, always under) for pedal
+- **Ranges used for that:** engine speed 0 to 8000, coolant -40 to 130 C, intake air -40 to 120 C, speed 0 to 270 km/h, load 0 to 4.5, battery 5 to 17 V, throttle and pedal 0 to 100 %, airflow 0 to 450 g/s, outside pressure 400 to 800 mmHg, manifold 50 to 2300 mmHg.
+- **Lever:** none found. No number here has been tried on the car.

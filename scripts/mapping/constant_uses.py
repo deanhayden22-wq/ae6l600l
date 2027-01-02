@@ -329,13 +329,13 @@ def page(p):
     L = [f'# Numbers no definition names: {title}', '', f'{len(R)} single numbers read by the code at `0x{lo:06X}`..`0x{hi - 1:06X}`. Made by `scripts/mapping/constant_uses.py --doc`; only the notes are written by hand.', '',
          '* The use is read from the bytes. It says what is compared or multiplied with what, not whether that path is ever taken.',
          '* "it" is the number of the row. `[6624]` is the RAM cell `0xFFFF6624`. "?" is a value the tool could not follow.',
-         '* Nothing here is a recommendation to edit. No number in this list has been tried on the car.', '', '<!-- notes -->' + note + '<!-- notes -->', '', '| Address | Type | Stock | 20.19c | Use | Function |', '|---|---|---|---|---|---|']
+         '* Nothing here is a recommendation to edit. No number in this list has been tried on the car.', '', '<!-- notes -->' + note + '<!-- notes -->', '', '| Address | Name | Type | Stock | 20.19c | Use | Function |', '|---|---|---|---|---|---|---|']
     cells = set()
     for a, ty, s, v, txt in R:
         for t, _ in txt: cells |= set(re.findall(r'\[(\w{4})\]', t))
         u = '<br>'.join(t.replace('|', '\\|') for t, _ in txt) or '?'
         fs = '<br>'.join(f'`0x{x:06X}` {N.get(x, "")}'.strip() for x in dict.fromkeys(x for _, x in txt))
-        L.append(f'| `0x{a:06X}` | {ty} | {s} | {"same" if s == v else "**" + v + "**"} | {u} | {fs} |')
+        L.append(f'| `0x{a:06X}` | {N.get(a, "")} | {ty} | {s} | {"same" if s == v else "**" + v + "**"} | {u} | {fs} |')
     L += ['', '## Cells in the list', '', '| Cell | Project name |', '|---|---|'] + [f'| `[{c}]` | {N.get(0xFFFF0000 + int(c, 16), "")} |' for c in sorted(cells)]
     os.makedirs(os.path.dirname(path), exist_ok=True); open(path, 'w').write('\n'.join(L) + '\n'); print(path, len(R))
 

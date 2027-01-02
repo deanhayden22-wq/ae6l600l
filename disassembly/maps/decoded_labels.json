@@ -137481,6 +137481,2596 @@
    "item": 854,
    "cluster": "old_code_labels",
    "decoded_name": "data_intake_cam_noncruise"
+  },
+  {
+   "address": "0x0C472C",
+   "kind": "rom",
+   "name": "eeprom_writeback_pass_eeprom_writeback_state_limit",
+   "comment": "u8: 3 (stock the same). Use: [7244] >= this in 0x02EB02 eeprom_writeback_pass. [7244] = eeprom_writeback_state. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "eeprom_writeback_pass_eeprom_writeback_state_limit"
+  },
+  {
+   "address": "0x0C5054",
+   "kind": "rom",
+   "name": "ctl7904_init_tail_ctl7904_centre_rec_limit_1",
+   "comment": "f32: 0.028 (stock the same). Use: this > [318C] in 0x034F28 ctl7904_init_tail; [318C] = ((-0.01 / -1) + this) in 0x035E88 ctl7904_filter_start. [318C] = ctl7904_centre_rec. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_init_tail_ctl7904_centre_rec_limit_1"
+  },
+  {
+   "address": "0x0C505C",
+   "kind": "rom",
+   "name": "ctl7904_filter_start_ctl7904_centre_rec_value_low",
+   "comment": "f32: -0.01 (stock the same). Use: [318C] = ((this / -1) + 0.028) in 0x035E88 ctl7904_filter_start; [7944] = ((0.01 / 1) + ((this / -1) + 0.028)) in 0x035E88 ctl7904_filter_start. [318C] = ctl7904_centre_rec. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_filter_start_ctl7904_centre_rec_value_low"
+  },
+  {
+   "address": "0x0C5060",
+   "kind": "rom",
+   "name": "ctl7904_init_tail_ctl7904_centre_rec_limit_2",
+   "comment": "f32: -0.024 (stock the same). Use: this > [318C] in 0x034F28 ctl7904_init_tail; [318C] = ((0.004 / -1) + this) in 0x035E88 ctl7904_filter_start. [318C] = ctl7904_centre_rec. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_init_tail_ctl7904_centre_rec_limit_2"
+  },
+  {
+   "address": "0x0C5068",
+   "kind": "rom",
+   "name": "ctl7904_filter_start_ctl7904_centre_rec_value_high",
+   "comment": "f32: 0.004 (stock the same). Use: [318C] = ((this / -1) + -0.024) in 0x035E88 ctl7904_filter_start; [7944] = ((-0.01 / 1) + ((this / -1) + -0.024)) in 0x035E88 ctl7904_filter_start. [318C] = ctl7904_centre_rec. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_filter_start_ctl7904_centre_rec_value_high"
+  },
+  {
+   "address": "0x0C5298",
+   "kind": "rom",
+   "name": "ptr_table_state_block_update_afc_model_out_a_step_up",
+   "comment": "f32: 0 (stock the same). Use: [76D8] = ((? + ?) + this) in 0x032204 ptr_table_state_block_update_0x032204. [76D8] = afc_model_out_a. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ptr_table_state_block_update_afc_model_out_a_step_up"
+  },
+  {
+   "address": "0x0CBBD0",
+   "kind": "rom",
+   "name": "crank_test_addend_kept_test_mode_key_presses_limit_1",
+   "comment": "u8: 255 (stock the same). Use: [3168] >= this in 0x02FDE0 crank_test_addend_update. [3168] = kept_test_mode_key_presses_3168. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "crank_test_addend_kept_test_mode_key_presses_limit_1"
+  },
+  {
+   "address": "0x0CBBD1",
+   "kind": "rom",
+   "name": "crank_test_addend_kept_test_mode_key_presses_limit_2",
+   "comment": "u8: 255 (stock the same). Use: [3168] >= this in 0x02FDE0 crank_test_addend_update. [3168] = kept_test_mode_key_presses_3168. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "crank_test_addend_kept_test_mode_key_presses_limit_2"
+  },
+  {
+   "address": "0x0CBBD2",
+   "kind": "rom",
+   "name": "ffb_sum_and_clamp_limit",
+   "comment": "u8: 0 (stock the same). Use: this = 90 in 0x02FFE0 ffb_sum_and_clamp. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ffb_sum_and_clamp_limit"
+  },
+  {
+   "address": "0x0CBBD3",
+   "kind": "rom",
+   "name": "post_start_addend_a_post_start_a_start_kind_value",
+   "comment": "u8: 1 (stock the same). Use: [7368] = this in 0x0304BE post_start_addend_a_update. [7368] = post_start_a_start_kind. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_start_addend_a_post_start_a_start_kind_value"
+  },
+  {
+   "address": "0x0CBBD4",
+   "kind": "rom",
+   "name": "load_or_pressure_for_wall_model_limit",
+   "comment": "u8: 0 (stock the same). Use: this = 1 in 0x0312BC load_or_pressure_for_wall_model; returns this in 0x0312BC load_or_pressure_for_wall_model. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "load_or_pressure_for_wall_model_limit"
+  },
+  {
+   "address": "0x0CBBD5",
+   "kind": "rom",
+   "name": "transient_rate_and_follower_overrun_cut_tier_limit",
+   "comment": "u8: 3 (stock the same). Use: [7C9A] >= this in 0x0312DE transient_rate_and_follower. [7C9A] = overrun_cut_tier. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_rate_and_follower_overrun_cut_tier_limit"
+  },
+  {
+   "address": "0x0CBBD8",
+   "kind": "rom",
+   "name": "post_cut_hold_count_crank_step_two_turns_value_1",
+   "comment": "u8: 0 (stock the same). Use: [65F0] = this in 0x031A6A post_cut_hold_count. [65F0] = crank_step_two_turns. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_cut_hold_count_crank_step_two_turns_value_1"
+  },
+  {
+   "address": "0x0CBBD9",
+   "kind": "rom",
+   "name": "post_cut_hold_count_crank_step_two_turns_value_2",
+   "comment": "u8: 6 (stock the same). Use: [65F0] = this in 0x031A6A post_cut_hold_count. [65F0] = crank_step_two_turns. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_cut_hold_count_crank_step_two_turns_value_2"
+  },
+  {
+   "address": "0x0CBBDA",
+   "kind": "rom",
+   "name": "post_cut_hold_count_crank_step_two_turns_value_3",
+   "comment": "u8: 12 (stock the same). Use: [65F0] = this in 0x031A6A post_cut_hold_count. [65F0] = crank_step_two_turns. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_cut_hold_count_crank_step_two_turns_value_3"
+  },
+  {
+   "address": "0x0CBBDB",
+   "kind": "rom",
+   "name": "post_cut_hold_count_crank_step_two_turns_value_4",
+   "comment": "u8: 18 (stock the same). Use: [65F0] = this in 0x031A6A post_cut_hold_count. [65F0] = crank_step_two_turns. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_cut_hold_count_crank_step_two_turns_value_4"
+  },
+  {
+   "address": "0x0CBBDC",
+   "kind": "rom",
+   "name": "post_cut_hold_count_overrun_cut_tier_limit",
+   "comment": "u8: 2 (stock the same). Use: [7C9A] >= this in 0x031A6A post_cut_hold_count. [7C9A] = overrun_cut_tier. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_cut_hold_count_overrun_cut_tier_limit"
+  },
+  {
+   "address": "0x0CBBDD",
+   "kind": "rom",
+   "name": "post_cut_hold_count_cut_tier_passes_limit",
+   "comment": "u8: 63 (stock the same). Use: [7468] >= this in 0x031A6A post_cut_hold_count. [7468] = cut_tier_passes. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_cut_hold_count_cut_tier_passes_limit"
+  },
+  {
+   "address": "0x0CBBDE",
+   "kind": "rom",
+   "name": "post_cut_hold_count_post_cut_hold_firings_value",
+   "comment": "u8: 144 (stock the same). Use: [7464] = this in 0x031A6A post_cut_hold_count. [7464] = post_cut_hold_firings. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_cut_hold_count_post_cut_hold_firings_value"
+  },
+  {
+   "address": "0x0CBBDF",
+   "kind": "rom",
+   "name": "ptr_table_state_block_update_limit",
+   "comment": "u8: 0 (stock the same). Use: this = 1 in 0x032204 ptr_table_state_block_update_0x032204. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ptr_table_state_block_update_limit"
+  },
+  {
+   "address": "0x0CBBE0",
+   "kind": "rom",
+   "name": "afc_hi_bound_select_afc_bound_mode_counter_value",
+   "comment": "u8: 1 (stock the same). Use: [77B6] = this in 0x032B5E afc_hi_bound_select. [77B6] = afc_bound_mode_counter. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_hi_bound_select_afc_bound_mode_counter_value"
+  },
+  {
+   "address": "0x0CBBE1",
+   "kind": "rom",
+   "name": "afc_lo_bound_margin",
+   "comment": "u8: 20 (stock the same). Use: this or (this + -1) or (this or (this + -1) + -1) > 0 in 0x032E28 afc_lo_bound_update. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_lo_bound_margin"
+  },
+  {
+   "address": "0x0CBBE2",
+   "kind": "rom",
+   "name": "cl_target_step_on_enable_limit_low",
+   "comment": "u8: 0 (stock the same). Use: this = -1 in 0x033658 cl_target_step_on_enable. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_step_on_enable_limit_low"
+  },
+  {
+   "address": "0x0CBBE3",
+   "kind": "rom",
+   "name": "cl_target_warmup_limit_no2",
+   "comment": "u8: 255 (stock the same). Use: this = -1 in 0x033FCE cl_target_warmup_limit_calc. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_warmup_limit_no2"
+  },
+  {
+   "address": "0x0CBBE4",
+   "kind": "rom",
+   "name": "learned_fuel_steady_limit_1",
+   "comment": "u8: 128 (stock the same). Use: [78A7] >= this in 0x0345A4 learned_fuel_steady_check. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "learned_fuel_steady_limit_1"
+  },
+  {
+   "address": "0x0CBBE5",
+   "kind": "rom",
+   "name": "learned_fuel_steady_limit_2",
+   "comment": "u8: 128 (stock the same). Use: [78A8] >= this in 0x0345A4 learned_fuel_steady_check. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "learned_fuel_steady_limit_2"
+  },
+  {
+   "address": "0x0CBBE6",
+   "kind": "rom",
+   "name": "learned_fuel_gate_afl_vote_passes_limit",
+   "comment": "u8: 78 (stock the same). Use: [789C] >= this in 0x034778 learned_fuel_gate. [789C] = afl_vote_passes. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "learned_fuel_gate_afl_vote_passes_limit"
+  },
+  {
+   "address": "0x0CBBE7",
+   "kind": "rom",
+   "name": "afl_learning_afl_steady_passes_limit",
+   "comment": "u8: 63 (stock the same). Use: [78A9] >= this in 0x034884 afl_learning_step. [78A9] = afl_steady_passes. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_learning_afl_steady_passes_limit"
+  },
+  {
+   "address": "0x0CBBE8",
+   "kind": "rom",
+   "name": "afl_learning_afl_window_samples_limit_high",
+   "comment": "u8: 40 (stock the same). Use: [7881] >= this in 0x034884 afl_learning_step; [7881] = this in 0x034884 afl_learning_step. [7881] = afl_window_samples. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_learning_afl_window_samples_limit_high"
+  },
+  {
+   "address": "0x0CBBE9",
+   "kind": "rom",
+   "name": "afl_learning_afl_window_samples_limit_low",
+   "comment": "u8: 16 (stock the same). Use: [7881] >= this in 0x034884 afl_learning_step; [7881] = this in 0x034884 afl_learning_step. [7881] = afl_window_samples. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_learning_afl_window_samples_limit_low"
+  },
+  {
+   "address": "0x0CBBEA",
+   "kind": "rom",
+   "name": "afl_learning_afl_window_votes_limit_1",
+   "comment": "u8: 113 (stock the same). Use: [7882] >= 113 or this in 0x034884 afl_learning_step. [7882] = afl_window_votes. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_learning_afl_window_votes_limit_1"
+  },
+  {
+   "address": "0x0CBBEB",
+   "kind": "rom",
+   "name": "afl_learning_afl_window_votes_limit_2",
+   "comment": "u8: 144 (stock the same). Use: [7882] >= this in 0x034884 afl_learning_step. [7882] = afl_window_votes. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_learning_afl_window_votes_limit_2"
+  },
+  {
+   "address": "0x0CBBEC",
+   "kind": "rom",
+   "name": "afl_learning_afl_window_votes_limit_3",
+   "comment": "u8: 113 (stock the same). Use: [7882] >= this or 113 in 0x034884 afl_learning_step. [7882] = afl_window_votes. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_learning_afl_window_votes_limit_3"
+  },
+  {
+   "address": "0x0CBBED",
+   "kind": "rom",
+   "name": "afl_learning_afl_window_votes_limit_4",
+   "comment": "u8: 144 (stock the same). Use: [7882] >= this in 0x034884 afl_learning_step. [7882] = afl_window_votes. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_learning_afl_window_votes_limit_4"
+  },
+  {
+   "address": "0x0CBBEE",
+   "kind": "rom",
+   "name": "afc_lag_window_counter_afl_window_passes_limit",
+   "comment": "u8: 20 (stock the same). Use: [789E] >= this in 0x034C54 afc_lag_window_counter. [789E] = afl_window_passes. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_lag_window_counter_afl_window_passes_limit"
+  },
+  {
+   "address": "0x0CBBF0",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_limit_1",
+   "comment": "u8: 1 (stock the same). Use: [794E] >= this in 0x0359A4 rear_trim_filter_and_vote. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_limit_1"
+  },
+  {
+   "address": "0x0CBBF1",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_limit_2",
+   "comment": "u8: 1 (stock the same). Use: [794F] >= this in 0x0359A4 rear_trim_filter_and_vote. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_limit_2"
+  },
+  {
+   "address": "0x0CBC1C",
+   "kind": "rom",
+   "name": "start_history_clear_start_history_passes_a_limit",
+   "comment": "u16: 63 (stock the same). Use: [72C4] >= this in 0x02F768 start_history_clear. [72C4] = start_history_passes_a. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "start_history_clear_start_history_passes_a_limit"
+  },
+  {
+   "address": "0x0CBC1E",
+   "kind": "rom",
+   "name": "short_restart_flags_cranking_passes_limit",
+   "comment": "u16: 500 (stock the same). Use: [72C6] >= this in 0x02F57E short_restart_flags. [72C6] = cranking_passes. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "short_restart_flags_cranking_passes_limit"
+  },
+  {
+   "address": "0x0CBC20",
+   "kind": "rom",
+   "name": "crank_test_addend_fuel_pump_command_count_limit",
+   "comment": "u16: 65535 (stock the same). Use: [3164] >= this in 0x02FDE0 crank_test_addend_update. [3164] = fuel_pump_command_count. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "crank_test_addend_fuel_pump_command_count_limit"
+  },
+  {
+   "address": "0x0CBC22",
+   "kind": "rom",
+   "name": "crank_test_addend_test_pulse_cycle_count_limit_1",
+   "comment": "u16: 65535 (stock the same). Use: [7304] >= this in 0x02FDE0 crank_test_addend_update. [7304] = test_pulse_cycle_count. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "crank_test_addend_test_pulse_cycle_count_limit_1"
+  },
+  {
+   "address": "0x0CBC24",
+   "kind": "rom",
+   "name": "crank_test_addend_test_pulse_cycle_count_limit_2",
+   "comment": "u16: 65535 (stock the same). Use: [7304] >= this in 0x02FDE0 crank_test_addend_update. [7304] = test_pulse_cycle_count. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "crank_test_addend_test_pulse_cycle_count_limit_2"
+  },
+  {
+   "address": "0x0CBC26",
+   "kind": "rom",
+   "name": "transient_residual_run_passes_limit",
+   "comment": "u16: 875 (stock the same). Use: [67EC] >= this in 0x030C38 transient_residual_writer. [67EC] = passes_since_cranking. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_residual_run_passes_limit"
+  },
+  {
+   "address": "0x0CBC28",
+   "kind": "rom",
+   "name": "transient_multiplier_seed_decay_run_passes_limit",
+   "comment": "u16: 13 (stock the same). Use: [67EC] >= this in 0x03110C transient_multiplier_seed_decay. [67EC] = passes_since_cranking. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_multiplier_seed_decay_run_passes_limit"
+  },
+  {
+   "address": "0x0CBC2A",
+   "kind": "rom",
+   "name": "transient_residual_transient_hold_limit_value_low",
+   "comment": "u16: 25 (stock the same). Use: [7404] = 625 or this in 0x030C38 transient_residual_writer. [7404] = transient_hold_limit. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_residual_transient_hold_limit_value_low"
+  },
+  {
+   "address": "0x0CBC2C",
+   "kind": "rom",
+   "name": "transient_residual_transient_hold_limit_value_high",
+   "comment": "u16: 625 (stock the same). Use: [7404] = this or 25 in 0x030C38 transient_residual_writer. [7404] = transient_hold_limit. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_residual_transient_hold_limit_value_high"
+  },
+  {
+   "address": "0x0CBC2E",
+   "kind": "rom",
+   "name": "afc_g1_predicate_afc_hi_bound_timer_value",
+   "comment": "u16: 1250 (stock the same). Use: [77B0] = this in 0x032CE8 afc_g1_predicate. [77B0] = afc_hi_bound_timer. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_g1_predicate_afc_hi_bound_timer_value"
+  },
+  {
+   "address": "0x0CBC30",
+   "kind": "rom",
+   "name": "afc_g2_predicate_afc_lo_bound_timer_value",
+   "comment": "u16: 0 (stock the same). Use: [77B2] = this in 0x032D52 afc_g2_predicate. [77B2] = afc_lo_bound_timer. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_g2_predicate_afc_lo_bound_timer_value"
+  },
+  {
+   "address": "0x0CBC32",
+   "kind": "rom",
+   "name": "cl_lambda_target_and_reference_cl_target_dead_count_a_limit",
+   "comment": "u16: 65535 (stock the same). Use: [785C] >= this in 0x033460 cl_lambda_target_and_reference. [785C] = cl_target_dead_count_a. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_lambda_target_and_reference_cl_target_dead_count_a_limit"
+  },
+  {
+   "address": "0x0CBC34",
+   "kind": "rom",
+   "name": "cl_lambda_target_and_reference_cl_target_dead_count_b_limit",
+   "comment": "u16: 65535 (stock the same). Use: [785E] >= this in 0x033460 cl_lambda_target_and_reference. [785E] = cl_target_dead_count_b. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_lambda_target_and_reference_cl_target_dead_count_b_limit"
+  },
+  {
+   "address": "0x0CBC36",
+   "kind": "rom",
+   "name": "cl_target_step_on_enable_passes_since_throttle_change_limit",
+   "comment": "u16: 0 (stock the same). Use: [7858] > this in 0x033658 cl_target_step_on_enable; [785A] > this in 0x033658 cl_target_step_on_enable. [7858] = passes_since_throttle_change. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_step_on_enable_passes_since_throttle_change_limit"
+  },
+  {
+   "address": "0x0CBC38",
+   "kind": "rom",
+   "name": "post_lean_task_wrapper_post_lean_wait_zero_limit",
+   "comment": "u16: 0 (stock the same). Use: [7856] >= this in 0x033380 post_lean_task_wrapper. [7856] = post_lean_wait_zero. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_lean_task_wrapper_post_lean_wait_zero_limit"
+  },
+  {
+   "address": "0x0CBC3A",
+   "kind": "rom",
+   "name": "post_lean_passes_count_post_lean_passes_left_limit_low",
+   "comment": "u16: 654 (stock the same). Use: (table 0ACE54 + [7824]) > this in 0x033AD4 post_lean_passes_count; [7824] = this or (table 0ACE54 + [7824]) or 2188 in 0x033AD4 post_lean_passes_count. [7824] = post_lean_passes_left. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_lean_passes_count_post_lean_passes_left_limit_low"
+  },
+  {
+   "address": "0x0CBC3C",
+   "kind": "rom",
+   "name": "post_lean_passes_count_post_lean_passes_left_limit_high",
+   "comment": "u16: 2188 (stock the same). Use: (table 0ACE60 + [7824]) > this in 0x033AD4 post_lean_passes_count; [7824] = 654 or (table 0ACE54 + [7824]) or this in 0x033AD4 post_lean_passes_count. [7824] = post_lean_passes_left. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_lean_passes_count_post_lean_passes_left_limit_high"
+  },
+  {
+   "address": "0x0CBC3E",
+   "kind": "rom",
+   "name": "cl_target_part_zero_write_passes_limit",
+   "comment": "u16: 0 (stock the same). Use: [7860] >= this in 0x033DBE cl_target_part_zero_update. [7860] = write_77F4_passes. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_part_zero_write_passes_limit"
+  },
+  {
+   "address": "0x0CBC40",
+   "kind": "rom",
+   "name": "learned_fuel_gate_afl_gate_vapour_state_limit",
+   "comment": "u16: 29 (stock the same). Use: [7898] >= this in 0x034778 learned_fuel_gate. [7898] = afl_gate_vapour_state. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "learned_fuel_gate_afl_gate_vapour_state_limit"
+  },
+  {
+   "address": "0x0CBC42",
+   "kind": "rom",
+   "name": "afl_start_wait_afl_gate_vapour_state_limit_low",
+   "comment": "u16: 88 (stock the same). Use: [7898] >= this or 244 in 0x034CC8 afl_start_wait_check; [7880] = ? in 0x034CC8 afl_start_wait_check. [7898] = afl_gate_vapour_state. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_start_wait_afl_gate_vapour_state_limit_low"
+  },
+  {
+   "address": "0x0CBC44",
+   "kind": "rom",
+   "name": "afl_start_wait_afl_gate_vapour_state_limit_high",
+   "comment": "u16: 244 (stock the same). Use: [7898] >= 88 or this in 0x034CC8 afl_start_wait_check. [7898] = afl_gate_vapour_state. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_start_wait_afl_gate_vapour_state_limit_high"
+  },
+  {
+   "address": "0x0CBC46",
+   "kind": "rom",
+   "name": "afl_wait_after_change_afl_vote_window_value",
+   "comment": "u16: 0 (stock the same). Use: [787C] = this in 0x034CEE afl_wait_after_change. [787C] = afl_vote_window. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_wait_after_change_afl_vote_window_value"
+  },
+  {
+   "address": "0x0CBC48",
+   "kind": "rom",
+   "name": "rear_trim_learn_limit",
+   "comment": "u16: 0 (stock the same). Use: ? >= this in 0x0358A0 rear_trim_learn_permit. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_learn_limit"
+  },
+  {
+   "address": "0x0CBC4A",
+   "kind": "rom",
+   "name": "rear_trim_learn_rear_learn_vapour_state_limit",
+   "comment": "u16: 20 (stock the same). Use: [7984] >= this in 0x0358A0 rear_trim_learn_permit. [7984] = rear_learn_vapour_state. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_learn_rear_learn_vapour_state_limit"
+  },
+  {
+   "address": "0x0CBC4C",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_ctl7904_allowed_count_limit",
+   "comment": "u16: 31 (stock the same). Use: [7988] >= this in 0x0359A4 rear_trim_filter_and_vote. [7988] = ctl7904_allowed_count. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_ctl7904_allowed_count_limit"
+  },
+  {
+   "address": "0x0CBC4E",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_rear_trim_start_word_limit_1",
+   "comment": "u16: 357 (stock the same). Use: [794C] >= this in 0x0359A4 rear_trim_filter_and_vote. [794C] = rear_trim_start_word. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_rear_trim_start_word_limit_1"
+  },
+  {
+   "address": "0x0CBC50",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_rear_trim_start_word_limit_2",
+   "comment": "u16: 668 (stock the same). Use: [794C] >= this in 0x0359A4 rear_trim_filter_and_vote. [794C] = rear_trim_start_word. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_rear_trim_start_word_limit_2"
+  },
+  {
+   "address": "0x0CBC52",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_rear_trim_start_word_limit_3",
+   "comment": "u16: 357 (stock the same). Use: [794C] >= this in 0x0359A4 rear_trim_filter_and_vote. [794C] = rear_trim_start_word. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_rear_trim_start_word_limit_3"
+  },
+  {
+   "address": "0x0CBC54",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_rear_trim_start_word_limit_4",
+   "comment": "u16: 668 (stock the same). Use: [794C] >= this in 0x0359A4 rear_trim_filter_and_vote. [794C] = rear_trim_start_word. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_rear_trim_start_word_limit_4"
+  },
+  {
+   "address": "0x0CBC56",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_limit_3",
+   "comment": "u16: 156 (stock the same). Use: [794A] >= this in 0x0359A4 rear_trim_filter_and_vote; [794A] = this in 0x0359A4 rear_trim_filter_and_vote. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_limit_3"
+  },
+  {
+   "address": "0x0CBC58",
+   "kind": "rom",
+   "name": "rear_trim_far_off_count_rear_trim_far_off_passes_limit",
+   "comment": "u16: 255 (stock the same). Use: [7948] >= this in 0x035E2C rear_trim_far_off_count. [7948] = rear_trim_far_off_passes. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_far_off_count_rear_trim_far_off_passes_limit"
+  },
+  {
+   "address": "0x0CBDB8",
+   "kind": "rom",
+   "name": "crank_flag_rpm_margin",
+   "comment": "f32: 200 (stock the same). Use: [6624] > ([72A8] - this) in 0x02EF56 crank_flag_calc. [6624] = rpm, [72A8] = crank_end_rpm. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "crank_flag_rpm_margin"
+  },
+  {
+   "address": "0x0CBDBC",
+   "kind": "rom",
+   "name": "injection_angle_by_valves_pedal_limit_1",
+   "comment": "f32: 0 (stock the same). Use: this > [64D8] in 0x02F2D8 injection_angle_by_valves. [64D8] = accel_pedal. Seen in a comparison in the emulator. No real reading gets there, so the answer is never \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "injection_angle_by_valves_pedal_limit_1"
+  },
+  {
+   "address": "0x0CBDC0",
+   "kind": "rom",
+   "name": "injection_angle_by_valves_pedal_limit_2",
+   "comment": "f32: 0 (stock the same). Use: this > [64D8] in 0x02F2D8 injection_angle_by_valves. [64D8] = accel_pedal. Seen in a comparison in the emulator. No real reading gets there, so the answer is never \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "injection_angle_by_valves_pedal_limit_2"
+  },
+  {
+   "address": "0x0CBDC4",
+   "kind": "rom",
+   "name": "injection_angle_by_valves_throttle_limit_1",
+   "comment": "f32: 0 (stock the same). Use: this > [62F8] in 0x02F2D8 injection_angle_by_valves. [62F8] = plate_opening_above_idle_plate. Seen in a comparison in the emulator. No real reading gets there, so the answer is never \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "injection_angle_by_valves_throttle_limit_1"
+  },
+  {
+   "address": "0x0CBDC8",
+   "kind": "rom",
+   "name": "injection_angle_by_valves_throttle_limit_2",
+   "comment": "f32: 0 (stock the same). Use: this > [62F8] in 0x02F2D8 injection_angle_by_valves. [62F8] = plate_opening_above_idle_plate. Seen in a comparison in the emulator. No real reading gets there, so the answer is never \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "injection_angle_by_valves_throttle_limit_2"
+  },
+  {
+   "address": "0x0CBDCC",
+   "kind": "rom",
+   "name": "injection_angle_by_valves_cam_position_ch1_f32_limit_1",
+   "comment": "f32: 1000 (stock the same). Use: this > [9168] in 0x02F2D8 injection_angle_by_valves. [9168] = cam_position_ch1_f32. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "injection_angle_by_valves_cam_position_ch1_f32_limit_1"
+  },
+  {
+   "address": "0x0CBDD0",
+   "kind": "rom",
+   "name": "injection_angle_by_valves_cam_position_ch1_f32_limit_2",
+   "comment": "f32: 1000 (stock the same). Use: this > [9168] in 0x02F2D8 injection_angle_by_valves. [9168] = cam_position_ch1_f32. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "injection_angle_by_valves_cam_position_ch1_f32_limit_2"
+  },
+  {
+   "address": "0x0CBDD4",
+   "kind": "rom",
+   "name": "injection_angle_by_valves_cam_position_ch0_f32_limit_1",
+   "comment": "f32: 1000 (stock the same). Use: this > [9164] in 0x02F2D8 injection_angle_by_valves. [9164] = cam_position_ch0_f32. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "injection_angle_by_valves_cam_position_ch0_f32_limit_1"
+  },
+  {
+   "address": "0x0CBDD8",
+   "kind": "rom",
+   "name": "injection_angle_by_valves_cam_position_ch0_f32_limit_2",
+   "comment": "f32: 1000 (stock the same). Use: this > [9164] in 0x02F2D8 injection_angle_by_valves. [9164] = cam_position_ch0_f32. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "injection_angle_by_valves_cam_position_ch0_f32_limit_2"
+  },
+  {
+   "address": "0x0CBDDC",
+   "kind": "rom",
+   "name": "short_restart_flags_rpm_limit",
+   "comment": "f32: 800 (stock the same). Use: [6624] > this in 0x02F57E short_restart_flags. [6624] = rpm. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "short_restart_flags_rpm_limit"
+  },
+  {
+   "address": "0x0CBDE0",
+   "kind": "rom",
+   "name": "start_term_smooth_cranking_rpm_factor_smoothing",
+   "comment": "f32: 0.5 (stock the same). Use: [72EC] = smooth([72F0], [72EC], this) in 0x02FAA6 start_term_smooth; returns smooth([72F0], [72EC], this) in 0x02FAA6 start_term_smooth. [72EC] = cranking_rpm_factor, [72F0] = crank_factor_rpm_coolant. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "start_term_smooth_cranking_rpm_factor_smoothing"
+  },
+  {
+   "address": "0x0CBDE4",
+   "kind": "rom",
+   "name": "long_crank_fuel_cut_back_long_crank_fuel_factor_floor",
+   "comment": "f32: 0.3 (stock the same). Use: [72F4] = max(([72F4] - 0.023), this) in 0x02FB96 long_crank_fuel_cut_back. [72F4] = long_crank_fuel_factor. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "long_crank_fuel_cut_back_long_crank_fuel_factor_floor"
+  },
+  {
+   "address": "0x0CBDE8",
+   "kind": "rom",
+   "name": "long_crank_fuel_cut_back_long_crank_fuel_factor_step_down",
+   "comment": "f32: 0.023 (stock the same). Use: [72F4] = max(([72F4] - this), 0.3) in 0x02FB96 long_crank_fuel_cut_back. [72F4] = long_crank_fuel_factor. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "long_crank_fuel_cut_back_long_crank_fuel_factor_step_down"
+  },
+  {
+   "address": "0x0CBDEC",
+   "kind": "rom",
+   "name": "crank_test_addend_coolant_limit_low",
+   "comment": "f32: 118 (stock the same). Use: this > [6350] in 0x02FDE0 crank_test_addend_update. [6350] = coolant_temp. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "crank_test_addend_coolant_limit_low"
+  },
+  {
+   "address": "0x0CBDF0",
+   "kind": "rom",
+   "name": "crank_test_addend_coolant_limit_high",
+   "comment": "f32: 119 (stock the same). Use: this > [6350] in 0x02FDE0 crank_test_addend_update. [6350] = coolant_temp. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "crank_test_addend_coolant_limit_high"
+  },
+  {
+   "address": "0x0CBDF4",
+   "kind": "rom",
+   "name": "crank_test_addend_value",
+   "comment": "f32: 0 (stock the same). Use: [7300] = this in 0x02FDE0 crank_test_addend_update. [7300] = crank_test_addend. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "crank_test_addend_value"
+  },
+  {
+   "address": "0x0CBDF8",
+   "kind": "rom",
+   "name": "crank_test_addend_ceiling",
+   "comment": "f32: 0 (stock the same). Use: [7300] = min(([7300] + 0), this) in 0x02FDE0 crank_test_addend_update. [7300] = crank_test_addend. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "crank_test_addend_ceiling"
+  },
+  {
+   "address": "0x0CBDFC",
+   "kind": "rom",
+   "name": "crank_test_addend_step_up",
+   "comment": "f32: 0 (stock the same). Use: [7300] = min(([7300] + this), 0) in 0x02FDE0 crank_test_addend_update. [7300] = crank_test_addend. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "crank_test_addend_step_up"
+  },
+  {
+   "address": "0x0CBE10",
+   "kind": "rom",
+   "name": "post_start_addend_a_start_coolant_limit",
+   "comment": "f32: 119 (stock the same). Use: this > [6354] in 0x0304BE post_start_addend_a_update. [6354] = coolant_at_start. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_start_addend_a_start_coolant_limit"
+  },
+  {
+   "address": "0x0CBE14",
+   "kind": "rom",
+   "name": "post_start_addend_a_idle_speed_target_final_margin",
+   "comment": "f32: 10000 (stock the same). Use: ([895C] + this) > [6624] in 0x0304BE post_start_addend_a_update. [895C] = idle_speed_target_final, [6624] = rpm. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_start_addend_a_idle_speed_target_final_margin"
+  },
+  {
+   "address": "0x0CBE18",
+   "kind": "rom",
+   "name": "post_start_addend_b_post_start_b_value_1_value",
+   "comment": "f32: 1 (stock the same). Use: [7388] = this in 0x03082E post_start_addend_b_update. [7388] = post_start_b_value_1. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_start_addend_b_post_start_b_value_1_value"
+  },
+  {
+   "address": "0x0CBE1C",
+   "kind": "rom",
+   "name": "post_start_addend_b_post_start_b_value_2_value",
+   "comment": "f32: 1 (stock the same). Use: [738C] = this in 0x03082E post_start_addend_b_update. [738C] = post_start_b_value_2. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_start_addend_b_post_start_b_value_2_value"
+  },
+  {
+   "address": "0x0CBE20",
+   "kind": "rom",
+   "name": "transient_fuel_terms_transient_t2_factor",
+   "comment": "f32: 0.02 (stock the same). Use: [73F4] = ((([73D8] * this) * [742C]) * [73E8]) in 0x030F02 transient_fuel_terms. [73F4] = transient_t2, [73D8] = load_change_fast, [742C] = transient_t2_rise. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_fuel_terms_transient_t2_factor"
+  },
+  {
+   "address": "0x0CBE24",
+   "kind": "rom",
+   "name": "transient_fuel_terms_load_change_fast_factor",
+   "comment": "f32: 0.3 (stock the same). Use: ([73D8] * this) in 0x030F02 transient_fuel_terms; (([73D8] * this) * [7430]) in 0x030F02 transient_fuel_terms. [73D8] = load_change_fast. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_fuel_terms_load_change_fast_factor"
+  },
+  {
+   "address": "0x0CBE28",
+   "kind": "rom",
+   "name": "transient_fuel_terms_transient_t3_factor",
+   "comment": "f32: 0 (stock the same). Use: [73F8] = ((table 0ACD0C * ([73DC] * this)) * [73E8]) in 0x030F02 transient_fuel_terms; returns ((table 0ACD0C * ([73DC] * this)) * [73E8]) in 0x030F02 transient_fuel_terms. [73F8] = transient_t3, [73DC] = load_change_slow, [73E8] = transient_airpressure_factor. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_fuel_terms_transient_t3_factor"
+  },
+  {
+   "address": "0x0CBE2C",
+   "kind": "rom",
+   "name": "transient_fuel_terms_load_change_slow_factor",
+   "comment": "f32: 0 (stock the same). Use: ([73DC] * this) in 0x030F02 transient_fuel_terms; ((table 0ACD0C * ([73DC] * 0)) or table 0ACD20 * [73E8] or ([73DC] * this)) in 0x030F02 transient_fuel_terms. [73DC] = load_change_slow. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_fuel_terms_load_change_slow_factor"
+  },
+  {
+   "address": "0x0CBE30",
+   "kind": "rom",
+   "name": "transient_rate_and_follower_load_history_1_limit_high",
+   "comment": "f32: 10 (stock the same). Use: this > ([7408] - [7410]) in 0x0312DE transient_rate_and_follower; [73EC] = this or 0 or -10 or ([7408] - [7410]) in 0x0312DE transient_rate_and_follower. [7408] = load_history_1, [7410] = load_history_3. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_rate_and_follower_load_history_1_limit_high"
+  },
+  {
+   "address": "0x0CBE34",
+   "kind": "rom",
+   "name": "transient_rate_and_follower_load_history_1_limit_low",
+   "comment": "f32: -10 (stock the same). Use: this > ([7408] - [7410]) in 0x0312DE transient_rate_and_follower; [73EC] = 10 or 0 or this or ([7408] - [7410]) in 0x0312DE transient_rate_and_follower. [7408] = load_history_1, [7410] = load_history_3. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_rate_and_follower_load_history_1_limit_low"
+  },
+  {
+   "address": "0x0CBE38",
+   "kind": "rom",
+   "name": "transient_rate_and_follower_ffb_follower_fast_smoothing",
+   "comment": "f32: 0.014 (stock the same). Use: [73D0] = [740C] or smooth([73B0], [73D0], this) in 0x0312DE transient_rate_and_follower. [73D0] = ffb_follower_fast, [740C] = load_history_2, [73B0] = wall_model_load_input. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_rate_and_follower_ffb_follower_fast_smoothing"
+  },
+  {
+   "address": "0x0CBE3C",
+   "kind": "rom",
+   "name": "transient_rate_and_follower_wall_model_load_input_smoothing_1",
+   "comment": "f32: 0.08 (stock the same). Use: smooth([73B0], [73D0], this) in 0x0312DE transient_rate_and_follower. [73B0] = wall_model_load_input, [73D0] = ffb_follower_fast. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_rate_and_follower_wall_model_load_input_smoothing_1"
+  },
+  {
+   "address": "0x0CBE40",
+   "kind": "rom",
+   "name": "transient_rate_and_follower_wall_load_slow_smoothing",
+   "comment": "f32: 0.014 (stock the same). Use: [73D4] = [740C] or smooth([73B0], [73D4], this) in 0x0312DE transient_rate_and_follower; returns [740C] or smooth([73B0], [73D4], this) in 0x0312DE transient_rate_and_follower. [73D4] = wall_load_slow, [740C] = load_history_2, [73B0] = wall_model_load_input. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_rate_and_follower_wall_load_slow_smoothing"
+  },
+  {
+   "address": "0x0CBE44",
+   "kind": "rom",
+   "name": "transient_rate_and_follower_wall_model_load_input_smoothing_2",
+   "comment": "f32: 0.015 (stock the same). Use: smooth([73B0], [73D4], this) in 0x0312DE transient_rate_and_follower. [73B0] = wall_model_load_input, [73D4] = wall_load_slow. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_rate_and_follower_wall_model_load_input_smoothing_2"
+  },
+  {
+   "address": "0x0CBE48",
+   "kind": "rom",
+   "name": "transient_rate_and_follower_wall_model_load_input_limit_1",
+   "comment": "f32: 0.05 (stock the same). Use: this > ([73B0] - [73D0]) in 0x0312DE transient_rate_and_follower. [73B0] = wall_model_load_input, [73D0] = ffb_follower_fast. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_rate_and_follower_wall_model_load_input_limit_1"
+  },
+  {
+   "address": "0x0CBE4C",
+   "kind": "rom",
+   "name": "transient_rate_and_follower_wall_model_load_input_limit_2",
+   "comment": "f32: -0.05 (stock the same). Use: this > ([73B0] - [73D0]) in 0x0312DE transient_rate_and_follower. [73B0] = wall_model_load_input, [73D0] = ffb_follower_fast. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_rate_and_follower_wall_model_load_input_limit_2"
+  },
+  {
+   "address": "0x0CBE50",
+   "kind": "rom",
+   "name": "transient_rate_and_follower_wall_model_load_input_limit_3",
+   "comment": "f32: 0 (stock the same). Use: this > ([73B0] - [73D4]) in 0x0312DE transient_rate_and_follower. [73B0] = wall_model_load_input, [73D4] = wall_load_slow. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_rate_and_follower_wall_model_load_input_limit_3"
+  },
+  {
+   "address": "0x0CBE54",
+   "kind": "rom",
+   "name": "transient_rate_and_follower_wall_model_load_input_limit_4",
+   "comment": "f32: 0 (stock the same). Use: this > ([73B0] - [73D4]) in 0x0312DE transient_rate_and_follower. [73B0] = wall_model_load_input, [73D4] = wall_load_slow. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_rate_and_follower_wall_model_load_input_limit_4"
+  },
+  {
+   "address": "0x0CBE58",
+   "kind": "rom",
+   "name": "transient_rate_and_follower_load_change_two_passes_limit_low",
+   "comment": "f32: -19.5 (stock the same). Use: this > [73EC] in 0x0312DE transient_rate_and_follower. [73EC] = load_change_two_passes. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_rate_and_follower_load_change_two_passes_limit_low"
+  },
+  {
+   "address": "0x0CBE5C",
+   "kind": "rom",
+   "name": "transient_rate_and_follower_load_change_two_passes_limit_high",
+   "comment": "f32: 0.975 (stock the same). Use: this > [73EC] in 0x0312DE transient_rate_and_follower. [73EC] = load_change_two_passes. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_rate_and_follower_load_change_two_passes_limit_high"
+  },
+  {
+   "address": "0x0CBE60",
+   "kind": "rom",
+   "name": "transient_multiplier_seed_decay_transient_mult_decay_value",
+   "comment": "f32: 1 (stock the same). Use: [73FC] = this in 0x03110C transient_multiplier_seed_decay. [73FC] = transient_mult_decay. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "transient_multiplier_seed_decay_transient_mult_decay_value"
+  },
+  {
+   "address": "0x0CBE7C",
+   "kind": "rom",
+   "name": "closed_loop_permission_cl_target_part_limit_low",
+   "comment": "f32: -0.03 (stock the same). Use: this > [77DC] in 0x03161E closed_loop_permission_writer. [77DC] = cl_target_part_033CC0. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "closed_loop_permission_cl_target_part_limit_low"
+  },
+  {
+   "address": "0x0CBE80",
+   "kind": "rom",
+   "name": "closed_loop_permission_cl_target_part_limit_high",
+   "comment": "f32: 0 (stock the same). Use: this > [77DC] in 0x03161E closed_loop_permission_writer. [77DC] = cl_target_part_033CC0. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "closed_loop_permission_cl_target_part_limit_high"
+  },
+  {
+   "address": "0x0CBE84",
+   "kind": "rom",
+   "name": "closed_loop_permission_cl_target_warmup_limit_low",
+   "comment": "f32: -5 (stock the same). Use: this > [7800] in 0x03161E closed_loop_permission_writer. [7800] = cl_target_warmup_limit. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "closed_loop_permission_cl_target_warmup_limit_low"
+  },
+  {
+   "address": "0x0CBE88",
+   "kind": "rom",
+   "name": "closed_loop_permission_cl_target_warmup_limit_high",
+   "comment": "f32: 5 (stock the same). Use: this > [7800] in 0x03161E closed_loop_permission_writer. [7800] = cl_target_warmup_limit. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "closed_loop_permission_cl_target_warmup_limit_high"
+  },
+  {
+   "address": "0x0CBEA8",
+   "kind": "rom",
+   "name": "post_cut_hold_count_limit_1",
+   "comment": "f32: 1 (stock the same). Use: this > ? in 0x031A6A post_cut_hold_count. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_cut_hold_count_limit_1"
+  },
+  {
+   "address": "0x0CBEAC",
+   "kind": "rom",
+   "name": "post_cut_hold_count_limit_2",
+   "comment": "f32: 1.0498 (stock the same). Use: this > ? in 0x031A6A post_cut_hold_count. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_cut_hold_count_limit_2"
+  },
+  {
+   "address": "0x0CBEB0",
+   "kind": "rom",
+   "name": "post_cut_hold_count_limit_3",
+   "comment": "f32: 1.15 (stock the same). Use: this > ? in 0x031A6A post_cut_hold_count. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_cut_hold_count_limit_3"
+  },
+  {
+   "address": "0x0CBEB4",
+   "kind": "rom",
+   "name": "post_cut_hold_count_throttle_limit",
+   "comment": "f32: 1.5 (stock the same). Use: this > [62F8] in 0x031A6A post_cut_hold_count. [62F8] = plate_opening_above_idle_plate. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_cut_hold_count_throttle_limit"
+  },
+  {
+   "address": "0x0CBEB8",
+   "kind": "rom",
+   "name": "post_cut_hold_count_limit_4",
+   "comment": "f32: 0 (stock the same). Use: this > ? in 0x031A6A post_cut_hold_count; this > [746C] in 0x031A6A post_cut_hold_count. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_cut_hold_count_limit_4"
+  },
+  {
+   "address": "0x0CBEBC",
+   "kind": "rom",
+   "name": "afc_model_sample_period_afc_model_T_value",
+   "comment": "f32: 30 (stock the same). Use: [7474] = (this / [6624]) in 0x031D88 afc_model_sample_period. [7474] = afc_model_T, [6624] = rpm. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_model_sample_period_afc_model_T_value"
+  },
+  {
+   "address": "0x0CBEC8",
+   "kind": "rom",
+   "name": "afc_target_pole_coeffs_factor",
+   "comment": "f32: 1 (stock the same). Use: [74A8] = (this * [7488]) in 0x032042 afc_target_pole_coeffs; [74B0] = ((0x03286C() * (1 - (((1 + -this * this) * ([7488] * [7488])) / (1 + 1)))) * -2) in 0x032042 afc_target_pole_coeffs. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_target_pole_coeffs_factor"
+  },
+  {
+   "address": "0x0CBECC",
+   "kind": "rom",
+   "name": "afc_lag_filters_afc_lag_1_64_a_smoothing",
+   "comment": "f32: 0.015625 (stock the same). Use: [7704] = limit(smooth([76D4], [7704], this), 0.5 to 1.5) in 0x03297A afc_lag_filters. [7704] = afc_lag_1_64_a, [76D4] = afc_correction. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_lag_filters_afc_lag_1_64_a_smoothing"
+  },
+  {
+   "address": "0x0CBED0",
+   "kind": "rom",
+   "name": "afc_lag_filters_afc_lag_1_128_smoothing",
+   "comment": "f32: 0.0078125 (stock the same). Use: [7708] = limit(smooth([76D4], [7708], this), 0.5 to 1.5) in 0x03297A afc_lag_filters. [7708] = afc_lag_1_128, [76D4] = afc_correction. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_lag_filters_afc_lag_1_128_smoothing"
+  },
+  {
+   "address": "0x0CBED4",
+   "kind": "rom",
+   "name": "afc_lag_filters_afc_lag_1_64_b_smoothing",
+   "comment": "f32: 0.015625 (stock the same). Use: [770C] = limit(smooth([76D4], [770C], this), 0.5 to 1.5) in 0x03297A afc_lag_filters; returns limit(smooth([76D4], [770C], this), 0.5 to 1.5) in 0x03297A afc_lag_filters. [770C] = afc_lag_1_64_b, [76D4] = afc_correction. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_lag_filters_afc_lag_1_64_b_smoothing"
+  },
+  {
+   "address": "0x0CBED8",
+   "kind": "rom",
+   "name": "afc_hi_bound_select_step_up",
+   "comment": "f32: 8 (stock the same). Use: [7710] = limit(min(([770C] + this), min(table 0AC4C0, 1.25)), 0.5 to 1.5) in 0x032B5E afc_hi_bound_select; returns 0x074A54() or limit(min(([770C] + this), min(table 0AC4C0, 1.25)), 0.5 to 1.5) in 0x032B5E afc_hi_bound_select. [7710] = afc_hi_bound, [770C] = afc_lag_1_64_b. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_hi_bound_select_step_up"
+  },
+  {
+   "address": "0x0CBEDC",
+   "kind": "rom",
+   "name": "afc_hi_bound_select_value",
+   "comment": "f32: 1.25 (stock the same). Use: [7710] = limit(min(([770C] + 8), min(table 0AC4C0, this)), 0.5 to 1.5) in 0x032B5E afc_hi_bound_select; returns 0x074A54() or limit(min(([770C] + 8), min(table 0AC4C0, this)), 0.5 to 1.5) in 0x032B5E afc_hi_bound_select. [7710] = afc_hi_bound, [770C] = afc_lag_1_64_b. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_hi_bound_select_value"
+  },
+  {
+   "address": "0x0CBEE0",
+   "kind": "rom",
+   "name": "afc_hi_bound_track_step_up",
+   "comment": "f32: 0.25 (stock the same). Use: [7710] = limit(min(limit([7724], ([7710] - this) to ([7710] + this)), [7730]), 0.5 to 1.5) in 0x0330CA afc_hi_bound_track; returns limit(min(limit([7724], ([7710] - this) to ([7710] + this)), [7730]), 0.5 to 1.5) in 0x0330CA afc_hi_bound_track. [7710] = afc_hi_bound, [7724] = afc_hi_track_target, [7730] = afc_bound_cap. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_hi_bound_track_step_up"
+  },
+  {
+   "address": "0x0CBEE4",
+   "kind": "rom",
+   "name": "afc_g1_predicate_transient_multiplier_part_1_limit",
+   "comment": "f32: 0 (stock the same). Use: this > ([73E0] + [73E4]) in 0x032CE8 afc_g1_predicate. [73E0] = transient_multiplier_part_1, [73E4] = transient_mult_part_b. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_g1_predicate_transient_multiplier_part_1_limit"
+  },
+  {
+   "address": "0x0CBEE8",
+   "kind": "rom",
+   "name": "afc_g1_predicate_coolant_limit_low",
+   "comment": "f32: -40 (stock the same). Use: this > [6350] in 0x032CE8 afc_g1_predicate. [6350] = coolant_temp. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_g1_predicate_coolant_limit_low"
+  },
+  {
+   "address": "0x0CBEEC",
+   "kind": "rom",
+   "name": "afc_g1_predicate_coolant_limit_high",
+   "comment": "f32: 119 (stock the same). Use: this > [6350] in 0x032CE8 afc_g1_predicate. [6350] = coolant_temp. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_g1_predicate_coolant_limit_high"
+  },
+  {
+   "address": "0x0CBEF0",
+   "kind": "rom",
+   "name": "afc_g1_predicate_start_coolant_limit_low",
+   "comment": "f32: -40 (stock the same). Use: this > [6354] in 0x032CE8 afc_g1_predicate. [6354] = coolant_at_start. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_g1_predicate_start_coolant_limit_low"
+  },
+  {
+   "address": "0x0CBEF4",
+   "kind": "rom",
+   "name": "afc_g1_predicate_start_coolant_limit_high",
+   "comment": "f32: 119 (stock the same). Use: this > [6354] in 0x032CE8 afc_g1_predicate. [6354] = coolant_at_start. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_g1_predicate_start_coolant_limit_high"
+  },
+  {
+   "address": "0x0CBEF8",
+   "kind": "rom",
+   "name": "afc_g1_predicate_transient_fuel_total_limit_low",
+   "comment": "f32: -0.1 (stock the same). Use: [73B4] > this in 0x032CE8 afc_g1_predicate. [73B4] = transient_fuel_total. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_g1_predicate_transient_fuel_total_limit_low"
+  },
+  {
+   "address": "0x0CBEFC",
+   "kind": "rom",
+   "name": "afc_g1_predicate_transient_fuel_total_limit_high",
+   "comment": "f32: 0.05 (stock the same). Use: this > [73B4] in 0x032CE8 afc_g1_predicate. [73B4] = transient_fuel_total. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_g1_predicate_transient_fuel_total_limit_high"
+  },
+  {
+   "address": "0x0CBF00",
+   "kind": "rom",
+   "name": "afc_lo_bound_afc_correction_limit",
+   "comment": "f32: 0.95 (stock the same). Use: [76D4] > this in 0x032E28 afc_lo_bound_update. [76D4] = afc_correction. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_lo_bound_afc_correction_limit"
+  },
+  {
+   "address": "0x0CBF04",
+   "kind": "rom",
+   "name": "afc_lo_bound_afc_history_ratio_limit_low",
+   "comment": "f32: 0.05 (stock the same). Use: this > [771C] in 0x032E28 afc_lo_bound_update. [771C] = afc_7348_history_ratio. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_lo_bound_afc_history_ratio_limit_low"
+  },
+  {
+   "address": "0x0CBF08",
+   "kind": "rom",
+   "name": "afc_lo_bound_afc_history_ratio_limit_high",
+   "comment": "f32: 0.9 (stock the same). Use: this > [771C] in 0x032E28 afc_lo_bound_update. [771C] = afc_7348_history_ratio. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_lo_bound_afc_history_ratio_limit_high"
+  },
+  {
+   "address": "0x0CBF0C",
+   "kind": "rom",
+   "name": "afc_g2_predicate_speed_limit",
+   "comment": "f32: 0 (stock the same). Use: [65FC] > this in 0x032D52 afc_g2_predicate. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_g2_predicate_speed_limit"
+  },
+  {
+   "address": "0x0CBF10",
+   "kind": "rom",
+   "name": "afc_g2_predicate_intake_air_temp_limit",
+   "comment": "f32: 119 (stock the same). Use: this > [6364] in 0x032D52 afc_g2_predicate. [6364] = intake_air_temp. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_g2_predicate_intake_air_temp_limit"
+  },
+  {
+   "address": "0x0CBF14",
+   "kind": "rom",
+   "name": "afc_g2_predicate_rpm_limit_1",
+   "comment": "f32: 10000 (stock the same). Use: this > [6624] in 0x032D52 afc_g2_predicate. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_g2_predicate_rpm_limit_1"
+  },
+  {
+   "address": "0x0CBF18",
+   "kind": "rom",
+   "name": "afc_g2_predicate_rpm_limit_2",
+   "comment": "f32: 11000 (stock the same). Use: this > [6624] in 0x032D52 afc_g2_predicate. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_g2_predicate_rpm_limit_2"
+  },
+  {
+   "address": "0x0CBF1C",
+   "kind": "rom",
+   "name": "afc_g2_predicate_rpm_limit_3",
+   "comment": "f32: 12000 (stock the same). Use: this > [6624] in 0x032D52 afc_g2_predicate. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_g2_predicate_rpm_limit_3"
+  },
+  {
+   "address": "0x0CBF20",
+   "kind": "rom",
+   "name": "afc_g2_predicate_rpm_limit_4",
+   "comment": "f32: 13000 (stock the same). Use: this > [6624] in 0x032D52 afc_g2_predicate. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_g2_predicate_rpm_limit_4"
+  },
+  {
+   "address": "0x0CBF24",
+   "kind": "rom",
+   "name": "afc_g2_predicate_afc_correction_limit",
+   "comment": "f32: 0 (stock the same). Use: [76D4] > this in 0x032D52 afc_g2_predicate. [76D4] = afc_correction. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_g2_predicate_afc_correction_limit"
+  },
+  {
+   "address": "0x0CBF28",
+   "kind": "rom",
+   "name": "afc_lo_bound_value_low",
+   "comment": "f32: 0.75 (stock the same). Use: [7714] = limit(max(max([77AC], this), 0.95), 0.5 to 1.5) in 0x032E28 afc_lo_bound_update; [7718] = limit((1 + -([771C] * (1 - max([77AC], this))) * 0.3), 0.5 to 1.5) in 0x032E28 afc_lo_bound_update. [7714] = afc_lo_bound, [77AC] = afc_bound_width. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_lo_bound_value_low"
+  },
+  {
+   "address": "0x0CBF2C",
+   "kind": "rom",
+   "name": "afc_lo_bound_afc_lo_bound_start_factor",
+   "comment": "f32: 0.3 (stock the same). Use: [7718] = limit((1 + -([771C] * (1 - max([77AC], 0.75))) * this), 0.5 to 1.5) in 0x032E28 afc_lo_bound_update. [7718] = afc_lo_bound_start, [771C] = afc_7348_history_ratio, [77AC] = afc_bound_width. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_lo_bound_afc_lo_bound_start_factor"
+  },
+  {
+   "address": "0x0CBF30",
+   "kind": "rom",
+   "name": "afc_lo_bound_track_step_up",
+   "comment": "f32: 0.25 (stock the same). Use: [7714] = limit(min(limit([7728], ([7714] - this) to ([7714] + this)), [7730]), 0.5 to 1.5) in 0x033128 afc_lo_bound_track; returns limit(min(limit([7728], ([7714] - this) to ([7714] + this)), [7730]), 0.5 to 1.5) in 0x033128 afc_lo_bound_track. [7714] = afc_lo_bound, [7728] = afc_lo_track_target, [7730] = afc_bound_cap. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_lo_bound_track_step_up"
+  },
+  {
+   "address": "0x0CBF34",
+   "kind": "rom",
+   "name": "afc_lo_bound_ceiling",
+   "comment": "f32: 0.95 (stock the same). Use: [7714] = limit(limit([7718], max([77AC], 0.75) to this), 0.5 to 1.5) in 0x032E28 afc_lo_bound_update. [7714] = afc_lo_bound, [7718] = afc_lo_bound_start, [77AC] = afc_bound_width. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_lo_bound_ceiling"
+  },
+  {
+   "address": "0x0CBF38",
+   "kind": "rom",
+   "name": "afc_lo_bound_value_high",
+   "comment": "f32: 0.95 (stock the same). Use: [7714] = limit(max(max([77AC], 0.75), this), 0.5 to 1.5) in 0x032E28 afc_lo_bound_update; returns limit(max(max([77AC], 0.75), this), 0.5 to 1.5) in 0x032E28 afc_lo_bound_update. [7714] = afc_lo_bound, [77AC] = afc_bound_width. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_lo_bound_value_high"
+  },
+  {
+   "address": "0x0CBF44",
+   "kind": "rom",
+   "name": "cl_lambda_target_and_reference_cl_lambda_target_limited_limit",
+   "comment": "f32: 5 (stock the same). Use: this > |[77C4] - [77BC]| in 0x033460 cl_lambda_target_and_reference. [77C4] = cl_lambda_target_limited, [77BC] = cl_lambda_target. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_lambda_target_and_reference_cl_lambda_target_limited_limit"
+  },
+  {
+   "address": "0x0CBF48",
+   "kind": "rom",
+   "name": "cl_lambda_target_and_reference_air_pump_fuel_limit_high",
+   "comment": "f32: 100 (stock the same). Use: this > [7BE4] in 0x033460 cl_lambda_target_and_reference. [7BE4] = air_pump_fuel. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_lambda_target_and_reference_air_pump_fuel_limit_high"
+  },
+  {
+   "address": "0x0CBF50",
+   "kind": "rom",
+   "name": "cl_lambda_target_and_reference_cl_target_special_value_floor",
+   "comment": "f32: 0.85 (stock the same). Use: [77C0] = limit((([7810] + [7818]) + 1), this to 1.2) in 0x033460 cl_lambda_target_and_reference. [77C0] = cl_target_special_value, [7810] = special_exit_blend, [7818] = cl_handover_error_left. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_lambda_target_and_reference_cl_target_special_value_floor"
+  },
+  {
+   "address": "0x0CBF54",
+   "kind": "rom",
+   "name": "cl_lambda_target_and_reference_cl_target_special_value_ceiling",
+   "comment": "f32: 1.2 (stock the same). Use: [77C0] = limit((([7810] + [7818]) + 1), 0.85 to this) in 0x033460 cl_lambda_target_and_reference. [77C0] = cl_target_special_value, [7810] = special_exit_blend, [7818] = cl_handover_error_left. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_lambda_target_and_reference_cl_target_special_value_ceiling"
+  },
+  {
+   "address": "0x0CBF58",
+   "kind": "rom",
+   "name": "cl_lambda_target_and_reference_cl_lambda_target_limited_floor",
+   "comment": "f32: 0.9 (stock the same). Use: [77C4] = limit(([77C4] + 1), this to [77BC]) in 0x033460 cl_lambda_target_and_reference. [77C4] = cl_lambda_target_limited, [77BC] = cl_lambda_target. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_lambda_target_and_reference_cl_lambda_target_limited_floor"
+  },
+  {
+   "address": "0x0CBF5C",
+   "kind": "rom",
+   "name": "cl_lambda_target_and_reference_cl_lambda_target_limited_step_up",
+   "comment": "f32: 1 (stock the same). Use: [77C4] = limit(([77C4] + this), 0.9 to [77BC]) in 0x033460 cl_lambda_target_and_reference. [77C4] = cl_lambda_target_limited, [77BC] = cl_lambda_target. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_lambda_target_and_reference_cl_lambda_target_limited_step_up"
+  },
+  {
+   "address": "0x0CBF60",
+   "kind": "rom",
+   "name": "cl_lambda_target_and_reference_air_pump_rise_mmhg_limit",
+   "comment": "f32: 0 (stock the same). Use: this > [6574] in 0x033460 cl_lambda_target_and_reference. [6574] = air_pump_rise_mmhg. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_lambda_target_and_reference_air_pump_rise_mmhg_limit"
+  },
+  {
+   "address": "0x0CBF64",
+   "kind": "rom",
+   "name": "cl_lambda_target_and_reference_air_pump_fuel_limit_low",
+   "comment": "f32: 0 (stock the same). Use: this > [7BE4] in 0x033460 cl_lambda_target_and_reference. [7BE4] = air_pump_fuel. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_lambda_target_and_reference_air_pump_fuel_limit_low"
+  },
+  {
+   "address": "0x0CBF68",
+   "kind": "rom",
+   "name": "cl_lambda_target_and_reference_air_pump_rise_expected_limit",
+   "comment": "f32: 0 (stock the same). Use: this > [68D0] in 0x033460 cl_lambda_target_and_reference. [68D0] = air_pump_rise_expected_running. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_lambda_target_and_reference_air_pump_rise_expected_limit"
+  },
+  {
+   "address": "0x0CBF6C",
+   "kind": "rom",
+   "name": "cl_target_step_on_enable_limit_high",
+   "comment": "f32: 1 (stock the same). Use: this > ? in 0x033658 cl_target_step_on_enable. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_step_on_enable_limit_high"
+  },
+  {
+   "address": "0x0CBF70",
+   "kind": "rom",
+   "name": "cl_target_step_on_enable_coolant_limit",
+   "comment": "f32: 140 (stock the same). Use: this > [6350] in 0x033658 cl_target_step_on_enable. [6350] = coolant_temp. Read from the bytes only. No real reading gets there, so the answer is always \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_step_on_enable_coolant_limit"
+  },
+  {
+   "address": "0x0CBF74",
+   "kind": "rom",
+   "name": "cl_target_step_on_enable_cl_target_entry_error_limit_low",
+   "comment": "f32: -0.02 (stock the same). Use: this > [77CC] in 0x033658 cl_target_step_on_enable. [77CC] = cl_target_entry_error. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_step_on_enable_cl_target_entry_error_limit_low"
+  },
+  {
+   "address": "0x0CBF78",
+   "kind": "rom",
+   "name": "cl_target_step_on_enable_cl_target_entry_error_limit_high",
+   "comment": "f32: 0.02 (stock the same). Use: this > [77CC] in 0x033658 cl_target_step_on_enable. [77CC] = cl_target_entry_error. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_step_on_enable_cl_target_entry_error_limit_high"
+  },
+  {
+   "address": "0x0CBF7C",
+   "kind": "rom",
+   "name": "cl_target_step_on_enable_cl_target_entry_error_number_1",
+   "comment": "f32: 0.0005 (stock the same). Use: ([77CC] - 0.0005 or this) in 0x033658 cl_target_step_on_enable; max(([77CC] - 0.0005) or ([77CC] - 0.0005 or this), 0) in 0x033658 cl_target_step_on_enable. [77CC] = cl_target_entry_error. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_step_on_enable_cl_target_entry_error_number_1"
+  },
+  {
+   "address": "0x0CBF80",
+   "kind": "rom",
+   "name": "cl_target_step_on_enable_cl_target_entry_error_step_down_1",
+   "comment": "f32: 0.0005 (stock the same). Use: [77CC] = max(([77CC] - this), 0) in 0x033658 cl_target_step_on_enable; returns |[6540] - [77C8]| or max(([77CC] - this), 0) in 0x033658 cl_target_step_on_enable. [77CC] = cl_target_entry_error. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_step_on_enable_cl_target_entry_error_step_down_1"
+  },
+  {
+   "address": "0x0CBF84",
+   "kind": "rom",
+   "name": "cl_target_step_on_enable_cl_target_entry_error_number_2",
+   "comment": "f32: 0.0005 (stock the same). Use: ([77CC] + 0.0005 or this) in 0x033658 cl_target_step_on_enable; min(([77CC] + 0.0005) or ([77CC] + 0.0005 or this), 0) in 0x033658 cl_target_step_on_enable. [77CC] = cl_target_entry_error. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_step_on_enable_cl_target_entry_error_number_2"
+  },
+  {
+   "address": "0x0CBF88",
+   "kind": "rom",
+   "name": "cl_target_step_on_enable_cl_target_entry_error_step_up_1",
+   "comment": "f32: 0.0005 (stock the same). Use: [77CC] = min(([77CC] + this), 0) in 0x033658 cl_target_step_on_enable. [77CC] = cl_target_entry_error. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_step_on_enable_cl_target_entry_error_step_up_1"
+  },
+  {
+   "address": "0x0CBF8C",
+   "kind": "rom",
+   "name": "cl_target_step_on_enable_cl_target_entry_error_number_3",
+   "comment": "f32: 0.0005 (stock the same). Use: ([77CC] - 0.0005 or this) in 0x033658 cl_target_step_on_enable; max(([77CC] - 0.0005) or ([77CC] - 0.0005 or this), 0) in 0x033658 cl_target_step_on_enable. [77CC] = cl_target_entry_error. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_step_on_enable_cl_target_entry_error_number_3"
+  },
+  {
+   "address": "0x0CBF90",
+   "kind": "rom",
+   "name": "cl_target_step_on_enable_cl_target_entry_error_step_down_2",
+   "comment": "f32: 0.0005 (stock the same). Use: [77CC] = max(([77CC] - this), 0) in 0x033658 cl_target_step_on_enable. [77CC] = cl_target_entry_error. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_step_on_enable_cl_target_entry_error_step_down_2"
+  },
+  {
+   "address": "0x0CBF94",
+   "kind": "rom",
+   "name": "cl_target_step_on_enable_cl_target_entry_error_number_4",
+   "comment": "f32: 0.0005 (stock the same). Use: ([77CC] + 0.0005 or this) in 0x033658 cl_target_step_on_enable; min(([77CC] + 0.0005) or ([77CC] + 0.0005 or this), 0) in 0x033658 cl_target_step_on_enable. [77CC] = cl_target_entry_error. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_step_on_enable_cl_target_entry_error_number_4"
+  },
+  {
+   "address": "0x0CBF98",
+   "kind": "rom",
+   "name": "cl_target_step_on_enable_cl_target_entry_error_step_up_2",
+   "comment": "f32: 0.0005 (stock the same). Use: [77CC] = min(([77CC] + this), 0) in 0x033658 cl_target_step_on_enable. [77CC] = cl_target_entry_error. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_step_on_enable_cl_target_entry_error_step_up_2"
+  },
+  {
+   "address": "0x0CBFA0",
+   "kind": "rom",
+   "name": "post_lean_target_step_rear_o2_volts_at_pass_limit_1",
+   "comment": "f32: 0.25 (stock the same). Use: this > [7834] in 0x033A22 post_lean_target_step_calc. [7834] = rear_o2_volts_at_pass. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_lean_target_step_rear_o2_volts_at_pass_limit_1"
+  },
+  {
+   "address": "0x0CBFA4",
+   "kind": "rom",
+   "name": "post_lean_target_step_rear_o2_volts_at_pass_limit_2",
+   "comment": "f32: 0.25 (stock the same). Use: this > [7834] in 0x033A22 post_lean_target_step_calc. [7834] = rear_o2_volts_at_pass. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_lean_target_step_rear_o2_volts_at_pass_limit_2"
+  },
+  {
+   "address": "0x0CBFA8",
+   "kind": "rom",
+   "name": "post_lean_target_step_post_lean_target_step_now_value_1",
+   "comment": "f32: -0.06 (stock the same). Use: [77D8] = limit(this, -0.5 to 0.5) in 0x033A22 post_lean_target_step_calc. [77D8] = post_lean_target_step_now. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_lean_target_step_post_lean_target_step_now_value_1"
+  },
+  {
+   "address": "0x0CBFAC",
+   "kind": "rom",
+   "name": "post_lean_target_step_post_lean_target_step_now_step_up",
+   "comment": "f32: 0.015 (stock the same). Use: [77D8] = limit(min(([77D8] + this), 0), -0.5 to 0.5) in 0x033A22 post_lean_target_step_calc. [77D8] = post_lean_target_step_now. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_lean_target_step_post_lean_target_step_now_step_up"
+  },
+  {
+   "address": "0x0CBFB0",
+   "kind": "rom",
+   "name": "post_lean_target_step_post_lean_target_step_now_value_2",
+   "comment": "f32: -0.06 (stock the same). Use: [77D8] = limit(this, -0.5 to 0.5) in 0x033A22 post_lean_target_step_calc; returns limit(this, -0.5 to 0.5) in 0x033A22 post_lean_target_step_calc. [77D8] = post_lean_target_step_now. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_lean_target_step_post_lean_target_step_now_value_2"
+  },
+  {
+   "address": "0x0CBFB4",
+   "kind": "rom",
+   "name": "post_lean_passes_count_coolant_copy_cl_target_limit",
+   "comment": "f32: 70 (stock the same). Use: this > [7830] in 0x033AD4 post_lean_passes_count. [7830] = coolant_copy_cl_target. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "post_lean_passes_count_coolant_copy_cl_target_limit"
+  },
+  {
+   "address": "0x0CBFB8",
+   "kind": "rom",
+   "name": "cl_target_start_cl_target_constant_a_value",
+   "comment": "f32: 0.05 (stock the same). Use: [77E8] = this in 0x033278 cl_target_start. [77E8] = cl_target_constant_a. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_start_cl_target_constant_a_value"
+  },
+  {
+   "address": "0x0CBFBC",
+   "kind": "rom",
+   "name": "cl_target_vapour_term_cl_target_constant_a_value",
+   "comment": "f32: 0.05 (stock the same). Use: [77E8] = this in 0x033D1C cl_target_vapour_term_calc. [77E8] = cl_target_constant_a. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_vapour_term_cl_target_constant_a_value"
+  },
+  {
+   "address": "0x0CBFC0",
+   "kind": "rom",
+   "name": "cl_target_start_cl_target_constant_b_value",
+   "comment": "f32: 0.025 (stock the same). Use: [77EC] = this in 0x033278 cl_target_start. [77EC] = cl_target_constant_b. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_start_cl_target_constant_b_value"
+  },
+  {
+   "address": "0x0CBFC4",
+   "kind": "rom",
+   "name": "cl_target_vapour_term_smoothing",
+   "comment": "f32: 0.125 (stock the same). Use: [77E4] = min(smooth([77E0], [77E4], this), [77F0]) in 0x033D1C cl_target_vapour_term_calc; returns min(smooth([77E0], [77E4], this), [77F0]) in 0x033D1C cl_target_vapour_term_calc. [77E4] = cl_target_vapour_term, [77F0] = cl_target_constant_c. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_vapour_term_smoothing"
+  },
+  {
+   "address": "0x0CBFC8",
+   "kind": "rom",
+   "name": "cl_target_start_cl_target_constant_c_value",
+   "comment": "f32: 0.015 (stock the same). Use: [77F0] = this in 0x033278 cl_target_start; [77F0] = this or 0.015 in 0x033D1C cl_target_vapour_term_calc. [77F0] = cl_target_constant_c. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_start_cl_target_constant_c_value"
+  },
+  {
+   "address": "0x0CBFCC",
+   "kind": "rom",
+   "name": "cl_target_vapour_term_cl_target_constant_c_value",
+   "comment": "f32: 0.015 (stock the same). Use: [77F0] = 0.015 or this in 0x033D1C cl_target_vapour_term_calc. [77F0] = cl_target_constant_c. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_vapour_term_cl_target_constant_c_value"
+  },
+  {
+   "address": "0x0CBFD0",
+   "kind": "rom",
+   "name": "cl_target_part_zero_rpm_limit_1",
+   "comment": "f32: 10000 (stock the same). Use: this > [6624] in 0x033DBE cl_target_part_zero_update. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_part_zero_rpm_limit_1"
+  },
+  {
+   "address": "0x0CBFD4",
+   "kind": "rom",
+   "name": "cl_target_part_zero_rpm_limit_2",
+   "comment": "f32: 10000 (stock the same). Use: this > [6624] in 0x033DBE cl_target_part_zero_update. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_part_zero_rpm_limit_2"
+  },
+  {
+   "address": "0x0CBFD8",
+   "kind": "rom",
+   "name": "cl_target_part_zero_rpm_limit_3",
+   "comment": "f32: 10000 (stock the same). Use: this > [6624] in 0x033DBE cl_target_part_zero_update. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_part_zero_rpm_limit_3"
+  },
+  {
+   "address": "0x0CBFDC",
+   "kind": "rom",
+   "name": "cl_target_part_zero_rpm_limit_4",
+   "comment": "f32: 10000 (stock the same). Use: this > [6624] in 0x033DBE cl_target_part_zero_update. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_part_zero_rpm_limit_4"
+  },
+  {
+   "address": "0x0CBFE0",
+   "kind": "rom",
+   "name": "cl_target_part_zero_throttle_limit_1",
+   "comment": "f32: 0 (stock the same). Use: this > [62F8] in 0x033DBE cl_target_part_zero_update. [62F8] = plate_opening_above_idle_plate. Seen in a comparison in the emulator. No real reading gets there, so the answer is never \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_part_zero_throttle_limit_1"
+  },
+  {
+   "address": "0x0CBFE4",
+   "kind": "rom",
+   "name": "cl_target_part_zero_throttle_limit_2",
+   "comment": "f32: 0 (stock the same). Use: this > [62F8] in 0x033DBE cl_target_part_zero_update. [62F8] = plate_opening_above_idle_plate. Seen in a comparison in the emulator. No real reading gets there, so the answer is never \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_part_zero_throttle_limit_2"
+  },
+  {
+   "address": "0x0CBFE8",
+   "kind": "rom",
+   "name": "cl_target_part_zero_speed_limit",
+   "comment": "f32: 0 (stock the same). Use: this > [65FC] in 0x033DBE cl_target_part_zero_update. [65FC] = vehicle_speed_kmh. Read from the bytes only. No real reading gets there, so the answer is never \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_part_zero_speed_limit"
+  },
+  {
+   "address": "0x0CBFEC",
+   "kind": "rom",
+   "name": "cl_target_test_part_speed_limit",
+   "comment": "f32: 0 (stock the same). Use: this > [65FC] in 0x033F9E cl_target_test_part. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so the answer is never \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_test_part_speed_limit"
+  },
+  {
+   "address": "0x0CBFF0",
+   "kind": "rom",
+   "name": "cl_target_test_part_cl_target_term_zero_value",
+   "comment": "f32: 0 (stock the same). Use: [77F8] = this or 0 in 0x033F9E cl_target_test_part. [77F8] = cl_target_term_77F8_zero. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_test_part_cl_target_term_zero_value"
+  },
+  {
+   "address": "0x0CC000",
+   "kind": "rom",
+   "name": "cl_handover_error_front_o2_lambda_lag_limit",
+   "comment": "f32: 2 (stock the same). Use: this > |([6540] - [77C8]) - 0| in 0x0342A8 cl_handover_error. [6540] = front_o2_lambda_lag, [77C8] = cl_lambda_target_out. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_handover_error_front_o2_lambda_lag_limit"
+  },
+  {
+   "address": "0x0CC004",
+   "kind": "rom",
+   "name": "cl_handover_error_cl_handover_error_left_limit_high",
+   "comment": "f32: 20 (stock the same). Use: this > [7818] in 0x0342A8 cl_handover_error. [7818] = cl_handover_error_left. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_handover_error_cl_handover_error_left_limit_high"
+  },
+  {
+   "address": "0x0CC008",
+   "kind": "rom",
+   "name": "cl_handover_error_cl_handover_error_left_limit_low",
+   "comment": "f32: 0 (stock the same). Use: this > [7818] in 0x0342A8 cl_handover_error. [7818] = cl_handover_error_left. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_handover_error_cl_handover_error_left_limit_low"
+  },
+  {
+   "address": "0x0CC00C",
+   "kind": "rom",
+   "name": "cl_handover_error_cl_handover_error_left_step_down",
+   "comment": "f32: 1 (stock the same). Use: [7818] = max(([7818] - this), 0) in 0x0342A8 cl_handover_error; [7818] = min(([7818] + this), 0) in 0x0342A8 cl_handover_error. [7818] = cl_handover_error_left. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_handover_error_cl_handover_error_left_step_down"
+  },
+  {
+   "address": "0x0CC010",
+   "kind": "rom",
+   "name": "cl_target_zero_addend_store_cl_target_addend_zero_value",
+   "comment": "f32: 0 (stock the same). Use: [781C] = this or 0 in 0x03439E cl_target_zero_addend_store. [781C] = cl_target_addend_zero. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "cl_target_zero_addend_store_cl_target_addend_zero_value"
+  },
+  {
+   "address": "0x0CC014",
+   "kind": "rom",
+   "name": "ol_delay_window_term_pedal_limit_high",
+   "comment": "f32: 200 (stock the same). Use: this > [64D8] in 0x0343CE ol_delay_window_term_update. [64D8] = accel_pedal. Seen in a comparison in the emulator. No real reading gets there, so the answer is always \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ol_delay_window_term_pedal_limit_high"
+  },
+  {
+   "address": "0x0CC018",
+   "kind": "rom",
+   "name": "ol_delay_window_term_pedal_limit_low",
+   "comment": "f32: 190 (stock the same). Use: this > [64D8] in 0x0343CE ol_delay_window_term_update. [64D8] = accel_pedal. Seen in a comparison in the emulator. No real reading gets there, so the answer is always \"under\". (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ol_delay_window_term_pedal_limit_low"
+  },
+  {
+   "address": "0x0CC01C",
+   "kind": "rom",
+   "name": "ol_delay_window_term_value",
+   "comment": "f32: 0 (stock the same). Use: [7820] = this or 0 in 0x0343CE ol_delay_window_term_update. [7820] = ol_delay_window_term. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ol_delay_window_term_value"
+  },
+  {
+   "address": "0x0CC02C",
+   "kind": "rom",
+   "name": "learned_fuel_gate_afl_gate_load_change_limit",
+   "comment": "f32: 0.012 (stock the same). Use: this > |[7890] - 0| in 0x034778 learned_fuel_gate. [7890] = afl_gate_load_change. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "learned_fuel_gate_afl_gate_load_change_limit"
+  },
+  {
+   "address": "0x0CC030",
+   "kind": "rom",
+   "name": "learned_fuel_gate_limit_low",
+   "comment": "f32: -2 (stock the same). Use: ? > this in 0x034778 learned_fuel_gate. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "learned_fuel_gate_limit_low"
+  },
+  {
+   "address": "0x0CC034",
+   "kind": "rom",
+   "name": "learned_fuel_gate_limit_high",
+   "comment": "f32: -1 (stock the same). Use: ? > this in 0x034778 learned_fuel_gate. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "learned_fuel_gate_limit_high"
+  },
+  {
+   "address": "0x0CC040",
+   "kind": "rom",
+   "name": "learned_fuel_gate_injector_pair_factor_one_limit",
+   "comment": "f32: 10000 (stock the same). Use: [7AB4] > this in 0x034778 learned_fuel_gate. [7AB4] = injector_pair_factor_one. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "learned_fuel_gate_injector_pair_factor_one_limit"
+  },
+  {
+   "address": "0x0CC044",
+   "kind": "rom",
+   "name": "afl_learning_afl_applied_factor_limit",
+   "comment": "f32: 0.02 (stock the same). Use: this > |[7878] - ?| in 0x034884 afl_learning_step. [7878] = afl_applied_factor. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_learning_afl_applied_factor_limit"
+  },
+  {
+   "address": "0x0CC048",
+   "kind": "rom",
+   "name": "afl_learning_limit_1",
+   "comment": "f32: 0.05 (stock the same). Use: this > ? in 0x034884 afl_learning_step. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_learning_limit_1"
+  },
+  {
+   "address": "0x0CC04C",
+   "kind": "rom",
+   "name": "afl_learning_limit_2",
+   "comment": "f32: -0.25 (stock the same). Use: a cell = limit((? - 0.001), this to 0.25) in 0x034884 afl_learning_step. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_learning_limit_2"
+  },
+  {
+   "address": "0x0CC050",
+   "kind": "rom",
+   "name": "afl_learning_limit_3",
+   "comment": "f32: 0.25 (stock the same). Use: a cell = limit((? - 0.001), -0.25 to this) in 0x034884 afl_learning_step. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_learning_limit_3"
+  },
+  {
+   "address": "0x0CC054",
+   "kind": "rom",
+   "name": "afl_learning_limit_4",
+   "comment": "f32: 0.99 (stock the same). Use: this > ? in 0x034884 afl_learning_step. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_learning_limit_4"
+  },
+  {
+   "address": "0x0CC058",
+   "kind": "rom",
+   "name": "afl_learning_limit_5",
+   "comment": "f32: 1.01 (stock the same). Use: this > ? in 0x034884 afl_learning_step. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_learning_limit_5"
+  },
+  {
+   "address": "0x0CC060",
+   "kind": "rom",
+   "name": "afl_applied_value_afl_applied_factor_limit",
+   "comment": "f32: 0.02 (stock the same). Use: this > |[7878] - ?| in 0x034B1C afl_applied_value_update. [7878] = afl_applied_factor. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_applied_value_afl_applied_factor_limit"
+  },
+  {
+   "address": "0x0CC06C",
+   "kind": "rom",
+   "name": "afl_applied_value_afl_applied_factor_smoothing",
+   "comment": "f32: 0.0156 (stock the same). Use: [7878] = limit(limit(smooth(?, [7878], this), -0.25 to 0.25), -0.5 to 0.5) in 0x034B1C afl_applied_value_update; returns limit(limit(smooth(?, [7878], this), -0.25 to 0.25), -0.5 to 0.5) in 0x034B1C afl_applied_value_update. [7878] = afl_applied_factor. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_applied_value_afl_applied_factor_smoothing"
+  },
+  {
+   "address": "0x0CC084",
+   "kind": "rom",
+   "name": "afc_lag_window_counter_afc_lag_1_128_limit_low",
+   "comment": "f32: 0.95 (stock the same). Use: [7708] > this in 0x034C54 afc_lag_window_counter. [7708] = afc_lag_1_128. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_lag_window_counter_afc_lag_1_128_limit_low"
+  },
+  {
+   "address": "0x0CC088",
+   "kind": "rom",
+   "name": "afc_lag_window_counter_afc_lag_1_128_limit_high",
+   "comment": "f32: 1.05 (stock the same). Use: this > [7708] in 0x034C54 afc_lag_window_counter. [7708] = afc_lag_1_128. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afc_lag_window_counter_afc_lag_1_128_limit_high"
+  },
+  {
+   "address": "0x0CC08C",
+   "kind": "rom",
+   "name": "afl_start_wait_start_coolant_limit",
+   "comment": "f32: 35 (stock the same). Use: this > [6354] in 0x034CC8 afl_start_wait_check. [6354] = coolant_at_start. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_start_wait_start_coolant_limit"
+  },
+  {
+   "address": "0x0CC090",
+   "kind": "rom",
+   "name": "afl_wait_after_change_pulse_rule_copy_limit",
+   "comment": "f32: 0 (stock the same). Use: this > [7874] in 0x034CEE afl_wait_after_change. [7874] = pulse_rule_7D68_copy. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "afl_wait_after_change_pulse_rule_copy_limit"
+  },
+  {
+   "address": "0x0CC094",
+   "kind": "rom",
+   "name": "rear_trim_enable_rear_trim_gate_rpm_limit",
+   "comment": "f32: 6000 (stock the same). Use: this > [7914] in 0x034F94 rear_trim_enable_check. [7914] = rear_trim_gate_rpm. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_enable_rear_trim_gate_rpm_limit"
+  },
+  {
+   "address": "0x0CC098",
+   "kind": "rom",
+   "name": "rear_trim_enable_limit_low",
+   "comment": "f32: 0.895 (stock the same). Use: this > ? in 0x034F94 rear_trim_enable_check. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_enable_limit_low"
+  },
+  {
+   "address": "0x0CC09C",
+   "kind": "rom",
+   "name": "rear_trim_enable_limit_high",
+   "comment": "f32: 1.036 (stock the same). Use: this > ? in 0x034F94 rear_trim_enable_check. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_enable_limit_high"
+  },
+  {
+   "address": "0x0CC0A0",
+   "kind": "rom",
+   "name": "rear_trim_enable_rear_trim_gate_load_limit",
+   "comment": "f32: 0.15 (stock the same). Use: this > [7918] in 0x034F94 rear_trim_enable_check. [7918] = rear_trim_gate_load. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_enable_rear_trim_gate_load_limit"
+  },
+  {
+   "address": "0x0CC0A4",
+   "kind": "rom",
+   "name": "rear_trim_enable_rear_trim_gate_coolant_limit",
+   "comment": "f32: -40 (stock the same). Use: this > [791C] in 0x034F94 rear_trim_enable_check. [791C] = rear_trim_gate_coolant. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_enable_rear_trim_gate_coolant_limit"
+  },
+  {
+   "address": "0x0CC0A8",
+   "kind": "rom",
+   "name": "ctl7904_init_tail_ctl7904_centre_rec_limit_3",
+   "comment": "f32: -0.01 (stock the same). Use: this > [318C] in 0x034F28 ctl7904_init_tail. [318C] = ctl7904_centre_rec. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_init_tail_ctl7904_centre_rec_limit_3"
+  },
+  {
+   "address": "0x0CC0AC",
+   "kind": "rom",
+   "name": "ctl7904_init_tail_ctl7904_centre_rec_limit_4",
+   "comment": "f32: 0.01 (stock the same). Use: this > [318C] in 0x034F28 ctl7904_init_tail. [318C] = ctl7904_centre_rec. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_init_tail_ctl7904_centre_rec_limit_4"
+  },
+  {
+   "address": "0x0CC0B0",
+   "kind": "rom",
+   "name": "ctl7904_init_tail_divisor",
+   "comment": "f32: -0.001 (stock the same). Use: [7908] = ([7904] / this) in 0x034F28 ctl7904_init_tail; [7908] = ([318C] / this) or (? / this) in 0x034F94 rear_trim_enable_check. [7904] = rear_trim_to_cl_target. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_init_tail_divisor"
+  },
+  {
+   "address": "0x0CC0B4",
+   "kind": "rom",
+   "name": "ctl7904_init_tail_rear_trim_to_cl_target_value",
+   "comment": "f32: -0.01 (stock the same). Use: [7904] = ((this / 1) + [318C]) in 0x034F28 ctl7904_init_tail; [7944] = ((this / 1) + ((0.004 / -1) + -0.024)) in 0x035E88 ctl7904_filter_start. [7904] = rear_trim_to_cl_target, [318C] = ctl7904_centre_rec. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_init_tail_rear_trim_to_cl_target_value"
+  },
+  {
+   "address": "0x0CC0B8",
+   "kind": "rom",
+   "name": "ctl7904_filter_start_rear_trim_kept_copy_value",
+   "comment": "f32: 0.01 (stock the same). Use: [7944] = ((this / 1) + ((-0.01 / -1) + 0.028)) in 0x035E88 ctl7904_filter_start; returns ((this / 1) + ((-0.01 / -1) + 0.028)) in 0x035E88 ctl7904_filter_start. [7944] = rear_trim_kept_copy. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_filter_start_rear_trim_kept_copy_value"
+  },
+  {
+   "address": "0x0CC0BC",
+   "kind": "rom",
+   "name": "ctl7904_init_tail_rear_trim_to_cl_target_divisor",
+   "comment": "f32: 1 (stock the same). Use: [7904] = ((-0.01 / this) + [318C]) in 0x034F28 ctl7904_init_tail; [7944] = ((0.01 / this) + ((-0.01 / -1) + 0.028)) in 0x035E88 ctl7904_filter_start. [7904] = rear_trim_to_cl_target, [318C] = ctl7904_centre_rec. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_init_tail_rear_trim_to_cl_target_divisor"
+  },
+  {
+   "address": "0x0CC0C0",
+   "kind": "rom",
+   "name": "ctl7904_filter_start_ctl7904_centre_rec_divisor",
+   "comment": "f32: -1 (stock the same). Use: [318C] = ((-0.01 / this) + 0.028) in 0x035E88 ctl7904_filter_start; [7944] = ((0.01 / 1) + ((-0.01 / this) + 0.028)) in 0x035E88 ctl7904_filter_start. [318C] = ctl7904_centre_rec. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_filter_start_ctl7904_centre_rec_divisor"
+  },
+  {
+   "address": "0x0CC0C4",
+   "kind": "rom",
+   "name": "ctl7904_rear_volt_lag_rear_o2_volts_lag_for_side_smoothing",
+   "comment": "f32: 0.25 (stock the same). Use: [78B4] = smooth([43FC], [78B4], this) in 0x0351FA ctl7904_rear_volt_lag; returns smooth([43FC], [78B4], this) in 0x0351FA ctl7904_rear_volt_lag. [78B4] = rear_o2_volts_lag_for_side, [43FC] = rear_o2_volts_raw. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_rear_volt_lag_rear_o2_volts_lag_for_side_smoothing"
+  },
+  {
+   "address": "0x0CC0C8",
+   "kind": "rom",
+   "name": "ctl7904_rear_target_lag_rear_target_offset_by_speed_smoothing_1",
+   "comment": "f32: 0 (stock the same). Use: limit(smooth((0.7 + [78AC]), [78B8], 0.1), this to 1) in 0x035218 ctl7904_rear_target_lag. [78AC] = rear_target_offset_by_speed, [78B8] = rear_o2_target_smoothed. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_rear_target_lag_rear_target_offset_by_speed_smoothing_1"
+  },
+  {
+   "address": "0x0CC0CC",
+   "kind": "rom",
+   "name": "ctl7904_rear_target_lag_rear_target_offset_by_speed_smoothing_2",
+   "comment": "f32: 1 (stock the same). Use: limit(smooth((0.7 + [78AC]), [78B8], 0.1), 0 to this) in 0x035218 ctl7904_rear_target_lag. [78AC] = rear_target_offset_by_speed, [78B8] = rear_o2_target_smoothed. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_rear_target_lag_rear_target_offset_by_speed_smoothing_2"
+  },
+  {
+   "address": "0x0CC0D0",
+   "kind": "rom",
+   "name": "ctl7904_init_rear_o2_target_smoothed_value",
+   "comment": "f32: 0.7 (stock the same). Use: [78B8] = this in 0x034EC8 ctl7904_init; (this + [78AC]) in 0x035218 ctl7904_rear_target_lag. [78B8] = rear_o2_target_smoothed. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_init_rear_o2_target_smoothed_value"
+  },
+  {
+   "address": "0x0CC0D4",
+   "kind": "rom",
+   "name": "ctl7904_rear_target_lag_rear_o2_target_smoothed_smoothing",
+   "comment": "f32: 0.1 (stock the same). Use: [78B8] = smooth([7924], [78B8], this) in 0x035218 ctl7904_rear_target_lag; returns smooth([7924], [78B8], this) in 0x035218 ctl7904_rear_target_lag. [78B8] = rear_o2_target_smoothed, [7924] = rear_o2_target_raw. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_rear_target_lag_rear_o2_target_smoothed_smoothing"
+  },
+  {
+   "address": "0x0CC0D8",
+   "kind": "rom",
+   "name": "ctl7904_rear_target_lag_rear_target_offset_by_speed_smoothing_3",
+   "comment": "f32: 0.1 (stock the same). Use: smooth((0.7 + [78AC]), [78B8], this) in 0x035218 ctl7904_rear_target_lag; limit(smooth((0.7 + [78AC]), [78B8], this), 0 to 1) in 0x035218 ctl7904_rear_target_lag. [78AC] = rear_target_offset_by_speed, [78B8] = rear_o2_target_smoothed. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_rear_target_lag_rear_target_offset_by_speed_smoothing_3"
+  },
+  {
+   "address": "0x0CC0DC",
+   "kind": "rom",
+   "name": "ctl7904_offset_by_speed_rear_target_offset_by_speed_value",
+   "comment": "f32: 0 (stock the same). Use: [78AC] = this in 0x03528A ctl7904_offset_by_speed. [78AC] = rear_target_offset_by_speed. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_offset_by_speed_rear_target_offset_by_speed_value"
+  },
+  {
+   "address": "0x0CC0E0",
+   "kind": "rom",
+   "name": "ctl7904_offset_by_speed_limit_low",
+   "comment": "f32: 10 (stock the same). Use: [65FC] > this in 0x03528A ctl7904_offset_by_speed. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_offset_by_speed_limit_low"
+  },
+  {
+   "address": "0x0CC0E4",
+   "kind": "rom",
+   "name": "ctl7904_offset_by_speed_limit_high",
+   "comment": "f32: 30 (stock the same). Use: [65FC] > this in 0x03528A ctl7904_offset_by_speed. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_offset_by_speed_limit_high"
+  },
+  {
+   "address": "0x0CC0E8",
+   "kind": "rom",
+   "name": "rear_o2_side_compare_rear_o2_target_smoothed_margin",
+   "comment": "f32: 0.0048 (stock the same). Use: ([78B8] - this) > [78B4] in 0x0352DE rear_o2_side_compare. [78B8] = rear_o2_target_smoothed, [78B4] = rear_o2_volts_lag_for_side. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_o2_side_compare_rear_o2_target_smoothed_margin"
+  },
+  {
+   "address": "0x0CC0EC",
+   "kind": "rom",
+   "name": "rear_o2_step_direction_value_1",
+   "comment": "f32: 0.995 (stock the same). Use: [78BC] = this in 0x035340 rear_o2_step_direction. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_o2_step_direction_value_1"
+  },
+  {
+   "address": "0x0CC0F0",
+   "kind": "rom",
+   "name": "rear_o2_step_direction_value_2",
+   "comment": "f32: 0.98 (stock the same). Use: [78BC] = this in 0x035340 rear_o2_step_direction. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_o2_step_direction_value_2"
+  },
+  {
+   "address": "0x0CC0F4",
+   "kind": "rom",
+   "name": "rear_o2_step_direction_value_3",
+   "comment": "f32: 0.98 (stock the same). Use: [78BC] = this in 0x035340 rear_o2_step_direction. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_o2_step_direction_value_3"
+  },
+  {
+   "address": "0x0CC0F8",
+   "kind": "rom",
+   "name": "rear_o2_step_direction_value_4",
+   "comment": "f32: 0.98 (stock the same). Use: [78BC] = this in 0x035340 rear_o2_step_direction. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_o2_step_direction_value_4"
+  },
+  {
+   "address": "0x0CC0FC",
+   "kind": "rom",
+   "name": "ctl7904_gain_and_window_select_factor_low",
+   "comment": "f32: -1.25 (stock the same). Use: [78C4] = ((this * table 0AC558) * table 0AC56C) in 0x0353BC ctl7904_gain_and_window_select. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_gain_and_window_select_factor_low"
+  },
+  {
+   "address": "0x0CC100",
+   "kind": "rom",
+   "name": "ctl7904_gain_and_window_select_factor_high",
+   "comment": "f32: 0 (stock the same). Use: [78C4] = ((this * table 0AC580) * table 0AC594) in 0x0353BC ctl7904_gain_and_window_select. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_gain_and_window_select_factor_high"
+  },
+  {
+   "address": "0x0CC104",
+   "kind": "rom",
+   "name": "ctl7904_gain_and_window_select_value_low",
+   "comment": "f32: -0.001 (stock the same). Use: [78C8] = this in 0x0353BC ctl7904_gain_and_window_select. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_gain_and_window_select_value_low"
+  },
+  {
+   "address": "0x0CC108",
+   "kind": "rom",
+   "name": "ctl7904_gain_and_window_select_value_high",
+   "comment": "f32: 0.07 (stock the same). Use: [78D8] = this or 0 in 0x0353BC ctl7904_gain_and_window_select. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "ctl7904_gain_and_window_select_value_high"
+  },
+  {
+   "address": "0x0CC10C",
+   "kind": "rom",
+   "name": "rear_trim_controller_smoothing",
+   "comment": "f32: 0.25 (stock the same). Use: [78EC] = smooth([78E4], [78E8], this) in 0x0355B8 rear_trim_controller. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_controller_smoothing"
+  },
+  {
+   "address": "0x0CC130",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_rear_learn_airflow_limit",
+   "comment": "f32: 8 (stock the same). Use: this > [7958] in 0x0359A4 rear_trim_filter_and_vote. [7958] = rear_learn_airflow. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_rear_learn_airflow_limit"
+  },
+  {
+   "address": "0x0CC134",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_rear_trim_kept_copy_limit_1",
+   "comment": "f32: 0 (stock the same). Use: this > ([7944] - [318C]) in 0x0359A4 rear_trim_filter_and_vote. [7944] = rear_trim_kept_copy, [318C] = ctl7904_centre_rec. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_rear_trim_kept_copy_limit_1"
+  },
+  {
+   "address": "0x0CC138",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_rear_trim_kept_copy_limit_2",
+   "comment": "f32: 0 (stock the same). Use: this > ([7944] - [318C]) in 0x0359A4 rear_trim_filter_and_vote. [7944] = rear_trim_kept_copy, [318C] = ctl7904_centre_rec. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_rear_trim_kept_copy_limit_2"
+  },
+  {
+   "address": "0x0CC13C",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_ctl7904_centre_rec_number_1",
+   "comment": "f32: -0.06 (stock the same). Use: max(([318C] - 0.0005), this) in 0x0359A4 rear_trim_filter_and_vote. [318C] = ctl7904_centre_rec. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_ctl7904_centre_rec_number_1"
+  },
+  {
+   "address": "0x0CC140",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_ctl7904_centre_rec_argument",
+   "comment": "f32: 0.06 (stock the same). Use: argument f4 of 0x035F48: [318C] or min(([318C] + 0.0005), this) in 0x0359A4 rear_trim_filter_and_vote; min(([318C] + 0.0005), this) in 0x0359A4 rear_trim_filter_and_vote. [318C] = ctl7904_centre_rec. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_ctl7904_centre_rec_argument"
+  },
+  {
+   "address": "0x0CC144",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_ctl7904_centre_rec_step_up_1",
+   "comment": "f32: 0.0005 (stock the same). Use: argument f4 of 0x035F48: [318C] or min(([318C] + this), 0.06) in 0x0359A4 rear_trim_filter_and_vote; ([318C] + this) in 0x0359A4 rear_trim_filter_and_vote. [318C] = ctl7904_centre_rec. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_ctl7904_centre_rec_step_up_1"
+  },
+  {
+   "address": "0x0CC148",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_rear_learn_band_low_margin",
+   "comment": "f32: 0 (stock the same). Use: ([797C] + this) > [7944] in 0x0359A4 rear_trim_filter_and_vote. [797C] = rear_learn_band_low, [7944] = rear_trim_kept_copy. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_rear_learn_band_low_margin"
+  },
+  {
+   "address": "0x0CC14C",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_rear_learn_band_high_margin",
+   "comment": "f32: 0 (stock the same). Use: ([7980] + this) > [7944] in 0x0359A4 rear_trim_filter_and_vote. [7980] = rear_learn_band_high, [7944] = rear_trim_kept_copy. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_rear_learn_band_high_margin"
+  },
+  {
+   "address": "0x0CC150",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_ctl7904_centre_rec_step_up_2",
+   "comment": "f32: 0.0005 (stock the same). Use: ([318C] + this) in 0x0359A4 rear_trim_filter_and_vote; min(([318C] + this), 0.05) in 0x0359A4 rear_trim_filter_and_vote. [318C] = ctl7904_centre_rec. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_ctl7904_centre_rec_step_up_2"
+  },
+  {
+   "address": "0x0CC154",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_ctl7904_centre_rec_number_2",
+   "comment": "f32: -0.05 (stock the same). Use: max(([318C] - 0.0005), this) in 0x0359A4 rear_trim_filter_and_vote; limit(([318C] + 0.0005), this to 0) in 0x0359A4 rear_trim_filter_and_vote. [318C] = ctl7904_centre_rec. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_ctl7904_centre_rec_number_2"
+  },
+  {
+   "address": "0x0CC158",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_ctl7904_centre_rec_number_3",
+   "comment": "f32: 0.05 (stock the same). Use: min(([318C] + 0.0005), this) in 0x0359A4 rear_trim_filter_and_vote; limit(([318C] - 0.0005), 0 to this) in 0x0359A4 rear_trim_filter_and_vote. [318C] = ctl7904_centre_rec. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_ctl7904_centre_rec_number_3"
+  },
+  {
+   "address": "0x0CC15C",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_ctl7904_centre_rec_step_up_3",
+   "comment": "f32: 0.0005 (stock the same). Use: ([318C] + this) in 0x0359A4 rear_trim_filter_and_vote; limit(([318C] + this), -0.05 to 0) in 0x0359A4 rear_trim_filter_and_vote. [318C] = ctl7904_centre_rec. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_ctl7904_centre_rec_step_up_3"
+  },
+  {
+   "address": "0x0CC160",
+   "kind": "rom",
+   "name": "rear_trim_filter_and_vote_ctl7904_centre_rec_step_down",
+   "comment": "f32: 0.0005 (stock the same). Use: ([318C] - this) in 0x0359A4 rear_trim_filter_and_vote; limit(([318C] - this), 0 to 0.05) in 0x0359A4 rear_trim_filter_and_vote. [318C] = ctl7904_centre_rec. Read from the bytes only. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_filter_and_vote_ctl7904_centre_rec_step_down"
+  },
+  {
+   "address": "0x0CC164",
+   "kind": "rom",
+   "name": "rear_trim_learn_rear_trim_kept_copy_limit",
+   "comment": "f32: 10 (stock the same). Use: this > [7944] in 0x035DE4 rear_trim_learn_step. [7944] = rear_trim_kept_copy. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_learn_rear_trim_kept_copy_limit"
+  },
+  {
+   "address": "0x0CC168",
+   "kind": "rom",
+   "name": "rear_trim_far_off_count_rear_trim_kept_copy_limit",
+   "comment": "f32: -1 (stock the same). Use: [7944] > this in 0x035E2C rear_trim_far_off_count. [7944] = rear_trim_kept_copy. Seen in a comparison in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "rear_trim_far_off_count_rear_trim_kept_copy_limit"
+  },
+  {
+   "address": "0x0CC5F0",
+   "kind": "rom",
+   "name": "start_history_clear_battery_limit",
+   "comment": "f32: 11 (stock the same). Use: this > [4130] in 0x02F768 start_history_clear. [4130] = battery_voltage. Changing it changes the result in the emulator. (item 865)",
+   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
+   "item": 865,
+   "cluster": "fuel_number_names",
+   "decoded_name": "start_history_clear_battery_limit"
   }
  ]
 }
