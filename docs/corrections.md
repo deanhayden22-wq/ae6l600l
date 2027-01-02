@@ -15914,3 +15914,14 @@ Trace: `disassembly/analysis/revision_history_trace.txt`. Script: `scripts/trace
 * **The last two:** 20.19f less fuel in open loop (factor −0.10 at most), 20.19g cam −4.0° at 2200 rpm and timing +1.1° at 4600.
 * **Use:** when two revisions score differently in the logs, this page says what was really different on the engine.
 * **Full pull up to 20.19d:** in the model the boost runs over the target and P0108 takes the duty away. Do not read the pull column of those rows as the effect of a table.
+
+---
+
+## 686. In 19 hours of logs the car never runs past the end of a map that matters — **ANSWERS plan row 491; 2027-01-01; SINGLE READER; LOGS**
+
+Trace: `disassembly/analysis/table_edges_trace.txt`. Script: `scripts/trace/table_edges.py`.
+
+* **Base timing, fuel, boost target, duty, pedal and plate maps** reach past everything the car did, apart from seconds at torque over 360.
+* **Cam maps** end at 5500 rpm (8 s above). The last column then applies.
+* **Hot air:** "Target Boost Compensation (IAT)" ends at 104 °F with 0. So this table never lowers the boost target in hot air. It only lowers it in cold air under 32 °F (up to 15 %). Timing does come down with heat (item 692).
+* **Load compensation** ends with a row of 0 at 4000 rpm (4300 in 20.19g), so nothing is corrected above.
