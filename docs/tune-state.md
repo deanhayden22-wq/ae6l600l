@@ -1088,9 +1088,10 @@ minute and nothing deeper than -1.4 (19e: 0.43, one -4.2). Not worked: >= 0.4. B
 
 ### 20.19f -> 20.19g — BUILT 2027-01-01, NOT FLASHED
 
-Five edits Dean chose on 2027-01-01, in two steps. The first three: [20.19g tune proposal](https://claude.ai/artifact/Ldpd2xqkKdXZZRE2xgoT4t). The last two: [low-end changes](https://claude.ai/artifact/2bJHPMAfNXjEe5NxCrdsd9).
-**The file was rebuilt the same day under the same name.** Current: sha256 `abdea71803c51d5e`..., "Target Throttle Plate Position Cruise" at 2800 rpm, ratio 0.96 reads **45.0**. Do not flash the first one (sha256 `3e6ba689c612a877`..., same cell 40.2).
-152 bytes differ from 20.19f, all in the cells below plus the checksum (17/17 records valid).
+Eight edits Dean chose on 2027-01-01 and 02, in four steps. The first three: [20.19g tune proposal](https://claude.ai/artifact/Ldpd2xqkKdXZZRE2xgoT4t). The next two: [low-end changes](https://claude.ai/artifact/2bJHPMAfNXjEe5NxCrdsd9). The fans and the fuel after a cut Dean edited in ECUFlash the same evening. The last: [mid-range pedal](https://claude.ai/artifact/RPKKbjZWRxh6PupwiyXnXq).
+**Four files have had this name; flash only the last.** Current: sha256 `2434179d4b430fdb`..., "Requested Torque (Accelerator Pedal) SI-DRIVE Sport" at 3600 rpm x 44 % reads **316.5** and "Extra Fuel After Fuel Cut" reads **7**.
+Replaced, never flashed: `3e6ba689c612a877` ("Target Throttle Plate Position Cruise" at 2800 rpm, ratio 0.96 reads 40.2), `abdea71803c51d5e` (that cell 45.0, extra fuel 15), `0d0d26408a364346` (extra fuel 7, Sport cell 306.5).
+374 bytes differ from 20.19f, all in the cells below plus the checksum (valid).
 
 - **MAF Sensor Scaling**, 4 points (g/s): 2.827 V 71.11 -> 69.40, 3.151 V 106.72 -> 104.60, 3.260 V 122.41 -> 120.20,
   3.520 V 163.45 -> 158.50 (thin evidence).
@@ -1111,6 +1112,35 @@ Added in the second step:
 
 **Score these two:** the pull in the first 0.8 s after a closed pedal (20.19c to f: median 17 degrees on presses past 30 % pedal, 7 knock steps within 1 s in 2,820 presses). The throttle on three or four steady 50 % pedal pulls in
 4th from 2200 to 3300 rpm: logged throttle and boost after 2 s, knock at load 1.3 and up (20.19c to f: 10 steps in 10.8 min at 2200 to 3400 rpm, load 1.3 to 2.4).
+
+Added in the third step (28 bytes against the second file, 4 of them the checksum):
+
+- **Radiator fans earlier**, "Radiator Fan Modes A (ECT)" and "B (ECT)", both now first stage off / on 190.4 / 197.6 °F, second stage off / on 195.8 / 201.2. Was A 195.8 / 203.0 / 201.2 / 206.6 and B (calm cruise, A/C off) 204.8 / 212.0 / 210.2 / 215.6.
+  Why: warm timing starts to fall at 194 °F (item 487), and stopped the coolant was at 203 °F or more 8 % of the warm time. On the move it sits near 178 °F, so the fans should still shut off.
+- **"Extra Fuel After Fuel Cut"** (`0x0CC410`, items 220 and 489) 15 -> 7 %, all four cells. Commanded AFR just after a cut 12.68 -> 13.62 (emulated on this file); closed loop comes back no sooner.
+
+**Score these two:** the fans must shut off at a warm idle with the A/C off, near 190 °F. Wideband half a second after the fuel returns from a cut: about 14.2 to 14.7 expected (estimate; 13.2 to 13.7 before). Leaner than 15.5 after one second: back to 15 %.
+The tip-in timing and this fuel both act as the pedal comes back down. If that moment gets worse, put the fuel back first.
+
+Added in the fourth step (206 bytes against the third file, checksum included):
+
+- **"Requested Torque (Accelerator Pedal)", SI-DRIVE Sport, Sport Sharp and Intelligent**, 31 cells each, kept identical:
+
+  | rpm | 37 % pedal | 44 % | 52 % | 58 % | 64.3 % |
+  |---|---|---|---|---|---|
+  | 2800 | 298.0 -> 301.8 | 308.0 -> 313.0 | 312.5 -> 317.2 | 315.0 -> 318.8 | 317.7 -> 320.4 |
+  | 3200 | 297.0 -> 302.9 | 307.0 -> 316.4 | 311.5 -> 319.2 | 316.0 -> 321.7 | 319.0 -> 323.4 |
+  | 3600 | 296.0 -> 303.4 | 306.5 -> 316.5 | 310.6 -> 320.7 | 315.0 -> 323.5 | 319.0 -> 324.8 |
+  | 4000 | 295.0 -> 302.5 | 306.0 -> 315.5 | 309.8 -> 319.3 | 314.0 -> 321.9 | 319.0 -> 323.9 |
+  | 4400 | 290.7 -> 299.3 | 304.6 -> 314.6 | 308.4 -> 318.6 | 313.5 -> 321.0 | 318.7 -> 323.3 |
+  | 4800 | 287.0 -> 291.6 | 303.0 -> 308.2 | 306.7 -> 311.9 | 312.0 -> 316.3 | 318.0 -> 319.8 |
+
+  and 3600 rpm x 71.4 % 325.0 -> 325.7.
+- **Target Throttle Plate Position, Cruise and Non-Cruise**, 4 cells each: 3600 rpm x ratio 0.78 / 0.86 = 21.5 / 25.4 (was 20.5 / 24.4), 4000 = 22.1 / 25.5 (was 21.1 / 24.9). Evens out a step at 25 to 27 % pedal.
+- **Why:** Dean wants more mid-range from the pedal. In the emulator, 37 to 64 % pedal opens the throttle about 3 points more at 2800 rpm, 4 to 7 at 3600 and 4400, 2 to 3 at 4800. No change at full pedal.
+  Boost target up to 0.9 psi higher at the same pedal, timing up to 1.3 degrees lower and the commanded AFR up to 0.25 richer, because the load is higher.
+
+**Score this one:** knock at 3000 to 3800 rpm, load 2.0 to 3.3, on FBKC and FLKC. 20.19c to f: 4 steps in 43 s (3 of them on the 12-9 log); 20.18 to 20.19b: 3 in 219 s. If it knocks there, put these 31 cells back first.
 
 ### Owner notes after batch 6 (2026-11-29)
 

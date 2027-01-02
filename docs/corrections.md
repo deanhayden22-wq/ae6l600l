@@ -15014,7 +15014,7 @@ Trace: `disassembly/analysis/batch_60_answers_trace.txt`. Check: `scripts/trace/
 * **Timing, injector time and load** are those of 20.19f all the way. The program does not look at the cam for any of them.
 * **No latch and no code.** The program acts when the cam is 2.56° or more short for 7 s (item 140). Here it is under that, and for a fraction of a second.
 * **Air:** 4° of cam is worth about 0.5 % more air (inferred from item 611, which measured 3° and 9.5°). That cannot be felt.
-* **The rebuilt 20.19g** (the file in `rom/` now) has the same cam as the first build and gives the same full pedal result. Its softer tip-in timing and its extra throttle at 40 to 75 % pedal were not part of these runs.
+* **The rebuilt 20.19g** (commit a21d01e; the file in `rom/` now also has other fan temperatures, less fuel after a cut and a new mid-range pedal map) has the same cam as the first build and gives the same full pedal result. Its softer tip-in timing and its extra throttle at 40 to 75 % pedal were not part of these runs.
 * **The cam's own speed is a model,** 150 degrees a second, in 1st and 2nd gear also 20. The logs of item 476 show this car's cam within about 0.25 s of its target.
 * **First run failed one check:** the two files were given the same sensor voltage, and 20.19g's airflow curve is lower at 2.83 V. With the same airflow the difference is gone.
 

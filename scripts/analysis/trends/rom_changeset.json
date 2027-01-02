@@ -1328,22 +1328,29 @@
       "after_rev": "20.19g",
       "before_bin": "AE5L600L 20g rev 20.19f.bin",
       "after_bin": "AE5L600L 20g rev 20.19g.bin",
-      "n_diff_bytes": 152,
-      "n_runs": 35,
+      "n_diff_bytes": 374,
+      "n_runs": 61,
       "tables": [
         {
+          "name": "Sport Pedal Map",
+          "n_runs": 6,
+          "n_bytes": 62,
+          "addr_min": 1022594,
+          "addr_max": 1022754
+        },
+        {
           "name": "Target Throttle Plate Position Cruise",
-          "n_runs": 3,
-          "n_bytes": 24,
+          "n_runs": 5,
+          "n_bytes": 32,
           "addr_min": 1020058,
-          "addr_max": 1020130
+          "addr_max": 1020186
         },
         {
           "name": "Target Throttle Plate Position Non-Cruise",
-          "n_runs": 3,
-          "n_bytes": 24,
+          "n_runs": 5,
+          "n_bytes": 32,
           "addr_min": 1020698,
-          "addr_max": 1020770
+          "addr_max": 1020826
         },
         {
           "name": "AVCS Intake Cruise",
@@ -1410,10 +1417,10 @@
         },
         {
           "name": "(unknown region)",
-          "n_runs": 1,
-          "n_bytes": 4,
-          "addr_min": 1047516,
-          "addr_max": 1047520
+          "n_runs": 17,
+          "n_bytes": 181,
+          "addr_min": 836624,
+          "addr_max": 1047544
         }
       ]
     }

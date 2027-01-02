@@ -326,7 +326,7 @@ its status. Two worth carrying in your head:
   RQTQ below the pedal map (`[5FB5]`, `[8C58]`); a target of 0 also cuts six firings of eight (`[7D10]`). Log `0xFFFF5FB5` before
   blaming a map for an RQTQ drop at steady pedal.
 - **After every fuel cut the ECU holds closed loop off and adds 15 % fuel** (item 220): counter `[7464]`, up to 144 firings (about 0.95 s
-  with the throttle open), term `[7BCC]` = 0.15 (`0x0CC410`..`0x0CC41C`) until the rear sensor goes rich. A logged FFB of 12.67 just
+  with the throttle open), term `[7BCC]` = 0.15, 0.07 in 20.19g (`0x0CC410`..`0x0CC41C`) until the rear sensor goes rich. A logged FFB of 12.67 just
   after a cut is this, not a lean-out or tip-in. The full closed-loop condition list is in that item.
 - **`[77D8]` HAS a writer** (item 152, correcting item 83): `0x033A22` sets −0.06 into the closed-loop target after a lean
   episode (lagged front lambda > 1.18) while `[43FC]` < 0.25, for up to 15 s, ECT ≥ 70. `[7868]` is "engine stopped", `[7830]` ECT.
