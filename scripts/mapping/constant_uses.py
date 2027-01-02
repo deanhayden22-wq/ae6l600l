@@ -58,13 +58,25 @@ def seeds():
         SEED[t] = {r: next(iter(v)) if len(v) == 1 and '?' not in next(iter(v)).t and next(iter(v)).s is None and len(next(iter(v)).t) < 60 else V(f'argument {r}') for r, v in rs.items()}
 
 
+def either(t):
+    """the alternatives of a text, split at ' or ' outside brackets"""
+    o, d, i = [''], 0, 0
+    while i < len(t):
+        if not d and t.startswith(' or ', i): o.append(''); i += 4; continue
+        d += (t[i] in '([') - (t[i] in ')]'); o[-1] += t[i]; i += 1
+    return o
+
+
+def W(t): return f'({t})' if len(either(t)) > 1 else t          # a * (b or c), not a * b or c (item 1830)
+
+
 def join(a, b):
     """two paths meet: the same value, or 'a or b' when a number of the calibration is involved"""
     if a == b: return a
     if not b or not (a.k or b.k) or a.s is not None or b.s is not None: return None
-    p = a.t.split(' or ')
-    if all(x in p for x in b.t.split(' or ')): return a if a.k >= b.k else None
-    return V(' or '.join(p + [x for x in b.t.split(' or ') if x not in p]), a.k | b.k) if len(a.t) + len(b.t) < 100 else None
+    p = either(a.t)
+    if all(x in p for x in either(b.t)): return a if a.k >= b.k else None
+    return V(' or '.join(p + [x for x in either(b.t) if x not in p]), a.k | b.k) if len(a.t) + len(b.t) < 100 else None
 
 
 def walk(lo, hi, out):
@@ -72,6 +84,12 @@ def walk(lo, hi, out):
     steps = 0
     def rec(pc, kind, text, ks):
         for k in ks: out.setdefault(k, {})[(lo, pc, kind)] = text
+    def lost(pc, ks=(), kind='store'):
+        """a store or return met before with a number in it is met again with a value that could not be followed: both happen (item 1830)"""
+        for k, d in out.items():
+            t = d.get((lo, pc, kind))
+            if t and k not in ks and not t.endswith(' or ?'): d[(lo, pc, kind)] = t + ' or ?'
+    rec.lost = lost
     while work and steps < 40000:
         pc, R, M, G = work.pop()
         R, M = dict(R), dict(M)
@@ -106,6 +124,7 @@ def walk(lo, hi, out):
                 if op == 'jmp': call(pc, target, R, M, rec)
                 if op == 'rts' and 'r0' in R and R['r0'].k: rec(pc, 'return', f'returns {R["r0"].t}', R['r0'].k)
                 if op == 'rts' and 'fr0' in R and R['fr0'].k: rec(pc, 'return', f'returns {R["fr0"].t}', R['fr0'].k)
+                if op == 'rts': lost(pc, frozenset().union(*(R[x].k for x in ('r0', 'fr0') if x in R)), 'return')
                 break
             pc += 2
 
@@ -119,11 +138,13 @@ def call(pc, t, R, M, rec):
     if t in STORE:
         d, v = A[STORE[t][0]], A[STORE[t][1]]
         if v.k: rec(pc, 'store', f'{ram(d.n) if d.n else "a cell"} = {v.t}', v.k)
+        rec.lost(pc, v.k)
     elif t in HELP:
         f, reg = HELP[t]
         used = [A[x] for x in re.findall(r'\{(\w\d)\}', f)]
         a = {k: (ram(v.n) if v.n and v.n >= 0xFFFF0000 else v.t) for k, v in A.items()}
         k = frozenset().union(*(v.k for v in used))
+        if f[0] != '{' and f[0] in '(|': a = {k: W(t) for k, t in a.items()}
         v = V(f.format(**a), k)
         if k: rec(pc, 'part', v.t, k)
         if len(v.t) > 120: v = V('...', k)
@@ -190,7 +211,9 @@ def one(pc, op, arg, R, M, G, rec):
             if isinstance(e, tuple):
                 if v: M[e[1]] = v
                 else: M.pop(e[1], None)
-            elif v and v.k: rec(pc, 'store', f'{ram(e) if e and e >= 0xFFFF0000 else "a cell"} = {v.t}', v.k)
+            else:
+                if v and v.k: rec(pc, 'store', f'{ram(e) if e and e >= 0xFFFF0000 else "a cell"} = {v.t}', v.k)
+                rec.lost(pc, v.k if v else ())
             return G
         put(dst, g(src)); return G
     if op in ('extu.b', 'extu.w', 'exts.b', 'exts.w'):
@@ -206,22 +229,22 @@ def one(pc, op, arg, R, M, G, rec):
     if op in ('fadd', 'fsub', 'fmul', 'fdiv', 'add', 'sub', 'mulu.w', 'muls.w', 'mul.l'):
         if op == 'add' and a[0][0] == '#':
             b, i = g(a[1]), int(a[0][1:])
-            put(a[1], None if not b else V('sp', s=b.s + i) if b.s is not None else num(b.n + i) if b.n is not None else V(f'({b.t} + {i})', b.k)); return G
+            put(a[1], None if not b else V('sp', s=b.s + i) if b.s is not None else num(b.n + i) if b.n is not None else V(f'({W(b.t)} + {i})', b.k)); return G
         x, y = g(a[0]) or V('?'), g(a[1]) or V('?')
         if op in ('add', 'sub') and x.n is not None and y.n is not None: put(a[1], num(y.n + (x.n if op == 'add' else -x.n))); return G
-        t = f'({y.t} {dict(fadd="+", fsub="-", fmul="*", fdiv="/", add="+", sub="-").get(op, "*")} {x.t})'; k = x.k | y.k
+        t = f'({W(y.t)} {dict(fadd="+", fsub="-", fmul="*", fdiv="/", add="+", sub="-").get(op, "*")} {W(x.t)})'; k = x.k | y.k
         if k: rec(pc, 'part', t, k)
         v = V(t if len(t) < 120 else '...', k)
         if op.startswith('mul'): R['macl'] = v
         else: put(a[1], v)
         return G
     if op == 'fmac':
-        x, y, z = g('fr0') or V('?'), g(a[1]) or V('?'), g(a[2]) or V('?'); k = x.k | y.k | z.k; t = f'({z.t} + {x.t} * {y.t})'
+        x, y, z = g('fr0') or V('?'), g(a[1]) or V('?'), g(a[2]) or V('?'); k = x.k | y.k | z.k; t = f'({W(z.t)} + {W(x.t)} * {W(y.t)})'
         if k: rec(pc, 'part', t, k)
         put(a[2], V(t if len(t) < 120 else '...', k)); return G
     if op == 'fldi0': put(a[0], V('0', n=None)); return G
     if op == 'fldi1': put(a[0], V('1')); return G
-    if op == 'fneg': v = g(a[0]); put(a[0], V('-' + v.t, v.k) if v else None); return G
+    if op == 'fneg': v = g(a[0]); put(a[0], V('-' + W(v.t), v.k) if v else None); return G
     if op == 'fabs': v = g(a[0]); put(a[0], V('|' + v.t + '|', v.k) if v else None); return G
     if op == 'sts' and a[0] in ('macl', 'fpul') or op == 'fsts': put(a[1], R.get(a[0])); return G
     if op == 'lds' and a[1] == 'fpul' or op == 'flds': put('fpul', g(a[0])); return G
@@ -329,7 +352,8 @@ def page(p):
     note = old.split('<!-- notes -->')[1] if old.count('<!-- notes -->') == 2 else '\n(no notes yet)\n'
     L = [f'# Numbers no definition names: {title}', '', f'{len(R)} single numbers read by the code at `0x{lo:06X}`..`0x{hi - 1:06X}`. Made by `scripts/mapping/constant_uses.py --doc`; only the notes are written by hand.', '',
          '* The use is read from the bytes. It says what is compared or multiplied with what, not whether that path is ever taken.',
-         '* "it" is the number of the row. `[6624]` is the RAM cell `0xFFFF6624`. "?" is a value the tool could not follow.',
+         '* "it" is the number of the row. `[6624]` is the RAM cell `0xFFFF6624`. "?" is a value the tool could not follow; "or ?" at the end: on another path something else is stored there.',
+         '* "[cell] = **it**" can be a store or the question "is it equal?"; both are written alike.',
          '* Nothing here is a recommendation to edit. No number in this list has been tried on the car.', '', '<!-- notes -->' + note + '<!-- notes -->', '', '| Address | Name | Type | Stock | 20.19c | Use | Function |', '|---|---|---|---|---|---|---|']
     cells = set()
     for a, ty, s, v, txt in R:

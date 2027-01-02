@@ -1,9 +1,10 @@
 # Numbers no definition names: Timing and knock
 
-289 single numbers read by the code at `0x040000`..`0x046FFF`. Made by `scripts/mapping/constant_uses.py --doc`; only the notes are written by hand.
+296 single numbers read by the code at `0x040000`..`0x046FFF`. Made by `scripts/mapping/constant_uses.py --doc`; only the notes are written by hand.
 
 * The use is read from the bytes. It says what is compared or multiplied with what, not whether that path is ever taken.
-* "it" is the number of the row. `[6624]` is the RAM cell `0xFFFF6624`. "?" is a value the tool could not follow.
+* "it" is the number of the row. `[6624]` is the RAM cell `0xFFFF6624`. "?" is a value the tool could not follow; "or ?" at the end: on another path something else is stored there.
+* "[cell] = **it**" can be a store or the question "is it equal?"; both are written alike.
 * Nothing here is a recommendation to edit. No number in this list has been tried on the car.
 
 <!-- notes -->
@@ -93,6 +94,13 @@
 | `0x0D29EA` | knock_probe_retard_knock_probe_pedal_count_limit_2 | u16 | 200 | same | [8226] >= 200 or **it** | `0x045354` knock_probe_retard_ramp |
 | `0x0D29EC` | knock_probe_retard_limit | u16 | 0 | same | ? >= **it** | `0x045354` knock_probe_retard_ramp |
 | `0x0D29F0` | flkc_alternate_step_flag_flkc_steps_in_large_step_limit | u16 | 0 | same | [8296] >= **it** | `0x0469A4` flkc_alternate_step_flag |
+| `0x0D2A0C` | cal_Map_Switching_Requested_Torque_Ratio_Threshold | f32 | 0.879806 | same | **it** > [62F8] | `0x04346E` low_pulse_timing_count_step |
+| `0x0D2A1C` | cal_Map_Switching_IAT_Threshold | f32 | 80 | same | **it** > [6350] | `0x04346E` low_pulse_timing_count_step |
+| `0x0D2AE8` | cal_Timing_Blend_Lookup_Input_Threshold | f32 | 10 | same | [7F20] = **it** | `0x0402D6` coast_timing_start |
+| `0x0D2B08` | cal_Timing_Blend_Correction_Threshold | f32 | 44 | same | **it** > ([7F5C] - [7F58]) | `0x04004A` base_timing_map_blend |
+| `0x0D2B0C` | cal_Timing_Blend_Half_Ratio_Map_Ratio_E42 | f32 | 0.5 | same | [7F48] = (([7F5C] + [7F58]) * 0.5) or smooth([7F58], [7F48], **it**) or ? | `0x04004A` base_timing_map_blend |
+| `0x0D2B10` | delayed_map_rpm_limit_zero | f32 | 0 | same | 6000 or **it** > [6624] | `0x04004A` base_timing_map_blend |
+| `0x0D2B14` | cal_Timing_Blend_RPM_Limit | f32 | 6000 | same | **it** or 0 > [6624] | `0x04004A` base_timing_map_blend |
 | `0x0D2B20` | idle_speed_timing_idle_speed_target_final_margin | f32 | 0 | same | ([895C] + **it**) > [6624] | `0x040528` idle_speed_timing_calc |
 | `0x0D2B28` | idle_speed_timing_rpm_limit_1 | f32 | 2300 | same | [6624] > **it** | `0x040528` idle_speed_timing_calc |
 | `0x0D2B2C` | idle_speed_timing_limit_low | f32 | 14 | same | **it** > [65FC] | `0x040528` idle_speed_timing_calc |
@@ -106,27 +114,27 @@
 | `0x0D2B4C` | cold_start_retard_speed_limit_1 | f32 | 510 | same | **it** > [65FC] | `0x0410D4` cold_start_retard_ramp |
 | `0x0D2B50` | cold_start_retard_idle_speed_target_final_margin_1 | f32 | 100 | same | ([895C] + **it**) > [6624] | `0x0410D4` cold_start_retard_ramp |
 | `0x0D2B54` | cold_start_retard_rpm_change_limit | f32 | 4.68 | same | **it** > [6634] | `0x0410D4` cold_start_retard_ramp |
-| `0x0D2B58` | cold_start_retard_idle_speed_target_final_margin_2 | f32 | 0 | same | ([895C] + **it**) or ([895C] + **it** or 0) > [6624] | `0x0410D4` cold_start_retard_ramp |
-| `0x0D2B5C` | cold_start_retard_idle_speed_target_final_limit_1 | f32 | 0 | same | ([895C] + 0) or ([895C] + 0 or **it**) > [6624] | `0x0410D4` cold_start_retard_ramp |
-| `0x0D2B60` | cold_start_retard_idle_speed_target_final_margin_3 | f32 | -100 | same | ([895C] + **it**) or ([895C] + **it** or -100) > [6624] | `0x0410D4` cold_start_retard_ramp |
-| `0x0D2B64` | cold_start_retard_idle_speed_target_final_limit_2 | f32 | -100 | same | ([895C] + -100) or ([895C] + -100 or **it**) > [6624] | `0x0410D4` cold_start_retard_ramp |
-| `0x0D2B7C` | cold_start_retard_idle_speed_target_final_margin_4 | f32 | 7000 | same | ([895C] + **it**) or ([895C] + **it** or 7000) > [6624] | `0x0410D4` cold_start_retard_ramp |
-| `0x0D2B80` | cold_start_retard_idle_speed_target_final_limit_3 | f32 | 7000 | same | ([895C] + 7000) or ([895C] + 7000 or **it**) > [6624] | `0x0410D4` cold_start_retard_ramp |
+| `0x0D2B58` | cold_start_retard_idle_speed_target_final_margin_2 | f32 | 0 | same | ([895C] + **it**) or ([895C] + (**it** or 0)) > [6624] | `0x0410D4` cold_start_retard_ramp |
+| `0x0D2B5C` | cold_start_retard_idle_speed_target_final_limit_1 | f32 | 0 | same | ([895C] + 0) or ([895C] + (0 or **it**)) > [6624] | `0x0410D4` cold_start_retard_ramp |
+| `0x0D2B60` | cold_start_retard_idle_speed_target_final_margin_3 | f32 | -100 | same | ([895C] + **it**) or ([895C] + (**it** or -100)) > [6624] | `0x0410D4` cold_start_retard_ramp |
+| `0x0D2B64` | cold_start_retard_idle_speed_target_final_limit_2 | f32 | -100 | same | ([895C] + -100) or ([895C] + (-100 or **it**)) > [6624] | `0x0410D4` cold_start_retard_ramp |
+| `0x0D2B7C` | cold_start_retard_idle_speed_target_final_margin_4 | f32 | 7000 | same | ([895C] + **it**) or ([895C] + (**it** or 7000)) > [6624] | `0x0410D4` cold_start_retard_ramp |
+| `0x0D2B80` | cold_start_retard_idle_speed_target_final_limit_3 | f32 | 7000 | same | ([895C] + 7000) or ([895C] + (7000 or **it**)) > [6624] | `0x0410D4` cold_start_retard_ramp |
 | `0x0D2B84` | timing_integrator_bound_factors_cold_retard_cruise_factor_smoothing_1 | f32 | 1 | same | [7FB0] = smooth([7FB4], [7FB0], **it**) | `0x040AF6` timing_integrator_bound_factors |
 | `0x0D2B88` | timing_integrator_bound_factors_cold_retard_cruise_factor_smoothing_2 | f32 | 1 | same | [7FB0] = smooth([7FB4], [7FB0], **it**) | `0x040AF6` timing_integrator_bound_factors |
 | `0x0D2B8C` | timing_integrator_bound_factors_cold_retard_cruise_factor_smoothing_3 | f32 | 1 | same | [7FB0] = smooth([7FB4], [7FB0], **it**) | `0x040AF6` timing_integrator_bound_factors |
 | `0x0D2B90` | timing_integrator_bound_factors_cold_retard_cruise_factor_smoothing_4 | f32 | 1 | same | [7FB0] = smooth([7FB4], [7FB0], **it**) | `0x040AF6` timing_integrator_bound_factors |
-| `0x0D2B9C` | cold_retard_upper_limit_integ_hi_factor | f32 | 0 | same | [7FC0] = ((((([7FB8] * [7FB0]) * [7FC4]) * [7FD4]) * 0.01) * **it**) | `0x041030` cold_retard_upper_limit |
-| `0x0D2BA0` | cold_start_retard_idle_speed_target_final_limit_4 | f32 | -300 | same | ([895C] + -200) or ([895C] + -200 or **it**) > [6624] | `0x0410D4` cold_start_retard_ramp |
-| `0x0D2BA4` | cold_start_retard_idle_speed_target_final_limit_5 | f32 | -100 | same | ([895C] + -100) or ([895C] + -100 or **it**) > [6624] | `0x0410D4` cold_start_retard_ramp |
+| `0x0D2B9C` | cold_retard_upper_limit_integ_hi_factor | f32 | 0 | same | [7FC0] = ((((([7FB8] * [7FB0]) * [7FC4]) * [7FD4]) * 0.01) * **it**) or ? | `0x041030` cold_retard_upper_limit |
+| `0x0D2BA0` | cold_start_retard_idle_speed_target_final_limit_4 | f32 | -300 | same | ([895C] + -200) or ([895C] + (-200 or **it**)) > [6624] | `0x0410D4` cold_start_retard_ramp |
+| `0x0D2BA4` | cold_start_retard_idle_speed_target_final_limit_5 | f32 | -100 | same | ([895C] + -100) or ([895C] + (-100 or **it**)) > [6624] | `0x0410D4` cold_start_retard_ramp |
 | `0x0D2BA8` | cold_start_retard_speed_limit_2 | f32 | 510 | same | **it** > [65FC] | `0x0410D4` cold_start_retard_ramp |
 | `0x0D2BAC` | cold_start_retard_step_down_1 | f32 | 0.015 | same | ([7FBC] - **it**) | `0x0410D4` cold_start_retard_ramp |
 | `0x0D2BB0` | cold_start_retard_step_down_2 | f32 | 0.7 | same | ([7FBC] - **it**) | `0x0410D4` cold_start_retard_ramp |
 | `0x0D2BB4` | cold_start_retard_step_down_3 | f32 | 0.015 | same | ([7FBC] - **it**) | `0x0410D4` cold_start_retard_ramp |
 | `0x0D2BB8` | cold_start_retard_step_down_4 | f32 | 1 | same | ([7FBC] - **it**)<br>limit(([7FBC] - 1) or ([7FBC] - **it**), 0 to [7FC0]) | `0x0410D4` cold_start_retard_ramp |
-| `0x0D2BBC` | cold_start_retard_idle_speed_target_final_margin_5 | f32 | -200 | same | ([895C] + **it**) or ([895C] + **it** or -300) > [6624] | `0x0410D4` cold_start_retard_ramp |
-| `0x0D2BC0` | cold_start_retard_idle_speed_target_final_margin_6 | f32 | -100 | same | ([895C] + **it**) or ([895C] + **it** or -100) > [6624] | `0x0410D4` cold_start_retard_ramp |
-| `0x0D2BC4` | cold_start_retard_step_down_5 | f32 | 1 | same | [7FBC] = limit(([7FBC] - **it**), 0 to [7FC0]) | `0x0410D4` cold_start_retard_ramp |
+| `0x0D2BBC` | cold_start_retard_idle_speed_target_final_margin_5 | f32 | -200 | same | ([895C] + **it**) or ([895C] + (**it** or -300)) > [6624] | `0x0410D4` cold_start_retard_ramp |
+| `0x0D2BC0` | cold_start_retard_idle_speed_target_final_margin_6 | f32 | -100 | same | ([895C] + **it**) or ([895C] + (**it** or -100)) > [6624] | `0x0410D4` cold_start_retard_ramp |
+| `0x0D2BC4` | cold_start_retard_step_down_5 | f32 | 1 | same | [7FBC] = limit(([7FBC] - **it**), 0 to [7FC0]) or ? | `0x0410D4` cold_start_retard_ramp |
 | `0x0D2BC8` | cold_start_retard_step_down_6 | f32 | 0.7 | same | ([7FBC] - **it**) | `0x0410D4` cold_start_retard_ramp |
 | `0x0D2BCC` | cold_start_retard_step_down_7 | f32 | 0.015 | same | ([7FBC] - **it**) | `0x0410D4` cold_start_retard_ramp |
 | `0x0D2BD0` | cold_start_retard_step_down_8 | f32 | 0.015 | same | ([7FBC] - **it**) | `0x0410D4` cold_start_retard_ramp |
@@ -138,14 +146,14 @@
 | `0x0D2BEC` | timing_integrator_bound_factors_speed_limit | f32 | 1000 | same | **it** > [65FC] | `0x040AF6` timing_integrator_bound_factors |
 | `0x0D2BF0` | ramp_8000_speed_min | f32 | 4 | same | **it** > [65FC] | `0x0415B8` ol_timing_retard_ramp_step |
 | `0x0D2BF4` | ramp_8000_step_up | f32 | 0.7 | same | ([8004] + **it**)<br>min(([8004] + **it**), ((([8018] * table 0AE488) * table 0ADDE0) * [8008])) | `0x0415B8` ol_timing_retard_ramp_step |
-| `0x0D2BF8` | ramp_8000_step_down | f32 | 0.02 | same | ([8004] - 0.02 or **it**)<br>max(([8004] - 0.02) or ([8004] - 0.02 or **it**), 0) | `0x0415B8` ol_timing_retard_ramp_step |
+| `0x0D2BF8` | ramp_8000_step_down | f32 | 0.02 | same | ([8004] - (0.02 or **it**))<br>max(([8004] - 0.02) or ([8004] - (0.02 or **it**)), 0) | `0x0415B8` ol_timing_retard_ramp_step |
 | `0x0D2BFC` | ol_timing_retard_ramp_step_up | f32 | 0.7 | same | ([8004] + **it**)<br>min(([8004] + **it**), (([8018] * table 0AE4DC) * table 0ADDF4)) | `0x0415B8` ol_timing_retard_ramp_step |
-| `0x0D2C00` | ol_timing_retard_ramp_step_down | f32 | 0.02 | same | ([8004] - **it** or 0.02)<br>max(([8004] - **it**) or ([8004] - **it** or 0.02), 0) | `0x0415B8` ol_timing_retard_ramp_step |
+| `0x0D2C00` | ol_timing_retard_ramp_step_down | f32 | 0.02 | same | ([8004] - (**it** or 0.02))<br>max(([8004] - **it**) or ([8004] - (**it** or 0.02)), 0) | `0x0415B8` ol_timing_retard_ramp_step |
 | `0x0D2C04` | enrich_timing_factor_enrichment_for_timing_held_step_down | f32 | 0.003 | same | [800C] = max(([800C] - **it**), [8010]) | `0x0418AC` enrich_timing_factor |
 | `0x0D2C08` | cut_exit_retard_rpm_rate_limit | f32 | -20 | same | **it** > [6634] | `0x041BE4` cut_exit_retard_calc |
 | `0x0D2C0C` | cut_exit_retard_rpm_gate_zero | f32 | 0 | same | **it** > [6624] | `0x041BE4` cut_exit_retard_calc |
-| `0x0D2C10` | cut_exit_retard_cut_exit_retard_state_step_up | f32 | 0.7 | same | [8020] = min((([8020] + **it**) * 1), 0) | `0x041BE4` cut_exit_retard_calc |
-| `0x0D2C14` | cut_exit_retard_cut_exit_retard_state_factor | f32 | 1 | same | [8020] = min((([8020] + 0.7) * **it**), 0) | `0x041BE4` cut_exit_retard_calc |
+| `0x0D2C10` | cut_exit_retard_cut_exit_retard_state_step_up | f32 | 0.7 | same | [8020] = min((([8020] + **it**) * 1), 0) or ? | `0x041BE4` cut_exit_retard_calc |
+| `0x0D2C14` | cut_exit_retard_cut_exit_retard_state_factor | f32 | 1 | same | [8020] = min((([8020] + 0.7) * **it**), 0) or ? | `0x041BE4` cut_exit_retard_calc |
 | `0x0D2C18` | overrun_term_gate_coolant_limit | f32 | 200 | same | [6350] > **it** | `0x041A02` overrun_term_gate |
 | `0x0D2C1C` | overrun_term_gate_load_limit | f32 | 0 | same | **it** > [63F8] | `0x041A02` overrun_term_gate |
 | `0x0D2C20` | overrun_term_gate_rpm_limit | f32 | 0 | same | **it** > [6624] | `0x041A02` overrun_term_gate |
@@ -179,9 +187,7 @@
 | `0x0D2C90` | tip_in_pull_run_tip_in_timing_pull_value | f32 | 0 | same | [805C] = **it** | `0x042506` tip_in_pull_run |
 | `0x0D2C94` | tip_in_pull_run_rpm_limit | f32 | 3000 | same | **it** > [6624] | `0x042506` tip_in_pull_run |
 | `0x0D2C98` | tip_in_timing_factor_tip_in_pull_factor_one_value_1 | f32 | 1 | same | [8068] = **it** or 1 | `0x04248C` tip_in_timing_factor_calc |
-| `0x0D2C9C` | tip_in_timing_factor_tip_in_pull_factor_one_value_2 | f32 | 1 | same | [8068] = 1 or **it** | `0x04248C` tip_in_timing_factor_calc |
 | `0x0D2CA0` | tip_in_timing_factor_tip_in_pull_factor_one_value_3 | f32 | 1 | same | [8068] = **it** or 1 | `0x04248C` tip_in_timing_factor_calc |
-| `0x0D2CA4` | tip_in_timing_factor_tip_in_pull_factor_one_value_4 | f32 | 1 | same | [8068] = 1 or **it** | `0x04248C` tip_in_timing_factor_calc |
 | `0x0D2CA8` | timing_pull_let_down_timing_pull_high_input_value | f32 | 0 | same | [8084] = **it** | `0x042A32` timing_pull_let_down |
 | `0x0D2CAC` | timing_pull_let_down_timing_pull_high_input_step_down | f32 | 10 | same | [8084] = max(([8084] - **it**), 0) | `0x042A32` timing_pull_let_down |
 | `0x0D2CB0` | idle_balance_timing_rpm_max | f32 | 850 | same | **it** > [6624] | `0x042A78` idle_balance_timing_gate |
@@ -190,15 +196,15 @@
 | `0x0D2CBC` | idle_balance_timing_kept_share | f32 | 0.75 | same | a cell = (? * **it**) | `0x042B90` idle_balance_timing_trims |
 | `0x0D2CC0` | idle_balance_timing_start_rpm_limit | f32 | 1000 | same | **it** > [6624] | `0x042D20` idle_balance_timing_start |
 | `0x0D2CC4` | idle_balance_timing_start_load_limit | f32 | 0.5 | same | **it** > [63F8] | `0x042D20` idle_balance_timing_start |
-| `0x0D2CC8` | idle_balance_timing_min | f32 | -4.5 | same | [8088] = limit([320C], **it** to 4) | `0x042D54` idle_balance_timing_update |
-| `0x0D2CCC` | idle_balance_timing_max | f32 | 4 | same | [8088] = limit([320C], -4.5 to **it**) | `0x042D54` idle_balance_timing_update |
-| `0x0D2CD0` | settling_timing_term_timing_term_settles_at_zero_step_down | f32 | 0.5 | same | [80B4] = max(([80B4] - **it**), table 0AE514)<br>returns max(([80B4] - **it**), table 0AE514) | `0x042ED8` settling_timing_term |
+| `0x0D2CC8` | idle_balance_timing_min | f32 | -4.5 | same | [8088] = limit([320C], **it** to 4) or ? | `0x042D54` idle_balance_timing_update |
+| `0x0D2CCC` | idle_balance_timing_max | f32 | 4 | same | [8088] = limit([320C], -4.5 to **it**) or ? | `0x042D54` idle_balance_timing_update |
+| `0x0D2CD0` | settling_timing_term_timing_term_settles_at_zero_step_down | f32 | 0.5 | same | [80B4] = max(([80B4] - **it**), table 0AE514) or ?<br>returns max(([80B4] - **it**), table 0AE514) or ? | `0x042ED8` settling_timing_term |
 | `0x0D2CD4` | term_80B4_step_up | f32 | 0.01 | same | ([80B4] + **it**)<br>min(([80B4] + **it**), 0) | `0x042ED8` settling_timing_term |
 | `0x0D2CDC` | timing_learned_advance_term_step_up | f32 | 1 | same | min(([80B8] + **it**), (min(([8258] - [8260]), 1) + [80BC]))<br>([80B8] + **it**) | `0x042F48` timing_learned_advance_term_update |
-| `0x0D2CE0` | learned_advance_80B8_step | f32 | 0.1 | same | [322C] = limit(max(([80B8] - **it**), 0), 0 to 3)<br>[80B8] = max(([80B8] - **it**), 0) or [322C] | `0x042F48` timing_learned_advance_term_update |
+| `0x0D2CE0` | learned_advance_80B8_step | f32 | 0.1 | same | [322C] = limit(max(([80B8] - **it**), 0), 0 to 3) or ?<br>[80B8] = max(([80B8] - **it**), 0) or [322C] or ? | `0x042F48` timing_learned_advance_term_update |
 | `0x0D2CE4` | learned_advance_80B8_step_B | f32 | 0.1 | same | max(([80B8] - **it**), 0)<br>([80B8] - **it**) | `0x042F48` timing_learned_advance_term_update |
-| `0x0D2CE8` | timing_learned_advance_term_learned_advance_kept_floor | f32 | 0 | same | [322C] = limit(max(([80B8] - 0.1), 0), **it** to 3) | `0x042F48` timing_learned_advance_term_update |
-| `0x0D2CEC` | timing_learned_advance_term_learned_advance_kept_ceiling | f32 | 3 | same | [322C] = limit(max(([80B8] - 0.1), 0), 0 to **it**) | `0x042F48` timing_learned_advance_term_update |
+| `0x0D2CE8` | timing_learned_advance_term_learned_advance_kept_floor | f32 | 0 | same | [322C] = limit(max(([80B8] - 0.1), 0), **it** to 3) or ? | `0x042F48` timing_learned_advance_term_update |
+| `0x0D2CEC` | timing_learned_advance_term_learned_advance_kept_ceiling | f32 | 3 | same | [322C] = limit(max(([80B8] - 0.1), 0), 0 to **it**) or ? | `0x042F48` timing_learned_advance_term_update |
 | `0x0D2CF0` | learned_advance_reset_learned_advance_kept_value | f32 | 0.5 | same | [322C] = **it** | `0x04304A` learned_advance_reset |
 | `0x0D2CF8` | timing_term_one_call_arm_plate_airflow_limit | f32 | 0 | same | **it** > [62F4] | `0x0430DC` timing_term_one_call_arm_update |
 | `0x0D2CFC` | timing_term_one_call_arm_pedal_percent_change_2_limit | f32 | 0 | same | **it** > [64E0] | `0x0430DC` timing_term_one_call_arm_update |
@@ -206,13 +212,15 @@
 | `0x0D2D04` | timing_term_one_call_arm_rpm_limit | f32 | 0 | same | [6624] > **it** | `0x0430DC` timing_term_one_call_arm_update |
 | `0x0D2D08` | timing_term_one_call_arm_throttle_plate_angle_limit | f32 | 0 | same | **it** > [62DC] | `0x0430DC` timing_term_one_call_arm_update |
 | `0x0D2D0C` | timing_term_one_call_arm_load_limit | f32 | 0 | same | **it** > [63F8] | `0x0430DC` timing_term_one_call_arm_update |
-| `0x0D2D10` | timing_term_one_call_timing_term_one_call_zero_step_up | f32 | 0 | same | [80C4] = min(([80C4] + **it**), 0)<br>returns min(([80C4] + **it**), 0) or table 0AE530 | `0x0431B0` timing_term_one_call_update |
-| `0x0D2D14` | timing_speed_deviation_timing_addend_speed_floor | f32 | -0.5 | same | [80DC] = limit(([80E0] + (? - ?) * -0.02), **it** to 0.5)<br>returns limit(([80E0] + (? - ?) * -0.02), **it** to 0.5) | `0x043368` timing_speed_deviation_update |
-| `0x0D2D18` | timing_speed_deviation_timing_addend_speed_ceiling | f32 | 0.5 | same | [80DC] = limit(([80E0] + (? - ?) * -0.02), -0.5 to **it**)<br>returns limit(([80E0] + (? - ?) * -0.02), -0.5 to **it**) | `0x043368` timing_speed_deviation_update |
-| `0x0D2D1C` | timing_speed_deviation_timing_addend_speed_factor | f32 | -0.02 | same | [80DC] = limit(([80E0] + (? - ?) * **it**), -0.5 to 0.5)<br>returns limit(([80E0] + (? - ?) * **it**), -0.5 to 0.5) | `0x043368` timing_speed_deviation_update |
+| `0x0D2D10` | timing_term_one_call_timing_term_one_call_zero_step_up | f32 | 0 | same | [80C4] = min(([80C4] + **it**), 0)<br>returns min(([80C4] + **it**), 0) or table 0AE530 or ? | `0x0431B0` timing_term_one_call_update |
+| `0x0D2D14` | timing_speed_deviation_timing_addend_speed_floor | f32 | -0.5 | same | [80DC] = limit(([80E0] + (? - ?) * -0.02), **it** to 0.5)<br>returns limit(([80E0] + (? - ?) * -0.02), **it** to 0.5) or ? | `0x043368` timing_speed_deviation_update |
+| `0x0D2D18` | timing_speed_deviation_timing_addend_speed_ceiling | f32 | 0.5 | same | [80DC] = limit(([80E0] + (? - ?) * -0.02), -0.5 to **it**)<br>returns limit(([80E0] + (? - ?) * -0.02), -0.5 to **it**) or ? | `0x043368` timing_speed_deviation_update |
+| `0x0D2D1C` | timing_speed_deviation_timing_addend_speed_factor | f32 | -0.02 | same | [80DC] = limit(([80E0] + (? - ?) * **it**), -0.5 to 0.5)<br>returns limit(([80E0] + (? - ?) * **it**), -0.5 to 0.5) or ? | `0x043368` timing_speed_deviation_update |
 | `0x0D2D20` | low_pulse_timing_62F8_max | f32 | 100 | same | **it** > [62F8] | `0x04346E` low_pulse_timing_count_step |
 | `0x0D2D24` | low_pulse_timing_count_speed_limit | f32 | 0 | same | **it** > [65FC] | `0x04346E` low_pulse_timing_count_step |
-| `0x0D2D30` | low_pulse_timing_zero_step_down | f32 | 0 | same | [80E8] = max(([80E8] - **it**), 0)<br>returns max(([80E8] - **it**), 0) | `0x0434F2` low_pulse_timing_zero_calc |
+| `0x0D2D28` | low_pulse_timing_rpm_A | f32 | 10000 | same | **it** > [6624] | `0x04346E` low_pulse_timing_count_step |
+| `0x0D2D2C` | low_pulse_timing_rpm_B | f32 | 10000 | same | **it** > [6624] | `0x04346E` low_pulse_timing_count_step |
+| `0x0D2D30` | low_pulse_timing_zero_step_down | f32 | 0 | same | [80E8] = max(([80E8] - **it**), 0)<br>returns max(([80E8] - **it**), 0) or ? | `0x0434F2` low_pulse_timing_zero_calc |
 | `0x0D2D34` | low_pulse_timing_zero_value | f32 | 0 | same | [80E8] = **it** | `0x0434F2` low_pulse_timing_zero_calc |
 | `0x0D2D48` | per_gear_timing_multiplier | f32 | 0 | same | [80F0] = (**it** * [80F4]) or 0 | `0x04359C` timing_per_gear_term_update |
 | `0x0D2D4C` | knock_estimator_reset_knock_window_a_value | f32 | 20 | same | [8124] = **it** | `0x043FE0` knock_estimator_reset |
@@ -227,9 +235,9 @@
 | `0x0D2D70` | knock_gain_set_knock_level_lag_k_value_high | f32 | 0.0625 | same | [8104] = 0.02 or **it** | `0x043D68` knock_gain_set |
 | `0x0D2D74` | knock_gain_set_knock_level_lag_k_value_low | f32 | 0.02 | same | [8104] = **it** or 0.0625 | `0x043D68` knock_gain_set |
 | `0x0D2D78` | knock_gain_set_knock_rpm_delta_5_limit_2 | f32 | 100 | same | **it** > [810C] | `0x043D68` knock_gain_set |
-| `0x0D2D7C` | knock_gain_set_knock_spread_gain_ceiling | f32 | 0.125 | same | [8100] = min(((limit((([81C4] * [810C]) / 150), [81C0] to 1) * [81C8]) * [81CC]), **it**) | `0x043D68` knock_gain_set |
-| `0x0D2D80` | knock_gain_set_knock_spread_gain_divisor | f32 | 150 | same | [8100] = min(((limit((([81C4] * [810C]) / **it**), [81C0] to 1) * [81C8]) * [81CC]), 0.125) | `0x043D68` knock_gain_set |
-| `0x0D2D84` | knock_detector_knock_offset_margin | f32 | 8 | same | a cell = limit((? + -([8144] * [8100]) * (1 + 1)), table 0AE290 to (? + **it**)) | `0x043782` knock_detector |
+| `0x0D2D7C` | knock_gain_set_knock_spread_gain_ceiling | f32 | 0.125 | same | [8100] = min(((limit((([81C4] * [810C]) / 150), [81C0] to 1) * [81C8]) * [81CC]), **it**) or ? | `0x043D68` knock_gain_set |
+| `0x0D2D80` | knock_gain_set_knock_spread_gain_divisor | f32 | 150 | same | [8100] = min(((limit((([81C4] * [810C]) / **it**), [81C0] to 1) * [81C8]) * [81CC]), 0.125) or ? | `0x043D68` knock_gain_set |
+| `0x0D2D84` | knock_detector_knock_offset_margin | f32 | 8 | same | a cell = limit((? + -([8144] * [8100]) * (1 + 1)), table 0AE290 to (? + **it**)) or ? | `0x043782` knock_detector |
 | `0x0D2D88` | knock_detector_knock_baseline_now_limit_1 | f32 | 50 | same | **it** > ([8148] + [812C] * [8150])<br>**it** > ([8148] + ([8130] * [812C]) * [8150])<br>[8154] = **it** or 359 or ([8148] + [812C] * [8150]) | `0x043782` knock_detector |
 | `0x0D2D8C` | knock_detector_knock_baseline_now_limit_2 | f32 | 359 | same | ([8148] + [812C] * [8150]) > **it**<br>[8154] = 50 or **it** or ([8148] + [812C] * [8150]) | `0x043782` knock_detector |
 | `0x0D2D90` | knock_detector_knock_baseline_now_limit_3 | f32 | 1000 | same | ([8148] + ([8130] * [812C]) * [8150]) > **it**<br>[8158] = 50 or **it** or ([8148] + ([8130] * [812C]) * [8150]) | `0x043782` knock_detector |
@@ -238,10 +246,10 @@
 | `0x0D2DC0` | fbkc_step_up | f32 | 0.35 | same | [81F0] = min(([81F0] + **it**), 0) | `0x04438C` fbkc_calc |
 | `0x0D2DC4` | fbkc_value_1 | f32 | -5 | same | [81F0] = **it** | `0x04438C` fbkc_calc |
 | `0x0D2DD4` | fbkc_value_2 | f32 | -5 | same | [81F0] = **it** | `0x04438C` fbkc_calc |
-| `0x0D2DDC` | fbkc_number | f32 | 1.4 | same | max(([81F0] - 0 or **it**), -11.8)<br>([81F0] - 0 or **it**) | `0x04438C` fbkc_calc |
+| `0x0D2DDC` | fbkc_number | f32 | 1.4 | same | max(([81F0] - (0 or **it**)), -11.8)<br>([81F0] - (0 or **it**)) | `0x04438C` fbkc_calc |
 | `0x0D2DE0` | fbkc_margin | f32 | 0 | same | 0 > ([81F0] + **it**)<br>[81F0] = 0 or ([81F0] + **it**) | `0x04438C` fbkc_calc |
-| `0x0D2DE4` | fbkc_step_down_1 | f32 | 0 | same | [81F0] = max(([81F0] - **it**), -11.8) | `0x04438C` fbkc_calc |
-| `0x0D2DE8` | fbkc_step_down_2 | f32 | 0 | same | [81F0] = max(([81F0] - **it**), -11.8) | `0x04438C` fbkc_calc |
+| `0x0D2DE4` | fbkc_step_down_1 | f32 | 0 | same | [81F0] = max(([81F0] - **it**), -11.8) or ? | `0x04438C` fbkc_calc |
+| `0x0D2DE8` | fbkc_step_down_2 | f32 | 0 | same | [81F0] = max(([81F0] - **it**), -11.8) or ? | `0x04438C` fbkc_calc |
 | `0x0D2DEC` | knock_probe_window_count_rpm_limit_1 | f32 | 0 | same | **it** > [6624] | `0x044834` knock_probe_window_count |
 | `0x0D2DF0` | knock_probe_window_count_rpm_limit_2 | f32 | 0 | same | **it** > [6624] | `0x044834` knock_probe_window_count |
 | `0x0D2DF4` | knock_probe_window_count_load_limit_1 | f32 | 0 | same | **it** > [63F8] | `0x044834` knock_probe_window_count |
@@ -274,18 +282,18 @@
 | `0x0D2E60` | knock_probe_weight_intake_air_temp_limit | f32 | 38 | same | **it** > [6364]<br>(**it** - 3) > [6364] | `0x0450AE` knock_probe_weight_ramp<br>`0x045572` knock_probe_iat_ramp |
 | `0x0D2E64` | knock_probe_weight_manifold_pressure_limit | f32 | 950 | same | **it** > [620C] | `0x0450AE` knock_probe_weight_ramp |
 | `0x0D2E68` | knock_probe_weight_knock_advance_max_degrees_limit | f32 | 0 | same | **it** > [825C] | `0x0450AE` knock_probe_weight_ramp |
-| `0x0D2E6C` | knock_probe_weight_step_up | f32 | 0 | same | [8214] = min(([8214] + **it**), 1)<br>returns min(([8214] + **it**), 1) or max(([8214] - 0), 0) | `0x0450AE` knock_probe_weight_ramp |
-| `0x0D2E70` | knock_probe_weight_step_down_1 | f32 | 0 | same | [8214] = max(([8214] - **it**), 0)<br>returns min(([8214] + 0), 1) or max(([8214] - **it**), 0) | `0x0450AE` knock_probe_weight_ramp |
+| `0x0D2E6C` | knock_probe_weight_step_up | f32 | 0 | same | [8214] = min(([8214] + **it**), 1)<br>returns min(([8214] + **it**), 1) or max(([8214] - 0), 0) or ? | `0x0450AE` knock_probe_weight_ramp |
+| `0x0D2E70` | knock_probe_weight_step_down_1 | f32 | 0 | same | [8214] = max(([8214] - **it**), 0)<br>returns min(([8214] + 0), 1) or max(([8214] - **it**), 0) or ? | `0x0450AE` knock_probe_weight_ramp |
 | `0x0D2E74` | knock_probe_weight_step_down_2 | f32 | 0 | same | [8214] = max(([8214] - **it**), 0) | `0x0450AE` knock_probe_weight_ramp |
 | `0x0D2E78` | knock_probe_pedal_counter_request_as_sport_pedal_limit | f32 | 85 | same | **it** > [8584] | `0x04530A` knock_probe_pedal_counter |
 | `0x0D2E7C` | knock_probe_retard_knock_advance_extra_limit | f32 | 0 | same | **it** > [8268] | `0x045354` knock_probe_retard_ramp |
-| `0x0D2E80` | knock_probe_retard_knock_probe_ramp_zero_margin_1 | f32 | 0 | same | (**it** + 0) > [8208]<br>[8208] = max(([8208] - **it**), 0)<br>returns table 0AE120 or max(([8208] - **it**), 0) | `0x045354` knock_probe_retard_ramp |
+| `0x0D2E80` | knock_probe_retard_knock_probe_ramp_zero_margin_1 | f32 | 0 | same | (**it** + 0) > [8208]<br>[8208] = max(([8208] - **it**), 0)<br>returns table 0AE120 or max(([8208] - **it**), 0) or ? | `0x045354` knock_probe_retard_ramp |
 | `0x0D2E84` | knock_probe_retard_knock_probe_ramp_zero_margin_2 | f32 | 0 | same | (0 + **it**) > [8208] | `0x045354` knock_probe_retard_ramp |
 | `0x0D2E88` | knock_probe_retard_knock_probe_table_zero_limit | f32 | 0 | same | [8204] > **it** | `0x045354` knock_probe_retard_ramp |
 | `0x0D2E8C` | knock_probe_retard_knock_probe_pedal_rpm_limit | f32 | 6000 | same | **it** > [820C] | `0x045354` knock_probe_retard_ramp |
 | `0x0D2E90` | knock_probe_retard_knock_probe_ramp_zero_step_up | f32 | 0 | same | [8208] = min(([8208] + **it**), 1) | `0x045354` knock_probe_retard_ramp |
 | `0x0D2E94` | knock_probe_iat_intake_air_temp_margin | f32 | 3 | same | (38 - **it**) > [6364] | `0x045572` knock_probe_iat_ramp |
-| `0x0D2E98` | knock_probe_iat_knock_probe_iat_ramp_val_step_down | f32 | 0 | same | [8218] = max(([8218] - **it**), 0)<br>[8218] = min(([8218] + **it**), 1)<br>returns max(([8218] - **it**), 0) or min(([8218] + **it**), 1) | `0x045572` knock_probe_iat_ramp |
+| `0x0D2E98` | knock_probe_iat_knock_probe_iat_ramp_val_step_down | f32 | 0 | same | [8218] = max(([8218] - **it**), 0)<br>[8218] = min(([8218] + **it**), 1)<br>returns max(([8218] - **it**), 0) or min(([8218] + **it**), 1) or ? | `0x045572` knock_probe_iat_ramp |
 | `0x0D2E9C` | knock_probe_holdoff_rpm_limit_1 | f32 | 1000 | same | **it** > [6624] | `0x0455E6` knock_probe_holdoff_check |
 | `0x0D2EA0` | knock_probe_holdoff_rpm_limit_2 | f32 | 1050 | same | **it** > [6624] | `0x0455E6` knock_probe_holdoff_check |
 | `0x0D2EA4` | knock_probe_holdoff_rpm_limit_3 | f32 | 7000 | same | **it** > [6624] | `0x0455E6` knock_probe_holdoff_check |
@@ -305,7 +313,7 @@
 | `0x0D2F08` | knock_back_to_iam_learning_flkc_correction_now_factor | f32 | -0.4 | same | [828C] > ([8258] * **it**) | `0x045DF8` knock_back_to_iam_learning |
 | `0x0D2F24` | flkc_cell_pick_rpm_margin | f32 | 50 | same | (? - **it**) > [6624] | `0x0461D2` flkc_cell_pick |
 | `0x0D2F38` | flkc_cell_pick_load_margin | f32 | 0.02 | same | (? - **it**) > [63F8] | `0x0461D2` flkc_cell_pick |
-| `0x0D2F3C` | value_828C_smoothing | f32 | 0.02 | same | [828C] = smooth(min(?, 0), [828C], **it**) or min(?, 0)<br>returns smooth(min(?, 0), [828C], **it**) or min(?, 0) | `0x046296` flkc_correction_filtered |
+| `0x0D2F3C` | value_828C_smoothing | f32 | 0.02 | same | [828C] = smooth(min(?, 0), [828C], **it**) or min(?, 0) or ?<br>returns smooth(min(?, 0), [828C], **it**) or min(?, 0) or ? | `0x046296` flkc_correction_filtered |
 | `0x0D2F40` | flkc_advance_branch_limit | f32 | 100 | same | **it** > [8258] | `0x0463BA` flkc_step_up_or_down |
 | `0x0D2F54` | flkc_last_step_up_a | f32 | 0.35 | same | [8290] = **it** | `0x0463BA` flkc_step_up_or_down |
 | `0x0D2F58` | flkc_last_step_up_b | f32 | 0.35 | same | [8290] = **it** | `0x0463BA` flkc_step_up_or_down |
@@ -342,6 +350,10 @@
 | `[6898]` | atm_pressure_current |
 | `[73E8]` | transient_airpressure_factor |
 | `[79A8]` | exhaust_temp_estimate_slow |
+| `[7F20]` | coast_timing_unused_part |
+| `[7F48]` | base_timing_filtered |
+| `[7F58]` | base_timing_new |
+| `[7F5C]` | base_timing_last |
 | `[7F60]` | calls_since_8075_bit1_rose |
 | `[7F84]` | rpm_minus_idle_target_timing |
 | `[7F88]` | idle_speed_timing_low_band |
@@ -358,7 +370,7 @@
 | `[7FD4]` | cold_retard_pressure_sensor_ok_factor |
 | `[7FE4]` | timing_int_lag_passes |
 | `[7FE6]` | cold_retard_idle_state_passes |
-| `[7FE8]` | passes_since_neutral_came_in_7FE8 |
+| `[7FE8]` | passes_since_neutral_came_in |
 | `[7FEA]` | cold_retard_window_b_passes |
 | `[7FF8]` | timing_int_since_cruise |
 | `[7FFC]` | timing_int_since_sai |
@@ -381,14 +393,14 @@
 | `[8058]` | pull_lag_step |
 | `[805C]` | tip_in_timing_pull |
 | `[8068]` | tip_in_pull_factor_one |
-| `[8076]` | tipin_pull_passes_8076 |
-| `[8078]` | idle_bit_1_passes_8078 |
+| `[8076]` | tipin_pull_passes |
+| `[8078]` | idle_bit_1_passes |
 | `[807A]` | tipin_window_passes_a |
 | `[807C]` | tipin_window_passes_b |
 | `[807E]` | tip_in_allowed_passes |
 | `[8084]` | timing_pull_high_input |
 | `[8088]` | idle_balance_timing_0 |
-| `[8099]` |  |
+| `[8099]` | idle_balance_timing_gate_value_2 |
 | `[80AC]` | boot2_commands_open |
 | `[80B4]` | timing_term_settles_at_zero |
 | `[80B8]` | timing_learned_advance_term |
@@ -439,7 +451,7 @@
 | `[822E]` | knock_probe_up_count |
 | `[822F]` | knock_probe_down_count |
 | `[8230]` | knock_probe_reset_count |
-| `[8231]` | knock_probe_ramp_count_8231 |
+| `[8231]` | knock_probe_ramp_count |
 | `[8232]` | knock_probe_ramp_gate |
 | `[8240]` | cnt_5BE2_set |
 | `[8242]` | knock_probe_passes_8242 |
@@ -447,14 +459,14 @@
 | `[8246]` | knock_probe_passes_8246 |
 | `[8249]` | cnt_798C_pos |
 | `[8258]` | knock_advance_max_blended |
-| `[825C]` | knock_advance_max_degrees_825C |
+| `[825C]` | knock_advance_max_degrees |
 | `[8260]` | knock_advance_applied |
 | `[8268]` | knock_advance_extra |
 | `[826C]` | kc_gain_0AE664 |
 | `[8276]` | iam_steps_at_end |
 | `[828C]` | flkc_correction_now |
-| `[8290]` | flkc_last_step |
-| `[8296]` | flkc_steps_in_large_step_mode_8296 |
+| `[8290]` | flkc_scaled_step_unused |
+| `[8296]` | flkc_steps_in_large_step_mode |
 | `[8299]` | flkc_cells_raised |
 | `[8584]` | request_as_sport_pedal_percent |
 | `[895C]` | idle_speed_target_final |

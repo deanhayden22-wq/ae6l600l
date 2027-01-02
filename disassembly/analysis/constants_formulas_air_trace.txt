@@ -1,0 +1,51 @@
+====================================================================================================================
+THE FORMULAS IN THE NOTES ON SINGLE NUMBERS, THROTTLE TO CAMS: ALL 322 GIVE WHAT THE PROGRAM STORES; THE PAGES LEFT OUT A SECOND WAY IN 292 ROWS
+====================================================================================================================
+Date           : 2027-01-02 (batch 114, row 1941, corrections item 1830)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin  (md5 92cae8275cd4f9b473a3a9e36efe6449); all these numbers are stock in the tune
+Method         : scripts/trace/constants_formulas_air.py (ALL PASS, about 2 minutes).  Each function runs on made-up memory, twice on the same memory with two values in place of the number.  Where the cell comes out different,
+                 both results must be what the formula gives, in two states of memory.
+Builds on      : items 424 to 429 (the pages), 1146 and 1781 ("over / under" entries)
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1941): does the cell get the value the formula says when the number is changed?
+
+  YES.  322 of 322 formulas of throttle-idle-torque.md and boost-cams-pump.md.  Six more entries of the form "[cell] = it" are questions ("is it equal?"), not stores; the pages write both alike and now say so.
+
+WHAT WAS WRONG WITH THE PAGES (the tool that writes them, scripts/mapping/constant_uses.py; mended)
+  1. A SECOND WAY LEFT OUT.  Where two paths meet and one value cannot be followed, the text of the first path stayed as if it were the only one.  Example: [8BDC] = limit(100, 0 to 170); 100 goes in only on one path, on the others it is the
+     cell itself plus table 0x0AEF3C.  Such entries now end in "or ?": 292 rows on all seven pages.
+  2. BRACKETS LEFT OUT.  [92B8] = ([92C0] * 1.25 or 1.5) is [92C0] * (1.25 or 1.5).
+  3. Names of functions and cells had aged; the pages are made again with today's labels.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+  0x0D61D6 u16 [8C9C] = **it** | 0x056430 0x056BB8 | a comparison moved 0 | None
+  0x0D61DE u16 [8C9C] = **it** | 0x056BB8 0x056CDE | a comparison moved 0 | None
+  0x0D6216 u16 [891A] = **it** | 0x050A5A | a comparison moved 0 | None
+  0x0C47BF u8 [3694] = **it** | 0x05BB38 0x05BE18 0x05B73C | a comparison moved 0 | None
+  0x0C47C0 u8 [3694] = **it** | 0x05BE18 0x05B73C | a comparison moved 0 | None
+  0x0D9868 u16 [9074] = **it** | 0x060044 | a comparison moved 0 | None
+  328 entries: {'holds': 322, 'a comparison': 6}
+     boost-cams-pump a comparison 3
+     boost-cams-pump holds 172
+     throttle-idle-torque a comparison 3
+     throttle-idle-torque holds 150
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+  * Before the repair the same test called three entries of the cam page different: the two of point 2, and one whose table it could not work out.  So it does find a wrong text.
+  * For the table entry (0x0D9F84) only the ratio of the two results is tested, not the table value.
+  * scripts/trace/constants_sides.py (item 1146) finds no entry at all on most branches since the pages have a name column, and still says pass.  Mended by item 1781 on coil-left-on-2027-01-02 and unreached-limits-2027-01-02;
+    not repeated here.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+  * Branches are forced to reach the place.  It proves the sum, not that the car ever gets there.
+  * Up to three uses per number are on the page; others are not tested.
+  * The other five pages: rows 1940 and 1942.

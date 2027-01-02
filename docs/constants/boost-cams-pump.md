@@ -3,7 +3,8 @@
 350 single numbers read by the code at `0x047000`..`0x065FFF`. Made by `scripts/mapping/constant_uses.py --doc`; only the notes are written by hand.
 
 * The use is read from the bytes. It says what is compared or multiplied with what, not whether that path is ever taken.
-* "it" is the number of the row. `[6624]` is the RAM cell `0xFFFF6624`. "?" is a value the tool could not follow.
+* "it" is the number of the row. `[6624]` is the RAM cell `0xFFFF6624`. "?" is a value the tool could not follow; "or ?" at the end: on another path something else is stored there.
+* "[cell] = **it**" can be a store or the question "is it equal?"; both are written alike.
 * Nothing here is a recommendation to edit. No number in this list has been tried on the car.
 
 <!-- notes -->
@@ -75,10 +76,10 @@
 | `0x0D63E0` | request_rise_limits_by_gear_request_rise_gear_factor_1_value_3 | f32 | 1.5 | same | [86EC] = **it** | `0x04F6E8` request_rise_limits_by_gear |
 | `0x0D63E4` | request_rise_limits_by_gear_request_rise_gear_factor_1_value_4 | f32 | 1.5 | same | [86EC] = **it** | `0x04F6E8` request_rise_limits_by_gear |
 | `0x0D63E8` | request_rise_limits_by_gear_request_rise_gear_factor_1_value_5 | f32 | 2 | same | [86EC] = **it** | `0x04F6E8` request_rise_limits_by_gear |
-| `0x0D63EC` | request_rise_limits_by_gear_request_rise_gear_factor_2_value_1 | f32 | 1.25 | same | [86F0] = **it** or 1.25 or 1.75 or 2 | `0x04F6E8` request_rise_limits_by_gear |
-| `0x0D63F0` | request_rise_limits_by_gear_request_rise_gear_factor_2_value_2 | f32 | 1.25 | same | [86F0] = 1.25 or **it** or 1.75 or 2 | `0x04F6E8` request_rise_limits_by_gear |
-| `0x0D63F4` | request_rise_limits_by_gear_request_rise_gear_factor_2_value_3 | f32 | 1.75 | same | [86F0] = 1.25 or 1.25 or **it** or 2 | `0x04F6E8` request_rise_limits_by_gear |
-| `0x0D63F8` | request_rise_limits_by_gear_request_rise_gear_factor_2_value_4 | f32 | 2 | same | [86F0] = 1.25 or 1.25 or 1.75 or **it** | `0x04F6E8` request_rise_limits_by_gear |
+| `0x0D63EC` | request_rise_limits_by_gear_request_rise_gear_factor_2_value_1 | f32 | 1.25 | same | [86F0] = **it** or 1.25 or 1.75 or 2 or ? | `0x04F6E8` request_rise_limits_by_gear |
+| `0x0D63F0` | request_rise_limits_by_gear_request_rise_gear_factor_2_value_2 | f32 | 1.25 | same | [86F0] = 1.25 or **it** or 1.75 or 2 or ? | `0x04F6E8` request_rise_limits_by_gear |
+| `0x0D63F4` | request_rise_limits_by_gear_request_rise_gear_factor_2_value_3 | f32 | 1.75 | same | [86F0] = 1.25 or 1.25 or **it** or 2 or ? | `0x04F6E8` request_rise_limits_by_gear |
+| `0x0D63F8` | request_rise_limits_by_gear_request_rise_gear_factor_2_value_4 | f32 | 2 | same | [86F0] = 1.25 or 1.25 or 1.75 or **it** or ? | `0x04F6E8` request_rise_limits_by_gear |
 | `0x0D6400` | request_rise_limits_by_gear_rise_factor_mode_steps_value | f32 | 1 | same | [86FC] = **it** | `0x04F6E8` request_rise_limits_by_gear |
 | `0x0D6404` | request_rise_limits_by_gear_rise_factor_mode_threshold_1_value | f32 | 1 | same | [8700] = **it** | `0x04F6E8` request_rise_limits_by_gear |
 | `0x0D6408` | request_rise_limits_by_gear_rise_factor_mode_threshold_2_value | f32 | 2 | same | [8704] = **it** or 1 | `0x04F6E8` request_rise_limits_by_gear |
@@ -87,10 +88,10 @@
 | `0x0D6414` | request_rise_limits_by_gear_rise_factor_1_second_tip_in_value_3 | f32 | 3 | same | [86F4] = **it** | `0x04F6E8` request_rise_limits_by_gear |
 | `0x0D6418` | request_rise_limits_by_gear_rise_factor_1_second_tip_in_value_4 | f32 | 3 | same | [86F4] = **it** | `0x04F6E8` request_rise_limits_by_gear |
 | `0x0D641C` | request_rise_limits_by_gear_rise_factor_1_second_tip_in_value_5 | f32 | 3 | same | [86F4] = **it** | `0x04F6E8` request_rise_limits_by_gear |
-| `0x0D6420` | request_rise_limits_by_gear_rise_factor_2_second_tip_in_value_1 | f32 | 1 | same | [86F8] = **it** or 2 or 3 or 3 | `0x04F6E8` request_rise_limits_by_gear |
-| `0x0D6424` | request_rise_limits_by_gear_rise_factor_2_second_tip_in_value_2 | f32 | 2 | same | [86F8] = 1 or **it** or 3 or 3 | `0x04F6E8` request_rise_limits_by_gear |
-| `0x0D6428` | request_rise_limits_by_gear_rise_factor_2_second_tip_in_value_3 | f32 | 3 | same | [86F8] = 1 or 2 or **it** or 3 | `0x04F6E8` request_rise_limits_by_gear |
-| `0x0D642C` | request_rise_limits_by_gear_rise_factor_2_second_tip_in_value_4 | f32 | 3 | same | [86F8] = 1 or 2 or 3 or **it** | `0x04F6E8` request_rise_limits_by_gear |
+| `0x0D6420` | request_rise_limits_by_gear_rise_factor_2_second_tip_in_value_1 | f32 | 1 | same | [86F8] = **it** or 2 or 3 or 3 or ? | `0x04F6E8` request_rise_limits_by_gear |
+| `0x0D6424` | request_rise_limits_by_gear_rise_factor_2_second_tip_in_value_2 | f32 | 2 | same | [86F8] = 1 or **it** or 3 or 3 or ? | `0x04F6E8` request_rise_limits_by_gear |
+| `0x0D6428` | request_rise_limits_by_gear_rise_factor_2_second_tip_in_value_3 | f32 | 3 | same | [86F8] = 1 or 2 or **it** or 3 or ? | `0x04F6E8` request_rise_limits_by_gear |
+| `0x0D642C` | request_rise_limits_by_gear_rise_factor_2_second_tip_in_value_4 | f32 | 3 | same | [86F8] = 1 or 2 or 3 or **it** or ? | `0x04F6E8` request_rise_limits_by_gear |
 | `0x0D6434` | request_second_tip_in_latch_request_after_knock_cap_limit | f32 | 0.1 | same | \|[8570] - [85E4]\| > **it** | `0x04F9D8` request_second_tip_in_latch |
 | `0x0D6448` | idle_air_sum_second_speed_limit | f32 | 255 | same | **it** > [65FC] | `0x04FEF2` idle_air_sum_second_calc |
 | `0x0D644C` | idle_air_sum_second_coolant_limit | f32 | 119 | same | **it** > [6350] | `0x04FEF2` idle_air_sum_second_calc |
@@ -99,7 +100,7 @@
 | `0x0D6458` | idle_air_sum_second_intake_air_temp_limit | f32 | 119 | same | **it** > [6364] | `0x04FEF2` idle_air_sum_second_calc |
 | `0x0D645C` | idle_air_sum_second_rpm_limit_low | f32 | 10000 | same | **it** > [6624] | `0x04FEF2` idle_air_sum_second_calc |
 | `0x0D6460` | idle_air_sum_second_rpm_limit_high | f32 | 11000 | same | **it** > [6624] | `0x04FEF2` idle_air_sum_second_calc |
-| `0x0D6464` | idle_air_sum_second_idle_air_hot_limit_step_down | f32 | 0 | same | [87D0] = max(([87D0] - **it**), [87A8])<br>returns max(([87D0] - **it**), [87A8]) | `0x04FEF2` idle_air_sum_second_calc |
+| `0x0D6464` | idle_air_sum_second_idle_air_hot_limit_step_down | f32 | 0 | same | [87D0] = max(([87D0] - **it**), [87A8])<br>returns max(([87D0] - **it**), [87A8]) or ? | `0x04FEF2` idle_air_sum_second_calc |
 | `0x0D6468` | idle_air_sum_second_idle_air_hot_limit_step_up | f32 | 0 | same | [87D0] = min(([87D0] + **it**), [87A8]) | `0x04FEF2` idle_air_sum_second_calc |
 | `0x0D8A30` | knock_cal_copy_cam_0_angle_step_1_value | u8 | 0 | same | [8DC0] = **it** | `0x058800` knock_cal_copy |
 | `0x0D8A31` | knock_cal_copy_cam_1_angle_step_1_value | u8 | 6 | same | [8DC2] = **it** | `0x058800` knock_cal_copy |
@@ -134,7 +135,7 @@
 | `0x0D931C` | fan_coasting_level_coasting_passes_limit | u16 | 1 | same | [8E20] >= **it** | `0x058CA4` fan_coasting_level |
 | `0x0D931E` | fan_coasting_level_fan_passes_since_coasting_limit_high | u16 | 63 | same | [8E02] >= **it** | `0x058CA4` fan_coasting_level |
 | `0x0D9320` | fan_coasting_level_fan_passes_since_coasting_limit_low | u16 | 0 | same | [8E04] >= **it** | `0x058CA4` fan_coasting_level |
-| `0x0D9322` | fan_level_out_fan_level_1_passes_limit | u16 | 95 | same | [8E00] >= **it** | `0x058F08` fan_level_out |
+| `0x0D9322` | fan_level_out_fan_level_1_passes_limit | u16 | 95 | same | [8E00] >= **it** | `0x058F08` radiator_fan_output_level |
 | `0x0D9324` | fan_level_rx514_temperature_limit_low | f32 | 119 | same | **it** > [5EC4] | `0x058AC2` fan_level_choose |
 | `0x0D9328` | fan_level_rx514_temperature_limit_high | f32 | 120 | same | **it** > [5EC4] | `0x058AC2` fan_level_choose |
 | `0x0D9364` | fan_calm_cruise_speed_limit_1 | f32 | 40 | same | **it** > [65FC] | `0x059080` fan_calm_cruise |
@@ -248,9 +249,9 @@
 | `0x0D9B34` | cruise_condition_dwell_airflow_for_cruise_maps_limit_low | f32 | 45 | same | **it** > [90F0] | `0x060ECC` cruise_condition_dwell |
 | `0x0D9B38` | cruise_condition_dwell_airflow_for_cruise_maps_limit_high | f32 | 50 | same | **it** > [90F0] | `0x060ECC` cruise_condition_dwell |
 | `0x0D9B3C` | cruise_condition_dwell_cruise_maps_intake_air_limit_margin | f32 | 1 | same | ([90FC] + **it**) > [90E4] | `0x060ECC` cruise_condition_dwell |
-| `0x0D9B40` | cruise_blend_weight_cruise_map_blend_weight_step_up | f32 | 0.008 | same | [90A8] = limit(([90A8] + **it**), 0 to 1)<br>returns limit(([90A8] + **it**), 0 to 1) | `0x06114E` cruise_blend_weight_step |
+| `0x0D9B40` | cruise_blend_weight_cruise_map_blend_weight_step_up | f32 | 0.008 | same | [90A8] = limit(([90A8] + **it**), 0 to 1) or ?<br>returns limit(([90A8] + **it**), 0 to 1) or ? | `0x06114E` cruise_blend_weight_step |
 | `0x0D9B44` | cruise_blend_weight_cruise_map_blend_weight_step_down | f32 | 0.008 | same | ([90A8] - **it**)<br>limit(([90A8] + 0.008) or ([90A8] - **it**), 0 to 1) | `0x06114E` cruise_blend_weight_step |
-| `0x0D9B48` | tgv_moves_per_km_tgv_km_kept_limit | f32 | 100 | same | near(max(([36D0] + ((([9100] / 1000) / 3600) * 64)), **it**), 0, +-0.01) = 0<br>[90A0] = min(((([36C8] + (1 + 1)) / (1 + 1)) / max(([36D0] + ((([9100] / 1000) / 3600) * 64)), **it**)), 100)<br>returns min(((([36C8] + (1 + 1)) / (1 + 1)) / max(([36D0] + ((([9100] / 1000) / 3600) * 64)), **it**)), 100) | `0x060608` tgv_moves_per_km |
+| `0x0D9B48` | tgv_moves_per_km_tgv_km_kept_limit | f32 | 100 | same | near(max(([36D0] + ((([9100] / 1000) / 3600) * 64)), **it**), 0, +-0.01) = 0<br>[90A0] = min(((([36C8] + (1 + 1)) / (1 + 1)) / max(([36D0] + ((([9100] / 1000) / 3600) * 64)), **it**)), 100) or ?<br>returns min(((([36C8] + (1 + 1)) / (1 + 1)) / max(([36D0] + ((([9100] / 1000) / 3600) * 64)), **it**)), 100) or ? | `0x060608` tgv_moves_per_km |
 | `0x0D9B4C` | tgv_key_off_sequence_coolant_at_wake_limit | f32 | -40 | same | **it** > [217C] | `0x061294` tgv_key_off_sequence |
 | `0x0D9B50` | tgv_key_off_sequence_tgv_motor_duty_value | f32 | 25.1 | same | [9094] = **it** | `0x061294` tgv_key_off_sequence |
 | `0x0D9E5C` | cam_duty_select_limit | u8 | 0 | same | **it** = 0 | `0x061FEA` cam_duty_select |
@@ -258,7 +259,7 @@
 | `0x0D9E5E` | cam_target_runner_limit | u8 | 0 | same | **it** = 1<br>**it** = 2 | `0x06291E` cam_target_runner |
 | `0x0D9E5F` | cam_target_cam_gate_speed_passes_limit | u8 | 0 | same | [927B] >= **it** | `0x06297E` cam_target_permit |
 | `0x0D9E60` | cam_hold_duty_learn_limit | u8 | 0 | same | **it** = 0 | `0x062F08` cam_hold_duty_learn |
-| `0x0D9E61` | cam_p_term_ch0_limit | u8 | 0 | same | **it** = 0 | `0x063150` cam_p_term_ch0 |
+| `0x0D9E61` | cam_p_term_ch0_limit | u8 | 0 | same | **it** = 0 | `0x063150` cam_kick_ch0 |
 | `0x0D9E62` | cam_valve_gain_correct_limit | u8 | 0 | same | **it** = 0 | `0x0633F8` cam_valve_gain_correct |
 | `0x0D9E63` | cam_zero_flag_store_limit | u8 | 0 | same | **it** = 1 | `0x061F02` cam_zero_flag_store |
 | `0x0D9E64` | cam_enable_state_run_passes_limit_low | u16 | 125 | same | [67EC] >= **it** | `0x061522` cam_enable_state |
@@ -317,26 +318,26 @@
 | `0x0D9F28` | cam_hold_duty_learn_cam_target_lagged_ch0_f32_limit_low | f32 | 2 | same | **it** > \|[9230] - [9298]\|<br>**it** > \|[9234] - [929C]\| | `0x062F08` cam_hold_duty_learn |
 | `0x0D9F2C` | cam_hold_duty_learn_cam_position_ch0_f32_limit | f32 | 2 | same | **it** > \|[9164] - [92A0]\|<br>**it** > \|[9168] - [92A4]\| | `0x062F08` cam_hold_duty_learn |
 | `0x0D9F30` | cam_hold_duty_learn_cam_hold_duty_ch0_f32_limit | f32 | 0.1 | same | \|[9288] - [91C4]\| > **it**<br>\|[928C] - [91C8]\| > **it** | `0x062F08` cam_hold_duty_learn |
-| `0x0D9F34` | cam_hold_duty_learn_cam_hold_duty_learned_0_smoothing | f32 | 0.01171 | same | [9280] = limit(smooth(([9280] + [91E0]), [9280], **it**), 24.4 to 52.8)<br>[9284] = limit(smooth(([9284] + [91E4]), [9284], **it**), 24.4 to 52.8)<br>returns limit(smooth(([9284] + [91E4]), [9284], **it**), 24.4 to 52.8) | `0x062F08` cam_hold_duty_learn |
-| `0x0D9F38` | cam_hold_duty_learn_cam_hold_duty_learned_0_floor | f32 | 24.4 | same | [9280] = limit(smooth(([9280] + [91E0]), [9280], 0.01171), **it** to 52.8)<br>[9284] = limit(smooth(([9284] + [91E4]), [9284], 0.01171), **it** to 52.8)<br>returns limit(smooth(([9284] + [91E4]), [9284], 0.01171), **it** to 52.8) | `0x062F08` cam_hold_duty_learn |
-| `0x0D9F3C` | cam_hold_duty_learn_cam_hold_duty_learned_0_ceiling | f32 | 52.8 | same | [9280] = limit(smooth(([9280] + [91E0]), [9280], 0.01171), 24.4 to **it**)<br>[9284] = limit(smooth(([9284] + [91E4]), [9284], 0.01171), 24.4 to **it**)<br>returns limit(smooth(([9284] + [91E4]), [9284], 0.01171), 24.4 to **it**) | `0x062F08` cam_hold_duty_learn |
+| `0x0D9F34` | cam_hold_duty_learn_cam_hold_duty_learned_0_smoothing | f32 | 0.01171 | same | [9280] = limit(smooth(([9280] + [91E0]), [9280], **it**), 24.4 to 52.8)<br>[9284] = limit(smooth(([9284] + [91E4]), [9284], **it**), 24.4 to 52.8)<br>returns limit(smooth(([9284] + [91E4]), [9284], **it**), 24.4 to 52.8) or ? | `0x062F08` cam_hold_duty_learn |
+| `0x0D9F38` | cam_hold_duty_learn_cam_hold_duty_learned_0_floor | f32 | 24.4 | same | [9280] = limit(smooth(([9280] + [91E0]), [9280], 0.01171), **it** to 52.8)<br>[9284] = limit(smooth(([9284] + [91E4]), [9284], 0.01171), **it** to 52.8)<br>returns limit(smooth(([9284] + [91E4]), [9284], 0.01171), **it** to 52.8) or ? | `0x062F08` cam_hold_duty_learn |
+| `0x0D9F3C` | cam_hold_duty_learn_cam_hold_duty_learned_0_ceiling | f32 | 52.8 | same | [9280] = limit(smooth(([9280] + [91E0]), [9280], 0.01171), 24.4 to **it**)<br>[9284] = limit(smooth(([9284] + [91E4]), [9284], 0.01171), 24.4 to **it**)<br>returns limit(smooth(([9284] + [91E4]), [9284], 0.01171), 24.4 to **it**) or ? | `0x062F08` cam_hold_duty_learn |
 | `0x0D9F40` | cam_hold_duty_start_cam_hold_duty_learned_0_value | f32 | 40 | same | [9280] = **it**<br>[9284] = **it**<br>[9288] = **it** | `0x062EEC` cam_hold_duty_start |
-| `0x0D9F44` | cam_p_term_ch0_cam_1_error_limit_low | f32 | -5 | same | **it** > [9184]<br>**it** > [9188] | `0x063150` cam_p_term_ch0<br>`0x0631FC` cam_p_term_ch1 |
-| `0x0D9F48` | cam_p_term_ch0_cam_1_error_limit_high | f32 | 5 | same | [9184] > **it**<br>[9188] > **it** | `0x063150` cam_p_term_ch0<br>`0x0631FC` cam_p_term_ch1 |
-| `0x0D9F4C` | cam_p_term_ch0_cam_error_fast_ch0_limit_low | f32 | -5 | same | **it** > [92BC]<br>**it** > [92C0] | `0x063150` cam_p_term_ch0<br>`0x0631FC` cam_p_term_ch1 |
-| `0x0D9F50` | cam_p_term_ch0_cam_error_fast_ch0_limit_high | f32 | 5 | same | [92BC] > **it**<br>[92C0] > **it** | `0x063150` cam_p_term_ch0<br>`0x0631FC` cam_p_term_ch1 |
-| `0x0D9F54` | cam_p_term_ch0_cam_1_quick_part_raw_factor | f32 | 1.25 | same | [92B4] = ([92BC] * **it**) or ([92BC] * **it** or 1.5) | `0x063150` cam_p_term_ch0 |
-| `0x0D9F58` | cam_p_term_ch1_cam_2_quick_part_raw_factor | f32 | 1.25 | same | [92B8] = ([92C0] * **it**) or ([92C0] * **it** or 1.5) | `0x0631FC` cam_p_term_ch1 |
-| `0x0D9F5C` | cam_p_term_ch0_cam_1_quick_part_raw_value | f32 | 1.5 | same | [92B4] = ([92BC] * 1.25) or ([92BC] * 1.25 or **it**) | `0x063150` cam_p_term_ch0 |
-| `0x0D9F60` | cam_p_term_ch1_cam_2_quick_part_raw_value | f32 | 1.5 | same | [92B8] = ([92C0] * 1.25) or ([92C0] * 1.25 or **it**) | `0x0631FC` cam_p_term_ch1 |
-| `0x0D9F64` | cam_p_term_ch0_cam_1_quick_duty_factor | f32 | 1 | same | [92AC] = ((([92B4] * [92D0]) * [92D4]) * **it**) | `0x063150` cam_p_term_ch0 |
-| `0x0D9F68` | cam_p_term_ch1_cam_2_quick_duty_factor | f32 | 1 | same | [92B0] = ((([92B8] * [92D0]) * [92D4]) * **it**) | `0x0631FC` cam_p_term_ch1 |
-| `0x0D9F6C` | cam_error_split_ch0_cam_error_slow_ch0_smoothing | f32 | 0.6 | same | [92C4] = limit(smooth([9184], [92C4], **it**), 0 to [9184]) | `0x0632A8` cam_error_split_ch0 |
-| `0x0D9F70` | cam_error_split_ch1_cam_2_error_slow_part_smoothing | f32 | 0.6 | same | [92C8] = limit(smooth([9188], [92C8], **it**), 0 to [9188]) | `0x063312` cam_error_split_ch1 |
+| `0x0D9F44` | cam_p_term_ch0_cam_1_error_limit_low | f32 | -5 | same | **it** > [9184]<br>**it** > [9188] | `0x063150` cam_kick_ch0<br>`0x0631FC` cam_kick_ch1 |
+| `0x0D9F48` | cam_p_term_ch0_cam_1_error_limit_high | f32 | 5 | same | [9184] > **it**<br>[9188] > **it** | `0x063150` cam_kick_ch0<br>`0x0631FC` cam_kick_ch1 |
+| `0x0D9F4C` | cam_p_term_ch0_cam_error_fast_ch0_limit_low | f32 | -5 | same | **it** > [92BC]<br>**it** > [92C0] | `0x063150` cam_kick_ch0<br>`0x0631FC` cam_kick_ch1 |
+| `0x0D9F50` | cam_p_term_ch0_cam_error_fast_ch0_limit_high | f32 | 5 | same | [92BC] > **it**<br>[92C0] > **it** | `0x063150` cam_kick_ch0<br>`0x0631FC` cam_kick_ch1 |
+| `0x0D9F54` | cam_p_term_ch0_cam_1_quick_part_raw_factor | f32 | 1.25 | same | [92B4] = ([92BC] * **it**) or ([92BC] * (**it** or 1.5)) | `0x063150` cam_kick_ch0 |
+| `0x0D9F58` | cam_p_term_ch1_cam_2_quick_part_raw_factor | f32 | 1.25 | same | [92B8] = ([92C0] * **it**) or ([92C0] * (**it** or 1.5)) | `0x0631FC` cam_kick_ch1 |
+| `0x0D9F5C` | cam_p_term_ch0_cam_1_quick_part_raw_value | f32 | 1.5 | same | [92B4] = ([92BC] * 1.25) or ([92BC] * (1.25 or **it**)) | `0x063150` cam_kick_ch0 |
+| `0x0D9F60` | cam_p_term_ch1_cam_2_quick_part_raw_value | f32 | 1.5 | same | [92B8] = ([92C0] * 1.25) or ([92C0] * (1.25 or **it**)) | `0x0631FC` cam_kick_ch1 |
+| `0x0D9F64` | cam_p_term_ch0_cam_1_quick_duty_factor | f32 | 1 | same | [92AC] = ((([92B4] * [92D0]) * [92D4]) * **it**) | `0x063150` cam_kick_ch0 |
+| `0x0D9F68` | cam_p_term_ch1_cam_2_quick_duty_factor | f32 | 1 | same | [92B0] = ((([92B8] * [92D0]) * [92D4]) * **it**) | `0x0631FC` cam_kick_ch1 |
+| `0x0D9F6C` | cam_error_split_ch0_cam_error_slow_ch0_smoothing | f32 | 0.6 | same | [92C4] = limit(smooth([9184], [92C4], **it**), 0 to [9184]) or ? | `0x0632A8` cam_error_split_ch0 |
+| `0x0D9F70` | cam_error_split_ch1_cam_2_error_slow_part_smoothing | f32 | 0.6 | same | [92C8] = limit(smooth([9188], [92C8], **it**), 0 to [9188]) or ? | `0x063312` cam_error_split_ch1 |
 | `0x0D9F74` | cam_valve_gain_correct_cam_1_valve_current_error_limit_1 | f32 | 0 | same | [92F8] > **it**<br>[92FC] > **it** | `0x0633F8` cam_valve_gain_correct |
 | `0x0D9F78` | cam_valve_gain_correct_cam_1_valve_current_error_limit_2 | f32 | 0 | same | **it** > [92F8]<br>**it** > [92FC] | `0x0633F8` cam_valve_gain_correct |
-| `0x0D9F7C` | cam_valve_gain_correct_cam_valve_1_gain_ceiling | f32 | 16 | same | [92E0] = limit(1, 0 to **it**)<br>[92E4] = limit(1, 0 to **it**)<br>returns limit(1, 0 to **it**) | `0x0633F8` cam_valve_gain_correct |
-| `0x0D9F80` | cam_valve_gain_correct_cam_valve_1_gain_floor | f32 | 0 | same | [92E0] = limit(1, **it** to 16)<br>[92E4] = limit(1, **it** to 16)<br>returns limit(1, **it** to 16) | `0x0633F8` cam_valve_gain_correct |
+| `0x0D9F7C` | cam_valve_gain_correct_cam_valve_1_gain_ceiling | f32 | 16 | same | [92E0] = limit(1, 0 to **it**) or ?<br>[92E4] = limit(1, 0 to **it**) or ?<br>returns limit(1, 0 to **it**) or ? | `0x0633F8` cam_valve_gain_correct |
+| `0x0D9F80` | cam_valve_gain_correct_cam_valve_1_gain_floor | f32 | 0 | same | [92E0] = limit(1, **it** to 16) or ?<br>[92E4] = limit(1, **it** to 16) or ?<br>returns limit(1, **it** to 16) or ? | `0x0633F8` cam_valve_gain_correct |
 | `0x0D9F84` | cam_valve_gain_correct_cam_valve_1_gain_factor | f32 | 1 | same | [92E8] = (table 0AF808 * **it**) or table 0AF808<br>[92EC] = (table 0AF7F4 * **it**) or table 0AF7F4 | `0x0633F8` cam_valve_gain_correct |
 | `0x0D9F88` | cam_valve_current_error_cam_valve_1_current_smoothed_smoothing | f32 | 0.35 | same | [92F0] = smooth([643C], [92F0], **it**)<br>[92F4] = smooth([6448], [92F4], **it**)<br>returns smooth([6448], [92F4], **it**) | `0x0634F2` cam_valve_current_error |
 | `0x0D9F8C` | cam_valve_expected_current_cam_valve_1_current_expected_step_up | f32 | 0 | same | [9300] = ([9308] + **it**)<br>[9304] = ([930C] + **it**) | `0x063550` cam_valve_expected_current |
@@ -363,9 +364,9 @@
 | `0x0D9FE0` | cam_zero_learn_cam_1_angle_smoothed_limit | f32 | 50 | same | **it** > [914C]<br>**it** > [9150] | `0x061C20` cam_zero_learn |
 | `0x0D9FE4` | cam_zero_learn_cam_angle_lagged_ch0_f32_limit_low | f32 | -0.2 | same | ([9154] - [36D8]) > **it**<br>([9158] - [36E0]) > **it** | `0x061C20` cam_zero_learn |
 | `0x0D9FE8` | cam_zero_learn_cam_angle_lagged_ch0_f32_limit_high | f32 | 0.2 | same | **it** > ([9154] - [36D8])<br>**it** > ([9158] - [36E0]) | `0x061C20` cam_zero_learn |
-| `0x0D9FEC` | cam_zero_learn_cam_zero_learned_ch0_floor | f32 | 0 | same | [36D8] = limit(smooth([9154], [36D8], 0.1875), **it** to 50)<br>[36E0] = limit(smooth([9158], [36E0], 0.1875), **it** to 50) | `0x061C20` cam_zero_learn |
-| `0x0D9FF0` | cam_zero_learn_cam_zero_learned_ch0_ceiling | f32 | 50 | same | [36D8] = limit(smooth([9154], [36D8], 0.1875), 0 to **it**)<br>[36E0] = limit(smooth([9158], [36E0], 0.1875), 0 to **it**) | `0x061C20` cam_zero_learn |
-| `0x0D9FF4` | cam_zero_learn_cam_zero_learned_ch0_smoothing | f32 | 0.1875 | same | [36D8] = limit(smooth([9154], [36D8], **it**), 0 to 50)<br>[36E0] = limit(smooth([9158], [36E0], **it**), 0 to 50) | `0x061C20` cam_zero_learn |
+| `0x0D9FEC` | cam_zero_learn_cam_zero_learned_ch0_floor | f32 | 0 | same | [36D8] = limit(smooth([9154], [36D8], 0.1875), **it** to 50) or ?<br>[36E0] = limit(smooth([9158], [36E0], 0.1875), **it** to 50) or ? | `0x061C20` cam_zero_learn |
+| `0x0D9FF0` | cam_zero_learn_cam_zero_learned_ch0_ceiling | f32 | 50 | same | [36D8] = limit(smooth([9154], [36D8], 0.1875), 0 to **it**) or ?<br>[36E0] = limit(smooth([9158], [36E0], 0.1875), 0 to **it**) or ? | `0x061C20` cam_zero_learn |
+| `0x0D9FF4` | cam_zero_learn_cam_zero_learned_ch0_smoothing | f32 | 0.1875 | same | [36D8] = limit(smooth([9154], [36D8], **it**), 0 to 50) or ?<br>[36E0] = limit(smooth([9158], [36E0], **it**), 0 to 50) or ? | `0x061C20` cam_zero_learn |
 | `0x0D9FF8` | cam_zero_learn_cam_angle_lagged_ch0_f32_smoothing | f32 | 0.1875 | same | smooth([9154], [36D8], **it**)<br>smooth([9158], [36E0], **it**) | `0x061C20` cam_zero_learn |
 | `0x0D9FFC` | cam_zero_reset_cam_zero_learned_ch0_value | f32 | 30 | same | [36D8] = **it** | `0x061B3C` cam_zero_reset |
 | `0x0DA000` | cam_zero_reset_cam_zero_learned_ch1_value | f32 | 30 | same | [36E0] = **it** | `0x061B3C` cam_zero_reset |
@@ -379,14 +380,14 @@
 
 | Cell | Project name |
 |---|---|
-| `[217C]` | coolant_at_wake |
+| `[217C]` | coolant_at_last_key_off |
 | `[21AC]` | tumble_valve_closed_end_1 |
 | `[21B4]` | tumble_valve_closed_end_2 |
 | `[21BC]` | tumble_valve_open_end_1 |
 | `[21C4]` | tumble_valve_open_end_2 |
 | `[2200]` | outside_pressure_kept_mmhg |
 | `[2270]` | outside_air_estimate_cell |
-| `[3654]` | coolant_at_engine_stop |
+| `[3654]` | coolant_at_engine_stop_for_air_pump |
 | `[365C]` | air_pump_time_1 |
 | `[3664]` | air_pump_runs_this_start |
 | `[3674]` | wake_timer_seconds |
@@ -436,12 +437,12 @@
 | `[87A0]` | idle_air_demand_clamped |
 | `[87A8]` | idle_air_pedal_part |
 | `[87D0]` | idle_air_hot_limit |
-| `[8DA0]` | pedal_sensor_1_scale_copy_8DA0 |
-| `[8DA4]` | pedal_sensor_2_scale_copy_8DA4 |
+| `[8DA0]` | pedal_sensor_1_scale_copy |
+| `[8DA4]` | pedal_sensor_2_scale_copy |
 | `[8DA8]` | pedal_window_high |
-| `[8DAA]` | pedal_sensor_2_high_limit_copy_8DAA |
+| `[8DAA]` | pedal_sensor_2_high_limit_copy |
 | `[8DAC]` | pedal_window_low |
-| `[8DAE]` | pedal_sensor_2_low_limit_copy_8DAE |
+| `[8DAE]` | pedal_sensor_2_low_limit_copy |
 | `[8DB0]` | knock_range_lo |
 | `[8DB1]` | knock_range_lo_slot_1 |
 | `[8DB2]` | knock_range_lo_slot_2 |
@@ -450,10 +451,10 @@
 | `[8DB5]` | knock_range_hi_slot_1 |
 | `[8DB6]` | knock_range_hi_slot_2 |
 | `[8DB7]` | knock_range_hi_slot_3 |
-| `[8DB8]` | throttle_sensor_1_high_limit_copy_8DB8 |
-| `[8DBA]` | throttle_sensor_2_high_limit_copy_8DBA |
-| `[8DBC]` | throttle_sensor_1_low_limit_copy_8DBC |
-| `[8DBE]` | throttle_sensor_2_low_limit_copy_8DBE |
+| `[8DB8]` | throttle_sensor_1_high_limit_copy |
+| `[8DBA]` | throttle_sensor_2_high_limit_copy |
+| `[8DBC]` | throttle_sensor_1_low_limit_copy |
+| `[8DBE]` | throttle_sensor_2_low_limit_copy |
 | `[8DC0]` | cam_0_angle_step_1 |
 | `[8DC1]` | cam_0_angle_step_2 |
 | `[8DC2]` | cam_1_angle_step_1 |
@@ -470,11 +471,11 @@
 | `[8DCD]` | cam_1_pulses_expected |
 | `[8DCE]` | cam_2_pulses_expected |
 | `[8DCF]` | cam_3_pulses_expected |
-| `[8DD0]` | tumble_valve_1_scale_copy_8DD0 |
-| `[8DD4]` | tumble_valve_2_scale_copy_8DD4 |
-| `[8DD8]` | tumble_valve_1_offset_copy_8DD8 |
-| `[8DDC]` | tumble_valve_2_offset_copy_8DDC |
-| `[8E00]` | fan_level_1_passes |
+| `[8DD0]` | tumble_valve_1_scale_copy |
+| `[8DD4]` | tumble_valve_2_scale_copy |
+| `[8DD8]` | tumble_valve_1_offset_copy |
+| `[8DDC]` | tumble_valve_2_offset_copy |
+| `[8E00]` | radiator_fan_request_passes |
 | `[8E02]` | fan_passes_since_coasting_ended |
 | `[8E04]` | fan_passes_since_coasting_began |
 | `[8E08]` | fan_level_for_coasting |
@@ -490,7 +491,7 @@
 | `[8E56]` | air_pump_on_passes_8E56 |
 | `[8E6C]` | air_pump_airflow_limit |
 | `[8E70]` | air_pump_vacuum_limit |
-| `[8E74]` | fuel_cut_passes_8E74 |
+| `[8E74]` | fuel_cut_passes |
 | `[8E76]` | air_pump_on_passes_short |
 | `[8E82]` | passes_since_air_valve_1_opened |
 | `[8E84]` | passes_since_air_valve_2_opened |
@@ -585,7 +586,7 @@
 | `[92B4]` | cam_1_quick_part_raw |
 | `[92B8]` | cam_2_quick_part_raw |
 | `[92BC]` | cam_error_fast_ch0 |
-| `[92C0]` | cam_2_error_fast_part |
+| `[92C0]` | cam_error_fast_ch1 |
 | `[92C4]` | cam_error_slow_ch0 |
 | `[92C8]` | cam_2_error_slow_part |
 | `[92D0]` | cam_2_quick_duty_rpm_factor |

@@ -21724,3 +21724,16 @@ Trace: `disassembly/analysis/knock_blind_spells_trace.txt`. Script: `scripts/tra
 * **The 8 flags without a step** came as load was just crossing 1.0 (the ECU's load follows later; inferred).
 
 Not covered: knock the detector does not see (item 1790), and whether the flags after a press are knock or noise (item 1205). No edit proposed.
+
+---
+
+## 1830. All 322 formulas on the throttle, idle, torque, boost and cam pages give what the program stores; 292 rows of the number pages had left out a second way — **ANSWERS plan row 1941; MENDS `constant_uses.py` and all seven pages of `docs/constants/`; 2027-01-02; EMULATION**
+
+Trace: `disassembly/analysis/constants_formulas_air_trace.txt`. Script: `scripts/trace/constants_formulas_air.py` (ALL PASS, two minutes).
+
+* **Tested:** the number changed twice on the same made-up memory; both results must be what the formula gives. 322 of 322. Six more entries ask "is it equal?" and store nothing.
+* **Left out on the pages:** where two paths meet and one could not be followed, only the first was written. `[8BDC] = limit(100, 0 to 170)` is one path of several. Such entries now end in "or ?": 292 rows.
+* **Brackets left out:** `[92C0] * 1.25 or 1.5` means `[92C0] * (1.25 or 1.5)`. Mended.
+* **Old check that tested nothing:** `constants_sides.py` finds no entry since the pages have a name column, and still passes. Item 1781 mended it on two other branches.
+
+Branches are forced, so this proves the sum, not that the car gets there. No lever.

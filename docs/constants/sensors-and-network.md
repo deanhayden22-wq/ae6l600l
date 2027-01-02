@@ -1,9 +1,10 @@
 # Numbers no definition names: Sensors and network
 
-810 single numbers read by the code at `0x011000`..`0x02DFFF`. Made by `scripts/mapping/constant_uses.py --doc`; only the notes are written by hand.
+809 single numbers read by the code at `0x011000`..`0x02DFFF`. Made by `scripts/mapping/constant_uses.py --doc`; only the notes are written by hand.
 
 * The use is read from the bytes. It says what is compared or multiplied with what, not whether that path is ever taken.
-* "it" is the number of the row. `[6624]` is the RAM cell `0xFFFF6624`. "?" is a value the tool could not follow.
+* "it" is the number of the row. `[6624]` is the RAM cell `0xFFFF6624`. "?" is a value the tool could not follow; "or ?" at the end: on another path something else is stored there.
+* "[cell] = **it**" can be a store or the question "is it equal?"; both are written alike.
 * Nothing here is a recommendation to edit. No number in this list has been tried on the car.
 
 <!-- notes -->
@@ -56,7 +57,7 @@
 | `0x0C0254` | ac_rpm_block_limit_low | f32 | 5500 | same | **it** > [6624] | `0x01227A` ac_rpm_block |
 | `0x0C0258` | ac_off_time_pedal_limit_low | f32 | 65 | same | **it** > [64D8] | `0x01229E` ac_off_time |
 | `0x0C025C` | ac_off_time_pedal_limit_high | f32 | 75 | same | **it** > [64D8] | `0x01229E` ac_off_time |
-| `0x0C0260` | ac_switch_on_time_rpm_limit | f32 | 500 | same | **it** > [6624] | `0x012432` ac_switch_on_time |
+| `0x0C0260` | ac_switch_on_time_rpm_limit | f32 | 500 | same | **it** > [6624] | `0x012432` ac_near_stall_wait |
 | `0x0C0264` | ac_brake_press_counts_speed_limit | f32 | 0 | same | **it** > [65FC] | `0x0124F0` ac_brake_press_counts |
 | `0x0C0268` | ac_brake_press_counts_coolant_limit_1 | f32 | 60 | same | **it** > [6350] | `0x0124F0` ac_brake_press_counts |
 | `0x0C026C` | ac_brake_press_counts_outside_pressure_limit_high | f32 | 700 | same | **it** > [6898] | `0x0124F0` ac_brake_press_counts |
@@ -84,10 +85,10 @@
 | `0x0C0378` | front_o2_heater_duty_front_sensor_ohms_now_limit_3 | f32 | 44 | same | **it** > [40C0] | `0x012B16` front_o2_heater_duty |
 | `0x0C037C` | front_o2_heater_duty_front_sensor_ohms_now_limit_4 | f32 | 49 | same | **it** > [40C0] | `0x012B16` front_o2_heater_duty |
 | `0x0C0380` | front_o2_heater_duty_front_heater_duty_wanted_floor | f32 | 1 | same | [5C10] = max(([5C20] * [5C54]), **it**) | `0x012B16` front_o2_heater_duty |
-| `0x0C0384` | front_o2_heater_duty_value | f32 | 3 | same | [5C18] = limit(([5C14] + ([40C8] - 31) * -**it**), -100 to 1600)<br>[5C10] = (([5C18] + ([40C8] - 31) * **it**) + ([5C4C] - [40C8]) * 0.75) | `0x012B16` front_o2_heater_duty |
-| `0x0C0388` | front_o2_heater_duty_step_down | f32 | 31 | same | [5C18] = limit(([5C14] + ([40C8] - **it**) * -3), -100 to 1600)<br>[5C10] = (([5C18] + ([40C8] - **it**) * 3) + ([5C4C] - [40C8]) * 0.75) | `0x012B16` front_o2_heater_duty |
+| `0x0C0384` | front_o2_heater_duty_value | f32 | 3 | same | [5C18] = limit(([5C14] + ([40C8] - 31) * -**it**), -100 to 1600) or ?<br>[5C10] = (([5C18] + ([40C8] - 31) * **it**) + ([5C4C] - [40C8]) * 0.75) or ? | `0x012B16` front_o2_heater_duty |
+| `0x0C0388` | front_o2_heater_duty_step_down | f32 | 31 | same | [5C18] = limit(([5C14] + ([40C8] - **it**) * -3), -100 to 1600) or ?<br>[5C10] = (([5C18] + ([40C8] - **it**) * 3) + ([5C4C] - [40C8]) * 0.75) or ? | `0x012B16` front_o2_heater_duty |
 | `0x0C038C` | front_o2_heater_duty_factor | f32 | 0.1 | same | ([5C18] + ([40C8] - 31) * **it**) | `0x012B16` front_o2_heater_duty |
-| `0x0C0390` | front_o2_heater_duty_front_heater_duty_wanted_factor | f32 | 0.75 | same | [5C10] = (([5C18] + ([40C8] - 31) * 3) + ([5C4C] - [40C8]) * **it**) | `0x012B16` front_o2_heater_duty |
+| `0x0C0390` | front_o2_heater_duty_front_heater_duty_wanted_factor | f32 | 0.75 | same | [5C10] = (([5C18] + ([40C8] - 31) * 3) + ([5C4C] - [40C8]) * **it**) or ? | `0x012B16` front_o2_heater_duty |
 | `0x0C0394` | front_o2_heater_duty_front_heater_duty_wanted_smoothing | f32 | 0.25 | same | smooth([5C10], [5C14], **it**) | `0x012B16` front_o2_heater_duty |
 | `0x0C0398` | front_o2_heater_duty_limit_low | f32 | 1 | same | [5C1C] > smooth([5C10], [5C14], **it**)<br>smooth([5C10], [5C14], **it**) > 0 | `0x012B16` front_o2_heater_duty |
 | `0x0C03A8` | front_o2_dry_grams_wanted_value | f32 | 1625 | same | [5C3C] = **it**<br>[20B0] = **it** | `0x012F84` front_o2_dry_grams_wanted<br>`0x013274` front_o2_kept_defaults |
@@ -104,8 +105,8 @@
 | `0x0C0BC0` | wastegate_duty_wg_duty_cap_step_up | f32 | 0 | same | [5CBC] = min(([5CC0] + **it**), [5CB4]) | `0x013D58` wastegate_duty |
 | `0x0C0BC4` | wastegate_duty_wg_duty_second_ceiling_step_up | f32 | 0 | same | [5CE0] = min(([5CE0] + **it**), [5CDC]) | `0x013D58` wastegate_duty |
 | `0x0C0C04` | target_boost_final_target_boost_mmhg_absolute_value | f32 | 1260 | same | [5CA8] = **it** or (((([5CE8] * [5CF0]) * [5CEC]) * [5CF4]) * [5CF8]) | `0x0139F0` target_boost_final |
-| `0x0C0C10` | target_boost_gear_factor_target_boost_first_gear_step_down | f32 | 1 | same | [5CFC] = max(([5CFC] - **it**), 1)<br>returns max(([5CFC] - **it**), 1) | `0x013B1A` target_boost_gear_factor |
-| `0x0C148C` | msg_rpm_near_resume_limit | u8 | 0 | same | **it** = 90<br>returns **it** or [7C9D] or table 0AAA40 | `0x015672` msg_rpm_near_resume_check |
+| `0x0C0C10` | target_boost_gear_factor_target_boost_first_gear_step_down | f32 | 1 | same | [5CFC] = max(([5CFC] - **it**), 1) or ?<br>returns max(([5CFC] - **it**), 1) or ? | `0x013B1A` target_boost_gear_factor |
+| `0x0C148C` | msg_rpm_near_resume_limit | u8 | 0 | same | **it** = 90<br>returns **it** or [7C9D] or table 0AAA40 | `0x015672` msg_below_cut_resume_5DD9 |
 | `0x0C148F` | can_tx_0x600_pack_limit | u8 | 90 | same | **it** = 90 | `0x014A18` can_tx_0x600_pack |
 | `0x0C1492` | start_delay_counter_189_calls_limit | u8 | 190 | same | ? >= **it** | `0x0166BA` start_delay_counter_189_calls |
 | `0x0C1493` | can_pack_const_42_msg600_constant_42_value_1 | u8 | 42 | same | [5D23] = **it** or 42 | `0x015A06` can_pack_const_42 |
@@ -125,14 +126,13 @@
 | `0x0C14AA` | crank_request_hold_passes_after_start_request_limit | u16 | 377 | same | [5E20] > **it** | `0x0163A6` crank_request_hold |
 | `0x0C14AC` | shift_hint_state_shift_hint_steady_passes_limit | u16 | 250 | same | [5DC2] >= **it** | `0x015924` shift_hint_state |
 | `0x0C14AE` | shift_hint_state_shift_hint_on_passes_limit | u16 | 375 | same | [5DC0] >= **it** | `0x015924` shift_hint_state |
-| `0x0C14B4` | torque_asked_with_pressure_term_f32_map_excess_factor | f32 | 0.26 | same | [5D94] = max((([620C] - [5CA8]) * **it**), 0)<br>returns max((([620C] - [5CA8]) * **it**), 0) | `0x014DEE` torque_asked_with_pressure_term |
+| `0x0C14B4` | torque_asked_with_pressure_term_f32_map_excess_factor | f32 | 0.26 | same | [5D94] = max((([620C] - [5CA8]) * **it**), 0)<br>returns max((([620C] - [5CA8]) * **it**), 0) or ? | `0x014DEE` torque_asked_with_pressure_term |
 | `0x0C14B8` | msg_very_cold_coolant_limit_1 | f32 | -40 | same | **it** > [6350] | `0x0150D0` msg_very_cold_check |
 | `0x0C14BC` | msg_very_cold_coolant_limit_2 | f32 | -40 | same | **it** > [6350] | `0x0150D0` msg_very_cold_check |
 | `0x0C14C0` | msg_cold_start_coolant_limit_1 | f32 | 35 | same | **it** > [6354] | `0x014F8E` msg_cold_start |
 | `0x0C14C4` | msg_cold_start_coolant_limit_2 | f32 | 15 | same | **it** > [6354] | `0x014F8E` msg_cold_start |
 | `0x0C14C8` | msg_cold_start_coolant_limit_3 | f32 | 5 | same | **it** > ([6350] - [6354]) | `0x014F8E` msg_cold_start |
 | `0x0C14CC` | msg_cold_start_coolant_limit_4 | f32 | 10 | same | **it** > ([6350] - [6354]) | `0x014F8E` msg_cold_start |
-| `0x0C14D0` | can_tx_0x600_pack_msg_fuel_use_factor | f32 | 9.025 | same | [5D1C] = (((([7D94] * **it**) * [6624]) * 2e-06) / 60)<br>[5D1C] = ((((([7D94] / [5E2C]) * **it**) * [6624]) * 2e-06) / 60) | `0x014A18` can_tx_0x600_pack |
 | `0x0C14E4` | msg_warm_coasting_coolant_limit | f32 | 56 | same | **it** > [6350] | `0x015D30` msg_warm_coasting |
 | `0x0C14E8` | msg_warm_coasting_pedal_limit | f32 | 1 | same | **it** > [64D8] | `0x015D30` msg_warm_coasting |
 | `0x0C14EC` | sidrive_reset_count_pedal_limit | f32 | 120 | same | **it** > [64D8] | `0x015DB6` sidrive_reset_count |
@@ -162,19 +162,19 @@
 | `0x0C1564` | cylinder_cut_not_able_manifold_pressure_margin_high | f32 | 1720 | same | hysteresis([620C], **it**, (**it** - 1700)) = 1 | `0x0152A4` cylinder_cut_not_able_set |
 | `0x0C1568` | cylinder_cut_not_able_torque_cap_percent_margin_low | f32 | 99.2 | same | hysteresis([7D04], 99.61, (99.61 - **it**)) = 1<br>[5DA3] = ? | `0x0152A4` cylinder_cut_not_able_set |
 | `0x0C156C` | cylinder_cut_not_able_torque_cap_percent_margin_high | f32 | 99.61 | same | hysteresis([7D04], **it**, (**it** - 99.2)) = 1<br>[5DA3] = ? | `0x0152A4` cylinder_cut_not_able_set |
-| `0x0C1570` | shift_hint_rpm_shift_hint_rpm_by_load_value | f32 | 1 | same | [5E34] = table 0AAA4C<br>[5DCC] = ([63F8] * **it**) or [5DCC] or ([63F8] * **it** or 1) | `0x015820` shift_hint_rpm |
-| `0x0C157C` | shift_hint_rpm_load_number_1 | f32 | 1 | same | ([63F8] * 1 or 1 or 1 or **it**) | `0x015820` shift_hint_rpm |
-| `0x0C1580` | shift_hint_rpm_load_number_2 | f32 | 1 | same | ([63F8] * 1 or 1 or **it** or 1) | `0x015820` shift_hint_rpm |
-| `0x0C1584` | shift_hint_rpm_shift_hint_load_value | f32 | 1 | same | [5DCC] = ([63F8] * 1) or [5DCC] or ([63F8] * 1 or **it**) | `0x015820` shift_hint_rpm |
-| `0x0C1588` | shift_hint_rpm_shift_hint_on_rpm_step_down | f32 | 1 | same | [5DC4] = [5E34] or max(([5DC4] - **it**), [5E34]) or [5DC4]<br>[5DC8] = ([5E34] - [5E38]) or ([5E34] or max(([5DC4] - **it**), [5E34]) - [5E38]) | `0x015820` shift_hint_rpm |
+| `0x0C1570` | shift_hint_rpm_shift_hint_rpm_by_load_value | f32 | 1 | same | [5E34] = table 0AAA4C or ?<br>[5DCC] = ([63F8] * **it**) or [5DCC] or ([63F8] * (**it** or 1)) or ? | `0x015820` shift_hint_rpm |
+| `0x0C157C` | shift_hint_rpm_load_number_1 | f32 | 1 | same | ([63F8] * (1 or 1 or 1 or **it**)) | `0x015820` shift_hint_rpm |
+| `0x0C1580` | shift_hint_rpm_load_number_2 | f32 | 1 | same | ([63F8] * (1 or 1 or **it** or 1)) | `0x015820` shift_hint_rpm |
+| `0x0C1584` | shift_hint_rpm_shift_hint_load_value | f32 | 1 | same | [5DCC] = ([63F8] * 1) or [5DCC] or ([63F8] * (1 or **it**)) or ? | `0x015820` shift_hint_rpm |
+| `0x0C1588` | shift_hint_rpm_shift_hint_on_rpm_step_down | f32 | 1 | same | [5DC4] = [5E34] or max(([5DC4] - **it**), [5E34]) or [5DC4]<br>[5DC8] = ([5E34] - [5E38]) or (([5E34] or max(([5DC4] - **it**), [5E34])) - [5E38]) or ? | `0x015820` shift_hint_rpm |
 | `0x0C158C` | shift_hint_state_speed_limit | f32 | 10 | same | **it** > [65FC] | `0x015924` shift_hint_state |
 | `0x0C1590` | can_0x600_bit1_indicator_speed_limit | f32 | 107 | same | **it** > [65FC] | `0x015AD2` can_0x600_bit1_indicator |
 | `0x0C1594` | msg_plate_percent_plate_idle_opening_value | f32 | 2 | same | [5D64] = **it** | `0x01539C` msg_plate_percent |
-| `0x0C159C` | wheel_speeds_scale_brake_unit_speed_1_value | f32 | 1 | same | [5FA0] = ([5F64] * 1.039) or ([5F64] * 1.039 or **it**)<br>[5FA4] = ([5F68] * 1.039) or ([5F68] * 1.039 or **it**)<br>[5FA8] = ([5F6C] * 1.039) or ([5F6C] * 1.039 or **it**) | `0x01846A` wheel_speeds_scale |
+| `0x0C159C` | wheel_speeds_scale_brake_unit_speed_1_value | f32 | 1 | same | [5FA0] = ([5F64] * 1.039) or ([5F64] * (1.039 or **it**))<br>[5FA4] = ([5F68] * 1.039) or ([5F68] * (1.039 or **it**))<br>[5FA8] = ([5F6C] * 1.039) or ([5F6C] * (1.039 or **it**)) | `0x01846A` wheel_speeds_scale |
 | `0x0C15A0` | can514_620_read_battery_limit | f32 | 8 | same | **it** > [4130] | `0x016FAA` can514_620_read |
 | `0x0C21AC` | cruise_speed_and_error_limit_1 | u8 | 8 | same | **it** > 20 | `0x018DC0` cruise_speed_and_error |
 | `0x0C21AD` | cruise_speed_and_error_cruise_speed_disagree_looks_limit | u8 | 30 | same | [606C] >= **it** | `0x018DC0` cruise_speed_and_error |
-| `0x0C21AE` | cruise_init_records_and_window_limit | u8 | 2 | same | **it** = 0<br>**it** = 1<br>**it** = 2 | `0x0190B0` hold_ctl_init_records_and_window |
+| `0x0C21AE` | cruise_init_records_and_window_limit | u8 | 2 | same | **it** = 0<br>**it** = 1<br>**it** = 2 | `0x0190B0` cruise_init_records_and_window |
 | `0x0C21AF` | cruise_gain_climb_limit | u8 | 0 | same | **it** = 1 | `0x019460` cruise_gain_climb |
 | `0x0C21B0` | cruise_gain_and_integrator_limit | u8 | 1 | same | **it** = 0 | `0x01991A` cruise_gain_and_integrator |
 | `0x0C21B1` | cruise_speed_rise_cruise_speed_jump_looks_limit | u8 | 10 | same | [6152] > **it** | `0x01A50C` cruise_speed_rise_check |
@@ -198,14 +198,14 @@
 | `0x0C21D4` | cruise_button_debounce_cruise_resume_button_held_limit | u16 | 3 | same | [5FE2] >= **it** | `0x01895A` cruise_button_debounce |
 | `0x0C21D6` | cruise_button_debounce_distance_button_pressed_limit | u16 | 3 | same | [5FEA] >= **it** | `0x01895A` cruise_button_debounce |
 | `0x0C21D8` | cruise_buttons_released_cruise_buttons_free_passes_limit | u16 | 3 | same | [5FF0] >= **it** | `0x018BD2` cruise_buttons_released_check |
-| `0x0C21DA` | cruise_flags_and_16pass_scheduler_cruise_half_a_passes_left_value | u16 | 16 | same | [6114] = **it** | `0x01912E` hold_ctl_flags_and_16pass_scheduler |
+| `0x0C21DA` | cruise_flags_and_16pass_scheduler_cruise_half_a_passes_left_value | u16 | 16 | same | [6114] = **it** | `0x01912E` cruise_flags_and_16pass_scheduler |
 | `0x0C21DC` | cruise_gain_climb_target_steady_passes_a_limit | u16 | 375 | same | [611A] >= **it** | `0x019460` cruise_gain_climb |
-| `0x0C21DE` | cruise_flags_and_16pass_scheduler_cruise_half_b_passes_left_value | u16 | 16 | same | [6116] = **it** | `0x01912E` hold_ctl_flags_and_16pass_scheduler |
+| `0x0C21DE` | cruise_flags_and_16pass_scheduler_cruise_half_b_passes_left_value | u16 | 16 | same | [6116] = **it** | `0x01912E` cruise_flags_and_16pass_scheduler |
 | `0x0C21E0` | cruise_gain_and_integrator_target_steady_passes_b_limit | u16 | 375 | same | [611C] >= **it** | `0x01991A` cruise_gain_and_integrator |
-| `0x0C21E2` | cruise_flags_and_16pass_scheduler_cruise_no_vacuum_passes_limit | u16 | 375 | same | [6122] >= **it** | `0x01912E` hold_ctl_flags_and_16pass_scheduler |
-| `0x0C21E4` | cruise_flags_and_16pass_scheduler_cruise_target_steady_passes_limit | u16 | 375 | same | [6124] >= **it** | `0x01912E` hold_ctl_flags_and_16pass_scheduler |
+| `0x0C21E2` | cruise_flags_and_16pass_scheduler_cruise_no_vacuum_passes_limit | u16 | 375 | same | [6122] >= **it** | `0x01912E` cruise_flags_and_16pass_scheduler |
+| `0x0C21E4` | cruise_flags_and_16pass_scheduler_cruise_target_steady_passes_limit | u16 | 375 | same | [6124] >= **it** | `0x01912E` cruise_flags_and_16pass_scheduler |
 | `0x0C21E6` | cruise_gain_and_integrator_cruise_sum_full_passes_limit | u16 | 125 | same | [611E] >= **it** | `0x01991A` cruise_gain_and_integrator |
-| `0x0C21E8` | cruise_output_stage_runner_cruise_output_countdown_value | u16 | 1 | same | [6118] = **it** | `0x0193F0` hold_ctl_output_stage_runner |
+| `0x0C21E8` | cruise_output_stage_runner_cruise_output_countdown_value | u16 | 1 | same | [6118] = **it** | `0x0193F0` cruise_output_stage_runner |
 | `0x0C21EA` | hold_power_rate_limit_passes_since_pedal_pressed_limit | u16 | 63 | same | [6120] >= **it** | `0x019D7A` hold_power_rate_limit |
 | `0x0C21EC` | cruise_driver_override_limit | u16 | 0 | same | **it** = 0 | `0x01A1B8` cruise_driver_override_check |
 | `0x0C21EE` | cruise_override_too_long_driver_override_passes_limit | u16 | 9375 | same | [6148] >= **it** | `0x01A220` cruise_override_too_long_check |
@@ -232,7 +232,7 @@
 | `0x0C2228` | can_bus_fault_watch_ignition_on_passes_limit_high | u16 | 5000 | same | [5E46] >= **it** or 1000 | `0x016580` can_bus_fault_watch |
 | `0x0C222A` | can_bus_fault_watch_run_passes_limit | u16 | 750 | same | [67EC] >= **it** | `0x016580` can_bus_fault_watch |
 | `0x0C2240` | cruise_speed_and_error_brake_unit_speed_1_factor | f32 | 1.06 | same | 30 > smooth(([5FA0] * **it**), [6000], table 0AADCC)<br>265 > smooth(([5FA0] * **it**), [6000], table 0AADCC)<br>-0.1 > (smooth(([5FA0] * **it**), [6000], table 0AADCC) - ?) | `0x018DC0` cruise_speed_and_error |
-| `0x0C2244` | cruise_speed_and_error_cruise_speed_unsmoothed_value | f32 | 1.06 | same | [605C] = ([5FA0] * 1.06) or ([5FA0] * 1.06 or **it**) | `0x018DC0` cruise_speed_and_error |
+| `0x0C2244` | cruise_speed_and_error_cruise_speed_unsmoothed_value | f32 | 1.06 | same | [605C] = ([5FA0] * 1.06) or ([5FA0] * (1.06 or **it**)) or ? | `0x018DC0` cruise_speed_and_error |
 | `0x0C2248` | cruise_speed_and_error_limit_2 | f32 | 30 | same | **it** > ? | `0x018DC0` cruise_speed_and_error |
 | `0x0C224C` | cruise_speed_and_error_limit_3 | f32 | 265 | same | **it** > ? | `0x018DC0` cruise_speed_and_error |
 | `0x0C2250` | cruise_speed_and_error_limit_4 | f32 | -0.1 | same | **it** > ? | `0x018DC0` cruise_speed_and_error |
@@ -242,42 +242,42 @@
 | `0x0C2260` | cruise_speed_and_error_cruise_rpm_smoothed_smoothing | f32 | 0.1 | same | [6064] = limit(smooth([6624], [6064], **it**), 1500 to 8000) | `0x018DC0` cruise_speed_and_error |
 | `0x0C2264` | cruise_speed_and_error_cruise_rpm_smoothed_floor | f32 | 1500 | same | [6064] = limit(smooth([6624], [6064], 0.1), **it** to 8000) | `0x018DC0` cruise_speed_and_error |
 | `0x0C2268` | cruise_speed_and_error_cruise_rpm_smoothed_ceiling | f32 | 8000 | same | [6064] = limit(smooth([6624], [6064], 0.1), 1500 to **it**) | `0x018DC0` cruise_speed_and_error |
-| `0x0C226C` | cruise_flags_and_16pass_scheduler_cruise_target_speed_limit_1 | f32 | 0.05 | same | **it** > \|[61B0] - [6100]\| | `0x01912E` hold_ctl_flags_and_16pass_scheduler |
+| `0x0C226C` | cruise_flags_and_16pass_scheduler_cruise_target_speed_limit_1 | f32 | 0.05 | same | **it** > \|[61B0] - [6100]\| | `0x01912E` cruise_flags_and_16pass_scheduler |
 | `0x0C2270` | cruise_gain_climb_cruise_speed_limit_1 | f32 | 0 | same | **it** > ([5FFC] - [61B0]) | `0x019460` cruise_gain_climb |
 | `0x0C2274` | cruise_gain_climb_cruise_speed_change_smoothed_limit_low | f32 | -0.3 | same | **it** > [6054] | `0x019460` cruise_gain_climb |
 | `0x0C2278` | cruise_gain_climb_cruise_speed_limit_2 | f32 | 0 | same | **it** > -([5FFC] - [61B0]) | `0x019460` cruise_gain_climb |
 | `0x0C227C` | cruise_gain_climb_cruise_speed_change_smoothed_limit_high | f32 | 0.1 | same | **it** > [6054] | `0x019460` cruise_gain_climb |
-| `0x0C2280` | cruise_gain_climb_cruise_climb_factor_smoothing_1 | f32 | 0.125 | same | [6070] = smooth([60F0], [6070], **it**) or smooth(1, [6070], 0.042) | `0x019460` cruise_gain_climb |
-| `0x0C2284` | cruise_gain_climb_cruise_climb_factor_smoothing_2 | f32 | 0.042 | same | [6070] = smooth([60F0], [6070], 0.125) or smooth(1, [6070], **it**) | `0x019460` cruise_gain_climb |
+| `0x0C2280` | cruise_gain_climb_cruise_climb_factor_smoothing_1 | f32 | 0.125 | same | [6070] = smooth([60F0], [6070], **it**) or smooth(1, [6070], 0.042) or ? | `0x019460` cruise_gain_climb |
+| `0x0C2284` | cruise_gain_climb_cruise_climb_factor_smoothing_2 | f32 | 0.042 | same | [6070] = smooth([60F0], [6070], 0.125) or smooth(1, [6070], **it**) or ? | `0x019460` cruise_gain_climb |
 | `0x0C2288` | cruise_gain_factor_lag_cruise_hold_gain_factor_lag_smoothing | f32 | 0.75 | same | [60B0] = smooth([60C8], [60B0], **it**)<br>returns smooth([60C8], [60B0], **it**) | `0x019566` cruise_gain_factor_lag |
-| `0x0C228C` | cruise_proportional_term_cruise_prop_term_floor | f32 | -320 | same | [6090] = limit((((([60C4] * [60B0]) * [60CC]) * [60D0]) * [6070]), **it** to 320)<br>returns limit((((([60C4] * [60B0]) * [60CC]) * [60D0]) * [6070]), **it** to 320) | `0x01962C` cruise_proportional_term |
-| `0x0C2290` | cruise_proportional_term_cruise_prop_term_ceiling | f32 | 320 | same | [6090] = limit((((([60C4] * [60B0]) * [60CC]) * [60D0]) * [6070]), -320 to **it**)<br>returns limit((((([60C4] * [60B0]) * [60CC]) * [60D0]) * [6070]), -320 to **it**) | `0x01962C` cruise_proportional_term |
-| `0x0C2294` | cruise_target_step_power_cruise_road_load_limit_high | f32 | 8.1 | same | ([6094] - [60BC]) > **it** | `0x019720` cruise_target_step_power |
-| `0x0C2298` | cruise_target_step_power_cruise_speed_limit_1 | f32 | 1 | same | -([5FFC] - [61B0]) > **it** | `0x019720` cruise_target_step_power |
-| `0x0C229C` | cruise_target_step_power_cruise_speed_limit_2 | f32 | 1 | same | ([5FFC] - [61B0]) > **it** | `0x019720` cruise_target_step_power |
-| `0x0C22A0` | cruise_target_step_power_cruise_road_load_limit_low | f32 | 8 | same | ([6094] - [6080]) > **it** | `0x019720` cruise_target_step_power |
-| `0x0C22A4` | cruise_target_step_power_cruise_speed_limit_3 | f32 | 1 | same | **it** > -([5FFC] - [61B0]) | `0x019720` cruise_target_step_power |
-| `0x0C22A8` | cruise_target_step_power_cruise_speed_limit_4 | f32 | 1 | same | **it** > ([5FFC] - [61B0]) | `0x019720` cruise_target_step_power |
-| `0x0C22AC` | cruise_target_step_power_cruise_step_power_factor_1 | f32 | 0 | same | [6098] = (**it** * [60D4]) | `0x019720` cruise_target_step_power |
-| `0x0C22B0` | cruise_target_step_power_cruise_step_power_factor_2 | f32 | 0 | same | [6098] = (**it** * [60D4]) | `0x019720` cruise_target_step_power |
-| `0x0C22B4` | cruise_flags_and_16pass_scheduler_cruise_target_speed_limit_2 | f32 | 0.05 | same | **it** > \|[61B0] - [6100]\| | `0x01912E` hold_ctl_flags_and_16pass_scheduler |
+| `0x0C228C` | cruise_proportional_term_cruise_prop_term_floor | f32 | -320 | same | [6090] = limit((((([60C4] * [60B0]) * [60CC]) * [60D0]) * [6070]), **it** to 320)<br>returns limit((((([60C4] * [60B0]) * [60CC]) * [60D0]) * [6070]), **it** to 320) or ? | `0x01962C` cruise_proportional_term |
+| `0x0C2290` | cruise_proportional_term_cruise_prop_term_ceiling | f32 | 320 | same | [6090] = limit((((([60C4] * [60B0]) * [60CC]) * [60D0]) * [6070]), -320 to **it**)<br>returns limit((((([60C4] * [60B0]) * [60CC]) * [60D0]) * [6070]), -320 to **it**) or ? | `0x01962C` cruise_proportional_term |
+| `0x0C2294` | cruise_target_step_power_cruise_road_load_limit_high | f32 | 8.1 | same | ([6094] - [60BC]) > **it** | `0x019720` cruise_power_step |
+| `0x0C2298` | cruise_target_step_power_cruise_speed_limit_1 | f32 | 1 | same | -([5FFC] - [61B0]) > **it** | `0x019720` cruise_power_step |
+| `0x0C229C` | cruise_target_step_power_cruise_speed_limit_2 | f32 | 1 | same | ([5FFC] - [61B0]) > **it** | `0x019720` cruise_power_step |
+| `0x0C22A0` | cruise_target_step_power_cruise_road_load_limit_low | f32 | 8 | same | ([6094] - [6080]) > **it** | `0x019720` cruise_power_step |
+| `0x0C22A4` | cruise_target_step_power_cruise_speed_limit_3 | f32 | 1 | same | **it** > -([5FFC] - [61B0]) | `0x019720` cruise_power_step |
+| `0x0C22A8` | cruise_target_step_power_cruise_speed_limit_4 | f32 | 1 | same | **it** > ([5FFC] - [61B0]) | `0x019720` cruise_power_step |
+| `0x0C22AC` | cruise_target_step_power_cruise_step_power_factor_1 | f32 | 0 | same | [6098] = (**it** * [60D4]) | `0x019720` cruise_power_step |
+| `0x0C22B0` | cruise_target_step_power_cruise_step_power_factor_2 | f32 | 0 | same | [6098] = (**it** * [60D4]) | `0x019720` cruise_power_step |
+| `0x0C22B4` | cruise_flags_and_16pass_scheduler_cruise_target_speed_limit_2 | f32 | 0.05 | same | **it** > \|[61B0] - [6100]\| | `0x01912E` cruise_flags_and_16pass_scheduler |
 | `0x0C22B8` | cruise_gain_and_integrator_cruise_target_speed_limit_1 | f32 | 0 | same | **it** > -([61B0] - [5FFC]) | `0x01991A` cruise_gain_and_integrator |
 | `0x0C22BC` | cruise_gain_and_integrator_cruise_speed_change_smoothed_limit_low | f32 | -0.3 | same | **it** > [6054] | `0x01991A` cruise_gain_and_integrator |
 | `0x0C22C0` | cruise_gain_and_integrator_cruise_target_speed_limit_2 | f32 | 0 | same | **it** > ([61B0] - [5FFC]) | `0x01991A` cruise_gain_and_integrator |
 | `0x0C22C4` | cruise_gain_and_integrator_cruise_speed_change_smoothed_limit_high | f32 | 0.1 | same | **it** > [6054] | `0x01991A` cruise_gain_and_integrator |
-| `0x0C22C8` | cruise_gain_and_integrator_cruise_gain_G_rec_smoothing_1 | f32 | 0.125 | same | [6078] = smooth([60F4], [6078], **it**) or smooth(1, [6078], 0.2) | `0x01991A` cruise_gain_and_integrator |
-| `0x0C22CC` | cruise_gain_and_integrator_cruise_gain_G_rec_smoothing_2 | f32 | 0.2 | same | [6078] = smooth([60F4], [6078], 0.125) or smooth(1, [6078], **it**) | `0x01991A` cruise_gain_and_integrator |
-| `0x0C22D0` | cruise_flags_and_16pass_scheduler_cruise_target_speed_limit_3 | f32 | 0.5 | same | **it** > \|[61B0] - [6100]\| | `0x01912E` hold_ctl_flags_and_16pass_scheduler |
+| `0x0C22C8` | cruise_gain_and_integrator_cruise_gain_G_rec_smoothing_1 | f32 | 0.125 | same | [6078] = smooth([60F4], [6078], **it**) or smooth(1, [6078], 0.2) or ? | `0x01991A` cruise_gain_and_integrator |
+| `0x0C22CC` | cruise_gain_and_integrator_cruise_gain_G_rec_smoothing_2 | f32 | 0.2 | same | [6078] = smooth([60F4], [6078], 0.125) or smooth(1, [6078], **it**) or ? | `0x01991A` cruise_gain_and_integrator |
+| `0x0C22D0` | cruise_flags_and_16pass_scheduler_cruise_target_speed_limit_3 | f32 | 0.5 | same | **it** > \|[61B0] - [6100]\| | `0x01912E` cruise_flags_and_16pass_scheduler |
 | `0x0C22D4` | cruise_gain_and_integrator_cruise_target_speed_limit_3 | f32 | 0.5 | same | **it** > ([61B0] - [5FFC]) | `0x01991A` cruise_gain_and_integrator |
-| `0x0C22D8` | cruise_gain_and_integrator_hold_power_demand_limit_low | f32 | 0 | same | **it** > [6088]<br>[609C] = limit((([6090] + [6080]) * [60B4]), **it** to 320)<br>returns limit((([6090] + [6080]) * [60B4]), **it** to 320) | `0x01991A` cruise_gain_and_integrator<br>`0x019D3E` cruise_demand_calc |
-| `0x0C22DC` | cruise_gain_and_integrator_hold_power_demand_limit_high | f32 | 320 | same | **it** > [6088]<br>[609C] = limit((([6090] + [6080]) * [60B4]), 0 to **it**)<br>returns limit((([6090] + [6080]) * [60B4]), 0 to **it**) | `0x01991A` cruise_gain_and_integrator<br>`0x019D3E` cruise_demand_calc |
+| `0x0C22D8` | cruise_gain_and_integrator_hold_power_demand_limit_low | f32 | 0 | same | **it** > [6088]<br>[609C] = limit((([6090] + [6080]) * [60B4]), **it** to 320)<br>returns limit((([6090] + [6080]) * [60B4]), **it** to 320) or ? | `0x01991A` cruise_gain_and_integrator<br>`0x019D3E` cruise_demand_calc |
+| `0x0C22DC` | cruise_gain_and_integrator_hold_power_demand_limit_high | f32 | 320 | same | **it** > [6088]<br>[609C] = limit((([6090] + [6080]) * [60B4]), 0 to **it**)<br>returns limit((([6090] + [6080]) * [60B4]), 0 to **it**) or ? | `0x01991A` cruise_gain_and_integrator<br>`0x019D3E` cruise_demand_calc |
 | `0x0C22E0` | cruise_gain_and_integrator_cruise_target_speed_limit_4 | f32 | 0 | same | **it** > ([61B0] - [5FFC]) | `0x01991A` cruise_gain_and_integrator |
 | `0x0C22E4` | cruise_gain_and_integrator_cruise_target_speed_limit_5 | f32 | 0 | same | **it** > ([61B0] - [5FFC]) | `0x01991A` cruise_gain_and_integrator |
 | `0x0C22E8` | cruise_gain_and_integrator_cruise_target_speed_limit_6 | f32 | 0 | same | **it** > \|[61B0] - [6104]\| | `0x01991A` cruise_gain_and_integrator |
 | `0x0C22EC` | cruise_gain_and_integrator_cruise_setpoint_A_rec_limit | f32 | 0.05 | same | **it** > \|[20CC] - [61B0]\| | `0x01991A` cruise_gain_and_integrator |
-| `0x0C22F0` | cruise_flags_and_16pass_scheduler_cruise_integrator_U_rec_limit | f32 | 320 | same | [6080] > **it** | `0x01912E` hold_ctl_flags_and_16pass_scheduler |
-| `0x0C22F4` | cruise_gain_and_integrator_cruise_integrator_U_rec_floor | f32 | 0 | same | [6080] = 0 or limit((0x019FF0() + [6110]), **it** to 320) | `0x01991A` cruise_gain_and_integrator |
-| `0x0C22F8` | cruise_gain_and_integrator_cruise_integrator_U_rec_ceiling | f32 | 320 | same | [6080] = 0 or limit((0x019FF0() + [6110]), 0 to **it**) | `0x01991A` cruise_gain_and_integrator |
+| `0x0C22F0` | cruise_flags_and_16pass_scheduler_cruise_integrator_U_rec_limit | f32 | 320 | same | [6080] > **it** | `0x01912E` cruise_flags_and_16pass_scheduler |
+| `0x0C22F4` | cruise_gain_and_integrator_cruise_integrator_U_rec_floor | f32 | 0 | same | [6080] = 0 or limit((0x019FF0() + [6110]), **it** to 320) or ? | `0x01991A` cruise_gain_and_integrator |
+| `0x0C22F8` | cruise_gain_and_integrator_cruise_integrator_U_rec_ceiling | f32 | 320 | same | [6080] = 0 or limit((0x019FF0() + [6110]), 0 to **it**) or ? | `0x01991A` cruise_gain_and_integrator |
 | `0x0C22FC` | hold_power_rate_limit_hold_power_demand_limit_1 | f32 | 0.5 | same | **it** > \|[6088] - [609C]\| | `0x019D7A` hold_power_rate_limit |
 | `0x0C2300` | hold_power_rate_limit_hold_power_demand_limit_2 | f32 | 10 | same | **it** > -([6088] - [609C]) | `0x019D7A` hold_power_rate_limit |
 | `0x0C2304` | hold_power_rate_limit_hold_power_demand_limit_3 | f32 | 0.5 | same | **it** > -([6088] - [609C]) | `0x019D7A` hold_power_rate_limit |
@@ -289,10 +289,10 @@
 | `0x0C231C` | hold_power_rate_limit_hold_power_demand_step_up_2 | f32 | 0.6 | same | ([6088] + **it**)<br>min(([6088] + **it**), [609C]) | `0x019D7A` hold_power_rate_limit |
 | `0x0C2320` | hold_power_rate_limit_hold_power_demand_step_down_1 | f32 | 4 | same | ([6088] - **it**)<br>max(([6088] - **it**), [609C]) | `0x019D7A` hold_power_rate_limit |
 | `0x0C2324` | hold_power_rate_limit_hold_power_demand_step_down_2 | f32 | 0.8 | same | ([6088] - **it**)<br>max(([6088] - **it**), [609C]) | `0x019D7A` hold_power_rate_limit |
-| `0x0C2328` | hold_power_rate_limit_hold_power_demand_step_up_3 | f32 | 1 | same | [6088] = 0 or min(([6088] + **it**), [609C]) | `0x019D7A` hold_power_rate_limit |
+| `0x0C2328` | hold_power_rate_limit_hold_power_demand_step_up_3 | f32 | 1 | same | [6088] = 0 or min(([6088] + **it**), [609C]) or ? | `0x019D7A` hold_power_rate_limit |
 | `0x0C232C` | hold_power_rate_limit_hold_power_demand_step_up_4 | f32 | 0.6 | same | ([6088] + **it**)<br>min(([6088] + **it**), [609C]) | `0x019D7A` hold_power_rate_limit |
 | `0x0C2330` | cruise_torque_floor_cruise_torque_before_limit_number_1 | f32 | 350 | same | limit([610C], 0 to 350 or 350 or **it**) | `0x019F8E` cruise_torque_floor_calc |
-| `0x0C2334` | cruise_torque_floor_ceiling | f32 | 350 | same | [60AC] = limit([610C], 0 to **it**)<br>returns limit([610C], 0 to **it**) | `0x019F8E` cruise_torque_floor_calc |
+| `0x0C2334` | cruise_torque_floor_ceiling | f32 | 350 | same | [60AC] = limit([610C], 0 to **it**) or ?<br>returns limit([610C], 0 to **it**) or ? | `0x019F8E` cruise_torque_floor_calc |
 | `0x0C2338` | cruise_torque_floor_cruise_torque_before_limit_number_2 | f32 | 350 | same | limit([610C], 0 to 350 or **it** or 350) | `0x019F8E` cruise_torque_floor_calc |
 | `0x0C233C` | cruise_speed_off_target_count_limit_2 | f32 | 15 | same | **it** > ([5FFC] - [61B0]) | `0x01A2B0` cruise_speed_off_target_count |
 | `0x0C2340` | cruise_speed_off_target_count_limit_3 | f32 | 15 | same | **it** > -([5FFC] - [61B0]) | `0x01A2B0` cruise_speed_off_target_count |
@@ -316,11 +316,11 @@
 | `0x0C2388` | hold_resume_request_cruise_speed_limit | f32 | 32 | same | **it** > [5FFC] | `0x01AA7E` hold_resume_request_update |
 | `0x0C238C` | cruise_hold_buttons_cruise_setpoint_A_rec_limit | f32 | 2.5 | same | **it** > ([20CC] - [5FFC])<br>**it** > -([20CC] - [5FFC]) | `0x01AB1A` cruise_hold_buttons |
 | `0x0C2390` | cruise_set_speeds_cruise_target_B_rec_ceiling | f32 | 230 | same | [20C4] = limit(?, 0 to **it**) | `0x01AF24` cruise_set_speeds_update |
-| `0x0C2394` | cruise_set_speeds_cruise_speed_margin_1 | f32 | 0.241 | same | a cell = (limit((limit((limit([5FFC], [6134] to [6138]) - [6144]), [6134] to [6138]) + [6140]), [6134] to [6138]) - **it**) | `0x01AF24` cruise_set_speeds_update |
+| `0x0C2394` | cruise_set_speeds_cruise_speed_margin_1 | f32 | 0.241 | same | a cell = (limit((limit((limit([5FFC], [6134] to [6138]) - [6144]), [6134] to [6138]) + [6140]), [6134] to [6138]) - **it**) or ? | `0x01AF24` cruise_set_speeds_update |
 | `0x0C2398` | cruise_set_speeds_cruise_target_B_rec_margin | f32 | 40 | same | a cell = ([20C4] - **it**) | `0x01AF24` cruise_set_speeds_update |
 | `0x0C239C` | cruise_set_speeds_cruise_speed_margin_2 | f32 | 15 | same | a cell = ([5FFC] - **it**) | `0x01AF24` cruise_set_speeds_update |
-| `0x0C23A0` | cruise_set_speeds_cruise_speed_margin_3 | f32 | 0.241 | same | a cell = (limit([5FFC], [6134] to [6138]) - **it**) | `0x01AF24` cruise_set_speeds_update |
-| `0x0C23A4` | cruise_setpoint_records_reseed_cruise_target_B_rec_ceiling | f32 | 100 | same | [20C4] = min([5FFC], **it**) or 0<br>[20CC] = min([5FFC], **it**) or 0 | `0x01B640` hold_ctl_setpoint_records_reseed |
+| `0x0C23A0` | cruise_set_speeds_cruise_speed_margin_3 | f32 | 0.241 | same | a cell = (limit([5FFC], [6134] to [6138]) - **it**) or ? | `0x01AF24` cruise_set_speeds_update |
+| `0x0C23A4` | cruise_setpoint_records_reseed_cruise_target_B_rec_ceiling | f32 | 100 | same | [20C4] = min([5FFC], **it**) or 0<br>[20CC] = min([5FFC], **it**) or 0 | `0x01B640` cruise_setpoint_records_reseed |
 | `0x0C23A8` | cruise_target_speed_follow_value | f32 | 0 | same | [61B0] = **it** | `0x01B828` cruise_target_speed_follow |
 | `0x0C23AC` | cruise_target_speed_follow_cruise_target_B_rec_limit_1 | f32 | 0.001 | same | **it** > ([20C4] - [61B0]) | `0x01B828` cruise_target_speed_follow |
 | `0x0C23B0` | cruise_target_speed_follow_limit_high | f32 | 2 | same | **it** > ([61B0] - [20C4]) | `0x01B828` cruise_target_speed_follow |
@@ -367,7 +367,7 @@
 | `0x0C3052` | airflow_cap_load_and_lift_latch_run_passes_limit | u16 | 0 | same | [67EC] >= **it** | `0x01FE46` airflow_cap_load_and_lift_latch |
 | `0x0C3054` | front_o2_hot_flags_run_passes_limit | u16 | 0 | same | [67EC] > **it** | `0x021B64` front_o2_hot_flags |
 | `0x0C3056` | air_pump_pressure_rise_air_pump_off_passes_limit | u16 | 91 | same | [2F80] >= **it** | `0x021FE0` air_pump_pressure_rise |
-| `0x0C3058` | sai_pressure_offsets_argument | u16 | 1 | same | argument r6 of 0x0BEA6C: **it** | `0x022292` sai_pressure_offsets |
+| `0x0C3058` | sai_pressure_offsets_argument | u16 | 1 | same | argument r6 of 0x0BEA6C: **it** | `0x022292` sai_pressure_slow_kept |
 | `0x0C305A` | start_hold_init_crank_signal_hold_keyon_value | u16 | 25 | same | [2220] = **it** or ([2220] - 0) or 0<br>returns **it** or ([2220] - 0) or 0 | `0x0231C2` start_hold_init |
 | `0x0C305C` | start_hold_init_crank_signal_hold_keyon_limit | u16 | 0 | same | [2220] > **it**<br>[2220] = 25 or ([2220] - **it**) or 0<br>returns 25 or ([2220] - **it**) or 0 | `0x0231C2` start_hold_init |
 | `0x0C305E` | start_stumble_detect_run_passes_limit | u16 | 63 | same | **it** > [67EC] | `0x023BA4` start_stumble_detect |
@@ -412,7 +412,7 @@
 | `0x0C30AC` | pedal_zero_learn_run_passes_limit | u16 | 125 | same | [67EC] >= **it** | `0x021416` pedal_zero_learn |
 | `0x0C30AE` | pedal_zero_learn_pedal_steady_passes_limit | u16 | 13 | same | [6534] >= **it** | `0x021416` pedal_zero_learn |
 | `0x0C30B0` | pedal_released_pedal_released_pass_count_limit | u16 | 3 | same | [64F0] >= **it**<br>[64F0] = **it** | `0x0218F6` pedal_released_flags<br>`0x02121C` pedal_block_start |
-| `0x0C30B2` | sai_pressure_offsets_air_pump_off_passes_limit | u16 | 313 | same | [2F80] >= **it** | `0x022292` sai_pressure_offsets |
+| `0x0C30B2` | sai_pressure_offsets_air_pump_off_passes_limit | u16 | 313 | same | [2F80] >= **it** | `0x022292` sai_pressure_slow_kept |
 | `0x0C30B4` | supply_volts_mean_argument | u16 | 32768 | same | argument r6 of 0x0BDD1C: **it** | `0x022636` supply_volts_mean |
 | `0x0C30B6` | switch_block_switch_block_passes_limit | u16 | 250 | same | [65DC] > **it** | `0x022760` switch_block_update |
 | `0x0C30B8` | wiper_hold_wiper_hold_passes_left_value | u16 | 2500 | same | [65DE] = **it**<br>returns **it** | `0x022C84` wiper_hold |
@@ -445,7 +445,7 @@
 | `0x0C311C` | airflow_cap_load_and_lift_latch_start_load_factor_step_down | f32 | 0.1 | same | [6414] = limit(([6414] - **it**), 1 to 2.3) | `0x01FE46` airflow_cap_load_and_lift_latch |
 | `0x0C3120` | airflow_cap_load_and_lift_latch_smoothing_1 | f32 | 1 | same | [63F8] = smooth([63DC], [63F8], **it**) | `0x01FE46` airflow_cap_load_and_lift_latch |
 | `0x0C3124` | airflow_cap_load_and_lift_latch_load_before_last_smoothing | f32 | 0.09 | same | smooth([63E8], [63F8], 0.09 or **it**) | `0x01FE46` airflow_cap_load_and_lift_latch |
-| `0x0C3128` | airflow_cap_load_and_lift_latch_smoothing_2 | f32 | 0.09 | same | [63F8] = smooth([63E8], [63F8], **it**) | `0x01FE46` airflow_cap_load_and_lift_latch |
+| `0x0C3128` | airflow_cap_load_and_lift_latch_smoothing_2 | f32 | 0.09 | same | [63F8] = smooth([63E8], [63F8], **it**) or ? | `0x01FE46` airflow_cap_load_and_lift_latch |
 | `0x0C312C` | airflow_cap_load_and_lift_latch_factor_low | f32 | 0.001751 | same | [63F8] = max((([620C] * **it**) - 0.0834), 0) | `0x01FE46` airflow_cap_load_and_lift_latch |
 | `0x0C3130` | airflow_cap_load_and_lift_latch_step_down | f32 | 0.0834 | same | [63F8] = max((([620C] * 0.001751) - **it**), 0) | `0x01FE46` airflow_cap_load_and_lift_latch |
 | `0x0C3134` | airflow_cap_load_and_lift_latch_load_limit_for_hot_fuel_smoothing | f32 | 0.125 | same | [6400] = smooth([63F8], [6400], **it**)<br>returns smooth([63F8], [6400], **it**) | `0x01FE46` airflow_cap_load_and_lift_latch |
@@ -483,8 +483,8 @@
 | `0x0C31D0` | air_pump_pressure_rise_pump_pressure_change_limit_4 | f32 | 10 | same | 10 or **it** > [656C] | `0x021FE0` air_pump_pressure_rise |
 | `0x0C31D4` | air_pump_pressure_rise_air_pump_line_pressure_smoothing | f32 | 0.35 | same | [6570] = smooth([6568], [6568], **it**)<br>returns smooth([6568], [6568], **it**) or 0x003190() | `0x021FE0` air_pump_pressure_rise |
 | `0x0C31D8` | air_pump_pressure_rise_outside_pressure_kept_mmhg_smoothing | f32 | 0.35 | same | [2200] = 760 or smooth([4108], [2200], **it**) or [2200]<br>[2208] = smooth([4108], [2208], **it**) or [2208]<br>[6568] = 760 or smooth([4108], [2200], **it**) or [2200] | `0x021FE0` air_pump_pressure_rise |
-| `0x0C31DC` | sai_pressure_offsets_limit_low | f32 | 400 | same | 0x0BEA6C() >= word(**it**)<br>[6580] = 760 or limit([6580], **it** to 800)<br>[2218] = word(760) or word(limit([6580], **it** to 800)) | `0x022292` sai_pressure_offsets |
-| `0x0C31E0` | sai_pressure_offsets_limit_high | f32 | 800 | same | 0x0BEA6C() > word(**it**)<br>[6580] = 760 or limit([6580], 400 to **it**)<br>[2218] = word(760) or word(limit([6580], 400 to **it**)) | `0x022292` sai_pressure_offsets |
+| `0x0C31DC` | sai_pressure_offsets_limit_low | f32 | 400 | same | 0x0BEA6C() >= word(**it**)<br>[6580] = 760 or limit([6580], **it** to 800) or ?<br>[2218] = word(760) or word(limit([6580], **it** to 800)) or ? | `0x022292` sai_pressure_slow_kept |
+| `0x0C31E0` | sai_pressure_offsets_limit_high | f32 | 800 | same | 0x0BEA6C() > word(**it**)<br>[6580] = 760 or limit([6580], 400 to **it**) or ?<br>[2218] = word(760) or word(limit([6580], 400 to **it**)) or ? | `0x022292` sai_pressure_slow_kept |
 | `0x0C31E4` | start_hold_release_plate_sensor_1_opening_limit | f32 | 0.8 | same | **it** > ([44B4] / [8CE0]) | `0x023120` start_hold_release |
 | `0x0C31E8` | rpm_and_lags_rpm_lag_k03125_capped_step_up | f32 | 125 | same | [6628] = min(smooth([6624], [6628], 0.03125), ([6624] + **it**)) | `0x0232A6` rpm_and_lags_update |
 | `0x0C31EC` | rpm_and_lags_rpm_lag_k03125_capped_smoothing | f32 | 0.03125 | same | [6628] = min(smooth([6624], [6628], **it**), ([6624] + 125)) | `0x0232A6` rpm_and_lags_update |
@@ -503,8 +503,8 @@
 | `0x0C3220` | rpm_filter_choice_pedal_cell_abs_deviation_limit_low | f32 | 17.8 | same | **it** > [678C] | `0x02362C` rpm_filter_choice |
 | `0x0C3224` | rpm_filter_choice_pedal_cell_abs_deviation_limit_high | f32 | 32.3 | same | **it** > [678C] | `0x02362C` rpm_filter_choice |
 | `0x0C3228` | map_rpm_limit | f32 | 0.001 | same | **it** > ? | `0x023762` map_rpm_update |
-| `0x0C322C` | map_rpm_map_rpm_offset_factor | f32 | 0.95 | same | [67A4] = ([679C] - [6624]) or ([67A4] * **it**) or 0 | `0x023762` map_rpm_update |
-| `0x0C3230` | map_rpm_smoothing | f32 | 0.3 | same | [679C] = smooth([6794], [679C], **it**) | `0x023762` map_rpm_update |
+| `0x0C322C` | map_rpm_map_rpm_offset_factor | f32 | 0.95 | same | [67A4] = ([679C] - [6624]) or ([67A4] * **it**) or 0 or ? | `0x023762` map_rpm_update |
+| `0x0C3230` | map_rpm_smoothing | f32 | 0.3 | same | [679C] = smooth([6794], [679C], **it**) or ? | `0x023762` map_rpm_update |
 | `0x0C3234` | start_stumble_detect_idle_speed_target_final_margin | f32 | 100 | same | ([895C] + **it**) > [6624] | `0x023BA4` start_stumble_detect |
 | `0x0C3238` | start_stumble_detect_coolant_limit | f32 | 0 | same | **it** > [6350] | `0x023BA4` start_stumble_detect |
 | `0x0C323C` | start_stumble_detect_speed_limit | f32 | 2 | same | **it** > [65FC] | `0x023BA4` start_stumble_detect |
@@ -514,7 +514,7 @@
 | `0x0C324C` | start_rpm_sum_detect_off_start_coolant_limit_high | f32 | 120 | same | **it** > [6354] | `0x023D60` start_rpm_sum_detect_off |
 | `0x0C3250` | coldest_temp_since_start_coolant_limit_high | f32 | 40 | same | **it** > [6350] | `0x024150` coldest_temp_since_start |
 | `0x0C3254` | coldest_temp_since_start_coolant_limit_low | f32 | 5 | same | \|[6350] - [6364]\| > **it** | `0x024150` coldest_temp_since_start |
-| `0x0C3258` | coldest_temp_since_start_step_up | f32 | 2 | same | [682C] = min([682C], min(([2224] + **it**), min([6350], [6364])))<br>[6830] = min([6830], min(([222C] + **it**), min([6350], [6364])))<br>returns min([6830], min(([222C] + **it**), min([6350], [6364]))) | `0x024150` coldest_temp_since_start |
+| `0x0C3258` | coldest_temp_since_start_step_up | f32 | 2 | same | [682C] = min([682C], min(([2224] + **it**), min([6350], [6364]))) or ?<br>[6830] = min([6830], min(([222C] + **it**), min([6350], [6364]))) or ?<br>returns min([6830], min(([222C] + **it**), min([6350], [6364]))) or ? | `0x024150` coldest_temp_since_start |
 | `0x0C325C` | coldest_temp_defaults_coldest_temp_kept_value | f32 | 40 | same | [2224] = **it**<br>[222C] = **it** | `0x0242DE` coldest_temp_defaults |
 | `0x0C3260` | coldest_temp_defaults_coldest_temp_last_real_drive_value | f32 | 50 | same | [2234] = **it** | `0x0242DE` coldest_temp_defaults |
 | `0x0C3264` | coldest_temp_keep_speed_limit | f32 | 50 | same | **it** > [65FC] | `0x02423E` coldest_temp_keep |
@@ -536,10 +536,10 @@
 | `0x0C32A4` | intake_heat_soak_speed_limit | f32 | 10 | same | **it** > [65FC] | `0x0259E0` intake_heat_soak |
 | `0x0C32A8` | intake_heat_soak_intake_temp_smooth_change_limit_1 | f32 | 0 | same | [6910] > **it** | `0x0259E0` intake_heat_soak |
 | `0x0C32AC` | intake_heat_soak_intake_temp_smooth_change_limit_2 | f32 | 0 | same | **it** > [6910] | `0x0259E0` intake_heat_soak |
-| `0x0C32B0` | intake_heat_soak_intake_heat_soak_cell_step_up_1 | f32 | 1 | same | [2260] = max(min(min(([2260] + **it** * [6910]), [6918]), 20), 0) | `0x0259E0` intake_heat_soak |
+| `0x0C32B0` | intake_heat_soak_intake_heat_soak_cell_step_up_1 | f32 | 1 | same | [2260] = max(min(min(([2260] + **it** * [6910]), [6918]), 20), 0) or ? | `0x0259E0` intake_heat_soak |
 | `0x0C32B4` | intake_heat_soak_intake_heat_soak_cell_step_up_2 | f32 | 1 | same | ([2260] + **it** * [6910])<br>min(([2260] + 1 * [6910]) or ([2260] + **it** * [6910]), [6918]) | `0x0259E0` intake_heat_soak |
 | `0x0C32B8` | intake_heat_soak_intake_heat_limit_factor | f32 | 1 | same | [6918] = (([6364] - [682C]) * **it**) | `0x0259E0` intake_heat_soak |
-| `0x0C32BC` | intake_heat_soak_intake_heat_soak_cell_floor | f32 | 20 | same | [2260] = max(min(min(([2260] + 1 * [6910]), [6918]), **it**), 0) | `0x0259E0` intake_heat_soak |
+| `0x0C32BC` | intake_heat_soak_intake_heat_soak_cell_floor | f32 | 20 | same | [2260] = max(min(min(([2260] + 1 * [6910]), [6918]), **it**), 0) or ? | `0x0259E0` intake_heat_soak |
 | `0x0C32C8` | intake_heat_kept_defaults_outside_air_estimate_cell_value | f32 | 50 | same | [2270] = **it** | `0x025866` intake_heat_kept_defaults |
 | `0x0C32CC` | throttle_sensor_lag_throttle_sensor_1_smoothed_smoothing | f32 | 0.25 | same | [6308] = smooth([44B4], [6308], **it**)<br>returns smooth([44B4], [6308], **it**) | `0x01F3D8` throttle_sensor_lag |
 | `0x0C32D0` | plate_with_fault_substitute_throttle_plate_angle_value | f32 | 7 | same | [62DC] = [62D4] or **it** | `0x01F4AE` plate_with_fault_substitute |
@@ -566,9 +566,9 @@
 | `0x0C3324` | throttle_stop_learn_store_plate_stop_mean_limit_1 | f32 | 0 | same | **it** > ([6270] - ?)<br>**it** > -([6270] - ?)<br>**it** > ([6274] - ?) | `0x01E360` throttle_stop_learn_store |
 | `0x0C3328` | throttle_stop_learn_store_plate_stop_mean_limit_2 | f32 | 0 | same | **it** > \|[6270] - ?\|<br>**it** > \|[6274] - ?\| | `0x01E360` throttle_stop_learn_store |
 | `0x0C332C` | throttle_stop_learn_store_throttle_spring_rest_limit | f32 | 0.887 | same | **it** > \|[2150] - [6270]\| | `0x01E360` throttle_stop_learn_store |
-| `0x0C3330` | throttle_stop_learn_store_plate_stop_mean_limit_3 | f32 | 20.645 | same | a cell = limit([6270], 9.355 to **it**)<br>a cell = limit((? + (([6270] - ?) / 4)), 9.355 to **it**)<br>a cell = limit([6274], 9.355 to **it**) | `0x01E360` throttle_stop_learn_store |
-| `0x0C3334` | throttle_stop_learn_store_plate_stop_mean_limit_4 | f32 | 9.355 | same | a cell = limit([6270], **it** to 20.645)<br>a cell = limit((? + (([6270] - ?) / 4)), **it** to 20.645)<br>a cell = limit([6274], **it** to 20.645) | `0x01E360` throttle_stop_learn_store |
-| `0x0C3338` | throttle_stop_learn_store_plate_stop_mean_limit_5 | f32 | 4 | same | a cell = limit((? + (([6270] - ?) / **it**)), 9.355 to 20.645) | `0x01E360` throttle_stop_learn_store |
+| `0x0C3330` | throttle_stop_learn_store_plate_stop_mean_limit_3 | f32 | 20.645 | same | a cell = limit([6270], 9.355 to **it**)<br>a cell = limit((? + (([6270] - ?) / 4)), 9.355 to **it**) or ?<br>a cell = limit([6274], 9.355 to **it**) or ? | `0x01E360` throttle_stop_learn_store |
+| `0x0C3334` | throttle_stop_learn_store_plate_stop_mean_limit_4 | f32 | 9.355 | same | a cell = limit([6270], **it** to 20.645)<br>a cell = limit((? + (([6270] - ?) / 4)), **it** to 20.645) or ?<br>a cell = limit([6274], **it** to 20.645) or ? | `0x01E360` throttle_stop_learn_store |
+| `0x0C3338` | throttle_stop_learn_store_plate_stop_mean_limit_5 | f32 | 4 | same | a cell = limit((? + (([6270] - ?) / **it**)), 9.355 to 20.645) or ? | `0x01E360` throttle_stop_learn_store |
 | `0x0C333C` | throttle_zero_offsets_defaults_throttle_sensor_offset_kept_value | f32 | 10.384 | same | [20F4] = **it**<br>[6264] = ?<br>[20FC] = **it** | `0x01DC28` throttle_zero_offsets_defaults |
 | `0x0C3340` | throttle_at_stop_saturated_servo_duty_percent_limit | f32 | 95 | same | -**it** > [8D4C]<br>**it** > [8D4C] | `0x01E816` throttle_at_stop_saturated |
 | `0x0C3344` | throttle_at_stop_saturated_plate_1_smoothed_limit | f32 | 0.1831 | same | **it** > \|[6300] - [628C]\|<br>**it** > \|[6304] - [6290]\| | `0x01E816` throttle_at_stop_saturated |
@@ -587,12 +587,12 @@
 | `0x0C3378` | throttle_upper_stop_learn_motor_target_upper_limit_number | f32 | 97.9235 | same | max(([2138] - 7.6925), **it**)<br>max(([6300] - 1.286), max(([2138] - 7.6925), **it**))<br>(max(([6300] - 1.286), max(([2138] - 7.6925), **it**)) + 0.076925) | `0x01EACA` throttle_upper_stop_learn |
 | `0x0C337C` | throttle_upper_stop_learn_plate_1_smoothed_step_down | f32 | 1.286 | same | max(([6300] - **it**), max(([2138] - 7.6925), 97.9235))<br>([6300] - **it**)<br>(max(([6300] - **it**), max(([2138] - 7.6925), 97.9235)) + 0.076925) | `0x01EACA` throttle_upper_stop_learn |
 | `0x0C3380` | throttle_upper_stop_learn_step_up | f32 | 0.076925 | same | (? + **it**)<br>min((max(([6300] - 1.286), max(([2138] - 7.6925), 97.9235)) + **it**), 105.616) | `0x01EACA` throttle_upper_stop_learn |
-| `0x0C3384` | motor_target_upper_limit_default_value | f32 | 105.616 | same | [2138] = **it** | `0x01E77C` motor_target_upper_limit_default |
+| `0x0C3384` | motor_target_upper_limit_default_value | f32 | 105.616 | same | [2138] = **it**<br>[2138] = **it** or ? | `0x01E77C` motor_target_upper_limit_default<br>`0x01EACA` throttle_upper_stop_learn |
 | `0x0C3388` | throttle_offsets_learn_plate_rest_move_1_floor | f32 | -0.5 | same | [625C] = limit((([2150] - [2158]) * 1), **it** to 0.5)<br>[6260] = limit((([2160] - [2168]) * 1), **it** to 0.5) | `0x01DC9E` throttle_offsets_learn |
 | `0x0C338C` | throttle_offsets_learn_plate_rest_move_1_ceiling | f32 | 0.5 | same | [625C] = limit((([2150] - [2158]) * 1), -0.5 to **it**)<br>[6260] = limit((([2160] - [2168]) * 1), -0.5 to **it**) | `0x01DC9E` throttle_offsets_learn |
 | `0x0C3390` | throttle_offsets_learn_plate_rest_move_1_factor | f32 | 1 | same | [625C] = limit((([2150] - [2158]) * **it**), -0.5 to 0.5)<br>[6260] = limit((([2160] - [2168]) * **it**), -0.5 to 0.5) | `0x01DC9E` throttle_offsets_learn |
-| `0x0C3394` | throttle_offsets_learn_throttle_sensor_offset_kept_floor | f32 | 9.355 | same | [20F4] = 10.384 or limit(10.384, **it** to 20.645)<br>[20FC] = 10.384 or limit(10.384, **it** to 20.645) | `0x01DC9E` throttle_offsets_learn |
-| `0x0C3398` | throttle_offsets_learn_throttle_sensor_offset_kept_ceiling | f32 | 20.645 | same | [20F4] = 10.384 or limit(10.384, 9.355 to **it**)<br>[20FC] = 10.384 or limit(10.384, 9.355 to **it**) | `0x01DC9E` throttle_offsets_learn |
+| `0x0C3394` | throttle_offsets_learn_throttle_sensor_offset_kept_floor | f32 | 9.355 | same | [20F4] = 10.384 or limit(10.384, **it** to 20.645) or ?<br>[20FC] = 10.384 or limit(10.384, **it** to 20.645) or ? | `0x01DC9E` throttle_offsets_learn |
+| `0x0C3398` | throttle_offsets_learn_throttle_sensor_offset_kept_ceiling | f32 | 20.645 | same | [20F4] = 10.384 or limit(10.384, 9.355 to **it**) or ?<br>[20FC] = 10.384 or limit(10.384, 9.355 to **it**) or ? | `0x01DC9E` throttle_offsets_learn |
 | `0x0C339C` | throttle_zero_idle_trim_servo_duty_percent_limit | f32 | 0 | same | **it** > \|[8D4C] - 0\| | `0x01DF06` throttle_zero_idle_trim |
 | `0x0C33A0` | throttle_zero_idle_trim_throttle_zero_trim_idle_step_down | f32 | -0.03 | same | [2104] = limit(([2104] - **it**), -0.5 to 0.5) | `0x01DF06` throttle_zero_idle_trim |
 | `0x0C33A4` | throttle_zero_idle_trim_throttle_zero_trim_idle_step_up | f32 | -0.03 | same | [2104] = limit(([2104] + **it**), -0.5 to 0.5) | `0x01DF06` throttle_zero_idle_trim |
@@ -601,15 +601,15 @@
 | `0x0C33B0` | plate_heat_correction_coolant_limit | f32 | 200 | same | **it** > [6350] | `0x01D540` plate_heat_correction |
 | `0x0C33B4` | plate_heat_correction_idle_air_drift_added_limit_low | f32 | 0 | same | **it** > \|[8B30] - 0\| | `0x01D540` plate_heat_correction |
 | `0x0C33B8` | plate_heat_correction_idle_air_drift_added_limit_high | f32 | 1 | same | **it** > \|(([8B30] + [8998]) + [8A14]) - 0\| | `0x01D540` plate_heat_correction |
-| `0x0C33BC` | plate_heat_correction_plate_zero_from_idle_air_step_up | f32 | 0.01 | same | [20EC] = limit(([20EC] + **it**), -0.875 to 0.875) | `0x01D540` plate_heat_correction |
-| `0x0C33C0` | plate_heat_correction_plate_zero_from_idle_air_ceiling | f32 | 0.875 | same | [20EC] = limit(([20EC] + 0.01), -**it** to **it**) | `0x01D540` plate_heat_correction |
+| `0x0C33BC` | plate_heat_correction_plate_zero_from_idle_air_step_up | f32 | 0.01 | same | [20EC] = limit(([20EC] + **it**), -0.875 to 0.875) or ? | `0x01D540` plate_heat_correction |
+| `0x0C33C0` | plate_heat_correction_plate_zero_from_idle_air_ceiling | f32 | 0.875 | same | [20EC] = limit(([20EC] + 0.01), -**it** to **it**) or ? | `0x01D540` plate_heat_correction |
 | `0x0C33C4` | valve_current_battery_flag_limit_low | f32 | 8.5 | same | **it** > [4130] | `0x0207D4` valve_current_battery_flag |
 | `0x0C33C8` | valve_current_battery_flag_limit_high | f32 | 9 | same | **it** > [4130] | `0x0207D4` valve_current_battery_flag |
 | `0x0C33CC` | tumble_valve_positions_battery_limit | f32 | 10 | same | **it** > [4130] | `0x0209DC` tumble_valve_positions |
-| `0x0C33D0` | tumble_valve_positions_limit_1 | f32 | 39.9 | same | near(..., 0, +-0.00190735) = 0<br>[6458] = max(((([44A8] - min((max(([21AC] - [6484]), [44A8]) + 0.7799), **it**)) / ...) * 100), 0)<br>[645C] = max(((([44AC] - min((max(([21B4] - [6484]), [44AC]) + 0.7799), **it**)) / ...) * 100), 0) | `0x0209DC` tumble_valve_positions |
-| `0x0C33D4` | tumble_valve_positions_limit_2 | f32 | 0.7799 | same | near(..., 0, +-0.00190735) = 0<br>[6458] = max(((([44A8] - min((max(([21AC] - [6484]), [44A8]) + **it**), 39.9)) / ...) * 100), 0)<br>[645C] = max(((([44AC] - min((max(([21B4] - [6484]), [44AC]) + **it**), 39.9)) / ...) * 100), 0) | `0x0209DC` tumble_valve_positions |
+| `0x0C33D0` | tumble_valve_positions_limit_1 | f32 | 39.9 | same | near(..., 0, +-0.00190735) = 0<br>[6458] = max(((([44A8] - min((max(([21AC] - [6484]), [44A8]) + 0.7799), **it**)) / ...) * 100), 0) or ?<br>[645C] = max(((([44AC] - min((max(([21B4] - [6484]), [44AC]) + 0.7799), **it**)) / ...) * 100), 0) or ? | `0x0209DC` tumble_valve_positions |
+| `0x0C33D4` | tumble_valve_positions_limit_2 | f32 | 0.7799 | same | near(..., 0, +-0.00190735) = 0<br>[6458] = max(((([44A8] - min((max(([21AC] - [6484]), [44A8]) + **it**), 39.9)) / ...) * 100), 0) or ?<br>[645C] = max(((([44AC] - min((max(([21B4] - [6484]), [44AC]) + **it**), 39.9)) / ...) * 100), 0) or ? | `0x0209DC` tumble_valve_positions |
 | `0x0C33D8` | tumble_valve_ends_relax_tumble_valve_closed_end_1_step_up | f32 | 1.7 | same | [21AC] = min(([21AC] + **it**), 39.9) or [21AC]<br>[21B4] = min(([21B4] + **it**), 39.9) or [21B4] | `0x020E6A` tumble_valve_ends_relax |
-| `0x0C33DC` | tumble_valve_positions_limit_3 | f32 | 88.6 | same | near(..., 0, +-0.00190735) = 0<br>[6458] = max(((([44A8] - min((max(([21AC] - [6484]), [44A8]) + 0.7799), 39.9)) / ...) * 100), 0)<br>[645C] = max(((([44AC] - min((max(([21B4] - [6484]), [44AC]) + 0.7799), 39.9)) / ...) * 100), 0) | `0x0209DC` tumble_valve_positions |
+| `0x0C33DC` | tumble_valve_positions_limit_3 | f32 | 88.6 | same | near(..., 0, +-0.00190735) = 0<br>[6458] = max(((([44A8] - min((max(([21AC] - [6484]), [44A8]) + 0.7799), 39.9)) / ...) * 100), 0) or ?<br>[645C] = max(((([44AC] - min((max(([21B4] - [6484]), [44AC]) + 0.7799), 39.9)) / ...) * 100), 0) or ? | `0x0209DC` tumble_valve_positions |
 | `0x0C33E0` | tumble_valve_ends_relax_tumble_valve_open_end_1_step_down | f32 | 9.2 | same | [21BC] = max(([21BC] - **it**), 88.6) or [21BC]<br>[21C4] = max(([21C4] - **it**), 88.6) or [21C4] | `0x020E6A` tumble_valve_ends_relax |
 | `0x0C33E4` | pedal_sensor_smoothing_pedal_sensor_1_smooth_smoothing | f32 | 0.25 | same | [6490] = smooth([4118], [6490], **it**) | `0x021338` pedal_sensor_smoothing |
 | `0x0C33E8` | pedal_sensor_smoothing_pedal_sensor_2_smoothed_smoothing | f32 | 0.25 | same | [6494] = smooth([64C4], [6494], **it**) | `0x021338` pedal_sensor_smoothing |
@@ -622,9 +622,9 @@
 | `0x0C3404` | pedal_zero_learn_speed_limit_high | f32 | 30 | same | **it** > [65FC] | `0x021416` pedal_zero_learn |
 | `0x0C3408` | pedal_zero_learn_pedal_sensor_1_as_read_limit | f32 | 0.04 | same | \|[64C0] - [6530]\| > **it** | `0x021416` pedal_zero_learn |
 | `0x0C340C` | pedal_zero_learn_pedal_sensor_1_smooth_limit_1 | f32 | 5.795 | same | [6490] > **it**<br>[21D4] = **it**<br>[6514] = ? | `0x021416` pedal_zero_learn<br>`0x021150` pedal_zeros_reset |
-| `0x0C3410` | pedal_zeros_reset_pedal_zero_sensor2_value | f32 | 6.535 | same | [21DC] = **it**<br>[21DC] = **it** or [21DC] or min(([21DC] + 0.0322), 6.535) | `0x021150` pedal_zeros_reset<br>`0x021416` pedal_zero_learn |
-| `0x0C3414` | pedal_zeros_reset_pedal_lowest_released_1_value | f32 | 6.535 | same | [21E4] = **it**<br>[21EC] = **it**<br>[21DC] = 6.535 or [21DC] or min(([21DC] + 0.0322), **it**) | `0x021150` pedal_zeros_reset<br>`0x021416` pedal_zero_learn |
-| `0x0C3418` | pedal_zero_learn_pedal_zero_sensor1_step_up | f32 | 0.0322 | same | [21D4] = 5.795 or [21D4] or min(([21D4] + **it**), 5.795)<br>[21DC] = 6.535 or [21DC] or min(([21DC] + **it**), 6.535)<br>[21E4] = 6.535 or [21E4] or ([21E4] + **it**) | `0x021416` pedal_zero_learn |
+| `0x0C3410` | pedal_zeros_reset_pedal_zero_sensor2_value | f32 | 6.535 | same | [21DC] = **it**<br>[21DC] = **it** or [21DC] or min(([21DC] + 0.0322), 6.535) or ? | `0x021150` pedal_zeros_reset<br>`0x021416` pedal_zero_learn |
+| `0x0C3414` | pedal_zeros_reset_pedal_lowest_released_1_value | f32 | 6.535 | same | [21E4] = **it**<br>[21EC] = **it**<br>[21DC] = 6.535 or [21DC] or min(([21DC] + 0.0322), **it**) or ? | `0x021150` pedal_zeros_reset<br>`0x021416` pedal_zero_learn |
+| `0x0C3418` | pedal_zero_learn_pedal_zero_sensor1_step_up | f32 | 0.0322 | same | [21D4] = 5.795 or [21D4] or min(([21D4] + **it**), 5.795) or ?<br>[21DC] = 6.535 or [21DC] or min(([21DC] + **it**), 6.535) or ?<br>[21E4] = 6.535 or [21E4] or ([21E4] + **it**) or ? | `0x021416` pedal_zero_learn |
 | `0x0C341C` | pedal_zero_learn_pedal_sensor_1_smooth_limit_2 | f32 | 0.0322 | same | **it** > (max([6490], max(([21D4] - 0.0645), 5.63)) - [6490])<br>**it** > (max([6494], max(([21DC] - 0.0645), 6.24)) - [6494])<br>**it** > (max([6490], max(([21D4] - 0.0645), 5.63)) - 5.63) | `0x021416` pedal_zero_learn |
 | `0x0C3420` | pedal_zero_learn_pedal_sensor_1_smooth_margin | f32 | 0.0645 | same | 0.0322 > (max([6490], max(([21D4] - **it**), 5.63)) - [6490])<br>0.0322 > (max([6494], max(([21DC] - **it**), 6.24)) - [6494])<br>0.0322 > (max([6490], max(([21D4] - **it**), 5.63)) - 5.63) | `0x021416` pedal_zero_learn |
 | `0x0C3424` | pedal_zero_learn_pedal_zero_sensor1_number | f32 | 3.379 | same | max(([21D4] - 0.0645), **it**)<br>max([6490], max(([21D4] - 0.0645), **it**)) | `0x021416` pedal_zero_learn |
@@ -643,10 +643,10 @@
 | `0x0C3458` | pedal_resting_pedal_travel_after_zero_limit_low | f32 | 0.56 | same | **it** > [64A0] | `0x0219C8` pedal_resting_check |
 | `0x0C345C` | pedal_resting_pedal_travel_after_zero_limit_high | f32 | 0.568 | same | **it** > [64A0] | `0x0219C8` pedal_resting_check |
 | `0x0C3460` | key_on_pressures_agree_sai_pressure_keyed_mean_limit | f32 | 58 | same | **it** > \|[6578] - [657C]\| | `0x022230` key_on_pressures_agree_check |
-| `0x0C3464` | sai_pressure_offsets_stopped_atm_pressure_kept_smoothing | f32 | 0.004 | same | [2210] = limit(smooth([4108], [2210], **it**), 400 to 800)<br>smooth([4108], [2210], **it**)<br>limit(smooth([4108], [2210], **it**), 400 to 800) | `0x0224DA` sai_pressure_offsets_stopped<br>`0x022292` sai_pressure_offsets |
-| `0x0C3468` | sai_pressure_offsets_atm_pressure_kept_floor | f32 | 400 | same | [2210] = 760 or limit([2210], **it** to 800)<br>[2210] = limit(smooth([4108], [2210], 0.004), **it** to 800) | `0x022292` sai_pressure_offsets<br>`0x0224DA` sai_pressure_offsets_stopped |
-| `0x0C346C` | sai_pressure_offsets_atm_pressure_kept_ceiling | f32 | 800 | same | [2210] = 760 or limit([2210], 400 to **it**)<br>[2210] = limit(smooth([4108], [2210], 0.004), 400 to **it**) | `0x022292` sai_pressure_offsets<br>`0x0224DA` sai_pressure_offsets_stopped |
-| `0x0C3470` | key_on_pressures_agree_battery_limit | f32 | 7 | same | **it** > [4130]<br>[4130] > **it** | `0x022230` key_on_pressures_agree_check<br>`0x022292` sai_pressure_offsets |
+| `0x0C3464` | sai_pressure_offsets_stopped_atm_pressure_kept_smoothing | f32 | 0.004 | same | [2210] = limit(smooth([4108], [2210], **it**), 400 to 800)<br>smooth([4108], [2210], **it**)<br>limit(smooth([4108], [2210], **it**), 400 to 800) | `0x0224DA` sai_pressure_offsets_stopped<br>`0x022292` sai_pressure_slow_kept |
+| `0x0C3468` | sai_pressure_offsets_atm_pressure_kept_floor | f32 | 400 | same | [2210] = 760 or limit([2210], **it** to 800) or ?<br>[2210] = limit(smooth([4108], [2210], 0.004), **it** to 800) | `0x022292` sai_pressure_slow_kept<br>`0x0224DA` sai_pressure_offsets_stopped |
+| `0x0C346C` | sai_pressure_offsets_atm_pressure_kept_ceiling | f32 | 800 | same | [2210] = 760 or limit([2210], 400 to **it**) or ?<br>[2210] = limit(smooth([4108], [2210], 0.004), 400 to **it**) | `0x022292` sai_pressure_slow_kept<br>`0x0224DA` sai_pressure_offsets_stopped |
+| `0x0C3470` | key_on_pressures_agree_battery_limit | f32 | 7 | same | **it** > [4130]<br>[4130] > **it** | `0x022230` key_on_pressures_agree_check<br>`0x022292` sai_pressure_slow_kept |
 | `0x0C34B0` | wheel_speeds_filter_wheel_speed_1_smoothed_smoothing | f32 | 1 | same | [6928] = smooth([5FA8], [6928], **it**)<br>[692C] = smooth([5FA4], [692C], **it**)<br>[6930] = smooth([5FB0], [6930], **it**) | `0x025F76` wheel_speeds_filter |
 | `0x0C34B4` | hard_stop_trigger_wheel_speed_1_smoothed_limit | f32 | 20 | same | **it** > [6928]<br>**it** > [692C] | `0x025FEC` hard_stop_trigger |
 | `0x0C34B8` | hard_stop_trigger_wheel_speed_1_256ms_ago_limit | f32 | 10 | same | **it** > ([6938] - [6928])<br>**it** > ([693C] - [692C]) | `0x025FEC` hard_stop_trigger |
@@ -658,8 +658,8 @@
 | `0x0C34D0` | cold_start_latches_clear_coolant_limit_high | f32 | 70 | same | [6350] > **it** | `0x026698` cold_start_latches_clear |
 | `0x0C34D4` | cold_start_latches_clear_coolant_limit_low | f32 | 60 | same | [6350] > **it** | `0x026698` cold_start_latches_clear |
 | `0x0C34D8` | purge_warmup_latch_coolant_limit | f32 | 200 | same | [6350] > **it** | `0x0266E0` purge_warmup_latch |
-| `0x0C34E4` | atm_estimate_atm_pressure_estimate_floor | f32 | 570 | same | [2240] = 760 or limit([42FC], **it** to 770) | `0x024DE8` atm_estimate_update |
-| `0x0C34E8` | atm_estimate_atm_pressure_estimate_ceiling | f32 | 770 | same | [2240] = 760 or limit([42FC], 570 to **it**) | `0x024DE8` atm_estimate_update |
+| `0x0C34E4` | atm_estimate_atm_pressure_estimate_floor | f32 | 570 | same | [2240] = 760 or limit([42FC], **it** to 770) or ? | `0x024DE8` atm_estimate_update |
+| `0x0C34E8` | atm_estimate_atm_pressure_estimate_ceiling | f32 | 770 | same | [2240] = 760 or limit([42FC], 570 to **it**) or ? | `0x024DE8` atm_estimate_update |
 | `0x0C34EC` | atm_estimate_atm_pressure_estimate_step_up | f32 | 2.5 | same | ([2240] + **it**) | `0x024DE8` atm_estimate_update |
 | `0x0C34F0` | atm_estimate_wide_open_coolant_limit | f32 | -30 | same | [6350] > **it** | `0x024EE8` atm_estimate_wide_open |
 | `0x0C34F4` | atm_estimate_wide_open_rpm_limit_low | f32 | 1000 | same | [6624] > **it** | `0x024EE8` atm_estimate_wide_open |
@@ -680,14 +680,14 @@
 | `0x0C41D1` | purge_permission_bit7_plate_closed_passes_purge_limit | u8 | 0 | same | [6A46] >= **it** | `0x0268AE` purge_permission_bit7 |
 | `0x0C41D2` | purge_permission_bit7_limit | u8 | 0 | same | **it** = 0 | `0x0268AE` purge_permission_bit7 |
 | `0x0C41D3` | purge_closed_loop_bit_passes_since_closed_loop_limit | u8 | 7 | same | [6A47] > **it** | `0x02760C` purge_closed_loop_bit |
-| `0x0C41D4` | purge_step_period_purge_step_period_cell_value_1 | u8 | 24 | same | [6A26] = 24 or **it** or 24 or 24 or 24 or 12 or 2 or 2<br>returns 24 or **it** or 24 or 24 | `0x026E4C` purge_step_period |
-| `0x0C41D5` | purge_step_period_purge_step_period_cell_value_2 | u8 | 24 | same | [6A26] = 24 or 24 or **it** or 24 or 24 or 12 or 2 or 2<br>returns 24 or 24 or **it** or 24 | `0x026E4C` purge_step_period |
-| `0x0C41D6` | purge_step_period_purge_step_period_cell_value_3 | u8 | 24 | same | [6A26] = 24 or 24 or 24 or 24 or **it** or 12 or 2 or 2 | `0x026E4C` purge_step_period |
-| `0x0C41D7` | purge_step_period_purge_step_period_cell_value_4 | u8 | 12 | same | [6A26] = 24 or 24 or 24 or 24 or 24 or **it** or 2 or 2 | `0x026E4C` purge_step_period |
-| `0x0C41D8` | purge_step_period_purge_step_period_cell_value_5 | u8 | 2 | same | [6A26] = 24 or 24 or 24 or 24 or 24 or 12 or **it** or 2 | `0x026E4C` purge_step_period |
-| `0x0C41DA` | purge_step_period_purge_step_period_cell_value_6 | u8 | 24 | same | [6A26] = 24 or 24 or 24 or **it** or 24 or 12 or 2 or 2<br>returns 24 or 24 or 24 or **it** | `0x026E4C` purge_step_period |
-| `0x0C41DB` | purge_step_period_purge_step_period_cell_value_7 | u8 | 2 | same | [6A26] = 24 or 24 or 24 or 24 or 24 or 12 or 2 or **it** | `0x026E4C` purge_step_period |
-| `0x0C41DC` | purge_step_period_purge_step_period_cell_value_8 | u8 | 24 | same | [6A26] = **it** or 24 or 24 or 24 or 24 or 12 or 2 or 2<br>returns **it** or 24 or 24 or 24 | `0x026E4C` purge_step_period |
+| `0x0C41D4` | purge_step_period_purge_step_period_cell_value_1 | u8 | 24 | same | [6A26] = 24 or **it** or 24 or 24 or 24 or 12 or 2 or 2 or ?<br>returns 24 or **it** or 24 or 24 or ? | `0x026E4C` purge_step_period |
+| `0x0C41D5` | purge_step_period_purge_step_period_cell_value_2 | u8 | 24 | same | [6A26] = 24 or 24 or **it** or 24 or 24 or 12 or 2 or 2 or ?<br>returns 24 or 24 or **it** or 24 or ? | `0x026E4C` purge_step_period |
+| `0x0C41D6` | purge_step_period_purge_step_period_cell_value_3 | u8 | 24 | same | [6A26] = 24 or 24 or 24 or 24 or **it** or 12 or 2 or 2 or ? | `0x026E4C` purge_step_period |
+| `0x0C41D7` | purge_step_period_purge_step_period_cell_value_4 | u8 | 12 | same | [6A26] = 24 or 24 or 24 or 24 or 24 or **it** or 2 or 2 or ? | `0x026E4C` purge_step_period |
+| `0x0C41D8` | purge_step_period_purge_step_period_cell_value_5 | u8 | 2 | same | [6A26] = 24 or 24 or 24 or 24 or 24 or 12 or **it** or 2 or ? | `0x026E4C` purge_step_period |
+| `0x0C41DA` | purge_step_period_purge_step_period_cell_value_6 | u8 | 24 | same | [6A26] = 24 or 24 or 24 or **it** or 24 or 12 or 2 or 2 or ?<br>returns 24 or 24 or 24 or **it** or ? | `0x026E4C` purge_step_period |
+| `0x0C41DB` | purge_step_period_purge_step_period_cell_value_7 | u8 | 2 | same | [6A26] = 24 or 24 or 24 or 24 or 24 or 12 or 2 or **it** or ? | `0x026E4C` purge_step_period |
+| `0x0C41DC` | purge_step_period_purge_step_period_cell_value_8 | u8 | 24 | same | [6A26] = **it** or 24 or 24 or 24 or 24 or 12 or 2 or 2 or ?<br>returns **it** or 24 or 24 or 24 or ? | `0x026E4C` purge_step_period |
 | `0x0C41E0` | purge_permission_bit7_seconds_since_start_1024ms_limit_1 | u16 | 0 | same | [67EA] >= **it** | `0x0268AE` purge_permission_bit7 |
 | `0x0C41E2` | purge_permission_bit7_seconds_since_start_1024ms_limit_2 | u16 | 0 | same | [67EA] >= **it** | `0x0268AE` purge_permission_bit7 |
 | `0x0C41E4` | purge_permission_bit7_passes_since_vapour_flow_limit | u16 | 94 | same | [6A40] >= **it** | `0x0268AE` purge_permission_bit7 |
@@ -697,8 +697,8 @@
 | `0x0C41EC` | purge_wait_start_purge_wait_count_value_2 | u16 | 49 | same | [6A20] = **it** | `0x026E10` purge_wait_start |
 | `0x0C41EE` | vapour_open_passes_verdict_purge_lean_trim_passes_limit | u16 | 94 | same | [6A24] >= **it** | `0x027750` vapour_open_passes_verdict |
 | `0x0C41F0` | purge_step2_fixed_vapour_valve_share_value | f32 | 0 | same | [69F0] = **it** | `0x027478` purge_step2_fixed |
-| `0x0C41F4` | purge_step5_slow_open_vapour_valve_share_step_up | f32 | 0.0078 | same | [69F0] = min(([69F0] + **it**), 0.5)<br>returns min(([69F0] + **it**), 0.5) | `0x027586` purge_step5_slow_open |
-| `0x0C41F8` | purge_step5_slow_open_vapour_valve_share_ceiling | f32 | 0.5 | same | [69F0] = min(([69F0] + 0.0078), **it**)<br>returns min(([69F0] + 0.0078), **it**) | `0x027586` purge_step5_slow_open |
+| `0x0C41F4` | purge_step5_slow_open_vapour_valve_share_step_up | f32 | 0.0078 | same | [69F0] = min(([69F0] + **it**), 0.5)<br>returns min(([69F0] + **it**), 0.5) or ? | `0x027586` purge_step5_slow_open |
+| `0x0C41F8` | purge_step5_slow_open_vapour_valve_share_ceiling | f32 | 0.5 | same | [69F0] = min(([69F0] + 0.0078), **it**)<br>returns min(([69F0] + 0.0078), **it**) or ? | `0x027586` purge_step5_slow_open |
 | `0x0C41FC` | vapour_valve_closed_loop_outside_pressure_vapour_floor | f32 | 0 | same | [6A3C] = max([6898], **it**) | `0x027538` vapour_valve_closed_loop |
 | `0x0C4200` | vapour_fuel_taken_out_vapour_fuel_coolant_limit | f32 | -40 | same | **it** > [6350] | `0x0268AE` purge_permission_bit7 |
 | `0x0C4204` | purge_permission_bit7_start_coolant_limit | f32 | 120 | same | **it** > [6354] | `0x0268AE` purge_permission_bit7 |
@@ -787,8 +787,8 @@
 | `0x0C4DF0` | adc_reference_steady_test_adc_reference_highest_of_4_limit | f32 | 0.0292969 | same | ([6A7C] - [6A80]) > **it** | `0x027E34` adc_reference_steady_test |
 | `0x0C4DF4` | adc_reference_steady_test_limit | f32 | 0.0292969 | same | ? > **it** | `0x027E34` adc_reference_steady_test |
 | `0x0C4DF8` | can_bus_fault_watch_battery_limit | f32 | 10.9 | same | [4130] > **it** | `0x016580` can_bus_fault_watch |
-| `0x0C4F10` | catalyst_heat_estimate_limit_low | f32 | 0.015 | same | 1 > **it**<br>[6B4C] = ([6B4C] + ([6B34] - [6B4C]) * **it**) or ([6B4C] + ([6B34] - [6B4C]) * **it** or 1) | `0x02ACD4` catalyst_heat_estimate |
-| `0x0C4F14` | catalyst_heat_estimate_limit_high | f32 | 0.1 | same | 1 > **it**<br>[6B50] = ([6B50] + ([6B40] - [6B50]) * **it**) | `0x02ACD4` catalyst_heat_estimate |
+| `0x0C4F10` | catalyst_heat_estimate_limit_low | f32 | 0.015 | same | 1 > **it**<br>[6B4C] = ([6B4C] + ([6B34] - [6B4C]) * **it**) or ([6B4C] + ([6B34] - [6B4C]) * (**it** or 1)) | `0x02ACD4` catalyst_heat_estimate |
+| `0x0C4F14` | catalyst_heat_estimate_limit_high | f32 | 0.1 | same | 1 > **it**<br>[6B50] = ([6B50] + ([6B40] - [6B50]) * **it**) or ? | `0x02ACD4` catalyst_heat_estimate |
 | `0x0C4F18` | catalyst_heat_estimate_catalyst_heat_addition_value | f32 | 70 | same | [6B38] = **it** | `0x02ACD4` catalyst_heat_estimate |
 | `0x0C4F1C` | catalyst_heat_estimate_cat_heat_pressure_slow_limit_1 | f32 | 350 | same | **it** > [6B4C] | `0x02ACD4` catalyst_heat_estimate |
 | `0x0C4F20` | catalyst_heat_estimate_cat_heat_est_last_limit | f32 | 550 | same | **it** > [6B90] | `0x02ACD4` catalyst_heat_estimate |
@@ -798,9 +798,9 @@
 | `0x0C4F30` | catalyst_heat_estimate_cat_heat_pressure_slow_limit_5 | f32 | 260 | same | [6B4C] > **it** | `0x02ACD4` catalyst_heat_estimate |
 | `0x0C4F34` | catalyst_heat_estimate_cat_heat_rise_5s_limit | f32 | 5 | same | **it** > [6B3C] | `0x02ACD4` catalyst_heat_estimate |
 | `0x0C4F38` | catalyst_heat_estimate_cat_heat_rises_limit | f32 | 2 | same | **it** > [6B44] | `0x02ACD4` catalyst_heat_estimate |
-| `0x0C4F3C` | catalyst_heat_estimate_cat_heat_rises_add_factor | f32 | 10 | same | [6B48] = (10 + [6B44] * **it**) | `0x02ACD4` catalyst_heat_estimate |
-| `0x0C4F40` | catalyst_heat_estimate_cat_heat_rises_add_value | f32 | 10 | same | [6B48] = (**it** + [6B44] * 10) | `0x02ACD4` catalyst_heat_estimate |
-| `0x0C4F44` | catalyst_heat_estimate_cat_heat_target_step_up | f32 | 30 | same | [6B40] = ([6B4C] + **it**) or ([6B4C] + **it** or [6B38]) | `0x02ACD4` catalyst_heat_estimate |
+| `0x0C4F3C` | catalyst_heat_estimate_cat_heat_rises_add_factor | f32 | 10 | same | [6B48] = (10 + [6B44] * **it**) or ? | `0x02ACD4` catalyst_heat_estimate |
+| `0x0C4F40` | catalyst_heat_estimate_cat_heat_rises_add_value | f32 | 10 | same | [6B48] = (**it** + [6B44] * 10) or ? | `0x02ACD4` catalyst_heat_estimate |
+| `0x0C4F44` | catalyst_heat_estimate_cat_heat_target_step_up | f32 | 30 | same | [6B40] = ([6B4C] + **it**) or ([6B4C] + (**it** or [6B38])) or ? | `0x02ACD4` catalyst_heat_estimate |
 | `0x0C4F48` | catalyst_heat_estimate_rpm_limit | f32 | 550 | same | **it** > [6624] | `0x02ACD4` catalyst_heat_estimate |
 | `0x0C4F4C` | catalyst_hot_steady_flag_catalyst_heat_est_limit_low | f32 | 450 | same | [6B30] > **it** | `0x02B0D0` catalyst_hot_steady_flag |
 | `0x0C4F50` | catalyst_hot_steady_flag_catalyst_heat_est_limit_high | f32 | 460 | same | **it** > [6B30] | `0x02B0D0` catalyst_hot_steady_flag |
@@ -810,10 +810,10 @@
 | `0x0C562C` | cold_start_condition_engine_off_seconds_keyon_limit | f32 | 0 | same | **it** > [8EAC] | `0x02B2D0` cold_start_condition_check |
 | `0x0C5630` | cold_start_monitor_enables_speed_limit | f32 | 2 | same | [65FC] > **it** | `0x02B334` cold_start_monitor_enables |
 | `0x0C5634` | cold_start_monitor_enables_throttle_limit | f32 | 0.37 | same | **it** > [62F8] | `0x02B334` cold_start_monitor_enables |
-| `0x0C5638` | p050e_input_filters_cold_start_exhaust_heat_step_up | f32 | 150 | same | [6BC4] = ([6BC4] + (((([6BC0] + table 0AB674) + (0 * 0)) + **it**) - [6BC4]) * 0.1)<br>[6BCC] = ((table 0AB688 + **it**) * table 0AB444)<br>returns (((([6BC0] + table 0AB674) + (0 * 0)) + **it**) - [6BC4]) | `0x02B68E` p050e_input_filters<br>`0x02B7C0` p050e_heat_check |
-| `0x0C563C` | p050e_input_filters_limit_low | f32 | 0.0008 | same | 1 > **it**<br>[6BC0] = ([6BC0] + ([61FC] - [6BC0]) * **it**) or ([6BC0] + ([61FC] - [6BC0]) * **it** or 1) | `0x02B68E` p050e_input_filters |
-| `0x0C5640` | p050e_input_filters_limit_high | f32 | 0.1 | same | 1 > **it**<br>[6BC4] = ([6BC4] + (((([6BC0] + table 0AB674) + (0 * 0)) + 150) - [6BC4]) * **it**) | `0x02B68E` p050e_input_filters |
-| `0x0C5644` | p050e_input_filters_cold_start_exhaust_heat_factor | f32 | 0 | same | [6BC4] = ([6BC4] + (((([6BC0] + table 0AB674) + (0 * **it**)) + 150) - [6BC4]) * 0.1)<br>returns (((([6BC0] + table 0AB674) + (0 * **it**)) + 150) - [6BC4]) | `0x02B68E` p050e_input_filters |
+| `0x0C5638` | p050e_input_filters_cold_start_exhaust_heat_step_up | f32 | 150 | same | [6BC4] = ([6BC4] + (((([6BC0] + table 0AB674) + (0 * 0)) + **it**) - [6BC4]) * 0.1) or ?<br>[6BCC] = ((table 0AB688 + **it**) * table 0AB444) or ?<br>returns (((([6BC0] + table 0AB674) + (0 * 0)) + **it**) - [6BC4]) or ? | `0x02B68E` p050e_input_filters<br>`0x02B7C0` p050e_heat_check |
+| `0x0C563C` | p050e_input_filters_limit_low | f32 | 0.0008 | same | 1 > **it**<br>[6BC0] = ([6BC0] + ([61FC] - [6BC0]) * **it**) or ([6BC0] + ([61FC] - [6BC0]) * (**it** or 1)) or ? | `0x02B68E` p050e_input_filters |
+| `0x0C5640` | p050e_input_filters_limit_high | f32 | 0.1 | same | 1 > **it**<br>[6BC4] = ([6BC4] + (((([6BC0] + table 0AB674) + (0 * 0)) + 150) - [6BC4]) * **it**) or ? | `0x02B68E` p050e_input_filters |
+| `0x0C5644` | p050e_input_filters_cold_start_exhaust_heat_factor | f32 | 0 | same | [6BC4] = ([6BC4] + (((([6BC0] + table 0AB674) + (0 * **it**)) + 150) - [6BC4]) * 0.1) or ?<br>returns (((([6BC0] + table 0AB674) + (0 * **it**)) + 150) - [6BC4]) or ? | `0x02B68E` p050e_input_filters |
 | `0x0C5648` | p050e_heat_limit | f32 | 0 | same | **it** > ? | `0x02B7C0` p050e_heat_check |
 | `0x0C564C` | p050e_heat_cold_start_retard_limit | f32 | 5 | same | **it** > [7FBC] | `0x02B7C0` p050e_heat_check |
 | `0x0C5650` | p050a_idle_speed_target_final_margin | f32 | 0 | same | ((-100 + **it**) + [895C]) > [6624] | `0x02B940` p050a_idle_check |
@@ -839,8 +839,8 @@
 |---|---|
 | `[20AC]` | ac_factory_run_passes |
 | `[20B0]` | front_o2_dry_grams_kept |
-| `[20C4]` | hold_ctl_target_B_rec |
-| `[20CC]` | hold_ctl_setpoint_A_rec |
+| `[20C4]` | cruise_target_B_rec |
+| `[20CC]` | cruise_setpoint_A_rec |
 | `[20EC]` | plate_zero_from_idle_air |
 | `[20F4]` | throttle_sensor_offset_kept |
 | `[20FC]` | plate_zero_sensor_2 |
@@ -892,9 +892,9 @@
 | `[5BD8]` | ac_off_time_wanted |
 | `[5BDA]` | passes_since_ac_pedal_cut |
 | `[5BDC]` | ac_passes_since_switch |
-| `[5BDE]` | ac_may_be_wanted_passes |
+| `[5BDE]` | ac_near_stall_wait_5BDE |
 | `[5BDF]` | ac_brake_presses |
-| `[5BE0]` | ac_brake_presses_b_5BE0 |
+| `[5BE0]` | ac_brake_presses_b |
 | `[5BEC]` | ac_pedal_edge_limit |
 | `[5BF4]` | ac_too_hot_passes |
 | `[5BF6]` | passes_since_brake_press_a |
@@ -906,21 +906,21 @@
 | `[5C00]` | brake_press_count_b_last_pass |
 | `[5C10]` | front_heater_duty_wanted |
 | `[5C14]` | front_heater_duty_smoothed |
-| `[5C18]` |  |
-| `[5C1C]` |  |
+| `[5C18]` | front_o2_heater_duty_value_2 |
+| `[5C1C]` | front_o2_heater_duty_value_3 |
 | `[5C20]` |  |
 | `[5C2C]` | front_heater_duty_at_start |
-| `[5C30]` |  |
+| `[5C30]` | front_o2_heater_output_value |
 | `[5C34]` | pedal_change_32ms |
 | `[5C3C]` | front_o2_dry_grams |
-| `[5C40]` | front_sensor_heater_ready_passes_5C40 |
+| `[5C40]` | front_sensor_heater_ready_passes |
 | `[5C4C]` | front_sensor_ohms_at_start |
 | `[5C54]` | front_heater_battery_factor |
-| `[5C64]` |  |
+| `[5C64]` | front_o2_heater_duty_passes |
 | `[5C66]` | heater_passes_since_pedal_step |
 | `[5C68]` | passes_since_front_sensor_dry |
 | `[5C84]` | tumble_motor_line_check_calls |
-| `[5C88]` | tumble_motor_on_time_in_use_5C88 |
+| `[5C88]` | tumble_motor_on_time_in_use |
 | `[5C8C]` | tumble_motor_on_time_plus_3 |
 | `[5C98]` | wastegate_duty_pct |
 | `[5CA8]` | target_boost_mmhg_absolute |
@@ -935,7 +935,6 @@
 | `[5CF4]` | target_boost_by_gear_factor |
 | `[5CF8]` | target_boost_intake_air_factor |
 | `[5CFC]` | target_boost_first_gear_factor |
-| `[5D1C]` | msg_fuel_use |
 | `[5D23]` | msg600_constant_42 |
 | `[5D24]` | can_600_indicator_hold |
 | `[5D64]` | plate_idle_opening |
@@ -944,7 +943,7 @@
 | `[5D9E]` | torque_cap_delay |
 | `[5DA3]` | cut_blocked_torque_cap |
 | `[5DC0]` | shift_hint_on_passes |
-| `[5DC2]` | shift_hint_steady_passes_5DC2 |
+| `[5DC2]` | shift_hint_steady_passes |
 | `[5DC4]` | shift_hint_on_rpm |
 | `[5DC8]` | shift_hint_off_rpm |
 | `[5DCC]` | shift_hint_load |
@@ -952,11 +951,10 @@
 | `[5DE8]` | speed_change |
 | `[5DEC]` | sidrive_reset_passes |
 | `[5E20]` | passes_after_start_request |
-| `[5E2C]` | fuel_use_pressure_factor_unused |
 | `[5E34]` | shift_hint_rpm_by_load |
 | `[5E38]` | shift_hint_drop |
 | `[5E3C]` | pedal_released_passes_5E3C |
-| `[5E46]` | ignition_on_passes_5E46 |
+| `[5E46]` | ignition_on_passes |
 | `[5E4A]` | network_trouble_passes |
 | `[5EC0]` | fuel_sender_ohms |
 | `[5EDA]` | option_number_2 |
@@ -999,21 +997,21 @@
 | `[606A]` | cruise_speed_call_divider |
 | `[606C]` | cruise_speed_disagree_looks |
 | `[6070]` | cruise_climb_factor |
-| `[6078]` | hold_ctl_gain_G_rec |
-| `[6080]` | hold_ctl_integrator_U_rec |
+| `[6078]` | cruise_gain_G_rec |
+| `[6080]` | cruise_integrator_U_rec |
 | `[6088]` | hold_power_demand |
-| `[6090]` | hold_ctl_prop_term |
+| `[6090]` | cruise_prop_term |
 | `[6094]` | cruise_road_load |
 | `[6098]` | cruise_step_power |
-| `[609C]` | hold_ctl_demand |
-| `[60AC]` | hold_ctl_torque_floor |
+| `[609C]` | cruise_demand |
+| `[60AC]` | cruise_torque_floor |
 | `[60B0]` | cruise_hold_gain_factor_lag |
 | `[60B4]` | cruise_outside_pressure_factor |
 | `[60BC]` | cruise_hold_start_power |
 | `[60C4]` | cruise_direct_part_by_error |
 | `[60C8]` | cruise_gear_factor_a |
 | `[60CC]` | cruise_direct_part_speed_factor |
-| `[60D0]` | hold_ctl_rec_AACEC_value |
+| `[60D0]` | cruise_rec_AACEC_value |
 | `[60D4]` | cruise_gear_factor_b |
 | `[60F0]` | cruise_climb_table_value |
 | `[60F4]` | cruise_sum_gain_by_change |
@@ -1023,27 +1021,27 @@
 | `[6110]` | cruise_sum_band_by_speed |
 | `[6114]` | cruise_half_a_passes_left |
 | `[6116]` | cruise_half_b_passes_left |
-| `[6118]` | hold_ctl_output_countdown |
+| `[6118]` | cruise_output_countdown |
 | `[611A]` | target_steady_passes_a |
 | `[611C]` | target_steady_passes_b |
 | `[611E]` | cruise_sum_full_passes |
 | `[6120]` | passes_since_pedal_pressed_cruise |
 | `[6122]` | cruise_no_vacuum_passes |
 | `[6124]` | cruise_target_steady_passes |
-| `[612C]` | hold_ctl_S_prev_body |
+| `[612C]` | cruise_S_prev_body |
 | `[6134]` | cruise_set_speed_lowest |
 | `[6138]` | cruise_set_speed_highest |
 | `[613C]` | cruise_set_speed_step |
 | `[6140]` | cruise_step_up_kmh |
 | `[6144]` | cruise_step_down_kmh |
 | `[6148]` | driver_override_passes |
-| `[614A]` | hold_ctl_deviation_counter |
+| `[614A]` | cruise_deviation_counter |
 | `[614C]` | set_button_passes |
 | `[614E]` | resume_button_passes |
 | `[6150]` | cruise_stuck_button_passes |
 | `[6152]` | cruise_speed_jump_looks |
-| `[6153]` | hold_ctl_rise_counter |
-| `[6170]` | hold_ctl_deviation_flag |
+| `[6153]` | cruise_rise_counter |
+| `[6170]` | cruise_deviation_flag |
 | `[617C]` | no_crank_request_passes |
 | `[617E]` | keyon_set_button_passes |
 | `[6180]` | keyon_resume_button_passes |
@@ -1061,7 +1059,7 @@
 | `[61BE]` | cruise_lamp_ignition_passes |
 | `[61C6]` | cruise_unit_fault_passes |
 | `[61E4]` | equipment_bits_1 |
-| `[61E5]` | equipment_code_61E5 |
+| `[61E5]` | equipment_code |
 | `[61E6]` | equipment_bits_3 |
 | `[61F4]` | option_byte_zero |
 | `[61FC]` | manifold_pressure_mean |
@@ -1072,7 +1070,7 @@
 | `[6226]` | plate_heat_step_passes |
 | `[6228]` | throttle_pos_main_unit |
 | `[622C]` | throttle_pos_second_unit |
-| `[6242]` | throttle_counts_main |
+| `[6242]` | throttle_plate_counts |
 | `[6250]` | throttle_closed_override_passes |
 | `[625C]` | plate_rest_move_1 |
 | `[6260]` | plate_rest_move_2 |
@@ -1162,7 +1160,7 @@
 | `[6544]` | front_lambda_smooth_a |
 | `[6548]` | front_lambda_smooth_b |
 | `[655C]` | sai_pressure_slow |
-| `[6568]` | air_pump_pressure_middle |
+| `[6568]` | air_pump_line_mid_pressure |
 | `[656C]` | pump_pressure_change |
 | `[6570]` | air_pump_line_pressure |
 | `[6578]` | sai_pressure_keyed_mean |
@@ -1196,8 +1194,8 @@
 | `[6898]` | atm_pressure_current |
 | `[68A4]` | plate_pressure_drop |
 | `[68B0]` | atm_est_downhill_metres |
-| `[68BC]` | engine_stopped_passes_68BC |
-| `[68BE]` | overrun_cut_passes_68BE |
+| `[68BC]` | engine_stopped_passes |
+| `[68BE]` | overrun_cut_passes |
 | `[68C0]` | coasting_downhill_passes |
 | `[68C2]` | wide_open_passes |
 | `[68CC]` | air_pump_rise_sum |
@@ -1248,7 +1246,7 @@
 | `[6A90]` | adc_reference_jump_looks |
 | `[6A92]` | adc_reference_no_average_looks |
 | `[6A94]` | adc_reference_steady_looks |
-| `[6AB6]` | throttle_motor_pin_fault_passes |
+| `[6AB6]` | p2101_bad_passes |
 | `[6AB8]` | throttle_motor_ok_passes |
 | `[6ABA]` | servo_on_passes_p2101 |
 | `[6AC0]` | plate_at_cutoff_test |
@@ -1281,28 +1279,9 @@
 | `[6BC4]` | cold_start_exhaust_heat |
 | `[6BC8]` | p050e_retard_ms |
 | `[6BCC]` | p050e_least_heat |
-| `[6BD0]` | p050a_low_rpm_sum |
+| `[6BD0]` | p050a_idle_good_ms |
 | `[6BD4]` | cold_idle_low_ms |
 | `[6BD8]` | p050a_idle_low_ms |
-| `[6B34]` |  |
-| `[6B38]` |  |
-| `[6B3C]` |  |
-| `[6B40]` |  |
-| `[6B44]` |  |
-| `[6B48]` |  |
-| `[6B4C]` |  |
-| `[6B50]` |  |
-| `[6B54]` |  |
-| `[6B58]` |  |
-| `[6B5C]` |  |
-| `[6B90]` |  |
-| `[6BC0]` |  |
-| `[6BC4]` |  |
-| `[6BC8]` |  |
-| `[6BCC]` |  |
-| `[6BD0]` | p050a_idle_good_ms |
-| `[6BD4]` |  |
-| `[6BD8]` |  |
 | `[6BDC]` | timing_under_reference_time |
 | `[6BE0]` | p050b_timing_over_ms |
 | `[6C40]` | second_chip_fault_looks |
@@ -1315,7 +1294,6 @@
 | `[7D5C]` | fuel_ratio_lag_fast |
 | `[7D60]` | fuel_ratio_lag_60 |
 | `[7D68]` | fn_03CD4A_out |
-| `[7D94]` | injection_time |
 | `[7FBC]` | cold_start_retard |
 | `[842C]` | final_plate_target |
 | `[8798]` | idle_air_plate |

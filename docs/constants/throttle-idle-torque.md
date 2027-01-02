@@ -3,7 +3,8 @@
 423 single numbers read by the code at `0x050000`..`0x057FFF`. Made by `scripts/mapping/constant_uses.py --doc`; only the notes are written by hand.
 
 * The use is read from the bytes. It says what is compared or multiplied with what, not whether that path is ever taken.
-* "it" is the number of the row. `[6624]` is the RAM cell `0xFFFF6624`. "?" is a value the tool could not follow.
+* "it" is the number of the row. `[6624]` is the RAM cell `0xFFFF6624`. "?" is a value the tool could not follow; "or ?" at the end: on another path something else is stored there.
+* "[cell] = **it**" can be a store or the question "is it equal?"; both are written alike.
 * Nothing here is a recommendation to edit. No number in this list has been tried on the car.
 
 <!-- notes -->
@@ -52,9 +53,9 @@ The access lock code (service 27) is left out of this page on purpose.
 | `0x0D6187` | idle_target_ramp_anti_stall_key_on_mark_limit | u8 | 125 | same | [8BA0] > **it** | `0x054BF2` idle_target_ramp_step |
 | `0x0D6188` | throttle_rundown_target_limit | u8 | 1 | same | **it** = 1 | `0x055D10` throttle_rundown_target |
 | `0x0D6189` | idle_air_rpm_falls_term_limit | u8 | 0 | same | **it** = 0 | `0x05408C` idle_air_rpm_falls_term |
-| `0x0D618A` | throttle_position_filter_gain_now | u16 | 2883 | same | ([8D18] * **it**) >= 0<br>argument r4 of 0x0BDD5A: ([624A] * **it**)<br>([624A] * **it**) | `0x05703C` throttle_position_filter<br>`0x056ED4` throttle_observer_start |
-| `0x0D618C` | throttle_observer_start_argument | u16 | 61288 | same | argument r5 of 0x0BE654: ?<br>shll16 of **it** | `0x056ED4` throttle_observer_start |
-| `0x0D618E` | throttle_control_reset_throttle_integrator_value | u16 | 0 | same | [8D48] = **it**<br>[8D32] = **it**<br>[8D48] = 0x0BDD5A() or **it** | `0x056E78` throttle_control_reset<br>`0x056ED4` throttle_observer_start<br>`0x05755A` throttle_i_update |
+| `0x0D618A` | throttle_position_filter_gain_now | u16 | 2883 | same | ([8D18] * **it**) >= 0<br>argument r4 of 0x0BDD5A: ([624A] * **it**)<br>([624A] * **it**) | `0x05703C` throttle_position_filter<br>`0x056ED4` throttle_filter_preset |
+| `0x0D618C` | throttle_observer_start_argument | u16 | 61288 | same | argument r5 of 0x0BE654: ?<br>shll16 of **it** | `0x056ED4` throttle_filter_preset |
+| `0x0D618E` | throttle_control_reset_throttle_integrator_value | u16 | 0 | same | [8D48] = **it**<br>[8D32] = **it**<br>[8D48] = 0x0BDD5A() or **it** | `0x056E78` throttle_control_reset<br>`0x056ED4` throttle_filter_preset<br>`0x05755A` throttle_i_update |
 | `0x0D6190` | throttle_position_filter_own_last_factor | u16 | 63317 | same | ([8D1A] * **it**) >= 0 | `0x05703C` throttle_position_filter |
 | `0x0D6192` | throttle_position_filter_gain_before | u16 | 62850 | same | ([8D1A] * **it**) >= 0 | `0x05703C` throttle_position_filter |
 | `0x0D6194` | throttle_gains_settled_argument_1 | u16 | 768 | same | argument r4 of 0x0BDD1C: (**it** + 32768)<br>(**it** + 32768) | `0x0571A4` throttle_gains_settled |
@@ -65,17 +66,17 @@ The access lock code (service 27) is left out of this page on purpose.
 | `0x0D619E` | throttle_gains_scaled_throttle_gain_i_held_factor | u16 | 282 | same | (**it** * [8D24]) >= 0<br>? > ? | `0x05721E` throttle_gains_scaled |
 | `0x0D61A0` | throttle_p_and_i_input_servo_output_limit_low | u16 | 2048 | same | [8D3A] >= **it** | `0x0572FE` throttle_p_and_i_input |
 | `0x0D61A2` | throttle_p_and_i_input_servo_output_limit_high | u16 | 63488 | same | [8D3A] > **it** | `0x0572FE` throttle_p_and_i_input |
-| `0x0D61A4` | throttle_i_step_help_throttle_integrator_value_1 | u16 | 0 | same | [8D48] = **it** or 0<br>returns **it** or [8D60] or 0 or 0 or [8D48] | `0x057492` throttle_i_step_help |
-| `0x0D61A6` | throttle_i_step_help_throttle_integrator_value_2 | u16 | 0 | same | [8D48] = 0 or **it**<br>returns 0 or [8D60] or 0 or **it** or [8D48] | `0x057492` throttle_i_step_help |
+| `0x0D61A4` | throttle_i_step_help_throttle_integrator_value_1 | u16 | 0 | same | [8D48] = **it** or 0<br>returns **it** or [8D60] or 0 or 0 or [8D48] or ? | `0x057492` throttle_i_drop_at_rest |
+| `0x0D61A6` | throttle_i_step_help_throttle_integrator_value_2 | u16 | 0 | same | [8D48] = 0 or **it**<br>returns 0 or [8D60] or 0 or **it** or [8D48] or ? | `0x057492` throttle_i_drop_at_rest |
 | `0x0D61A8` | throttle_i_throttle_motor_i_plus_kick_value | u16 | 0 | same | [8D32] = **it** | `0x05755A` throttle_i_update |
-| `0x0D61AA` | throttle_i_base_filter_limit_1 | u16 | 240 | same | **it** = ?<br>(([8D48] * **it**) + ([8D32] * 240)) >= 0 | `0x05763E` throttle_i_base_filter |
-| `0x0D61AC` | throttle_i_base_filter_limit_2 | u16 | 240 | same | **it** = ?<br>(([8D48] * 240) + ([8D32] * **it**)) >= 0 | `0x05763E` throttle_i_base_filter |
-| `0x0D61AE` | throttle_friction_reset_throttle_motor_friction_value_1 | u16 | 0 | same | [8D36] = **it**<br>returns **it** | `0x057738` throttle_friction_reset |
-| `0x0D61B0` | throttle_friction_reset_throttle_motor_friction_value_2 | u16 | 0 | same | [8D36] = **it**<br>returns **it** | `0x057738` throttle_friction_reset |
-| `0x0D61B2` | idle_target_low_battery_passes_since_low_battery_limit | u16 | 37500 | same | [8986] > **it** | `0x051558` idle_target_low_battery_calc |
-| `0x0D61B4` | idle_target_low_battery_run_passes_limit | u16 | 1250 | same | [67EC] >= **it** | `0x051558` idle_target_low_battery_calc |
-| `0x0D61B6` | idle_target_low_battery_under_12v_passes_limit | u16 | 1250 | same | [8982] >= **it** | `0x051558` idle_target_low_battery_calc |
-| `0x0D61B8` | idle_target_low_battery_under_11v5_passes_limit | u16 | 1250 | same | [8984] >= **it** | `0x051558` idle_target_low_battery_calc |
+| `0x0D61AA` | throttle_i_base_filter_limit_1 | u16 | 240 | same | **it** = ?<br>(([8D48] * **it**) + ([8D32] * 240)) >= 0 | `0x05763E` throttle_i_term_8D34 |
+| `0x0D61AC` | throttle_i_base_filter_limit_2 | u16 | 240 | same | **it** = ?<br>(([8D48] * 240) + ([8D32] * **it**)) >= 0 | `0x05763E` throttle_i_term_8D34 |
+| `0x0D61AE` | throttle_friction_reset_throttle_motor_friction_value_1 | u16 | 0 | same | [8D36] = **it**<br>returns **it** | `0x057738` throttle_friction_term_8D36 |
+| `0x0D61B0` | throttle_friction_reset_throttle_motor_friction_value_2 | u16 | 0 | same | [8D36] = **it**<br>returns **it** | `0x057738` throttle_friction_term_8D36 |
+| `0x0D61B2` | idle_target_low_battery_passes_since_low_battery_limit | u16 | 37500 | same | [8986] > **it** | `0x051558` idle_floors_battery_and_start |
+| `0x0D61B4` | idle_target_low_battery_run_passes_limit | u16 | 1250 | same | [67EC] >= **it** | `0x051558` idle_floors_battery_and_start |
+| `0x0D61B6` | idle_target_low_battery_under_12v_passes_limit | u16 | 1250 | same | [8982] >= **it** | `0x051558` idle_floors_battery_and_start |
+| `0x0D61B8` | idle_target_low_battery_under_11v5_passes_limit | u16 | 1250 | same | [8984] >= **it** | `0x051558` idle_floors_battery_and_start |
 | `0x0D61BA` | idle_air_drift_sample_drift_steady_idle_passes_limit | u16 | 60 | same | [8B4C] >= **it** | `0x054640` idle_air_drift_sample |
 | `0x0D61BC` | idle_air_drift_sample_run_passes_limit | u16 | 937 | same | [67EC] >= **it** | `0x054640` idle_air_drift_sample |
 | `0x0D61BE` | idle_air_learn_idle_load_switches_still_limit | u16 | 125 | same | [8A2C] >= **it**<br>[8B4A] >= **it** | `0x052644` idle_air_learn_permit<br>`0x054260` idle_air_drift_correction |
@@ -107,9 +108,9 @@ The access lock code (service 27) is left out of this page on purpose.
 | `0x0D61F2` | pedal_fault_plate_target_passes_since_pedal_fault_limit | u16 | 63 | same | [8CF4] > **it** | `0x056B02` pedal_fault_plate_target |
 | `0x0D61FA` | throttle_target_quantize_limit | u16 | 16 | same | 0x0BDD88() > **it**<br>argument r6 of 0x0571A4: **it**<br>argument r6 of 0x05721E: **it** | `0x056F40` throttle_target_quantize<br>`0x05776A` throttle_control_step |
 | `0x0D61FC` | throttle_control_throttle_time_since_kick_step_up | u16 | 1311 | same | [8D3E] = 0 or ([8D3E] + **it**) | `0x05776A` throttle_control_step |
-| `0x0D61FE` | throttle_i_step_help_throttle_target_step_size_limit | u16 | 10 | same | [8D5C] > **it** | `0x057492` throttle_i_step_help |
-| `0x0D6200` | throttle_i_step_help_throttle_target_ticks_margin_1 | u16 | 5 | same | [8D3C] > ([8D60] + **it**) | `0x057492` throttle_i_step_help |
-| `0x0D6202` | throttle_i_step_help_throttle_target_ticks_margin_2 | u16 | 5 | same | [8D3C] >= ([8D60] - **it**) | `0x057492` throttle_i_step_help |
+| `0x0D61FE` | throttle_i_step_help_throttle_target_step_size_limit | u16 | 10 | same | [8D5C] > **it** | `0x057492` throttle_i_drop_at_rest |
+| `0x0D6200` | throttle_i_step_help_throttle_target_ticks_margin_1 | u16 | 5 | same | [8D3C] > ([8D60] + **it**) | `0x057492` throttle_i_drop_at_rest |
+| `0x0D6202` | throttle_i_step_help_throttle_target_ticks_margin_2 | u16 | 5 | same | [8D3C] >= ([8D60] - **it**) | `0x057492` throttle_i_drop_at_rest |
 | `0x0D6204` | throttle_command_by_voltage_argument | u16 | 2048 | same | argument r6 of 0x0BDD5A: ?<br>neg of **it**<br>swap.w of **it** | `0x0577E6` throttle_command_by_voltage |
 | `0x0D6206` | throttle_command_limit_high | u16 | 1828 | same | 0x0BDD88() > **it** | `0x05783C` throttle_command_limit |
 | `0x0D6208` | throttle_command_limit_low | u16 | 20 | same | 0x0BDD88() >= **it** | `0x05783C` throttle_command_limit |
@@ -126,7 +127,7 @@ The access lock code (service 27) is left out of this page on purpose.
 | `0x0D6226` | idle_target_state_table_floors_passes_since_steering_air_limit_1 | u16 | 24 | same | [897C] > **it** | `0x050E0C` idle_target_state_table_floors |
 | `0x0D6228` | idle_target_state_table_floors_passes_since_steering_air_limit_2 | u16 | 24 | same | [897C] > **it** | `0x050E0C` idle_target_state_table_floors |
 | `0x0D622A` | idle_target_by_cams_cam_off_rest_passes_limit | u16 | 375 | same | [898C] >= **it** | `0x051400` idle_target_by_cams_calc |
-| `0x0D622C` | idle_target_low_battery_passes_since_start_speed_limit | u16 | 94 | same | [8988] >= **it** | `0x051558` idle_target_low_battery_calc |
+| `0x0D622C` | idle_target_low_battery_passes_since_start_speed_limit | u16 | 94 | same | [8988] >= **it** | `0x051558` idle_floors_battery_and_start |
 | `0x0D622E` | idle_feedback_term_limiter_idle_feedback_pass_counters_limit | u16 | 25 | same | [8A00] > **it** | `0x052084` idle_feedback_term_limiter |
 | `0x0D6230` | idle_feedback_term_limiter_steering_switch_on_passes_limit | u16 | 25 | same | [8A02] > **it** | `0x052084` idle_feedback_term_limiter |
 | `0x0D6232` | idle_feedback_term_limiter_passes_since_overrun_cut_limit | u16 | 124 | same | [8A0C] > **it** | `0x052084` idle_feedback_term_limiter |
@@ -157,9 +158,9 @@ The access lock code (service 27) is left out of this page on purpose.
 | `0x0D6264` | throttle_rundown_target_run_down_step_passes_1_limit | u16 | 1 | same | [8C90] >= **it** | `0x055D10` throttle_rundown_target |
 | `0x0D6266` | throttle_rundown_target_run_down_step_passes_2_limit | u16 | 1 | same | [8C92] >= **it** | `0x055D10` throttle_rundown_target |
 | `0x0D6268` | idle_air_rpm_falls_term_run_passes_limit | u16 | 625 | same | [67EC] >= **it** | `0x05408C` idle_air_rpm_falls_term |
-| `0x0D6270` | idle_target_low_battery_value | f32 | 800 | same | [8944] = **it** | `0x051558` idle_target_low_battery_calc |
-| `0x0D6274` | idle_target_low_battery_idle_low_battery_line_value | f32 | 12 | same | [894C] = **it** | `0x051558` idle_target_low_battery_calc |
-| `0x0D627C` | idle_target_low_battery_limit | f32 | 11.5 | same | **it** > [4130] | `0x051558` idle_target_low_battery_calc |
+| `0x0D6270` | idle_target_low_battery_value | f32 | 800 | same | [8944] = **it** | `0x051558` idle_floors_battery_and_start |
+| `0x0D6274` | idle_target_low_battery_idle_low_battery_line_value | f32 | 12 | same | [894C] = **it** | `0x051558` idle_floors_battery_and_start |
+| `0x0D627C` | idle_target_low_battery_limit | f32 | 11.5 | same | **it** > [4130] | `0x051558` idle_floors_battery_and_start |
 | `0x0D6280` | idle_target_final_gearbox_value_zero_number | f32 | 1000 | same | min([5E70], **it**)<br>max((((min(max([8920], [893C]), [8958]) + [8960]) - [8934]) - [8948]), min([5E70], **it**)) | `0x0517A0` idle_target_final |
 | `0x0D6284` | idle_air_drift_sample_airflow_limit_high | f32 | 10 | same | [63C4] > **it** | `0x054640` idle_air_drift_sample |
 | `0x0D6288` | idle_air_drift_sample_airflow_limit_low | f32 | 1.8 | same | **it** > [63C4] | `0x054640` idle_air_drift_sample |
@@ -168,55 +169,55 @@ The access lock code (service 27) is left out of this page on purpose.
 | `0x0D6294` | idle_air_drift_sample_plate_target_pedal_copy_limit | f32 | 0.001 | same | **it** > [8434] | `0x054640` idle_air_drift_sample |
 | `0x0D6298` | idle_air_drift_sample_idle_air_wanted_change_limit | f32 | 0.1 | same | **it** > \|[87A4] - 0\| | `0x054640` idle_air_drift_sample |
 | `0x0D629C` | idle_air_drift_sample_drift_air_meter_steady_smoothing | f32 | 0.25 | same | [8B20] = smooth([63C4], [8B20], **it**) | `0x054640` idle_air_drift_sample |
-| `0x0D62A0` | idle_air_drift_sample_drift_air_asked_steady_factor | f32 | 1 | same | [8B24] = max(smooth(([87A0] + -[8A1C] * **it**), [8B24], 0.25), 0)<br>returns max(smooth(([87A0] + -[8A1C] * **it**), [8B24], 0.25), 0) | `0x054640` idle_air_drift_sample |
-| `0x0D62A4` | idle_air_drift_sample_drift_air_asked_steady_smoothing | f32 | 0.25 | same | [8B24] = max(smooth(([87A0] + -[8A1C] * 1), [8B24], **it**), 0)<br>returns max(smooth(([87A0] + -[8A1C] * 1), [8B24], **it**), 0) | `0x054640` idle_air_drift_sample |
+| `0x0D62A0` | idle_air_drift_sample_drift_air_asked_steady_factor | f32 | 1 | same | [8B24] = max(smooth(([87A0] + -[8A1C] * **it**), [8B24], 0.25), 0)<br>returns max(smooth(([87A0] + -[8A1C] * **it**), [8B24], 0.25), 0) or ? | `0x054640` idle_air_drift_sample |
+| `0x0D62A4` | idle_air_drift_sample_drift_air_asked_steady_smoothing | f32 | 0.25 | same | [8B24] = max(smooth(([87A0] + -[8A1C] * 1), [8B24], **it**), 0)<br>returns max(smooth(([87A0] + -[8A1C] * 1), [8B24], **it**), 0) or ? | `0x054640` idle_air_drift_sample |
 | `0x0D62A8` | idle_air_drift_reference_idle_feedback_air_term_limit | f32 | 0.1 | same | **it** > [8998] | `0x05456E` idle_air_drift_reference |
 | `0x0D62AC` | idle_air_drift_correction_drift_error_limit_1 | f32 | -0.5 | same | [8B38] > **it** | `0x054260` idle_air_drift_correction |
 | `0x0D62B0` | idle_air_drift_correction_drift_error_limit_2 | f32 | 0.3 | same | **it** > [8B38] | `0x054260` idle_air_drift_correction |
 | `0x0D62B4` | idle_air_drift_correction_idle_air_drift_added_limit_low | f32 | -1.25 | same | [8B30] > **it** | `0x054260` idle_air_drift_correction |
 | `0x0D62B8` | idle_air_drift_correction_idle_air_drift_added_limit_high | f32 | 0.7 | same | **it** > [8B30] | `0x054260` idle_air_drift_correction |
-| `0x0D62BC` | idle_air_drift_correction_drift_slow_part_step_up_1 | f32 | 0.0008 | same | [8B2C] = limit(([8B2C] + **it**), [8B3C] to 1.8) | `0x054260` idle_air_drift_correction |
+| `0x0D62BC` | idle_air_drift_correction_drift_slow_part_step_up_1 | f32 | 0.0008 | same | [8B2C] = limit(([8B2C] + **it**), [8B3C] to 1.8) or ? | `0x054260` idle_air_drift_correction |
 | `0x0D62C0` | idle_air_drift_correction_drift_slow_part_step_up_2 | f32 | 0.0002 | same | ([8B2C] + **it**)<br>min(([8B2C] + **it**), 0) | `0x054260` idle_air_drift_correction |
 | `0x0D62C4` | idle_air_drift_correction_drift_slow_part_step_down_1 | f32 | 0.0008 | same | ([8B2C] - **it**)<br>limit(([8B2C] + 0.0008) or ([8B2C] - **it**), [8B3C] to 1.8) | `0x054260` idle_air_drift_correction |
 | `0x0D62C8` | idle_air_drift_correction_drift_slow_part_step_down_2 | f32 | 0.0002 | same | ([8B2C] - **it**)<br>max(([8B2C] - **it**), 0) | `0x054260` idle_air_drift_correction |
-| `0x0D62CC` | idle_air_drift_correction_drift_slow_part_ceiling | f32 | 1.8 | same | [8B2C] = limit(([8B2C] + 0.0008), [8B3C] to **it**) | `0x054260` idle_air_drift_correction |
+| `0x0D62CC` | idle_air_drift_correction_drift_slow_part_ceiling | f32 | 1.8 | same | [8B2C] = limit(([8B2C] + 0.0008), [8B3C] to **it**) or ? | `0x054260` idle_air_drift_correction |
 | `0x0D62D0` | idle_air_drift_correction_drift_slow_part_low_limit_value_high | f32 | 0 | same | [8B3C] = **it** | `0x054260` idle_air_drift_correction |
 | `0x0D62D4` | idle_air_drift_correction_drift_slow_part_low_limit_value_low | f32 | -1.8 | same | [8B3C] = **it** | `0x054260` idle_air_drift_correction |
 | `0x0D62D8` | idle_air_drift_correction_drift_error_limit_3 | f32 | -0.5 | same | [8B38] > **it** | `0x054260` idle_air_drift_correction |
-| `0x0D62DC` | idle_air_drift_correction_drift_error_limit_4 | f32 | 0.5 | same | **it** > [8B38]<br>[8B34] = limit(max((([8B38] - **it**) * 1), [8B34]), [8B40] to 0.5) | `0x054260` idle_air_drift_correction |
-| `0x0D62E0` | idle_air_drift_correction_drift_quick_part_factor | f32 | 1 | same | [8B34] = limit(max((([8B38] - 0.5) * **it**), [8B34]), [8B40] to 0.5) | `0x054260` idle_air_drift_correction |
+| `0x0D62DC` | idle_air_drift_correction_drift_error_limit_4 | f32 | 0.5 | same | **it** > [8B38]<br>[8B34] = limit(max((([8B38] - **it**) * 1), [8B34]), [8B40] to 0.5) or ? | `0x054260` idle_air_drift_correction |
+| `0x0D62E0` | idle_air_drift_correction_drift_quick_part_factor | f32 | 1 | same | [8B34] = limit(max((([8B38] - 0.5) * **it**), [8B34]), [8B40] to 0.5) or ? | `0x054260` idle_air_drift_correction |
 | `0x0D62E4` | idle_air_drift_correction_drift_quick_part_step_up | f32 | 0.0002 | same | min(([8B34] + **it**), 0)<br>([8B34] + **it**) | `0x054260` idle_air_drift_correction |
 | `0x0D62E8` | idle_air_drift_correction_drift_quick_part_step_down | f32 | 0.0002 | same | max(([8B34] - **it**), 0)<br>([8B34] - **it**) | `0x054260` idle_air_drift_correction |
 | `0x0D62EC` | idle_air_drift_correction_idle_drift_fast_low_value_1 | f32 | 0 | same | [8B40] = **it** or 0 | `0x054260` idle_air_drift_correction |
 | `0x0D62F0` | idle_air_drift_correction_idle_drift_fast_low_value_2 | f32 | 0 | same | [8B40] = 0 or **it** | `0x054260` idle_air_drift_correction |
-| `0x0D62F4` | idle_air_drift_correction_drift_quick_part_ceiling | f32 | 0.5 | same | [8B34] = limit(max((([8B38] - 0.5) * 1), [8B34]), [8B40] to **it**) | `0x054260` idle_air_drift_correction |
+| `0x0D62F4` | idle_air_drift_correction_drift_quick_part_ceiling | f32 | 0.5 | same | [8B34] = limit(max((([8B38] - 0.5) * 1), [8B34]), [8B40] to **it**) or ? | `0x054260` idle_air_drift_correction |
 | `0x0D62F8` | learned_idle_air_record_idle_air_average_limit_high | f32 | 0.1 | same | **it** > [3464] | `0x055062` learned_idle_air_record_update |
 | `0x0D62FC` | learned_idle_air_record_idle_air_average_limit_low | f32 | -0.1 | same | [3464] > **it** | `0x055062` learned_idle_air_record_update |
 | `0x0D6300` | learned_idle_air_record_step_up | f32 | 0.07 | same | ([345C] + **it**)<br>limit([3464] or ([345C] + **it**) or ([345C] - 0.04), 0 to 6) | `0x055062` learned_idle_air_record_update |
 | `0x0D6304` | learned_idle_air_record_step_down | f32 | 0.04 | same | ([345C] - **it**)<br>limit([3464] or ([345C] + 0.07) or ([345C] - **it**), 0 to 6) | `0x055062` learned_idle_air_record_update |
-| `0x0D6308` | learned_idle_air_record_floor | f32 | 0 | same | [345C] = limit([3464], **it** to 6) | `0x055062` learned_idle_air_record_update |
-| `0x0D630C` | learned_idle_air_record_ceiling | f32 | 6 | same | [345C] = limit([3464], 0 to **it**) | `0x055062` learned_idle_air_record_update |
+| `0x0D6308` | learned_idle_air_record_floor | f32 | 0 | same | [345C] = limit([3464], **it** to 6) or ? | `0x055062` learned_idle_air_record_update |
+| `0x0D630C` | learned_idle_air_record_ceiling | f32 | 6 | same | [345C] = limit([3464], 0 to **it**) or ? | `0x055062` learned_idle_air_record_update |
 | `0x0D6310` | idle_air_average_learn_start_coolant_limit | f32 | -40 | same | **it** > [6354] | `0x0550EE` idle_air_average_learn |
 | `0x0D6314` | idle_air_average_learn_coolant_limit | f32 | 80 | same | **it** > [6350] | `0x0550EE` idle_air_average_learn |
 | `0x0D6318` | idle_air_average_learn_idle_air_average_gear_part_value_1 | f32 | 0.2 | same | [8BE4] = **it** or 0 or 0 | `0x0550EE` idle_air_average_learn |
 | `0x0D631C` | idle_air_average_learn_idle_air_average_gear_part_value_2 | f32 | 0 | same | [8BE4] = 0.2 or **it** or 0 | `0x0550EE` idle_air_average_learn |
 | `0x0D6320` | idle_air_average_learn_idle_air_average_gear_part_value_3 | f32 | 0 | same | [8BE4] = 0.2 or 0 or **it** | `0x0550EE` idle_air_average_learn |
 | `0x0D6324` | speed_warmth_term_limit | f32 | 50 | same | **it** > [65FC] | `0x0552CE` speed_warmth_term |
-| `0x0D6328` | learned_idle_air_start_idle_speed_history_value | f32 | 100 | same | [8BDC] = **it**<br>[8BDC] = limit(**it**, 0 to 170) | `0x054FC4` learned_idle_air_start<br>`0x0552CE` speed_warmth_term |
-| `0x0D632C` | speed_warmth_term_idle_speed_history_ceiling | f32 | 170 | same | [8BDC] = limit(100, 0 to **it**) | `0x0552CE` speed_warmth_term |
-| `0x0D6330` | idle_plate_floor_idle_air_plate_floor_ceiling | f32 | 6.5 | same | [8C14] = min([8C1C], **it**)<br>returns min([8C1C], **it**) | `0x0554EC` idle_plate_floor_calc |
+| `0x0D6328` | learned_idle_air_start_idle_speed_history_value | f32 | 100 | same | [8BDC] = **it**<br>[8BDC] = limit(**it**, 0 to 170) or ? | `0x054FC4` learned_idle_air_start<br>`0x0552CE` speed_warmth_term |
+| `0x0D632C` | speed_warmth_term_idle_speed_history_ceiling | f32 | 170 | same | [8BDC] = limit(100, 0 to **it**) or ? | `0x0552CE` speed_warmth_term |
+| `0x0D6330` | idle_plate_floor_idle_air_plate_floor_ceiling | f32 | 6.5 | same | [8C14] = min([8C1C], **it**)<br>returns min([8C1C], **it**) or ? | `0x0554EC` idle_plate_floor_calc |
 | `0x0D6334` | torque_cap_feedback_outside_cap_minus_torque_limit_low | f32 | 0 | same | **it** > [8C6C] | `0x055A74` torque_cap_feedback |
 | `0x0D6338` | torque_cap_feedback_outside_cap_minus_torque_limit_high | f32 | 3 | same | **it** > [8C6C] | `0x055A74` torque_cap_feedback |
-| `0x0D633C` | torque_cap_feedback_torque_cap_feedback_i_floor | f32 | -150 | same | [8C64] = limit((-0.6 + [8C64]), **it** to 150)<br>returns limit((-0.6 + [8C64]), **it** to 150) | `0x055A74` torque_cap_feedback |
-| `0x0D6340` | torque_cap_feedback_torque_cap_feedback_i_ceiling | f32 | 150 | same | [8C64] = limit((-0.6 + [8C64]), -150 to **it**)<br>returns limit((-0.6 + [8C64]), -150 to **it**) | `0x055A74` torque_cap_feedback |
-| `0x0D6344` | torque_cap_feedback_torque_cap_feedback_i_value | f32 | -0.6 | same | [8C64] = limit((**it** + [8C64]), -150 to 150)<br>returns limit((**it** + [8C64]), -150 to 150) | `0x055A74` torque_cap_feedback |
+| `0x0D633C` | torque_cap_feedback_torque_cap_feedback_i_floor | f32 | -150 | same | [8C64] = limit((-0.6 + [8C64]), **it** to 150) or ?<br>returns limit((-0.6 + [8C64]), **it** to 150) or ? | `0x055A74` torque_cap_feedback |
+| `0x0D6340` | torque_cap_feedback_torque_cap_feedback_i_ceiling | f32 | 150 | same | [8C64] = limit((-0.6 + [8C64]), -150 to **it**) or ?<br>returns limit((-0.6 + [8C64]), -150 to **it**) or ? | `0x055A74` torque_cap_feedback |
+| `0x0D6344` | torque_cap_feedback_torque_cap_feedback_i_value | f32 | -0.6 | same | [8C64] = limit((**it** + [8C64]), -150 to 150) or ?<br>returns limit((**it** + [8C64]), -150 to 150) or ? | `0x055A74` torque_cap_feedback |
 | `0x0D6348` | torque_cap_feedback_torque_cap_feedback_i_step_up | f32 | 0.6 | same | ([8C64] + **it**)<br>limit((-0.6 + [8C64]) or ([8C64] + **it**), -150 to 150) | `0x055A74` torque_cap_feedback |
 | `0x0D634C` | torque_cap_falling_fast_torque_cap_fall_per_pass_limit | f32 | 10.4 | same | [8C70] > **it** | `0x055B24` torque_cap_falling_fast_check |
 | `0x0D6350` | throttle_press_shut_target_throttle_sensor_offset_kept_margin_1 | f32 | 8.776 | same | ([20F4] + **it**) > [6228]<br>[8C7C] = ([20F4] + **it**) | `0x055BD8` throttle_press_shut_target |
 | `0x0D6354` | throttle_press_shut_target_throttle_sensor_offset_kept_margin_2 | f32 | 10.776 | same | ([20F4] + **it**) > [6228]<br>(([20F4] + **it**) - 0.1221) > [6228]<br>[8C7C] = min((([20F4] + **it**) - 0.1221), ([842C] + [20F4])) | `0x055BD8` throttle_press_shut_target |
 | `0x0D6358` | throttle_press_shut_target_throttle_sensor_offset_kept_margin_3 | f32 | 0.1221 | same | (([20F4] + 10.776) - **it**) > [6228]<br>[8C7C] = min((([20F4] + 10.776) - **it**), ([842C] + [20F4])) | `0x055BD8` throttle_press_shut_target |
-| `0x0D635C` | throttle_press_shut_target_throttle_press_shut_position_floor | f32 | 0 | same | [8C7C] = max(([8C7C] - 0), **it**) | `0x055BD8` throttle_press_shut_target |
-| `0x0D6360` | throttle_press_shut_target_throttle_press_shut_position_step_down_1 | f32 | 0 | same | [8C7C] = max(([8C7C] - **it**), 0) | `0x055BD8` throttle_press_shut_target |
+| `0x0D635C` | throttle_press_shut_target_throttle_press_shut_position_floor | f32 | 0 | same | [8C7C] = max(([8C7C] - 0), **it**) or ? | `0x055BD8` throttle_press_shut_target |
+| `0x0D6360` | throttle_press_shut_target_throttle_press_shut_position_step_down_1 | f32 | 0 | same | [8C7C] = max(([8C7C] - **it**), 0) or ? | `0x055BD8` throttle_press_shut_target |
 | `0x0D6364` | throttle_press_shut_target_throttle_press_shut_position_step_down_2 | f32 | 0.4 | same | ([8C7C] - **it**)<br>max(([8C7C] - 0) or [8C7C] or ([8C7C] - **it**), 0) | `0x055BD8` throttle_press_shut_target |
 | `0x0D6368` | throttle_phase_wait_stop_rpm_limit_low | f32 | 100 | same | **it** > [6624] | `0x0567F6` throttle_phase_wait_stop |
 | `0x0D636C` | throttle_phase_wait_stop_rpm_limit_high | f32 | 8100 | same | **it** > [6624] | `0x0567F6` throttle_phase_wait_stop |
@@ -230,12 +231,12 @@ The access lock code (service 27) is left out of this page on purpose.
 | `0x0D638C` | throttle_tests_allowed_battery_voltage_lag_limit | f32 | 6 | same | **it** > [63B0] | `0x056502` throttle_tests_allowed |
 | `0x0D6390` | throttle_steady_on_stop_servo_duty_percent_limit | f32 | 95 | same | **it** > \|[8D4C] - 0\| | `0x05668E` throttle_steady_on_stop |
 | `0x0D6394` | throttle_steady_on_stop_plate_position_now_stop_limit_high | f32 | 0.8 | same | **it** > \|[8CB0] - ?\| | `0x05668E` throttle_steady_on_stop |
-| `0x0D6398` | pedal_fault_plate_target_start_step_down | f32 | 0 | same | [8CF0] = ([2150] - **it**)<br>[8CF0] = min(([2150] - **it**), ([8798] + [20F4]))<br>returns min(([2150] - **it**), ([8798] + [20F4])) | `0x056AEC` pedal_fault_plate_target_start<br>`0x056B02` pedal_fault_plate_target |
+| `0x0D6398` | pedal_fault_plate_target_start_step_down | f32 | 0 | same | [8CF0] = ([2150] - **it**)<br>[8CF0] = min(([2150] - **it**), ([8798] + [20F4])) or ?<br>returns min(([2150] - **it**), ([8798] + [20F4])) or ? | `0x056AEC` pedal_fault_plate_target_start<br>`0x056B02` pedal_fault_plate_target |
 | `0x0D639C` | pedal_fault_plate_target_step_up | f32 | 0.009 | same | ([8CF0] + **it**)<br>min(([2150] - 0), ([8798] + [20F4]) or ([8CF0] + **it**)) | `0x056B02` pedal_fault_plate_target |
 | `0x0D63A0` | throttle_spring_test_target_throttle_spring_test_plate_value_1 | f32 | 7 | same | [8CF8] = **it** | `0x056BB8` throttle_spring_test_target |
-| `0x0D63A4` | ecu_test_step_count_throttle_spring_test_plate_limit | f32 | 40 | same | near([8CF8], **it**, +-0.00190735) = 0<br>[8CF8] = min(([8CF8] + 0.25), **it**) | `0x056220` ecu_test_step_count<br>`0x056BB8` throttle_spring_test_target |
-| `0x0D63A8` | throttle_spring_test_target_throttle_spring_test_plate_step_up | f32 | 0.25 | same | [8CF8] = min(([8CF8] + **it**), 40) | `0x056BB8` throttle_spring_test_target |
-| `0x0D63AC` | throttle_spring_test_target_throttle_spring_test_plate_number | f32 | 1 | same | ([8CF8] + 0.25 or **it**)<br>min(([8CF8] + 0.25) or ([8CF8] + 0.25 or **it**), 40) | `0x056BB8` throttle_spring_test_target |
+| `0x0D63A4` | ecu_test_step_count_throttle_spring_test_plate_limit | f32 | 40 | same | near([8CF8], **it**, +-0.00190735) = 0<br>[8CF8] = min(([8CF8] + 0.25), **it**) or ? | `0x056220` ecu_test_step_count<br>`0x056BB8` throttle_spring_test_target |
+| `0x0D63A8` | throttle_spring_test_target_throttle_spring_test_plate_step_up | f32 | 0.25 | same | [8CF8] = min(([8CF8] + **it**), 40) or ? | `0x056BB8` throttle_spring_test_target |
+| `0x0D63AC` | throttle_spring_test_target_throttle_spring_test_plate_number | f32 | 1 | same | ([8CF8] + (0.25 or **it**))<br>min(([8CF8] + 0.25) or ([8CF8] + (0.25 or **it**)), 40) | `0x056BB8` throttle_spring_test_target |
 | `0x0D63B0` | throttle_spring_test_target_throttle_spring_test_plate_limit | f32 | 18.111 | same | [8CF8] > **it** | `0x056BB8` throttle_spring_test_target |
 | `0x0D63B4` | throttle_spring_test_target_throttle_spring_test_plate_value_2 | f32 | 10 | same | [8CF8] = **it** | `0x056BB8` throttle_spring_test_target |
 | `0x0D63B8` | throttle_spring_test_target_throttle_spring_test_plate_step_down | f32 | 0.6 | same | [8CF8] = max(([8CF8] - **it**), ([2150] - [20F4])) | `0x056BB8` throttle_spring_test_target |
@@ -245,13 +246,13 @@ The access lock code (service 27) is left out of this page on purpose.
 | `0x0D6474` | base_idle_air_choose_value_3 | f32 | 0.01 | same | [87F4] = [87F0] or 100 or 0.01 or **it** | `0x050222` base_idle_air_choose |
 | `0x0D6478` | base_idle_air_choose_speed_limit | f32 | 4 | same | **it** > [65FC] | `0x050222` base_idle_air_choose |
 | `0x0D647C` | base_idle_air_choose_margin | f32 | 0.5 | same | ([87FC] + **it**) or (? + **it**) > ?<br>([8824] + **it**) or (? + **it**) > ? | `0x050222` base_idle_air_choose |
-| `0x0D6488` | min_idle_air_target_and_slew_min_idle_air_slewed_limit_1 | f32 | 1 | same | [88F4] > ...<br>... > [88F4]<br>[88F8] = ... | `0x050720` min_idle_air_target_and_slew |
-| `0x0D648C` | min_idle_air_target_and_slew_min_idle_air_slewed_limit_2 | f32 | 1 | same | [88F4] > ...<br>... > [88F4]<br>[88F8] = ... | `0x050720` min_idle_air_target_and_slew |
-| `0x0D6490` | min_idle_air_target_and_slew_min_idle_air_slewed_limit_3 | f32 | 1 | same | [88F4] > ...<br>... > [88F4]<br>[88F8] = ... | `0x050720` min_idle_air_target_and_slew |
-| `0x0D6494` | min_idle_air_target_and_slew_min_idle_air_slewed_limit_4 | f32 | 1 | same | [88F4] > ...<br>... > [88F4]<br>[88F8] = ... | `0x050720` min_idle_air_target_and_slew |
+| `0x0D6488` | min_idle_air_target_and_slew_min_idle_air_slewed_limit_1 | f32 | 1 | same | [88F4] > ...<br>... > [88F4]<br>[88F8] = ... or ? | `0x050720` min_idle_air_target_and_slew |
+| `0x0D648C` | min_idle_air_target_and_slew_min_idle_air_slewed_limit_2 | f32 | 1 | same | [88F4] > ...<br>... > [88F4]<br>[88F8] = ... or ? | `0x050720` min_idle_air_target_and_slew |
+| `0x0D6490` | min_idle_air_target_and_slew_min_idle_air_slewed_limit_3 | f32 | 1 | same | [88F4] > ...<br>... > [88F4]<br>[88F8] = ... or ? | `0x050720` min_idle_air_target_and_slew |
+| `0x0D6494` | min_idle_air_target_and_slew_min_idle_air_slewed_limit_4 | f32 | 1 | same | [88F4] > ...<br>... > [88F4]<br>[88F8] = ... or ? | `0x050720` min_idle_air_target_and_slew |
 | `0x0D6498` | min_idle_air_target_and_slew_min_idle_air_learned_share_value | f32 | 0.5 | same | [8900] = **it** or 1 | `0x050720` min_idle_air_target_and_slew |
 | `0x0D649C` | min_idle_air_target_and_slew_coolant_limit | f32 | -40 | same | [6350] > **it** | `0x050720` min_idle_air_target_and_slew |
-| `0x0D64A0` | min_idle_air_target_and_slew_min_idle_air_slewed_limit_5 | f32 | 1.2 | same | [88F4] > ...<br>... > [88F4]<br>[88F8] = ... | `0x050720` min_idle_air_target_and_slew |
+| `0x0D64A0` | min_idle_air_target_and_slew_min_idle_air_slewed_limit_5 | f32 | 1.2 | same | [88F4] > ...<br>... > [88F4]<br>[88F8] = ... or ? | `0x050720` min_idle_air_target_and_slew |
 | `0x0D64AC` | min_idle_air_floor_speed_limit_low | f32 | 10 | same | **it** > [65FC] | `0x0508AA` min_idle_air_floor_calc |
 | `0x0D64B0` | min_idle_air_floor_coolant_limit | f32 | 60 | same | **it** > [6350] | `0x0508AA` min_idle_air_floor_calc |
 | `0x0D64B4` | min_idle_air_floor_speed_limit_high | f32 | 15 | same | **it** > [65FC] | `0x0508AA` min_idle_air_floor_calc |
@@ -270,37 +271,37 @@ The access lock code (service 27) is left out of this page on purpose.
 | `0x0D64F0` | idle_target_state_table_floors_idle_floor_battery_or_ac_value_3 | f32 | 800 | same | [8940] = 800 or 750 or **it** or 0 | `0x050E0C` idle_target_state_table_floors |
 | `0x0D64F4` | idle_target_state_table_floors_idle_floor_electrical_value | f32 | 750 | same | [8930] = **it** | `0x050E0C` idle_target_state_table_floors |
 | `0x0D64F8` | idle_target_state_table_floors_idle_floor_steering_value | f32 | 750 | same | [8938] = **it** | `0x050E0C` idle_target_state_table_floors |
-| `0x0D64FC` | idle_air_learn_limit_high | f32 | 750 | same | 10000 > **it**<br>[8938] = max(([8938] - **it**), 0)<br>returns max(([8938] - **it**), 0) | `0x052644` idle_air_learn_permit<br>`0x050E0C` idle_target_state_table_floors |
-| `0x0D6500` | idle_target_low_battery_rpm_limit | f32 | 650 | same | **it** > [6624] | `0x051558` idle_target_low_battery_calc |
-| `0x0D6504` | idle_air_learn_limit_low | f32 | 0 | same | near(**it**, 0, +-0.195312) = 0<br>[8954] = **it** | `0x052644` idle_air_learn_permit<br>`0x05149A` idle_floor_in_gear_set |
-| `0x0D6508` | idle_floor_cams_timer_idle_floor_in_gear_step_down | f32 | 800 | same | [8954] = max(([8954] - **it**), 0)<br>returns 0x0299AC() or max(([8954] - **it**), 0) | `0x05149A` idle_floor_in_gear_set |
+| `0x0D64FC` | idle_air_learn_limit_high | f32 | 750 | same | 10000 > **it**<br>[8938] = max(([8938] - **it**), 0)<br>returns max(([8938] - **it**), 0) or ? | `0x052644` idle_air_learn_permit<br>`0x050E0C` idle_target_state_table_floors |
+| `0x0D6500` | idle_target_low_battery_rpm_limit | f32 | 650 | same | **it** > [6624] | `0x051558` idle_floors_battery_and_start |
+| `0x0D6504` | idle_air_learn_limit_low | f32 | 0 | same | near(**it**, 0, +-0.195312) = 0<br>[8954] = **it** | `0x052644` idle_air_learn_permit<br>`0x05149A` idle_floor_7_8954 |
+| `0x0D6508` | idle_floor_cams_timer_idle_floor_in_gear_step_down | f32 | 800 | same | [8954] = max(([8954] - **it**), 0)<br>returns 0x0299AC() or max(([8954] - **it**), 0) | `0x05149A` idle_floor_7_8954 |
 | `0x0D650C` | idle_target_ceiling_reset_value_1 | f32 | 12800 | same | [8958] = **it** | `0x0516B0` idle_target_ceiling_reset |
 | `0x0D6510` | idle_target_ceiling_reset_value_2 | f32 | 12800 | same | [8958] = **it** | `0x0516B0` idle_target_ceiling_reset |
 | `0x0D6514` | idle_target_ceiling_reset_value_3 | f32 | 12800 | same | [8958] = **it** | `0x0516B0` idle_target_ceiling_reset |
 | `0x0D6518` | idle_offset_for_aircon_idle_target_aircon_offset_value_1 | f32 | 0 | same | [8934] = 0 or **it** or 0 | `0x0518BE` idle_offset_for_aircon |
 | `0x0D651C` | idle_offset_for_aircon_idle_target_aircon_offset_value_2 | f32 | 0 | same | [8934] = 0 or 0 or **it** | `0x0518BE` idle_offset_for_aircon |
-| `0x0D6520` | idle_target_offset_choose_value_1 | f32 | 100 | same | [8948] = **it** or 100 or 100 or 100 | `0x0518FC` idle_target_offset_choose |
-| `0x0D6524` | idle_target_offset_choose_value_2 | f32 | 100 | same | [8948] = 100 or **it** or 100 or 100 | `0x0518FC` idle_target_offset_choose |
-| `0x0D6528` | idle_target_offset_choose_value_3 | f32 | 100 | same | [8948] = 100 or 100 or **it** or 100 | `0x0518FC` idle_target_offset_choose |
-| `0x0D652C` | idle_target_offset_choose_value_4 | f32 | 100 | same | [8948] = 100 or 100 or 100 or **it** | `0x0518FC` idle_target_offset_choose |
+| `0x0D6520` | idle_target_offset_choose_value_1 | f32 | 100 | same | [8948] = **it** or 100 or 100 or 100 or ? | `0x0518FC` idle_target_offset_choose |
+| `0x0D6524` | idle_target_offset_choose_value_2 | f32 | 100 | same | [8948] = 100 or **it** or 100 or 100 or ? | `0x0518FC` idle_target_offset_choose |
+| `0x0D6528` | idle_target_offset_choose_value_3 | f32 | 100 | same | [8948] = 100 or 100 or **it** or 100 or ? | `0x0518FC` idle_target_offset_choose |
+| `0x0D652C` | idle_target_offset_choose_value_4 | f32 | 100 | same | [8948] = 100 or 100 or 100 or **it** or ? | `0x0518FC` idle_target_offset_choose |
 | `0x0D6538` | idle_pressure_and_speed_steady_idle_manifold_pressure_floor | f32 | 0 | same | [89A4] = limit([42FC], **it** to 760) | `0x051B06` idle_pressure_and_speed_steady |
 | `0x0D653C` | idle_pressure_and_speed_steady_idle_manifold_pressure_ceiling | f32 | 760 | same | [89A4] = limit([42FC], 0 to **it**) | `0x051B06` idle_pressure_and_speed_steady |
 | `0x0D6540` | idle_pressure_and_speed_steady_idle_map_steady_limit | f32 | 20 | same | **it** > \|[89A0] - [89A4]\| | `0x051B06` idle_pressure_and_speed_steady |
 | `0x0D6544` | idle_pressure_and_speed_steady_idle_pressure_filter_weight_value_low | f32 | 0.125 | same | [89A8] = 1 or **it** | `0x051B06` idle_pressure_and_speed_steady |
 | `0x0D6548` | idle_pressure_and_speed_steady_idle_pressure_filter_weight_value_high | f32 | 1 | same | [89A8] = **it** or 0.125 | `0x051B06` idle_pressure_and_speed_steady |
-| `0x0D654C` | idle_pressure_and_speed_steady_idle_feedback_rpm_smoothing | f32 | 0.25 | same | [89AC] = smooth([6624], [89AC], **it**)<br>returns \|[89A0] - [89A4]\| or smooth([6624], [89AC], **it**) | `0x051B06` idle_pressure_and_speed_steady |
-| `0x0D6550` | idle_speed_aim_path_step_down | f32 | 40 | same | [89B0] = max(([89AC] - **it**), 0)<br>returns max(([89AC] - **it**), 0) | `0x051BCE` idle_speed_aim_path |
+| `0x0D654C` | idle_pressure_and_speed_steady_idle_feedback_rpm_smoothing | f32 | 0.25 | same | [89AC] = smooth([6624], [89AC], **it**)<br>returns \|[89A0] - [89A4]\| or smooth([6624], [89AC], **it**) or ? | `0x051B06` idle_pressure_and_speed_steady |
+| `0x0D6550` | idle_speed_aim_path_step_down | f32 | 40 | same | [89B0] = max(([89AC] - **it**), 0) or ?<br>returns max(([89AC] - **it**), 0) or ? | `0x051BCE` idle_speed_aim_path |
 | `0x0D6554` | idle_speed_aim_path_idle_rpm_error_wanted_limit | f32 | -30 | same | **it** > [89F0] | `0x051BCE` idle_speed_aim_path |
 | `0x0D6558` | idle_speed_aim_path_idle_wanted_rpm_error_share_value_high | f32 | 0.984 | same | [89B4] = **it** | `0x051BCE` idle_speed_aim_path |
 | `0x0D655C` | idle_speed_aim_path_idle_wanted_rpm_error_share_value_low | f32 | 0.875 | same | [89B4] = **it** | `0x051BCE` idle_speed_aim_path |
-| `0x0D6560` | idle_wanted_manifold_pressure_idle_wanted_map_floor | f32 | 0 | same | [89B8] = limit(([89C4] + [89A0]), **it** to 760)<br>returns limit(([89C4] + [89A0]), **it** to 760) | `0x051D70` idle_wanted_manifold_pressure |
-| `0x0D6564` | idle_wanted_manifold_pressure_idle_wanted_map_ceiling | f32 | 760 | same | [89B8] = limit(([89C4] + [89A0]), 0 to **it**)<br>returns limit(([89C4] + [89A0]), 0 to **it**) | `0x051D70` idle_wanted_manifold_pressure |
+| `0x0D6560` | idle_wanted_manifold_pressure_idle_wanted_map_floor | f32 | 0 | same | [89B8] = limit(([89C4] + [89A0]), **it** to 760) or ?<br>returns limit(([89C4] + [89A0]), **it** to 760) or ? | `0x051D70` idle_wanted_manifold_pressure |
+| `0x0D6564` | idle_wanted_manifold_pressure_idle_wanted_map_ceiling | f32 | 760 | same | [89B8] = limit(([89C4] + [89A0]), 0 to **it**) or ?<br>returns limit(([89C4] + [89A0]), 0 to **it**) or ? | `0x051D70` idle_wanted_manifold_pressure |
 | `0x0D6568` | idle_feedback_candidate_and_tracking_divisor | f32 | 1 | same | [89F8] = ((([89B8] - [61FC]) * 1) + (([89B8] - [61FC]) / **it**) * ([6624] / 60))<br>(0 + [89C0] * **it**)<br>limit(([89C4] + [89A0]) or (0 + [89C0] * **it**), 0 to 760) | `0x051EF4` idle_feedback_candidate_and_tracking<br>`0x051D70` idle_wanted_manifold_pressure |
 | `0x0D656C` | idle_wanted_manifold_pressure_idle_air_per_turn_number | f32 | 0 | same | (**it** + [89C0] * 1)<br>limit(([89C4] + [89A0]) or (**it** + [89C0] * 1), 0 to 760) | `0x051D70` idle_wanted_manifold_pressure |
 | `0x0D6570` | idle_air_terms_from_pressure_idle_air_fill_term_factor | f32 | 8.84635 | same | [89CC] = limit(((((([89B8] - [89A0]) - ([89A0] - [89FC])) * **it**) / 1000) * [89D4]), -150 to 150) | `0x051E34` idle_air_terms_from_pressure |
 | `0x0D6574` | idle_air_terms_from_pressure_idle_air_fill_term_divisor | f32 | 1000 | same | [89CC] = limit(((((([89B8] - [89A0]) - ([89A0] - [89FC])) * 8.84635) / **it**) * [89D4]), -150 to 150) | `0x051E34` idle_air_terms_from_pressure |
-| `0x0D6578` | idle_air_terms_from_pressure_idle_air_engine_term_factor | f32 | 0.1 | same | [89D0] = limit(((((([89B0] * [89B8]) + -[89AC] * [89A0]) * **it**) / 32768) * [89D4]), -150 to 150)<br>returns limit(((((([89B0] * [89B8]) + -[89AC] * [89A0]) * **it**) / 32768) * [89D4]), -150 to 150) | `0x051E34` idle_air_terms_from_pressure |
-| `0x0D657C` | idle_air_terms_from_pressure_idle_air_engine_term_divisor | f32 | 32768 | same | [89D0] = limit(((((([89B0] * [89B8]) + -[89AC] * [89A0]) * 0.1) / **it**) * [89D4]), -150 to 150)<br>returns limit(((((([89B0] * [89B8]) + -[89AC] * [89A0]) * 0.1) / **it**) * [89D4]), -150 to 150) | `0x051E34` idle_air_terms_from_pressure |
+| `0x0D6578` | idle_air_terms_from_pressure_idle_air_engine_term_factor | f32 | 0.1 | same | [89D0] = limit(((((([89B0] * [89B8]) + -[89AC] * [89A0]) * **it**) / 32768) * [89D4]), -150 to 150)<br>returns limit(((((([89B0] * [89B8]) + -[89AC] * [89A0]) * **it**) / 32768) * [89D4]), -150 to 150) or ? | `0x051E34` idle_air_terms_from_pressure |
+| `0x0D657C` | idle_air_terms_from_pressure_idle_air_engine_term_divisor | f32 | 32768 | same | [89D0] = limit(((((([89B0] * [89B8]) + -[89AC] * [89A0]) * 0.1) / **it**) * [89D4]), -150 to 150)<br>returns limit(((((([89B0] * [89B8]) + -[89AC] * [89A0]) * 0.1) / **it**) * [89D4]), -150 to 150) or ? | `0x051E34` idle_air_terms_from_pressure |
 | `0x0D6580` | idle_feedback_candidate_and_tracking_factor | f32 | 1 | same | [89F8] = ((([89B8] - [61FC]) * **it**) + (([89B8] - [61FC]) / 1) * ([6624] / 60)) | `0x051EF4` idle_feedback_candidate_and_tracking |
 | `0x0D6584` | idle_feedback_candidate_and_tracking_idle_feedback_minus_slow_ceiling | f32 | 0.05 | same | [89DC] = limit(([8998] - [899C]), -**it** to **it**) | `0x051EF4` idle_feedback_candidate_and_tracking |
 | `0x0D6588` | idle_feedback_term_limiter_speed_limit_1 | f32 | 300 | same | **it** > [65FC] | `0x052084` idle_feedback_term_limiter |
@@ -321,16 +322,16 @@ The access lock code (service 27) is left out of this page on purpose.
 | `0x0D65C4` | idle_air_learn_idle_air_demand_clamped_limit | f32 | 0 | same | [87A0] > **it** | `0x052644` idle_air_learn_permit |
 | `0x0D65C8` | idle_air_learn_cells_idle_feedback_air_term_limit_high | f32 | 0.1 | same | **it** > [8998] | `0x052BCE` idle_air_learn_cells |
 | `0x0D65CC` | idle_air_learn_cells_idle_feedback_air_term_limit_low | f32 | -0.1 | same | **it** > [8998] | `0x052BCE` idle_air_learn_cells |
-| `0x0D65D0` | idle_air_learn_cells_idle_air_learn_cold_margin_1 | f32 | 0.08 | same | ([8A1C] + **it**) or [8A1C] or ([8A1C] - 0.08) or (? + **it**) > -1 or -0.6<br>1 > ([8A1C] + **it**) or [8A1C] or ([8A1C] - 0.08)<br>[8A1C] = -1 or 1 or ([8A1C] + **it**) | `0x052BCE` idle_air_learn_cells |
+| `0x0D65D0` | idle_air_learn_cells_idle_air_learn_cold_margin_1 | f32 | 0.08 | same | ([8A1C] + **it**) or [8A1C] or ([8A1C] - 0.08) or (? + **it**) > -1 or -0.6<br>1 > ([8A1C] + **it**) or [8A1C] or ([8A1C] - 0.08)<br>[8A1C] = -1 or 1 or ([8A1C] + **it**) or ? | `0x052BCE` idle_air_learn_cells |
 | `0x0D65D4` | idle_air_learn_cells_idle_air_learn_cold_margin_2 | f32 | 0.08 | same | ([8A1C] + 0.08) or [8A1C] or ([8A1C] - **it**) or (? + 0.08) > -1 or -0.6<br>1 > ([8A1C] + 0.08) or [8A1C] or ([8A1C] - **it**) | `0x052BCE` idle_air_learn_cells |
 | `0x0D65D8` | idle_air_learn_cells_limit_1 | f32 | -0.6 | same | ? > -1 or **it** or -0.6 or -1 | `0x052BCE` idle_air_learn_cells |
 | `0x0D65DC` | idle_air_learn_cells_limit_2 | f32 | 0.6 | same | 1 or **it** or 6 or 1 > ? | `0x052BCE` idle_air_learn_cells |
 | `0x0D65E8` | idle_air_learn_cells_limit_3 | f32 | -0.6 | same | ? > -1 or -0.6 or **it** or -1 | `0x052BCE` idle_air_learn_cells |
 | `0x0D65EC` | idle_air_learn_cells_limit_4 | f32 | 6 | same | 1 or 0.6 or **it** or 1 > ? | `0x052BCE` idle_air_learn_cells |
 | `0x0D65F8` | idle_air_learn_cells_limit_5 | f32 | -1 | same | ? > -1 or -0.6 or -0.6 or **it** | `0x052BCE` idle_air_learn_cells |
-| `0x0D6600` | idle_air_learn_cells_limit_6 | f32 | -1 | same | ? > **it** or -0.6 or -0.6 or -1<br>[8A1C] = **it** or 1 or ([8A1C] + 0.08)<br>[3428] = **it** or 1 or ([8A1C] + 0.08) | `0x052BCE` idle_air_learn_cells |
+| `0x0D6600` | idle_air_learn_cells_limit_6 | f32 | -1 | same | ? > **it** or -0.6 or -0.6 or -1<br>[8A1C] = **it** or 1 or ([8A1C] + 0.08) or ?<br>[3428] = **it** or 1 or ([8A1C] + 0.08) or ? | `0x052BCE` idle_air_learn_cells |
 | `0x0D6604` | idle_air_learn_cells_limit_7 | f32 | 1 | same | 1 or 0.6 or 6 or **it** > ? | `0x052BCE` idle_air_learn_cells |
-| `0x0D660C` | idle_air_learn_cells_limit_8 | f32 | 1 | same | **it** or 0.6 or 6 or 1 > ?<br>[8A1C] = -1 or **it** or ([8A1C] + 0.08)<br>[3428] = -1 or **it** or ([8A1C] + 0.08) | `0x052BCE` idle_air_learn_cells |
+| `0x0D660C` | idle_air_learn_cells_limit_8 | f32 | 1 | same | **it** or 0.6 or 6 or 1 > ?<br>[8A1C] = -1 or **it** or ([8A1C] + 0.08) or ?<br>[3428] = -1 or **it** or ([8A1C] + 0.08) or ? | `0x052BCE` idle_air_learn_cells |
 | `0x0D6620` | steering_air_rpm_limit | f32 | 2000 | same | **it** > [6624] | `0x052F80` steering_air_step |
 | `0x0D6624` | steering_air_coolant_limit | f32 | 70 | same | **it** > [6350] | `0x052F80` steering_air_step |
 | `0x0D6628` | steering_air_idle_air_steering_on_value_high | f32 | 1.5 | same | [8A40] = **it** or 0 | `0x052F80` steering_air_step |
@@ -370,11 +371,11 @@ The access lock code (service 27) is left out of this page on purpose.
 | `0x0D66B0` | idle_air_in_gear_at_speed_limit | f32 | 300 | same | **it** > [65FC] | `0x0536BC` idle_air_in_gear_at |
 | `0x0D66B4` | idle_air_in_gear_at_rpm_slip_cell_margin | f32 | 0 | same | [8A84] > ([8AB0] - **it**) | `0x0536BC` idle_air_in_gear_at |
 | `0x0D66B8` | idle_air_in_gear_at_slip_high_2_margin | f32 | 0 | same | ([8AB4] - **it**) > [8A84] | `0x0536BC` idle_air_in_gear_at |
-| `0x0D66BC` | at_gear_step_air_ceiling | f32 | 0 | same | [8A98] = min(([8A98] + 0), **it**)<br>returns min(([8A98] + 0), **it**) | `0x05390A` at_gear_step_air_calc |
-| `0x0D66C0` | at_gear_step_air_step_up | f32 | 0 | same | [8A98] = min(([8A98] + **it**), 0)<br>returns min(([8A98] + **it**), 0) | `0x05390A` at_gear_step_air_calc |
+| `0x0D66BC` | at_gear_step_air_ceiling | f32 | 0 | same | [8A98] = min(([8A98] + 0), **it**)<br>returns min(([8A98] + 0), **it**) or ? | `0x05390A` at_gear_step_air_calc |
+| `0x0D66C0` | at_gear_step_air_step_up | f32 | 0 | same | [8A98] = min(([8A98] + **it**), 0)<br>returns min(([8A98] + **it**), 0) or ? | `0x05390A` at_gear_step_air_calc |
 | `0x0D66C4` | at_gear_step_air_step_down | f32 | 0 | same | [8A98] = max(([8A98] - **it**), 0) | `0x05390A` at_gear_step_air_calc |
 | `0x0D66C8` | idle_air_electric_load_rpm_limit | f32 | 10000 | same | **it** > [6624]<br>(**it** + 50) > [6624] | `0x0539C8` idle_air_electric_load |
-| `0x0D66CC` | idle_air_electric_load_idle_air_electrical_value | f32 | 0.6 | same | [8AC4] = (min(((([8AC8] + [8ACC]) + [8AD0]) + [8AC0]), **it**) + [8ADC])<br>returns (min(((([8AC8] + [8ACC]) + [8AD0]) + [8AC0]), **it**) + [8ADC]) | `0x0539C8` idle_air_electric_load |
+| `0x0D66CC` | idle_air_electric_load_idle_air_electrical_value | f32 | 0.6 | same | [8AC4] = (min(((([8AC8] + [8ACC]) + [8AD0]) + [8AC0]), **it**) + [8ADC])<br>returns (min(((([8AC8] + [8ACC]) + [8AD0]) + [8AC0]), **it**) + [8ADC]) or ? | `0x0539C8` idle_air_electric_load |
 | `0x0D66D0` | idle_air_electric_load_lights_idle_air_value | f32 | 0.17 | same | [8AC8] = **it** or 0 | `0x0539C8` idle_air_electric_load |
 | `0x0D66D4` | idle_air_electric_load_blower_idle_air_value | f32 | 0.18 | same | [8ACC] = **it** or 0 | `0x0539C8` idle_air_electric_load |
 | `0x0D66D8` | idle_air_electric_load_defogger_idle_air_value | f32 | 0.25 | same | [8AD0] = **it** or 0 | `0x0539C8` idle_air_electric_load |
@@ -383,36 +384,36 @@ The access lock code (service 27) is left out of this page on purpose.
 | `0x0D66E4` | idle_air_fans_speed_limit_2 | f32 | 4 | same | 4 or **it** > [65FC] | `0x053AF8` idle_air_fans |
 | `0x0D66E8` | idle_air_fans_idle_air_fan_part_value_low | f32 | 0.06 | same | [8AC0] = **it** | `0x053AF8` idle_air_fans |
 | `0x0D66EC` | idle_air_fans_idle_air_fan_part_value_high | f32 | 0.3 | same | [8AC0] = **it** | `0x053AF8` idle_air_fans |
-| `0x0D66F0` | idle_air_timing_term_idle_air_for_retarded_timing_smoothing_1 | f32 | 0.5 | same | [8AFC] = smooth([8B00], [8AFC], **it**)<br>returns table 0AF058 or smooth([8B00], [8AFC], **it**) | `0x053ED8` idle_air_timing_term |
+| `0x0D66F0` | idle_air_timing_term_idle_air_for_retarded_timing_smoothing_1 | f32 | 0.5 | same | [8AFC] = smooth([8B00], [8AFC], **it**)<br>returns table 0AF058 or smooth([8B00], [8AFC], **it**) or ? | `0x053ED8` idle_air_timing_term |
 | `0x0D66F4` | idle_air_timing_term_idle_air_for_retarded_timing_smoothing_2 | f32 | 0.0625 | same | [8AFC] = smooth([8B00], [8AFC], **it**) | `0x053ED8` idle_air_timing_term |
-| `0x0D66F8` | idle_air_timing_term_cold_retard_air_state_factor_value_1 | f32 | 1 | same | [8B0C] = **it** or 1 or 1 or 1 or 1 | `0x053ED8` idle_air_timing_term |
-| `0x0D66FC` | idle_air_timing_term_cold_retard_air_state_factor_value_2 | f32 | 1 | same | [8B0C] = 1 or 1 or **it** or 1 or 1 | `0x053ED8` idle_air_timing_term |
-| `0x0D6700` | idle_air_timing_term_cold_retard_air_state_factor_value_3 | f32 | 1 | same | [8B0C] = 1 or 1 or 1 or **it** or 1 | `0x053ED8` idle_air_timing_term |
-| `0x0D6704` | idle_air_timing_term_cold_retard_air_state_factor_value_4 | f32 | 1 | same | [8B0C] = 1 or 1 or 1 or 1 or **it** | `0x053ED8` idle_air_timing_term |
+| `0x0D66F8` | idle_air_timing_term_cold_retard_air_state_factor_value_1 | f32 | 1 | same | [8B0C] = **it** or 1 or 1 or 1 or 1 or ? | `0x053ED8` idle_air_timing_term |
+| `0x0D66FC` | idle_air_timing_term_cold_retard_air_state_factor_value_2 | f32 | 1 | same | [8B0C] = 1 or 1 or **it** or 1 or 1 or ? | `0x053ED8` idle_air_timing_term |
+| `0x0D6700` | idle_air_timing_term_cold_retard_air_state_factor_value_3 | f32 | 1 | same | [8B0C] = 1 or 1 or 1 or **it** or 1 or ? | `0x053ED8` idle_air_timing_term |
+| `0x0D6704` | idle_air_timing_term_cold_retard_air_state_factor_value_4 | f32 | 1 | same | [8B0C] = 1 or 1 or 1 or 1 or **it** or ? | `0x053ED8` idle_air_timing_term |
 | `0x0D670C` | idle_air_speed_sag_term_idle_air_pull_away_step_down_1 | f32 | 0.005 | same | [8B5C] = max(([8B5C] - **it**), [8BB4]) | `0x054852` idle_air_speed_sag_term |
 | `0x0D6710` | idle_air_speed_sag_term_idle_air_pull_away_step_down_2 | f32 | 0.01 | same | [8B5C] = max(([8B5C] - **it**), 0) | `0x054852` idle_air_speed_sag_term |
 | `0x0D6714` | idle_air_speed_sag_term_idle_air_pull_away_step_down_3 | f32 | 1 | same | [8B5C] = max(([8B5C] - **it**), 0) | `0x054852` idle_air_speed_sag_term |
-| `0x0D6718` | idle_air_speed_sag_term_pullaway_rpm_line_factor | f32 | 0.7 | same | [8B50] = max((([8BA4] - [8BB0]) + [8BA8] * **it**), [8B54]) | `0x054852` idle_air_speed_sag_term |
-| `0x0D671C` | idle_air_speed_sag_term_rpm_one_turn_last_pass_number | f32 | 2 | same | (([8BA4] - [8BB0]) + [8BA8] * 0.7 or **it**) | `0x054852` idle_air_speed_sag_term |
+| `0x0D6718` | idle_air_speed_sag_term_pullaway_rpm_line_factor | f32 | 0.7 | same | [8B50] = max((([8BA4] - [8BB0]) + [8BA8] * **it**), [8B54]) or ? | `0x054852` idle_air_speed_sag_term |
+| `0x0D671C` | idle_air_speed_sag_term_rpm_one_turn_last_pass_number | f32 | 2 | same | (([8BA4] - [8BB0]) + [8BA8] * (0.7 or **it**)) | `0x054852` idle_air_speed_sag_term |
 | `0x0D6720` | idle_air_speed_sag_term_limit_low | f32 | 4 | same | [65FC] > **it** | `0x054852` idle_air_speed_sag_term |
 | `0x0D6724` | idle_air_speed_sag_term_limit_high | f32 | 5 | same | [65FC] > **it** | `0x054852` idle_air_speed_sag_term |
 | `0x0D6728` | anti_stall_coolant_limit_high | f32 | 60 | same | **it** > [6350] | `0x054B18` anti_stall_permit |
 | `0x0D672C` | anti_stall_coolant_limit_low | f32 | 55 | same | **it** > [6350] | `0x054B18` anti_stall_permit |
-| `0x0D6730` | anti_stall_air_anti_stall_air_raw_step_down | f32 | 1 | same | [8BBC] = max(([8B60] - **it**), 0)<br>returns max(([8B60] - **it**), 0) | `0x054CA2` anti_stall_air_calc |
-| `0x0D6734` | anti_stall_air_idle_air_anti_stall_number | f32 | 0.4 | same | ([8B60] - 1 or **it**)<br>max(([8B60] - 1) or ([8B60] - 1 or **it**), 0) | `0x054CA2` anti_stall_air_calc |
+| `0x0D6730` | anti_stall_air_anti_stall_air_raw_step_down | f32 | 1 | same | [8BBC] = max(([8B60] - **it**), 0) or ?<br>returns max(([8B60] - **it**), 0) or ? | `0x054CA2` anti_stall_air_calc |
+| `0x0D6734` | anti_stall_air_idle_air_anti_stall_number | f32 | 0.4 | same | ([8B60] - (1 or **it**))<br>max(([8B60] - 1) or ([8B60] - (1 or **it**)), 0) | `0x054CA2` anti_stall_air_calc |
 | `0x0D6738` | anti_stall_air_rpm_margin_low | f32 | -100 | same | [6624] > ([8B8C] + **it**) | `0x054CA2` anti_stall_air_calc |
 | `0x0D673C` | anti_stall_air_rpm_margin_high | f32 | 100 | same | [6624] > ([8B8C] + **it**) | `0x054CA2` anti_stall_air_calc |
 | `0x0D6740` | anti_stall_air_anti_stall_air_slow_smoothing | f32 | 0.003 | same | [8B6C] = smooth([8B68], [8B6C], **it**) | `0x054CA2` anti_stall_air_calc |
 | `0x0D6744` | idle_sag_rpm_lag_smoothing | f32 | 0.25 | same | [8B7C] = smooth([6624], [8B7C], **it**) | `0x054BB8` idle_sag_rpm_lag_step |
 | `0x0D6748` | anti_stall_rpm_change_anti_stall_rpm_lag_smoothing | f32 | 0.5 | same | [8B80] = smooth([6624], [8B80], **it**)<br>returns smooth([6624], [8B80], **it**) | `0x0549FA` anti_stall_rpm_change_calc |
-| `0x0D674C` | idle_target_ramp_idle_target_ramped_step_up | f32 | 1 | same | [8B8C] = min(([8B8C] + **it**), [895C])<br>returns min([8B8C], [8BC8]) or min(([8B8C] + **it**), [895C]) | `0x054BF2` idle_target_ramp_step |
+| `0x0D674C` | idle_target_ramp_idle_target_ramped_step_up | f32 | 1 | same | [8B8C] = min(([8B8C] + **it**), [895C])<br>returns min([8B8C], [8BC8]) or min(([8B8C] + **it**), [895C]) or ? | `0x054BF2` idle_target_ramp_step |
 | `0x0D6750` | anti_stall_air_store_idle_battery_max_of_2_limit | f32 | 100 | same | **it** > ([8B9C] - [8B90]) | `0x054F36` anti_stall_air_store |
 | `0x0D6754` | anti_stall_air_store_anti_stall_air_raw_limit | f32 | 2 | same | [8BBC] > **it** | `0x054F36` anti_stall_air_store |
 | `0x0D6758` | anti_stall_air_store_idle_air_anti_stall_factor | f32 | 0 | same | [8B60] = ([8BBC] * **it**) or [8BBC] | `0x054F36` anti_stall_air_store |
 | `0x0D675C` | idle_battery_lag_smoothing | f32 | 0.5 | same | [8B90] = smooth([4130], [8B90], **it**)<br>returns smooth([4130], [8B90], **it**) | `0x054F18` idle_battery_lag_step |
-| `0x0D6760` | idle_feedback_carry_over_floor | f32 | -1 | same | [8BF4] = limit(([8BF4] + [8C0C]), **it** to 5)<br>returns limit(([8BF4] + [8C0C]), **it** to 5) | `0x0553C4` idle_feedback_carry_over_calc |
-| `0x0D6764` | idle_feedback_carry_over_ceiling | f32 | 5 | same | [8BF4] = limit(([8BF4] + [8C0C]), -1 to **it**)<br>returns limit(([8BF4] + [8C0C]), -1 to **it**) | `0x0553C4` idle_feedback_carry_over_calc |
-| `0x0D6768` | idle_air_subtracted_step_up | f32 | 0.036 | same | [8C20] = min(([8C20] + **it**), [8C24])<br>returns min(([8C20] + **it**), [8C24]) | `0x0556A0` idle_air_subtracted_ramp |
+| `0x0D6760` | idle_feedback_carry_over_floor | f32 | -1 | same | [8BF4] = limit(([8BF4] + [8C0C]), **it** to 5)<br>returns limit(([8BF4] + [8C0C]), **it** to 5) or ? | `0x0553C4` idle_feedback_carry_over_calc |
+| `0x0D6764` | idle_feedback_carry_over_ceiling | f32 | 5 | same | [8BF4] = limit(([8BF4] + [8C0C]), -1 to **it**)<br>returns limit(([8BF4] + [8C0C]), -1 to **it**) or ? | `0x0553C4` idle_feedback_carry_over_calc |
+| `0x0D6768` | idle_air_subtracted_step_up | f32 | 0.036 | same | [8C20] = min(([8C20] + **it**), [8C24])<br>returns min(([8C20] + **it**), [8C24]) or ? | `0x0556A0` idle_air_subtracted_ramp |
 | `0x0D676C` | idle_air_subtracted_step_down | f32 | 0.008 | same | [8C20] = max(([8C20] - **it**), 0) | `0x0556A0` idle_air_subtracted_ramp |
 | `0x0D6770` | idle_air_subtract_conditions_speed_limit_1 | f32 | 4 | same | **it** > [65FC] | `0x0555A0` idle_air_subtract_conditions |
 | `0x0D6774` | idle_air_subtract_conditions_speed_limit_2 | f32 | 2 | same | **it** > [65FC] | `0x0555A0` idle_air_subtract_conditions |
@@ -426,9 +427,9 @@ The access lock code (service 27) is left out of this page on purpose.
 | `0x0D6798` | throttle_rundown_target_throttle_pos_main_unit_limit | f32 | 0.122 | same | hysteresis([6228], (4.4 + [20F4]), **it**) = 1<br>[8C94] = ? | `0x055D10` throttle_rundown_target |
 | `0x0D679C` | throttle_rundown_target_coolant_limit | f32 | 20 | same | **it** > [6350] | `0x055D10` throttle_rundown_target |
 | `0x0D67A0` | throttle_rundown_target_throttle_rundown_opening_value | f32 | 2 | same | [8C88] = **it** | `0x055D10` throttle_rundown_target |
-| `0x0D67A4` | throttle_rundown_target_throttle_rundown_opening_step_down_1 | f32 | 0 | same | [8C88] = max(([8C88] - **it**), table 0AEEE4)<br>returns max(table 0AEEE4, 2) or max(([8C88] - **it**), table 0AEEE4) | `0x055D10` throttle_rundown_target |
+| `0x0D67A4` | throttle_rundown_target_throttle_rundown_opening_step_down_1 | f32 | 0 | same | [8C88] = max(([8C88] - **it**), table 0AEEE4)<br>returns max(table 0AEEE4, 2) or max(([8C88] - **it**), table 0AEEE4) or ? | `0x055D10` throttle_rundown_target |
 | `0x0D67A8` | throttle_rundown_target_throttle_rundown_opening_step_down_2 | f32 | 0.47 | same | [8C88] = max(([8C88] - **it**), table 0AEEE4) | `0x055D10` throttle_rundown_target |
-| `0x0D67AC` | throttle_rundown_target_throttle_rundown_opening_floor | f32 | 2 | same | [8C88] = max(table 0AEEE4, **it**)<br>returns max(table 0AEEE4, **it**) or max(([8C88] - 0), table 0AEEE4) | `0x055D10` throttle_rundown_target |
+| `0x0D67AC` | throttle_rundown_target_throttle_rundown_opening_floor | f32 | 2 | same | [8C88] = max(table 0AEEE4, **it**)<br>returns max(table 0AEEE4, **it**) or max(([8C88] - 0), table 0AEEE4) or ? | `0x055D10` throttle_rundown_target |
 | `0x0D67B0` | throttle_rundown_slow_enough_rpm_limit | f32 | 550 | same | [6624] > **it** | `0x055E5E` throttle_rundown_slow_enough |
 | `0x0D67B4` | idle_air_rpm_falls_term_idle_speed_target_final_margin | f32 | 600 | same | ([895C] + **it**) > [6624] | `0x05408C` idle_air_rpm_falls_term |
 | `0x0D67B8` | idle_air_rpm_falls_term_coolant_limit | f32 | 40 | same | **it** > [6350] | `0x05408C` idle_air_rpm_falls_term |
@@ -487,8 +488,8 @@ The access lock code (service 27) is left out of this page on purpose.
 | `[87A4]` | idle_air_wanted_change |
 | `[87F0]` | base_idle_air_even_step |
 | `[87F4]` | base_idle_air_step |
-| `[87FC]` |  |
-| `[8824]` |  |
+| `[87FC]` | idle_air_manual_state_1_valves_closed_copy |
+| `[8824]` | idle_air_auto_state_1_valves_closed_copy |
 | `[88F4]` | min_idle_air_slewed |
 | `[88F8]` | min_idle_air_target |
 | `[8900]` | min_idle_air_learned_share |
@@ -518,8 +519,8 @@ The access lock code (service 27) is left out of this page on purpose.
 | `[8986]` | passes_since_low_battery |
 | `[8988]` | passes_since_start_speed |
 | `[898A]` | battery_weak_with_ac_passes |
-| `[898C]` | cam_off_rest_passes_898C |
-| `[898E]` | radiator_fan_passes_898E |
+| `[898C]` | cam_off_rest_passes |
+| `[898E]` | radiator_fan_passes |
 | `[8998]` | idle_feedback_air_term |
 | `[899C]` | idle_feedback_tracking_state |
 | `[89A0]` | idle_map_steady |
@@ -543,8 +544,8 @@ The access lock code (service 27) is left out of this page on purpose.
 | `[8A00]` | idle_feedback_pass_counters |
 | `[8A02]` | steering_switch_on_passes |
 | `[8A04]` | passes_since_steering_pump |
-| `[8A06]` | ac_off_passes_8A06 |
-| `[8A08]` | in_gear_passes_8A08 |
+| `[8A06]` | ac_off_passes |
+| `[8A08]` | in_gear_passes |
 | `[8A0A]` | passes_in_neutral_idle |
 | `[8A0C]` | passes_since_overrun_cut_8A0C |
 | `[8A1C]` | idle_air_learn_cold |
