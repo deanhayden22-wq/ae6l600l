@@ -21539,3 +21539,19 @@ Row 970. Four readers had only the listing and the ROM numbers; then compared wi
 * **Not covered:** the access-lock functions, left out on purpose. Chip register roles are partly from memory.
 
 ---
+
+## 1708. The fault tests, fault memory and scan tool code read blind: 220 of 237 functions agree, five sentences were wrong (2027-01-02)
+
+Row 969. Ten readers had only the listing and the ROM numbers; then compared with the labels. `disassembly/analysis/blind_fault_tests_trace.txt`, `scripts/trace/blind_fault_tests.py` (12 checks, all pass).
+
+* **No number in the tune moves.**
+* **`0x08B11E`, P0411:** sets when the air flow is over its limit, not under. The code is off in the tune.
+* **`0x083F8E`:** byte `[A4D5]` = 1 ends the rise test of the rear sensor (P013B), when the front lambda is 0.1 off target or the load is under 0.22 to 0.25 for 78 passes. The label had it as the good state.
+* **`0x08340C`:** u16 `[A488]` is the last fall time, `[A48A]` the smallest. They were swapped in the label; the cell to log stays `0xFFFFA48A`.
+* **`0x08477C`:** marks a rear voltage that comes back up by over 1 V, not a fall.
+* **`0x09CA18`:** picks a refusal code but never sends it.
+* **Completed:** `0x084870`, `0x08C578`, `0x08C84C`, `0x08804A`, `0x08F0E2`, `0x081626`, `0x09F0BC`, `0x094542`, `0x09CB88`, `0x09A2E4`, `0x092F1A`, `0x098FE4`.
+* **P2135 and P1160 need no unbroken row of bad readings.** They add up; for P2135 only 6 good calls in a row start the count again.
+* **Not covered:** `0x099E64`, left out on purpose.
+
+---

@@ -1,0 +1,69 @@
+====================================================================================================================
+THE FAULT TESTS, FAULT MEMORY AND SCAN TOOL CODE READ BLIND (0x080000 TO 0x09FFFF)
+====================================================================================================================
+Date           : 2027-01-02 (Batch 103 row 969, corrections item 1708)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 237 functions of 60 instructions or more, read by ten readers who had only the listing and the ROM numbers; then compared with label and trace.
+                 Points with a check number were run in the emulator; the others were only read
+Builds on      : items 228, 261, 289, 329, 330, 346, 347, 349, 350, 352-354, 357-359, 361, 363, 366-368, 373, 375, 380, 384, 387, 393, 397, 440, 826, 932
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 969): do these functions do what their labels say: which code is stored when, and what is a scan tool told?
+
+220 OF 237 AGREE.  Five had a wrong sentence, twelve were thin.  NO NUMBER IN THE TUNE MOVES.  Left out on purpose: 0x099E64, next to the access-lock code.
+
+WRONG
+  0x08B11E  P0411 sets when the air flow is OVER its limit, with either valve shut [Q2].  The label said under.  Its code is off in the tune.
+  0x083F8E  Byte [A4D5] = 1 ENDS the rise test of the rear sensor (P013B): 78 passes in which the front lambda is 0.1 off target, or the load is under 0.22 to 0.25 [Q3].
+            The label had it as the good state.  New name rear_rise_give_up.
+  0x08340C  [A488] is the last fall time of the rear sensor, [A48A] the smallest since the test last started over [Q1].  The label had them the other way round.
+  0x08477C  Byte [A50E] marks a rear voltage that comes back UP by more than 1 V after its lowest point in the cut [Q5], not a fall.  On a sensor that stays under about 1 V
+            it never sets (inferred).  New name rear_stuck_rich_rebound.
+  0x09CA18  The reject path picks code 0x11, 0x12 or 0x22, but none of them is ever sent: the message is closed without a reply [Q11].
+
+THIN, COMPLETED
+  0x084870  P013E also fails when the voltage did fall but took more than 125 passes; with the rebound mark there is no verdict [Q6].
+  0x08C578, 0x08C84C  P2097 / P2096: one event for every 5 passes in a row, not one per pass; P2096 wants strictly less than the limit [Q7].
+  0x08804A  P1160: the three passes with the plate fallen add up; they need not be in a row [Q8].
+  0x08F0E2  P2135: the 6 and the 53 bad calls add up too; only 6 good calls in a row start them again.  With [212C] = 0 the limit is 125 higher [Q9].
+  0x081626  P0140 in the service check: a swing of 0.1 V passes at any level [Q10].
+  0x09F0BC  "One idle of 30 s" for a complete drive = pedal released and (900 rpm or less OR 1.61 km/h or less), 31 passes in a row [Q12].
+  0x094542  Also gives the second permission of the scan-tool leak test: 9 passes at 2000 rpm, 100 km/h and 200 mmHg of vacuum (read; item 816 has it at the cells).
+  0x09CB88  Only kind 2 puts the refusal in the reply; kind 1 just closes the message [Q11].
+  0x09A2E4  Service 0x85 refused for the wrong session still stops the storing of codes ([B01C] = 1) [Q4].
+  0x092F1A  The kept leak test result is thrown away unreported when the battery is under 10.9 V at that moment (read).
+  0x098FE4  "Clear codes" refused with 0x22 still holds the self tests off for 2 s (read).
+
+LOOKED WRONG, IS RIGHT
+  0x08011A  Alone it counts passes in each switch position; 0x0800BC clears the count whenever switch and gear range agree, so together they count disagreement.
+  0x09A3AC  Its answer buffer holds 84 bytes and has no end check.  Known: it is the 84-byte limit of items 386 and 610; logs/logcfg.txt asks for less.
+
+WORTH KNOWING (original code, nothing to change)
+  0x09FAC8, 0x09FB7E  A list of codes to leave out (33 to 38 and 188) can never match, so they are treated like all others (read).
+  Kept counters and copies are written back with a fresh check value without testing the old one first, in about fifteen places; the key-on checks run before them.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_fault_tests.py)
+====================================================================================================================
+    Q1 PASS three falls of 20, 9 and 30 passes, ([A488], [A48A]) after each: [(20, 20), (9, 9), (30, 9)]
+    Q2 PASS flow with valve 1 and valve 2 shut, limit 400 each: {(300.0, 300.0): [(108, 'pass')], (500.0, 300.0): [(108, 'fail')], (300.0, 500.0): [(108, 'fail')]}; ROM switch of record 108 = 0
+    Q3 PASS passes until [A4D5] = 1: {'on target, load 0.5': None, 'on target, load 0.15': 78, 'lambda 0.15 off, load 0.5': 78, '[A4DD] with [A4D5] 0, then 1': (1, 0)}
+    Q4 PASS (refusal, [B01C]): {'session 3': ([], 1), 'session 1': (['0x22'], 1), 'session 1, wrong byte': (['0x12'], 0)}
+    Q5 PASS rear volts one after the other -> (mark [A50E], lowest [A504]): {(0.8, 0.1): (0, 0.1), (0.1, 0.9): (0, 0.1), (0.1, 1.2): (1, 0.1)}
+    Q6 PASS {'still 0.6 V': 'fail', 'fell in 125': 'pass', 'fell in 126': 'fail', 'fell in 126, came back': 'nothing', 'cut of 156 passes': 'nothing'}
+    Q7 PASS event count: {'P2097, 0.028, 20 passes': 4, 'every 5th pass good': 0, 'P2096, -0.0241, 20 passes': 4, '-0.0239': 0}
+    Q8 PASS plate fall per pass -> spring fault byte [A5DF]: {(2.0, 2.0, 0.0): 0, (2.0, 0.0, 2.0, 0.0, 2.0): 1, (1.9, 1.9, 1.9, 1.9, 1.9): 0}
+    Q9 PASS readings 20 apart, call at which it comes: {'always bad': {'motor off': 6, 'P2135': 53}, '5 bad, 5 good': {'motor off': 11, 'P2135': 103}, '5 bad, 6 good': {}, 'always bad, [212C] = 0': {}}
+    Q10 PASS (highest, lowest volts) -> (high half good, low half good), or the report: {(0.4, 0.31): (0, 0), (0.4, 0.29): [(114, 'pass')], (0.6, 0.55): (1, 0), (0.14, 0.1): (0, 1)}
+    Q11 PASS (calls that put bytes in the reply, closing record): {'kind 0, answer 1': (0, [[34, 3, 8, 1]]), 'kind 0, answer 2': (0, [[34, 3, 8, 1]]), 'kind 1, answer 1': (0, [[34, 3, 8, 1]]), 'no bytes': (0, [[34, 3, 8, 1]]), '0x09CB88 mode 2 itself': (3, [[34, 3, 8, 0]])}
+    Q12 PASS pass at which the idle mark [AF52] is set: {'750 rpm, standing': 31, '1500 rpm, standing': 31, '850 rpm, 20 km/h': 31, '1500 rpm, 20 km/h': None, '750 rpm, pedal down': None}
+    ALL PASS 12
+
+====================================================================================================================
+NOT CHECKED
+====================================================================================================================
+  Of the 220 that agree, the numbers were compared by reading, not run again.  That the key-on checks always come before the counters was not traced.
+  Whether the new reading of 0x083F8E changes how long the richer step of item 932 lasts was not looked at.
