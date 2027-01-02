@@ -16173,7 +16173,20 @@ Trace: `disassembly/analysis/clutch_slip_trace.txt`. Checks: `scripts/trace/clut
 Trace: `disassembly/analysis/thermostat_in_logs_trace.txt`. Checks: `scripts/trace/thermostat_in_logs.py` (5, all PASS).
 
 * **Highway:** 178 to 185 °F in the middle in every month, also with 25 °F air. Highest 208 °F.
-* **Warm-up to 160 °F:** 4.6 minutes in the middle, 2.2 to 8.7 apart from one of 19.6.
+* **Warm-up to 160 °F:** 4.6 minutes in the middle, 2.2 to 8.7 apart from one of 19.6 (12-31 log0002, standing at idle all the time).
 * **P0128:** 22 of 22 judged starts pass. At most 3.9 °C under the estimate; the limit is 11.1.
 * **The test works:** coolant held at 158 °F sets the code.
 * **Do not fit a 160 °F thermostat** while this code is active.
+
+---
+
+## 951. The engine breathes the same from May to December: airflow at equal rpm, pressure and cam is within 1 % in winter, once the small effect of intake air temperature is taken off — **CAR LOGS; ANSWERS plan row 751; HEALTH CHECK, can be repeated; ADDS to item 943; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/engine_breathing_trace.txt`. Checks: `scripts/trace/engine_breathing.py` (4, all PASS).
+
+* **No drift:** November and December are +0.9 % against May to August. All 27 days are within 3.1 %.
+* **In boost:** within 1.8 % steady, 2.9 % over 20 psi absolute.
+* **Temperature:** intake air 55 °F colder brings only about 2 % more airflow at the same pressure (power −0.19, not −1).
+* **The test works:** a planted 5 % shows as 5.0 %.
+* **Changed on the way:** the limit for the temperature power was widened after the first run.
+* **Not seen:** full pulls in November.
