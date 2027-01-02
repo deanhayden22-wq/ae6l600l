@@ -16177,3 +16177,27 @@ Trace: `disassembly/analysis/fuel_number_names_trace.txt`. Emulation: `scripts/t
   - `ol_delay_window_term_update`: `0x0CC014` (200 %, always under), `0x0CC018` (190 %, always under) for pedal
 - **Ranges used for that:** engine speed 0 to 8000, coolant -40 to 130 C, intake air -40 to 120 C, speed 0 to 270 km/h, load 0 to 4.5, battery 5 to 17 V, throttle and pedal 0 to 100 %, airflow 0 to 450 g/s, outside pressure 400 to 800 mmHg, manifold 50 to 2300 mmHg.
 - **Lever:** none found. No number here has been tried on the car.
+
+---
+
+## 866. 260 single numbers of timing and knock have a name; 16 of them are limits no real reading reaches (row 666)
+
+Trace: `disassembly/analysis/timing_knock_number_names_trace.txt`. Emulation: `scripts/trace/emu_timing_knock_number_names.py` (3 checks, all PASS).
+
+- **Where:** the code at 0x040000 to 0x046FFF. The page `docs/constants/timing-and-knock.md` now shows the name beside each number.
+- **How sure:** each label ends with how it was checked. "Read from the bytes only" means the use is certain and the effect was not seen.
+- **Limits no real reading reaches** (longest lists shortened):
+  - `cold_start_retard_ramp`: `0x0D2B4C` (510 km/h, always under), `0x0D2BA8` (510 km/h, always under) for speed
+  - `timing_integrator_bound_factors`: `0x0D2BEC` (1000 km/h, always under) for speed
+  - `overrun_term_gate`: `0x0D2C18` (200 C, never over) for coolant
+  - `overrun_term_gate`: `0x0D2C1C` (0 g/rev, never under) for load
+  - `overrun_term_gate`: `0x0D2C20` (0 rpm, never under) for rpm
+  - `timing_term_one_call_arm_update`: `0x0D2D00` (200 C, always under) for coolant
+  - `timing_term_one_call_arm_update`: `0x0D2D0C` (0 g/rev, never under) for load
+  - `low_pulse_timing_count_step`: `0x0D2D24` (0 km/h, never under) for speed
+  - `knock_gain_range_select`: `0x0D2D54` (12799.8 rpm, always under), `0x0D2D58` (12799.8 rpm, always under) for rpm
+  - `knock_probe_window_count`: `0x0D2DEC` (0 rpm, never under), `0x0D2DF0` (0 rpm, never under) for rpm
+  - `knock_probe_window_count`: `0x0D2DF4` (0 g/rev, never under), `0x0D2DF8` (0 g/rev, never under) for load
+  - `knock_probe_weight_ramp`: `0x0D2E50` (8100 rpm, always under) for rpm
+- **Ranges used for that:** engine speed 0 to 8000, coolant -40 to 130 C, intake air -40 to 120 C, speed 0 to 270 km/h, load 0 to 4.5, battery 5 to 17 V, throttle and pedal 0 to 100 %, airflow 0 to 450 g/s, outside pressure 400 to 800 mmHg, manifold 50 to 2300 mmHg.
+- **Lever:** none found. No number here has been tried on the car.

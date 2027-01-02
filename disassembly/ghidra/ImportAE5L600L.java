@@ -245,22 +245,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x000D2DD0, "FeedbackCorr_NegAdvanceValue");
 
         // Knock window / FLKC gating (task08, task11 — see mystery_subs_analysis.txt)
-        count += label(0x000D2E1C, "KnockWindow_RPM_Gate_Low");
-        count += label(0x000D2E20, "KnockWindow_RPM_Gate_High");
-        count += label(0x000D2E2C, "KnockWindow_Load_Gate");
-        count += label(0x000D2E34, "KnockWindow_FLKC_Cell_Threshold");
-        count += label(0x000D2E3C, "KnockWindow_Hist_Gate_Lo");
-        count += label(0x000D2E40, "KnockWindow_Hist_Gate_Hi");
-        count += label(0x000D2E44, "KnockWindow_Hist2_Gate_Lo");
-        count += label(0x000D2E48, "KnockWindow_Hist2_Gate_Hi");
-        count += label(0x000D299C, "KnockWindow_FLKC_Count_Threshold");
-        count += label(0x000D2995, "KnockFlag_Count_Threshold");
 
         // Transient tip-in enrichment tables (0x2F984 transient_correction_calc)
 
         // Map switching - primary thresholds
         count += label(0x000D29AC, "MapSwitch_CruiseSwitchCounterA");
-        count += label(0x000D29D4, "MapSwitch_BlendAppCounterThreshold");
         count += label(0x000D2A08, "MapSwitch_EngineSpeedThreshold");
         count += label(0x000D2A74, "MapSwitch_PerGearRPM_1");
         // Map switching - secondary thresholds (mostly stock-disabled)
@@ -2177,7 +2166,6 @@ public class ImportAE5L600L extends GhidraScript {
         // =====================================================================
 
         // -- item 74: task37 one-shot timing retard ---------------------------
-        count += label(0x000D2981, "cal_task37_counter_A_reload");
 
         // -- item 72: func_37B74 fuel multiplier is dead ----------------------
 
@@ -2245,6 +2233,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += new DecodedLabels44().apply();
         count += new DecodedLabels45().apply();
         count += new DecodedLabels46().apply();
+        count += new DecodedLabels47().apply();
         // <<< END decoded labels <<<
         printf("ImportAE5L600L: Applied %d labels/comments.\n", count);
         printf("Done! ROM is labeled for AE5L600L analysis.\n");
@@ -22023,6 +22012,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000CC210L, "exhaust_temp_no_ol_wait",
             "[TRACED] f32 930, exhaust temperature estimate above which the wait before open loop is dropped. "
             + "(item 425) Trace: undefined_numbers_open_loop_trace.txt (corrections item 425).");
+        count += labelComment(0x000CC21CL, "exhaust_hot_exhaust_temp_estimate_slow_limit_1",
+            "[TRACED] f32: 10000 (stock the same). Use: this > [79A8] in 0x0457F4 exhaust_hot_check. [79A8] = "
+            + "exhaust_temp_estimate_slow. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000CC220L, "exhaust_hot_exhaust_temp_estimate_slow_limit_2",
+            "[TRACED] f32: 10000 (stock the same). Use: this > [79A8] in 0x0457F4 exhaust_hot_check. [79A8] = "
+            + "exhaust_temp_estimate_slow. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000CC224L, "exhaust_temp_step_limit",
             "[TRACED] f32 20; [79AC] > ([79AC] + it); read by 0x036848 exhaust_temp_estimate. (item 430) "
             + "Trace: calibration_names_trace.txt (corrections item 430).");
@@ -22202,13 +22199,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] scale: Scale for Engine Speed (16 points) of \"CL to OL Transition with Delay "
             + "(Throttle)\". Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item "
             + "851).");
-        count += labelComment(0x000CCD88L, "axis_plate_of_minimum_primary_open_loop_enrichment_throttle",
-            "[TRACED] scale: Scale for Throttle Plate Opening Angle (6 points) of \"Minimum Primary Open Loop "
-            + "Enrichment (Throttle)\". Input: throttle_plate_angle [62DC]. (item 851) Trace: "
-            + "table_scale_labels_trace.txt (corrections item 851).");
-        count += labelComment(0x000CCDA0L, "cal_Minimum_Primary_Open_Loop_Enrichment_Throttle",
-            "[TRACED] table or number: \"Minimum Primary Open Loop Enrichment (Throttle)\". [62DC] throttle "
-            + "plate. (item 852) Trace: old_calibration_labels_trace.txt (corrections item 852).");
         return count;
         }
     }
@@ -22216,6 +22206,13 @@ public class ImportAE5L600L extends GhidraScript {
     private class DecodedLabels20 {
         int apply() {
         int count = 0;
+        count += labelComment(0x000CCD88L, "axis_plate_of_minimum_primary_open_loop_enrichment_throttle",
+            "[TRACED] scale: Scale for Throttle Plate Opening Angle (6 points) of \"Minimum Primary Open Loop "
+            + "Enrichment (Throttle)\". Input: throttle_plate_angle [62DC]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000CCDA0L, "cal_Minimum_Primary_Open_Loop_Enrichment_Throttle",
+            "[TRACED] table or number: \"Minimum Primary Open Loop Enrichment (Throttle)\". [62DC] throttle "
+            + "plate. (item 852) Trace: old_calibration_labels_trace.txt (corrections item 852).");
         count += labelComment(0x000CCDA8L, "axis_pedal_of_minimum_primary_open_loop_enrichment_accelerator",
             "[TRACED] scale: Scale for Accelerator Pedal Angle (6 points) of \"Minimum Primary Open Loop "
             + "Enrichment (Accelerator)\". Input: accel_pedal [64D8]. (item 851) Trace: "
@@ -22435,12 +22432,151 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D2548L, "axis_rpm_of_boost_limit_fuel_cut",
             "[TRACED] scale: Scale for Engine Speed (6 points) of \"Boost Limit (Fuel Cut)_\". Input: rpm "
             + "[6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D297BL, "cold_start_retard_limit_high",
+            "[TRACED] u8: 255 (stock the same). Use: this = -1 in 0x0410D4 cold_start_retard_ramp. Changing "
+            + "it changes the result in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D297CL, "timing_integrator_bound_factors_limit",
+            "[TRACED] u8: 90 (stock the same). Use: this = 90 in 0x040AF6 timing_integrator_bound_factors. "
+            + "Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D297DL, "cold_start_retard_limit_low",
+            "[TRACED] u8: 0 (stock the same). Use: this = -1 in 0x0410D4 cold_start_retard_ramp. Read from "
+            + "the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D297EL, "ol_timing_retard_ramp_counter_limit",
+            "[TRACED] u8: 1 (stock the same). Use: ([801F] + 1) >= this in 0x0415B8 "
+            + "ol_timing_retard_ramp_step. [801F] = ramp_counter. Changing it changes the result in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D297FL, "ol_timing_retard_ramp_limit",
+            "[TRACED] u8: 90 (stock the same). Use: this = 90 in 0x0415B8 ol_timing_retard_ramp_step. "
+            + "Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D2980L, "cut_exit_retard_calls",
             "[TRACED] u8 1; [8033] = it; read by 0x041BE4 cut_exit_retard_8028. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2981L, "cut_exit_retard_cut_exit_count_a_value",
+            "[TRACED] u8: 0 (stock the same). Use: [8032] = this in 0x041BE4 cut_exit_retard_calc. [8032] = "
+            + "cut_exit_count_a. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D2982L, "cut_exit_gearbox_byte_limit",
             "[TRACED] u8 4; [5E94] >= it; read by 0x041BE4 cut_exit_retard_8028. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2983L, "gearbox_timing_retard_limit",
+            "[TRACED] u8: 170 (stock the same). Use: this = -86 in 0x041E00 gearbox_timing_retard_update. "
+            + "Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2984L, "tip_in_timing_factor_tip_in_allowed_passes_limit",
+            "[TRACED] u8: 32 (stock the same). Use: [807E] >= this in 0x04248C tip_in_timing_factor_calc. "
+            + "[807E] = tip_in_allowed_passes. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2985L, "idle_balance_timing_gate_value",
+            "[TRACED] u8: 255 (stock the same). Use: [8099] = this in 0x042A78 idle_balance_timing_gate. "
+            + "Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2986L, "timing_learned_advance_term_low_target_calls_limit",
+            "[TRACED] u8: 38 (stock the same). Use: [80C0] > this in 0x042F48 "
+            + "timing_learned_advance_term_update. [80C0] = low_target_calls. Seen in a comparison in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2987L, "timing_term_one_call_calls_since_rise_limit_1",
+            "[TRACED] u8: 0 (stock the same). Use: [80C8] >= this in 0x0431B0 timing_term_one_call_update. "
+            + "[80C8] = calls_since_80C9_rise. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2988L, "timing_term_one_call_calls_since_rise_limit_2",
+            "[TRACED] u8: 0 (stock the same). Use: [80C8] > this in 0x0431B0 timing_term_one_call_update. "
+            + "[80C8] = calls_since_80C9_rise. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2989L, "knock_gain_range_select_knock_slot_limit",
+            "[TRACED] u8: 4 (stock the same). Use: ([81AC] + 2) >= this in 0x043B7C knock_gain_range_select. "
+            + "[81AC] = knock_slot. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D298AL, "knock_gain_range_select_margin",
+            "[TRACED] u8: 55 (stock the same). Use: (this + 224) > (? + ?) in 0x043B7C "
+            + "knock_gain_range_select; a cell = this or 0 in 0x043B7C knock_gain_range_select. Changing it "
+            + "changes the result in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D298BL, "knock_detector_limit",
+            "[TRACED] u8: 255 (stock the same). Use: this = 0 in 0x043782 knock_detector. Changing it changes "
+            + "the result in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections "
+            + "item 866).");
+        count += labelComment(0x000D2994L, "knock_gain_range_select_limit",
+            "[TRACED] u8: 255 (stock the same). Use: this = -1 in 0x043B7C knock_gain_range_select; [81B1] = "
+            + "? in 0x043B7C knock_gain_range_select. Changing it changes the result in the emulator. (item "
+            + "866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2995L, "fbkc_knock_passes_since_cl_ol_limit",
+            "[TRACED] u8: 0 (stock the same). Use: [822C] >= this in 0x04438C fbkc_calc. [822C] = "
+            + "knock_passes_since_cl_ol_delay. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2996L, "knock_probe_window_count_knock_probe_count_b_limit",
+            "[TRACED] u8: 0 (stock the same). Use: [822B] >= this in 0x044834 knock_probe_window_count. "
+            + "[822B] = knock_probe_count_b. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2997L, "fbkc_step_limit_1",
+            "[TRACED] u8: 90 (stock the same). Use: this = 90 in 0x0448F4 fbkc_step_permit. Read from the "
+            + "bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2998L, "fbkc_step_knock_passes_since_cl_ol_limit",
+            "[TRACED] u8: 38 (stock the same). Use: [822C] >= this in 0x0448F4 fbkc_step_permit. [822C] = "
+            + "knock_passes_since_cl_ol_delay. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2999L, "fbkc_step_cnt_pos_limit",
+            "[TRACED] u8: 63 (stock the same). Use: [8249] >= this in 0x0448F4 fbkc_step_permit. [8249] = "
+            + "cnt_798C_pos. Read from the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D299AL, "fbkc_step_limit_2",
+            "[TRACED] u8: 0 (stock the same). Use: this = 90 in 0x0448F4 fbkc_step_permit. Read from the "
+            + "bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D299BL, "knock_probe_mode_select_limit_1",
+            "[TRACED] u8: 0 (stock the same). Use: this = 0 in 0x044E04 knock_probe_mode_select. Changing it "
+            + "changes the result in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D299CL, "knock_probe_mode_select_limit_2",
+            "[TRACED] u8: 35 (stock the same). Use: ? >= this in 0x044E04 knock_probe_mode_select. Read from "
+            + "the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D299DL, "knock_probe_mode_select_knock_probe_down_count_limit",
+            "[TRACED] u8: 0 (stock the same). Use: [822F] >= this in 0x044E04 knock_probe_mode_select. [822F] "
+            + "= knock_probe_down_count. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D299EL, "knock_probe_mode_select_knock_probe_reset_count_limit",
+            "[TRACED] u8: 0 (stock the same). Use: [8230] >= this in 0x044E04 knock_probe_mode_select. [8230] "
+            + "= knock_probe_reset_count. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D299FL, "knock_probe_mode_select_limit_3",
+            "[TRACED] u8: 255 (stock the same). Use: ? >= this in 0x044E04 knock_probe_mode_select. Read from "
+            + "the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29A0L, "knock_probe_mode_select_knock_probe_up_count_limit",
+            "[TRACED] u8: 0 (stock the same). Use: [822E] >= this in 0x044E04 knock_probe_mode_select. [822E] "
+            + "= knock_probe_up_count. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29A1L, "knock_probe_weight_knock_probe_ramp_count_limit",
+            "[TRACED] u8: 0 (stock the same). Use: [8231] >= this in 0x0450AE knock_probe_weight_ramp. [8231] "
+            + "= knock_probe_ramp_count_8231. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29A2L, "knock_probe_holdoff_knock_passes_since_cl_ol_limit",
+            "[TRACED] u8: 13 (stock the same). Use: [822C] >= this in 0x0455E6 knock_probe_holdoff_check. "
+            + "[822C] = knock_passes_since_cl_ol_delay. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29A3L, "knock_probe_factor_knock_probe_ramp_gate_value_1",
+            "[TRACED] u8: 255 (stock the same). Use: [8232] = this in 0x045670 knock_probe_factor_ramp. "
+            + "[8232] = knock_probe_ramp_gate. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29A4L, "knock_probe_factor_knock_probe_ramp_gate_value_2",
+            "[TRACED] u8: 255 (stock the same). Use: [8232] = this in 0x045670 knock_probe_factor_ramp. "
+            + "[8232] = knock_probe_ramp_gate. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29A5L, "knock_probe_iam_trigger_limit",
+            "[TRACED] u8: 0 (stock the same). Use: this = -86 in 0x045BBC knock_probe_iam_trigger. Read from "
+            + "the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29A6L, "knock_probe_iam_trigger_knock_probe_count_a_limit",
+            "[TRACED] u8: 0 (stock the same). Use: [822A] >= this in 0x045BBC knock_probe_iam_trigger. [822A] "
+            + "= knock_probe_count_a. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29A7L, "iam_or_fine_after_iam_steps_at_end_limit",
+            "[TRACED] u8: 2 (stock the same). Use: [8276] >= this in 0x045F68 iam_or_fine_after_step. [8276] "
+            + "= iam_steps_at_end. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29A8L, "flkc_raised_cell_count_flkc_cells_raised_limit",
+            "[TRACED] u8: 4 (stock the same). Use: [8299] >= this in 0x04687A flkc_raised_cell_count. [8299] "
+            + "= flkc_cells_raised. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D29AEL, "timing_cap_automatic_count_unused",
             "[TRACED] number: [5E74] kept at 0 on this manual; count for automatics in the timing cap. Value "
             + "38. No effect as shipped. Definition name \"Map Switching Cruise Switch Min Delay A\" does not "
@@ -22453,12 +22589,129 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] number: [67EC] 38 passes of 8 ms (0.3 s) after cranking: the after-start extra timing "
             + "starts to fade. Value 38. Definition name \"Map Switching Cruise Switch Min Delay B\" does not "
             + "fit. (item 852) Trace: old_calibration_labels_trace.txt (corrections item 852).");
+        count += labelComment(0x000D29B4L, "idle_speed_timing_run_passes_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [67EC] > this in 0x040528 idle_speed_timing_calc. [67EC] "
+            + "= passes_since_cranking. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29B6L, "cold_start_retard_run_passes_limit_1",
+            "[TRACED] u16: 375 (stock the same). Use: [67EC] >= this in 0x0410D4 cold_start_retard_ramp. "
+            + "[67EC] = passes_since_cranking. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29B8L, "cold_start_retard_run_passes_limit_2",
+            "[TRACED] u16: 0 (stock the same). Use: [67EC] >= this in 0x0410D4 cold_start_retard_ramp. [67EC] "
+            + "= passes_since_cranking. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29BAL, "cold_start_retard_run_passes_limit_3",
+            "[TRACED] u16: 0 (stock the same). Use: [67EC] >= this in 0x0410D4 cold_start_retard_ramp. [67EC] "
+            + "= passes_since_cranking. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29BCL, "timing_integrator_bound_factors_run_passes_limit_1",
+            "[TRACED] u16: 65535 (stock the same). Use: [67EC] >= this in 0x040AF6 "
+            + "timing_integrator_bound_factors. [67EC] = passes_since_cranking. Seen in a comparison in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29BEL, "timing_integrator_bound_factors_timing_int_since_cruise_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [7FF8] > this in 0x040AF6 "
+            + "timing_integrator_bound_factors; [7FFC] > this in 0x040AF6 timing_integrator_bound_factors. "
+            + "[7FF8] = timing_int_since_cruise. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29C0L, "timing_integrator_bound_factors_cold_retard_idle_state_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [7FE6] > this in 0x040AF6 "
+            + "timing_integrator_bound_factors. [7FE6] = cold_retard_idle_state_passes. Seen in a comparison in "
+            + "the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29C2L, "cold_retard_window_passes_since_neutral_came_in_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [7FE8] >= this in 0x040A9C cold_retard_window_check. "
+            + "[7FE8] = passes_since_neutral_came_in_7FE8. Seen in a comparison in the emulator. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29C4L, "cold_retard_window_cold_retard_window_b_passes_limit",
+            "[TRACED] u16: 438 (stock 0). Use: [7FEA] >= this in 0x040A9C cold_retard_window_check. [7FEA] = "
+            + "cold_retard_window_b_passes. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29C6L, "timing_integrator_bound_factors_run_passes_limit_2",
+            "[TRACED] u16: 65535 (stock the same). Use: [67EC] >= this in 0x040AF6 "
+            + "timing_integrator_bound_factors. [67EC] = passes_since_cranking. Seen in a comparison in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29C8L, "cut_exit_retard_mode_knock_adv_wait_a_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [802E] >= this in 0x041A7E cut_exit_retard_mode. [802E] = "
+            + "knock_adv_wait_a. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29CAL, "cut_exit_retard_mode_knock_adv_wait_b_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [8030] >= this in 0x041A7E cut_exit_retard_mode. [8030] = "
+            + "knock_adv_wait_b. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29CCL, "gearbox_timing_retard_gearbox_retard_passes_limit",
+            "[TRACED] u16: 125 (stock the same). Use: [8048] >= this in 0x041E00 "
+            + "gearbox_timing_retard_update. [8048] = gearbox_retard_passes. Seen in a comparison in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29CEL, "tipin_pull_window_tipin_window_passes_a_limit",
+            "[TRACED] u16: 88 (stock the same). Use: [807A] > this in 0x041EEE tipin_pull_window_check; this "
+            + "= -1 in 0x041EEE tipin_pull_window_check. [807A] = tipin_window_passes_a. Seen in a comparison "
+            + "in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29D0L, "tipin_pull_window_tipin_window_passes_b_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [807C] > this in 0x041EEE tipin_pull_window_check. [807C] "
+            + "= tipin_window_passes_b. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29D2L, "tipin_pull_window_limit",
+            "[TRACED] u16: 38 (stock the same). Use: this = -1 in 0x041EEE tipin_pull_window_check; [5E74] >= "
+            + "this in 0x041EEE tipin_pull_window_check. Seen in a comparison in the emulator. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29D4L, "base_timing_map_blend_calls_since_bit1_rose_limit",
+            "[TRACED] u16: 88 (stock the same). Use: [7F60] > this in 0x04004A base_timing_map_blend; (? + 1) "
+            + "= 1 in 0x04004A base_timing_map_blend. [7F60] = calls_since_8075_bit1_rose. Seen in a comparison "
+            + "in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29D6L, "enable_bit_owner_tipin_pull_passes_limit",
+            "[TRACED] u16: 25 (stock the same). Use: [8076] >= this in 0x042368 enable_bit_owner. [8076] = "
+            + "tipin_pull_passes_8076. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29D8L, "idle_balance_timing_gate_boot2_commands_open_limit",
+            "[TRACED] u16: 625 (stock the same). Use: [80AC] > this in 0x042A78 idle_balance_timing_gate. "
+            + "[80AC] = boot2_commands_open. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29DAL, "timing_request_reset_one_call_timing_passes_since_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [80D8] >= this in 0x04322A timing_request_reset. [80D8] = "
+            + "one_call_timing_passes_since. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29DCL, "knock_detector_run_passes_limit",
+            "[TRACED] u16: 250 (stock the same). Use: [67EC] >= this in 0x043782 knock_detector. [67EC] = "
+            + "passes_since_cranking. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D29DEL, "cal_Feedback_Correction_Negative_Advance_Delay",
             "[TRACED] table or number: \"Feedback Correction Negative Advance Delay\". [8224] passes. (item "
             + "852) Trace: old_calibration_labels_trace.txt (corrections item 852).");
+        count += labelComment(0x000D29E0L, "fbkc_step_cnt_set_limit",
+            "[TRACED] u16: 13 (stock the same). Use: [8240] > this in 0x0448F4 fbkc_step_permit. [8240] = "
+            + "cnt_5BE2_set. Read from the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D29E2L, "knock_probe_weight_knock_probe_passes_limit",
+            "[TRACED] u16: 255 (stock the same). Use: ([8242] + 1) >= this in 0x0450AE "
+            + "knock_probe_weight_ramp; ([8244] + 1) >= this in 0x0450AE knock_probe_weight_ramp. [8242] = "
+            + "knock_probe_passes_8242. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29E4L, "knock_probe_weight_knock_probe_pedal_count_limit",
+            "[TRACED] u16: 65535 (stock the same). Use: [8226] >= this in 0x0450AE knock_probe_weight_ramp. "
+            + "[8226] = knock_probe_pedal_count. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29E6L, "knock_probe_retard_knock_probe_passes_limit",
+            "[TRACED] u16: 255 (stock the same). Use: [8246] >= this in 0x045354 knock_probe_retard_ramp. "
+            + "[8246] = knock_probe_passes_8246. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29E8L, "knock_probe_retard_knock_probe_pedal_count_limit_1",
+            "[TRACED] u16: 200 (stock the same). Use: [8226] >= this or 200 in 0x045354 "
+            + "knock_probe_retard_ramp. [8226] = knock_probe_pedal_count. Read from the bytes only. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29EAL, "knock_probe_retard_knock_probe_pedal_count_limit_2",
+            "[TRACED] u16: 200 (stock the same). Use: [8226] >= 200 or this in 0x045354 "
+            + "knock_probe_retard_ramp. [8226] = knock_probe_pedal_count. Read from the bytes only. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D29ECL, "knock_probe_retard_limit",
+            "[TRACED] u16: 0 (stock the same). Use: ? >= this in 0x045354 knock_probe_retard_ramp. Read from "
+            + "the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D29EEL, "cal_Fine_Correction_Advance_Delay",
             "[TRACED] table or number: \"Fine Correction Advance Delay\". [8294] passes. (item 852) Trace: "
             + "old_calibration_labels_trace.txt (corrections item 852).");
+        count += labelComment(0x000D29F0L, "flkc_alternate_step_flag_flkc_steps_in_large_step_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [8296] >= this in 0x0469A4 flkc_alternate_step_flag. "
+            + "[8296] = flkc_steps_in_large_step_mode_8296. Seen in a comparison in the emulator. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D2A0CL, "cal_Map_Switching_Requested_Torque_Ratio_Threshold",
             "[TRACED] Definition name: \"Map Switching Requested Torque Ratio Threshold\". The name comes from "
             + "the definition file, not from code. (item 406) Trace: two_names_trace.txt (corrections item "
@@ -22644,6 +22897,200 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D2B1CL, "cal_Timing_Blend_Ratio_Ceiling",
             "[TRACED] Definition name: \"Timing Blend Ratio Ceiling\". The name comes from the definition file, "
             + "not from code. (item 406) Trace: two_names_trace.txt (corrections item 406).");
+        count += labelComment(0x000D2B20L, "idle_speed_timing_idle_speed_target_final_margin",
+            "[TRACED] f32: 0 (stock the same). Use: ([895C] + this) > [6624] in 0x040528 "
+            + "idle_speed_timing_calc. [895C] = idle_speed_target_final, [6624] = rpm. Changing it changes the "
+            + "result in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item "
+            + "866).");
+        count += labelComment(0x000D2B28L, "idle_speed_timing_rpm_limit_1",
+            "[TRACED] f32: 2300 (stock the same). Use: [6624] > this in 0x040528 idle_speed_timing_calc. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B2CL, "idle_speed_timing_limit_low",
+            "[TRACED] f32: 14 (stock the same). Use: this > [65FC] in 0x040528 idle_speed_timing_calc. [65FC] "
+            + "= vehicle_speed_kmh. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B30L, "idle_speed_timing_limit_high",
+            "[TRACED] f32: 20 (stock the same). Use: this > [65FC] in 0x040528 idle_speed_timing_calc. [65FC] "
+            + "= vehicle_speed_kmh. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B34L, "idle_speed_timing_rpm_limit_2",
+            "[TRACED] f32: 300 (stock the same). Use: [6624] > this in 0x040528 idle_speed_timing_calc. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B38L, "idle_speed_timing_rpm_limit_3",
+            "[TRACED] f32: 400 (stock the same). Use: [6624] > this in 0x040528 idle_speed_timing_calc. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B3CL, "idle_speed_timing_idle_speed_timing_low_band_margin",
+            "[TRACED] f32: 195 (stock the same). Use: ([7F88] + this) > [7F84] in 0x040528 "
+            + "idle_speed_timing_calc. [7F88] = idle_speed_timing_low_band, [7F84] = "
+            + "rpm_minus_idle_target_timing. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B40L, "idle_speed_timing_rpm_minus_idle_target_timing_limit_low",
+            "[TRACED] f32: -200 (stock the same). Use: [7F84] > this in 0x040528 idle_speed_timing_calc. "
+            + "[7F84] = rpm_minus_idle_target_timing. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B44L, "idle_speed_timing_rpm_minus_idle_target_timing_limit_high",
+            "[TRACED] f32: -199 (stock the same). Use: [7F84] > this in 0x040528 idle_speed_timing_calc. "
+            + "[7F84] = rpm_minus_idle_target_timing. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B48L, "idle_speed_timing_idle_rpm_error_abs_limit",
+            "[TRACED] f32: 2000 (stock the same). Use: this > [7F90] in 0x040528 idle_speed_timing_calc. "
+            + "[7F90] = idle_rpm_error_abs. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B4CL, "cold_start_retard_speed_limit_1",
+            "[TRACED] f32: 510 (stock the same). Use: this > [65FC] in 0x0410D4 cold_start_retard_ramp. "
+            + "[65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so "
+            + "the answer is always \"under\". (item 866) Trace: timing_knock_number_names_trace.txt (corrections "
+            + "item 866).");
+        count += labelComment(0x000D2B50L, "cold_start_retard_idle_speed_target_final_margin_1",
+            "[TRACED] f32: 100 (stock the same). Use: ([895C] + this) > [6624] in 0x0410D4 "
+            + "cold_start_retard_ramp. [895C] = idle_speed_target_final, [6624] = rpm. Read from the bytes "
+            + "only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B54L, "cold_start_retard_rpm_change_limit",
+            "[TRACED] f32: 4.68 (stock the same). Use: this > [6634] in 0x0410D4 cold_start_retard_ramp. "
+            + "[6634] = rpm_change. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B58L, "cold_start_retard_idle_speed_target_final_margin_2",
+            "[TRACED] f32: 0 (stock the same). Use: ([895C] + this) or ([895C] + this or 0) > [6624] in "
+            + "0x0410D4 cold_start_retard_ramp. [895C] = idle_speed_target_final, [6624] = rpm. Read from the "
+            + "bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B5CL, "cold_start_retard_idle_speed_target_final_limit_1",
+            "[TRACED] f32: 0 (stock the same). Use: ([895C] + 0) or ([895C] + 0 or this) > [6624] in 0x0410D4 "
+            + "cold_start_retard_ramp. [895C] = idle_speed_target_final, [6624] = rpm. Read from the bytes "
+            + "only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B60L, "cold_start_retard_idle_speed_target_final_margin_3",
+            "[TRACED] f32: -100 (stock the same). Use: ([895C] + this) or ([895C] + this or -100) > [6624] in "
+            + "0x0410D4 cold_start_retard_ramp. [895C] = idle_speed_target_final, [6624] = rpm. Read from the "
+            + "bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B64L, "cold_start_retard_idle_speed_target_final_limit_2",
+            "[TRACED] f32: -100 (stock the same). Use: ([895C] + -100) or ([895C] + -100 or this) > [6624] in "
+            + "0x0410D4 cold_start_retard_ramp. [895C] = idle_speed_target_final, [6624] = rpm. Read from the "
+            + "bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B7CL, "cold_start_retard_idle_speed_target_final_margin_4",
+            "[TRACED] f32: 7000 (stock the same). Use: ([895C] + this) or ([895C] + this or 7000) > [6624] in "
+            + "0x0410D4 cold_start_retard_ramp. [895C] = idle_speed_target_final, [6624] = rpm. Changing it "
+            + "changes the result in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D2B80L, "cold_start_retard_idle_speed_target_final_limit_3",
+            "[TRACED] f32: 7000 (stock the same). Use: ([895C] + 7000) or ([895C] + 7000 or this) > [6624] in "
+            + "0x0410D4 cold_start_retard_ramp. [895C] = idle_speed_target_final, [6624] = rpm. Read from the "
+            + "bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B84L, "timing_integrator_bound_factors_cold_retard_cruise_factor_smoothing_1",
+            "[TRACED] f32: 1 (stock the same). Use: [7FB0] = smooth([7FB4], [7FB0], this) in 0x040AF6 "
+            + "timing_integrator_bound_factors. [7FB0] = cold_retard_cruise_factor_lag, [7FB4] = "
+            + "cold_retard_cruise_factor. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B88L, "timing_integrator_bound_factors_cold_retard_cruise_factor_smoothing_2",
+            "[TRACED] f32: 1 (stock the same). Use: [7FB0] = smooth([7FB4], [7FB0], this) in 0x040AF6 "
+            + "timing_integrator_bound_factors. [7FB0] = cold_retard_cruise_factor_lag, [7FB4] = "
+            + "cold_retard_cruise_factor. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B8CL, "timing_integrator_bound_factors_cold_retard_cruise_factor_smoothing_3",
+            "[TRACED] f32: 1 (stock the same). Use: [7FB0] = smooth([7FB4], [7FB0], this) in 0x040AF6 "
+            + "timing_integrator_bound_factors. [7FB0] = cold_retard_cruise_factor_lag, [7FB4] = "
+            + "cold_retard_cruise_factor. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B90L, "timing_integrator_bound_factors_cold_retard_cruise_factor_smoothing_4",
+            "[TRACED] f32: 1 (stock the same). Use: [7FB0] = smooth([7FB4], [7FB0], this) in 0x040AF6 "
+            + "timing_integrator_bound_factors. [7FB0] = cold_retard_cruise_factor_lag, [7FB4] = "
+            + "cold_retard_cruise_factor. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2B9CL, "cold_retard_upper_limit_integ_hi_factor",
+            "[TRACED] f32: 0 (stock the same). Use: [7FC0] = ((((([7FB8] * [7FB0]) * [7FC4]) * [7FD4]) * "
+            + "0.01) * this) in 0x041030 cold_retard_upper_limit. [7FC0] = integ_7FBC_hi, [7FB8] = "
+            + "cold_retard_start_coolant_factor, [7FB0] = cold_retard_cruise_factor_lag. Changing it changes "
+            + "the result in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections "
+            + "item 866).");
+        count += labelComment(0x000D2BA0L, "cold_start_retard_idle_speed_target_final_limit_4",
+            "[TRACED] f32: -300 (stock the same). Use: ([895C] + -200) or ([895C] + -200 or this) > [6624] in "
+            + "0x0410D4 cold_start_retard_ramp. [895C] = idle_speed_target_final, [6624] = rpm. Changing it "
+            + "changes the result in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D2BA4L, "cold_start_retard_idle_speed_target_final_limit_5",
+            "[TRACED] f32: -100 (stock the same). Use: ([895C] + -100) or ([895C] + -100 or this) > [6624] in "
+            + "0x0410D4 cold_start_retard_ramp. [895C] = idle_speed_target_final, [6624] = rpm. Changing it "
+            + "changes the result in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D2BA8L, "cold_start_retard_speed_limit_2",
+            "[TRACED] f32: 510 (stock the same). Use: this > [65FC] in 0x0410D4 cold_start_retard_ramp. "
+            + "[65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so "
+            + "the answer is always \"under\". (item 866) Trace: timing_knock_number_names_trace.txt (corrections "
+            + "item 866).");
+        count += labelComment(0x000D2BACL, "cold_start_retard_step_down_1",
+            "[TRACED] f32: 0.015 (stock the same). Use: ([7FBC] - this) in 0x0410D4 cold_start_retard_ramp. "
+            + "[7FBC] = cold_start_retard. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2BB0L, "cold_start_retard_step_down_2",
+            "[TRACED] f32: 0.7 (stock the same). Use: ([7FBC] - this) in 0x0410D4 cold_start_retard_ramp. "
+            + "[7FBC] = cold_start_retard. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2BB4L, "cold_start_retard_step_down_3",
+            "[TRACED] f32: 0.015 (stock the same). Use: ([7FBC] - this) in 0x0410D4 cold_start_retard_ramp. "
+            + "[7FBC] = cold_start_retard. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2BB8L, "cold_start_retard_step_down_4",
+            "[TRACED] f32: 1 (stock the same). Use: ([7FBC] - this) in 0x0410D4 cold_start_retard_ramp; "
+            + "limit(([7FBC] - 1) or ([7FBC] - this), 0 to [7FC0]) in 0x0410D4 cold_start_retard_ramp. [7FBC] = "
+            + "cold_start_retard. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2BBCL, "cold_start_retard_idle_speed_target_final_margin_5",
+            "[TRACED] f32: -200 (stock the same). Use: ([895C] + this) or ([895C] + this or -300) > [6624] in "
+            + "0x0410D4 cold_start_retard_ramp. [895C] = idle_speed_target_final, [6624] = rpm. Changing it "
+            + "changes the result in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D2BC0L, "cold_start_retard_idle_speed_target_final_margin_6",
+            "[TRACED] f32: -100 (stock the same). Use: ([895C] + this) or ([895C] + this or -100) > [6624] in "
+            + "0x0410D4 cold_start_retard_ramp. [895C] = idle_speed_target_final, [6624] = rpm. Changing it "
+            + "changes the result in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D2BC4L, "cold_start_retard_step_down_5",
+            "[TRACED] f32: 1 (stock the same). Use: [7FBC] = limit(([7FBC] - this), 0 to [7FC0]) in 0x0410D4 "
+            + "cold_start_retard_ramp. [7FBC] = cold_start_retard, [7FC0] = integ_7FBC_hi. Changing it changes "
+            + "the result in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections "
+            + "item 866).");
+        count += labelComment(0x000D2BC8L, "cold_start_retard_step_down_6",
+            "[TRACED] f32: 0.7 (stock the same). Use: ([7FBC] - this) in 0x0410D4 cold_start_retard_ramp. "
+            + "[7FBC] = cold_start_retard. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2BCCL, "cold_start_retard_step_down_7",
+            "[TRACED] f32: 0.015 (stock the same). Use: ([7FBC] - this) in 0x0410D4 cold_start_retard_ramp. "
+            + "[7FBC] = cold_start_retard. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2BD0L, "cold_start_retard_step_down_8",
+            "[TRACED] f32: 0.015 (stock the same). Use: ([7FBC] - this) in 0x0410D4 cold_start_retard_ramp. "
+            + "[7FBC] = cold_start_retard. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2BD4L, "cold_start_retard_step_down_9",
+            "[TRACED] f32: 0.015 (stock the same). Use: ([7FBC] - this) in 0x0410D4 cold_start_retard_ramp. "
+            + "[7FBC] = cold_start_retard. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2BDCL, "timing_integrator_bound_factors_timing_int_bound_2_step_down",
+            "[TRACED] f32: -160 (stock the same). Use: [7FC8] = ([6210] - this) in 0x040AF6 "
+            + "timing_integrator_bound_factors. [7FC8] = timing_int_bound_2, [6210] = "
+            + "manifold_pressure_minus_outside. Changing it changes the result in the emulator. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2BE0L, "timing_integrator_bound_factors_timing_int_bound_2_last_smoothing",
+            "[TRACED] f32: 1 (stock the same). Use: [7FCC] = max(smooth([7FC8], [7FCC], this), 0) in 0x040AF6 "
+            + "timing_integrator_bound_factors. [7FCC] = timing_int_bound_2_last, [7FC8] = timing_int_bound_2. "
+            + "Read from the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections "
+            + "item 866).");
+        count += labelComment(0x000D2BE4L, "timing_integrator_bound_factors_timing_int_bound_2_limit",
+            "[TRACED] f32: -1000 (stock the same). Use: [7FC8] > this in 0x040AF6 "
+            + "timing_integrator_bound_factors. [7FC8] = timing_int_bound_2. Read from the bytes only. (item "
+            + "866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2BE8L, "timing_integrator_bound_factors_cold_retard_pressure_sensor_smoothing",
+            "[TRACED] f32: 1 (stock the same). Use: [7FD4] = smooth([7FD0], [7FD4], this) in 0x040AF6 "
+            + "timing_integrator_bound_factors; returns smooth([7FD0], [7FD4], this) or table 0ADDCC in "
+            + "0x040AF6 timing_integrator_bound_factors. [7FD4] = cold_retard_pressure_sensor_ok_factor, [7FD0] "
+            + "= timing_int_bound_3. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2BECL, "timing_integrator_bound_factors_speed_limit",
+            "[TRACED] f32: 1000 (stock the same). Use: this > [65FC] in 0x040AF6 "
+            + "timing_integrator_bound_factors. [65FC] = vehicle_speed_kmh. Seen in a comparison in the "
+            + "emulator. No real reading gets there, so the answer is always \"under\". (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D2BF0L, "ramp_8000_speed_min",
             "[TRACED] f32 4; it > [65FC]; read by 0x0415B8 ramp_state_machine_8000. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
@@ -22653,15 +23100,189 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D2BF8L, "ramp_8000_step_down",
             "[TRACED] f32 0.02; ([8004] - 0.02 or it); read by 0x0415B8 ramp_state_machine_8000. (item 430) "
             + "Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2BFCL, "ol_timing_retard_ramp_step_up",
+            "[TRACED] f32: 0.7 (stock the same). Use: ([8004] + this) in 0x0415B8 ol_timing_retard_ramp_step; "
+            + "min(([8004] + this), (([8018] * table 0AE4DC) * table 0ADDF4)) in 0x0415B8 "
+            + "ol_timing_retard_ramp_step. [8004] = ol_timing_retard_ramp. Changing it changes the result in "
+            + "the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C00L, "ol_timing_retard_ramp_step_down",
+            "[TRACED] f32: 0.02 (stock the same). Use: ([8004] - this or 0.02) in 0x0415B8 "
+            + "ol_timing_retard_ramp_step; max(([8004] - this) or ([8004] - this or 0.02), 0) in 0x0415B8 "
+            + "ol_timing_retard_ramp_step. [8004] = ol_timing_retard_ramp. Changing it changes the result in "
+            + "the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C04L, "enrich_timing_factor_enrichment_for_timing_held_step_down",
+            "[TRACED] f32: 0.003 (stock the same). Use: [800C] = max(([800C] - this), [8010]) in 0x0418AC "
+            + "enrich_timing_factor. [800C] = enrichment_for_timing_held, [8010] = enrichment_for_timing. "
+            + "Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D2C08L, "cut_exit_retard_rpm_rate_limit",
             "[TRACED] f32 -20; it > [6634]; read by 0x041BE4 cut_exit_retard_8028. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000D2C0CL, "cut_exit_retard_rpm_gate_zero",
             "[TRACED] f32 0; it > [6624]; read by 0x041BE4 cut_exit_retard_8028. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2C10L, "cut_exit_retard_cut_exit_retard_state_step_up",
+            "[TRACED] f32: 0.7 (stock the same). Use: [8020] = min((([8020] + this) * 1), 0) in 0x041BE4 "
+            + "cut_exit_retard_calc. [8020] = cut_exit_retard_state. Changing it changes the result in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C14L, "cut_exit_retard_cut_exit_retard_state_factor",
+            "[TRACED] f32: 1 (stock the same). Use: [8020] = min((([8020] + 0.7) * this), 0) in 0x041BE4 "
+            + "cut_exit_retard_calc. [8020] = cut_exit_retard_state. Read from the bytes only. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C18L, "overrun_term_gate_coolant_limit",
+            "[TRACED] f32: 200 (stock the same). Use: [6350] > this in 0x041A02 overrun_term_gate. [6350] = "
+            + "coolant_temp. Seen in a comparison in the emulator. No real reading gets there, so the answer is "
+            + "never \"over\". (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C1CL, "overrun_term_gate_load_limit",
+            "[TRACED] f32: 0 (stock the same). Use: this > [63F8] in 0x041A02 overrun_term_gate. [63F8] = "
+            + "engine_load. Changing it changes the result in the emulator. No real reading gets there, so the "
+            + "answer is never \"under\". (item 866) Trace: timing_knock_number_names_trace.txt (corrections item "
+            + "866).");
+        count += labelComment(0x000D2C20L, "overrun_term_gate_rpm_limit",
+            "[TRACED] f32: 0 (stock the same). Use: this > [6624] in 0x041A02 overrun_term_gate. [6624] = "
+            + "rpm. Changing it changes the result in the emulator. No real reading gets there, so the answer "
+            + "is never \"under\". (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C24L, "cut_exit_retard_mode_rear_o2_volts_limit",
+            "[TRACED] f32: 0 (stock the same). Use: this > [43FC] in 0x041A7E cut_exit_retard_mode. [43FC] = "
+            + "rear_o2_volts_raw. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D2C28L, "mode_8024_value_zero",
             "[TRACED] f32 0; [8024] = it; read by 0x041A7E mode_machine_8024. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2C2CL, "tipin_pull_window_rpm_limit_1",
+            "[TRACED] f32: 600 (stock the same). Use: this > [6624] in 0x041EEE tipin_pull_window_check. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C30L, "tipin_pull_window_rpm_limit_2",
+            "[TRACED] f32: 600 (stock the same). Use: this > [6624] in 0x041EEE tipin_pull_window_check. "
+            + "[6624] = rpm. Read from the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D2C34L, "tipin_pull_window_rpm_limit_3",
+            "[TRACED] f32: 6000 (stock the same). Use: this > [6624] in 0x041EEE tipin_pull_window_check. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C38L, "tipin_pull_window_rpm_limit_4",
+            "[TRACED] f32: 6000 (stock the same). Use: this > [6624] in 0x041EEE tipin_pull_window_check. "
+            + "[6624] = rpm. Read from the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D2C3CL, "tipin_pull_window_speed_margin_1",
+            "[TRACED] f32: 2 (stock the same). Use: hysteresis([65FC], 4, (4 - this)) = 1 in 0x041EEE "
+            + "tipin_pull_window_check. [65FC] = vehicle_speed_kmh. Changing it changes the result in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C40L, "tipin_pull_window_speed_margin_2",
+            "[TRACED] f32: 2 (stock the same). Use: hysteresis([65FC], 4, (4 - this)) = 1 in 0x041EEE "
+            + "tipin_pull_window_check. [65FC] = vehicle_speed_kmh. Changing it changes the result in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C44L, "tipin_pull_window_speed_margin_3",
+            "[TRACED] f32: 4 (stock the same). Use: hysteresis([65FC], this, (this - 2)) = 1 in 0x041EEE "
+            + "tipin_pull_window_check. [65FC] = vehicle_speed_kmh. Changing it changes the result in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C48L, "tipin_pull_window_speed_margin_4",
+            "[TRACED] f32: 4 (stock the same). Use: hysteresis([65FC], this, (this - 2)) = 1 in 0x041EEE "
+            + "tipin_pull_window_check. [65FC] = vehicle_speed_kmh. Changing it changes the result in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C4CL, "tipin_pull_window_speed_limit_1",
+            "[TRACED] f32: 200 (stock the same). Use: [65FC] > this in 0x041EEE tipin_pull_window_check. "
+            + "[65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C50L, "tipin_pull_window_speed_limit_2",
+            "[TRACED] f32: 200 (stock the same). Use: [65FC] > this in 0x041EEE tipin_pull_window_check. "
+            + "[65FC] = vehicle_speed_kmh. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C54L, "tipin_pull_window_coolant_limit_high",
+            "[TRACED] f32: 40 (stock the same). Use: this > [6350] in 0x041EEE tipin_pull_window_check. "
+            + "[6350] = coolant_temp. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C58L, "tipin_pull_window_coolant_limit_low",
+            "[TRACED] f32: 0 (stock the same). Use: this > [6350] in 0x041EEE tipin_pull_window_check. [6350] "
+            + "= coolant_temp. Read from the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D2C5CL, "tipin_pull_window_transient_airpressure_factor_limit",
+            "[TRACED] f32: 1.25 (stock the same). Use: [73E8] > this in 0x041EEE tipin_pull_window_check. "
+            + "[73E8] = transient_airpressure_factor. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C60L, "enable_bit_owner_plate_airflow_margin_1",
+            "[TRACED] f32: 0.537 (stock the same). Use: hysteresis([62F4], 1.56, (1.56 - this)) = 1 in "
+            + "0x042368 enable_bit_owner. [62F4] = plate_airflow_step. Changing it changes the result in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C64L, "enable_bit_owner_plate_airflow_margin_2",
+            "[TRACED] f32: 0.537 (stock the same). Use: hysteresis([62F4], 1.56, (1.56 - this)) = 1 in "
+            + "0x042368 enable_bit_owner. [62F4] = plate_airflow_step. Changing it changes the result in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C68L, "enable_bit_owner_plate_airflow_margin_3",
+            "[TRACED] f32: 1.56 (stock the same). Use: hysteresis([62F4], this, (this - 0.537)) = 1 in "
+            + "0x042368 enable_bit_owner. [62F4] = plate_airflow_step. Changing it changes the result in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C6CL, "enable_bit_owner_plate_airflow_margin_4",
+            "[TRACED] f32: 1.56 (stock the same). Use: hysteresis([62F4], this, (this - 0.537)) = 1 in "
+            + "0x042368 enable_bit_owner. [62F4] = plate_airflow_step. Changing it changes the result in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C70L, "tipin_pull_speed_compare_rpm_for_pull_lag_limit",
+            "[TRACED] f32: 3000 (stock the same). Use: this > [8050] in 0x04209A tipin_pull_speed_compare. "
+            + "[8050] = rpm_for_pull_lag. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C74L, "tipin_pull_speed_compare_pull_lag_value_1",
+            "[TRACED] f32: 0.4 (stock the same). Use: [8058] = this in 0x04209A tipin_pull_speed_compare. "
+            + "[8058] = pull_lag_step. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C78L, "tipin_pull_speed_compare_pull_lag_value_2",
+            "[TRACED] f32: 0.2 (stock the same). Use: [8058] = this in 0x04209A tipin_pull_speed_compare. "
+            + "[8058] = pull_lag_step. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C7CL, "tipin_pull_speed_compare_pull_lag_value_3",
+            "[TRACED] f32: 0.2 (stock the same). Use: [8058] = this in 0x04209A tipin_pull_speed_compare. "
+            + "[8058] = pull_lag_step. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C80L, "tipin_pull_speed_compare_pull_lag_value_4",
+            "[TRACED] f32: 0.2 (stock the same). Use: [8058] = this in 0x04209A tipin_pull_speed_compare. "
+            + "[8058] = pull_lag_step. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C84L, "tipin_pull_speed_compare_engine_speed_lagged_margin",
+            "[TRACED] f32: 20 (stock the same). Use: (([804C] + [8054]) - this) > [6624] in 0x04209A "
+            + "tipin_pull_speed_compare; hysteresis([6624], ([804C] + [8054]), this) = 1 in 0x04209A "
+            + "tipin_pull_speed_compare. [804C] = engine_speed_lagged, [8054] = pull_lag_band, [6624] = rpm. "
+            + "Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C88L, "tipin_pull_speed_compare_pull_lag_band_value_high",
+            "[TRACED] f32: 50 (stock the same). Use: [8054] = this in 0x04209A tipin_pull_speed_compare. "
+            + "[8054] = pull_lag_band. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C8CL, "tipin_pull_speed_compare_pull_lag_band_value_low",
+            "[TRACED] f32: 22 (stock the same). Use: [8054] = this in 0x04209A tipin_pull_speed_compare. "
+            + "[8054] = pull_lag_band. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C90L, "tip_in_pull_run_tip_in_timing_pull_value",
+            "[TRACED] f32: 0 (stock the same). Use: [805C] = this in 0x042506 tip_in_pull_run. [805C] = "
+            + "tip_in_timing_pull. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C94L, "tip_in_pull_run_rpm_limit",
+            "[TRACED] f32: 3000 (stock the same). Use: this > [6624] in 0x042506 tip_in_pull_run. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D2C98L, "tip_in_timing_factor_tip_in_pull_factor_one_value_1",
+            "[TRACED] f32: 1 (stock the same). Use: [8068] = this or 1 in 0x04248C tip_in_timing_factor_calc. "
+            + "[8068] = tip_in_pull_factor_one. Changing it changes the result in the emulator. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2C9CL, "tip_in_timing_factor_tip_in_pull_factor_one_value_2",
+            "[TRACED] f32: 1 (stock the same). Use: [8068] = 1 or this in 0x04248C tip_in_timing_factor_calc. "
+            + "[8068] = tip_in_pull_factor_one. Changing it changes the result in the emulator. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2CA0L, "tip_in_timing_factor_tip_in_pull_factor_one_value_3",
+            "[TRACED] f32: 1 (stock the same). Use: [8068] = this or 1 in 0x04248C tip_in_timing_factor_calc. "
+            + "[8068] = tip_in_pull_factor_one. Changing it changes the result in the emulator. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2CA4L, "tip_in_timing_factor_tip_in_pull_factor_one_value_4",
+            "[TRACED] f32: 1 (stock the same). Use: [8068] = 1 or this in 0x04248C tip_in_timing_factor_calc. "
+            + "[8068] = tip_in_pull_factor_one. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2CA8L, "timing_pull_let_down_timing_pull_high_input_value",
+            "[TRACED] f32: 0 (stock the same). Use: [8084] = this in 0x042A32 timing_pull_let_down. [8084] = "
+            + "timing_pull_high_input. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2CACL, "timing_pull_let_down_timing_pull_high_input_step_down",
+            "[TRACED] f32: 10 (stock the same). Use: [8084] = max(([8084] - this), 0) in 0x042A32 "
+            + "timing_pull_let_down. [8084] = timing_pull_high_input. Changing it changes the result in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D2CB0L, "idle_balance_timing_rpm_max",
             "[TRACED] f32 850; it > [6624]; read by 0x042A78 idle_balance_timing_gate. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
@@ -22674,18 +23295,37 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D2CBCL, "idle_balance_timing_kept_share",
             "[TRACED] f32 0.75; a cell = (? * it); read by 0x042B90 idle_balance_timing_trims. (item 430) "
             + "Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2CC0L, "idle_balance_timing_start_rpm_limit",
+            "[TRACED] f32: 1000 (stock the same). Use: this > [6624] in 0x042D20 idle_balance_timing_start. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2CC4L, "idle_balance_timing_start_load_limit",
+            "[TRACED] f32: 0.5 (stock the same). Use: this > [63F8] in 0x042D20 idle_balance_timing_start. "
+            + "[63F8] = engine_load. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D2CC8L, "idle_balance_timing_min",
             "[TRACED] f32 -4.5; [8088] = limit([320C], it to 4); read by 0x042D54 write_8088_idle_trims. "
             + "(item 430) Trace: calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000D2CCCL, "idle_balance_timing_max",
             "[TRACED] f32 4; [8088] = limit([320C], -4.5 to it); read by 0x042D54 write_8088_idle_trims. "
             + "(item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2CD0L, "settling_timing_term_timing_term_settles_at_zero_step_down",
+            "[TRACED] f32: 0.5 (stock the same). Use: [80B4] = max(([80B4] - this), table 0AE514) in 0x042ED8 "
+            + "settling_timing_term; returns max(([80B4] - this), table 0AE514) in 0x042ED8 "
+            + "settling_timing_term. [80B4] = timing_term_settles_at_zero. Changing it changes the result in "
+            + "the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D2CD4L, "term_80B4_step_up",
             "[TRACED] f32 0.01; ([80B4] + it); read by 0x042ED8 term_80B4_42ED8. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000D2CD8L, "timing_comp_iat_add_max",
             "[TRACED] f32 1; min(([8258] - [8260]), it); read by 0x042F48 write_80B8_learned_advance. (item "
             + "430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2CDCL, "timing_learned_advance_term_step_up",
+            "[TRACED] f32: 1 (stock the same). Use: min(([80B8] + this), (min(([8258] - [8260]), 1) + "
+            + "[80BC])) in 0x042F48 timing_learned_advance_term_update; ([80B8] + this) in 0x042F48 "
+            + "timing_learned_advance_term_update. [80B8] = timing_learned_advance_term, [8258] = "
+            + "knock_advance_max_blended, [8260] = knock_advance_applied. Changing it changes the result in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D2CE0L, "learned_advance_80B8_step",
             "[TRACED] f32 0.1; [322C] = limit(max(([80B8] - it), 0), 0 to 3); read by 0x042F48 "
             + "write_80B8_learned_advance. (item 430) Trace: calibration_names_trace.txt (corrections item "
@@ -22693,12 +23333,87 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D2CE4L, "learned_advance_80B8_step_B",
             "[TRACED] f32 0.1; max(([80B8] - it), 0); read by 0x042F48 write_80B8_learned_advance. (item 430) "
             + "Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2CE8L, "timing_learned_advance_term_learned_advance_kept_floor",
+            "[TRACED] f32: 0 (stock the same). Use: [322C] = limit(max(([80B8] - 0.1), 0), this to 3) in "
+            + "0x042F48 timing_learned_advance_term_update. [322C] = learned_advance_kept, [80B8] = "
+            + "timing_learned_advance_term. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2CECL, "timing_learned_advance_term_learned_advance_kept_ceiling",
+            "[TRACED] f32: 3 (stock the same). Use: [322C] = limit(max(([80B8] - 0.1), 0), 0 to this) in "
+            + "0x042F48 timing_learned_advance_term_update. [322C] = learned_advance_kept, [80B8] = "
+            + "timing_learned_advance_term. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2CF0L, "learned_advance_reset_learned_advance_kept_value",
+            "[TRACED] f32: 0.5 (stock the same). Use: [322C] = this in 0x04304A learned_advance_reset. [322C] "
+            + "= learned_advance_kept. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D2CF4L, "cal_Timing_Compensation_B_IAT_IAM_Activation",
             "[TRACED] Definition name: \"Timing Compensation B (IAT) IAM Activation\". The name comes from the "
             + "definition file, not from code. (item 406) Trace: two_names_trace.txt (corrections item 406).");
+        count += labelComment(0x000D2CF8L, "timing_term_one_call_arm_plate_airflow_limit",
+            "[TRACED] f32: 0 (stock the same). Use: this > [62F4] in 0x0430DC "
+            + "timing_term_one_call_arm_update. [62F4] = plate_airflow_step. Seen in a comparison in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2CFCL, "timing_term_one_call_arm_pedal_percent_change_2_limit",
+            "[TRACED] f32: 0 (stock the same). Use: this > [64E0] in 0x0430DC "
+            + "timing_term_one_call_arm_update. [64E0] = pedal_percent_change_2_passes. Seen in a comparison in "
+            + "the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D00L, "timing_term_one_call_arm_coolant_limit",
+            "[TRACED] f32: 200 (stock the same). Use: this > [6350] in 0x0430DC "
+            + "timing_term_one_call_arm_update. [6350] = coolant_temp. Seen in a comparison in the emulator. No "
+            + "real reading gets there, so the answer is always \"under\". (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D04L, "timing_term_one_call_arm_rpm_limit",
+            "[TRACED] f32: 0 (stock the same). Use: [6624] > this in 0x0430DC "
+            + "timing_term_one_call_arm_update. [6624] = rpm. Seen in a comparison in the emulator. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D08L, "timing_term_one_call_arm_throttle_plate_angle_limit",
+            "[TRACED] f32: 0 (stock the same). Use: this > [62DC] in 0x0430DC "
+            + "timing_term_one_call_arm_update. [62DC] = throttle_plate_angle. Seen in a comparison in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels21 {
+        int apply() {
+        int count = 0;
+        count += labelComment(0x000D2D0CL, "timing_term_one_call_arm_load_limit",
+            "[TRACED] f32: 0 (stock the same). Use: this > [63F8] in 0x0430DC "
+            + "timing_term_one_call_arm_update. [63F8] = engine_load. Seen in a comparison in the emulator. No "
+            + "real reading gets there, so the answer is never \"under\". (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D10L, "timing_term_one_call_timing_term_one_call_zero_step_up",
+            "[TRACED] f32: 0 (stock the same). Use: [80C4] = min(([80C4] + this), 0) in 0x0431B0 "
+            + "timing_term_one_call_update; returns min(([80C4] + this), 0) or table 0AE530 in 0x0431B0 "
+            + "timing_term_one_call_update. [80C4] = timing_term_one_call_zero. Changing it changes the result "
+            + "in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D14L, "timing_speed_deviation_timing_addend_speed_floor",
+            "[TRACED] f32: -0.5 (stock the same). Use: [80DC] = limit(([80E0] + (? - ?) * -0.02), this to "
+            + "0.5) in 0x043368 timing_speed_deviation_update; returns limit(([80E0] + (? - ?) * -0.02), this "
+            + "to 0.5) in 0x043368 timing_speed_deviation_update. [80DC] = timing_addend_speed_deviation, "
+            + "[80E0] = speed_change_timing_by_rpm_trend. Changing it changes the result in the emulator. (item "
+            + "866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D18L, "timing_speed_deviation_timing_addend_speed_ceiling",
+            "[TRACED] f32: 0.5 (stock the same). Use: [80DC] = limit(([80E0] + (? - ?) * -0.02), -0.5 to "
+            + "this) in 0x043368 timing_speed_deviation_update; returns limit(([80E0] + (? - ?) * -0.02), -0.5 "
+            + "to this) in 0x043368 timing_speed_deviation_update. [80DC] = timing_addend_speed_deviation, "
+            + "[80E0] = speed_change_timing_by_rpm_trend. Changing it changes the result in the emulator. (item "
+            + "866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D1CL, "timing_speed_deviation_timing_addend_speed_factor",
+            "[TRACED] f32: -0.02 (stock the same). Use: [80DC] = limit(([80E0] + (? - ?) * this), -0.5 to "
+            + "0.5) in 0x043368 timing_speed_deviation_update; returns limit(([80E0] + (? - ?) * this), -0.5 to "
+            + "0.5) in 0x043368 timing_speed_deviation_update. [80DC] = timing_addend_speed_deviation, [80E0] = "
+            + "speed_change_timing_by_rpm_trend. Changing it changes the result in the emulator. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D2D20L, "low_pulse_timing_62F8_max",
             "[TRACED] f32 100; it > [62F8]; read by 0x04346E low_pulse_timing_count_80EC. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2D24L, "low_pulse_timing_count_speed_limit",
+            "[TRACED] f32: 0 (stock the same). Use: this > [65FC] in 0x04346E low_pulse_timing_count_step. "
+            + "[65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so "
+            + "the answer is never \"under\". (item 866) Trace: timing_knock_number_names_trace.txt (corrections "
+            + "item 866).");
         count += labelComment(0x000D2D28L, "low_pulse_timing_rpm_A",
             "[TRACED] f32 10000; it > [6624]; read by 0x04346E low_pulse_timing_count_80EC. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
@@ -22706,6 +23421,15 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32 10000; both this and 0x0D2D28 are compared with engine speed; the definition calls "
             + "it a pulse width; read by 0x04346E low_pulse_timing_count_80EC. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2D30L, "low_pulse_timing_zero_step_down",
+            "[TRACED] f32: 0 (stock the same). Use: [80E8] = max(([80E8] - this), 0) in 0x0434F2 "
+            + "low_pulse_timing_zero_calc; returns max(([80E8] - this), 0) in 0x0434F2 "
+            + "low_pulse_timing_zero_calc. [80E8] = low_pulse_timing_zero. Changing it changes the result in "
+            + "the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D34L, "low_pulse_timing_zero_value",
+            "[TRACED] f32: 0 (stock the same). Use: [80E8] = this in 0x0434F2 low_pulse_timing_zero_calc. "
+            + "[80E8] = low_pulse_timing_zero. Changing it changes the result in the emulator. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D2D38L, "per_gear_timing_rpm_on",
             "[TRACED] f32 1000; it > [6624]; read by 0x0436B6. (item 430) Trace: calibration_names_trace.txt "
             + "(corrections item 430).");
@@ -22721,6 +23445,93 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D2D48L, "per_gear_timing_multiplier",
             "[TRACED] f32 0; [80F0] = (it * [80F4]) or 0; read by 0x04359C write_80F0_per_gear_term. (item "
             + "430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2D4CL, "knock_estimator_reset_knock_window_a_value",
+            "[TRACED] f32: 20 (stock the same). Use: [8124] = this in 0x043FE0 knock_estimator_reset. [8124] "
+            + "= knock_window_a. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D50L, "knock_estimator_reset_knock_window_b_value",
+            "[TRACED] f32: 35 (stock the same). Use: [8128] = this in 0x043FE0 knock_estimator_reset. [8128] "
+            + "= knock_window_b. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D54L, "knock_gain_range_select_rpm_limit_1",
+            "[TRACED] f32: 12799.8 (stock the same). Use: this > [6624] in 0x043B7C knock_gain_range_select. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is "
+            + "always \"under\". (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D58L, "knock_gain_range_select_rpm_limit_2",
+            "[TRACED] f32: 12799.8 (stock the same). Use: this > [6624] in 0x043B7C knock_gain_range_select. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is "
+            + "always \"under\". (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D5CL, "knock_estimator_reset_knock_k_value",
+            "[TRACED] f32: 3.6 (stock the same). Use: [812C] = this in 0x043FE0 knock_estimator_reset. [812C] "
+            + "= knock_k. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D60L, "knock_gain_set_knock_rpm_delta_1_limit",
+            "[TRACED] f32: 80 (stock the same). Use: this > [8108] in 0x043D68 knock_gain_set. [8108] = "
+            + "knock_rpm_delta_1. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D64L, "knock_gain_set_knock_rpm_delta_5_limit_1",
+            "[TRACED] f32: 100 (stock the same). Use: this > [810C] in 0x043D68 knock_gain_set. [810C] = "
+            + "knock_rpm_delta_5. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D68L, "knock_gain_set_knock_offset_gain_value_high",
+            "[TRACED] f32: 0.25 (stock the same). Use: [80FC] = 0.0625 or this in 0x043D68 knock_gain_set. "
+            + "[80FC] = knock_offset_gain. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D6CL, "knock_gain_set_knock_offset_gain_value_low",
+            "[TRACED] f32: 0.0625 (stock the same). Use: [80FC] = this or 0.25 in 0x043D68 knock_gain_set. "
+            + "[80FC] = knock_offset_gain. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D70L, "knock_gain_set_knock_level_lag_k_value_high",
+            "[TRACED] f32: 0.0625 (stock the same). Use: [8104] = 0.02 or this in 0x043D68 knock_gain_set. "
+            + "[8104] = knock_level_lag_k. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D74L, "knock_gain_set_knock_level_lag_k_value_low",
+            "[TRACED] f32: 0.02 (stock the same). Use: [8104] = this or 0.0625 in 0x043D68 knock_gain_set. "
+            + "[8104] = knock_level_lag_k. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D78L, "knock_gain_set_knock_rpm_delta_5_limit_2",
+            "[TRACED] f32: 100 (stock the same). Use: this > [810C] in 0x043D68 knock_gain_set. [810C] = "
+            + "knock_rpm_delta_5. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D7CL, "knock_gain_set_knock_spread_gain_ceiling",
+            "[TRACED] f32: 0.125 (stock the same). Use: [8100] = min(((limit((([81C4] * [810C]) / 150), "
+            + "[81C0] to 1) * [81C8]) * [81CC]), this) in 0x043D68 knock_gain_set. [8100] = knock_spread_gain, "
+            + "[81C4] = knock_spread_gain_rpm_change, [810C] = knock_rpm_delta_5. Changing it changes the "
+            + "result in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item "
+            + "866).");
+        count += labelComment(0x000D2D80L, "knock_gain_set_knock_spread_gain_divisor",
+            "[TRACED] f32: 150 (stock the same). Use: [8100] = min(((limit((([81C4] * [810C]) / this), [81C0] "
+            + "to 1) * [81C8]) * [81CC]), 0.125) in 0x043D68 knock_gain_set. [8100] = knock_spread_gain, [81C4] "
+            + "= knock_spread_gain_rpm_change, [810C] = knock_rpm_delta_5. Changing it changes the result in "
+            + "the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D84L, "knock_detector_knock_offset_margin",
+            "[TRACED] f32: 8 (stock the same). Use: a cell = limit((? + -([8144] * [8100]) * (1 + 1)), table "
+            + "0AE290 to (? + this)) in 0x043782 knock_detector. [8144] = knock_offset_step, [8100] = "
+            + "knock_spread_gain. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D88L, "knock_detector_knock_baseline_now_limit_1",
+            "[TRACED] f32: 50 (stock the same). Use: this > ([8148] + [812C] * [8150]) in 0x043782 "
+            + "knock_detector; this > ([8148] + ([8130] * [812C]) * [8150]) in 0x043782 knock_detector. [8148] "
+            + "= knock_baseline_now, [812C] = knock_k, [8150] = knock_spread_now. Changing it changes the "
+            + "result in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item "
+            + "866).");
+        count += labelComment(0x000D2D8CL, "knock_detector_knock_baseline_now_limit_2",
+            "[TRACED] f32: 359 (stock the same). Use: ([8148] + [812C] * [8150]) > this in 0x043782 "
+            + "knock_detector; [8154] = 50 or this or ([8148] + [812C] * [8150]) in 0x043782 knock_detector. "
+            + "[8148] = knock_baseline_now, [812C] = knock_k, [8150] = knock_spread_now. Changing it changes "
+            + "the result in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections "
+            + "item 866).");
+        count += labelComment(0x000D2D90L, "knock_detector_knock_baseline_now_limit_3",
+            "[TRACED] f32: 1000 (stock the same). Use: ([8148] + ([8130] * [812C]) * [8150]) > this in "
+            + "0x043782 knock_detector; [8158] = 50 or this or ([8148] + ([8130] * [812C]) * [8150]) in "
+            + "0x043782 knock_detector. [8148] = knock_baseline_now, [8130] = knock_k_second, [812C] = knock_k. "
+            + "Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2D94L, "knock_detector_knock_threshold_factor",
+            "[TRACED] f32: 2 (stock the same). Use: a cell = (([8154] + [8150] * this) - ?) in 0x043782 "
+            + "knock_detector. [8154] = knock_threshold, [8150] = knock_spread_now. Changing it changes the "
+            + "result in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item "
+            + "866).");
         count += labelComment(0x000D2D98L, "per_cylinder_timing_rpm_max",
             "[TRACED] f32 7000; it > [6624]; read by 0x044188 write_81DC_per_cylinder_terms. (item 430) "
             + "Trace: calibration_names_trace.txt (corrections item 430).");
@@ -22733,13 +23544,248 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D2DACL, "cal_Feedback_Correction_Range_RPM",
             "[TRACED] table or number: \"Feedback Correction Range (RPM)\". [6624] engine speed. (item 852) "
             + "Trace: old_calibration_labels_trace.txt (corrections item 852).");
+        count += labelComment(0x000D2DBCL, "fbkc_front_o2_lambda_atm_comp_limit",
+            "[TRACED] f32: 2 (stock the same). Use: [653C] > this in 0x04438C fbkc_calc. [653C] = "
+            + "front_o2_lambda_atm_comp. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2DC0L, "fbkc_step_up",
+            "[TRACED] f32: 0.35 (stock the same). Use: [81F0] = min(([81F0] + this), 0) in 0x04438C "
+            + "fbkc_calc. [81F0] = fbkc. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2DC4L, "fbkc_value_1",
+            "[TRACED] f32: -5 (stock the same). Use: [81F0] = this in 0x04438C fbkc_calc. [81F0] = fbkc. "
+            + "Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2DD4L, "fbkc_value_2",
+            "[TRACED] f32: -5 (stock the same). Use: [81F0] = this in 0x04438C fbkc_calc. [81F0] = fbkc. "
+            + "Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D2DD8L, "cal_Extended_Feedback_Correction_High_RPM_Compensation",
             "[TRACED] table or number: \"Extended Feedback Correction High RPM Compensation\". multiplies "
             + "[81FC]; 1.0 in stock and tune. (item 852) Trace: old_calibration_labels_trace.txt (corrections "
             + "item 852).");
+        count += labelComment(0x000D2DDCL, "fbkc_number",
+            "[TRACED] f32: 1.4 (stock the same). Use: max(([81F0] - 0 or this), -11.8) in 0x04438C fbkc_calc; "
+            + "([81F0] - 0 or this) in 0x04438C fbkc_calc. [81F0] = fbkc. Read from the bytes only. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2DE0L, "fbkc_margin",
+            "[TRACED] f32: 0 (stock the same). Use: 0 > ([81F0] + this) in 0x04438C fbkc_calc; [81F0] = 0 or "
+            + "([81F0] + this) in 0x04438C fbkc_calc. [81F0] = fbkc. Read from the bytes only. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2DE4L, "fbkc_step_down_1",
+            "[TRACED] f32: 0 (stock the same). Use: [81F0] = max(([81F0] - this), -11.8) in 0x04438C "
+            + "fbkc_calc. [81F0] = fbkc. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2DE8L, "fbkc_step_down_2",
+            "[TRACED] f32: 0 (stock the same). Use: [81F0] = max(([81F0] - this), -11.8) in 0x04438C "
+            + "fbkc_calc. [81F0] = fbkc. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2DECL, "knock_probe_window_count_rpm_limit_1",
+            "[TRACED] f32: 0 (stock the same). Use: this > [6624] in 0x044834 knock_probe_window_count. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is "
+            + "never \"under\". (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2DF0L, "knock_probe_window_count_rpm_limit_2",
+            "[TRACED] f32: 0 (stock the same). Use: this > [6624] in 0x044834 knock_probe_window_count. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is "
+            + "never \"under\". (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2DF4L, "knock_probe_window_count_load_limit_1",
+            "[TRACED] f32: 0 (stock the same). Use: this > [63F8] in 0x044834 knock_probe_window_count. "
+            + "[63F8] = engine_load. Read from the bytes only. No real reading gets there, so the answer is "
+            + "never \"under\". (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2DF8L, "knock_probe_window_count_load_limit_2",
+            "[TRACED] f32: 0 (stock the same). Use: this > [63F8] in 0x044834 knock_probe_window_count. "
+            + "[63F8] = engine_load. Read from the bytes only. No real reading gets there, so the answer is "
+            + "never \"under\". (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2DFCL, "knock_probe_window_count_load_minus_lag_limit_1",
+            "[TRACED] f32: 0 (stock the same). Use: this > [81F8] in 0x044834 knock_probe_window_count. "
+            + "[81F8] = load_minus_lag. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E00L, "knock_probe_window_count_load_minus_lag_limit_2",
+            "[TRACED] f32: 0 (stock the same). Use: this > [81F8] in 0x044834 knock_probe_window_count. "
+            + "[81F8] = load_minus_lag. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E04L, "knock_probe_window_count_knock_advance_max_blended_limit",
+            "[TRACED] f32: 0 (stock the same). Use: this > [8258] in 0x044834 knock_probe_window_count. "
+            + "[8258] = knock_advance_max_blended. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D2E08L, "fbkc_coolant_from",
             "[TRACED] f32 60, knock correction works from this coolant temperature. (item 426) Trace: "
             + "undefined_numbers_timing_knock_trace.txt (corrections item 426).");
+        count += labelComment(0x000D2E0CL, "fbkc_step_limit_3",
+            "[TRACED] f32: 0 (stock the same). Use: this > ? in 0x0448F4 fbkc_step_permit. Read from the "
+            + "bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E10L, "fbkc_step_load_minus_lag_limit_low",
+            "[TRACED] f32: -0.1 (stock the same). Use: this > [81F8] in 0x0448F4 fbkc_step_permit. [81F8] = "
+            + "load_minus_lag. Read from the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D2E14L, "fbkc_step_load_minus_lag_limit_high",
+            "[TRACED] f32: 0.1 (stock the same). Use: this > [81F8] in 0x0448F4 fbkc_step_permit. [81F8] = "
+            + "load_minus_lag. Read from the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D2E18L, "load_lag_and_delta_smoothing",
+            "[TRACED] f32: 0.03125 (stock the same). Use: [81F4] = smooth([63F8], [81F4], this) in 0x044DB0 "
+            + "load_lag_and_delta; returns smooth([63F8], [81F4], this) in 0x044DB0 load_lag_and_delta. [81F4] "
+            + "= load_lag, [63F8] = engine_load. Changing it changes the result in the emulator. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E1CL, "knock_probe_mode_select_coolant_limit_low",
+            "[TRACED] f32: -40 (stock the same). Use: this > [6350] in 0x044E04 knock_probe_mode_select. "
+            + "[6350] = coolant_temp. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E20L, "knock_probe_mode_select_coolant_limit_high",
+            "[TRACED] f32: -39 (stock the same). Use: this > [6350] in 0x044E04 knock_probe_mode_select. "
+            + "[6350] = coolant_temp. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E24L, "knock_probe_mode_select_lowest_iat_limit_low",
+            "[TRACED] f32: 119 (stock the same). Use: this > [8210] in 0x044E04 knock_probe_mode_select. "
+            + "[8210] = lowest_iat. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E28L, "knock_probe_mode_select_lowest_iat_limit_high",
+            "[TRACED] f32: 120 (stock the same). Use: this > [8210] in 0x044E04 knock_probe_mode_select. "
+            + "[8210] = lowest_iat. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E2CL, "knock_probe_mode_select_outside_pressure_limit",
+            "[TRACED] f32: 900 (stock the same). Use: this > [6898] in 0x044E04 knock_probe_mode_select; "
+            + "(this + (1 + 1)) > [6898] in 0x044E04 knock_probe_mode_select. [6898] = atm_pressure_current. "
+            + "Seen in a comparison in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D2E30L, "knock_probe_mode_select_iam_limit",
+            "[TRACED] f32: 0 (stock the same). Use: this > [3234] in 0x044E04 knock_probe_mode_select. [3234] "
+            + "= iam. Read from the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D2E34L, "knock_probe_mode_select_limit_4",
+            "[TRACED] f32: 0 (stock the same). Use: this > ? in 0x044E04 knock_probe_mode_select. Read from "
+            + "the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E38L, "knock_probe_mode_select_limit_5",
+            "[TRACED] f32: -20 (stock the same). Use: this > ? in 0x044E04 knock_probe_mode_select. Read from "
+            + "the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E3CL, "knock_probe_mode_select_limit_6",
+            "[TRACED] f32: 0 (stock the same). Use: ? > this in 0x044E04 knock_probe_mode_select. Read from "
+            + "the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E40L, "knock_probe_mode_select_limit_7",
+            "[TRACED] f32: 0 (stock the same). Use: ? > this in 0x044E04 knock_probe_mode_select. Read from "
+            + "the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E44L, "knock_probe_mode_select_limit_8",
+            "[TRACED] f32: 0 (stock the same). Use: ? > this in 0x044E04 knock_probe_mode_select. Read from "
+            + "the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E48L, "knock_probe_mode_select_limit_9",
+            "[TRACED] f32: 0 (stock the same). Use: ? > this in 0x044E04 knock_probe_mode_select. Read from "
+            + "the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E4CL, "knock_probe_weight_rpm_limit_low",
+            "[TRACED] f32: 8000 (stock the same). Use: this > [6624] in 0x0450AE knock_probe_weight_ramp. "
+            + "[6624] = rpm. Read from the bytes only. (item 866) Trace: timing_knock_number_names_trace.txt "
+            + "(corrections item 866).");
+        count += labelComment(0x000D2E50L, "knock_probe_weight_rpm_limit_high",
+            "[TRACED] f32: 8100 (stock the same). Use: this > [6624] in 0x0450AE knock_probe_weight_ramp. "
+            + "[6624] = rpm. Read from the bytes only. No real reading gets there, so the answer is always "
+            + "\"under\". (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E54L, "knock_probe_weight_load_limit_low",
+            "[TRACED] f32: 3.8 (stock the same). Use: this > [63F8] in 0x0450AE knock_probe_weight_ramp. "
+            + "[63F8] = engine_load. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E58L, "knock_probe_weight_load_limit_high",
+            "[TRACED] f32: 3.9 (stock the same). Use: this > [63F8] in 0x0450AE knock_probe_weight_ramp. "
+            + "[63F8] = engine_load. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E5CL, "knock_probe_weight_kc_gain_limit",
+            "[TRACED] f32: 9 (stock the same). Use: this > [826C] in 0x0450AE knock_probe_weight_ramp. [826C] "
+            + "= kc_gain_0AE664. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E60L, "knock_probe_weight_intake_air_temp_limit",
+            "[TRACED] f32: 38 (stock the same). Use: this > [6364] in 0x0450AE knock_probe_weight_ramp; (this "
+            + "- 3) > [6364] in 0x045572 knock_probe_iat_ramp. [6364] = intake_air_temp. Seen in a comparison "
+            + "in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E64L, "knock_probe_weight_manifold_pressure_limit",
+            "[TRACED] f32: 950 (stock the same). Use: this > [620C] in 0x0450AE knock_probe_weight_ramp. "
+            + "[620C] = manifold_pressure. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E68L, "knock_probe_weight_knock_advance_max_degrees_limit",
+            "[TRACED] f32: 0 (stock the same). Use: this > [825C] in 0x0450AE knock_probe_weight_ramp. [825C] "
+            + "= knock_advance_max_degrees_825C. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E6CL, "knock_probe_weight_step_up",
+            "[TRACED] f32: 0 (stock the same). Use: [8214] = min(([8214] + this), 1) in 0x0450AE "
+            + "knock_probe_weight_ramp; returns min(([8214] + this), 1) or max(([8214] - 0), 0) in 0x0450AE "
+            + "knock_probe_weight_ramp. [8214] = knock_probe_weight. Read from the bytes only. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E70L, "knock_probe_weight_step_down_1",
+            "[TRACED] f32: 0 (stock the same). Use: [8214] = max(([8214] - this), 0) in 0x0450AE "
+            + "knock_probe_weight_ramp; returns min(([8214] + 0), 1) or max(([8214] - this), 0) in 0x0450AE "
+            + "knock_probe_weight_ramp. [8214] = knock_probe_weight. Read from the bytes only. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E74L, "knock_probe_weight_step_down_2",
+            "[TRACED] f32: 0 (stock the same). Use: [8214] = max(([8214] - this), 0) in 0x0450AE "
+            + "knock_probe_weight_ramp. [8214] = knock_probe_weight. Changing it changes the result in the "
+            + "emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E78L, "knock_probe_pedal_counter_request_as_sport_pedal_limit",
+            "[TRACED] f32: 85 (stock the same). Use: this > [8584] in 0x04530A knock_probe_pedal_counter. "
+            + "[8584] = request_as_sport_pedal_percent. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E7CL, "knock_probe_retard_knock_advance_extra_limit",
+            "[TRACED] f32: 0 (stock the same). Use: this > [8268] in 0x045354 knock_probe_retard_ramp. [8268] "
+            + "= knock_advance_extra. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E80L, "knock_probe_retard_knock_probe_ramp_zero_margin_1",
+            "[TRACED] f32: 0 (stock the same). Use: (this + 0) > [8208] in 0x045354 knock_probe_retard_ramp; "
+            + "[8208] = max(([8208] - this), 0) in 0x045354 knock_probe_retard_ramp. [8208] = "
+            + "knock_probe_ramp_zero. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E84L, "knock_probe_retard_knock_probe_ramp_zero_margin_2",
+            "[TRACED] f32: 0 (stock the same). Use: (0 + this) > [8208] in 0x045354 knock_probe_retard_ramp. "
+            + "[8208] = knock_probe_ramp_zero. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E88L, "knock_probe_retard_knock_probe_table_zero_limit",
+            "[TRACED] f32: 0 (stock the same). Use: [8204] > this in 0x045354 knock_probe_retard_ramp. [8204] "
+            + "= knock_probe_table_zero. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E8CL, "knock_probe_retard_knock_probe_pedal_rpm_limit",
+            "[TRACED] f32: 6000 (stock the same). Use: this > [820C] in 0x045354 knock_probe_retard_ramp. "
+            + "[820C] = knock_probe_pedal_rpm. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E90L, "knock_probe_retard_knock_probe_ramp_zero_step_up",
+            "[TRACED] f32: 0 (stock the same). Use: [8208] = min(([8208] + this), 1) in 0x045354 "
+            + "knock_probe_retard_ramp. [8208] = knock_probe_ramp_zero. Read from the bytes only. (item 866) "
+            + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E94L, "knock_probe_iat_intake_air_temp_margin",
+            "[TRACED] f32: 3 (stock the same). Use: (38 - this) > [6364] in 0x045572 knock_probe_iat_ramp. "
+            + "[6364] = intake_air_temp. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E98L, "knock_probe_iat_knock_probe_iat_ramp_val_step_down",
+            "[TRACED] f32: 0 (stock the same). Use: [8218] = max(([8218] - this), 0) in 0x045572 "
+            + "knock_probe_iat_ramp; [8218] = min(([8218] + this), 1) in 0x045572 knock_probe_iat_ramp. [8218] "
+            + "= knock_probe_iat_ramp_val. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2E9CL, "knock_probe_holdoff_rpm_limit_1",
+            "[TRACED] f32: 1000 (stock the same). Use: this > [6624] in 0x0455E6 knock_probe_holdoff_check. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2EA0L, "knock_probe_holdoff_rpm_limit_2",
+            "[TRACED] f32: 1050 (stock the same). Use: this > [6624] in 0x0455E6 knock_probe_holdoff_check. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2EA4L, "knock_probe_holdoff_rpm_limit_3",
+            "[TRACED] f32: 7000 (stock the same). Use: this > [6624] in 0x0455E6 knock_probe_holdoff_check. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2EA8L, "knock_probe_holdoff_rpm_limit_4",
+            "[TRACED] f32: 7200 (stock the same). Use: this > [6624] in 0x0455E6 knock_probe_holdoff_check. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2EACL, "knock_probe_holdoff_load_minus_lag_limit_low",
+            "[TRACED] f32: -0.1 (stock the same). Use: this > [81F8] in 0x0455E6 knock_probe_holdoff_check. "
+            + "[81F8] = load_minus_lag. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2EB0L, "knock_probe_holdoff_load_minus_lag_limit_high",
+            "[TRACED] f32: 1 (stock the same). Use: this > [81F8] in 0x0455E6 knock_probe_holdoff_check. "
+            + "[81F8] = load_minus_lag. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2EB4L, "knock_probe_factor_knock_probe_ramp_value_1",
+            "[TRACED] f32: 0 (stock the same). Use: [8220] = this in 0x045670 knock_probe_factor_ramp. [8220] "
+            + "= knock_probe_ramp_step. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2EB8L, "knock_probe_factor_knock_probe_ramp_value_2",
+            "[TRACED] f32: 0 (stock the same). Use: [8220] = this in 0x045670 knock_probe_factor_ramp. [8220] "
+            + "= knock_probe_ramp_step. Read from the bytes only. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D2EBCL, "cal_Rough_Correction_Range_RPM",
             "[TRACED] table or number: \"Rough Correction Range (RPM)\". [6624] engine speed. (item 852) Trace: "
             + "old_calibration_labels_trace.txt (corrections item 852).");
@@ -22749,6 +23795,48 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D2EE8L, "iam_step_to_fine",
             "[TRACED] f32 0.0625, IAM learning ends when its step is this small. (item 426) Trace: "
             + "undefined_numbers_timing_knock_trace.txt (corrections item 426).");
+        count += labelComment(0x000D2EECL, "knock_back_to_iam_learning_knock_advance_max_blended_limit",
+            "[TRACED] f32: 3.8 (stock the same). Use: this > [8258] in 0x045DF8 knock_back_to_iam_learning. "
+            + "[8258] = knock_advance_max_blended. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2EF0L, "knock_back_to_iam_learning_flkc_correction_now_limit_high",
+            "[TRACED] f32: 3.8 (stock the same). Use: this > [828C] in 0x045DF8 knock_back_to_iam_learning. "
+            + "[828C] = flkc_correction_now. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2EF4L, "knock_back_to_iam_learning_flkc_correction_now_limit_low",
+            "[TRACED] f32: -3.8 (stock the same). Use: [828C] > this in 0x045DF8 knock_back_to_iam_learning. "
+            + "[828C] = flkc_correction_now. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2EF8L, "knock_back_to_iam_learning_limit_1",
+            "[TRACED] f32: 0.35 (stock the same). Use: this > [3234] in 0x045DF8 knock_back_to_iam_learning. "
+            + "[3234] = iam. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2EFCL, "knock_back_to_iam_learning_limit_2",
+            "[TRACED] f32: 0.31 (stock the same). Use: this > [3234] in 0x045DF8 knock_back_to_iam_learning. "
+            + "[3234] = iam. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2F00L, "knock_back_to_iam_learning_limit_3",
+            "[TRACED] f32: 0.69 (stock the same). Use: [3234] > this in 0x045DF8 knock_back_to_iam_learning. "
+            + "[3234] = iam. Seen in a comparison in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2F04L, "knock_back_to_iam_learning_knock_advance_max_blended_factor",
+            "[TRACED] f32: 0.4 (stock the same). Use: ([8258] * this) > [828C] in 0x045DF8 "
+            + "knock_back_to_iam_learning. [8258] = knock_advance_max_blended, [828C] = flkc_correction_now. "
+            + "Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2F08L, "knock_back_to_iam_learning_flkc_correction_now_factor",
+            "[TRACED] f32: -0.4 (stock the same). Use: [828C] > ([8258] * this) in 0x045DF8 "
+            + "knock_back_to_iam_learning. [828C] = flkc_correction_now, [8258] = knock_advance_max_blended. "
+            + "Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2F24L, "flkc_cell_pick_rpm_margin",
+            "[TRACED] f32: 50 (stock the same). Use: (? - this) > [6624] in 0x0461D2 flkc_cell_pick. [6624] = "
+            + "rpm. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
+        count += labelComment(0x000D2F38L, "flkc_cell_pick_load_margin",
+            "[TRACED] f32: 0.02 (stock the same). Use: (? - this) > [63F8] in 0x0461D2 flkc_cell_pick. [63F8] "
+            + "= engine_load. Changing it changes the result in the emulator. (item 866) Trace: "
+            + "timing_knock_number_names_trace.txt (corrections item 866).");
         count += labelComment(0x000D2F3CL, "value_828C_smoothing",
             "[TRACED] f32 0.02; [828C] = smooth(min(?, 0), [828C], it) or min(?, 0); read by 0x046296. (item "
             + "430) Trace: calibration_names_trace.txt (corrections item 430).");
@@ -23227,13 +24315,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] table: Numbers of the definition table \"Target Throttle Plate Position Non-Cruise "
             + "(Requested Torque Ratio)\". (item 851) Trace: table_scale_labels_trace.txt (corrections item "
             + "851).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels21 {
-        int apply() {
-        int count = 0;
         count += labelComment(0x000F9484L, "axis_requested_torque_of_throttle_target_maximum_torque_request_ratio",
             "[TRACED] scale: Scale for Requested Torque (Accelerator Pedal) (16 points) of \"Target Throttle "
             + "Plate Position Maximum (Requested Torque Ratio)\". Input: request_after_rpm_cap [8558]. (item "
@@ -23369,6 +24450,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF12B0L, "stack_pointer_before_kernel",
             "[TRACED] long: Not a chip register: stack pointer when the task system started; 0x003354 goes "
             + "back to it. (item 849) Trace: old_ram_labels_trace.txt (corrections item 849).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels22 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF12B4L, "never_read_zero_12B4",
             "[TRACED] u8: Not a chip register: set to 0 once, never read. (item 849) Trace: "
             + "old_ram_labels_trace.txt (corrections item 849).");
@@ -24225,13 +25313,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16 pair: Kept: self-test faults ever seen, one bit each, word 4 of the block from "
             + "[250C]. Written by 0x07069C. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item "
             + "824).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels22 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF2514L, "self_test_fault_map_2514",
             "[TRACED] u16 pair: Kept: self-test faults ever seen, one bit each, word 5 of the block from "
             + "[250C]. Written by 0x07069C. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item "
@@ -24367,6 +25448,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Kept table: learned per-cylinder correction cells (u16 x 0.0152587890625 - 500), 312 "
             + "bytes per index [9FC6]; read by 0x0764EE. Not a tick counter. Trace: "
             + "misfire_signal_writer_trace.txt (corrections item 143).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels23 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF2AACL, "misfire_kept_count_400",
             "[TRACED] u16 pair, kept copy of the misfire count [9FA8]. (item 423) Trace: "
             + "kept_cells_named_trace.txt (corrections item 423).");
@@ -25220,13 +26308,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF30A8L, "p0128_tested_drives",
             "[TRACED] Drives in which P0128 was tested. (item 390) Trace: drive_counts_p0111_p0128_trace.txt "
             + "(corrections item 390).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels23 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF30ACL, "p0128_standard_drives",
             "[TRACED] Standard drives. (item 390) Trace: drive_counts_p0111_p0128_trace.txt (corrections item "
             + "390).");
@@ -25355,6 +26436,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF313CL, "misfire_save_failed",
             "[TRACED] kept byte: 1 = the last key-off save did not finish. (item 267) Trace: "
             + "misfire_table_save_trace.txt (corrections item 267).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels24 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF3140L, "odometer_2km",
             "[TRACED] u16: distance driven in counts of 2 km, first of three copies. (item 259) Trace: "
             + "distance_counter_trace.txt (corrections item 259).");
@@ -26216,13 +27304,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 pair: Kept: failures in a row of the wait after a wake-up. Written by 0x05B158, "
             + "0x05B21A, 0x05B510 and 1 more. (item 803) Trace: throttle_cells_trace.txt (corrections item "
             + "803).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels24 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF369CL, "wake_timer_next_set_failures_saved",
             "[TRACED] u8 pair: Saved copy of [369A]. Written by 0x05B158, 0x05B21A, 0x05B574. (item 803) "
             + "Trace: throttle_cells_trace.txt (corrections item 803).");
@@ -26362,6 +27443,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 pair: Kept: Good drives after P0174 / P0175 was stored. 0 when it fails again. "
             + "Nothing that counts it up was found. Written by 0x09E754, 0x09E96C, 0x0A267C and 1 more. (item "
             + "832) Trace: late_driver_helper_cells_trace.txt (corrections item 832).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels25 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF370AL, "aft_o2_good_drive_count",
             "[TRACED] u8 pair: Kept: Good drives in conditions like the failure after P2096 / P2097 was "
             + "stored, up to 3; 3 = the lamp may go off. Written by 0x09E754, 0x09E96C, 0x0A0ABA and 2 more. "
@@ -27231,13 +28319,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF41D0L, "crank_pulse_count_state",
             "[TRACED] 1 = 30 pulses in the last revolution, 2 = another number, 0 = not known. (item 315) "
             + "Trace: crank_and_valve_line_tests_trace.txt (corrections item 315).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels25 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF41D1L, "crank_pulse_check_running",
             "[TRACED] u8: 1 = slot 0 has passed once, the next turn is counted. Written by 0x007D02, "
             + "0x007D12. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
@@ -27365,6 +28446,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF4328L, "tank_pressure_raw",
             "[TRACED] f32: Tank pressure, mmHg absolute, from [432C]. Written by 0x00ACF4, 0x00ACFC. (item "
             + "831) Trace: crank_injector_network_driver_cells_trace.txt (corrections item 831).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels26 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF432CL, "tank_pressure_counts",
             "[TRACED] u16 fuel tank pressure sensor count. Not battery voltage. (item 419) Trace: "
             + "raw_sensor_cells_trace.txt (corrections item 419).");
@@ -28199,13 +29287,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = port 0xFFFFF746 bit 6 was low at the sample point, just before the end of the "
             + "24 counts. Written by 0x0133CE, 0x013422. (item 801) Trace: boost_ac_cells_trace.txt "
             + "(corrections item 801).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels26 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF5C8FL, "tumble_motor_2_low_at_sample_5C8F",
             "[TRACED] u8: The same for bit 5. Written by 0x0133CE, 0x013422. (item 801) Trace: "
             + "boost_ac_cells_trace.txt (corrections item 801).");
@@ -28332,6 +29413,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5D09L, "wg_second_ceiling_hold_unused",
             "[TRACED] u8: Hold of the second ceiling. Never 1: switch 0x0C0BAC = 0. Written by 0x013D58. "
             + "(item 821) Trace: boost_network_cells_trace.txt (corrections item 821).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels27 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF5D0CL, "td_integral_step_down",
             "[UNVERIFIED] f32: Turbo Dynamics: step of the integral part while boost is over target. Written by "
             + "0x013B98. (item 821) Trace: boost_network_cells_trace.txt (corrections item 821).");
@@ -29148,13 +30236,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5EC0L, "fuel_sender_ohms",
             "[TRACED] f32: fuel sender resistance, received from another control unit (inferred). (item 257) "
             + "Trace: fuel_level_trace.txt (corrections item 257).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels27 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF5EC4L, "rx514_temperature",
             "[TRACED] f32: byte 2 of frame 0x514 x 0.5 - 40; -40 when lost. (item 291) Trace: "
             + "unit_messages_trace.txt (corrections item 291).");
@@ -29279,6 +30360,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 250 at the start, counts down. Lost messages do not count until 0. Written by "
             + "0x017704, 0x017758. (item 835) Trace: boost_network_helper_cells_trace.txt (corrections item "
             + "835).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels28 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF5EF6L, "blower_level_7_at_most",
             "[TRACED] u8: Blower level, 7 at most. Written by 0x017A46. (item 821) Trace: "
             + "boost_network_cells_trace.txt (corrections item 821).");
@@ -30095,13 +31183,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6160L, "cruise_hold_down_release",
             "[TRACED] u8: 1 for one pass: set let go after a hold, at or under 144 km/h. The speed is taken. "
             + "Written by 0x01AD7E. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels28 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF6161L, "cruise_hold_up_active",
             "[TRACED] Resume button held. (item 333) Trace: cruise_set_speed_trace.txt (corrections item "
             + "333).");
@@ -30237,6 +31318,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF619DL, "set_raw_last_pass",
             "[TRACED] u8: [5FC2] of the last pass. Written by 0x01A090, 0x01AC90. (item 836) Trace: "
             + "cruise_sensor_helper_cells_trace.txt (corrections item 836).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels29 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF619EL, "set_button_last_pass_tap",
             "[TRACED] u8: [5FCB] of the last pass. Written by 0x01A090, 0x01ACCE. (item 836) Trace: "
             + "cruise_sensor_helper_cells_trace.txt (corrections item 836).");
@@ -31066,13 +32154,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: Passes the tumble valves are held open since the learned open end was last eased. "
             + "Written by 0x0209DC. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections "
             + "item 837).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels29 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF647AL, "tgv_2_open_end_passes",
             "[TRACED] u16: Passes since the learned open end of valve 2 last moved. Written by 0x0209DC. "
             + "(item 822) Trace: cruise_sensor_cells_trace.txt (corrections item 822).");
@@ -31198,6 +32279,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF64F5L, "pedal_released_debounced",
             "[TRACED] u8 1 = released for 3 passes. (item 421) Trace: sensor_area_cells_trace.txt "
             + "(corrections item 421).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels30 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF64F6L, "pedal_released_for_idle_air",
             "[TRACED] u8 copy of the released flag for the idle air limits. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
@@ -32066,13 +33154,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Log block: [87A0] packed, value = raw x 0.390625. Fresh every 64 ms; cleared by a "
             + "reset. Written by 0x0243B6. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item "
             + "823).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels30 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF6882L, "log_idle_air_base",
             "[TRACED] u8: Log block: [87E8] packed, value = raw x 0.195312. Fresh every 64 ms; cleared by a "
             + "reset. Written by 0x0243B6. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item "
@@ -32219,6 +33300,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF68CCL, "air_pump_rise_sum",
             "[UNVERIFIED] f32: Sum of the normalised samples of 0x02538C. From item 155. (item 856) Trace: "
             + "old_address_names_trace.txt (corrections item 856).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels31 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF68D0L, "air_pump_rise_expected_running",
             "[TRACED] f32: [224C] x [68F0] [68F4] [68F8] - [6574] while the sequencer is on, else 0.0. From "
             + "item 155. (item 856) Trace: old_address_names_trace.txt (corrections item 856).");
@@ -33041,13 +34129,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6BF3L, "p050e_state",
             "[TRACED] u8: Answer for P050E: 0 nothing yet, 1 good, 2 bad. Written by 0x02BCD0. (item 823) "
             + "Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels31 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF6BF4L, "p050a_good",
             "[UNVERIFIED] u8: 1 = P050A checked in this drive and good. Written by 0x02BD32, 0x02BDDC. (item 823) "
             + "Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -33172,6 +34253,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = at key-off this is stored or there was nothing to store. Key-off waits for it. "
             + "Written by 0x02C0BC, 0x02C116. (item 808) Trace: fault_memory_cells_trace.txt (corrections item "
             + "808).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels32 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF6C4FL, "self_test_store_request",
             "[UNVERIFIED] u8: 0xA5 = self-test fault numbers wait to be stored in the memory chip, 0x5A = nothing "
             + "to store. Written by 0x02C078, 0x02C0A2, 0x02C116. (item 808) Trace: "
@@ -33970,13 +35058,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7446L, "transient_after_start_latch",
             "[TRACED] u8 0 while cranking, 1 after the first qualifying pass. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels32 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF7448L, "closed_loop_active",
             "[TRACED] 1 = closed loop fuel control on. (item 408) Trace: names_closed_loop_trace.txt "
             + "(corrections item 408).");
@@ -34098,6 +35179,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF76E4L, "exp_approx_last_arg",
             "[TRACED] 0x03286C stores its argument here whenever x > 0.35, before the table lookup. Trace: "
             + "afc_coefficients_trace.txt (corrections item 111).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels33 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF76E8L, "afc_model_time_constant_map",
             "[TRACED] f32 from record 0x0AD848 (airflow, rpm), s. No exhaust cam. (item 408) Trace: "
             + "names_closed_loop_trace.txt (corrections item 408).");
@@ -34899,13 +35987,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7A9AL, "rough_firings_cyl_slot_2",
             "[TRACED] u8: Rough firings of cylinder slot 2; 0 after three smooth ones in a row. (item 845) "
             + "Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels33 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF7A9BL, "rough_firings_cyl_slot_3",
             "[TRACED] u8: Rough firings of cylinder slot 3; 0 after three smooth ones in a row. (item 845) "
             + "Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
@@ -35028,6 +36109,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7B00L, "fn382C2_hi",
             "[TRACED] f32 upper clamp bound = tbl_AC6D4(8*[67EC]) * tbl_AC6E8([6350]), written at 0x03876C "
             + "Trace: fn_0382C2_trace.txt (corrections item 108).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels34 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF7B04L, "fn382C2_diff",
             "[TRACED] f32 [6624] - [7AF8], written every call at 0x038326 Trace: fn_0382C2_trace.txt "
             + "(corrections item 108).");
@@ -35835,13 +36923,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7D70L, "vapour_share_up_step",
             "[TRACED] f32 step up per pass for [7D68]. (item 425) Trace: "
             + "undefined_numbers_open_loop_trace.txt (corrections item 425).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels34 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF7D74L, "vapour_step_wait",
             "[TRACED] u16 passes since the last step of [7D68]. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
@@ -35967,6 +37048,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7E75L, "cold_start_double_spark_ok",
             "[TRACED] u8 1 only under 119 C with the engine stopped. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels35 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF7E76L, "engine_not_started",
             "[TRACED] u8: 1 below the start speed (500 rpm up, 300 rpm down). (item 292) Trace: "
             + "cruise_unit_messages_trace.txt (corrections item 292).");
@@ -36774,13 +37862,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF81B2L, "knock_range_byte",
             "[UNVERIFIED] u8[4]: range byte per slot, 1 or 2 (0x043B7C). (item 156) Trace: "
             + "knock_acquisition_trace.txt (corrections item 156).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels35 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF81B6L, "knock_range_offset",
             "[TRACED] u8[4]: added to S by the detector: 55 in range 2, else 0 (0x043B7C). (item 156) Trace: "
             + "knock_acquisition_trace.txt (corrections item 156).");
@@ -36907,6 +37988,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8231L, "knock_probe_ramp_count_8231",
             "[TRACED] u8: Counter of the knock probe ramp. The probe is switched off, so it stays 0. Written "
             + "by 0x045354. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels36 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8232L, "knock_probe_ramp_gate",
             "[TRACED] u8: [822C] threshold for the [821C] ramp, 0x0D29A3/0x0D29A4 = 255 in mode 10/98. (item "
             + "157) Trace: knock_task_leftovers_trace.txt (corrections item 157).");
@@ -37747,13 +38835,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8688L, "check_word_of_85EC",
             "[TRACED] u32: Check word of the kept pedal request [85EC]: every bit turned over. Written by "
             + "0x04F574, 0x0BCEA4. (item 819) Trace: throttle_inner_cells_trace.txt (corrections item 819).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels36 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF868CL, "check_word_of_85F4",
             "[TRACED] u32: Check word of the kept pedal request [85F4]: every bit turned over. Written by "
             + "0x04F574, 0x0BCEA4. (item 819) Trace: throttle_inner_cells_trace.txt (corrections item 819).");
@@ -37879,6 +38960,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Share of Sport against Sport Sharp from the table by speed and pedal: 1.0 "
             + "everywhere. Written by 0x0BCEA4. (item 833) Trace: scan_torque_request_helper_cells_trace.txt "
             + "(corrections item 833).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels37 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF872CL, "request_share_intelligent_raw",
             "[TRACED] f32: The same for the Intelligent request. Written by 0x0BCEA4. (item 833) Trace: "
             + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
@@ -38723,13 +39811,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8AB4L, "at_slip_high_2",
             "[UNVERIFIED] f32: Automatic only: slip limit for [8ABE], by coolant. Written by 0x0535A0, 0x0536BC. "
             + "(item 834) Trace: throttle_idle_helper_cells_trace.txt (corrections item 834).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels37 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF8AB8L, "at_air_weight",
             "[UNVERIFIED] f32: Automatic only: weight by coolant. Written by 0x0535A0, 0x0536BC. (item 834) "
             + "Trace: throttle_idle_helper_cells_trace.txt (corrections item 834).");
@@ -38855,6 +39936,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8B40L, "idle_drift_fast_low",
             "[UNVERIFIED] f32: Lower end of the fast part of the drift correction: 0. Written by 0x054260. (item "
             + "834) Trace: throttle_idle_helper_cells_trace.txt (corrections item 834).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels38 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8B44L, "idle_drift_aircon_last_pass",
             "[TRACED] u8: State of the air conditioning in the last pass. A change holds the drift "
             + "correction. Written by 0x054228, 0x054260. (item 834) Trace: "
@@ -39666,13 +40754,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8DDCL, "tumble_valve_2_offset_copy_8DDC",
             "[TRACED] f32: copy of 0x0D8AE4 (0) made by 0x058800: offset of [645C]. (item 635) Trace: "
             + "which_cells_steer_trace.txt (corrections item 635).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels38 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF8DE0L, "front_current_follow_rate",
             "[TRACED] f32: How fast the front sensor current is followed, by airflow and load. Copied to "
             + "[40E4]. Written by 0x058920, 0x058944. (item 838) Trace: fan_key_off_helper_cells_trace.txt "
@@ -39798,6 +40879,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8E24L, "fan_calm_wait_after_ac",
             "[TRACED] u16: Passes left to wait after the A/C went off, 156. Written by 0x059080. (item 838) "
             + "Trace: fan_key_off_helper_cells_trace.txt (corrections item 838).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels39 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8E26L, "fan_calm_wait_after_load",
             "[TRACED] u16: Passes left to wait after high load. 0 in the tune. Written by 0x059080. (item "
             + "838) Trace: fan_key_off_helper_cells_trace.txt (corrections item 838).");
@@ -40621,13 +41709,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9118L, "intake_air_under_minus_40",
             "[TRACED] u8: 1 = intake air under -40 C, 0 from -39. Written by 0x060ECC. (item 818) Trace: "
             + "timing_inner_cells_trace.txt (corrections item 818).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels39 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF9119L, "neutral_last_pass_cruise_maps",
             "[TRACED] u8: [9113] of the last pass. Written by 0x06081C, 0x060E50. (item 839) Trace: "
             + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
@@ -40751,6 +41832,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF91A4L, "cam_error_ch0_f32",
             "[TRACED] f32 deg = [9244] - [9164], unlagged; positive = cam behind target. Writer 0x0619E0. "
             + "Trace: avcs_monitors_trace.txt (corrections item 140).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels40 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF91A8L, "cam_error_ch1_f32",
             "[TRACED] f32 deg = [9248] - [9168], unlagged; positive = cam behind target. Writer 0x0619E0. "
             + "Trace: avcs_monitors_trace.txt (corrections item 140).");
@@ -41564,13 +42652,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF955EL, "maf_high_at_idle_passes_coded",
             "[UNVERIFIED] u16: The same with the looser limit used while the code is stored. Written by 0x06BC5C. "
             + "(item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels40 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF9560L, "maf_low_passes_service",
             "[UNVERIFIED] u16: Passes too low, in service test mode. Written by 0x06BE98. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
@@ -41695,6 +42776,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Wrong presses with only [5FC5] on. 8 set the kept fault [24A4], which keeps cruise "
             + "off. Written by 0x06CE2E, 0x06CE8A. (item 824) Trace: self_test_inner_cells_trace.txt "
             + "(corrections item 824).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels41 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF95C1L, "brake_5FC5_off_alone_times",
             "[TRACED] u8: Wrong releases with only [5FC5] off. 8 set the fault. Written by 0x06CE2E, "
             + "0x06CE8A. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
@@ -42593,13 +43681,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF97D8L, "lean_rich_kept_coolant",
             "[TRACED] f32: Coolant of the kept fail [2554], to compare. Written by 0x071D92. (item 840) "
             + "Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels41 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF97DCL, "lean_passes",
             "[TRACED] u8: Passes the fuel correction has been past the lean limit. 39 make one lean count "
             + "[97B8]. Written by 0x0719E8. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item "
@@ -42724,6 +43805,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF980CL, "catalyst_front_swing",
             "[TRACED] f32: sum of front lambda changes. (item 345) Trace: catalyst_test_trace.txt "
             + "(corrections item 345).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels42 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF9814L, "catalyst_rear_swing",
             "[TRACED] f32: sum of rear voltage changes. (item 345) Trace: catalyst_test_trace.txt "
             + "(corrections item 345).");
@@ -43546,13 +44634,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9FF9L, "misfire_scan_rear_trim_bank2",
             "[TRACED] u8: Always 128 (0 %): no second bank. Written by 0x074A82, 0x0797BE. (item 813) Trace: "
             + "misfire_cells_trace.txt (corrections item 813).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels42 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF9FFAL, "misfire_scan_run_time",
             "[TRACED] u16: Seconds since the start; for the stored values of the misfire codes. Written by "
             + "0x0797BE. (item 813) Trace: misfire_cells_trace.txt (corrections item 813).");
@@ -43679,6 +44760,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA167L, "misfire_set1_over_8000",
             "[TRACED] u8: Bit 0: 1 = window set 1 is in use at 8000 rpm or more. Written by 0x07A192. (item "
             + "840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels43 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFA168L, "misfire_learning_on",
             "[TRACED] Bit 0: learning allowed. (item 323) Trace: misfire_learning_trace.txt (corrections item "
             + "323).");
@@ -44537,13 +45625,6 @@ public class ImportAE5L600L extends GhidraScript {
             + "0x080232. (item 825) Trace: cylinder_throttle_inner_cells_trace.txt (corrections item 825).");
         count += labelComment(0xFFFFA39AL, "neutral_code_enable",
             "[TRACED] u8 1 = test allowed. (item 330) Trace: switch_codes_trace.txt (corrections item 330).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels43 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFA39BL, "neutral_auto_off_unproven",
             "[TRACED] u8: Automatic only: 1 = switch off not yet confirmed by the gear range. Stays 1 on this "
             + "car. Written by 0x07FF40, 0x0800BC, 0x08011A. (item 825) Trace: "
@@ -44673,6 +45754,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA40AL, "p0140_service_lowest_wanted_mv",
             "[UNVERIFIED] u16: Service mode: the lowest voltage wanted, mV. Written by 0x081626. (item 826) "
             + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels44 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFA40CL, "p0140_service_swing_wanted_mv",
             "[UNVERIFIED] u16: Service mode: the swing wanted, 100 mV. Written by 0x081626. (item 826) Trace: "
             + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
@@ -45506,13 +46594,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA69CL, "air_step_2_sum",
             "[TRACED] f32 pressure sum of step 2. (item 422) Trace: check_and_code_cells_trace.txt "
             + "(corrections item 422).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels44 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFA6A0L, "air_step_2_battery_sum",
             "[UNVERIFIED] f32: Battery volt sum with both valves shut. Written by 0x08ABC4. (item 827) Trace: "
             + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
@@ -45637,6 +46718,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: Service test: passes with the pump on and both valves shut. Over 313 ends the "
             + "test. Written by 0x08B55C. (item 815) Trace: air_valve_range_cells_trace.txt (corrections item "
             + "815).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels45 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFA72AL, "air_pump_valve_state_now",
             "[TRACED] u8: 0 = pump off, 1 = both valves open, 2 = valve 1 shut, 3 = both shut, 4 = valve 2 "
             + "shut. Older text had 3 and 4 swapped. (item 815) Trace: air_valve_range_cells_trace.txt "
@@ -46467,13 +47555,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAB8DL, "p0122_fault_repair",
             "[UNVERIFIED] u8: Copy of the kept fault [30B6], used to repair it. Written by 0x08F41C. (item 828) "
             + "Trace: starter_thermostat_sensor_cells_trace.txt (corrections item 828).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels45 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFAB90L, "p0223_high_calls",
             "[TRACED] u16 calls with plate sensor 2 too high; [AB92] calls in range. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
@@ -46601,6 +47682,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFABE9L, "cam0_missing_running",
             "[TRACED] u8: 1 = no pulse of cam 0 with the engine running: P0340. Written by 0x0900AA, "
             + "0x090334. (item 828) Trace: starter_thermostat_sensor_cells_trace.txt (corrections item 828).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels46 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFABEAL, "cam0_good_running",
             "[UNVERIFIED] u8: 1 = pulses of cam 0 seen with the engine running. Written by 0x0900AA, 0x090334. "
             + "(item 828) Trace: starter_thermostat_sensor_cells_trace.txt (corrections item 828).");
@@ -47450,13 +48538,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAF8CL, "scan_id_2e_vapour_valve",
             "[TRACED] u8: Scan-tool id 2E: 255 = open. Written by 0x0A6B90, 0x0A8A6A. (item 816) Trace: "
             + "leak_scan_cells_trace.txt (corrections item 816).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels46 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFAF8DL, "scan_id_2f_fuel_level",
             "[TRACED] u8: Scan-tool id 2F: 255 = 64 litres; held through key-off. Written by 0x0A6B90, "
             + "0x0A8A88. (item 816) Trace: leak_scan_cells_trace.txt (corrections item 816).");
@@ -47585,6 +48666,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAFD0L, "scan_lambda_from_enrichment",
             "[TRACED] f32: Wanted lambda in open loop: 1 / (1 + enrichment). Written by 0x0A6B90, 0x0A92B8. "
             + "(item 832) Trace: late_driver_helper_cells_trace.txt (corrections item 832).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels47 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFAFD4L, "scan_plate_rest_volts",
             "[TRACED] f32: Learned rest position of the throttle plate, V. Written by 0x0A930E. (item 832) "
             + "Trace: late_driver_helper_cells_trace.txt (corrections item 832).");

@@ -3059,10 +3059,14 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000D2530L, "cal_Atmospheric_Pressure");
         n += drop(0x000D2548L, "cal_Engine_Speed");
         n += drop(0x000D2980L, "cal_task37_counter_B_reload");
+        n += drop(0x000D2981L, "cal_task37_counter_A_reload");
         n += drop(0x000D2982L, "cal_task37_byte_gate");
+        n += drop(0x000D2995L, "KnockFlag_Count_Threshold");
+        n += drop(0x000D299CL, "KnockWindow_FLKC_Count_Threshold");
         n += drop(0x000D29AEL, "cal_Map_Switching_Cruise_Switch_Min_Delay_A");
         n += drop(0x000D29B0L, "cal_Map_Switching_Cruise_Switch_Counter_B");
         n += drop(0x000D29B2L, "cal_Map_Switching_Cruise_Switch_Min_Delay_B");
+        n += drop(0x000D29D4L, "MapSwitch_BlendAppCounterThreshold");
         n += drop(0x000D2A0CL, "MapSwitch_TorqueRatioThreshold");
         n += drop(0x000D2A10L, "MapSwitch_MAFLoadThreshold");
         n += drop(0x000D2A14L, "MapSwitch_VehicleSpeedLow");
@@ -3142,6 +3146,14 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000D2D44L, "ign_rpm_thresh_low");
         n += drop(0x000D2D48L, "ign_timing_scaler");
         n += drop(0x000D2D98L, "cal_percyl_rpm_gate");
+        n += drop(0x000D2E1CL, "KnockWindow_RPM_Gate_Low");
+        n += drop(0x000D2E20L, "KnockWindow_RPM_Gate_High");
+        n += drop(0x000D2E2CL, "KnockWindow_Load_Gate");
+        n += drop(0x000D2E34L, "KnockWindow_FLKC_Cell_Threshold");
+        n += drop(0x000D2E3CL, "KnockWindow_Hist_Gate_Lo");
+        n += drop(0x000D2E40L, "KnockWindow_Hist_Gate_Hi");
+        n += drop(0x000D2E44L, "KnockWindow_Hist2_Gate_Lo");
+        n += drop(0x000D2E48L, "KnockWindow_Hist2_Gate_Hi");
         n += drop(0x000D2F3CL, "cal_knock_learn_rate");
         n += drop(0x000D2F40L, "FLKC_FG_LIMIT_100");
         n += drop(0x000D2F44L, "FineCorr_AdvanceLimit");
@@ -9724,7 +9736,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         n += drop(0xFFFFBFFCL, "boot_marker_BFFC");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 9660 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 9672 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }
