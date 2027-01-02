@@ -921,7 +921,7 @@ the journal on another model. About 3 hours.
 | 689 | ✓ **What the width and form of the RAM cells are** — done 2027-01-02 (batch 81) | RAM labels whose type word does not fit the stores | item 889: 159 type words corrected, 103 of them "u32 pair"; `[7F64]` is a byte, not a timing value; map of 10,919 cells |
 | 690 | ✓ **What the log lists ask for is** — done 2027-01-02 (batch 81) | `logs/logcfg.txt`, `logs/logcfg_car_groups.txt`, the pages that name a cell with its type | item 890: no channel of the log lists and no typed cell on a page asks for a wrong width |
 | 691 | ✓ **What the items 800 to 888 mean for the tune is** — done 2027-01-02 (batch 81) | the findings of this line, spread over ninety items | item 891: eleven lines on `docs/findings-for-the-tune.md`, no edit proposed |
-| 692 | **What the label list can answer in plain words is** (batch 81) | 18,000 label names and comments | how do I find the address for "fuel pump" and log it? |
+| 692 | ✓ **What the label list can answer in plain words is** — done 2027-01-02 (batch 81) | 18,000 label names and comments | item 892: `scripts/find_label.py`: address by words, and logger lines with the right width |
 | 693 | **What the names used for two things should be** (batch 81) | names that a routine and a cell, or two cells, share | which of the two is meant? |
 | 694 | **What the RAM labels without a type word hold** (batch 81) | about 600 RAM labels that do not say byte, 16 bit or float | which type does a log need for them? |
 | 695 | **What the checks of batches 70 to 81 say together is** (batch 81) | every check script of items 800 to 893 | do they all still pass on the final labels? |

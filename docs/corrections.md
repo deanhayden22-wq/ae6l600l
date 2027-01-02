@@ -16571,3 +16571,18 @@ Trace: `disassembly/analysis/findings_of_items_800_on_trace.txt`. Emulation: `sc
 - **For checks:** one parked read, one free cylinder check, and the three new pages.
 - **Each line was compared** with the item it quotes, and Limit A was read again in stock, 20.19c and 20.19e.
 - **Lever:** the ones named there were known before.
+
+---
+
+## 892. A word search over the 18,000 labels: find an address in plain words and get the lines for the logger with the right width (row 692)
+
+Trace: `disassembly/analysis/find_label_trace.txt`. Emulation: `scripts/trace/emu_find_label.py` (4 checks, all PASS).
+
+**New tool: `scripts/find_label.py`.**
+
+- `find_label.py fuel pump duty` lists the cells, routines and numbers whose name or comment holds all the words. `--ram`, `--fn`, `--rom` narrow it.
+- `find_label.py FFFF8354` says what an address is.
+- `find_label.py --log FFFF8354` prints the lines for `logs/logcfg.txt` with the width of item 889. The scaling is left at `x`.
+- **Checked:** every label is found by its address, 400 taken at random by the words of their name, and every RAM cell gets the right width.
+- **Limit:** it finds words, not meanings. A few words have a second one (wastegate also finds `wg_`). The answer is as good as the label.
+- **Lever:** none.
