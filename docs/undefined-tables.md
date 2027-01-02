@@ -131,7 +131,7 @@ How to use it:
 | `0x0ADBB0` | x16 | 0.03906 to 8.125 | `[6350]` coolant_temp | `0x03FCA2` closed_throttle_base_timing_7F18 | `[7F18]`, `[7F38]` |
 | `0x0ADD90` | x16 | 75 to 100 | `[6354]` coolant_temp_70_on_fault | `0x040AF6` timing_integrator_bound_factors | `[7FB8]` bound_taper_7FB8 |
 | `0x0ADDA4` | x16 | 75 to 100 | `[6354]` coolant_temp_70_on_fault | `0x040AF6` timing_integrator_bound_factors | `[7FB8]` bound_taper_7FB8 |
-| `0x0ADDE0` | x7 | 0 to 1 | `[6624]` rpm | `0x0415B8` ramp_state_machine_8000 | step of the timing ramp `[8000]` in state 2 |
+| `0x0ADDE0` | x7 | 0 to 1 | `[6624]` rpm | `0x0415B8` ramp_state_machine_8000 | factor on the target of the timing ramp `[8000]` in state 1 (item 1133) |
 | `0x0ADE08` | x16 | -24.96 to 0 | `[6350]` coolant_temp | `0x041BE4` cut_exit_retard_8028 | `[8020]` cut_exit_retard_state, `[8028]` cut_exit_retard_term |
 | `0x0ADE1C` | x7 | -20.04 to 0 | `[5E64]` | `0x041E00` write_803C_requested_retard | `[8044]`, `[803C]` |
 | `0x0ADE30` | x13 | 1.055 to 49.92 | `[6624]` rpm | `0x041E00` write_803C_requested_retard | `[803C]` |
@@ -161,7 +161,7 @@ How to use it:
 | `0x0AE434` | 2x9 | -5.938 to 5 | `[6624]` rpm and `[6630]` rpm_lag_6630 x `[895C]` idle_speed_target_final | `0x040528` idle_ign_offset_7F74_calc | `[7F9C]`, `[7F74]` idle_ign_offset_7F74 |
 | `0x0AE450` | 2x16 | 0 to 4.922 | `[6350]` coolant_temp x `[63F8]` engine_load | `0x0415B8` ramp_state_machine_8000 | `[8018]`, `[8004]` ramp_state_8004 |
 | `0x0AE46C` | 6x16 | 0 to 20.04 | `[6350]` coolant_temp x `[63F8]` engine_load | `0x0415B8` ramp_state_machine_8000 | `[8018]`, `[8004]` ramp_state_8004 |
-| `0x0AE488` | 2x8 | 0 to 1 | `[62DC]` throttle_plate_angle x worked out in the code | `0x0415B8` ramp_state_machine_8000 | step of the timing ramp `[8000]` in state 2 |
+| `0x0AE488` | 2x8 | 0 to 1 | `[62DC]` throttle_plate_angle x worked out in the code | `0x0415B8` ramp_state_machine_8000 | factor on the target of the timing ramp `[8000]` in state 1 (item 1133) |
 <!-- end fuel and ignition -->
 
 ## Sensors, cruise control, vapour valve, catalyst model (`0x011000`..`0x02DFFF`)

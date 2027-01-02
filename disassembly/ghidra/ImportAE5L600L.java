@@ -11729,7 +11729,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "224).");
         count += labelComment(0x0004209AL, "tipin_pull_speed_lag_804C",
             "[DECODED] Lagged engine speed [804C] and the bits of [8080] that say real speed is over it by 22 "
-            + "rpm (50 from 3000). (item 224) Trace: tipin_timing_pull_trace.txt (corrections item 224).");
+            + "rpm (50 from 3000). First rise sets bit 0, each later one bit 2; the band is frozen during a "
+            + "pull. (item 1133) Trace: blind_ignition_trace.txt (corrections item 1133).");
         count += labelComment(0x00042368L, "enable_bit_owner",
             "[DECODED] Sibling called two calls earlier by 0x04907C. Recomputes W bit 0x0200 as a hysteresis "
             + "of B (on at B>=1.56, off below 0.537) and stores W on every call; counts calls with F bit1 set "
@@ -12066,8 +12067,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [828C] from the current learned cell, limited to 0 or by the learned advance, smoothed "
             + "while no knock. (item 431) Trace: code_names_trace.txt (corrections item 431).");
         count += labelComment(0x000463BAL, "flkc_step_up_or_down",
-            "[DECODED] Steps the learned cell [8298]: down on knock, up after a wait without knock; [8290] = "
-            + "the step taken. (item 411) Trace: names_knock_timing_trace.txt (corrections item 411).");
+            "[DECODED] Steps the learned cell [8298]: 1.01 down on knock, 0.25 up after 90 calls without. "
+            + "[8290] is written only when the knock advance [8258] is 100 or more, so never as tuned. (item "
+            + "1133) Trace: blind_ignition_trace.txt (corrections item 1133).");
         count += labelComment(0x000467AEL, "flkc_window_829E",
             "[DECODED] [829E] = all four window bytes are 1. (item 411) Trace: names_knock_timing_trace.txt "
             + "(corrections item 411).");
@@ -34597,11 +34599,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] f32 copy of [6624]. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections "
             + "item 439).");
         count += labelComment(0xFFFF8054L, "pull_lag_band",
-            "[UNVERIFIED] f32 constant. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections item "
-            + "439).");
+            "[UNVERIFIED] f32 band of the tip-in pull: 22 rpm under 3000 rpm, 50 from there; frozen while a pull "
+            + "is on. (item 1133) Trace: blind_ignition_trace.txt (corrections item 1133).");
         count += labelComment(0xFFFF8058L, "pull_lag_step",
-            "[UNVERIFIED] f32 constant. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections item "
-            + "439).");
+            "[UNVERIFIED] f32 lag step of [804C]: 0.2 (0.4 only in the other transmission mode from 3000 rpm). "
+            + "(item 1133) Trace: blind_ignition_trace.txt (corrections item 1133).");
         count += labelComment(0xFFFF805CL, "timing_term_805C",
             "[TRACED] f32 output of 0x042506 (GBR base of its struct). Zero or negative only (to about -30.7 "
             + "in this calibration); summed into total timing at 0x03F656. Gear-, rpm- and step-indexed; what "
@@ -34967,14 +34969,14 @@ public class ImportAE5L600L extends GhidraScript {
             + "FBKC 0x04438C and 0x0448F4 branch only on 10. (item 157) Trace: knock_task_leftovers_trace.txt "
             + "(corrections item 157).");
         count += labelComment(0xFFFF822EL, "knock_probe_up_count",
-            "[TRACED] Counter of the unused knock probe; stays 0 (item 402) Trace: small_cells_trace.txt "
-            + "(corrections item 402).");
+            "[TRACED] Finished quiet periods of the unused knock probe since its last counted knock; stays 0. "
+            + "(item 1133) Trace: blind_ignition_trace.txt (corrections item 1133).");
         count += labelComment(0xFFFF822FL, "knock_probe_down_count",
-            "[TRACED] Counter of the unused knock probe; stays 0 (item 402) Trace: small_cells_trace.txt "
-            + "(corrections item 402).");
+            "[TRACED] Knocks counted in mode 10 of the unused knock probe; stays 0. (item 1133) Trace: "
+            + "blind_ignition_trace.txt (corrections item 1133).");
         count += labelComment(0xFFFF8230L, "knock_probe_reset_count",
-            "[TRACED] Counter of the unused knock probe; stays 0 (item 402) Trace: small_cells_trace.txt "
-            + "(corrections item 402).");
+            "[TRACED] Times mode 98 of the unused knock probe gave up; stays 0. (item 1133) Trace: "
+            + "blind_ignition_trace.txt (corrections item 1133).");
         count += labelComment(0xFFFF8231L, "knock_probe_ramp_8208_out_8231",
             "[TRACED] u8: worked out in the writer. Written by 0x045354; used by 0x0450AE, 0x045354. (item "
             + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
@@ -35130,9 +35132,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF828CL, "flkc_correction_now",
             "[TRACED] f32 degrees, fine knock learning in use. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
-        count += labelComment(0xFFFF8290L, "flkc_last_step",
-            "[TRACED] f32 size of the last fine correction step; its only reader multiplies it by 0. (item "
-            + "426) Trace: undefined_numbers_timing_knock_trace.txt (corrections item 426).");
+        count += labelComment(0xFFFF8290L, "flkc_scaled_step_unused",
+            "[TRACED] f32 written by 0x0463BA only when [8258] is 100 or more: never as tuned. NOT the last "
+            + "FLKC step; its only reader multiplies it by 0. (item 1133) Trace: blind_ignition_trace.txt "
+            + "(corrections item 1133).");
         count += labelComment(0xFFFF8294L, "flkc_wait",
             "[TRACED] u16 calls without knock since the last step. (item 411) Trace: "
             + "names_knock_timing_trace.txt (corrections item 411).");

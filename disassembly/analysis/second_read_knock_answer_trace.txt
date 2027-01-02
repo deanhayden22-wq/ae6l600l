@@ -22,7 +22,7 @@ THE PUBLISHED NUMBERS HOLD. A knock is answered once, by FBKC or by FLKC, never 
   WIPE  armed when a cell just learned is at or beyond -3.8 and at or beyond 40 % of the knock advance, knock advance 3.8 or more, IAM 0.35 or more,
         inside the IAM window. Or: IAM 0.31 to 0.69 with [829F] = 1.
 
-NEW, small: while IAM is being learned FBKC gives 0.35 back in every pass, also in the pass of a knock, so a knock then shows as -1.05 and is gone at once.
+NEW, small: while IAM is being learned FBKC gives 0.35 back in every pass, also in the pass of a knock.  CORRECTED (item 1133): from 0 a knock shows as -1.4, then -1.05, -0.7, -0.35, 0 in four passes.
 
 OBSERVED: code, emulation, log steps. INFERRED: nothing in the numbers; the identity of the two byte flags [8234] and [7BE2] is that of items 114 and 473.
 

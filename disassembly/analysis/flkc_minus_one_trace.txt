@@ -51,7 +51,7 @@ comes up with all four injectors off. Whether this one was real knock cannot be 
 
   On 1,500 random states with the flag at 0 the cell only stayed or rose by 0.25 (P1). On 1,500 with the flag at 1 it fell by exactly
   1.01 in the 236 states with every gate open, and not at all in the others (P2). Gates: bit 0 of [3244] = 1, [7D18] = 0, [8233] = 0,
-  [829E] = 1, [970E] not 2. The upper threshold [81BB] gives 1.01 as well (P3), so THE SIZE SAYS NOTHING ABOUT HOW HARD IT KNOCKED.
+  [829E] = 1, [970E] = 0. The upper threshold [81BB] gives 1.01 as well (P3), so THE SIZE SAYS NOTHING ABOUT HOW HARD IT KNOCKED.
   From a clean table the read-back 0x046296 never goes under 0 (P4).
 
   A -1 can also be SHOWN without a new knock: the engine goes back to a cell that stored one earlier. In the logs that is a fall while

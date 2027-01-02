@@ -27,6 +27,7 @@ They run a timing pull that damps the shunt when the pedal is pressed.  It is la
     [804C] is engine speed with a lag (each 8 ms it moves 0.2 of the way).  While real speed is over it by 22 rpm (under 3000 rpm) or 50 (from
     3000), the pull is on.  It goes off when speed is no longer over it by about 2 (30 from 3000), after 24 calls at a time, or at the end of
     the window.  So it acts on each quick RISE of speed, and not on a steady or falling one [N1].
+    The second rise in a window pulls about half as much as the first and the third (almost) nothing [read, item 1133].
 
   HOW MUCH [G1]
     Warm, deepest: gear 1 -30.6, gears 2 and 3 -24.5, gear 4 -18.4, gear 5 -12.2 degrees.  Colder engines get less (x 0.30 up to 40 C, x 1 from 80).

@@ -8378,7 +8378,7 @@ reads and the records `0x0AE26C` / `0x0AE278` / `0x0AE284` are identical in stoc
 * **Window.** It starts at `[416C]` (the step edge) + `[4318]` × `[4158]`/180 and lasts `[4314]` × `[4158]`/180
   counts of 4 MHz (`[4158]` = the last 180°, item 133). Both are programmed into the compare channel `0xFFFFF4C2` (1/16
   rate), opened in mode 1 and closed in mode 2 by the interrupt `0x00A70E`. `[4318]` = 20° at every rpm and `[4314]` =
-  35° up to 4000 rpm, then 40/45/50° (`0x0AE26C` / `0x0AE278`, item 148), the same at every load.
+  35° up to 3600 rpm, 40° at 4000, 45° at 4400, 50° from 4800 (`0x0AE26C` / `0x0AE278`, items 148 and 1133), the same at every load.
 * **Sample.** At the window end, one A/D read (`0x004912`, data word `0xFFFFF840`): `[4304]` = 5 − 5 × A/D/65536 V,
   so 0.0048828 V = one 10-bit code. The detector's `0x0AE284` makes it 32·log2(N), with N the codes below 5 V (0..320
   counts), then S = that − 32 × `[81D0+c]` + `[81B6+c]`. **One count is ×2^(1/32) = +2.2 %, and 32 counts are a doubling.**
@@ -15632,7 +15632,7 @@ Trace: `disassembly/analysis/second_read_knock_answer_trace.txt`. Checks: `scrip
 * **In the logs:** 463 of 467 FBKC steps are exactly −1.4, two are −2.8 (two knocks between rows) and two are −0.6, both ending at −11.8, the floor. 25 FLKC steps of −1.0. None came together with an FBKC step.
 * **So −11.45 and −11.8 in the 5-30 and 6-15 logs mean FBKC was out of room,** with more knock going on than it could answer.
 * **IAM never left 1.0** in 4.8 million rows, apart from two damaged rows.
-* **While IAM is being learned** a knock shows as −1.05 in FBKC and is gone in the next passes. No log has such a step.
+* **While IAM is being learned** a knock shows as −1.05 in FBKC and is gone in the next passes. No log has such a step. (Corrected in item 1133: from 0 it shows as −1.4, then −1.05, −0.7, −0.35, 0.)
 * **Old notes corrected:** IAM is written by `0x045BFE` and `0x045B44`; one knock flag does not move FBKC and FLKC at the same time.
 
 ---
@@ -16686,3 +16686,16 @@ Trace: `disassembly/analysis/blind_fuel_trace.txt`. Checks: `scripts/trace/blind
 * **Idle fuel balance:** both picked cylinders share one step, which becomes 0 as soon as either reaches 3 %. In an idle log a cell that stands still may be held by the other one. `[7B64]` is a hold flag, not a slot.
 * **A torque cut asked from outside** always takes the same cylinders (`0x03C516`). Not reachable on this car (item 1104).
 * **Left out:** five functions that handle the VIN and the serial memory. No tune number changes.
+
+---
+
+## 1133. 27 large ignition and knock functions read blind: the timing and knock rules stand, six sentences were wrong — **CORRECTS items 156, 411 and 903; EMULATION; ANSWERS plan row 936; 2027-01-02; SEPARATE READERS, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_ignition_trace.txt`. Checks: `scripts/trace/blind_ignition.py`.
+
+* **The rules stand:** base timing, the timing sum, IAM and the FBKC / FLKC gates agree with a reader who had not seen them. 17 of 27 agree completely.
+* **FBKC while IAM is learned:** a knock from 0 shows as **−1.4**, then −1.05, −0.7, −0.35, 0 in four passes, not −1.05 (corrects item 903).
+* **`0xFFFF8290` is not the last FLKC step.** As tuned nothing writes it. Do not log it (corrects item 411).
+* **Knock window:** 35° up to 3,600 rpm, 40° at 4,000, 45° at 4,400, 50° from 4,800 (corrects item 156). Two pages said the knock counters miss none; they miss one on the very next firing (item 532).
+* **Tip-in timing pull:** the second pull in a window is about half the first, the third nearly nothing (from the bytes, not run).
+* **Three more wrong sentences** were about code that never runs. No tune number changes.
