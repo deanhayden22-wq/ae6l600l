@@ -15713,3 +15713,20 @@ Trace: `disassembly/analysis/map_blend_trace.txt`. Check: `scripts/trace/emu_map
 * **20.19e and 20.19g:** both sets give the same timing, fuel, plate, boost target and cam. The axis difference of item 128 (up to 0.79°) was in 20.19c and is gone.
 * **Stock:** up to 17° of timing and 25° of cam, in steps of 0.2° at most.
 * **So a jerk at light pedal near the change-over** does not come from these maps. The tumble valves and the load-change fuel tables that switch with them are what is left.
+
+---
+
+## 672. At altitude no new table acts; duty reaches its 80 % limit at 3200 rpm, and above 5000 rpm the tune asks for less boost — **ANSWERS plan row 479; FOLLOWS items 245 and 662; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/tables_at_altitude_trace.txt`. Script: `scripts/trace/emu_tables_at_altitude.py`.
+
+20.19e, full pedal, boost target over outside (psi) and duty:
+
+| Outside pressure | 3200 rpm | 4200 rpm | 5400 rpm |
+|---|---|---|---|
+| 745 mmHg, sea level | 18.3, 78 % | 18.3, 67 % | 18.2, 65 % |
+| 690 mmHg, about 2600 ft | 19.4, 80 % | 18.8, 73 % | 16.5, 55 % |
+| 600 mmHg, about 6400 ft | 18.5, 80 % | 17.6, 77 % | 13.6, 47 % |
+
+* **Before blaming a boost map in the mountains,** look at ATM in the log.
+* **The levers** are the two "(Atm. Pressure)" tables. Nothing hidden was found.
