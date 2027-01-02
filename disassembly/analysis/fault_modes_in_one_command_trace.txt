@@ -1,0 +1,33 @@
+====================================================================================================================
+FAULT MODES IN THE ONE COMMAND, AND THE LAMP BYTE IN THE EVERY-DRIVE LOG
+====================================================================================================================
+Date           : 2027-01-02 (row 1718, 1719, corrections item 1723)
+Reference bin  : logs of 2026-12-31; rom/AE5L600L 20g rev 20.19e.bin for the request time
+Method         : scripts/after_a_drive.py on the logs of 12-31 and on a copy with FBKC set to -5.00; scripts/trace/log_request_time.py 75 76
+Builds on      : items 610, 1276, 1277, 1707, 1721
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1718, 1719): does the short answer after a drive name a fault mode, and can byte 0xFFFFAD44 go into every log at no cost in time?
+
+SHORT ANSWER: the short answer now has a line for fault modes. The byte costs 2 ms of the 40 ms a row if it is added, and nothing if it takes the place of another byte.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+- OBSERVED: logs of 12-31: "no mark of a stored code". The copy with FBKC at -5.00: the line names the knock sensor, for how long and from when.
+- OBSERVED in the emulator: a request of 75 bytes takes 34.7 ms, of 76 bytes 36.7 ms. 75 bytes are asked for now.
+- Byte to give up: the clutch 0xFFFF65D0 or neutral 0xFFFF65C0, as soon as the first log has confirmed them (item 1277). Both can be seen from speed and rpm afterwards.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- logs/logcfg.txt is not changed: the two switches have not been in a log yet.
+- The logger's own delay is not in the times.
+- Single reader.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+none: no new code was read.

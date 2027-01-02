@@ -100,7 +100,7 @@ Source cells were read from the logger's own routines in the 20.19c bytes on 202
 **For open questions, use [`car-log-list.md`](car-log-list.md)** (item 443): one group of channels per drive, with what each answer means.
 
 **Look in [`ssm-ids.md`](ssm-ids.md) first** (item 400): battery volts, throttle motor duty, fuel pump duty, the second cam, the clutch and the misfire counts
-have a one-byte id, against four bytes for a RAM float.
+have a one-byte id, against four bytes for a RAM float. Its second list goes from RAM cell to id (item 1604).
 
 `logs/logcfg_trace_channels.txt` has these ready to paste. Addresses come from the traces; **none has been confirmed on
 the car yet.** Each channel costs sample rate, so add only the group being worked on,

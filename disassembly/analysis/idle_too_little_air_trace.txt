@@ -1,0 +1,51 @@
+====================================================================================================================
+IDLE WITH TOO LITTLE AIR
+====================================================================================================================
+Date           : 2027-01-02 (row 576, corrections item 1703)
+Reference bin  : rom/AE5L600L 20g rev 20.19e.bin
+Method         : scripts/trace/idle_too_little_air.py (17 runs; a list, no pass/fail checks): the whole program 20.19e with the engine model of item 288, codes of the test setup switched off as in item 758
+Builds on      : items 326, 751, 758, 760
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 576): what does a dirty throttle plate or a blocked path do to idle, and when does P0506 come?
+
+SHORT ANSWER: the idle control opens the throttle and hides it, much further than in the other direction: up to 8 g/s less air idle stays at 800 to 840 rpm and no code comes. P0506 needs about 10 g/s less, and then
+idle is already near 440 rpm. Long before that the warm start gets worse: the speed falls to 650 rpm after the flare with 2 g/s less, to 440 with 3, and with 4 the engine would stall.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+- OBSERVED, air taken away over 20 s, then 45 s of idle:
+    less air g/s | idle rpm | throttle % | feedback air [8998] | codes
+    0            | 804      | 2.1        | 0.07                | none
+    2            | 809      | 4.2        | 0.7                 | none
+    4            | 836      | 6.5        | 3.4                 | none
+    6            | 837      | 8.7        | 6.3                 | none
+    8            | 833      | 10.8       | 9.8                 | none
+    10           | 437      | 10.6       | 10.0, its ceiling   | P0506 fails 64 s after the air began to go
+    12           | stalls   |            |                     | none (not running)
+- OBSERVED: the ceiling of the feedback air is 10.0; flag [89ED] = 1 there and nowhere before. Item 326 had set that flag by hand.
+- OBSERVED, warm start (90 C) with that much less air from the first second:
+    less air g/s | highest | lowest after it | after 5 s | after 25 s
+    0            | 2194    | 796             | 909       | 800
+    1            | 2120    | 762             | 765       | 836
+    2            | 2049    | 650             | 755       | 830
+    3            | 1990    | 439             | 735       | 832
+    4            | 1932    | 154 = a stall   |           |
+- OBSERVED, the air gone at once (something closes the path while idling): 748, 680, 574, 447 and 273 rpm at the lowest for 0.5, 1, 1.5, 2 and 2.5 g/s.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The engine model cannot stall: it goes on at 100 rpm. Under about 400 rpm a real engine is taken as stalled, so the speed after such a dip means nothing.
+- The model takes the same amount away at every throttle angle. Real dirt sits at the edge and takes less once the plate opens, so the real throttle rises less.
+- Starts begin with nothing learned. What the car keeps from the drive before ([345C], [3428]) opens the throttle a little further, so real starts are better than these. How much was not run.
+- No log of this car shows the case: warm idle throttle was 2.0 to 5.5 % on all normal days (health-check.md).
+- Single reader.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

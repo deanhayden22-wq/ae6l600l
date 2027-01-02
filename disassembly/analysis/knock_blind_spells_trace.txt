@@ -1,0 +1,73 @@
+====================================================================================================================
+IN WHAT SHARE OF LOADED DRIVING DOES A KNOCK GET NO ANSWER?
+====================================================================================================================
+Date           : 2027-01-02 (row 1935, corrections item 1816)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Method         : scripts/trace/knock_blind_spells.py (whole program of 20.19e and the newest 20.19g with the detector flag put in; 90 car logs since 20.18a)
+Builds on      : items 473, 1205, 1206, 1790
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1935): FBKC 0 is read as "no knock"; in what share of loaded driving is the answer to a knock switched off?
+
+SHORT ANSWER: 2.6 % of the time at load 1.0 and more. Nearly all of it is the first 0.52 s after the pedal leaves closed. But 25 of the 64 knock flags fall into that small part, and none of them got an answer.
+Everywhere else an answer is open, and 31 of 39 flags got one.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+- THE MAP. Steady speed, two flags. Load 1.05 and 1.2: FBKC takes out 2.8 degrees. Load 1.35 and more from 2000 rpm: FLKC takes out 2.0. Under 1200 rpm, over 6000 rpm and under load 1.0: nothing.
+  20.19e and the newest 20.19g give the same map.
+- 6050 rpm in the map: the limit is 6000 on, 6100 off. A run that starts above 6000 never opened it; a pull from below keeps it open to 6100.
+- THE 8 FLAGS WITHOUT A STEP. Looked at one by one: seven within about 0.2 s of load crossing 1.0 or at load 1.01 to 1.09, one in a shift with load 1.0 for 0.1 s. The load here is worked out
+  from logged MAF and rpm; the ECU's own load follows later. So its load limit was most likely not open yet (inferred).
+
+What the script printed:
+       20.19e: most taken out after two flags, F = FBKC, L = FLKC, - = nothing; load     0.9    1.05     1.2    1.35     1.6     2.0     2.4
+          1150 rpm                                                          -       -       -       -       -       -       -
+          1400 rpm                                                          -   F-2.8   F-2.8   F-2.8   F-2.8   F-2.8   F-2.8
+          2000 rpm                                                          -   F-2.8   F-2.8   L-2.0   L-2.0   L-2.0   L-2.0
+          2800 rpm                                                          -   F-2.8   F-2.8   L-2.0   L-2.0   L-2.0   L-2.0
+          3600 rpm                                                          -   F-2.8   F-2.8   L-2.0   L-2.0   L-2.0   L-2.0
+          4400 rpm                                                          -   F-2.8   F-2.8   L-2.0   L-2.0   L-2.0   L-2.0
+          5200 rpm                                                          -   F-2.8   F-2.8   L-2.0   L-2.0   L-2.0   L-2.0
+          5900 rpm                                                          -   F-2.8   F-2.8   L-2.0   L-2.0   L-2.0   L-2.0
+          6050 rpm                                                          -       -       -       -       -       -       -
+          6300 rpm                                                          -       -       -       -       -       -       -
+          6600 rpm                                                          -       -       -       -       -       -       -
+       20.19g newest: most taken out after two flags, F = FBKC, L = FLKC, - = nothing; load     0.9    1.05     1.2    1.35     1.6     2.0     2.4
+          1150 rpm                                                          -       -       -       -       -       -       -
+          1400 rpm                                                          -   F-2.8   F-2.8   F-2.8   F-2.8   F-2.8   F-2.8
+          2000 rpm                                                          -   F-2.8   F-2.8   L-2.0   L-2.0   L-2.0   L-2.0
+          2800 rpm                                                          -   F-2.8   F-2.8   L-2.0   L-2.0   L-2.0   L-2.0
+          3600 rpm                                                          -   F-2.8   F-2.8   L-2.0   L-2.0   L-2.0   L-2.0
+          4400 rpm                                                          -   F-2.8   F-2.8   L-2.0   L-2.0   L-2.0   L-2.0
+          5200 rpm                                                          -   F-2.8   F-2.8   L-2.0   L-2.0   L-2.0   L-2.0
+          5900 rpm                                                          -   F-2.8   F-2.8   L-2.0   L-2.0   L-2.0   L-2.0
+          6050 rpm                                                          -       -       -       -       -       -       -
+          6300 rpm                                                          -       -       -       -       -       -       -
+          6600 rpm                                                          -       -       -       -       -       -       -
+    M1 PASS no answer at load 1.05 and more: {'20.19e': [(1150, 1.05), (1150, 1.2), (1150, 1.35), (1150, 1.6), (1150, 2.0), (1150, 2.4), (6050, 1.05), (6050, 1.2), (6050, 1.35), (6050, 1.6), (6050, 2.0), (6050, 2.4), (6300, 1.05), (6300, 1.2), (6300, 1.35), (6300, 1.6), (6300, 2.0), (6300, 2.4), (6600, 1.05), (6600, 1.2), (6600, 1.35), (6600, 1.6), (6600, 2.0), (6600, 2.4)], '20.19g newest': [(1150, 1.05), (1150, 1.2), (1150, 1.35), (1150, 1.6), (1150, 2.0), (1150, 2.4), (6050, 1.05), (6050, 1.2), (6050, 1.35), (6050, 1.6), (6050, 2.0), (6050, 2.4), (6300, 1.05), (6300, 1.2), (6300, 1.35), (6300, 1.6), (6300, 2.0), (6300, 2.4), (6600, 1.05), (6600, 1.2), (6600, 1.35), (6600, 1.6), (6600, 2.0), (6600, 2.4)]}
+         answered                     160.8 min  97.4 %   flags   39, with a step within 0.3 s   31
+         first 0.52 s of a press        3.7 min   2.2 %   flags   24, with a step within 0.3 s    0
+         over 6000 rpm                  0.0 min   0.0 %   flags    0, with a step within 0.3 s    0
+         under 1200 rpm                 0.4 min   0.2 %   flags    1, with a step within 0.3 s    0
+         pedal closed                   0.3 min   0.2 %   flags    0, with a step within 0.3 s    0
+    L1 PASS 90 logs, 165 minutes at load 1.0 and more; 2.6 % of it without an answer
+    L2 PASS flags with a step: 31 of 39 where an answer is open, 0 of 25 elsewhere
+    ALL PASS 3
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- This counts flags the detector raised. Knock the detector itself does not see (items 1735, 1790) is not in any of these numbers.
+- The logs hold almost no time over 6000 rpm, so the gap there counts for nothing here. On a track it would count.
+- The flag is logged every 0.04 s and is on for one firing. Flags are missed, so the counts are low; the shares are not touched by that as long as both places miss the same part.
+- Whether the flags right after a press are knock or noise is still open (items 1200, 1205). The channels for it are in logs/logcfg.txt.
+- Load 0.8 to 1.0, where stock answers and the tune does not, is item 1206.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+none newly read.

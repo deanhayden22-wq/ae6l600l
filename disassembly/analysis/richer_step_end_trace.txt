@@ -1,0 +1,54 @@
+====================================================================================================================
+WHAT ENDS THE RICHER AIM AFTER A LONG LIFT
+====================================================================================================================
+Date           : 2027-01-02 (Batch 109 row 1810, corrections item 1732)
+Reference bin  : rom/AE5L600L 20g rev 20.19e.bin in the emulator; the limits 0x0CBFA0, 0x0CBFA4 and the step 0x0CBFA8 are the same in stock and 20.19c.
+Method         : scripts/trace/richer_step_end.py: the real rear sensor tests and 0x033380 run on fed-in signals; then 67 logs of 20.19, c, e and f
+Builds on      : items 152, 220, 329, 932, 1132, 1708
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1810): after a lift of over 5 s the ECU aims 0.06 lambda (0.9 AFR) richer for up to 140 s (item 932).  Does the give-up byte [A4D5] end that early?
+
+NO.  THE REAR SENSOR ENDS IT, AND THE NEXT SHORT LIFT CUTS WHAT IS LEFT TO 42 S.
+
+  Give-up [A4D5]:  from 5 s after the lift on, one look (every 64 ms) with the load under 0.22 to 0.25, or the front lambda 0.1 off target, ends the sensor TEST [G1].
+                   The richer aim has its own counter [7824] and runs on [G2].
+  Rear sensor:     0.25 V or more ends the richer aim at once, whether the test still runs or not [G3].
+  Next short lift: the load falls, so the test is given up, and the counter is then set to what is left + 15 s, at most 42 s [G4].
+  Exceptions:      a short lift within 5 s of the long one, or another long lift, starts the full 140 s again [G4].
+
+ON THE CAR [L1]:  225 short lifts came while more than 60 s of the 140 were left.  The richer aim then ended at 42 s thirteen times, earlier 212 times, and never later.
+  Two steps ran longer, 51 and 60 s, after lean moments of 0.3 and 0.8 s: just what was left of the first 140 s, so the ECU did not count those two as lifts (inferred).
+
+IN PRACTICE:  the full 140 s only happen on a road without another lift.  In traffic 42 s is the most.  It is fuel used, not a fault, and not something a table in the tune caused.
+
+====================================================================================================================
+OBSERVED: what the check script printed
+====================================================================================================================
+       steady: {'test_over': None, 'step_over': None, 'loaded': 2187, 'jumps': [], 'left': 2053}
+       load 0.15 at 6 s for 0.07 s: {'test_over': 6.1, 'step_over': None, 'loaded': 2187, 'jumps': [], 'left': 2053}
+       front 0.15 off at 6 s for 0.07 s: {'test_over': 6.1, 'step_over': None, 'loaded': 2187, 'jumps': [], 'left': 2053}
+       load 0.15 until 4 s: {'test_over': None, 'step_over': None, 'loaded': 2187, 'jumps': [], 'left': 2053}
+       rear sensor at 0.3 V at 8 s: {'test_over': 8.0, 'step_over': 8.2, 'loaded': 2187, 'jumps': [(8.0, 2068, 0)], 'left': 0}
+       load 0.15 at 6 s, rear 0.3 V at 8 s: {'test_over': 6.1, 'step_over': 8.2, 'loaded': 2187, 'jumps': [(8.0, 2068, 0)], 'left': 0}
+       lift of 2 s at 7 s: {'test_over': 7.1, 'step_over': None, 'loaded': 2187, 'jumps': [(9.2, 2081, 654)], 'left': 627}
+       lift of 2 s at 7 s, load kept up: {'test_over': None, 'step_over': None, 'loaded': 2187, 'jumps': [(9.2, 2081, 2188)], 'left': 2161}
+       lift of 2 s at 2 s: {'test_over': None, 'step_over': None, 'loaded': 2187, 'jumps': [(4.3, 2159, 2188)], 'left': 2161}
+       lift of 7 s at 7 s: {'test_over': 7.1, 'step_over': None, 'loaded': 2187, 'jumps': [(14.3, 2081, 2188)], 'left': 2162}
+    G1 PASS more than 5 s after the lift two or three passes of low load, or of a front lambda 0.1 off, end the sensor test; before that they do nothing
+    G2 PASS the richer aim does not end with the test: its counter runs on
+    G3 PASS the rear sensor at 0.3 V (limit 0.25) ends it at once, test over or not
+    G4 PASS counter after a second lift: 2 s long 654 (42 s left); the same with the load kept up, or within 5 s of the first, 2188; 7 s long 2188 (140 s)
+    L1 PASS logs: 225 short lifts with over 60 s of the 140 left; the step afterwards: 13 times 42 s, 212 times less, never more
+       over 42 s: 7-19 20.19/log0014.csv t=30825, lean for 0.3 s, step 51 s, 55 s of the 140 were left
+       over 42 s: 8-2 20.19c/log0006.csv t=104959, lean for 0.8 s, step 60 s, 58 s of the 140 were left
+    ALL PASS 5
+
+====================================================================================================================
+NOT CHECKED
+====================================================================================================================
+  The rear sensor is in no log, so which of the 212 shorter steps it ended and which ended by another lift is not known.
+  The step in the logs is measured in 3 s pieces from the wideband, so 42 s means 40 to 44.
+NEEDS A LOG: f32 0xFFFF43FC (rear sensor) and u16 0xFFFF7824 (what is left, 64 ms each).

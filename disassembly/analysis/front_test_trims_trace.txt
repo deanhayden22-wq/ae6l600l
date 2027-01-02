@@ -1,0 +1,36 @@
+====================================================================================================================
+THE FRONT OXYGEN SENSOR TEST IN A REAL DRIVE: HOW OFTEN, HOW LONG, AND WHAT AFC AND AFL DO IN IT  (plan row 1903, item 1791, 2027-01-02)
+====================================================================================================================
+Images: 20.19c to g, same code.  Script: scripts/trace/front_test_trims.py (134 car logs).
+Builds on: front_sensor_test_trace.txt (254), front_test_whole_trace.txt (1137), front_test_in_logs_trace.txt (1142), front_test_two_sides_trace.txt (1706).
+
+ANSWER
+  A1  How often and how long was already answered: nearly every drive of ten minutes or more (55 of 58), once it has cruised about 170 s;
+      the swinging takes about 5 s in the whole program (items 1137, 1142).                                              already done
+  A2  AFC jumps 3 % to each side and averages out over whole swings: -0.4 % against control spans, error 0.3.            observed (logs)
+  A3  Afterwards nothing is left: 1, 3 and 10 s later AFC is as near to its old value as at any other moment.            observed (logs)
+  A4  AFL: learning is paused by byte [94B1] (0x03466A, 0x03473E; afl_learning_trace.txt).                                observed (bytes, item 254)
+      The logs agree, but they prove little: AFL also moves in only 3 of 161 control spans of that length.               observed (logs)
+  A5  Logged AFL can still jump during the test.  That is the learned cell changing at 23 g/s of air, not the test.       observed (bytes, item 116)
+
+WHAT IT MEANS
+  A drive average of AFC needs no correction for the test: it is about 1 % of the cruise time and averages out.  Leaving it out matters only for
+  a short stretch or a single MAF cell with few rows.                                                                      inferred
+
+RUN
+134 files; 83 runs of the test with steady driving round them, in 53 files; 349 control spans
+change against the 3 s before: middle [one in ten under, one in ten over] | in the run, 1 s after, 3 s after, 10 s after
+   AFC test    -0.55 [-3.32 +2.92] | -0.19 [-3.48 +3.62] | +0.20 [-4.08 +3.27] | -0.34 [-3.31 +2.61]
+   AFC control +0.11 [-2.45 +2.46] | -0.01 [-3.84 +3.30] | +0.02 [-4.14 +3.56] | -0.04 [-4.22 +3.59]
+   AFL test    +0.00 [-0.71 +0.38] | +0.00 [-1.24 +0.96] | +0.00 [-1.56 +1.25] | +0.00 [-1.35 +1.46]
+   AFL control +0.00 [-0.47 +0.55] | +0.00 [-0.90 +1.28] | +0.00 [-1.11 +1.19] | +0.00 [-1.52 +1.14]
+   AFR test    +0.09 [-0.33 +0.40] | +0.03 [-0.36 +0.53] | +0.03 [-0.34 +0.44] | +0.03 [-0.30 +0.40]
+   AFR control -0.00 [-0.12 +0.17] | -0.00 [-0.17 +0.29] | +0.00 [-0.12 +0.27] | +0.00 [-0.08 +0.57]
+T1 PASS over whole swings AFC averages to within 1 % of where it was: -0.39 % against the control, error of that mean 0.29
+T2 PASS ten seconds later AFC is no further off than at any other moment
+T3 PASS airflow on one side of 23 g/s: AFL moves while the test runs in 0 of 28; control 3 of 161
+T4 PASS AFL has not moved because of the test ten seconds later
+ALL PASS 4
+
+NOT COVERED
+  Runs with a change of speed or airflow close by were left out (83 runs with steady driving round them are used).

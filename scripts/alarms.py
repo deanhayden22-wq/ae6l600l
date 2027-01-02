@@ -9,6 +9,7 @@
   lean      wideband 0.7 and more over the commanded mixture for 0.4 s, load 1.3 and more, command under 13.5, no fuel cut in the second before
   duty      wastegate duty 0 for 0.3 s with boost over 12 psi and the pedal over 60 % (boost switched off, code P0108 or the boost limit, item 358)
   hot       coolant over 225 F for 5 s
+  injectors open 100 % of the time or more, rpm x pulse / 1200, in any row (item 1611)
 Each hit is one line: file, time, what, and rpm, load, pedal.  Logs are only read.
 """
 import csv, glob, os, sys
@@ -27,7 +28,7 @@ def scan(f):
             except (KeyError, TypeError, ValueError): continue
             L = m * 60 / max(r, 1); b = p - at; cut = t if ip < .1 else cut; gap = last is not None and not 0 <= t - last < .5; last = t
             T = {'boost': (b > 20, .5, b), 'knock': (fb <= -2.8 or fl <= -2 and L >= 1, 0, min(fb, fl)), 'learning': (ia < 1, .3, ia), 'lean': (w - c >= .7 and L >= 1.3 and 9 < c < 13.5 and (cut is None or t - cut > 1), .4, w - c),
-                 'duty': (d == 0 and b > 12 and a > 60, .3, b), 'hot': (e > 225, 5, e)}
+                 'duty': (d == 0 and b > 12 and a > 60, .3, b), 'hot': (e > 225, 5, e), 'injectors': (r * ip >= 120000, 0, r * ip / 1200)}
             for k, (hit, need, v) in T.items():
                 if k in on and (gap or not hit):
                     x = on.pop(k)

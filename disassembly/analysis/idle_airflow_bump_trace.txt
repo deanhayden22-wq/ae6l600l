@@ -1,0 +1,41 @@
+====================================================================================================================
+WHY DOES THE IDLE AIRFLOW READ DIFFERENTLY WITH THE AIR CONDITIONING ON?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 106 row 1302, corrections item 1302)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Method         : the airflow curve of each tune set against the stock curve and against a smooth curve through itself, then held against the fuel trim of 2 s steady stretches, at idle and, separately, while driving slowly. No ROM code was decoded for this row; the curve is read from the bins through scripts/defs.py.
+Builds on      : items 1258, 1263, 1268
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+MOSTLY THE SHAPE OF THE TUNE'S OWN AIRFLOW CURVE. The air conditioning only moves the idle to another part of it.
+  1. WHERE IDLE SITS: 1.256 V with the air conditioning off, 1.393 V with it on. Averaged over all idle stretches the tune's curve is 1.2 % over stock in the first state and 5.4 % over in the second. Too much air read means too much fuel, and closed loop takes it back.
+  2. SIZE: in the 7 logs with both states the trim is 6.8 % lower with it on; the curve asks for 5.7 %. Log by log seen and asked differ by 0.0 to 2.7 points.
+  3. TESTED WHERE NO IDLE ROW IS USED: 342 stretches of slow driving. The trim falls where the curve stands over stock, slope -0.62 (-1 would explain it all), 21 % of the scatter explained. Shift the curve by 0.08 V either way and it explains 3 % or nothing, so it is the place of the humps that counts.
+  4. THE HUMPS: against stock +8 % at 1.36 V, +16 % at 1.48 V, +11 % at 1.59 V, with lower cells between (+2 % at 1.30, +7 % at 1.55).
+LEFT: about 1 point of the 6.8 on average, not explained.
+WHAT DID NOT FIT: a cubic through the tune's own curve as yardstick asks for only 0.8 % at idle, though it also finds the humps while driving (18 %). So the result rests on the stock curve having the right shape for this sensor and pipe.
+THE CHANGE IN 20.19c (1.39 V cell from 5.60 to 5.43 g/s) points the right way, -7.0 % before and -1.9 % after, but that is one log each and proves nothing.
+SAME IN ALL TUNES from 20.18a to 20.19g apart from that one cell, and in the rebuilt 20.19g on main.
+FOR THE TUNE: a smoother curve from 1.2 to 1.8 V would even out the trim. Not worked out here as a proposal.
+
+====================================================================================================================
+OBSERVED: what the check scripts printed
+====================================================================================================================
+--- scripts/trace/idle_airflow_bump.py
+         volts, stock, 20.19b, 20.19e, 20.19g, 20.19e over smooth %: 1.18 2.98 2.88 2.88 2.88 -0.3; 1.22 3.38 3.51 3.51 3.51 +5.9; 1.28 4.00 4.00 4.00 4.00 -0.6; 1.30 4.24 4.33 4.33 4.33 +0.6; 1.36 4.94 5.34 5.34 5.34 +3.8; 1.39 5.34 5.60 5.43 5.43 -3.4; 1.45 6.09 6.44 6.44 6.44 -1.2; 1.48 6.51 7.58 7.58 7.58 +7.8; 1.55 7.57 8.11 8.11 8.11 -1.8; 1.59 8.35 9.27 9.27 9.27 +1.2; 1.64 9.22 9.96 9.96 9.96 -2.1; 1.68 9.98 11.08 11.08 11.08 +0.4; 1.75 11.33 11.89 11.89 11.89 -5.4
+    B1 PASS mean over all idle stretches: off 1.256 V, the tune's curve +1.2 % over stock, +1.7 % over its own smooth curve; on 1.393 V, the tune's curve +5.4 % over stock, +0.0 % over its own smooth curve
+         12-9 20.19e log0004: seen -6.8 %, bump over smooth asks -1.7, over stock -6.1
+         7-17 2 20.18a log0002: seen -9.0 %, bump over smooth asks -2.4, over stock -6.5
+         7-19 20.19 log0014: seen -5.6 %, bump over smooth asks -0.5, over stock -5.6
+         7-26 20.19b log0003: seen -7.0 %, bump over smooth asks +2.3, over stock -4.3
+         8-14 weekend 20.19c log0007: seen -4.7 %, bump over smooth asks +0.4, over stock -4.9
+         8-14 weekend 20.19c log0009: seen -7.6 %, bump over smooth asks -1.7, over stock -5.8
+         8-2 20.19c log0005: seen -6.7 %, bump over smooth asks -2.1, over stock -6.4
+    B2 PASS 7 logs: seen -6.8 %, the bump over the smooth curve asks -0.8, over stock -5.7
+         moving, 342 stretches, bump over stock: slope -0.62, explains 21 %; moved by -0.08 / +0.08 V 3 / 0 %
+         moving, 342 stretches, bump over smooth: slope -0.70, explains 18 %; moved by -0.08 / +0.08 V 11 / 2 %
+    B3 PASS table above
+    B4 PASS at 1.385 V and more, air conditioning on, less off: before -7.0 % (1 logs), after -1.9 % (1 logs)
+    ALL PASS 4

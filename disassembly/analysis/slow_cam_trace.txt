@@ -1,0 +1,91 @@
+====================================================================================================================
+A CAM THAT MOVES, BUT SLOWLY: NO CODE UNTIL IT HARDLY MOVES AT ALL; THE 1.5 S DROP-OUT COMES FIRST
+====================================================================================================================
+Date           : 2027-01-02 (batch 108, row 1724, corrections item 1730)
+Reference      : rom/AE5L600L 20g rev 20.19g.bin   md5 ac54adbcb94a9838965a1d47be353668
+Method         : scripts/trace/slow_cam.py (5 checks, ALL PASS): "program" = the whole program with a cam model whose top speed is turned down;
+                 "drives" = 105 logged drives through a model of the code monitor with such a cam; "car" = the cam angle the car logged.
+Builds on      : items 140 (drop-out), 204 (code monitor), 764 and 1603 (stuck cam), 912 (how this car's cam follows)
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1724): how slow may a cam be before P0011 / P0021 comes, and does the 1.5 s drop-out of item 140 show first?
+
+SHORT ANSWER: The drop-out comes first, and the code practically never comes.  A healthy cam rises at 48 to 84 degrees per second in every log.
+   5 degrees per second   nothing: no code, no drop-out.  A rise to 27 degrees takes 5 s in place of 0.7 s
+   2 and less             drop-out on a long pull on boost (11.5 s after the start of the pull), no code
+   0.5                    drop-out also at steady light cruise; still no code in 42 hours of driving
+   0.3                    code after 31 s at one steady point on boost; hardly ever met on the road
+   0.15                   code in most drives, but only when the cam still goes back quickly
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+  The drop-out watch 0x061652 looks at the valve duty: over 56 % (0x0D9F90) or under 18 % (0x0D9F94) for 438 passes (0x0D9E6A) in a row sets [9128].
+
+061690: D240  mov.l @(0x061794),r2          ; = 0x000D9F90 CAL
+061694: FE85  fcmp/gt fr8,fr14
+061696: 8909  bt 0x0616AC
+0616C6: D538  mov.l @(0x0617A8),r5          ; = 0x000D9E6A CAL
+0616CA: 3022  cmp/hs r2,r0
+0616D2: 2120  mov.b r2,@r1
+
+  Whole program, one steady point after idle:
+    whole program: (program, (rpm, load), degrees per second) | target | s until within 2 degrees | drop-outs at s | codes at s
+       20.19g (3600.0, 2.2) 150.0 | 26.9 0.7 [] []
+       20.19g (3600.0, 2.2) 5.0 | 26.9 5.02 [] []
+       20.19g (3600.0, 2.2) 3.0 | 26.9 8.34 [] []
+       20.19g (3600.0, 2.2) 2.0 | 26.9 14.98 [11.5] []
+       20.19g (3600.0, 2.2) 1.0 | 26.9 27.42 [11.5] []
+       20.19g (3600.0, 2.2) 0.3 | 26.9 None [11.5] [('P0011', 31), ('P0021', 31)]
+       20.19g (1900.0, 0.55) 2.0 | 18.0 8.04 [] []
+       20.19g (1900.0, 0.55) 0.5 | 18.0 34.54 [11.5] []
+    P1 PASS drop-out only at 2 degrees per second or less on boost, 0.5 at light cruise
+    P2 PASS the code comes only at 0.3 degrees per second
+
+  The car's own drives with a slow cam behind the map of 20.19g ("forward" = slow to advance only, back at 20 degrees per second):
+    105 logs, 42.2 h; 33 of them over 20 minutes warm
+    slow, degrees per second | logs with a code, of those over 20 minutes | first code after min, middle | drop-outs, logs with one | pedal down and over 3 degrees short, % of the time
+       both ways    150 |   0 of 105,  0 of 33 |   0.0 |     0,   0 |   0.3
+       both ways     10 |   0 of 105,  0 of 33 |   0.0 |     0,   0 |   5.3
+       both ways      5 |   0 of 105,  0 of 33 |   0.0 |     0,   0 |   7.9
+       both ways      3 |   0 of 105,  0 of 33 |   0.0 |     0,   0 |  10.1
+       both ways      2 |   0 of 105,  0 of 33 |   0.0 |     0,   0 |  11.7
+       both ways      1 |   0 of 105,  0 of 33 |   0.0 |    87,  47 |  14.4
+       both ways    0.5 |   0 of 105,  0 of 33 |   0.0 |   243,  84 |  17.3
+       both ways   0.15 |   1 of 105,  0 of 33 |   7.6 |   513, 100 |  24.4
+       forward      150 |   0 of 105,  0 of 33 |   0.0 |     0,   0 |   0.3
+       forward       10 |   0 of 105,  0 of 33 |   0.0 |     0,   0 |   6.5
+       forward        5 |   0 of 105,  0 of 33 |   0.0 |     0,   0 |  12.5
+       forward        3 |   0 of 105,  0 of 33 |   0.0 |     0,   0 |  19.1
+       forward        2 |   0 of 105,  0 of 33 |   0.0 |     1,   1 |  25.1
+       forward        1 |   0 of 105,  0 of 33 |   0.0 |  1461,  96 |  40.9
+       forward      0.5 |   0 of 105,  0 of 33 |   0.0 |  1883, 100 |  47.7
+       forward     0.15 |  75 of 105, 32 of 33 |   5.4 |  1902, 100 |  54.5
+    D1 PASS no code in any log down to 0.5 degrees per second
+    D2 PASS no drop-out at 5 degrees per second or more
+
+  The car as it is:
+    car, 20.19c: 29 logs; pedal down and over 3 degrees short: 5.7 % of the rows, per log 2.7 to 12.6; longest time short 4.5 s; fastest rise in a log, degrees per second: 48 to 84
+    car, 20.19e: 15 logs; pedal down and over 3 degrees short: 3.3 % of the rows, per log 1.6 to 11.7; longest time short 3.0 s; fastest rise in a log, degrees per second: 48 to 80
+    car, 20.19f: 2 logs; pedal down and over 3 degrees short: 2.1 % of the rows, per log 1.2 to 2.9; longest time short 1.2 s; fastest rise in a log, degrees per second: 68 to 68
+    L1 PASS in every log the cam rises at over 40 degrees per second at least once
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+  * Why no code: the monitor judges only while the target stands still, and it wants 16.93 degrees of gap on average over 20 s.  A cam at 0.5 degrees per
+    second closes that much in about half a minute, and the pedal seldom stays still that long.
+  * In between, from 40 down to about 2 degrees per second, nothing in the program says that the cam is slow.  Only the logged angle does.
+  * The sign to look for: the fastest rise of the logged cam angle in a drive.  Under about 20 degrees per second in a drive with normal pedal use means
+    the cam is slow (inferred: this car never went under 48).  "How often is it 3 degrees short" does not separate well: 1 to 13 % in healthy drives.
+  * What the driver loses: the cam angle after each tip-in and shift, so some torque low down.  Fuel and timing do not look at the cam (items 611, 612).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+  * The cam is a model: one top speed, no delay, no dependence on oil temperature or engine speed.
+  * In the drives the drop-out is put at 11.5 s short, as the whole program does it on boost; its own start value differs with the learned duty.
+  * The log holds one of the two cams (item 204).  The other one being slow shows only through the drop-out, which takes both to 0
+    (item 1723); a speed between about 2 and 40 degrees per second would not be seen for that one.

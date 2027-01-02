@@ -1,0 +1,61 @@
+====================================================================================================================
+THE SYSTEM LAYER READ BLIND: START-UP, TASKS, DRIVERS, FLASH (0x000000 TO 0x00FFFF)
+====================================================================================================================
+Date           : 2027-01-02 (Batch 103 row 970, corrections item 1705)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 118 functions of 60 instructions or more, read by four readers who had only the listing and the ROM numbers; then compared with label and trace.
+                 Points with a check number were run in the emulator; the others were only read
+Builds on      : items 107, 114, 120, 156, 217, 233, 303, 336, 364, 365, 377, 379, 398, 399
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 970): do the functions of the system layer do what their labels say?
+
+109 OF 118 AGREE.  Four had a wrong sentence, five were thin.  NO NUMBER IN THE TUNE MOVES.  Left out on purpose: six functions of the access-lock code and 0x001DE0.
+
+WRONG
+  0x00D658  THROTTLE PLATE SENSORS.  A reading outside the limits is held back only twice in a row; from the third pass on the bad reading is used [Q1].  The label said
+            bad readings are never stored.  The fault code, not this filter, is what protects against a lasting fault.
+  0x00157A  Flash loader, following frame: 0 = message complete, -2 = more to come, 1 = wrong order [Q4].  The label had 0 and -2 the wrong way round.
+  0x004826  Prepares two A/D converters for a triggered reading [Q3].  It was called a serial speed set-up.  Nothing calls it.
+  0x006642  Reads one of six event counters, 255 when it has overflowed [Q2].  It was called a timer pin read.  Nothing calls it.
+
+THIN, COMPLETED
+  0x00E2FC  The 1 ms task also drives the slow output (port 0xFFFFF76C bit 0, period 262 ms; item 399: rear sensor heater, inferred) [Q9].
+  0x00C3DA  A marked cam oil valve gets 3 passes at 9.36 % and 3 at 95 % in turn, five times, then its normal duty again [Q5].  Nothing found sets the mark (item 440).
+  0x009F72  A pulse that would begin inside the running one is joined to it; one that begins later waits for its end [Q10].
+  0x007368  It also runs the tooth decoder 0x0073F2, on every tooth (read).
+  0x000344  Third answer: -1 = a message was overwritten; the next call takes the one that is there (read).
+
+LOOKED WRONG, IS RIGHT
+  0x0068E0  One reader took it for "chip not selected".  It raises the select line; 0x006828 drops it after the command [Q8].
+
+WORTH KNOWING (behaviour of the original code, nothing to change)
+  0x00AA4C  A knock window that is still waiting to open at the read step is read all the same [Q6].  The window opens 20 degrees after the arm and the read comes 150 degrees
+            after it, so this does not happen in normal running (inferred from item 156).
+  0x00B8A8  One timer more than 14 counts out of step, seen once, stops the program [Q7]; the watchdog then restarts it (item 365).
+  Waits without a time limit: the A/D converters (0x0040D4, 0x004912), the network units (0x00B368), the serial link of the driver chips (0x00CC80) and the timer outputs at
+            start-up.  A dead part inside the processor hangs the program there; a restart by the watchdog is likely but was not run.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_system_layer.py)
+====================================================================================================================
+    Q1 PASS plate reading [44B4] for raw 20000, then 4 x 65000 (over the limit), 20000, 2 x 65000, 20000: [38.1, 38.1, 38.1, 124.0, 124.0, 38.1, 38.1, 38.1, 38.1]
+    Q2 PASS counters 10..15, no mark / own mark / only the other marks: ([10, 11, 12, 13, 14, 15], [255, 255, 255, 255, 255, 255], 12)
+    Q3 PASS registers written: ['0xf72e', '0xf76e', '0xf818', '0xf819', '0xf838', '0xf839']; last mode bytes 0xb 0x4b
+    Q4 PASS answer: {'13 of 13 bytes': 0, '13 of 20 bytes': -2, 'frame 2 after 0': 1}
+    Q5 PASS [duty, passes]: [[0.95, 3], [0.0936, 3], [0.95, 3], [0.0936, 3], [0.95, 3], [0.0936, 3], [0.95, 3], [0.0936, 3], [0.95, 3], [0.0936, 3], [0.3, 30]]
+    Q6 PASS (state, cylinder, volts) after it, by state before: {4: (2, 2, 2.5), 3: (2, 2, 2.5), 2: (2, 255, -1.0)}
+    Q7 PASS timer 0xF600 this many counts off, once: {0: ('goes on', []), 14: ('goes on', []), 15: ('stops', [(24576, '0xf600')]), -14: ('goes on', []), -15: ('stops', [(24576, '0xf600')])}
+    Q8 PASS port 0xFFFFF76C bit 2 after 0x0068E0 and after the whole command: 4, 0
+    Q9 PASS {'period, ms': 262, 'share on at 0.5': 0.5, 'ms on after the off mark, duty 0.5': 92, 'the same, duty 1.0': 1700}
+    Q10 PASS (counts left, waiting mark): {'idle': (1000, 0), 'runs 500 more, next at once': (1000, 0), 'runs 500 more, next in 30 deg': (500, 1)}
+    ALL PASS 10
+
+====================================================================================================================
+NOT CHECKED
+====================================================================================================================
+  Chip register roles come from the processor manual, partly from memory.  The flash loader's own range checks were read, not run.
+  The emulator stands in for the two bit-set helpers 0x00E6E4 and 0x00E6C4, which write the status register.

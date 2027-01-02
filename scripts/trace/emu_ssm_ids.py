@@ -52,6 +52,25 @@ def scan():
 def label():
     t = open('disassembly/ghidra/ImportAE5L600L.java').read()
     return {a[-4:].upper(): n for a, n in re.findall(r'labelComment\(0x(FFFF[0-9A-Fa-f]{4})L?, "([^"]+)"', t)}
+def reverse(num, flag):
+    """RAM cell -> [(id, 'number' / 'high' / 'low' / bit number, measured step and offset or switch sense)], item 1604"""
+    out = {}
+    for i, seen, c, o in num:
+        part = {0x12: 'high', 0x34: 'low'}.get(o, 'number') if c and c[0] == 16 else 'number' if len(seen) == 1 else 'several'
+        for p, n in seen: out.setdefault(p, []).append((i, part, measured(i, seen, c, o), n))
+    for i, b in flag:
+        for k, (cell, sense) in b.items(): out.setdefault(int(cell, 16), []).append((i, k, sense, 1))
+    return out
+def how(x):
+    i, part, c, n = x
+    if isinstance(part, int): return f'`0x{i:03X}` bit {part}' + (' (inverted)' if c == 'inverted' else '')
+    if part == 'several': return f'`0x{i:03X}` (made from several cells)'
+    if not isinstance(part, str) or part.startswith('0x'): return f'`0x{i:03X}` (several bits)'
+    return f'`0x{i:03X}`' + {'high': ' high byte', 'low': ' low byte'}.get(part, '') + (f', step {c[1]:.4g}' if c else ', the byte itself' if n == 1 else ', part of it')
+def wanted(rev):
+    """channels of the car-log list that have an id: (group, cell, channel, bytes by address, ids)"""
+    import car_log_groups as K
+    return [(g[0], r[0], r[2], K.SIZE[r[1]], rev[r[0]]) for g in K.G for r in g[3] if r[0] in rev], sum(len(g[3]) for g in K.G)
 def doc(num, flag, const):
     N = label(); nm = lambda c: N.get(c, '')
     L = ['# Standard logger ids of this ROM', '', 'Made by `scripts/trace/emu_ssm_ids.py --write` from the ROM code itself (corrections item 400). ROM 20.19c; same table in stock and 20.19e.', '',
@@ -64,6 +83,11 @@ def doc(num, flag, const):
     L += ['', '## Switches: one id, up to eight bits', '', '"inverted" = the bit is 0 when the cell is 1.', '', '| Id | Bits |', '|---|---|']
     for i, b in flag: L.append(f'| `0x{i:03X}` | ' + ', '.join(f'bit {k}: `[{c}]`{" " + nm(c) if nm(c) else ""}{" (inverted)" if s == "inverted" else ""}' for k, (c, s) in sorted(b.items(), key=lambda x: str(x[0]))) + ' |')
     rng = lambda t: ', '.join(f'`0x{i:03X}`' for i in range(848) if T[i] == t)
+    R = reverse(num, flag); W, total = wanted(R)
+    L += ['', '## Is there an id for this cell?', '', f'The same list turned round: {len(R)} RAM cells have an id. A cell that is not here needs its RAM address (item 1604).', '', '| RAM cell | Project label | Ids |', '|---|---|---|']
+    for p in sorted(R): L.append(f'| `[{p:04X}]` | {nm(f"{p:04X}")} | ' + '; '.join(map(how, R[p])) + ' |')
+    L += ['', '## Channels of the car-log list that have an id', '', f'{len(W)} of the {total} channels in `docs/car-log-list.md`. The other {total - len(W)} can only be read by RAM address.', '', '| Group | Channel | RAM cell | Bytes by address | Ids |', '|---|---|---|---|---|']
+    L += [f'| {g} | {c} | `[{p:04X}]` | {b} | {"; ".join(map(how, x))} |' for g, p, c, b, x in W]
     L += ['', '## Trouble codes, eight per id', '', f'This drive: {rng(THISDRIVE)}', '', f'Stored: {rng(STORED)}', '', '## Ids that always send the same byte', '', 'Of no use in a log. The value is what the ROM sends with all RAM at 0.', '',
           ', '.join(f'`0x{i:03X}` = {v}' for i, v in const), '', f'All other ids below `0x350` ({sum(t in EMPTY for t in T)} of 848) are empty.', '']
     return '\n'.join(L)
@@ -79,6 +103,18 @@ if __name__ == '__main__':
     cheap = {k: D[k] for k in (0x1C, 0x3B, 0x3C, 0x3E, 0x3F, 0xD0, 0xFA)}
     report('I4', cheap[0xFA][0] == '8D4C' and cheap[0x3B][0] == '8354' and cheap[0xD0][0] == '7904', f'one-byte ids for values so far read as four-byte RAM: {cheap}')
     F = dict(flag); report('I5', F[0x121][7][0] == '65D0' and F[0x121][3][0] == '5FC4' and F[0x62][7][0] == '65AC' and F[0x196][7][0] == 'AD44', f'clutch, brake (0x121): {F[0x121]}; neutral, pedal released (0x062): {F[0x62]}; lamp (0x196): {F[0x196]}')
+    V = reverse(num, flag); bad = []; tried = 0; fb = lambda v: struct.unpack('>I', struct.pack('>f', v))[0]
+    for p, xs in V.items():                                 # drive each cell by hand and read the id back through the real conversion
+        for i, part, c, n in xs:
+            if part == 'number' and c and c[0] == 8 and n == 4:
+                tried += 1; r = run(i, {(p, 4): fb(c[2] + 100.5 * c[1])}, stub=False)[0]
+                if r not in (100, 101): bad.append((hex(i), f'{p:04X}', r))
+            elif part == 'number' and c is None and n == 1:
+                tried += 1; a, b = (run(i, {(p, 1): v}, stub=False)[0] for v in (0, 77))
+                if a == b: bad.append((hex(i), f'{p:04X}', a, b))
+    report('I7', not bad, f'list by RAM cell: {len(V)} cells; {tried} single-cell ids read back after the cell was set, wrong: {bad}')
+    W, total = wanted(V); gone = [x for x in ('63F8', '679C', '8558', '81F0', '5CA4', '7FBC', '7C3C', '90A8') if int(x, 16) in V]
+    report('I8', not gone and len(W) > 0, f'{len(W)} of {total} car-log channels have an id: {[(g, c) for g, _, c, _, _ in W]}; the map load, map rpm, torque, knock threshold, boost target, cold-start retard, tip-in and cruise weight have none')
     try: same = open('docs/ssm-ids.md').read().split('## ')[1:] == text.split('## ')[1:]
     except OSError: same = False
     report('I6', same, 'docs/ssm-ids.md matches this measurement')

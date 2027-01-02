@@ -1,0 +1,156 @@
+====================================================================================================================
+Item 1760 (plan row 1822). The key switched off and on again while the car rolls in gear
+====================================================================================================================
+Date           : 2027-01-02 (Batch 110 row 1822, corrections item 1760)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, one case
+Method         : whole program with engine speed and road speed given from outside (the wheels turn the engine); key bit, shutdown and restart run free;
+                 scripts/trace/key_off_while_rolling.py (6 checks, all PASS; about 1 minute).  Decoded again here: 0x022CB6, 0x03B7C4, 0x03EB8C, 0x05AB44.
+Builds on      : items 241, 246, 261, 269, 389, 477, 1128
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+  KEY OFF   fuel stops 24 ms later (second pass of 0x03B7C4), the plate goes to its closed position at once, spark stops after 0.54 s (16 passes of 0x03EB8C).
+            After 3 s the plate opens again for the key-off tests (items 246, 261).  Without fuel that only means less engine braking.
+  BACK WITHIN ABOUT 0.2 s   nothing else happens.  Fuel is back 13 to 28 ms after the key.
+  BACK LATER   the shutdown has begun (six passes of 32 ms, [8E98] = 1).  The ECU does not go on from there: it restarts itself (event 3, item 269), at any road speed.
+            The new start holds fuel and spark for another 0.2 s: word [2220] = 25 passes of 8 ms, set because [3670] = 1 (the key has been off).
+            Then pedal, plate and timing are as before within 1 s.  The mixture is that of a hot start: injector pulse 12 % longer after 1 s, 33 to 36 % after 5 s.
+            No code is set by it.  Learned fuel, IAM and knock values stay (item 389).
+  STOCK     the same.
+
+NOT COVERED
+  How long the restart itself takes: the watchdog time and the first 4 KB of start code are not in this model.  Finding the crank position again takes up to two turns more (60 ms at 2000 rpm).
+  So the real gap is 0.2 s plus those two.  Whether the codes of that drive survive was not run: 0x05ADF4 calls the key-off code routine first, but [366C] stays 0 (unfinished key-off).
+  Model choices: start hold [6620] = 0 as with a learned closed stop (item 241); the processor's self-test 0x058594 answers "passed" (it fails only in the fast emulator, and two failures
+  in a row would store P0606); the crank pulse clears [415C] as soon as the gate [4172] allows it.
+  Not a thing to try on the road: with the key off the steering can lock.
+
+====================================================================================================================
+OUTPUT OF THE RUN (some lines left out)
+====================================================================================================================
+  ## 20.19c 2000.0 50.0 60 0 | running {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+     after key off, ms: {'fuel cut': 24} | (ms, plate asked, plate) (20, 12.4, 13.3)
+     at key on {'cut': 15, 'why': 1, 'spark': 0, 'pulse': 0, 'timing': 27.7, 'want': 12.4, 'plate': 12.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0} goes on {'0x366c': 0, '0x366e': 0, '0x3670': 0, '0x3474': 1, '0x212c': 0, '0x2504': 0}
+     after key on, ms: {'spark on': 1, 'not stalled': 1, 'injectors on': 13}
+        100 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        200 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        220 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        300 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        500 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        1000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        2000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        5000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+     codes ['P0138', 'P2089', 'P2093'] 
+  ## 20.19c 2000.0 50.0 150 0 | running {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+     after key off, ms: {'fuel cut': 24} | (ms, plate asked, plate) (20, 12.4, 13.3) (100, 12.4, 12.4)
+     at key on {'cut': 15, 'why': 1, 'spark': 0, 'pulse': 0, 'timing': 27.7, 'want': 12.4, 'plate': 12.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0} goes on {'0x366c': 0, '0x366e': 0, '0x3670': 0, '0x3474': 1, '0x212c': 0, '0x2504': 0}
+     after key on, ms: {'spark on': 1, 'not stalled': 1, 'injectors on': 28}
+        100 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        200 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        220 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        300 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        500 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        1000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        2000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        5000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+     codes ['P0138', 'P2089', 'P2093'] 
+  ## 20.19c 2000.0 50.0 250 0 | running {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+     after key off, ms: {'fuel cut': 24, 'shutdown': 216} | (ms, plate asked, plate) (20, 12.4, 13.3) (100, 12.4, 12.4) (200, 12.4, 12.4)
+     at key on {'cut': 15, 'why': 1, 'spark': 0, 'pulse': 0, 'timing': 27.7, 'want': 12.4, 'plate': 12.4, 'gate': 0, 'st': 1, 'stall': 0, 'stopped': 0} RESTART {'0x366c': 0, '0x366e': 0, '0x3670': 1, '0x3474': 1, '0x212c': 0, '0x2504': 0}
+     after key on, ms: {'injectors on lost at': 202, 'spark on lost at': 202, 'not stalled lost at': 190, 'injectors on': 203, 'spark on': 203, 'not stalled': 213}
+        100 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 1976, 'timing': 21.4, 'want': 26.4, 'plate': 26.4, 'gate': 1, 'st': 0, 'stall': 1, 'stopped': 0}
+        200 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2089, 'timing': 23.0, 'want': 26.4, 'plate': 26.4, 'gate': 1, 'st': 0, 'stall': 1, 'stopped': 0}
+        220 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2089, 'timing': 23.2, 'want': 26.4, 'plate': 26.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        300 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2242, 'timing': 24.4, 'want': 26.4, 'plate': 26.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        500 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2584, 'timing': 27.5, 'want': 26.4, 'plate': 26.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        1000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2700, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        2000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2687, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        5000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 3248, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+     codes [] 
+  ## 20.19c 2000.0 50.0 1000 0 | running {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+     after key off, ms: {'fuel cut': 24, 'shutdown': 216, 'spark off': 536} | (ms, plate asked, plate) (20, 12.4, 13.3) (100, 12.4, 12.4) (200, 12.4, 12.4) (400, 12.4, 12.4) (600, 12.4, 12.4) (1000, 12.4, 12.4)
+     at key on {'cut': 15, 'why': 1, 'spark': 1, 'pulse': 0, 'timing': 27.7, 'want': 12.4, 'plate': 12.4, 'gate': 0, 'st': 1, 'stall': 0, 'stopped': 0} RESTART {'0x366c': 0, '0x366e': 0, '0x3670': 1, '0x3474': 1, '0x212c': 0, '0x2504': 0}
+     after key on, ms: {'spark on lost at': 204, 'not stalled lost at': 200, 'injectors on lost at': 204, 'injectors on': 205, 'spark on': 205, 'not stalled': 213}
+        100 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2083, 'timing': 21.3, 'want': 26.4, 'plate': 26.4, 'gate': 1, 'st': 0, 'stall': 1, 'stopped': 1}
+        200 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 1971, 'timing': 23.0, 'want': 26.4, 'plate': 26.4, 'gate': 1, 'st': 0, 'stall': 1, 'stopped': 1}
+        220 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2083, 'timing': 23.2, 'want': 26.4, 'plate': 26.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        300 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2226, 'timing': 24.3, 'want': 26.4, 'plate': 26.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        500 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2565, 'timing': 27.5, 'want': 26.4, 'plate': 26.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        1000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2682, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        2000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2668, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        5000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 3223, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+     codes [] 
+  ## 20.19c 2000.0 50.0 5000 0 | running {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+     after key off, ms: {'fuel cut': 24, 'shutdown': 216, 'spark off': 536} | (ms, plate asked, plate) (20, 12.4, 13.3) (100, 12.4, 12.4) (200, 12.4, 12.4) (400, 12.4, 12.4) (600, 12.4, 12.4) (1000, 12.4, 12.4) (2000, 12.4, 12.4) (3000, 26.9, 14.4) (4000, 26.9, 26.9) (5000, 17.4, 25.0)
+     at key on {'cut': 15, 'why': 1, 'spark': 1, 'pulse': 0, 'timing': 27.7, 'want': 17.4, 'plate': 25.0, 'gate': 0, 'st': 1, 'stall': 0, 'stopped': 0} RESTART {'0x366c': 0, '0x366e': 0, '0x3670': 1, '0x3474': 1, '0x212c': 0, '0x2504': 0}
+     after key on, ms: {'spark on lost at': 204, 'not stalled lost at': 192, 'injectors on lost at': 204, 'not stalled': 203, 'injectors on': 205, 'spark on': 205}
+        100 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 1816, 'timing': 21.5, 'want': 26.4, 'plate': 26.4, 'gate': 1, 'st': 0, 'stall': 0, 'stopped': 1}
+        200 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 1931, 'timing': 22.9, 'want': 26.4, 'plate': 26.4, 'gate': 1, 'st': 0, 'stall': 1, 'stopped': 1}
+        220 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 1898, 'timing': 23.4, 'want': 26.4, 'plate': 26.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        300 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2230, 'timing': 24.4, 'want': 26.4, 'plate': 26.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        500 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2550, 'timing': 27.3, 'want': 26.4, 'plate': 26.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        1000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2681, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        2000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2668, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        5000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 3223, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+     codes [] 
+  ## 20.19c 2000.0 50.0 9000 0 | running {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+     after key off, ms: {'fuel cut': 24, 'shutdown': 216, 'spark off': 536} | (ms, plate asked, plate) (20, 12.4, 13.3) (100, 12.4, 12.4) (200, 12.4, 12.4) (400, 12.4, 12.4) (600, 12.4, 12.4) (1000, 12.4, 12.4) (2000, 12.4, 12.4) (3000, 26.9, 14.4) (4000, 26.9, 26.9) (5000, 17.4, 25.0) (6000, 25.4, 25.4) (7000, 20.4, 20.4) (8000, 
+     at key on {'cut': 15, 'why': 1, 'spark': 1, 'pulse': 0, 'timing': 27.7, 'want': 20.4, 'plate': 20.4, 'gate': 0, 'st': 1, 'stall': 0, 'stopped': 0} RESTART {'0x366c': 0, '0x366e': 0, '0x3670': 1, '0x3474': 1, '0x212c': 0, '0x2504': 0}
+     after key on, ms: {'spark on lost at': 204, 'injectors on lost at': 204, 'not stalled lost at': 200, 'injectors on': 205, 'spark on': 205, 'not stalled': 208}
+        100 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2089, 'timing': 21.2, 'want': 26.4, 'plate': 26.4, 'gate': 1, 'st': 0, 'stall': 1, 'stopped': 1}
+        200 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 1919, 'timing': 23.0, 'want': 26.4, 'plate': 26.4, 'gate': 1, 'st': 0, 'stall': 1, 'stopped': 1}
+        220 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 1931, 'timing': 23.1, 'want': 26.4, 'plate': 26.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        300 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2284, 'timing': 24.6, 'want': 26.4, 'plate': 26.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        500 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2565, 'timing': 27.4, 'want': 26.4, 'plate': 26.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        1000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2682, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        2000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2668, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        5000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 3223, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+     codes [] 
+  ## 20.19c 2000.0 50.0 1000 2.0 | running {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2419, 'timing': 27.7, 'want': 26.9, 'plate': 26.9, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+     after key off, ms: {'fuel cut': 24, 'shutdown': 216, 'spark off': 536} | (ms, plate asked, plate) (20, 12.4, 13.3) (100, 12.4, 12.4) (200, 12.4, 12.4) (400, 12.4, 12.4) (600, 12.4, 12.4) (1000, 12.4, 12.4)
+     at key on {'cut': 15, 'why': 1, 'spark': 1, 'pulse': 0, 'timing': 27.7, 'want': 12.4, 'plate': 12.4, 'gate': 0, 'st': 1, 'stall': 0, 'stopped': 0} RESTART {'0x366c': 0, '0x366e': 0, '0x3670': 1, '0x3474': 1, '0x212c': 0, '0x2504': 0}
+     after key on, ms: {'spark on lost at': 204, 'not stalled lost at': 200, 'injectors on lost at': 204, 'injectors on': 205, 'spark on': 205, 'not stalled': 213}
+        100 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2140, 'timing': 21.3, 'want': 40.8, 'plate': 38.6, 'gate': 1, 'st': 0, 'stall': 1, 'stopped': 1}
+        200 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 1971, 'timing': 23.0, 'want': 40.8, 'plate': 40.8, 'gate': 1, 'st': 0, 'stall': 1, 'stopped': 1}
+        220 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2140, 'timing': 23.2, 'want': 40.8, 'plate': 40.8, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        300 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2665, 'timing': 24.2, 'want': 40.8, 'plate': 40.8, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        500 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 3485, 'timing': 25.5, 'want': 40.8, 'plate': 40.8, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        1000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 3785, 'timing': 24.0, 'want': 41.3, 'plate': 41.3, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        2000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 3770, 'timing': 23.9, 'want': 41.3, 'plate': 41.3, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        5000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 4602, 'timing': 23.9, 'want': 41.3, 'plate': 41.3, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+     codes [] 
+  ## stock 2000.0 50.0 1000 0 | running {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2420, 'timing': 45.0, 'want': 27.6, 'plate': 27.6, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+     after key off, ms: {'fuel cut': 24, 'shutdown': 216, 'spark off': 536} | (ms, plate asked, plate) (20, 12.4, 13.4) (100, 12.4, 12.4) (200, 12.4, 12.4) (400, 12.4, 12.4) (600, 12.4, 12.4) (1000, 12.4, 12.4)
+     at key on {'cut': 15, 'why': 1, 'spark': 1, 'pulse': 0, 'timing': 45.0, 'want': 12.4, 'plate': 12.4, 'gate': 0, 'st': 1, 'stall': 0, 'stopped': 0} RESTART {'0x366c': 0, '0x366e': 0, '0x3670': 1, '0x3474': 1, '0x212c': 0, '0x2504': 0}
+     after key on, ms: {'spark on lost at': 204, 'not stalled lost at': 200, 'injectors on lost at': 204, 'injectors on': 205, 'spark on': 205, 'not stalled': 213}
+        100 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2083, 'timing': 25.6, 'want': 27.4, 'plate': 27.4, 'gate': 1, 'st': 0, 'stall': 1, 'stopped': 1}
+        200 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 1971, 'timing': 28.1, 'want': 27.4, 'plate': 27.4, 'gate': 1, 'st': 0, 'stall': 1, 'stopped': 1}
+        220 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2083, 'timing': 28.6, 'want': 27.4, 'plate': 27.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        300 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2226, 'timing': 31.0, 'want': 27.5, 'plate': 27.5, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        500 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2566, 'timing': 39.1, 'want': 27.6, 'plate': 27.6, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        1000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2682, 'timing': 44.4, 'want': 27.8, 'plate': 27.8, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        2000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2669, 'timing': 45.0, 'want': 27.6, 'plate': 27.6, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        5000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 3224, 'timing': 45.0, 'want': 27.6, 'plate': 27.6, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+     codes [] 
+  ## 20.19c 3000.0 100.0 1000 0 | running {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 1617, 'timing': 28.9, 'want': 28.4, 'plate': 28.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+     after key off, ms: {'fuel cut': 24, 'shutdown': 216, 'spark off': 536} | (ms, plate asked, plate) (20, 12.4, 13.5) (100, 12.4, 12.4) (200, 12.4, 12.4) (400, 12.4, 12.4) (600, 12.4, 12.4) (1000, 12.4, 12.4)
+     at key on {'cut': 15, 'why': 1, 'spark': 1, 'pulse': 0, 'timing': 28.9, 'want': 12.4, 'plate': 12.4, 'gate': 0, 'st': 1, 'stall': 0, 'stopped': 0} RESTART {'0x366c': 0, '0x366e': 0, '0x3670': 1, '0x3474': 1, '0x212c': 0, '0x2504': 0}
+     after key on, ms: {'spark on lost at': 204, 'injectors on lost at': 204, 'not stalled lost at': 200, 'injectors on': 205, 'spark on': 205, 'not stalled': 209}
+        100 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2026, 'timing': 21.6, 'want': 26.0, 'plate': 26.0, 'gate': 1, 'st': 0, 'stall': 0, 'stopped': 1}
+        200 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2026, 'timing': 23.2, 'want': 26.0, 'plate': 26.0, 'gate': 1, 'st': 0, 'stall': 1, 'stopped': 1}
+        220 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2020, 'timing': 23.6, 'want': 26.0, 'plate': 26.0, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        300 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 1836, 'timing': 25.0, 'want': 26.0, 'plate': 26.0, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        500 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 1816, 'timing': 28.4, 'want': 26.0, 'plate': 26.0, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        1000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 1812, 'timing': 28.9, 'want': 28.4, 'plate': 28.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        2000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 1798, 'timing': 28.9, 'want': 28.4, 'plate': 28.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+        5000 {'cut': 0, 'why': 0, 'spark': 0, 'pulse': 2206, 'timing': 28.9, 'want': 28.4, 'plate': 28.4, 'gate': 0, 'st': 0, 'stall': 0, 'stopped': 0}
+     codes [] 
+  K1 PASS fuel stops 24 ms after key off, spark after 536 ms
+  K2 PASS key back within 0.19 s: goes on, fuel [13, 28] ms later; the shutdown starts at 216 ms, later than that is a restart
+  K3 PASS restart: fuel and spark allowed again after [203, 205] ms of running program
+  K4 PASS pulse 1 and 5 s after the restart against before, pedal unchanged: [(1.11, 1.33), (1.12, 1.34), (1.12, 1.36)]
+  K5 PASS plate and timing are back where they were after 1 s (timing within 1 degree, stock the slowest)
+  K6 PASS no code from the restart; every function ran
+  ALL PASS 6

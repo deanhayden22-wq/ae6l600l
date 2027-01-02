@@ -1,0 +1,37 @@
+====================================================================================================================
+THE KNOCK-CORRECTION LIMITS THAT GO THROUGH THE HELPER 0X0BE800
+====================================================================================================================
+Date           : 2027-01-02 (row 1720, corrections item 1728)
+Reference bin  : rom/AE5L600L 20g rev 20.19f.bin
+Method         : scripts/trace/limit_and_gap_pairs.py (25 checks, all PASS): the real routines 0x04578C, 0x045F9A, 0x046A4A, value up and down again, in 20.19c, f and all three 20.19g files
+Builds on      : items 155, 1155, 1600
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1720): if only one of the two numbers is edited so that they cross, which one counts?
+
+SHORT ANSWER: the upper one. The code passes the upper number and the difference (upper - lower) to the helper. Crossed, the gap is gone and the flag switches on and off at the upper number.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+- From the bytes: 045794 reads 0x0D2DB0, 045798 reads 0x0D2DAC, 04579A fsub: gap = upper - lower; then the helper. The same in 0x045F9A (0x0D2EBC / C0, 0x0D2ECC / D0) and 0x046A4A (0x0D2F6C / 70, 0x0D2F7C / 80).
+- OBSERVED (20.19f): on at / off at, as it is | lower raised over the upper | upper lowered under the lower
+    Feedback Correction rpm     1200 / 1100 | 1200 / 1200 | 1000 / 1000
+    Rough Correction rpm        1800 / 1700 | 1800 / 1800 | 1600 / 1600
+    Rough Correction load       1.00 / 0.95 | 1.00 / 1.00 | 0.90 / 0.90
+    Fine Correction rpm         1600 / 1500 | 1600 / 1600 | 1400 / 1400
+    Fine Correction load        1.30 / 1.25 | 1.30 / 1.30 | 1.20 / 1.20
+- The other six callers of the helper (0x01511C, 0x0152A4, 0x01628A, 0x03BD38, 0x041EEE and its follow-ups, 0x055D10) are air conditioning, fuel cut, tip-in pull and idle code; several store the gap itself as a number (0x0D2C40, 0x0D2C84, 0x0D6798), not a second limit.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The values are read to one step of the sweep (5 rpm, 0.005 load).
+- Single reader.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+0x04578C, 0x045F9A, 0x046A4A: decoded in items 155, 1155 and before; the helper in item 1600.

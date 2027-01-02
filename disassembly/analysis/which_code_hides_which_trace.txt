@@ -1,0 +1,140 @@
+====================================================================================================================
+EVERY STORED CODE AND THE TESTS THAT WAIT FOR IT
+====================================================================================================================
+Date           : 2027-01-02 (row 571, corrections item 1601)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Method         : scripts/trace/which_code_hides_which.py (lists, callers and report calls from ROM bytes; flags of 13 gates measured in the emulator)
+Builds on      : items 140, 204, 207, 254, 260, 305, 312, 323, 328, 329, 345, 348, 363, 766, 1144
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 571): which tests stay untested while a given code is stored?
+
+SHORT ANSWER: the full table is docs/which-code-hides-which.md. Misfire is the test that is silenced most often; 77 codes stop it. Nothing found asks for 21 of the 61 lists that hold codes.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+Three joins: list -> codes, list -> asking function, asking function -> code it reports.
+
+  06D2DE asks lists 93 and 94 and keeps both answers on the stack.  The first is tested before record 139, the second before record 138:
+06D30A: 60F0  mov.b @r15,r0
+06D31A: E48B  mov #-117,r4
+06D35A: 84F4  mov.b @(4,r15),r0
+06D36A: E48A  mov #-118,r4
+  So each network list guards one code, and it is the one code the list leaves out.  Same in 06D3A8 and 06D4C0.
+
+  080054 picks the list by gearbox:
+080072: 600C  extu.b r0,r0
+080074: 8801  cmp/eq #1,r0
+080078: 8B03  bf 0x080082
+08007C: E43C  mov #60,r4
+080084: E43B  mov #59,r4
+  A manual car uses list 60 (P0500 only); list 59 is for automatics.
+
+  067D18 and 0693EC ask list 9 or list 12.  List 12 is a part of list 9, so the table uses list 9.
+
+Output of the script:
+
+    calls with an unknown list or record number: 26
+    measured 073A74 cat_monitor_permit           flag not reached in the run, from the item -> P0420 (item 345)
+    measured 077774 misfire_conditions           flag not reached in the run, from the item -> misfire (item 323)
+    measured 071B58 lean_rich_judge_allowed      [97BA] differs in 219 of 3000 states -> P0171 P0172 (item 328)
+    measured 08C442 rear_trim_code_allowed       [A822] differs in 76 of 3000 states -> P2096 P2097 (item 363)
+    measured 06665E front_stuck_conditions       flag not reached in the run, from the item -> P2195 P2196 (item 312)
+    measured 067D18 front_o2_data_conditions     flag not reached in the run, from the item -> P014C P014D P015A P015B (item 260)
+    measured 0693EC front_o2_test_gate           flag not reached in the run, from the item -> P014C P014D P015A P015B (item 254)
+    measured 06B4CE p0030_conditions             [9540] differs in 41 of 3000 states -> P0030 (item 305)
+    measured 081038 p0140_highest_arm            [A3F2] differs in 185 of 3000 states -> P0140 (item 1144)
+    measured 08138A p0140_lowest_arm             [A3F3] differs in 38 of 3000 states -> P0140 (item 1144)
+    measured 082CF4 rear_fall_allowed            [A495] differs in 13 of 3000 states -> P013A (item 329)
+    measured 083ADC rear_rise_allowed            [A4D6] differs in 36 of 3000 states -> P013B (item 329)
+    measured 08447A rear_stuck_rich_arm          [A50C] differs in 7 of 3000 states -> P013E (item 329)
+    measured 084AC2 rear_stuck_lean_inputs       flag not reached in the run, from the item -> P013F (item 329)
+    measured 090966 cam_track_mon_enable_steady  [AC05] differs in 6 of 3000 states -> P0011 P0021 (item 204)
+    measured 08DE94 tumble_position_codes_allowed [A888] differs in 152 of 3000 states -> P2004 P2005 P2006 P2007 (item 348)
+      0 073A74 cat_monitor_permit               by hand: P0420
+      0 074568 cat_monitor_permit_short_mode    hops 2: P0420
+      0 074850 catalyst_drive_counts            hops 2: -
+      1 077774 misfire_conditions               by hand: misfire
+      4 071B58 lean_rich_judge_allowed          by hand: P0171 P0172
+      6 08C442 rear_trim_code_allowed           by hand: P2096 P2097
+      8 06665E front_stuck_conditions           by hand: P2195 P2196
+      8 066D20 front_stuck_run_count_a          hops 2: -
+      8 066DEC front_stuck_run_count_b          hops 2: -
+      9 067D18 front_o2_data_conditions         by hand: P014C P014D P015A P015B
+      9 0693EC front_o2_test_gate               by hand: P014C P014D P015A P015B
+      9 06AFD4 front_o2_test_counts             hops 2: -
+     12 067D18 front_o2_data_conditions         by hand: P014C P014D P015A P015B
+     12 0693EC front_o2_test_gate               by hand: P014C P014D P015A P015B
+     12 06AFD4 front_o2_test_counts             hops 2: -
+     15 06B4CE p0030_conditions                 by hand: P0030
+     18 080C7C p0140_done_counters              hops 2: -
+     18 080E92 p0140_permit_a                   hops 2: -
+     18 081038 p0140_highest_arm                by hand: P0140
+     18 081240 p0140_permit_b                   hops 2: -
+     18 08138A p0140_lowest_arm                 by hand: P0140
+     20 081C84 rear_response_done_counters      hops 2: -
+     20 082CF4 rear_fall_allowed                by hand: P013A
+     20 083ADC rear_rise_allowed                by hand: P013B
+     20 08447A rear_stuck_rich_arm              by hand: P013E
+     20 084AC2 rear_stuck_lean_inputs           by hand: P013F
+     25 07F106 idle_code_conditions             hops 2: P0506 P0507
+     32 085D9A p0068_allowed                    hops 2: P0068
+     34 08D5EE p0111_allowed                    hops 1: P0111
+     34 08D720 p0111_drive_counts_step          hops 2: P0111
+     36 08FAEC p0125_allowed                    hops 1: P0125
+     38 06EFE4 crank_no_signal_p0335            hops 0: P0335
+     38 09F0BC complete_drive_flag              hops 2: -
+     39 06F0CE crank_count_allowed              hops 1: P0336
+     39 09F0BC complete_drive_flag              hops 2: -
+     47 0710C8 fuel_level_volts_codes_step      hops 0: P0462 P0463
+     47 0710D2 p0463_check                      hops 0: P0463
+     47 071152 p0462_check                      hops 0: P0462
+     48 0712C2 fuel_level_stuck_code_step       hops 0: P0461
+     48 07132C p0461_check                      hops 0: P0461
+     48 071564 p0461_ratio_counts               hops 2: -
+     53 091246 p0500_allowed                    hops 1: P0500
+     53 09F0BC complete_drive_flag              hops 2: -
+     58 08D09E starter_signal_low_test          hops 1: P0616 P0617
+     58 08D1DE starter_signal_high_test         hops 0: P0512
+     60 080054 neutral_code_allowed             hops 1: P0851 P0852
+     64 08EA56 p0128_verdict_early              hops 1: P0128
+     64 08EB70 p0128_allowed                    hops 2: P0128
+     64 08EDAA p0128_drive_counts_step          hops 2: -
+     66 06BC1A maf_check_permission             hops 2: P0101
+     66 06BDFE maf_check_allowed_test_mode      hops 2: P0101
+     68 08DE94 tumble_position_codes_allowed    by hand: P2004 P2005 P2006 P2007
+     68 08E020 tumble_statistics_drive_counts   hops 2: -
+     71 08DBC0 record57_from_boost_cut          hops 0: P0244
+     75 090966 cam_track_mon_enable_steady      by hand: P0011 P0021
+     75 090E8A cam_monitor_ratio_both           hops 2: -
+     92 06D27A u0073_judge                      own code: PC073
+     93 06D2DE u0122_u0416_judge                own code: PC122
+     94 06D2DE u0122_u0416_judge                own code: PC416
+     95 06D3A8 u0101_u0402_judge                own code: PC101
+     96 06D3A8 u0101_u0402_judge                own code: PC402
+     97 06D20C network_codes_step               own code: PC140
+     97 06D4C0 dtc_U0140_U0422_judge            own code: PC140
+     98 06D20C network_codes_step               own code: PC422
+     98 06D4C0 dtc_U0140_U0422_judge            own code: PC422
+    askers that lead to no code (counters, drive flag): 074850 catalyst_drive_counts, 066D20 front_stuck_run_count_a, 066DEC front_stuck_run_count_b, 06AFD4 front_o2_test_counts, 06AFD4 front_o2_test_counts, 080C7C p0140_done_counters, 080E92 p0140_permit_a, 081240 p0140_permit_b, 081C84 rear_response_done_counters, 09F0BC complete_drive_flag, 09F0BC complete_drive_flag, 071564 p0461_ratio_counts, 09F0BC complete_drive_flag, 08EDAA p0128_drive_counts_step, 08E020 tumble_statistics_drive_counts, 090E8A cam_monitor_ratio_both
+    lists with codes that only the readiness byte asks for: 2 11 17 21 23 63
+    lists with codes that nothing asks for: 3 5 7 30 37 41 42 43 45 46 49 51 52 55 80 86 89 90 99 100 101
+    all checks passed
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Five gates did not reach their flag in the random runs (misfire, front sensor stuck, front sensor response twice, P013F) and the P0420 gate was
+  not run to its flag either.  For these the step flag -> code rests on the item named in the output.
+  Since run, all hold: item 1770, gates_to_their_flag_trace.txt.
+- In service mode 0xA5 some tests skip the list (08D23C).  The table is for normal mode.
+- A test can wait for a stored code by another way, for example through a fault byte (item 138).  Not searched here.
+- The list numbers of the readiness byte (0A7B32, 0A76A2) are not tests and are left out.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

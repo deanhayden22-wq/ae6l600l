@@ -41,7 +41,7 @@ After the edit, before the flash: `python scripts/check_tune.py "rom/NEW.bin"` n
 | Anything at full pedal | which table is in charge at each rpm and gear: `full-pedal-limits.md` (465) |
 | Max Wastegate Duty | cells above 80 act as 80 (`0x014004`) (126). Testing 90 % takes 6 to 40 pulls a side, on 20.19e, logging f32 `0xFFFF620C` (516) |
 | Target Boost | Turbo Dynamics acts only from a 12 to 13 psi target (126). A lower target alone gives no less boost, it can give more: lower the duty tables with it (515) |
-| Boost near a rev cut | after any rev cut, launch included, fuel waits for boost under 9.67 psi (`0x0CC518`) (435) |
+| Boost near a rev cut | after any rev cut, launch included, fuel waits for manifold pressure under 24.36 psi absolute, about 10 psi of boost here (`0x0CC518`) (435, 1727) |
 | Rev limit | edit `0x0CC500` / `0x0CC504`; the second stage `0x0CC510` / `0x0CC514` is never used on a manual, keep it equal for tidiness (108, 901) |
 | Base timing | edit Primary and its "Reference (AVCS related)" twin together (127) |
 | Fuel at full pedal between drives | it takes the value learned at 40 to 50 g/s cruise, about 1.5 % too lean for it once learned (0.16 AFR); −0.8 % in the December logs. Look at AFL during the pull. Limit 50 as in stock (`0x0CC07C`) keeps it out (538, 542) |
@@ -84,7 +84,7 @@ is 14 % at idle and 1.3 % at full pedal: trims that are off only at idle mean de
 | AFR exactly 14.70 after a start | a stand-in until the sensor is hot, up to 47 s (248) |
 | AFR stays at 14.70 while driving | can be a stored front sensor code (P0131, P0132, P0134, P0031, P0032): read the codes (1158) |
 | a start right at freezing richer than one at 50 °F | one factory cell, +17 % fuel for three seconds (650) |
-| about 15 % richer for a while after a fuel cut (7 % in 20.19g) | on purpose, while the catalyst recovers (220) |
+| about 15 % richer for a while after a fuel cut (7 % in 20.19g) | on purpose, while the catalyst recovers (220). After a lift of over 5 s the next 5 to 25 s are also 0.3 to 0.6 AFR richer with AFC at about +3 %: not a lean engine, leave those rows out (1751) |
 | fuel swinging ±3 % once a second at cruise | the front sensor test (254) |
 | timing drops about 15° (half that in 20.19g) for one to three rows just after the pedal goes down, FBKC 0 | an anti-shunt term, not knock (224) |
 | timing drops 7 to 20° with the clutch in and rpm rising | the same kind of term, about 0.9 s (226) |
@@ -137,7 +137,9 @@ Checked against the logs, not only the program. The same checks on a new log: `p
 | Rear sensor test | the long richer spells after a lift of over 5 s are this test. Read stored and pending codes once, P013F above all (932) |
 | First drives after a flash | let it idle warm for about 3.5 minutes in total, then key off once: idle air is learned then (933). Until then engine speed can dip under 600 rpm on a clutch-in (930) |
 | Rpm between gears | with fuel off rpm falls alike in every tune; the longer "Overrun Fuel Cut Delay" of 20.19e holds it up 0.1 to 0.2 s longer at each shift (976) |
+| More air past the plate | since some day between 8-22 and 11-20 1.6 g/s more air passes at every plate opening (958). Throttle body cleaned or changed then: fine. If not, check the crankcase (PCV) valve and its hoses, where a leak was fixed in June. In a pull it makes the mixture richer at worst, never leaner (1602) |
 | More air past the plate | since some day between 8-22 and 11-20 1.6 g/s more air passes at every plate opening (958). Throttle body cleaned or changed then: fine. If not, check the crankcase (PCV) valve and its hoses, where a leak was fixed in June |
+| After that air path is repaired | clear codes once (or flash), idle warm for about 4 minutes, key off once. Without the clearing the idle air cannot be learned back, and engine speed can dip on a clutch-in (1702) |
 | Quarter pedal | boost target asks for 4 to 14 psi more than the plate opening can give (929). From 4000 rpm one step of the pedal sensor moves the target by up to 2.4 psi (949) |
 | Airflow curve, 7.58 g/s at 1.48 V | stands 10 % over its neighbours; optional edit (942) |
 | Trims used for an airflow edit | keep only rows with the front sensor over 14.2 AFR (934); leave out the first 60 s after every start, closed loop takes up to 17 % out there (960). One drive tells a trim to about 2 %, four drives to about 1 % (959) |
@@ -172,7 +174,7 @@ Checked against the logs, not only the program. The same checks on a new log: `p
 | After a cold start | the edit 0x0D29C4 of 20.18 holds the 20 degree retard off for 4.4 s after each pedal release (1240, seen in old logs 1244); no reason to change it |
 | What all knock costs | 0.022 degrees on average at load 1.0 and more since 20.18a (1246): no edit against knock is worth making now |
 | Air conditioning in old logs | at a warm idle airflow under 4.35 g/s is off, over 4.75 on (1258); compare idle figures within one group only: with it on the trim is about 5 to 7 % lower (1263) |
-| Cause of that lower trim | open; not tank vapour, heat or fans (1268, 1269) |
+| Cause of that lower trim | bumps in the tuned airflow curve, `0x0D8C9C`: 1.35 V sits on one, 1.25 V in a dip. They move the trim by 4 to 9 points in light driving too; the worst point is 7.58 g/s at 1.480 V (1302) |
 | Warm idle in 20.19g | reads the same as now, 3.8 g/s with the air conditioning off: the new airflow curve starts above it (1270) |
 | Health of the car in the logs | the clutch does not slip (1284); boost after a press the same in August as in May (1285); warm-up normal (1286) |
 | What an edit could be | only less timing or less cam in the cells themselves: no term acts on a rise alone (1231) |
@@ -234,3 +236,4 @@ Hot coolant: 1.3 degrees less timing at 207 F is normal. From 214 F the ECU adds
 Low boost: a "Target Boost" of 12.5 psi or less on its own gives MORE boost, 18 to 22 psi, because the correction switches off (530). Down to 13.5 psi is fine. Lower needs the 4 / 5 psi threshold and a lower start duty too, or both duty tables at 0.
 
 Knock: log bytes `0xFFFF81AD` to `0xFFFF81B0`. They count the knocks of cylinder 1, 2, 3, 4 since the ECU started, also above 6100 rpm where FBKC stays 0 (532). Look at which one goes up when FBKC steps down, not at the totals. In old logs count the steps of FBKC and FLKC, not KNOCK_FLAG: the flag shows one knock in four and is mostly noise at light load (533).
+* **The airflow curve is uneven at low flow** (item 1302): against the shape of the stock curve the tune's "MAF Sensor Scaling" stands 8 % over at 1.36 V, 16 % at 1.48 V and 11 % at 1.59 V, with lower cells between. The fuel trim dips where the curve stands high; this explains most of the lower trim at idle with the air conditioning on. A smoother curve from 1.2 to 1.8 V would even it out; not a worked-out proposal.

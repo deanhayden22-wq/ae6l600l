@@ -1,0 +1,40 @@
+====================================================================================================================
+WHICH ALARM LIMITS THE ECU ACTS ON ITSELF
+====================================================================================================================
+Date           : 2027-01-02 (row 1305, corrections item 1704)
+Reference bin  : rom/AE5L600L 20g rev 20.19e.bin
+Method         : scripts/trace/alarm_limits_ecu.py (limits read from the ROM through the definition, E1 PASS; all 125 logs of 2026 read) and the finished emulations of items 126, 243, 300, 358, 487 and 492
+Builds on      : items 126, 243, 300, 358, 487, 492, 1292
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1305): for each of the six alarms of scripts/alarms.py: is there a limit in the ECU, and what does the ECU do then?
+
+SHORT ANSWER: two have no answer in the ECU at all: lean under load, and the alarm "duty", which is itself the answer of the ECU to something else. For boost the alarm comes 2.1 psi before the ECU acts, for
+learning it comes before the strong answers, for knock the ECU answers each knock from the first one, and for hot coolant the ECU has acted long before the alarm.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+- OBSERVED (ROM): P0108 at 4.474 V = 36.48 psi absolute, 8 waits in the tune and 31 in stock; highest boost target 18.0 in the table of 20.19e and g; FBKC -1.4 a knock down to -11.8; learned knock limit for the boost
+  switch-off -2.0 in 2 cells with IAM under 0.5; richer open loop map under IAM 0.5; IAM starts at 1.0. 20.19e and g are the same in all of these.
+- OBSERVED (125 logs, 4.8 million rows), how near the car came to the ECU's own limits:
+    absolute pressure     highest 36.98 psi, longest at 36.48 or more 0.08 s; the ECU needs 0.58
+    IAM                   never under 1.0 for 0.3 s
+    learned knock FLKC    lowest -2.5; under -2.0 in one log (5-17, 20.12) for 4.6 s in all
+    coolant               highest 210.2 F; the ECU starts extra fuel at 214
+    FBKC                  lowest -11.8, its floor (5-30, 20.16)
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Codes are not logged. That no code was set follows from the limits never being held, not from a reading.
+- What follows each limit was run in the emulator in the items named, not seen on the car.
+- FLKC in a log is the cell in use, so a second bad cell is only seen when the engine passes it.
+- Single reader.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

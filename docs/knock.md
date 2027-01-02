@@ -120,6 +120,8 @@ Knock was put into the whole 20.19e program one half turn at a time. The FBKC ti
 
 * The two "Advance Delay" numbers are **time**, 8 ms each, not crank turns. Stock 125 is 1.0 s. One false knock is gone after 4 steps: 4.0 s at 125, 2.3 s at 70, 1.2 s at 35. When the knock is real, 35 means nearly twice as many knocks and no more timing (item 523).
 * When learning opens again, FBKC comes back 0.35° every half turn, so even -4° is gone in 0.1 s. A fast return does not prove the knock has stopped.
+* **Steady knock goes quiet for the ECU (item 1735):** knock at every firing is flagged for 0.1 to 0.7 s, then counts as normal, because the level follows the signal. Knock now and then stays flagged.
+  One weak, steadily knocking cylinder gives one or two FBKC steps and then none. To see it, compare KnkThr by KnkCyl (both in `logcfg.txt`): 15 counts or more above the usual value at that rpm means loud all the time.
 * **Who answers (steady running, 20.19e):** load under 0.95: nobody. Up to about load 1.25, or while learning is held off: FBKC. Load 1.3 and more, 1600 to 6000 rpm: FLKC.
 * **Above 6100 rpm nothing new is taken off** in 20.19e and 20.18 ("Feedback Correction Range (RPM)" ends at 6000/6100; stock 6300/6400). FLKC may
   learn up to 6300 by its own range, but did not at 6200. What was taken off before stays as it is.
@@ -127,6 +129,10 @@ Knock was put into the whole 20.19e program one half turn at a time. The FBKC ti
   about 18°, byte `0xFFFF7BE2` = 1 and holds learning off until about 0.5 s (warm air) or 2 s (under 10 °C) after leaving that range. A moving load (0.1 from its
   short average) holds it off too. The learned cells are still used, only not changed.
 * **The fourth knock in a row in one cell** passes -3.8, wipes the learned table and restarts IAM at 1.0; each further knock takes 0.25 off IAM. Eight knocks in 0.25 s end at IAM 0.
+
+**Steady knock (item 1790).** Knock at every firing of a cylinder is flagged one to three times, then taken for normal: timing comes back in full and it knocks on. So FBKC 0 and IAM 1
+prove only that nothing changed. In a pull too: one or two
+steps at the start, 0 to 2.7 degrees out where 5 are needed, nothing at the top (item 1810). In a log it looks like one single knock. KnkThr by KnkCyl shows it: 40 counts or more above that cylinder's usual value (item 1773).
 
 ## Log the knock counters (item 532, 2026-12-31)
 
@@ -139,6 +145,7 @@ Read which byte goes up when FBKC or FLKC steps down; `scripts/which_cylinder.py
 * **Every knock that matters lowers FBKC or FLKC,** and that stays for half a second or more. Counting those steps misses nothing.
 * **KNOCK_FLAG just after a pedal press at light load is noise by all signs (item 1200):** rarer with more load, no less when timing is pulled, twice as frequent after a fuel cut. Under load 0.8 no flag ever came with an FBKC step.
 * **Knock goes with rising load (items 563, 1224, 1228):** at load 1.0 to 1.2 0.55 a minute with load not rising, 2.4 when it rises by over 0.1 in 0.28 s. Timing is the same as in steady driving, the mixture up to 4 % lean (item 1229), which is the best candidate but not proven. It is lean because part of the fuel stays in the port (item 1237), deeper with a cold engine (item 1238). An earlier switch to open loop would not help: 42 of 43 knocks at load 1.0 to 1.2 come with more fuel already asked for (item 1236). All knock since 20.18a together takes out 0.022 degrees on average at load 1.0 and more, and no engine speed stands out (item 1246), so no edit against it is worth making now. The knock after gear changes was mostly the cam map of 20.18 (item 1245). No timing term acts only on a rise (items 566, 1231). A lagging threshold explains it only if the signal grows much faster than load (item 1234). Knock after a gear change is a cause of its own (items 964, 1228).
+* **Steady knock in one cylinder hardly shows in FBKC:** one or two flags, then the ECU takes it for normal. `scripts/loud_cylinder.py` finds it in a log made with `logs/logcfg.txt` (item 1790).
 * **FBKC is blind for 0.52 s after the pedal leaves closed, then steps ten times as often as later (item 1205),** at load 1.0 and more, mostly after a fuel cut. Real knock or noise is open; `scripts/knock_or_noise.py` tells from a log made with `logs/logcfg.txt` (item 1209). Most of these steps come too late for a threshold that sank in the fuel cut (item 1212). They cost 1.4 degrees for 2 s about once in two hours (item 1217). On the highway too knock comes mostly while load is rising: six times as often when it rises fast (item 1224). So compare FBKC only at the same time after the press; from 1 s on it is nearly as in steady driving.
 * **KNOCK_FLAG shows one knock in four.** It is 1 for a single firing, about 10 ms at 3000 rpm; the log has a row every 40 ms.
 * **Most flagged rows mean nothing.** 1,188 rows in 17.5 hours have the flag, 1,169 of them without a step: at light load and idle the detector flags
@@ -298,6 +305,7 @@ Documented in `knock_flkc_report.txt`, kept here for context:
 
 Just after the pedal is pressed, logged timing can drop by about 15 degrees for one to three rows while FBKC and FLKC stay 0. That is the
 stock tip-in timing pull `[805C]` (corrections item 224), not the knock control. It shows in about 6 of 10 presses from a closed pedal.
+A second drop in the same press is half as deep. After any lift, however short, the next press gets a whole one again (item 1720).
 
 ## Learning below load 1.25? Not worth it (item 593)
 

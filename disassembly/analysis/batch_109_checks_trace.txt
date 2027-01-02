@@ -1,0 +1,38 @@
+====================================================================================================================
+THE CHECKS OF BATCH 109, RUN TOGETHER, AND WHAT A SECOND RUN OF THE SAME ROWS ADDS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 109 row 1817, corrections item 1771)
+Method         : scripts/trace/run_checks.py on nine scripts: six of this line, three of two other lines that did rows 1811, 1815 and 1816 at the same hour
+Builds on      : items 1732, 1741, 1742, 1751, 1753; of the other lines 1740, 1742, 1752
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+ALL NINE PASS.
+
+ROWS 1815 AND 1816 WERE DONE TWICE, without either knowing.  They agree, except that the other line ran three things this one did not:
+  Coil       (origin/one-disturbed-output-edge-2027-01-02, item 1742 there)  a switch-on time that is already past silences two coils for about 0.13 s; item 1742 here said one spark, inferred and too short.
+  Injector   (same)  one with a wrong open time stays open until that cylinder's next injection, 40 ms at 3000 rpm.
+  Idle air   (origin/kept-values-checked-first-2027-01-02, item 1740)  byte 0xFFFF3440 is not tested at key-on.  Damaged from 1 to 0 it sets the learned idle air to 0; the ECU then learns it again.
+ITEM 1742 STANDS FOR TWO DIFFERENT TEXTS, one on each line.  Name the branch with it until the lines are joined.
+
+====================================================================================================================
+OBSERVED: what the scripts printed
+====================================================================================================================
+    PASS  after_long_lift.py: 87 s, ALL PASS 5
+    PASS  outside_chip_settings.py: 39 s, ALL PASS 6
+    PASS  stray_log_byte.py: 18 s,    rpm             700.0 to 6700.0: no known register 100 %
+    PASS  richer_step_end.py: 148 s, ALL PASS 5
+    PASS  one_disturbed_edge.py: 9 s, ALL PASS 4
+    PASS  kept_checked_first.py: 58 s, ALL PASS 4
+    ALL PASS 6
+    PASS  tests_that_act.py: 8 s, B71C codes_blocked                                W 98FE4 990B6 990EA | R 2B7C0 
+    PASS  disturbed_output_edge.py: 140 s, ALL PASS 5
+    ALL PASS 2
+    PASS  kept_values_checked.py: 48 s, ALL PASS 6
+    ALL PASS 1
+
+====================================================================================================================
+NOT CHECKED
+====================================================================================================================
+  The two lines are not merged here; the three scripts ran in their own work folders.

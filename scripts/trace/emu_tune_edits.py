@@ -39,7 +39,7 @@ AIMED = {
 }
 for a in (0xCC500, 0xCC504, 0xCC50C, 0xCC514):
     AIMED[a] = (0x3B668, {0x6624: [6640., 6655., 6670., 6690.], 0x65FC: [60.], 0x7CB8: FL, 0x7CB9: FL, 0x7CBA: FL, 0x8EDC: [0], 0x620C: [900.]}, [])
-IN_CODE = {0x14004: 0x13D58, 0x20384: 0x1FE46, 0x35FFC: 0x35F48, 0xAAE20: 0x1FE46}
+IN_CODE = {0x357C8: 0x355B8, 0x14004: 0x13D58, 0x20384: 0x1FE46, 0x35FFC: 0x35F48, 0xAAE20: 0x1FE46}
 RUN = {0x6254: 0, 0x726C: 0, 0x65F6: 0}
 FORCED = {0xCC16C: {0x3234: F(.42)}, 0xCC4A4: {0x7C30: F(1.15), **RUN}, 0xCD118: RUN, 0xCD14C: RUN}
 # read and different in the emulator, but the result goes nowhere (docs/tables-without-effect.md, item 417)
@@ -160,7 +160,8 @@ def main():
     plate = max(ip2(a, C, q / 200, r) - ip2(0xF9504, C, q / 200, r) for a in (0xF9004, 0xF9284) for r in range(800, 6801, 200) for q in range(201))
     report('E4', over == [75, 75] and max(top) <= 80 and plate <= 1e-6, f'duty cells above 80 in "Max Wastegate Duty": {over} of 195; highest "Initial" cell {top}; plate above the maximum table {plate:.3f}')
     rest = [i for i in range(0xA0000, 0x100000) if S[i] != C[i] and i not in covered and not 0xF1000 <= i < 0xF1058 and i < 0xFFB00]
-    report('E5', set(rest) <= {0xC009E, 0xC009F, 0xD29C4, 0xD29C5}, f'changed bytes outside every table (launch patch and checksums left out): {[hex(i) for i in rest]}')
+    import json; known = [(0xC009E, 0xC009F), (0xD29C4, 0xD29C5)] + [(int(q['start'], 16), int(q['end'], 16)) for q in json.load(open(os.path.join(R_, 'docs/allocation.json')))['rom'] if q.get('kind') == 'undefined-cal-edit']
+    report('E5', all(any(x <= i <= y for x, y in known) for i in rest), f'changed bytes outside every table (launch patch and checksums left out): {[hex(i) for i in rest]}')
     print('ALL PASS 7' if not bad else 'FAIL')
 
 

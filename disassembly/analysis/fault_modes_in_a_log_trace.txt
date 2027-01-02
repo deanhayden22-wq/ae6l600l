@@ -1,0 +1,42 @@
+====================================================================================================================
+WHAT EACH FAULT MODE LOOKS LIKE IN AN ORDINARY LOG
+====================================================================================================================
+Date           : 2027-01-02 (row 1716, corrections item 1721)
+Reference bin  : logs of the car, 2026
+Method         : scripts/fault_modes.py --test: eight marks looked for in all logs that have the channels (102), then written into 9 of these logs
+Builds on      : items 138, 252, 300, 310, 467, 694, 708, 1707
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1716): which fault modes can be read from the channels that are logged anyway, and was one ever on in the logs?
+
+SHORT ANSWER: eight marks cover the codes that take power or put the engine at risk. None stood long enough in 102 logs. Not visible: the intake air sensor code, and every code that changes nothing at the engine.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+- The marks and what they point to (effects from the items named in the script; here only looked for):
+    FBKC at -5.00 for 3 s                         knock sensor, or tumble valves with duty 0
+    duty 0 for 1.5 s with boost asked for         pressure sensor, wastegate, air pump, tumble valves
+    cam at 0 under load for 20 s                  any cam code
+    speed 0 while driving for 3 s                 speed signal lost
+    plate under 22 % with the pedal over 50 %     throttle or pedal sensor
+    AFR at 14.70 for 20 s                         front oxygen sensor
+    CL/OL = 14                                    front oxygen sensor
+    warm cruise in open loop for 30 s             coolant sensor, front oxygen sensor
+- OBSERVED, 102 logs: longest time each mark stood: 0; 0; 1.6 s; 1.2 s; 0; 1.0 s; 0; 6.3 s. All under the limits.
+- OBSERVED, marks written into 9 logs: each found in every log with enough driving to show it (2 to 8 logs a mark).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The planted marks are changed numbers in a good log, not a recorded fault. They prove the search, not the effect of the code; that comes from the emulator (items 300, 467, 694).
+- Duty can be judged in 16 of the 102 logs only, the plate in 52: the others have too little full or half pedal.
+- "None" does not prove that no code is stored. Byte 0xFFFFAD44 does (item 1707).
+- Single reader.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+none: no new code was read.

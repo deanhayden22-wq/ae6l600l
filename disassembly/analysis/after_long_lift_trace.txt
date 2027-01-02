@@ -1,0 +1,54 @@
+====================================================================================================================
+FUEL IN THE THREE MINUTES AFTER A LONG LIFT, ALL TERMS TOGETHER
+====================================================================================================================
+Date           : 2027-01-02 (Batch 109 row 1812, corrections item 1751)
+Reference      : 67 logs of 20.19, c, e, f; rom/AE5L600L 20g rev 20.19e.bin; the learning step also in stock and 20.19c
+Method         : scripts/trace/after_long_lift.py: 344 warm fuel cuts of 5.2 s or more, sorted by time since the injectors came back; the learning step 0x034884 run
+Builds on      : items 116, 152, 220, 410, 932, 1732
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1812): each extra fuel term after a lift was traced alone.  What is the sum second by second, and is any of it learned?
+
+  first second     base fuel 12.67, that is 15 % extra, mostly before closed loop is back (item 220) [L1]
+  1 to 5 s         closed loop, about 0.6 AFR richer than the normal aim [L2]
+  8 to 15 s        about 0.3 richer in the middle; from 25 s nothing in most lifts.  These are only lifts without another cut so far, so the rear sensor ended it.
+  The long steps of 42 to 140 s (item 932) are the exception, not the rule.
+
+HOW IT LOOKS IN A LOG:  while it lasts base fuel is 2 to 3 % up AND AFC reads about +3 % [L3].  That AFC is the richer aim, not a lean engine.  Do not correct the
+  airflow curve or injector size with rows from the first 25 s after a long lift.
+
+LEARNING STAYS CLEAN.  The ECU takes the aim out before it judges AFC: with the aim at 0.94 and AFC +3.4 % the learned cell does not move [E1].
+  Without the base fuel part it would have moved; AFC +3 % at a normal aim does move it.
+
+COST: 0.6 g of fuel a lift on average.  Nothing.
+
+====================================================================================================================
+OBSERVED: what the check script printed
+====================================================================================================================
+    E1 PASS learning while the aim is 0.94 lambda, AFC +3.4 % and base fuel +3 %: cell moves 0.0; controls: without the base part -0.015, AFC +3 % at aim 1.00 0.015, all at rest 0.0 in 15 windows; the same in stock, 20.19c, 20.19e
+       344 lifts of 5.2 s or more, warm; far from any cut (51602 rows, closed loop): front - aim -0.02, base fuel 14.36
+         0-  1 s: 344 lifts, closed loop 11%, base fuel 12.67; in closed loop front - aim -0.67, wideband - aim -1.12 AFR
+         1-  2 s: 321 lifts, closed loop 75%, base fuel 14.16; in closed loop front - aim -0.56, wideband - aim -0.52 AFR
+         2-  3 s: 300 lifts, closed loop 81%, base fuel 14.22; in closed loop front - aim -0.60, wideband - aim -0.45 AFR
+         3-  5 s: 277 lifts, closed loop 86%, base fuel 14.23; in closed loop front - aim -0.56, wideband - aim -0.42 AFR
+         5-  8 s: 234 lifts, closed loop 83%, base fuel 14.27; in closed loop front - aim -0.31, wideband - aim -0.19 AFR
+         8- 15 s: 198 lifts, closed loop 87%, base fuel 14.31; in closed loop front - aim -0.28, wideband - aim -0.18 AFR
+        15- 25 s: 116 lifts, closed loop 89%, base fuel 14.28; in closed loop front - aim -0.14, wideband - aim -0.07 AFR
+        25- 42 s:  61 lifts, closed loop 82%, base fuel 14.32; in closed loop front - aim -0.05, wideband - aim -0.00 AFR
+        42- 80 s:  26 lifts, closed loop 72%, base fuel 14.27; in closed loop front - aim -0.05, wideband - aim -0.00 AFR
+        80-140 s:   7 lifts, closed loop 83%, base fuel 14.27; in closed loop front - aim -0.02, wideband - aim +0.10 AFR
+       richer aim on: 21 min, base fuel +3.4%, AFC +3.2 %, AFL -0.6 %; AFL went up 308 and down 335 times
+       richer aim over: 34 min, base fuel +1.0%, AFC -0.2 %, AFL -0.1 %; AFL went up 294 and down 314 times
+    L1 PASS first second: closed loop in 11% of the rows, base fuel 12.67 (15 % extra, item 220); from then on closed loop 75%
+    L2 PASS richer than the aim by 0.56 AFR at 3 to 5 s, 0.28 at 8 to 15 s, 0.05 from 25 s: only lifts without another cut so far are counted, so in most of them the rear sensor has ended it by then
+    L3 PASS the richer aim is made half by base fuel (+2.3%) and half by AFC (+3.5 %); AFL -0.5 %
+    L4 PASS extra fuel from the 1st second on: 0.1 g a lift in the middle, 0.6 on average, 14 at most
+    ALL PASS 5
+
+====================================================================================================================
+NOT CHECKED
+====================================================================================================================
+  20.19g has 7 % in place of 15 % in the first second (item 220); there are no logs of it in this set.
+  The rear sensor is not in the logs, so that it ended the step is inferred from items 932 and 1732.

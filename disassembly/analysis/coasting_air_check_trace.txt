@@ -1,0 +1,41 @@
+====================================================================================================================
+COASTING AIR IN THE HEALTH CHECK
+====================================================================================================================
+Date           : 2027-01-02 (row 578, corrections item 1604)
+Reference bin  : none (car logs only)
+Method         : scripts/trace/health_check.py (new value, --logs, --test, --make); raw car logs, not in the repo
+Builds on      : items 752, 757, 762
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 578): does coasting give a second value for air past the throttle that needs no idling?
+
+SHORT ANSWER: yes, and it separates better than the first one. Coasting with the pedal closed in gear, airflow minus the air the plate passes at that angle is -0.5 to +0.1 g/s on the 19 normal days, 1.4 to 1.6 on the
+five days since 20 November and 2.6 on both June leak days. It did not help with logs that lacked the first value: none of them had enough coasting.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+- METHOD: pedal closed for 1.5 s, 1200 to 3600 rpm, rpm falling by 10 to 220 within the last second (the rule of item 762), coolant over 165 F. Airflow brought to 77 F, minus the summer table of throttle against air (item 752). The middle of all such rows, at least 200.
+- OBSERVED, log by log (123 logs):
+    value              logs with a value   LOOK on extra-air days   LOOK on other days   normal logs    extra-air logs
+    idle and cruise    100                 30 of 31                 0 of 69              -1.1 to +0.6   0.6 to 3.2
+    coasting            88                 27 of 27                 0 of 61              -0.6 to +0.3   1.1 to 2.7
+- OBSERVED: the idle and cruise value misses one log (28 November, log0005, 0.6). That log has no coasting value either.
+- OBSERVED: no log has only the coasting value; 12 have only the other one.
+- OBSERVED, 31 December: idle and cruise 1.8, coasting 1.5. Both LOOK.
+- OBSERVED: the reference was rebuilt; days, middle values and all older spans are the same as before.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Both values use the same table of throttle against air. A cleaned or dirty throttle plate would move both in the same way, so the second value does not tell a hose from the plate.
+- What is separate: other rows, other rpm, pedal closed, no idle control at work.
+- The limits come from the same days that are judged here. The day-left-out test does not apply to this value, its normal is set by hand as for item 757.
+- Drives before 28 May miss a channel the script needs and get no value.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

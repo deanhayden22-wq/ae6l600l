@@ -1,0 +1,68 @@
+ARE THE KEPT VALUES CHECKED BEFORE THEY ARE FIRST WRITTEN AGAIN AFTER KEY-ON?
+====================================================================================================================
+Date           2027-01-02          Plan row 1816, corrections item 1740
+Reference bin  rom/AE5L600L 20g rev 20.19e.bin (the check code is the same in stock, 20.19c and 20.19e: item 244)
+Method         scripts/trace/kept_values_checked.py: the ROM's own reset 0x048732 fills the kept memory, then each of the 8,192 bytes is damaged
+               alone (two different bits) and the real key-on check 0x04793C runs.
+Evidence       observed = printed by the script.  inferred = marked so.   SINGLE READER
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+YES, for everything that is learned.  The check is the first thing in the start-up list that touches kept memory.
+  1. ORDER (observed).  Task 10 (0x00DF14) runs 16 calls, then 0x00E51C -> 0x010124 -> event 16 -> 0x04793C.  None of those calls writes a kept byte.
+     0x010962 fills the unused stack from 0xFFFF0020 up to the stack pointer, 0xFFFF11C8 at most, so it stays below 0xFFFF2000.
+     The writers of item 1708 that renew a check word without looking run later, in the normal lists.
+  2. NOTICED (observed).  4,863 of 8,192 bytes.  Among them IAM, FLKC, fuel learning, idle air, throttle zero, air pressure, cam rest angle, the trims per
+     cylinder and the stored codes.  One damaged bit in any of them loses all that was learned (item 244).
+  3. REPAIRED (observed).  A number is kept as the value and two equal check words.  With one of the two wrong the check 0x0BDCB6 puts it right and keeps
+     everything: 616 bytes.
+  4. NOT NOTICED, AND USED (observed: the check says "good"; what follows from it is marked):
+     - spare copies of self-test results, [236C]..[3611]: they are only read when the original is broken (read from their labels, not run here)
+     - [3694] wake-ups counted since key-off.  0x05B73C writes it again BEFORE the check: the one exception to the order.  Used by the tank leak test only
+     - [3440] "idle air learned once, last pass".  0 in place of 1 sets the learned idle air [3428] [3430] [3438] to 0 at the next learning pass
+     - [3140] [3144] [3148] distance: when they differ, all three are read again from the memory chip, two of three win
+     - [2BFA] coil test "every N firings": stays damaged until the next memory loss, but stops no coil, because the cylinder setting is 0 (item 325)
+     - [31B8] trip count, [36C0] [36C2] starter waits, [3648] and [3684]..[36B3] leak test timer, [203A] the VIN answer, [205C] shutdown wait
+     - the anti-theft area [33A6]..[3427], left alone on purpose
+  5. WHAT IT DOES NOT COVER (inferred).  A value damaged while the engine runs is another case: a writer that renews the check word makes it look good
+     at the next key-on.  Item 1708 lists where; the originals of self-test results are put right from their copies (key_on_checks_trace.txt K4).
+No lever for the tune.
+
+====================================================================================================================
+OBSERVED: what the script printed
+====================================================================================================================
+    K1 PASS kept memory fresh from the reset 0x048732: answer 0
+    K2 PASS 4863 of 8192 bytes are noticed, 3329 are not; learned values that are not noticed: none (tried: IAM, FLKC first cell, FLKC last cell, fuel
+      learning, idle air, throttle zero, air pressure, cam rest angle, idle timing per cylinder, idle fuel per cylinder, stored codes)
+    K3 PASS 616 of the unnoticed bytes are one of the two check words of a number; put right by the check itself: 616
+    K4 PASS kept bytes written by the five calls ahead of the first check: ['0x3694', '0x3695'] (wake-ups counted since key-off); damaged, the check
+      says 0 (0 = not noticed)
+    K5 PASS the unused stack is filled from FFFF0020 to at most FFFF11C8; 15 start-up calls ahead of the check, kept bytes written: []; could not run
+      to the end without the chips: ['0040D4']
+    K6 PASS idle "learned once, last pass" 1 / 0 -> learned idle air {1: [1.25, 1.25, 1.25], 0: [0.0, 0.0, 0.0]}; distance copies -> {(700, 700, 700):
+      [700, 700, 700], (701, 700, 700): [700, 700, 700], (1, 2, 3): [700, 700, 700]}; coil test every 255 / 2 -> firings stopped {255: {0}, 2: {0}}
+    ALL PASS 6
+
+Bytes the check does not notice, check words left out (most have no reader: unused halves and gaps):
+    2000-204F 205A-20AB 20BA-20BB 20EA-20EB 2136-2137 217A-217B 21D2-21D3 221E-221F 224A-224B 225E-225F 2332-2333 233E-2357 236C-236F 2374-2377
+    237C-237F 2382-2383 2386-2387 238A-238B 239C-239F 23A4-23A7 23AC-23AF 23B4-23B7 23BC-23BF 23C4-23C7 23CC-23CF 23D4-23D7 23DC-23DF 23E4-23E7
+    23EC-23EF 23F4-23F7 23FC-23FF 2404-2407 240C-240F 2414-2417 241C-241F 2424-2427 242C-242F 2434-2437 243C-243F 2444-2447 244A-244B 244E-244F
+    2452-2453 2456-2457 245A-245B 245E-245F 2462-2463 2466-2467 246A-246B 246E-246F 2472-2473 2478-247B 247E-247F 2484-2487 248C-248F 2492-2493
+    2496-2497 249A-249B 24A6-24A7 24AC-24AF 24B4-24B7 24BC-24BF 24C4-24C7 24CC-24CF 24D4-24D7 24DA-24DB 24DE-24DF 24E2-24E3 24E6-24E7 24F2-24F3
+    2506-2507 250A-250B 251C-251F 2542-2543 2562-2563 2572-2573 2580-2583 2588-258B 258E-258F 259A-259B 2BFA-2BFF 2D40-2D47 2D50-2D57 2D60-2D67
+    2D70-2D77 2D80-2D87 2D8C-2D8F 2D94-2D97 2D9C-2D9F 2DA4-2DA7 2DAC-2DAF 2DB4-2DB7 2DBC-2DBF 2DC4-2DC7 2DCC-2DCF 2DD4-2DD7 2DDA-2DDB 2DDE-2DDF
+    2DE2-2DE3 2DE6-2DE7 2DEA-2DEB 2DEE-2DEF 2DF2-2DF3 2DF6-2DF7 2DFA-2DFB 2DFE-2DFF 2E22-2E23 2E26-2E27 2E2E-2E2F 2E36-2E37 2E3A-2E3B 2E4C-2E4F
+    2E54-2E57 2E5C-2E5F 2E62-2E63 2E66-2E67 2E6A-2E6B 2E6E-2E6F 2E72-2E73 2E90-2E93 2E96-2E97 2E9C-2E9F 2EA4-2EA7 2EAA-2EAB 2EAE-2EAF 2EB6-2EB7
+    2EBA-2EBB 2EC0-2EC3 2EC6-2EC7 2ECC-2ECF 2ED2-2ED3 2ED8-2EDB 2EDE-2EDF 2EE4-2EE7 2EEA-2EEB 2EF8-2EFB 2F00-2F03 2F08-2F0B 2F10-2F13 2F16-2F17
+    2F1A-2F1B 2F42-2F43 2F4A-2F4B 2F50-2F53 2F58-2F5B 2F5E-2F5F 2F62-2F63 2F88-2F8B 2F90-2F93 2F98-2F9B 2FA0-2FA3 2FA8-2FAB 2FB0-2FB3 2FB8-2FBB
+    2FC0-2FC3 2FC8-2FCB 2FD0-2FD3 2FD8-2FDB 2FE0-2FE3 2FE8-2FEB 2FF0-2FF3 2FF8-2FFB 3000-3003 3008-300B 3010-3013 3018-301B 3020-3023 3028-302B
+    3030-3033 3036-3037 303A-303B 303E-303F 3042-3043 3046-3047 304A-304B 304E-304F 3052-3053 3056-3057 305A-305B 305E-305F 307E-307F 30B2-30B3
+    30BE-30BF 30DA-30DB 30E8-30EB 30F0-30F3 30F8-30FB 3100-3103 3106-3107 310A-310B 3118-311B 3120-3123 3128-312B 3130-3133 3136-3137 313A-313B
+    313E-314F 3152-3153 3156-3157 3162-3163 316A-316B 31B4-31BB 31DE-31DF 3245-3247 33A6-340B 341C-341F 3424-3427 3440-3443 344A-344B 3472-3473
+    3476-3477 34EA-34EB 34F0-34F3 34F8-34FB 3500-3503 3508-350B 3510-3513 3518-351B 3520-3523 3528-352B 3530-3533 3538-353B 3540-3543 3548-354B
+    3550-3553 3558-355B 3560-3563 3568-356B 3570-3573 3578-357B 3580-3583 3588-358B 3590-3593 3598-359B 359E-359F 35A2-35A3 35A6-35A7 35AA-35AB
+    35AE-35AF 35B2-35B3 35B6-35B7 35BA-35BB 35BE-35BF 35C2-35C3 35E6-35E7 35EA-35EB 35EE-35EF 35F2-35F3 35F6-35F7 35FA-35FB 35FE-35FF 3602-3603
+    3606-3607 360A-360B 360E-360F 3612-364B 3672-3673 3684-3685 3688-3689 368C-368D 3690-3691 3694-3695 3698-3699 369C-369D 36A4-36A5 36AA-36AB
+    36AE-36AF 36B2-36B3 36B6-36B7 36C0-36C3 36EA-36EB 36EE-36EF 3756-3757 3778-37FF 3810-381F 38EA-399D 3A52-3B05 3BBA-3C7F 3C88-3C8F 3C94-3C97
+    3C9A-3C9B 3C9E-3C9F 3CA2-3CA3 3CA6-3CA7 3CAC-3CAF 3CB8-3CBF 3CC4-3CC7 3CD0-3CD7 3CDC-3CDF 3CE8-3CEF 3CF4-3CF7 3D02-3D19 3D1C-3FFF
