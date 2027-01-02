@@ -115,6 +115,7 @@ Knock was put into the whole 20.19e program one half turn at a time. The FBKC ti
 | | FBKC | FLKC |
 |---|---|---|
 | Answer | -1.4° at the next half turn, floor -11.8° | -1.01° at the next half turn |
+| Never both | one knock moves FBKC or FLKC, not both; 467 and 25 steps in the logs, none together (item 903) | |
 | Way back | +0.35° every 560 ms (70 passes of 8 ms) | +0.25° every 720 ms (90 passes of 8 ms) |
 
 * The two "Advance Delay" numbers are **time**, 8 ms each, not crank turns. Stock 125 is 1.0 s. One false knock is gone after 4 steps: 4.0 s at 125, 2.3 s at 70, 1.2 s at 35. When the knock is real, 35 means nearly twice as many knocks and no more timing (item 523).
@@ -286,8 +287,8 @@ Documented in `knock_flkc_report.txt`, kept here for context:
   read in these paths: `flkc_paths_FG` loads it at `0x0463D0` (pool
   `0x0465B0`), and four more literals for it sit in `0x43D00`–`0x46800`
   (`0x44F70`, `0x45AC4`, `0x45D94`, `0x46060`). `0xFFFF9270` has no literal
-  reference anywhere in the image. Where IAM is **written** was not
-  checked (rev 20.19c, 2026-10-11).
+  reference anywhere in the image. IAM is **written** by
+  `0x045BFE` (steps) and `0x045B44` (restart), items 243 and 903.
 
 ## A timing drop at tip-in that is not knock
 

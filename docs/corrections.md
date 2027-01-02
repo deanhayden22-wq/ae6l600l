@@ -15618,3 +15618,16 @@ Trace: `disassembly/analysis/second_read_injector_pulse_trace.txt`. Checks: `scr
 * **The small-pulse factor is not in use today:** 19 of 1.2 million warm rows are short enough. With bigger injectors it is (item 414).
 * **To see it directly:** log f32 `0xFFFF7D8C` instead of the normal pulse; at full pedal from 5600 rpm it should read about 0.9 ms more (5600 rpm, load 3: 21.96 against 20.96 ms in the run).
 * Which injector on the engine is channel 0 was not checked; the files here call it cylinder 1.
+
+---
+
+## 903. What one knock does, read a second time and counted in 127 logs: −1.4 by FBKC or −1.01 by FLKC, never both; the FBKC floor of −11.8 was reached twice — **CAR LOGS; ANSWERS plan row 703; CONFIRMS items 114, 243, 473 and 577; CORRECTS `docs/knock.md`, `docs/channel-index.md` and `fbkc_path_trace.txt` (IAM writer, "both engage"); 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_knock_answer_trace.txt`. Checks: `scripts/trace/second_read_knock_answer.py` (8, all PASS).
+
+* **Confirmed by emulation in five bins:** step sizes, return counts, limits, IAM steps and the conditions of the table wipe.
+* **In the logs:** 463 of 467 FBKC steps are exactly −1.4, two are −2.8 (two knocks between rows) and two are −0.6, both ending at −11.8, the floor. 25 FLKC steps of −1.0. None came together with an FBKC step.
+* **So −11.45 and −11.8 in the 5-30 and 6-15 logs mean FBKC was out of room,** with more knock going on than it could answer.
+* **IAM never left 1.0** in 4.8 million rows, apart from two damaged rows.
+* **While IAM is being learned** a knock shows as −1.05 in FBKC and is gone in the next passes. No log has such a step.
+* **Old notes corrected:** IAM is written by `0x045BFE` and `0x045B44`; one knock flag does not move FBKC and FLKC at the same time.
