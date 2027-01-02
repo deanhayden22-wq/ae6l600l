@@ -16576,3 +16576,15 @@ Trace: `disassembly/analysis/middle_gears_knock_trace.txt`. Checks: `scripts/tra
 * **First 3 s in the gear:** 9 of the 15. **After that** 6 against 4.7, by chance 32 %.
 * **12 of the 15** are from tunes before 20.18a, which ended the knock after changes (items 968, 981).
 * **So no gear is louder than another,** swapped or stock.
+
+---
+
+## 983. The wideband has not drifted: in about 3,000 long fuel cuts it reads 19.86 to 19.94 in every month from May to December, and within 0.16 AFR of its May value where the front sensor says 14.7 — **CAR LOGS; ANSWERS plan row 783; BEARS ON every mixture number of the year; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/wideband_drift_trace.txt`. Checks: `scripts/trace/wideband_drift.py` (5, all PASS).
+
+* **In air** (fuel cuts over 2 s): 19.86 in May, 19.90 in December.
+* **At 14.7 of the front sensor:** 14.64 in May, 14.72 in December, 14.80 at most.
+* **Speed of the sensor:** half way after 0.32 to 0.36 s in every month.
+* **So** a difference of over about 0.15 AFR between months is real.
+* **Not tested:** the rich end near 11 AFR; the logs hold no fixed point there. The reading in air may be a stop of the gauge.
