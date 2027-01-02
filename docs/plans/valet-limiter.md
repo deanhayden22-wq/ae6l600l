@@ -4,7 +4,7 @@ Track B item (`docs/pipeline-plan.md`). **Stage: soft torque cap chosen 2027-01-
 2026-11-15. No code is written until the verify items below are settled and the
 owner approves this file (Gate 1).
 
-## Status 2027-01-01: soft torque cap chosen, two checks on the car come next
+## Status 2027-01-01: soft torque cap chosen, one check on the car is left
 
 **The draft bins must not be flashed.** Two of the three placeholders below are wrong, and the hard 4000 rpm cut has a
 problem nobody knew about when it was chosen. The owner chose the soft torque cap at 200 in its
@@ -30,20 +30,20 @@ What later work settled (emulator runs are on 20.19g, in memory only):
 | item | result |
 |---|---|
 | V1 | Key-off keeps `0xFFFF2000`..`3FFF` (item 117). The marker is the word `[2000]` = 0xAA55, not `[BFFC]`. Start-up `0x010124` zeroes the whole block when the marker is gone or any kept-value check fails. Clear codes and setting 0x60 leave `3D1C`..`3FFF` alone. A flash writes RAM `3000`..`4FFF` (item 379), so treat the flag as lost after one. Logged AFL was the same after 12 of 13 stops of 3 to 41 hours; the exact flag bytes still need a test on the car |
-| V2 | CANCEL is `[5FD5]` by its role in the code (`0x01871E`, stalk ladder 30-50 %), **not** the guessed `[5FD6]`. A parked button log still has to confirm it |
+| V2 | **Settled on the car, 2027-01-02 (date assumed): CANCEL is `[5FD6]`, stalk code 17** (byte `0xFFFF4485`, bit 0). RESUME reads 24, SET 18, no button 16. Code 20 (`[5FD5]`), which this row named before from its role in the code, never appeared. The names come from the order Dean noted, which the log matches step for step. Log `logs/1-2 20.19g`, entry in `logs/REVIEW_LOG.md` |
 | V3 | 501,486 logged rows read exactly 0.0 mph; the next values are 1.0 and up |
 | V4 | The host `0x03B668` runs with the crank (item 457), so 200 calls is **not** 5 s and it never runs with the engine stopped. Time the hold in the 8 ms task instead: 625 calls = 5.0 s |
 | V5 | `[65D0]` is the clutch switch (item 216) |
 | V6 | `0xFFFF3D20`..`3FDF` is used by nothing but the start-up clear (emulator, 2027-01-01, draft PR 80; not yet confirmed on the car); the guessed `3FD0` lies inside it |
 
-**The two checks on the car (no flash), ready but not run:**
+**The two checks on the car (no flash): the first is ready but not run, the second is done:**
 
 1. **Does the memory survive key-off?** `scripts/liveview/keep_test.py` writes `A5 5A C3 3C` to `0xFFFF3FE4` with the stock
    K-line block write B0 (it reaches `3FE4`..`BF9F` only, item 283) and reads it back. `write` with the key on and the
    engine off, key off for 15 minutes or more (the ECU can hold its own power for up to 600 s), then `read`; repeat
    overnight. Do not flash in between. Reading alone proves nothing, because the block reads 0 whether it was kept or
    wiped. Checked against the ROM's own K-line code by `scripts/trace/emu_keep_test.py`; not tried with a cable.
-2. **Which button is CANCEL?** One parked log with `logs/logcfg_button_check.txt`; the steps are at the top of the file.
+2. **Which button is CANCEL?** Done on the 20.19g drive of 2027-01-02 (date assumed): `[5FD6]`, stalk code 17. See V2 above.
 
 Everything below is the 2026-11-15 plan as it was written.
 
