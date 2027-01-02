@@ -16481,3 +16481,15 @@ Trace: `disassembly/analysis/knock_left_trace.txt`. Checks: `scripts/trace/knock
 * **Spread like chance** over ten minute pieces.
 * **Air:** 9 an hour under 60 °F, 25 over 80 °F; heat and tune cannot be told apart.
 * **Light load says nothing:** under 0.95 to 1.0 the ECU takes no FBKC step.
+
+---
+
+## 975. The airflow curve of 20.19f made no measurable difference on the car: it still reads 3 to 4 % too much air from 1.8 to 2.8 V, and 20.19g should too (rich, the safe side) — **CAR LOGS AND BINS; ANSWERS plan row 775; ADDS to items 607, 623 and 942; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/airflow_curve_19f_trace.txt`. Checks: `scripts/trace/airflow_curve_19f.py` (5, all PASS).
+
+* **20.19f against 20.19e, mean error:** closed loop 2.5 and 3.4 % (the curve hardly changed there), open loop 2.8 and 2.6 %.
+* **2.6 and 2.7 V went the wrong way:** from about 0 to 3 % rich. **2.8 V:** still 5.8 % rich.
+* **Forecast for 20.19g:** 2.6 to 4.5 % rich from 1.8 to 2.8 V, 1 % at 2.9 to 3.0 V, 3.5 % at 3.3 V (3 logs). Nothing lean at load.
+* **Nearly the same share from 1.8 to 2.8 V,** so it may sit in the injector scaling too. Better settled after the new injectors are in.
+* **Not checked:** no logs of 20.19g exist yet.
