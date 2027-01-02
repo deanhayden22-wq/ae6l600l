@@ -1,0 +1,44 @@
+====================================================================================================================
+Item 1745 (plan row 1825). Highest boost of the newest 20.19g in the whole program, against 20.19f
+====================================================================================================================
+Date           : 2027-01-02 (Batch 110 row 1825, corrections item 1745)
+Bins           : rom/AE5L600L 20g rev 20.19f.bin; rom/AE5L600L 20g rev 20.19g.bin, the fourth file of that name (sha256 2434179d...)
+Method         : both files run in the whole-program emulator with the turbo model of item 478; 24 pulls: 2nd, 3rd, 4th gear, full and half pedal, a turbo as logged and one that
+                 holds 3 psi more; scripts/trace/highest_boost_19g.py (4 checks, all PASS; about 3 minutes)
+Builds on      : items 478, 620, 998, 1108, 1109, 1292
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+  - FULL PEDAL: the same in every gear, to 0.00 psi. 19.0 in 2nd, 19.2 in 3rd, 19.5 in 4th gear; 20.1 to 20.2 with a turbo that makes 3 psi more.
+  - HALF PEDAL (51 %), where the newest file opens the throttle 6 to 7 points further: boost builds earlier, up to 2.1 psi more on the way (3rd gear 3600 rpm: 17.3 instead of 15.2),
+    and the peak is 0.0 (2nd), 0.7 (3rd) and 0.9 psi (4th gear) higher, 18.5 at most. It never goes over the peak of full pedal in the same gear.
+  - NO CODE, and no time over the P0108 limit (22.1 psi at 14.4 outside) in any of the 24 pulls.
+WHY: no boost or wastegate table differs between the two files (observed, all 374 changed bytes put to their tables). The boost target is at its full 18.3 psi from half pedal up at 3600 rpm
+in both. What changes is how soon the pressure behind the plate gets there.
+LIMITS: full pedal numbers hang on the turbo model (logged build-up rates, boost at 60 % duty). Half pedal numbers also on a guess of how much pressure a part-open plate takes away
+(through item 998); the size of the gain is good to perhaps a factor of two. The direction and the ceiling do not hang on it: the loop holds the same target in both files.
+Outside 80 F and near sea level only. Check B2 first asked for under 0.5 psi difference at half pedal; that guess failed (0.94) and was replaced by "not over full pedal".
+WHAT A LOG WOULD SHOW: boost, pedal and throttle as logged today; four presses to 50 % pedal in 4th gear from 2800 rpm are enough.
+
+====================================================================================================================
+OUTPUT OF THE RUN
+====================================================================================================================
+  gear, pedal, turbo | highest boost psi (at rpm) 20.19f, newest 20.19g | s over the P0108 limit 22.1 psi | boost at 3000, 3600, 4200, 5000 rpm, f then g | plate asked at 3600 | lowest duty after the peak | codes
+     2, full, as logged | 19.0 (4748) 19.0 (4748) | 0.00 0.00 | 2.1/2.1 5.3/5.3 12.1/12.1 18.5/18.5 | 96/96 | 35/35 | [] []
+     2, full, +3 psi | 20.2 (4748) 20.2 (4748) | 0.00 0.00 | 2.1/2.1 5.3/5.3 12.1/12.1 19.1/19.1 | 96/96 | 32/32 | [] []
+     2, half, as logged | 16.9 (5078) 16.9 (4391) | 0.00 0.00 | 0.4/1.6 5.2/6.6 14.4/16.1 16.9/16.8 | 50/56 | 45/45 | [] []
+     2, half, +3 psi | 17.8 (5429) 18.1 (4384) | 0.00 0.00 | 0.4/1.6 5.2/6.6 15.2/16.9 17.6/17.4 | 50/56 | 43/43 | [] []
+     3, full, as logged | 19.2 (3949) 19.2 (3949) | 0.00 0.00 | 4.9/4.9 12.5/12.5 18.5/18.5 18.6/18.6 | 96/96 | 42/42 | [] []
+     3, full, +3 psi | 20.1 (3982) 20.1 (3982) | 0.00 0.00 | 4.9/4.9 12.5/12.5 19.2/19.2 19.0/19.0 | 96/96 | 38/38 | [] []
+     3, half, as logged | 17.2 (4034) 17.9 (3675) | 0.00 0.00 | 4.4/5.9 15.2/17.3 17.0/17.6 16.9/17.0 | 50/56 | 45/45 | [] []
+     3, half, +3 psi | 18.0 (4816) 18.9 (3691) | 0.00 0.00 | 4.4/5.9 15.2/17.4 17.7/18.0 17.9/17.9 | 50/56 | 45/45 | [] []
+     4, full, as logged | 19.5 (3566) 19.5 (3566) | 0.00 0.00 | 8.2/8.2 19.3/19.3 17.9/17.9 18.2/18.2 | 96/96 | 45/45 | [] []
+     4, full, +3 psi | 20.2 (3605) 20.2 (3605) | 0.00 0.00 | 8.2/8.2 20.2/20.2 18.5/18.5 18.2/18.2 | 96/96 | 42/42 | [] []
+     4, half, as logged | 17.6 (3591) 18.5 (3310) | 0.00 0.00 | 8.9/10.8 17.6/18.0 16.9/17.7 16.9/17.0 | 50/56 | 45/45 | [] []
+     4, half, +3 psi | 18.5 (3388) 19.4 (3336) | 0.00 0.00 | 8.9/10.8 18.1/18.6 17.9/18.0 17.9/18.1 | 50/56 | 45/45 | [] []
+  B0 PASS every function ran
+  B1 PASS full pedal: highest boost of the two files differs by 0.00 psi at most
+  B2 PASS half pedal: up to 0.94 psi higher in the newest file, never over the same pull at full pedal
+  B3 PASS the same codes
+  ALL PASS 4

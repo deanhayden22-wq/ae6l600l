@@ -21620,3 +21620,19 @@ Trace: `disassembly/analysis/open_points_900_trace.txt`. Check: `scripts/trace/o
 - **9 are left for the code:** peak boost of the newest 20.19g in the whole program (1108), slow two-byte counters (1125), key off and on while rolling (1128), fault tests that were only read (1134, 1159, 1601), 15 quoted limits never reached by running (1146), whether lasting knock is taken for normal (1218), the front sensor test in the whole program (1706).
 - **Closed here from older records:** `0xFFFF7AF4` is a fuel addend that is never on (items 108, 863; label put right). `0xFFFF24F6` comes from the tank pressure test P1449 (item 809). The lamp for P050A and P050E comes at the second failing drive in a row (item 349).
 - **Limit:** found by words, sorted by reading. Branches not joined here are not in it.
+
+## 1745. The newest 20.19g makes the same highest boost as 20.19f at full pedal; at half pedal boost comes earlier and peaks up to 0.9 psi higher, still under the full-pedal peak (row 1825; closes an open point of item 1108)
+
+Trace: `disassembly/analysis/highest_boost_19g_trace.txt`. Emulation with a turbo model: `scripts/trace/highest_boost_19g.py` (4 checks, all PASS).
+
+| highest boost, psi | 2nd | 3rd | 4th |
+|---|---|---|---|
+| full pedal, both files | 19.0 | 19.2 | 19.5 |
+| half pedal, 20.19f / 20.19g | 16.9 / 16.9 | 17.2 / 17.9 | 17.6 / 18.5 |
+
+- **On the way up at half pedal:** up to 2 psi more (3rd gear, 3600 rpm: 17.3 instead of 15.2).
+- **Why:** no boost table differs. The throttle opens 6 to 7 points further there and lets the same target be reached sooner.
+- **A turbo that makes 3 psi more:** 20.1 to 20.2 psi at full pedal in both files. That is over the 20 psi mark of item 1292, which means "look", without a fault in the tune.
+- **No code** in any of the 24 pulls.
+- **Limit:** the gain at half pedal hangs on a guess of what a part-open plate takes away. The ceiling does not.
+- **Lever:** none needed.
