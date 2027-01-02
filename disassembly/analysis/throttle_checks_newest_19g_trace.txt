@@ -1,0 +1,78 @@
+====================================================================================================================
+MORE TORQUE FROM MID PEDAL AND THE THROTTLE SELF-TESTS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 92 row 915, corrections item 1116)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the newest file named 20.19g (fb8cf11, check number 739D B4AC) and 20.19f
+Method         : The checks were listed from items 228, 272, 301, 344, 348 and 382. The torque self-test and the checksum test were run on the newest file. Then the whole program of both files: pedal from closed to half or full in one step, held 3 s, released, with a plate that follows at 2 points a ms (200 points in 0.1 s), 10 and 40 times slower.
+Builds on      : items 228, 272, 301, 344, 348, 382, 1109
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 915): the newest 20.19g opens the plate further for the same pedal.  How near do the checks of pedal, torque and plate come to a limp mode?
+
+NOT NEARER THAN TODAY.  None of them compares the pedal with the torque request or with the plate.
+   P2138, P2135      pedal sensor 1 with 2, plate sensor 1 with 2.  The tables are not in it.
+   P0606             the processor solves fixed tasks.  All 26 answers are right on the newest file [T1].
+   P0605             sums of the program memory.  The edited pedal map lies in the part summed while driving.  The sums of the newest file are right, and one changed bit
+                     there would be found [T2].  So: always let the editor write the checksums.
+   P2101 to P2103    motor circuit and supply.
+   P0068             pressure sensor too low for the load, or too high at idle.  More plate raises the pressure, which is away from the limit.
+   P2119             plate not where the motor was told to go.  This is the only one the edit touches.
+
+P2119, IN THE WHOLE PROGRAM [T3, T4, T5]
+   It counts passes of 8 ms with the plate too far open; 31 in a row are the code and the motor is switched off.  The hardest moment is letting go of the pedal.
+   After half pedal: 2 with 20.19f, 2 to 3 with the newest file.  After full pedal: 4 to 5 with both.
+   With a plate ten times slower than in the model: half pedal 14 to 17, newest 18 to 21, no code; full pedal sets P2119 with both files.
+   So a throttle body slow enough to fail after half pedal with the new file fails after full pedal already today.
+
+LIMITS.  The plate of the model is simple; how fast the real one moves was not measured.  P0462 (fuel gauge) comes in the model because it has no fuel gauge; left out.
+   Not run: 31 to 125 counts apply by opening; the lowest was met here.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/throttle_checks_newest_19g.py)
+====================================================================================================================
+    T1 PASS 26 answers on the newest file, wrong ones: [[], []]
+    T2 PASS 238 bytes differ from 20.19f in the area summed while driving, 0xf909a to 0xfa021; all sums of the newest file are right; one changed bit there is seen
+       20.19f 2800 2.2 2.0 | plate asked for 50.6 | ms over 5 off 16 most short 9.0, most over 27.5 | count [9760] 2 | fault bytes [] | codes [] | {}
+       20.19f 2800 4.4 2.0 | plate asked for 96.4 | ms over 5 off 69 most short 48.6, most over 73.3 | count [9760] 5 | fault bytes [] | codes [] | {}
+       20.19f 3600 2.2 2.0 | plate asked for 53.9 | ms over 5 off 17 most short 9.3, most over 27.1 | count [9760] 2 | fault bytes [] | codes [] | {}
+       20.19f 3600 4.4 2.0 | plate asked for 96.4 | ms over 5 off 67 most short 46.5, most over 69.6 | count [9760] 5 | fault bytes [] | codes [] | {}
+       20.19f 4400 2.2 2.0 | plate asked for 56.7 | ms over 5 off 16 most short 7.9, most over 25.1 | count [9760] 2 | fault bytes [] | codes [] | {}
+       20.19f 4400 4.4 2.0 | plate asked for 96.4 | ms over 5 off 63 most short 44.8, most over 64.8 | count [9760] 4 | fault bytes [] | codes [] | {}
+       20.19g newest 2800 2.2 2.0 | plate asked for 57.4 | ms over 5 off 24 most short 11.6, most over 34.3 | count [9760] 3 | fault bytes [] | codes [] | {}
+       20.19g newest 2800 4.4 2.0 | plate asked for 96.4 | ms over 5 off 69 most short 48.3, most over 73.3 | count [9760] 5 | fault bytes [] | codes [] | {}
+       20.19g newest 3600 2.2 2.0 | plate asked for 59.8 | ms over 5 off 23 most short 12.2, most over 33.1 | count [9760] 2 | fault bytes [] | codes [] | {}
+       20.19g newest 3600 4.4 2.0 | plate asked for 96.4 | ms over 5 off 67 most short 46.5, most over 69.6 | count [9760] 5 | fault bytes [] | codes [] | {}
+       20.19g newest 4400 2.2 2.0 | plate asked for 61.3 | ms over 5 off 21 most short 12.6, most over 29.7 | count [9760] 2 | fault bytes [] | codes [] | {}
+       20.19g newest 4400 4.4 2.0 | plate asked for 96.4 | ms over 5 off 63 most short 44.8, most over 64.8 | count [9760] 4 | fault bytes [] | codes [] | {}
+       20.19f 2800 2.2 0.2 | plate asked for 50.6 | ms over 5 off 224 most short 19.7, most over 29.3 | count [9760] 17 | fault bytes [] | codes [] | {}
+       20.19f 2800 4.4 0.2 | plate asked for 96.4 | ms over 5 off 713 most short 73.4, most over 75.1 | count [9760] 31 | fault bytes ['0x972a', '0x973a'] | codes [(3248, 'P2119')] | {}
+       20.19f 3600 2.2 0.2 | plate asked for 53.9 | ms over 5 off 246 most short 21.5, most over 28.9 | count [9760] 17 | fault bytes [] | codes [] | {}
+       20.19f 3600 4.4 0.2 | plate asked for 96.4 | ms over 5 off 706 most short 72.1, most over 71.4 | count [9760] 31 | fault bytes ['0x972a', '0x973a'] | codes [(3248, 'P2119')] | {}
+       20.19f 4400 2.2 0.2 | plate asked for 56.7 | ms over 5 off 249 most short 22.2, most over 26.9 | count [9760] 14 | fault bytes [] | codes [] | {}
+       20.19f 4400 4.4 0.2 | plate asked for 96.4 | ms over 5 off 695 most short 70.0, most over 66.6 | count [9760] 31 | fault bytes ['0x972a', '0x973a'] | codes [(3248, 'P2119')] | {}
+       20.19g newest 2800 2.2 0.2 | plate asked for 57.4 | ms over 5 off 292 most short 26.4, most over 36.1 | count [9760] 21 | fault bytes [] | codes [] | {}
+       20.19g newest 2800 4.4 0.2 | plate asked for 96.4 | ms over 5 off 713 most short 73.4, most over 75.1 | count [9760] 31 | fault bytes ['0x972a', '0x973a'] | codes [(3248, 'P2119')] | {}
+       20.19g newest 3600 2.2 0.2 | plate asked for 59.8 | ms over 5 off 308 most short 27.5, most over 34.9 | count [9760] 21 | fault bytes [] | codes [] | {}
+       20.19g newest 3600 4.4 0.2 | plate asked for 96.4 | ms over 5 off 706 most short 72.1, most over 71.4 | count [9760] 31 | fault bytes ['0x972a', '0x973a'] | codes [(3248, 'P2119')] | {}
+       20.19g newest 4400 2.2 0.2 | plate asked for 61.3 | ms over 5 off 297 most short 26.9, most over 31.5 | count [9760] 18 | fault bytes [] | codes [] | {}
+       20.19g newest 4400 4.4 0.2 | plate asked for 96.4 | ms over 5 off 695 most short 70.0, most over 66.6 | count [9760] 31 | fault bytes ['0x972a', '0x973a'] | codes [(3248, 'P2119')] | {}
+       20.19f 2800 2.2 0.05 | plate asked for 50.6 | ms over 5 off 1033 most short 30.2, most over 29.5 | count [9760] 31 | fault bytes ['0x972a', '0x973a'] | codes [(3248, 'P2119')] | {}
+       20.19f 2800 4.4 0.05 | plate asked for 96.4 | ms over 5 off 1794 most short 78.0, most over 44.9 | count [9760] 0 | fault bytes ['0x972a', '0x973a'] | codes [(1008, 'P2119')] | {}
+       20.19f 3600 2.2 0.05 | plate asked for 53.9 | ms over 5 off 1148 most short 32.3, most over 29.0 | count [9760] 31 | fault bytes ['0x972a', '0x973a'] | codes [(3248, 'P2119')] | {}
+       20.19f 3600 4.4 0.05 | plate asked for 96.4 | ms over 5 off 1817 most short 76.8, most over 46.0 | count [9760] 0 | fault bytes ['0x972a', '0x973a'] | codes [(1008, 'P2119')] | {}
+       20.19f 4400 2.2 0.05 | plate asked for 56.7 | ms over 5 off 1221 most short 33.2, most over 27.0 | count [9760] 31 | fault bytes ['0x972a', '0x973a'] | codes [(3248, 'P2119')] | {}
+       20.19f 4400 4.4 0.05 | plate asked for 96.4 | ms over 5 off 1888 most short 74.9, most over 48.8 | count [9760] 0 | fault bytes ['0x972a', '0x973a'] | codes [(1024, 'P2119')] | {}
+       20.19g newest 2800 2.2 0.05 | plate asked for 57.4 | ms over 5 off 1303 most short 37.0, most over 36.2 | count [9760] 31 | fault bytes ['0x972a', '0x973a'] | codes [(3248, 'P2119')] | {}
+       20.19g newest 2800 4.4 0.05 | plate asked for 96.4 | ms over 5 off 1794 most short 78.0, most over 44.9 | count [9760] 0 | fault bytes ['0x972a', '0x973a'] | codes [(1008, 'P2119')] | {}
+       20.19g newest 3600 2.2 0.05 | plate asked for 59.8 | ms over 5 off 1386 most short 38.3, most over 35.0 | count [9760] 31 | fault bytes ['0x972a', '0x973a'] | codes [(3248, 'P2119')] | {}
+       20.19g newest 3600 4.4 0.05 | plate asked for 96.4 | ms over 5 off 1817 most short 76.8, most over 46.0 | count [9760] 0 | fault bytes ['0x972a', '0x973a'] | codes [(1008, 'P2119')] | {}
+       20.19g newest 4400 2.2 0.05 | plate asked for 61.3 | ms over 5 off 1407 most short 37.8, most over 31.7 | count [9760] 31 | fault bytes ['0x972a', '0x973a'] | codes [(3248, 'P2119')] | {}
+       20.19g newest 4400 4.4 0.05 | plate asked for 96.4 | ms over 5 off 1888 most short 74.9, most over 48.8 | count [9760] 0 | fault bytes ['0x972a', '0x973a'] | codes [(1024, 'P2119')] | {}
+    T3 PASS no fault byte and no code in any press with a normal plate
+    T4 PASS press to full pedal and back: the same count and codes with both files, also with a slow plate
+    T5 PASS plate ten times slower: P2119 after full pedal, none after half pedal, with both files
+       count [9760] after half pedal, limit 31, 20.19f then newest: {(2800, 2.0): (2, 3), (3600, 2.0): (2, 2), (4400, 2.0): (2, 2), (2800, 0.2): (17, 21), (3600, 0.2): (17, 21), (4400, 0.2): (14, 18)}
+    ALL PASS 5

@@ -16484,3 +16484,15 @@ Trace: `disassembly/analysis/lanes_compare_trace.txt`. Checks: `scripts/trace/la
 * **Cruise stalk:** the lowest step (below 10 %) is cancel; 30 to 50 % is another button (distance, inferred). Item 217 had them the other way.
 * **All else agrees,** among it six findings on the newest 20.19g that two lines worked out separately.
 * **Labels:** 74 addresses had two texts; lane4 now has the tandem names. What to take in the merge is in the trace.
+
+---
+
+## 1116. The higher torque request of the newest 20.19g brings no throttle check nearer to a limp mode than full pedal does today — **CHECK OF AN EDIT; EMULATION; ANSWERS plan row 915; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/throttle_checks_newest_19g_trace.txt`. Checks: `scripts/trace/throttle_checks_newest_19g.py`.
+
+* **No check compares the pedal with the torque request or the plate.** P2138 and P2135 compare two sensors of the same kind, P0606 tests the processor on fixed tasks (all 26 right on the newest file), P0068 is moved away from, not towards.
+* **P0605:** the edited pedal map lies in the memory that is summed while driving. The sums of the newest file are right; one changed bit there would be found. Always let the editor write the checksums.
+* **P2119, plate not where it was told to go,** is the only one the edit touches. It needs 31 counts in a row. Letting go of half pedal gives 2 to 3 (20.19f: 2), letting go of full pedal 4 to 5 with both files.
+* **A plate ten times slower** still passes after half pedal and fails after full pedal, with both files. So the new file finds no fault that full pedal would not find today.
+* **Limit:** how fast the real plate moves was not measured.
