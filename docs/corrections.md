@@ -16600,3 +16600,15 @@ Trace: `disassembly/analysis/injector_baseline_trace.txt`. Checks: `scripts/trac
 * **Use after the swap:** `python3 scripts/trace/injector_baseline.py "logs/<folder>"`.
 * **Big mistakes** written into real logs were named right from one log in 49 of 50 cases.
 * **Noise of `injector_errors_from_logs.py`:** flow ±2 %, dead time 0.03 ms. Smaller corrections are not worth a flash.
+
+---
+
+## 985. After a flash the fuel trims are back after about 10 minutes of driving (each range needs 0.6 to 3.5 minutes of its own airflow); knock and closed loop can be scored from the first minute — **CAR LOGS; ANSWERS plan row 787; ADDS to items 379, 474 and 480; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/after_flash_learning_trace.txt`. Checks: `scripts/trace/after_flash_learning.py` (3, all PASS).
+
+* **Under 6 g/s** 8 minutes of driving, **6 to 23** 10, **23 to 40** 7 (middle values; slowest 187, 59, 84).
+* **Over 40 g/s:** stays near 0 in most tunes; where it moved it took 64 minutes.
+* **IAM** is 1 within a minute. **FLKC** waits for a knock: 10 to 273 minutes.
+* **What is learned is small,** 0 to 4.7 %, and in closed loop AFC replaces it at once.
+* **For 20.19g:** leave out the first 10 minutes for the mixture of pulls only.

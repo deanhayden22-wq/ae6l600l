@@ -1,0 +1,51 @@
+====================================================================================================================
+HOW LONG AFTER A FLASH ARE THE LEARNED VALUES BACK?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 91 row 787, corrections item 985)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 13 logs of the year start with AFL 0 in every airflow range seen. From there the AFL of each range is followed to where it stands at the end of that tune; "back" means within 1 %.
+Builds on      : items 116, 379, 474, 480, 939
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 787): when can a log of a new revision be scored?
+
+KNOCK AND CLOSED LOOP FROM THE FIRST MINUTE, MIXTURE UNDER LOAD AFTER ABOUT 10 MINUTES, FULL BOOST FUEL NOT FOR AN HOUR OR MORE.
+  1. UNDER 6 g/s (idle): back after 1.7 minutes in the range, 8 minutes of driving in the middle. Slowest 187, when it had to move late.
+  2. 6 TO 23 g/s: 3.5 minutes in the range, 10 minutes of driving. Slowest 59.
+  3. 23 TO 40 g/s: 0.6 minutes in the range, 7 minutes of driving. Slowest 84.
+  4. OVER 40 g/s: one tune only learned more than 1.5 % there, after 64 minutes. In the others it stays within 1 % of 0, so there is nothing to wait for.
+  5. IAM stands at 1 within a minute after every flash. The first FLKC step comes after 10 to 273 minutes: it waits for a knock, not for time.
+
+WHY IT MATTERS LITTLE: what is learned in the end is small, 0 to 4.7 %. In closed loop AFC makes up for it at once, so AFC + AFL is right from the start. Only open loop runs without it.
+
+FOR 20.19g: leave out the first 10 minutes when judging the mixture of pulls; judge knock from the start.
+NOT PROVEN: that each of the 13 is a flash. Two starts on one day (11-24, 12-31) may be one flash with a short first log, or cleared codes.
+OBSERVED: logs.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/after_flash_learning.py)
+====================================================================================================================
+    L1 PASS 13 logs start with AFL 0 in every cell: 5-11 20.11/log0002.csv, 5-17 20.12/log0002.csv, 5-22 20.13/log0001.csv, 5-25 20.15/log0001.csv, 5-30 20.16/log0001.csv, 6-5 20.17a/log0001.csv, 7-15 20.18a/log0001.csv, 7-19 20.19/log0012.csv, 7-29 20.19c/log0002.csv, 11-24 20.19e/log0001.csv, 11-24 20.19e/log0003.csv, 12-31 20.19f/log0001.csv, 12-31 20.19f/log0002.csv
+         5-11 20.11/log0002.csv (2 logs, 12 min): under 6 -, 6 to 23 +0.0 after 0.0 min there (0 of driving), 23 to 40 -1.6 after 0.0 min there (1 of driving), over 40 -; IAM 1.0 at first, 1 after 0.0 min; first FLKC after 10 min
+         5-17 20.12/log0002.csv (6 logs, 344 min): under 6 -3.1 after 1.0 min there (5 of driving), 6 to 23 -1.6 after 2.5 min there (6 of driving), 23 to 40 -0.8 after 0.0 min there (2 of driving), over 40 +1.6 after 12.8 min there (64 of driving); IAM 0.0 at first, 1 after 0.0 min; first FLKC after 262 min
+         5-22 20.13/log0001.csv (4 logs, 389 min): under 6 -3.1 after 1.4 min there (8 of driving), 6 to 23 -3.1 after 2.9 min there (9 of driving), 23 to 40 +0.0 after 0.0 min there (1 of driving), over 40 +0.0 after 0.0 min there (1 of driving); IAM 1.0 at first, 1 after 0.0 min; first FLKC after 273 min
+         5-25 20.15/log0001.csv (3 logs, 199 min): under 6 -4.7 after 3.7 min there (27 of driving), 6 to 23 -2.3 after 6.2 min there (13 of driving), 23 to 40 -1.6 after 1.3 min there (7 of driving), over 40 -0.8 after 0.0 min there (1 of driving); IAM 1.0 at first, 1 after 0.0 min; first FLKC after 156 min
+         5-30 20.16/log0001.csv (2 logs, 111 min): under 6 -3.1 after 1.3 min there (8 of driving), 6 to 23 +0.0 after 0.0 min there (0 of driving), 23 to 40 +0.0 after 0.0 min there (1 of driving), over 40 +0.0 after 0.0 min there (2 of driving); IAM 1.0 at first, 1 after 0.0 min; first FLKC after nan min
+         6-5 20.17a/log0001.csv (9 logs, 305 min): under 6 +3.1 after 15.3 min there (187 of driving), 6 to 23 -1.6 after 3.5 min there (10 of driving), 23 to 40 -1.6 after 0.6 min there (13 of driving), over 40 -0.8 after 0.0 min there (12 of driving); IAM 1.0 at first, 1 after 0.0 min; first FLKC after 37 min
+         7-15 20.18a/log0001.csv (23 logs, 389 min): under 6 +0.0 after 0.0 min there (3 of driving), 6 to 23 +3.1 after 23.5 min there (59 of driving), 23 to 40 -0.8 after 0.0 min there (8 of driving), over 40 +0.0 after 0.0 min there (9 of driving); IAM 1.0 at first, 1 after 0.0 min; first FLKC after nan min
+         7-19 20.19/log0012.csv (7 logs, 233 min): under 6 +0.0 after 0.0 min there (3 of driving), 6 to 23 +0.0 after 0.0 min there (0 of driving), 23 to 40 -0.8 after 0.0 min there (5 of driving), over 40 +0.0 after 0.0 min there (5 of driving); IAM 1.0 at first, 1 after 0.0 min; first FLKC after 53 min
+         7-29 20.19c/log0002.csv (33 logs, 565 min): under 6 +0.8 after 0.0 min there (0 of driving), 6 to 23 +1.6 after 0.0 min there (1 of driving), 23 to 40 -1.6 after 0.0 min there (1 of driving), over 40 +0.8 after 0.0 min there (3 of driving); IAM 1.0 at first, 1 after 0.0 min; first FLKC after 216 min
+         11-24 20.19e/log0001.csv (2 logs, 25 min): under 6 +2.3 after 2.1 min there (8 of driving), 6 to 23 +0.0 after 0.0 min there (1 of driving), 23 to 40 -, over 40 -; IAM 1.0 at first, 1 after 0.0 min; first FLKC after nan min
+         11-24 20.19e/log0003.csv (21 logs, 438 min): under 6 +2.3 after 0.0 min there (1 of driving), 6 to 23 -3.1 after 11.1 min there (29 of driving), 23 to 40 -3.9 after 10.3 min there (84 of driving), over 40 -0.8 after 0.0 min there (1 of driving); IAM 1.0 at first, 1 after 0.0 min; first FLKC after 101 min
+         12-31 20.19f/log0001.csv (1 logs, 2 min): under 6 -, 6 to 23 -, 23 to 40 -, over 40 -; IAM 1.0 at first, 1 after 0.0 min; first FLKC after nan min
+         12-31 20.19f/log0002.csv (3 logs, 90 min): under 6 +3.1 after 13.9 min there (28 of driving), 6 to 23 +0.0 after 0.0 min there (0 of driving), 23 to 40 +0.0 after 0.0 min there (20 of driving), over 40 -0.8 after 0.0 min there (21 of driving); IAM 1.0 at first, 1 after 0.0 min; first FLKC after 33 min
+    L2 PASS middle, where the end value is over 1.5 %: under 6 1.7 min in the range, 8 min of driving (slowest 187; 8), 6 to 23 3.5 min in the range, 10 min of driving (slowest 59; 7), 23 to 40 0.6 min in the range, 7 min of driving (slowest 84; 5), over 40 12.8 min in the range, 64 min of driving (slowest 64; 1)
+    L3 PASS IAM 1 within a minute after every one; first FLKC after 10 to 273 min, never in 4
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

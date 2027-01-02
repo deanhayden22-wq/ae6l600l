@@ -932,7 +932,7 @@ the journal on another model. About 3 hours.
 | 784 | **Which scripts stumble over two recordings in one file?** (batch 91) | item 978: 5-23 `log0003.csv`, 6-3 `log0001.csv`; scripts that subtract times or look back over rows | a fix for those that do, and a list of results that could have been touched |
 | 785 | **Do all checks of this line still pass together?** (batch 91) | every script of items 900 to 979, run on the newest branch | a script that fails now rests on something changed later; find it before the merge |
 | 786 | ✓ **What do today's injectors read, before they are swapped?** — done 2027-01-02 (batch 91) | `scripts/trace/injector_errors_from_logs.py`, `docs/first-drives-after-injectors.md` step 3 and 5; logs since November | item 984: idle +2.7, 10 g/s -0.8, 28 g/s -1.2 %; one log shows the big mistakes, three logs 0.03 ms or 2.7 % flow |
-| 787 | **How long after a flash are the learned values back?** (batch 91) | first drives after each revision: AFL cells, FLKC, IAM; items 480, 930, 939 | how many minutes of which driving until a log of a new revision can be scored |
+| 787 | ✓ **How long after a flash are the learned values back?** — done 2027-01-02 (batch 91) | first drives after each revision: AFL cells, FLKC, IAM; items 480, 930, 939 | item 985: about 10 minutes of driving for the fuel trims; knock and closed loop count from the first minute |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
