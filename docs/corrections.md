@@ -10153,7 +10153,7 @@ Named 5 functions (cluster `kline_frames`). Not established: how fast it is agai
 
 `disassembly/analysis/after_start_idle_air_trace.txt`; `scripts/trace/emu_after_start_idle_air.py` (5 checks PASS). Code and tables same in stock, 20.19c and 20.19e.
 
-* `[8AE4]`, one term of the idle-air sum of item 130, starts at 2.5 to 11 by coolant temperature and halves in 1 to 3 s.
+* `[8AE4]`, one term of the idle-air sum of item 130, starts at 1.75 to 11 by coolant temperature and halves in 2 to 3 s (manual car, tables `0x0AED70`, `0x0AED84`, `0x0AEDAC`; item 1156).
 * An engine that stays below its idle target keeps the full extra air.
 * `0x055716` and `0x0558AC` serve the subtracted term `[8C20]`, which stays 0 because byte `[8C41]` is 0 (item 120).
 * None of these functions changes the idle speed target `[895C]`.
@@ -17011,3 +17011,13 @@ Trace: `disassembly/analysis/blind_rest_tuned_trace.txt`. Checks: `scripts/trace
 * **Reading a log:** knock above 6400 rpm or load 3.5 shows in FBKC only. It is not written into the learned table.
 * **36 of 46** functions agree. Nine were thin and are completed.
 * The exhaust temperature estimate `[79A8]` takes about half a minute at full load.
+
+---
+
+## 1156. The extra idle air after a start comes from three tables on this car, not from the six that item 284 named; 27 of 32 functions read blind agree — **CORRECTS item 284; EMULATION; ANSWERS plan row 957; 2027-01-02; BLIND READER, DIFFERENCES RUN**
+
+Trace: `disassembly/analysis/blind_rest_idle_trace.txt`. Checks: `scripts/trace/blind_rest_idle.py`.
+
+* **Extra idle air after a start, manual car:** `0x0AED70` (normal start), `0x0AED84` (normal start, other maps) and `0x0AEDAC` (stalled or repeated start). `0x0AED48`, `0x0AED5C` and `0x0AED98` do nothing on this car.
+* At 50 °C the air is 1.75, not 2.5. It halves in 2 to 3 s and is gone after 10 to 13 s.
+* **27 of 32** functions agree. Nothing in the tune moves.

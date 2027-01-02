@@ -27952,10 +27952,10 @@
    "address": "0x0552CE",
    "kind": "function",
    "name": "speed_warmth_term",
-   "comment": "Every 2 s: [8BDC] (0..170) rises over 19 km/h, falls when slower; [8BD8] := -0.2..0.2 from it. (item 235)",
-   "trace": "disassembly/analysis/idle_load_air_trace.txt",
-   "item": 235,
-   "cluster": "idle_load_air",
+   "comment": "Every 2 s: [8BDC] (0..170) rises from 20 km/h, holds from 11 to 19, falls under 11; 100 while under 80 C; [8BD8] := -0.2..0.2 from it. (items 235, 1156) (item 1156)",
+   "trace": "disassembly/analysis/blind_rest_idle_trace.txt",
+   "item": 1156,
+   "cluster": "blind_rest_idle",
    "decoded_name": "speed_warmth_term"
   },
   {
@@ -29082,10 +29082,10 @@
    "address": "0x0568D8",
    "kind": "function",
    "name": "throttle_phase_learn_stop",
-   "comment": "[8CA3]: press the plate shut: after key-off under 300 rpm, within 5 s; at key-on only if never learned. (item 246)",
-   "trace": "disassembly/analysis/throttle_zero_trace.txt",
-   "item": 246,
-   "cluster": "throttle_zero",
+   "comment": "[8CA3]: press the plate shut: after key-off once under 200 rpm, within 5 s; at key-on only if never learned. (items 246, 1136, 1156) (item 1156)",
+   "trace": "disassembly/analysis/blind_rest_idle_trace.txt",
+   "item": 1156,
+   "cluster": "blind_rest_idle",
    "decoded_name": "throttle_phase_learn_stop"
   },
   {
@@ -31832,10 +31832,10 @@
    "address": "0x053CEA",
    "kind": "function",
    "name": "after_start_air_load",
-   "comment": "While cranking: [8AEC] from the coolant records 0x0AED5C / 0x0AED84 or their twins. (item 284)",
-   "trace": "disassembly/analysis/after_start_idle_air_trace.txt",
-   "item": 284,
-   "cluster": "after_start_idle_air",
+   "comment": "While cranking, manual car: [8AEC] from coolant records 0x0AED70 (cruise maps) / 0x0AED84, after a stalled or repeated start 0x0AEDAC. 0x0AED48, 0x0AED5C, 0x0AED98 are for the automatic. (items 284, 1156) (item 1156)",
+   "trace": "disassembly/analysis/blind_rest_idle_trace.txt",
+   "item": 1156,
+   "cluster": "blind_rest_idle",
    "decoded_name": "after_start_air_load"
   },
   {
@@ -36082,10 +36082,10 @@
    "address": "0x056502",
    "kind": "function",
    "name": "throttle_tests_allowed",
-   "comment": "[8CAA] [8CAB] [8CAC] from battery, ignition, motor drive and fault [AF3D]. (item 310)",
-   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
-   "item": 310,
-   "cluster": "throttle_idle_leftovers",
+   "comment": "[8CAA] [8CAB] [8CAC] from battery (6 V), motor drive and fault [AF3D]; [8CAA] needs the ignition on too, [8CAC] does not. (items 310, 1156) (item 1156)",
+   "trace": "disassembly/analysis/blind_rest_idle_trace.txt",
+   "item": 1156,
+   "cluster": "blind_rest_idle",
    "decoded_name": "throttle_tests_allowed"
   },
   {
@@ -66382,10 +66382,10 @@
    "address": "0x05363A",
    "kind": "function",
    "name": "at_gear_load_flag_8A9C",
-   "comment": "Flag [8A9C] for the automatic's idle air term, from [65C0] and the slip [8A84] - [8A88]. (item 427)",
-   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
-   "item": 427,
-   "cluster": "undefined_numbers_throttle_idle",
+   "comment": "Flag [8A9C] for the automatic's idle air term, from [65C0], the slip [8A84] - [8A88] and [5E5C] < 500; almost always 1 as shipped. (items 427, 1156) (item 1156)",
+   "trace": "disassembly/analysis/blind_rest_idle_trace.txt",
+   "item": 1156,
+   "cluster": "blind_rest_idle",
    "decoded_name": "at_gear_load_flag_8A9C"
   },
   {
