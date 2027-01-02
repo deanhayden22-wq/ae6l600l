@@ -16190,3 +16190,14 @@ Trace: `disassembly/analysis/engine_breathing_trace.txt`. Checks: `scripts/trace
 * **The test works:** a planted 5 % shows as 5.0 %.
 * **Changed on the way:** the limit for the temperature power was widened after the first run.
 * **Not seen:** full pulls in November.
+
+---
+
+## 952. The turbo shows no large change from May to December (+4 % rise time, uncertainty 9); with an air temperature term it is +18 %, so a small loss is not ruled out — **CAR LOGS; ANSWERS plan row 752 AS FAR AS THE LOGS GO; ADDS to item 951; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/turbo_spool_trace.txt`. Checks: `scripts/trace/turbo_spool.py` (4, all PASS).
+
+* **Rise from 16 to 22 psi absolute:** 1.5 s in 5th gear at 3150 rpm, 1.1 s in 4th, 0.8 s in 3rd.
+* **Engine speed decides:** 10 % more rpm makes it about 35 % shorter.
+* **Over the year:** +4 % (uncertainty 9) without a temperature term, +18 % with one. Only 8 rises in December, so this is not settled.
+* **To settle it:** three full-pedal pulls in 4th gear from 2500 rpm, repeated each season.

@@ -1,0 +1,39 @@
+====================================================================================================================
+DOES THE TURBO SPOOL THE SAME ALL YEAR?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 86 row 752, corrections item 952)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 191 rises from 16 to 22 psi absolute in 3rd to 5th gear with plate and wastegate duty up. Their length is compared at equal engine speed, plate opening and gear. The first version had one trend line with an air temperature term and gave +18 % with an uncertainty of 8. That is at the edge, so the trend was worked out again with and without the temperature term, in 5th gear only.
+Builds on      : items 507, 490, 951
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 752): at which engine speed and after how long is boost reached, and does it change over the year?
+
+NO LARGE CHANGE; A SMALL ONE CANNOT BE RULED OUT.
+  1. HOW LONG: from 16 to 22 psi absolute takes 1.5 s in 5th gear at 3150 rpm, 1.1 s in 4th at 3850 and 0.8 s in 3rd at 3750 (middle values, mostly half pedal).
+  2. WHAT DECIDES: engine speed by far. 10 % more rpm makes the rise about 35 % shorter; 10 % more plate about 20 %.
+  3. OVER THE YEAR (5th gear, 152 rises): +4 % with an uncertainty of 9 when air temperature is left out, +18 % (9) when it is fitted too. December has 8 rises only, all in cold air, so the two cannot be told apart.
+  4. The simple view: December took 1.44 s at 3200 rpm and plate 39; May 1.3 to 1.5 s at the same.
+  5. THE TEST WORKS for a large fault: 25 % slower rises planted in December show as +19 %.
+
+MEANING: no sign of a boost leak or a sticking wastegate (item 951 agrees). OBSERVED: logs. TO SETTLE IT: three full-pedal pulls in 4th gear from 2500 rpm with today's tune, kept as a reference and repeated each season.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/turbo_spool.py)
+====================================================================================================================
+       rises: gear, number, seconds from 16 to 22 psi, rpm
+         5:  152  1.46  3153
+         4:   18  1.08  3845
+         3:   21  0.84  3764
+    T1 PASS 191 rises; time goes with rpm to the power -4.6, plate -2.1, air temperature +4.2; the fit explains 74 % of the spread, scatter 29 %
+    T2 PASS by month: 5: -3 % (n 114, +-3), 7: +8 % (n 58, +-5), 8: +21 % (n 6, +-16), 12: +11 % (n 10, +-7)
+    T3 PASS 5th gear only (152 rises), May to December: +4 % (+-9) without an air temperature term, +18 % (+-9) with one: not settled between the two
+    T4 PASS planted 25 % in month 12: +19 %
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
