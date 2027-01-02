@@ -32580,7 +32580,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32 from record 0x0AC544 by speed, or 0x0CC0DC. (item 408) Trace: "
             + "names_closed_loop_trace.txt (corrections item 408).");
         count += labelComment(0xFFFF78B0L, "air_mass_sum_since_start",
-            "[TRACED] f32 sum of airflow [63CC] per call since cranking, at most 76800. (item 408) Trace: "
+            "[TRACED] f32 sum of airflow [63CC] per call since cranking, at most 76800; at key-on 0x034EC8 "
+            + "sets it from table 0x0AD054 at the start coolant, 0 up to 30 C (item 938). (item 408) Trace: "
             + "names_closed_loop_trace.txt (corrections item 408).");
         count += labelComment(0xFFFF78B4L, "rear_o2_volts_lag_for_side",
             "[TRACED] f32 lag of [43FC] for the rich / lean side flag. (item 439) Trace: "

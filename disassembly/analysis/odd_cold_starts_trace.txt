@@ -17,7 +17,7 @@ THE DRIVER PRESSED THE PEDAL. THAT ENDS THE COLD-START RETARD AT ONCE. AND THERE
      limit of table 0x0AAF5C, at about half of it: retard 12 degrees before, 0.2 from half a second after. All 8 starts item 920 left over are among them. So the rule has no exceptions in these logs.
   2. NO PEDAL (29 starts): 14 degrees just before the limit, 0 at 200 to 300 g after it, as item 464 says.
   3. THE SECOND TERM, [8000] (0x0415B8): WHILE DRIVING WITH THE PEDAL DOWN, 4.92 DEGREES under the map at load up to 1.1, fading to none at 1.5. It lasts until a time OR an amount of air has passed, both
-     by START coolant: 130 s / 1440 g at 0 C, 110 s / 1344 g at 20 C, 80 s / 960 g from 40 to 60 C; none from 70 C. In the logs it is there in 11 of 23 starts, in up to 87 % of the rows inside the limits
+     by START coolant: 130 s / 1440 g at 0 C, 110 s / 1344 g at 20 C, 80 s / 960 g from 40 to 60 C [CORRECTED, item 938: 774 g at 40, 403 at 60; the sum has a head start]; none from 70 C. In the logs it is there in 11 of 23 starts, in up to 87 % of the rows inside the limits
      and in 0.5 % outside.
   4. WHY ONLY SOME STARTS: the code uses it only with the air-conditioning compressor off (byte [5BE3] = 0); with it on the table is all zero. That fits the season: five of seven
      December starts have it in 44 % or more of their rows, against three of 15 in July and August. The compressor is not in the logs, so this part is INFERRED.

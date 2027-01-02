@@ -59932,7 +59932,7 @@
    "address": "0xFFFF78B0",
    "kind": "ram",
    "name": "air_mass_sum_since_start",
-   "comment": "f32 sum of airflow [63CC] per call since cranking, at most 76800. (item 408)",
+   "comment": "f32 sum of airflow [63CC] per call since cranking, at most 76800; at key-on 0x034EC8 sets it from table 0x0AD054 at the start coolant, 0 up to 30 C (item 938). (item 408)",
    "trace": "disassembly/analysis/names_closed_loop_trace.txt",
    "item": 408,
    "cluster": "names_closed_loop",

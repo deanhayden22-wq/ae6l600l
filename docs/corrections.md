@@ -15906,8 +15906,8 @@ Trace: `disassembly/analysis/cold_idle_mixture_trace.txt`. Checks: `scripts/trac
 Trace: `disassembly/analysis/odd_cold_starts_trace.txt`. Checks: `scripts/trace/odd_cold_starts.py` (4, all PASS).
 
 * **Pedal:** 12 starts with the pedal down early: retard 12 degrees before, 0.2 half a second later. No exceptions are left.
-* **Second term `0xFFFF8000`:** 4.92 degrees under the map while driving, load up to 1.1, until 130 s or 1440 g at 0 °C, 110 s or 1344 g at 20 °C, 80 s or 960 g from 40 °C. None from 70 °C at the start.
-* **Seen in 11 of 23 starts;** the code leaves it out when the A/C compressor is on (`[5BE3]`). That this is why the others lack it is inferred.
+* **Second term `0xFFFF8000`:** 4.92 degrees under the map while driving, load up to 1.1, until 130 s or 1440 g at 0 °C, 110 s or 1344 g at 20 °C, 80 s or 774 g at 40 °C and 403 g at 60 °C (**"960 g from 40 °C" stood here; the sum has a head start, item 938**). None from 70 °C at the start. Smaller over 22 degrees of plate and under 1500 rpm.
+* **Seen in 11 of 23 starts;** the code leaves it out when the A/C compressor is on (`[5BE3]`). That this is why the others lack it is now shown by the plate (item 938).
 * **For the tune:** leave the first two minutes after a cold start out of timing and knock reviews.
 * **To settle:** f32 `0xFFFF8000` with byte `0xFFFF5BE3` on a cold drive-away.
 
@@ -16044,3 +16044,15 @@ Trace: `disassembly/analysis/exhaust_temperature_column_trace.txt`. Checks: `scr
 * **Pulls:** 28 in the 8 s after one, 30 half a minute before. 200 g and 1200 g of air give the same 28, so it cannot rank pulls or tunes.
 * **Sensor heater:** under 40 ohm 12 to 16 s after a warm start, 17 to 21 s after a cold one, no change from May to December.
 * **To know the real temperature** an exhaust probe is needed; the ROM only estimates it.
+
+---
+
+## 938. The air conditioning does hide the second cold-start retard: with the compressor off every cold start has 4.92 degrees, with it on none; and its air limit starts from a head start, 403 g at 60 C instead of 960 — **CAR LOGS; ANSWERS plan row 738; CORRECTS item 926 (air limit over 30 C, plate and rpm factors); EMULATION; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_cold_retard_trace.txt`. Checks: `scripts/trace/second_cold_retard.py` (7, all PASS).
+
+* **Compressor off (added air 0.3 to 2.1 units):** 8 starts, all with the full 4.9 to 5.0 degrees. **On (2.9 to 3.8):** 7 starts, none. Three starts switch and the term follows.
+* **Air limit corrected:** the air sum `[78B0]` starts from table `0x0AD054` at the start coolant, not from 0. Left: 1440 g at 0 °C, 1344 at 20, 1280 at 30, 774 at 40, 589 at 50, 403 at 60. All eight ends in the logs fit.
+* **Also multiplied by** plate (`0x0AE488`: 0.5 at 25 degrees, 0.25 at 30) and rpm (`0x0ADDE0`: 0.5 at 1000). Under a hard pull little of it is left.
+* **For knock reviews:** in the first two minutes a start with the air conditioning on runs 5 degrees more timing than one without.
+* **Last proof, not needed for the tune:** byte `0xFFFF5BE3` on a cold drive-away.
