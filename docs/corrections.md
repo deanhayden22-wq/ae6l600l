@@ -15668,3 +15668,14 @@ Trace: `disassembly/analysis/tables_of_the_fuel_learning_trace.txt`. Script: `sc
 * **Target:** the two "CL Fueling Target Compensation" tables move it by up to 0.07. They change cruise mixture directly.
 * **Borders:** "A/F Learning #1 Limits" and "Airflow Ranges" matter only near 25 % or near 6, 23 and 40 g/s.
 * **Not tested:** the front sensor's own scaling tables.
+
+---
+
+## 668. Of the 175 tables that seemed to do nothing, 82 do work on something else; 93 changed no memory cell in 17 situations — **ANSWERS plan row 472; COMPLETES items 662 to 667; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/tables_that_seem_idle_trace.txt`. Script: `scripts/trace/emu_tables_that_seem_idle.py`. Result: last two sections of `docs/what-each-table-moves.md`.
+
+* **How:** each table halved and raised by half, the whole memory compared with an untouched copy.
+* **Working after all:** dead time, the tables of cylinders 2 to 4, gear thresholds, fan by speed, overrun fuel cut delays, knock ranges and columns, the AFC model.
+* **Changed nothing:** limits that were not reached, or states that were not run (faults, launch control, low IAM). That is no proof that they are dead; `docs/tables-without-effect.md` is the list for that.
+* **Ignition Dwell** works (item 233), in code the whole program leaves out.

@@ -1,0 +1,1078 @@
+{
+"A/F Learning #1 Airflow Ranges": {
+"cells": "`[787C]` afl_vote_window",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"idle",
+"lift",
+"mild",
+"press",
+"start"
+]
+},
+"AF 3 Correction Limits": {
+"cells": "`[318C]` ctl7904_centre_rec, `[685C]` snapshot_pack_numbers_work_685C, `[9314]` ctl7904_window_low and 4 more",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"AFC Model Dead Time (MAF x RPM)": {
+"cells": "`[7478]` afc_model_L, `[747C]` afc_model_dead_time_rel, `[74BC]` afc_model_P1 and 13 more",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"AFC Model Time Constant (MAF x RPM)": {
+"cells": "`[7480]` afc_model_TAU, `[74BC]` afc_model_P1, `[76E8]` afc_model_time_constant_map and 18 more",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Boost Limit (Fuel Cut)_": {
+"cells": "`[7CEC]` boost_limit_value",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Calculated Engine Torque A": {
+"cells": "`[5E08]` engine_own_torque_lookup_table_5E08",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Calculated Engine Torque B": {
+"cells": "`[5E00]` engine_own_torque_lookup_table_5E00",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Calculated Engine Torque C": {
+"cells": "`[5E0C]` engine_own_torque_lookup_table_5E0C",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Calculated Engine Torque D": {
+"cells": "`[5E04]` engine_own_torque_lookup_table_5E04",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Engine Load Limit B Maximum (RPM)": {
+"cells": "`[63EC]` airflow_cap_load_and_lift_latch_table_63EC, `[6428]` airflow_cap_load_and_lift_latch_table_6428",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Engine Load Limit B Maximum (RPM) - Multiplier": {
+"cells": "`[63EC]` airflow_cap_load_and_lift_latch_table_63EC, `[6428]` airflow_cap_load_and_lift_latch_table_6428",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Feedback Correction Minimum Load": {
+"cells": "`[8248]` fbkc_rpm_steady_passes",
+"in": [
+"cold",
+"coldstart",
+"cruise",
+"knock",
+"lift",
+"press",
+"pull"
+]
+},
+"Feedback Correction Negative Advance Delay": {
+"cells": "`[8224]` calls_since_knock",
+"in": [
+"cold",
+"gear1",
+"gear5",
+"knock",
+"press",
+"pull",
+"topspeed"
+]
+},
+"Feedback Correction Negative Advance Value": {
+"cells": "`[6860]` snapshot_pack_numbers_work_6860, `[6878]` snapshot_pack_numbers_work_6878, `[6BBC]` p050e_filters and 24 more",
+"in": [
+"knock"
+]
+},
+"Feedback Correction Range (RPM)": {
+"cells": "`[8248]` fbkc_rpm_steady_passes",
+"in": [
+"cold",
+"coldstart",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Feedback Correction Retard Limit": {
+"cells": "`[6860]` snapshot_pack_numbers_work_6860, `[6864]` snapshot_pack_numbers_work_6864, `[6878]` snapshot_pack_numbers_work_6878 and 25 more",
+"in": [
+"knock"
+]
+},
+"Fine Correction Advance Value": {
+"cells": "`[6878]` snapshot_pack_numbers_work_6878, `[687C]` snapshot_pack_numbers_work_687C, `[6BBC]` p050e_filters and 20 more",
+"in": [
+"knock"
+]
+},
+"Fine Correction Columns (Load)": {
+"cells": "`[8298]` flkc_cell, `[82A8]` flkc_rpm_band",
+"in": [
+"cold",
+"gear1",
+"gear5",
+"hot",
+"knock",
+"lift",
+"press",
+"pull",
+"revlimit",
+"topspeed"
+]
+},
+"Fine Correction Range (RPM)": {
+"cells": "`[82AC]` flkc_step_up_or_down_out_82AC",
+"in": [
+"cold",
+"coldstart",
+"gear1",
+"gear5",
+"hot",
+"knock",
+"lift",
+"mild",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Fine Correction Rows (RPM)": {
+"cells": "`[8298]` flkc_cell, `[82A8]` flkc_rpm_band",
+"in": [
+"cold",
+"coldstart",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Front Oxygen Sensor Compensation (Atm. Pressure)": {
+"cells": "`[653C]` front_o2_lambda_atm_comp, `[6540]` front_o2_lambda_lag, `[6544]` front_lambda_filters_out_6544 and 31 more",
+"in": [
+"coldstart",
+"mild",
+"start"
+]
+},
+"Front Oxygen Sensor Rich Limit": {
+"cells": "`[653C]` front_o2_lambda_atm_comp, `[6540]` front_o2_lambda_lag, `[6544]` front_lambda_filters_out_6544 and 37 more",
+"in": [
+"coldstart",
+"mild",
+"start"
+]
+},
+"Front Oxygen Sensor Scaling": {
+"cells": "`[8DE4]` front_o2_lambda",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Fuel Temp Sensor Scaling": {
+"cells": "`[41E8]` copyw_4058_41EC_fallthru_table_41E8",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Gear Determination Thresholds B": {
+"cells": "`[6814]` gear_threshold_1, `[6818]` gear_estimate_writer_out_6818, `[681C]` gear_estimate_writer_out_681C and 2 more",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Idle Airflow Min Target Decel Ramping Adder Increasing": {
+"cells": "`[5D30]` can_tx_0x411_pack_work_5D30, `[5D68]` msg_plate_percent_limit_5D68, `[62F8]` plate_opening_above_idle_plate and 73 more",
+"in": [
+"pull"
+]
+},
+"Idle Speed Target D": {
+"cells": "`[5D34]` can_tx_0x411_pack_work_5D34, `[5DD8]` gearbox_torque_permit_5DD8_out_5DD8, `[5DF8]` can_tx_0x411_pack_timer_5DF8 and 16 more",
+"in": [
+"cold"
+]
+},
+"Injector Latency_": {
+"cells": "`[4280]` injector_dead_time_ticks, `[734C]` injector_dead_time_copy, `[7350]` injector_dead_time_count and 5 more",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"MAF Limit (Maximum)": {
+"cells": "`[2530]` fuel_check_air, `[364C]` sai_valve_time_left_kept_364C, `[4284]` injector_record_0 and 199 more",
+"in": [
+"pull"
+]
+},
+"Map Switching Cruise Switch Min Delay B": {
+"cells": "`[2530]` fuel_check_air, `[3200]` crank_count_since_good_start, `[364C]` sai_valve_time_left_kept_364C and 641 more",
+"in": [
+"coldstart",
+"mild",
+"start"
+]
+},
+"Map Switching ECT Compensation A": {
+"cells": "`[7ED0]` timing_cap_by_gear",
+"in": [
+"cold",
+"cruise",
+"hot",
+"knock"
+]
+},
+"Map Switching ECT Compensation B": {
+"cells": "`[7ECC]` timing_cap_A_load, `[7ED0]` timing_cap_by_gear",
+"in": [
+"cruisemaps",
+"gear5",
+"lift",
+"topspeed"
+]
+},
+"Map Switching ECT Threshold": {
+"cells": "`[7ECC]` timing_cap_A_load, `[7ED0]` timing_cap_by_gear",
+"in": [
+"coldstart",
+"crank",
+"idle",
+"mild",
+"start"
+]
+},
+"Map Switching MAF Sensor Threshold A": {
+"cells": "`[7ED4]` press_cap_word_7ED4",
+"in": [
+"hot"
+]
+},
+"Map Switching MAF Sensor Threshold B": {
+"cells": "`[7ED4]` press_cap_word_7ED4",
+"in": [
+"hot"
+]
+},
+"Map Switching Per-Gear RPM Threshold 1": {
+"cells": "`[7ED8]` press_cap_rpm_limit",
+"in": [
+"gear1"
+]
+},
+"Map Switching Per-Gear RPM Threshold 2": {
+"cells": "`[7ED8]` press_cap_rpm_limit",
+"in": [
+"revlimit"
+]
+},
+"Map Switching Per-Gear RPM Threshold 3": {
+"cells": "`[7ED8]` press_cap_rpm_limit",
+"in": [
+"press",
+"pull"
+]
+},
+"Map Switching Per-Gear RPM Threshold 4": {
+"cells": "`[7ED8]` press_cap_rpm_limit",
+"in": [
+"cold",
+"cruise",
+"hot",
+"knock"
+]
+},
+"Map Switching Per-Gear RPM Threshold 5": {
+"cells": "`[7ED8]` press_cap_rpm_limit",
+"in": [
+"cruisemaps",
+"gear5",
+"lift",
+"topspeed"
+]
+},
+"Map Switching Per-Gear RPM Threshold 6": {
+"cells": "`[7ED8]` press_cap_rpm_limit",
+"in": [
+"coldstart",
+"crank",
+"idle",
+"mild",
+"start"
+]
+},
+"Map Switching Requested Torque Min": {
+"cells": "`[7ED4]` press_cap_word_7ED4",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Minimum Active Primary Open Loop Enrichment": {
+"cells": "`[4284]` injector_record_0, `[5D1C]` msg_fuel_use, `[5D40]` can_tx_0x600_pack_work_5D40 and 85 more",
+"in": [
+"press"
+]
+},
+"Minimum Tip-in Enrichment Activation": {
+"cells": "`[7C30]` tipin_amount, `[7C3C]` tipin_pulse_sent, `[7C40]` tipin_pulse_sent_total and 1 more",
+"in": [
+"pull"
+]
+},
+"Overrun Fuel Cut Delay (1st Gear)": {
+"cells": "`[7C8C]` ladder_base_count_7C8C, `[7C90]` ladder_ext2_7C90, `[7C94]` overrun_rung_2 and 1 more",
+"in": [
+"gear1"
+]
+},
+"Overrun Fuel Cut Delay (2nd Gear)": {
+"cells": "`[7C8C]` ladder_base_count_7C8C, `[7C90]` ladder_ext2_7C90, `[7C94]` overrun_rung_2 and 1 more",
+"in": [
+"revlimit"
+]
+},
+"Overrun Fuel Cut Delay (3rd Gear)": {
+"cells": "`[7C8C]` ladder_base_count_7C8C, `[7C90]` ladder_ext2_7C90, `[7C94]` overrun_rung_2 and 1 more",
+"in": [
+"press",
+"pull"
+]
+},
+"Overrun Fuel Cut Delay (4th and 5th Gear)": {
+"cells": "`[7C8C]` ladder_base_count_7C8C, `[7C90]` ladder_ext2_7C90, `[7C94]` overrun_rung_2 and 1 more",
+"in": [
+"cold",
+"cruise",
+"cruisemaps",
+"gear5",
+"hot",
+"knock",
+"lift",
+"topspeed"
+]
+},
+"Overrun Fueling Cut Counter RPM Threshold": {
+"cells": "`[7C8C]` ladder_base_count_7C8C, `[7C90]` ladder_ext2_7C90, `[7C94]` overrun_rung_2 and 1 more",
+"in": [
+"cold",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"knock",
+"lift",
+"press",
+"pull",
+"revlimit",
+"topspeed"
+]
+},
+"Overrun Fueling RPM Resume Threshold": {
+"cells": "`[7C78]` resume_threshold_7C78",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Per Injector Pulse Width Compensation B": {
+"cells": "`[732C]` pulse_cyl_slot_1, `[7B70]` injector_trim_cyl_b",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Per Injector Pulse Width Compensation C": {
+"cells": "`[7330]` pulse_cyl_slot_2, `[7B74]` injector_trim_cyl_c",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Per Injector Pulse Width Compensation D": {
+"cells": "`[7334]` pulse_cyl_slot_3, `[7B78]` injector_trim_cyl_d",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Radiator Fan Modes (Veh. Speed)": {
+"cells": "`[8E10]` fan_level_work_8E10",
+"in": [
+"cold",
+"cruise",
+"cruisemaps",
+"gear1",
+"hot",
+"knock",
+"lift",
+"press",
+"pull",
+"revlimit"
+]
+},
+"Rev Limit Fuel Resume (Boost)": {
+"cells": "`[4284]` injector_record_0, `[5D1C]` msg_fuel_use, `[5D28]` pack_buffer_5D27_and_hand_record_063_work_5D28 and 90 more",
+"in": [
+"revlimit"
+]
+},
+"Rev Limit Off": {
+"cells": "`[4284]` injector_record_0, `[5D1C]` msg_fuel_use, `[5D28]` pack_buffer_5D27_and_hand_record_063_work_5D28 and 90 more",
+"in": [
+"revlimit"
+]
+},
+"Rev Limit Off (3)": {
+"cells": "`[7CB8]` revlim_latch_b0",
+"in": [
+"revlimit"
+]
+},
+"Rev Limit On (3)": {
+"cells": "`[7CB8]` revlim_latch_b0",
+"in": [
+"cold",
+"coldstart",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Rough Correction Learning Delay (Increasing)_": {
+"cells": "`[8284]` iam_step_work_8284",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Rough Correction Minimum KC Advance Map Value": {
+"cells": "`[3234]` iam, `[323C]` iam_step_size, `[3244]` knock_learning_mode and 52 more",
+"in": [
+"knock"
+]
+},
+"Rough Correction Range (Load)": {
+"cells": "`[8288]` iam_range_flags_start_out_8288",
+"in": [
+"cold",
+"coldstart",
+"cruise",
+"gear1",
+"gear5",
+"hot",
+"knock",
+"lift",
+"press",
+"pull"
+]
+},
+"Rough Correction Range (RPM)": {
+"cells": "`[8284]` iam_step_work_8284",
+"in": [
+"cold",
+"coldstart",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"TD Activation Thresholds (RPM)": {
+"cells": "`[5D18]` wastegate_duty_runner_flag_5D18",
+"in": [
+"cold",
+"coldstart",
+"cruisemaps",
+"mild",
+"press",
+"pull",
+"start"
+]
+},
+"TD Activation Thresholds (Target Boost)_": {
+"cells": "`[4138]` wg_pwm_fraction_q16, `[5C98]` wastegate_duty_pct, `[5CAC]` td_proportional and 4 more",
+"in": [
+"cold",
+"cruise",
+"lift",
+"press",
+"pull",
+"revlimit",
+"topspeed"
+]
+},
+"TD Integral Negative Compensation (IAT)": {
+"cells": "`[2530]` fuel_check_air, `[364C]` sai_valve_time_left_kept_364C, `[4040]` manifold_pressure_raw and 208 more",
+"in": [
+"pull"
+]
+},
+"TD Integral Positive Compensation (IAT)": {
+"cells": "`[5D10]` turbo_dynamics_p_i_work_5D10",
+"in": [
+"hot",
+"pull"
+]
+},
+"Table_Post_Start_Enrich_High_Speed_Decay_Step_Value_1": {
+"cells": "`[4284]` injector_record_0, `[5D1C]` msg_fuel_use, `[5D40]` can_tx_0x600_pack_work_5D40 and 66 more",
+"in": [
+"coldstart",
+"mild",
+"start"
+]
+},
+"Table_Post_Start_Enrich_High_Speed_Decay_Step_Value_2": {
+"cells": "`[7380]` post_start_b_seed_pair_b",
+"in": [
+"coldstart",
+"mild",
+"start"
+]
+},
+"Table_Post_Start_Enrich_Low_Speed_Decay_Delay_1": {
+"cells": "`[736C]` post_start_a_step_count",
+"in": [
+"coldstart",
+"crank",
+"mild",
+"start"
+]
+},
+"Table_Post_Start_Enrich_Low_Speed_Decay_Delay_2": {
+"cells": "`[73A0]` addend_b_decay_threshold",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Tau Input A Falling Load Activation B": {
+"cells": "`[4284]` injector_record_0, `[5D1C]` msg_fuel_use, `[5D40]` can_tx_0x600_pack_work_5D40 and 61 more",
+"in": [
+"lift",
+"pull"
+]
+},
+"Timing Blend IAT Threshold A": {
+"cells": "`[7F34]` coast_idle_timing_upper_limit",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Timing Blend Lookup Input Threshold": {
+"cells": "`[7F20]` coast_timing_unused_part",
+"in": [
+"cold",
+"coldstart",
+"crank",
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"mild",
+"press",
+"pull",
+"revlimit",
+"start",
+"topspeed"
+]
+},
+"Timing Blend RPM Secondary Threshold": {
+"cells": "`[7F64]` closed_throttle_timing_7F64",
+"in": [
+"idle"
+]
+},
+"Timing Blend Ramping Rate": {
+"cells": "`[2530]` fuel_check_air, `[3200]` crank_count_since_good_start, `[364C]` sai_valve_time_left_kept_364C and 643 more",
+"in": [
+"mild",
+"start"
+]
+},
+"Timing Comp Maximum RPM (Per Cylinder)": {
+"cells": "`[6BBC]` p050e_filters, `[6C04]` p050e_counter_work_6C04, `[7E9C]` timing_final_slot3 and 4 more",
+"in": [
+"gear5",
+"pull",
+"topspeed"
+]
+},
+"Timing Comp Minimum Coolant Temp (Per Cylinder)": {
+"cells": "`[6BBC]` p050e_filters, `[6C04]` p050e_counter_work_6C04, `[7E9C]` timing_final_slot3 and 5 more",
+"in": [
+"gear5",
+"press",
+"topspeed"
+]
+},
+"Timing Compensation Per Cylinder B": {
+"cells": "`[6878]` snapshot_pack_numbers_work_6878, `[6BBC]` p050e_filters, `[6BC4]` p050e_input_filters_out_6BC4 and 6 more",
+"in": [
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"press",
+"pull",
+"revlimit",
+"topspeed"
+]
+},
+"Timing Compensation Per Cylinder C": {
+"cells": "`[6BBC]` p050e_filters, `[6C04]` p050e_counter_work_6C04, `[7E98]` timing_final_slot2 and 4 more",
+"in": [
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"press",
+"pull",
+"revlimit",
+"topspeed"
+]
+},
+"Timing Compensation Per Cylinder D": {
+"cells": "`[6BBC]` p050e_filters, `[6C04]` p050e_counter_work_6C04, `[7E9C]` timing_final_slot3 and 4 more",
+"in": [
+"cruise",
+"cruisemaps",
+"gear1",
+"gear5",
+"hot",
+"idle",
+"knock",
+"lift",
+"press",
+"pull",
+"revlimit",
+"topspeed"
+]
+},
+"Tip-in Enrichment Applied Counter Reset": {
+"cells": "`[7C5C]` tipin_applied_count",
+"in": [
+"lift",
+"press"
+]
+},
+"Tip-in Throttle Cumulative Reset": {
+"cells": "`[7C48]` tipin_plate_change_sum",
+"in": [
+"lift",
+"press"
+]
+}
+}
