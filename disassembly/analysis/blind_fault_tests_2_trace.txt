@@ -1,0 +1,113 @@
+====================================================================================================================
+THE FAULT TESTS READ BLIND, SECOND HALF: 172 FUNCTIONS OF 60 TO 200 INSTRUCTIONS
+====================================================================================================================
+Date           : 2027-01-02 (batch 103, row 968, corrections item 1612)
+Reference      : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Method         : eight readers got the listings of 0x066306..0x07FFC6 without names or comments, wrote down what each function does, and only then saw
+                 the stored description.  Every description they called wrong was run again in scripts/trace/blind_fault_tests_2.py (15 checks, ALL PASS).
+Builds on      : items 1145 and 1165 (first half)
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 968): item 1145 found 5 wrong sentences in 44.  How many are in the other fault tests?
+
+SHORT ANSWER: 12 of 172 descriptions were wrong (7 %), 57 left out a condition, 103 were right.  None of the twelve changes fuel, timing or boost, and
+no code limit was wrong by its number except one (63 calls instead of 250).
+
+  Agree 103, thin 57, wrong 12:
+
+  0x0685C0  was "sums air flow and its change".  It sums the front lambda swing between turning points; only [9388] is air flow.           W4
+  0x06847E  was "conditions of a rear-sensor monitor flag".  It is the permit for that sum; no rear sensor cell is read.                 W12
+  0x068D92  was "marks a moved lambda target".  It marks lambda crossing the target; a moved target clears the mark.                      W2
+  0x069856  was "slow averages of AFC and target".  AFC is taken over as it is (0.9 to 1.1) and becomes the middle of the fuel swing.      W1
+  0x069B9C  was "highest and lowest lambda of each half swing".  Each pair covers a full swing.                                            W3
+  0x06E0D4  was "key-off".  It runs in service mode 0xA5 only, with the engine running.                                                   W5
+  0x06FC8A  was "[9730]..[9733] the same on live bytes".  [9732] is both bad or disagree, [9733] is any of them.                          W6
+  0x0717EC  was "bad for 250 calls".  63 bad calls set the fault, 250 good ones the pass.                                                  W7
+  0x074208  was "after 313 passes".  The ratio is made as soon as the front sensor moved enough; 313 is only a check.                      W8
+  0x079558  was "at key-off or on [AF3B]".  Both are needed: key-off after the engine ran.                                                 W9
+  0x07FA08  was "no enabled code still waits".  19 enabled records are not looked at.                                                      W10
+  0x07F962  was "since codes were cleared or since key-off".  Key-off sets them only for a code that this drive did not test.              W11
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    W1 PASS 0x069856 [93E4] by last AFC: {0.85: 0.9, 0.95: 0.95, 1.05: 1.05, 1.15: 1.1}; the swing then runs round it (middle, step, AFC): (1.05, 1.08, 1.08)
+    W2 PASS 0x068D92 flag [94AE]: {'target moves 0.1, no crossing': 0, 'lambda crosses': 1, 'target moves 1.0': 0}
+    W3 PASS 0x069B9C first pair after lambda .99 .97 .98 | 1.00 1.03 1.02: [0.97, 1.03] (a half swing would give .97 and .99)
+    W4 PASS 0x0685C0 (count, sum [9380], mean [9384]): {'swing .05': (10, 1.05, 0.105), 'flow 200': (10, 1.05, 0.105), 'swing .15': (10, 1.15, 0.115), 'flag [94AD] 0': (9, 1.0)}; [94AD] of 0x06847E lets it count
+    W5 PASS 0x06E0D4 first report of record 107 by (mode [36F4], rpm): {('0xa5', 800.0): 157, ('0xa5', 0.0): None, ('0x0', 800.0): None, ('0x0', 0.0): None, ('0xff', 800.0): None, ('0xff', 0.0): None}
+    W6 PASS 0x06FC8A [9730]..[9734] with one live fault byte set: {'AB8A': [1, 0, 0, 1, 1], 'AB78': [0, 0, 1, 1, 1], 'ABAB': [0, 0, 0, 1, 1]}
+    W7 PASS 0x0717EC (count wrong, [AF3D]) -> [fault set at call, passed at call]: {(1, 0): [63, None], (0, 0): [None, 250], (1, 1): [None, None], (0, 1): [None, None]}
+    W8 PASS 0x074208 (passes, front swing sum, g/s): {(10, 1.0, 20.0): 'done', (400, 0.5, 20.0): 'goes on', (60000, 0.5, 20.0): 'goes on', (400, 0.2, 20.0): 'start over', (10, 1.0, 50.0): 'start over'}
+    W9 PASS 0x079558 (engine ran, key off, latch, key off before) -> kept count: {(1, 0, 0, 0): 0, (0, 1, 0, 0): 0, (1, 1, 0, 0): 7, (0, 1, 1, 0): 7, (1, 1, 0, 1): 0}
+    W10 PASS 0x07FA08: 138 enabled records, 19 of them may still wait while [A374] goes to 0: P0171 P0172 P0301 P0302 P0303 P0304 record 39 record 40 P0030 P015B P015A P014D P014C P219A P013F P013E P013B P013A P0300; not as read: []
+    W11 PASS 0x07F962 at key-off, [2E30] [2E32] [2E34] with every test done / none done: {0: [0, 0, 0], 255: [1, 1, 1]}
+    W12 PASS 0x06847E [94AD] by (vapour valve, passes open, vapour strength, [7484]): {(0.0, 0, 0.0, 5.0): 1, (0.3, 19, 0.1, 5.0): 0, (0.3, 20, 0.1, 5.0): 1, (0.3, 20, 0.3, 5.0): 0, (0.0, 0, 0.0, 4.5): 0}
+    T3 PASS [93F0] = target 0.98; 0x068E7E counts [9478] up: 1; 0x09EB62 marks 138 of 138 enabled records as waiting, 0x07F8C8 sets [A374] = 1
+    T1 PASS 0x0798B0 then 0x079A30: first window after a stumbling start with 50 misfires: [('passed', 40)]
+    T2 PASS 0x06C790 pedal sensor high, one bad pass in four: fault at pass 13
+    ALL PASS 15
+
+  Deciding instructions:
+
+06862A: 52EA  mov.l @(40,r14),r2
+06862C: F828  fmov.s @r2,fr8
+06862E: FF80  fadd fr8,fr15
+06857A: 55C1  mov.l @(4,r12),r5
+068598: FE85  fcmp/gt fr8,fr14
+068DB8: F805  fcmp/gt fr0,fr8
+068DBA: 8B4B  bf 0x068E54
+068E16: 2260  mov.b r6,@r2
+069918: D28B  mov.l @(0x069B48),r2          ; = 0x000C51F8 CAL
+06991A: 460B  jsr @r6                       ; -> 0x0BEA40
+06992E: F20A  fmov.s fr0,@r2
+069BCE: 3560  cmp/eq r6,r5
+069BD0: 8928  bt 0x069C24
+069BD6: 8801  cmp/eq #1,r0
+0582BE: E6A5  mov #-91,r6
+0582C8: E002  mov #2,r0
+06D7FC: 8802  cmp/eq #2,r0
+06D814: A45E  bra 0x06E0D4
+06FD64: D62E  mov.l @(0x06FE20),r6          ; = 0xFFFFAB78 RAM
+06FD70: C006  mov.b r0,@(6,gbr)             ; gbr+6 = 0xFFFF9732
+06FD92: C007  mov.b r0,@(7,gbr)             ; gbr+7 = 0xFFFF9733
+07181A: D529  mov.l @(0x0718C0),r5          ; = 0x000C4838 CAL
+07181E: 3022  cmp/hs r2,r0
+07184E: D51D  mov.l @(0x0718C4),r5          ; = 0x000C483A CAL
+071852: 3022  cmp/hs r2,r0
+074250: 3202  cmp/hs r0,r2
+07425C: F985  fcmp/gt fr8,fr9
+07426C: F985  fcmp/gt fr8,fr9
+07427C: 8B18  bf 0x0742B0
+079564: 8F03  bf/s 0x07956E
+079574: 8B2B  bf 0x0795CE
+079578: 8929  bt 0x0795CE
+07957E: 8B26  bf 0x0795CE
+07FA3E: 8801  cmp/eq #1,r0
+07FA62: 8802  cmp/eq #2,r0
+07FA72: 8803  cmp/eq #3,r0
+07FA82: 8804  cmp/eq #4,r0
+07FA84: 8B05  bf 0x07FA92
+07F98A: E101  mov #1,r1
+07F9A6: 2629  and r2,r6
+07F9A8: 4615  cmp/pl r6
+07F9AC: E100  mov #0,r1
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+  * Byte [A374] = 0 does NOT mean the mixture (P0171, P0172) and misfire (P0300 to P0304) tests are done.  Each key-on marks every enabled code as
+    waiting again, so the byte is about this drive, not about the time since codes were cleared.
+  * The front sensor test swings the fuel 3 % round the AFC of the moment, not round 1.0.  In a log look for the 0.5 s steps of 6 %, not for 1.03 / 0.97.
+  * A misfire window that is thrown away after a stumbling start is then reported as PASSED [T1].  And a window full of misfires also passes when it holds
+    more near misses than misfires.  A missing misfire code is therefore weak proof.
+  * The pedal sensor faults add up over scattered bad readings [T2]: a loose plug can set them without one long break.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+  * The 103 descriptions called right and the 57 additions were each judged by one reader; of the additions only T1, T2 and T3 were run again here.
+  * Functions over 200 instructions were not in this draw.
+  * Whether [9732] and [9733] ever differ on the car is not known; they need a sensor fault.

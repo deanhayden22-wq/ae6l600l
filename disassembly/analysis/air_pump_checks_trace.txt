@@ -15,7 +15,7 @@ THE QUESTION (row 80): which pressure and airflow limits set the codes on a cold
 
   1. P2444, PUMP STUCK ON (0x06DEB2, code index 107).  The line pressure [6570] is stored in [95FC] when the pump starts.  After the pump is switched off it must fall
      to that value + 50 mmHg (0x0C5614).  Down between 3 and 8 s after the stop: pass.  Still higher at 8 s (250 passes of 32 ms): code [A1].
-     With the key off, 0x06E0D4 does it with one fixed limit: over 850 mmHg for 5 s with the pump off = code.
+     In service mode only, engine running (item 1612; this said "key off"), 0x06E0D4 does it with one fixed limit: over 850 mmHg for 5 s with the pump off = code.
   2. P1410 (0x06DC40, 0x06DD20, code index 118).  With the pump and valves off and the engine driven (air flow 2 to 400 g/s, rpm 500 or more, no fuel cut), the
      sensor's raw voltage is watched in windows of 2 s.  A window counts as bad when the voltage spans more than 0.05 V AND its movements add up to more than 5 V; 20 bad
      windows = code; one window quiet in both = pass; anything between gives no verdict [B1].
@@ -1049,7 +1049,7 @@ LISTING
 ;   pool 0x06E0D0: .long 0x0009EDEC  ROM
 
 ==== 0x06E0D4 ====
-CONTRACT   P2444, key off
+CONTRACT   P2444, service mode with the engine running (item 1612; was "key off")
 LISTING
 ; function 0x06E0D4..0x06E1DC  132 instructions  rom AE5L600L 20g rev 20.19c.bin
 06E0D4: 4F22  sts.l pr,@-r15

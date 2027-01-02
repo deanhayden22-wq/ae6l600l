@@ -10033,7 +10033,7 @@ Named 8 functions and 3 cells (cluster `fuel_swing_control`). Nothing here needs
 
 `disassembly/analysis/air_pump_checks_trace.txt`; `scripts/trace/emu_air_pump_checks.py` (all PASS). Code and limits same in stock, 20.19c and 20.19e.
 
-* **P2444, pump stuck on** (`0x06DEB2`): 8 s after the pump stops, line pressure `[6570]` is still over its starting value + 50 mmHg. Key off: over 850 mmHg for 5 s.
+* **P2444, pump stuck on** (`0x06DEB2`): 8 s after the pump stops, line pressure `[6570]` is still over its starting value + 50 mmHg. In service mode only, engine running: over 850 mmHg for 5 s (this line said "key off", corrected by item 1612).
 * **P1410, valve stuck open** (`0x06DC40`; the meaning is inferred): with pump and valves off, 20 windows of 2 s in which the pressure sensor's voltage spans over
   0.05 V and moves over 5 V in total.
 * **Both are on in stock and off in 20.19c and 20.19e.** A leaking valve would send hot exhaust to the sensor that also gives the ECU its air pressure (item 245).
@@ -10559,6 +10559,7 @@ Named 6 functions and 3 cells (cluster `serial_line_framing`). No lever. Nothing
 Trace: `disassembly/analysis/front_sensor_stuck_test_trace.txt`. Emulation: `scripts/trace/emu_front_sensor_stuck_test.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e.
 
 * **When it runs:** closed loop with rear trim, 70 °C, 20 km/h, 6 g/s, steady load, 60 s after start, no recent cut, rear sensor near its target or rear trim at its limit.
+* **In the tune** the rear trim is always 0, so neither code is judged at about 0.2 to 0.5 V on the rear sensor (item 1606).
 * **P2195:** smoothed front lambda `[6540]` under 0.85 for 10 s while the rear is under 0.7 V. **P2196:** over 1.15 for 10 s while the rear is over 0.2 V. About 14 s in all.
 * **Name against ROM:** the definitions call P2195 "stuck lean", but the ROM sets it on a rich reading (under 0.85).
 * **The tune:** open-loop tables, boost and full throttle cannot set these.
@@ -11006,7 +11007,7 @@ Trace: `disassembly/analysis/fuel_level_codes_trace.txt`. Emulation: `scripts/tr
 * **Fuel level:** P0463 at 7.21 V or more, P0462 under 0.173 V, P0461 when 165 kg of air (about 15 litres of petrol) moved the level by less than 2.6 litres.
 * **Injector swap:** the P0461 test counts air, not injector time, so bigger injectors do not upset it.
 * **Throttle motor:** P2119 when the motor works at 95 % or more for 2 s (5 s below 500 rpm); P2102 supply missing; P2103 supply stays on; P2109 learned closed position out of range.
-* **Useful byte:** u8 `0xFFFFA374` = 0 means every enabled code has been tested since codes were cleared.
+* **Useful byte:** u8 `0xFFFFA374` = 0 means every enabled code has been tested in this drive, **except 19 that it does not look at** (P0171, P0172, P0300 to P0304 among them; corrected by item 1612).
 * **The tune has 34 codes switched off** that stock has on: catalyst P0420, rear sensor P0037, P0038, P0137, P0138, P0140, P0141, P2096, P2097, purge P0458, P0459, P0441, tank P0451-P0453, P0455, P0456, P2419, P2420, and the air pump codes P0410, P0411, P0413, P0414, P0416, P0417, P1410, P2431-P2433, P2440-P2444. Those tests may still run; nothing is reported.
 
 Named 27 functions and 17 cells (cluster `fuel_level_codes`). No lever.
@@ -17542,7 +17543,7 @@ Trace: `disassembly/analysis/front_oxygen_cells_trace.txt`. Emulation: `scripts/
 * **Stuck test (P2195, P2196):** `[2368]` and `[2370]` hold the front lambda of the last test × 32768; `[2378]` the swing that proved the sensor moves.
 * **Drive counters:** `[2358]` / `[2360]` for P2196, `[235C]` / `[2364]` for P2195, `[238C]` / `[2390]` for the slow test; once per drive at most.
 * **Catalyst:** `[94B0]` = 1 when the front sensor's factor for P0420 is ready; the catalyst test waits for it.
-* **Constant:** the front sensor test always swings the fuel round lambda 1.0 (`[93E4]`).
+* **Constant:** the front sensor test swings the fuel round the AFC of the moment before it, kept in 0.9 to 1.1 (`[93E4]`; this line said 1.0, corrected by item 1612).
 
 No lever. To judge the front sensor, read u16 `0xFFFF2438` once, parked, after a cruise: its delay in ms (424 is the limit), valid when byte `0xFFFF2470` is 0.
 
@@ -21624,3 +21625,72 @@ Trace: `disassembly/analysis/tune_or_season_trace.txt`. Checks: `scripts/trace/t
 * **Deep knock:** x 8.8 (3.8 to 26); in air over 80 °F alone x 11.8. It fell with 20.18a, the cam maps.
 * **Lean under load:** x 20 (1.7 to 191). It fell between 20.17a and 20.18.
 * **Not split:** in that second step a leak and the PCV valve were fixed at the same time as the airflow and load tables changed.
+
+---
+
+## 1601. Every stored code and the tests that wait for it, on one page — **ANSWERS plan row 571; COMPLETES item 766; 2027-01-02; SINGLE READER; ROM BYTES, 10 OF 16 GATES RUN**
+
+Trace: `disassembly/analysis/which_code_hides_which_trace.txt`. Script: `scripts/trace/which_code_hides_which.py` (`--check` compares the page).
+
+**New page: `docs/which-code-hides-which.md`**, both ways round: what a stored code keeps quiet, and why a code does not come.
+
+* **Misfire is silenced most easily:** 77 codes stop it, also cam codes P0011 / P0021 and the front heater codes P0031 / P0032.
+* **P0171 / P0172** wait for 57 codes. P0500 is not one of them.
+* **Never silenced by these lists:** sensor wire codes (except fuel level), knock sensor, injectors, coils, cam sensors, P0018, P0116, boost valve P0245 / P0246.
+* **P0851 / P0852** (neutral switch) wait only for P0500 on this manual car. The longer list 59 is for automatics.
+* **21 lists that hold codes are asked by nothing found,** and six only feed the readiness byte of the scan tool.
+* Lists and switches are the same in 20.19e, f and g. Nothing in the tune moves.
+
+Not settled: for six gates the last step, flag to code, rests on the older item named in the trace, because the random runs did not reach the flag.
+
+---
+
+## 1606. No further engine flag is lost to the zeroed rear trim; the stuck front sensor codes P2195 / P2196 have one blind range — **ANSWERS plan row 574; ADDS to items 278, 312 and 761; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/flags_never_set_trace.txt`. Script: `scripts/trace/flags_never_set.py` (ALL PASS; `find` repeats the search).
+
+* **Search:** 142 functions that read a changed byte, run as stock and as 20.19g on the same random states, then everything that follows from a fixed cell.
+* **New: P2195 / P2196** (front sensor stuck) are not judged while the rear sensor reads about 0.2 to 0.5 V. Stock opens that range when the rear trim is at its limit. Outside it both codes still come.
+* **Fault bytes:** only `0xFFFF9723` (tank pressure sensor) can never be 1. It serves the parked leak test only.
+* **Air pump:** a dead pump gives no code in the tune, so the fixed fuel target of the first 20 s of a cold start stays on.
+* Nothing in the tune moves.
+
+Not settled: the search misses flags that need many conditions at once (it missed the one of item 761), so "no further" is a lower bound.
+
+---
+
+## 1610. Both values behind `0xFFFF94B4` are fuel, none is the sensor: the middle of the ±3 % swing and the step asked for now — **ANSWERS plan row 1604; NAMES cells of items 439 and 839; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/fuel_swing_cells_trace.txt`. Check: `scripts/trace/emu_fuel_swing_cells.py` (ALL PASS; same in 20.19c, 20.19g and stock).
+
+* **`0xFFFF76D8`** = the middle of the swing: the AFC just before the test (not 1.0, corrected by item 1612) plus a small shift. **`0xFFFF76DC`** = the step asked for now, 0.03 over or under it.
+* **Logged AFC** follows the step, but only inside its own limits.
+* **`0xFFFF94B4`:** 0 = extra fuel now, 1 = less. It means nothing while `0xFFFF94B1` is 0.
+* In a log, AFC jumping up and down by 6 % every 0.5 s shows the test (item 254). Nothing in the tune moves.
+
+---
+
+## 1611. The alarms now also show injectors that are open all the time; nothing else of weight in the log reviews was missed — **ANSWERS plan row 1304; ADDS to item 1292; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/alarms_and_reviews_trace.txt`. Checks: `scripts/trace/alarms_missed.py`, `scripts/trace/alarms_check.py` (ALL PASS).
+
+* **New, seventh alarm in `scripts/alarms.py`:** injectors open 100 % of the time. Then no map can add fuel.
+* **Since 20.18a** it comes in four logs: 7-18, 7-19, 7-26 and 8-8 (up to 106 %). Not once in 20.19e or 20.19f.
+* **13 of 18 findings** of the reviews are shown. Not shown: one boost peak of 0.28 s and four single learned knock steps of 1 degree.
+* **No limit changes.** Single learned steps come back to 0 within minutes; an alarm for each would only be noise.
+
+---
+
+## 1612. 12 of 172 descriptions of the fault tests were wrong; the byte "all code tests finished" does not cover mixture and misfire codes — **ANSWERS plan row 968; CORRECTS items 228, 254, 273, 274, 275, 299, 322, 344, 345, 810, 824, 864 and 1610; 2027-01-02; BLIND READING; EMULATION**
+
+Trace: `disassembly/analysis/blind_fault_tests_2_trace.txt`. Check: `scripts/trace/blind_fault_tests_2.py` (15 checks, ALL PASS).
+
+* **Count:** 103 right, 57 left out a condition, 12 wrong (all twelve run again). Item 1145 had 5 of 44. None of them moves fuel, timing or boost.
+* **`0xFFFFA374` = 0** says nothing about P0171, P0172 and P0300 to P0304: 19 enabled records are skipped. Every key-on starts the list again.
+* **Front sensor test:** the ±3 % fuel swing runs round the AFC of the moment (0.9 to 1.1), not round 1.0.
+* **Misfire:** a window thrown away after a stumbling start is reported as passed. No misfire code is weak proof.
+* **Pedal sensor codes** add up over scattered bad readings; a loose plug can set them.
+* **Air pump P2444** by the 850 mmHg limit is a service-mode test with the engine running, not a key-off test.
+* **Live throttle bytes:** `[9732]` = both sensors bad or disagreeing, `[9733]` = any of them.
+
+Not settled: functions over 200 instructions were not read.

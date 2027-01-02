@@ -224,7 +224,7 @@ Fifteen minutes, warm. 12 bytes.
 | Engine off, key on | `0xFFFF2060` | byte | Has the ECU ever had an internal fault? | 0 = none since the battery was connected; else read 12 bytes per entry from `0xFFFF2064` | 372 |
 | Engine off, key on | `0xFFFF6C4C` | byte | Has a self-test ever failed? | 128 or more = a stored fault number; `0xFFFF6C4D` is the second | 321 |
 | Right after a hard drive, before key-off | `0xFFFF5BAE` | byte | Did the ECU run out of time? 13 bytes | all 0 = never | 398 |
-| After any flash, before a drive | `0xFFFFA374` | byte | Are all code tests finished? | 0 = yes | 344 |
+| After any flash, before a drive | `0xFFFFA374` | byte | Are the code tests of this drive finished? (not P0171, P0172 and misfire) | 0 = yes | 344, 1612 |
 | With a misfire code, before clearing | `0xFFFF259C` | float | Where did it misfire? | rpm; load % at `0xFFFF25A4`, coolant at `0xFFFF25AC` | 342 |
 | When logged speed stands at 6.2 mph | `0xFFFF5E40` | byte | Is it the network fault? | 1 = yes; needs a restart | 388 |
 | When the CRUISE lamp blinks | `0xFFFF20DA` | byte | Why is cruise refused? | reason number, see item 287 | 333 |

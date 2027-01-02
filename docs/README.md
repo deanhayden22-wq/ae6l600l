@@ -18,6 +18,7 @@ before making a decision.
 - [full-pedal-limits.md](full-pedal-limits.md) — at full pedal, by rpm and gear: which table is in charge (item 465)
 - [`sensor-failures.md`](sensor-failures.md): one sensor fails: the code, how fast, and what the engine does (item 467)
 - [when-something-fails.md](when-something-fails.md): from what is seen to the likely cause, and what to do after the repair (item 733)
+- [which-code-hides-which.md](which-code-hides-which.md): a stored code keeps other tests quiet: which ones (item 1601)
 - [health-check.md](health-check.md): one log against the normal values of this car (item 749)
 - [replay-a-log.md](replay-a-log.md) — run a car log through any ROM in the emulator (items 461-464)
 - [tune-state.md](tune-state.md) — what each 20.x rev changed, what's
