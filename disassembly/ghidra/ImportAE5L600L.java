@@ -24749,166 +24749,183 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF4064L, "adc_words_new",
             "[TRACED] u16 x 32: conversions as stored at the tick; copied to [4024].. by the 1 ms task. (item "
             + "376) Trace: converter_readings_trace.txt (corrections item 376).");
-        count += labelComment(0xFFFF4066L, "adc_group0_store_work_4066",
-            "[TRACED] u16: worked out in the writer. Written by 0x00432A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF4066L, "adc_newest_ch1",
+            "[TRACED] u16: Newest converter count of input 1. The 1 ms task copies it to [4026]. Written by "
+            + "0x00432A. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF4068L, "adc_16tick_count_copy_4068",
             "[TRACED] u16: copy of [40A8] (follows it in 74% of the runs of 0x00E2FC). Written by 0x00432A; "
             + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
         count += labelComment(0xFFFF406AL, "adc_tick_kind_copy_406A",
             "[TRACED] u16: copy of [40AA] (follows it in 74% of the runs of 0x00E2FC). Written by 0x00432A; "
             + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF406CL, "adc_group0_store_work_406C",
-            "[TRACED] u16: worked out in the writer. Written by 0x00432A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF406EL, "adc_group0_store_work_406E",
-            "[TRACED] u16: worked out in the writer. Written by 0x00432A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4070L, "adc_group0_store_work_4070",
-            "[TRACED] u16: worked out in the writer. Written by 0x00432A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4072L, "adc_group0_store_work_4072",
-            "[TRACED] u16: worked out in the writer. Written by 0x00432A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF406CL, "adc_newest_ch4",
+            "[TRACED] u16: Newest converter count of input 4 (battery). The 1 ms task copies it to [402C]. "
+            + "Written by 0x00432A. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item "
+            + "830).");
+        count += labelComment(0xFFFF406EL, "adc_newest_ch5",
+            "[TRACED] u16: Newest converter count of input 5 (outside pressure). The 1 ms task copies it to "
+            + "[402E]. Written by 0x00432A. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections "
+            + "item 830).");
+        count += labelComment(0xFFFF4070L, "adc_newest_ch6",
+            "[TRACED] u16: Newest converter count of input 6. The 1 ms task copies it to [4030]. Written by "
+            + "0x00432A. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF4072L, "adc_newest_ch7",
+            "[TRACED] u16: Newest converter count of input 7 (tank pressure). The 1 ms task copies it to "
+            + "[4032]. Written by 0x00432A. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections "
+            + "item 830).");
         count += labelComment(0xFFFF4074L, "airflow_1ms_copy_4074",
             "[TRACED] u16: copy of [40B4] (follows it in 100% of the runs of 0x00E2FC). Written by 0x00432A; "
             + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4076L, "adc_group0_store_work_4076",
-            "[TRACED] u16: worked out in the writer. Written by 0x00432A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4078L, "adc_group0_store_work_4078",
-            "[TRACED] u16: worked out in the writer. Written by 0x00432A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF407AL, "adc_group0_store_work_407A",
-            "[TRACED] u16: worked out in the writer. Written by 0x00432A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF4076L, "adc_newest_ch9",
+            "[TRACED] u16: Newest converter count of input 9 (pedal sensor 1). The 1 ms task copies it to "
+            + "[4036]. Written by 0x00432A. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections "
+            + "item 830).");
+        count += labelComment(0xFFFF4078L, "adc_newest_ch10",
+            "[TRACED] u16: Newest converter count of input 10 (pedal sensor 2). The 1 ms task copies it to "
+            + "[4038]. Written by 0x00432A. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections "
+            + "item 830).");
+        count += labelComment(0xFFFF407AL, "adc_newest_ch11",
+            "[TRACED] u16: Newest converter count of input 11 (tumble valve 1 position). The 1 ms task copies "
+            + "it to [403A]. Written by 0x00432A. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
+            + "(corrections item 830).");
         count += labelComment(0xFFFF407CL, "adc_words_12_to_23",
             "[TRACED] u16 x 12, converter channels 12 to 23, copied in one block; no knock signal in it. "
             + "(item 419) Trace: raw_sensor_cells_trace.txt (corrections item 419).");
-        count += labelComment(0xFFFF407EL, "adc_group1_store_work_407E",
-            "[TRACED] u16: worked out in the writer. Written by 0x0043EE; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4080L, "adc_group1_store_work_4080",
-            "[TRACED] u16: worked out in the writer. Written by 0x0043EE; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4082L, "adc_group1_store_work_4082",
-            "[TRACED] u16: worked out in the writer. Written by 0x0043EE; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4084L, "adc_group1_store_work_4084",
-            "[TRACED] u16: worked out in the writer. Written by 0x0043EE; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4086L, "adc_group1_store_work_4086",
-            "[TRACED] u16: worked out in the writer. Written by 0x0043EE; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF407EL, "adc_newest_ch13",
+            "[TRACED] u16: Newest converter count of input 13. The 1 ms task copies it to [403E]. Written by "
+            + "0x0043EE. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF4080L, "adc_newest_ch14",
+            "[TRACED] u16: Newest converter count of input 14 (manifold pressure). The 1 ms task copies it to "
+            + "[4040]. Written by 0x0043EE. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections "
+            + "item 830).");
+        count += labelComment(0xFFFF4082L, "adc_newest_ch15",
+            "[TRACED] u16: Newest converter count of input 15 (airflow sensor). The 1 ms task copies it to "
+            + "[4042]. Written by 0x0043EE. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections "
+            + "item 830).");
+        count += labelComment(0xFFFF4084L, "adc_newest_ch16",
+            "[TRACED] u16: Newest converter count of input 16 (front oxygen sensor resistance). The 1 ms task "
+            + "copies it to [4044]. Written by 0x0043EE. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
+            + "(corrections item 830).");
+        count += labelComment(0xFFFF4086L, "adc_newest_ch17",
+            "[TRACED] u16: Newest converter count of input 17 (tumble valve 2 position). The 1 ms task copies "
+            + "it to [4046]. Written by 0x0043EE. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
+            + "(corrections item 830).");
         count += labelComment(0xFFFF4088L, "front_o2_resistance_ohms_copy_4088",
             "[TRACED] u16: copy of [40C8] (follows it in 100% of the runs of 0x00E2FC). Written by 0x0043EE; "
             + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF408AL, "adc_group1_store_work_408A",
-            "[TRACED] u16: worked out in the writer. Written by 0x0043EE; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF408CL, "adc_group1_store_work_408C",
-            "[TRACED] u16: worked out in the writer. Written by 0x0043EE; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF408EL, "adc_group1_store_work_408E",
-            "[TRACED] u16: worked out in the writer. Written by 0x0043EE; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4090L, "adc_group1_store_work_4090",
-            "[TRACED] u16: worked out in the writer. Written by 0x0043EE; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4092L, "adc_group1_store_work_4092",
-            "[TRACED] u16: worked out in the writer. Written by 0x0043EE; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF408AL, "adc_newest_ch19",
+            "[TRACED] u16: Newest converter count of input 19 (cam valve 2 current). The 1 ms task copies it "
+            + "to [404A]. Written by 0x0043EE. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
+            + "(corrections item 830).");
+        count += labelComment(0xFFFF408CL, "adc_newest_ch20",
+            "[TRACED] u16: Newest converter count of input 20 (cam valve 3 current). The 1 ms task copies it "
+            + "to [404C]. Written by 0x0043EE. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
+            + "(corrections item 830).");
+        count += labelComment(0xFFFF408EL, "adc_newest_ch21",
+            "[TRACED] u16: Newest converter count of input 21 (cam valve 4 current). The 1 ms task copies it "
+            + "to [404E]. Written by 0x0043EE. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
+            + "(corrections item 830).");
+        count += labelComment(0xFFFF4090L, "adc_newest_ch22",
+            "[TRACED] u16: Newest converter count of input 22. The 1 ms task copies it to [4050]. Written by "
+            + "0x0043EE. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF4092L, "adc_newest_ch23",
+            "[TRACED] u16: Newest converter count of input 23. The 1 ms task copies it to [4052]. Written by "
+            + "0x0043EE. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF4094L, "front_afr_volts_limited_copy_4094",
             "[TRACED] u16: copy of [40D4] (follows it in 100% of the runs of 0x00E2FC). Written by 0x00447A; "
             + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4096L, "adc_group2_store_work_4096",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x00447A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4098L, "adc_group2_store_work_4098",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x00447A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF409AL, "adc_group2_store_work_409A",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x00447A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF409CL, "adc_group2_store_work_409C",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x00447A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF409EL, "adc_group2_store_work_409E",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x00447A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF4096L, "adc_newest_ch25",
+            "[UNVERIFIED] u16: Newest converter count of input 25. The 1 ms task copies it to [4056]. Written by "
+            + "0x00447A. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF4098L, "adc_newest_ch26",
+            "[UNVERIFIED] u16: Newest converter count of input 26 (fuel temperature). The 1 ms task copies it to "
+            + "[4058]. Written by 0x00447A. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections "
+            + "item 830).");
+        count += labelComment(0xFFFF409AL, "adc_newest_ch27",
+            "[UNVERIFIED] u16: Newest converter count of input 27 (cruise stalk). The 1 ms task copies it to "
+            + "[405A]. Written by 0x00447A. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections "
+            + "item 830).");
+        count += labelComment(0xFFFF409CL, "adc_newest_ch28",
+            "[UNVERIFIED] u16: Newest converter count of input 28 (not used). The 1 ms task copies it to [405C]. "
+            + "Written by 0x00447A. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item "
+            + "830).");
+        count += labelComment(0xFFFF409EL, "adc_newest_ch29",
+            "[UNVERIFIED] u16: Newest converter count of input 29 (coolant temperature). The 1 ms task copies it "
+            + "to [405E]. Written by 0x00447A. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
+            + "(corrections item 830).");
         count += labelComment(0xFFFF40A0L, "front_o2_sensor_ma_copy_40A0",
             "[UNVERIFIED] u16: copy of [40E0] (follows it in 100% of the runs of 0x00E2FC). Written by 0x00447A; "
             + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF40A2L, "adc_group2_store_work_40A2",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x00447A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF40A4L, "adc_tick_sequencer_count_40A4",
-            "[TRACED] u8: steps up by 1. Written by 0x0040D4, 0x004218; used only there. Trace "
-            + "hole9_identity_trace.txt: \"and sets bytes [40A4] = 2, [40A9] = 0, [40AA] = 0xFF.  Writes no "
-            + "other RAM.\" (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF40A5L, "adc_tick_sequencer_out_40A5",
-            "[TRACED] u8: worked out in the writer. Written by 0x004218; read by 0x0042F0, 0x0045A6. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF40A6L, "adc_tick_sequencer_count_40A6",
-            "[UNVERIFIED] u8: steps up by 1. Written by 0x004218; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF40A7L, "adc_tick_sequencer_count_40A7",
-            "[UNVERIFIED] u8: steps up by 1. Written by 0x004218; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF40A2L, "adc_newest_ch31",
+            "[UNVERIFIED] u16: Newest converter count of input 31 (knock line). The 1 ms task copies it to "
+            + "[4062]. Written by 0x00447A. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections "
+            + "item 830).");
+        count += labelComment(0xFFFF40A4L, "adc_ticks",
+            "[TRACED] u8: Ticks of 1 ms. Every 4th tick more inputs are read, every 16th all. Written by "
+            + "0x0040D4, 0x004218. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item "
+            + "830).");
+        count += labelComment(0xFFFF40A5L, "adc_trigger_choice",
+            "[TRACED] u8: Always 0 here: how the converter is started. Written by 0x004218. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF40A6L, "adc_readings_done",
+            "[UNVERIFIED] u8: Finished readings of the fast inputs, +1 each. Written by 0x004218. (item 830) "
+            + "Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF40A7L, "adc_readings_done_4ms",
+            "[UNVERIFIED] u8: The same for the 4 ms inputs. Written by 0x004218. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF40A8L, "adc_16tick_count",
             "[TRACED] u8, + 1 each time the every-16th-tick A/D group is done. (item 217) Trace: "
             + "raw_switch_inputs_trace.txt (corrections item 217).");
-        count += labelComment(0xFFFF40A9L, "adc_tick_sequencer_clear_40A9",
-            "[TRACED] u8: only 0 was stored in the runs. Written by 0x0040D4, 0x004218, 0x0042F0 and 1 more; "
-            + "used only there. Trace names_for_traced_functions_trace.txt: \"CONTRACT   byte [40A9] := 0 when "
-            + "it is set.\" (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF40A9L, "adc_pending_mark",
+            "[TRACED] u8: Always 0 here: only code that nothing calls sets it. Written by 0x0040D4, 0x004218, "
+            + "0x0042F0 and 1 more. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item "
+            + "830).");
         count += labelComment(0xFFFF40AAL, "adc_tick_kind",
             "[TRACED] 0 ordinary tick, 1 every 4th, 2 every 16th. (item 376) Trace: "
             + "converter_readings_trace.txt (corrections item 376).");
         count += labelComment(0xFFFF40ABL, "adc_group0_channels",
             "[TRACED] u8 how many converter channels group 0 reads this time (12, 8, 4 or 1). (item 419) "
             + "Trace: raw_sensor_cells_trace.txt (corrections item 419).");
-        count += labelComment(0xFFFF40ACL, "adc_group0_channels_copy_40AC",
-            "[UNVERIFIED] u8: copy of [40AB] (follows it in 60% of the runs of 0x004218). Written by 0x004218; "
-            + "read by 0x004306. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF40ADL, "adc_tick_sequencer_out_40AD",
-            "[TRACED] u8: worked out in the writer. Written by 0x004218; read by 0x0043EE, 0x0045A6. Trace "
-            + "hole9_identity_trace.txt: \"CONTRACT   By byte [40AD]: 12 / 8 / 4 / 1 copies that many 16-bit "
-            + "words from 0xFFFFF820.. to 0xFFFF407C..; any other value\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF40AEL, "adc_tick_sequencer_out_copy_40AE",
-            "[UNVERIFIED] u8: copy of [40AD] (follows it in 60% of the runs of 0x004218). Written by 0x004218; "
-            + "read by 0x0043C8. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF40AFL, "adc_tick_sequencer_out_40AF",
-            "[TRACED] u8: worked out in the writer. Written by 0x004218; read by 0x00447A, 0x00477C. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF40B0L, "adc_tick_sequencer_out_copy_40B0",
-            "[UNVERIFIED] u8: copy of [40AF] (follows it in 60% of the runs of 0x004218). Written by 0x004218; "
-            + "read by 0x004454. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF40ACL, "adc_group0_ready",
+            "[UNVERIFIED] u8: How many of inputs 0 to 11 are ready to be copied. Written by 0x004218. (item 830) "
+            + "Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF40ADL, "adc_group1_asked",
+            "[TRACED] u8: How many of inputs 12 to 23 the running reading takes: 4 or 12. Written by "
+            + "0x004218. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF40AEL, "adc_group1_ready",
+            "[UNVERIFIED] u8: How many of inputs 12 to 23 are ready. Written by 0x004218. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF40AFL, "adc_group2_asked",
+            "[TRACED] u8: How many of inputs 24 to 31 it takes: 0 or 8. Written by 0x004218. (item 830) "
+            + "Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF40B0L, "adc_group2_ready",
+            "[UNVERIFIED] u8: How many of inputs 24 to 31 are ready. Written by 0x004218. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF40B4L, "airflow_1ms",
             "[TRACED] f32 airflow g/s straight from the sensor count, every 1 ms, before any averaging or "
             + "limit. (item 419) Trace: raw_sensor_cells_trace.txt (corrections item 419).");
-        count += labelComment(0xFFFF40C0L, "front_sensor_driver_start_out_40C0",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x004C68; read by 0x0129E6. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF40C4L, "front_sensor_driver_start_work_40C4",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x004C68; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF40C0L, "front_sensor_ohms_now",
+            "[TRACED] f32: Resistance of the front oxygen sensor at the last reading, ohms, 17.6 to 760.7. "
+            + "High = cold. Written by 0x004C68. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
+            + "(corrections item 830).");
+        count += labelComment(0xFFFF40C4L, "front_sensor_ohms_stepped",
+            "[TRACED] f32: The same after a step limit of 800 ohms, which never limits. Written by 0x004C68. "
+            + "(item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF40C8L, "front_o2_resistance_ohms",
             "[TRACED] f32 ohms: front sensor resistance; low = hot. (item 248) Trace: "
             + "logged_afr_1470_trace.txt (corrections item 248).");
-        count += labelComment(0xFFFF40CCL, "front_sensor_driver_start_work_40CC",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x004C68; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF40CCL, "front_sensor_zero_volts",
+            "[TRACED] f32: Voltage at zero current, mean of 20 readings; 2.2 V before that. Written by "
+            + "0x004C68. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF40D0L, "front_o2_resistance_elem_40D0",
             "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x005004; "
             + "used by 0x06C00A. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
         count += labelComment(0xFFFF40D4L, "front_afr_volts_limited",
             "[TRACED] f32 V: front-sensor voltage after the step limit. (item 239) Trace: "
             + "front_afr_path_trace.txt (corrections item 239).");
-        count += labelComment(0xFFFF40D8L, "front_sensor_driver_start_work_40D8",
-            "[TRACED] u8: worked out in the writer. Written by 0x004C68; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF40D8L, "front_sensor_volts_started",
+            "[TRACED] u8: 1 = a first voltage is stored, from now on it may move 0.0049 V per ms. Written by "
+            + "0x004C68. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF40E0L, "front_o2_sensor_ma",
             "[TRACED] Front O2 sensor current (mA): x of \"Front Oxygen Sensor Scaling\" (axis pointer 0x0D8D74 "
             + "= definition axis \"Front Oxygen Sensor\"); read by 0x058902. Trace: hole9_identity_trace.txt "
@@ -24919,54 +24936,52 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF40E8L, "front_o2_heater_line_copy",
             "[TRACED] 1 = heater line on. (item 376) Trace: converter_readings_trace.txt (corrections item "
             + "376).");
-        count += labelComment(0xFFFF40EAL, "front_sensor_driver_start_work_40EA",
-            "[TRACED] u16: worked out in the writer. Written by 0x004C68; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF40EAL, "front_heater_period_ms",
+            "[TRACED] u16: Place in the heater period, ms, 0 to 127. Written by 0x004C68. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF40EEL, "front_o2_heater_duty_128",
             "[TRACED] u16: asked duty in 128ths. (item 376) Trace: converter_readings_trace.txt (corrections "
             + "item 376).");
-        count += labelComment(0xFFFF40F0L, "front_sensor_driver_start_timer_40F0",
-            "[TRACED] u16: steps down by 1. Written by 0x004C68; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF40F2L, "front_o2_step_1ms_work_40F2",
-            "[TRACED] u8: worked out in the writer. Written by 0x004C68, 0x004CCE; used only there. Trace "
-            + "logged_afr_1470_trace.txt: \"CONTRACT   [40F2]: driver step\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF40F3L, "front_o2_step_1ms_timer_40F3",
-            "[TRACED] u8: steps down by 1. Written by 0x004CCE; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF40F4L, "front_sensor_driver_start_work_40F4",
-            "[TRACED] u8: worked out in the writer. Written by 0x004C68; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF40F0L, "front_heater_wait_ms",
+            "[TRACED] u16: Wait before the first heater period, from 200 ms down to 0. Written by 0x004C68. "
+            + "(item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF40F2L, "front_heater_hold",
+            "[TRACED] u8: 0 = the heater may be switched on, anything else keeps it off. Written by 0x004C68, "
+            + "0x004CCE. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF40F3L, "front_sensor_ohms_in_ms",
+            "[TRACED] u8: ms until the resistance may be read: 2 to 4 after the heater line changed. Written "
+            + "by 0x004CCE. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF40F4L, "front_sensor_ohms_due",
+            "[TRACED] u8: 1 = a resistance reading is due, set at each new heater period. Written by "
+            + "0x004C68. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF40F5L, "front_sensor_next_step_start_elem_40F5",
             "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x004F5E; used "
             + "by 0x004CCE. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF40F6L, "front_sensor_driver_start_work_40F6",
-            "[TRACED] u8: worked out in the writer. Written by 0x004C68; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF40F8L, "front_sensor_driver_start_work_40F8",
-            "[TRACED] u8: worked out in the writer. Written by 0x004C68; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4101L, "front_sensor_driver_start_work_4101",
-            "[TRACED] u8: worked out in the writer. Written by 0x004C68; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4104L, "spare_output_set_duty_out_4104",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0054E4, 0x005686; read by 0x005598. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF40F6L, "front_sensor_ohms_waiting",
+            "[TRACED] u8: 1 = the reading was started, its value comes 8 ms later. Written by 0x004C68. (item "
+            + "830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF40F8L, "front_sensor_ohms_started",
+            "[TRACED] u8: 1 = a first resistance is stored. Written by 0x004C68. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF4101L, "front_sensor_reading_allowed",
+            "[TRACED] u8: 1 = the zero reading was done, so the current may be worked out. Written by "
+            + "0x004C68. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF4104L, "spare_output_duty",
+            "[TRACED] u32: Duty of the spare pulsed output x 65536. Written by 0x0054E4, 0x005686. (item 830) "
+            + "Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF4108L, "pressure_mmhg_4108",
             "[TRACED] Pressure in mmHg (scan-tool id 0x108 = [4108] / 7.5006, kPa); not throttle position "
             + "(item 155; adc_pipeline_trace.txt line 20 is contradicted). Trace: iat_factor_68f4_trace.txt "
             + "(corrections item 155).");
-        count += labelComment(0xFFFF410CL, "word_copy_fallthrough_out_410C",
-            "[TRACED] u16: worked out in the writer. Written by 0x0056EC, 0x0056F4; read by 0x005736. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4110L, "copyw_405C_4114_fallthru_work_4110",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x005790, 0x005798; used only there. Trace "
-            + "sensor_filters_trace.txt: \"CONTRACT   [4110] := -150 + 250 x volts, lag 1/256.  No reader "
-            + "found.\" (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4114L, "copyw_405C_4114_fallthru_out_4114",
-            "[TRACED] u16: worked out in the writer. Written by 0x005790, 0x005798; read by 0x0057DA. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF410CL, "outside_pressure_count_smoothed",
+            "[TRACED] u16: Smoothed converter count of outside pressure. Written by 0x0056EC, 0x0056F4. (item "
+            + "830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF4110L, "input_28_value",
+            "[TRACED] f32: -150 + 250 x volts of input 28. Nothing reads it. Written by 0x005790, 0x005798. "
+            + "(item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF4114L, "input_28_count_smoothed",
+            "[TRACED] u16: Smoothed converter count of input 28, which nothing uses. Written by 0x005790, "
+            + "0x005798. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF4118L, "pedal1_scaled",
             "[TRACED] f32: pedal sensor 1, 6.6 per volt, after the spike filter. (item 340) Trace: "
             + "sensor_filters_trace.txt (corrections item 340).");
@@ -24976,26 +24991,25 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF4120L, "pedal1_word_kept",
             "[TRACED] u16: last accepted word of pedal sensor 1 (sensor 2 at [4122]). (item 340) Trace: "
             + "sensor_filters_trace.txt (corrections item 340).");
-        count += labelComment(0xFFFF4122L, "pedal_adc_start_work_4122",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x005834; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF4122L, "pedal_2_count_first",
+            "[UNVERIFIED] u16: Count of pedal sensor 2 at the start. Written by 0x005834. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF4124L, "pedal1_bad_count",
             "[TRACED] u8: passes in a row outside the window (sensor 2 at [4125]). (item 340) Trace: "
             + "sensor_filters_trace.txt (corrections item 340).");
-        count += labelComment(0xFFFF4128L, "copyw_4060_412C_fallthru_table_4128",
-            "[TRACED] 32 bit: result of table 0x0AF480. Written by 0x005978, 0x005980; read by 0x01F97C, "
-            + "0x01FA16, 0x05D396 and 4 more. Trace sensor_filters_trace.txt: \"CONTRACT   [4128] := intake air "
-            + "C from the table 0x0AF480, lag 1/4 every 128 ms.\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF412CL, "copyw_4060_412C_fallthru_out_412C",
-            "[TRACED] u16: worked out in the writer. Written by 0x005978, 0x005980; read by 0x0059C0. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF4128L, "intake_air_temp_raw",
+            "[TRACED] f32: Intake air temperature, C, table 0x0AF480, before any fault check. Written by "
+            + "0x005978, 0x005980. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item "
+            + "830).");
+        count += labelComment(0xFFFF412CL, "intake_air_count_smoothed",
+            "[TRACED] u16: Smoothed converter count of intake air temperature. Written by 0x005978, 0x005980. "
+            + "(item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF4130L, "battery_voltage",
             "[TRACED] f32 battery volts, filtered. (item 419) Trace: raw_sensor_cells_trace.txt (corrections "
             + "item 419).");
-        count += labelComment(0xFFFF4134L, "copyw_402C_4134_fallthru_work_4134",
-            "[TRACED] u16: worked out in the writer. Written by 0x005A18, 0x005A20; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF4134L, "battery_count_smoothed",
+            "[TRACED] u16: Smoothed converter count of battery voltage. Written by 0x005A18, 0x005A20. (item "
+            + "830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF4138L, "wg_pwm_fraction_q16",
             "[TRACED] s32 trunc(duty fraction * 65536) (0x005C2E at 005C40). Trace: boost_control_trace.txt "
             + "(corrections item 125).");
@@ -25003,23 +25017,20 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 per network unit: 1 = a slot failed the start-up test. The test is switched off by "
             + "byte 0x0C00F4 = 0, so always 0; no reader. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
-        count += labelComment(0xFFFF4140L, "vapour_output_set_duty_out_4140",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x00637C, 0x00652E; read by 0x00640A. "
-            + "Trace afl_other_readers_trace.txt: \"in fr4 = duty.   long [4140] = trunc(duty * 65536);   word "
-            + "[4420] = ([4140] * word [441C]) >> 16 (0x0BE9C0)\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF4140L, "vapour_output_duty",
+            "[TRACED] u32: Duty of the vapour valve x 65536. Written by 0x00637C, 0x00652E. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF4144L, "coolant_temp_from_adc",
             "[TRACED] f32 record 0x0AF474 ('Coolant Temp Sensor Scaling') of the filtered ADC word [4148]; "
             + "only store found 0065C2 (0x00658C); source of [6350] at init. Trace: throttle_plate_trace.txt "
             + "(corrections item 125).");
-        count += labelComment(0xFFFF4148L, "copyw_405E_4148_fallthru_out_4148",
-            "[TRACED] u16: worked out in the writer. Written by 0x006584, 0x00658C; read by 0x0065CC. Trace "
-            + "throttle_plate_trace.txt: \"CONTRACT   0x006584 (task 10 call 22 at 00DF9E; it has no rts): word "
-            + "[4148] = word [405E], then execution continues\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF414CL, "power_chip_test_and_start_out_414C",
-            "[TRACED] u8: the store was not reached in the runs. Written by 0x006CD0; read by 0x02A428. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF4148L, "coolant_count_smoothed",
+            "[TRACED] u16: Smoothed converter count of coolant temperature. Written by 0x006584, 0x00658C. "
+            + "(item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF414CL, "driver_chip_test_result",
+            "[TRACED] u8: Register test of the driver chip at power-on: 0 = good, 1 = failed twice, 2 = good "
+            + "at the second try. Written by 0x006CD0. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
+            + "(corrections item 830).");
         count += labelComment(0xFFFF414DL, "knock_chip_cfg",
             "[TRACED] u8: knock-interface byte sent on 0x006BF0 slot 18: bit 0, gain code bits 2-4, range bit "
             + "5, select bits 6-7. (item 156) Trace: knock_acquisition_trace.txt (corrections item 156).");
@@ -25030,11 +25041,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF4150L, "rpm_last_180deg",
             "[TRACED] f32 rpm from the last six 30-degree steps. (item 419) Trace: raw_sensor_cells_trace.txt "
             + "(corrections item 419).");
-        count += labelComment(0xFFFF4154L, "pos_step_period_speed_out_4154",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x00717C, 0x007A98, 0x007B14; read by "
-            + "0x009F72, 0x022DB0. Trace flags_415C_36BE_trace.txt: \"E7  0x007B14: f32 [4168] = 30 * step - 10 "
-            + "(+720); long [4154] = period; long [416C] = long [4184]; ring index\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF4154L, "crank_30deg_time",
+            "[TRACED] u32: Time of the last 30 degrees, timer counts; very large = not known. Written by "
+            + "0x00717C, 0x007A98, 0x007B14. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
+            + "(corrections item 830).");
         count += labelComment(0xFFFF4158L, "half_turn_time",
             "[TRACED] Time of the last half turn of the crank. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
@@ -25042,13 +25052,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] 1 at reset and after 0xFFFFF6E8 bit 0 is latched; 0 on each vector-178 interrupt taken "
             + "with [4172]==0. 'Engine stopped' is an inference (N1). Trace: flags_415C_36BE_trace.txt "
             + "(corrections item 120).");
-        count += labelComment(0xFFFF4160L, "degrees_since_search_copy_4160",
-            "[TRACED] 32 bit: copy of [4188] (follows it in 100% of the runs of 0x007AB8). Written by "
-            + "0x00717C, 0x007A98, 0x007AB8; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4164L, "position_found_note_work_4164",
-            "[TRACED] u8: worked out in the writer. Written by 0x00717C, 0x007A98, 0x007AB8; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF4160L, "crank_search_degrees",
+            "[TRACED] f32: Degrees the crank turned until its position was known. Written by 0x00717C, "
+            + "0x007A98, 0x007AB8. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item "
+            + "830).");
+        count += labelComment(0xFFFF4164L, "crank_search_teeth",
+            "[TRACED] u8: Teeth it took. Written by 0x00717C, 0x007A98, 0x007AB8. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF4165L, "crank_slot",
             "[TRACED] Slot number 0 to 35 on the crank wheel; 36 = not known. (item 303) Trace: "
             + "crank_decoder_cold_trace.txt (corrections item 303).");
@@ -25062,38 +25072,35 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF4168L, "crank_angle_last_step",
             "[TRACED] f32 crank angle in degrees at the last step: 30 x step - 10, 0 to 720. Not a charge. "
             + "(item 419) Trace: raw_sensor_cells_trace.txt (corrections item 419).");
-        count += labelComment(0xFFFF416CL, "pos_step_period_speed_out_416C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x007B14; read by 0x008528, 0x009F72, "
-            + "0x00A914 and 1 more. Trace flags_415C_36BE_trace.txt: \"E7  0x007B14: f32 [4168] = 30 * step - 10 "
-            + "(+720); long [4154] = period; long [416C] = long [4184]; ring index\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF416CL, "crank_30deg_stamp",
+            "[TRACED] u32: When that step ended. Written by 0x007B14. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF4170L, "cam_ignore_flag",
             "[TRACED] 1 = cam fault stored: turn is not read from the cams. (item 320) Trace: "
             + "cam_signal_input_trace.txt (corrections item 320).");
-        count += labelComment(0xFFFF4171L, "at_byte_r4_via_r2_out_4171",
-            "[TRACED] u8: worked out in the writer. Written by 0x006FF6, 0x007034; read by 0x0073F2. Trace "
-            + "sensor_leftovers_trace.txt: \"CONTRACT   [65F7] and [4171] := 1 on cranking under -10 C with "
-            + "position known; 0 after 63 passes at or above 1000 rpm.\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF4171L, "crank_cold_cranking",
+            "[TRACED] u8: 1 = cranking in the cold: a gap that was not seen before is not trusted yet. "
+            + "Written by 0x006FF6, 0x007034. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
+            + "(corrections item 830).");
         count += labelComment(0xFFFF4172L, "pos_irq_gate",
             "[TRACED] Written by 0x006FFC from 0x022E8A: 1 iff [65E9]==1 or [6620]==1 or word [2220]!=0; "
             + "while non-zero the vector-178 body writes nothing. Trace: flags_415C_36BE_trace.txt (corrections "
             + "item 120).");
-        count += labelComment(0xFFFF4174L, "pos_slot_step_out_4174",
-            "[TRACED] 32 bit: the store was not reached in the runs. Written by 0x007368; read by 0x007B14. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4178L, "pos_slot_step_work_4178",
-            "[TRACED] 32 bit: the store was not reached in the runs. Written by 0x007368, 0x0073F2; used only "
-            + "there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF4174L, "crank_30deg_time_tooth",
+            "[TRACED] u32: Time of the last 30 degrees as the tooth interrupt measured it. Written by "
+            + "0x007368. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF4178L, "crank_30deg_stamp_tooth",
+            "[TRACED] u32: Time stamp of the last 30 degree tooth. Written by 0x007368, 0x0073F2. (item 830) "
+            + "Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF417CL, "tooth_time",
             "[TRACED] This tooth time, 4 MHz counts. (item 303) Trace: crank_decoder_cold_trace.txt "
             + "(corrections item 303).");
         count += labelComment(0xFFFF4180L, "tooth_time_previous",
             "[TRACED] The tooth time before. (item 303) Trace: crank_decoder_cold_trace.txt (corrections item "
             + "303).");
-        count += labelComment(0xFFFF4184L, "pos_slot_step_out_4184",
-            "[TRACED] 32 bit: the store was not reached in the runs. Written by 0x007368; read by 0x0073F2, "
-            + "0x007B14. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF4184L, "crank_tooth_stamp",
+            "[TRACED] u32: Time stamp of this tooth. Written by 0x007368. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF4188L, "degrees_since_search",
             "[TRACED] Crank degrees turned since the search began. (item 320) Trace: "
             + "cam_signal_input_trace.txt (corrections item 320).");
@@ -25109,24 +25116,20 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF418FL, "crank_gap_agree_count",
             "[TRACED] Gaps in a row that agreed with the position. (item 303) Trace: "
             + "crank_decoder_cold_trace.txt (corrections item 303).");
-        count += labelComment(0xFFFF4190L, "crank_tooth_irq_work_out_4190",
-            "[TRACED] u8: the store was not reached in the runs. Written by 0x007110, 0x0076B0; read by "
-            + "0x0073F2. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4191L, "crank_timer_arm_out_4191",
-            "[TRACED] u8: the store was not reached in the runs. Written by 0x007034, 0x007338; read by "
-            + "0x007086. Trace startup_order_trace.txt: \"[0xFFFF4170], [4171], [4172], [418C], [4191] := 0; "
-            + "[4193] := 0 in the delay slot of bsr 0x0072A2 (which, with [418C] now 0,\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4192L, "crank_gap_decoder_out_4192",
-            "[TRACED] u8: worked out in the writer. Written by 0x0072A2, 0x0073F2; read by 0x007AB8. Trace "
-            + "startup_order_trace.txt: \"only re-initialises: [4165] := 36, [418D], [418E], [4192] := 0, long "
-            + "[417C] := -1, float [4188] := 0, then 0x0076B0);\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4193L, "position_chain_enable_work_4193",
-            "[TRACED] u8: worked out in the writer. Written by 0x007034, 0x0073F2, 0x0075DE; used only there. "
-            + "Trace startup_order_trace.txt: \"tested after 0x007368's bsr 0x0073F2):  when byte [418C] == 0: "
-            + "[418C] := 1 (0x0075EE), [4193] := 0, [418F] := 0; then tail\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF4190L, "crank_missed_teeth",
+            "[TRACED] u8: Teeth the timer counted as missed. Always 0 here. Written by 0x007110, 0x0076B0. "
+            + "(item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF4191L, "crank_missed_timer_on",
+            "[TRACED] u8: 1 = the timer for a missing tooth runs. Written by 0x007034, 0x007338. (item 830) "
+            + "Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF4192L, "crank_teeth_in_search",
+            "[TRACED] u8: Teeth since the position search began, at most 255. Falls back when the search "
+            + "starts again. Written by 0x0072A2, 0x0073F2. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF4193L, "crank_gap_missing",
+            "[TRACED] u8: 1 = the gap did not come within 5 teeth: position lost. 0 once it is found again. "
+            + "Written by 0x007034, 0x0073F2, 0x0075DE. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
+            + "(corrections item 830).");
         count += labelComment(0xFFFF4194L, "cam0_pulse_seen",
             "[TRACED] Cam signal 0 pulsed since the last clear. (item 320) Trace: cam_signal_input_trace.txt "
             + "(corrections item 320).");
@@ -25145,71 +25148,65 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF4199L, "turn_known_from_cams",
             "[TRACED] 1 = the last check got an answer from the cams. (item 320) Trace: "
             + "cam_signal_input_trace.txt (corrections item 320).");
-        count += labelComment(0xFFFF419AL, "poll_status_set_415C_work_419A",
-            "[TRACED] u16: worked out in the writer. Written by 0x0079BE, 0x0079F4, 0x007A6E; used only "
-            + "there. Trace cam_signal_input_trace.txt: \"CONTRACT   [419A] := 0; the rest is off (limit 0 at "
-            + "0x0C00A8).\" (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF419CL, "poll_status_set_415C_work_419C",
-            "[TRACED] u8: worked out in the writer. Written by 0x0079BE, 0x0079F4, 0x007A4C; used only there. "
-            + "Trace flags_415C_36BE_trace.txt: \"CONTRACT   No input.  byte [419C] = 1, byte [419D] = 1, byte "
-            + "[415C] = 1, word [419A] = 0xFFFF.  Nothing else.\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF419DL, "poll_status_set_415C_work_419D",
-            "[TRACED] u8: worked out in the writer. Written by 0x0079BE, 0x0079F4, 0x007A6E; used only there. "
-            + "Trace flags_415C_36BE_trace.txt: \"CONTRACT   No input.  byte [419C] = 1, byte [419D] = 1, byte "
-            + "[415C] = 1, word [419A] = 0xFFFF.  Nothing else.\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF41B8L, "position_found_note_count_41B8",
-            "[TRACED] u8: steps up by 1. Written by 0x00717C, 0x007A98, 0x007AB8 and 1 more; used only there. "
-            + "Trace flags_415C_36BE_trace.txt: \"[4184]; byte [41B9] = ring index ([41B9] + 1, wrapping at 6) "
-            + "into the six longs at 0xFFFF41A0; byte [41B8] =\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF41B9L, "pos_step_period_speed_count_41B9",
-            "[TRACED] u8: steps up by 1. Written by 0x007B14; used only there. Trace "
-            + "flags_415C_36BE_trace.txt: \"[4184]; byte [41B9] = ring index ([41B9] + 1, wrapping at 6) into "
-            + "the six longs at 0xFFFF41A0; byte [41B8] =\" (item 447) Trace: cells_self_tests_second_trace.txt "
-            + "(corrections item 447).");
-        count += labelComment(0xFFFF41BCL, "tooth_ratio_extremes_work_41BC",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x007034, 0x007BB2, 0x007C24; used only "
-            + "there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF41C0L, "tooth_ratio_extremes_work_41C0",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x007034, 0x007BB2, 0x007C24; used only "
-            + "there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF41C4L, "tooth_ratio_extremes_work_41C4",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x007034, 0x007BB2, 0x007C24; used only "
-            + "there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF41C8L, "tooth_ratio_extremes_work_41C8",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x007034, 0x007BB2, 0x007C24; used only "
-            + "there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF41CCL, "tooth_ratio_extremes_clear_41CC",
-            "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x007034, 0x007BB2, 0x007C24; used "
-            + "only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF419AL, "cam_pulse_age",
+            "[TRACED] u16: Passes since a cam pulse. Written by 0x0079BE, 0x0079F4, 0x007A6E. (item 830) "
+            + "Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF419CL, "crank_teeth_stopped",
+            "[TRACED] u8: 1 = no crank tooth in time: the engine stands. Every tooth puts it to 0. Written by "
+            + "0x0079BE, 0x0079F4, 0x007A4C. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
+            + "(corrections item 830).");
+        count += labelComment(0xFFFF419DL, "cam_pulses_stopped",
+            "[TRACED] u8: The same for the cam, always 1 here: its time limit is 0. Written by 0x0079BE, "
+            + "0x0079F4, 0x007A6E. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item "
+            + "830).");
+        count += labelComment(0xFFFF41B8L, "crank_30deg_steps",
+            "[TRACED] u8: 30 degree steps since the position was found, at most 255. Engine speed needs 6. "
+            + "Written by 0x00717C, 0x007A98, 0x007AB8 and 1 more. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF41B9L, "crank_30deg_ring_place",
+            "[TRACED] u8: Place in the ring of six step times, 0 to 5. Written by 0x007B14. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF41BCL, "crank_tooth_ratio_now",
+            "[TRACED] f32: Time of this tooth divided by the one before. Workshop measurement, switched off "
+            + "in this ROM. Written by 0x007034, 0x007BB2, 0x007C24. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF41C0L, "crank_tooth_ratio_gap_lowest",
+            "[TRACED] f32: Lowest such ratio at slots 33 and 15. Workshop measurement, switched off in this "
+            + "ROM. Written by 0x007034, 0x007BB2, 0x007C24. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF41C4L, "crank_tooth_ratio_slot18_lowest",
+            "[TRACED] f32: Lowest at slot 18. Workshop measurement, switched off in this ROM. Written by "
+            + "0x007034, 0x007BB2, 0x007C24. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
+            + "(corrections item 830).");
+        count += labelComment(0xFFFF41C8L, "crank_tooth_ratio_other_highest",
+            "[TRACED] f32: Highest at all other slots. Workshop measurement, switched off in this ROM. "
+            + "Written by 0x007034, 0x007BB2, 0x007C24. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
+            + "(corrections item 830).");
+        count += labelComment(0xFFFF41CCL, "crank_tooth_ratio_slot34_highest",
+            "[TRACED] f32: Highest at slot 34. Workshop measurement, switched off in this ROM. Written by "
+            + "0x007034, 0x007BB2, 0x007C24. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
+            + "(corrections item 830).");
         count += labelComment(0xFFFF41D0L, "crank_pulse_count_state",
             "[TRACED] 1 = 30 pulses in the last revolution, 2 = another number, 0 = not known. (item 315) "
             + "Trace: crank_and_valve_line_tests_trace.txt (corrections item 315).");
-        count += labelComment(0xFFFF41D1L, "crank_pulse_check_stop_out_41D1",
-            "[TRACED] u8: worked out in the writer. Written by 0x007D02, 0x007D12; read by 0x007D26. Trace "
-            + "crank_and_valve_line_tests_trace.txt: \"CONTRACT   [41D0], [41D1] := 0 when called with 0.\" (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF41D1L, "crank_pulse_check_running",
+            "[TRACED] u8: 1 = slot 0 has passed once, the next turn is counted. Written by 0x007D02, "
+            + "0x007D12. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF41D2L, "crank_pulse_count",
             "[TRACED] Pulses in this revolution. (item 315) Trace: crank_and_valve_line_tests_trace.txt "
             + "(corrections item 315).");
         count += labelComment(0xFFFF41D3L, "crank_pulse_seen",
             "[TRACED] 1 after a crank pulse. (item 315) Trace: crank_and_valve_line_tests_trace.txt "
             + "(corrections item 315).");
-        count += labelComment(0xFFFF41D4L, "pulse_counters_7ab_setup_out_41D4",
-            "[TRACED] u16: worked out in the writer. Written by 0x007DDA; read by 0x007E98. Trace "
-            + "throttle_servo_trace.txt: \"n = trunc(fr4 * 4000.5); r4 == 0: [41D4] = F592 = n; else [41D6] = "
-            + "F590 = n.\" (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF41D6L, "pulse_counters_7ab_setup_out_41D6",
-            "[TRACED] u16: worked out in the writer. Written by 0x007DDA; read by 0x007E98. Trace "
-            + "throttle_servo_trace.txt: \"n = trunc(fr4 * 4000.5); r4 == 0: [41D4] = F592 = n; else [41D6] = "
-            + "F590 = n.\" (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF41D8L, "pulse_counters_7ab_setup_out_41D8",
-            "[TRACED] u8: worked out in the writer. Written by 0x007DDA, 0x007E98; read by 0x007F2C. Trace "
-            + "throttle_servo_trace.txt: \"Shadows [41D4] [41D6] = 0, byte [41D8] = 0; words F592 and F590 are "
-            + "set to 1, then to 0; waits for bit 0 of F5A2.\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF41D4L, "throttle_motor_side_1_on",
+            "[TRACED] u16: On-time of side 1 of the throttle motor bridge. Written by 0x007DDA. (item 830) "
+            + "Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF41D6L, "throttle_motor_side_2_on",
+            "[TRACED] u16: The same for side 2. Written by 0x007DDA. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF41D8L, "throttle_motor_counters_started",
+            "[TRACED] u8: 1 = both counters were started together. Written by 0x007DDA, 0x007E98. (item 830) "
+            + "Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF41D9L, "event27_call_count",
             "[TRACED] Counts calls; event 27 goes out on every second one (item 401) Trace: "
             + "messages_trace.txt (corrections item 401).");
@@ -25441,76 +25438,68 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] u16: the store was not reached in the runs. Written by 0x00EE5C; used only there. Trace "
             + "boost_control_trace.txt: \"per - on < 126        -> [4406] = per, [440A] = 0\" (item 447) Trace: "
             + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF440CL, "pwm_compare_match_handler_work_440C",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x005B0A, 0x00EE5C; used only there. Trace "
-            + "boost_control_trace.txt: \"bytes [440C] = [440D] = 0;  interval = [4406]\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF440DL, "pwm_compare_match_handler_work_440D",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x005B0A, 0x00EE5C; used only there. Trace "
-            + "boost_control_trace.txt: \"bytes [440C] = [440D] = 0;  interval = [4406]\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF440EL, "wastegate_output_start_work_440E",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x005A80, 0x005B0A; used only there. Trace "
-            + "boost_control_trace.txt: \"else:                 byte [440E] = 0;  interval = [440A];  if [4406] "
-            + "!= 0: low 3 bits of 0xFFFFF4EB\" (item 447) Trace: cells_self_tests_second_trace.txt (corrections "
-            + "item 447).");
-        count += labelComment(0xFFFF440FL, "wastegate_output_init_out_440F",
-            "[UNVERIFIED] u8: the store was not reached in the runs. Written by 0x005A80, 0x005B0A; read by "
-            + "0x005BF8. Trace boost_control_trace.txt: \"first compare value, byte [440F] = 90), 0x005A80 "
-            + "(stop: long [4138] = 0, byte [440F] = 0xA5) and 0x005BF8 (word\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF440CL, "wastegate_output_next_edge_on",
+            "[UNVERIFIED] u8: 1 = the next edge switches the wastegate output on. Written by 0x005B0A, 0x00EE5C. "
+            + "(item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF440DL, "wastegate_output_load_duty",
+            "[UNVERIFIED] u8: 1 = the wastegate output takes the new duty at the next edge. Written by 0x005B0A, "
+            + "0x00EE5C. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF440EL, "wastegate_output_line_on",
+            "[UNVERIFIED] u8: 1 = the wastegate line is on now. Written by 0x005A80, 0x005B0A. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF440FL, "wastegate_output_running_key",
+            "[UNVERIFIED] u8: 90 = the wastegate output runs, 165 = it is off. Written by 0x005A80, 0x005B0A. "
+            + "(item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF4410L, "spare_output_block",
             "[TRACED] u16: period of the third pulsed output, always at duty 0. (item 364) Trace: "
             + "output_duty_drivers_trace.txt (corrections item 364).");
         count += labelComment(0xFFFF4412L, "spare_output_edge_work_4412",
             "[UNVERIFIED] u16: the store was not reached in the runs. Written by 0x00EFA4; used only there. (item "
             + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4414L, "spare_output_start_out_4414",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x005598; read by 0x00EFA4. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF4414L, "spare_output_on_asked",
+            "[UNVERIFIED] u16: On-time asked for, timer counts. Taken over at the next edge. Written by 0x005598. "
+            + "(item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF4416L, "spare_output_edge_work_4416",
             "[UNVERIFIED] u16: the store was not reached in the runs. Written by 0x00EFA4; used only there. (item "
             + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4418L, "spare_output_edge_work_4418",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x005598, 0x00EFA4; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4419L, "spare_output_edge_work_4419",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x005598, 0x00EFA4; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF441AL, "spare_output_start_work_441A",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x0054E4, 0x005598; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF441BL, "spare_output_init_out_441B",
-            "[UNVERIFIED] u8: the store was not reached in the runs. Written by 0x0054E4, 0x005598; read by "
-            + "0x005650. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF4418L, "spare_output_next_edge_on",
+            "[UNVERIFIED] u8: 1 = the next edge switches the spare output on. Written by 0x005598, 0x00EFA4. "
+            + "(item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF4419L, "spare_output_load_duty",
+            "[UNVERIFIED] u8: 1 = the spare output takes the new duty at the next edge. Written by 0x005598, "
+            + "0x00EFA4. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF441AL, "spare_output_line_on",
+            "[UNVERIFIED] u8: 1 = the spare line is on now. Written by 0x0054E4, 0x005598. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF441BL, "spare_output_running_key",
+            "[UNVERIFIED] u8: 90 = the spare output runs, 165 = it is off. Written by 0x0054E4, 0x005598. (item "
+            + "830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF441CL, "vapour_output_block",
             "[TRACED] u16: period of the vapour valve output. (item 364) Trace: output_duty_drivers_trace.txt "
             + "(corrections item 364).");
         count += labelComment(0xFFFF441EL, "vapour_output_edge_work_441E",
             "[UNVERIFIED] u16: the store was not reached in the runs. Written by 0x00ECC2; used only there. (item "
             + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4420L, "vapour_output_start_out_4420",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x00640A; read by 0x00ECC2. Trace "
-            + "afl_other_readers_trace.txt: \"on-time word [4420] = (trunc(clamp([69F0], 0, 1) * 65536) * word "
-            + "[441C]) >> 16     0x0272E2 -> 0x00652E\" (item 447) Trace: cells_self_tests_second_trace.txt "
-            + "(corrections item 447).");
+        count += labelComment(0xFFFF4420L, "vapour_output_on_asked",
+            "[UNVERIFIED] u16: On-time of the vapour valve asked for, timer counts. Taken over at the next edge. "
+            + "Written by 0x00640A. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item "
+            + "830).");
         count += labelComment(0xFFFF4422L, "vapour_output_edge_work_4422",
             "[UNVERIFIED] u16: the store was not reached in the runs. Written by 0x00ECC2; used only there. (item "
             + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4424L, "vapour_output_edge_work_4424",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x00640A, 0x00ECC2; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4425L, "vapour_output_edge_work_4425",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x00640A, 0x00ECC2; used only there. Trace "
-            + "afl_other_readers_trace.txt: \"It reads word [4420] (and the period [441C]) when byte [4425] == "
-            + "1, latches on / off counts in words [441E] /\" (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4426L, "vapour_output_start_work_4426",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x00637C, 0x00640A; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF4427L, "vapour_output_init_out_4427",
-            "[UNVERIFIED] u8: the store was not reached in the runs. Written by 0x00637C, 0x00640A; read by "
-            + "0x0064F8. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF4424L, "vapour_output_next_edge_on",
+            "[UNVERIFIED] u8: 1 = the next edge switches the vapour valve output on. Written by 0x00640A, "
+            + "0x00ECC2. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF4425L, "vapour_output_load_duty",
+            "[UNVERIFIED] u8: 1 = the vapour valve output takes the new duty at the next edge. Written by "
+            + "0x00640A, 0x00ECC2. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item "
+            + "830).");
+        count += labelComment(0xFFFF4426L, "vapour_output_line_on",
+            "[UNVERIFIED] u8: 1 = the vapour valve line is on now. Written by 0x00637C, 0x00640A. (item 830) "
+            + "Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF4427L, "vapour_output_running_key",
+            "[UNVERIFIED] u8: 90 = the vapour valve output runs, 165 = it is off. Written by 0x00637C, 0x00640A. "
+            + "(item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF4428L, "rev_output_period_4us_copy_4428",
             "[TRACED] u16: copy of [4494] (follows it in 100% of the runs of 0x00D1AE). Written by 0x00D1AE, "
             + "0x00D268, 0x00D3DC; read by 0x00EB42. (item 447) Trace: cells_self_tests_second_trace.txt "
@@ -34669,18 +34658,19 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF80AEL, "idle_balance_count_80AE",
             "[TRACED] Counter of the idle balance timing. No dwell. (item 411) Trace: "
             + "names_knock_timing_trace.txt (corrections item 411).");
-        count += labelComment(0xFFFF80B0L, "boot2_cmd_34_work_80B0",
-            "[TRACED] u8: worked out in the writer. Written by 0x001A0A, 0x001A72, 0x001B3C and 5 more; used "
-            + "only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF80B1L, "boot2_cmd_34_work_80B1",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x001A0A, 0x001A72, 0x001B3C and 2 more; used "
-            + "only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF80B2L, "boot2_cmd_34_work_80B2",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x001A0A, 0x001A72, 0x001B3C and 2 more; used "
-            + "only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFF80B3L, "boot2_cmd_34_work_80B3",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x001A0A, 0x001A72, 0x001B3C and 2 more; used "
-            + "only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF80B0L, "boot_answer_service",
+            "[TRACED] u8: First byte of the boot loader answer: 127 = refused, 80 = session accepted. Written "
+            + "by 0x001A0A, 0x001A72, 0x001B3C and 5 more. (item 830) Trace: "
+            + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF80B1L, "boot_answer_bytes",
+            "[UNVERIFIED] u8: Data bytes that follow: 2 or 1. Written by 0x001A0A, 0x001A72, 0x001B3C and 2 more. "
+            + "(item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF80B2L, "boot_answer_data_1",
+            "[UNVERIFIED] u8: The session, or the refused service. Written by 0x001A0A, 0x001A72, 0x001B3C and 2 "
+            + "more. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
+        count += labelComment(0xFFFF80B3L, "boot_answer_reason",
+            "[UNVERIFIED] u8: Reason of a refusal: 18 or 19. Written by 0x001A0A, 0x001A72, 0x001B3C and 2 more. "
+            + "(item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF80B4L, "term_80B4_80B4",
             "[TRACED] 0x042ED8: converges to 0.0 from any start; sum term. Trace: overrun_timing_trace.txt "
             + "(corrections item 114).");
@@ -46366,9 +46356,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFB6E8L, "scan_timers_on",
             "[TRACED] Nine timers, on or off; end times from 0xFFFFB6F4. (item 387) Trace: "
             + "scan_tool_message_layer_trace.txt (corrections item 387).");
-        count += labelComment(0xFFFFB718L, "floor_float_work_B718",
-            "[TRACED] 32 bit: the store was not reached in the runs. Written by 0x003DAC; used only there. "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFB718L, "rounding_error",
+            "[TRACED] u32: Error number of the rounding routine: 1100 = infinite, 1101 = not a number. "
+            + "Written by 0x003DAC. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item "
+            + "830).");
         count += labelComment(0xFFFFB71CL, "codes_blocked",
             "[TRACED] u8 1 = code reports are dropped, only while \"clear codes\" runs. The old name said the "
             + "opposite. (item 422) Trace: check_and_code_cells_trace.txt (corrections item 422).");

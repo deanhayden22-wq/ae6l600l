@@ -15704,3 +15704,17 @@ Trace: `disassembly/analysis/leak_steps_scan_answer_cells_trace.txt`. Emulation:
 * A snapshot of a failed wake timer check (P2610) is kept in `[3614]`..`[3644]`.
 
 Lever: none. This is the vapour system and the scan tool, no fuel, timing or boost.
+
+---
+
+## 830. 102 start-up and chip driver cells have a meaning now: only two show a fault, the driver chip test and the missing crank gap — **ANSWERS plan row 630; REPLACES names of items 447 and 449; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/start_up_chip_driver_cells_trace.txt`. Emulation: `scripts/trace/emu_start_up_chip_driver_cells.py` (44 checks, all PASS).
+
+* **Two cells show a fault.** Byte `0xFFFF414C` is the test of the driver chip at power-on: 0 good, 1 failed twice, 2 good at the second try. The result is kept and is one of the causes of code P060A.
+* Byte `0xFFFF4193` = 1 means the gap in the crank teeth did not come: position lost. It goes back to 0 at once when the position is found, so log byte `0xFFFF4192` with it. That one stays at 255 in a drive; a smaller number means the crank signal was lost for a moment.
+* `[419C]` = 1 only means the engine stands. `[419D]` is always 1.
+* A broken sensor wire does not show in these cells. They hold plain converter counts; the limits are checked later.
+* The wastegate, vapour valve and spare output share one routine. A pulse under 126 timer counts is left out.
+
+Lever: none. This is the lowest layer, under the tables.
