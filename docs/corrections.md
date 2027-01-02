@@ -15876,3 +15876,15 @@ Trace: `disassembly/analysis/misfire_signal_kept_cells_trace.txt`. Emulation: `s
 - **After a misfire code:** the floats `0xFFFF25B4`, `0xFFFF25BC`, `0xFFFF25C4` hold rpm, load % and coolant of the misfire. They stay through a key-off and go when the code is cleared. They say where to look first: a high load points to spark or boost, a low load to air leaks or an injector (that reading is inferred, not in the ROM).
 - **Always 0:** `0xFFFF2D48`..`0xFFFF2D80`. No routine gives them another value; the search covers direct and guarded stores, so this is observed for those and inferred for the rest.
 - **Lever:** none. These are results; the limits come from the tables of item 322.
+
+---
+
+## 842. 31 kept cells: learned throttle, pedal, tumble valve, temperature and idle values, scan-tool sums (row 642)
+
+Trace: `disassembly/analysis/learned_kept_value_cells_trace.txt`. Emulation: `scripts/trace/emu_learned_kept_value_cells.py` (31 checks, all PASS).
+
+- **Parked read, once:** float `0xFFFF3204` must be 0. Anything else takes that many degrees off the timing at every open pedal (item 803), in every drive, until it is set back.
+- **Parked read, dirty throttle:** floats `0xFFFF2140` and `0xFFFF2148` are 0 on a clean plate. Over 0 means the plate stopped early while the motor pushed it shut. That this is dirt is inferred.
+- **Never learns:** `0xFFFF20EC` needs 200 C coolant (constant `0x0C33B0`), so the throttle zero is not corrected from idle air. Observed in the emulator at 199 and 201 C.
+- **Reset:** the scan-tool sums start at 0 when the codes are cleared; the learned throttle and pedal values do not.
+- **Lever:** none for the tune. These are measurements of the car.

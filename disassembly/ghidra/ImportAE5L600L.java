@@ -21489,32 +21489,32 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 pair: Kept: 1 = cruise refused, bit 0x04: a button was held for 130 s of [20DA]. "
             + "Written by 0x01BD34, 0x01C036, 0x01C13E. (item 822) Trace: cruise_sensor_cells_trace.txt "
             + "(corrections item 822).");
-        count += labelComment(0xFFFF20ECL, "plate_heat_correction_kept_20EC",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01D540; used "
-            + "by 0x01D540, 0x01DC9E. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF20ECL, "plate_zero_from_idle_air",
+            "[TRACED] f32: Kept: correction of the throttle zero from idle air, 0.01 a step. Needs coolant of "
+            + "200 C: never learns, always 0. (item 842) Trace: learned_kept_value_cells_trace.txt (corrections "
+            + "item 842).");
         count += labelComment(0xFFFF20F4L, "plate_offset_record_20F4",
             "[TRACED] guarded float record (kept RAM): subtracted from sensor cell [44B4], added to the plate "
             + "target; default 10.384, stored within 9.355..20.645 (0x01DC28 01DC30, 0x01DC9E 01DDEC). 'Learned "
             + "stop' is an inference. Trace: throttle_plate_trace.txt (corrections item 125).");
-        count += labelComment(0xFFFF20FCL, "records_20F4_20FC_update_kept_20FC",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01DC9E; used "
-            + "by 0x01DC9E, 0x01E9F0, 0x01F3B8 and 4 more. (item 449) Trace: small_open_questions_trace.txt "
-            + "(corrections item 449).");
+        count += labelComment(0xFFFF20FCL, "plate_zero_sensor_2",
+            "[TRACED] f32: Kept: zero of throttle sensor 2 in use, 9.355 to 20.645. [20F4] is sensor 1. (item "
+            + "842) Trace: learned_kept_value_cells_trace.txt (corrections item 842).");
         count += labelComment(0xFFFF2104L, "throttle_zero_trim_idle",
             "[TRACED] f32 kept: correction of the zero from idle air, +-0.5. (item 246) Trace: "
             + "throttle_zero_trace.txt (corrections item 246).");
         count += labelComment(0xFFFF210CL, "throttle_stop_keyon",
             "[TRACED] f32 kept: closed stop learned at key-on, main sensor. (item 246) Trace: "
             + "throttle_zero_trace.txt (corrections item 246).");
-        count += labelComment(0xFFFF2114L, "stop_learn_defaults_kept_2114",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01E0FA; used "
-            + "by 0x01DC9E. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF2114L, "throttle_stop_keyon_sensor_2",
+            "[TRACED] f32: Kept: closed stop learned at key-on, sensor 2. 10.384 after lost memory. (item "
+            + "842) Trace: learned_kept_value_cells_trace.txt (corrections item 842).");
         count += labelComment(0xFFFF211CL, "throttle_stop_keyoff",
             "[TRACED] f32 kept: closed stop learned at key-off, main sensor. (item 246) Trace: "
             + "throttle_zero_trace.txt (corrections item 246).");
-        count += labelComment(0xFFFF2124L, "stop_learn_defaults_kept_2124",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01E0FA; used "
-            + "by 0x01DC9E. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF2124L, "throttle_stop_keyoff_sensor_2",
+            "[TRACED] f32: Kept: closed stop learned at key-off, sensor 2. 10.384 after lost memory. (item "
+            + "842) Trace: learned_kept_value_cells_trace.txt (corrections item 842).");
         count += labelComment(0xFFFF212CL, "throttle_stop_learned",
             "[TRACED] Kept byte: 1 = the closed stop has been learned. (item 246) Trace: "
             + "throttle_zero_trace.txt (corrections item 246).");
@@ -21537,13 +21537,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] guarded float record (kept RAM): upper limit of [8CE0]; default 105.616, never stored "
             + "above it (0x01E77C 01E782, 0x01EACA 01EB4E). Trace: throttle_plate_trace.txt (corrections item "
             + "125).");
-        count += labelComment(0xFFFF2140L, "stuck_trim_start_kept_2140",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01E74A, "
-            + "0x01E786, 0x01E9F0; used by 0x01DC9E, 0x01E9F0. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF2148L, "throttle_zero_stuck_trim_kept_2148",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01E9F0; used "
-            + "by 0x01DC9E, 0x01E9F0. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF2140L, "throttle_stuck_trim_sensor_1",
+            "[TRACED] f32: Kept: 0 to 2.5 added to the zero of sensor 1 because the plate stopped early while "
+            + "pushed shut. Over 0 = a dirty plate (inferred). (item 842) Trace: "
+            + "learned_kept_value_cells_trace.txt (corrections item 842).");
+        count += labelComment(0xFFFF2148L, "throttle_stuck_trim_sensor_2",
+            "[TRACED] f32: Kept: the same for sensor 2. (item 842) Trace: learned_kept_value_cells_trace.txt "
+            + "(corrections item 842).");
         count += labelComment(0xFFFF2150L, "throttle_spring_rest",
             "[TRACED] f32 kept: plate position held by the spring alone, sampled at key-on; default 22.0. "
             + "(item 246) Trace: throttle_zero_trace.txt (corrections item 246).");
@@ -21584,24 +21584,21 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2194L, "coolant_at_engine_stop_unused",
             "[TRACED] Third copy; no reader found. (item 338) Trace: kept_positions_trace.txt (corrections "
             + "item 338).");
-        count += labelComment(0xFFFF21A4L, "at_020468_02053E_kept_21A4",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01FE34, "
-            + "0x02053E; used by 0x08E774. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
+        count += labelComment(0xFFFF21A4L, "air_used_last_run",
+            "[TRACED] f32: Kept: grams of air used in the last run. The coolant model of P0128 starts with "
+            + "it. (item 842) Trace: learned_kept_value_cells_trace.txt (corrections item 842).");
         count += labelComment(0xFFFF21ACL, "tumble_valve_closed_end_1",
             "[TRACED] f32 kept: sensor reading of valve 1 when closed. (item 247) Trace: "
             + "tumble_valve_position_trace.txt (corrections item 247).");
-        count += labelComment(0xFFFF21B4L, "tumble_valve_positions_kept_21B4",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x0209DC, "
-            + "0x020E6A, 0x020F32; used by 0x0209DC, 0x020E6A, 0x060912 and 1 more. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF21B4L, "tumble_valve_closed_end_2",
+            "[TRACED] f32: Kept: reading of tumble valve 2 when closed. (item 842) Trace: "
+            + "learned_kept_value_cells_trace.txt (corrections item 842).");
         count += labelComment(0xFFFF21BCL, "tumble_valve_open_end_1",
             "[TRACED] f32 kept: sensor reading of valve 1 when open. (item 247) Trace: "
             + "tumble_valve_position_trace.txt (corrections item 247).");
-        count += labelComment(0xFFFF21C4L, "tumble_valve_positions_kept_21C4",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x0209DC, "
-            + "0x020E6A, 0x020F32; used by 0x0209DC, 0x020E6A, 0x060912. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF21C4L, "tumble_valve_open_end_2",
+            "[TRACED] f32: Kept: reading of tumble valve 2 when open. (item 842) Trace: "
+            + "learned_kept_value_cells_trace.txt (corrections item 842).");
         count += labelComment(0xFFFF21CCL, "tgv_closed_ends_learned",
             "[TRACED] u8 pair: Kept: 1 = the closed ends of both tumble valves are learned (172 passes held "
             + "closed). Written by 0x0209DC, 0x020F32. (item 806) Trace: sensor_cells_trace.txt (corrections "
@@ -21627,18 +21624,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF21DCL, "pedal_zero_sensor2",
             "[TRACED] kept f32: learned rest position of pedal sensor 2. (item 240) Trace: "
             + "pedal_zero_and_speed_cut_trace.txt (corrections item 240).");
-        count += labelComment(0xFFFF21E4L, "pedal_zeros_reset_kept_21E4",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x021150, "
-            + "0x021416; used by 0x021416, 0x06C414, 0x06C4A2. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF21ECL, "pedal_zeros_reset_kept_21EC",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x021150, "
-            + "0x021416; used by 0x021416, 0x06C414, 0x06C4A2. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF21F4L, "pedal_zeros_reset_kept_21F4",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x021150, "
-            + "0x021416; used by 0x021416, 0x06C488. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
+        count += labelComment(0xFFFF21E4L, "pedal_lowest_released_1",
+            "[TRACED] f32: Kept: lowest released reading of pedal sensor 1, let up 0.0322 once a drive. P2138 "
+            + "compares from it. (item 842) Trace: learned_kept_value_cells_trace.txt (corrections item 842).");
+        count += labelComment(0xFFFF21ECL, "pedal_lowest_released_2",
+            "[TRACED] f32: Kept: the same for pedal sensor 2. (item 842) Trace: "
+            + "learned_kept_value_cells_trace.txt (corrections item 842).");
+        count += labelComment(0xFFFF21F4L, "pedal_released_average_2",
+            "[TRACED] f32: Kept: slow average of the released reading of pedal sensor 2. (item 842) Trace: "
+            + "learned_kept_value_cells_trace.txt (corrections item 842).");
         count += labelComment(0xFFFF21FCL, "pedal_rest_relearn_count",
             "[TRACED] u8 pair: Kept: how often the pedal rest position was learned again after the first "
             + "time. 0 after a pedal sensor code. Written by 0x021150, 0x021416. (item 806) Trace: "
@@ -21651,10 +21645,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Kept pressure in mmHg: axis of 0x0AAEF4 and of the air-density table 0x0AB088; "
             + "subtracted from [620C] in 0x05A066. Inferred atmospheric reference of the secondary-air system "
             + "(item 155). Trace: iat_factor_68f4_trace.txt (corrections item 155).");
-        count += labelComment(0xFFFF2208L, "air_pump_pressure_rise_kept_2208",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x021E22, "
-            + "0x021FE0; used by 0x021FE0, 0x022210, 0x024CF8 and 1 more. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF2208L, "air_pump_pressure_resting",
+            "[TRACED] f32: Kept: air pump pressure sensor with the pump off, smoothed, mmHg. [2200] is the "
+            + "same with 760 after a fault. (item 842) Trace: learned_kept_value_cells_trace.txt (corrections "
+            + "item 842).");
         count += labelComment(0xFFFF2210L, "atm_pressure_kept",
             "[TRACED] f32 mmHg, kept: atmospheric pressure learned from the secondary-air pressure sensor "
             + "with the pump off; source of [6898]. (item 245) Trace: air_pressure_trace.txt (corrections item "
@@ -21671,18 +21665,15 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16 pair: 25 after a true key-on, counts down to 0: until then the crank signal is not "
             + "used. Written by 0x0230F4, 0x023120, 0x0231C2. (item 806) Trace: sensor_cells_trace.txt "
             + "(corrections item 806).");
-        count += labelComment(0xFFFF2224L, "coldest_temp_since_start_kept_2224",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x024150, "
-            + "0x0242DE; used by 0x024150. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF222CL, "coldest_temp_since_start_kept_222C",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x024150, "
-            + "0x0242DE; used by 0x024150. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF2234L, "coldest_temp_keep_kept_2234",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x02423E, "
-            + "0x0242DE; used by 0x08E58C. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
+        count += labelComment(0xFFFF2224L, "coldest_temp_kept",
+            "[TRACED] f32: Kept: coldest temperature [682C] at key-off. 40 after lost memory. (item 842) "
+            + "Trace: learned_kept_value_cells_trace.txt (corrections item 842).");
+        count += labelComment(0xFFFF222CL, "coldest_temp_kept_2",
+            "[TRACED] f32: Kept: second coldest temperature [6830] at key-off. 40 after lost memory. (item "
+            + "842) Trace: learned_kept_value_cells_trace.txt (corrections item 842).");
+        count += labelComment(0xFFFF2234L, "coldest_temp_last_real_drive",
+            "[TRACED] f32: Kept: coldest temperature of the last drive with 60 s over 50 km/h. 50 after lost "
+            + "memory. (item 842) Trace: learned_kept_value_cells_trace.txt (corrections item 842).");
         count += labelComment(0xFFFF223CL, "pair16_init_223C",
             "[TRACED] u32 set to 0x0000FFFF (value 0 : complement) by 0x024CA0 and 0x024CB0 through 0x0BE9B0. "
             + "Meaning not established. Trace: stub_shapes_b_trace.txt (corrections item 108).");
@@ -21705,10 +21696,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2260L, "intake_heat_soak_cell",
             "[TRACED] guarded float C (kept): 0..20, heat picked up by the intake air. (item 237) Trace: "
             + "outside_air_estimate_trace.txt (corrections item 237).");
-        count += labelComment(0xFFFF2268L, "intake_air_keep_kept_2268",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x025866, "
-            + "0x025BA8; used by 0x0258C6, 0x025978. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
+        count += labelComment(0xFFFF2268L, "intake_air_at_key_off",
+            "[TRACED] f32: Kept: intake air temperature at the last key-off. -40 after lost memory. (item "
+            + "842) Trace: learned_kept_value_cells_trace.txt (corrections item 842).");
         count += labelComment(0xFFFF2270L, "outside_air_estimate_cell",
             "[TRACED] guarded float C (kept): outside-air estimate; radiator fan limit 35. (item 237) Trace: "
             + "outside_air_estimate_trace.txt (corrections item 237).");
@@ -22163,10 +22153,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 pair: Kept: 1 = P1449 (tank pressure jumps) is stored and the jump was counted 4 "
             + "times. Written by 0x06F532, 0x06F56A, 0x06F5B8 and 1 more. (item 809) Trace: "
             + "fault_group_cells_trace.txt (corrections item 809).");
-        count += labelComment(0xFFFF24F8L, "key_on_pressure_jump_kept_24F8",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x06F852, "
-            + "0x06F8B2, 0x06F968; used by 0x06F8B2, 0x06F968. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
+        count += labelComment(0xFFFF24F8L, "key_on_pressure_sum",
+            "[TRACED] f32: Kept: sum of up to 20 manifold pressure readings between key-on and the starter. "
+            + "(item 842) Trace: learned_kept_value_cells_trace.txt (corrections item 842).");
         count += labelComment(0xFFFF2500L, "tank_pressure_key_on_readings",
             "[TRACED] u16 pair: Kept: readings in the key-on tank pressure mean. 20 are wanted. Written by "
             + "0x06F852, 0x06F8B2, 0x06F968. (item 824) Trace: self_test_inner_cells_trace.txt (corrections "
@@ -23421,9 +23410,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF3202L, "last_start_ok",
             "[TRACED] u16 pair, value byte: 1 = the last start worked. (item 227) Trace: "
             + "cold_restart_no_spark_trace.txt (corrections item 227).");
-        count += labelComment(0xFFFF3204L, "write_8038_stored_retard_kept_3204",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x041DA8; used "
-            + "by 0x041DA8, 0x05D032. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF3204L, "scan_tool_timing_retard_kept",
+            "[TRACED] f32: Kept: timing retard set by the scan tool (setting 6F), 0 to 5 degrees. Should be "
+            + "0. (item 842) Trace: learned_kept_value_cells_trace.txt (corrections item 842).");
         count += labelComment(0xFFFF320CL, "idle_balance_timing_kept",
             "[TRACED] Four kept records, 8 bytes apart: idle timing trim per cylinder, degrees. (item 225) "
             + "Trace: idle_cylinder_balance_trace.txt (corrections item 225).");
@@ -23515,14 +23504,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF3448L, "drift_reference_taken_ac_on",
             "[TRACED] u8 pair: Kept: 1 = the reference [344C], A/C on, has been taken. Written by 0x054194, "
             + "0x05456E. (item 804) Trace: idle_cells_trace.txt (corrections item 804).");
-        count += labelComment(0xFFFF344CL, "idle_air_drift_reference_kept_344C",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x054194, "
-            + "0x05456E; used by 0x054260. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF3454L, "idle_air_drift_reference_kept_3454",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x054194, "
-            + "0x05456E; used by 0x054260. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
+        count += labelComment(0xFFFF344CL, "idle_air_reference_ac_on",
+            "[TRACED] f32: Kept: idle air just after idle was learned, A/C compressor on. (item 842) Trace: "
+            + "learned_kept_value_cells_trace.txt (corrections item 842).");
+        count += labelComment(0xFFFF3454L, "idle_air_reference_ac_off",
+            "[TRACED] f32: Kept: the same with the compressor off. (item 842) Trace: "
+            + "learned_kept_value_cells_trace.txt (corrections item 842).");
         count += labelComment(0xFFFF345CL, "learned_idle_air_record",
             "[TRACED] guarded float record 0..6 (kept RAM), written through 0x0BDBCC by 0x055062 (0550DE) and "
             + "reset to 0.0 by 0x054FD6 (054FDC). Trace: throttle_plate_trace.txt (corrections item 125).");
@@ -24080,10 +24067,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF3649L, "p2610_snapshot_taken_copy",
             "[TRACED] u8: Second copy of [3648]. Written by 0x096718, 0x0967D2, 0x096AB0. (item 829) Trace: "
             + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
-        count += labelComment(0xFFFF364CL, "sai_valve_time_left_kept_364C",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x0594A0, "
-            + "0x0599FE; used by 0x0599FE, 0x06291A, 0x062A8E. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
+        count += labelComment(0xFFFF364CL, "airflow_sum_since_cooled_25c",
+            "[TRACED] f32: Kept: airflow added up since the coolant last fell 25 C, 76800 at most. Closes the "
+            + "air pump valve. (item 842) Trace: learned_kept_value_cells_trace.txt (corrections item 842).");
         count += labelComment(0xFFFF3654L, "coolant_at_engine_stop",
             "[TRACED] f32 record, coolant temperature when the engine stopped; compared at the next start for "
             + "the air pump. (item 423) Trace: kept_cells_named_trace.txt (corrections item 423).");
@@ -24581,14 +24567,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF3CACL, "scan_warmups_since_clear_copy",
             "[TRACED] u8 pair: Copy of [3CAA] for key-off. Written by 0x0A6908, 0x0A6C68, 0x0A6F3C. (item "
             + "816) Trace: leak_scan_cells_trace.txt (corrections item 816).");
-        count += labelComment(0xFFFF3CB0L, "scan_values_memory_lost_kept_3CB0",
-            "[TRACED] 32 bit: guarded value, its check word at +4. Stored through 0x0BDB92 by 0x0A6908, "
-            + "0x0A6EAC, 0x0A8C34; used by 0x0A6F3C, 0x0A8C34. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF3CB8L, "scan_values_memory_lost_kept_3CB8",
-            "[TRACED] 32 bit: guarded value, its check word at +4. Stored through 0x0BDB92 by 0x0A6908, "
-            + "0x0A6C68, 0x0A6F3C; used by 0x0A6EAC. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
+        count += labelComment(0xFFFF3CB0L, "scan_sum_distance_since_clear",
+            "[TRACED] u32: Kept: speed in whole km/h added up every 64 ms since the codes were cleared. 56250 "
+            + "= 1 km. (item 842) Trace: learned_kept_value_cells_trace.txt (corrections item 842).");
+        count += labelComment(0xFFFF3CB8L, "scan_sum_distance_since_clear_copy",
+            "[TRACED] u32: Kept: copy of [3CB0], used when that one is damaged. (item 842) Trace: "
+            + "learned_kept_value_cells_trace.txt (corrections item 842).");
         count += labelComment(0xFFFF3CC0L, "km_since_clear",
             "[TRACED] u16+check: Kept: km since the codes were cleared. Scan-tool id 31. Written by 0x0A6908, "
             + "0x0A6C68, 0x0A6EAC and 1 more. (item 816) Trace: leak_scan_cells_trace.txt (corrections item "
@@ -24596,14 +24580,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF3CC4L, "km_since_clear_copy",
             "[TRACED] u16+check: Copy of [3CC0] for key-off. Written by 0x0A6908, 0x0A6C68, 0x0A6F3C. (item "
             + "816) Trace: leak_scan_cells_trace.txt (corrections item 816).");
-        count += labelComment(0xFFFF3CC8L, "scan_values_memory_lost_kept_3CC8",
-            "[TRACED] 32 bit: guarded value, its check word at +4. Stored through 0x0BDB92 by 0x0A6908, "
-            + "0x0A6C68, 0x0A6EAC and 1 more; used by 0x0A6F3C, 0x0A937C. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF3CD0L, "scan_values_memory_lost_kept_3CD0",
-            "[TRACED] 32 bit: guarded value, its check word at +4. Stored through 0x0BDB92 by 0x0A6908, "
-            + "0x0A6C68, 0x0A6F3C; used by 0x0A6EAC. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
+        count += labelComment(0xFFFF3CC8L, "scan_sum_seconds_with_lamp",
+            "[TRACED] u32: Kept: seconds with the engine lamp on, from 0 each time it comes on. (item 842) "
+            + "Trace: learned_kept_value_cells_trace.txt (corrections item 842).");
+        count += labelComment(0xFFFF3CD0L, "scan_sum_seconds_with_lamp_copy",
+            "[TRACED] u32: Kept: copy of [3CC8], used when that one is damaged. (item 842) Trace: "
+            + "learned_kept_value_cells_trace.txt (corrections item 842).");
         count += labelComment(0xFFFF3CD8L, "lamp_on_minutes",
             "[TRACED] u16+check: Kept: minutes with the lamp on. Scan-tool id 4D. Written by 0x0A6908, "
             + "0x0A6C68, 0x0A6EAC and 1 more. (item 816) Trace: leak_scan_cells_trace.txt (corrections item "
@@ -24611,14 +24593,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF3CDCL, "lamp_on_minutes_copy",
             "[TRACED] u16+check: Copy of [3CD8] for key-off. Written by 0x0A6908, 0x0A6C68, 0x0A6F3C. (item "
             + "816) Trace: leak_scan_cells_trace.txt (corrections item 816).");
-        count += labelComment(0xFFFF3CE0L, "scan_values_memory_lost_kept_3CE0",
-            "[TRACED] 32 bit: guarded value, its check word at +4. Stored through 0x0BDB92 by 0x0A6908, "
-            + "0x0A6EAC, 0x0A94B0; used by 0x0A6F3C, 0x0A94B0. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF3CE8L, "scan_values_memory_lost_kept_3CE8",
-            "[TRACED] 32 bit: guarded value, its check word at +4. Stored through 0x0BDB92 by 0x0A6908, "
-            + "0x0A6C68, 0x0A6F3C; used by 0x0A6EAC. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
+        count += labelComment(0xFFFF3CE0L, "scan_sum_seconds_since_clear",
+            "[TRACED] u32: Kept: seconds with the engine running since the codes were cleared. (item 842) "
+            + "Trace: learned_kept_value_cells_trace.txt (corrections item 842).");
+        count += labelComment(0xFFFF3CE8L, "scan_sum_seconds_since_clear_copy",
+            "[TRACED] u32: Kept: copy of [3CE0], used when that one is damaged. (item 842) Trace: "
+            + "learned_kept_value_cells_trace.txt (corrections item 842).");
         count += labelComment(0xFFFF3CF0L, "minutes_since_clear",
             "[TRACED] u16+check: Kept: minutes since the codes were cleared. Scan-tool id 4E. Written by "
             + "0x0A6908, 0x0A6C68, 0x0A6EAC and 1 more. (item 816) Trace: leak_scan_cells_trace.txt "
@@ -35521,18 +35501,18 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32 requested torque after rise ramp and fall decay; equals logged [8558] unless [8C54] "
             + "= 1. Input of the cruise gate 0x060ECC. (item 219) Trace: torque_85E4_cruise_gate_trace.txt "
             + "(corrections item 219).");
-        count += labelComment(0xFFFF85ECL, "requested_torque_from_pedal_kept_85EC",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x04F574, "
-            + "0x0BCEA4; used by 0x04F574, 0x08641C, 0x0BCEA4. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF85F4L, "requested_torque_from_pedal_kept_85F4",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x04F574, "
-            + "0x0BCEA4; used by 0x04F574, 0x08641C, 0x0BCEA4. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF85FCL, "requested_torque_from_pedal_kept_85FC",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x04F574, "
-            + "0x0BCEA4; used by 0x04F574, 0x08641C, 0x0BCEA4. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
+        count += labelComment(0xFFFF85ECL, "pedal_torque_request_last_1",
+            "[TRACED] f32: Guarded: torque request of the pedal at the last call, drive mode 1, the one this "
+            + "car uses. [85BC] is the change since then. (item 842) Trace: learned_kept_value_cells_trace.txt "
+            + "(corrections item 842).");
+        count += labelComment(0xFFFF85F4L, "pedal_torque_request_last_2",
+            "[TRACED] f32: Guarded: torque request of the pedal at the last call, drive mode 2, worked out "
+            + "and not used. [85BC] is the change since then. (item 842) Trace: "
+            + "learned_kept_value_cells_trace.txt (corrections item 842).");
+        count += labelComment(0xFFFF85FCL, "pedal_torque_request_last_3",
+            "[TRACED] f32: Guarded: torque request of the pedal at the last call, drive mode 3, worked out "
+            + "and not used. [85BC] is the change since then. (item 842) Trace: "
+            + "learned_kept_value_cells_trace.txt (corrections item 842).");
         count += labelComment(0xFFFF8604L, "selftest_request_with_cruise",
             "[TRACED] Self-test result of 0x0BCB2A (item 395). (item 395) Trace: small_results_trace.txt "
             + "(corrections item 395).");

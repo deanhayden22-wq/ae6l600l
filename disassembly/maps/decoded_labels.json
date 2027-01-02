@@ -123221,172 +123221,172 @@
   {
    "address": "0xFFFF20EC",
    "kind": "ram",
-   "name": "plate_heat_correction_kept_20EC",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01D540; used by 0x01D540, 0x01DC9E. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "plate_heat_correction_kept_20EC"
+   "name": "plate_zero_from_idle_air",
+   "comment": "f32: Kept: correction of the throttle zero from idle air, 0.01 a step. Needs coolant of 200 C: never learns, always 0. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "plate_zero_from_idle_air"
   },
   {
    "address": "0xFFFF2114",
    "kind": "ram",
-   "name": "stop_learn_defaults_kept_2114",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01E0FA; used by 0x01DC9E. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "stop_learn_defaults_kept_2114"
+   "name": "throttle_stop_keyon_sensor_2",
+   "comment": "f32: Kept: closed stop learned at key-on, sensor 2. 10.384 after lost memory. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "throttle_stop_keyon_sensor_2"
   },
   {
    "address": "0xFFFF2124",
    "kind": "ram",
-   "name": "stop_learn_defaults_kept_2124",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01E0FA; used by 0x01DC9E. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "stop_learn_defaults_kept_2124"
+   "name": "throttle_stop_keyoff_sensor_2",
+   "comment": "f32: Kept: closed stop learned at key-off, sensor 2. 10.384 after lost memory. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "throttle_stop_keyoff_sensor_2"
   },
   {
    "address": "0xFFFF2140",
    "kind": "ram",
-   "name": "stuck_trim_start_kept_2140",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01E74A, 0x01E786, 0x01E9F0; used by 0x01DC9E, 0x01E9F0. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "stuck_trim_start_kept_2140"
+   "name": "throttle_stuck_trim_sensor_1",
+   "comment": "f32: Kept: 0 to 2.5 added to the zero of sensor 1 because the plate stopped early while pushed shut. Over 0 = a dirty plate (inferred). (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "throttle_stuck_trim_sensor_1"
   },
   {
    "address": "0xFFFF2148",
    "kind": "ram",
-   "name": "throttle_zero_stuck_trim_kept_2148",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01E9F0; used by 0x01DC9E, 0x01E9F0. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "throttle_zero_stuck_trim_kept_2148"
+   "name": "throttle_stuck_trim_sensor_2",
+   "comment": "f32: Kept: the same for sensor 2. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "throttle_stuck_trim_sensor_2"
   },
   {
    "address": "0xFFFF21A4",
    "kind": "ram",
-   "name": "at_020468_02053E_kept_21A4",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01FE34, 0x02053E; used by 0x08E774. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "at_020468_02053E_kept_21A4"
+   "name": "air_used_last_run",
+   "comment": "f32: Kept: grams of air used in the last run. The coolant model of P0128 starts with it. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "air_used_last_run"
   },
   {
    "address": "0xFFFF21B4",
    "kind": "ram",
-   "name": "tumble_valve_positions_kept_21B4",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x0209DC, 0x020E6A, 0x020F32; used by 0x0209DC, 0x020E6A, 0x060912 and 1 more. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "tumble_valve_positions_kept_21B4"
+   "name": "tumble_valve_closed_end_2",
+   "comment": "f32: Kept: reading of tumble valve 2 when closed. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "tumble_valve_closed_end_2"
   },
   {
    "address": "0xFFFF21C4",
    "kind": "ram",
-   "name": "tumble_valve_positions_kept_21C4",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x0209DC, 0x020E6A, 0x020F32; used by 0x0209DC, 0x020E6A, 0x060912. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "tumble_valve_positions_kept_21C4"
+   "name": "tumble_valve_open_end_2",
+   "comment": "f32: Kept: reading of tumble valve 2 when open. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "tumble_valve_open_end_2"
   },
   {
    "address": "0xFFFF21E4",
    "kind": "ram",
-   "name": "pedal_zeros_reset_kept_21E4",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x021150, 0x021416; used by 0x021416, 0x06C414, 0x06C4A2. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "pedal_zeros_reset_kept_21E4"
+   "name": "pedal_lowest_released_1",
+   "comment": "f32: Kept: lowest released reading of pedal sensor 1, let up 0.0322 once a drive. P2138 compares from it. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "pedal_lowest_released_1"
   },
   {
    "address": "0xFFFF21EC",
    "kind": "ram",
-   "name": "pedal_zeros_reset_kept_21EC",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x021150, 0x021416; used by 0x021416, 0x06C414, 0x06C4A2. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "pedal_zeros_reset_kept_21EC"
+   "name": "pedal_lowest_released_2",
+   "comment": "f32: Kept: the same for pedal sensor 2. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "pedal_lowest_released_2"
   },
   {
    "address": "0xFFFF21F4",
    "kind": "ram",
-   "name": "pedal_zeros_reset_kept_21F4",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x021150, 0x021416; used by 0x021416, 0x06C488. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "pedal_zeros_reset_kept_21F4"
+   "name": "pedal_released_average_2",
+   "comment": "f32: Kept: slow average of the released reading of pedal sensor 2. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "pedal_released_average_2"
   },
   {
    "address": "0xFFFF2208",
    "kind": "ram",
-   "name": "air_pump_pressure_rise_kept_2208",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x021E22, 0x021FE0; used by 0x021FE0, 0x022210, 0x024CF8 and 1 more. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "air_pump_pressure_rise_kept_2208"
+   "name": "air_pump_pressure_resting",
+   "comment": "f32: Kept: air pump pressure sensor with the pump off, smoothed, mmHg. [2200] is the same with 760 after a fault. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "air_pump_pressure_resting"
   },
   {
    "address": "0xFFFF2224",
    "kind": "ram",
-   "name": "coldest_temp_since_start_kept_2224",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x024150, 0x0242DE; used by 0x024150. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "coldest_temp_since_start_kept_2224"
+   "name": "coldest_temp_kept",
+   "comment": "f32: Kept: coldest temperature [682C] at key-off. 40 after lost memory. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "coldest_temp_kept"
   },
   {
    "address": "0xFFFF222C",
    "kind": "ram",
-   "name": "coldest_temp_since_start_kept_222C",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x024150, 0x0242DE; used by 0x024150. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "coldest_temp_since_start_kept_222C"
+   "name": "coldest_temp_kept_2",
+   "comment": "f32: Kept: second coldest temperature [6830] at key-off. 40 after lost memory. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "coldest_temp_kept_2"
   },
   {
    "address": "0xFFFF2234",
    "kind": "ram",
-   "name": "coldest_temp_keep_kept_2234",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x02423E, 0x0242DE; used by 0x08E58C. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "coldest_temp_keep_kept_2234"
+   "name": "coldest_temp_last_real_drive",
+   "comment": "f32: Kept: coldest temperature of the last drive with 60 s over 50 km/h. 50 after lost memory. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "coldest_temp_last_real_drive"
   },
   {
    "address": "0xFFFF2268",
    "kind": "ram",
-   "name": "intake_air_keep_kept_2268",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x025866, 0x025BA8; used by 0x0258C6, 0x025978. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "intake_air_keep_kept_2268"
+   "name": "intake_air_at_key_off",
+   "comment": "f32: Kept: intake air temperature at the last key-off. -40 after lost memory. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "intake_air_at_key_off"
   },
   {
    "address": "0xFFFF24F8",
    "kind": "ram",
-   "name": "key_on_pressure_jump_kept_24F8",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x06F852, 0x06F8B2, 0x06F968; used by 0x06F8B2, 0x06F968. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "key_on_pressure_jump_kept_24F8"
+   "name": "key_on_pressure_sum",
+   "comment": "f32: Kept: sum of up to 20 manifold pressure readings between key-on and the starter. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "key_on_pressure_sum"
   },
   {
    "address": "0xFFFF25B4",
@@ -123551,102 +123551,102 @@
   {
    "address": "0xFFFF3204",
    "kind": "ram",
-   "name": "write_8038_stored_retard_kept_3204",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x041DA8; used by 0x041DA8, 0x05D032. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "write_8038_stored_retard_kept_3204"
+   "name": "scan_tool_timing_retard_kept",
+   "comment": "f32: Kept: timing retard set by the scan tool (setting 6F), 0 to 5 degrees. Should be 0. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "scan_tool_timing_retard_kept"
   },
   {
    "address": "0xFFFF344C",
    "kind": "ram",
-   "name": "idle_air_drift_reference_kept_344C",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x054194, 0x05456E; used by 0x054260. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "idle_air_drift_reference_kept_344C"
+   "name": "idle_air_reference_ac_on",
+   "comment": "f32: Kept: idle air just after idle was learned, A/C compressor on. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "idle_air_reference_ac_on"
   },
   {
    "address": "0xFFFF3454",
    "kind": "ram",
-   "name": "idle_air_drift_reference_kept_3454",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x054194, 0x05456E; used by 0x054260. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "idle_air_drift_reference_kept_3454"
+   "name": "idle_air_reference_ac_off",
+   "comment": "f32: Kept: the same with the compressor off. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "idle_air_reference_ac_off"
   },
   {
    "address": "0xFFFF364C",
    "kind": "ram",
-   "name": "sai_valve_time_left_kept_364C",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x0594A0, 0x0599FE; used by 0x0599FE, 0x06291A, 0x062A8E. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "sai_valve_time_left_kept_364C"
+   "name": "airflow_sum_since_cooled_25c",
+   "comment": "f32: Kept: airflow added up since the coolant last fell 25 C, 76800 at most. Closes the air pump valve. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "airflow_sum_since_cooled_25c"
   },
   {
    "address": "0xFFFF3CB0",
    "kind": "ram",
-   "name": "scan_values_memory_lost_kept_3CB0",
-   "comment": "32 bit: guarded value, its check word at +4. Stored through 0x0BDB92 by 0x0A6908, 0x0A6EAC, 0x0A8C34; used by 0x0A6F3C, 0x0A8C34. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "scan_values_memory_lost_kept_3CB0"
+   "name": "scan_sum_distance_since_clear",
+   "comment": "u32: Kept: speed in whole km/h added up every 64 ms since the codes were cleared. 56250 = 1 km. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "scan_sum_distance_since_clear"
   },
   {
    "address": "0xFFFF3CB8",
    "kind": "ram",
-   "name": "scan_values_memory_lost_kept_3CB8",
-   "comment": "32 bit: guarded value, its check word at +4. Stored through 0x0BDB92 by 0x0A6908, 0x0A6C68, 0x0A6F3C; used by 0x0A6EAC. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "scan_values_memory_lost_kept_3CB8"
+   "name": "scan_sum_distance_since_clear_copy",
+   "comment": "u32: Kept: copy of [3CB0], used when that one is damaged. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "scan_sum_distance_since_clear_copy"
   },
   {
    "address": "0xFFFF3CC8",
    "kind": "ram",
-   "name": "scan_values_memory_lost_kept_3CC8",
-   "comment": "32 bit: guarded value, its check word at +4. Stored through 0x0BDB92 by 0x0A6908, 0x0A6C68, 0x0A6EAC and 1 more; used by 0x0A6F3C, 0x0A937C. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "scan_values_memory_lost_kept_3CC8"
+   "name": "scan_sum_seconds_with_lamp",
+   "comment": "u32: Kept: seconds with the engine lamp on, from 0 each time it comes on. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "scan_sum_seconds_with_lamp"
   },
   {
    "address": "0xFFFF3CD0",
    "kind": "ram",
-   "name": "scan_values_memory_lost_kept_3CD0",
-   "comment": "32 bit: guarded value, its check word at +4. Stored through 0x0BDB92 by 0x0A6908, 0x0A6C68, 0x0A6F3C; used by 0x0A6EAC. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "scan_values_memory_lost_kept_3CD0"
+   "name": "scan_sum_seconds_with_lamp_copy",
+   "comment": "u32: Kept: copy of [3CC8], used when that one is damaged. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "scan_sum_seconds_with_lamp_copy"
   },
   {
    "address": "0xFFFF3CE0",
    "kind": "ram",
-   "name": "scan_values_memory_lost_kept_3CE0",
-   "comment": "32 bit: guarded value, its check word at +4. Stored through 0x0BDB92 by 0x0A6908, 0x0A6EAC, 0x0A94B0; used by 0x0A6F3C, 0x0A94B0. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "scan_values_memory_lost_kept_3CE0"
+   "name": "scan_sum_seconds_since_clear",
+   "comment": "u32: Kept: seconds with the engine running since the codes were cleared. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "scan_sum_seconds_since_clear"
   },
   {
    "address": "0xFFFF3CE8",
    "kind": "ram",
-   "name": "scan_values_memory_lost_kept_3CE8",
-   "comment": "32 bit: guarded value, its check word at +4. Stored through 0x0BDB92 by 0x0A6908, 0x0A6C68, 0x0A6F3C; used by 0x0A6EAC. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "scan_values_memory_lost_kept_3CE8"
+   "name": "scan_sum_seconds_since_clear_copy",
+   "comment": "u32: Kept: copy of [3CE0], used when that one is damaged. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "scan_sum_seconds_since_clear_copy"
   },
   {
    "address": "0xFFFF4028",
@@ -125241,32 +125241,32 @@
   {
    "address": "0xFFFF85EC",
    "kind": "ram",
-   "name": "requested_torque_from_pedal_kept_85EC",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x04F574, 0x0BCEA4; used by 0x04F574, 0x08641C, 0x0BCEA4. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "requested_torque_from_pedal_kept_85EC"
+   "name": "pedal_torque_request_last_1",
+   "comment": "f32: Guarded: torque request of the pedal at the last call, drive mode 1, the one this car uses. [85BC] is the change since then. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "pedal_torque_request_last_1"
   },
   {
    "address": "0xFFFF85F4",
    "kind": "ram",
-   "name": "requested_torque_from_pedal_kept_85F4",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x04F574, 0x0BCEA4; used by 0x04F574, 0x08641C, 0x0BCEA4. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "requested_torque_from_pedal_kept_85F4"
+   "name": "pedal_torque_request_last_2",
+   "comment": "f32: Guarded: torque request of the pedal at the last call, drive mode 2, worked out and not used. [85BC] is the change since then. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "pedal_torque_request_last_2"
   },
   {
    "address": "0xFFFF85FC",
    "kind": "ram",
-   "name": "requested_torque_from_pedal_kept_85FC",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x04F574, 0x0BCEA4; used by 0x04F574, 0x08641C, 0x0BCEA4. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "requested_torque_from_pedal_kept_85FC"
+   "name": "pedal_torque_request_last_3",
+   "comment": "f32: Guarded: torque request of the pedal at the last call, drive mode 3, worked out and not used. [85BC] is the change since then. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "pedal_torque_request_last_3"
   },
   {
    "address": "0xFFFF87F8",
@@ -125801,12 +125801,12 @@
   {
    "address": "0xFFFF20FC",
    "kind": "ram",
-   "name": "records_20F4_20FC_update_kept_20FC",
-   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01DC9E; used by 0x01DC9E, 0x01E9F0, 0x01F3B8 and 4 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "records_20F4_20FC_update_kept_20FC"
+   "name": "plate_zero_sensor_2",
+   "comment": "f32: Kept: zero of throttle sensor 2 in use, 9.355 to 20.645. [20F4] is sensor 1. (item 842)",
+   "trace": "disassembly/analysis/learned_kept_value_cells_trace.txt",
+   "item": 842,
+   "cluster": "learned_kept_value_cells",
+   "decoded_name": "plate_zero_sensor_2"
   },
   {
    "address": "0xFFFF2BFE",

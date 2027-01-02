@@ -1279,22 +1279,39 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF20E4L, "cruise_reason_faults_work_20E4");
         n += drop(0xFFFF20E6L, "cruise_reason_faults_work_20E6");
         n += drop(0xFFFF20E8L, "cruise_reason_faults_work_20E8");
+        n += drop(0xFFFF20ECL, "plate_heat_correction_kept_20EC");
         n += drop(0xFFFF20F4L, "system_config_timer_A");
+        n += drop(0xFFFF20FCL, "records_20F4_20FC_update_kept_20FC");
+        n += drop(0xFFFF2114L, "stop_learn_defaults_kept_2114");
+        n += drop(0xFFFF2124L, "stop_learn_defaults_kept_2124");
         n += drop(0xFFFF212EL, "stop_learn_defaults_out_212E");
         n += drop(0xFFFF2130L, "throttle_stop_learn_store_out_2130");
         n += drop(0xFFFF2132L, "throttle_stop_learn_store_work_2132");
         n += drop(0xFFFF2134L, "throttle_stop_learn_store_work_2134");
+        n += drop(0xFFFF2140L, "stuck_trim_start_kept_2140");
+        n += drop(0xFFFF2148L, "throttle_zero_stuck_trim_kept_2148");
         n += drop(0xFFFF2150L, "keyon_sample_rec_a");
+        n += drop(0xFFFF21A4L, "at_020468_02053E_kept_21A4");
         n += drop(0xFFFF21ACL, "gbr_sys_21AC");
+        n += drop(0xFFFF21B4L, "tumble_valve_positions_kept_21B4");
+        n += drop(0xFFFF21C4L, "tumble_valve_positions_kept_21C4");
         n += drop(0xFFFF21CCL, "tumble_valve_positions_out_21CC");
         n += drop(0xFFFF21CEL, "tumble_valve_positions_work_21CE");
         n += drop(0xFFFF21D0L, "tumble_valve_positions_work_21D0");
+        n += drop(0xFFFF21E4L, "pedal_zeros_reset_kept_21E4");
+        n += drop(0xFFFF21ECL, "pedal_zeros_reset_kept_21EC");
+        n += drop(0xFFFF21F4L, "pedal_zeros_reset_kept_21F4");
         n += drop(0xFFFF21FCL, "pedal_zeros_reset_out_21FC");
         n += drop(0xFFFF21FEL, "pedal_zeros_reset_out_21FE");
+        n += drop(0xFFFF2208L, "air_pump_pressure_rise_kept_2208");
         n += drop(0xFFFF2218L, "at_021F70_022292_out_2218");
         n += drop(0xFFFF221CL, "at_value_complement_pair_work_221C");
         n += drop(0xFFFF2220L, "initpair_2220_out_2220");
+        n += drop(0xFFFF2224L, "coldest_temp_since_start_kept_2224");
+        n += drop(0xFFFF222CL, "coldest_temp_since_start_kept_222C");
+        n += drop(0xFFFF2234L, "coldest_temp_keep_kept_2234");
         n += drop(0xFFFF2248L, "at_024ED8_work_2248");
+        n += drop(0xFFFF2268L, "intake_air_keep_kept_2268");
         n += drop(0xFFFF2278L, "hard_stop_record_work_2278");
         n += drop(0xFFFF2338L, "kept_faults_rewrite_out_2338");
         n += drop(0xFFFF233AL, "kept_faults_rewrite_out_233A");
@@ -1420,6 +1437,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF24E4L, "cruise_button_stuck_check_out_24E4");
         n += drop(0xFFFF24F4L, "tank_pressure_jump_task_work_24F4");
         n += drop(0xFFFF24F6L, "tank_pressure_jump_task_out_24F6");
+        n += drop(0xFFFF24F8L, "key_on_pressure_jump_kept_24F8");
         n += drop(0xFFFF2500L, "key_on_pressure_jump_work_2500");
         n += drop(0xFFFF2502L, "key_on_pressure_jump_out_2502");
         n += drop(0xFFFF250EL, "fault_map_clear_out_250E");
@@ -1726,6 +1744,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF31ACL, "ect_filtered_31AC");
         n += drop(0xFFFF31DCL, "kept_31DC_31E0_31E8_reset_out_31DC");
         n += drop(0xFFFF31DCL, "kept_31DC_31E0_31E8_reset_work_31DC");
+        n += drop(0xFFFF3204L, "write_8038_stored_retard_kept_3204");
         n += drop(0xFFFF322CL, "FLKC_slow_learning_value");
         n += drop(0xFFFF3234L, "ram_IAM");
         n += drop(0xFFFF323CL, "FLKC_BASE_STEP");
@@ -1751,6 +1770,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF3444L, "dtc_idle_enable_cond");
         n += drop(0xFFFF3446L, "idle_air_drift_reference_out_3446");
         n += drop(0xFFFF3448L, "idle_air_drift_reference_out_3448");
+        n += drop(0xFFFF344CL, "idle_air_drift_reference_kept_344C");
+        n += drop(0xFFFF3454L, "idle_air_drift_reference_kept_3454");
         n += drop(0xFFFF346CL, "learned_idle_air_record_update_work_346C");
         n += drop(0xFFFF3470L, "learned_idle_air_record_update_out_3470");
         n += drop(0xFFFF3474L, "inj_channel_enable");
@@ -1911,6 +1932,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF3644L, "p2610_snapshot_work_3644");
         n += drop(0xFFFF3648L, "p2610_results_restore_out_3648");
         n += drop(0xFFFF3649L, "p2610_results_restore_out_copy_3649");
+        n += drop(0xFFFF364CL, "sai_valve_time_left_kept_364C");
         n += drop(0xFFFF3654L, "cal_mirror_cache_A");
         n += drop(0xFFFF365CL, "cal_mirror_timer");
         n += drop(0xFFFF3660L, "sai_pump_time_limits_out_3660");
@@ -2030,10 +2052,16 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF3CA8L, "scan_values_memory_lost_work_3CA8");
         n += drop(0xFFFF3CAAL, "scan_values_memory_lost_out_3CAA");
         n += drop(0xFFFF3CACL, "scan_values_memory_lost_out_3CAC");
+        n += drop(0xFFFF3CB0L, "scan_values_memory_lost_kept_3CB0");
+        n += drop(0xFFFF3CB8L, "scan_values_memory_lost_kept_3CB8");
         n += drop(0xFFFF3CC0L, "scan_values_memory_lost_out_3CC0");
         n += drop(0xFFFF3CC4L, "scan_values_memory_lost_out_3CC4");
+        n += drop(0xFFFF3CC8L, "scan_values_memory_lost_kept_3CC8");
+        n += drop(0xFFFF3CD0L, "scan_values_memory_lost_kept_3CD0");
         n += drop(0xFFFF3CD8L, "scan_values_memory_lost_out_3CD8");
         n += drop(0xFFFF3CDCL, "scan_values_memory_lost_out_3CDC");
+        n += drop(0xFFFF3CE0L, "scan_values_memory_lost_kept_3CE0");
+        n += drop(0xFFFF3CE8L, "scan_values_memory_lost_kept_3CE8");
         n += drop(0xFFFF3CF0L, "scan_values_memory_lost_out_3CF0");
         n += drop(0xFFFF3CF4L, "scan_values_memory_lost_out_3CF4");
         n += drop(0xFFFF3D08L, "inj_descriptor_struct");
@@ -4364,6 +4392,9 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF85D8L, "request_second_tip_in_latch_out_85D8");
         n += drop(0xFFFF85DCL, "knock_fuel_interlock");
         n += drop(0xFFFF85E4L, "fuel_knock_state_var");
+        n += drop(0xFFFF85ECL, "requested_torque_from_pedal_kept_85EC");
+        n += drop(0xFFFF85F4L, "requested_torque_from_pedal_kept_85F4");
+        n += drop(0xFFFF85FCL, "requested_torque_from_pedal_kept_85FC");
         n += drop(0xFFFF8608L, "request_with_cruise_and_cap_limit_8608");
         n += drop(0xFFFF860CL, "requested_torque_from_pedal_out_860C");
         n += drop(0xFFFF8610L, "requested_torque_from_pedal_out_8610");
@@ -7134,7 +7165,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 7070 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 7101 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }
