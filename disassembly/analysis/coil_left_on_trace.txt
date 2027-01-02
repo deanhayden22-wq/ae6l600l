@@ -1,0 +1,64 @@
+====================================================================================================================
+DOES A COIL STAY ON WHEN THE ENGINE STALLS OR IS SWITCHED OFF?
+====================================================================================================================
+Date           : 2027-01-02 (row 1905, corrections item 1792)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Method         : scripts/trace/coil_left_on.py (the ROM decoder, step list and coil code run while the crank coasts to a stop at every 10 degrees of a turn; timers modelled as in item 1755)
+Builds on      : items 227, 233, 1725, 1755
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1905): item 1755 saw once by chance that a coil stayed on when the crank stopped; how often does that happen in a stall, and after key-off?
+
+SHORT ANSWER: Stall: in 1 of 6 stop positions, for 100 ms at most, then the timer ends it by itself. Key-off: never. Nothing stays on for good. Nothing to change.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+- WHY 1 IN 6. A coil is switched on in one 30-degree step and gets its off time in the next. If the crank stops between the two, the off time never comes. There is one such step per half turn
+  (180 degrees). Then only the limit of the one-shot timer ends it.
+- THE LIMIT HAS TWO VALUES. Running: 25000 x 4 us = 100 ms (0x008730). Starting mode [7E88] = 1: 0xF000 x 4 us = 246 ms (0x008744). Item 1755 knew only the first.
+- WHICH ONE COUNTS IN A STALL. The mode changes to starting only at crank step 0 with the start flag [726C] set (300 rpm and less). This engine stops too fast for that in most stalls: in 89
+  stops in the car logs the speed falls by 1200 rpm per second (middle; 1065 to 1394 for most), so 3.4 turns from 700 rpm. With 4 turns the run gives 100 ms, with 12 turns 246 ms.
+- KEY OFF. 0x03EB8C holds all coils off 0.5 s after the key, before the crank stops. No coil was on in 18 stops.
+
+What the script printed:
+    S4: 36 stops, 4 turns of coasting: a coil is on, or still comes on, in 6
+         stops at 125 deg: coil 0 on for 100 ms, off 113 ms after the stop | last speed, spark mode, start flag (146, 2, 1)
+         stops at 135 deg: coil 0 on for 100 ms, off 77 ms after the stop | last speed, spark mode, start flag (165, 2, 1)
+         stops at 145 deg: coil 0 on for 100 ms, off 53 ms after the stop | last speed, spark mode, start flag (178, 2, 1)
+         stops at 305 deg: coil 2 on for 100 ms, off 113 ms after the stop | last speed, spark mode, start flag (146, 2, 1)
+         stops at 315 deg: coil 2 on for 100 ms, off 77 ms after the stop | last speed, spark mode, start flag (165, 2, 1)
+         stops at 325 deg: coil 2 on for 100 ms, off 53 ms after the stop | last speed, spark mode, start flag (178, 2, 1)
+    S12: 36 stops, 12 turns of coasting: a coil is on, or still comes on, in 6
+         stops at 155 deg: coil 0 on for 246 ms, off 176 ms after the stop | last speed, spark mode, start flag (84, 1, 1)
+         stops at 165 deg: coil 0 on for 246 ms, off 125 ms after the stop | last speed, spark mode, start flag (95, 1, 1)
+         stops at 175 deg: coil 0 on for 246 ms, off 89 ms after the stop | last speed, spark mode, start flag (103, 1, 1)
+         stops at 335 deg: coil 2 on for 246 ms, off 176 ms after the stop | last speed, spark mode, start flag (84, 1, 1)
+         stops at 345 deg: coil 2 on for 246 ms, off 125 ms after the stop | last speed, spark mode, start flag (95, 1, 1)
+         stops at 355 deg: coil 2 on for 246 ms, off 89 ms after the stop | last speed, spark mode, start flag (103, 1, 1)
+    K4: 18 stops, 4 turns of coasting: a coil is on, or still comes on, in 0
+    S4 PASS stall, 4 turns of coasting: 6 of 36 stop angles, at most 100 ms
+    S12 PASS stall, 12 turns of coasting: 6 of 36 stop angles, at most 246 ms; spark mode there [1]
+    K4 PASS key off: 0 of 18
+    B1 PASS limits in the code: 0xF000 x 4 us = 246 ms while starting, 25000 x 4 us = 100 ms running
+    ALL PASS 4
+
+The stops in the car logs:
+    89 different stops; speed falls by (rpm per second): middle 1200 lowest tenth 1065 highest tenth 1394
+    coasting from 700 rpm: with evenly falling speed 0.58 s and 3.4 turns
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- 1 in 6 holds if every stop position is equally likely. A real engine tends to stop away from the top of a stroke, where this step lies, so the true share is probably lower (inferred).
+- The engine rocking back at the end is not modelled. The decoder cannot tell the direction.
+- The logs do not show whether a stop was a stall or the key, nor where the crank stopped.
+- Coil supply, coil heat and the real end of a slow spark are outside the ROM.
+- The timers are modelled. lost_crank_tooth.py and position_lost_outputs.py are taken unchanged from branch position-lost-coils-2027-01-02.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+none newly read.

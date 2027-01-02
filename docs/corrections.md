@@ -21660,3 +21660,16 @@ Trace: `disassembly/analysis/constants_sides_last_trace.txt`. Script: `scripts/t
 * **Broken check repaired:** `constants_sides.py` found 0 statements after item 871 changed the pages, and reported no error. It now stops if it finds too few.
 * **857 statements on `docs/constants/self-tests.md` had never been run.** 821 hold, 0 are wrong, 36 are open (8 of them with the direction proven). All are self-test limits.
 * No tune number moves.
+
+---
+
+## 1792. In a stall one coil stays on in 1 of 6 stop positions, for 100 ms at most; after key-off never — **ANSWERS plan row 1905; ADDS to item 1755; 2027-01-02; SINGLE READER; EMULATION WITH MODELLED TIMERS; 89 STOPS FROM CAR LOGS**
+
+Trace: `disassembly/analysis/coil_left_on_trace.txt`. Script: `scripts/trace/coil_left_on.py` (4 checks, ALL PASS).
+
+* **Stall:** if the crank stops between "coil on" and the next 30° step, the off time never comes. The timer then ends it after 100 ms. Nothing stays on for good.
+* **Second limit, new:** in starting mode it is 246 ms (`0xF000` x 4 us, `0x008744`). "100 ms at most" in item 1755 holds for the running engine only.
+* **This engine** stops too fast to reach starting mode in most stalls: 1200 rpm per second in the logs, 3.4 turns from 700 rpm.
+* **Key-off:** the coils are held off after 0.5 s, before the crank stops: 0 of 18.
+
+Not covered: where a real engine tends to stop, and it rocking back. No tune number is involved.
