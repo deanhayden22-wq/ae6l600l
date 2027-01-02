@@ -17390,6 +17390,7 @@ Trace: `disassembly/analysis/batch_102_checks_trace.txt`. Checks: `scripts/trace
 
 Trace: `disassembly/analysis/idle_trim_why_trace.txt`. Checks: `scripts/trace/idle_trim_why.py` (2, all PASS, and trim_by_pulse.py, whose second check FAILS as reported).
 
+* **SETTLED by item 1302:** it is the sensor curve of the tune, not air past the sensor.
 * **Tank vapour:** none at idle. `0x027032` takes table `0x0AB230` (air conditioning on) or `0x0AB244` (off) with the throttle closed; both are 0 everywhere. Open: 7 %.
 * **Heat while standing:** trim holds within 0.4 % for three minutes, in both states.
 * **Pulse length:** a guess that failed its test (`scripts/trace/trim_by_pulse.py`).
@@ -17401,6 +17402,7 @@ Trace: `disassembly/analysis/idle_trim_why_trace.txt`. Checks: `scripts/trace/id
 
 Trace: `disassembly/analysis/fans_and_trim_trace.txt`. Checks: `scripts/trace/fans_and_trim.py` (1, PASS).
 
+* **CORRECTED by item 1302:** the cause is known now, bumps in the airflow curve. Smoothing it is possible; it would steady the trim, not add power.
 * **Fan on less off (5 logs):** airflow +0.02 g/s, trim 0.0 % (−0.4 to +0.5).
 * **No airflow edit for idle:** closed loop holds it (wideband 14.47) and the cause is not known.
 * **Not tested:** the second fan step with the air conditioning on.
@@ -17496,3 +17498,16 @@ Trace: `disassembly/analysis/alarm_causes_trace.txt`. Checks: `scripts/trace/ala
 * **Deep knocks (13):** the second follows within 2.5 cycles in 10 of 13; chance gives about 1 within 0.2 s, seen are 11. One cylinder again is inferred, not logged.
 * **Low rpm:** middle 2310 against 3106 for the 111 single ones. Load, load rise, air and coolant are not shown to differ.
 * **To name the cylinder:** `0xFFFF81AD` to `0xFFFF81B0`, in `logs/logcfg.txt` since item 610.
+
+---
+
+## 1302. The idle trim steps down with the air conditioning on because the tuned airflow curve has bumps: 1.35 V sits on one, 1.25 V in a dip; the same bumps move the trim by 4 to 9 points in light driving — **CAR LOGS AND BINS; ANSWERS plan row 1302; CLOSES the open point of items 1263 and 1268; CORRECTS item 1269; 2027-01-02; SECOND READER**
+
+Trace: `disassembly/analysis/curve_bumps_trace.txt`. Checks: `scripts/trace/curve_bumps.py` (6, all PASS, and leak_or_curve.py (2, all PASS)).
+
+* **Idle:** the bumps give a step of −5.5 %, seen is −5.2 % (11 logs).
+* **1.2 to 1.9 V:** trim against bump, correlation −0.72; no other of 35 positions fits as well. Worst point 1.480 V, 15 % over stock, neighbours 6 and 7 %.
+* **When the curve changed** (20.18a to c, 1.38 to 1.42 V, −2.0 %), the trim moved by +2.0 % there.
+* **No leak:** it would show as 7.3 points on the road, seen are 2.9.
+* **20.19g has the same curve** under 2.0 V.
+* **Candidate values** for 1.22 to 1.91 V are in the trace. Not built, not a proposal yet: it needs smoothing by hand. Gain is a steadier trim at idle and light load, not power.

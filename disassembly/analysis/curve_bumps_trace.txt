@@ -1,0 +1,88 @@
+====================================================================================================================
+WHY DOES THE IDLE AIRFLOW READ DIFFERENTLY WITH THE AIR CONDITIONING ON?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 106 rows 1302, corrections item 1302)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.18a, 20.19b, 20.19e, 20.19f, 20.19g
+Method         : Fuel trim in closed loop by sensor volts in steps of 0.02 V, 83 logs of 20.18a to 20.19f, against the airflow curve of the tune that made each log. Separately the test of a fixed air leak.
+Builds on      : items 1263, 1268, 1269
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (rows 1302): Why does the idle airflow read differently with the air conditioning on?
+
+THE AIRFLOW CURVE OF THE TUNE HAS BUMPS, AND THE TWO IDLES SIT ON DIFFERENT ONES. That was the sensor curve half of what item 1268 left open; the leak half is out.
+  1. IDLE: air conditioning off reads 1.25 V, on 1.35 V. Against stock the tuned curve (MAF Sensor Scaling, 0x0D8C9C) is about 1 to 2 % up at the first and 6 to 8 % at the second. That step alone would take the trim down by 5.5 %; seen in the same logs (11): 5.2 %.
+  2. NOT ONLY AT IDLE: from 1.2 to 1.9 V (3.5 to 17 g/s) the trim goes down where the curve has a bump and up where it has a dip, correlation -0.72. Slid one along the other, none of the other 34 positions fits as well. The largest: 7.58 g/s at 1.480 V is 15 % over stock with its neighbours at 6 and 7 %.
+  3. THE CURVE WAS CHANGED ONCE, AND THE TRIM FOLLOWED: 20.19c reads 2.0 % less than 20.18a from 1.38 to 1.42 V; the trim there went up by 2.0 %, elsewhere by -0.6.
+  4. NOT A LEAK: a leak large enough for the idle step (0.54 g/s) would take 7.3 points off the trim between 4 and 8 g/s on the road; seen are 2.9 (2.0 to 3.9).
+WHAT IT MEANS: closed loop fills the holes, so the mixture is right on average. While airflow moves across the bumps the trim has to run 4 to 9 points up and down. 20.19g has the same curve here, so nothing changes with it.
+A CANDIDATE, NOT BUILT AND NOT TESTED: the points with the measured trim put in are in the last line of the first script. Against stock they are smoother (3.5 against 5.3) but not smooth; the trim is a mean over a step, so the peaks are only partly seen. A smooth curve drawn by hand through them would be better than the numbers as they are.
+LIMITS: stock is used as the shape of a smooth curve, not as the truth; this intake may sit a few percent off it everywhere. The slope is -0.64, not -1: part of each bump is real or is smeared by the trim being slow.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/curve_bumps.py)
+====================================================================================================================
+    B1 PASS 83 logs, volts from the airflow less logged volts 7.7 mV on average, one log -0.8 to 18.2: half a logging step of 19.6 mV is 9.8
+         same curve from 1.2 to 1.9 V: 20.18a and 20.19 True, 20.19 and b False, b and c False, c and e True, e and f True, f and g True
+    B2 PASS curve of 20.18a: 30 steps of 0.02 V, slope -0.50, correlation -0.62; of 30 ways to slide one along the other 1 fit as well
+         curve of 20.19b: too few logs
+    B2 PASS curve of 20.19c: 35 steps of 0.02 V, slope -0.64, correlation -0.72; of 35 ways to slide one along the other 1 fit as well
+         1.20 V: 20.18a  3.19 g/s,  +0.3 % on stock, trim +nan; 20.19c  3.19 g/s,  +0.3 %, trim +nan
+         1.22 V: 20.18a  3.51 g/s,  +3.6 % on stock, trim +3.7; 20.19c  3.51 g/s,  +3.6 %, trim +5.1
+         1.24 V: 20.18a  3.67 g/s,  +2.2 % on stock, trim +4.4; 20.19c  3.67 g/s,  +2.2 %, trim +4.6
+         1.26 V: 20.18a  3.84 g/s,  +1.0 % on stock, trim +4.5; 20.19c  3.84 g/s,  +1.0 %, trim +5.1
+         1.28 V: 20.18a  4.00 g/s,  -0.1 % on stock, trim +6.1; 20.19c  4.00 g/s,  -0.1 %, trim +5.3
+         1.30 V: 20.18a  4.30 g/s,  +2.0 % on stock, trim +5.9; 20.19c  4.30 g/s,  +2.0 %, trim +3.9
+         1.32 V: 20.18a  4.63 g/s,  +4.3 % on stock, trim +1.2; 20.19c  4.63 g/s,  +4.3 %, trim +1.4
+         1.34 V: 20.18a  4.96 g/s,  +6.2 % on stock, trim -0.2; 20.19c  4.96 g/s,  +6.2 %, trim -1.3
+         1.36 V: 20.18a  5.30 g/s,  +7.7 % on stock, trim -0.9; 20.19c  5.30 g/s,  +7.7 %, trim -0.0
+         1.38 V: 20.18a  5.48 g/s,  +6.2 % on stock, trim +1.2; 20.19c  5.39 g/s,  +4.6 %, trim +3.6
+         1.40 V: 20.18a  5.68 g/s,  +5.0 % on stock, trim +3.0; 20.19c  5.53 g/s,  +2.3 %, trim +4.9
+         1.42 V: 20.18a  5.98 g/s,  +5.3 % on stock, trim +1.5; 20.19c  5.89 g/s,  +3.7 %, trim +3.0
+         1.44 V: 20.18a  6.29 g/s,  +5.4 % on stock, trim +3.1; 20.19c  6.25 g/s,  +4.9 %, trim +1.9
+         1.46 V: 20.18a  6.82 g/s,  +8.9 % on stock, trim +2.6; 20.19c  6.82 g/s,  +8.9 %, trim -3.5
+         1.48 V: 20.18a  7.58 g/s, +15.1 % on stock, trim -2.5; 20.19c  7.58 g/s, +15.1 %, trim -4.4
+         1.50 V: 20.18a  7.74 g/s, +12.6 % on stock, trim -0.8; 20.19c  7.74 g/s, +12.6 %, trim -1.6
+         1.52 V: 20.18a  7.89 g/s, +10.1 % on stock, trim +1.1; 20.19c  7.89 g/s, +10.1 %, trim +0.3
+         1.54 V: 20.18a  8.05 g/s,  +7.7 % on stock, trim +3.5; 20.19c  8.05 g/s,  +7.7 %, trim +3.0
+         1.56 V: 20.18a  8.43 g/s,  +8.2 % on stock, trim +4.4; 20.19c  8.43 g/s,  +8.2 %, trim +4.7
+         1.58 V: 20.18a  8.94 g/s,  +9.6 % on stock, trim +6.7; 20.19c  8.94 g/s,  +9.6 %, trim +3.9
+         1.60 V: 20.18a  9.37 g/s, +10.0 % on stock, trim +nan; 20.19c  9.37 g/s, +10.0 %, trim +3.9
+         1.62 V: 20.18a  9.65 g/s,  +8.9 % on stock, trim +3.8; 20.19c  9.65 g/s,  +8.9 %, trim +1.6
+         1.64 V: 20.18a  9.94 g/s,  +7.9 % on stock, trim +1.4; 20.19c  9.94 g/s,  +7.9 %, trim +1.4
+         1.66 V: 20.18a 10.50 g/s,  +9.1 % on stock, trim +nan; 20.19c 10.50 g/s,  +9.1 %, trim +1.2
+         1.68 V: 20.18a 11.08 g/s, +10.4 % on stock, trim +nan; 20.19c 11.08 g/s, +10.4 %, trim -0.4
+         1.70 V: 20.18a 11.33 g/s,  +8.8 % on stock, trim +nan; 20.19c 11.33 g/s,  +8.8 %, trim +0.1
+         1.72 V: 20.18a 11.58 g/s,  +7.2 % on stock, trim +nan; 20.19c 11.58 g/s,  +7.2 %, trim +1.0
+         1.74 V: 20.18a 11.83 g/s,  +5.3 % on stock, trim +2.5; 20.19c 11.83 g/s,  +5.3 %, trim +1.9
+         1.76 V: 20.18a 12.44 g/s,  +6.4 % on stock, trim +2.1; 20.19c 12.44 g/s,  +6.4 %, trim +3.5
+         1.78 V: 20.18a 13.16 g/s,  +8.4 % on stock, trim +1.2; 20.19c 13.16 g/s,  +8.4 %, trim +3.6
+         1.80 V: 20.18a 13.89 g/s, +10.1 % on stock, trim +1.3; 20.19c 13.89 g/s, +10.1 %, trim +1.8
+         1.82 V: 20.18a 14.61 g/s, +11.3 % on stock, trim -1.3; 20.19c 14.58 g/s, +11.1 %, trim +1.4
+         1.84 V: 20.18a 15.31 g/s, +12.3 % on stock, trim -1.4; 20.19c 15.24 g/s, +11.8 %, trim +0.8
+         1.86 V: 20.18a 15.97 g/s, +13.0 % on stock, trim -0.9; 20.19c 15.88 g/s, +12.4 %, trim -0.5
+         1.88 V: 20.18a 16.60 g/s, +13.3 % on stock, trim -1.5; 20.19c 16.50 g/s, +12.7 %, trim -1.2
+         1.90 V: 20.18a 17.23 g/s, +13.4 % on stock, trim -1.3; 20.19c 17.12 g/s, +12.8 %, trim -1.3
+    B3 PASS curve 20.18a to c lower by 2.0 % at 3 steps from 1.38 to 1.42 V: trim there +2.0 %; at the 21 steps left alone -0.6 (spread 1.8)
+    B4 PASS idle, same log, 11 logs: off 1.25 V, on 1.35 V; trim step -5.2 %, the bumps alone give -5.5 %
+    B5 PASS roughness against stock 5.3 as it is, 3.5 with the trim put in; then +4.8 to +13.9 % on stock instead of -0.1 to +15.1
+         points now -> with the trim put in: 1.220 V 3.51 -> 3.68, 1.280 V 4.00 -> 4.21, 1.302 V 4.33 -> 4.45, 1.363 V 5.34 -> 5.44, 1.395 V 5.43 -> 5.67, 1.450 V 6.44 -> 6.39, 1.480 V 7.58 -> 7.35, 1.547 V 8.11 -> 8.42, 1.593 V 9.27 -> 9.63, 1.642 V 9.96 -> 10.10, 1.680 V 11.08 -> 11.12, 1.745 V 11.89 -> 12.21, 1.810 V 14.26 -> 14.48, 1.850 V 15.56 -> 15.59, 1.910 V 17.43 -> 17.22
+    ALL PASS 6
+    
+    leak_or_curve.py:
+         standing: 3.3-3.8 g/s +4.0 % (40), 3.8-4.35 g/s +5.0 % (42), 4.35-4.75 g/s +0.6 % (11), 4.75-5.5 g/s -0.5 % (28), 5.5-6.5 g/s +2.8 % (17), 6.5-7.5 g/s -3.3 % (4)
+         moving: 3.3-3.8 g/s +3.4 % (17), 3.8-4.35 g/s +3.7 % (31), 4.35-4.75 g/s +0.6 % (13), 4.75-5.5 g/s +2.4 % (40), 5.5-6.5 g/s +2.2 % (58), 6.5-7.5 g/s -3.2 % (42), 7.5-9 g/s +1.2 % (58), 9-11 g/s +1.9 % (54)
+    C1 PASS table above
+         standing, off less on in the same log: +4.3 (+3.2 to +5.2), 16 logs; as a leak 0.54 g/s
+         C2 moving, under 4.35 less 6.5 to 9 g/s, all: measured +2.9 (+2.0 to +3.9), 29 logs; the leak would give +7.3
+         C3 moving, under 4.35 less 6.5 to 9 g/s, to 8-22: measured +2.0 (+0.7 to +3.2), 18 logs; the leak would give +7.2
+         C3 moving, under 4.35 less 6.5 to 9 g/s, from 11-20: measured +4.4 (+3.2 to +5.6), 11 logs; the leak would give +7.5
+    C2 PASS the leak does not fit the trim while moving
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+    none: logs and pages only
