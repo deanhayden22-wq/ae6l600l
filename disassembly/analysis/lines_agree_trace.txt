@@ -24,6 +24,11 @@ OBSERVED: what the check script printed (scripts/trace/lines_agree.py)
 ====================================================================================================================
          knock steps in the new pedal range, a minute: 2.0 (item 1109) and 2.5 (item 987) agree
          plate added at half pedal, points: 6.5 (item 1119) and 6.5 (item 994) agree
+         fuel after a cut: command now / with 20.19g against wideband now / then: x 1.074 (item 1110) and x 1.067 (item 989) agree
+         pull at a press, 3rd gear, degrees: 15 (item 699) and 15.1 (item 629) agree
+    M1 PASS the numbers agree
+    M2 PASS docs/next-steps-with-the-car.md: 1 lines of the common start changed here; changed in another line too (to join by hand): {'first': [], 'tandem': ['* **One press, two edits (642):** FBKC within 0.3 s of the press points to the halved timi'], 'lane4': []}
+    ALL PASS 2
 
 ====================================================================================================================
 FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)

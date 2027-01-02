@@ -17,7 +17,7 @@ if __name__ == '__main__':
     num = lambda s, p: [float(x.replace('−', '-')) for x in re.search(p, s, re.S).groups()]
     P = [('knock steps in the new pedal range, a minute', 'lane4', 1109, r'(\d+) s since 20\.18a with (\d+) knock steps', 987, r'(\d+) events in (\d+) s', 'rate'),
          ('plate added at half pedal, points', 'lane4', 1119, r'\*\*Throttle:\*\* \+1 to \+([\d.]+) points', 994, r'adds 5 to ([\d.]+) points', .5),
-         ('fuel after a cut: command now / with 20.19g against wideband now / then', 'lane4', 1110, r'commanded ([\d.]+) instead of ([\d.]+)', 989, r'now ([\d.]+) at 0\.8 s, forecast ([\d.]+)', 'ratio'),
+         ('fuel after a cut: command now / with 20.19g against wideband now / then', 'lane4', 1110, r'commanded ([\d.]+) instead of ([\d.]+)', 989, r'now (\d+\.\d) at 0\.8 s, forecast (\d+\.\d)', 'ratio'),
          ('pull at a press, 3rd gear, degrees', 'first', 699, r'coasting to 65 % in 0\.1 s \| −(\d+)°', 629, r'20\.19f \| [\d.]+ \| [\d.]+ \| ([\d.]+)', 1)]
     bad = 0
     for n, l, a, p, b, q, tol in P:
