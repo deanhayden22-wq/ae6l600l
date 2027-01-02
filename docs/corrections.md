@@ -16396,3 +16396,15 @@ Trace: `disassembly/analysis/shift_cam_cells_trace.txt`. Checks: `scripts/trace/
 * **So it is already solved** in every tune since 20.18a.
 * **20.19e and 20.19f** ask for 14 to 15° there again: 1.8 per 1000 rows, 3 knocks (range 0 to 4.1). Not certain, worth watching. 20.19g does so only from 2500 rpm up.
 * **Same cells on the highway:** 118 minutes over 60 mph against 10 minutes of shifts.
+
+---
+
+## 967. After a gear change the mixture is right from 0.4 s on: 3.5 % lean in May and June, within 1.3 % since July; the lean reading before that is air left from the fuel cut — **CAR LOGS; ANSWERS plan row 767; ADDS to items 917 and 918; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/mixture_after_shift_trace.txt`. Checks: `scripts/trace/mixture_after_shift.py` (6, all PASS).
+
+* **First 0.35 s:** the sensor reads air from the cut, which nearly every shift has (1250 of 1252).
+* **0.4 to 1 s over 14 psi:** May and June 3.5 % lean, July 1.3 % rich, since November 0.7 % rich.
+* **Shifts 5 % lean for 0.1 s under load:** 67 of 104 in May and June, 10 of 43 since November; steady driving scatters as much.
+* **No case for more fuel after shifts.**
+* **Not settled:** the first 0.35 s.
