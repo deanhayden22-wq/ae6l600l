@@ -17054,3 +17054,13 @@ Trace: `disassembly/analysis/faults_read_points_trace.txt`. Checks: `scripts/tra
 * **Front sensor test:** 7.5 s on, 7.5 s off, by itself.
 * **Crank learning, falling and rising time, coil test:** all three hold as read.
 * Not run: `[A188]`. No tune number is involved.
+
+---
+
+## 1160. 263 of the last 276 "over / under" statements of docs/constants/ hold too; none is wrong, 13 were not reached — **CLOSES most of the open part of item 1146; EMULATION; ANSWERS plan row 961; 2027-01-02; EVERY STATEMENT RUN**
+
+Trace: `disassembly/analysis/constants_sides_steered_trace.txt`. Checks: `scripts/trace/constants_sides_steered.py`.
+
+* **222** hold with the cell read from memory, **41** only with the value put into a register by hand (the direction is proven, the cell rests on earlier traces), **0** wrong.
+* **13 not reached:** `0x0D9FB4`, `0x0CBC36`, `0x0CBF00`, `0x0CBF04`, `0x0CBF08`, `0x0CBF74`, `0x0CBF78`, `0x0CBFA0`, `0x0CBFA4`, `0x0CBBFD`, `0x0C0356`, `0x0C30A0`, `0x0D6236`.
+* With item 1146 the directions of all but these are run. No tune number moves.
