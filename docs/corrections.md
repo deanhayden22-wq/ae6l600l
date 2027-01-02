@@ -16515,3 +16515,20 @@ Trace: `disassembly/analysis/cold_press_trace.txt`. Script: `scripts/trace/press
 
 * **Cold stumble:** the program does a lot against it, so it is not simply missing fuel in a cold press. Whether the amount fits this engine needs the wideband: `AFR`, `FFB` and coolant in one press at 40 °C.
 * **Full pedal on a cold engine** gets more timing than warm, not less.
+
+---
+
+## 723. From 65 mph a downshift brings 16 psi 0.25 to 0.37 s sooner than staying in 5th, and the program puts nothing in the way — **ANSWERS plan row 528; 2027-01-02; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/downshift_full_pedal_trace.txt`. Script: `scripts/trace/downshift_full_pedal.py`.
+
+| From 5th at 65 mph | Rpm in the new gear | 10 psi after | 16 psi after | Rev limit |
+|---|---|---|---|---|
+| stay in 5th | 3000 | 1.16 s | 1.70 s | far off |
+| to 4th | 3950 | 1.14 s | 1.45 s | after more than 4.5 s |
+| to 3rd | 5230 | 1.07 s | 1.34 s | after about 1.9 s |
+| to 3rd with a blip | 5230 | 1.00 s | 1.25 s | after about 1.9 s |
+
+* **4th is the useful gear** at that speed: more than twice the time before the next shift.
+* **A blip** takes up to 10° of timing for a moment. In a log that is not knock.
+* **Times are the model's;** real boost comes back slower after a shift.
