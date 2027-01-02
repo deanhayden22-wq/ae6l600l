@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""What does a new ROM file do on the running engine?  Takes two files, runs the whole program of the first at 132 steady points and 17 situations (pedal press, full pull, lift, starts, cruise, idle, knock, cold, hot, rev limit, top speed ...), then puts the bytes of the second in and lists what moves: load, timing, mixture, injector time, throttle plate, torque request, wastegate duty, boost target, cam.
-    python3 scripts/compare_on_engine.py OLD.bin NEW.bin [situation ...]        names like 20.19e also work;  about 5 minutes; 'steady' is one of the situations
+"""What does a new ROM file do on the running engine?  Takes two files, runs the whole program of the first at 132 steady points and 18 situations (the seven points the car uses most, pedal press, full pull, lift, starts, cruise, idle, knock, cold, hot, rev limit, top speed ...), then puts the bytes of the second in and lists what moves: load, timing, mixture, injector time, throttle plate, torque request, wastegate duty, boost target, cam.
+    python3 scripts/compare_on_engine.py OLD.bin NEW.bin [situation ...]        names like 20.19e also work;  about 7 minutes; 'steady' is one of the situations
 One line per situation for all edits together, then one line per changed table alone.  No line = nothing moved.  It is an emulation with a simple engine model: it shows what the ECU asks for, not power, knock or real boost.  Nothing in rom/ is changed."""
 import os,re,struct,sys
 from multiprocessing import Pool
 H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[os.path.join(H,'trace'),H]
 import change_and_compare as D,emu_editor_limits as R
 GRID=[(r,l) for r in(1600,1900,2200,2600,3000,3400,3800,4200,4600,5000,5600,6200) for l in(.3,.5,.7,.9,1.1,1.3,1.5,1.7,1.9,2.2,2.6)]
-NAMES={'press':'pedal press','pull':'full pull','lift':'pedal lift','crank':'cranking 20 C','start':'start at 20 C','cruise':'cruise','hot':'hot, high load','idle':'idle','cruisemaps':'light cruise, valves shut','coldstart':'start at 0 C','mild':'start at 50 C','cold':'driving, coolant 40 C','knock':'after knock','gear1':'1st gear, high load','gear5':'5th gear, high load','revlimit':'rev limit','topspeed':'215 to 245 km/h'}
+NAMES={'road':'points used most on the road','press':'pedal press','pull':'full pull','lift':'pedal lift','crank':'cranking 20 C','start':'start at 20 C','cruise':'cruise','hot':'hot, high load','idle':'idle','cruisemaps':'light cruise, valves shut','coldstart':'start at 0 C','mild':'start at 50 C','cold':'driving, coolant 40 C','knock':'after knock','gear1':'1st gear, high load','gear5':'5th gear, high load','revlimit':'rev limit','topspeed':'215 to 245 km/h'}
 def rom(x): return open(x if os.path.exists(x) else os.path.join(H,'..','rom','AE5L600L 20g rev %s.bin'%x),'rb').read()
 def blocks(a,b):
     """{name of the changed table: [(address, bytes)]}; bytes no definition claims go under 'no definition'"""
@@ -27,7 +27,10 @@ def one(k):
     import emu_undefined_tables_lever as L,emu_what_each_table_moves as P,emu_what_tables_move_more as M,emu_tables_without_effect_again as T
     for m in(L,T):
         if hasattr(m,'ROM'): m.ROM=A
-    SIT={**P.RUN,**{x:getattr(M,x) for x in M.SIT}}; D.OUT=M.out(s); o=[]; bl=blocks(A,B)
+    def road():
+        import emu_tables_at_real_points as RP
+        return [(n,RP.car(n),None,800) for n in RP.LOG]
+    SIT={'road':road,**P.RUN,**{x:getattr(M,x) for x in M.SIT}}; D.OUT=M.out(s) if s!='road' else M.bare; o=[]; bl=blocks(A,B)
     for n,c,go,ms in SIT[s]():
         J={'ALL':L.poke([x for v in bl.values() for x in v])}; J.update({t:L.poke(v) for t,v in bl.items()}); r=D.compare(c,J,min(ms,8000),workers=2,group=4,step=go); o.append((n,r))
     return s,o

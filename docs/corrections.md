@@ -16013,3 +16013,23 @@ Change of finished timing at load 1.5 and more, 20.19e, against 185 °F coolant 
 
 * **For a hot log:** take this off the expected timing before calling a drop knock. FBKC and FLKC show knock.
 * **At light load** (0.5) the intake air part is about half.
+
+---
+
+## 693. `compare_on_engine.py` has a new situation `road`; 20.19g changes nothing at light cruise and leans out highway cruise at 3300 rpm — **ANSWERS plan row 498; FOLLOWS item 684; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/compare_real_points_trace.txt`.
+
+```
+python3 scripts/compare_on_engine.py 20.19e 20.19g road
+```
+
+| Point | 20.19e to 20.19g |
+|---|---|
+| coasting, light cruise 2200 and 2600 rpm | nothing |
+| light cruise 3000 rpm | injector time −55 µs |
+| highway 3000 rpm, load 0.93 | timing +0.3°, injector time −86 µs |
+| highway 3300 rpm, load 0.94 | fuel factor −0.10 (about 10 % less fuel), from the open loop map |
+| climb 3300 rpm, load 1.2 | fuel factor −0.03 |
+
+* **Meant:** the leaner highway cells are the edit of item 494.
