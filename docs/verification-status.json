@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 03:04",
+ "generated": "2027-01-02 03:38",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 687
+  "disassembly_corpus_files": 688
  },
  "taxonomy": [
   {
@@ -56264,7 +56264,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_b_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/battery_off_codes_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -57420,7 +57420,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "22 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/code_healing_trace.txt, disassembly/analysis/code_memory_leftovers_trace.txt ..."
+     "detail": "23 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/battery_off_codes_trace.txt, disassembly/analysis/code_healing_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

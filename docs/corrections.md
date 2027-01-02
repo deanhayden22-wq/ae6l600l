@@ -16441,6 +16441,8 @@ Trace: `disassembly/analysis/shift_pedal_down_trace.txt`. Script: `scripts/trace
 
 ## 718. A mark without a new test result stays for good: P2257 never heals by itself, its lamp stays on until the codes are cleared — **ANSWERS plan row 523; COMPLETES item 712; 2027-01-02; SINGLE READER; EMULATION**
 
+> **Corrected by item 726:** the copy of the codes is in the same battery-fed memory, not in a memory chip. Taking the battery off clears this code too.
+
 Trace: `disassembly/analysis/kept_mark_ways_out_trace.txt`. Script: `scripts/trace/kept_mark_ways_out.py`.
 
 | After the fault is repaired | Mark that acts on the engine | Lamp | Stored code |
@@ -16566,3 +16568,14 @@ Trace: `disassembly/analysis/one_cylinder_missing_trace.txt`. Script: `scripts/t
 * **Stop driving it hard:** the program keeps boost, and keeps feeding a cylinder that has no spark.
 * **After the repair** clear the learned fuel, or the first pulls are about 20 % rich.
 * **Codes:** misfire and P0171 follow by items 322 and 328; not seen in this run.
+
+---
+
+## 726. Taking the battery off clears every stored code and mark, P2257 too, and everything learned with it; no copy brings them back — **ANSWERS plan row 531; CORRECTS item 718 (the copy is not in the memory chip); 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/battery_off_codes_trace.txt`. Script: `scripts/trace/battery_off_codes.py`.
+
+* **Correction:** item 718 said a second memory chip holds a copy of the codes. The copy is in the same battery-fed memory (`0xFFFF3778` on), so both go together.
+* **Same result as "clear codes",** which is the better way: learned fuel, IAM and FLKC go in both cases (item 124), but idle air and the throttle zero points only with the battery (item 244).
+* **What stays:** permanent codes in the chip (item 293). They change nothing at the engine.
+* **Not known:** how long the battery has to be off.

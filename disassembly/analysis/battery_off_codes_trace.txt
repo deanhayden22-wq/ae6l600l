@@ -1,0 +1,50 @@
+====================================================================================================================
+TAKING THE BATTERY OFF AGAINST A STORED CODE
+====================================================================================================================
+Date           : 2027-01-02 (Batch 73 row 531, corrections item 726)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/battery_off_codes.py (a list, no pass/fail checks)
+Builds on      : items 244, 293, 368, 712, 718
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 531): do stored codes and marks come back from a second memory chip when the battery was off?
+
+SHORT ANSWER: no. The copy of the codes lies in the same kept memory as the codes themselves, not in the chip: item 718 had that wrong. When that memory is lost, the key-on check finds it and everything is set to start values, P2257 included.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+P2257 is set and the key turned off. Then the kept memory 0xFFFF3400 to 3DFF is overwritten, with zeros, with FF, or with chance values, and the real key-on check 0x09E218 and the real reset 0x09E754 are run.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    kept memory after the battery was off | key-on check finds damage | then, after the clear that follows (0x09E754): mark, stored
+    untouched | no | True True
+    all 00 | yes | False False
+    all FF | yes | False False
+    chance values 1 | yes | False False
+    chance values 2 | yes | False False
+    chance values 3 | yes | False False
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: left alone, mark and code stay. With each of the five other contents the check reports damage, and after the reset mark and code are gone.
+- OBSERVED: 0x09F952 and 0x09F880 copy between 0xFFFF36F0.. and 0xFFFF3778.., RAM to RAM (calls of the block copy 0x003B14).
+- FROM ITEM 244: the same check clears learned fuel, IAM, FLKC, idle air and the throttle zero points.
+- FROM ITEM 293: up to four permanent codes are in the chip and stay. They are for the scan tool only.
+- FROM ITEM 368: power cut without a proper key-off: only codes of that drive are lost.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- How long the battery has to be off before the memory is lost is not in the program.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.
