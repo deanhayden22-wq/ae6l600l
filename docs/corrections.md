@@ -10510,7 +10510,7 @@ Named 5 functions and 3 cells (cluster `open_setters`). No lever. Nothing here n
 
 Trace: `disassembly/analysis/idle_pressure_regulator_trace.txt`. Emulation: `scripts/trace/emu_idle_pressure_regulator.py` (8 checks, all PASS). Same in stock, 20.19c and 20.19e.
 
-* **How it works:** every 8 ms the regulator adds a table value to the measured manifold pressure (`0x051D70`, result `[89B8]`), then turns the pressure difference into air (`0x051E34`).
+* **How it works:** every 64 ms (each 8th pass, clock `[8912]` = 8, item 1150) the regulator adds a table value to the measured manifold pressure (`0x051D70`, result `[89B8]`), then turns the pressure difference into air (`0x051E34`).
 * **The table** is "Idle Speed Stability B" (`0xD8084`), in mmHg, by speed error and speed change. "A" (`0xD7EE8`) is never read: `[65C5]` is always 1. Both are stock in the tune.
 * **Catch against stalling:** 300 rpm over target and falling fast it already adds 35 mmHg. Steady at 150 under target it adds 9.5.
 * **A real lever** for an idle that hangs or dips, not yet tried. The definition's minimum of 0 is wrong for this table: about a third of its cells are negative, so an editor may clamp them.
@@ -16936,3 +16936,14 @@ Trace: `disassembly/analysis/blind_medium_ignition_trace.txt`. Checks: `scripts/
 * **Item 104 is settled without a log:** the retard `0xFFFF803C` that another unit can ask for needs the permit `0xFFFF5DD8`, which is always 0 on a manual car. Timing stabs after a shift are the clutch-lift pull (item 226) or the tip-in pull (item 224).
 * **Idle cylinder balance** starts as soon as the engine idles under 850 rpm; the 5 s counts from the last change of a switch bit.
 * **Learned timing term `[322C]`:** at most 1 degree, added for 0.3 s at any IAM from 0.6 up. Afterwards nothing at IAM 1.
+
+---
+
+## 1150. 22 medium knock learning, throttle and idle functions read blind: 14 agree, three sentences were wrong, four labels were incomplete; idle control steps every 64 ms, not every 8 — **CORRECTS items 243, 255 and 309; EMULATION; ANSWERS plan row 951; 2027-01-02; SEPARATE READER, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_medium_knock_idle_trace.txt`. Checks: `scripts/trace/blind_medium_knock_idle.py`.
+
+* **14 of 22 agree.**
+* **Idle control steps every 64 ms,** not every 8 ms: clock `0xFFFF8912`. Only the smoothing before it runs every 8 ms.
+* **Knock learning starts over** when a fine-learning cell is 3.8 degrees or more UP, at any IAM. Downward the old rule stands (IAM 0.35 or more). Second way: four or more raised cells with IAM 0.31 to 0.69.
+* **Closed throttle stop at key-off:** the motor starts from the last target, at most 8.8 above the stop, not from where the plate is. No effect in driving.

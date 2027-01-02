@@ -27562,10 +27562,10 @@
    "address": "0x046EE4",
    "kind": "function",
    "name": "spark_request_running",
-   "comment": "Hands the angle to 0x0082DE. (item 233)",
-   "trace": "disassembly/analysis/spark_output_trace.txt",
-   "item": 233,
-   "cluster": "spark_output",
+   "comment": "First pass of a request: hands the angle to 0x0082DE. Later passes write the renewed angle straight to [41F0 + 8 x coil], so a late timing change still counts. (item 1150)",
+   "trace": "disassembly/analysis/blind_medium_knock_idle_trace.txt",
+   "item": 1150,
+   "cluster": "blind_medium_knock_idle",
    "decoded_name": "spark_request_running"
   },
   {
@@ -28782,10 +28782,10 @@
    "address": "0x045DF8",
    "kind": "function",
    "name": "knock_back_to_iam_learning",
-   "comment": "A cell at or beyond 3.8 deg and 40 % of knock advance: [3244] low bits := 0x0A, which arms the wipe. (item 243)",
-   "trace": "disassembly/analysis/knock_learning_first_run_trace.txt",
-   "item": 243,
-   "cluster": "knock_wipe",
+   "comment": "A cell at or beyond 3.8 deg and 40 % of knock advance, with knock advance >= 3.8, arms the wipe ([3244] low bits := 0x0A). IAM under 0.35 blocks this only for a negative correction. Second way: four or more raised cells ([829F] = 1) and IAM 0.31 to 0.69. (item 1150)",
+   "trace": "disassembly/analysis/blind_medium_knock_idle_trace.txt",
+   "item": 1150,
+   "cluster": "blind_medium_knock_idle",
    "decoded_name": "knock_back_to_iam_learning"
   },
   {
@@ -29092,10 +29092,10 @@
    "address": "0x05668E",
    "kind": "function",
    "name": "throttle_steady_on_stop",
-   "comment": "[8CAE] := 1 after 10 steady passes at 95 % motor duty. (item 246)",
-   "trace": "disassembly/analysis/throttle_zero_trace.txt",
-   "item": 246,
-   "cluster": "throttle_zero",
+   "comment": "[8CAE] := 1 after 10 passes in phase [8CA3] = 1 at 95 % motor duty, either direction, with the plate moving less than 0.8 (stop never learned) or 0.2441 (learned) in 4 passes. (item 1150)",
+   "trace": "disassembly/analysis/blind_medium_knock_idle_trace.txt",
+   "item": 1150,
+   "cluster": "blind_medium_knock_idle",
    "decoded_name": "throttle_steady_on_stop"
   },
   {
@@ -29752,10 +29752,10 @@
    "address": "0x055BD8",
    "kind": "function",
    "name": "throttle_press_shut_target",
-   "comment": "[8C7C] := position wanted in phase [8CA3]: from the plate down by 0.4 per pass to 0. (item 255)",
-   "trace": "disassembly/analysis/throttle_stop_moves_trace.txt",
-   "item": 255,
-   "cluster": "throttle_stop_moves",
+   "comment": "[8C7C] := position wanted in phase [8CA3] = 1, closed stop [20F4]: starts at the stop + the last target, at most + 8.776; waits while the plate is 10.776 or more above the stop; then down 0.4 per step to 0 on the sensor scale, which is beyond the stop. (item 1150)",
+   "trace": "disassembly/analysis/blind_medium_knock_idle_trace.txt",
+   "item": 1150,
+   "cluster": "blind_medium_knock_idle",
    "decoded_name": "throttle_press_shut_target"
   },
   {
@@ -35952,20 +35952,20 @@
    "address": "0x051D70",
    "kind": "function",
    "name": "idle_wanted_manifold_pressure",
-   "comment": "[89B8] = [89A0] + Idle Speed Stability B(error, change), limited 0 to 760 mmHg. (item 309)",
-   "trace": "disassembly/analysis/idle_pressure_regulator_trace.txt",
-   "item": 309,
-   "cluster": "idle_pressure_regulator",
+   "comment": "[89B8] = [89A0] + Idle Speed Stability B(error, change), limited 0 to 760 mmHg; only when the clock [8912] = 8, every 8th pass (64 ms), with idle feedback on. (item 1150)",
+   "trace": "disassembly/analysis/blind_medium_knock_idle_trace.txt",
+   "item": 1150,
+   "cluster": "blind_medium_knock_idle",
    "decoded_name": "idle_wanted_manifold_pressure"
   },
   {
    "address": "0x051E34",
    "kind": "function",
    "name": "idle_air_terms_from_pressure",
-   "comment": "[89CC] filling term and [89D0] engine air term, each limited to 150. (item 309)",
-   "trace": "disassembly/analysis/idle_pressure_regulator_trace.txt",
-   "item": 309,
-   "cluster": "idle_pressure_regulator",
+   "comment": "[89CC] filling term and [89D0] engine air term, each limited to 150; only when the clock [8912] = 8, every 8th pass (64 ms). (item 1150)",
+   "trace": "disassembly/analysis/blind_medium_knock_idle_trace.txt",
+   "item": 1150,
+   "cluster": "blind_medium_knock_idle",
    "decoded_name": "idle_air_terms_from_pressure"
   },
   {
@@ -61192,10 +61192,10 @@
    "address": "0x0461D2",
    "kind": "function",
    "name": "flkc_cell_pick",
-   "comment": "[82A8] rpm band, [82A9] load band, [8298] cell 0 to 34; fr4 = rpm, fr5 = load. (item 411)",
-   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
-   "item": 411,
-   "cluster": "names_knock_timing",
+   "comment": "[82A8] rpm band, [82A9] load band, [8298] cell 0 to 34, from rpm [6624] and load [63F8]; takes no arguments. Falls back to a lower band only 50 rpm or 0.02 load under its edge. (item 1150)",
+   "trace": "disassembly/analysis/blind_medium_knock_idle_trace.txt",
+   "item": 1150,
+   "cluster": "blind_medium_knock_idle",
    "decoded_name": "flkc_cell_pick"
   },
   {
@@ -61792,10 +61792,10 @@
    "address": "0x0518FC",
    "kind": "function",
    "name": "idle_target_offset_8948",
-   "comment": "[8948] by neutral, A/C and state; 0.0 in every case. (item 412)",
-   "trace": "disassembly/analysis/names_idle_air_trace.txt",
-   "item": 412,
-   "cluster": "names_idle_air",
+   "comment": "[8948] by neutral, A/C and state; 0.0 in every case on a manual car (100 on an automatic in gear). (item 1150)",
+   "trace": "disassembly/analysis/blind_medium_knock_idle_trace.txt",
+   "item": 1150,
+   "cluster": "blind_medium_knock_idle",
    "decoded_name": "idle_target_offset_8948"
   },
   {
@@ -93592,10 +93592,10 @@
    "address": "0xFFFF8912",
    "kind": "ram",
    "name": "idle_feedback_enable_50A5A_timer_8912",
-   "comment": "u16: steps down by 1. Written by 0x050A48, 0x050A5A; read by 0x050720, 0x051BCE, 0x051C6A and 6 more. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [8912] := 8, three counters := 0xFFFF.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
+   "comment": "u16: clock of the idle regulator, 8 down to 1 per 8 ms pass, back to 8 after 1 or on a trigger. The regulator steps act at 8. (item 1150)",
+   "trace": "disassembly/analysis/blind_medium_knock_idle_trace.txt",
+   "item": 1150,
+   "cluster": "blind_medium_knock_idle",
    "decoded_name": "idle_feedback_enable_50A5A_timer_8912"
   },
   {

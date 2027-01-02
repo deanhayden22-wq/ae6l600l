@@ -21,7 +21,7 @@ THE QUESTION (row 48): do the last unread functions of the knock range change th
     a. a learned-state clear (scan-tool clear codes, item 124; new battery): so the first visit to the IAM window wipes the table once more;
     b. IN NORMAL DRIVING, 0x045DF8 [E1, E2]: the cell just learned is at or beyond
             -3.8 deg     and     40 % of "Knock Correction Advance Max" [8258]   (12 deg of advance: -4.8)
-       while engine speed and load are in the IAM window, [8258] >= 3.8 and IAM >= 0.35.  The same limits hold upward (+3.8);
+       while engine speed and load are in the IAM window, [8258] >= 3.8 and IAM >= 0.35.  The same limits hold upward (+3.8), there at any IAM (item 1150);
     c. IAM between 0.31 and 0.69 while at least 4 cells are learned up past a limit that depends on IAM (table 0x0AE2D8) [E3];
     d. 0x04438C calls the same two bit setters (0x045EF2, 0x045EFE) on one path (fn_0448F4_trace.txt; not re-read here).
   THE WIPE ITSELF needs 0x045A84's four conditions [R1]: IAM-learning mode, [8233] = 0, the IAM window, [8258] >= 3.8.  In case b they usually

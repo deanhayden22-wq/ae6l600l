@@ -1289,7 +1289,7 @@ LISTING
 ;   DESC 0x0AE2CC 1D float32 x35 data 0..0
 
 ==== 0x0461D2 ====
-CONTRACT   [82A8] rpm band, [82A9] load band, [8298] cell 0 to 34; fr4 = rpm, fr5 = load.
+CONTRACT   [82A8] rpm band, [82A9] load band, [8298] cell 0 to 34; reads rpm [6624] and load [63F8] itself (item 1150).
 LISTING
 ; function 0x0461D2..0x046296  98 instructions  rom AE5L600L 20g rev 20.19c.bin
 ; GBR is set once in this function: 0xFFFF8298
