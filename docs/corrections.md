@@ -15899,3 +15899,14 @@ Trace: `disassembly/analysis/converter_input_cells_trace.txt`. Emulation: `scrip
 - **No reader found:** inputs 6, 23 and 24. Inputs 26 and 28 are read and turned into numbers nobody uses. A reader through a pointer cannot be ruled out. They are possible places for an added sensor, but whether the pins are wired on this board is not known from the ROM.
 - **Not known:** what is wired to input 1.
 - **Lever:** none.
+
+---
+
+## 844. 48 bytes of the ten received network frames (row 644)
+
+Trace: `disassembly/analysis/network_frame_byte_cells_trace.txt`. Emulation: `scripts/trace/emu_network_frame_byte_cells.py` (14 checks, all PASS).
+
+- **For the tune:** only frame 0x501 can take power away. Byte `0xFFFF5F7C` x 1.6 is the torque target and byte `0xFFFF5F7D` holds the three request bits (bit 0 caps the request, item 221). Already on the log list as `0xFFFF5FB5`; nothing new to log.
+- **Wheel speeds:** the four of frame 0x513 are 0.05625 km/h a step at floats `0xFFFF5F68`, `0xFFFF5F6C`, `0xFFFF5F70`, `0xFFFF5F74`. Logged together they show wheel spin. Which wheel is which is not known from the ROM.
+- **Byte order:** two-byte values come low byte first.
+- **Lever:** none.

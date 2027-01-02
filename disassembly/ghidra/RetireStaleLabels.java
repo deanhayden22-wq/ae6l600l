@@ -2618,6 +2618,22 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF5E70L, "gearbox_messages_read_clear_5E70");
         n += drop(0xFFFF5E74L, "gearbox_request_5E94_count_5E74");
         n += drop(0xFFFF5E76L, "gbr_io_5E76");
+        n += drop(0xFFFF5E78L, "can_420_byte_0_5E78");
+        n += drop(0xFFFF5E79L, "can_420_byte_1_5E79");
+        n += drop(0xFFFF5E7AL, "can_420_byte_2_5E7A");
+        n += drop(0xFFFF5E7CL, "can_420_byte_4_5E7C");
+        n += drop(0xFFFF5E7EL, "can_420_byte_6_5E7E");
+        n += drop(0xFFFF5E80L, "can_421_byte_0_5E80");
+        n += drop(0xFFFF5E81L, "can_421_byte_1_5E81");
+        n += drop(0xFFFF5E83L, "can_421_byte_3_5E83");
+        n += drop(0xFFFF5E85L, "can_421_byte_5_5E85");
+        n += drop(0xFFFF5E86L, "can_421_byte_6_5E86");
+        n += drop(0xFFFF5E87L, "can_421_byte_7_5E87");
+        n += drop(0xFFFF5E88L, "can_422_byte_0_5E88");
+        n += drop(0xFFFF5E89L, "can_422_byte_1_5E89");
+        n += drop(0xFFFF5E8AL, "can_422_byte_2_5E8A");
+        n += drop(0xFFFF5E8DL, "can_422_byte_5_5E8D");
+        n += drop(0xFFFF5E8FL, "can_422_byte_7_5E8F");
         n += drop(0xFFFF5E90L, "gearbox_messages_read_work_5E90");
         n += drop(0xFFFF5E91L, "gearbox_lever_unpack_work_5E91");
         n += drop(0xFFFF5E92L, "gearbox_gear_unpack_out_5E92");
@@ -2659,6 +2675,15 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF5EBCL, "gbr_io_5EBC");
         n += drop(0xFFFF5EC0L, "gbr_io_5EC0");
         n += drop(0xFFFF5EC8L, "can514_620_fixed_values_work_5EC8");
+        n += drop(0xFFFF5EC9L, "can_514_byte_0_5EC9");
+        n += drop(0xFFFF5ECAL, "can_514_byte_1_5ECA");
+        n += drop(0xFFFF5ECBL, "can_514_byte_2_5ECB");
+        n += drop(0xFFFF5ECCL, "can_514_byte_3_5ECC");
+        n += drop(0xFFFF5ECDL, "can_514_byte_4_5ECD");
+        n += drop(0xFFFF5ECEL, "can_514_byte_5_5ECE");
+        n += drop(0xFFFF5ECFL, "can_514_byte_6_5ECF");
+        n += drop(0xFFFF5ED0L, "can_514_byte_7_5ED0");
+        n += drop(0xFFFF5ED1L, "can_620_byte_0_5ED1");
         n += drop(0xFFFF5ED9L, "can514_620_fixed_values_out_5ED9");
         n += drop(0xFFFF5EDAL, "const_0A_to_5EDA_out_5EDA");
         n += drop(0xFFFF5EDBL, "gbr_io_5EDB");
@@ -2718,6 +2743,13 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF5F17L, "can514_620_fixed_values_work_5F17");
         n += drop(0xFFFF5F18L, "can514_620_fixed_values_work_5F18");
         n += drop(0xFFFF5F1CL, "gbr_io_5F1C");
+        n += drop(0xFFFF5F1DL, "can_515_byte_1_5F1D");
+        n += drop(0xFFFF5F1EL, "can_515_byte_2_5F1E");
+        n += drop(0xFFFF5F21L, "can_515_byte_5_5F21");
+        n += drop(0xFFFF5F24L, "can_520_byte_0_5F24");
+        n += drop(0xFFFF5F25L, "can_520_byte_1_5F25");
+        n += drop(0xFFFF5F26L, "can_520_byte_2_5F26");
+        n += drop(0xFFFF5F28L, "can_520_byte_4_5F28");
         n += drop(0xFFFF5F2CL, "can515_520_fixed_values_clear_5F2C");
         n += drop(0xFFFF5F30L, "gbr_io_5F30");
         n += drop(0xFFFF5F34L, "can515_520_fixed_values_clear_5F34");
@@ -2749,6 +2781,22 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF5F70L, "rx_501_512_513_decode_clear_5F70");
         n += drop(0xFFFF5F74L, "rx_501_512_513_decode_clear_5F74");
         n += drop(0xFFFF5F78L, "rx_501_512_513_decode_work_5F78");
+        n += drop(0xFFFF5F7BL, "mailbox_write_alternate_elem_5F7B");
+        n += drop(0xFFFF5F7CL, "can_501_byte_3_5F7C");
+        n += drop(0xFFFF5F7DL, "can_501_byte_4_5F7D");
+        n += drop(0xFFFF5F7EL, "can_501_byte_5_5F7E");
+        n += drop(0xFFFF5F82L, "can_512_byte_1_5F82");
+        n += drop(0xFFFF5F83L, "can_512_byte_2_5F83");
+        n += drop(0xFFFF5F84L, "can_512_byte_3_5F84");
+        n += drop(0xFFFF5F85L, "can_512_byte_4_5F85");
+        n += drop(0xFFFF5F89L, "can_513_byte_0_5F89");
+        n += drop(0xFFFF5F8AL, "can_513_byte_1_5F8A");
+        n += drop(0xFFFF5F8BL, "can_513_byte_2_5F8B");
+        n += drop(0xFFFF5F8CL, "can_513_byte_3_5F8C");
+        n += drop(0xFFFF5F8DL, "can_513_byte_4_5F8D");
+        n += drop(0xFFFF5F8EL, "can_513_byte_5_5F8E");
+        n += drop(0xFFFF5F8FL, "can_513_byte_6_5F8F");
+        n += drop(0xFFFF5F90L, "can_513_byte_7_5F90");
         n += drop(0xFFFF5F91L, "gbr_io_5F91");
         n += drop(0xFFFF5F92L, "rx_501_request_bits_out_5F92");
         n += drop(0xFFFF5F93L, "rx_501_request_bits_out_5F93");
@@ -7191,7 +7239,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 7127 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 7175 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

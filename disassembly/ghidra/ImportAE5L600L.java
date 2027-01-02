@@ -26909,70 +26909,54 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5E76L, "gearbox_request_passes",
             "[TRACED] u16 passes since the gearbox request [5E94] changed. (item 420) Trace: "
             + "network_input_cells_trace.txt (corrections item 420).");
-        count += labelComment(0xFFFF5E78L, "can_420_byte_0_5E78",
-            "[TRACED] u8: byte 0 (from 0) of message 0x420, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x0167F0. (item 449) Trace: small_open_questions_trace.txt (corrections item "
-            + "449).");
-        count += labelComment(0xFFFF5E79L, "can_420_byte_1_5E79",
-            "[TRACED] u8: byte 1 (from 0) of message 0x420, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x0167F0. (item 449) Trace: small_open_questions_trace.txt (corrections item "
-            + "449).");
-        count += labelComment(0xFFFF5E7AL, "can_420_byte_2_5E7A",
-            "[TRACED] u8: byte 2 (from 0) of message 0x420, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x0167F0. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5E7CL, "can_420_byte_4_5E7C",
-            "[TRACED] u8: byte 4 (from 0) of message 0x420, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x0167F0. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5E7EL, "can_420_byte_6_5E7E",
-            "[TRACED] u8: byte 6 (from 0) of message 0x420, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x0167F0. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5E80L, "can_421_byte_0_5E80",
-            "[TRACED] u8: byte 0 (from 0) of message 0x421, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x0167F0. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5E81L, "can_421_byte_1_5E81",
-            "[TRACED] u8: byte 1 (from 0) of message 0x421, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x0167F0. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5E83L, "can_421_byte_3_5E83",
-            "[TRACED] u8: byte 3 (from 0) of message 0x421, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x0167F0. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5E85L, "can_421_byte_5_5E85",
-            "[TRACED] u8: byte 5 (from 0) of message 0x421, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x0167F0. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5E86L, "can_421_byte_6_5E86",
-            "[TRACED] u8: byte 6 (from 0) of message 0x421, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x0167F0. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5E87L, "can_421_byte_7_5E87",
-            "[TRACED] u8: byte 7 (from 0) of message 0x421, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x0167F0. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5E88L, "can_422_byte_0_5E88",
-            "[TRACED] u8: byte 0 (from 0) of message 0x422, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x0167F0. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5E89L, "can_422_byte_1_5E89",
-            "[TRACED] u8: byte 1 (from 0) of message 0x422, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x0167F0. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5E8AL, "can_422_byte_2_5E8A",
-            "[TRACED] u8: byte 2 (from 0) of message 0x422, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x0167F0. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5E8DL, "can_422_byte_5_5E8D",
-            "[TRACED] u8: byte 5 (from 0) of message 0x422, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x0167F0. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5E8FL, "can_422_byte_7_5E8F",
-            "[TRACED] u8: byte 7 (from 0) of message 0x422, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x0167F0. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
+        count += labelComment(0xFFFF5E78L, "rx420_byte0",
+            "[TRACED] u8: Byte 0 of received frame 0x420 (automatic gearbox): copied to [5E9D]. (item 844) "
+            + "Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5E79L, "rx420_byte1",
+            "[TRACED] u8: Byte 1 of received frame 0x420 (automatic gearbox): gear, copied to [5E9E]. (item "
+            + "844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5E7AL, "rx420_byte2",
+            "[TRACED] u8: Byte 2 of received frame 0x420 (automatic gearbox): copied to [5E9F]. (item 844) "
+            + "Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5E7CL, "rx420_byte4",
+            "[TRACED] u8: Byte 4 of received frame 0x420 (automatic gearbox): x 8 to [5E5C]. (item 844) "
+            + "Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5E7EL, "rx420_byte6",
+            "[TRACED] u8: Byte 6 of received frame 0x420 (automatic gearbox): signed, x 0.3 to [5E58]. (item "
+            + "844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5E80L, "rx421_byte0",
+            "[TRACED] u8: Byte 0 of received frame 0x421 (automatic gearbox): torque limit, x 2 to [5E60]. "
+            + "(item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5E81L, "rx421_byte1",
+            "[TRACED] u8: Byte 1 of received frame 0x421 (automatic gearbox): torque cut in percent, [5E64]. "
+            + "(item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5E83L, "rx421_byte3",
+            "[TRACED] u8: Byte 3 of received frame 0x421 (automatic gearbox): message counter [5E90]. (item "
+            + "844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5E85L, "rx421_byte5",
+            "[TRACED] u8: Byte 5 of received frame 0x421 (automatic gearbox): copied to [5EA1]. (item 844) "
+            + "Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5E86L, "rx421_byte6",
+            "[TRACED] u8: Byte 6 of received frame 0x421 (automatic gearbox): low half of [5E68]. (item 844) "
+            + "Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5E87L, "rx421_byte7",
+            "[TRACED] u8: Byte 7 of received frame 0x421 (automatic gearbox): high half of [5E68]. (item 844) "
+            + "Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5E88L, "rx422_byte0",
+            "[TRACED] u8: Byte 0 of received frame 0x422 (automatic gearbox): copied to [5EA2]. (item 844) "
+            + "Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5E89L, "rx422_byte1",
+            "[TRACED] u8: Byte 1 of received frame 0x422 (automatic gearbox): copied to [5EA3]. (item 844) "
+            + "Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5E8AL, "rx422_byte2",
+            "[TRACED] u8: Byte 2 of received frame 0x422 (automatic gearbox): copied to [5EA0]. (item 844) "
+            + "Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5E8DL, "rx422_byte5",
+            "[TRACED] u8: Byte 5 of received frame 0x422 (automatic gearbox): less 50 to [5E6C]. (item 844) "
+            + "Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5E8FL, "rx422_byte7",
+            "[TRACED] u8: Byte 7 of received frame 0x422 (automatic gearbox): x 4 to [5E70]. (item 844) "
+            + "Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
         count += labelComment(0xFFFF5E90L, "gearbox_421_counter",
             "[TRACED] u8: Message counter of frame 0x421. Written by 0x0167F0. (item 821) Trace: "
             + "boost_network_cells_trace.txt (corrections item 821).");
@@ -27104,42 +27088,36 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5EC8L, "rx514_counter",
             "[TRACED] u8: Message counter: low half of 0x514 byte 6. Written by 0x016FAA, 0x017758, 0x017798. "
             + "(item 821) Trace: boost_network_cells_trace.txt (corrections item 821).");
-        count += labelComment(0xFFFF5EC9L, "can_514_byte_0_5EC9",
-            "[TRACED] u8: byte 0 (from 0) of message 0x514, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x016FAA. (item 449) Trace: small_open_questions_trace.txt (corrections item "
-            + "449).");
-        count += labelComment(0xFFFF5ECAL, "can_514_byte_1_5ECA",
-            "[TRACED] u8: byte 1 (from 0) of message 0x514, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x016FAA. (item 449) Trace: small_open_questions_trace.txt (corrections item "
-            + "449).");
-        count += labelComment(0xFFFF5ECBL, "can_514_byte_2_5ECB",
-            "[TRACED] u8: byte 2 (from 0) of message 0x514, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x016FAA. (item 449) Trace: small_open_questions_trace.txt (corrections item "
-            + "449).");
-        count += labelComment(0xFFFF5ECCL, "can_514_byte_3_5ECC",
-            "[TRACED] u8: byte 3 (from 0) of message 0x514, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x016FAA. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5ECDL, "can_514_byte_4_5ECD",
-            "[TRACED] u8: byte 4 (from 0) of message 0x514, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x016FAA. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5ECEL, "can_514_byte_5_5ECE",
-            "[TRACED] u8: byte 5 (from 0) of message 0x514, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x016FAA. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5ECFL, "can_514_byte_6_5ECF",
-            "[TRACED] u8: byte 6 (from 0) of message 0x514, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x016FAA. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5ED0L, "can_514_byte_7_5ED0",
-            "[TRACED] u8: byte 7 (from 0) of message 0x514, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x016FAA. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5ED1L, "can_620_byte_0_5ED1",
-            "[TRACED] u8: byte 0 (from 0) of message 0x620, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x016FAA. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
+        count += labelComment(0xFFFF5EC9L, "rx514_byte0",
+            "[TRACED] u8: Byte 0 of received frame 0x514 (body unit): bits 7, 3, 1: cruise unit fitted "
+            + "[5EDC], and [5EDD] [5EDE]. (item 844) Trace: network_frame_byte_cells_trace.txt (corrections "
+            + "item 844).");
+        count += labelComment(0xFFFF5ECAL, "rx514_byte1",
+            "[TRACED] u8: Byte 1 of received frame 0x514 (body unit): five bits to [5EDF] to [5EE3]. (item "
+            + "844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5ECBL, "rx514_byte2",
+            "[TRACED] u8: Byte 2 of received frame 0x514 (body unit): temperature, x 0.5 - 40 to [5EC4]. "
+            + "(item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5ECCL, "rx514_byte3",
+            "[TRACED] u8: Byte 3 of received frame 0x514 (body unit): four bits to [5EE4] to [5EE7]. (item "
+            + "844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5ECDL, "rx514_byte4",
+            "[TRACED] u8: Byte 4 of received frame 0x514 (body unit): equipment bits, blower level, two low "
+            + "bits of the fuel sender. (item 844) Trace: network_frame_byte_cells_trace.txt (corrections item "
+            + "844).");
+        count += labelComment(0xFFFF5ECEL, "rx514_byte5",
+            "[TRACED] u8: Byte 5 of received frame 0x514 (body unit): fuel sender resistance, upper eight "
+            + "bits, [5EC0]. (item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5ECFL, "rx514_byte6",
+            "[TRACED] u8: Byte 6 of received frame 0x514 (body unit): bits 7 to 4, and the message counter "
+            + "[5EC8]. (item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5ED0L, "rx514_byte7",
+            "[TRACED] u8: Byte 7 of received frame 0x514 (body unit): bit 5 to [5EDB]. (item 844) Trace: "
+            + "network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5ED1L, "rx620_byte0",
+            "[TRACED] u8: Byte 0 of received frame 0x620 (body unit): bits 0 to 3: blower and three switches, "
+            + "[5EF3], [5EEC] to [5EEE]. (item 844) Trace: network_frame_byte_cells_trace.txt (corrections item "
+            + "844).");
         count += labelComment(0xFFFF5ED9L, "sidrive_switch_zero",
             "[TRACED] u8: Always 0: no SI-DRIVE switch is read. Written by 0x016FAA, 0x017758, 0x017798. "
             + "(item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
@@ -27346,34 +27324,32 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5F1CL, "rx_515_520_bytes",
             "[TRACED] u8 x 16, frames 0x515 and 0x520 as received; read only with [5F00] = 1. (item 420) "
             + "Trace: network_input_cells_trace.txt (corrections item 420).");
-        count += labelComment(0xFFFF5F1DL, "can_515_byte_1_5F1D",
-            "[TRACED] u8: byte 1 (from 0) of message 0x515, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017AB8. (item 449) Trace: small_open_questions_trace.txt (corrections item "
-            + "449).");
-        count += labelComment(0xFFFF5F1EL, "can_515_byte_2_5F1E",
-            "[TRACED] u8: byte 2 (from 0) of message 0x515, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017AB8. (item 449) Trace: small_open_questions_trace.txt (corrections item "
-            + "449).");
-        count += labelComment(0xFFFF5F21L, "can_515_byte_5_5F21",
-            "[TRACED] u8: byte 5 (from 0) of message 0x515, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017AB8. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5F24L, "can_520_byte_0_5F24",
-            "[TRACED] u8: byte 0 (from 0) of message 0x520, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017AB8. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5F25L, "can_520_byte_1_5F25",
-            "[TRACED] u8: byte 1 (from 0) of message 0x520, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017AB8. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5F26L, "can_520_byte_2_5F26",
-            "[TRACED] u8: byte 2 (from 0) of message 0x520, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017AB8. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5F28L, "can_520_byte_4_5F28",
-            "[TRACED] u8: byte 4 (from 0) of message 0x520, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017AB8. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
+        count += labelComment(0xFFFF5F1DL, "rx515_byte1",
+            "[TRACED] u8: Byte 1 of received frame 0x515 (distance-keeping cruise unit): low half of the "
+            + "speed asked for [5F30]. (item 844) Trace: network_frame_byte_cells_trace.txt (corrections item "
+            + "844).");
+        count += labelComment(0xFFFF5F1EL, "rx515_byte2",
+            "[TRACED] u8: Byte 2 of received frame 0x515 (distance-keeping cruise unit): high half of the "
+            + "speed asked for [5F30]. (item 844) Trace: network_frame_byte_cells_trace.txt (corrections item "
+            + "844).");
+        count += labelComment(0xFFFF5F21L, "rx515_byte5",
+            "[TRACED] u8: Byte 5 of received frame 0x515 (distance-keeping cruise unit): four request bits "
+            + "[5F3D] to [5F40]. (item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5F24L, "rx520_byte0",
+            "[TRACED] u8: Byte 0 of received frame 0x520 (distance-keeping cruise unit): bit 0 to [5F45], "
+            + "upper half the message counter [5F3C]. (item 844) Trace: network_frame_byte_cells_trace.txt "
+            + "(corrections item 844).");
+        count += labelComment(0xFFFF5F25L, "rx520_byte1",
+            "[TRACED] u8: Byte 1 of received frame 0x520 (distance-keeping cruise unit): low half of the "
+            + "second speed [5F34]. (item 844) Trace: network_frame_byte_cells_trace.txt (corrections item "
+            + "844).");
+        count += labelComment(0xFFFF5F26L, "rx520_byte2",
+            "[TRACED] u8: Byte 2 of received frame 0x520 (distance-keeping cruise unit): high half of the "
+            + "second speed [5F34]. (item 844) Trace: network_frame_byte_cells_trace.txt (corrections item "
+            + "844).");
+        count += labelComment(0xFFFF5F28L, "rx520_byte4",
+            "[TRACED] u8: Byte 4 of received frame 0x520 (distance-keeping cruise unit): four request bits "
+            + "[5F41] to [5F44]. (item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
         count += labelComment(0xFFFF5F2CL, "distance_unit_strength",
             "[UNVERIFIED] f32: Strength asked for by the distance unit. 0 when it is silent. Written by 0x017AB8, "
             + "0x017D3C, 0x017DBE. (item 835) Trace: boost_network_helper_cells_trace.txt (corrections item "
@@ -27472,83 +27448,68 @@ public class ImportAE5L600L extends GhidraScript {
             + "is lost. Written by 0x017F1C, 0x018348. (item 836) Trace: cruise_sensor_helper_cells_trace.txt "
             + "(corrections item 836).");
         count += labelComment(0xFFFF5F68L, "brake_unit_speed_2_raw",
-            "[UNVERIFIED] f32: The second of these speeds, before the factor. Written by 0x017F1C, 0x018348. "
+            "[CITED] f32: The second of these speeds, before the factor. Written by 0x017F1C, 0x018348. "
             + "(item 836) Trace: cruise_sensor_helper_cells_trace.txt (corrections item 836).");
         count += labelComment(0xFFFF5F6CL, "brake_unit_speed_3_raw",
-            "[UNVERIFIED] f32: The third. Written by 0x017F1C, 0x018348. (item 836) Trace: "
+            "[CITED] f32: The third. Written by 0x017F1C, 0x018348. (item 836) Trace: "
             + "cruise_sensor_helper_cells_trace.txt (corrections item 836).");
         count += labelComment(0xFFFF5F70L, "brake_unit_speed_4_raw",
-            "[UNVERIFIED] f32: The fourth. Written by 0x017F1C, 0x018348. (item 836) Trace: "
+            "[CITED] f32: The fourth. Written by 0x017F1C, 0x018348. (item 836) Trace: "
             + "cruise_sensor_helper_cells_trace.txt (corrections item 836).");
         count += labelComment(0xFFFF5F74L, "brake_unit_speed_5_raw",
-            "[UNVERIFIED] f32: The fifth. Written by 0x017F1C, 0x018348. (item 836) Trace: "
+            "[CITED] f32: The fifth. Written by 0x017F1C, 0x018348. (item 836) Trace: "
             + "cruise_sensor_helper_cells_trace.txt (corrections item 836).");
         count += labelComment(0xFFFF5F78L, "rx501_counter",
             "[TRACED] u8: Message counter of frame 0x501 (brake unit). Written by 0x017F1C, 0x018348. (item "
             + "821) Trace: boost_network_cells_trace.txt (corrections item 821).");
-        count += labelComment(0xFFFF5F7BL, "mailbox_write_alternate_elem_5F7B",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x00FDEC; used "
-            + "by 0x017F1C. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF5F7CL, "can_501_byte_3_5F7C",
-            "[TRACED] u8: byte 3 (from 0) of message 0x501, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017F1C. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5F7DL, "can_501_byte_4_5F7D",
-            "[TRACED] u8: byte 4 (from 0) of message 0x501, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017F1C. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5F7EL, "can_501_byte_5_5F7E",
-            "[TRACED] u8: byte 5 (from 0) of message 0x501, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017F1C. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5F82L, "can_512_byte_1_5F82",
-            "[TRACED] u8: byte 1 (from 0) of message 0x512, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017F1C. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5F83L, "can_512_byte_2_5F83",
-            "[TRACED] u8: byte 2 (from 0) of message 0x512, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017F1C. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5F84L, "can_512_byte_3_5F84",
-            "[TRACED] u8: byte 3 (from 0) of message 0x512, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017F1C. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5F85L, "can_512_byte_4_5F85",
-            "[TRACED] u8: byte 4 (from 0) of message 0x512, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017F1C. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5F89L, "can_513_byte_0_5F89",
-            "[TRACED] u8: byte 0 (from 0) of message 0x513, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017F1C. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5F8AL, "can_513_byte_1_5F8A",
-            "[TRACED] u8: byte 1 (from 0) of message 0x513, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017F1C. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5F8BL, "can_513_byte_2_5F8B",
-            "[TRACED] u8: byte 2 (from 0) of message 0x513, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017F1C. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5F8CL, "can_513_byte_3_5F8C",
-            "[TRACED] u8: byte 3 (from 0) of message 0x513, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017F1C. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5F8DL, "can_513_byte_4_5F8D",
-            "[TRACED] u8: byte 4 (from 0) of message 0x513, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017F1C. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5F8EL, "can_513_byte_5_5F8E",
-            "[TRACED] u8: byte 5 (from 0) of message 0x513, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017F1C. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5F8FL, "can_513_byte_6_5F8F",
-            "[TRACED] u8: byte 6 (from 0) of message 0x513, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017F1C. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF5F90L, "can_513_byte_7_5F90",
-            "[TRACED] u8: byte 7 (from 0) of message 0x513, put there by the receive routine 0x005EA4 (table "
-            + "0x063690); used by 0x017F1C. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
+        count += labelComment(0xFFFF5F7BL, "rx501_byte2",
+            "[TRACED] u8: Byte 2 of received frame 0x501 (brake unit): torque request, x 1.6 to [5F5C]. (item "
+            + "844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5F7CL, "rx501_byte3",
+            "[TRACED] u8: Byte 3 of received frame 0x501 (brake unit): torque target, x 1.6 to [5F60]. (item "
+            + "844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5F7DL, "rx501_byte4",
+            "[TRACED] u8: Byte 4 of received frame 0x501 (brake unit): three request bits [5F92] to [5F94]. "
+            + "(item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5F7EL, "rx501_byte5",
+            "[TRACED] u8: Byte 5 of received frame 0x501 (brake unit): message counter [5F78]. (item 844) "
+            + "Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5F82L, "rx512_byte1",
+            "[TRACED] u8: Byte 1 of received frame 0x512 (brake unit): six state bits [5F95] to [5F9A]. (item "
+            + "844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5F83L, "rx512_byte2",
+            "[TRACED] u8: Byte 2 of received frame 0x512 (brake unit): low half of the car speed [5F64]. "
+            + "(item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5F84L, "rx512_byte3",
+            "[TRACED] u8: Byte 3 of received frame 0x512 (brake unit): high half of the car speed [5F64]. "
+            + "(item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5F85L, "rx512_byte4",
+            "[TRACED] u8: Byte 4 of received frame 0x512 (brake unit): four state bits [5F9B] to [5F9E]. "
+            + "(item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5F89L, "rx513_byte0",
+            "[TRACED] u8: Byte 0 of received frame 0x513 (brake unit): low half of wheel speed 1, [5F68]. "
+            + "(item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5F8AL, "rx513_byte1",
+            "[TRACED] u8: Byte 1 of received frame 0x513 (brake unit): high half of wheel speed 1, [5F68]. "
+            + "(item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5F8BL, "rx513_byte2",
+            "[TRACED] u8: Byte 2 of received frame 0x513 (brake unit): low half of wheel speed 2, [5F6C]. "
+            + "(item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5F8CL, "rx513_byte3",
+            "[TRACED] u8: Byte 3 of received frame 0x513 (brake unit): high half of wheel speed 2, [5F6C]. "
+            + "(item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5F8DL, "rx513_byte4",
+            "[TRACED] u8: Byte 4 of received frame 0x513 (brake unit): low half of wheel speed 3, [5F70]. "
+            + "(item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5F8EL, "rx513_byte5",
+            "[TRACED] u8: Byte 5 of received frame 0x513 (brake unit): high half of wheel speed 3, [5F70]. "
+            + "(item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5F8FL, "rx513_byte6",
+            "[TRACED] u8: Byte 6 of received frame 0x513 (brake unit): low half of wheel speed 4, [5F74]. "
+            + "(item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+        count += labelComment(0xFFFF5F90L, "rx513_byte7",
+            "[TRACED] u8: Byte 7 of received frame 0x513 (brake unit): high half of wheel speed 4, [5F74]. "
+            + "(item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
         count += labelComment(0xFFFF5F91L, "rx_501_seen",
             "[TRACED] u8 1 = frame 0x501 has arrived. (item 420) Trace: network_input_cells_trace.txt "
             + "(corrections item 420).");
