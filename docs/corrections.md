@@ -16548,3 +16548,21 @@ Trace: `disassembly/analysis/stuck_switch_trace.txt`. Script: `scripts/trace/stu
 * **How to see it:** bytes `0xFFFF65C0` (neutral), `0xFFFF65D0` (clutch) and `0xFFFF5FC4` (brake) in a log. One look at each settles it.
 * **The driver** would notice cruise control that refuses, or with the neutral switch a car that slows harder off the pedal (inferred from the plate).
 * **Code:** P0851 or P0852 for the neutral switch after three trips.
+
+---
+
+## 725. With one dead cylinder the program enriches the other three by up to 35 % and learns it; it never switches the dead injector off and keeps full boost — **ANSWERS plan row 530; USES items 322, 325 and 328; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/one_cylinder_missing_trace.txt`. Script: `scripts/trace/one_cylinder_missing.py`.
+
+| | AFC | AFL | Lambda in the good cylinders |
+|---|---|---|---|
+| after 5 s | +25 % (limit) | +1 % | 0.76 to 0.79 |
+| after 60 s | +17 to +24 % | +11 % | 0.73 to 0.74 |
+| after 120 s | +6 to +13 % | +22 % | 0.73 to 0.74 |
+| full pedal after that (learned at 43 g/s) | 0 | +22 % | 0.67, normally 0.81 |
+
+* **In a log:** AFC at +25 % that comes within seconds, together with a rough engine, is a missing cylinder, not a wrong airflow curve. Bytes `0xFFFF9FD1` to `0xFFFF9FD4` name the cylinder.
+* **Stop driving it hard:** the program keeps boost, and keeps feeding a cylinder that has no spark.
+* **After the repair** clear the learned fuel, or the first pulls are about 20 % rich.
+* **Codes:** misfire and P0171 follow by items 322 and 328; not seen in this run.
