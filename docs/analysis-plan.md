@@ -1039,9 +1039,9 @@ the journal on another model. About 3 hours.
 | 1299 | ✓ **Do the checks of batch 105 pass together?** — done 2027-01-02 (batch 105) | `scripts/trace/run_checks.py` | item 1299: 5 scripts pass |
 | 1284 | ✓ **Does the clutch slip under load?** — done 2027-01-02 (batch 104) | all logs of 2026: rpm per mph at high and low load, 3rd to 5th gear | item 1284: no: 0.4 % at most, no trend |
 | 1285 | ✓ **Does the turbo come up as fast as it did?** — done 2027-01-02 (batch 104) | presses over 40 % pedal from 2200 to 3600 rpm, by tune group | item 1285: the same in August as in May; too few presses since November |
-| 1286 | **How long does the engine take to warm up?** (batch 104) | every start under 80 F coolant | minutes, fuel and miles to 175 F |
-| 1287 | **Why did the warm-up of 12-31 take 21 minutes?** (batch 104) | coolant every two minutes against other cold starts | thermostat, heater or idling |
-| 1288 | **Is it better to idle or to drive off?** (batch 104) | the starts of row 1286 | minutes, fuel, and what the tune does meanwhile |
+| 1286 | ✓ **How long does the engine take to warm up?** — done 2027-01-02 (batch 104) | every start under 80 F coolant | item 1286: about 8 minutes idling, 4 driving |
+| 1287 | ✓ **Why did the warm-up of 12-31 take 21 minutes?** — done 2027-01-02 (batch 104) | coolant every two minutes against other cold starts | item 1286: it idled in 36 F air; no sign of a bad thermostat on the road |
+| 1288 | ✓ **Is it better to idle or to drive off?** — done 2027-01-02 (batch 104) | the starts of row 1286 | item 1286: drive off gently: twice as fast |
 | 1289 | **Do the results pages name the health of the car?** (batch 104) | `docs/findings-for-the-tune.md` | one line |
 | 1290 | **Do the four lines still fit together?** (batch 104) | `scripts/check_lines.py` | clashes, or none |
 | 1291 | **Do the checks of batch 104 pass together?** (batch 104) | `scripts/trace/run_checks.py` | one line that says what was run and passed |

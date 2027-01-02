@@ -17465,3 +17465,13 @@ Trace: `disassembly/analysis/spool_by_tune_trace.txt`. Checks: `scripts/trace/sp
 * **August against May:** −0.1 psi after 1 s (−0.6 to +0.4), 31 presses at like gear, rpm, pedal and air.
 * **Since November:** five presses, not enough.
 * **To decide it:** a few 3rd gear pulls from 2500 rpm.
+
+---
+
+## 1286. Warm-up to 175 F takes about 8 minutes idling and 4 driving; 12-31 took 21 because it idled in 36 F air and stuck near 160 F, with no sign of a bad thermostat on the road — **CAR LOGS; ANSWERS plan rows 1286, 1287 and 1288; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/warm_up_trace.txt`. Checks: `scripts/trace/warm_up.py` (2, all PASS).
+
+* **Idling:** about 8 minutes and 220 g of fuel to 175 °F. **Driving:** 4 minutes, 317 g, 1.4 miles.
+* **12-31:** 21 minutes, 94 % standing in 36 °F air; stuck near 160 °F, then 174 °F within two minutes of driving. 180 °F on the road, so no sign of a stuck thermostat. Heater on full is the likely cause, not proven.
+* **Drive off gently:** the mixture goes lean in load rises on a cold engine (item 1238).
