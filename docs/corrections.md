@@ -16892,3 +16892,14 @@ Trace: `disassembly/analysis/june_leak_in_logs_trace.txt`. Script: `scripts/trac
 * **The two leaks between turbo and throttle** (sealed on 13 June) left no mark in the trims, as item 739 says.
 * **Inferred:** the path was the PCV, and its vapour made the idle rich. Your notes call it a lean leak; the trims say the opposite.
 * **Watch:** throttle under 2 % at warm idle means air past the throttle. `docs/health-check.md` has the line.
+
+---
+
+## 745. From May to December load at the same pressure only followed the weather; no slow drift of the airflow sensor — **ANSWERS plan row 550; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/load_by_month_trace.txt`. Script: `scripts/trace/leak_in_logs.py load`.
+
+* **Cold air gives more load at the same pressure,** but only a third of what density alone would give: 34 °F against 84 °F about 3.5 %.
+* **After that correction** every drive is within 2 % of the others, except 13 and 15 June (+3 %), the days of the PCV leak (item 744).
+* **So the airflow sensor has not drifted** by more than about 2 % in seven months. A dirty one would read low.
+* **For comparing two revisions:** correct load for intake air, or a 50 °F colder day looks like 3 to 4 % more air.
