@@ -16105,3 +16105,16 @@ Trace: `disassembly/analysis/airflow_dent_trace.txt`. Checks: `scripts/trace/air
 * **Same rpm (1400 to 2600):** correction −2 to −3 % at 6.4 to 7.6 g/s, +1 to +2.5 % at 8.1 to 10 g/s. Seven of seven days jump the same way.
 * **Standing** at 6.4 g/s reads −6.2 %: not a curve matter.
 * **Option, not a need:** 6.44 −2 %, 7.58 −3 %, 8.11 +1 %, and 9.27, 9.96, 11.89, 14.26 +2 to +3 %. Tried on the other half of the logs, the spread fell from about 2.0 to 1.1 %.
+
+---
+
+## 943. The fuel supply keeps up: fuel per ms of injector time is the same within 1 % from 20 to over 90 % duty, from 16 to 36 psi absolute, late in long pulls, and from May to December within 1.8 % — **CAR LOGS; ANSWERS plan row 743; ADDS to items 324 and 535; HEALTH CHECK, can be repeated; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/fuel_keeps_up_trace.txt`. Checks: `scripts/trace/fuel_keeps_up.py` (5, all PASS).
+
+* **By duty:** −1.0 % over 70 % duty; curve bumps alone make 4 %.
+* **By boost:** within 0.9 % from 16 to 36 psi absolute.
+* **In long pulls:** no fall after 5 s or 8 s.
+* **May to December:** within 1.8 %.
+* **Each test was proven** by taking 5 to 6 % of the fuel away in the data: all then fail.
+* **Limits:** 156 rows over 90 % duty; a fuel loss and an airflow curve error look the same at the very top.
