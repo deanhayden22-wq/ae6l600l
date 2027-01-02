@@ -16635,3 +16635,15 @@ Trace: `disassembly/analysis/mid_pedal_19g_trace.txt`. Checks: `scripts/trace/mi
 * **When:** mostly 0.5 to 2 s after the press, while boost rises. **How bad:** single steps of 1.4°, none grew.
 * **20.19g makes the same moment harder twice:** more plate and half the tip-in timing pull. Look here first after the first drive; `check_19g.py` prints it.
 * **If it rises clearly:** put the 31 pedal cells back first.
+
+---
+
+## 988. The radiator fans of 20.19g will shut off at a warm idle: with the fan on the coolant falls 10.8 F a minute at 190 and would stop only at 181 F; about 0.6 minutes on and 0.6 off — **CAR LOGS; ANSWERS plan row 790; FORECAST FOR 20.19g; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/fans_19g_trace.txt`. Checks: `scripts/trace/fans_19g.py` (5, all PASS).
+
+* **Fall with the fan on:** 21.6 °F a minute at 203, 12 at 196, 10.8 at 190. It would stop at 181, 9 below the new limit.
+* **Seen standing:** 25 falls below 192 °F.
+* **One round:** 0.6 minutes on, 0.6 off (now 0.4 and 0.6).
+* **If the fans never stop** at a warm idle with the A/C off after the flash, look for another cause than the limits.
+* **Not in the logs:** the A/C switch, and very hot days.
