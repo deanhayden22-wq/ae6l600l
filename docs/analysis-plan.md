@@ -971,7 +971,7 @@ the journal on another model. About 3 hours.
 | 959 | ✓ **The rest of air conditioning, network, cruise and pedal code read blind** — done 2027-01-02 (batch 102) | the 27 functions over 100 instructions in `0x010000` to `0x01FFFF` not drawn yet | item 1158: rows 959 and 960: 47 of 71 agree, 5 wrong, 19 thin; AFR stuck at 14.70 while driving can be a front sensor code |
 | 960 | ✓ **The same area, functions of 60 to 100 instructions** — done 2027-01-02 (batch 102) | 44 functions in `0x010000` to `0x01FFFF` | item 1158, together with row 959 |
 | 961 | **The "over / under" statements that were not reached** (batch 102) | `docs/constants/`: 275 of 1,249 statements of item 1146 | they sit behind a sum, a counter step or a helper. Are their directions right too? |
-| 962 | **The fault test points that are still only read** (batch 102) | item 1145: `0x068F62`, `0x07BF3C`, `0x0693EC`, `0x06CE8A`, `0x07B2D2` and cell `[A188]` | a reader's claim is not proof. Do they hold when the code runs? |
+| 962 | ✓ **The fault test points that are still only read** — done 2027-01-02 (batch 102) | item 1145: `0x068F62`, `0x07BF3C`, `0x0693EC`, `0x06CE8A`, `0x07B2D2` and cell `[A188]` | item 1159: five of six points ran and hold; cruise stays off after eight bad stops in one run only if the silent brake contact never moves once |
 | 963 | **The small sensor and output functions read blind** (batch 102) | 20 functions of 60 to 100 instructions in `0x020000` to `0x02DFFF` and 32 over 60 in `0x058000` to `0x060FFF` | as row 956 |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the

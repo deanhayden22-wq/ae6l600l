@@ -9986,7 +9986,7 @@ Named 5 functions and 1 cell (cluster `maf_voltage_check`). Nothing here needs a
 `disassembly/analysis/pedal_and_brake_checks_trace.txt`; `scripts/trace/emu_pedal_and_brake_checks.py` (all PASS). Same in stock, 20.19c and 20.19e.
 
 * **Brake contacts** (`0x06CE8A`): after 40 km/h, a stop with one of `[5FC4]` / `[5FC5]` on and the other off for 5 s is a bad stop. Eight of them set kept
-  byte `[24A4]`, which keeps cruise control's main switch off until the next normal key-off (item 280). No trouble code was found for it. That these two are the brake contacts is inferred.
+  byte `[24A4]` (all in one run, and the contact that stayed off must not move once, item 1159), which keeps cruise control's main switch off until the next normal key-off (item 280). No trouble code was found for it. That these two are the brake contacts is inferred.
 * **P2138** (`0x06C4A2`): the two pedal sensors, each less its rest value, differ by more than 1.47 (closed) to 3.12 (open) for 120 ms.
 * Neither touches fuel or timing.
 
@@ -17043,3 +17043,14 @@ Trace: `disassembly/analysis/blind_cruise_network_trace.txt`. Checks: `scripts/t
 * **`[217C]`** is the coolant at the last key-off (corrects item 338, agrees with item 201).
 * **Kept upper throttle stop `[2138]`** can go above 105.616; **`[5BE4]`** is a level, not a pulse; the cruise main switch counts from the 4th pass.
 * **47 of 71** functions agree, 19 were thin. Nothing in the tune moves.
+
+---
+
+## 1159. Five fault-test points that were only read now ran and hold: the brake contact check needs eight bad stops in one run — **CLOSES the open points of item 1145; EMULATION; ANSWERS plan row 962; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/faults_read_points_trace.txt`. Checks: `scripts/trace/faults_read_points.py`.
+
+* **Brake contacts (`0x06CE8A`):** eight bad stops in one run set `[24A4]` and keep cruise off, but only if the silent contact never moves. A brake switch that fails now and then is not found.
+* **Front sensor test:** 7.5 s on, 7.5 s off, by itself.
+* **Crank learning, falling and rising time, coil test:** all three hold as read.
+* Not run: `[A188]`. No tune number is involved.

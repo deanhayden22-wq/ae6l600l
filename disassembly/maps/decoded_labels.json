@@ -29682,10 +29682,10 @@
    "address": "0x0693EC",
    "kind": "function",
    "name": "front_o2_test_gate",
-   "comment": "[94B1] := 1 when every condition of the front-sensor test has held long enough; 0 as soon as one fails. (item 254)",
-   "trace": "disassembly/analysis/front_sensor_test_trace.txt",
-   "item": 254,
-   "cluster": "front_sensor_test",
+   "comment": "[94B1] := 1 when every condition of the front-sensor test has held long enough; 0 as soon as one fails, and by itself after 7.5 s on, for 7.5 s. (items 254, 1159) (item 1159)",
+   "trace": "disassembly/analysis/faults_read_points_trace.txt",
+   "item": 1159,
+   "cluster": "faults_read_points",
    "decoded_name": "front_o2_test_gate"
   },
   {
@@ -30872,10 +30872,10 @@
    "address": "0x06CE8A",
    "kind": "function",
    "name": "brake_contact_counters",
-   "comment": "Edges of [5FC4] and [5FC5]; 8 bad stops (or bad drives) store [24A4]. (item 272)",
-   "trace": "disassembly/analysis/pedal_and_brake_checks_trace.txt",
-   "item": 272,
-   "cluster": "pedal_and_brake_checks",
+   "comment": "Edges of [5FC4] and [5FC5]; a stop after 40 km/h with one on and the other off for 5 s is a bad stop; 8 in one run, with the silent contact never moving, store [24A4]. (items 272, 1159) (item 1159)",
+   "trace": "disassembly/analysis/faults_read_points_trace.txt",
+   "item": 1159,
+   "cluster": "faults_read_points",
    "decoded_name": "brake_contact_counters"
   },
   {
@@ -31072,10 +31072,10 @@
    "address": "0x068F62",
    "kind": "function",
    "name": "o2mon_rise_fall_time_compare",
-   "comment": "Sums rising time [9482] and falling time [9476] of the front sensor between crossings of the target and compares them. (item 1145)",
-   "trace": "disassembly/analysis/blind_faults_trace.txt",
-   "item": 1145,
-   "cluster": "blind_faults",
+   "comment": "Sums rising time [9482] and falling time [9476] of the front sensor over stretches of 500 to 37500 passes; [93D4] = falling share. (items 1145, 1159) (item 1159)",
+   "trace": "disassembly/analysis/faults_read_points_trace.txt",
+   "item": 1159,
+   "cluster": "faults_read_points",
    "decoded_name": "o2mon_rise_fall_time_compare"
   },
   {
@@ -39492,10 +39492,10 @@
    "address": "0x07BF3C",
    "kind": "function",
    "name": "misfire_test_coil_pattern",
-   "comment": "Per firing (r4 = cylinder index): with a bit set in [A157], sets the coil stop bit [A182]..[A185] of that cylinder for one firing every [2BFA] passes, [2BFE] passes long. All settings 0: does nothing. (item 325)",
-   "trace": "disassembly/analysis/cylinder_test_output_trace.txt",
-   "item": 325,
-   "cluster": "cylinder_test_output",
+   "comment": "Per firing (r4 = cylinder index): with a bit set in [A157], stops a coil for one firing in every [2BFA]: first the asked cylinder, then whichever is next. All settings 0: does nothing. (items 325, 1159) (item 1159)",
+   "trace": "disassembly/analysis/faults_read_points_trace.txt",
+   "item": 1159,
+   "cluster": "faults_read_points",
    "decoded_name": "misfire_test_coil_pattern"
   },
   {
@@ -44162,10 +44162,10 @@
    "address": "0x07B2D2",
    "kind": "function",
    "name": "misfire_learn_share_rows",
-   "comment": "Copies the light load cells for 700, 1000 and 1500 rpm into the next two load rows (mask 0x0C4770 = 7). (item 341)",
-   "trace": "disassembly/analysis/misfire_learned_cells_trace.txt",
-   "item": 341,
-   "cluster": "misfire_learned_cells",
+   "comment": "Overwrites the next two load rows with the light load row in the columns 700, 1000 and 1500 rpm (mask 0x0C4770 = 7). (items 341, 1159) (item 1159)",
+   "trace": "disassembly/analysis/faults_read_points_trace.txt",
+   "item": 1159,
+   "cluster": "faults_read_points",
    "decoded_name": "misfire_learn_share_rows"
   },
   {
