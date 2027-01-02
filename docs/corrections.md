@@ -16095,3 +16095,16 @@ Trace: `disassembly/analysis/routines_without_work_trace.txt`. Emulation: `scrip
 - **Fault questions:** the learned fuel (`0x034778`), the idle air learning (`0x052644`) and the purge valve (`0x0268AE`) each ask one or more questions that are always answered with no. So those questions cannot stop them on this car.
 - **`0x021DAE`** is asked by the after-start fuel (`0x036D14`) and is always 0, so the part that depends on it is never used.
 - **Lever:** none.
+
+---
+
+## 861. 143 small test routines named after the question they answer (row 661)
+
+Trace: `disassembly/analysis/small_question_routines_trace.txt`. Emulation: `scripts/trace/emu_small_question_routines.py` (4 checks, all PASS).
+
+- **Options that are off:** ROM byte `0x0C303A` is 0 in every bin. Its bits ask about knock steps, knock permit, idle learning, closed loop, purge and transient fuel. The code for the other answer is there but never runs.
+- **Never set:** bit 6 of `[6A29]` (purge).
+- **Asked by nobody:** among others the speed limit, overrun cut and cold engine questions. The state itself is still used, read straight from its cell.
+- **Scan tool tests:** the seven settings drive one output per bit, most of them only with the engine stopped; see `docs/ssm-writable-settings.md`. The names of the air valves, fan and compressor are inferred there.
+- **Anti-theft:** six of the routines belong to that code. Their names say so and nothing more.
+- **Lever:** none.

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 03:08",
+ "generated": "2027-01-02 03:14",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 658
+  "disassembly_corpus_files": 659
  },
  "taxonomy": [
   {
@@ -66938,7 +66938,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "18 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/code_names_trace.txt ..."
+     "detail": "19 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/code_names_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -69642,7 +69642,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "30 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/cruise_sensor_helper_cells_trace.txt ..."
+     "detail": "31 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/cruise_sensor_helper_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -71498,7 +71498,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/cl_target_to_fuel_trace.txt, disassembly/analysis/factory_frame_and_open_points_trace.txt ..."
+     "detail": "10 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/cl_target_to_fuel_trace.txt, disassembly/analysis/factory_frame_and_open_points_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -76998,7 +76998,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/fuel_knock_cells_trace.txt, disassembly/analysis/launch_closure_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/fuel_knock_cells_trace.txt, disassembly/analysis/launch_closure_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -86586,7 +86586,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/cam_cruise_cells_trace.txt, disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/idle_speed_trace.txt ..."
+     "detail": "11 file(s): disassembly/analysis/cam_cruise_cells_trace.txt, disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/idle_speed_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -101655,7 +101655,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/hole9_afl_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/hole9_afl_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

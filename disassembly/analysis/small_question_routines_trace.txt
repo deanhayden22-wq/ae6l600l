@@ -1,0 +1,77 @@
+====================================================================================================================
+Item 861 (plan row 661). 143 small routines that test one state.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 77 row 661, corrections item 861)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : each meaning written as a rule and compared with the ROM routine on random inputs,
+                 scripts/trace/emu_small_question_routines.py (all PASS); fn_dump listings.
+Builds on      : items 111, 234, 421, 455 and 805
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+Each name is now the question itself, such as `is_manual_gearbox` or `is_rev_limit_cut_on`. The scan tool tests carry the name of the output they drive. 7 questions are about options that this ROM has switched off in one byte, so they always answer no. A kept-value check answers 1 when a value does not fit its inverse, which happens after a dead battery. None of them holds a number that can be tuned.
+
+====================================================================================================================
+THE 0 CELLS
+====================================================================================================================
+Evidence: a letter and number = the check of that name in the script (OBSERVED).  "bytes" = read from the instructions, not run (OBSERVED in the code).
+"inferred" = the value is observed, the purpose is a conclusion.
+
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+; function 0x022CF4..0x022CFE  5 instructions  rom AE5L600L 20g rev 20.19c.bin
+022CF4: D60C  mov.l @(0x022D28),r6          ; = 0xFFFF65C5 RAM
+022CF6: 6060  mov.b @r6,r0
+022CF8: 8801  cmp/eq #1,r0
+022CFA: 000B  rts
+022CFC: 0029  movt r0
+;   pool 0x022D28: .long 0xFFFF65C5  RAM
+
+; function 0x0278DE..0x0278EA  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+0278DE: D60D  mov.l @(0x027914),r6          ; = 0xFFFF6A29 RAM
+0278E0: 6060  mov.b @r6,r0
+0278E2: C840  tst #64,r0
+0278E4: 0029  movt r0
+0278E6: 000B  rts
+0278E8: CA01  xor #1,r0
+;   pool 0x027914: .long 0xFFFF6A29  RAM
+
+; function 0x01CF46..0x01CF52  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+01CF46: D60D  mov.l @(0x01CF7C),r6          ; = 0xFFFF61F4 RAM
+01CF48: 6060  mov.b @r6,r0
+01CF4A: C808  tst #8,r0
+01CF4C: 0029  movt r0
+01CF4E: 000B  rts
+01CF50: CA01  xor #1,r0
+;   pool 0x01CF7C: .long 0xFFFF61F4  RAM
+
+; function 0x05EB32..0x05EB3E  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EB32: D61D  mov.l @(0x05EBA8),r6          ; = 0xFFFF8F22 RAM
+05EB34: 6060  mov.b @r6,r0
+05EB36: C820  tst #32,r0
+05EB38: 0029  movt r0
+05EB3A: 000B  rts
+05EB3C: CA01  xor #1,r0
+;   pool 0x05EBA8: .long 0xFFFF8F22  RAM
+
+; function 0x03B76E..0x03B778  5 instructions  rom AE5L600L 20g rev 20.19c.bin
+03B76E: D60F  mov.l @(0x03B7AC),r6          ; = 0xFFFF7CB8 RAM
+03B770: 6060  mov.b @r6,r0
+03B772: 8801  cmp/eq #1,r0
+03B774: 000B  rts
+03B776: 0029  movt r0
+;   pool 0x03B7AC: .long 0xFFFF7CB8  RAM
+
+; function 0x0584D2..0x0584DC  5 instructions  rom AE5L600L 20g rev 20.19c.bin
+0584D2: D624  mov.l @(0x058564),r6          ; = 0xFFFFAE0A RAM
+0584D4: 6060  mov.b @r6,r0
+0584D6: 8801  cmp/eq #1,r0
+0584D8: 000B  rts
+0584DA: 0029  movt r0
+;   pool 0x058564: .long 0xFFFFAE0A  RAM

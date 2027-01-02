@@ -4279,72 +4279,72 @@
   {
    "address": "0x01CF22",
    "kind": "function",
-   "name": "test_61F4_m40",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF61F4 M=0x40 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_61F4_m40"
+   "name": "option_bit_6_knock_step",
+   "comment": "Bit 6 of [61F4], a copy of ROM byte 0x0C303A = 0: always 0 here. For knock retard steps (0x04438C). (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "option_bit_6_knock_step"
   },
   {
    "address": "0x01CF2E",
    "kind": "function",
-   "name": "test_61F4_m20",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF61F4 M=0x20 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_61F4_m20"
+   "name": "option_bit_5_knock_enable",
+   "comment": "Bit 5 of [61F4], a copy of ROM byte 0x0C303A = 0: always 0 here. For knock control permit (0x0448F4). (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "option_bit_5_knock_enable"
   },
   {
    "address": "0x01CF3A",
    "kind": "function",
-   "name": "test_61F4_m10",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF61F4 M=0x10 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_61F4_m10"
+   "name": "option_bit_4_idle_learning",
+   "comment": "Bit 4 of [61F4], a copy of ROM byte 0x0C303A = 0: always 0 here. For idle air learning (0x052644). (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "option_bit_4_idle_learning"
   },
   {
    "address": "0x01CF46",
    "kind": "function",
-   "name": "test_61F4_m08",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF61F4 M=0x08 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_61F4_m08"
+   "name": "option_bit_3_closed_loop",
+   "comment": "Bit 3 of [61F4], a copy of ROM byte 0x0C303A = 0: always 0 here. For closed loop permission (0x03161E). (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "option_bit_3_closed_loop"
   },
   {
    "address": "0x01CF52",
    "kind": "function",
-   "name": "test_61F4_m04",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF61F4 M=0x04 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_61F4_m04"
+   "name": "option_bit_2_purge",
+   "comment": "Bit 2 of [61F4], a copy of ROM byte 0x0C303A = 0: always 0 here. For purge valve and its fuel part. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "option_bit_2_purge"
   },
   {
    "address": "0x01CF5E",
    "kind": "function",
-   "name": "test_61F4_m02",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF61F4 M=0x02 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_61F4_m02"
+   "name": "option_bit_1_transient_fuel",
+   "comment": "Bit 1 of [61F4], a copy of ROM byte 0x0C303A = 0: always 0 here. For transient fuel (0x030C38). (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "option_bit_1_transient_fuel"
   },
   {
    "address": "0x01CF6A",
    "kind": "function",
-   "name": "test_61F4_m01",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF61F4 M=0x01 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_61F4_m01"
+   "name": "option_bit_0_unused",
+   "comment": "Bit 0 of [61F4], a copy of ROM byte 0x0C303A = 0: always 0 here. For nothing. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "option_bit_0_unused"
   },
   {
    "address": "0x01D51C",
@@ -4359,12 +4359,12 @@
   {
    "address": "0x01DA98",
    "kind": "function",
-   "name": "gate_6250_block_init",
-   "comment": "Init, no input, no condition: bytes [6252] = [6253] = [6254] = [6255] = [6259] = 1; word [6250] = word [0x0C3078] = 3.",
-   "trace": "disassembly/analysis/tipin_gate_trace.txt",
-   "item": 125,
-   "cluster": "tipin_gate",
-   "decoded_name": "gate_6250_block_init"
+   "name": "throttle_closed_override_start",
+   "comment": "Init, no input, no condition: bytes [6252] = [6253] = [6254] = [6255] = [6259] = 1; word [6250] = word [0x0C3078] = 3. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "throttle_closed_override_start"
   },
   {
    "address": "0x01DAAE",
@@ -4379,12 +4379,12 @@
   {
    "address": "0x01DC28",
    "kind": "function",
-   "name": "kept_records_20F4_20FC_default",
-   "comment": "Default stub: guarded records 0xFFFF20F4 and 0xFFFF20FC = cal 0x0C333C (10.384) through 0x0BDBCC; long [6264] = ~bits. Listing only.",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "kept_records_20F4_20FC_default"
+   "name": "throttle_zero_offsets_defaults",
+   "comment": "Default stub: guarded records 0xFFFF20F4 and 0xFFFF20FC = cal 0x0C333C (10.384) through 0x0BDBCC; long [6264] = ~bits. Listing only. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "throttle_zero_offsets_defaults"
   },
   {
    "address": "0x01DC9E",
@@ -4409,12 +4409,12 @@
   {
    "address": "0x01E77C",
    "kind": "function",
-   "name": "kept_record_2138_default",
-   "comment": "Default stub: guarded record 0xFFFF2138 = cal 0x0C3384 (105.616) through 0x0BDBCC (tail jmp). Listing only.",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "kept_record_2138_default"
+   "name": "motor_target_upper_limit_default",
+   "comment": "Default stub: guarded record 0xFFFF2138 = cal 0x0C3384 (105.616) through 0x0BDBCC (tail jmp). Listing only. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "motor_target_upper_limit_default"
   },
   {
    "address": "0x01E786",
@@ -4979,12 +4979,12 @@
   {
    "address": "0x022CF4",
    "kind": "function",
-   "name": "test_65C5_eq1",
-   "comment": "r0 = (byte [0xFFFF65C5] == 1); clobbers r0, r6, T. Emulated over all 256 byte values.",
-   "trace": "disassembly/analysis/fn_0382C2_trace.txt",
-   "item": 108,
-   "cluster": "fn_0382C2",
-   "decoded_name": "test_65C5_eq1"
+   "name": "is_manual_gearbox",
+   "comment": "1 when [65C5] is 1: manual gearbox. Asked by ac_brake_press_counts, wastegate_duty and 98 more. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_manual_gearbox"
   },
   {
    "address": "0x022F1C",
@@ -5441,22 +5441,22 @@
   {
    "address": "0x0278D2",
    "kind": "function",
-   "name": "test_bit7_6A29",
-   "comment": "r0 = 1 if bit 7 of byte [6A29] is set, else 0. Writes nothing.",
-   "trace": "disassembly/analysis/cl_target_to_fuel_trace.txt",
-   "item": 111,
-   "cluster": "cl_target_to_fuel",
-   "decoded_name": "test_bit7_6A29"
+   "name": "is_vapour_valve_allowed",
+   "comment": "Bit 7 of [6A29]: the vapour valve may open. Asked by snapshot_pack_flags, afc_g2_predicate and 5 more. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_vapour_valve_allowed"
   },
   {
    "address": "0x0278DE",
    "kind": "function",
-   "name": "test_6A29_m40",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF6A29 M=0x40 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_6A29_m40"
+   "name": "is_purge_bit_6_set",
+   "comment": "Bit 6 of [6A29]. Never set, so always 0. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_purge_bit_6_set"
   },
   {
    "address": "0x027D66",
@@ -5631,62 +5631,62 @@
   {
    "address": "0x02B22C",
    "kind": "function",
-   "name": "test_A17E_m01",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFFA17E M=0x01 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_A17E_m01"
+   "name": "is_injector_bit_0_off_by_test",
+   "comment": "Bit 0 of [A17E] (injector_bit_0_off_by_test). Asked by fuel_cut_mask_collect. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_injector_bit_0_off_by_test"
   },
   {
    "address": "0x02B238",
    "kind": "function",
-   "name": "test_A17F_m01",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFFA17F M=0x01 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_A17F_m01"
+   "name": "is_injector_bit_1_off_by_test",
+   "comment": "Bit 0 of [A17F] (injector_bit_1_off_by_test). Asked by fuel_cut_mask_collect. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_injector_bit_1_off_by_test"
   },
   {
    "address": "0x02B244",
    "kind": "function",
-   "name": "test_A180_m01",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFFA180 M=0x01 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_A180_m01"
+   "name": "is_injector_bit_2_off_by_test",
+   "comment": "Bit 0 of [A180] (injector_bit_2_off_by_test). Asked by fuel_cut_mask_collect. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_injector_bit_2_off_by_test"
   },
   {
    "address": "0x02B250",
    "kind": "function",
-   "name": "test_A181_m01",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFFA181 M=0x01 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_A181_m01"
+   "name": "is_injector_bit_3_off_by_test",
+   "comment": "Bit 0 of [A181] (injector_bit_3_off_by_test). Asked by fuel_cut_mask_collect. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_injector_bit_3_off_by_test"
   },
   {
    "address": "0x02B28C",
    "kind": "function",
-   "name": "test_A176_m01",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFFA176 M=0x01 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_A176_m01"
+   "name": "is_misfire_counting_on",
+   "comment": "Bit 0 of [A176]. Asked by per_cyl_counter_gate_37604, cyl_term_event_count. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_misfire_counting_on"
   },
   {
    "address": "0x02B298",
    "kind": "function",
-   "name": "test_A16C_m01",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFFA16C M=0x01 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_A16C_m01"
+   "name": "is_misfire_severe",
+   "comment": "Bit 0 of [A16C]. Nobody asks. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_misfire_severe"
   },
   {
    "address": "0x02BB10",
@@ -5701,12 +5701,12 @@
   {
    "address": "0x02BE2C",
    "kind": "function",
-   "name": "test_A3AE_m10",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFFA3AE M=0x10 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_A3AE_m10"
+   "name": "is_rear_o2_bit_4_set",
+   "comment": "Bit 4 of [A3AE]. Asked by cl_target_addend_781C_const, ctl7904_gain_and_window_select. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_rear_o2_bit_4_set"
   },
   {
    "address": "0x02BEF6",
@@ -7162,12 +7162,12 @@
   {
    "address": "0x039316",
    "kind": "function",
-   "name": "hyst_bits_7B9F_7BA0",
-   "comment": "Set-at / clear-below hysteresis on bits 7, 5, 3 of byte 0xFFFF7B9F (from float 0xFFFF6458) and byte 0xFFFF7BA0 (from float 0xFFFF645C). Thresholds 10.0/9.5, 80.0/79.5, 80.0/79.5 (0x0CC3CC/C8, D4/D0, DC/D8). NaN sets all three bits; other bits are untouched.",
-   "trace": "disassembly/analysis/fn_038E64_trace.txt",
-   "item": 108,
-   "cluster": "fn_038E64",
-   "decoded_name": "hyst_bits_7B9F_7BA0"
+   "name": "tumble_open_bits_with_gap",
+   "comment": "Set-at / clear-below hysteresis on bits 7, 5, 3 of byte 0xFFFF7B9F (from float 0xFFFF6458) and byte 0xFFFF7BA0 (from float 0xFFFF645C). Thresholds 10.0/9.5, 80.0/79.5, 80.0/79.5 (0x0CC3CC/C8, D4/D0, DC/D8). NaN sets all three bits; other bits are untouched. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "tumble_open_bits_with_gap"
   },
   {
    "address": "0x0393EA",
@@ -7352,12 +7352,12 @@
   {
    "address": "0x03AA24",
    "kind": "function",
-   "name": "test_7C5E_m80",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF7C5E M=0x80 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_7C5E_m80"
+   "name": "is_tipin_bit_7_set",
+   "comment": "Bit 7 of [7C5E]. Nobody asks. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_tipin_bit_7_set"
   },
   {
    "address": "0x03AAA4",
@@ -7452,12 +7452,12 @@
   {
    "address": "0x03B64C",
    "kind": "function",
-   "name": "is_7C9D_eq1",
-   "comment": "Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFF7C9D I=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "is_7C9D_eq1"
+   "name": "is_overrun_cut_on",
+   "comment": "1 when [7C9D] is 1. Nobody asks. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_overrun_cut_on"
   },
   {
    "address": "0x03B668",
@@ -7482,12 +7482,12 @@
   {
    "address": "0x03B76E",
    "kind": "function",
-   "name": "is_7CB8_eq1",
-   "comment": "Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFF7CB8 I=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "is_7CB8_eq1"
+   "name": "is_rev_limit_cut_on",
+   "comment": "1 when [7CB8] is 1: the rev limiter cuts. Asked by purge_permission_open_loop. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_rev_limit_cut_on"
   },
   {
    "address": "0x03BCCC",
@@ -7502,22 +7502,22 @@
   {
    "address": "0x03BCD4",
    "kind": "function",
-   "name": "is_7CE0_eq1",
-   "comment": "Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFF7CE0 I=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "is_7CE0_eq1"
+   "name": "is_speed_limit_pass_one",
+   "comment": "1 when [7CE0] is 1. Nobody asks. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_speed_limit_pass_one"
   },
   {
    "address": "0x03BCDE",
    "kind": "function",
-   "name": "is_7CE5_eq1",
-   "comment": "Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFF7CE5 I=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "is_7CE5_eq1"
+   "name": "is_speed_limit_cut_on",
+   "comment": "1 when [7CE5] is 1. Nobody asks. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_speed_limit_cut_on"
   },
   {
    "address": "0x03BD38",
@@ -7532,12 +7532,12 @@
   {
    "address": "0x03BDBE",
    "kind": "function",
-   "name": "is_7CE8_eq1",
-   "comment": "Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFF7CE8 I=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "is_7CE8_eq1"
+   "name": "is_boost_limit_cut_on",
+   "comment": "1 when [7CE8] is 1: the boost limit cuts the fuel. Asked by record57_from_boost_cut. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_boost_limit_cut_on"
   },
   {
    "address": "0x03C374",
@@ -7612,12 +7612,12 @@
   {
    "address": "0x03CB62",
    "kind": "function",
-   "name": "is_7D2E_eq1",
-   "comment": "Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFF7D2E I=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "is_7D2E_eq1"
+   "name": "is_gearbox_cut_on",
+   "comment": "1 when [7D2E] is 1. Asked by ssm_id_068. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_gearbox_cut_on"
   },
   {
    "address": "0x03CD00",
@@ -8283,12 +8283,12 @@
   {
    "address": "0x042E88",
    "kind": "function",
-   "name": "test_8098_m20",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8098 M=0x20 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8098_m20"
+   "name": "is_idle_balance_timing_bit_5_set",
+   "comment": "Bit 5 of [8098]. Asked by cyl_speed_loss_average. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_idle_balance_timing_bit_5_set"
   },
   {
    "address": "0x042ED8",
@@ -8653,62 +8653,62 @@
   {
    "address": "0x04E82E",
    "kind": "function",
-   "name": "test_83AC_m80",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF83AC M=0x80 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_83AC_m80"
+   "name": "anti_theft_state_bit_7",
+   "comment": "Bit 7 of [83AC]. It belongs to the anti-theft code. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "anti_theft_state_bit_7"
   },
   {
    "address": "0x04E83A",
    "kind": "function",
-   "name": "test_83AC_m40",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF83AC M=0x40 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_83AC_m40"
+   "name": "anti_theft_state_bit_6",
+   "comment": "Bit 6 of [83AC]. It belongs to the anti-theft code. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "anti_theft_state_bit_6"
   },
   {
    "address": "0x04E846",
    "kind": "function",
-   "name": "test_83AC_m20",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF83AC M=0x20 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_83AC_m20"
+   "name": "anti_theft_state_bit_5",
+   "comment": "Bit 5 of [83AC]. It belongs to the anti-theft code. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "anti_theft_state_bit_5"
   },
   {
    "address": "0x04E852",
    "kind": "function",
-   "name": "test_83AC_m10",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF83AC M=0x10 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_83AC_m10"
+   "name": "anti_theft_state_bit_4",
+   "comment": "Bit 4 of [83AC]. It belongs to the anti-theft code. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "anti_theft_state_bit_4"
   },
   {
    "address": "0x04E85E",
    "kind": "function",
-   "name": "test_83AC_m02",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF83AC M=0x02 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_83AC_m02"
+   "name": "anti_theft_state_bit_1",
+   "comment": "Bit 1 of [83AC]. It belongs to the anti-theft code. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "anti_theft_state_bit_1"
   },
   {
    "address": "0x04E86A",
    "kind": "function",
-   "name": "test_83AC_m01",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF83AC M=0x01 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_83AC_m01"
+   "name": "anti_theft_state_bit_0",
+   "comment": "Bit 0 of [83AC]. It belongs to the anti-theft code. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "anti_theft_state_bit_0"
   },
   {
    "address": "0x04F1E8",
@@ -9433,62 +9433,62 @@
   {
    "address": "0x0584D2",
    "kind": "function",
-   "name": "is_AE0A_eq1",
-   "comment": "Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAE0A I=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "is_AE0A_eq1"
+   "name": "is_low_altitude",
+   "comment": "1 when [AE0A] is 1. Asked by cold_start_monitor_enables, front_stuck_conditions and 4 more. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_low_altitude"
   },
   {
    "address": "0x0584DC",
    "kind": "function",
-   "name": "is_AE0B_eq1",
-   "comment": "Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAE0B I=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "is_AE0B_eq1"
+   "name": "is_fuel_level_ok",
+   "comment": "1 when [AE0B] is 1. Asked by vapour_pause_on_trim, idle_code_conditions. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_fuel_level_ok"
   },
   {
    "address": "0x0584E6",
    "kind": "function",
-   "name": "is_AE0C_eq1",
-   "comment": "Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAE0C I=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "is_AE0C_eq1"
+   "name": "is_engine_not_cold",
+   "comment": "1 when [AE0C] is 1. Nobody asks. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_engine_not_cold"
   },
   {
    "address": "0x0584F0",
    "kind": "function",
-   "name": "is_AE0D_eq1",
-   "comment": "Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAE0D I=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "is_AE0D_eq1"
+   "name": "is_no_outside_cut",
+   "comment": "1 when [AE0D] is 1. Nobody asks. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_no_outside_cut"
   },
   {
    "address": "0x0584FA",
    "kind": "function",
-   "name": "is_AE0E_eq1",
-   "comment": "Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAE0E I=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "is_AE0E_eq1"
+   "name": "is_battery_ok",
+   "comment": "1 when [AE0E] is 1. Asked by output_chip_silent_check_service, p1400_check_service and 7 more. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_battery_ok"
   },
   {
    "address": "0x058504",
    "kind": "function",
-   "name": "is_AE0F_eq1",
-   "comment": "Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAE0F I=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "is_AE0F_eq1"
+   "name": "is_service_lamp_blinking",
+   "comment": "1 when [AE0F] is 1. Asked by msg_stored_codes, cruise_refused_for_code and 6 more. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_service_lamp_blinking"
   },
   {
    "address": "0x05852A",
@@ -9503,22 +9503,22 @@
   {
    "address": "0x058530",
    "kind": "function",
-   "name": "is_AF34_eq1",
-   "comment": "Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAF34 I=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "is_AF34_eq1"
+   "name": "is_misfire_emission_first_failure",
+   "comment": "1 when [AF34] is 1. Asked by misfire_mon_400_report_record40, misfire1000_similar_passed. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_misfire_emission_first_failure"
   },
   {
    "address": "0x05853A",
    "kind": "function",
-   "name": "is_AF33_eq1",
-   "comment": "Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAF33 I=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "is_AF33_eq1"
+   "name": "is_misfire_catalyst_first_failure",
+   "comment": "1 when [AF33] is 1. Asked by misfire200_similar_passed. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_misfire_catalyst_first_failure"
   },
   {
    "address": "0x0587FC",
@@ -11425,272 +11425,272 @@
   {
    "address": "0x05EA4E",
    "kind": "function",
-   "name": "test_8F1D_m80",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F1D M=0x80 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F1D_m80"
+   "name": "is_scan_tool_test_fuel_pump_steps",
+   "comment": "Bit 7 of [8F1D] (stopped_test_enable_089). Asked by fuel_pump_step_select. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_fuel_pump_steps"
   },
   {
    "address": "0x05EA5A",
    "kind": "function",
-   "name": "test_8F1D_m40",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F1D M=0x40 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F1D_m40"
+   "name": "is_scan_tool_test_vapour_valve_toggle",
+   "comment": "Bit 6 of [8F1D] (stopped_test_enable_089). Asked by vapour_valve_mode_pick. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_vapour_valve_toggle"
   },
   {
    "address": "0x05EA66",
    "kind": "function",
-   "name": "test_8F1D_m20",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F1D M=0x20 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F1D_m20"
+   "name": "is_scan_tool_test_fan_steps",
+   "comment": "Bit 5 of [8F1D] (stopped_test_enable_089). Asked by fan_level. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_fan_steps"
   },
   {
    "address": "0x05EA72",
    "kind": "function",
-   "name": "test_8F1D_m10",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F1D M=0x10 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F1D_m10"
+   "name": "is_scan_tool_test_ac_toggle",
+   "comment": "Bit 4 of [8F1D] (stopped_test_enable_089). Asked by ac_output. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_ac_toggle"
   },
   {
    "address": "0x05EA7E",
    "kind": "function",
-   "name": "test_8F1D_m02",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F1D M=0x02 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F1D_m02"
+   "name": "is_scan_tool_test_drive_data_line_toggle",
+   "comment": "Bit 1 of [8F1D] (stopped_test_enable_089). Asked by drive_data_frame_6A54. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_drive_data_line_toggle"
   },
   {
    "address": "0x05EA8A",
    "kind": "function",
-   "name": "test_8F1D_m01",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F1D M=0x01 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F1D_m01"
+   "name": "is_scan_tool_test_unused_089",
+   "comment": "Bit 0 of [8F1D] (stopped_test_enable_089). Nobody asks. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_unused_089"
   },
   {
    "address": "0x05EA96",
    "kind": "function",
-   "name": "test_8F1E_m08",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F1E M=0x08 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F1E_m08"
+   "name": "is_scan_tool_test_unused_08A",
+   "comment": "Bit 3 of [8F1E] (stopped_test_enable_08A). Nobody asks. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_unused_08A"
   },
   {
    "address": "0x05EAA2",
    "kind": "function",
-   "name": "test_8F1E_m04",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F1E M=0x04 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F1E_m04"
+   "name": "is_scan_tool_test_wastegate_toggle",
+   "comment": "Bit 2 of [8F1E] (stopped_test_enable_08A). Asked by wastegate_duty_runner. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_wastegate_toggle"
   },
   {
    "address": "0x05EAAE",
    "kind": "function",
-   "name": "test_8F1E_m01",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F1E M=0x01 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F1E_m01"
+   "name": "is_scan_tool_test_air_valve_1_toggle",
+   "comment": "Bit 0 of [8F1E] (stopped_test_enable_08A). Asked by output_sequencer_8E7E. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_air_valve_1_toggle"
   },
   {
    "address": "0x05EABA",
    "kind": "function",
-   "name": "test_8F1F_m01",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F1F M=0x01 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F1F_m01"
+   "name": "is_scan_tool_test_setting_188_unused",
+   "comment": "Bit 0 of [8F1F] (scan_tool_setting_188). Nobody asks. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_setting_188_unused"
   },
   {
    "address": "0x05EAC6",
    "kind": "function",
-   "name": "test_8F20_m80",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F20 M=0x80 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F20_m80"
+   "name": "is_scan_tool_test_setting_18F_unused",
+   "comment": "Bit 7 of [8F20] (scan_tool_setting_18F). Nobody asks. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_setting_18F_unused"
   },
   {
    "address": "0x05EAD2",
    "kind": "function",
-   "name": "test_8F21_m80",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F21 M=0x80 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F21_m80"
+   "name": "is_scan_tool_test_air_valve_2_toggle",
+   "comment": "Bit 7 of [8F21] (stopped_test_enable_18D). Asked by output_sequencer_8E7E. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_air_valve_2_toggle"
   },
   {
    "address": "0x05EADE",
    "kind": "function",
-   "name": "test_8F21_m40",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F21 M=0x40 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F21_m40"
+   "name": "is_scan_tool_test_air_pump_run",
+   "comment": "Bit 6 of [8F21] (stopped_test_enable_18D). Asked by sai_pump_test_run. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_air_pump_run"
   },
   {
    "address": "0x05EAEA",
    "kind": "function",
-   "name": "test_8F21_m20",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F21 M=0x20 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F21_m20"
+   "name": "is_scan_tool_test_boost_side_valve_toggle",
+   "comment": "Bit 5 of [8F21] (stopped_test_enable_18D). Asked by boost_side_valve_output. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_boost_side_valve_toggle"
   },
   {
    "address": "0x05EAF6",
    "kind": "function",
-   "name": "test_8F21_m08",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F21 M=0x08 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F21_m08"
+   "name": "is_scan_tool_test_unused_18D",
+   "comment": "Bit 3 of [8F21] (stopped_test_enable_18D). Nobody asks. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_unused_18D"
   },
   {
    "address": "0x05EB02",
    "kind": "function",
-   "name": "test_8F21_m04",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F21 M=0x04 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F21_m04"
+   "name": "is_scan_tool_test_leak_out1_toggle",
+   "comment": "Bit 2 of [8F21] (stopped_test_enable_18D). Asked by leak_test_out1_run. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_leak_out1_toggle"
   },
   {
    "address": "0x05EB0E",
    "kind": "function",
-   "name": "test_8F21_m02",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F21 M=0x02 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F21_m02"
+   "name": "is_scan_tool_test_leak_out2_toggle",
+   "comment": "Bit 1 of [8F21] (stopped_test_enable_18D). Asked by leak_test_out2_run. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_leak_out2_toggle"
   },
   {
    "address": "0x05EB1A",
    "kind": "function",
-   "name": "test_8F22_m80",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F22 M=0x80 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F22_m80"
+   "name": "is_scan_tool_test_fuel_pump_off",
+   "comment": "Bit 7 of [8F22] (ssm_18A_byte). Asked by fuel_pump_step_select. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_fuel_pump_off"
   },
   {
    "address": "0x05EB26",
    "kind": "function",
-   "name": "test_8F22_m40",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F22 M=0x40 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F22_m40"
+   "name": "is_scan_tool_test_fuel_pump_duty",
+   "comment": "Bit 6 of [8F22] (ssm_18A_byte). Asked by fuel_pump_step_select. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_fuel_pump_duty"
   },
   {
    "address": "0x05EB32",
    "kind": "function",
-   "name": "test_8F22_bit5",
-   "comment": "r0 = 1 iff bit 5 of byte [8F22] is set.",
-   "trace": "disassembly/analysis/timing_sum_trace.txt",
-   "item": 125,
-   "cluster": "timing_sum",
-   "decoded_name": "test_8F22_bit5"
+   "name": "is_scan_tool_test_fixed_timing",
+   "comment": "Bit 5 of [8F22] (ssm_18A_byte). Asked by ignition_timing_sum_and_clamp. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_fixed_timing"
   },
   {
    "address": "0x05EB3E",
    "kind": "function",
-   "name": "test_8F22_m10",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F22 M=0x10 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F22_m10"
+   "name": "is_scan_tool_test_idle_rpm_or_no_overrun_cut",
+   "comment": "Bit 4 of [8F22] (ssm_18A_byte). Asked by overrun_count_writer, idle_target_final. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_idle_rpm_or_no_overrun_cut"
   },
   {
    "address": "0x05EB4A",
    "kind": "function",
-   "name": "test_8F23_m80",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F23 M=0x80 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F23_m80"
+   "name": "is_scan_tool_test_injector_cut_first",
+   "comment": "Bit 7 of [8F23] (injector_cut_test_bits). Asked by scan_tool_one_injector_cut. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_injector_cut_first"
   },
   {
    "address": "0x05EB56",
    "kind": "function",
-   "name": "test_8F23_m40",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F23 M=0x40 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F23_m40"
+   "name": "is_scan_tool_test_injector_cut_second",
+   "comment": "Bit 6 of [8F23] (injector_cut_test_bits). Asked by scan_tool_one_injector_cut. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_injector_cut_second"
   },
   {
    "address": "0x05EB62",
    "kind": "function",
-   "name": "test_8F23_m20",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F23 M=0x20 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F23_m20"
+   "name": "is_scan_tool_test_injector_cut_third",
+   "comment": "Bit 5 of [8F23] (injector_cut_test_bits). Asked by scan_tool_one_injector_cut. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_injector_cut_third"
   },
   {
    "address": "0x05EB6E",
    "kind": "function",
-   "name": "test_8F23_m10",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F23 M=0x10 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F23_m10"
+   "name": "is_scan_tool_test_injector_cut_fourth",
+   "comment": "Bit 4 of [8F23] (injector_cut_test_bits). Asked by scan_tool_one_injector_cut. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_injector_cut_fourth"
   },
   {
    "address": "0x05EB7A",
    "kind": "function",
-   "name": "test_8F23_m08",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F23 M=0x08 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F23_m08"
+   "name": "is_scan_tool_test_bit_3_unused",
+   "comment": "Bit 3 of [8F23] (injector_cut_test_bits). Asked by scan_tool_one_injector_cut. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_bit_3_unused"
   },
   {
    "address": "0x05EB86",
    "kind": "function",
-   "name": "test_8F23_m04",
-   "comment": "Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: K=0xFFFF8F23 M=0x04 X=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "test_8F23_m04"
+   "name": "is_scan_tool_test_bit_2_unused",
+   "comment": "Bit 2 of [8F23] (injector_cut_test_bits). Asked by scan_tool_one_injector_cut. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_scan_tool_test_bit_2_unused"
   },
   {
    "address": "0x05F2FC",
@@ -11808,12 +11808,12 @@
   {
    "address": "0x061496",
    "kind": "function",
-   "name": "is_90BB_eq1",
-   "comment": "Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFF90BB I=1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "is_90BB_eq1"
+   "name": "is_tumble_valve_opening",
+   "comment": "1 when [90BB] is 1: the tumble valves are driven open. Asked by tumble_valve_positions, ssm_id_066. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_tumble_valve_opening"
   },
   {
    "address": "0x0614E4",
@@ -22485,62 +22485,62 @@
   {
    "address": "0x0A603A",
    "kind": "function",
-   "name": "gate_AE08_update",
-   "comment": "[AF55]=[AE08]=([8E98]==0 and [AE10]==0 and [8F24]!=1); then [AE10]-=1 if non-zero.",
-   "trace": "disassembly/analysis/boost_disable_inputs_trace.txt",
-   "item": 141,
-   "cluster": "boost_disable_inputs",
-   "decoded_name": "gate_AE08_update"
+   "name": "self_tests_allowed_update",
+   "comment": "[AF55]=[AE08]=([8E98]==0 and [AE10]==0 and [8F24]!=1); then [AE10]-=1 if non-zero. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "self_tests_allowed_update"
   },
   {
    "address": "0x0A6070",
    "kind": "function",
-   "name": "gate_AE09_update",
-   "comment": "[AF56]=[AE09]=([AF55]==1 and battery [4130] >= 10.9; NaN passes).",
-   "trace": "disassembly/analysis/boost_disable_inputs_trace.txt",
-   "item": 141,
-   "cluster": "boost_disable_inputs",
-   "decoded_name": "gate_AE09_update"
+   "name": "self_tests_battery_gate_update",
+   "comment": "[AF56]=[AE09]=([AF55]==1 and battery [4130] >= 10.9; NaN passes). (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "self_tests_battery_gate_update"
   },
   {
    "address": "0x0A6096",
    "kind": "function",
-   "name": "gate_AE0A_update",
-   "comment": "[AF57]=[AE0A]=([AF56]==1 and atm pressure [6898] >= 563.0 (0x0D88F8)).",
-   "trace": "disassembly/analysis/boost_disable_inputs_trace.txt",
-   "item": 141,
-   "cluster": "boost_disable_inputs",
-   "decoded_name": "gate_AE0A_update"
+   "name": "low_altitude_gate_update",
+   "comment": "[AF57]=[AE0A]=([AF56]==1 and atm pressure [6898] >= 563.0 (0x0D88F8)). (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "low_altitude_gate_update"
   },
   {
    "address": "0x0A60BA",
    "kind": "function",
-   "name": "gate_AE0B_update",
-   "comment": "[AF58]=[AE0B]=([AF57]==1 and f32 [637C] >= 9.6 (0x0D88FC)).",
-   "trace": "disassembly/analysis/boost_disable_inputs_trace.txt",
-   "item": 141,
-   "cluster": "boost_disable_inputs",
-   "decoded_name": "gate_AE0B_update"
+   "name": "fuel_level_gate_update",
+   "comment": "[AF58]=[AE0B]=([AF57]==1 and f32 [637C] >= 9.6 (0x0D88FC)). (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "fuel_level_gate_update"
   },
   {
    "address": "0x0A60DE",
    "kind": "function",
-   "name": "gate_AE0C_update",
-   "comment": "[AF59]=[AE0C]=([AF56]==1 and f32 [682C] >= -7.0 (0x0D8900)).",
-   "trace": "disassembly/analysis/boost_disable_inputs_trace.txt",
-   "item": 141,
-   "cluster": "boost_disable_inputs",
-   "decoded_name": "gate_AE0C_update"
+   "name": "not_cold_gate_update",
+   "comment": "[AF59]=[AE0C]=([AF56]==1 and f32 [682C] >= -7.0 (0x0D8900)). (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "not_cold_gate_update"
   },
   {
    "address": "0x0A6102",
    "kind": "function",
-   "name": "gate_AE0D_update",
-   "comment": "[AF5A]=[AE0D]=([7D18]==0 and [AF55]==1).",
-   "trace": "disassembly/analysis/boost_disable_inputs_trace.txt",
-   "item": 141,
-   "cluster": "boost_disable_inputs",
-   "decoded_name": "gate_AE0D_update"
+   "name": "no_outside_cut_gate_update",
+   "comment": "[AF5A]=[AE0D]=([7D18]==0 and [AF55]==1). (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "no_outside_cut_gate_update"
   },
   {
    "address": "0x0A6136",
@@ -23465,12 +23465,12 @@
   {
    "address": "0x016390",
    "kind": "function",
-   "name": "is_5DBE_pair_bad",
-   "comment": "r0 = 1 when the complement pair at [5DBE] fails 0x0BE980, else 0.",
-   "trace": "disassembly/analysis/can_transmit_set_trace.txt",
-   "item": 146,
-   "cluster": "can_transmit_set",
-   "decoded_name": "is_5DBE_pair_bad"
+   "name": "is_dash_lamp_code_damaged",
+   "comment": "1 when [5DBE] does not fit its inverse. Asked by can_tx_0x600_pack. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_dash_lamp_code_damaged"
   },
   {
    "address": "0x011282",
@@ -27265,12 +27265,12 @@
   {
    "address": "0x02FDE0",
    "kind": "function",
-   "name": "test_mode_cranking_addend_7300",
-   "comment": "Extra pulse in test mode; limits 65535 and amounts 0, so always 0. (item 230)",
-   "trace": "disassembly/analysis/cranking_fuel_trace.txt",
-   "item": 230,
-   "cluster": "cranking_fuel",
-   "decoded_name": "test_mode_cranking_addend_7300"
+   "name": "crank_test_addend_update",
+   "comment": "Extra pulse in test mode; limits 65535 and amounts 0, so always 0. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "crank_test_addend_update"
   },
   {
    "address": "0xFFFF72A1",
@@ -27895,12 +27895,12 @@
   {
    "address": "0x026780",
    "kind": "function",
-   "name": "kept_count_2334",
-   "comment": "Kept [2334] + 1 per task-9 pass while byte [8E98] is 0. (item 234)",
-   "trace": "disassembly/analysis/purge_permission_trace.txt",
-   "item": 234,
-   "cluster": "purge_permission",
-   "decoded_name": "kept_count_2334"
+   "name": "key_on_passes_count",
+   "comment": "Kept [2334] + 1 per task-9 pass while byte [8E98] is 0. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "key_on_passes_count"
   },
   {
    "address": "0xFFFF69E8",
@@ -28905,12 +28905,12 @@
   {
    "address": "0x02EEAE",
    "kind": "function",
-   "name": "kept_check_words_3158",
-   "comment": "r0 = 1 if a kept word from [3158] is damaged. (item 244)",
-   "trace": "disassembly/analysis/kept_memory_checks_trace.txt",
-   "item": 244,
-   "cluster": "kept_memory",
-   "decoded_name": "kept_check_words_3158"
+   "name": "restart_words_damaged",
+   "comment": "r0 = 1 if a kept word from [3158] is damaged. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "restart_words_damaged"
   },
   {
    "address": "0x03E868",
@@ -30505,12 +30505,12 @@
   {
    "address": "0x02E81E",
    "kind": "function",
-   "name": "kept_24E8_restore_from_chip",
-   "comment": "First start: six chip words with sum 0xAA55 restore [24E8], a second word and [24F0]; kept [3154] := 0. (item 268)",
-   "trace": "disassembly/analysis/tuned_code_leftovers_trace.txt",
-   "item": 268,
-   "cluster": "tuned_code_leftovers",
-   "decoded_name": "kept_24E8_restore_from_chip"
+   "name": "cam_rest_angles_restore_from_chip",
+   "comment": "First start: six chip words with sum 0xAA55 restore [24E8], a second word and [24F0]; kept [3154] := 0. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "cam_rest_angles_restore_from_chip"
   },
   {
    "address": "0x02F85E",
@@ -30545,12 +30545,12 @@
   {
    "address": "0x03CCC2",
    "kind": "function",
-   "name": "kept_31DC_check",
-   "comment": "Returns 1 if [31DC], [31E0] or [31E8] is damaged. (item 268)",
-   "trace": "disassembly/analysis/tuned_code_leftovers_trace.txt",
-   "item": 268,
-   "cluster": "tuned_code_leftovers",
-   "decoded_name": "kept_31DC_check"
+   "name": "vapour_step_kept_damaged",
+   "comment": "Returns 1 if [31DC], [31E0] or [31E8] is damaged. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "vapour_step_kept_damaged"
   },
   {
    "address": "0x038CDA",
@@ -33515,22 +33515,22 @@
   {
    "address": "0x02E8A4",
    "kind": "function",
-   "name": "kept_3154_damaged",
-   "comment": "r0 = 1 when the guarded byte [3154] fails its check. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "kept_3154_damaged"
+   "name": "eeprom_outcome_kept_damaged",
+   "comment": "r0 = 1 when the guarded byte [3154] fails its check. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "eeprom_outcome_kept_damaged"
   },
   {
    "address": "0x02F8F4",
    "kind": "function",
-   "name": "is_726D_eq1",
-   "comment": "r0 = ([726D] == 1). (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "is_726D_eq1"
+   "name": "is_second_crank_flag_set",
+   "comment": "1 when [726D] is 1: cranking or stalled. Asked by front_o2_use_permit, front_o2_dry_grams_store and 4 more. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_second_crank_flag_set"
   },
   {
    "address": "0x02FA84",
@@ -33545,12 +33545,12 @@
   {
    "address": "0x02FCF0",
    "kind": "function",
-   "name": "kept_3164_3168_reset",
-   "comment": "Learned-value reset: [3164] and [3168] := guarded 0. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "kept_3164_3168_reset"
+   "name": "pump_and_test_key_counts_reset",
+   "comment": "Learned-value reset: [3164] and [3168] := guarded 0. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "pump_and_test_key_counts_reset"
   },
   {
    "address": "0x02FD42",
@@ -33685,12 +33685,12 @@
   {
    "address": "0x03CCA4",
    "kind": "function",
-   "name": "kept_31DC_31E0_31E8_reset",
-   "comment": "Learned-value reset: [31DC], [31E0], [31E8] := 0. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "kept_31DC_31E0_31E8_reset"
+   "name": "vapour_step_kept_reset",
+   "comment": "Learned-value reset: [31DC], [31E0], [31E8] := 0. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "vapour_step_kept_reset"
   },
   {
    "address": "0x03E6B8",
@@ -33705,12 +33705,12 @@
   {
    "address": "0x041D8C",
    "kind": "function",
-   "name": "kept_3204_damaged",
-   "comment": "r0 = 1 when the kept float [3204] fails its check. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "kept_3204_damaged"
+   "name": "scan_tool_timing_retard_damaged",
+   "comment": "r0 = 1 when the kept float [3204] fails its check. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "scan_tool_timing_retard_damaged"
   },
   {
    "address": "0x041EE4",
@@ -33745,22 +33745,22 @@
   {
    "address": "0x04304A",
    "kind": "function",
-   "name": "kept_322C_reset",
-   "comment": "Learned-value reset: [322C] := constant 0x0D2CF0. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "kept_322C_reset"
+   "name": "learned_advance_reset",
+   "comment": "Learned-value reset: [322C] := constant 0x0D2CF0. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "learned_advance_reset"
   },
   {
    "address": "0x043054",
    "kind": "function",
-   "name": "kept_322C_damaged",
-   "comment": "r0 = 1 when the kept float [322C] fails its check. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "kept_322C_damaged"
+   "name": "learned_advance_damaged",
+   "comment": "r0 = 1 when the kept float [322C] fails its check. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "learned_advance_damaged"
   },
   {
    "address": "0x0432B8",
@@ -34395,12 +34395,12 @@
   {
    "address": "0x07EC42",
    "kind": "function",
-   "name": "self_test_limit_85C4",
-   "comment": "Processor test. Comparison: [866C]+[8670]. r0 = 1 when it is not the fixed answer. (item 855)",
-   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
-   "item": 855,
-   "cluster": "shape_named_routines",
-   "decoded_name": "self_test_limit_85C4"
+   "name": "self_test_torque_ceiling_sum",
+   "comment": "Processor test. Comparison: [866C]+[8670]. r0 = 1 when it is not the fixed answer. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "self_test_torque_ceiling_sum"
   },
   {
    "address": "0x07EC6E",
@@ -35335,122 +35335,122 @@
   {
    "address": "0x021DC8",
    "kind": "function",
-   "name": "kept_2200_block_damaged",
-   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
-   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
-   "item": 307,
-   "cluster": "small_leftovers_020000",
-   "decoded_name": "kept_2200_block_damaged"
+   "name": "outside_pressure_group_kept_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. First cell [2200]. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "outside_pressure_group_kept_damaged"
   },
   {
    "address": "0x023104",
    "kind": "function",
-   "name": "kept_2220_damaged",
-   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
-   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
-   "item": 307,
-   "cluster": "small_leftovers_020000",
-   "decoded_name": "kept_2220_damaged"
+   "name": "crank_signal_hold_kept_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. First cell [2220]. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "crank_signal_hold_kept_damaged"
   },
   {
    "address": "0x024302",
    "kind": "function",
-   "name": "kept_2224_block_damaged",
-   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
-   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
-   "item": 307,
-   "cluster": "small_leftovers_020000",
-   "decoded_name": "kept_2224_block_damaged"
+   "name": "coldest_temp_group_kept_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. First cell [2224]. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "coldest_temp_group_kept_damaged"
   },
   {
    "address": "0x024CC0",
    "kind": "function",
-   "name": "kept_223C_damaged",
-   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
-   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
-   "item": 307,
-   "cluster": "small_leftovers_020000",
-   "decoded_name": "kept_223C_damaged"
+   "name": "low_rpm_passes_kept_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. First cell [223C]. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "low_rpm_passes_kept_damaged"
   },
   {
    "address": "0x024D96",
    "kind": "function",
-   "name": "kept_2240_2248_damaged",
-   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
-   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
-   "item": 307,
-   "cluster": "small_leftovers_020000",
-   "decoded_name": "kept_2240_2248_damaged"
+   "name": "outside_pressure_estimate_kept_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. First cell [2240]. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "outside_pressure_estimate_kept_damaged"
   },
   {
    "address": "0x025210",
    "kind": "function",
-   "name": "kept_224C_block_damaged",
-   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
-   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
-   "item": 307,
-   "cluster": "small_leftovers_020000",
-   "decoded_name": "kept_224C_block_damaged"
+   "name": "air_pump_pressure_group_kept_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. First cell [224C]. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "air_pump_pressure_group_kept_damaged"
   },
   {
    "address": "0x025888",
    "kind": "function",
-   "name": "kept_2260_block_damaged",
-   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
-   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
-   "item": 307,
-   "cluster": "small_leftovers_020000",
-   "decoded_name": "kept_2260_block_damaged"
+   "name": "intake_heat_soak_group_kept_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. First cell [2260]. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "intake_heat_soak_group_kept_damaged"
   },
   {
    "address": "0x027D28",
    "kind": "function",
-   "name": "kept_2338_block_damaged",
-   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
-   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
-   "item": 307,
-   "cluster": "small_leftovers_020000",
-   "decoded_name": "kept_2338_block_damaged"
+   "name": "fault_reference_group_kept_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. First cell [2338]. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "fault_reference_group_kept_damaged"
   },
   {
    "address": "0x029C0E",
    "kind": "function",
-   "name": "kept_2560_damaged",
-   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
-   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
-   "item": 307,
-   "cluster": "small_leftovers_020000",
-   "decoded_name": "kept_2560_damaged"
+   "name": "p2101_kept_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. First cell [2560]. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "p2101_kept_damaged"
   },
   {
    "address": "0x02BEDA",
    "kind": "function",
-   "name": "kept_307C_damaged",
-   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
-   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
-   "item": 307,
-   "cluster": "small_leftovers_020000",
-   "decoded_name": "kept_307C_damaged"
+   "name": "second_chip_fault_kept_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. First cell [307C]. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "second_chip_fault_kept_damaged"
   },
   {
    "address": "0x02C254",
    "kind": "function",
-   "name": "kept_313C_damaged",
-   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
-   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
-   "item": 307,
-   "cluster": "small_leftovers_020000",
-   "decoded_name": "kept_313C_damaged"
+   "name": "misfire_save_failed_kept_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. First cell [313C]. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "misfire_save_failed_kept_damaged"
   },
   {
    "address": "0x02D7A0",
    "kind": "function",
-   "name": "kept_3150_damaged",
-   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
-   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
-   "item": 307,
-   "cluster": "small_leftovers_020000",
-   "decoded_name": "kept_3150_damaged"
+   "name": "permanent_codes_save_kept_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. First cell [3150]. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "permanent_codes_save_kept_damaged"
   },
   {
    "address": "0x021EF6",
@@ -35685,32 +35685,32 @@
   {
    "address": "0x027CFE",
    "kind": "function",
-   "name": "kept_2338_check_masked",
-   "comment": "Runs the [2338] check with interrupts held off. (item 307)",
-   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
-   "item": 307,
-   "cluster": "small_leftovers_020000",
-   "decoded_name": "kept_2338_check_masked"
+   "name": "fault_reference_check_locked",
+   "comment": "Runs the check of kept [2338] with interrupts held. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "fault_reference_check_locked"
   },
   {
    "address": "0x029BE4",
    "kind": "function",
-   "name": "kept_2560_check_masked",
-   "comment": "Runs the [2560] check with interrupts held off. (item 307)",
-   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
-   "item": 307,
-   "cluster": "small_leftovers_020000",
-   "decoded_name": "kept_2560_check_masked"
+   "name": "p2101_kept_check_locked",
+   "comment": "Runs the check of kept [2560] with interrupts held. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "p2101_kept_check_locked"
   },
   {
    "address": "0x02BEB0",
    "kind": "function",
-   "name": "kept_307C_check_masked",
-   "comment": "Runs the [307C] check with interrupts held off. (item 307)",
-   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
-   "item": 307,
-   "cluster": "small_leftovers_020000",
-   "decoded_name": "kept_307C_check_masked"
+   "name": "second_chip_fault_check_locked",
+   "comment": "Runs the check of kept [307C] with interrupts held. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "second_chip_fault_check_locked"
   },
   {
    "address": "0x029EC6",
@@ -36675,102 +36675,102 @@
   {
    "address": "0x06B418",
    "kind": "function",
-   "name": "kept_2474_test_reset",
-   "comment": "[9544] := 255 after clear codes. (item 313)",
-   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
-   "item": 313,
-   "cluster": "kept_test_counters",
-   "decoded_name": "kept_2474_test_reset"
+   "name": "heater_resistance_test_forget",
+   "comment": "[9544] := 255 after clear codes. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "heater_resistance_test_forget"
   },
   {
    "address": "0x06B420",
    "kind": "function",
-   "name": "kept_2474_bad",
-   "comment": "1 when [2474] or [247C] is damaged. (item 313)",
-   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
-   "item": 313,
-   "cluster": "kept_test_counters",
-   "decoded_name": "kept_2474_bad"
+   "name": "heater_resistance_kept_damaged",
+   "comment": "1 when [2474] or [247C] is damaged. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "heater_resistance_kept_damaged"
   },
   {
    "address": "0x06B454",
    "kind": "function",
-   "name": "kept_2474_copy_bad",
-   "comment": "1 when the copy is damaged. (item 313)",
-   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
-   "item": 313,
-   "cluster": "kept_test_counters",
-   "decoded_name": "kept_2474_copy_bad"
+   "name": "heater_resistance_copy_damaged",
+   "comment": "1 when the copy is damaged. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "heater_resistance_copy_damaged"
   },
   {
    "address": "0x06B484",
    "kind": "function",
-   "name": "kept_2474_restore",
-   "comment": "Copy to kept values. (item 313)",
-   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
-   "item": 313,
-   "cluster": "kept_test_counters",
-   "decoded_name": "kept_2474_restore"
+   "name": "heater_resistance_restore",
+   "comment": "Copy to kept values. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "heater_resistance_restore"
   },
   {
    "address": "0x06B4A4",
    "kind": "function",
-   "name": "kept_2474_save",
-   "comment": "Kept values to copy. (item 313)",
-   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
-   "item": 313,
-   "cluster": "kept_test_counters",
-   "decoded_name": "kept_2474_save"
+   "name": "heater_resistance_save",
+   "comment": "Kept values to copy. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "heater_resistance_save"
   },
   {
    "address": "0x06B716",
    "kind": "function",
-   "name": "kept_2474_defaults",
-   "comment": "Defaults of [2474] and [247C]. (item 313)",
-   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
-   "item": 313,
-   "cluster": "kept_test_counters",
-   "decoded_name": "kept_2474_defaults"
+   "name": "heater_resistance_defaults",
+   "comment": "Defaults of [2474] and [247C]. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "heater_resistance_defaults"
   },
   {
    "address": "0x06B758",
    "kind": "function",
-   "name": "kept_2480_bad",
-   "comment": "1 when one of four kept heater values is damaged. (item 313)",
-   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
-   "item": 313,
-   "cluster": "kept_test_counters",
-   "decoded_name": "kept_2480_bad"
+   "name": "heater_counts_kept_damaged",
+   "comment": "1 when one of four kept heater values is damaged. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "heater_counts_kept_damaged"
   },
   {
    "address": "0x06B7A8",
    "kind": "function",
-   "name": "kept_2480_copy_bad",
-   "comment": "1 when a copy is damaged. (item 313)",
-   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
-   "item": 313,
-   "cluster": "kept_test_counters",
-   "decoded_name": "kept_2480_copy_bad"
+   "name": "heater_counts_copy_damaged",
+   "comment": "1 when a copy is damaged. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "heater_counts_copy_damaged"
   },
   {
    "address": "0x06B7F4",
    "kind": "function",
-   "name": "kept_2480_restore",
-   "comment": "Copies to kept values. (item 313)",
-   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
-   "item": 313,
-   "cluster": "kept_test_counters",
-   "decoded_name": "kept_2480_restore"
+   "name": "heater_counts_restore",
+   "comment": "Copies to kept values. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "heater_counts_restore"
   },
   {
    "address": "0x06B82C",
    "kind": "function",
-   "name": "kept_2480_save",
-   "comment": "Kept values to copies. (item 313)",
-   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
-   "item": 313,
-   "cluster": "kept_test_counters",
-   "decoded_name": "kept_2480_save"
+   "name": "heater_counts_save",
+   "comment": "Kept values to copies. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "heater_counts_save"
   },
   {
    "address": "0x06B872",
@@ -36815,12 +36815,12 @@
   {
    "address": "0x06BA6A",
    "kind": "function",
-   "name": "kept_2480_defaults",
-   "comment": "Defaults of [2480]..[2494]. (item 313)",
-   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
-   "item": 313,
-   "cluster": "kept_test_counters",
-   "decoded_name": "kept_2480_defaults"
+   "name": "heater_counts_defaults",
+   "comment": "Defaults of [2480]..[2494]. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "heater_counts_defaults"
   },
   {
    "address": "0x06BAE2",
@@ -54785,22 +54785,22 @@
   {
    "address": "0x08C326",
    "kind": "function",
-   "name": "kept_3060_code_values_clear",
-   "comment": "Wipes a test's counts and its kept rpm, load and coolant (0xFFFF3060, 3068, 3070). (item 389)",
-   "trace": "disassembly/analysis/kept_test_results_trace.txt",
-   "item": 389,
-   "cluster": "kept_test_results",
-   "decoded_name": "kept_3060_code_values_clear"
+   "name": "rear_lambda_code_values_clear",
+   "comment": "Wipes a test's counts and its kept rpm, load and coolant (0xFFFF3060, 3068, 3070). (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "rear_lambda_code_values_clear"
   },
   {
    "address": "0x07D400",
    "kind": "function",
-   "name": "kept_2E08_test_counts_clear",
-   "comment": "Wipes the counts at 0xFFFFA26C. (item 389)",
-   "trace": "disassembly/analysis/kept_test_results_trace.txt",
-   "item": 389,
-   "cluster": "kept_test_results",
-   "decoded_name": "kept_2E08_test_counts_clear"
+   "name": "p219a_test_counts_clear",
+   "comment": "Wipes the counts at 0xFFFFA26C. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "p219a_test_counts_clear"
   },
   {
    "address": "0x07CAFE",
@@ -55445,12 +55445,12 @@
   {
    "address": "0x01FE18",
    "kind": "function",
-   "name": "kept_21A4_bad",
-   "comment": "Key-on check of [21A4]. (item 392)",
-   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
-   "item": 392,
-   "cluster": "start_up_pieces_below_020000",
-   "decoded_name": "kept_21A4_bad"
+   "name": "air_used_last_run_damaged",
+   "comment": "Key-on check of [21A4]. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "air_used_last_run_damaged"
   },
   {
    "address": "0x0127DA",
@@ -55565,12 +55565,12 @@
   {
    "address": "0x01625A",
    "kind": "function",
-   "name": "kept_20BC_20BE_bad",
-   "comment": "Key-on check of [20BC] and [20BE]. (item 392)",
-   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
-   "item": 392,
-   "cluster": "start_up_pieces_below_020000",
-   "decoded_name": "kept_20BC_20BE_bad"
+   "name": "run_and_warm_up_counts_damaged",
+   "comment": "Key-on check of [20BC] and [20BE]. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "run_and_warm_up_counts_damaged"
   },
   {
    "address": "0x016352",
@@ -56235,32 +56235,32 @@
   {
    "address": "0x08C2C4",
    "kind": "function",
-   "name": "kept_3060_bad",
-   "comment": "1 when one of [3060]..[307A] is damaged. (item 396)",
-   "trace": "disassembly/analysis/key_on_checks_trace.txt",
-   "item": 396,
-   "cluster": "key_on_checks",
-   "decoded_name": "kept_3060_bad"
+   "name": "rear_lambda_kept_damaged",
+   "comment": "1 when one of [3060]..[307A] is damaged. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "rear_lambda_kept_damaged"
   },
   {
    "address": "0x08C374",
    "kind": "function",
-   "name": "kept_3060_defaults",
-   "comment": "[3060].. defaults. (item 396)",
-   "trace": "disassembly/analysis/key_on_checks_trace.txt",
-   "item": 396,
-   "cluster": "key_on_checks",
-   "decoded_name": "kept_3060_defaults"
+   "name": "rear_lambda_kept_defaults",
+   "comment": "[3060].. defaults. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "rear_lambda_kept_defaults"
   },
   {
    "address": "0x08C3D0",
    "kind": "function",
-   "name": "kept_3060_clear",
-   "comment": "[3060], [3068], [3070] after \"clear codes\". (item 396)",
-   "trace": "disassembly/analysis/key_on_checks_trace.txt",
-   "item": 396,
-   "cluster": "key_on_checks",
-   "decoded_name": "kept_3060_clear"
+   "name": "rear_lambda_kept_forget",
+   "comment": "[3060], [3068], [3070] after \"clear codes\". (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "rear_lambda_kept_forget"
   },
   {
    "address": "0x08D912",
@@ -56415,12 +56415,12 @@
   {
    "address": "0x09DDDC",
    "kind": "function",
-   "name": "kept_36EC_bad",
-   "comment": "1 when [36EC] is damaged. (item 397)",
-   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
-   "item": 397,
-   "cluster": "code_memory_leftovers",
-   "decoded_name": "kept_36EC_bad"
+   "name": "engine_lamp_kept_damaged",
+   "comment": "1 when [36EC] is damaged. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "engine_lamp_kept_damaged"
   },
   {
    "address": "0x09E178",
@@ -57155,12 +57155,12 @@
   {
    "address": "0x00FBD8",
    "kind": "function",
-   "name": "kept_205C_bad",
-   "comment": "1 when [205C] is damaged. (item 399)",
-   "trace": "disassembly/analysis/program_errors_trace.txt",
-   "item": 399,
-   "cluster": "program_errors",
-   "decoded_name": "kept_205C_bad"
+   "name": "shutdown_wait_kept_damaged",
+   "comment": "1 when [205C] is damaged. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "shutdown_wait_kept_damaged"
   },
   {
    "address": "0x00FC88",
@@ -68785,12 +68785,12 @@
   {
    "address": "0x02EE78",
    "kind": "function",
-   "name": "kept_3158_bytes_clear",
-   "comment": "Five kept bytes at [3158]..[3160] = 0. No injector output. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "kept_3158_bytes_clear"
+   "name": "restart_bytes_clear",
+   "comment": "Five kept bytes at [3158]..[3160] = 0. No injector output. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "restart_bytes_clear"
   },
   {
    "address": "0x02F8EA",
@@ -68965,12 +68965,12 @@
   {
    "address": "0x04AE7C",
    "kind": "function",
-   "name": "gate_8EDC_load_only",
-   "comment": "Loads [8EDC] and returns. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "gate_8EDC_load_only"
+   "name": "timer_gate_load_only",
+   "comment": "Loads [8EDC] and returns. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "timer_gate_load_only"
   },
   {
    "address": "0x04AE82",
@@ -69165,12 +69165,12 @@
   {
    "address": "0x071224",
    "kind": "function",
-   "name": "kept_2530_zero",
-   "comment": "Guarded kept float [2530] = 0. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "kept_2530_zero"
+   "name": "fuel_check_air_clear",
+   "comment": "Guarded kept float [2530] = 0. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "fuel_check_air_clear"
   },
   {
    "address": "0x071A76",
@@ -75935,32 +75935,32 @@
   {
    "address": "0x02FD0A",
    "kind": "function",
-   "name": "kept_3168_3164_bad",
-   "comment": "1 when the pair [3168] or the pair [3164] fails its check. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "kept_3168_3164_bad"
+   "name": "pump_and_test_key_counts_damaged",
+   "comment": "1 when the pair [3168] or the pair [3164] fails its check. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "pump_and_test_key_counts_damaged"
   },
   {
    "address": "0x02FD5A",
    "kind": "function",
-   "name": "test_mode_count_7304",
-   "comment": "test-mode count [7304]. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "test_mode_count_7304"
+   "name": "test_pulse_cycles_count",
+   "comment": "Counts [7304] in test mode. Asked by run_02FD5A_02FDE0_if_65F1_0. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "test_pulse_cycles_count"
   },
   {
    "address": "0x02FD8C",
    "kind": "function",
-   "name": "test_mode_key_count_3168",
-   "comment": "test-mode key count [3168]. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "test_mode_key_count_3168"
+   "name": "test_mode_key_presses_count",
+   "comment": "Counts [3168], the key switches in test mode. Asked by thunk_to_02FD8C. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "test_mode_key_presses_count"
   },
   {
    "address": "0x02FF74",
@@ -76065,12 +76065,12 @@
   {
    "address": "0x03CF96",
    "kind": "function",
-   "name": "kept_31E8_save_at_keyoff",
-   "comment": "[31E0] into the guarded record [31E8], once after key-off. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "kept_31E8_save_at_keyoff"
+   "name": "vapour_step_save_at_key_off",
+   "comment": "[31E0] into the guarded record [31E8], once after key-off. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "vapour_step_save_at_key_off"
   },
   {
    "address": "0x03D2FC",
@@ -129225,62 +129225,62 @@
   {
    "address": "0x02B25C",
    "kind": "function",
-   "name": "test_A182_m01",
-   "comment": "1 when bit 0 of byte [A182] is set. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "test_A182_m01"
+   "name": "is_coil_1_off_by_test",
+   "comment": "Bit 0 of [A182] (coil_1_off_by_test). Asked by coil_cut_mask_82B8. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_coil_1_off_by_test"
   },
   {
    "address": "0x02B268",
    "kind": "function",
-   "name": "test_A183_m01",
-   "comment": "1 when bit 0 of byte [A183] is set. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "test_A183_m01"
+   "name": "is_coil_2_off_by_test",
+   "comment": "Bit 0 of [A183] (coil_2_off_by_test). Asked by coil_cut_mask_82B8. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_coil_2_off_by_test"
   },
   {
    "address": "0x02B274",
    "kind": "function",
-   "name": "test_A184_m01",
-   "comment": "1 when bit 0 of byte [A184] is set. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "test_A184_m01"
+   "name": "is_coil_3_off_by_test",
+   "comment": "Bit 0 of [A184] (coil_3_off_by_test). Asked by coil_cut_mask_82B8. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_coil_3_off_by_test"
   },
   {
    "address": "0x02B280",
    "kind": "function",
-   "name": "test_A185_m01",
-   "comment": "1 when bit 0 of byte [A185] is set. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "test_A185_m01"
+   "name": "is_coil_4_off_by_test",
+   "comment": "Bit 0 of [A185] (coil_4_off_by_test). Asked by coil_cut_mask_82B8. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_coil_4_off_by_test"
   },
   {
    "address": "0x02BE10",
    "kind": "function",
-   "name": "is_A39E_eq1",
-   "comment": "1 when byte [A39E] is 1. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "is_A39E_eq1"
+   "name": "is_in_gear_not_yet_seen",
+   "comment": "1 when [A39E] is 1. Nobody asks. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_in_gear_not_yet_seen"
   },
   {
    "address": "0x02BE1A",
    "kind": "function",
-   "name": "is_A39D_eq1",
-   "comment": "1 when byte [A39D] is 1. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "is_A39D_eq1"
+   "name": "is_neutral_not_yet_seen",
+   "comment": "1 when [A39D] is 1. Nobody asks. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_neutral_not_yet_seen"
   },
   {
    "address": "0x02BE38",
@@ -129295,42 +129295,42 @@
   {
    "address": "0x02BE40",
    "kind": "function",
-   "name": "is_2F44_eq1",
-   "comment": "1 when byte [2F44] is 1. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "is_2F44_eq1"
+   "name": "is_rom_check_failed",
+   "comment": "1 when kept [2F44] is 1 (P0605, whole ROM). Nobody asks. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_rom_check_failed"
   },
   {
    "address": "0x02BE4A",
    "kind": "function",
-   "name": "is_A5B4_eq1",
-   "comment": "1 when byte [A5B4] is 1. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "is_A5B4_eq1"
+   "name": "is_rom_check_good",
+   "comment": "1 when [A5B4] is 1. Nobody asks. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_rom_check_good"
   },
   {
    "address": "0x02BE54",
    "kind": "function",
-   "name": "is_2F46_eq1",
-   "comment": "1 when byte [2F46] is 1. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "is_2F46_eq1"
+   "name": "is_rom_region_check_failed",
+   "comment": "1 when kept [2F46] is 1 (P0605, one region). Nobody asks. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_rom_region_check_failed"
   },
   {
    "address": "0x02BE5E",
    "kind": "function",
-   "name": "is_A5B5_eq1",
-   "comment": "1 when byte [A5B5] is 1. (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "is_A5B5_eq1"
+   "name": "is_rom_region_check_good",
+   "comment": "1 when [A5B5] is 1. Nobody asks. (item 861)",
+   "trace": "disassembly/analysis/small_question_routines_trace.txt",
+   "item": 861,
+   "cluster": "small_question_routines",
+   "decoded_name": "is_rom_region_check_good"
   },
   {
    "address": "0x05D436",
