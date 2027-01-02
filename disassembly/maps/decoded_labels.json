@@ -29312,10 +29312,10 @@
    "address": "0x01CF80",
    "kind": "function",
    "name": "manifold_pressure_average",
-   "comment": "[61FC] := mean of the last crank samples of [42FC]; [620C] := raw or mean with the last value. (item 249)",
-   "trace": "disassembly/analysis/catalyst_heat_estimate_trace.txt",
-   "item": 249,
-   "cluster": "catalyst_heat_estimate",
+   "comment": "[61FC] := half of highest [6214] plus lowest [6218] reading since the last call (raw while cranking, from load with the sensor code set); [620C] := raw on a move of 15 mmHg or more, else the mean with the last value. (item 1141)",
+   "trace": "disassembly/analysis/blind_boost_cruise_trace.txt",
+   "item": 1141,
+   "cluster": "blind_boost_cruise",
    "decoded_name": "manifold_pressure_average"
   },
   {
@@ -29332,10 +29332,10 @@
    "address": "0xFFFF61FC",
    "kind": "ram",
    "name": "manifold_pressure_mean",
-   "comment": "f32 mmHg: manifold pressure, mean of crank samples. (item 249)",
-   "trace": "disassembly/analysis/catalyst_heat_estimate_trace.txt",
-   "item": 249,
-   "cluster": "catalyst_heat_estimate",
+   "comment": "f32 mmHg: manifold pressure, half of the highest plus the lowest reading since the last call. (item 1141)",
+   "trace": "disassembly/analysis/blind_boost_cruise_trace.txt",
+   "item": 1141,
+   "cluster": "blind_boost_cruise",
    "decoded_name": "manifold_pressure_mean"
   },
   {
@@ -29492,10 +29492,10 @@
    "address": "0x012B16",
    "kind": "function",
    "name": "front_o2_heater_duty",
-   "comment": "[5C14] := heater duty % from mode and sensor resistance. (item 252)",
-   "trace": "disassembly/analysis/front_sensor_heater_trace.txt",
-   "item": 252,
-   "cluster": "front_sensor_heater",
+   "comment": "[5C14] := heater duty % from mode and sensor resistance. Warm and in normal driving it is a loop on the resistance [40C8] with target 31 ohm, 0 % when the sensor is hotter than that. (item 1141)",
+   "trace": "disassembly/analysis/blind_boost_cruise_trace.txt",
+   "item": 1141,
+   "cluster": "blind_boost_cruise",
    "decoded_name": "front_o2_heater_duty"
   },
   {
@@ -32032,10 +32032,10 @@
    "address": "0x01BD34",
    "kind": "function",
    "name": "cruise_off_reason_record",
-   "comment": "Records why cruise control dropped or was refused: [61CC]..[61D0] and kept [20DA]. (item 287)",
-   "trace": "disassembly/analysis/cruise_off_reasons_trace.txt",
-   "item": 287,
-   "cluster": "cruise_off_reasons",
+   "comment": "Records why cruise control dropped out or a set / resume was refused: [61CC]..[61CE]. Why the main switch was refused: kept [20DA]. (item 1141)",
+   "trace": "disassembly/analysis/blind_boost_cruise_trace.txt",
+   "item": 1141,
+   "cluster": "blind_boost_cruise",
    "decoded_name": "cruise_off_reason_record"
   },
   {
@@ -41882,10 +41882,10 @@
    "address": "0x018DC0",
    "kind": "function",
    "name": "cruise_speed_and_error",
-   "comment": "Every 2nd call: speed [5FFC] := lagged [5FA0] (x 1.06 with [5F00] = 1), error [6060] := speed - target [61B0], speed change [6050] / [6054] over 8 samples, lagged rpm [6064]; [6068] := two speed sources disagree by 10 km/h or more. (item 332)",
-   "trace": "disassembly/analysis/cruise_gain_trace.txt",
-   "item": 332,
-   "cluster": "cruise_gain",
+   "comment": "Every 4th call (32 ms): speed [5FFC] := lagged [5FA0] (x 1.06 with [5F00] = 1; 10.0 with a speed fault), error [6060] := speed - target [61B0], speed change [6050] / [6054] over 8 samples (256 ms), lagged rpm [6064]; [6068] := two speed sources disagree by 10 km/h or more for 30 samples. (item 1141)",
+   "trace": "disassembly/analysis/blind_boost_cruise_trace.txt",
+   "item": 1141,
+   "cluster": "blind_boost_cruise",
    "decoded_name": "cruise_speed_and_error"
   },
   {
@@ -41911,12 +41911,12 @@
   {
    "address": "0x019720",
    "kind": "function",
-   "name": "cruise_target_step_power",
-   "comment": "[6098] := one power step when the target jumps by more than 8 PS worth; its factor per gear 0x0C267C is 1.0 in all six. (item 332)",
-   "trace": "disassembly/analysis/cruise_gain_trace.txt",
-   "item": 332,
-   "cluster": "cruise_gain",
-   "decoded_name": "cruise_target_step_power"
+   "name": "cruise_power_step",
+   "comment": "[6098] := an added step on every run while road load [6094] is more than 8 above the integral [6080] and the car is more than 1 km/h under the target; size from 0x0AAD5C. No change of target is needed. (item 1141)",
+   "trace": "disassembly/analysis/blind_boost_cruise_trace.txt",
+   "item": 1141,
+   "cluster": "blind_boost_cruise",
+   "decoded_name": "cruise_power_step"
   },
   {
    "address": "0x019F12",
@@ -41982,10 +41982,10 @@
    "address": "0x01AB1A",
    "kind": "function",
    "name": "cruise_hold_buttons",
-   "comment": "[6158] resume held (speed up), [6169] resume from above, [616B] release takes the current speed. (item 333)",
-   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
-   "item": 333,
-   "cluster": "cruise_set_speed",
+   "comment": "[6158] := 1 climb to the set speed after one resume press, until 2.5 km/h short of it; [6169] the same from above; [616B] := 1 when a button held 38 passes took over: its release takes the current speed. (item 1141)",
+   "trace": "disassembly/analysis/blind_boost_cruise_trace.txt",
+   "item": 1141,
+   "cluster": "blind_boost_cruise",
    "decoded_name": "cruise_hold_buttons"
   },
   {
@@ -46342,10 +46342,10 @@
    "address": "0x013534",
    "kind": "function",
    "name": "tumble_motor_line_sample",
-   "comment": "Reads the four motor line bits and keeps the fault counters. (item 348)",
-   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
-   "item": 348,
-   "cluster": "intake_flap_codes",
+   "comment": "Reads the four motor line bits, keeps the fault counters and sets the motor direction on port F754 bits 10 and 11. (item 1141)",
+   "trace": "disassembly/analysis/blind_boost_cruise_trace.txt",
+   "item": 1141,
+   "cluster": "blind_boost_cruise",
    "decoded_name": "tumble_motor_line_sample"
   },
   {
@@ -63401,21 +63401,21 @@
   {
    "address": "0xFFFF5C75",
    "kind": "ram",
-   "name": "tumble_motor_line_bits",
-   "comment": "u8 one motor line, debounced; [5C76] holds the same. (item 420)",
-   "trace": "disassembly/analysis/network_input_cells_trace.txt",
-   "item": 420,
-   "cluster": "network_input_cells",
-   "decoded_name": "tumble_motor_line_bits"
+   "name": "tumble_motor_lines_not_judged",
+   "comment": "u8: 1 = motor on-time is 20 of 24 or more, so the two port lines are not judged this pass; [5C76] holds the same. The debounced lines are [5C77]..[5C7A]. (item 1141)",
+   "trace": "disassembly/analysis/blind_boost_cruise_trace.txt",
+   "item": 1141,
+   "cluster": "blind_boost_cruise",
+   "decoded_name": "tumble_motor_lines_not_judged"
   },
   {
    "address": "0xFFFF5D24",
    "kind": "ram",
    "name": "can_600_indicator_hold",
-   "comment": "u8 passes the frame 0x600 indicator bit stays on. (item 420)",
-   "trace": "disassembly/analysis/network_input_cells_trace.txt",
-   "item": 420,
-   "cluster": "network_input_cells",
+   "comment": "u8: passes until the frame 0x600 indicator bit comes on; counts down from 20 only while speed, rpm and load are all under their limits. (item 1141)",
+   "trace": "disassembly/analysis/blind_boost_cruise_trace.txt",
+   "item": 1141,
+   "cluster": "blind_boost_cruise",
    "decoded_name": "can_600_indicator_hold"
   },
   {
@@ -63751,12 +63751,12 @@
   {
    "address": "0xFFFF6158",
    "kind": "ram",
-   "name": "cruise_button_down_held",
-   "comment": "u8 1 = a cruise button is held to change the set speed. (item 421)",
-   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
-   "item": 421,
-   "cluster": "sensor_area_cells",
-   "decoded_name": "cruise_button_down_held"
+   "name": "cruise_resume_climb",
+   "comment": "u8 1 = climbing to the set speed after a resume press; no button is held. The held buttons are [615F] and [6161]. (item 1141)",
+   "trace": "disassembly/analysis/blind_boost_cruise_trace.txt",
+   "item": 1141,
+   "cluster": "blind_boost_cruise",
+   "decoded_name": "cruise_resume_climb"
   },
   {
    "address": "0xFFFF61F4",

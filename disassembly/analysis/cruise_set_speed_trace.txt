@@ -87,7 +87,7 @@ LISTING
 ;   pool 0x01AA1C: .long 0xFFFF6166  RAM
 
 ==== 0x01AB1A ====
-CONTRACT   [6158] resume held (speed up), [6169] resume from above, [616B] release takes the current speed.
+CONTRACT   [6158] climbing after a resume press, no button held (item 1141), [6169] resume from above, [616B] release takes the current speed.
 LISTING
 ; function 0x01AB1A..0x01AC4C  153 instructions  rom AE5L600L 20g rev 20.19c.bin
 ; GBR is set once in this function: 0xFFFF613C

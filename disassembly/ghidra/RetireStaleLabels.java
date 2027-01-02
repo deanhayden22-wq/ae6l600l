@@ -403,6 +403,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00016558L, "battery_voltage_state_eval");
         n += drop(0x00016708L, "gpio_fault_status_eval");
         n += drop(0x000182ECL, "call4_then_tail_branch");
+        n += drop(0x00019720L, "cruise_target_step_power");
         n += drop(0x00019D28L, "lookup1d_store");
         n += drop(0x0001A168L, "chain4_01A1B8_01A31C");
         n += drop(0x0001A694L, "hold_ctl_setpoint_bounds_load");
@@ -1407,6 +1408,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF5C24L, "gbr_io_5C24");
         n += drop(0xFFFF5C3CL, "gbr_io_5C3C");
         n += drop(0xFFFF5C75L, "sensor_peripheral_status");
+        n += drop(0xFFFF5C75L, "tumble_motor_line_bits");
         n += drop(0xFFFF5C98L, "peripheral_control_GBR");
         n += drop(0xFFFF5D14L, "ssm_output_workspace");
         n += drop(0xFFFF5D1CL, "gbr_io_5D1C");
@@ -1469,6 +1471,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF613CL, "adc_conditioning_ws_B");
         n += drop(0xFFFF6150L, "gbr_adc_6150");
         n += drop(0xFFFF6155L, "adc_channel_status");
+        n += drop(0xFFFF6158L, "cruise_button_down_held");
         n += drop(0xFFFF6158L, "gbr_adc_6158");
         n += drop(0xFFFF616CL, "gbr_adc_616C");
         n += drop(0xFFFF61ACL, "adc_processed_alt");
@@ -2382,7 +2385,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2318 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2321 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

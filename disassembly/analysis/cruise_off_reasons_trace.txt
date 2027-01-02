@@ -25,11 +25,12 @@ THE QUESTION (row 92): what is the full list of reasons?
                  0x08   cancel [5FCF]
                  0x01   monitor [616A]
          [61CD]  0x10   gear not 2 to 6, rpm 6600 or more, or rpm change limit
-                 0x08   speed under 32 km/h (20 mph) or outside the range
+                 0x08   speed under 32 km/h (20 mph) or outside the range; for RESUME also: no set speed stored (item 1141)
                  0x40   main permit [5FD2] = 0
                  0x02   driver on the pedal for 75 s ([616F])
                  0x01   speed away from the set speed for 75 s ([6170])
          [61CE]  0x80   another unit asks for less torque ([5FB5], item 221), or [5F97], [5F98], [5F99]
+                 0x02   the other unit asks to stop ([5F00] and [5F40], item 1141)
                  0x01   monitor [616D]
      The 75 s are 9375 passes of 8 ms (items 132 and 153).
   2. MAIN SWITCH REFUSED: kept byte [20DA] [B1]

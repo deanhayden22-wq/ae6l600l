@@ -15,7 +15,7 @@ THE QUESTION (row 41): at what coolant temperature does each fan run, and is the
 
   1. COMPRESSOR ON = byte [5BE3] = 1 (0x01200A, every 64 ms) [A1]
      Needs the A/C switch [65C4], ignition [65BD], 2.4 s since the start, no crank request, and none of these:
-       pedal cut [A2] [A3]: pedal reaching 75 % (any speed), or 30 % under about 36 km/h while moving.  Off for 18 s, or until the pedal
+       pedal cut [A2] [A3]: pedal reaching 75 % (any speed), or 30 % under about 36 km/h while moving.  Only once it has run 2 s (item 1141).  Off for 18 s, or until the pedal
          comes back (1 s at least).  Held longer than 18 s, the compressor comes back on at full pedal.
        5800 rpm or more, back under 5500 [A4]      coolant 112 C or more, back under 111 [A4]
      0x011F16 turns this into [5BE2] and an output bit; the relay is on that output (inferred).

@@ -16,7 +16,7 @@ THE QUESTION (row 230): what do the cells 0xFFFF5BD8 to 0xFFFF5FFC hold?  30 of 
   Every cell in the range now has a name taken from what its writer does.  Names that were wrong, not just empty:
      [20AC] "system_init_counter_A"      = passes with the A/C compressor on, kept with the key off
      [5BE2] "engine_condition_flags"     = A/C compressor output
-     [5C75] "sensor_peripheral_status"   = tumble valve motor line
+     [5C75] "sensor_peripheral_status"   = "do not judge the tumble motor lines now" (item 1141)
      [5E94] "task37_gate_byte_5E94"      = automatic gearbox asks for less torque
      [5F97] [5F98] [5F99] "sensor_burst_buf_3..5" = three bits from the brake unit that block cruise control
      [5FFC] "io_state_register"          = cruise control speed

@@ -12028,7 +12028,7 @@ Trace: `disassembly/analysis/raw_sensor_cells_trace.txt` (old and new names side
 
 Trace: `disassembly/analysis/network_input_cells_trace.txt`. Emulation: `scripts/trace/emu_network_input_cells.py` (7 checks, all PASS).
 
-* **Wrong names, now fixed:** `[20AC]` A/C run time, `[5BE2]` A/C compressor output, `[5C75]` tumble motor line, `[5E94]` gearbox torque request (0 on a manual car), `[5F97]`..`[5F99]` three bits of frame 0x512 that block cruise control, `[5FFC]` cruise control speed.
+* **Wrong names, now fixed:** `[20AC]` A/C run time, `[5BE2]` A/C compressor output, `[5C75]` tumble motor line (really "do not judge the lines now", item 1141), `[5E94]` gearbox torque request (0 on a manual car), `[5F97]`..`[5F99]` three bits of frame 0x512 that block cruise control, `[5FFC]` cruise control speed.
 * **Factory A/C run:** with the test connector plugged in and over 2000 rpm the compressor may run without its normal conditions, for 60 s in all. The count is kept with the key off. Without the connector it does nothing.
 * **Brake-press count for the A/C** is switched off by a speed limit of 0 km/h.
 * **No tuning use:** the cells here that touch throttle or fuel stay 0 on this car. Nothing here needs a log.
@@ -16842,4 +16842,19 @@ Trace: `disassembly/analysis/blind_cams_trace.txt`. Checks: `scripts/trace/blind
 * **Starter:** on a manual car neutral is not looked at, and the 10 s limit does not act with this car's equipment bits (corrects item 264). The second starter output is always 0.
 * **Air pump on a cold start:** 22.6 s is the longest run. Air flow of 30 g/s or more ends it earlier, so a brisk pull-away does too (adds to item 238).
 * **The rest agrees:** the cruise map switch, the cam targets, the tumble valve motor, the pump valves.
+* No tune number changes.
+
+---
+
+## 1141. 43 large boost, network and cruise functions read blind: boost and load stand, eight points about heater, lamp and cruise control were wrong — **CORRECTS items 146, 249, 252, 332, 333, 420 and 421; EMULATION; ANSWERS plan row 942; 2027-01-02; SEPARATE READERS, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_boost_cruise_trace.txt`. Checks: `scripts/trace/blind_boost_cruise.py`.
+
+* **Boost and load stand:** wastegate duty, its P and I parts, engine load, air flow and pressure agree completely.
+* **Why cruise dropped out** is in `0xFFFF61CC`..`61CE`, lost at key-off; `0xFFFF20DA` only tells why the main switch was refused. CLAUDE.md names `[20DA]` for both: **one line for the owner to correct.**
+* **Front sensor heater:** in normal driving a loop on the sensor's resistance, target 31 ohm; 0 % duty with a hot sensor is normal (corrects item 252).
+* **Cruise control:** speed is updated every 32 ms, not 16 (item 332); the extra step repeats while road load is ahead of the integral; `[6158]` is the climb after a resume press, no button held (items 333, 421).
+* **Indicator bit of frame 0x600** comes on after 20 passes with speed, rpm and load all under their limits (corrects item 146). `[5C75]` is "do not judge the tumble motor lines now" (corrects item 420).
+* **`[61FC]`** is half of the highest plus the lowest pressure since the last call (corrects item 249).
+* **Added:** the pedal cut of the A/C compressor needs 2 s of running first; the ramps of the cruise target; two more reason bits.
 * No tune number changes.

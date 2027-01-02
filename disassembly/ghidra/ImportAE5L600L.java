@@ -7078,8 +7078,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Every 128 ms: heater mode [5C6B]; 5.5 % until [63D0] exceeds [5C3C], then 30 % for 4 "
             + "s, then full. (item 252) Trace: front_sensor_heater_trace.txt (corrections item 252).");
         count += labelComment(0x00012B16L, "front_o2_heater_duty",
-            "[DECODED] [5C14] := heater duty % from mode and sensor resistance. (item 252) Trace: "
-            + "front_sensor_heater_trace.txt (corrections item 252).");
+            "[DECODED] [5C14] := heater duty % from mode and sensor resistance. Warm and in normal driving it "
+            + "is a loop on the resistance [40C8] with target 31 ohm, 0 % when the sensor is hotter than that. "
+            + "(item 1141) Trace: blind_boost_cruise_trace.txt (corrections item 1141).");
         count += labelComment(0x00012EBEL, "front_o2_heater_output",
             "[DECODED] [5C28] := duty given to the heater output, 0..100 %. (item 252) Trace: "
             + "front_sensor_heater_trace.txt (corrections item 252).");
@@ -7121,8 +7122,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Every 24 calls: both drivers off for a moment, reads the two fault pins. (item 392) "
             + "Trace: start_up_pieces_below_020000_trace.txt (corrections item 392).");
         count += labelComment(0x00013534L, "tumble_motor_line_sample",
-            "[DECODED] Reads the four motor line bits and keeps the fault counters. (item 348) Trace: "
-            + "intake_flap_codes_trace.txt (corrections item 348).");
+            "[DECODED] Reads the four motor line bits, keeps the fault counters and sets the motor direction "
+            + "on port F754 bits 10 and 11. (item 1141) Trace: blind_boost_cruise_trace.txt (corrections item "
+            + "1141).");
         count += labelComment(0x00013772L, "tumble_motor_line_state",
             "[DECODED] 2 after two high reads, 1 after two low reads. (item 348) Trace: "
             + "intake_flap_codes_trace.txt (corrections item 348).");
@@ -7711,10 +7713,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "while fault byte [9704] set; else byte [5E93]. Trace: gear_byte_cruise_switches_trace.txt "
             + "(corrections item 153).");
         count += labelComment(0x00018DC0L, "cruise_speed_and_error",
-            "[DECODED] Every 2nd call: speed [5FFC] := lagged [5FA0] (x 1.06 with [5F00] = 1), error [6060] "
-            + ":= speed - target [61B0], speed change [6050] / [6054] over 8 samples, lagged rpm [6064]; [6068] "
-            + ":= two speed sources disagree by 10 km/h or more. (item 332) Trace: cruise_gain_trace.txt "
-            + "(corrections item 332).");
+            "[DECODED] Every 4th call (32 ms): speed [5FFC] := lagged [5FA0] (x 1.06 with [5F00] = 1; 10.0 "
+            + "with a speed fault), error [6060] := speed - target [61B0], speed change [6050] / [6054] over 8 "
+            + "samples (256 ms), lagged rpm [6064]; [6068] := two speed sources disagree by 10 km/h or more for "
+            + "30 samples. (item 1141) Trace: blind_boost_cruise_trace.txt (corrections item 1141).");
         count += labelComment(0x00018FFEL, "hold_ctl_word_start_FFFF",
             "[DECODED] u16 := 0xFFFF. (item 440) Trace: names_for_traced_functions_trace.txt (corrections "
             + "item 440).");
@@ -7753,9 +7755,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000196E6L, "cruise_road_load_power",
             "[DECODED] [6094] := power needed to hold the target speed, by gear (manual table 0x0AAD08, "
             + "automatic 0x0AAD24). (item 332) Trace: cruise_gain_trace.txt (corrections item 332).");
-        count += labelComment(0x00019720L, "cruise_target_step_power",
-            "[DECODED] [6098] := one power step when the target jumps by more than 8 PS worth; its factor per "
-            + "gear 0x0C267C is 1.0 in all six. (item 332) Trace: cruise_gain_trace.txt (corrections item 332).");
+        count += labelComment(0x00019720L, "cruise_power_step",
+            "[DECODED] [6098] := an added step on every run while road load [6094] is more than 8 above the "
+            + "integral [6080] and the car is more than 1 km/h under the target; size from 0x0AAD5C. No change "
+            + "of target is needed. (item 1141) Trace: blind_boost_cruise_trace.txt (corrections item 1141).");
         count += labelComment(0x0001991AL, "hold_ctl_gain_6078_integrator_6080",
             "[DECODED] Keeps record 6078 (G: lag toward record 0x0AAD78([6054],[6060]) or 1.0) and record "
             + "6080 (U: integrator of rec 0x0AAB7C([6060]) * f32[0xC26AC+4(k-1)] * rec 0x0AAB90(S) * rec "
@@ -7856,8 +7859,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [6157] = rising edge of [5FCC] with [6155]==0, S >= 32, set-point [20CC] non-zero, "
             + "permit on; else reject [615E]. Trace: hold_controller_permit_trace.txt (corrections item 145).");
         count += labelComment(0x0001AB1AL, "cruise_hold_buttons",
-            "[DECODED] [6158] resume held (speed up), [6169] resume from above, [616B] release takes the "
-            + "current speed. (item 333) Trace: cruise_set_speed_trace.txt (corrections item 333).");
+            "[DECODED] [6158] := 1 climb to the set speed after one resume press, until 2.5 km/h short of it; "
+            + "[6169] the same from above; [616B] := 1 when a button held 38 passes took over: its release "
+            + "takes the current speed. (item 1141) Trace: blind_boost_cruise_trace.txt (corrections item "
+            + "1141).");
         count += labelComment(0x0001AC90L, "cruise_first_release_seen",
             "[DECODED] [6159] := a button was let go once since cruise came on; only then do taps and holds "
             + "count. (item 333) Trace: cruise_set_speed_trace.txt (corrections item 333).");
@@ -7919,8 +7924,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "[5EE2], [5E97] = 2 or [5F45]. (item 292) Trace: cruise_unit_messages_trace.txt (corrections item "
             + "292).");
         count += labelComment(0x0001BD34L, "cruise_off_reason_record",
-            "[DECODED] Records why cruise control dropped or was refused: [61CC]..[61D0] and kept [20DA]. "
-            + "(item 287) Trace: cruise_off_reasons_trace.txt (corrections item 287).");
+            "[DECODED] Records why cruise control dropped out or a set / resume was refused: [61CC]..[61CE]. "
+            + "Why the main switch was refused: kept [20DA]. (item 1141) Trace: blind_boost_cruise_trace.txt "
+            + "(corrections item 1141).");
         count += labelComment(0x0001BFECL, "cruise_reason_kept_defaults",
             "[DECODED] Two kept bytes to 0. (item 392) Trace: start_up_pieces_below_020000_trace.txt "
             + "(corrections item 392).");
@@ -7998,8 +8004,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "K=0xFFFF61F4 M=0x01 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0001CF80L, "manifold_pressure_average",
-            "[DECODED] [61FC] := mean of the last crank samples of [42FC]; [620C] := raw or mean with the "
-            + "last value. (item 249) Trace: catalyst_heat_estimate_trace.txt (corrections item 249).");
+            "[DECODED] [61FC] := half of highest [6214] plus lowest [6218] reading since the last call (raw "
+            + "while cranking, from load with the sensor code set); [620C] := raw on a move of 15 mmHg or more, "
+            + "else the mean with the last value. (item 1141) Trace: blind_boost_cruise_trace.txt (corrections "
+            + "item 1141).");
         count += labelComment(0x0001D0B0L, "manifold_pressure_peaks",
             "[DECODED] Every 1 ms: highest [6214] and lowest [6218] manifold pressure. (item 337) Trace: "
             + "sensor_pass_trace.txt (corrections item 337).");
@@ -26024,9 +26032,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5C74L, "put_5C74_out_5C74",
             "[TRACED] u8: worked out in the writer. Written by 0x0133D2; read by 0x0137C6. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5C75L, "tumble_motor_line_bits",
-            "[TRACED] u8 one motor line, debounced; [5C76] holds the same. (item 420) Trace: "
-            + "network_input_cells_trace.txt (corrections item 420).");
+        count += labelComment(0xFFFF5C75L, "tumble_motor_lines_not_judged",
+            "[TRACED] u8: 1 = motor on-time is 20 of 24 or more, so the two port lines are not judged this "
+            + "pass; [5C76] holds the same. The debounced lines are [5C77]..[5C7A]. (item 1141) Trace: "
+            + "blind_boost_cruise_trace.txt (corrections item 1141).");
         count += labelComment(0xFFFF5C76L, "tumble_motor_line_sample_out_5C76",
             "[TRACED] u8: worked out in the writer. Written by 0x013330, 0x013534; read by 0x08DC80. (item "
             + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
@@ -26265,8 +26274,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: worked out in the writer. Written by 0x015A06; read by 0x014A18. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
         count += labelComment(0xFFFF5D24L, "can_600_indicator_hold",
-            "[TRACED] u8 passes the frame 0x600 indicator bit stays on. (item 420) Trace: "
-            + "network_input_cells_trace.txt (corrections item 420).");
+            "[TRACED] u8: passes until the frame 0x600 indicator bit comes on; counts down from 20 only while "
+            + "speed, rpm and load are all under their limits. (item 1141) Trace: blind_boost_cruise_trace.txt "
+            + "(corrections item 1141).");
         count += labelComment(0xFFFF5D25L, "msg_coolant",
             "[TRACED] u8: coolant + 40; 255 = sensor fault. (item 339) Trace: dash_messages_trace.txt "
             + "(corrections item 339).");
@@ -28081,9 +28091,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6157L, "hold_resume_request",
             "[TRACED] Byte: one-pass resume request (0x01AA7E). Trace: hold_controller_permit_trace.txt "
             + "(corrections item 145).");
-        count += labelComment(0xFFFF6158L, "cruise_button_down_held",
-            "[TRACED] u8 1 = a cruise button is held to change the set speed. (item 421) Trace: "
-            + "sensor_area_cells_trace.txt (corrections item 421).");
+        count += labelComment(0xFFFF6158L, "cruise_resume_climb",
+            "[TRACED] u8 1 = climbing to the set speed after a resume press; no button is held. The held "
+            + "buttons are [615F] and [6161]. (item 1141) Trace: blind_boost_cruise_trace.txt (corrections item "
+            + "1141).");
         count += labelComment(0xFFFF6159L, "cruise_buttons_armed",
             "[TRACED] A button was released once since cruise came on. (item 333) Trace: "
             + "cruise_set_speed_trace.txt (corrections item 333).");
@@ -28454,8 +28465,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] 32 bit: copy of [42FC] (follows it in 100% of the runs). Written by 0x01D0B0, 0x01D0E0; "
             + "used only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
         count += labelComment(0xFFFF61FCL, "manifold_pressure_mean",
-            "[TRACED] f32 mmHg: manifold pressure, mean of crank samples. (item 249) Trace: "
-            + "catalyst_heat_estimate_trace.txt (corrections item 249).");
+            "[TRACED] f32 mmHg: manifold pressure, half of the highest plus the lowest reading since the last "
+            + "call. (item 1141) Trace: blind_boost_cruise_trace.txt (corrections item 1141).");
         count += labelComment(0xFFFF6200L, "manifold_pressure_average_out_6200",
             "[TRACED] 32 bit: worked out in the writer. Written by 0x01CF80; read by 0x07737E, 0x07AB36. "
             + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
