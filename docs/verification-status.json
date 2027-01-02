@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-01 21:51",
+ "generated": "2027-01-01 21:53",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 661
+  "disassembly_corpus_files": 662
  },
  "taxonomy": [
   {
@@ -1953,7 +1953,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "11 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flkc_grid_interpolation_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
+     "detail": "12 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flkc_grid_interpolation_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
     }
    ],
    "notes": [
@@ -9115,7 +9115,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "97 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
+     "detail": "98 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -9141,7 +9141,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "210 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "211 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -16255,7 +16255,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/flkc_grid_interpolation_trace.txt, disassembly/analysis/flkc_minus_one_trace.txt ..."
+     "detail": "11 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/flkc_grid_interpolation_trace.txt, disassembly/analysis/flkc_minus_one_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -16295,7 +16295,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/flkc_grid_interpolation_trace.txt ..."
+     "detail": "11 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/flkc_grid_interpolation_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -16335,7 +16335,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "11 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/flkc_grid_interpolation_trace.txt ..."
+     "detail": "12 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/flkc_grid_interpolation_trace.txt ..."
     }
    ],
    "notes": [
@@ -16378,7 +16378,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/flkc_grid_interpolation_trace.txt ..."
+     "detail": "10 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/flkc_grid_interpolation_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -56132,7 +56132,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "40 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/can_transmit_set_trace.txt ..."
+     "detail": "41 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/can_transmit_set_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56166,7 +56166,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "23 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/fbkc_path_trace.txt ..."
+     "detail": "24 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/fbkc_path_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -70283,7 +70283,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/fn_01FE46_trace.txt, disassembly/analysis/ignition_timing_raw.txt ..."
+     "detail": "11 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/fn_01FE46_trace.txt, disassembly/analysis/ignition_timing_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -77457,7 +77457,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "29 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/closed_loop_permission_trace.txt ..."
+     "detail": "30 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/closed_loop_permission_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79025,7 +79025,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "25 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flkc_minus_one_trace.txt ..."
+     "detail": "26 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flkc_minus_one_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79042,7 +79042,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "13 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/knock_baseline_tracking_trace.txt ..."
+     "detail": "14 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/knock_baseline_tracking_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79250,7 +79250,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt ..."
+     "detail": "10 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79267,7 +79267,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "13 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
+     "detail": "14 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79424,7 +79424,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "30 file(s): disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/fbkc_path_trace.txt ..."
+     "detail": "31 file(s): disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/fbkc_path_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79458,7 +79458,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt ..."
+     "detail": "9 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79475,7 +79475,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt ..."
+     "detail": "9 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79696,7 +79696,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "12 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flkc_grid_interpolation_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
+     "detail": "13 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flkc_grid_interpolation_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79713,7 +79713,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt ..."
+     "detail": "11 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79747,7 +79747,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "15 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt ..."
+     "detail": "16 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79781,7 +79781,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt, disassembly/analysis/last_tuned_code_trace.txt ..."
+     "detail": "11 file(s): disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt, disassembly/analysis/last_tuned_code_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79798,7 +79798,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "12 file(s): disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt, disassembly/analysis/knock_learning_first_run_trace.txt ..."
+     "detail": "13 file(s): disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt, disassembly/analysis/knock_learning_first_run_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79815,7 +79815,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "14 file(s): disassembly/analysis/flkc_grid_interpolation_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
+     "detail": "15 file(s): disassembly/analysis/flkc_grid_interpolation_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79849,7 +79849,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt, disassembly/analysis/last_tuned_code_trace.txt ..."
+     "detail": "11 file(s): disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt, disassembly/analysis/last_tuned_code_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79866,7 +79866,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
+     "detail": "11 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79900,7 +79900,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt, disassembly/analysis/names_knock_timing_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt, disassembly/analysis/learned_knock_year_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

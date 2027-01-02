@@ -2455,6 +2455,8 @@ in place — e.g. cell 18 ramping 0.00 → −0.25 → −0.50 → −0.75 → �
 consecutive samples at 2952–2998 rpm / 1.57–1.67 load, then cell 19 recovering
 −1.00 → 0.00 in four +0.25 steps.
 
+> **Corrected by item 939:** the logged FLKC glides to the value of a cell just entered, in steps of 0.25. The 29 steps of −0.25 are that glide. Only the three steps of −1.00 are learning.
+
 **The ECU was actively learning during the 8-14 drive.** Anything that treated
 that FLKC map as historical readback needs revisiting.
 
@@ -16056,3 +16058,16 @@ Trace: `disassembly/analysis/second_cold_retard_trace.txt`. Checks: `scripts/tra
 * **Also multiplied by** plate (`0x0AE488`: 0.5 at 25 degrees, 0.25 at 30) and rpm (`0x0ADDE0`: 0.5 at 1000). Under a hard pull little of it is left.
 * **For knock reviews:** in the first two minutes a start with the air conditioning on runs 5 degrees more timing than one without.
 * **Last proof, not needed for the tune:** byte `0xFFFF5BE3` on a cold drive-away.
+
+---
+
+## 939. Fine knock learning held little: under 0 in 0.25 % of the rows, 8 days at the longest, and healed by driving; the logged FLKC glides to the stored value, so steps of -0.25 are not new knock — **CAR LOGS; ANSWERS plan row 739; CORRECTS item 50; EXPLAINS the false falls of item 577; EMULATION; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/learned_knock_year_trace.txt`. Checks: `scripts/trace/learned_knock_year.py` (8, all PASS).
+
+* **Over the year:** under 0 in 0.25 % of 4.67 million rows, never over 0. 38 values healed in the same log, 12 outlived it, the longest 8 days.
+* **Cell that keeps them:** 4000 to 4600 rpm, load over 2. A pull crosses it in under a second and one step back needs 0.72 s without a break.
+* **Deepest:** −2.5 on 5-17 (20.12), −1.75 through the whole of 7-12 (20.18).
+* **The logged FLKC is filtered** (`0x046296`, `0x0D2F3C` = 0.02 per call, the last 0.35 in one jump). Steps of −0.25 just after entering a cell are the glide to an old value: all 565 in the logs. **A new learned knock is one fall of 1.0.**
+* **Item 50 corrected:** on 8-14 only the three falls of 1.00 were learning.
+* **After a flash** all five comparable cells read 0.

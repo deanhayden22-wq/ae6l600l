@@ -12,7 +12,8 @@
 >   write and read each touch exactly ONE cell, so the "mid-load event taxes the
 >   boost cells" mechanism does not exist (item 41).
 > * TASK 2's reading of the 8-14 traversal test — 59 of 64 FLKC changes were
->   **in-cell learning**, not lookups of a pre-learned map (item 50).
+>   **in-cell learning**, not lookups of a pre-learned map (item 50). **Reversed by item 939:** only the
+>   three falls of 1.00 were learning; the −0.25 steps are a filter gliding to an old cell value.
 > * The 20-byte descriptor "stride" reading is off by one field; what it calls
 >   `pad` is the previous record's BIAS (item 39).
 

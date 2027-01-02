@@ -884,7 +884,7 @@ the journal on another model. About 3 hours.
 | 736 | ✓ **Where the fuel goes** — done 2027-01-01 (batch 84) | pulse width x rpm, by steady speed, idle, lean step, after-cut fuel and open loop | item 936: 19.4 mpg over all logs, 24 to 25 at steady 30 to 75 mph, 18 at 87; open loop costs 6 % of the fuel, the after-cut richer aim 1 % |
 | 737 | ✓ **Exhaust temperature in the logs** — done 2027-01-01 (batch 84) | column EGT, timing, mixture, load, rpm | item 937: not usable as a temperature: it is the front sensor resistance, held at 31 ohm; a pull lowers it by 2, a longer pull no further |
 | 738 | ✓ **Is it the air conditioning that hides the second cold retard?** — done 2027-01-01 (batch 84) | `0xFFFF8000`, byte `0xFFFF5BE3`, plate levels of item 910 | item 938: yes: compressor off, all 8 starts have the 4.92 degrees; on, none of 7; and the air limit has a head start that item 926 missed (403 g at 60 C, not 960) |
-| 739 | **What fine knock learning held over the year** (batch 84) | FLKC by load and rpm cell, all logs with a tune number | which cells held negative values, for how long, and did they come back to 0 by driving or only by a flash? |
+| 739 | ✓ **What fine knock learning held over the year** — done 2027-01-01 (batch 84) | FLKC by load and rpm cell, all logs with a tune number | item 939: under 0 in 0.25 % of rows, 8 days at the longest, healed by driving; steps of -0.25 in FLKC are a glide to an old value, a new knock is one fall of 1.0 |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
