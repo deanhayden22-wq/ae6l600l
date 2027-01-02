@@ -15966,3 +15966,20 @@ Trace: `disassembly/analysis/channel_age_trace.txt`. Script: `scripts/trace/chan
 
 * **In quick changes** do not compare FFB and IPW of the same row. FFB can be one or two rows behind.
 * **A fresher commanded mixture:** f32 `0xFFFF7310` (14.7 divided by it). **The ECU's own load:** f32 `0xFFFF63F8`. Both are new at every firing.
+
+---
+
+## 690. Of all sensors only a small airflow error matters: 5 % moves fuel by 5 %, timing by up to 0.9°, and can tip highway cruise into open loop — **ANSWERS plan row 495; COMPLETES item 646; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/small_sensor_errors_trace.txt`. Script: `scripts/trace/small_sensor_errors.py`.
+
+| Error | Effect |
+|---|---|
+| airflow +5 % | load and fuel +5 %, timing −0.2 to −0.5°; at 3000 rpm, load 0.92: open loop, fuel +9 % |
+| airflow −5 % | the reverse; timing up to +0.9° |
+| coolant +5 °C | nothing under 90 °C, −1.1° of timing from 90 °C up (load 1.5 and more) |
+| intake air +5 °C | −0.4° |
+| pressure ±0.3 psi, outside pressure ±0.2 psi | 0.3 % of injector time at most; boost target ∓0.2 psi |
+| battery −0.5 V | +64 µs of injector time |
+
+* **For a highway log:** if the same road is open loop on one day and closed on the next, a few per cent in the airflow reading are enough.
