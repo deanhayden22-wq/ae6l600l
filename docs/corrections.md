@@ -17270,3 +17270,14 @@ Trace: `disassembly/analysis/last_eight_cells_trace.txt`. Checks: `scripts/trace
 * **Front-sensor test:** `0xFFFF94AD` = 1 adds the pass to the sums of `0x0685C0`.
 * **Cam test:** `0xFFFF9680` / `0xFFFF9685` = at the reference angle.
 * **Kernel:** `0xFFFF1289` start mode, `0xFFFF1290` open interrupts, `0xFFFF1298` interrupt mask of locked pieces.
+
+---
+
+## 1255. In cold starts 20.19g differs from 20.19f only by two meant edits, the halved tip-in pull and less fuel after a cut; warm idle is the same, air conditioning off and on — **EMULATION OF LOGGED STARTS; ANSWERS plan rows 1255 and 1257; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/cold_start_19g_trace.txt`. Checks: `scripts/trace/emu_cold_start_f_g.py` (2, all PASS).
+
+* **Six of seven starts:** no difference in timing, mixture, injector time or torque asked.
+* **The seventh (7-29)**, a hard pull-away: timing up to 6.4 degrees higher and 0.9 AFR leaner just after a fuel cut. Both are edits of 20.19g.
+* **Warm idle:** the same in 20.19c, 20.19f and 20.19g, air conditioning off and on.
+* **Not seen here:** the new airflow curve and the plate, because both come from the log.
