@@ -16307,3 +16307,14 @@ Trace: `disassembly/analysis/quoted_numbers_trace.txt`. Checks: `scripts/trace/q
 * **Stock values in old notes:** rev limit resume 6650 (the tunes have 6680), `0x0D2ADC`, `0x0D2CD8`, `0x0D2D38`. Now marked.
 * **Everything else holds,** the front pages and the corrections included.
 * **Limit:** the check flags 70 % of addresses moved by 4 bytes. It only reads numbers that stand right beside an address.
+
+---
+
+## 1102. Every RAM cell and table named in the 4,997 function labels belongs to the function it is written on; no label had to change — **CHECK OF THE NOTES; ANSWERS plan row 901; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/label_cells_trace.txt`. Checks: `scripts/trace/label_cells.py`.
+
+* **Result:** about 8,500 cell and table names in 4,997 labels. None names a cell its function has nothing to do with.
+* **Trap for later checks:** many monitors read all their cells through a ROM list of pointers (`0x063608`, `0x063A88`, `0x0975xx`, `0x0980xx`), so a search of the function's own literals misses them.
+* **Strength:** with labels swapped between functions, 94 % of names are flagged.
+* **Limit:** this proves addresses, not meanings. 17 labels on addresses outside the function list were not tested.
