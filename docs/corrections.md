@@ -16644,6 +16644,8 @@ Trace: `disassembly/analysis/downshift_in_logs_trace.txt`. Script: `scripts/trac
 
 ## 730. Stuck switches do not change a start; at walking speed only a neutral switch stuck at "neutral" matters, by half of the small throttle opening — **ANSWERS plan row 535; COMPLETES item 724; 2027-01-02; SINGLE READER; EMULATION**
 
+> **It does not stall:** run with the car behind the engine in item 737.
+
 Trace: `disassembly/analysis/stuck_switch_slow_trace.txt`. Script: `scripts/trace/stuck_switch_slow.py`.
 
 | Neutral switch stuck at "neutral" | Plate | Right |
@@ -16749,3 +16751,19 @@ Trace: `disassembly/analysis/one_injector_off_trace.txt`. Script: `scripts/trace
 
 * **No channel in the usual logs shows this.** Hints are knock on one cylinder only, which the usual channels do not name, and the idle balance: each cylinder learns its own fuel trim at idle, up to 3 % (item 225).
 * **For new injectors:** have them flowed as a set. A spread of 2 % costs 0.016 lambda in one cylinder.
+
+---
+
+## 737. Crawling in first with the neutral switch stuck sags 150 rpm deeper but does not stall — **ANSWERS plan row 542; CORRECTS the guess in item 730; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/crawl_neutral_stuck_trace.txt`. Script: `scripts/trace/crawl_neutral_stuck.py`.
+
+| Slope | Lowest rpm, switch right / stuck | After 20 s, right / stuck |
+|---|---|---|
+| flat | 908 / 761 | 973 / 808 |
+| 2 % | 855 / 705 | 888 / 828 |
+| 4 % | 792 / 645 | 813 / 798 |
+
+* **In gear the right program gives more air** than in neutral (plate 3.6 in place of 2.5 %), so the car pulls along at 890 to 970 rpm.
+* **What the driver may feel:** the car crawls about 150 rpm slower. That is a hint, no more.
+* **Not run:** letting the clutch up.
