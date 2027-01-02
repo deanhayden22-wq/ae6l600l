@@ -17196,3 +17196,13 @@ Trace: `disassembly/analysis/knock_by_place_trace.txt`. Checks: `scripts/trace/k
 
 * **32 steps on 32 legs:** 6 within 0.15 miles of a step of another leg, 3.3 by chance (18 %).
 * **The places fit:** load by half mile agrees, r 0.74.
+
+---
+
+## 1249. The 176 remaining old open points hold nothing that bears on driving; 249 of the 316 cells they ask about have got a meaning since — **CHECK OF THE NOTES; ANSWERS plan row 1249; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/old_points_rest_trace.txt`. Checks: `scripts/trace/old_points_rest.py` (2, all PASS).
+
+* **Cells asked about:** 316; 308 have a record now, 249 a name that says what they are.
+* **What is left:** kernel, rounding, test messages, monitor counts.
+* **About a lamp:** only whether P0011 / P0021 needs one or two detections the second time.
