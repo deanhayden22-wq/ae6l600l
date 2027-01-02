@@ -6143,22 +6143,22 @@
   {
    "address": "0x030454",
    "kind": "function",
-   "name": "seed_7358_while_726C",
-   "comment": "If byte [726C]==1: [7358] = 0x0AC970(E)*[7288] ([90C1]==0,[3158]==0), 0x0AC984(E) ([90C1]==0,[3158]!=0), 0x0AC948(E)*[7288] ([90C1]!=0,[3158]==0), 0x0AC95C(E) (both !=0), E=[6350]. Otherwise it writes nothing.",
-   "trace": "disassembly/analysis/ffb_cl_side_trace.txt",
-   "item": 114,
-   "cluster": "ffb_cl_side",
-   "decoded_name": "seed_7358_while_726C"
+   "name": "post_start_a_seed_while_cranking",
+   "comment": "If byte [726C]==1: [7358] = 0x0AC970(E)*[7288] ([90C1]==0,[3158]==0), 0x0AC984(E) ([90C1]==0,[3158]!=0), 0x0AC948(E)*[7288] ([90C1]!=0,[3158]==0), 0x0AC95C(E) (both !=0), E=[6350]. Otherwise it writes nothing. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "post_start_a_seed_while_cranking"
   },
   {
    "address": "0x0304BE",
    "kind": "function",
-   "name": "post_start_addend_7354",
-   "comment": "[7354] = AD594([6898],[6354]) * [7358] * [7364] (* [7360] if byte [7369]==1). [7358] *= 0.8984375 every N=AC3AC/AC3A0([6350])*[7368] calls, only while zext [67EC] > 38 and byte [7C9D]==0. A latch zeroes [7358]/[7354] when the previous [7354] is within +-2^-12 and [726C]==0. Byte [7370] = [726C].",
-   "trace": "disassembly/analysis/ffb_cl_side_trace.txt",
-   "item": 114,
-   "cluster": "ffb_cl_side",
-   "decoded_name": "post_start_addend_7354"
+   "name": "post_start_addend_a_update",
+   "comment": "[7354] = AD594([6898],[6354]) * [7358] * [7364] (* [7360] if byte [7369]==1). [7358] *= 0.8984375 every N=AC3AC/AC3A0([6350])*[7368] calls, only while zext [67EC] > 38 and byte [7C9D]==0. A latch zeroes [7358]/[7354] when the previous [7354] is within +-2^-12 and [726C]==0. Byte [7370] = [726C]. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "post_start_addend_a_update"
   },
   {
    "address": "0x030744",
@@ -6183,22 +6183,22 @@
   {
    "address": "0x03076E",
    "kind": "function",
-   "name": "seed_7378_7384_while_726C",
-   "comment": "If byte [726C]==1, seeds [7378]/[737C]/[7380]/[7384] from coolant tables of [6350]. With [3158]==0 these are AC9A4, AC9CC-or-AC9B8, ACA08 and ACA30-or-ACA1C, times [7288]. With [3158]!=0 they are AC9E0, AC9F4, ACA44 and ACA58. Otherwise it writes nothing.",
-   "trace": "disassembly/analysis/ffb_cl_side_trace.txt",
-   "item": 114,
-   "cluster": "ffb_cl_side",
-   "decoded_name": "seed_7378_7384_while_726C"
+   "name": "post_start_b_seed_while_cranking",
+   "comment": "If byte [726C]==1, seeds [7378]/[737C]/[7380]/[7384] from coolant tables of [6350]. With [3158]==0 these are AC9A4, AC9CC-or-AC9B8, ACA08 and ACA30-or-ACA1C, times [7288]. With [3158]!=0 they are AC9E0, AC9F4, ACA44 and ACA58. Otherwise it writes nothing. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "post_start_b_seed_while_cranking"
   },
   {
    "address": "0x03082E",
    "kind": "function",
-   "name": "post_start_addend_7374",
-   "comment": "[7374] = max(P0*[7390]+[7398], P1*[7394]+[739C]) * AD5CC([6898],[6354]). P0/P1 = [7378]/[737C] if [90C1]==0 and [647C]==1, else [7380]/[7384]. Each is decayed linearly (floored at 0) only while zext [67EC] > [73A0](=0) and [7C9D]==0. [7390] = ACAF0(E) and [7394] = ACB04(E) = 0 when [67FC]==1; both are 1.0 otherwise.",
-   "trace": "disassembly/analysis/ffb_cl_side_trace.txt",
-   "item": 114,
-   "cluster": "ffb_cl_side",
-   "decoded_name": "post_start_addend_7374"
+   "name": "post_start_addend_b_update",
+   "comment": "[7374] = max(P0*[7390]+[7398], P1*[7394]+[739C]) * AD5CC([6898],[6354]). P0/P1 = [7378]/[737C] if [90C1]==0 and [647C]==1, else [7380]/[7384]. Each is decayed linearly (floored at 0) only while zext [67EC] > [73A0](=0) and [7C9D]==0. [7390] = ACAF0(E) and [7394] = ACB04(E) = 0 when [67FC]==1; both are 1.0 otherwise. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "post_start_addend_b_update"
   },
   {
    "address": "0x030C38",
@@ -6443,12 +6443,12 @@
   {
    "address": "0x03308E",
    "kind": "function",
-   "name": "afc_decrement_77B0_counters",
-   "comment": "Inside a critical section, decrements each of u16 [77B4], [77B0], [77B2] by 1 when nonzero.",
-   "trace": "disassembly/analysis/cl_target_to_fuel_trace.txt",
-   "item": 111,
-   "cluster": "cl_target_to_fuel",
-   "decoded_name": "decrement_77B0_counters"
+   "name": "afc_timers_count_down",
+   "comment": "Inside a critical section, decrements each of u16 [77B4], [77B0], [77B2] by 1 when nonzero. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "afc_timers_count_down"
   },
   {
    "address": "0x0330CA",
@@ -6533,12 +6533,12 @@
   {
    "address": "0x034488",
    "kind": "function",
-   "name": "afl_seed_7878",
-   "comment": "[78A1]=[6254]; [7878]=clamp(cell[[787F]],-0.25,0.25), with no range check on [787F]; [78AA]=1. Called only at 0x047F4C on 0x047C40's [8EDC]==0 arm. The call at 0x047D98 to 0x00FACA comes before it on one path, and whether 0x00FACA returns is not established.",
-   "trace": "disassembly/analysis/afl_learning_trace.txt",
-   "item": 114,
-   "cluster": "afl_learning",
-   "decoded_name": "afl_seed_7878"
+   "name": "learned_fuel_seed",
+   "comment": "[78A1]=[6254]; [7878]=clamp(cell[[787F]],-0.25,0.25), with no range check on [787F]; [78AA]=1. Called only at 0x047F4C on 0x047C40's [8EDC]==0 arm. The call at 0x047D98 to 0x00FACA comes before it on one path, and whether 0x00FACA returns is not established. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "learned_fuel_seed"
   },
   {
    "address": "0x0344BA",
@@ -6593,22 +6593,22 @@
   {
    "address": "0x0345A4",
    "kind": "function",
-   "name": "afl_enable_conjunctions_78A3_7883",
-   "comment": "Two bodies. The first writes [78A3] = 70>[788C] && |[73A4]|<=2^-8 && |[7354]|,|[7374]|<=2^-12 && |[7A14]|<=2^-10 && |[7A20]|<=2^-8 && bytes [7D18],[8F24],[7BE2]==0 (NaN counts as inside). It falls through to 0x034644, which writes [7883] = [7448]==1 && [78A7]>=128 && [A56A],[ACE6],[94B1]==0 && [7453]==1 && [78A8]>=128 && [7324]>[733C] && [78A3]==1.",
-   "trace": "disassembly/analysis/afl_learning_trace.txt",
-   "item": 114,
-   "cluster": "afl_learning",
-   "decoded_name": "afl_enable_conjunctions_78A3_7883"
+   "name": "learned_fuel_steady_check",
+   "comment": "Two bodies. The first writes [78A3] = 70>[788C] && |[73A4]|<=2^-8 && |[7354]|,|[7374]|<=2^-12 && |[7A14]|<=2^-10 && |[7A20]|<=2^-8 && bytes [7D18],[8F24],[7BE2]==0 (NaN counts as inside). It falls through to 0x034644, which writes [7883] = [7448]==1 && [78A7]>=128 && [A56A],[ACE6],[94B1]==0 && [7453]==1 && [78A8]>=128 && [7324]>[733C] && [78A3]==1. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "learned_fuel_steady_check"
   },
   {
    "address": "0x034778",
    "kind": "function",
-   "name": "afl_gate_7884",
-   "comment": "[78A4] = 75<=[7888]<95 && 0.012>|[7890]| && [78A5]==1 && ([78A1]==0 || [789C]>=78) && !([7AB4]>10000). [78AA] hysteresis on [7A44]: set at <=-2 or NaN, cleared above -1. [7884] = [7883] && [9709]==0 && (|[7894]|<=2^-11 || ([78AA] && w[7898]>=29)) && [78A4].",
-   "trace": "disassembly/analysis/afl_learning_trace.txt",
-   "item": 114,
-   "cluster": "afl_learning",
-   "decoded_name": "afl_gate_7884"
+   "name": "learned_fuel_gate",
+   "comment": "[78A4] = 75<=[7888]<95 && 0.012>|[7890]| && [78A5]==1 && ([78A1]==0 || [789C]>=78) && !([7AB4]>10000). [78AA] hysteresis on [7A44]: set at <=-2 or NaN, cleared above -1. [7884] = [7883] && [9709]==0 && (|[7894]|<=2^-11 || ([78AA] && w[7898]>=29)) && [78A4]. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "learned_fuel_gate"
   },
   {
    "address": "0x034884",
@@ -6643,12 +6643,12 @@
   {
    "address": "0x034D52",
    "kind": "function",
-   "name": "afl_cell_index_34D52",
-   "comment": "[787F] = 0..3 from [63C4] against 0x0CC074/78/7C; NaN gives 3. [78A5] = 1.6<=x<80. When [78A0]==1 it writes index 0 and flag 0.",
-   "trace": "disassembly/analysis/afl_learning_trace.txt",
-   "item": 114,
-   "cluster": "afl_learning",
-   "decoded_name": "afl_cell_index"
+   "name": "learned_fuel_cell_choose",
+   "comment": "[787F] = 0..3 from [63C4] against 0x0CC074/78/7C; NaN gives 3. [78A5] = 1.6<=x<80. When [78A0]==1 it writes index 0 and flag 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "learned_fuel_cell_choose"
   },
   {
    "address": "0x034EC8",
@@ -6686,13 +6686,13 @@
   {
    "address": "0x034F94",
    "kind": "function",
-   "name": "enable_gate_7912",
-   "comment": "Latches its inputs and runs the reload block when byte [6A28]==1. Sets byte [7912]=1 (word [7910]+1, saturating) only if all twelve conditions hold (see E11). Otherwise sets byte [7912]=0 and word [7910]=0.",
-   "trace": "disassembly/analysis/hole9_afl_trace.txt",
-   "item": 107,
-   "cluster": "hole9_afl",
+   "name": "rear_trim_enable_check",
+   "comment": "Latches its inputs and runs the reload block when byte [6A28]==1. Sets byte [7912]=1 (word [7910]+1, saturating) only if all twelve conditions hold (see E11). Otherwise sets byte [7912]=0 and word [7910]=0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
    "stage": "settle",
-   "decoded_name": "enable_gate_7912"
+   "decoded_name": "rear_trim_enable_check"
   },
   {
    "address": "0x0353BC",
@@ -6708,13 +6708,13 @@
   {
    "address": "0x0355B8",
    "kind": "function",
-   "name": "windowed_pi_controller_out_7904",
-   "comment": "Error E -> lpf -> one-side limit -> total = clamp(e2*Kp) + Ki*([7908]+e2) + [78C0]. inner = clamp(total, [318C]-[78DC], [318C]+[78E0]). When byte [7912]==1 it stores clamp(inner, ROM 0x0357CC, ROM 0x0357C8) to 0xFFFF7904. Stock bounds are -0.5/+0.5; every flashed rev has 0/0, which gives +0.0.",
-   "trace": "disassembly/analysis/hole9_afl_trace.txt",
-   "item": 107,
-   "cluster": "hole9_afl",
+   "name": "rear_trim_controller",
+   "comment": "Error E -> lpf -> one-side limit -> total = clamp(e2*Kp) + Ki*([7908]+e2) + [78C0]. inner = clamp(total, [318C]-[78DC], [318C]+[78E0]). When byte [7912]==1 it stores clamp(inner, ROM 0x0357CC, ROM 0x0357C8) to 0xFFFF7904. Stock bounds are -0.5/+0.5; every flashed rev has 0/0, which gives +0.0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
    "stage": "settle",
-   "decoded_name": "windowed_pi_controller_out_7904"
+   "decoded_name": "rear_trim_controller"
   },
   {
    "address": "0x0357E8",
@@ -6740,13 +6740,13 @@
   {
    "address": "0x0359A4",
    "kind": "function",
-   "name": "filter_vote_step_318C",
-   "comment": "If byte [7950]==1, filters [7904] into [7944]. Then either resets the vote state or casts one vote and makes at most one 0.0005 step of L=[318C] (six sites, limited at +-0.05 or +-0.06). Every path tail-jumps to 0x035F48(0, L), so the tuned image always stores +0.0.",
-   "trace": "disassembly/analysis/hole9_afl_trace.txt",
-   "item": 107,
-   "cluster": "hole9_afl",
+   "name": "rear_trim_filter_and_vote",
+   "comment": "If byte [7950]==1, filters [7904] into [7944]. Then either resets the vote state or casts one vote and makes at most one 0.0005 step of L=[318C] (six sites, limited at +-0.05 or +-0.06). Every path tail-jumps to 0x035F48(0, L), so the tuned image always stores +0.0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
    "stage": "settle",
-   "decoded_name": "filter_vote_step_318C"
+   "decoded_name": "rear_trim_filter_and_vote"
   },
   {
    "address": "0x035F48",
@@ -6802,12 +6802,12 @@
   {
    "address": "0x036322",
    "kind": "function",
-   "name": "cl_ol_delay_counter_79C2",
-   "comment": "[79F3] = 0x036978(). [79C4]==0: [79C2] = 65535, then TAIL. [79F3]==1: [79C2] = 0, and [79C0] = subtract-or-zero of 0x0AD0D0 (65535) unless [7C68]==1, which holds it. [79F4]==1 (falling edge): [79C2] = [79C0]. Otherwise [79C2] = sat16(+0x0AD0B8 (1)); if the old [79C2] < [79C4], [79C0] = the new [79C2], else TAIL. TAIL: [79C0] = subtract-or-zero of 0x0AD0C4 (65535). Then [79C8] = (0 < [79C2] < [79C4]) and [79F4] = ...",
-   "trace": "disassembly/analysis/ffb_cl_side_trace.txt",
-   "item": 114,
-   "cluster": "ffb_cl_side",
-   "decoded_name": "cl_ol_delay_counter_79C2"
+   "name": "cl_ol_delay_count",
+   "comment": "[79F3] = 0x036978(). [79C4]==0: [79C2] = 65535, then TAIL. [79F3]==1: [79C2] = 0, and [79C0] = subtract-or-zero of 0x0AD0D0 (65535) unless [7C68]==1, which holds it. [79F4]==1 (falling edge): [79C2] = [79C0]. Otherwise [79C2] = sat16(+0x0AD0B8 (1)); if the old [79C2] < [79C4], [79C0] = the new [79C2], else TAIL. TAIL: [79C0] = subtract-or-zero of 0x0AD0C4 (65535). Then [79C8] = (0 < [79C2] < [79C4]) and [79F4] = ... (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cl_ol_delay_count"
   },
   {
    "address": "0x03643A",
@@ -6822,12 +6822,12 @@
   {
    "address": "0x036962",
    "kind": "function",
-   "name": "ol_target_multiplier_79A0",
-   "comment": "[79A0] = 0x0AD0DC([6350]), in [0, 1.0] in every bin compared. No other store to it is found.",
-   "trace": "disassembly/analysis/ffb_cl_side_trace.txt",
-   "item": 114,
-   "cluster": "ffb_cl_side",
-   "decoded_name": "ol_target_multiplier_79A0"
+   "name": "ol_target_multiplier_lookup",
+   "comment": "[79A0] = 0x0AD0DC([6350]), in [0, 1.0] in every bin compared. No other store to it is found. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "ol_target_multiplier_lookup"
   },
   {
    "address": "0x036978",
@@ -6952,32 +6952,32 @@
   {
    "address": "0x037604",
    "kind": "function",
-   "name": "per_cyl_counter_gate_37604",
-   "comment": "[7AB1] = (|[895C]-[7AAC]| < 100) and clears [7AB0] when false; [7AAC] = [895C]. [7AA0] = 1 iff 75<=[67EC]<=7500, [62F8]<6.3, [6624]>300, [620C]<500, ([0CBBF8]==1 or bit0 [A176]), [6354]>=70, [6364]>=0, [7AB1]==1 and [7AB0]>=38.",
-   "trace": "disassembly/analysis/ffb_cl_side_trace.txt",
-   "item": 114,
-   "cluster": "ffb_cl_side",
-   "decoded_name": "per_cyl_counter_gate"
+   "name": "cylinder_balance_gate",
+   "comment": "[7AB1] = (|[895C]-[7AAC]| < 100) and clears [7AB0] when false; [7AAC] = [895C]. [7AA0] = 1 iff 75<=[67EC]<=7500, [62F8]<6.3, [6624]>300, [620C]<500, ([0CBBF8]==1 or bit0 [A176]), [6354]>=70, [6364]>=0, [7AB1]==1 and [7AB0]>=38. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cylinder_balance_gate"
   },
   {
    "address": "0x0376EC",
    "kind": "function",
-   "name": "count_7AB0",
-   "comment": "[7AB0] = sat8([7AB0]+1) if byte [7AB1]==1, else 0.",
-   "trace": "disassembly/analysis/ffb_cl_side_trace.txt",
-   "item": 114,
-   "cluster": "ffb_cl_side",
-   "decoded_name": "count_7AB0"
+   "name": "cylinder_balance_stable_count",
+   "comment": "[7AB0] = sat8([7AB0]+1) if byte [7AB1]==1, else 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cylinder_balance_stable_count"
   },
   {
    "address": "0x037710",
    "kind": "function",
-   "name": "per_cyl_addend_7A78",
-   "comment": "Updates the above/below counters of the cylinder in r4, against [99B4] vs AB880-or-AB51C([6624])*AD464([6624]), while [7AA0]==1 (all counters zeroed otherwise). Cap [7A88+4i] = 1.0, or max(old x-0.025, 0.19999999) when 0x021D9A()==1 and [6540]<=0.75. [7C18]==1: x = clamp(max(x-0.8,0),0,cap) for all four. Otherwise each cylinder with cnt>=2 steps to clamp(min(x+0.4,cap_i),0,cap), cap_i = 0.79999995/0/0.59999996/0. ...",
-   "trace": "disassembly/analysis/ffb_cl_side_trace.txt",
-   "item": 114,
-   "cluster": "ffb_cl_side",
-   "decoded_name": "per_cyl_addend_7A78"
+   "name": "cylinder_balance_addend",
+   "comment": "Updates the above/below counters of the cylinder in r4, against [99B4] vs AB880-or-AB51C([6624])*AD464([6624]), while [7AA0]==1 (all counters zeroed otherwise). Cap [7A88+4i] = 1.0, or max(old x-0.025, 0.19999999) when 0x021D9A()==1 and [6540]<=0.75. [7C18]==1: x = clamp(max(x-0.8,0),0,cap) for all four. Otherwise each cylinder with cnt>=2 steps to clamp(min(x+0.4,cap_i),0,cap), cap_i = 0.79999995/0/0.59999996/0. ... (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cylinder_balance_addend"
   },
   {
    "address": "0x037B6C",
@@ -7002,22 +7002,22 @@
   {
    "address": "0x037D74",
    "kind": "function",
-   "name": "s4_factor_7ABC",
-   "comment": "if bytes [7AD0]==0,[7AD2]==0, u8 [7ADD]>=2, u8 [7ADE]>=2: [7ACC]=[7320], [7ABC]=T2(AD71C,[7ACC],[7AB8]) (table all raw 0x80 -> 0.0); else [7ABC]=0.0.",
-   "trace": "disassembly/analysis/injector_path_trace.txt",
-   "item": 114,
-   "cluster": "injector_path",
-   "decoded_name": "s4_factor_7ABC"
+   "name": "injector_pair_factor_part_a",
+   "comment": "if bytes [7AD0]==0,[7AD2]==0, u8 [7ADD]>=2, u8 [7ADE]>=2: [7ACC]=[7320], [7ABC]=T2(AD71C,[7ACC],[7AB8]) (table all raw 0x80 -> 0.0); else [7ABC]=0.0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "injector_pair_factor_part_a"
   },
   {
    "address": "0x038158",
    "kind": "function",
-   "name": "arm_block_7B3A_then_reset",
-   "comment": "Writes [7B3E] = 1, [7B3F] = 0, CNT16 = 0xFFFF and [7B3D] = byte [65C0], then tail-branches to 0x038860.",
-   "trace": "disassembly/analysis/fn_0382C2_trace.txt",
-   "item": 108,
-   "cluster": "fn_0382C2",
-   "decoded_name": "arm_block_7B3A_then_reset"
+   "name": "fuel_addend_never_on_start",
+   "comment": "Writes [7B3E] = 1, [7B3F] = 0, CNT16 = 0xFFFF and [7B3D] = byte [65C0], then tail-branches to 0x038860. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "fuel_addend_never_on_start"
   },
   {
    "address": "0x03816E",
@@ -7042,22 +7042,22 @@
   {
    "address": "0x0382C2",
    "kind": "function",
-   "name": "gated_dual_accumulator_bounded_output_7AF4",
-   "comment": "Keeps the state block 0xFFFF7AF4..0xFFFF7B40 (GBR 0xFFFF7AF4, r10 0xFFFF7B40 literal). When byte EN [7B38] == 1 it runs two clamped accumulators with negated-strict anti-windup, a RAMP factor, and X_OUT [7AF4] = clamp(A_ACC + B_ACC [x RAMP if previous X_OUT < 0], LO, HI). When EN != 1 it zeroes the accumulators and applies a dead band plus a step floored or capped at +0.0 to X_OUT. FORCE0 ([67FC] == 1) writes ...",
-   "trace": "disassembly/analysis/fn_0382C2_trace.txt",
-   "item": 108,
-   "cluster": "fn_0382C2",
-   "decoded_name": "gated_dual_accumulator_bounded_output_7AF4"
+   "name": "fuel_addend_never_on_calc",
+   "comment": "Keeps the state block 0xFFFF7AF4..0xFFFF7B40 (GBR 0xFFFF7AF4, r10 0xFFFF7B40 literal). When byte EN [7B38] == 1 it runs two clamped accumulators with negated-strict anti-windup, a RAMP factor, and X_OUT [7AF4] = clamp(A_ACC + B_ACC [x RAMP if previous X_OUT < 0], LO, HI). When EN != 1 it zeroes the accumulators and applies a dead band plus a step floored or capped at +0.0 to X_OUT. FORCE0 ([67FC] == 1) writes ... (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "fuel_addend_never_on_calc"
   },
   {
    "address": "0x038860",
    "kind": "function",
-   "name": "reset_block_7AF4",
-   "comment": "If byte [0xFFFF65F6] == 1 (via 0x022F92) it zeroes A_I1..B_ACC and X_OUT, sets RAMP = 1.0, CNT8 = 0 and PREV = EN; otherwise it writes nothing. Reached by bsr from 0x03816E and by the tail bra at 0x03816A (0x038158). The census lists only 0x03816E as a caller.",
-   "trace": "disassembly/analysis/fn_0382C2_trace.txt",
-   "item": 108,
-   "cluster": "fn_0382C2",
-   "decoded_name": "reset_block_7AF4"
+   "name": "fuel_addend_never_on_reset",
+   "comment": "If byte [0xFFFF65F6] == 1 (via 0x022F92) it zeroes A_I1..B_ACC and X_OUT, sets RAMP = 1.0, CNT8 = 0 and PREV = EN; otherwise it writes nothing. Reached by bsr from 0x03816E and by the tail bra at 0x03816A (0x038158). The census lists only 0x03816E as a caller. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "fuel_addend_never_on_reset"
   },
   {
    "address": "0x038928",
@@ -7102,12 +7102,12 @@
   {
    "address": "0x038E30",
    "kind": "function",
-   "name": "force_flag_bits_7B9F_7BA0",
-   "comment": "Calls 0x0392A4, ORs 0x80, 0x20 and 0x08 into both 0xFFFF7B9F and 0xFFFF7BA0, then tail-calls 0x0393EA. Decoded as a supporting listing; its caller 0x047C40 is not traced.",
-   "trace": "disassembly/analysis/fn_038E64_trace.txt",
-   "item": 108,
-   "cluster": "fn_038E64",
-   "decoded_name": "force_flag_bits_7B9F_7BA0"
+   "name": "tumble_fuel_flags_force",
+   "comment": "Calls 0x0392A4, ORs 0x80, 0x20 and 0x08 into both 0xFFFF7B9F and 0xFFFF7BA0, then tail-calls 0x0393EA. Decoded as a supporting listing; its caller 0x047C40 is not traced. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "tumble_fuel_flags_force"
   },
   {
    "address": "0x038E60",
@@ -7122,32 +7122,32 @@
   {
    "address": "0x038E64",
    "kind": "function",
-   "name": "edge_seeded_hold_decay_block_7B7C",
-   "comment": "Void, no register arguments. Reads floats 0xFFFF6624/6350/63F8/73E8/7400, bytes 0xFFFF7C68/7D2E/90BD, and U0/U1 0xFFFF6458/645C through 0x039316. Writes every byte of 0xFFFF7B7C..0xFFFF7BA0 on every call and no other non-stack RAM. Main path iff 3600.0 > X0, NOT(G1==1 and G2==0), G3 != 0; there edge events seed states A..D from X0 tables, O1/O2 are clamped weighted sums, S = O1 + O2, and A..D hold then step ...",
-   "trace": "disassembly/analysis/fn_038E64_trace.txt",
-   "item": 108,
-   "cluster": "fn_038E64",
-   "decoded_name": "edge_seeded_hold_decay_block_7B7C"
+   "name": "tumble_valve_fuel_hold",
+   "comment": "Void, no register arguments. Reads floats 0xFFFF6624/6350/63F8/73E8/7400, bytes 0xFFFF7C68/7D2E/90BD, and U0/U1 0xFFFF6458/645C through 0x039316. Writes every byte of 0xFFFF7B7C..0xFFFF7BA0 on every call and no other non-stack RAM. Main path iff 3600.0 > X0, NOT(G1==1 and G2==0), G3 != 0; there edge events seed states A..D from X0 tables, O1/O2 are clamped weighted sums, S = O1 + O2, and A..D hold then step ... (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "tumble_valve_fuel_hold"
   },
   {
    "address": "0x0392A4",
    "kind": "function",
-   "name": "conditional_reset_on_65F6",
-   "comment": "If 0x022F92 returns 1 (byte 0xFFFF65F6 == 1): calls 0x0392C4 and clears bit1 of 0xFFFF7B9F.",
-   "trace": "disassembly/analysis/fn_038E64_trace.txt",
-   "item": 108,
-   "cluster": "fn_038E64",
-   "decoded_name": "conditional_reset_on_65F6"
+   "name": "tumble_fuel_reset_when_stopped",
+   "comment": "If 0x022F92 returns 1 (byte 0xFFFF65F6 == 1): calls 0x0392C4 and clears bit1 of 0xFFFF7B9F. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "tumble_fuel_reset_when_stopped"
   },
   {
    "address": "0x0392C4",
    "kind": "function",
-   "name": "reset_block_7B7C",
-   "comment": "Writes +0.0 to 0xFFFF7B7C..7B98 (eight floats; the first four through 0x0392FC) and 0xFF to 0xFFFF7B9C/9D/9E. Leaves 7B9F/7BA0 alone. Saves and restores GBR, which is 0xFFFF7B8C inside.",
-   "trace": "disassembly/analysis/fn_038E64_trace.txt",
-   "item": 108,
-   "cluster": "fn_038E64",
-   "decoded_name": "reset_block_7B7C"
+   "name": "tumble_fuel_block_clear",
+   "comment": "Writes +0.0 to 0xFFFF7B7C..7B98 (eight floats; the first four through 0x0392FC) and 0xFF to 0xFFFF7B9C/9D/9E. Leaves 7B9F/7BA0 alone. Saves and restores GBR, which is 0xFFFF7B8C inside. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "tumble_fuel_block_clear"
   },
   {
    "address": "0x0392FC",
@@ -7172,12 +7172,12 @@
   {
    "address": "0x0393EA",
    "kind": "function",
-   "name": "prev_bits_copy_7B9F_7BA0",
-   "comment": "For both bytes 0xFFFF7B9F/7BA0: bit6 = bit7, bit4 = bit5, bit2 = bit3; bits 0, 1, 3, 5, 7 kept. Both bytes are always written (stores 0393F8, 039406, 039414, 03947E, 03948C, 03949C); r0 = new 0xFFFF7BA0.",
-   "trace": "disassembly/analysis/fn_038E64_trace.txt",
-   "item": 108,
-   "cluster": "fn_038E64",
-   "decoded_name": "prev_bits_copy_7B9F_7BA0"
+   "name": "tumble_fuel_flags_remember",
+   "comment": "For both bytes 0xFFFF7B9F/7BA0: bit6 = bit7, bit4 = bit5, bit2 = bit3; bits 0, 1, 3, 5, 7 kept. Both bytes are always written (stores 0393F8, 039406, 039414, 03947E, 03948C, 03949C); r0 = new 0xFFFF7BA0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "tumble_fuel_flags_remember"
   },
   {
    "address": "0x03949E",
@@ -7252,12 +7252,12 @@
   {
    "address": "0x039B1E",
    "kind": "function",
-   "name": "rpm_step_flag_7BE1",
-   "comment": "[7BD4] = record(byte [65C5]==1, byte [6810] in 1..5)([6364]) else previous [7BD4]; byte [7BE1] = 1 iff NOT ([7BD4] > |SIG|) with SIG = [664C]/[99B4]/[99B8] for byte 0x0CBC05 = 0/1/2; for any other byte value [7BE1] = 0 with no compare (not SIG = 0).",
-   "trace": "disassembly/analysis/ol_enrichment_trace.txt",
-   "item": 120,
-   "cluster": "ol_enrichment",
-   "decoded_name": "rpm_step_flag_7BE1"
+   "name": "rpm_step_check",
+   "comment": "[7BD4] = record(byte [65C5]==1, byte [6810] in 1..5)([6364]) else previous [7BD4]; byte [7BE1] = 1 iff NOT ([7BD4] > |SIG|) with SIG = [664C]/[99B4]/[99B8] for byte 0x0CBC05 = 0/1/2; for any other byte value [7BE1] = 0 with no compare (not SIG = 0). (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "rpm_step_check"
   },
   {
    "address": "0x039E0C",
@@ -7302,12 +7302,12 @@
   {
    "address": "0x03A230",
    "kind": "function",
-   "name": "misfire_count_to_flag_7C18",
-   "comment": "Byte [7C19] = 1 once word [9FA6] >= 1000 (never cleared here). Byte [7C18] = 0 when byte [65F6] == 1; = 1 when byte [7448] == 0 and [7C19] == 0 and min([316C],[3174],[317C],[3184]) <= -0.09 and [318C] <= -0.009 and word [9FAA] >= 18 (the 'hi == 1 and lo == 3' alternative cannot hold with cal 0x0CBDAC = 65535); else unchanged. Writes nothing else.",
-   "trace": "disassembly/analysis/fn_077FA0_trace.txt",
-   "item": 125,
-   "cluster": "fn_077FA0",
-   "decoded_name": "misfire_count_to_flag_7C18"
+   "name": "misfire_count_reached_check",
+   "comment": "Byte [7C19] = 1 once word [9FA6] >= 1000 (never cleared here). Byte [7C18] = 0 when byte [65F6] == 1; = 1 when byte [7448] == 0 and [7C19] == 0 and min([316C],[3174],[317C],[3184]) <= -0.09 and [318C] <= -0.009 and word [9FAA] >= 18 (the 'hi == 1 and lo == 3' alternative cannot hold with cal 0x0CBDAC = 65535); else unchanged. Writes nothing else. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "misfire_count_reached_check"
   },
   {
    "address": "0x03A684",
@@ -7362,12 +7362,12 @@
   {
    "address": "0x03AAA4",
    "kind": "function",
-   "name": "any_cut_byte_7C68",
-   "comment": "[7C68] = 1 iff any of eleven bytes [7C9D] [7CB8] [7CBC] [7CD5] [7CE5] [7CE8] [7CF4] [7CF9] [7D11] [7D2E] [7D48] == 1 (reads stop at the first 1), else 0.",
-   "trace": "disassembly/analysis/overrun_timing_trace.txt",
-   "item": 114,
-   "cluster": "overrun_timing",
-   "decoded_name": "any_cut_byte_7C68"
+   "name": "any_cut_combine",
+   "comment": "[7C68] = 1 iff any of eleven bytes [7C9D] [7CB8] [7CBC] [7CD5] [7CE5] [7CE8] [7CF4] [7CF9] [7D11] [7D2E] [7D48] == 1 (reads stop at the first 1), else 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "any_cut_combine"
   },
   {
    "address": "0x03AB06",
@@ -7642,22 +7642,22 @@
   {
    "address": "0x03CD4A",
    "kind": "function",
-   "name": "step_7D68_and_store",
-   "comment": "Gate bytes [7D76]/[7D77], counters [7D74]/[7D78]; [7D68] = 0x03D23A(...) written every pass; when [7D7B]==1 the kept record 0xFFFF31E0 := [7D68] and word [31DC] = 0x01FE (also on clamped passes). The bit-6-of-[6A29] term is constant true in these bins.",
-   "trace": "disassembly/analysis/afl_other_readers_trace.txt",
-   "item": 120,
-   "cluster": "afl_other_readers",
-   "decoded_name": "step_7D68_and_store"
+   "name": "vapour_fuel_share_learn",
+   "comment": "Gate bytes [7D76]/[7D77], counters [7D74]/[7D78]; [7D68] = 0x03D23A(...) written every pass; when [7D7B]==1 the kept record 0xFFFF31E0 := [7D68] and word [31DC] = 0x01FE (also on clamped passes). The bit-6-of-[6A29] term is constant true in these bins. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "vapour_fuel_share_learn"
   },
   {
    "address": "0x03D23A",
    "kind": "function",
-   "name": "step_rule_7D68",
-   "comment": "Returns g unless [7D76]==1, [7D78]>=100, r4 low byte 0, [7D74]>=201; down max(g-0.000244,0) when each lag >=1.05 or NaN; up min(g+[7D70],0.25) when both < 0.95; [7D7B]=1 whenever the step code is reached, clamped or not.",
-   "trace": "disassembly/analysis/afl_other_readers_trace.txt",
-   "item": 120,
-   "cluster": "afl_other_readers",
-   "decoded_name": "step_rule_7D68"
+   "name": "vapour_fuel_share_step_step",
+   "comment": "Returns g unless [7D76]==1, [7D78]>=100, r4 low byte 0, [7D74]>=201; down max(g-0.000244,0) when each lag >=1.05 or NaN; up min(g+[7D70],0.25) when both < 0.95; [7D7B]=1 whenever the step code is reached, clamped or not. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "vapour_fuel_share_step_step"
   },
   {
    "address": "0x03D4F0",
@@ -7912,22 +7912,22 @@
   {
    "address": "0x03ED56",
    "kind": "function",
-   "name": "cap_load_value_7ECC",
-   "comment": "[7ED0] = 69.65 if [65C5]!=1 and word [5E74] >= 38, else by byte [6810]: 1/2/3 -> 0x0ADAC0/0x0ADAD4/0x0ADAE8(x), 4/5 -> 10.0, other -> 69.7; [7ECC] = max([7ED0], 0x0ADAAC([6350])). Lowest [7ECC] -2.07.",
-   "trace": "disassembly/analysis/overrun_timing_trace.txt",
-   "item": 114,
-   "cluster": "overrun_timing",
-   "decoded_name": "cap_load_value_7ECC"
+   "name": "timing_cap_a_load_limit",
+   "comment": "[7ED0] = 69.65 if [65C5]!=1 and word [5E74] >= 38, else by byte [6810]: 1/2/3 -> 0x0ADAC0/0x0ADAD4/0x0ADAE8(x), 4/5 -> 10.0, other -> 69.7; [7ECC] = max([7ED0], 0x0ADAAC([6350])). Lowest [7ECC] -2.07. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "timing_cap_a_load_limit"
   },
   {
    "address": "0x03EF58",
    "kind": "function",
-   "name": "trigger_7EED",
-   "comment": "[7EFE] = [6254]==1 ? sat16(+1) : 0; [7EED] = 0 if ([6254]==1 and [7EFE] > 100) or 0 > x, else ([7EEC]==1). No cut byte read.",
-   "trace": "disassembly/analysis/overrun_timing_trace.txt",
-   "item": 114,
-   "cluster": "overrun_timing",
-   "decoded_name": "trigger_7EED"
+   "name": "clutch_lift_pull_trigger",
+   "comment": "[7EFE] = [6254]==1 ? sat16(+1) : 0; [7EED] = 0 if ([6254]==1 and [7EFE] > 100) or 0 > x, else ([7EEC]==1). No cut byte read. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "clutch_lift_pull_trigger"
   },
   {
    "address": "0x03F00C",
@@ -7972,22 +7972,22 @@
   {
    "address": "0x03FBBC",
    "kind": "function",
-   "name": "blend_weight_7F10",
-   "comment": "k=[7F10]: -0.0156/call while [85D7]==1, +0.0156 otherwise, clamped 0..1 (65 calls end to end); jumps to the end only when already at an end and x >= 6000 / [65FC] >= 200 / [65FC] < 0.",
-   "trace": "disassembly/analysis/overrun_timing_trace.txt",
-   "item": 114,
-   "cluster": "overrun_timing",
-   "decoded_name": "blend_weight_7F10"
+   "name": "closed_throttle_blend_weight",
+   "comment": "k=[7F10]: -0.0156/call while [85D7]==1, +0.0156 otherwise, clamped 0..1 (65 calls end to end); jumps to the end only when already at an end and x >= 6000 / [65FC] >= 200 / [65FC] < 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "closed_throttle_blend_weight"
   },
   {
    "address": "0x03FCA2",
    "kind": "function",
-   "name": "closed_throttle_base_timing_7F18",
-   "comment": "Writes [7F2C] (via 0x040314), [7F28] (20.0-per-call slew to [7F2C], snap within 0.3515625), [7F24] = max([7F28], 0x0ADB38(x)) unless 0x0D2ADC > [65FC], [7F20], byte [7F64] (600/700 rpm hysteresis), [7F34], [7F30], [7F1C] = min([7F30],[7F34]) or 0x0AE300([63F8],x) when [8BA1]==1 and [7F64]==1, [7F38] (after-start addition), byte latch [7F65] (set-only here), [7F14], [7F18] = [7F1C]+[7F38] or min([7F1C]-[7F14], ...",
-   "trace": "disassembly/analysis/base_timing_trace.txt",
-   "item": 120,
-   "cluster": "base_timing",
-   "decoded_name": "closed_throttle_base_timing_7F18"
+   "name": "closed_throttle_timing_calc",
+   "comment": "Writes [7F2C] (via 0x040314), [7F28] (20.0-per-call slew to [7F2C], snap within 0.3515625), [7F24] = max([7F28], 0x0ADB38(x)) unless 0x0D2ADC > [65FC], [7F20], byte [7F64] (600/700 rpm hysteresis), [7F34], [7F30], [7F1C] = min([7F30],[7F34]) or 0x0AE300([63F8],x) when [8BA1]==1 and [7F64]==1, [7F38] (after-start addition), byte latch [7F65] (set-only here), [7F14], [7F18] = [7F1C]+[7F38] or min([7F1C]-[7F14], ... (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "closed_throttle_timing_calc"
   },
   {
    "address": "0x03FFD6",
@@ -8012,12 +8012,12 @@
   {
    "address": "0x04029A",
    "kind": "function",
-   "name": "count_calls_since_8075_bit1",
-   "comment": "word [7F60] = 0 on the call where bit 1 of byte [8075] has just risen (previous bit kept in byte [7F63]), else +1 saturating.",
-   "trace": "disassembly/analysis/timing_sum_trace.txt",
-   "item": 125,
-   "cluster": "timing_sum",
-   "decoded_name": "count_calls_since_8075_bit1"
+   "name": "tipin_window_calls_count",
+   "comment": "word [7F60] = 0 on the call where bit 1 of byte [8075] has just risen (previous bit kept in byte [7F63]), else +1 saturating. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "tipin_window_calls_count"
   },
   {
    "address": "0x0403C4",
@@ -8042,52 +8042,52 @@
   {
    "address": "0x040478",
    "kind": "function",
-   "name": "seed_7F8C_block_prev_state",
-   "comment": "Start-up seed (1 caller 0x047C40 at 0x048146, [8EDC]==0 path): [7FA9..7FAE],[7FA8] = current bytes [65C0],[5BE2],[65C6],[65C7],[65C8],[8A74],[8E09]; float [7F8C] = [895C]; byte [7FA6] = 1; byte [7FA4] = 1. Nothing else.",
-   "trace": "disassembly/analysis/timing_040528_trace.txt",
-   "item": 120,
-   "cluster": "timing_040528",
-   "decoded_name": "seed_7F8C_block_prev_state"
+   "name": "idle_timing_block_start",
+   "comment": "Start-up seed (1 caller 0x047C40 at 0x048146, [8EDC]==0 path): [7FA9..7FAE],[7FA8] = current bytes [65C0],[5BE2],[65C6],[65C7],[65C8],[8A74],[8E09]; float [7F8C] = [895C]; byte [7FA6] = 1; byte [7FA4] = 1. Nothing else. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "idle_timing_block_start"
   },
   {
    "address": "0x0404BA",
    "kind": "function",
-   "name": "rearm_7F74_block_if_65F6",
-   "comment": "1 caller 0x04907C at 0x04929A. Only when byte [65F6] == 1 (0x022F92): the same seven byte copies and [7F8C] = [895C], then byte [7F80] = 0, float [7F74] = 0.0, byte [7F81] = 0, byte [7F82] = 0. Otherwise writes nothing.",
-   "trace": "disassembly/analysis/timing_040528_trace.txt",
-   "item": 120,
-   "cluster": "timing_040528",
-   "decoded_name": "rearm_7F74_block_if_65F6"
+   "name": "idle_timing_block_rearm",
+   "comment": "1 caller 0x04907C at 0x04929A. Only when byte [65F6] == 1 (0x022F92): the same seven byte copies and [7F8C] = [895C], then byte [7F80] = 0, float [7F74] = 0.0, byte [7F81] = 0, byte [7F82] = 0. Otherwise writes nothing. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "idle_timing_block_rearm"
   },
   {
    "address": "0x040516",
    "kind": "function",
-   "name": "clr_7F82_then_idle_ign_offset_7F74",
-   "comment": "sts.l pr; bsr 0x040520 (byte [7F82] = 0); bra 0x040528 with PR restored in the slot, so 0x040528 returns to the task 0x04AA58 (call at 0x04AC06). Effects = those of 0x040520 plus those of 0x040528; no argument, no result register.",
-   "trace": "disassembly/analysis/timing_040528_trace.txt",
-   "item": 120,
-   "cluster": "timing_040528",
-   "decoded_name": "clr_7F82_then_idle_ign_offset_7F74"
+   "name": "idle_speed_timing_service",
+   "comment": "sts.l pr; bsr 0x040520 (byte [7F82] = 0); bra 0x040528 with PR restored in the slot, so 0x040528 returns to the task 0x04AA58 (call at 0x04AC06). Effects = those of 0x040520 plus those of 0x040528; no argument, no result register. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "idle_speed_timing_service"
   },
   {
    "address": "0x040520",
    "kind": "function",
-   "name": "clr_byte_7F82",
-   "comment": "byte [0xFFFF7F82] = 0 (store in the rts slot). Reads no RAM, writes nothing else.",
-   "trace": "disassembly/analysis/timing_040528_trace.txt",
-   "item": 120,
-   "cluster": "timing_040528",
-   "decoded_name": "clr_byte_7F82"
+   "name": "unused_idle_byte_clear",
+   "comment": "byte [0xFFFF7F82] = 0 (store in the rts slot). Reads no RAM, writes nothing else. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "unused_idle_byte_clear"
   },
   {
    "address": "0x040528",
    "kind": "function",
-   "name": "idle_ign_offset_7F74_calc",
-   "comment": "GBR 0xFFFF7F74. Writes float [7F74] on every call: 0.0 unless six gates pass in order ([7FA5]==1, N<=2300, u16 [67EC] > u16 0x0D29B4, byte [6254]==1, latch [7F80]==1, [7FA4]==1), else one of three lookups: A = rec(0x0AE3A8/0x0AE3C4; T-N, T), B = rec(0x0AE3E0/0x0AE3FC; T-N, [663C]) * lookup(0x0ADC28, [7FBC]), C = rec(0x0AE418/0x0AE434; [6630]-N, T), first record of a pair only when byte [647C]==1 (N=[6624], ...",
-   "trace": "disassembly/analysis/timing_040528_trace.txt",
-   "item": 120,
-   "cluster": "timing_040528",
-   "decoded_name": "idle_ign_offset_7F74_calc"
+   "name": "idle_speed_timing_calc",
+   "comment": "GBR 0xFFFF7F74. Writes float [7F74] on every call: 0.0 unless six gates pass in order ([7FA5]==1, N<=2300, u16 [67EC] > u16 0x0D29B4, byte [6254]==1, latch [7F80]==1, [7FA4]==1), else one of three lookups: A = rec(0x0AE3A8/0x0AE3C4; T-N, T), B = rec(0x0AE3E0/0x0AE3FC; T-N, [663C]) * lookup(0x0ADC28, [7FBC]), C = rec(0x0AE418/0x0AE434; [6630]-N, T), first record of a pair only when byte [647C]==1 (N=[6624], ... (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "idle_speed_timing_calc"
   },
   {
    "address": "0x04092A",
@@ -8102,22 +8102,22 @@
   {
    "address": "0x0409C0",
    "kind": "function",
-   "name": "edge_counters_7FE6_7FEA",
-   "comment": "[7FF0]:=M every call; [7FED]:=1,[7FE6]:=0 when [7FF0] not in {4,7,8} and M in it, else [7FE6]+=1 (sat). [7FEF]:=1,[7FEA]:=0 on byte [85D7]==1 with [7FF3]==0 and [726C]!=1; [7FEF]:=0,[7FEA]:=0xFFFF on [726C]==1; else [7FEA]+=1 (sat); [7FF3]:=[85D7]. Same pattern for [7FEE]/[7FE8]/[7FF2] on [65C0], with [65C5]==1 forcing [7FEE]:=0,[7FE8]:=0xFFFF. 1,944 runs, exact sets.",
-   "trace": "disassembly/analysis/timing_bound_040AF6_trace.txt",
-   "item": 111,
-   "cluster": "timing_bound_040AF6",
-   "decoded_name": "edge_counters_7FE6_7FEA"
+   "name": "cold_retard_pass_counts",
+   "comment": "[7FF0]:=M every call; [7FED]:=1,[7FE6]:=0 when [7FF0] not in {4,7,8} and M in it, else [7FE6]+=1 (sat). [7FEF]:=1,[7FEA]:=0 on byte [85D7]==1 with [7FF3]==0 and [726C]!=1; [7FEF]:=0,[7FEA]:=0xFFFF on [726C]==1; else [7FEA]+=1 (sat); [7FF3]:=[85D7]. Same pattern for [7FEE]/[7FE8]/[7FF2] on [65C0], with [65C5]==1 forcing [7FEE]:=0,[7FE8]:=0xFFFF. 1,944 runs, exact sets. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cold_retard_pass_counts"
   },
   {
    "address": "0x040A9C",
    "kind": "function",
-   "name": "flag_7FDC_writer",
-   "comment": "Stores byte [0xFFFF7FDC] on every call: 1 iff byte [726C]!=1 and ((byte [65C5]!=1 and byte [7FEE]==1 and u16 [7FE8] < u16 [0D29C2] and byte [65C0]==1) or (byte [7FEF]==1 and u16 [7FEA] < u16 [0D29C4])), else 0. [0D29C2]=0 both bins, [0D29C4]=438 (20.19c) / 0 (stock): never 1 in stock.",
-   "trace": "disassembly/analysis/timing_0410D4_0415B8_trace.txt",
-   "item": 108,
-   "cluster": "timing_0410D4_0415B8",
-   "decoded_name": "flag_7FDC_writer"
+   "name": "cold_retard_window_check",
+   "comment": "Stores byte [0xFFFF7FDC] on every call: 1 iff byte [726C]!=1 and ((byte [65C5]!=1 and byte [7FEE]==1 and u16 [7FE8] < u16 [0D29C2] and byte [65C0]==1) or (byte [7FEF]==1 and u16 [7FEA] < u16 [0D29C4])), else 0. [0D29C2]=0 both bins, [0D29C4]=438 (20.19c) / 0 (stock): never 1 in stock. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cold_retard_window_check"
   },
   {
    "address": "0x040AF6",
@@ -8132,42 +8132,42 @@
   {
    "address": "0x041030",
    "kind": "function",
-   "name": "clamp_bound_7FC0_writer",
-   "comment": "Writes [0xFFFF7FC0] = [7FB8]*[7FB0]*[7FC4]*[7FD4]*0.01, then *[0x0D2B9C] (=0.0) when byte [67FC]==1: +-0.0 for a finite product, NaN for an infinite or NaN factor; finite overflowing factors give 0.0 only under round-toward-zero.",
-   "trace": "disassembly/analysis/timing_0410D4_0415B8_trace.txt",
-   "item": 108,
-   "cluster": "timing_0410D4_0415B8",
-   "decoded_name": "clamp_bound_7FC0_writer"
+   "name": "cold_retard_upper_limit",
+   "comment": "Writes [0xFFFF7FC0] = [7FB8]*[7FB0]*[7FC4]*[7FD4]*0.01, then *[0x0D2B9C] (=0.0) when byte [67FC]==1: +-0.0 for a finite product, NaN for an infinite or NaN factor; finite overflowing factors give 0.0 only under round-toward-zero. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cold_retard_upper_limit"
   },
   {
    "address": "0x0410D4",
    "kind": "function",
-   "name": "clamped_integrator_7FBC",
-   "comment": "Clamped integrator of float [0xFFFF7FBC]: per call holds, steps down (0D2BB8/0D2BB0/0D2BAC/0D2BB4, or 0D2BC4..0D2BD4 when byte [67FC]==1) or steps up (0AE040/0AE054|0AE068/0AE07C|0AE090, or 0AE0B0|0AE0C4), each update through 0x0BE56C(x, lo=+0.0, hi=H=[0xFFFF7FC0]) = +0 if !(x>0), x if H>x, else H (NaN H passes for x>0). Latch byte [7FF4]:=1 when byte [69E6]==0 and NOT(-w>X or X>w), w=0.001373291015625 (NaN X ...",
-   "trace": "disassembly/analysis/timing_0410D4_0415B8_trace.txt",
-   "item": 108,
-   "cluster": "timing_0410D4_0415B8",
-   "decoded_name": "clamped_integrator_7FBC"
+   "name": "cold_start_retard_ramp",
+   "comment": "Clamped integrator of float [0xFFFF7FBC]: per call holds, steps down (0D2BB8/0D2BB0/0D2BAC/0D2BB4, or 0D2BC4..0D2BD4 when byte [67FC]==1) or steps up (0AE040/0AE054|0AE068/0AE07C|0AE090, or 0AE0B0|0AE0C4), each update through 0x0BE56C(x, lo=+0.0, hi=H=[0xFFFF7FC0]) = +0 if !(x>0), x if H>x, else H (NaN H passes for x>0). Latch byte [7FF4]:=1 when byte [69E6]==0 and NOT(-w>X or X>w), w=0.001373291015625 (NaN X ... (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cold_start_retard_ramp"
   },
   {
    "address": "0x0415B8",
    "kind": "function",
-   "name": "ramp_state_machine_8000",
-   "comment": "Ramp state machine: R'=[8004] rises min(R+0.7, target) in states 1/2/4, falls max(R-0.02,0) in states 3/5, reset to 0 when byte [65C1]!=0 and [0D297F]==90; states 2/4 targets are all zero so R'=+0 for R>=-0.7, R+0.7 for R<-0.7. Writes [8000]=max(R'-max([8258]-[81EC],0),0) on every call, plus [8014], [801C], [801E], [801F], and [8018] when acting in states 1/2/4.",
-   "trace": "disassembly/analysis/timing_0410D4_0415B8_trace.txt",
-   "item": 108,
-   "cluster": "timing_0410D4_0415B8",
-   "decoded_name": "ramp_state_machine_8000"
+   "name": "ol_timing_retard_ramp_step",
+   "comment": "Ramp state machine: R'=[8004] rises min(R+0.7, target) in states 1/2/4, falls max(R-0.02,0) in states 3/5, reset to 0 when byte [65C1]!=0 and [0D297F]==90; states 2/4 targets are all zero so R'=+0 for R>=-0.7, R+0.7 for R<-0.7. Writes [8000]=max(R'-max([8258]-[81EC],0),0) on every call, plus [8014], [801C], [801E], [801F], and [8018] when acting in states 1/2/4. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "ol_timing_retard_ramp_step"
   },
   {
    "address": "0x041954",
    "kind": "function",
-   "name": "reset_8020_block",
-   "comment": "Only when [65F6]==1: zeroes [8020] [8024] [8028] [802E] [8032] [8033] [8035] [8037] [802C] [802D], [8030]=0xFFFF, [8034]=[7C9A], [8036]=[65C0].",
-   "trace": "disassembly/analysis/overrun_timing_trace.txt",
-   "item": 114,
-   "cluster": "overrun_timing",
-   "decoded_name": "reset_8020_block"
+   "name": "cut_exit_retard_reset",
+   "comment": "Only when [65F6]==1: zeroes [8020] [8024] [8028] [802E] [8032] [8033] [8035] [8037] [802C] [802D], [8030]=0xFFFF, [8034]=[7C9A], [8036]=[65C0]. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cut_exit_retard_reset"
   },
   {
    "address": "0x0419BA",
@@ -8182,52 +8182,52 @@
   {
    "address": "0x0419CC",
    "kind": "function",
-   "name": "cut_counters_802E_8030",
-   "comment": "[7C9D]==1: [802E] = sat16(+1), [8030]=0; else [802E]=0, [8030] = sat16(+1).",
-   "trace": "disassembly/analysis/overrun_timing_trace.txt",
-   "item": 114,
-   "cluster": "overrun_timing",
-   "decoded_name": "cut_counters_802E_8030"
+   "name": "cut_passes_count",
+   "comment": "[7C9D]==1: [802E] = sat16(+1), [8030]=0; else [802E]=0, [8030] = sat16(+1). (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cut_passes_count"
   },
   {
    "address": "0x041A02",
    "kind": "function",
-   "name": "mode_gate_802C",
-   "comment": "[802C] = 1 iff ([8E09]==0 or [8E0D]==1) and [6350] > 200.0 and 0.0 > [63F8] and 0.0 > x; written every call. 0 for physical inputs with the shipped cal.",
-   "trace": "disassembly/analysis/overrun_timing_trace.txt",
-   "item": 114,
-   "cluster": "overrun_timing",
-   "decoded_name": "mode_gate_802C"
+   "name": "overrun_term_gate",
+   "comment": "[802C] = 1 iff ([8E09]==0 or [8E0D]==1) and [6350] > 200.0 and 0.0 > [63F8] and 0.0 > x; written every call. 0 for physical inputs with the shipped cal. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "overrun_term_gate"
   },
   {
    "address": "0x041A48",
    "kind": "function",
-   "name": "edge_latch_802D",
-   "comment": "[8037] = [7C9D] every call; [802D] = 0 if [85D7]==1, else on a falling edge of [7C9D] 0 if [7C78] > x else 1, else unchanged.",
-   "trace": "disassembly/analysis/overrun_timing_trace.txt",
-   "item": 114,
-   "cluster": "overrun_timing",
-   "decoded_name": "edge_latch_802D"
+   "name": "cut_ended_pedal_down_latch",
+   "comment": "[8037] = [7C9D] every call; [802D] = 0 if [85D7]==1, else on a falling edge of [7C9D] 0 if [7C78] > x else 1, else unchanged. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cut_ended_pedal_down_latch"
   },
   {
    "address": "0x041A7E",
    "kind": "function",
-   "name": "mode_machine_8024",
-   "comment": "Mode 0..3 from [802C]/[7C9D]/[802D]/[802E]/[8030]/[43FC]; mode 1/2: [8024] = min([8024] + table(x), 0) with all-zero tables 0x0AE17C/0x0AE170; mode 3: [8024] = 0x0D2C28 (0.0); else 0.0. [8035] = mode. Neutral by calibration (code live: patched copy emulated).",
-   "trace": "disassembly/analysis/overrun_timing_trace.txt",
-   "item": 114,
-   "cluster": "overrun_timing",
-   "decoded_name": "mode_machine_8024"
+   "name": "cut_exit_retard_mode",
+   "comment": "Mode 0..3 from [802C]/[7C9D]/[802D]/[802E]/[8030]/[43FC]; mode 1/2: [8024] = min([8024] + table(x), 0) with all-zero tables 0x0AE17C/0x0AE170; mode 3: [8024] = 0x0D2C28 (0.0); else 0.0. [8035] = mode. Neutral by calibration (code live: patched copy emulated). (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cut_exit_retard_mode"
   },
   {
    "address": "0x041BE4",
    "kind": "function",
-   "name": "cut_exit_retard_8028",
-   "comment": "Arm on [7C78] > x and previous-call tier [8034]==4 (every such call, no edge test): [8032]=0,[8033]=1 and [8020] = 0x0ADE08([6350]) in the same call; else counters decrement; ramp [8020] = min([8020]+0.7, 0); reset to 0 on ([65C5]!=1 and [5E94]<4) or [6254]==0 or [6634] < -20 or x < 0. [8028] = min([8020],[8024]); [8034]=[7C9A]; [8036]=[65C0].",
-   "trace": "disassembly/analysis/overrun_timing_trace.txt",
-   "item": 114,
-   "cluster": "overrun_timing",
-   "decoded_name": "cut_exit_retard_8028"
+   "name": "cut_exit_retard_calc",
+   "comment": "Arm on [7C78] > x and previous-call tier [8034]==4 (every such call, no edge test): [8032]=0,[8033]=1 and [8020] = 0x0ADE08([6350]) in the same call; else counters decrement; ramp [8020] = min([8020]+0.7, 0); reset to 0 on ([65C5]!=1 and [5E94]<4) or [6254]==0 or [6634] < -20 or x < 0. [8028] = min([8020],[8024]); [8034]=[7C9A]; [8036]=[65C0]. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cut_exit_retard_calc"
   },
   {
    "address": "0x041D84",
@@ -8293,12 +8293,12 @@
   {
    "address": "0x042ED8",
    "kind": "function",
-   "name": "term_80B4_42ED8",
-   "comment": "[79C8]==1: [80B4] = max([80B4]-0.5, 0x0AE514(x,[63F8]) = 0); else min([80B4]+0.01, 0). 0.0 is a fixed point; reaches 0.0 from any start (NaN included) whatever [79C8] does.",
-   "trace": "disassembly/analysis/overrun_timing_trace.txt",
-   "item": 114,
-   "cluster": "overrun_timing",
-   "decoded_name": "term_80B4"
+   "name": "settling_timing_term",
+   "comment": "[79C8]==1: [80B4] = max([80B4]-0.5, 0x0AE514(x,[63F8]) = 0); else min([80B4]+0.01, 0). 0.0 is a fixed point; reaches 0.0 from any start (NaN included) whatever [79C8] does. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "settling_timing_term"
   },
   {
    "address": "0x042F48",
@@ -8323,12 +8323,12 @@
   {
    "address": "0x04317A",
    "kind": "function",
-   "name": "count_since_80C9_rise",
-   "comment": "byte [80C8] = 0 on a rising edge of byte [80C9] (previous value kept in byte [80DA]), else +1 saturating; byte [80DA] = [80C9].",
-   "trace": "disassembly/analysis/timing_sum_trace.txt",
-   "item": 125,
-   "cluster": "timing_sum",
-   "decoded_name": "count_since_80C9_rise"
+   "name": "timing_term_arm_age",
+   "comment": "byte [80C8] = 0 on a rising edge of byte [80C9] (previous value kept in byte [80DA]), else +1 saturating; byte [80DA] = [80C9]. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "timing_term_arm_age"
   },
   {
    "address": "0x0431B0",
@@ -8403,22 +8403,22 @@
   {
    "address": "0x04438C",
    "kind": "function",
-   "name": "fbkc_update_81F0",
-   "comment": "FBKC routine, decoded only on its [8234] and [81F0] paths. A head chain that never reads [8234] runs first: bit 6 of [61F4] -> [81F0]=0.0; [7E76]==1, [7F10] outside 1 +- 2^-8, or [824A]==1 -> relax min(x+0.35, 0); [970E] or [9718] != 0 -> -5.0; [824C] != 1 -> [81FC]. After that come blocks A, B, C and the main block, each gated by [8234]==1 and [824B]==[824C]==1, with steps 0.0 / 1.4, floor -11.799999 ...",
-   "trace": "disassembly/analysis/fn_0448F4_trace.txt",
-   "item": 114,
-   "cluster": "fn_0448F4",
-   "decoded_name": "fbkc_update_81F0"
+   "name": "fbkc_calc",
+   "comment": "FBKC routine, decoded only on its [8234] and [81F0] paths. A head chain that never reads [8234] runs first: bit 6 of [61F4] -> [81F0]=0.0; [7E76]==1, [7F10] outside 1 +- 2^-8, or [824A]==1 -> relax min(x+0.35, 0); [970E] or [9718] != 0 -> -5.0; [824C] != 1 -> [81FC]. After that come blocks A, B, C and the main block, each gated by [8234]==1 and [824B]==[824C]==1, with steps 0.0 / 1.4, floor -11.799999 ... (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "fbkc_calc"
   },
   {
    "address": "0x0448F4",
    "kind": "function",
-   "name": "fbkc_step_enable_8234",
-   "comment": "Writes byte [0xFFFF8234] := 1 if any of G1..G23 holds, else 1 iff [798C] > 0 and u8 [8249] < 63 (the [8253] tail term needs byte 0x0D299A == 90, and it is 0). It also clears [8249] when [798C] is not > 0, and updates [824D] and [8253] through 0x0457D2 / 0x0457F4. It runs only on 0x04AA58 passes with byte [8EDC] == 0.",
-   "trace": "disassembly/analysis/fn_0448F4_trace.txt",
-   "item": 114,
-   "cluster": "fn_0448F4",
-   "decoded_name": "fbkc_step_enable_8234"
+   "name": "fbkc_step_permit",
+   "comment": "Writes byte [0xFFFF8234] := 1 if any of G1..G23 holds, else 1 iff [798C] > 0 and u8 [8249] < 63 (the [8253] tail term needs byte 0x0D299A == 90, and it is 0). It also clears [8249] when [798C] is not > 0, and updates [824D] and [8253] through 0x0457D2 / 0x0457F4. It runs only on 0x04AA58 passes with byte [8EDC] == 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "fbkc_step_permit"
   },
   {
    "address": "0x044DB0",
@@ -8433,22 +8433,22 @@
   {
    "address": "0x0457D2",
    "kind": "function",
-   "name": "rpm_hyst_824D",
-   "comment": "byte [824D] := 1 if 1500.0 > fr4; := 0 if not (1600.0 > fr4), NaN included; otherwise unchanged. The limits are 0x0D2F6C / 0x0D2F70.",
-   "trace": "disassembly/analysis/fn_0448F4_trace.txt",
-   "item": 114,
-   "cluster": "fn_0448F4",
-   "decoded_name": "rpm_hyst_824D"
+   "name": "fbkc_low_rpm_check",
+   "comment": "byte [824D] := 1 if 1500.0 > fr4; := 0 if not (1600.0 > fr4), NaN included; otherwise unchanged. The limits are 0x0D2F6C / 0x0D2F70. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "fbkc_low_rpm_check"
   },
   {
    "address": "0x0457F4",
    "kind": "function",
-   "name": "thresh_79A8_to_8253",
-   "comment": "byte [8253] := 1 if not (10000 > [79A8]); else := 0 if 10000 > [79A8]. Both limits are 10000.0 as shipped, so the byte is written on every call.",
-   "trace": "disassembly/analysis/fn_0448F4_trace.txt",
-   "item": 114,
-   "cluster": "fn_0448F4",
-   "decoded_name": "thresh_79A8_to_8253"
+   "name": "exhaust_hot_check",
+   "comment": "byte [8253] := 1 if not (10000 > [79A8]); else := 0 if 10000 > [79A8]. Both limits are 10000.0 as shipped, so the byte is written on every call. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "exhaust_hot_check"
   },
   {
    "address": "0x045970",
@@ -8733,12 +8733,12 @@
   {
    "address": "0x04F2CC",
    "kind": "function",
-   "name": "flag_844E_plate_target_not_positive",
-   "comment": "byte [844E] = 0 if [8434] > cal 0x0D63C0 (0.0) else 1.",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "flag_844E_plate_target_not_positive"
+   "name": "plate_target_without_pedal_check",
+   "comment": "byte [844E] = 0 if [8434] > cal 0x0D63C0 (0.0) else 1. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "plate_target_without_pedal_check"
   },
   {
    "address": "0x04F2E8",
@@ -8763,12 +8763,12 @@
   {
    "address": "0x04FAA8",
    "kind": "function",
-   "name": "lookup_0AF37C_times_857C_to_8578",
-   "comment": "[8578] = record 0x0AF37C([8554], [679C]) * [857C]; the record's cells are all 0 in the three bins.",
-   "trace": "disassembly/analysis/rpm_679C_trace.txt",
-   "item": 125,
-   "cluster": "rpm_679C",
-   "decoded_name": "lookup_0AF37C_times_857C_to_8578"
+   "name": "cam_part_of_plate_angle",
+   "comment": "[8578] = record 0x0AF37C([8554], [679C]) * [857C]; the record's cells are all 0 in the three bins. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cam_part_of_plate_angle"
   },
   {
    "address": "0x04FB0A",
@@ -8783,12 +8783,12 @@
   {
    "address": "0x04FBE0",
    "kind": "function",
-   "name": "accel_released_flag_85D7_update",
-   "comment": "[8731] := 1 when lo > [8584], := 0 when NOT (hi > [8584]), else kept (lo/hi 0.001/0.252 for either [65CA] value); word [85D4] = sat16(+1) while [8731]==1 else 0; [85D7] = ([8731]==1 and [85D4] >= 3). The count runs on the latch, so one pass below 0.001 followed by two passes in 0.001..0.252 sets the flag.",
-   "trace": "disassembly/analysis/base_timing_trace.txt",
-   "item": 120,
-   "cluster": "base_timing",
-   "decoded_name": "accel_released_flag_85D7_update"
+   "name": "pedal_released_check",
+   "comment": "[8731] := 1 when lo > [8584], := 0 when NOT (hi > [8584]), else kept (lo/hi 0.001/0.252 for either [65CA] value); word [85D4] = sat16(+1) while [8731]==1 else 0; [85D7] = ([8731]==1 and [85D4] >= 3). The count runs on the latch, so one pass below 0.001 followed by two passes in 0.001..0.252 sets the flag. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "pedal_released_check"
   },
   {
    "address": "0x04FD4C",
@@ -8833,22 +8833,22 @@
   {
    "address": "0x04FE00",
    "kind": "function",
-   "name": "idle_air_demand_87B0",
-   "comment": "Writer of [87B0]: [87AC] = 0x0AE7C4([64D8]) * [88EC]; shipped arm (cal byte 0x0D617D = 1): [87A0] = clamp(SUM of thirteen terms, max([87C4],[87AC]), [87C8]); [87B0] = [87A0] + [8B30]; [87A4] = change.",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "idle_air_demand_87B0"
+   "name": "idle_air_demand_calc",
+   "comment": "Writer of [87B0]: [87AC] = 0x0AE7C4([64D8]) * [88EC]; shipped arm (cal byte 0x0D617D = 1): [87A0] = clamp(SUM of thirteen terms, max([87C4],[87AC]), [87C8]); [87B0] = [87A0] + [8B30]; [87A4] = change. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "idle_air_demand_calc"
   },
   {
    "address": "0x04FEF2",
    "kind": "function",
-   "name": "idle_air_sum_with_floor_addend_87CC",
-   "comment": "[87CC] = sum of eleven air terms including [88EC]; hysteresis bytes [87E0] ([7D68] 110/100) and [87E2] (engine speed 11000/10000); limiter min(S,[87D0]) only when speed >= 255, coolant >= 119, [6364] >= 119, [64F6] == 0, [87E0] == 1, [87E2] == 1; [87A8] = 0x0AE8B4([64D8]).",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "idle_air_sum_with_floor_addend_87CC"
+   "name": "idle_air_sum_second_calc",
+   "comment": "[87CC] = sum of eleven air terms including [88EC]; hysteresis bytes [87E0] ([7D68] 110/100) and [87E2] (engine speed 11000/10000); limiter min(S,[87D0]) only when speed >= 255, coolant >= 119, [6364] >= 119, [64F6] == 0, [87E0] == 1, [87E2] == 1; [87A8] = 0x0AE8B4([64D8]). (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "idle_air_sum_second_calc"
   },
   {
    "address": "0x0500E4",
@@ -23505,32 +23505,32 @@
   {
    "address": "0x0455E6",
    "kind": "function",
-   "name": "knock_probe_holdoff_8236",
-   "comment": "Writes [824F] (rpm >=1050 / <1000 hyst), [8250] (>=7200 / <7000) and hold-off byte [8236]=0 iff [85D7]!=1, [824F]==1, [8250]!=1, -0.1<=[81F8]<1.0, [822C]>=13. Inert as shipped (0x0D299B=0).",
-   "trace": "disassembly/analysis/knock_response_inputs_trace.txt",
-   "item": 147,
-   "cluster": "knock_response_inputs",
-   "decoded_name": "knock_probe_holdoff_8236"
+   "name": "knock_probe_holdoff_check",
+   "comment": "Writes [824F] (rpm >=1050 / <1000 hyst), [8250] (>=7200 / <7000) and hold-off byte [8236]=0 iff [85D7]!=1, [824F]==1, [8250]!=1, -0.1<=[81F8]<1.0, [822C]>=13. Inert as shipped (0x0D299B=0). (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "knock_probe_holdoff_check"
   },
   {
    "address": "0x045354",
    "kind": "function",
-   "name": "knock_probe_ramp_8208",
-   "comment": "[8204]=lookup(0x0AE648, IAT, atm) (all 0); ramp [8208] up in mode [822D]==98, else down by 0x0D2E80 (=0.0); [8200]=[8208]*[8204]*[821C]=0.0 as shipped.",
-   "trace": "disassembly/analysis/knock_response_inputs_trace.txt",
-   "item": 147,
-   "cluster": "knock_response_inputs",
-   "decoded_name": "knock_probe_ramp_8208"
+   "name": "knock_probe_retard_ramp",
+   "comment": "[8204]=lookup(0x0AE648, IAT, atm) (all 0); ramp [8208] up in mode [822D]==98, else down by 0x0D2E80 (=0.0); [8200]=[8208]*[8204]*[821C]=0.0 as shipped. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "knock_probe_retard_ramp"
   },
   {
    "address": "0x0450AE",
    "kind": "function",
-   "name": "knock_probe_ramp_8214",
-   "comment": "0..1 ramp [8214]: up by 0x0D2E6C after 255 knock-free passes in mode [822D]==10, down on knock or in any other mode; all steps 0.0 and [822D]=0, so [8214]=0.0 always as shipped.",
-   "trace": "disassembly/analysis/knock_response_inputs_trace.txt",
-   "item": 147,
-   "cluster": "knock_response_inputs",
-   "decoded_name": "knock_probe_ramp_8214"
+   "name": "knock_probe_weight_ramp",
+   "comment": "0..1 ramp [8214]: up by 0x0D2E6C after 255 knock-free passes in mode [822D]==10, down on knock or in any other mode; all steps 0.0 and [822D]=0, so [8214]=0.0 always as shipped. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "knock_probe_weight_ramp"
   },
   {
    "address": "0x044834",
@@ -23805,12 +23805,12 @@
   {
    "address": "0x037F00",
    "kind": "function",
-   "name": "iat_ect_soak_blend_7AB8",
-   "comment": "[7AB8] = ([31AC] x 0x0CC2FC + [31A4] x 0x0CC2F4) / 0x0CC300 via 0x0BE628; all three 0 -> 0.0.",
-   "trace": "disassembly/analysis/iat_in_fuelling_trace.txt",
-   "item": 149,
-   "cluster": "iat_in_fuelling",
-   "decoded_name": "iat_ect_soak_blend_7AB8"
+   "name": "intake_heat_soak_blend",
+   "comment": "[7AB8] = ([31AC] x 0x0CC2FC + [31A4] x 0x0CC2F4) / 0x0CC300 via 0x0BE628; all three 0 -> 0.0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "intake_heat_soak_blend"
   },
   {
    "address": "0xFFFF31A4",
@@ -24105,22 +24105,22 @@
   {
    "address": "0x033AD4",
    "kind": "function",
-   "name": "post_lean_counter_7824",
-   "comment": "u16 [7824] += T16(0x0ACE60/0x0ACE54, 64x[6550]) capped 2188/654 on a 1->0 edge of [6554]; 0 when ECT<70, [786B]!=1, engine stopped or [43FC]>=0.25; -1 per pass otherwise.",
-   "trace": "disassembly/analysis/closed_loop_gate_bytes_trace.txt",
-   "item": 152,
-   "cluster": "closed_loop_gate_bytes",
-   "decoded_name": "post_lean_counter_7824"
+   "name": "post_lean_passes_count",
+   "comment": "u16 [7824] += T16(0x0ACE60/0x0ACE54, 64x[6550]) capped 2188/654 on a 1->0 edge of [6554]; 0 when ECT<70, [786B]!=1, engine stopped or [43FC]>=0.25; -1 per pass otherwise. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "post_lean_passes_count"
   },
   {
    "address": "0x033A22",
    "kind": "function",
-   "name": "post_lean_step_77D8",
-   "comment": "WRITES [77D8] (slot 2 of 0x063A2C): -0.06 while [7824]>0, engine running, [7464]==0 and [43FC]<0.25 (byte [782B]:=1); else min([77D8]+0.015,0). Item 83 missed it.",
-   "trace": "disassembly/analysis/closed_loop_gate_bytes_trace.txt",
-   "item": 152,
-   "cluster": "closed_loop_gate_bytes",
-   "decoded_name": "post_lean_step_77D8"
+   "name": "post_lean_target_step_calc",
+   "comment": "WRITES [77D8] (slot 2 of 0x063A2C): -0.06 while [7824]>0, engine running, [7464]==0 and [43FC]<0.25 (byte [782B]:=1); else min([77D8]+0.015,0). Item 83 missed it. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "post_lean_target_step_calc"
   },
   {
    "address": "0x021C68",
@@ -25205,12 +25205,12 @@
   {
    "address": "0x045670",
    "kind": "function",
-   "name": "knock_probe_ramp_821C",
-   "comment": "knock task: mode 10/98 load [8232]/[8220]; [821C] = min([821C] + [8220], 1) if [822C] >= [8232] else 0; stays 1.0 in mode 0. (item 157)",
-   "trace": "disassembly/analysis/knock_task_leftovers_trace.txt",
-   "item": 157,
-   "cluster": "knock_task_leftovers",
-   "decoded_name": "knock_probe_ramp_821C"
+   "name": "knock_probe_factor_ramp",
+   "comment": "knock task: mode 10/98 load [8232]/[8220]; [821C] = min([821C] + [8220], 1) if [822C] >= [8232] else 0; stays 1.0 in mode 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "knock_probe_factor_ramp"
   },
   {
    "address": "0xFFFF822D",
@@ -26195,22 +26195,22 @@
   {
    "address": "0x031A6A",
    "kind": "function",
-   "name": "post_cut_hold_7464",
-   "comment": "Per firing: [7464] (via 0x06395C slot 2) := 144 in a fuel cut, then -1; 0 when front lambda returns from >= 1.15 to < 1.05; one step 0x0AC450(rpm) when the plate opens. (item 220)",
-   "trace": "disassembly/analysis/closed_loop_permission_trace.txt",
-   "item": 220,
-   "cluster": "closed_loop_permission",
-   "decoded_name": "post_cut_hold_7464"
+   "name": "post_cut_hold_count",
+   "comment": "Per firing: [7464] (via 0x06395C slot 2) := 144 in a fuel cut, then -1; 0 when front lambda returns from >= 1.15 to < 1.05; one step 0x0AC450(rpm) when the plate opens. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "post_cut_hold_count"
   },
   {
    "address": "0x03988E",
    "kind": "function",
-   "name": "post_cut_fuel_7BCC",
-   "comment": "[7BCC] := 0.15 while [7464] > 0, rear O2 [43FC] < 0.25 V, front lambda >= 1.0, no OL enrichment; else 0. (item 220)",
-   "trace": "disassembly/analysis/closed_loop_permission_trace.txt",
-   "item": 220,
-   "cluster": "closed_loop_permission",
-   "decoded_name": "post_cut_fuel_7BCC"
+   "name": "post_cut_fuel_calc",
+   "comment": "[7BCC] := 0.15 while [7464] > 0, rear O2 [43FC] < 0.25 V, front lambda >= 1.0, no OL enrichment; else 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "post_cut_fuel_calc"
   },
   {
    "address": "0x033DBE",
@@ -26325,22 +26325,22 @@
   {
    "address": "0x03C3F4",
    "kind": "function",
-   "name": "torque_cut_ratio_7D04",
-   "comment": "[7D04] := min(100 * [5F60] / [5D98], 100). (item 221)",
-   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
-   "item": 221,
-   "cluster": "torque_request_cap",
-   "decoded_name": "torque_cut_ratio_7D04"
+   "name": "torque_cap_percent_calc",
+   "comment": "[7D04] := min(100 * [5F60] / [5D98], 100). (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "torque_cap_percent_calc"
   },
   {
    "address": "0x03C440",
    "kind": "function",
-   "name": "torque_cut_index_7D10",
-   "comment": "[7D10] := 8 (no cut) unless the 0x501 request bit is on and [7D04] <= 0: then 2 of 8 firings keep fuel. (item 221)",
-   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
-   "item": 221,
-   "cluster": "torque_request_cap",
-   "decoded_name": "torque_cut_index_7D10"
+   "name": "torque_cut_choose",
+   "comment": "[7D10] := 8 (no cut) unless the 0x501 request bit is on and [7D04] <= 0: then 2 of 8 firings keep fuel. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "torque_cut_choose"
   },
   {
    "address": "0x03C516",
@@ -26555,62 +26555,62 @@
   {
    "address": "0x03B7C4",
    "kind": "function",
-   "name": "cut_ignition_off_7CBC",
-   "comment": "Full fuel cut from the second call after ignition [65BD] falls. (item 223)",
-   "trace": "disassembly/analysis/five_fuel_cuts_trace.txt",
-   "item": 223,
-   "cluster": "five_fuel_cuts",
-   "decoded_name": "cut_ignition_off_7CBC"
+   "name": "ignition_off_cut_check",
+   "comment": "Full fuel cut from the second call after ignition [65BD] falls. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "ignition_off_cut_check"
   },
   {
    "address": "0x03B810",
    "kind": "function",
-   "name": "speed_signal_suspect_7CD3",
-   "comment": "[7CD3] := 1 when speed reads 0 but the engine is loaded in gear for 1 s, or speed falls 50 km/h within 1 s; 0 at speed >= 1. (item 223)",
-   "trace": "disassembly/analysis/five_fuel_cuts_trace.txt",
-   "item": 223,
-   "cluster": "five_fuel_cuts",
-   "decoded_name": "speed_signal_suspect_7CD3"
+   "name": "speed_signal_check",
+   "comment": "[7CD3] := 1 when speed reads 0 but the engine is loaded in gear for 1 s, or speed falls 50 km/h within 1 s; 0 at speed >= 1. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "speed_signal_check"
   },
   {
    "address": "0x03B8E6",
    "kind": "function",
-   "name": "cut_parked_rev_limit_7CD5",
-   "comment": "Car stopped, pedal down, warm: full cut after 30 s at 5600 rpm, 70 s at 4000 or 300 s at 2600, until pedal release. (item 223)",
-   "trace": "disassembly/analysis/five_fuel_cuts_trace.txt",
-   "item": 223,
-   "cluster": "five_fuel_cuts",
-   "decoded_name": "cut_parked_rev_limit_7CD5"
+   "name": "parked_rev_limit_check",
+   "comment": "Car stopped, pedal down, warm: full cut after 30 s at 5600 rpm, 70 s at 4000 or 300 s at 2600, until pedal release. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "parked_rev_limit_check"
   },
   {
    "address": "0x03BB6C",
    "kind": "function",
-   "name": "cut_speed_limiter_7CE1",
-   "comment": "Speed limiter, set to 510 km/h and 10,000 rpm in every bin: cannot act. (item 223)",
-   "trace": "disassembly/analysis/five_fuel_cuts_trace.txt",
-   "item": 223,
-   "cluster": "five_fuel_cuts",
-   "decoded_name": "cut_speed_limiter_7CE1"
+   "name": "speed_limit_check",
+   "comment": "Speed limiter, set to 510 km/h and 10,000 rpm in every bin: cannot act. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "speed_limit_check"
   },
   {
    "address": "0x03BDF8",
    "kind": "function",
-   "name": "cut_anti_theft_7CF4",
-   "comment": "Full cut unless the bytes [33F4] [83AD] [840C] [69A8]..[69AA] allow fuel. Immobilizer inferred. (item 223)",
-   "trace": "disassembly/analysis/five_fuel_cuts_trace.txt",
-   "item": 223,
-   "cluster": "five_fuel_cuts",
-   "decoded_name": "cut_anti_theft_7CF4"
+   "name": "anti_theft_cut_gate",
+   "comment": "Full fuel cut when the anti-theft code does not allow fuel. It belongs to that code. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "anti_theft_cut_gate"
   },
   {
    "address": "0x03BE70",
    "kind": "function",
-   "name": "cut_throttle_fault_7CF9",
-   "comment": "Cut bytes [7CF9]..[7CFD] only while a throttle-system fault byte is set. (item 223)",
-   "trace": "disassembly/analysis/five_fuel_cuts_trace.txt",
-   "item": 223,
-   "cluster": "five_fuel_cuts",
-   "decoded_name": "cut_throttle_fault_7CF9"
+   "name": "throttle_fault_cuts_check",
+   "comment": "Cut bytes [7CF9]..[7CFD] only while a throttle-system fault byte is set. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "throttle_fault_cuts_check"
   },
   {
    "address": "0x03BFA6",
@@ -26655,22 +26655,22 @@
   {
    "address": "0x041EEE",
    "kind": "function",
-   "name": "tipin_pull_window_8075",
-   "comment": "Bit 0 of [8075] := 1 for 88 calls (0.7 s) after the pedal leaves closed, in gear, 600..6000 rpm, 4..200 km/h. (item 224)",
-   "trace": "disassembly/analysis/tipin_timing_pull_trace.txt",
-   "item": 224,
-   "cluster": "tipin_timing_pull",
-   "decoded_name": "tipin_pull_window_8075"
+   "name": "tipin_pull_window_check",
+   "comment": "Bit 0 of [8075] := 1 for 88 calls (0.7 s) after the pedal leaves closed, in gear, 600..6000 rpm, 4..200 km/h. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "tipin_pull_window_check"
   },
   {
    "address": "0x04209A",
    "kind": "function",
-   "name": "tipin_pull_speed_lag_804C",
-   "comment": "Lagged engine speed [804C] and the bits of [8080] that say real speed is over it by 22 rpm (50 from 3000). (item 224)",
-   "trace": "disassembly/analysis/tipin_timing_pull_trace.txt",
-   "item": 224,
-   "cluster": "tipin_timing_pull",
-   "decoded_name": "tipin_pull_speed_lag_804C"
+   "name": "tipin_pull_speed_compare",
+   "comment": "Lagged engine speed [804C] and the bits of [8080] that say real speed is over it by 22 rpm (50 from 3000). (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "tipin_pull_speed_compare"
   },
   {
    "address": "0x0217C0",
@@ -26735,12 +26735,12 @@
   {
    "address": "0x038940",
    "kind": "function",
-   "name": "idle_balance_fuel_gate_7B62",
-   "comment": "[7B62]: idle control on, rpm < 900, within 100 of target, coolant >= 70, load < 0.5. (item 225)",
-   "trace": "disassembly/analysis/idle_cylinder_balance_trace.txt",
-   "item": 225,
-   "cluster": "idle_cylinder_balance",
-   "decoded_name": "idle_balance_fuel_gate_7B62"
+   "name": "idle_balance_fuel_gate",
+   "comment": "[7B62]: idle control on, rpm < 900, within 100 of target, coolant >= 70, load < 0.5. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "idle_balance_fuel_gate"
   },
   {
    "address": "0x0389C4",
@@ -26765,12 +26765,12 @@
   {
    "address": "0x04322A",
    "kind": "function",
-   "name": "timing_80C4_request_reset",
-   "comment": "Clears [80C9] [80CA] of the dead timing term [80C4]. (item 225)",
-   "trace": "disassembly/analysis/idle_cylinder_balance_trace.txt",
-   "item": 225,
-   "cluster": "idle_cylinder_balance",
-   "decoded_name": "timing_80C4_request_reset"
+   "name": "timing_request_reset",
+   "comment": "Clears [80C9] [80CA] of the dead timing term [80C4]. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "timing_request_reset"
   },
   {
    "address": "0xFFFF6764",
@@ -26845,32 +26845,32 @@
   {
    "address": "0x03E8DC",
    "kind": "function",
-   "name": "spark_mode_7E88",
-   "comment": "[7E88]: 2 running, 1 cranking with spark, 0 cranking without spark (cold restart). Counts [3200]. (item 227)",
-   "trace": "disassembly/analysis/cold_restart_no_spark_trace.txt",
-   "item": 227,
-   "cluster": "cold_restart_no_spark",
-   "decoded_name": "spark_mode_7E88"
+   "name": "spark_mode_choose",
+   "comment": "[7E88]: 2 running, 1 cranking with spark, 0 cranking without spark (cold restart). Counts [3200]. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "spark_mode_choose"
   },
   {
    "address": "0x03E9C8",
    "kind": "function",
-   "name": "no_spark_count_limit_7E74",
-   "comment": "Counts without spark by coolant: 4 at -25..-15, 3 at -15..-3, else 0. (item 227)",
-   "trace": "disassembly/analysis/cold_restart_no_spark_trace.txt",
-   "item": 227,
-   "cluster": "cold_restart_no_spark",
-   "decoded_name": "no_spark_count_limit_7E74"
+   "name": "no_spark_count_limit",
+   "comment": "Counts without spark by coolant: 4 at -25..-15, 3 at -15..-3, else 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "no_spark_count_limit"
   },
   {
    "address": "0x03EA0C",
    "kind": "function",
-   "name": "last_start_ok_3202",
-   "comment": "[3202] := 0 while cranking, 1 above idle target - 300 rpm. (item 227)",
-   "trace": "disassembly/analysis/cold_restart_no_spark_trace.txt",
-   "item": 227,
-   "cluster": "cold_restart_no_spark",
-   "decoded_name": "last_start_ok_3202"
+   "name": "last_start_ok_check",
+   "comment": "[3202] := 0 while cranking, 1 above idle target - 300 rpm. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "last_start_ok_check"
   },
   {
    "address": "0x03EAA8",
@@ -26895,12 +26895,12 @@
   {
    "address": "0x046BCC",
    "kind": "function",
-   "name": "coil_cut_mask_82B8",
-   "comment": "[82B8]: all ones after key-off or with [82B4] == 1, else the per-cylinder cut bits. (item 227)",
-   "trace": "disassembly/analysis/cold_restart_no_spark_trace.txt",
-   "item": 227,
-   "cluster": "cold_restart_no_spark",
-   "decoded_name": "coil_cut_mask_82B8"
+   "name": "coil_cut_mask",
+   "comment": "[82B8]: all ones after key-off or with [82B4] == 1, else the per-cylinder cut bits. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "coil_cut_mask"
   },
   {
    "address": "0x046C9C",
@@ -27105,22 +27105,22 @@
   {
    "address": "0x036E86",
    "kind": "function",
-   "name": "hot_coolant_enrichment_7A20",
-   "comment": "[7A20] := 0.1 from 101 C coolant, 0.2 from 105 C (back under 102 / 100), with load and throttle gates. Added to open-loop enrichment. (item 229)",
-   "trace": "disassembly/analysis/vapour_fuel_hot_enrichment_trace.txt",
-   "item": 229,
-   "cluster": "vapour_fuel_hot_enrichment",
-   "decoded_name": "hot_coolant_enrichment_7A20"
+   "name": "hot_coolant_enrichment_calc",
+   "comment": "[7A20] := 0.1 from 101 C coolant, 0.2 from 105 C (back under 102 / 100), with load and throttle gates. Added to open-loop enrichment. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "hot_coolant_enrichment_calc"
   },
   {
    "address": "0x036F76",
    "kind": "function",
-   "name": "hot_enrichment_load_gate_7A28",
-   "comment": "[7A28] := 1 once smoothed load [6400] is at or over the limit for 6 passes; limit = record 0x0ADA08 (all 0) with manual gearbox [65C5] = 1, as on this car, else 0x0AD9EC(speed, rpm). So no load limit here. (items 229, 487) (item 487)",
-   "trace": "disassembly/analysis/hot_engine_trace.txt",
-   "item": 487,
-   "cluster": "hot_engine",
-   "decoded_name": "hot_enrichment_load_gate_7A28"
+   "name": "hot_enrichment_load_gate",
+   "comment": "[7A28] := 1 once smoothed load [6400] is at or over the limit for 6 passes; limit = record 0x0ADA08 (all 0) with manual gearbox [65C5] = 1, as on this car, else 0x0AD9EC(speed, rpm). So no load limit here. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "hot_enrichment_load_gate"
   },
   {
    "address": "0x03700A",
@@ -27145,42 +27145,42 @@
   {
    "address": "0x03726A",
    "kind": "function",
-   "name": "vapour_flow_share_7A48",
-   "comment": "[7A48] = lagged valve flow / engine airflow, 0 to 0.125. (item 229)",
-   "trace": "disassembly/analysis/vapour_fuel_hot_enrichment_trace.txt",
-   "item": 229,
-   "cluster": "vapour_fuel_hot_enrichment",
-   "decoded_name": "vapour_flow_share_7A48"
+   "name": "vapour_flow_share_calc",
+   "comment": "[7A48] = lagged valve flow / engine airflow, 0 to 0.125. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "vapour_flow_share_calc"
   },
   {
    "address": "0x03735A",
    "kind": "function",
-   "name": "vapour_flow_lag_7A54",
-   "comment": "[7A54] = lag of the valve flow [69F4], gain [7A58]. (item 229)",
-   "trace": "disassembly/analysis/vapour_fuel_hot_enrichment_trace.txt",
-   "item": 229,
-   "cluster": "vapour_fuel_hot_enrichment",
-   "decoded_name": "vapour_flow_lag_7A54"
+   "name": "vapour_flow_lag",
+   "comment": "[7A54] = lag of the valve flow [69F4], gain [7A58]. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "vapour_flow_lag"
   },
   {
    "address": "0x037492",
    "kind": "function",
-   "name": "vapour_flow_lag_gain_7A58",
-   "comment": "[7A58] = 0.5 or 0.25. (item 229)",
-   "trace": "disassembly/analysis/vapour_fuel_hot_enrichment_trace.txt",
-   "item": 229,
-   "cluster": "vapour_fuel_hot_enrichment",
-   "decoded_name": "vapour_flow_lag_gain_7A58"
+   "name": "vapour_flow_lag_gain",
+   "comment": "[7A58] = 0.5 or 0.25. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "vapour_flow_lag_gain"
   },
   {
    "address": "0x03740C",
    "kind": "function",
-   "name": "vapour_flow_sum_3194",
-   "comment": "Adds [7A54] into the kept record [3194]. (item 229)",
-   "trace": "disassembly/analysis/vapour_fuel_hot_enrichment_trace.txt",
-   "item": 229,
-   "cluster": "vapour_fuel_hot_enrichment",
-   "decoded_name": "vapour_flow_sum_3194"
+   "name": "vapour_drawn_sum",
+   "comment": "Adds [7A54] into the kept record [3194]. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "vapour_drawn_sum"
   },
   {
    "address": "0xFFFF7A20",
@@ -27335,22 +27335,22 @@
   {
    "address": "0x033D1C",
    "kind": "function",
-   "name": "cl_target_vapour_term_77E4",
-   "comment": "[77E4] := lagged 0.025 x [7A44] once [7A44] > 0.05, at most 0.015; subtracted from the closed-loop target. (item 231)",
-   "trace": "disassembly/analysis/cl_target_helpers_trace.txt",
-   "item": 231,
-   "cluster": "cl_target_helpers",
-   "decoded_name": "cl_target_vapour_term_77E4"
+   "name": "cl_target_vapour_term_calc",
+   "comment": "[77E4] := lagged 0.025 x [7A44] once [7A44] > 0.05, at most 0.015; subtracted from the closed-loop target. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cl_target_vapour_term_calc"
   },
   {
    "address": "0x033FCE",
    "kind": "function",
-   "name": "cl_target_warmup_limit_7800",
-   "comment": "[7800] := up to 0.031 for 60 s after a start at 40 to 70 C coolant; the target may not be leaner than 1 - [7800]. (item 231)",
-   "trace": "disassembly/analysis/cl_target_helpers_trace.txt",
-   "item": 231,
-   "cluster": "cl_target_helpers",
-   "decoded_name": "cl_target_warmup_limit_7800"
+   "name": "cl_target_warmup_limit_calc",
+   "comment": "[7800] := up to 0.031 for 60 s after a start at 40 to 70 C coolant; the target may not be leaner than 1 - [7800]. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cl_target_warmup_limit_calc"
   },
   {
    "address": "0xFFFF7800",
@@ -27395,22 +27395,22 @@
   {
    "address": "0x03A4A8",
    "kind": "function",
-   "name": "high_load_term_7C1C_off",
-   "comment": "[7C1C] term for long high load; steps and cap 0. (item 232)",
-   "trace": "disassembly/analysis/neutral_fuel_terms_trace.txt",
-   "item": 232,
-   "cluster": "neutral_fuel_terms",
-   "decoded_name": "high_load_term_7C1C_off"
+   "name": "high_load_term_calc",
+   "comment": "[7C1C] term for long high load; steps and cap 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "high_load_term_calc"
   },
   {
    "address": "0x03A4FE",
    "kind": "function",
-   "name": "high_load_flag_7C20",
-   "comment": "[7C20] := 1 after 18750 calls over load 5.0 and 301 km/h. (item 232)",
-   "trace": "disassembly/analysis/neutral_fuel_terms_trace.txt",
-   "item": 232,
-   "cluster": "neutral_fuel_terms",
-   "decoded_name": "high_load_flag_7C20"
+   "name": "high_load_check",
+   "comment": "[7C20] := 1 after 18750 calls over load 5.0 and 301 km/h. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "high_load_check"
   },
   {
    "address": "0x037CA0",
@@ -27425,32 +27425,32 @@
   {
    "address": "0x037DD2",
    "kind": "function",
-   "name": "factor_7AB4_gate_7ADC",
-   "comment": "[7ADC] := 1 only at 119 C with no airflow and no speed. (item 232)",
-   "trace": "disassembly/analysis/neutral_fuel_terms_trace.txt",
-   "item": 232,
-   "cluster": "neutral_fuel_terms",
-   "decoded_name": "factor_7AB4_gate_7ADC"
+   "name": "injector_factor_gate_check",
+   "comment": "[7ADC] := 1 only at 119 C with no airflow and no speed. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "injector_factor_gate_check"
   },
   {
    "address": "0x037FBA",
    "kind": "function",
-   "name": "trip_count_31B8",
-   "comment": "Kept [31B8] + 1 once per start after 50 km/h. (item 232)",
-   "trace": "disassembly/analysis/neutral_fuel_terms_trace.txt",
-   "item": 232,
-   "cluster": "neutral_fuel_terms",
-   "decoded_name": "trip_count_31B8"
+   "name": "trip_count_step",
+   "comment": "Kept [31B8] + 1 once per start: after 50 km/h has been reached and 322 counts of 1.024 s (330 s) have passed since cranking. Item 232 left out the time. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "trip_count_step"
   },
   {
    "address": "0x038076",
    "kind": "function",
-   "name": "trip_trim_7AE4_off",
-   "comment": "[7AE4] := 0; mode byte 0x0CBBFC is 0 and all targets are 0. (item 232)",
-   "trace": "disassembly/analysis/neutral_fuel_terms_trace.txt",
-   "item": 232,
-   "cluster": "neutral_fuel_terms",
-   "decoded_name": "trip_trim_7AE4_off"
+   "name": "trip_trim_off_store",
+   "comment": "[7AE4] := 0; mode byte 0x0CBBFC is 0 and all targets are 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "trip_trim_off_store"
   },
   {
    "address": "0xFFFF7AE4",
@@ -28855,12 +28855,12 @@
   {
    "address": "0x04248C",
    "kind": "function",
-   "name": "tip_in_timing_factor_8068",
-   "comment": "[8068] := 1.0 in every state. (item 243)",
-   "trace": "disassembly/analysis/knock_learning_first_run_trace.txt",
-   "item": 243,
-   "cluster": "knock_wipe",
-   "decoded_name": "tip_in_timing_factor_8068"
+   "name": "tip_in_timing_factor_calc",
+   "comment": "[8068] := 1.0 in every state. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "tip_in_timing_factor_calc"
   },
   {
    "address": "0xFFFF3244",
@@ -33455,12 +33455,12 @@
   {
    "address": "0x030C10",
    "kind": "function",
-   "name": "count_7442_while_7C9D",
-   "comment": "[7442] counts calls while [7C9D] = 1, else 0; read by the transient fuel follower 0x0312DE. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "count_7442_while_7C9D"
+   "name": "cut_passes_for_transient_count",
+   "comment": "[7442] counts calls while [7C9D] = 1, else 0; read by the transient fuel follower 0x0312DE. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cut_passes_for_transient_count"
   },
   {
    "address": "0x033278",
@@ -33575,12 +33575,12 @@
   {
    "address": "0x03160E",
    "kind": "function",
-   "name": "lookup_0ACDF4",
-   "comment": "r0 = u16 table 0x0ACDF4 at fr4. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "lookup_0ACDF4"
+   "name": "closed_loop_wait_lookup",
+   "comment": "r0 = u16 table 0x0ACDF4 at fr4. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "closed_loop_wait_lookup"
   },
   {
    "address": "0x03756C",
@@ -33625,12 +33625,12 @@
   {
    "address": "0x037F94",
    "kind": "function",
-   "name": "trip_31B4_reset",
-   "comment": "Learned-value reset: [31B4] := constant 0x0CC338, [31B8] := 0. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "trip_31B4_reset"
+   "name": "trip_learning_reset",
+   "comment": "Learned-value reset: [31B4] := constant 0x0CC338, [31B8] := 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "trip_learning_reset"
   },
   {
    "address": "0x038D16",
@@ -33655,22 +33655,22 @@
   {
    "address": "0x039E4A",
    "kind": "function",
-   "name": "count_7C02_while_7C04",
-   "comment": "[7C02] counts calls while [7C04] = 1, else 0. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "count_7C02_while_7C04"
+   "name": "air_pump_fuel_passes_count",
+   "comment": "[7C02] counts calls while [7C04] = 1, else 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "air_pump_fuel_passes_count"
   },
   {
    "address": "0x03A210",
    "kind": "function",
-   "name": "rpm_limits_7C08_start",
-   "comment": "Key-on: [7C08], [7C0C] := 8000. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "rpm_limits_7C08_start"
+   "name": "misfire_rpm_limits_start",
+   "comment": "Key-on: [7C08], [7C0C] := 8000. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "misfire_rpm_limits_start"
   },
   {
    "address": "0x03CC80",
@@ -33715,12 +33715,12 @@
   {
    "address": "0x041EE4",
    "kind": "function",
-   "name": "counters_807A_start",
-   "comment": "Key-on: [807A], [807C] := 0xFFFF, then 0x0429D2. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "counters_807A_start"
+   "name": "tipin_counters_start",
+   "comment": "Key-on: [807A], [807C] := 0xFFFF, then 0x0429D2. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "tipin_counters_start"
   },
   {
    "address": "0x042A18",
@@ -33735,12 +33735,12 @@
   {
    "address": "0x042E28",
    "kind": "function",
-   "name": "counter_80AC_start",
-   "comment": "Key-on: [80AC] := 0xFFFF. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "counter_80AC_start"
+   "name": "boot_counter_start",
+   "comment": "Key-on: [80AC] := 0xFFFF. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "boot_counter_start"
   },
   {
    "address": "0x04304A",
@@ -33805,22 +33805,22 @@
   {
    "address": "0x045098",
    "kind": "function",
-   "name": "lowest_iat_8210",
-   "comment": "[8210] := the lower of IAT [6364] and [8210]. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "lowest_iat_8210"
+   "name": "lowest_iat_update",
+   "comment": "[8210] := the lower of IAT [6364] and [8210]. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "lowest_iat_update"
   },
   {
    "address": "0x0469A4",
    "kind": "function",
-   "name": "flag_82A1_update",
-   "comment": "[82A1] := 0 when [8296] >= constant 0x0D29F0; := 1 when [827C] = 1. (item 298)",
-   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
-   "item": 298,
-   "cluster": "last_tuned_code",
-   "decoded_name": "flag_82A1_update"
+   "name": "flkc_alternate_step_flag",
+   "comment": "[82A1] := 0 when [8296] >= constant 0x0D29F0; := 1 when [827C] = 1. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "flkc_alternate_step_flag"
   },
   {
    "address": "0xFFFF8224",
@@ -38275,12 +38275,12 @@
   {
    "address": "0x04F26C",
    "kind": "function",
-   "name": "block_844E_start_values",
-   "comment": "[844E], [854C] := 1; five words [8464..8474] := inverse of their partners. (item 319)",
-   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
-   "item": 319,
-   "cluster": "last_leftovers_047000",
-   "decoded_name": "block_844E_start_values"
+   "name": "plate_target_block_start",
+   "comment": "[844E], [854C] := 1; five words [8464..8474] := inverse of their partners. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "plate_target_block_start"
   },
   {
    "address": "0x04FAC8",
@@ -58375,22 +58375,22 @@
   {
    "address": "0x033658",
    "kind": "function",
-   "name": "cl_target_step_on_enable_77CC",
-   "comment": "[77CC]: step taken over when closed loop switches on (contract in hole9_identity_trace). (item 406)",
-   "trace": "disassembly/analysis/two_names_trace.txt",
-   "item": 406,
-   "cluster": "two_names",
-   "decoded_name": "cl_target_step_on_enable_77CC"
+   "name": "cl_target_step_on_enable",
+   "comment": "[77CC]: step taken over when closed loop switches on (contract in hole9_identity_trace). (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cl_target_step_on_enable"
   },
   {
    "address": "0x03439E",
    "kind": "function",
-   "name": "cl_target_addend_781C_const",
-   "comment": "[781C] = f32 0x0CC010 (0.0) or 0.0: always 0 in the three bins. (item 406)",
-   "trace": "disassembly/analysis/two_names_trace.txt",
-   "item": 406,
-   "cluster": "two_names",
-   "decoded_name": "cl_target_addend_781C_const"
+   "name": "cl_target_zero_addend_store",
+   "comment": "[781C] = f32 0x0CC010 (0.0) or 0.0: always 0 in the three bins. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cl_target_zero_addend_store"
   },
   {
    "address": "0x036E60",
@@ -58405,22 +58405,22 @@
   {
    "address": "0x03CD34",
    "kind": "function",
-   "name": "driver_7D58_to_7D6C",
-   "comment": "Runs 0x03D0B8, 0x03CD4A, 0x03CF96, 0x03CFDA; not a warm-up enrichment. (item 406)",
-   "trace": "disassembly/analysis/two_names_trace.txt",
-   "item": 406,
-   "cluster": "two_names",
-   "decoded_name": "driver_7D58_to_7D6C"
+   "name": "vapour_fuel_share_service",
+   "comment": "Runs 0x03D0B8, 0x03CD4A, 0x03CF96, 0x03CFDA; not a warm-up enrichment. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "vapour_fuel_share_service"
   },
   {
    "address": "0x043464",
    "kind": "function",
-   "name": "timing_term_80E8_driver",
-   "comment": "Runs 0x04346E (counter [80EC]) and 0x0434F2 (timing term [80E8]). (item 406)",
-   "trace": "disassembly/analysis/two_names_trace.txt",
-   "item": 406,
-   "cluster": "two_names",
-   "decoded_name": "timing_term_80E8_driver"
+   "name": "low_pulse_timing_service",
+   "comment": "Runs 0x04346E (counter [80EC]) and 0x0434F2 (timing term [80E8]). (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "low_pulse_timing_service"
   },
   {
    "address": "0x0717B2",
@@ -59325,32 +59325,32 @@
   {
    "address": "0x0339E4",
    "kind": "function",
-   "name": "cl_target_cold_part_77D4",
-   "comment": "[77D0] = cold table by coolant and load (cruise or not); [77D4] = the same while [6354] is under 0x0CBF9C, else 0. (item 408)",
-   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
-   "item": 408,
-   "cluster": "names_closed_loop",
-   "decoded_name": "cl_target_cold_part_77D4"
+   "name": "cl_target_cold_part",
+   "comment": "[77D0] = cold table by coolant and load (cruise or not); [77D4] = the same while [6354] is under 0x0CBF9C, else 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cl_target_cold_part"
   },
   {
    "address": "0x033F9E",
    "kind": "function",
-   "name": "cl_target_test_part_77F8",
-   "comment": "[77F8] = f32 0x0CBFF0 only in a test mode above speed 0x0CBFEC, else 0. (item 408)",
-   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
-   "item": 408,
-   "cluster": "names_closed_loop",
-   "decoded_name": "cl_target_test_part_77F8"
+   "name": "cl_target_test_part",
+   "comment": "[77F8] = f32 0x0CBFF0 only in a test mode above speed 0x0CBFEC, else 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cl_target_test_part"
   },
   {
    "address": "0x0342A8",
    "kind": "function",
-   "name": "cl_handover_error_7814_7818",
-   "comment": "Lambda error at the start of closed loop with the special target; needs an error above 0x0CC000, so 0 in practice. (item 408)",
-   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
-   "item": 408,
-   "cluster": "names_closed_loop",
-   "decoded_name": "cl_handover_error_7814_7818"
+   "name": "cl_handover_error",
+   "comment": "Lambda error at the start of closed loop with the special target; needs an error above 0x0CC000, so 0 in practice. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cl_handover_error"
   },
   {
    "address": "0x0344EE",
@@ -59365,72 +59365,72 @@
   {
    "address": "0x034C18",
    "kind": "function",
-   "name": "afl_lag_window_787E",
-   "comment": "[787E] = record 0x0AC524 at [7874] (5 everywhere) when its trigger changes. (item 408)",
-   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
-   "item": 408,
-   "cluster": "names_closed_loop",
-   "decoded_name": "afl_lag_window_787E"
+   "name": "afl_lag_window_load",
+   "comment": "[787E] = record 0x0AC524 at [7874] (5 everywhere) when its trigger changes. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "afl_lag_window_load"
   },
   {
    "address": "0x034CC8",
    "kind": "function",
-   "name": "afl_start_delay_over_7880",
-   "comment": "[7880] = 1 when passes [7898] reach the cold or warm limit 0x0CBC42 / 44. (item 408)",
-   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
-   "item": 408,
-   "cluster": "names_closed_loop",
-   "decoded_name": "afl_start_delay_over_7880"
+   "name": "afl_start_wait_check",
+   "comment": "[7880] = 1 when passes [7898] reach the cold or warm limit 0x0CBC42 / 44. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "afl_start_wait_check"
   },
   {
    "address": "0x034CEE",
    "kind": "function",
-   "name": "afl_wait_after_change_787C",
-   "comment": "[787C] = waiting passes from record 0x0ACEF0 when the lag window runs out. (item 408)",
-   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
-   "item": 408,
-   "cluster": "names_closed_loop",
-   "decoded_name": "afl_wait_after_change_787C"
+   "name": "afl_wait_after_change",
+   "comment": "[787C] = waiting passes from record 0x0ACEF0 when the lag window runs out. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "afl_wait_after_change"
   },
   {
    "address": "0x034D2E",
    "kind": "function",
-   "name": "afl_wait_countdown_787C",
-   "comment": "[787C] - 1 while bit 7 of [6A29] is set. (item 408)",
-   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
-   "item": 408,
-   "cluster": "names_closed_loop",
-   "decoded_name": "afl_wait_countdown_787C"
+   "name": "afl_wait_countdown",
+   "comment": "[787C] - 1 while bit 7 of [6A29] is set. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "afl_wait_countdown"
   },
   {
    "address": "0x034DA6",
    "kind": "function",
-   "name": "afl_no_cut_count_789C",
-   "comment": "[789C] counts calls with [6254] = 1 and no cut; 0 when [6254] is not 1. (item 408)",
-   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
-   "item": 408,
-   "cluster": "names_closed_loop",
-   "decoded_name": "afl_no_cut_count_789C"
+   "name": "afl_no_cut_count",
+   "comment": "[789C] counts calls with [6254] = 1 and no cut; 0 when [6254] is not 1. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "afl_no_cut_count"
   },
   {
    "address": "0x034DD6",
    "kind": "function",
-   "name": "closed_loop_call_counts_78A7",
-   "comment": "[78A7] and [78A8] count calls in a row with [7448] and [7453] at 1. (item 408)",
-   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
-   "item": 408,
-   "cluster": "names_closed_loop",
-   "decoded_name": "closed_loop_call_counts_78A7"
+   "name": "closed_loop_call_counts",
+   "comment": "[78A7] and [78A8] count calls in a row with [7448] and [7453] at 1. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "closed_loop_call_counts"
   },
   {
    "address": "0x035318",
    "kind": "function",
-   "name": "air_mass_sum_78B0",
-   "comment": "[78B0] + airflow [63CC] each call unless cranking, at most 76800. (item 408)",
-   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
-   "item": 408,
-   "cluster": "names_closed_loop",
-   "decoded_name": "air_mass_sum_78B0"
+   "name": "air_mass_since_start_sum",
+   "comment": "[78B0] + airflow [63CC] each call unless cranking, at most 76800. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "air_mass_since_start_sum"
   },
   {
    "address": "0xFFFF7448",
@@ -59955,52 +59955,52 @@
   {
    "address": "0x036AB2",
    "kind": "function",
-   "name": "drive_off_enrich_trigger_7A0C",
-   "comment": "[7A0C] = 1 for leaving neutral at low rpm and speed; only when byte [65C5] is not 1, so 0 on this car. (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
-   "decoded_name": "drive_off_enrich_trigger_7A0C"
+   "name": "drive_off_enrich_trigger_check",
+   "comment": "[7A0C] = 1 for leaving neutral at low rpm and speed; only when byte [65C5] is not 1, so 0 on this car. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "drive_off_enrich_trigger_check"
   },
   {
    "address": "0x036B48",
    "kind": "function",
-   "name": "drive_off_enrich_7A08",
-   "comment": "[7A08] = record 0x0AC620 by coolant on the trigger, then worked off; 0 on this car. (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
-   "decoded_name": "drive_off_enrich_7A08"
+   "name": "drive_off_enrich_calc",
+   "comment": "[7A08] = record 0x0AC620 by coolant on the trigger, then worked off; 0 on this car. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "drive_off_enrich_calc"
   },
   {
    "address": "0x036BF4",
    "kind": "function",
-   "name": "post_start_7A14_start_value",
-   "comment": "[7A18] and [7A14] start value by coolant and air temperature. (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
-   "decoded_name": "post_start_7A14_start_value"
+   "name": "post_start_start_value",
+   "comment": "[7A18] and [7A14] start value by coolant and air temperature. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "post_start_start_value"
   },
   {
    "address": "0x036C48",
    "kind": "function",
-   "name": "post_start_7A14_count_and_limit",
-   "comment": "Counts [7A1C] after the start; copies [7A18] to [7A14], limited once [67EC] is long enough with the pedal pressed. (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
-   "decoded_name": "post_start_7A14_count_and_limit"
+   "name": "post_start_count_and_limit",
+   "comment": "Counts [7A1C] after the start; copies [7A18] to [7A14], limited once [67EC] is long enough with the pedal pressed. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "post_start_count_and_limit"
   },
   {
    "address": "0x036D14",
    "kind": "function",
-   "name": "post_start_7A14_step_down",
-   "comment": "[7A18] less a step per call, not below its floor. (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
-   "decoded_name": "post_start_7A14_step_down"
+   "name": "post_start_step_down",
+   "comment": "[7A18] less a step per call, not below its floor. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "post_start_step_down"
   },
   {
    "address": "0x03602A",
@@ -60015,22 +60015,22 @@
   {
    "address": "0x037B74",
    "kind": "function",
-   "name": "injector_factor_7AB4",
-   "comment": "[7AB4] = clamp(1 + product of four tables, 0.5, 1.5); 1.0 in every bin because one table is all 0. (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
-   "decoded_name": "injector_factor_7AB4"
+   "name": "injector_pair_factor_calc",
+   "comment": "[7AB4] = clamp(1 + product of four tables, 0.5, 1.5); 1.0 in every bin because one table is all 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "injector_pair_factor_calc"
   },
   {
    "address": "0x037E70",
    "kind": "function",
-   "name": "injector_factor_part_7AC0",
-   "comment": "[7AC0] = 1.0 after a start or a cut, then stepped; a factor of a product that is 0. (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
-   "decoded_name": "injector_factor_part_7AC0"
+   "name": "injector_factor_part_b_step",
+   "comment": "[7AC0] = 1.0 after a start or a cut, then stepped; a factor of a product that is 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "injector_factor_part_b_step"
   },
   {
    "address": "0x037156",
@@ -60075,42 +60075,42 @@
   {
    "address": "0x0358A0",
    "kind": "function",
-   "name": "ctl7904_learn_allowed_7950",
-   "comment": "[7950] = 1 while the rear trim may learn (contract in hole9_afl_trace). (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
-   "decoded_name": "ctl7904_learn_allowed_7950"
+   "name": "rear_trim_learn_permit",
+   "comment": "[7950] = 1 while the rear trim may learn (contract in hole9_afl_trace). (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "rear_trim_learn_permit"
   },
   {
    "address": "0x035DE4",
    "kind": "function",
-   "name": "ctl7904_learn_step_318C",
-   "comment": "Learning step of the kept rear trim [318C] (contract in hole9_afl_trace). (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
-   "decoded_name": "ctl7904_learn_step_318C"
+   "name": "rear_trim_learn_step",
+   "comment": "Learning step of the kept rear trim [318C] (contract in hole9_afl_trace). (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "rear_trim_learn_step"
   },
   {
    "address": "0x035E2C",
    "kind": "function",
-   "name": "ctl7904_far_off_count_7948",
-   "comment": "Counts passes with [7944] at 10 or more. (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
-   "decoded_name": "ctl7904_far_off_count_7948"
+   "name": "rear_trim_far_off_count",
+   "comment": "Counts passes with [7944] at 10 or more. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "rear_trim_far_off_count"
   },
   {
    "address": "0x035E64",
    "kind": "function",
-   "name": "ctl7904_far_off_flag_7951",
-   "comment": "[7951] and [7952] from the count [7948]. (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
-   "decoded_name": "ctl7904_far_off_flag_7951"
+   "name": "rear_trim_far_off_check",
+   "comment": "[7951] and [7952] from the count [7948]. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "rear_trim_far_off_check"
   },
   {
    "address": "0x035E88",
@@ -60125,12 +60125,12 @@
   {
    "address": "0x035F22",
    "kind": "function",
-   "name": "ctl7904_write_7944",
-   "comment": "[7944] = fr4 when r4 is 0. (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
-   "decoded_name": "ctl7904_write_7944"
+   "name": "rear_trim_kept_copy_store",
+   "comment": "[7944] = fr4 when r4 is 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "rear_trim_kept_copy_store"
   },
   {
    "address": "0x035218",
@@ -60615,12 +60615,12 @@
   {
    "address": "0x03952C",
    "kind": "function",
-   "name": "rich_target_part_7BA8",
-   "comment": "[7BA8] = closed-loop target asked richer than 1.0, as extra fuel, at most 0.03; 0 with open-loop enrichment on. (item 410)",
-   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
-   "item": 410,
-   "cluster": "names_fuel_cut",
-   "decoded_name": "rich_target_part_7BA8"
+   "name": "rich_target_part_calc",
+   "comment": "[7BA8] = closed-loop target asked richer than 1.0, as extra fuel, at most 0.03; 0 with open-loop enrichment on. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "rich_target_part_calc"
   },
   {
    "address": "0x03961C",
@@ -60635,12 +60635,12 @@
   {
    "address": "0x039668",
    "kind": "function",
-   "name": "rear_o2_rich_hold_7BB0",
-   "comment": "[7BB0] = 1 after 0x0CBC8C calls of rear voltage above a limit with closed loop on and learning paused. (item 410)",
-   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
-   "item": 410,
-   "cluster": "names_fuel_cut",
-   "decoded_name": "rear_o2_rich_hold_7BB0"
+   "name": "rear_o2_rich_hold_check",
+   "comment": "[7BB0] = 1 after 0x0CBC8C calls of rear voltage above a limit with closed loop on and learning paused. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "rear_o2_rich_hold_check"
   },
   {
    "address": "0x0399EE",
@@ -60655,12 +60655,12 @@
   {
    "address": "0x039D1C",
    "kind": "function",
-   "name": "cl_target_max_by_rear_trim_7BDC",
-   "comment": "Upper limit [7BDC] of the closed-loop target, 0.95 or 1.05, and flag [7BE2] (hole9_identity). (item 410)",
-   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
-   "item": 410,
-   "cluster": "names_fuel_cut",
-   "decoded_name": "cl_target_max_by_rear_trim_7BDC"
+   "name": "cl_target_upper_limit_choose",
+   "comment": "Upper limit [7BDC] of the closed-loop target, 0.95 or 1.05, and flag [7BE2] (hole9_identity). (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "cl_target_upper_limit_choose"
   },
   {
    "address": "0x039E20",
@@ -60675,12 +60675,12 @@
   {
    "address": "0x039F42",
    "kind": "function",
-   "name": "air_pump_fuel_7BE4",
-   "comment": "[7BE4]: extra fuel while the cold-start air pump runs, by coolant at start and seconds; stepped up and down. (item 410)",
-   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
-   "item": 410,
-   "cluster": "names_fuel_cut",
-   "decoded_name": "air_pump_fuel_7BE4"
+   "name": "air_pump_fuel_calc",
+   "comment": "[7BE4]: extra fuel while the cold-start air pump runs, by coolant at start and seconds; stepped up and down. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "air_pump_fuel_calc"
   },
   {
    "address": "0x03A196",
@@ -60785,32 +60785,32 @@
   {
    "address": "0x03C67A",
    "kind": "function",
-   "name": "torque_cut_count_7D0C",
-   "comment": "Count after the cut index changes. (item 410)",
-   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
-   "item": 410,
-   "cluster": "names_fuel_cut",
-   "decoded_name": "torque_cut_count_7D0C"
+   "name": "torque_cut_change_age",
+   "comment": "Count after the cut index changes. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "torque_cut_change_age"
   },
   {
    "address": "0x03C6B2",
    "kind": "function",
-   "name": "torque_cut_count_7D0E",
-   "comment": "Count while a cut is on. (item 410)",
-   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
-   "item": 410,
-   "cluster": "names_fuel_cut",
-   "decoded_name": "torque_cut_count_7D0E"
+   "name": "torque_cut_count",
+   "comment": "Count while a cut is on. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "torque_cut_count"
   },
   {
    "address": "0x03C76C",
    "kind": "function",
-   "name": "gearbox_cut_edge_7D20",
-   "comment": "[7D20] := 1 on a 0 to 1 step of [7D12]. (item 410)",
-   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
-   "item": 410,
-   "cluster": "names_fuel_cut",
-   "decoded_name": "gearbox_cut_edge_7D20"
+   "name": "gearbox_cut_start_edge",
+   "comment": "[7D20] := 1 on a 0 to 1 step of [7D12]. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "gearbox_cut_start_edge"
   },
   {
    "address": "0x03C784",
@@ -61225,12 +61225,12 @@
   {
    "address": "0x0467AE",
    "kind": "function",
-   "name": "flkc_window_829E",
-   "comment": "[829E] = all four window bytes are 1. (item 411)",
-   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
-   "item": 411,
-   "cluster": "names_knock_timing",
-   "decoded_name": "flkc_window_829E"
+   "name": "flkc_window",
+   "comment": "[829E] = all four window bytes are 1. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "flkc_window"
   },
   {
    "address": "0x046856",
@@ -61245,32 +61245,32 @@
   {
    "address": "0x046978",
    "kind": "function",
-   "name": "flkc_down_counter_8296",
-   "comment": "Counts [8296] on a new learned step while [82A1] = 1. (item 411)",
-   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
-   "item": 411,
-   "cluster": "names_knock_timing",
-   "decoded_name": "flkc_down_counter_8296"
+   "name": "flkc_down_counter",
+   "comment": "Counts [8296] on a new learned step while [82A1] = 1. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "flkc_down_counter"
   },
   {
    "address": "0x043022",
    "kind": "function",
-   "name": "low_target_calls_80C0",
-   "comment": "u8 calls with [7BE2] = 1. (item 411)",
-   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
-   "item": 411,
-   "cluster": "names_knock_timing",
-   "decoded_name": "low_target_calls_80C0"
+   "name": "low_target_calls_count",
+   "comment": "u8 calls with [7BE2] = 1. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "low_target_calls_count"
   },
   {
    "address": "0x04346E",
    "kind": "function",
-   "name": "low_pulse_timing_count_80EC",
-   "comment": "Count [80EC] from table 0x0D39A8; never read: needs speed < 0x0D2D24 = 0 and rpm in an empty window. (item 417)",
-   "trace": "disassembly/analysis/tables_without_effect_trace.txt",
-   "item": 417,
-   "cluster": "tables_without_effect",
-   "decoded_name": "low_pulse_timing_count_80EC"
+   "name": "low_pulse_timing_count_step",
+   "comment": "Count [80EC] from table 0x0D39A8; never read: needs speed < 0x0D2D24 = 0 and rpm in an empty window. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "low_pulse_timing_count_step"
   },
   {
    "address": "0x042506",
@@ -61285,12 +61285,12 @@
   {
    "address": "0x042D20",
    "kind": "function",
-   "name": "idle_balance_timing_start_8098",
-   "comment": "Start of the idle balance timing cells. (item 411)",
-   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
-   "item": 411,
-   "cluster": "names_knock_timing",
-   "decoded_name": "idle_balance_timing_start_8098"
+   "name": "idle_balance_timing_start",
+   "comment": "Start of the idle balance timing cells. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "idle_balance_timing_start"
   },
   {
    "address": "0xFFFF7E8C",
@@ -66185,22 +66185,22 @@
   {
    "address": "0x0418AC",
    "kind": "function",
-   "name": "enrich_timing_factor_8008",
-   "comment": "[8008] = record 0x0AE164 of the enrichment, let down 0.003 per pass; the record is 1 everywhere. (item 426)",
-   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
-   "item": 426,
-   "cluster": "undefined_numbers_timing_knock",
-   "decoded_name": "enrich_timing_factor_8008"
+   "name": "enrich_timing_factor",
+   "comment": "[8008] = record 0x0AE164 of the enrichment, let down 0.003 per pass; the record is 1 everywhere. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "enrich_timing_factor"
   },
   {
    "address": "0x0434F2",
    "kind": "function",
-   "name": "low_pulse_timing_80E8",
-   "comment": "[80E8] = 0: loads and steps are 0, so this timing term is dead. (item 426)",
-   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
-   "item": 426,
-   "cluster": "undefined_numbers_timing_knock",
-   "decoded_name": "low_pulse_timing_80E8"
+   "name": "low_pulse_timing_zero_calc",
+   "comment": "[80E8] = 0: loads and steps are 0, so this timing term is dead. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "low_pulse_timing_zero_calc"
   },
   {
    "address": "0x045F68",
@@ -66215,12 +66215,12 @@
   {
    "address": "0x042A32",
    "kind": "function",
-   "name": "overrun_timing_term_8084",
-   "comment": "[8084] = 0 when [7EEB] is set, else let down by 10 to 0. (item 426)",
-   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
-   "item": 426,
-   "cluster": "undefined_numbers_timing_knock",
-   "decoded_name": "overrun_timing_term_8084"
+   "name": "timing_pull_let_down",
+   "comment": "[8084] = 0 when [7EEB] is set, else let down by 10 to 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "timing_pull_let_down"
   },
   {
    "address": "0xFFFF8010",
@@ -68825,12 +68825,12 @@
   {
    "address": "0x036C3C",
    "kind": "function",
-   "name": "post_start_7A14_jump",
-   "comment": "Jump to 0x036C48. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "post_start_7A14_jump"
+   "name": "post_start_count_jump",
+   "comment": "Jump to 0x036C48. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "post_start_count_jump"
   },
   {
    "address": "0x039528",
@@ -68895,12 +68895,12 @@
   {
    "address": "0x0459F6",
    "kind": "function",
-   "name": "knock_advance_applied_8260",
-   "comment": "[8260] = knock advance [8258] times the learned advance, plus [8268] (table 0x0AE6B8, all 0) times [8200] when byte 0x0D299B is set. No knock window. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "knock_advance_applied_8260"
+   "name": "knock_advance_applied_calc",
+   "comment": "[8260] = knock advance [8258] times the learned advance, plus [8268] (table 0x0AE6B8, all 0) times [8200] when byte 0x0D299B is set. No knock window. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "knock_advance_applied_calc"
   },
   {
    "address": "0x045A3E",
@@ -76025,12 +76025,12 @@
   {
    "address": "0x03C6D8",
    "kind": "function",
-   "name": "torque_cap_7D12_keep",
-   "comment": "keeps the last [7D12]. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "torque_cap_7D12_keep"
+   "name": "torque_cap_keep",
+   "comment": "keeps the last [7D12]. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "torque_cap_keep"
   },
   {
    "address": "0x03C6E0",
@@ -76055,12 +76055,12 @@
   {
    "address": "0x03CAAE",
    "kind": "function",
-   "name": "gearbox_cut_any_7D2E",
-   "comment": "[7D2E] := 1 while any firing is cut. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "gearbox_cut_any_7D2E"
+   "name": "gearbox_cut_active_check",
+   "comment": "[7D2E] := 1 while any firing is cut. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "gearbox_cut_active_check"
   },
   {
    "address": "0x03CF96",
@@ -76095,12 +76095,12 @@
   {
    "address": "0x03D68C",
    "kind": "function",
-   "name": "factor_7DA4_one",
-   "comment": "[7DA4] := 1.0. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "factor_7DA4_one"
+   "name": "injector_schedule_scale_one",
+   "comment": "[7DA4] := 1.0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "injector_schedule_scale_one"
   },
   {
    "address": "0x03D698",
@@ -76195,22 +76195,22 @@
   {
    "address": "0x03EAC4",
    "kind": "function",
-   "name": "ignition_kept_3200_clear",
-   "comment": "both kept values := 0. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "ignition_kept_3200_clear"
+   "name": "ignition_kept_clear",
+   "comment": "both kept values := 0. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "ignition_kept_clear"
   },
   {
    "address": "0x03EADE",
    "kind": "function",
-   "name": "ignition_kept_3200_bad",
-   "comment": "check of [3200] and [3202]. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "ignition_kept_3200_bad"
+   "name": "ignition_kept_damaged",
+   "comment": "check of [3200] and [3202]. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "ignition_kept_damaged"
   },
   {
    "address": "0x0402D6",
@@ -76265,12 +76265,12 @@
   {
    "address": "0x042B5A",
    "kind": "function",
-   "name": "timer_80AC_5s",
-   "comment": "5 s counter [80AC], restarted when bit 7 of [6A29] changes. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "timer_80AC_5s"
+   "name": "five_second_timer",
+   "comment": "5 s counter [80AC], restarted when bit 7 of [6A29] changes. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "five_second_timer"
   },
   {
    "address": "0x042E6A",
@@ -76295,12 +76295,12 @@
   {
    "address": "0x044CEA",
    "kind": "function",
-   "name": "passes_since_gate_79C8",
-   "comment": "[822C]: passes since [79C8] was 1. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "passes_since_gate_79C8"
+   "name": "passes_since_ol_delay",
+   "comment": "[822C]: passes since [79C8] was 1. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "passes_since_ol_delay"
   },
   {
    "address": "0x044D12",
@@ -76315,22 +76315,22 @@
   {
    "address": "0x0456E0",
    "kind": "function",
-   "name": "fbkc_load_flag_824A",
-   "comment": "load against 0x0D2DA4 and 0x0D2DA8. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "fbkc_load_flag_824A"
+   "name": "fbkc_load_flag",
+   "comment": "load against 0x0D2DA4 and 0x0D2DA8. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "fbkc_load_flag"
   },
   {
    "address": "0x04578C",
    "kind": "function",
-   "name": "fbkc_rpm_flags_824B_824C",
-   "comment": "rpm against two pairs of limits. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "fbkc_rpm_flags_824B_824C"
+   "name": "fbkc_rpm_flags",
+   "comment": "rpm against two pairs of limits. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "fbkc_rpm_flags"
   },
   {
    "address": "0x04581A",
@@ -136435,12 +136435,12 @@
   {
    "address": "0x04E0B8",
    "kind": "function",
-   "name": "routine_04E0B8_not_described",
-   "comment": "code: Small dispatcher in code left undescribed on purpose. (item 854)",
-   "trace": "disassembly/analysis/old_code_labels_trace.txt",
-   "item": 854,
-   "cluster": "old_code_labels",
-   "decoded_name": "routine_04E0B8_not_described"
+   "name": "anti_theft_dispatcher",
+   "comment": "Small dispatcher of the anti-theft code, left undescribed on purpose. (item 863)",
+   "trace": "disassembly/analysis/fuel_timing_knock_routine_names_trace.txt",
+   "item": 863,
+   "cluster": "fuel_timing_knock_routine_names",
+   "decoded_name": "anti_theft_dispatcher"
   },
   {
    "address": "0x05D3F8",

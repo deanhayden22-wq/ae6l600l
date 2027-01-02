@@ -16120,3 +16120,15 @@ Trace: `disassembly/analysis/routines_below_030000_trace.txt`. Emulation: `scrip
 - **Long cranking** (`0x02FB96`): after 38 to 116 passes of 128 ms the cranking fuel falls step by step to 30 %.
 - **Not proven:** that the pin `0x011880` toggles feeds an outside watchdog.
 - **Lever:** none new.
+
+---
+
+## 863. 165 fuel, timing and knock routines named after their job (row 663)
+
+Trace: `disassembly/analysis/fuel_timing_knock_routine_names_trace.txt`. Emulation: `scripts/trace/emu_fuel_timing_knock_routine_names.py` (11 checks, all PASS).
+
+- **Live routines worth knowing:** `post_cut_hold_count` (`0x031A6A`), `cold_start_retard_ramp` (`0x0410D4`), `clutch_lift_pull_trigger` (`0x03EF58`), `hot_coolant_enrichment_calc` (`0x036E86`), `fbkc_step_permit` (`0x0448F4`).
+- **Never act on this car:** `0x0382C2` (its enable `[7B38]` is only ever written 0 with the shipped numbers), `0x03BB6C` (speed limit set to 510 km/h), `0x036B48` (drive-off fuel, automatic only), `0x0434F2`, `0x042ED8`, `0x03A4A8`.
+- **Correction to item 232:** the trip count (`0x037FBA`) also needs 330 s since cranking (`0x0CBC78` = 322 counts of 1.024 s), not only 50 km/h. It has no effect in this tune.
+- **Anti-theft:** two routines belong to that code. Their names say so and nothing more.
+- **Lever:** none new.
