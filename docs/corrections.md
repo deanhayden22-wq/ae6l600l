@@ -16361,3 +16361,16 @@ Trace: `disassembly/analysis/timing_knock_table_names_trace.txt`. Emulation: `sc
 - **Not reached in the runs:** 15: `0x0AE3A8`, `0x0AE3C4`, `0x0AE3E0`, `0x0AE3FC`, `0x0ADCF0`, `0x0ADD18`, `0x0ADD68`, `0x0AE040`, `0x0ADDF4`, `0x0AE4A4`, `0x0AE4C0`, `0x0AE4DC`, `0x0AE4F8`, `0x0ADED0`, `0x0AE6B8`. Their labels say that the input was not measured.
 - **Care:** "moves" is the next cell, not the end effect. Follow that cell before editing a table.
 - **Lever:** none new. No table here was tried on the car.
+
+---
+
+## 876. 37 lookup tables of throttle and torque are named after what they move and what they follow (row 676)
+
+Trace: `disassembly/analysis/throttle_table_names_trace.txt`. Emulation: `scripts/trace/emu_throttle_table_names.py` (3 checks, all PASS).
+
+- **Method:** every routine that reads a table ran on random states in which each RAM float carries its own address. The value at the lookup names the cell it came from. Then the looked-up value was changed, and the cells that moved are the effect.
+- **Flat:** 10 tables hold one value in every cell: `0x0AEF54`, `0x0AEF78`, `0x0AF37C`, `0x0AF328`, `0x0AF344`, `0x0AF360`, `0x0AE88C`, `0x0AE7C4`, `0x0AE8B4`, `0x0AEAE4`. Their input does not matter as shipped.
+- **Changed by the tune:** 1: `0x0AF090`.
+- **Not reached in the runs:** 3: `0x0AF328`, `0x0AF344`, `0x0AF360`. Their labels say that the input was not measured.
+- **Care:** "moves" is the next cell, not the end effect. Follow that cell before editing a table.
+- **Lever:** none new. No table here was tried on the car.

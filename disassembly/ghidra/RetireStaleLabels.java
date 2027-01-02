@@ -3103,13 +3103,46 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000AE680L, "desc_knock_comp_A");
         n += drop(0x000AE69CL, "desc_knock_comp_B");
         n += drop(0x000AE6B8L, "desc_2D_Loadxrange_3200_3600_u8_2x2");
+        n += drop(0x000AE774L, "desc_2D_range_8_12_xrange_760_1000_f32_2x2_AE774");
+        n += drop(0x000AE788L, "desc_2D_range_8_12_xrange_760_1000_f32_2x2_AE788");
+        n += drop(0x000AE79CL, "desc_1D_VehSpd_u8_10_AE79C");
+        n += drop(0x000AE7B0L, "desc_1D_VehSpd_u8_10_AE7B0");
+        n += drop(0x000AE7C4L, "desc_1D_Throttle_u8_11");
+        n += drop(0x000AE88CL, "desc_1D_ECT_u16_16_AE88C");
+        n += drop(0x000AE8A0L, "desc_1D_ECT_u16_16_AE8A0");
+        n += drop(0x000AE8B4L, "desc_1D_Throttle_u16_11_AE8B4");
+        n += drop(0x000AE9CCL, "desc_1D_ECT_u16_16_AE9CC");
+        n += drop(0x000AE9E0L, "desc_1D_ECT_u16_16_AE9E0");
+        n += drop(0x000AEA08L, "desc_1D_ECT_u16_16_AEA08");
+        n += drop(0x000AEA1CL, "desc_1D_ECT_u16_16_AEA1C");
+        n += drop(0x000AEA30L, "desc_1D_ECT_u16_16_AEA30");
+        n += drop(0x000AEA44L, "desc_1D_ECT_u16_16_AEA44");
+        n += drop(0x000AEA58L, "desc_1D_ECT_u16_16_AEA58");
+        n += drop(0x000AEA6CL, "desc_1D_ECT_u16_16_AEA6C");
+        n += drop(0x000AEAD0L, "desc_1D_Pressure_u16_4_AEAD0");
+        n += drop(0x000AEAE4L, "desc_1D_ECT_u16_16_AEAE4");
+        n += drop(0x000AEAF8L, "desc_1D_ECT_u16_16_AEAF8");
+        n += drop(0x000AEB0CL, "desc_1D_ECT_u16_16_AEB0C");
         n += drop(0x000AEB20L, "desc_1D_ECT_u16_16_AEB20");
+        n += drop(0x000AEB34L, "desc_1D_ECT_u16_16_AEB34");
         n += drop(0x000AEB48L, "desc_1D_ECT_u16_16_AEB48");
+        n += drop(0x000AEB5CL, "desc_1D_ECT_u16_16_AEB5C");
         n += drop(0x000AEB70L, "desc_1D_ECT_u16_16_AEB70");
+        n += drop(0x000AEB84L, "desc_1D_ECT_u16_16_AEB84");
+        n += drop(0x000AEB98L, "desc_1D_ECT_u16_16_AEB98");
+        n += drop(0x000AEBACL, "desc_1D_ECT_u16_16_AEBAC");
+        n += drop(0x000AEBC0L, "desc_1D_ECT_u16_16_AEBC0");
         n += drop(0x000AEBD4L, "desc_1D_ECT_u16_16_AEBD4");
+        n += drop(0x000AEF54L, "desc_1D_RPM_wide_f32_8_AEF54");
+        n += drop(0x000AEF60L, "desc_1D_RPM_f32_8_AEF60");
+        n += drop(0x000AEF6CL, "desc_1D_range_15_80_f32_5_AEF6C");
+        n += drop(0x000AEF78L, "desc_1D_RPM_wide_f32_8");
+        n += drop(0x000AEF84L, "desc_1D_RPM_f32_8_AEF84");
+        n += drop(0x000AEF90L, "desc_1D_range_15_80_f32_5");
         n += drop(0x000AEFE4L, "desc_boost_base_wg_duty");
         n += drop(0x000AEFF0L, "desc_boost_rpm_scale");
         n += drop(0x000AEFFCL, "desc_boost_error_corr");
+        n += drop(0x000AF090L, "desc_2D_RPM_widexrange_50_60_u16_16x2");
         n += drop(0x000AF0ACL, "desc_2D_range_150_600_xIAT_u16_17x9_AF0AC");
         n += drop(0x000AF0C8L, "desc_2D_range_150_600_xIAT_u16_17x9_AF0C8");
         n += drop(0x000AF144L, "desc_1D_RPM_u16_16_AF144");
@@ -3129,6 +3162,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000AF2FCL, "desc_ReqTorque_SportSharp");
         n += drop(0x000AF30CL, "desc_2D_ThrottlexRPM_u16_15x17_AF30C");
         n += drop(0x000AF318L, "desc_ReqTorque_Intelligent");
+        n += drop(0x000AF328L, "desc_2D_ThrottlexRPM_u16_2x2_AF328");
+        n += drop(0x000AF344L, "desc_2D_ThrottlexRPM_u16_2x2_AF344");
+        n += drop(0x000AF360L, "desc_2D_ThrottlexRPM_u16_2x2_AF360");
+        n += drop(0x000AF37CL, "desc_2D_Pressurexrange_800_2000_u16_8x4");
         n += drop(0x000AF45CL, "desc_MAF_Sensor");
         n += drop(0x000AF468L, "desc_1D_SmallRatio_f32_13");
         n += drop(0x000AF480L, "desc_1D_IPW_f32_30");
@@ -10220,7 +10257,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         n += drop(0xFFFFBFFCL, "boot_marker_BFFC");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 10156 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 10193 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }
