@@ -15626,3 +15626,13 @@ Trace: `disassembly/analysis/tables_with_cruise_maps_trace.txt`. Script: `script
 * **27 tables act** at 2400 rpm and load 0.45, among them the Cruise timing pair, knock advance, cam, load compensation and throttle plate target.
 * **For an edit:** below the switch point of item 151 change the Cruise map, above it the Non-Cruise one. Changing both is safe.
 * **Not tried:** the second in which the two are blended.
+
+---
+
+## 664. Cold driving uses the same tables as warm driving; a cold start uses cranking table A, three after-start tables and "Idle Speed Target A" — **ANSWERS plan row 468; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/tables_on_a_cold_engine_trace.txt`. Script: `scripts/trace/emu_what_tables_move_more.py cold`, `coldstart`, `mild`.
+
+* **Driving at 40 °C:** 32 tables act, all of them known from the warm engine.
+* **Start at 0 or 50 °C:** "Cranking Fuel Injector Pulse Width A" with its four factors; `Table_Post_Start_Enrich` High_Speed Start_1A, Start_2A and Low_Speed 2A; "Base Timing Idle A" and "B (Neutral)"; "Idle Speed Target A".
+* **No effect at 0, 20 or 50 °C:** the B and C cranking tables.
