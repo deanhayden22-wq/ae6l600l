@@ -15793,3 +15793,18 @@ Trace: `disassembly/analysis/boost_network_helper_cells_trace.txt`. Emulation: `
 To see the limit directly: float `0xFFFF5CC4` beside duty `0xFFFF5C98`.
 
 Lever: "Max Wastegate Duty" up to 80, then "Max Wastegate Duty Limit Post-Compensation" (items 126, 507). More duty also means more overshoot, and 20.19c already touched the P0108 limit (items 478, 490).
+
+---
+
+## 836. None of these cells counts toward a sensor code; the early sign of a failing throttle sensor is the gap between floats 0xFFFF6300 and 0xFFFF6304, and 124 cells of 0x018000 to 0x01FFFF have a meaning now — **ANSWERS plan row 636; ADDS to items 246, 332, 420, 815, 822, 828; REPLACES names of item 444; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/cruise_sensor_helper_cells_trace.txt`. Emulation: `scripts/trace/emu_cruise_sensor_helper_cells.py` (62 checks, all PASS).
+
+* **No cell here counts toward a sensor code.** They are last-pass copies, smoothed readings, table results and button counts. The counts that do are in item 828.
+* **Early warning for the throttle sensors:** floats `0xFFFF6300` and `0xFFFF6304` are the two plate sensors in the same unit. P2135 allows a gap between their openings of 5.15 near closed, 8.28 under 9, 10.4 under 31.6 and 12.4 above. A gap that grows or jumps at one opening is a sensor wearing out, long before the code.
+* **Cruise drops out because of another control unit:** u16 `0xFFFF61C6` climbs to 125, then `[61C4]` is 1. Byte `0xFFFF606C` climbs to 30 while the road speed message and the wheel speeds are 10 km/h or more apart.
+* **The engine load limit is 8.0 everywhere in the tune** (`[63EC]`), so it cuts nothing. "MAF Compensation (IAT)" is 1.0 in every cell.
+* While resume is held the set speed goes up 0.3 km/h every 15 passes.
+* Not known: what is wired to converter channel 30 (`[6370]`).
+
+Lever: none. Optional log: floats `0xFFFF6300` and `0xFFFF6304` at steady throttle, for the health of the throttle body.

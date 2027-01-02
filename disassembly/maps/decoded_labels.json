@@ -81871,52 +81871,52 @@
   {
    "address": "0xFFFF5F64",
    "kind": "ram",
-   "name": "rx_501_512_513_decode_clear_5F64",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x017F1C, 0x018348; read by 0x01846A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx_501_512_513_decode_clear_5F64"
+   "name": "brake_unit_speed_1_raw",
+   "comment": "f32: Road speed from frame 0x501 / 0x512 / 0x513, before the factor. 0 when the message is lost. Written by 0x017F1C, 0x018348. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "brake_unit_speed_1_raw"
   },
   {
    "address": "0xFFFF5F68",
    "kind": "ram",
-   "name": "rx_501_512_513_decode_clear_5F68",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x017F1C, 0x018348; read by 0x01846A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx_501_512_513_decode_clear_5F68"
+   "name": "brake_unit_speed_2_raw",
+   "comment": "f32: The second of these speeds, before the factor. Written by 0x017F1C, 0x018348. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "brake_unit_speed_2_raw"
   },
   {
    "address": "0xFFFF5F6C",
    "kind": "ram",
-   "name": "rx_501_512_513_decode_clear_5F6C",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x017F1C, 0x018348; read by 0x01846A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx_501_512_513_decode_clear_5F6C"
+   "name": "brake_unit_speed_3_raw",
+   "comment": "f32: The third. Written by 0x017F1C, 0x018348. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "brake_unit_speed_3_raw"
   },
   {
    "address": "0xFFFF5F70",
    "kind": "ram",
-   "name": "rx_501_512_513_decode_clear_5F70",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x017F1C, 0x018348; read by 0x01846A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx_501_512_513_decode_clear_5F70"
+   "name": "brake_unit_speed_4_raw",
+   "comment": "f32: The fourth. Written by 0x017F1C, 0x018348. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "brake_unit_speed_4_raw"
   },
   {
    "address": "0xFFFF5F74",
    "kind": "ram",
-   "name": "rx_501_512_513_decode_clear_5F74",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x017F1C, 0x018348; read by 0x01846A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx_501_512_513_decode_clear_5F74"
+   "name": "brake_unit_speed_5_raw",
+   "comment": "f32: The fifth. Written by 0x017F1C, 0x018348. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "brake_unit_speed_5_raw"
   },
   {
    "address": "0xFFFF5F78",
@@ -82001,32 +82001,32 @@
   {
    "address": "0xFFFF5FA0",
    "kind": "ram",
-   "name": "rx_501_512_513_decode_clear_copy_5FA0",
-   "comment": "32 bit: copy of [5F64] (follows it in 80% of the runs). Written by 0x01846A; read by 0x018DC0, 0x023008. Trace fns_01AF24_01991A_trace.txt: \"N1  What S is physically, and its unit.  S is the lag of f32 [5FA0] = [5F64] * constant.  Settle: trace the\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx_501_512_513_decode_clear_copy_5FA0"
+   "name": "brake_unit_speed_1",
+   "comment": "f32: [5F64] x 1.0, or x 1.039 with [5F03] = 1. Cruise control reads it. Written by 0x01846A. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "brake_unit_speed_1"
   },
   {
    "address": "0xFFFF5FAC",
    "kind": "ram",
-   "name": "rx_501_512_513_decode_clear_copy_5FAC",
-   "comment": "32 bit: copy of [5F70] (follows it in 80% of the runs). Written by 0x01846A; read by 0x025F76. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx_501_512_513_decode_clear_copy_5FAC"
+   "name": "brake_unit_speed_4",
+   "comment": "f32: [5F70] with the same factor. Written by 0x01846A. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "brake_unit_speed_4"
   },
   {
    "address": "0xFFFF5FB0",
    "kind": "ram",
-   "name": "rx_501_512_513_decode_clear_copy_5FB0",
-   "comment": "32 bit: copy of [5F74] (follows it in 80% of the runs). Written by 0x01846A; read by 0x025F76. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx_501_512_513_decode_clear_copy_5FB0"
+   "name": "brake_unit_speed_5",
+   "comment": "f32: [5F74] with the same factor. Written by 0x01846A. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "brake_unit_speed_5"
   },
   {
    "address": "0xFFFF5FB4",
@@ -82211,32 +82211,32 @@
   {
    "address": "0xFFFF5FDA",
    "kind": "ram",
-   "name": "cruise_main_debounce_count_5FDA",
-   "comment": "u16: steps up by 1. Written by 0x0187B0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_main_debounce_count_5FDA"
+   "name": "cruise_main_pressed_passes",
+   "comment": "u16: Passes the cruise main switch is pressed. 6 count as a press. Written by 0x0187B0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_main_pressed_passes"
   },
   {
    "address": "0xFFFF5FDE",
    "kind": "ram",
-   "name": "cruise_rearm_delays_count_5FDE",
-   "comment": "u16: steps up by 1. Written by 0x01868C, 0x0187F0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_rearm_delays_count_5FDE"
+   "name": "passes_since_resume_request",
+   "comment": "u16: Passes since [6157] came on. Written by 0x01868C, 0x0187F0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "passes_since_resume_request"
   },
   {
    "address": "0xFFFF5FE0",
    "kind": "ram",
-   "name": "cruise_button_debounce_count_5FE0",
-   "comment": "u16: steps up by 1. Written by 0x01895A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_button_debounce_count_5FE0"
+   "name": "cruise_set_pressed_passes",
+   "comment": "u16: Passes the set button is pressed. 3 count. Written by 0x01895A. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_set_pressed_passes"
   },
   {
    "address": "0xFFFF5FE2",
@@ -82281,22 +82281,22 @@
   {
    "address": "0xFFFF5FEA",
    "kind": "ram",
-   "name": "cruise_button_debounce_count_5FEA",
-   "comment": "u16: steps up by 1. Written by 0x01895A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_button_debounce_count_5FEA"
+   "name": "distance_button_pressed_passes",
+   "comment": "u16: Passes the distance button is pressed. Written by 0x01895A. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "distance_button_pressed_passes"
   },
   {
    "address": "0xFFFF5FEC",
    "kind": "ram",
-   "name": "cruise_switch_bits_4484_count_5FEC",
-   "comment": "u16: steps up by 1. Written by 0x01871E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_switch_bits_4484_count_5FEC"
+   "name": "stalk_in_range_passes",
+   "comment": "u16: Passes the cruise button line reads a valid value. Written by 0x01871E. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "stalk_in_range_passes"
   },
   {
    "address": "0xFFFF5FEE",
@@ -82331,72 +82331,72 @@
   {
    "address": "0xFFFF5FF3",
    "kind": "ram",
-   "name": "cruise_main_debounced_copy_5FF3",
-   "comment": "u8: copy of [5FC9] (follows it in 60% of the runs). Written by 0x018660, 0x01868C, 0x0188A8; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_main_debounced_copy_5FF3"
+   "name": "cruise_main_last_pass",
+   "comment": "u8: [5FC9] of the last pass. Written by 0x018660, 0x01868C, 0x0188A8. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_main_last_pass"
   },
   {
    "address": "0xFFFF5FF4",
    "kind": "ram",
-   "name": "cruise_refused_for_code_copy_5FF4",
-   "comment": "u8: copy of [61C0] (follows it in 60% of the runs). Written by 0x018660, 0x0188A8; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_refused_for_code_copy_5FF4"
+   "name": "cruise_refused_last_pass",
+   "comment": "u8: [61C0] of the last pass. Written by 0x018660, 0x0188A8. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_refused_last_pass"
   },
   {
    "address": "0xFFFF5FF7",
    "kind": "ram",
-   "name": "cruise_torque_request_on_copy_5FF7",
-   "comment": "u8: copy of [6155] (follows it in 60% of the runs). Written by 0x01868C, 0x0187F0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_torque_request_on_copy_5FF7"
+   "name": "cruise_active_last_pass_a",
+   "comment": "u8: [6155] of the last pass. Written by 0x01868C, 0x0187F0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_active_last_pass_a"
   },
   {
    "address": "0xFFFF5FF8",
    "kind": "ram",
-   "name": "hold_resume_request_copy_5FF8",
-   "comment": "u8: copy of [6157] (follows it in 60% of the runs). Written by 0x01868C, 0x0187F0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_resume_request_copy_5FF8"
+   "name": "resume_request_last_pass",
+   "comment": "u8: [6157] of the last pass. Written by 0x01868C, 0x0187F0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "resume_request_last_pass"
   },
   {
    "address": "0xFFFF5FF9",
    "kind": "ram",
-   "name": "cruise_button_debounce_out_copy_5FF9",
-   "comment": "u8: copy of [5FD7] (follows it in 60% of the runs). Written by 0x018C5E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_button_debounce_out_copy_5FF9"
+   "name": "distance_button_last_pass",
+   "comment": "u8: [5FD7] of the last pass. Written by 0x018C5E. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "distance_button_last_pass"
   },
   {
    "address": "0xFFFF6050",
    "kind": "ram",
-   "name": "cruise_speed_and_error_clear_6050",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x018DC0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_speed_and_error_clear_6050"
+   "name": "cruise_speed_change",
+   "comment": "f32: Speed change over 8 samples, +-128. Written by 0x018DC0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_speed_change"
   },
   {
    "address": "0xFFFF6054",
    "kind": "ram",
-   "name": "cruise_speed_and_error_lag_6054",
-   "comment": "32 bit: result of lag(). Written by 0x018DC0; read by 0x019460, 0x019720, 0x01991A. Trace fns_01AF24_01991A_trace.txt: \"[6060] = S - T and [6054] = a filtered change of S; both come from 0x018DC0 (CONTEXT, emulated).\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_speed_and_error_lag_6054"
+   "name": "cruise_speed_change_smoothed",
+   "comment": "f32: [6050] smoothed. Input of the cruise tables. Written by 0x018DC0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_speed_change_smoothed"
   },
   {
    "address": "0xFFFF6058",
@@ -82411,22 +82411,22 @@
   {
    "address": "0xFFFF605C",
    "kind": "ram",
-   "name": "cruise_speed_and_error_clear_605C",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x018DC0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_speed_and_error_clear_605C"
+   "name": "cruise_speed_unsmoothed",
+   "comment": "f32: Road speed for cruise control before smoothing. 0 without the brake unit message. Written by 0x018DC0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_speed_unsmoothed"
   },
   {
    "address": "0xFFFF6064",
    "kind": "ram",
-   "name": "cruise_speed_and_error_limit_6064",
-   "comment": "32 bit: result of clamp(). Written by 0x018DC0; read by 0x01912E, 0x019F8E. Trace fns_01AF24_01991A_trace.txt: \"emulated: test_review -- [6064] = 0 gives [60BC] = 0.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_speed_and_error_limit_6064"
+   "name": "cruise_rpm_smoothed",
+   "comment": "f32: Engine speed smoothed, held within 1500 to 8000. Written by 0x018DC0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_rpm_smoothed"
   },
   {
    "address": "0xFFFF6068",
@@ -82441,32 +82441,32 @@
   {
    "address": "0xFFFF606A",
    "kind": "ram",
-   "name": "cruise_speed_and_error_count_606A",
-   "comment": "u16: steps up by 1. Written by 0x018DC0, 0x018FFE; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_speed_and_error_count_606A"
+   "name": "cruise_speed_call_divider",
+   "comment": "u16: 0 to 3: the cruise speed is worked out every 4th call. 65535 at the start, so the first call runs. Written by 0x018DC0, 0x018FFE. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_speed_call_divider"
   },
   {
    "address": "0xFFFF606C",
    "kind": "ram",
-   "name": "cruise_speed_and_error_count_606C",
-   "comment": "u8: steps up by 1. Written by 0x018DC0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_speed_and_error_count_606C"
+   "name": "cruise_speed_disagree_looks",
+   "comment": "u8: Looks in a row with the road speed 10 km/h or more from the mean of two wheel speeds, or no message. 30 set [6068]. Written by 0x018DC0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_speed_disagree_looks"
   },
   {
    "address": "0xFFFF6098",
    "kind": "ram",
-   "name": "cruise_target_step_power_clear_6098",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x019720; read by 0x01991A, 0x019FF0. Trace cruise_gain_trace.txt: \"CONTRACT   [6098] := one power step when the target jumps by more than 8 PS worth; its factor per gear 0x0C267C is 1.0 in all six.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_target_step_power_clear_6098"
+   "name": "cruise_step_power",
+   "comment": "f32: Step in use: [60DC] x gear factor when the target is over 1 km/h higher and the power to hold it rose by over 8, else 0. Written by 0x019720. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_step_power"
   },
   {
    "address": "0xFFFF60A0",
@@ -82491,32 +82491,32 @@
   {
    "address": "0xFFFF60A8",
    "kind": "ram",
-   "name": "cruise_pedal_output_unused_clear_60A8",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x019F12; read by 0x01A1B8, 0x0BB90C. Trace fns_01AF24_01991A_trace.txt: \"record lookups (019F28 cmp/eq #2 / 019F2A bt 0x019F70) and stores [60A8] = clamp(0.0, 0, 100) = 0.0\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_pedal_output_unused_clear_60A8"
+   "name": "cruise_pedal_value_always_0",
+   "comment": "f32: Old pedal output. 0 on this car. Written by 0x019F12. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_pedal_value_always_0"
   },
   {
    "address": "0xFFFF60B4",
    "kind": "ram",
-   "name": "hold_ctl_factor_60B4_from_6898_table_60B4",
-   "comment": "32 bit: result of table 0x0AABB8. Written by 0x019D28; read by 0x019D3E. Trace fns_01AF24_01991A_trace.txt: \"CONTRACT   [60B4] = record 0x0AABB8(f32 [6898])  (1-D uint16 on 460, 560, 660, 760; 1.0 flat).  No other store.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_factor_60B4_from_6898_table_60B4"
+   "name": "cruise_outside_pressure_factor",
+   "comment": "f32: Factor by outside pressure: 1.0 everywhere. Written by 0x019D28. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_outside_pressure_factor"
   },
   {
    "address": "0xFFFF60C4",
    "kind": "ram",
-   "name": "hold_ctl_proportional_term_6090_table_60C4",
-   "comment": "32 bit: result of table 0x0AAB18. Written by 0x01962C; used only there. Trace fns_01AF24_01991A_trace.txt: \"MECHANISM  [60C4] = rec 0x0AAB18([6060]) ;  [60F8] = rec 0x0AAAF0(S) ;  [60FC] = rec 0x0AAB04(S)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_proportional_term_6090_table_60C4"
+   "name": "cruise_direct_part_by_error",
+   "comment": "f32: Direct part of the cruise torque by speed error. Written by 0x01962C. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_direct_part_by_error"
   },
   {
    "address": "0xFFFF60C8",
@@ -82531,12 +82531,12 @@
   {
    "address": "0xFFFF60CC",
    "kind": "ram",
-   "name": "hold_ctl_proportional_term_6090_table_60CC",
-   "comment": "32 bit: result of table 0x0AAB2C. Written by 0x01962C; used only there. Trace fns_01AF24_01991A_trace.txt: \"[60CC] = rec 0x0AAB2C(S) ;  [60D0] = rec 0x0AACEC([620C], [6624])\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_proportional_term_6090_table_60CC"
+   "name": "cruise_direct_part_speed_factor",
+   "comment": "f32: Its factor by speed: 0.4 at 40 km/h, 1.0 at 100, 2.0 at 200. Written by 0x01962C. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_direct_part_speed_factor"
   },
   {
    "address": "0xFFFF60D4",
@@ -82551,32 +82551,32 @@
   {
    "address": "0xFFFF60D8",
    "kind": "ram",
-   "name": "cruise_target_step_power_clear_60D8",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x019720; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_target_step_power_clear_60D8"
+   "name": "cruise_step_power_engage",
+   "comment": "f32: Power step when cruise comes on, by speed and its change. 0 in every cell. Written by 0x019720. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_step_power_engage"
   },
   {
    "address": "0xFFFF60DC",
    "kind": "ram",
-   "name": "cruise_target_step_power_table_60DC",
-   "comment": "32 bit: result of table 0x0AAD5C. Written by 0x019720; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_target_step_power_table_60DC"
+   "name": "cruise_step_power_target_up",
+   "comment": "f32: Power step when the target goes up, by speed and its change. Written by 0x019720. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_step_power_target_up"
   },
   {
    "address": "0xFFFF60E0",
    "kind": "ram",
-   "name": "hold_ctl_gain_6078_integrator_6080_table_60E0",
-   "comment": "32 bit: result of table 0x0AAB7C. Written by 0x01991A; read by 0x019FF0. Trace fns_01AF24_01991A_trace.txt: \"L7C  = [60E0] = rec 0x0AAB7C([6060])\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_gain_6078_integrator_6080_table_60E0"
+   "name": "cruise_sum_step_by_error",
+   "comment": "f32: Step of the sum part by speed error. Written by 0x01991A. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_sum_step_by_error"
   },
   {
    "address": "0xFFFF60E4",
@@ -82591,62 +82591,62 @@
   {
    "address": "0xFFFF60E8",
    "kind": "ram",
-   "name": "hold_ctl_gain_6078_integrator_6080_table_60E8",
-   "comment": "32 bit: result of table 0x0AAB90. Written by 0x01991A; read by 0x019FF0. Trace fns_01AF24_01991A_trace.txt: \"L90  = [60E8] = rec 0x0AAB90(S)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_gain_6078_integrator_6080_table_60E8"
+   "name": "cruise_sum_speed_factor",
+   "comment": "f32: Its factor by speed: 0.4 at 40 km/h, 1.0 at 100. Written by 0x01991A. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_sum_speed_factor"
   },
   {
    "address": "0xFFFF60EC",
    "kind": "ram",
-   "name": "hold_ctl_gain_6078_integrator_6080_table_60EC",
-   "comment": "32 bit: result of table 0x0AABA4. Written by 0x01991A; read by 0x019FF0. Trace fns_01AF24_01991A_trace.txt: \"LA4  = [60EC] = rec 0x0AABA4([620C])\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_gain_6078_integrator_6080_table_60EC"
+   "name": "cruise_sum_pressure_factor",
+   "comment": "f32: Its factor by manifold pressure: 1.0 everywhere. Written by 0x01991A. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_sum_pressure_factor"
   },
   {
    "address": "0xFFFF60F0",
    "kind": "ram",
-   "name": "cruise_gain_climb_table_60F0",
-   "comment": "32 bit: result of table 0x0AACD0. Written by 0x019460; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_gain_climb_table_60F0"
+   "name": "cruise_climb_table_value",
+   "comment": "f32: Climbing value by speed change and speed error. Written by 0x019460. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_climb_table_value"
   },
   {
    "address": "0xFFFF60F4",
    "kind": "ram",
-   "name": "hold_ctl_gain_6078_integrator_6080_table_60F4",
-   "comment": "32 bit: result of table 0x0AAD78. Written by 0x01991A; used only there. Trace fns_01AF24_01991A_trace.txt: \"raw  = [60F4] = rec 0x0AAD78(+4 axis <- [6054], +8 axis <- [6060])\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_gain_6078_integrator_6080_table_60F4"
+   "name": "cruise_sum_gain_by_change",
+   "comment": "f32: Gain of the sum part by speed change and error. Written by 0x01991A. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_sum_gain_by_change"
   },
   {
    "address": "0xFFFF60F8",
    "kind": "ram",
-   "name": "hold_ctl_proportional_term_6090_table_60F8",
-   "comment": "32 bit: result of table 0x0AAAF0. Written by 0x01962C; used only there. Trace fns_01AF24_01991A_trace.txt: \"MECHANISM  [60C4] = rec 0x0AAB18([6060]) ;  [60F8] = rec 0x0AAAF0(S) ;  [60FC] = rec 0x0AAB04(S)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_proportional_term_6090_table_60F8"
+   "name": "cruise_error_band_low",
+   "comment": "f32: Lower edge of the speed error that counts as 0: -0.0012. Written by 0x01962C. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_error_band_low"
   },
   {
    "address": "0xFFFF60FC",
    "kind": "ram",
-   "name": "hold_ctl_proportional_term_6090_table_60FC",
-   "comment": "32 bit: result of table 0x0AAB04. Written by 0x01962C; used only there. Trace fns_01AF24_01991A_trace.txt: \"MECHANISM  [60C4] = rec 0x0AAB18([6060]) ;  [60F8] = rec 0x0AAAF0(S) ;  [60FC] = rec 0x0AAB04(S)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_proportional_term_6090_table_60FC"
+   "name": "cruise_error_band_high",
+   "comment": "f32: Upper edge: +0.0012. Written by 0x01962C. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_error_band_high"
   },
   {
    "address": "0xFFFF6100",
@@ -82681,32 +82681,32 @@
   {
    "address": "0xFFFF6110",
    "kind": "ram",
-   "name": "hold_ctl_gain_6078_integrator_6080_table_6110",
-   "comment": "32 bit: result of table 0x0AAB68. Written by 0x01991A; used only there. Trace fns_01AF24_01991A_trace.txt: \"L68  = [6110] = rec 0x0AAB68(S)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_gain_6078_integrator_6080_table_6110"
+   "name": "cruise_sum_band_by_speed",
+   "comment": "f32: Band of the sum part by speed: 0.8 at 20 km/h, 6.0 from 100. Written by 0x01991A. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_sum_band_by_speed"
   },
   {
    "address": "0xFFFF6114",
    "kind": "ram",
-   "name": "hold_ctl_flags_and_16pass_scheduler_timer_6114",
-   "comment": "u16: steps down by 1. Written by 0x01912E; used only there. Trace fns_01AF24_01991A_trace.txt: \"if edge or [6114] == 0:  run group 1 ; [6114] = 16\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_flags_and_16pass_scheduler_timer_6114"
+   "name": "cruise_half_a_passes_left",
+   "comment": "u16: Passes to the next run of the first half of the cruise sums. 16. Written by 0x01912E. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_half_a_passes_left"
   },
   {
    "address": "0xFFFF6116",
    "kind": "ram",
-   "name": "hold_ctl_flags_and_16pass_scheduler_timer_6116",
-   "comment": "u16: steps down by 1. Written by 0x01912E; used only there. Trace fns_01AF24_01991A_trace.txt: \"if edge or [6116] == 0:  run group 2 ; [6116] = 16\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_flags_and_16pass_scheduler_timer_6116"
+   "name": "cruise_half_b_passes_left",
+   "comment": "u16: The same for the second half. Written by 0x01912E. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_half_b_passes_left"
   },
   {
    "address": "0xFFFF611A",
@@ -82741,22 +82741,22 @@
   {
    "address": "0xFFFF6120",
    "kind": "ram",
-   "name": "at_0193F0_count_6120",
-   "comment": "u16: steps up by 1. Written by 0x0190B0, 0x01912A, 0x0193F0; read by 0x019D7A. Trace fns_01AF24_01991A_trace.txt: \"MECHANISM  [6120] = 0 if byte [64F5] == 0 and byte [612B] == 1, else min([6120] + 1, 0xFFFF)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0193F0_count_6120"
+   "name": "passes_since_pedal_pressed_cruise",
+   "comment": "u16: Passes since the pedal left its rest. Written by 0x0190B0, 0x01912A, 0x0193F0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "passes_since_pedal_pressed_cruise"
   },
   {
    "address": "0xFFFF6122",
    "kind": "ram",
-   "name": "hold_ctl_flags_and_16pass_scheduler_count_6122",
-   "comment": "u16: steps up by 1. Written by 0x01912E; used only there. Trace fns_01AF24_01991A_trace.txt: \"else: byte [6126] = 0 ; [6122] = 0\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_flags_and_16pass_scheduler_count_6122"
+   "name": "cruise_no_vacuum_passes",
+   "comment": "u16: Passes with manifold pressure within 50 mmHg of outside. 375 set [6126]. Written by 0x01912E. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_no_vacuum_passes"
   },
   {
    "address": "0xFFFF6124",
@@ -82771,32 +82771,32 @@
   {
    "address": "0xFFFF6129",
    "kind": "ram",
-   "name": "cruise_torque_request_on_copy_6129",
-   "comment": "u8: copy of [6155] (follows it in 60% of the runs). Written by 0x0190B0, 0x01912E; read by 0x019720, 0x01991A. Trace fns_01AF24_01991A_trace.txt: \"edge = (byte [6155] == 1 and byte [6129] == 0)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_torque_request_on_copy_6129"
+   "name": "cruise_active_last_pass_b",
+   "comment": "u8: [6155] of the last pass. Written by 0x0190B0, 0x01912E. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_active_last_pass_b"
   },
   {
    "address": "0xFFFF612A",
    "kind": "ram",
-   "name": "cruise_torque_request_on_copy_612A",
-   "comment": "u8: copy of [6155] (follows it in 60% of the runs). Written by 0x0190B0, 0x01912A, 0x0193F0; used only there. Trace fns_01AF24_01991A_trace.txt: \"if (byte [6155] == 1 and byte [612A] == 0) or [6118] == 0:\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_torque_request_on_copy_612A"
+   "name": "cruise_active_last_pass_c",
+   "comment": "u8: [6155] of the last pass. Written by 0x0190B0, 0x01912A, 0x0193F0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_active_last_pass_c"
   },
   {
    "address": "0xFFFF612B",
    "kind": "ram",
-   "name": "pedal_released_debounced_copy_612B",
-   "comment": "u8: copy of [64F5] (follows it in 60% of the runs). Written by 0x0190B0, 0x01912A, 0x0193F0; used only there. Trace fns_01AF24_01991A_trace.txt: \"MECHANISM  [6120] = 0 if byte [64F5] == 0 and byte [612B] == 1, else min([6120] + 1, 0xFFFF)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal_released_debounced_copy_612B"
+   "name": "pedal_released_last_pass_cruise",
+   "comment": "u8: [64F5] of the last pass. Written by 0x0190B0, 0x01912A, 0x0193F0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "pedal_released_last_pass_cruise"
   },
   {
    "address": "0xFFFF6140",
@@ -82981,12 +82981,12 @@
   {
    "address": "0xFFFF6178",
    "kind": "ram",
-   "name": "hold_ctl_setpoint_records_20CC_20C4_table_6178",
-   "comment": "32 bit: result of table 0x0AAC40. Written by 0x01A0E0, 0x01AF24; used only there. Trace fns_01AF24_01991A_trace.txt: \"elif [618E] >= 15:  [6178] = rec 0x0AAC40(S) ; B += [6178] ; [618E] = 0\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_setpoint_records_20CC_20C4_table_6178"
+   "name": "set_speed_up_step",
+   "comment": "f32: How much the set speed goes up every 15 passes while the button is held: 0.3 km/h at any speed. Written by 0x01A0E0, 0x01AF24. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "set_speed_up_step"
   },
   {
    "address": "0xFFFF617C",
@@ -83051,12 +83051,12 @@
   {
    "address": "0xFFFF6188",
    "kind": "ram",
-   "name": "hold_ctl_rise_monitor_616A_count_6188",
-   "comment": "u16: steps up by 1. Written by 0x01A090, 0x01A50C; used only there. Trace fns_01AF24_01991A_trace.txt: \"MECHANISM  [6188] = min([6188] + 1, 0xFFFF) ; if [6188] >= 4: [6188] = 0\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_rise_monitor_616A_count_6188"
+   "name": "cruise_speed_check_divider",
+   "comment": "u16: 0 to 3: the speed check runs every 4th pass. Written by 0x01A090, 0x01A50C. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_speed_check_divider"
   },
   {
    "address": "0xFFFF618A",
@@ -83141,172 +83141,172 @@
   {
    "address": "0xFFFF619A",
    "kind": "ram",
-   "name": "hold_set_switch_copy_619A",
-   "comment": "u8: copy of [5FCB] (follows it in 100% of the runs). Written by 0x01A090, 0x01A96E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_set_switch_copy_619A"
+   "name": "set_button_last_pass_request",
+   "comment": "u8: [5FCB] of the last pass. Written by 0x01A090, 0x01A96E. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "set_button_last_pass_request"
   },
   {
    "address": "0xFFFF619B",
    "kind": "ram",
-   "name": "hold_resume_switch_copy_619B",
-   "comment": "u8: copy of [5FCC] (follows it in 60% of the runs). Written by 0x01A090, 0x01AA7E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_resume_switch_copy_619B"
+   "name": "resume_button_last_pass_request",
+   "comment": "u8: [5FCC] of the last pass. Written by 0x01A090, 0x01AA7E. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "resume_button_last_pass_request"
   },
   {
    "address": "0xFFFF619C",
    "kind": "ram",
-   "name": "cruise_resume_raw_copy_619C",
-   "comment": "u8: copy of [5FC3] (follows it in 60% of the runs). Written by 0x01A090, 0x01AC90; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_resume_raw_copy_619C"
+   "name": "resume_raw_last_pass",
+   "comment": "u8: [5FC3] of the last pass. Written by 0x01A090, 0x01AC90. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "resume_raw_last_pass"
   },
   {
    "address": "0xFFFF619D",
    "kind": "ram",
-   "name": "cruise_set_raw_copy_619D",
-   "comment": "u8: copy of [5FC2] (follows it in 60% of the runs). Written by 0x01A090, 0x01AC90; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_set_raw_copy_619D"
+   "name": "set_raw_last_pass",
+   "comment": "u8: [5FC2] of the last pass. Written by 0x01A090, 0x01AC90. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "set_raw_last_pass"
   },
   {
    "address": "0xFFFF619E",
    "kind": "ram",
-   "name": "hold_set_switch_copy_619E",
-   "comment": "u8: copy of [5FCB] (follows it in 60% of the runs). Written by 0x01A090, 0x01ACCE; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_set_switch_copy_619E"
+   "name": "set_button_last_pass_tap",
+   "comment": "u8: [5FCB] of the last pass. Written by 0x01A090, 0x01ACCE. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "set_button_last_pass_tap"
   },
   {
    "address": "0xFFFF619F",
    "kind": "ram",
-   "name": "hold_resume_switch_copy_619F",
-   "comment": "u8: copy of [5FCC] (follows it in 60% of the runs). Written by 0x01A090, 0x01AD2C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_resume_switch_copy_619F"
+   "name": "resume_button_last_pass_tap",
+   "comment": "u8: [5FCC] of the last pass. Written by 0x01A090, 0x01AD2C. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "resume_button_last_pass_tap"
   },
   {
    "address": "0xFFFF61A0",
    "kind": "ram",
-   "name": "hold_set_switch_copy_61A0",
-   "comment": "u8: copy of [5FCB] (follows it in 60% of the runs). Written by 0x01A090, 0x01AD7E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_set_switch_copy_61A0"
+   "name": "set_button_last_pass_hold_end",
+   "comment": "u8: [5FCB] of the last pass. Written by 0x01A090, 0x01AD7E. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "set_button_last_pass_hold_end"
   },
   {
    "address": "0xFFFF61A1",
    "kind": "ram",
-   "name": "hold_resume_switch_copy_61A1",
-   "comment": "u8: copy of [5FCC] (follows it in 60% of the runs). Written by 0x01A090, 0x01ADDC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_resume_switch_copy_61A1"
+   "name": "resume_button_last_pass_hold_end",
+   "comment": "u8: [5FCC] of the last pass. Written by 0x01A090, 0x01ADDC. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "resume_button_last_pass_hold_end"
   },
   {
    "address": "0xFFFF61A2",
    "kind": "ram",
-   "name": "hold_ctl_override_flag_copy_61A2",
-   "comment": "u8: copy of [6154] (follows it in 60% of the runs). Written by 0x01ADDC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_override_flag_copy_61A2"
+   "name": "pedal_over_cruise_last_pass_a",
+   "comment": "u8: [6154] of the last pass. Written by 0x01ADDC. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "pedal_over_cruise_last_pass_a"
   },
   {
    "address": "0xFFFF61A3",
    "kind": "ram",
-   "name": "cruise_unit_request_copy_61A3",
-   "comment": "u8: copy of [5F46] (follows it in 60% of the runs). Written by 0x01A090, 0x01ADDC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_unit_request_copy_61A3"
+   "name": "distance_unit_used_last_pass_a",
+   "comment": "u8: [5F46] of the last pass. Written by 0x01A090, 0x01ADDC. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "distance_unit_used_last_pass_a"
   },
   {
    "address": "0xFFFF61A4",
    "kind": "ram",
-   "name": "hold_set_switch_copy_61A4",
-   "comment": "u8: copy of [5FCB] (follows it in 60% of the runs). Written by 0x01A090, 0x01AB1A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_set_switch_copy_61A4"
+   "name": "set_button_last_pass_hold_start",
+   "comment": "u8: [5FCB] of the last pass. Written by 0x01A090, 0x01AB1A. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "set_button_last_pass_hold_start"
   },
   {
    "address": "0xFFFF61A5",
    "kind": "ram",
-   "name": "hold_resume_switch_copy_61A5",
-   "comment": "u8: copy of [5FCC] (follows it in 60% of the runs). Written by 0x01A090, 0x01AB1A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_resume_switch_copy_61A5"
+   "name": "resume_button_last_pass_hold_start",
+   "comment": "u8: [5FCC] of the last pass. Written by 0x01A090, 0x01AB1A. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "resume_button_last_pass_hold_start"
   },
   {
    "address": "0xFFFF61A6",
    "kind": "ram",
-   "name": "hold_ctl_override_flag_copy_61A6",
-   "comment": "u8: copy of [6154] (follows it in 60% of the runs). Written by 0x01A0E0, 0x01AF24; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_override_flag_copy_61A6"
+   "name": "pedal_over_cruise_last_pass_b",
+   "comment": "u8: [6154] of the last pass. Written by 0x01A0E0, 0x01AF24. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "pedal_over_cruise_last_pass_b"
   },
   {
    "address": "0xFFFF61A7",
    "kind": "ram",
-   "name": "cruise_hold_down_active_copy_61A7",
-   "comment": "u8: copy of [615F] (follows it in 60% of the runs). Written by 0x01A0E0, 0x01AF24; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_hold_down_active_copy_61A7"
+   "name": "set_held_last_pass",
+   "comment": "u8: [615F] of the last pass. Written by 0x01A0E0, 0x01AF24. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "set_held_last_pass"
   },
   {
    "address": "0xFFFF61A8",
    "kind": "ram",
-   "name": "cruise_hold_up_active_copy_61A8",
-   "comment": "u8: copy of [6161] (follows it in 60% of the runs). Written by 0x01A0E0, 0x01AF24; used only there. Trace fns_01AF24_01991A_trace.txt: \"13 if byte [6161] == 0 and [61A8] == 1 and z and byte [6162] != 1 and byte [6163] != 1:\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_hold_up_active_copy_61A8"
+   "name": "resume_held_last_pass",
+   "comment": "u8: [6161] of the last pass. Written by 0x01A0E0, 0x01AF24. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "resume_held_last_pass"
   },
   {
    "address": "0xFFFF61A9",
    "kind": "ram",
-   "name": "cruise_button_down_held_copy_61A9",
-   "comment": "u8: copy of [6158] (follows it in 60% of the runs). Written by 0x01A0E0, 0x01AF24; read by 0x01B74C. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_button_down_held_copy_61A9"
+   "name": "button_down_held_last_pass",
+   "comment": "u8: [6158] of the last pass. Written by 0x01A0E0, 0x01AF24. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "button_down_held_last_pass"
   },
   {
    "address": "0xFFFF61AA",
    "kind": "ram",
-   "name": "cruise_hold_buttons_out_copy_61AA",
-   "comment": "u8: copy of [6169] (follows it in 60% of the runs). Written by 0x01A0E0, 0x01AF24; read by 0x01B74C. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_hold_buttons_out_copy_61AA"
+   "name": "hold_buttons_last_pass",
+   "comment": "u8: [6169] of the last pass. Written by 0x01A0E0, 0x01AF24. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "hold_buttons_last_pass"
   },
   {
    "address": "0xFFFF61AB",
@@ -83321,22 +83321,22 @@
   {
    "address": "0xFFFF61AD",
    "kind": "ram",
-   "name": "cruise_unit_request_copy_61AD",
-   "comment": "u8: copy of [5F46] (follows it in 60% of the runs). Written by 0x01A0E0, 0x01AF24; used only there. Trace fns_01AF24_01991A_trace.txt: \"14 unless ([61AD] == 1 and byte [5F46] == 1):\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_unit_request_copy_61AD"
+   "name": "distance_unit_used_last_pass_b",
+   "comment": "u8: [5F46] of the last pass. Written by 0x01A0E0, 0x01AF24. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "distance_unit_used_last_pass_b"
   },
   {
    "address": "0xFFFF61B0",
    "kind": "ram",
-   "name": "hold_ctl_target_speed_61B0_limit_61B0",
-   "comment": "32 bit: result of min(). Written by 0x01B828, 0x01B9FC, 0x01BA18; read by 0x018DC0, 0x0190B0, 0x01912E and 6 more. Trace cruise_set_speed_trace.txt: \"CONTRACT   [61B0] := lower of (target + step) and the wanted value.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_target_speed_61B0_limit_61B0"
+   "name": "cruise_target_speed",
+   "comment": "f32: Speed cruise control aims for, km/h. Runs to the set speed in steps. Written by 0x01B828, 0x01B9FC, 0x01BA18. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_target_speed"
   },
   {
    "address": "0xFFFF61B4",
@@ -83361,12 +83361,12 @@
   {
    "address": "0xFFFF61BA",
    "kind": "ram",
-   "name": "cruise_lamps_count_61BA",
-   "comment": "u16: steps up by 1. Written by 0x01BAB0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_lamps_count_61BA"
+   "name": "cruise_lamp_blink_passes",
+   "comment": "u16: Passes since the CRUISE lamp last changed while it blinks. 125. Written by 0x01BAB0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_lamp_blink_passes"
   },
   {
    "address": "0xFFFF61BC",
@@ -83381,12 +83381,12 @@
   {
    "address": "0xFFFF61BE",
    "kind": "ram",
-   "name": "cruise_lamps_count_61BE",
-   "comment": "u16: steps up by 1. Written by 0x01BAB0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_lamps_count_61BE"
+   "name": "cruise_lamp_ignition_passes",
+   "comment": "u16: Passes with the ignition on, for the cruise lamps. Written by 0x01BAB0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_lamp_ignition_passes"
   },
   {
    "address": "0xFFFF61C4",
@@ -83401,12 +83401,12 @@
   {
    "address": "0xFFFF61C6",
    "kind": "ram",
-   "name": "cruise_unit_fault_61C4_count_61C6",
-   "comment": "u16: steps up by 1. Written by 0x01BC4C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_unit_fault_61C4_count_61C6"
+   "name": "cruise_unit_fault_passes",
+   "comment": "u16: Passes a control unit that cruise control needs is missing or reports a fault. 125 set [61C4] and cruise goes off. Written by 0x01BC4C. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_unit_fault_passes"
   },
   {
    "address": "0xFFFF61C8",
@@ -83501,92 +83501,92 @@
   {
    "address": "0xFFFF61D6",
    "kind": "ram",
-   "name": "cruise_main_debounced_copy_61D6",
-   "comment": "u8: copy of [5FC9] (follows it in 60% of the runs). Written by 0x01BD34, 0x01C006; read by 0x01C32C, 0x01C578, 0x01C7DE. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_main_debounced_copy_61D6"
+   "name": "cruise_main_now_off_reason",
+   "comment": "u8: [5FC9] as the cruise-off reasons use it. Written by 0x01BD34, 0x01C006. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_main_now_off_reason"
   },
   {
    "address": "0xFFFF61D7",
    "kind": "ram",
-   "name": "cruise_torque_request_on_copy_61D7",
-   "comment": "u8: copy of [6155] (follows it in 60% of the runs). Written by 0x01BD34, 0x01C006; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_torque_request_on_copy_61D7"
+   "name": "cruise_active_last_pass_d",
+   "comment": "u8: [6155] of the last pass, for the cruise-off reasons. Written by 0x01BD34, 0x01C006. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_active_last_pass_d"
   },
   {
    "address": "0xFFFF61D8",
    "kind": "ram",
-   "name": "cruise_main_debounced_copy_61D8",
-   "comment": "u8: copy of [5FC9] (follows it in 60% of the runs). Written by 0x01BD34, 0x01C006; read by 0x01C32C, 0x01C578, 0x01C7DE. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_main_debounced_copy_61D8"
+   "name": "cruise_main_last_off_reason",
+   "comment": "u8: [5FC9] of the last pass, for the cruise-off reasons. Written by 0x01BD34, 0x01C006. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_main_last_off_reason"
   },
   {
    "address": "0xFFFF61D9",
    "kind": "ram",
-   "name": "cruise_main_on_copy_61D9",
-   "comment": "u8: copy of [5FC7] (follows it in 60% of the runs). Written by 0x01BD34, 0x01C006; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_main_on_copy_61D9"
+   "name": "cruise_on_last_pass",
+   "comment": "u8: [5FC7] of the last pass, for the cruise-off reasons. Written by 0x01BD34, 0x01C006. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_on_last_pass"
   },
   {
    "address": "0xFFFF61DA",
    "kind": "ram",
-   "name": "hold_set_reject_copy_61DA",
-   "comment": "u8: copy of [615D] (follows it in 60% of the runs). Written by 0x01BD34, 0x01C006; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_set_reject_copy_61DA"
+   "name": "set_refused_last_pass",
+   "comment": "u8: [615D] of the last pass, for the cruise-off reasons. Written by 0x01BD34, 0x01C006. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "set_refused_last_pass"
   },
   {
    "address": "0xFFFF61DB",
    "kind": "ram",
-   "name": "hold_resume_reject_copy_61DB",
-   "comment": "u8: copy of [615E] (follows it in 60% of the runs). Written by 0x01BD34, 0x01C006; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_resume_reject_copy_61DB"
+   "name": "resume_refused_last_pass",
+   "comment": "u8: [615E] of the last pass, for the cruise-off reasons. Written by 0x01BD34, 0x01C006. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "resume_refused_last_pass"
   },
   {
    "address": "0xFFFF61DC",
    "kind": "ram",
-   "name": "cruise_unit_fault_61C4_out_copy_61DC",
-   "comment": "u8: copy of [61C4] (follows it in 60% of the runs). Written by 0x01BD34, 0x01C006; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_unit_fault_61C4_out_copy_61DC"
+   "name": "cruise_unit_fault_last_pass",
+   "comment": "u8: [61C4] of the last pass, for the cruise-off reasons. Written by 0x01BD34, 0x01C006. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_unit_fault_last_pass"
   },
   {
    "address": "0xFFFF61DD",
    "kind": "ram",
-   "name": "hold_main_byte_copy_61DD",
-   "comment": "u8: copy of [5FCA] (follows it in 60% of the runs). Written by 0x01BD34; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_main_byte_copy_61DD"
+   "name": "cruise_main_state_last_pass",
+   "comment": "u8: [5FCA] of the last pass, for the cruise-off reasons. Written by 0x01BD34. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "cruise_main_state_last_pass"
   },
   {
    "address": "0xFFFF61DE",
    "kind": "ram",
-   "name": "bit_off_sequence_state_copy_61DE",
-   "comment": "u8: copy of [8E98] (follows it in 60% of the runs). Written by 0x01BD34, 0x01C006; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "bit_off_sequence_state_copy_61DE"
+   "name": "key_state_last_pass_cruise",
+   "comment": "u8: [8E98] of the last pass, for the cruise-off reasons. Written by 0x01BD34, 0x01C006. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "key_state_last_pass_cruise"
   },
   {
    "address": "0xFFFF61E4",
@@ -83721,12 +83721,12 @@
   {
    "address": "0xFFFF61F8",
    "kind": "ram",
-   "name": "manifold_pressure_4ms_copy_61F8",
-   "comment": "32 bit: copy of [42FC] (follows it in 100% of the runs). Written by 0x01D0B0, 0x01D0E0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "manifold_pressure_4ms_copy_61F8"
+   "name": "manifold_pressure_last_4ms",
+   "comment": "f32: [42FC] of the last pass. Written by 0x01D0B0, 0x01D0E0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "manifold_pressure_last_4ms"
   },
   {
    "address": "0xFFFF6200",
@@ -83741,22 +83741,22 @@
   {
    "address": "0xFFFF6204",
    "kind": "ram",
-   "name": "manifold_pressure_highest_copy_6204",
-   "comment": "32 bit: copy of [6214] (follows it in 100% of the runs). Written by 0x01CF80, 0x01D0E0, 0x01D114; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "manifold_pressure_highest_copy_6204"
+   "name": "manifold_pressure_highest_used",
+   "comment": "f32: Highest manifold pressure of the last crank step. Follows the sensor with the engine stopped. Written by 0x01CF80, 0x01D0E0, 0x01D114. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "manifold_pressure_highest_used"
   },
   {
    "address": "0xFFFF6208",
    "kind": "ram",
-   "name": "manifold_pressure_lowest_copy_6208",
-   "comment": "32 bit: copy of [6218] (follows it in 100% of the runs). Written by 0x01CF80, 0x01D0E0, 0x01D114; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "manifold_pressure_lowest_copy_6208"
+   "name": "manifold_pressure_lowest_used",
+   "comment": "f32: Lowest manifold pressure of the last crank step. Written by 0x01CF80, 0x01D0E0, 0x01D114. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "manifold_pressure_lowest_used"
   },
   {
    "address": "0xFFFF621C",
@@ -83811,12 +83811,12 @@
   {
    "address": "0xFFFF623C",
    "kind": "ram",
-   "name": "adc_results_32_copy_623C",
-   "comment": "u16: copy of [4024] (follows it in 100% of the runs). Written by 0x01D700; read by 0x01D742. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "adc_results_32_copy_623C"
+   "name": "throttle_sensor_1_word",
+   "comment": "u16: Converter word of throttle sensor 1. Written by 0x01D700. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "throttle_sensor_1_word"
   },
   {
    "address": "0xFFFF623E",
@@ -84011,22 +84011,22 @@
   {
    "address": "0xFFFF626C",
    "kind": "ram",
-   "name": "idle_trim_start_count_626C",
-   "comment": "u16: steps up by 1. Written by 0x01DEA0, 0x01DF06; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "idle_trim_start_count_626C"
+   "name": "passes_since_throttle_zero_trim",
+   "comment": "u16: Passes since the idle air last trimmed the kept throttle zero [2104]. Written by 0x01DEA0, 0x01DF06. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "passes_since_throttle_zero_trim"
   },
   {
    "address": "0xFFFF6274",
    "kind": "ram",
-   "name": "throttle_stop_average_lag_6274",
-   "comment": "32 bit: result of lag(). Written by 0x01E27A; read by 0x01E360. Trace undefined_numbers_sensors_trace.txt: \"CONTRACT   [6270], [6274]: averages of both throttle sensors.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_stop_average_lag_6274"
+   "name": "plate_stop_mean_2",
+   "comment": "f32: Mean of plate sensor 2 over 10 passes on its stop. Written by 0x01E27A. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "plate_stop_mean_2"
   },
   {
    "address": "0xFFFF6278",
@@ -84081,12 +84081,12 @@
   {
    "address": "0xFFFF6280",
    "kind": "ram",
-   "name": "throttle_stop_steady_count_out_copy_6280",
-   "comment": "u16: copy of [6278] (follows it in 100% of the runs). Written by 0x01E0CC, 0x01E27A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_stop_steady_count_out_copy_6280"
+   "name": "throttle_on_stop_passes_last",
+   "comment": "u16: [6278] of the last pass. Written by 0x01E0CC, 0x01E27A. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "throttle_on_stop_passes_last"
   },
   {
    "address": "0xFFFF6282",
@@ -84101,22 +84101,22 @@
   {
    "address": "0xFFFF6283",
    "kind": "ram",
-   "name": "bit_off_6_passes_copy_6283",
-   "comment": "u8: copy of [8CA0] (follows it in 60% of the runs). Written by 0x01E0CC, 0x01E360; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "bit_off_6_passes_copy_6283"
+   "name": "key_state_stop_learning",
+   "comment": "u8: Key state [8CA0] as the closed-stop learning uses it. Written by 0x01E0CC, 0x01E360. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "key_state_stop_learning"
   },
   {
    "address": "0xFFFF6284",
    "kind": "ram",
-   "name": "bit_off_6_passes_copy_6284",
-   "comment": "u8: copy of [8CA0] (follows it in 60% of the runs). Written by 0x01E0CC, 0x01E360; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "bit_off_6_passes_copy_6284"
+   "name": "key_state_stop_learning_last",
+   "comment": "u8: [6283] of the last pass. Written by 0x01E0CC, 0x01E360. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "key_state_stop_learning_last"
   },
   {
    "address": "0xFFFF6288",
@@ -84161,22 +84161,22 @@
   {
    "address": "0xFFFF6294",
    "kind": "ram",
-   "name": "stop_learn_defaults_out_copy_6294",
-   "comment": "u8: copy of [212E] (follows it in 60% of the runs). Written by 0x01E76C, 0x01EACA; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "stop_learn_defaults_out_copy_6294"
+   "name": "open_stop_flag_212E_last_pass",
+   "comment": "u8: [212E] of the last pass. Written by 0x01E76C, 0x01EACA. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "open_stop_flag_212E_last_pass"
   },
   {
    "address": "0xFFFF6295",
    "kind": "ram",
-   "name": "throttle_stop_learn_store_out_copy_6295",
-   "comment": "u8: copy of [2130] (follows it in 60% of the runs). Written by 0x01E76C, 0x01EACA; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_stop_learn_store_out_copy_6295"
+   "name": "open_stop_flag_2130_last_pass",
+   "comment": "u8: [2130] of the last pass. Written by 0x01E76C, 0x01EACA. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "open_stop_flag_2130_last_pass"
   },
   {
    "address": "0xFFFF629C",
@@ -84211,22 +84211,22 @@
   {
    "address": "0xFFFF62B0",
    "kind": "ram",
-   "name": "throttle_pos_main_unit_copy_62B0",
-   "comment": "32 bit: copy of [6228] (follows it in 100% of the runs). Written by 0x01EBE0, 0x01EFAA; used only there. Trace tipin_gate_trace.txt: \"CONTRACT   history:  [62B0 + 4k] = [62B0 + 4(k - 1)] for k = 5..1;  [62B0] = [6228]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_pos_main_unit_copy_62B0"
+   "name": "plate_1_sample_newest",
+   "comment": "f32: Newest of six samples of plate sensor 1. Written by 0x01EBE0, 0x01EFAA. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "plate_1_sample_newest"
   },
   {
    "address": "0xFFFF62CA",
    "kind": "ram",
-   "name": "throttle_stop_learn_pass_out_copy_62CA",
-   "comment": "u16: copy of [627A] (follows it in 100% of the runs). Written by 0x01EDD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_stop_learn_pass_out_copy_62CA"
+   "name": "keyoff_passes_used",
+   "comment": "u16: [627A] as the key-off rest measurement uses it. Written by 0x01EDD4. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "keyoff_passes_used"
   },
   {
    "address": "0xFFFF62CC",
@@ -84241,22 +84241,22 @@
   {
    "address": "0xFFFF62CE",
    "kind": "ram",
-   "name": "bit_off_6_passes_copy_62CE",
-   "comment": "u8: copy of [8CA0] (follows it in 60% of the runs). Written by 0x01EC20, 0x01EDD4, 0x01F20E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "bit_off_6_passes_copy_62CE"
+   "name": "key_state_last_pass_throttle",
+   "comment": "u8: [8CA0] of the last pass. Written by 0x01EC20, 0x01EDD4, 0x01F20E. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "key_state_last_pass_throttle"
   },
   {
    "address": "0xFFFF62CF",
    "kind": "ram",
-   "name": "keyon_sample_window_copy_62CF",
-   "comment": "u8: copy of [62AA] (follows it in 60% of the runs). Written by 0x01EFAA; used only there. Trace tipin_gate_trace.txt: \"if byte [62CF] == 0 and byte [62AA] == 1:   [6298] = [62B0];  [629C] = [622C]        (window just opened)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "keyon_sample_window_copy_62CF"
+   "name": "keyon_window_last_pass",
+   "comment": "u8: [62AA] of the last pass. Written by 0x01EFAA. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "keyon_window_last_pass"
   },
   {
    "address": "0xFFFF62D0",
@@ -84271,12 +84271,12 @@
   {
    "address": "0xFFFF62D8",
    "kind": "ram",
-   "name": "at_01F492_limit_62D8",
-   "comment": "32 bit: result of max(). Written by 0x01F3B8, 0x01F492; used only there. Trace kept_positions_trace.txt: \"CONTRACT   [62D8] := second sensor above its zero.  No reader found.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_01F492_limit_62D8"
+   "name": "throttle_sensor_2_over_zero",
+   "comment": "f32: [44B8] over its learned closed value [20FC]. Written by 0x01F3B8, 0x01F492. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "throttle_sensor_2_over_zero"
   },
   {
    "address": "0xFFFF62E0",
@@ -84321,42 +84321,42 @@
   {
    "address": "0xFFFF6300",
    "kind": "ram",
-   "name": "throttle_pos_main_unit_copy_6300",
-   "comment": "32 bit: copy of [6228] (follows it in 100% of the runs). Written by 0x01F3A2, 0x01F416; read by 0x01E738, 0x01E816, 0x01E9F0 and 1 more. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_pos_main_unit_copy_6300"
+   "name": "plate_1_smoothed",
+   "comment": "f32: Plate sensor 1 [6228], halfway each call. Held while a throttle sensor has a code. Written by 0x01F3A2, 0x01F416. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "plate_1_smoothed"
   },
   {
    "address": "0xFFFF6304",
    "kind": "ram",
-   "name": "throttle_pos_second_unit_copy_6304",
-   "comment": "32 bit: copy of [622C] (follows it in 100% of the runs). Written by 0x01F3A2, 0x01F416; read by 0x01E738, 0x01E816, 0x01E9F0. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_pos_second_unit_copy_6304"
+   "name": "plate_2_smoothed",
+   "comment": "f32: Plate sensor 2 [622C], the same way. Written by 0x01F3A2, 0x01F416. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "plate_2_smoothed"
   },
   {
    "address": "0xFFFF6308",
    "kind": "ram",
-   "name": "float_copy_1F38C_lag_6308",
-   "comment": "32 bit: result of lag(). Written by 0x01F38C, 0x01F3D8; used only there. Trace undefined_numbers_sensors_trace.txt: \"CONTRACT   [6308] follows [44B4] by 0.25 per call.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "float_copy_1F38C_lag_6308"
+   "name": "throttle_sensor_1_smoothed",
+   "comment": "f32: [44B4], a quarter of the way each call. Written by 0x01F38C, 0x01F3D8. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "throttle_sensor_1_smoothed"
   },
   {
    "address": "0xFFFF630C",
    "kind": "ram",
-   "name": "plate_lag_step_lag_630C",
-   "comment": "32 bit: result of lag(). Written by 0x01F396, 0x01F3F6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "plate_lag_step_lag_630C"
+   "name": "throttle_sensor_2_smoothed",
+   "comment": "f32: [44B8], a quarter of the way each call. Written by 0x01F396, 0x01F3F6. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "throttle_sensor_2_smoothed"
   },
   {
    "address": "0xFFFF6310",
@@ -84381,62 +84381,62 @@
   {
    "address": "0xFFFF6314",
    "kind": "ram",
-   "name": "throttle_plate_angle_copy_6314",
-   "comment": "32 bit: copy of [62DC] (follows it in 100% of the runs). Written by 0x01F588; used only there. Trace tipin_enrichment_trace.txt: \"0x01F588:  history [6314..6330] -> [6318..6334];  [6314] = [62DC];  [62E4] = [62DC] - [631C];\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_plate_angle_copy_6314"
+   "name": "plate_sample_newest",
+   "comment": "f32: Newest sample of plate opening [62DC]. Written by 0x01F588. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "plate_sample_newest"
   },
   {
    "address": "0xFFFF6338",
    "kind": "ram",
-   "name": "plate_opening_above_idle_plate_copy_6338",
-   "comment": "32 bit: copy of [62F8] (follows it in 100% of the runs). Written by 0x01F5D0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "plate_opening_above_idle_plate_copy_6338"
+   "name": "plate_above_idle_now",
+   "comment": "f32: [62F8] of this call. Written by 0x01F5D0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "plate_above_idle_now"
   },
   {
    "address": "0xFFFF633C",
    "kind": "ram",
-   "name": "plate_opening_above_idle_plate_copy_633C",
-   "comment": "32 bit: copy of [6338] (follows it in 100% of the runs). Written by 0x01F5D0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "plate_opening_above_idle_plate_copy_633C"
+   "name": "plate_above_idle_one_ago",
+   "comment": "f32: [62F8] one call ago. Written by 0x01F5D0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "plate_above_idle_one_ago"
   },
   {
    "address": "0xFFFF6340",
    "kind": "ram",
-   "name": "plate_opening_above_idle_plate_copy_6340",
-   "comment": "32 bit: copy of [633C] (follows it in 100% of the runs). Written by 0x01F5D0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "plate_opening_above_idle_plate_copy_6340"
+   "name": "plate_above_idle_two_ago",
+   "comment": "f32: [62F8] two calls ago. Written by 0x01F5D0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "plate_above_idle_two_ago"
   },
   {
    "address": "0xFFFF6344",
    "kind": "ram",
-   "name": "plate_change_copy_6344",
-   "comment": "32 bit: copy of [62FC] (follows it in 100% of the runs). Written by 0x01F5F2; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "plate_change_copy_6344"
+   "name": "plate_flow_one_ago",
+   "comment": "f32: [62FC] one call ago. Written by 0x01F5F2. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "plate_flow_one_ago"
   },
   {
    "address": "0xFFFF6348",
    "kind": "ram",
-   "name": "plate_change_copy_6348",
-   "comment": "32 bit: copy of [6344] (follows it in 100% of the runs). Written by 0x01F5F2; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "plate_change_copy_6348"
+   "name": "plate_flow_two_ago",
+   "comment": "f32: [62FC] two calls ago. Written by 0x01F5F2. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "plate_flow_two_ago"
   },
   {
    "address": "0xFFFF634C",
@@ -84451,32 +84451,32 @@
   {
    "address": "0xFFFF6358",
    "kind": "ram",
-   "name": "coolant_temp_from_adc_copy_6358",
-   "comment": "32 bit: copy of [4144] (follows it in 100% of the runs). Written by 0x01F6E0, 0x01F870; read by 0x09F092, 0x0A8D30. Trace coolant_cells_trace.txt: \"CONTRACT   [635C] = [6358] = [6354] = [6350] = f32 [4144];  byte [6363] = byte [65F6].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "coolant_temp_from_adc_copy_6358"
+   "name": "coolant_at_start_request_70_on_fault",
+   "comment": "f32: Coolant when the starter was last asked for; 70 C with a coolant sensor code. Written by 0x01F6E0, 0x01F870. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "coolant_at_start_request_70_on_fault"
   },
   {
    "address": "0xFFFF635C",
    "kind": "ram",
-   "name": "coolant_temp_from_adc_copy_635C",
-   "comment": "32 bit: copy of [4144] (follows it in 100% of the runs). Written by 0x01F6E0, 0x01F870; read by 0x08FAEC. Trace coolant_cells_trace.txt: \"CONTRACT   [635C] = [6358] = [6354] = [6350] = f32 [4144];  byte [6363] = byte [65F6].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "coolant_temp_from_adc_copy_635C"
+   "name": "coolant_at_start_request",
+   "comment": "f32: The same, always the reading. Written by 0x01F6E0, 0x01F870. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "coolant_at_start_request"
   },
   {
    "address": "0xFFFF6360",
    "kind": "ram",
-   "name": "crank_request_not_running_copy_6360",
-   "comment": "u8: copy of [65C2] (follows it in 60% of the runs). Written by 0x01F6E0; used only there. Trace coolant_cells_trace.txt: \"if u8 [65C2] == 1 and [6360] == 0:                      -- a 0 -> 1 step of [65C2]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "crank_request_not_running_copy_6360"
+   "name": "start_request_last_pass_coolant",
+   "comment": "u8: [65C2] of the last pass. Written by 0x01F6E0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "start_request_last_pass_coolant"
   },
   {
    "address": "0xFFFF6361",
@@ -84491,22 +84491,22 @@
   {
    "address": "0xFFFF6362",
    "kind": "ram",
-   "name": "ignition_switch_copy_6362",
-   "comment": "u8: copy of [65BD] (follows it in 60% of the runs). Written by 0x01F6E0; used only there. Trace coolant_cells_trace.txt: \"if [65BD] == 0 and [6362] == 1:                         -- a 1 -> 0 step of [65BD]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ignition_switch_copy_6362"
+   "name": "ignition_last_pass_coolant",
+   "comment": "u8: [65BD] of the last pass. Written by 0x01F6E0. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "ignition_last_pass_coolant"
   },
   {
    "address": "0xFFFF6363",
    "kind": "ram",
-   "name": "pos_irq_absent_copy_6363",
-   "comment": "u8: copy of [65F6] (follows it in 60% of the runs). Written by 0x01F7E0, 0x01F870; used only there. Trace coolant_cells_trace.txt: \"CONTRACT   [635C] = [6358] = [6354] = [6350] = f32 [4144];  byte [6363] = byte [65F6].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pos_irq_absent_copy_6363"
+   "name": "engine_stopped_last_pass_coolant",
+   "comment": "u8: [65F6] of the last pass. Written by 0x01F7E0, 0x01F870. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "engine_stopped_last_pass_coolant"
   },
   {
    "address": "0xFFFF6368",
@@ -84521,42 +84521,42 @@
   {
    "address": "0xFFFF636C",
    "kind": "ram",
-   "name": "intake_air_cells_lag_636C",
-   "comment": "32 bit: result of lag(). Written by 0x01F97C, 0x01FA16; read by 0x08D398, 0x08D6F4. Trace avcs_target_trace.txt: \"[636C] := lag(A = [6370], B = [636C], k = [0C30F0] = 0.0625)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "intake_air_cells_lag_636C"
+   "name": "adc_30_volts_smoothed",
+   "comment": "f32: Volts of converter channel 30, smoothed. Written by 0x01F97C, 0x01FA16. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "adc_30_volts_smoothed"
   },
   {
    "address": "0xFFFF6370",
    "kind": "ram",
-   "name": "intake_air_cells_lag_6370",
-   "comment": "32 bit: result of lag(). Written by 0x01F97C, 0x01FA16; used only there. Trace avcs_target_trace.txt: \"[6370] := lag(A = u16 [4060] * 5 / 65536, B = [6370], k = 0.25)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "intake_air_cells_lag_6370"
+   "name": "adc_30_volts",
+   "comment": "f32: Volts of converter channel 30. What is wired there is not known. Written by 0x01F97C, 0x01FA16. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "adc_30_volts"
   },
   {
    "address": "0xFFFF6378",
    "kind": "ram",
-   "name": "fuel_level_now_copy_6378",
-   "comment": "32 bit: copy of [6374] (follows it in 100% of the runs). Written by 0x01FAFC, 0x01FBF2, 0x01FBFA; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "fuel_level_now_copy_6378"
+   "name": "fuel_level_last_sample",
+   "comment": "f32: Last fuel level sample, litres. One each 12 passes. Written by 0x01FAFC, 0x01FBF2, 0x01FBFA. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "fuel_level_last_sample"
   },
   {
    "address": "0xFFFF6380",
    "kind": "ram",
-   "name": "fuel_level_now_copy_6380",
-   "comment": "32 bit: copy of [6374] (follows it in 100% of the runs). Written by 0x01FAFC, 0x01FBF2, 0x01FBFA; used only there. Trace fuel_level_trace.txt: \"2. [637C] = average of 64 samples 192 ms apart, so a new value every 12.3 s, not in the first 5 s after a start [B1].  [6380] follows it slowly\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "fuel_level_now_copy_6380"
+   "name": "fuel_level_slow",
+   "comment": "f32: Slow mean of the 64-sample means. Written by 0x01FAFC, 0x01FBF2, 0x01FBFA. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "fuel_level_slow"
   },
   {
    "address": "0xFFFF6384",
@@ -84581,12 +84581,12 @@
   {
    "address": "0xFFFF638C",
    "kind": "ram",
-   "name": "fuel_level_litres_lag_638C",
-   "comment": "32 bit: result of lag(). Written by 0x01FA9C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "fuel_level_litres_lag_638C"
+   "name": "fuel_sender_volts_lag",
+   "comment": "f32: Fuel sender on a 14 V scale, smoothed; [6390] is its copy. Written by 0x01FA9C. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "fuel_sender_volts_lag"
   },
   {
    "address": "0xFFFF6394",
@@ -84611,32 +84611,32 @@
   {
    "address": "0xFFFF6398",
    "kind": "ram",
-   "name": "ignition_switch_copy_6398",
-   "comment": "u8: copy of [65BD] (follows it in 60% of the runs). Written by 0x01FAFC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ignition_switch_copy_6398"
+   "name": "ignition_last_pass_fuel_level",
+   "comment": "u8: [65BD] of the last pass. Written by 0x01FAFC. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "ignition_last_pass_fuel_level"
   },
   {
    "address": "0xFFFF63A0",
    "kind": "ram",
-   "name": "rear_o2_volts_raw_copy_63A0",
-   "comment": "32 bit: copy of [43FC] (follows it in 100% of the runs). Written by 0x01FC90, 0x01FD16; read by 0x0731C4, 0x073244, 0x0734E6 and 1 more. Trace lean_step_7912_trace.txt: \"rear_o2_active_latch: [63A8] = 0x0AADEC([6354]); [63AD] = 0x01FD3A([43FC], [63AD]); [63A4] := 1 when 0x01FD58 returns 1; [63A0] = lag of [43FC] (0x0BEA40). Never clears [63A4]. [emulated A1]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rear_o2_volts_raw_copy_63A0"
+   "name": "rear_o2_volts",
+   "comment": "f32: Rear sensor volts [43FC]. Written by 0x01FC90, 0x01FD16. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "rear_o2_volts"
   },
   {
    "address": "0xFFFF63AC",
    "kind": "ram",
-   "name": "overrun_cut_on_copy_63AC",
-   "comment": "u8: copy of [7C9D] (follows it in 60% of the runs). Written by 0x01FCF0, 0x01FD20; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "overrun_cut_on_copy_63AC"
+   "name": "overrun_cut_last_pass_rear_o2",
+   "comment": "u8: [7C9D] of the last pass. Written by 0x01FCF0, 0x01FD20. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "overrun_cut_last_pass_rear_o2"
   },
   {
    "address": "0xFFFF63C8",
@@ -84671,22 +84671,22 @@
   {
    "address": "0xFFFF63EC",
    "kind": "ram",
-   "name": "airflow_cap_load_and_lift_latch_table_63EC",
-   "comment": "32 bit: result of table 0x0AAE14. Written by 0x01FE46; used only there. Trace fn_01FE46_trace.txt: \"[63EC] = [6428] * [642C] * [6430]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "airflow_cap_load_and_lift_latch_table_63EC"
+   "name": "load_limit_in_use",
+   "comment": "f32: Highest engine load allowed: [6428] x [642C] x [6430]. 8.0 in the tune. Written by 0x01FE46. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "load_limit_in_use"
   },
   {
    "address": "0xFFFF63F0",
    "kind": "ram",
-   "name": "airflow_cap_load_and_lift_latch_table_63F0",
-   "comment": "32 bit: result of table 0x0AAFE8. Written by 0x01FE46; used only there. Trace fn_01FE46_trace.txt: \"[63F0] = MAF Compensation (IAT)( [6364], [63C0] )                      (0x0AAFE8, 2-D)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "airflow_cap_load_and_lift_latch_table_63F0"
+   "name": "maf_intake_air_factor",
+   "comment": "f32: \"MAF Compensation (IAT)\": 1.0 everywhere in the tune. Written by 0x01FE46. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "maf_intake_air_factor"
   },
   {
    "address": "0xFFFF6408",
@@ -84711,42 +84711,42 @@
   {
    "address": "0xFFFF6410",
    "kind": "ram",
-   "name": "airflow_cap_load_and_lift_latch_table_6410",
-   "comment": "32 bit: result of table 0x0AB020. Written by 0x01FE46; used only there. Trace fn_01FE46_trace.txt: \"[640C] = [620C]*0x0C3110 - 0x0C3114;  [6410] = [6414] = clamp(fdiv0([640C], [6408]), 1.0, 0x0C3118)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "airflow_cap_load_and_lift_latch_table_6410"
+   "name": "start_load_over_maf_load",
+   "comment": "f32: At the start: load from pressure over load from the air meter. Written by 0x01FE46. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "start_load_over_maf_load"
   },
   {
    "address": "0xFFFF6414",
    "kind": "ram",
-   "name": "airflow_cap_load_and_lift_latch_table_6414",
-   "comment": "32 bit: result of table 0x0AB020. Written by 0x01FE46; used only there. Trace fn_01FE46_trace.txt: \"[6414] = clamp([6414] - 0x0C311C, 1.0, 0x0C3118)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "airflow_cap_load_and_lift_latch_table_6414"
+   "name": "start_load_factor",
+   "comment": "f32: Factor on load at the start: [6410], then running down to 1. Written by 0x01FE46. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "start_load_factor"
   },
   {
    "address": "0xFFFF6428",
    "kind": "ram",
-   "name": "airflow_cap_load_and_lift_latch_table_6428",
-   "comment": "32 bit: result of table 0x0AAE14. Written by 0x01FE46; used only there. Trace fn_01FE46_trace.txt: \"[6428] = LimitB(RPM) 0x0AAE14;  [642C] = 0x0AAE28([6364]);  [6430] = 0x0AAE3C([6898])\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "airflow_cap_load_and_lift_latch_table_6428"
+   "name": "load_limit_by_rpm",
+   "comment": "f32: Load limit by rpm: 8.0 everywhere in the tune. Written by 0x01FE46. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "load_limit_by_rpm"
   },
   {
    "address": "0xFFFF642C",
    "kind": "ram",
-   "name": "airflow_cap_load_and_lift_latch_table_642C",
-   "comment": "32 bit: result of table 0x0AAFE8. Written by 0x01FE46; used only there. Trace fn_01FE46_trace.txt: \"[6428] = LimitB(RPM) 0x0AAE14;  [642C] = 0x0AAE28([6364]);  [6430] = 0x0AAE3C([6898])\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "airflow_cap_load_and_lift_latch_table_642C"
+   "name": "load_limit_intake_air_factor",
+   "comment": "f32: Its factor by intake air: 1.0 everywhere. Written by 0x01FE46. (item 836)",
+   "trace": "disassembly/analysis/cruise_sensor_helper_cells_trace.txt",
+   "item": 836,
+   "cluster": "cruise_sensor_helper_cells",
+   "decoded_name": "load_limit_intake_air_factor"
   },
   {
    "address": "0xFFFF6434",
