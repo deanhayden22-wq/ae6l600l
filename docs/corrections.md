@@ -16382,4 +16382,17 @@ Trace: `disassembly/analysis/knocking_shifts_trace.txt`. Checks: `scripts/trace/
 * **Not timing** (1.2° less) **and not mixture** (0.00 to 0.06 AFR).
 * **Steady driving:** no such difference; the cam stands on its map there.
 * **Agrees with item 557,** where less cam alone ended the knock of 20.18.
-* **So:** for knock after shifts look at the intake cam map first. Cause inferred, no edit proposed.
+* **So:** for knock after shifts look at the intake cam map first. Cause shown in item 968, which also found that 20.18a had already fixed most of it.
+
+---
+
+## 968. Knock after gear changes was the intake cam at 1800 to 3200 rpm, load 0.85 to 1.35: 20.18a lowered only those cells and it fell from 29 knocks to 1 in the same number of rows; 20.19e gives part of it back — **CAR LOGS AND BINS; ANSWERS plan row 768; SETTLES the cause left open in item 964; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/shift_cam_cells_trace.txt`. Checks: `scripts/trace/shift_cam_cells.py` (7, all PASS).
+
+* **Cells:** 1800 to 3200 rpm, load 0.85 to 1.35: 77 of 109 knocks after a gear change.
+* **Proof:** 20.18 and 20.18a differ only in the cam maps (and checksum): 15.0 knocks per 1000 rows (29) became 0.5 (1).
+* **All tunes:** map at 18° or more 10.6, under 14° 0.3; the same in cool and hot air.
+* **So it is already solved** in every tune since 20.18a.
+* **20.19e and 20.19f** ask for 14 to 15° there again: 1.8 per 1000 rows, 3 knocks (range 0 to 4.1). Not certain, worth watching. 20.19g does so only from 2500 rpm up.
+* **Same cells on the highway:** 118 minutes over 60 mph against 10 minutes of shifts.
