@@ -14835,7 +14835,7 @@ Warm, steady, true airflow 8.3 to 10 g/s, 1500 to 2500 rpm:
 * **Learned fuel is one cell for 6 to 23 g/s** (item 116). What is learned at 9 g/s is used at 20 as well: −3 % learned takes 2.9 to 3.3 % of fuel off at every airflow from 7 to 20 g/s. So a local error of +6 % can make the neighbours lean until the closed loop has put it right.
 * **Full pedal is not touched:** it uses another cell.
 * **Nothing to edit.** Cleaning or changing the sensor is the thing to try; a curve edit would be wrong again in summer.
-* **Not explained:** why injector time goes up by more than 6 %.
+* ~~Not explained: why injector time goes up by more than 6 %.~~ **Explained (item 948):** the "Per Injector Pulse Width Compensation" tables run uphill there.
 
 ---
 
@@ -16226,3 +16226,16 @@ Trace: `disassembly/analysis/front_sensor_speed_trace.txt`. Checks: `scripts/tra
 * **Withdrawn:** the first version said "no ageing". The logs do not prove that.
 * **To see more:** log f32 `0xFFFF40D0`, the voltage before the limit, through a few cuts.
 * **For log reviews:** after a cut ignore AFR for 0.8 s and wbo2 for 0.6 s.
+
+---
+
+## 948. The extra 0.1 to 1.5 % injector time comes from "Per Injector Pulse Width Compensation A..D", whose axis is [7344]; the logs say these tables are right for the injectors in the car (slope -0.07, uncertainty 0.20) — **EMULATION AND CAR LOGS; ANSWERS plan row 748 and the open point of item 602; ADDS to items 115 and 902; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/injector_trim_tables_trace.txt`. Checks: `scripts/trace/injector_trim_tables.py` (6, all PASS).
+
+* **The extra term:** the four "Per Injector Pulse Width Compensation" tables run uphill between 1.0 and 1.5 ms, so a longer pulse is cut less.
+* **Their axis** "Last Calculated Base Pulse Width" is f32 `0xFFFF7344`, with the closed-loop correction in it.
+* **They fit the car:** closed loop does not have to undo them (slope −0.07, uncertainty 0.20; −1 would mean wrong).
+* **Curve edits:** 1 % in the airflow curve moves fuel by 1.0 to 1.25 % at short pulses.
+* **Injector swap:** these tables belong to the present injectors. Set them anew, or to 0 to start.
+* **Not proven:** the full-pedal half of the tables (5 % off).
