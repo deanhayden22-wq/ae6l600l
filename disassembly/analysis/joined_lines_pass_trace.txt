@@ -12,11 +12,9 @@ Item 1776, plan rows 1306, 1307, 1827 and 1936.  2027-01-02.  No ROM code was de
 
 2. THE SCRIPTS (observed)
    Batches 106 to 109 and their neighbours: about 35, all pass on the joined copy.
-   Batches 110 and 111: 12 run and passed on the joined copy; coil_left_on.py and three_findings_again.py were still
-   running when this was written (both pass on their own branches by their items).
+   Batches 110 and 111: 14, all pass on the joined copy.
    Older scripts that print FAIL but end without an error code, so run_checks.py used to count them as passed: 77 run.
-   66 passed at once.  4 were still running when this was written: lanes_compare.py, sensor_faults_newest_19g.py,
-   start_bits_on_the_road.py, throttle_checks_newest_19g.py.  The other 7:
+   70 passed at once.  The other 7:
      emu_claude_md.py                   numbers in CLAUDE.md were out of date; mended here, passes
      emu_tune_edits.py                  two gaps in the script, not in the ROM: it did not know that 0x0355B8 reads the rear sensor
                                         limits 0x0357C8 (a defined table since 2027-01-01), and it did not read the list of known
@@ -27,8 +25,17 @@ Item 1776, plan rows 1306, 1307, 1827 and 1936.  2027-01-02.  No ROM code was de
                                         makes them again.  Left
    Called without the argument it needs: emu_tables_at_real_points.py (passes with "check").
    Slow, not failed: emu_rear_trim_copy.py (over 15 minutes on a busy computer) passes when left to finish.
-   emu_stock_tip_in.py ran over 15 minutes too and was NOT run again: open.
-   NOT run on the joined copy: the standard list of run_checks.py (about 40 scripts).
+   emu_stock_tip_in.py (over 15 minutes too) passes when left to finish.
+   Standard list of run_checks.py on the joined copy: 54 of 67 had finished when this was written, 45 pass.  The other 9:
+     year_in_the_logs.py                            fails on the joined copy only: a number it looks for in item 958; passes here
+     lines_agree.py, knock_by_place.py,
+     emu_cold_start_f_g.py, idle_reading_19g.py     need the name origin/main, which the scratch copy lacked.  All four pass in a
+                                                    normal worktree.  join_lines.py now gives the copy that name
+     pages_found.py                                 RIGHT: six pages could not be found from docs/README.md.  Added there; passes
+     first_drive_page.py                            a wording test (the word "older" on every line with an old number).  The number
+                                                    itself, 739D B4AC, is on both pages and is that of the 20.19g on main
+     old_points_rest.py                             divides by the count of labels of items 444 to 449, now 0.  Left
+     lean_rise_by_tune.py                           says "CONTROL FAILED" on purpose; run_checks.py no longer counts that word
 
 3. WHAT CHANGED IN THE TOOLS
    run_checks.py     a script that prints FAIL counts as failed; 40 minutes in place of 15
