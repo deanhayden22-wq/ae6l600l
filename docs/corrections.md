@@ -21595,3 +21595,14 @@ Trace: `disassembly/analysis/disturbed_output_edge_trace.txt`. Checks: `scripts/
 * **Injector:** one injection lost, or one that stays open until that cylinder's next injection.
 * **Coil:** mostly one spark. If the switch-on time is already past, the program takes the coil for charging and does not write the time again for 131 ms. Two coils stay silent: 3 sparks at 1000 rpm, 8 at 3000, 14 at 6000.
 * **For the tune:** nothing. A misfire that lasts longer, or comes back, has another cause.
+
+---
+
+## 1752. Only two self tests change the engine while driving, and both move fuel only; the overview is `docs/self-tests-in-a-log.md` — **ANSWERS plan row 1811; 2027-01-02; SINGLE READER; BYTES, EMULATION AND 141 CAR LOGS**
+
+Trace: `disassembly/analysis/tests_that_act_trace.txt`. Script: `scripts/trace/tests_that_act.py`.
+
+* **Front oxygen sensor test:** fuel 3 % up and down. In the logs 1.0 % of the time it could run, 3 s at a time.
+* **Rear oxygen sensor test:** richer aim for up to 140 s after a long lift (items 932, 1732).
+* **How complete:** 169 cells are stored by test code and read by control code. The rest are faults, kept results, scan-tool and parked tests, or tests that never start in this tune.
+* **For a log review:** timing, boost, throttle and cams are never moved by a self test while driving. A change there has another cause.

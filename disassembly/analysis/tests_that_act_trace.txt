@@ -1,0 +1,224 @@
+====================================================================================================================
+THE SELF TESTS THAT CHANGE FUEL, AIR OR TIMING ON PURPOSE
+====================================================================================================================
+Date           : 2027-01-02 (row 1811, corrections item 1752)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Method         : scripts/trace/tests_that_act.py list | force | logs (bytes; whole program with the newest 20.19g; 141 car logs)
+Builds on      : items 220, 254, 261, 325, 354, 356, 357, 641, 932, 1706, 1732
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1811): which tests must a log review know, so that none is taken for a fault of the tune?
+
+SHORT ANSWER: two while driving: the front oxygen sensor test (fuel 3 % up and down) and the richer aim after a long lift for the rear sensor. Neither moves timing, throttle, boost or cams. Page: docs/self-tests-in-a-log.md.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+- THE WAY. A test can only act through a RAM cell that test code stores and control code reads. Test code: 0x065000 to 0x0A3FFF. Control code: 0x020000 to 0x064FFF without the task lists.
+- FROM THE BYTES: 157 such cells, and 12 more when every routine is run. They are stored faults and kept results, sensor substitutes, scan-tool and parked tests, and the requests of these tests:
+    front sensor     94B1 94B3 93E4 9418 94B9 (read by 0x031D1E, 0x032204)
+    rear sensor      A4DD (read by 0x033380, 0x033A22)
+    catalyst         984D            never in this tune (item 356)
+    vapour flow      A53C A56A A56B A56C   never in this tune (item 357)
+    misfire          A17E to A185    settings 0 (item 325)
+    return spring    A5DF            after key-off (item 261)
+    air pump, leak, wake timer       parked, cold start or scan tool
+- FORCED: 161 of them held at another value for 2.5 s in cruise, at load, at idle and coasting. 14 move an output: 10 throttle, pedal and supply fault flags, two sensor-substitute flags, one injector stop, one scan-tool output test.
+- LOGS: 32.3 hours in which the front test may run. Its pattern is there 372 times in 109 of 141 logs, 20 minutes in all = 1.0 %. Middle length 3.0 s, longest 8.0 s.
+
+What `force` printed:
+    cruise done
+    load done
+    idle done
+    coast done
+    161 cells held at another value, 14 change something
+      96A8 scan_test_engine_off                     cruise: pulse us +63.5, duty -80 ; load: duty -63.45 ; idle: load +0.05, timing -0.37, pulse us +253.25, duty +100 ; coast: duty +100
+      972C f1_plate_substitute_flag                 idle: load +0.23, timing -2.22, mixture factor +0.2, pulse us +1232.75, boost target mm +16.79 ; coast: pulse us +681.25
+      972D f2_plate_substitute_flag                 idle: load +0.23, timing -2.22, mixture factor +0.2, pulse us +1232.75, boost target mm +16.79
+      972E throttle_sensor_fault_any                idle: timing -0.32 ; coast: pulse us +681.25
+      9735 pedal_sensor_1_fault_group               cruise: plate -33.28, torque request -272.79, duty -5, boost target mm -1193.29 ; load: plate -71.71, torque request -319.28, duty +2.16, boost target mm -1333.42
+      9736 pedal_second_not_trusted                 cruise: plate -33.28, torque request -272.79, duty -5, boost target mm -1193.29 ; load: plate -71.71, torque request -319.28, duty +2.16, boost target mm -1333.42 ; idle: load +0.15, timing +13.9, mixture factor -0.1, pulse us +775.5, plate +4.28, torque request +71.18, duty +75, boost target mm +122.9, cam target +14.3 ; coast: timing +8.44, pulse us +681.25, plate +4.23, torque request +48.26, duty +75, boost target mm +99.9, cam target +15
+      973A throttle_motor_off_by_fault              cruise: pulse us -2900.25 ; load: pulse us -14298.2 ; idle: load +0.41, timing -11.13, mixture factor +0.37, pulse us +2207, plate -0.61, boost target mm -26.56
+      973B throttle_level_4_a                       cruise: pulse us -2900.25
+      973C throttle_level_4_b                       cruise: pulse us -2900.25 ; load: pulse us -14298.2
+      973D pedal_not_usable                         cruise: plate -47.49 ; load: plate -89.63 ; idle: load +0.1, timing +2.87, mixture factor +0.19, pulse us +657.5, plate -3.07 ; coast: plate -7.06
+      9740 throttle_motor_supply_low                cruise: pulse us -2900.25
+      9741 throttle_fault_cuts_fuel                 load: pulse us -14298.2
+      9742 throttle_fault_level_flag                idle: timing +0.97
+      A17E injector_bit_0_off_by_test               cruise: pulse us -2900.25 ; load: pulse us -14298.2 ; idle: pulse us -1309
+
+The cells (`list`):
+    157 cells
+    24E8 cam_rest_angle_learned_ch0                   W 6E760 6E834 | R 2EA98 | via 
+    24EC cam_rest_angle_learned_ch1                   W 6E760 6E844 | R 2EA98 | via 
+    24F0 cam_rest_angle_is_learned                    W 6E760 6E854 | R 2EA98 | via 
+    24F6 p1449_kept_after_code                        W 6F532 6F56A 6F5B8 | R 2820C 28210 | via 
+    2504 throttle_fault_seen                          W 6FC04 6FC14 6FC56 | R 231C2 | via 
+    2508 p2119_fault                                  W 70558 70578 705BC | R 4B358 | via 
+    250C fault_map_kept                               W 7069C | R 5E1F8 | via 
+    250E fault_map_throttle_sensors                   W 7069C | R 5E1FE | via 
+    2510 fault_map_pedal_sensors                      W 7069C | R 5E204 | via 
+    2E3E p2103_fault                                  W 7FCBA 7FD08 7FE5C | R 55FB8 | via 
+    2F44 p0605_whole_rom                              W 87BBC 87C0E 87C76 | R 2BE40 | via 
+    2F46 p0605_region                                 W 87BBC 87C0E 87D08 | R 2BE54 | via 
+    2F48 return_spring_failed                         W 87F0C 87F4A 8804A | R 55FB8 | via 
+    2F80 air_pump_off_passes                          W 88818 891F2 | R 21F34 21FE0 22292 | via 
+    34DC leak_test_finished_this_stop                 W 9139A 943C8 944B4 | R 5C788 | via 
+    35C8 p2419_parked_fault                           W 95A14 95AA4 95B7E | R 29750 | via 
+    35D4 p0453_parked_fault                           W 9619C 96244 96308 | R 29750 | via 
+    35D8 p0452_parked_fault                           W 9619C 96218 9622E | R 29750 | via 
+    35E4 p2610_long_test_good                         W 96718 967D2 96A38 | R 5C0C0 | via 
+    35E8 p2610_long_test_bad                          W 96718 967D2 96A38 | R 5C0C0 5C9B4 | via 
+    35EC p2610_short_test_good                        W 96718 967D2 96A38 | R 5C0C0 | via 
+    35F0 p2610_short_test_bad                         W 96718 967D2 96A38 | R 5C0C0 5C9B4 | via 
+    35F8 p2610_wakeup_bad                             W 96718 967D2 96A38 | R 5C9B4 | via 
+    3600 p2610_chip_steps_bad                         W 96718 967D2 96A38 | R 5C9B4 | via 
+    3604 p2610_long_test_failures                     W 96718 967D2 96A38 | R  | via 5B82E 5BB38 5BE18
+    3608 p2610_short_test_failures                    W 96718 967D2 96A38 | R  | via 5B82E 5BB38 5BE18
+    360C p2610_wakeup_failures                        W 96718 967D2 96A38 | R  | via 5B82E 5BB38 5BE18
+    3610 p2610_chip_steps_failures                    W 96718 967D2 96A38 | R  | via 5B82E 5BB38 5BE18
+    3648 p2610_snapshot_taken                         W 96718 967D2 96A38 | R  | via 5B82E 5BB38 5BE18
+    36F4 code_storing_mode_kept                       W 9E754 9F2A8 | R 582AC | via 5ADF4
+    93E4 front_test_fuel_centre                       W 67034 67136 | R 31D1E 32204 | via 
+    94B9 front_o2_test_finished                       W 67136 | R 31D1E 32204 | via 
+    96A0 crank_pulse_since_last_look                  W 6EFE4 | R 281CC | via 
+    96A8 scan_test_engine_off                         W 6F1AC | R 281DC | via 
+    96A9 scan_test_engine_on                          W 6F1AC | R 281DC | via 
+    972A pedal_fault_level                            W 6FFC8 | R 56B02 | via 
+    972C f1_plate_substitute_flag                     W 6FC8A | R 29AB0 | via 
+    972D f2_plate_substitute_flag                     W 6FC8A | R 29AC0 | via 
+    972E throttle_sensor_fault_any                    W 6FC8A | R 29AA0 | via 
+    972F throttle_sensors_unequal                     W 6FC8A | R 29B50 | via 
+    9734 throttle_doubt_now_or_stored                 W 6FC8A | R 2A000 | via 
+    9735 pedal_sensor_1_fault_group                   W 6FE28 | R 29AE0 | via 
+    9736 pedal_second_not_trusted                     W 6FE28 | R 29AF0 | via 
+    9737 pedal_any_fault                              W 6FE28 | R 29AD0 | via 
+    973A throttle_motor_off_by_fault                  W 6FF7C | R 56EB4 | via 
+    973B throttle_level_4_a                           W 6FF7C | R 29B00 | via 
+    973C throttle_level_4_b                           W 6FF7C | R 29B10 | via 
+    973D pedal_not_usable                             W 6FFDC | R 29B20 | via 
+    973E pedal_one_sensor_left                        W 6FFDC | R 29B30 | via 
+    973F self_test_first_look_runs                    W 6FC1E 6FC70 70006 | R 23120 | via 
+    9740 throttle_motor_supply_low                    W 70188 | R 3BE70 | via 
+    9741 throttle_fault_cuts_fuel                     W 70242 | R 29B40 | via 
+    9742 throttle_fault_level_flag                    W 6FC3C 703E4 | R 29B60 | via 
+    9794 pair4_answer                                 W 717A8 717EC | R 4B6BC | via 
+    979D program_steps_done                           W 717B2 717DA | R  | via 21338
+    979E pair4_answer_ready                           W 717A8 717EC | R 29BA8 | via 
+    97AC vapour_valve_hold_off_passes                 W 724C8 | R 268AE | via 
+    984D catalyst_test_measuring                      W 734E6 737F4 744B2 | R 33CC0 33D1C 34EF4 358A0 | via 
+    99A8 misfire_mon_window_value_copy                W 76164 772DE | R 232A2 23458 38178 382C2 | via 
+    99AC window_speed_1_back_in_use                   W 76164 772DE | R 232A2 23458 38178 382C2 | via 
+    99B0 window_speed_4_back_in_use                   W 76164 772DE | R 38178 382C2 | via 
+    99B4 firing_roughness_S1                          W 76164 772DE | R 3757A 375B8 37710 39B1E | via 
+    99B8 firing_roughness_S2                          W 76164 772DE | R 39B1E | via 
+    9FA6 misfire_passes_this_1000_turns               W 77A54 | R 3A222 3A230 | via 
+    9FAA misfires_in_1000_turns                       W 79108 792A2 798B0 | R 3A222 3A230 | via 
+    9FC6 misfire_mon_window_index                     W 763A4 | R 232A2 23458 3757A 375B8 | via 
+    9FD1 misfire_count_cyl1_200                       W 79108 792A2 798B0 | R 5DCEE | via 
+    9FD2 misfire_count_cyl2_200                       W 79108 792A2 798B0 | R 5DCF4 | via 
+    9FD3 misfire_count_cyl3_200                       W 79108 792A2 798B0 | R 5DEA0 | via 
+    9FD4 misfire_count_cyl4_200                       W 79108 792A2 798B0 | R 5DEA6 | via 
+    A16C misfire_severe                               W 78396 79A30 79D00 | R 2B298 | via 
+    A176 misfire_counting_on                          W 76164 778E4 | R 2B28C | via 
+    A179 misfire_200_turns_failed_and_stored          W 79E8A | R 2B220 | via 
+    A17E injector_bit_0_off_by_test                   W 7C280 | R 2B22C | via 
+    A17F injector_bit_1_off_by_test                   W 7C280 | R 2B238 | via 
+    A180 injector_bit_2_off_by_test                   W 7C280 | R 2B244 | via 
+    A181 injector_bit_3_off_by_test                   W 7C280 | R 2B250 | via 
+    A182 coil_1_off_by_test                           W 7BF3C | R 2B25C | via 
+    A183 coil_2_off_by_test                           W 7BF3C | R 2B268 | via 
+    A184 coil_3_off_by_test                           W 7BF3C | R 2B274 | via 
+    A185 coil_4_off_by_test                           W 7BF3C | R 2B280 | via 
+    A2A4 torque_test_answer_check                     W 7E2D8 7E31C | R 4B6BC | via 
+    A2A5 torque_test_fixed_check                      W 7E2D8 7E31C | R 4B6BC | via 
+    A2A7 torque_test_check_ready                      W 7E2D8 7E304 7E31C | R 4B6BC | via 
+    A38F motor_supply_seen_off                        W 7FD08 7FE5C | R 55FB8 | via 
+    A39D neutral_not_yet_seen                         W 7FF40 7FF90 7FF98 | R 2BE1A | via 
+    A39E in_gear_not_yet_seen                         W 7FF40 7FF90 7FF98 | R 2BE10 | via 
+    A3AE rear_o2_enable_bits                          W 80538 8054A 8070E | R 2BE2C | via 
+    A53C p0441_valve_wanted                           W 85A10 | R 27498 | via 
+    A56A p0441_active_on                              W 8578C | R 268AE 272E2 2767E 32D52 | via 
+    A56B p0441_valve_by_test                          W 8523E 85A10 | R 268AE 3160A 3161E 3E2B4 | via 
+    A56C p0441_vent_line_request                      W 85A10 | R 2796C | via 
+    A594 double_value_answer_ready                    W 86362 8641C | R 4B6BC | via 
+    A595 double_values_sum                            W 8641C | R 4B6BC | via 
+    A596 double_values_copy_sum                       W 8641C | R 4B6BC | via 
+    A5B4 rom_whole_check_good                         W 87C9E | R 2BE4A | via 
+    A5B5 rom_region_checks_good                       W 87D28 | R 2BE5E | via 
+    A5B8 rom_check_answer_ready                       W 87C64 87C9E 87D28 | R 4B6BC | via 
+    A5B9 rom_sum_answer                               W 87C9E 87D28 | R 4B6BC | via 
+    A5DF throttle_return_spring_ok                    W 87EF8 87F4A 8804A | R 55FB8 56220 56430 56BB8 | via 
+    A733 air_pump_shut_valve_a                        W 8862C 890CC | R 59DB4 59F94 5A066 5A218 | via 
+    A734 air_valve_2_request                          W 8862C 890CC | R 59DB4 59F94 5A066 5A218 | via 
+    A75F air_service_pump_request                     W 8B4CC | R 59C3A | via 
+    A760 air_service_valve_1_request                  W 8B4CC | R 59F94 5A498 | via 
+    A761 air_service_valve_2_request                  W 8B4CC | R 59F94 5A498 | via 
+    A824 p2097_failed_earlier                         W 8C326 | R 359A4 | via 
+    A825 p2096_failed_earlier                         W 8C326 | R 359A4 | via 
+    AC6C leak_test_pressure                           W 91896 947A2 | R 3E2B4 3E2B8 3E2BC 3E352 | via 
+    ACB8 scan_leak_vapour_valve_opening               W 949EC 94AC4 94BDC | R 274B8 | via 
+    ACDD leak_changeover_valve_request                W 943C8 949EC 94CC2 | R 3E2B4 3E2B8 3E2BC 3E352 | via 
+    ACDE leak_pump_request                            W 943C8 94914 94CC2 | R 3E4BC 3E4C0 3E4C4 3E54C | via 
+    ACDF leak_vapour_valve_request                    W 943C8 95216 9525A | R 267D4 272B8 272E2 | via 
+    ACE0 leak_test_vent_output                        W 943C8 949EC 94CC2 | R 27918 2796C | via 
+    ACE6 scan_leak_tank_part                          W 94542 94CC2 | R 268AE 272E2 2767E 32D52 | via 
+    ACF0 scan_leak_pulled                             W 94AC4 94CC2 | R 268AE 3160A 3161E | via 
+    ACF6 leak_test_wake_count_blocked                 W 9148E | R 5B73C | via 
+    ACF7 leak_wake_again                              W 91944 | R 5BE18 5C732 5C788 | via 
+    AD30 wake_chip_step_seconds                       W 971A6 | R  | via 5B82E 5BB38 5BE18
+    AD34 p2610_judging                                W 967C8 96B64 | R 5B82E 5C0C0 | via 
+    AD35 p2610_both_good                              W 96B64 | R 5B82E | via 
+    AD36 p2610_one_bad                                W 96B64 | R 5B82E | via 
+    AD37 p2610_results_taken                          W 96B64 | R 5C94C | via 
+    AD38 p2610_long_test_again                        W 96B64 | R 5C0C0 | via 
+    AD39 p2610_short_test_again                       W 96B64 | R 5C0C0 | via 
+    AD3A wake_chip_step_test_on                       W 971A6 | R 5BB38 5C538 | via 
+    AD3B wake_chip_count_good                         W 971A6 | R 5BB38 5C538 | via 
+    AD3C wake_chip_count_bad                          W 971A6 | R 5BB38 5C538 | via 
+    AD3D wake_chip_full_good                          W 971A6 | R 5BB38 5C538 | via 
+    AD3E wake_chip_full_bad                           W 971A6 | R 5BB38 5C538 | via 
+    AD3F p2610_long_test_too_short                    W 96B64 | R 5C0C0 | via 
+    AD44 engine_lamp_on                               W 9DEAC | R 58524 | via 
+    AD45 engine_lamp_has_reason                       W 9DEAC | R 5852A | via 
+    AF33 misfire_catalyst_first_failure_this_drive    W A2C68 | R 5853A | via 
+    AF34 misfire_emission_first_failure_this_drive    W A2DFC | R 58530 | via 
+    AF3B engine_has_run                               W 9F074 | R 3740C 3CD4A 5B1F6 5C0C0 | via 
+    AF3D key_off_messages_sent                        W 9ECD0 9ED44 | R 56502 | via 
+    AF60 key_off_code_slots                           W 9ED4C | R 5ADF4 | via 
+    B019 obd_access_passed                            W 99E64 9A004 | R 5DD34 | via 
+    B01A no_other_unit_heard                          W 983E4 | R 5DDF4 | via 
+    B01E bus_listen_passes                            W 983E4 | R  | via 58A8C
+    B6C8 scan_answer_length                           W 9CE7E 9D2D4 | R  | via 4B0FC
+    B6CA scan_send_bytes_done                         W 9CFA8 9D2D4 9D9D0 | R  | via 4B0FC
+    B6CC scan_answer_state                            W 9CE7E 9D2D4 | R  | via 4B0FC
+    B6CD scan_send_state                              W 9CFA8 9D2D4 9D6EC | R  | via 4B0FC
+    B6D0 scan_send_frames_since_go                    W 9CFA8 9D2D4 9D6EC | R  | via 4B0FC
+    B6D2 scan_request_length                          W 9D2F0 9D5A6 9D5FA | R  | via 4B124
+    B6D6 scan_request_service                         W 9D2F0 9D5A6 9D5FA | R  | via 4B124
+    B6D7 scan_receive_state                           W 9CF72 9CFA8 9D2F0 | R  | via 4B0FC
+    B6D8 scan_request_buffer                          W 9D2F0 9D5A6 9D5FA | R  | via 4B124
+    B6DB scan_wait_said_count                         W 9CFA8 9D2F0 9DA6E | R  | via 4B0FC
+    B6DD scan_flow_block_size                         W 9D6EC | R  | via 4B0FC
+    B6DE scan_flow_pause_ms                           W 9D6EC | R  | via 4B0FC
+    B6E1 scan_layer_state                             W 9CDE0 9CE7E 9CF72 | R  | via 4B0FC 4B124
+    B6E2 scan_please_wait_sent                        W 9CDE0 9CE7E 9D0B8 | R  | via 4B0FC
+    B6E4 scan_wait_said                               W 9D2F0 9D8C0 9DB78 | R  | via 4B0FC
+    B6E5 scan_service_in_work                         W 9CDE0 9CF72 9D10E | R  | via 4B0FC
+    B71C codes_blocked                                W 98FE4 990B6 990EA | R 2B7C0 2B940 2BB10 2BC6E | via
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The front and rear test cells do NOT show an effect in the forced run: it has no working closed loop and no cut just before. Their effect comes from items 254, 1706 and 932, not from this run.
+- A cell that acts only together with another one is missed by the forced run, not by the list.
+- The log search finds AFC steps of 4 to 8 %; a shorter run than five steps is not counted.
+- The learning routines inside the control code (idle, tumble valves, cams) are not self tests and not in the list.
+- Single reader.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+none newly read.

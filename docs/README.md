@@ -16,6 +16,7 @@ before making a decision.
 - [findings-for-the-tune.md](findings-for-the-tune.md) — **one page: what the ROM work means for the tune.**
   What to look at first, what to know before an edit, how to read odd log values.
 - [full-pedal-limits.md](full-pedal-limits.md) — at full pedal, by rpm and gear: which table is in charge (item 465)
+- [`self-tests-in-a-log.md`](self-tests-in-a-log.md): which ECU self tests change the fuel while driving, and how they look in a log
 - [`sensor-failures.md`](sensor-failures.md): one sensor fails: the code, how fast, and what the engine does (item 467)
 - [when-something-fails.md](when-something-fails.md): from what is seen to the likely cause, and what to do after the repair (item 733)
 - [which-code-hides-which.md](which-code-hides-which.md): a stored code keeps other tests quiet: which ones (item 1601)
