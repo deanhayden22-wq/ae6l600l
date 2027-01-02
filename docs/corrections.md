@@ -10922,6 +10922,8 @@ Named 22 functions and 16 cells (cluster `misfire_clearing`). No lever.
 
 ## 343. The unknown check at `0x07D554` is the entry gate of P219A (one cylinder richer or leaner than the others): it only tests in steady warm closed-loop cruising — **ANSWERS plan row 149; COMPLETES item 136; CORRECTS three labels; 2026-12-30; SINGLE READER**
 
+> **In the tune it cannot come:** it wants the rear trim `[318C]` below 0, which is held at 0 (item 742).
+
 Trace: `disassembly/analysis/cylinder_mixture_gate_trace.txt`. Emulation: `scripts/trace/emu_cylinder_mixture_gate.py` (7 checks, all PASS). Same in stock, 20.19c and 20.19e.
 
 * **Labels corrected:** `0x07D554`, `0x07D620` and `0x07E014` were named as oxygen sensor / catalyst code. They serve P219A.
@@ -16743,6 +16745,8 @@ Trace: `disassembly/analysis/lean_code_at_idle_trace.txt`. Script: `scripts/trac
 
 ## 736. One injector 20 % down leaves its cylinder at lambda 1.0 at full pedal, and the log shows only +5 % in the trims — **ANSWERS plan row 541; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
 
+> **P219A cannot come in the tune:** item 742.
+
 Trace: `disassembly/analysis/one_injector_off_trace.txt`. Script: `scripts/trace/one_injector_off.py`.
 
 | One injector | AFC + AFL in cruise | That cylinder at full pedal | The other three |
@@ -16836,3 +16840,19 @@ Trace: `disassembly/analysis/trims_against_code_limits_trace.txt`. Script: `scri
 | 20.19f | 276 | −4.4 / +0.4 / +9.3 % |
 
 * **For new injectors:** a flow number that is off by 15 % still sets no code. No code is therefore no proof that the scaling is right; look at AFC + AFL.
+
+---
+
+## 742. P219A, the code for one bad cylinder, cannot come in the tune: switching off the rear trim switched it off too — **ANSWERS plan row 547; ADDS to items 343 and 513; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/one_cylinder_code_trace.txt`. Check: `scripts/trace/one_cylinder_code.py` (PASS).
+
+| Slow rear trim `0xFFFF318C` | One lean cylinder | One rich cylinder |
+|---|---|---|
+| 0 (always, in the tune) | test passes | test passes |
+| −0.001 | code | test passes |
+| −0.013 | code | code |
+
+* **Also needed:** a learned fuel cell over +7.5 % (lean) or under −16 % (rich), and 128 peaks in 2000 firings. One injector 20 % down gives only +4.4 % (item 736).
+* **For the car:** no code in this tune warns of one weak injector. P0171 does not (item 736) and P219A cannot. What is left: the idle balance cells (item 743) and the rough counter `0xFFFF9FC9` (item 738).
+* **No proposal:** the rear trim was switched off for good reasons (open-holes item 9).
