@@ -26860,9 +26860,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5E26L, "coolant_under_minus_40",
             "[TRACED] u8: 1 = coolant under -40 C. Written by 0x0150D0. (item 821) Trace: "
             + "boost_network_cells_trace.txt (corrections item 821).");
-        count += labelComment(0xFFFF5E28L, "gearbox_request_ignored_flag_limit_5E28",
-            "[TRACED] 32 bit: result of max(). Written by 0x0BB400; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF5E28L, "gearbox_request_rpm_ceiling",
+            "[TRACED] f32: Above this rpm a gearbox request is ignored: the rev limit, never under 8000. "
+            + "Written by 0x0BB400. (item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections "
+            + "item 833).");
         count += labelComment(0xFFFF5E2CL, "fuel_use_pressure_factor_unused",
             "[UNVERIFIED] f32: Correction of the fuel use by manifold pressure. Never used: switch 0x0C148F = 90. "
             + "Written by 0x014A18. (item 821) Trace: boost_network_cells_trace.txt (corrections item 821).");
@@ -29319,12 +29320,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Processor test 2 of the routine for the pedal as used [64D8]: always 8. Not a live "
             + "value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB90C. (item 802) "
             + "Trace: torque_test_copies_trace.txt (corrections item 802).");
-        count += labelComment(0xFFFF6508L, "pedal_speed_limit_factor_table_6508",
-            "[TRACED] 32 bit: result of table 0x0AB6D0. Written by 0x0BB9EA; read by 0x07E7D0. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF650CL, "pedal_speed_limit_factor_table_650C",
-            "[TRACED] 32 bit: result of table 0x0AB6DC. Written by 0x0BB9EA; read by 0x07E7D0. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF6508L, "self_test_result_speed_factor_1",
+            "[TRACED] f32: Result of the routine on fixed test numbers: always 0.5. Anything else means the "
+            + "processor does not calculate right. Written by 0x0BB9EA. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF650CL, "self_test_result_speed_factor_2",
+            "[TRACED] f32: Result of the routine on fixed test numbers: always 0.3. Anything else means the "
+            + "processor does not calculate right. Written by 0x0BB9EA. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFF6510L, "pedal1_reading_inverted",
             "[TRACED] u32: [64C0] with every bit turned over, for the memory check. Written by 0x02121C, "
             + "0x021338. (item 806) Trace: sensor_cells_trace.txt (corrections item 806).");
@@ -35483,26 +35486,26 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF844FL, "plate_delay_path_taken",
             "[TRACED] u8 1 = delay path taken this pass; 0 on every pass with the shipped bytes. Trace: "
             + "throttle_plate_trace.txt (corrections item 125).");
-        count += labelComment(0xFFFF8450L, "final_plate_target_842C_limit_8450",
-            "[TRACED] 32 bit: result of max(). Written by 0x0BBF98; read by 0x07E976. Trace "
-            + "throttle_plate_trace.txt: \"0x0BBF98(1) [8450] = 40.0    0x0BBF98(2) [8454] = 30.0    0x0BBF98(3) "
-            + "[8458] = 86.0\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8454L, "final_plate_target_842C_limit_8454",
-            "[TRACED] 32 bit: result of max(). Written by 0x0BBF98; read by 0x07E976. Trace "
-            + "throttle_plate_trace.txt: \"0x0BBF98(1) [8450] = 40.0    0x0BBF98(2) [8454] = 30.0    0x0BBF98(3) "
-            + "[8458] = 86.0\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8458L, "final_plate_target_842C_limit_8458",
-            "[TRACED] 32 bit: result of clamp(). Written by 0x0BBF98; read by 0x07E976. Trace "
-            + "throttle_plate_trace.txt: \"0x0BBF98(1) [8450] = 40.0    0x0BBF98(2) [8454] = 30.0    0x0BBF98(3) "
-            + "[8458] = 86.0\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF845CL, "start_plate_adder_8440_clear_845C",
-            "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x0BC328; read by 0x07E91E. Trace "
-            + "throttle_plate_trace.txt: \"0x0BC328(1) [845C] = 0.0     0x0BC328(2) [8460] = 0.0\" (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8460L, "start_plate_adder_8440_clear_8460",
-            "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x0BC328; read by 0x07E91E. Trace "
-            + "throttle_plate_trace.txt: \"0x0BC328(1) [845C] = 0.0     0x0BC328(2) [8460] = 0.0\" (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF8450L, "self_test_result_plate_target_1",
+            "[TRACED] f32: Result of the routine on fixed test numbers: always 40.0. Anything else means the "
+            + "processor does not calculate right. Written by 0x0BBF98. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF8454L, "self_test_result_plate_target_2",
+            "[TRACED] f32: Result of the routine on fixed test numbers: always 30.0. Anything else means the "
+            + "processor does not calculate right. Written by 0x0BBF98. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF8458L, "self_test_result_plate_target_3",
+            "[TRACED] f32: Result of the routine on fixed test numbers: always 86.0. Anything else means the "
+            + "processor does not calculate right. Written by 0x0BBF98. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF845CL, "self_test_result_start_plate_1",
+            "[TRACED] f32: Result of the routine on fixed test numbers: always 0.0. Anything else means the "
+            + "processor does not calculate right. Written by 0x0BC328. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF8460L, "self_test_result_start_plate_2",
+            "[TRACED] f32: Result of the routine on fixed test numbers: always 0.0. Anything else means the "
+            + "processor does not calculate right. Written by 0x0BC328. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFF8464L, "check_word_of_8438",
             "[TRACED] u32: Check word of the plate target before the bench choice [8438]: every bit turned "
             + "over. Written by 0x04F26C, 0x0BBF98. (item 819) Trace: throttle_inner_cells_trace.txt "
@@ -35522,16 +35525,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8478L, "plate_delay_line",
             "[TRACED] 51 f32 cells, shifted every pass, cell 0 newest (0x0BC1E0); output unused as shipped "
             + "(cal 0x0F8A84 = 0). Trace: throttle_plate_trace.txt (corrections item 125).");
-        count += labelComment(0xFFFF8544L, "final_plate_target_copy_8544",
-            "[TRACED] 32 bit: copy of [842C] (follows it in 100% of the runs of 0x0BBF98). Written by "
-            + "0x0BBF98; used only there. Trace throttle_plate_trace.txt: \"mode 0: [8544] = [842C];  [8548] = "
-            + "C;  [842C] = final;  [8468] = ~final;  [8438] = C;  [8464] = ~C\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8548L, "final_plate_target_842C_limit_8548",
-            "[TRACED] 32 bit: result of clamp(). Written by 0x0BBF98; used only there. Trace "
-            + "throttle_plate_trace.txt: \"mode 0: [8544] = [842C];  [8548] = C;  [842C] = final;  [8468] = "
-            + "~final;  [8438] = C;  [8464] = ~C\" (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
+        count += labelComment(0xFFFF8544L, "plate_target_last_pass",
+            "[TRACED] f32: Plate target [842C] of the last pass. Written by 0x0BBF98. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF8548L, "plate_target_second_copy",
+            "[TRACED] f32: Second copy of [8438], for the check of the throttle. Written by 0x0BBF98. (item "
+            + "833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFF854CL, "start_plate_low_rpm",
             "[TRACED] u8: 1 = rpm low enough for the plate adder at the start, which is 0 in every cell. "
             + "Written by 0x04F26C, 0x0BC328. (item 819) Trace: throttle_inner_cells_trace.txt (corrections "
@@ -35543,38 +35542,30 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Torque request [8558] divided by the base torque at this rpm. Axis of the throttle "
             + "target maps. Written by 0x0BC468. (item 802) Trace: torque_test_copies_trace.txt (corrections "
             + "item 802).");
-        count += labelComment(0xFFFF8558L, "request_rpm_cap_500_limit_8558",
-            "[TRACED] 32 bit: result of min(). Written by 0x0BC57C; read by 0x0139F0, 0x013D58, 0x014DEE and "
-            + "4 more. Trace rpm_679C_trace.txt: \"Byte 1 is [5D8C] / 1.6 and [5D8C] is not [8558]:\" (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF855CL, "requested_torque_after_ramps_copy_855C",
-            "[TRACED] 32 bit: copy of [85E4] (follows it in 80% of the runs of 0x0BC608). Written by "
-            + "0x0BC608; read by 0x04F574, 0x08641C, 0x0BC57C. Trace requested_torque_trace.txt: \"[855C] = "
-            + "(byte [8C54] == 1) ? min(f32 [8C50], record 85E4 value) : record 85E4 value;  complement "
-            + "[86A8];\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8560L, "request_cap_85C0_limit_8560",
-            "[TRACED] 32 bit: result of max(). Written by 0x0BCBBA; used only there. Trace "
-            + "base_timing_trace.txt: \"[8560] = f;  [86B8] = ~bits;  [874C] = 0x0AF1C0;  0x0717B2(9).\" (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8564L, "request_rise_ramp_limit_8564",
-            "[TRACED] 32 bit: result of min(). Written by 0x0BC728; read by 0x02362C, 0x04F574, 0x08641C and "
-            + "1 more. Trace torque_map_backwards_trace.txt: \"CONTRACT   [8564] := the request, rising by at "
-            + "most the step; bypassed with clutch pressed, in neutral, or under 3 km/h.\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8568L, "request_rise_ramp_limit_8568",
-            "[TRACED] 32 bit: result of min(). Written by 0x0BC728; used only there. Trace "
-            + "requested_torque_trace.txt: \"[8568] = ramp;  [8564] = min(ramp, tin)\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF856CL, "request_rise_ramp_limit_copy_856C",
-            "[TRACED] 32 bit: copy of [8564] (follows it in 84% of the runs of 0x0BC87C). Written by "
-            + "0x0BC87C; read by 0x04F574, 0x08641C. Trace requested_torque_trace.txt: \"[856C] = cand;  record "
-            + "85E4 = max(cand, x)\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item "
-            + "445).");
-        count += labelComment(0xFFFF8570L, "request_table_cap_500_limit_8570",
-            "[TRACED] 32 bit: result of min(). Written by 0x0BCAA0; read by 0x02362C, 0x04F574, 0x04F9D8 and "
-            + "2 more. Trace requested_torque_trace.txt: \"[8570] = min([8574], record 0x0AF280 at (+4 = f32 "
-            + "[3234], +8 = [679C])) and its complement [86C0];\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF8558L, "request_after_rpm_cap",
+            "[TRACED] f32: The final request, at most 500 by rpm. Logged as RQTQ with the same value as "
+            + "[85E4] when nothing caps it. Written by 0x0BC57C. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF855CL, "request_after_outside_cap",
+            "[TRACED] f32: The request after the cap of another control unit. Written by 0x0BC608. (item 833) "
+            + "Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF8560L, "gearbox_torque_limit_in",
+            "[TRACED] f32: Gearbox torque limit as it came in. Written by 0x0BCBBA. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF8564L, "request_after_rise",
+            "[TRACED] f32: The request, not above [8568]. Written by 0x0BC728. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF8568L, "request_rise_ceiling",
+            "[TRACED] f32: The most the request may be in this pass: last request + a step. Written by "
+            + "0x0BC728. (item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF856CL, "request_fall_hold",
+            "[TRACED] f32: The floor the slow fall gives. The result [85E4] is the larger of it and [8564]. "
+            + "Written by 0x0BC87C. (item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections "
+            + "item 833).");
+        count += labelComment(0xFFFF8570L, "request_after_knock_cap",
+            "[TRACED] f32: [8574], at most table 0x0AF280 by ignition multiplier and rpm: 500, so no change. "
+            + "Written by 0x0BCAA0. (item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections "
+            + "item 833).");
         count += labelComment(0xFFFF8574L, "request_after_cruise_control",
             "[TRACED] f32: Torque request: the pedal's, or the larger of it and cruise control's [60AC], not "
             + "above [85C0]. Written by 0x0BCB2A. (item 802) Trace: torque_test_copies_trace.txt (corrections "
@@ -35605,21 +35596,21 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8594L, "request_rise_step_2",
             "[TRACED] f32: Most the torque request may rise in one pass (8 ms), upper part. Written by "
             + "0x04F6E8. (item 819) Trace: throttle_inner_cells_trace.txt (corrections item 819).");
-        count += labelComment(0xFFFF8598L, "requested_torque_from_pedal_table_8598",
-            "[TRACED] 32 bit: result of table 0x0AF30C. Written by 0x0BCEA4; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF859CL, "requested_torque_from_pedal_table_859C",
-            "[TRACED] 32 bit: result of table 0x0AF30C. Written by 0x0BCEA4; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF8598L, "request_sport_limited",
+            "[TRACED] f32: Sport map, not above [8708]. Written by 0x0BCEA4. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF859CL, "request_intelligent_limited",
+            "[TRACED] f32: Intelligent map, not above [85C4]. Written by 0x0BCEA4. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFF85A0L, "rpm_for_pedal_request_85A0",
             "[TRACED] f32: Engine speed [679C] used for the pedal request. Written by 0x0BCEA4. (item 802) "
             + "Trace: torque_test_copies_trace.txt (corrections item 802).");
-        count += labelComment(0xFFFF85A4L, "requested_torque_from_pedal_table_85A4",
-            "[TRACED] 32 bit: result of table 0x0AF30C. Written by 0x0BCEA4; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF85A8L, "requested_torque_from_pedal_table_85A8",
-            "[TRACED] 32 bit: result of table 0x0AF210. Written by 0x0BCEA4; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF85A4L, "request_sport_sharp_limited",
+            "[TRACED] f32: Sport Sharp map, not above [8714]. Written by 0x0BCEA4. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF85A8L, "request_share_sport_sharp",
+            "[TRACED] f32: [8724], held between 0 and 1. Written by 0x0BCEA4. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFF85ACL, "request_change_1",
             "[TRACED] f32: Change of the torque request [85EC], the one this car uses, in this pass. Written "
             + "by 0x0BCEA4. (item 832) Trace: late_driver_helper_cells_trace.txt (corrections item 832).");
@@ -35629,28 +35620,26 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF85B4L, "request_change_3",
             "[TRACED] f32: Change of the torque request [85FC], in this pass. Written by 0x0BCEA4. (item 832) "
             + "Trace: late_driver_helper_cells_trace.txt (corrections item 832).");
-        count += labelComment(0xFFFF85B8L, "requested_torque_from_pedal_table_85B8",
-            "[TRACED] 32 bit: result of table 0x0AF30C. Written by 0x0BCEA4; read by 0x04F574, 0x08641C, "
-            + "0x0BCD46. Trace requested_torque_trace.txt: \"[85B8] = 0 and the three \"has a previous value\" "
-            + "bytes = 1.\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF85B8L, "request_after_maps",
+            "[TRACED] f32: The request after the maps: share x Sport + the rest x Sport Sharp. With share 1.0 "
+            + "it is Sport. Written by 0x0BCEA4. (item 833) Trace: scan_torque_request_helper_cells_trace.txt "
+            + "(corrections item 833).");
         count += labelComment(0xFFFF85BCL, "pedal_request_change_85BC",
             "[TRACED] f32: Change of the pedal request [85B8] since the last pass; 0 on the first. Written by "
             + "0x0BCEA4. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
-        count += labelComment(0xFFFF85C0L, "request_cap_85C0_limit_85C0",
-            "[TRACED] 32 bit: result of max(). Written by 0x0BCBBA; read by 0x04F574, 0x08641C, 0x0BCB2A. "
-            + "Trace small_results_trace.txt: \"CONTRACT   r4 = 0: cap [85C0]: 500 with a manual gearbox. r4 = "
-            + "1, 2: self-test, results [8648], [864C].\" (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF85C4L, "request_intelligent_limit_table_85C4",
-            "[TRACED] 32 bit: result of table 0x0AF180. Written by 0x0BD514; read by 0x04F574, 0x08641C, "
-            + "0x0BCEA4. Trace requested_torque_trace.txt: \"[85C4] = clamp(cand, lo, hi)\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF85C8L, "requested_torque_from_pedal_table_85C8",
-            "[TRACED] 32 bit: result of table 0x0AF210. Written by 0x0BCEA4; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF85CCL, "requested_torque_from_pedal_table_85CC",
-            "[TRACED] 32 bit: result of table 0x0AF210. Written by 0x0BCEA4; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF85C0L, "request_cap_gearbox",
+            "[TRACED] f32: Cap in force: on a manual car 500 in every gear (table 0x0AF1C0), on an automatic "
+            + "the gearbox limit. Written by 0x0BCBBA. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF85C4L, "request_intelligent_ceiling",
+            "[TRACED] f32: Limit of the Intelligent request: 500, so none. Written by 0x0BD514. (item 833) "
+            + "Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF85C8L, "request_share_sport",
+            "[TRACED] f32: [8728], held between 0 and 1. Written by 0x0BCEA4. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF85CCL, "request_share_intelligent",
+            "[TRACED] f32: [872C], held between 0 and 1. Written by 0x0BCEA4. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFF85D0L, "request_as_pedal_mode_map",
             "[TRACED] Torque request as pedal %, for message 0x601. (item 319) Trace: "
             + "last_leftovers_047000_trace.txt (corrections item 319).");
@@ -35741,15 +35730,18 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Processor test 2 of the routine for the rising ramp [8564]: always 100. Not a live "
             + "value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BC728. (item 802) "
             + "Trace: torque_test_copies_trace.txt (corrections item 802).");
-        count += labelComment(0xFFFF863CL, "requested_torque_fall_decay_limit_863C",
-            "[TRACED] 32 bit: result of max(). Written by 0x0BC87C; read by 0x07EB08. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8640L, "requested_torque_fall_decay_limit_8640",
-            "[TRACED] 32 bit: result of min(). Written by 0x0BC87C; read by 0x07EB08. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8644L, "requested_torque_fall_decay_table_8644",
-            "[TRACED] 32 bit: result of table 0x0AB70C. Written by 0x0BC87C; read by 0x07EB08. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF863CL, "self_test_result_request_fall_1",
+            "[TRACED] f32: Result of the routine on fixed test numbers: always 200.0. Anything else means the "
+            + "processor does not calculate right. Written by 0x0BC87C. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF8640L, "self_test_result_request_fall_2",
+            "[TRACED] f32: Result of the routine on fixed test numbers: always 50.0. Anything else means the "
+            + "processor does not calculate right. Written by 0x0BC87C. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF8644L, "self_test_result_request_fall_3",
+            "[TRACED] f32: Result of the routine on fixed test numbers: always 150.0. Anything else means the "
+            + "processor does not calculate right. Written by 0x0BC87C. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFF8648L, "selftest_request_cap",
             "[TRACED] Self-test result of 0x0BCBBA (item 395). (item 395) Trace: small_results_trace.txt "
             + "(corrections item 395).");
@@ -35857,9 +35849,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF86C0L, "check_word_of_8570",
             "[TRACED] u32: Check word of the capped request [8570]: every bit turned over. Written by "
             + "0x04F574, 0x0BCAA0. (item 819) Trace: throttle_inner_cells_trace.txt (corrections item 819).");
-        count += labelComment(0xFFFF86C4L, "requested_torque_pedal_base_table_86C4",
-            "[TRACED] 32 bit: result of table 0x0AF144. Written by 0x0BC468; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF86C4L, "base_torque_now",
+            "[TRACED] f32: Base torque at this rpm. Request / this = what the throttle and boost tables use. "
+            + "Written by 0x0BC468. (item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections "
+            + "item 833).");
         count += labelComment(0xFFFF86C8L, "request_rise_limits_by_gear_table_86C8",
             "[TRACED] 32 bit: result of table 0x0AEF54. Written by 0x04F6E8; used only there. (item 445) "
             + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
@@ -35878,12 +35871,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF86DCL, "request_rise_limits_by_gear_table_86DC",
             "[TRACED] 32 bit: result of table 0x0AEF90. Written by 0x04F6E8; used only there. (item 445) "
             + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF86E0L, "requested_torque_fall_decay_table_86E0",
-            "[TRACED] 32 bit: result of table 0x0AF1A8. Written by 0x0BC87C; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF86E4L, "requested_torque_fall_decay_table_86E4",
-            "[TRACED] 32 bit: result of table 0x0AB718. Written by 0x0BC87C; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF86E0L, "request_fall_floor",
+            "[TRACED] f32: The slow fall works only under this request, by rpm. Written by 0x0BC87C. (item "
+            + "833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF86E4L, "request_fall_step",
+            "[TRACED] f32: Most the request may fall in a pass. Written by 0x0BC87C. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFF86E8L, "request_rise_gear_factor_limits",
             "[TRACED] f32: Gear factor of [8588] and [858C]: 0.1 0.1 0.25 0.2 0.2. Written by 0x04F6E8. (item "
             + "819) Trace: throttle_inner_cells_trace.txt (corrections item 819).");
@@ -35908,36 +35901,38 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8704L, "request_rise_limits_by_gear_table_8704",
             "[TRACED] 32 bit: result of table 0x0AF210. Written by 0x04F6E8; used only there. (item 445) "
             + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8708L, "requested_torque_from_pedal_table_8708",
-            "[TRACED] 32 bit: result of table 0x0AF29C. Written by 0x0BCEA4; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF870CL, "request_intelligent_limit_table_870C",
-            "[TRACED] 32 bit: result of table 0x0AF16C. Written by 0x0BD514; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8710L, "request_intelligent_limit_table_8710",
-            "[TRACED] 32 bit: result of table 0x0AF180. Written by 0x0BD514; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8714L, "requested_torque_from_pedal_table_8714",
-            "[TRACED] 32 bit: result of table 0x0AF2B8. Written by 0x0BCEA4; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8718L, "requested_torque_from_pedal_table_8718",
-            "[TRACED] 32 bit: result of table 0x0AF2D4. Written by 0x0BCEA4; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF871CL, "requested_torque_from_pedal_table_871C",
-            "[TRACED] 32 bit: result of table 0x0AF30C. Written by 0x0BCEA4; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8720L, "requested_torque_from_pedal_table_8720",
-            "[TRACED] 32 bit: result of table 0x0AF30C. Written by 0x0BCEA4; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8724L, "requested_torque_from_pedal_table_8724",
-            "[TRACED] 32 bit: result of table 0x0AF1F4. Written by 0x0BCEA4; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8728L, "requested_torque_from_pedal_table_8728",
-            "[TRACED] 32 bit: result of table 0x0AF1F4. Written by 0x0BCEA4; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF872CL, "requested_torque_from_pedal_table_872C",
-            "[TRACED] 32 bit: result of table 0x0AF210. Written by 0x0BCEA4; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF8708L, "request_limit_a",
+            "[TRACED] f32: Requested Torque Limit A at this rpm and gear: 500 in gears 1 to 3, 350 in 4 to 6 "
+            + "(20.19c). Written by 0x0BCEA4. (item 833) Trace: scan_torque_request_helper_cells_trace.txt "
+            + "(corrections item 833).");
+        count += labelComment(0xFFFF870CL, "request_intelligent_low",
+            "[TRACED] f32: Lower end of the Intelligent limit: 500. Written by 0x0BD514. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF8710L, "request_intelligent_high",
+            "[TRACED] f32: Upper end of the Intelligent limit: 500. Written by 0x0BD514. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF8714L, "request_limit_b",
+            "[TRACED] f32: Requested Torque Limit B, the same for the Sport Sharp map. Written by 0x0BCEA4. "
+            + "(item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF8718L, "request_map_sport",
+            "[TRACED] f32: Sport map at this pedal and rpm. This is the map the car uses. Written by "
+            + "0x0BCEA4. (item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF871CL, "request_map_intelligent",
+            "[TRACED] f32: Intelligent map at this pedal and rpm. Not used on this car (item 120). Written by "
+            + "0x0BCEA4. (item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF8720L, "request_map_sport_sharp",
+            "[TRACED] f32: Sport Sharp map at this pedal and rpm. Not used. Written by 0x0BCEA4. (item 833) "
+            + "Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF8724L, "request_share_sport_sharp_raw",
+            "[TRACED] f32: The same for the Sport Sharp request. Written by 0x0BCEA4. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF8728L, "request_share_sport_raw",
+            "[TRACED] f32: Share of Sport against Sport Sharp from the table by speed and pedal: 1.0 "
+            + "everywhere. Written by 0x0BCEA4. (item 833) Trace: scan_torque_request_helper_cells_trace.txt "
+            + "(corrections item 833).");
+        count += labelComment(0xFFFF872CL, "request_share_intelligent_raw",
+            "[TRACED] f32: The same for the Intelligent request. Written by 0x0BCEA4. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFF8730L, "request_rise_off_standing",
             "[TRACED] u8: 1 = under 3 km/h (off from 4): the rise limit is skipped. Written by 0x04F574, "
             + "0x0BC728. (item 819) Trace: throttle_inner_cells_trace.txt (corrections item 819).");
@@ -35963,19 +35958,18 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = the kept torque request [85FC], was damaged in memory; the change then counts "
             + "as 0. Written by 0x0BCEA4. (item 832) Trace: late_driver_helper_cells_trace.txt (corrections "
             + "item 832).");
-        count += labelComment(0xFFFF8737L, "request_follower_85DC_flag_8737",
-            "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x0BCD46; used only there. Trace "
-            + "base_timing_trace.txt: \"call, makes cur = target and sets [8737] = 1); step = [85BC];\" (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8738L, "requested_torque_from_pedal_count_8738",
-            "[TRACED] u8: steps up by 1. Written by 0x0BCEA4; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8739L, "requested_torque_from_pedal_count_8739",
-            "[TRACED] u8: steps up by 1. Written by 0x0BCEA4; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF873AL, "requested_torque_from_pedal_count_873A",
-            "[TRACED] u8: steps up by 1. Written by 0x0BCEA4; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF8737L, "request_follower_started",
+            "[TRACED] u8: 1 = the slow follower [85DC] of the request has started. Written by 0x0BCD46. (item "
+            + "833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF8738L, "request_change_1_ready",
+            "[TRACED] u8: 1 = change 1 of the request has a last value to compare with. Written by 0x0BCEA4. "
+            + "(item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF8739L, "request_change_2_ready",
+            "[TRACED] u8: 1 = change 2 of the request has a last value to compare with. Written by 0x0BCEA4. "
+            + "(item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF873AL, "request_change_3_ready",
+            "[TRACED] u8: 1 = change 3 of the request has a last value to compare with. Written by 0x0BCEA4. "
+            + "(item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFF873BL, "torque_request_block_init_flag_873B",
             "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x04F574; read by 0x0BCD46, 0x0BCEA4. "
             + "Trace base_timing_trace.txt: \"0x0BCEA4(0), 0x0BCD46(0);  byte [873B] = 1\" (item 445) Trace: "
@@ -36075,9 +36069,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32 plate angle added to the pedal-table target; clamp(max(INV,[8C14]), 0.1, 26.8) "
             + "(0x0BD7C0 0BD886); complement 0xFFFF87D4. Trace: throttle_plate_trace.txt (corrections item "
             + "125).");
-        count += labelComment(0xFFFF879CL, "idle_air_plate_8798_table_879C",
-            "[TRACED] 32 bit: result of table 0x0AF1CC. Written by 0x0BD7C0; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF879CL, "idle_plate_sea_level",
+            "[TRACED] f32: Plate angle for the idle air wanted, before the pressure correction. Written by "
+            + "0x0BD7C0. (item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFF87A0L, "idle_air_demand_clamped",
             "[TRACED] f32 clamp(SUM, max([87C4],[87AC]), [87C8]) (0x04FE00). Trace: throttle_plate_trace.txt "
             + "(corrections item 125).");
@@ -36093,20 +36087,20 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF87B0L, "idle_air_demand",
             "[TRACED] f32 [87A0] + [8B30]; only store found 04FEDC (0x04FE00); input of 0x0BD7C0. Air unit "
             + "not established. Trace: throttle_plate_trace.txt (corrections item 125).");
-        count += labelComment(0xFFFF87B4L, "idle_air_plate_8798_table_87B4",
-            "[TRACED] 32 bit: result of table 0x0AF194. Written by 0x0BD7C0; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF87B8L, "idle_air_plate_8798_limit_87B8",
-            "[TRACED] 32 bit: result of max(). Written by 0x0BD7C0; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF87BCL, "idle_air_plate_8798_limit_87BC",
-            "[TRACED] 32 bit: result of clamp(). Written by 0x0BD7C0; read by 0x07E94A. Trace "
-            + "throttle_plate_trace.txt: \"0x0BD7C0(1) [87BC] = 20.0    0x0BD7C0(2) [87C0] = 20.0\" (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF87C0L, "idle_air_plate_8798_limit_87C0",
-            "[TRACED] 32 bit: result of clamp(). Written by 0x0BD7C0; read by 0x07E94A. Trace "
-            + "throttle_plate_trace.txt: \"0x0BD7C0(1) [87BC] = 20.0    0x0BD7C0(2) [87C0] = 20.0\" (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF87B4L, "idle_air_pressure_factor",
+            "[TRACED] f32: Correction for outside pressure. Written by 0x0BD7C0. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF87B8L, "idle_plate_corrected",
+            "[TRACED] f32: Plate angle after the pressure correction. Written by 0x0BD7C0. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF87BCL, "self_test_result_idle_plate_1",
+            "[TRACED] f32: Result of the routine on fixed test numbers: always 20.0. Anything else means the "
+            + "processor does not calculate right. Written by 0x0BD7C0. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF87C0L, "self_test_result_idle_plate_2",
+            "[TRACED] f32: Result of the routine on fixed test numbers: always 20.0. Anything else means the "
+            + "processor does not calculate right. Written by 0x0BD7C0. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFF87C4L, "idle_air_demand_limits_clear_87C4",
             "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x04FD8E; read by 0x04FE00, 0x052084. "
             + "Trace throttle_plate_trace.txt: \"0x04FD8E: [87C4] = 0x0AE88C([6350]);  [87C8] = "
@@ -37499,14 +37493,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8CE4L, "motor_position_target_inverted",
             "[TRACED] Inverted copy of [8CE0]. (item 302) Trace: double_kept_values_trace.txt (corrections "
             + "item 302).");
-        count += labelComment(0xFFFF8CE8L, "motor_position_target_8CE0_limit_8CE8",
-            "[TRACED] 32 bit: result of clamp(). Written by 0x0BD914; read by 0x07E9B4. Trace "
-            + "throttle_plate_trace.txt: \"0x0BD914(1) [8CE8] = 20.0    0x0BD914(2) [8CEC] = 93.91\" (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8CECL, "motor_position_target_8CE0_limit_8CEC",
-            "[TRACED] 32 bit: result of clamp(). Written by 0x0BD914; read by 0x07E9B4. Trace "
-            + "throttle_plate_trace.txt: \"0x0BD914(1) [8CE8] = 20.0    0x0BD914(2) [8CEC] = 93.91\" (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF8CE8L, "self_test_result_motor_target_1",
+            "[TRACED] f32: Result of the routine on fixed test numbers: always 20.0. Anything else means the "
+            + "processor does not calculate right. Written by 0x0BD914. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF8CECL, "self_test_result_motor_target_2",
+            "[TRACED] f32: Result of the routine on fixed test numbers: always 93.91. Anything else means the "
+            + "processor does not calculate right. Written by 0x0BD914. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFF8CF0L, "pedal_fault_plate",
             "[TRACED] Plate target with a pedal fault. (item 310) Trace: throttle_idle_leftovers_trace.txt "
             + "(corrections item 310).");
@@ -40747,37 +40741,38 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: Calls of 8 ms with the plate too far open and the engine running. At [9770] code "
             + "P2119 comes. Written by 0x0BBCF8. (item 832) Trace: late_driver_helper_cells_trace.txt "
             + "(corrections item 832).");
-        count += labelComment(0xFFFF9762L, "throttle_follow_test_P2119_clear_9762",
-            "[TRACED] u16: only 0 was stored in the runs. Written by 0x0BBCF8; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9764L, "throttle_follow_test_P2119_clear_9764",
-            "[TRACED] u16: only 0 was stored in the runs. Written by 0x0BBCF8; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9766L, "throttle_follow_test_P2119_clear_9766",
-            "[TRACED] u16: only 0 was stored in the runs. Written by 0x0BBCF8; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9762L, "p2119_plate_too_closed_calls",
+            "[TRACED] u16: Calls of 8 ms with the plate too far closed. At 125 (1 s) P2119. Written by "
+            + "0x0BBCF8. (item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF9764L, "p2119_engine_off_calls",
+            "[TRACED] u16: Calls with the plate off target and the engine not running. Limit 625 (5 s). "
+            + "Written by 0x0BBCF8. (item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections "
+            + "item 833).");
+        count += labelComment(0xFFFF9766L, "p2119_good_calls",
+            "[TRACED] u16: Calls in a row with the plate within the allowed error. Written by 0x0BBCF8. (item "
+            + "833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFF9768L, "p2119_test_allowed",
             "[TRACED] 1 = the P2119 test may count. (item 301) Trace: torque_self_tests_trace.txt "
             + "(corrections item 301).");
         count += labelComment(0xFFFF9769L, "p2119_test_passed",
             "[TRACED] 1 after 250 calls within the allowed error. (item 301) Trace: "
             + "torque_self_tests_trace.txt (corrections item 301).");
-        count += labelComment(0xFFFF976CL, "throttle_follow_test_P2119_table_976C",
-            "[UNVERIFIED] 32 bit: result of table 0x0AC284. Written by 0x0BBCF8; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF976CL, "p2119_allowed_error",
+            "[UNVERIFIED] f32: Error allowed between target and plate, degrees. Written by 0x0BBCF8. (item 833) "
+            + "Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFF9770L, "p2119_too_open_limit",
             "[TRACED] u16: Limit for [9760]: 31 to 125 calls. Written by 0x0BBCF8. (item 832) Trace: "
             + "late_driver_helper_cells_trace.txt (corrections item 832).");
         count += labelComment(0xFFFF9772L, "p2119_too_closed_limit",
             "[TRACED] u16: Limit for a plate too far closed: 125 calls, 1 s. Written by 0x0BBCF8. (item 832) "
             + "Trace: late_driver_helper_cells_trace.txt (corrections item 832).");
-        count += labelComment(0xFFFF9774L, "throttle_follow_test_P2119_flag_9774",
-            "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x0BBCF8; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9775L, "p2119_fault_copy_9775",
-            "[TRACED] u8: copy of [2508] (follows it in 60% of the runs of 0x0705BC). Written by 0x0705BC, "
-            + "0x0BBCF8; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
+        count += labelComment(0xFFFF9774L, "p2119_engine_runs",
+            "[TRACED] u8: 1 = engine running: on at 500 rpm, off under 300. Written by 0x0BBCF8. (item 833) "
+            + "Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFF9775L, "p2119_fault_spare_copy",
+            "[TRACED] u8: Spare copy of [2508]. 0x0705BC puts it back when [2508] is damaged in memory. "
+            + "Written by 0x0705BC, 0x0BBCF8. (item 833) Trace: scan_torque_request_helper_cells_trace.txt "
+            + "(corrections item 833).");
         count += labelComment(0xFFFF9778L, "table_in_use_p2119_open_limit",
             "[TRACED] u32: Address of the table in use: calls allowed with the plate too far open. In the "
             + "self-test a fixed test table. Written by 0x0BBCF8. (item 832) Trace: "
@@ -45659,9 +45654,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: Passes idling in one go: pedal released, under 900 rpm or standing; 30 = 30 s. "
             + "Written by 0x09E96C, 0x09F0BC. (item 832) Trace: late_driver_helper_cells_trace.txt (corrections "
             + "item 832).");
-        count += labelComment(0xFFFFAF4EL, "service_lamp_blink_flag_count_AF4E",
-            "[TRACED] u16: steps up by 1. Written by 0x0A62E0; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFAF4EL, "service_lamp_heater_passes",
+            "[TRACED] u16: Passes since the front sensor heater has a duty [5C4A]. Written by 0x0A62E0. (item "
+            + "833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFFAF50L, "full_drive_running_enough",
             "[TRACED] u8: 1 = 600 s of running reached. Written by 0x09E96C, 0x09F0BC. (item 832) Trace: "
             + "late_driver_helper_cells_trace.txt (corrections item 832).");
@@ -45674,10 +45669,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAF53L, "permanent_codes_updated",
             "[TRACED] u8: 1 = the permanent codes were brought up to date at this key-off. Written by "
             + "0x0A1200. (item 832) Trace: late_driver_helper_cells_trace.txt (corrections item 832).");
-        count += labelComment(0xFFFFAF54L, "dtc_mode_copy_AF54",
-            "[TRACED] u8: copy of [36F4] (follows it in 60% of the runs of 0x0A61C4). Written by 0x09F2A8, "
-            + "0x0A61C4; read by 0x0A5FAE, 0x0A600E, 0x0A6024 and 1 more. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFAF54L, "code_mode_last_pass",
+            "[TRACED] u8: Code mode [36F4] before this pass. Written by 0x09F2A8, 0x0A61C4. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFFAF55L, "gate_basic_now",
             "[TRACED] u8: Working copy of [AE08]. Written by 0x0A603A. (item 816) Trace: "
             + "leak_scan_cells_trace.txt (corrections item 816).");
@@ -45710,64 +45704,64 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAF5EL, "misfire_cylinders_39_passed_on",
             "[TRACED] u8: The same for [AD51]. Written by 0x0A240C. (item 832) Trace: "
             + "late_driver_helper_cells_trace.txt (corrections item 832).");
-        count += labelComment(0xFFFFAF5FL, "bit_off_sequence_state_copy_AF5F",
-            "[TRACED] u8: copy of [8E98] (follows it in 60% of the runs of 0x09ECD0). Written by 0x09ECD0; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFAF5FL, "key_state_last_pass",
+            "[TRACED] u8: [8E98] of the last pass. 0 there and not 0 now = key-off begins. Written by "
+            + "0x09ECD0. (item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFFAF60L, "key_off_code_slots",
             "[TRACED] u8 90 = number of code slots, set at key-off. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFFAF61L, "changeover_check_memory_lost_out_copy_AF61",
-            "[TRACED] u8: copy of [35C8] (follows it in 60% of the runs of 0x0A3BEC). Written by 0x09E178, "
-            + "0x0A3BEC; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFAF62L, "changeover_check_memory_lost_out_copy_AF62",
-            "[UNVERIFIED] u8: copy of [35C4] (follows it in 60% of the runs of 0x0A3BEC). Written by 0x09E178, "
-            + "0x0A3BEC; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFAF63L, "pump_check_memory_lost_out_copy_AF63",
-            "[UNVERIFIED] u8: copy of [35D0] (follows it in 60% of the runs of 0x0A3BEC). Written by 0x09E178, "
-            + "0x0A3BEC; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFAF64L, "pump_check_memory_lost_out_copy_AF64",
-            "[UNVERIFIED] u8: copy of [35CC] (follows it in 60% of the runs of 0x0A3BEC). Written by 0x09E178, "
-            + "0x0A3BEC; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFAF65L, "p0452_parked_fault_copy_AF65",
-            "[UNVERIFIED] u8: copy of [35D8] (follows it in 60% of the runs of 0x0A3BEC). Written by 0x09E178, "
-            + "0x0A3BEC; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFAF66L, "p0453_parked_fault_copy_AF66",
-            "[UNVERIFIED] u8: copy of [35D4] (follows it in 60% of the runs of 0x0A3BEC). Written by 0x09E178, "
-            + "0x0A3BEC; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFAF67L, "leak_result_p2404_copy_AF67",
-            "[UNVERIFIED] u8: copy of [34E0] (follows it in 60% of the runs of 0x0A3BEC). Written by 0x09E178, "
-            + "0x0A3BEC; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFAF68L, "leak_result_p1451_copy_AF68",
-            "[UNVERIFIED] u8: copy of [34E2] (follows it in 60% of the runs of 0x0A3BEC). Written by 0x09E178, "
-            + "0x0A3BEC; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFAF69L, "leak_result_p0456_copy_AF69",
-            "[UNVERIFIED] u8: copy of [34E4] (follows it in 60% of the runs of 0x0A3BEC). Written by 0x09E178, "
-            + "0x0A3BEC; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFAF6AL, "leak_result_p0455_copy_AF6A",
-            "[UNVERIFIED] u8: copy of [34E6] (follows it in 60% of the runs of 0x0A3BEC). Written by 0x09E178, "
-            + "0x0A3BEC; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFAF6BL, "p1400_service_result_copy_AF6B",
-            "[UNVERIFIED] u8: copy of [2EEC] (follows it in 60% of the runs of 0x0A3BEC). Written by 0x09E178, "
-            + "0x0A3BEC; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFAF6CL, "p1420_service_result_copy_AF6C",
-            "[UNVERIFIED] u8: copy of [2EF0] (follows it in 60% of the runs of 0x0A3BEC). Written by 0x09E178, "
-            + "0x0A3BEC; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFAF6DL, "at_0825E8_out_copy_AF6D",
-            "[UNVERIFIED] u8: copy of [2EB2] (follows it in 60% of the runs of 0x0A3BEC). Written by 0x09E178, "
-            + "0x0A3BEC; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
+        count += labelComment(0xFFFFAF61L, "parked_test_failure_1_last_pass",
+            "[TRACED] u8: Engine-off test failure [35C8] of the last pass. 0 there and 1 now = store the "
+            + "values of this moment. Written by 0x09E178, 0x0A3BEC. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFFAF62L, "parked_test_failure_2_last_pass",
+            "[UNVERIFIED] u8: Engine-off test failure [35C4] of the last pass. 0 there and 1 now = store the "
+            + "values of this moment. Written by 0x09E178, 0x0A3BEC. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFFAF63L, "parked_test_failure_3_last_pass",
+            "[UNVERIFIED] u8: Engine-off test failure [35D0] of the last pass. 0 there and 1 now = store the "
+            + "values of this moment. Written by 0x09E178, 0x0A3BEC. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFFAF64L, "parked_test_failure_4_last_pass",
+            "[UNVERIFIED] u8: Engine-off test failure [35CC] of the last pass. 0 there and 1 now = store the "
+            + "values of this moment. Written by 0x09E178, 0x0A3BEC. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFFAF65L, "parked_test_failure_5_last_pass",
+            "[UNVERIFIED] u8: Engine-off test failure [35D8] of the last pass. 0 there and 1 now = store the "
+            + "values of this moment. Written by 0x09E178, 0x0A3BEC. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFFAF66L, "parked_test_failure_6_last_pass",
+            "[UNVERIFIED] u8: Engine-off test failure [35D4] of the last pass. 0 there and 1 now = store the "
+            + "values of this moment. Written by 0x09E178, 0x0A3BEC. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFFAF67L, "parked_test_failure_7_last_pass",
+            "[UNVERIFIED] u8: Engine-off test failure [34E0] of the last pass. 0 there and 1 now = store the "
+            + "values of this moment. Written by 0x09E178, 0x0A3BEC. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFFAF68L, "parked_test_failure_8_last_pass",
+            "[UNVERIFIED] u8: Engine-off test failure [34E2] of the last pass. 0 there and 1 now = store the "
+            + "values of this moment. Written by 0x09E178, 0x0A3BEC. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFFAF69L, "parked_test_failure_9_last_pass",
+            "[UNVERIFIED] u8: Engine-off test failure [34E4] of the last pass. 0 there and 1 now = store the "
+            + "values of this moment. Written by 0x09E178, 0x0A3BEC. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFFAF6AL, "parked_test_failure_10_last_pass",
+            "[UNVERIFIED] u8: Engine-off test failure [34E6] of the last pass. 0 there and 1 now = store the "
+            + "values of this moment. Written by 0x09E178, 0x0A3BEC. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFFAF6BL, "parked_test_failure_11_last_pass",
+            "[UNVERIFIED] u8: Engine-off test failure [2EEC] of the last pass. 0 there and 1 now = store the "
+            + "values of this moment. Written by 0x09E178, 0x0A3BEC. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFFAF6CL, "parked_test_failure_12_last_pass",
+            "[UNVERIFIED] u8: Engine-off test failure [2EF0] of the last pass. 0 there and 1 now = store the "
+            + "values of this moment. Written by 0x09E178, 0x0A3BEC. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFFAF6DL, "parked_test_failure_13_last_pass",
+            "[UNVERIFIED] u8: Engine-off test failure [2EB2] of the last pass. 0 there and 1 now = store the "
+            + "values of this moment. Written by 0x09E178, 0x0A3BEC. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFFAF70L, "scan_lamp_and_codes",
             "[TRACED] u8 bit 7 lamp, bits 0-6 number of stored codes. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
@@ -45823,10 +45817,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAF84L, "scan_id_1f_run_time",
             "[TRACED] u16: Scan-tool id 1F: s since start. Written by 0x0A6B90, 0x0A894E. (item 816) Trace: "
             + "leak_scan_cells_trace.txt (corrections item 816).");
-        count += labelComment(0xFFFFAF86L, "lamp_on_km_copy_AF86",
-            "[TRACED] u16: copy of [3C90] (follows it in 100% of the runs of 0x0A6B90). Written by 0x0A6B90, "
-            + "0x0A6C68, 0x0A8972; used only there. (item 447) Trace: cells_self_tests_second_trace.txt "
-            + "(corrections item 447).");
+        count += labelComment(0xFFFFAF86L, "scan_id_21_km_with_lamp",
+            "[TRACED] u16: Scan-tool id 21: km driven with the lamp on. Written by 0x0A6B90, 0x0A6C68, "
+            + "0x0A8972. (item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFFAF88L, "scan_id_24_front_lambda",
             "[TRACED] u16: Scan-tool id 24: front lambda, 32768 = 1.0. Written by 0x0A6B90, 0x0A8A2A. (item "
             + "832) Trace: late_driver_helper_cells_trace.txt (corrections item 832).");
@@ -45839,10 +45832,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAF8DL, "scan_id_2f_fuel_level",
             "[TRACED] u8: Scan-tool id 2F: 255 = 64 litres; held through key-off. Written by 0x0A6B90, "
             + "0x0A8A88. (item 816) Trace: leak_scan_cells_trace.txt (corrections item 816).");
-        count += labelComment(0xFFFFAF8EL, "scan_values_memory_lost_out_copy_AF8E",
-            "[TRACED] u16: copy of [3CC0] (follows it in 100% of the runs of 0x0A6B90). Written by 0x0A6B90, "
-            + "0x0A6C68, 0x0A8C34; used only there. (item 447) Trace: cells_self_tests_second_trace.txt "
-            + "(corrections item 447).");
+        count += labelComment(0xFFFFAF8EL, "scan_id_31_km_since_clear",
+            "[TRACED] u16: Scan-tool id 31: km since the codes were cleared. Written by 0x0A6B90, 0x0A6C68, "
+            + "0x0A8C34. (item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFFAF90L, "scan_id_33_outside_pressure",
             "[TRACED] u8: Scan-tool id 33: kPa. Written by 0x0A6B90, 0x0A8CAC. (item 816) Trace: "
             + "leak_scan_cells_trace.txt (corrections item 816).");
@@ -45887,14 +45879,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAFA3L, "scan_id_4c_throttle_wanted",
             "[TRACED] u8: Scan-tool id 4C: 255 = full. Written by 0x0A6B90, 0x0A8898. (item 816) Trace: "
             + "leak_scan_cells_trace.txt (corrections item 816).");
-        count += labelComment(0xFFFFAFA4L, "scan_values_memory_lost_out_copy_AFA4",
-            "[TRACED] u16: copy of [3CD8] (follows it in 100% of the runs of 0x0A6B90). Written by 0x0A6B90, "
-            + "0x0A6C68, 0x0A937C; used only there. (item 447) Trace: cells_self_tests_second_trace.txt "
-            + "(corrections item 447).");
-        count += labelComment(0xFFFFAFA6L, "scan_values_memory_lost_out_copy_AFA6",
-            "[TRACED] u16: copy of [3CF0] (follows it in 100% of the runs of 0x0A6B90). Written by 0x0A6B90, "
-            + "0x0A6C68, 0x0A94B0; used only there. (item 447) Trace: cells_self_tests_second_trace.txt "
-            + "(corrections item 447).");
+        count += labelComment(0xFFFFAFA4L, "scan_id_4d_minutes_with_lamp",
+            "[TRACED] u16: Scan-tool id 4D: minutes with the lamp on. Written by 0x0A6B90, 0x0A6C68, "
+            + "0x0A937C. (item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFFAFA6L, "scan_id_4e_minutes_since_clear",
+            "[TRACED] u16: Scan-tool id 4E: minutes since the codes were cleared. Written by 0x0A6B90, "
+            + "0x0A6C68, 0x0A94B0. (item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections "
+            + "item 833).");
         count += labelComment(0xFFFFAFA8L, "scan_id_53_tank_pressure",
             "[TRACED] u16: Scan-tool id 53: 0.005 kPa. Written by 0x0A6B90, 0x0A94FE. (item 832) Trace: "
             + "late_driver_helper_cells_trace.txt (corrections item 832).");
@@ -45904,12 +45895,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAFABL, "scan_id_5a_pedal",
             "[TRACED] u8: Scan-tool id 5A: pedal from its learned rest, 255 = 100 %. Written by 0x0A6B90, "
             + "0x0A953C. (item 832) Trace: late_driver_helper_cells_trace.txt (corrections item 832).");
-        count += labelComment(0xFFFFAFACL, "scan_load_percent_limit_AFAC",
-            "[UNVERIFIED] 32 bit: result of clamp(). Written by 0x0A8604; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAFB0L, "scan_load_percent_table_AFB0",
-            "[UNVERIFIED] 32 bit: result of table 0x0AF438. Written by 0x0A8604; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFAFACL, "scan_load_air_density",
+            "[UNVERIFIED] f32: 298 K / intake air, for the calculated load. Written by 0x0A8604. (item 833) "
+            + "Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFFAFB0L, "scan_load_density_factor",
+            "[UNVERIFIED] f32: Its correction from table 0x0AF438. Written by 0x0A8604. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFFAFB4L, "scan_id_65_switch_support",
             "[TRACED] u8: Scan-tool id 65: which bit means something: 4 on a manual car, 2 on an automatic. "
             + "Written by 0x0A95BA. (item 832) Trace: late_driver_helper_cells_trace.txt (corrections item "
@@ -45917,32 +45908,30 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAFB5L, "scan_id_65_in_gear",
             "[TRACED] u8: Scan-tool id 65: manual car: 4 = in gear with the clutch up, else 0. Written by "
             + "0x0A95BA. (item 832) Trace: late_driver_helper_cells_trace.txt (corrections item 832).");
-        count += labelComment(0xFFFFAFB8L, "scan_load_percent_table_AFB8",
-            "[TRACED] 32 bit: result of table 0x0AF444. Written by 0x0A8604; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFAFBCL, "setpair_36EC_0_out_copy_AFBC",
-            "[TRACED] u8: copy of [36EC] (follows it in 60% of the runs of 0x0A8972). Written by 0x0A6B90, "
-            + "0x0A8972; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFAFBDL, "setpair_36EC_0_out_copy_AFBD",
-            "[TRACED] u8: copy of [36EC] (follows it in 60% of the runs of 0x0A937C). Written by 0x0A6B90, "
-            + "0x0A937C; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
+        count += labelComment(0xFFFFAFB8L, "scan_load_full_air",
+            "[TRACED] f32: Air at full throttle by rpm, table 0x0AF444. Calculated load = airflow / (this x "
+            + "density x outside pressure). Written by 0x0A8604. (item 833) Trace: "
+            + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
+        count += labelComment(0xFFFFAFBCL, "lamp_on_last_pass_km",
+            "[TRACED] u8: Lamp state [36EC] of the last pass. A new lamp-on starts the km at 0. Written by "
+            + "0x0A6B90, 0x0A8972. (item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections "
+            + "item 833).");
+        count += labelComment(0xFFFFAFBDL, "lamp_on_last_pass_minutes",
+            "[TRACED] u8: Lamp state of the last pass, for the minutes. Written by 0x0A6B90, 0x0A937C. (item "
+            + "833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFFAFBEL, "cold_or_high_seen_AFBE",
             "[TRACED] u8: 1 when this drive was warm and low enough for the leak tests. (item 371) Trace: "
             + "code_snapshot_values_trace.txt (corrections item 371).");
-        count += labelComment(0xFFFFAFBFL, "leak_test_pass_key_on_out_copy_AFBF",
-            "[TRACED] u8: copy of [34DC] (follows it in 60% of the runs of 0x0A84A4). Written by 0x0A67CC, "
-            + "0x0A84A4; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
+        count += labelComment(0xFFFFAFBFL, "leak_test_ended_last_pass",
+            "[TRACED] u8: [34DC] of the last pass: the tank leak test ended. Written by 0x0A67CC, 0x0A84A4. "
+            + "(item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFFAFC0L, "warm_low_altitude_seen",
             "[TRACED] u8: 1 = this drive was under 2500 m ([6898] 563 mmHg or more) and never under 4.4 C. "
             + "Written by 0x0A6B90, 0x0A6C68, 0x0A84F6. (item 816) Trace: leak_scan_cells_trace.txt "
             + "(corrections item 816).");
-        count += labelComment(0xFFFFAFC1L, "dtc_mode_copy_AFC1",
-            "[TRACED] u8: copy of [36F4] (follows it in 60% of the runs of 0x0A7118). Written by 0x0A6B90, "
-            + "0x0A7118; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
+        count += labelComment(0xFFFFAFC1L, "readiness_code_mode_last_pass",
+            "[TRACED] u8: Code mode of the last pass of the readiness routine. Written by 0x0A6B90, 0x0A7118. "
+            + "(item 833) Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFFAFC2L, "readiness_work",
             "[TRACED] byte: working copy of [3C98]. (item 355) Trace: inspection_readiness_trace.txt "
             + "(corrections item 355).");
@@ -45983,9 +45972,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAFE8L, "scan_fuel_level_passes",
             "[TRACED] u16: Passes since key-on. Under 55 the tool gets the kept level [3CA8]. Written by "
             + "0x0A8A88. (item 832) Trace: late_driver_helper_cells_trace.txt (corrections item 832).");
-        count += labelComment(0xFFFFAFEAL, "bit_off_sequence_state_copy_AFEA",
-            "[UNVERIFIED] u8: copy of [8E98] (follows it in 60% of the runs of 0x0A8A88). Written by 0x0A8A88; "
-            + "used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFAFEAL, "scan_fuel_key_state_last_pass",
+            "[UNVERIFIED] u8: [8E98] of the last pass, for the kept fuel level. Written by 0x0A8A88. (item 833) "
+            + "Trace: scan_torque_request_helper_cells_trace.txt (corrections item 833).");
         count += labelComment(0xFFFFAFECL, "obd_frozen_code_1",
             "[TRACED] u16: Word 1 of 8 copied from the kept snapshot for an answer. Written by 0x098E24. "
             + "(item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");

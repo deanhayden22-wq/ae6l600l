@@ -15746,3 +15746,17 @@ Trace: `disassembly/analysis/late_driver_helper_cells_trace.txt`. Emulation: `sc
 * Scan-tool id 3C (catalyst temperature) is an estimate, not a sensor.
 
 Lever: none.
+
+---
+
+## 833. The only torque limit that holds on this car is Requested Torque Limit A: 350 in 4th and 5th gear at full pedal, as the log shows; 87 cells of the torque request, throttle target and scan tool values have a meaning now — **ANSWERS plan row 633; CONFIRMS items 436, 458 and 465; REPLACES names of items 445 and 447; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/scan_torque_request_helper_cells_trace.txt`. Emulation: `scripts/trace/emu_scan_torque_request_helper_cells.py` (33 checks, all PASS).
+
+* **The torque limit that holds** is "Requested Torque Limit A" (`0x0AF29C`), and only in 4th and 5th gear: 350 there in 20.19c, 500 in gears 1 to 3 (stock: 500 everywhere). The Sport map asks for more than 350 only at 100 % pedal from 1600 to 6000 rpm (360 to 382.8).
+* In 1st to 3rd gear the Sport map itself is the limit.
+* The other caps (gearbox, knock table, rpm table) are 500 and never reached. The cap of another control unit works only while its message asks for it (item 221).
+* **Seen in the log of 2026-08-08 (20.19c):** RQTQ is exactly 350.0 in all 32 full-pedal rows of 4th gear and 360 to 377 in the lower gears. 5th at full pedal is not in those logs. Less than that with byte `0xFFFF5FB5` set = another unit caps it.
+* Fourteen of the cells are answers of routines on fixed test numbers: the ECU checks its own arithmetic.
+
+Lever: "Requested Torque Limit A", gears 4 and 5. It also holds boost about 2 psi lower there (items 436, 458). Keep Limit B equal to it (item 120).
