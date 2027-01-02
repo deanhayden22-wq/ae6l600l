@@ -16072,3 +16072,15 @@ Trace: `disassembly/analysis/value_handing_routines_trace.txt`. Emulation: `scri
 - **Fault groups:** a routine named `two_if_code_set_...` gives 2, not 1. Code that reads it as yes or no works the same.
 - **Anti-theft:** 11 of the routines hand out cells of that code. Their names say so and nothing more.
 - **Lever:** none.
+
+---
+
+## 859. 150 routines that set, clear or copy a value, named after the value (row 659)
+
+Trace: `disassembly/analysis/value_setting_routines_trace.txt`. Emulation: `scripts/trace/emu_value_setting_routines.py` (10 checks, all PASS).
+
+- **After a dead battery** these run one after the other from `0x048732`. What is lost that way is listed in item 842.
+- **"Clear codes" does less:** only the routines marked so run then. The kept throttle, pedal and heater fault marks are not in that group; they are cleared by their own test or by lost memory.
+- **Scan tool settings:** a setting is stored as sent, with no check of the value. Over the network line only setting 0x060 is accepted; the others need the K-line (`docs/ssm-writable-settings.md`).
+- **Anti-theft:** four of the settings belong to that code. Their names say so and nothing more.
+- **Lever:** none.
