@@ -21620,3 +21620,14 @@ Trace: `disassembly/analysis/open_points_900_trace.txt`. Check: `scripts/trace/o
 - **9 are left for the code:** peak boost of the newest 20.19g in the whole program (1108), slow two-byte counters (1125), key off and on while rolling (1128), fault tests that were only read (1134, 1159, 1601), 15 quoted limits never reached by running (1146), whether lasting knock is taken for normal (1218), the front sensor test in the whole program (1706).
 - **Closed here from older records:** `0xFFFF7AF4` is a fuel addend that is never on (items 108, 863; label put right). `0xFFFF24F6` comes from the tank pressure test P1449 (item 809). The lamp for P050A and P050E comes at the second failing drive in a row (item 349).
 - **Limit:** found by words, sorted by reading. Branches not joined here are not in it.
+
+## 1750. A cold start at -10 °C and a hot one at 100 °C hide no switch that was missed: 27 more one-byte cells act, all with a known meaning — **ANSWERS plan row 1722; COMPLETES items 1118, 1126; EMULATION; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/cold_hot_start_flags_trace.txt`. Checks: `scripts/trace/cold_hot_start_flags.py` (2 checks, all pass), `scripts/trace/every_flag_byte.py` with `start:-10 start:100`.
+
+* **Cold only:** the switches of the cold-start retard (without it up to 13.5 degrees more timing) and of the tumble valves.
+* **Both:** which after-start fuel table is taken, and when the idle control may begin.
+* **One fault result:** byte `0xFFFF8CAE`, the throttle plate stood still while the motor pushed. It sets P2109 and switches the throttle motor off.
+* **Not covered:** effects later than 3 s after the start, cells of two or four bytes. No tune number changes, nothing to log.
+
+---
