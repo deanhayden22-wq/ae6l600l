@@ -1,0 +1,55 @@
+====================================================================================================================
+ONE INJECTOR THAT FLOWS LESS OR MORE THAN THE OTHERS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 74 row 541, corrections item 736)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/one_injector_off.py (10 runs, engine model of item 287; a list, no pass/fail checks)
+Builds on      : items 343, 538, 725
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 541): how lean does the bad cylinder run at full pedal, and does the log or a code show it?
+
+SHORT ANSWER: an injector 20 % down runs its cylinder at lambda 0.97 to 1.01 at full pedal while the others are at 0.78 to 0.81. AFC + AFL shows only +5 %, and no P0171 comes. The wideband shows a quarter of the error.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+One of four injectors at 80, 90, 110 and 120 % of its flow. Two minutes in closed loop at 28 or 43 g/s, then full pedal at 4500 rpm and load 2.4. The sensor sees the mean of the four.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    injector | where learned | after 120 s: AFC AFL, lambda of the good cylinders, of the bad one | full pedal: AFC AFL, good, bad, timing | mixture codes
+    100 % | cruise 28 g/s, 2800 rpm | +0.0 +0.0, 0.986, 0.986 | +0.0 +0.0, 0.810, 0.810, 15.5 | none
+    80 % | cruise 28 g/s, 2800 rpm | +0.9 +3.8, 0.937, 1.171 | +0.0 +0.0, 0.810, 1.013, 15.5 | none
+    90 % | cruise 28 g/s, 2800 rpm | +0.8 +1.5, 0.962, 1.069 | +0.0 +0.0, 0.810, 0.900, 15.5 | none
+    110 % | cruise 28 g/s, 2800 rpm | -0.8 -1.8, 1.011, 0.919 | +0.0 +0.0, 0.810, 0.737, 15.5 | none
+    120 % | cruise 28 g/s, 2800 rpm | -0.8 -4.3, 1.036, 0.863 | +0.0 +0.0, 0.810, 0.675, 15.5 | none
+    100 % | cruise 43 g/s, 4000 rpm | +0.0 +0.0, 0.985, 0.985 | +0.0 +0.0, 0.811, 0.811, 15.5 | none
+    80 % | cruise 43 g/s, 4000 rpm | +0.9 +4.4, 0.936, 1.170 | +0.0 +4.4, 0.777, 0.971, 15.5 | none
+    90 % | cruise 43 g/s, 4000 rpm | +0.9 +1.7, 0.960, 1.067 | +0.0 +1.7, 0.797, 0.886, 15.5 | none
+    110 % | cruise 43 g/s, 4000 rpm | -0.8 -1.6, 1.010, 0.918 | +0.0 -1.6, 0.824, 0.749, 15.5 | none
+    120 % | cruise 43 g/s, 4000 rpm | -0.9 -3.9, 1.034, 0.862 | +0.0 -3.9, 0.844, 0.703, 15.5 | none
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, 10 % down: AFC + AFL +2.3 to +2.6 %; full pedal 0.90 or 0.89 in that cylinder, 0.81 or 0.80 in the others.
+- OBSERVED, 20 % down: +4.7 to +5.3 %; 1.01 or 0.97 against 0.81 or 0.78.
+- OBSERVED, 10 % up: -2.4 to -2.6 %; 0.74 or 0.75 against 0.81 or 0.82.
+- OBSERVED: P0171 and P0172 in none of the runs.
+- FROM ITEM 343: P219A is the test for this, and it is switched on in the tune. It only tests in steady warm cruising and never at full pedal.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Whether P219A would see 10 or 20 % was not run: it needs the sensor's swing from cylinder to cylinder, which this model has not.
+- FLKC and FBKC are for all cylinders or per knock event; what a lean cylinder does to knock is not in the model.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

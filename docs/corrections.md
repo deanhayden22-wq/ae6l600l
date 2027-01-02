@@ -16732,3 +16732,20 @@ Trace: `disassembly/analysis/lean_code_at_idle_trace.txt`. Script: `scripts/trac
 
 * **Total correction** is AFC + AFL. Tables `0x0AB56C` and `0x0AB580`.
 * **For the car:** a leak or a dead cylinder that only shows at idle can go on for long without a code. Look at AFC + AFL at idle now and then: over ±10 % is worth a search.
+
+---
+
+## 736. One injector 20 % down leaves its cylinder at lambda 1.0 at full pedal, and the log shows only +5 % in the trims — **ANSWERS plan row 541; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/one_injector_off_trace.txt`. Script: `scripts/trace/one_injector_off.py`.
+
+| One injector | AFC + AFL in cruise | That cylinder at full pedal | The other three |
+|---|---|---|---|
+| 20 % down | +5 % | 0.97 to 1.01 | 0.78 to 0.81 |
+| 10 % down | +2.5 % | 0.89 to 0.90 | 0.80 to 0.81 |
+| all right | 0 | 0.81 | 0.81 |
+| 10 % up | −2.5 % | 0.74 to 0.75 | 0.81 to 0.82 |
+| 20 % up | −5 % | 0.68 to 0.70 | 0.81 to 0.84 |
+
+* **No channel in the usual logs shows this.** Hints are knock on one cylinder only, which the usual channels do not name, and the idle balance: each cylinder learns its own fuel trim at idle, up to 3 % (item 225).
+* **For new injectors:** have them flowed as a set. A spread of 2 % costs 0.016 lambda in one cylinder.
