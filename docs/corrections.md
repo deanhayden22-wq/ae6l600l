@@ -16083,3 +16083,14 @@ Trace: `disassembly/analysis/open_loop_light_load_trace.txt`. Checks: `scripts/t
 * **Cost at 75 to 90 mph**, worked out from 9.9 h: extra fuel 9.7 % with 20.19c, 9.2 % with 20.19e, 5.6 % with 20.19g, 1.7 % with stock.
 * **Back in closed loop** 0.12 s after the map falls under the limit.
 * **CL/OL column:** read once in 60 rows (2.4 s) in all logs up to 8-2, fresh from 8-4 on. In old logs use AFC: exactly 0 means open loop.
+
+---
+
+## 941. The air sum after a start only sets how hard the rear sensor trims the mixture, and that is off in the tune: with the sum at 0, warm-start value or end stop the injector time is the same to the last bit — **EMULATION (whole program); BINS; ANSWERS plan row 741; FOLLOWS item 938; CONFIRMS item 107; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/air_sum_warm_start_trace.txt`. Checks: `scripts/trace/air_sum_warm_start.py` (4, all PASS).
+
+* **Readers of `[78B0]`:** the rear trim (`0x0353BC`), the air pump part (flat tables) and the second cold retard (item 938).
+* **Tune:** a cold and a warm start get the same fuel. Only six RAM words differ, all inside the switched-off rear trim.
+* **Stock:** rear trim gain × 0.4 up to 640 g of air, × 1.0 from 1600 g; a start at 80 °C or more begins at 928 g.
+* **Unit:** 31.2 per g/s and second.

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-01 22:04",
+ "generated": "2027-01-01 22:06",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 663
+  "disassembly_corpus_files": 664
  },
  "taxonomy": [
   {
@@ -9037,7 +9037,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "72 file(s): disassembly/analysis/ad258_wot_enrichment_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
+     "detail": "73 file(s): disassembly/analysis/ad258_wot_enrichment_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -30052,7 +30052,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "25 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/closed_loop_gate_bytes_trace.txt ..."
+     "detail": "26 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_sum_warm_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30642,7 +30642,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "66 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
+     "detail": "67 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30822,7 +30822,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "19 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/air_pump_tests_trace.txt ..."
+     "detail": "20 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/air_pump_tests_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31094,7 +31094,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "128 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "129 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -72981,7 +72981,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "40 file(s): disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/coolant_decay_bank_trace.txt ..."
+     "detail": "41 file(s): disassembly/analysis/air_sum_warm_start_trace.txt, disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/code_names_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -74816,7 +74816,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/front_sensor_limits_trace.txt, disassembly/analysis/hole9_afl_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/air_sum_warm_start_trace.txt, disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/front_sensor_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -75194,7 +75194,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/names_open_loop_trace.txt, disassembly/maps/gbr_registry.txt"
+     "detail": "4 file(s): disassembly/analysis/air_sum_warm_start_trace.txt, disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/names_open_loop_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -75211,7 +75211,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/analysis/names_closed_loop_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/air_sum_warm_start_trace.txt, disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/hole9_identity_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -75228,7 +75228,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/names_open_loop_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/air_sum_warm_start_trace.txt, disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/names_open_loop_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -75334,7 +75334,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/hole9_afl_trace.txt, disassembly/maps/axis_names.txt"
+     "detail": "3 file(s): disassembly/analysis/air_sum_warm_start_trace.txt, disassembly/analysis/hole9_afl_trace.txt, disassembly/maps/axis_names.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -75351,7 +75351,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/names_open_loop_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/air_sum_warm_start_trace.txt, disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/names_open_loop_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -75385,7 +75385,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/lean_step_7912_trace.txt, disassembly/analysis/second_cold_retard_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/air_sum_warm_start_trace.txt, disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/lean_step_7912_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
