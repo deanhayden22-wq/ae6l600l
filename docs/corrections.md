@@ -16891,7 +16891,7 @@ Trace: `disassembly/analysis/steps_after_press_trace.txt`. Checks: `scripts/trac
 
 * **Seconds:** x 7.3 from 0.52 to 1 s against 2.5 s and later (range 4.1 to 10.4).
 * **Load:** x 1.5 for 1.5 and more at equal seconds, range 0.7 to 3.8: can be chance. Item 995 called it the main cause.
-* **Firings:** a sunk threshold was back after 45 at most in the emulator (item 1204); 24 of 28 early steps come after 48 to 126. That speaks against noise from the cut alone, but the emulator used a made-up level signal.
+* **Firings:** a sunk threshold was back after 45 at most in the emulator (item 1204); 24 of 28 early steps come after 48 to 126. That speaks against noise from the cut alone, but the emulator used a made-up level signal *(a rising one gives 46: item 1218)*.
 * **Shaking and timing:** no more uneven rpm than in quiet presses; too few events to judge timing.
 * **Knock or noise stays open** until a log with KnkSig and KnkThr (item 1209).
 
@@ -16914,3 +16914,14 @@ Trace: `disassembly/analysis/cost_of_press_steps_trace.txt`. Checks: `scripts/tr
 * **How often:** 16 of 2,349 presses to load 1.0 and more (0.7 %), 29 hours of 20.18a to 20.19f.
 * **How much:** 1.4 degrees in the middle, 4.2 at worst, for about 2 s.
 * **Together** 1.3 degree seconds an hour of the 5.5 that FBKC takes.
+
+---
+
+## 1218. A threshold that sank in a fuel cut raises false flags for 46 firings at most, also with a rising signal, so it explains few of the steps after a press; float `0x0D2D74` would stop such flags best, but there is no reason to edit it — **EMULATION WITH A MADE-UP SIGNAL; ANSWERS plan row 1218; ADDS to items 148, 1204 and 1212; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/stop_press_flags_trace.txt`. Checks: `scripts/trace/emu_stop_press_flags.py` (2, all PASS (about 4 minutes)).
+
+* **Rising signal:** last false flag at firing 46; 24 of 28 early steps in the logs come later. The doubt left in item 1212 is gone.
+* **Best single number:** `0x0D2D74` (how fast the level follows) 0.02 to 0.15: a fifth of the false flags, steady running flags at 2.5 times normal instead of 2.7.
+* **Worse:** thresholds x 1.25 (3.5 times normal, most flags stay), `0x0D2D6C` x 4 (half the flags, 3.0 times).
+* **Not measured:** whether lasting knock would then be taken for normal. No edit advised: the steps cost little (item 1217) and may be real.
