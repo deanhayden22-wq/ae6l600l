@@ -16943,3 +16943,18 @@ Trace: `disassembly/analysis/learned_fuel_in_pulls_trace.txt`. Script: `scripts/
 * **65 pulls** with over 60 % pedal and 100 g/s. Middle AFL per drive: 0.0 in ten drives, −0.8 in three, +0.8 in two.
 * **The exception** is 21 June (20.18): −2.6 %. Take 2.6 points off before comparing its mixture.
 * **20.19e and 20.19f have no such pull in the logs yet.** Everything said about their full pedal comes from the program.
+
+---
+
+## 749. New: `health_check.py` says from one log whether the engine is as it was — **ANSWERS plan row 554; APPLIES items 739, 744 and 745; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/health_check_trace.txt`. Page: [`docs/health-check.md`](health-check.md).
+
+```
+python3 scripts/trace/health_check.py "logs/<day>"
+```
+
+* **Eleven values** from the usual channels: trims at four airflows, idle, wideband, load at the same pressure.
+* **Tested:** each of 12 days against the other 11: 9 all ok, 3 named for small things. The June leak drives are caught.
+* **31 December (20.19f): all ok.**
+* **Blind spots:** one weak cylinder; a leak between turbo and throttle.

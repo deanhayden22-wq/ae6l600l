@@ -26,6 +26,7 @@ python3 scripts/trace/find_tool.py --used            (the modules the others bui
 | Why does a logged value not match its table? | `docs/channel-index.md`, then `scripts/analysis/explain_channel.py` |
 | What would the program have done with this log? | `scripts/trace/log_replay.py` (whole program, row by row) |
 | How did a drive do, in numbers? | `scripts/score_log.py` |
+| Is the engine as it was: leaks, sensors, idle? | `python3 scripts/trace/health_check.py "logs/<day>"` (`docs/health-check.md`) |
 | How old can a logged value be? | `python3 scripts/trace/channel_age.py` |
 
 ## Building a new experiment

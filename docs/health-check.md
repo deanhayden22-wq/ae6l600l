@@ -1,0 +1,26 @@
+# Is the engine as it was? One log against all earlier ones
+
+```
+python3 scripts/trace/health_check.py "logs/<day>"
+```
+
+It prints `ok` or `LOOK` for eleven values. Twenty minutes with the usual channels are enough: warm engine, some idling in neutral, some steady cruise. Made with item 749.
+
+| Value | Middle | Lowest and highest day | If it is outside |
+|---|---|---|---|
+| AFC + AFL at 2 to 5 g/s | +2.3 % | −2.3 to +3.1 | manifold or exhaust leak if high (item 739) |
+| AFC + AFL at 8 to 13 g/s | +0.8 % | −3.1 to +4.7 | |
+| AFC + AFL at 24 to 33 g/s | −1.6 % | −3.1 to 0.0 | all four moved together: airflow curve, fuel, or a split hose before the turbo |
+| AFC + AFL at 38 to 55 g/s | −1.6 % | −3.1 to +0.8 | the value full pedal uses |
+| Warm idle, rpm | 803 | 803 to 808 | |
+| Warm idle, airflow | 3.8 g/s | 3.6 to 5.2 | high with A/C on |
+| **Warm idle, throttle** | 4.1 % | 2.0 to 5.5 | **near 0: the engine gets air past the throttle, as in June before the PCV repair (item 744)** |
+| Warm idle, timing | 12.2° | 12.0 to 13.0 | |
+| Wideband in closed loop, 24 to 33 g/s | 14.5 | 14.3 to 14.6 | one of the two lambda sensors has drifted |
+| Load at the same pressure, under 10 psi absolute | 0 % | −0.9 to +1.3 | cam, airflow sensor or a leak |
+| Load at the same pressure, 10 to 16 psi absolute | 0 % | −0.9 to +2.0 | the same |
+
+* **Normal** is the range of day values of 12 drive days with 20.19c, 20.19e and 20.19f. The script allows a little more on both sides.
+* **Load** is corrected for intake air temperature with the exponent seen in the logs (item 745).
+* **After a change of the airflow curve, the injector numbers or the cam maps** the normal values no longer hold. Rebuild with `health_check.py --make` after a few drives and change this table.
+* **It does not see** one weak cylinder (items 736, 742) or a leak between turbo and throttle at cruise (item 739).
