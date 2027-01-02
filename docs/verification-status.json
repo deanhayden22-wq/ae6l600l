@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 04:30",
+ "generated": "2027-01-02 04:31",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 685
+  "disassembly_corpus_files": 686
  },
  "taxonomy": [
   {
@@ -2041,7 +2041,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/ignition_timing_analysis.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/open_items_3to14_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/ignition_timing_analysis.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/old_names_in_comments_trace.txt ..."
     }
    ],
    "notes": [
@@ -8620,7 +8620,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/maps/cal_crossref.txt"
+     "detail": "3 file(s): disassembly/analysis/old_names_in_comments_trace.txt, disassembly/analysis/requested_torque_trace.txt, disassembly/maps/cal_crossref.txt"
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -8708,7 +8708,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/maps/cal_crossref.txt"
+     "detail": "3 file(s): disassembly/analysis/old_names_in_comments_trace.txt, disassembly/analysis/requested_torque_trace.txt, disassembly/maps/cal_crossref.txt"
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -14967,7 +14967,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/idle_control_analysis.txt, disassembly/analysis/ignition_timing_analysis.txt ..."
+     "detail": "8 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/idle_control_analysis.txt, disassembly/analysis/ignition_timing_analysis.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -15091,7 +15091,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/ignition_timing_analysis.txt, disassembly/analysis/ignition_timing_raw.txt ..."
+     "detail": "7 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/ignition_timing_analysis.txt, disassembly/analysis/ignition_timing_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -15131,7 +15131,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/ignition_timing_analysis.txt, disassembly/analysis/ignition_timing_raw.txt ..."
+     "detail": "7 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/ignition_timing_analysis.txt, disassembly/analysis/ignition_timing_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -15599,7 +15599,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/ignition_timing_analysis.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/ol_enrichment_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/ignition_timing_analysis.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/ol_enrichment_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -15679,7 +15679,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/ignition_timing_analysis.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/names_knock_timing_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/ignition_timing_analysis.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/names_knock_timing_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -15719,7 +15719,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/names_knock_timing_trace.txt, disassembly/analysis/tables_without_effect_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/names_knock_timing_trace.txt, disassembly/analysis/old_names_in_comments_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -70852,7 +70852,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/hole9_identity_trace.txt, disassembly/maps/axis_names.txt, disassembly/maps/ram_reference.txt"
+     "detail": "4 file(s): disassembly/analysis/hole9_identity_trace.txt, disassembly/analysis/old_names_in_comments_trace.txt, disassembly/maps/axis_names.txt ..."
     }
    ],
    "flag": "UNMAPPED"

@@ -16500,3 +16500,17 @@ Trace: `disassembly/analysis/flat_tables_trace.txt`. Emulation: `scripts/trace/e
 - **What the value is:** 114 hand it to a cell as it is, 19 use it as a factor, 15 as a limit or one part of several. For 80 no effect was seen in the runs; the page shows a dash.
 - **Not confirmed:** 18 of the 182 tables that were reached did not move the cell their label names when the value was doubled. Items 873 to 880 had bent the value in another way. Most likely a limit hides it (inferred).
 - **Lever:** none proposed. The page says which cell moves first if one were ever filled, not what the engine would do. None was tried on the car.
+
+---
+
+## 887. 208 label comments quoted a name that no longer exists; they now give today's name, and a small tool finds the new name for an old one (row 687)
+
+Trace: `disassembly/analysis/old_names_in_comments_trace.txt`. Emulation: `scripts/trace/emu_old_names_in_comments.py` (3 checks, all PASS).
+
+**208 label comments** quoted a retired name. They give today's name now. Only names changed, no meaning.
+
+- **How:** `RetireStaleLabels.java` pairs each retired name with its address, and `decoded_labels.json` gives today's name there.
+- **Left alone:** a retired name that some label carries today, or that belonged to two addresses with different names now.
+- **New tool:** `scripts/mapping/old_name.py NAME` says what an old name is called today. `--comments` lists comments that quote a retired name; `--fix` rewrites them.
+- **Not changed:** older trace files and older items keep the names they were written with. Use the tool for those.
+- **Lever:** none.
