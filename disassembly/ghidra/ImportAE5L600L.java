@@ -7276,7 +7276,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "dash_messages_trace.txt (corrections item 339).");
         count += labelComment(0x0001511CL, "torque_cap_not_able",
             "[DECODED] [5DDF] := 1 while cranking, battery < 8 V, throttle fault, coolant >= 140 C or another "
-            + "listed condition holds. (item 270) Trace: torque_not_able_trace.txt (corrections item 270).");
+            + "listed condition holds. [5DB4] the same without the coolant test, and also 1 with an automatic "
+            + "gearbox. Reasons in [5D9C]. (item 1152) Trace: blind_read_points_trace.txt (corrections item "
+            + "1152).");
         count += labelComment(0x000152A4L, "cylinder_cut_not_able",
             "[DECODED] [5DE0] := 1; its coolant conditions (> -39 C or < -5 C) are true at every temperature. "
             + "(item 270) Trace: torque_not_able_trace.txt (corrections item 270).");
@@ -7284,8 +7286,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [5D68] := plate opening above idle in %. (item 339) Trace: dash_messages_trace.txt "
             + "(corrections item 339).");
         count += labelComment(0x000153D0L, "msg_stored_codes",
-            "[DECODED] Puts up to four stored fault codes in [5D20] in turn (sent in 0x411). (item 339) "
-            + "Trace: dash_messages_trace.txt (corrections item 339).");
+            "[DECODED] Puts stored fault codes in [5D20] in turn (sent in 0x411): always four places 0 to 3, "
+            + "the first four stored codes in the order of table 0x09A834, 0x3FFF = none; all empty unless the "
+            + "byte of 0x05852A is 1. (item 1152) Trace: blind_read_points_trace.txt (corrections item 1152).");
         count += labelComment(0x00015400L, "mid_msg_stored_codes",
             "[TRACED] Inside 0x0153D0, which fills CAN message 0x411. Not OBD service 03. (item 431) Trace: "
             + "code_names_trace.txt (corrections item 431).");
@@ -8170,8 +8173,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0001E7E0L, "motor_limit_and_trim_damaged",
             "[DECODED] Either of the two. (item 338) Trace: kept_positions_trace.txt (corrections item 338).");
         count += labelComment(0x0001E816L, "throttle_at_stop_saturated",
-            "[DECODED] [6288], [628A]: count passes with the motor over 95 % and the plate not moving. (item "
-            + "429) Trace: undefined_numbers_sensors_trace.txt (corrections item 429).");
+            "[DECODED] [6288]: passes at -95 % motor duty or more against the closed stop; [628A]: the same "
+            + "at +95 % wide open. Each goes to 0 when the plate moves 0.18 or [8CA9] is not 1. (item 1152) "
+            + "Trace: blind_read_points_trace.txt (corrections item 1152).");
         count += labelComment(0x0001E9F0L, "throttle_zero_stuck_trim",
             "[DECODED] [2140], [2148]: up to 2.5 when the motor saturates shut before the target. (item 246) "
             + "Trace: throttle_zero_trace.txt (corrections item 246).");

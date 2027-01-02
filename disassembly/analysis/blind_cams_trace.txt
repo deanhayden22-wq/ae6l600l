@@ -17,7 +17,7 @@ WRONG:
   0x062F08  CAM HOLD DUTY.  The page said it learns only while target and cam stand still, so that a wrong hold duty shows as a lasting error while the target moves.
             "Still" means under 2 degrees PER PASS.  Sweeps of 0.1 to 1.8 degrees a pass learn exactly as much as a standing target; at 2.5 nothing is learned [C1].
             So a cam that lags for long in normal driving is not explained by "the target was moving".  Item 140 had it right.
-  0x05F954  STARTER.  On a manual car the neutral switch and the request bytes are not looked at [C2], and with this car's equipment bits the 10 s limit does not act (read).
+  0x05F954  STARTER.  On a manual car the neutral switch and the request bytes are not looked at [C2], and with this car's equipment bits the 10 s limit does not act (run in item 1152).
             The clutch switch must then act outside this routine (inferred).
 THIN:
   0x060044  The second starter output is always 0 on this car [C3].

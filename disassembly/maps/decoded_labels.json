@@ -30642,10 +30642,10 @@
    "address": "0x01511C",
    "kind": "function",
    "name": "torque_cap_not_able",
-   "comment": "[5DDF] := 1 while cranking, battery < 8 V, throttle fault, coolant >= 140 C or another listed condition holds. (item 270)",
-   "trace": "disassembly/analysis/torque_not_able_trace.txt",
-   "item": 270,
-   "cluster": "torque_not_able",
+   "comment": "[5DDF] := 1 while cranking, battery < 8 V, throttle fault, coolant >= 140 C or another listed condition holds. [5DB4] the same without the coolant test, and also 1 with an automatic gearbox. Reasons in [5D9C]. (item 1152)",
+   "trace": "disassembly/analysis/blind_read_points_trace.txt",
+   "item": 1152,
+   "cluster": "blind_read_points",
    "decoded_name": "torque_cap_not_able"
   },
   {
@@ -43502,10 +43502,10 @@
    "address": "0x0153D0",
    "kind": "function",
    "name": "msg_stored_codes",
-   "comment": "Puts up to four stored fault codes in [5D20] in turn (sent in 0x411). (item 339)",
-   "trace": "disassembly/analysis/dash_messages_trace.txt",
-   "item": 339,
-   "cluster": "dash_messages",
+   "comment": "Puts stored fault codes in [5D20] in turn (sent in 0x411): always four places 0 to 3, the first four stored codes in the order of table 0x09A834, 0x3FFF = none; all empty unless the byte of 0x05852A is 1. (item 1152)",
+   "trace": "disassembly/analysis/blind_read_points_trace.txt",
+   "item": 1152,
+   "cluster": "blind_read_points",
    "decoded_name": "msg_stored_codes"
   },
   {
@@ -66872,10 +66872,10 @@
    "address": "0x01E816",
    "kind": "function",
    "name": "throttle_at_stop_saturated",
-   "comment": "[6288], [628A]: count passes with the motor over 95 % and the plate not moving. (item 429)",
-   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
-   "item": 429,
-   "cluster": "undefined_numbers_sensors",
+   "comment": "[6288]: passes at -95 % motor duty or more against the closed stop; [628A]: the same at +95 % wide open. Each goes to 0 when the plate moves 0.18 or [8CA9] is not 1. (item 1152)",
+   "trace": "disassembly/analysis/blind_read_points_trace.txt",
+   "item": 1152,
+   "cluster": "blind_read_points",
    "decoded_name": "throttle_at_stop_saturated"
   },
   {

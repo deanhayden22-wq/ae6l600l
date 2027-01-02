@@ -16958,3 +16958,14 @@ Trace: `disassembly/analysis/blind_medium_fan_cam_trace.txt`. Checks: `scripts/t
 * **Two cell names said the opposite:** `0xFFFF366E` is 1 when the key-off has finished (not "unfinished"); `0xFFFF8DF0` is the fan OFF temperature (91 °C), on is `0xFFFF8DF8` (95 °C).
 * **Cold-start air pump:** after one early stop it may run again in the same cold start; after the second it is done.
 * **Rev counter on the dash:** rolling with the pedal up it can lag upward too, not only downward. The logged rpm is not touched.
+
+---
+
+## 1152. The points the blind readers had only read hold for the starter, the torque bytes, the stored codes on the network and the throttle stop; those about fault tests are still only read — **CONFIRMS items 1140 and 1141; EMULATION; ANSWERS plan row 953; 2027-01-02; CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_read_points_trace.txt`. Checks: `scripts/trace/blind_read_points.py`.
+
+* **Starter:** no time limit in the program on this car (`0x05F954`). The output stays on as long as the key asks and the engine does not run.
+* **Stored codes on the network:** message 0x411 carries at most four, the first four in the order of the ROM table. A scan tool on the plug should see all (inferred).
+* **"Cannot give the torque asked for"** is two bytes, `0xFFFF5DDF` and `0xFFFF5DB4`; only the first looks at coolant.
+* **Five functions and one cell of item 1145** keep points that were only read. They are about fault tests.
