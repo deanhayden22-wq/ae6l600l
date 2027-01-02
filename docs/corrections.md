@@ -16935,3 +16935,14 @@ Trace: `disassembly/analysis/score_press_steps_trace.txt`. Checks: `scripts/trac
 * **In the zones of the script:** highway 0 of 23, pull-away 2 of 17, rolling on 1 of 2.
 * **Changed:** such incidents are named and counted apart in words; numbers and verdicts stay as they were.
 * **`check_19g.py`** unchanged (item 1213).
+
+---
+
+## 1220. Presses that knock look like quiet ones in all 14 logged figures at the same moment, rpm and load: no table can be named as the cause — **CAR LOGS; ANSWERS plan row 1220; ADDS to items 995 and 1212; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/presses_that_knock_trace.txt`. Checks: `scripts/trace/presses_that_knock.py` (2, all PASS).
+
+* **Compared:** 20 presses with an early step, each with at least eight quiet ones of the same tune group.
+* **As in quiet presses:** timing and its return after the tip-in pull, mixture, fuel cut, pressure, plate, intake air, rpm.
+* **Cam** 1 degree higher in 14 of 20: chance gives that one time in nine.
+* **Left:** the knock signal itself (item 1209).
