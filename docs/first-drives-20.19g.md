@@ -38,7 +38,7 @@ Put back **one** edit at a time, as a new rev with a new name. They share no byt
 | Fans that never stop at a warm idle with the A/C off | not the limits: the coolant gets well under them (item 988). Look for another cause |
 | More knock after gear changes than 1 in 50 | not expected from less cam (items 968, 981). Look at the other edits first |
 
-A time in the log cannot tell the throttle from the tip-in edit (item 994).
+A time in the log cannot tell the throttle from the tip-in edit (item 994). The timing half of the December plan is no answer to knock after a press: it reaches a third of those (item 1202).
 
 ## The values
 

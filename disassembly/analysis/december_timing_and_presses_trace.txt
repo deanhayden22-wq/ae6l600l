@@ -1,0 +1,43 @@
+====================================================================================================================
+WOULD THE DECEMBER TIMING PLAN REACH THE PRESSES THAT KNOCK?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 93 row 1202, corrections item 1202)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The eight cells of the plan (docs/staged-20.19f.md) as a map of degrees taken out, read at the rpm and load of every knock after a press (item 995) and on the highway (item 997), without 20.18, and at all quiet rows of the same kind of driving.
+Builds on      : items 580, 624, 987, 995, 997
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1202): what share of the knocking presses lies inside its cells?
+
+ONLY A THIRD OF THEM. THE PLAN IS PLACED FOR THE HIGHWAY, NOT FOR THE PEDAL PRESS.
+  1. AFTER A PRESS: 12 of 37 knocks (32 %) would lose 0.3 degrees and more; the mean is 0.21. Quiet rows lose more (49 %, 0.32), so the plan misses the knocks more than it meets them.
+  2. WHY: 21 of the 37 come at 2400 to 3200 rpm. The plan starts at 3000 rpm with 0.35 degrees and is full only from 3300.
+  3. ON THE HIGHWAY: 59 % of 54 knocks lose 0.3 and more, mean 0.35, the same as quiet rows (60 %). It covers that driving, without being aimed at anything special in it.
+  4. HOW MUCH 0.7 DEGREES WOULD HELP is not known: the knocking presses had the same timing as quiet ones (item 995).
+
+SO: the plan is not the answer if 20.19g knocks more after a press. Putting the throttle edit back is (item 987).
+OBSERVED: logs and the plan's values. Nothing was built.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/december_timing_and_presses.py)
+====================================================================================================================
+         3000 rpm load 0.94: -0.35
+         3300 rpm load 0.94: -0.70
+         3700 rpm load 0.94: -0.70
+         3000 rpm load 1.20: -0.35
+         3300 rpm load 1.20: -0.70
+         3700 rpm load 1.20: -0.70
+         3300 rpm load 1.44: -0.35
+         3700 rpm load 1.44: -0.70
+    D1 PASS after a press, without 20.18: 37 knocks: 32% lose 0.3 and more, 59% 0.1 and more, mean -0.21; quiet rows: 49% lose 0.3 and more, 71% 0.1 and more, mean -0.32
+         by rpm: 2400 6 in 722 s, 2800 15 in 1157 s, 3200 10 in 919 s, 3600 2 in 265 s, 4000 1 in 58 s, 4400 1 in 27 s, 4800 2 in 7 s
+    D2 PASS highway, without 20.18: 54 knocks: 59% lose 0.3 and more, 76% 0.1 and more, mean -0.35; quiet rows: 60% lose 0.3 and more, 75% 0.1 and more, mean -0.38
+         by rpm: 2000 2 in 411 s, 2400 6 in 909 s, 2800 19 in 1868 s, 3200 24 in 2578 s, 3600 3 in 692 s
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

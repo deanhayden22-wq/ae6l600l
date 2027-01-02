@@ -16780,3 +16780,14 @@ Trace: `disassembly/analysis/lines_agree_trace.txt`. Checks: `scripts/trace/line
 * **Worked out twice, same result:** knock in the new pedal range (1109, 987), added plate (1119, 994), fuel after a cut (1110, 989), tip-in pull (699, 629).
 * **0.3 s rule of item 642:** corrected only in this line; no other line touched it, so the merge takes the corrected one.
 * **Learned fuel:** ten minutes for the cells up to 40 g/s (985), plus about a minute over 40 g/s for the one boost uses (1115).
+
+---
+
+## 1202. The timing half of the December plan would take 0.3 degrees and more from only 12 of 37 knocks after a pedal press, because most of them come under 3200 rpm; on the highway it covers 59 % — **CAR LOGS; A PROPOSAL CHECKED, NOT BUILT; ANSWERS plan row 1202; ADDS to items 580 and 624; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/december_timing_and_presses_trace.txt`. Checks: `scripts/trace/december_timing_and_presses.py` (2, all PASS).
+
+* **After a press:** 32 % of the knocks lose 0.3° and more, mean 0.21°; quiet rows 49 % and 0.32°.
+* **Why:** 21 of 37 come at 2400 to 3200 rpm; the plan is full only from 3300.
+* **Highway:** 59 % of 54 knocks, mean 0.35°.
+* **If 20.19g knocks more after a press,** put the throttle edit back; this plan is not the answer.
