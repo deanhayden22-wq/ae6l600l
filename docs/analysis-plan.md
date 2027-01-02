@@ -1045,7 +1045,7 @@ the journal on another model. About 3 hours.
 | 1289 | ✓ **Do the results pages name the health of the car?** — done 2027-01-02 (batch 104) | `docs/findings-for-the-tune.md` | item 1291: yes, one line |
 | 1290 | ✓ **Do the four lines still fit together?** — done 2027-01-02 (batch 104) | `scripts/check_lines.py` | item 1291: numbers, rows and files fit; only names clash |
 | 1291 | ✓ **Do the checks of batch 104 pass together?** — done 2027-01-02 (batch 104) | `scripts/trace/run_checks.py` | item 1291: 6 scripts pass |
-| 1300 | **What caused each of the lean moments since 20.18a?** (batch 106) | `scripts/alarms.py` on the logs of 20.18a to 20.19f (item 1292) | per moment: fuel cut, tip-in, map cell or airflow reading |
+| 1300 | ✓ **What caused each of the lean moments since 20.18a?** — done 2027-01-02 (batch 106) | `scripts/alarms.py` on the logs of 20.18a to 20.19f (item 1292) | item 1300: 2 sensor delay, 3 fast load rises, 3 at level pressure with the right pulse; no common cell |
 | 1301 | **What did the deep knock steps since 20.18a have in common?** (batch 106) | the same, kind knock (item 1292) | rpm, load, load rise, mixture, intake air; one cause or several |
 | 1302 | **Why does the idle airflow read differently with the air conditioning on?** (batch 106) | item 1268: vapour, heat and pulse length are ruled out | the term that is left, with its size, or the one log that settles it |
 | 1303 | **Is the drop in lean and knock moments after 20.18 the tune or the season?** (batch 106) | hits an hour at like intake air and load, 20.15 to 20.18 against later | a number with its range |

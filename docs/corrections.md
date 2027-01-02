@@ -17484,3 +17484,14 @@ Trace: `disassembly/analysis/batch_104_checks_trace.txt`. Checks: `scripts/trace
 
 * **Run:** 6 scripts, all pass.
 * **Page:** `docs/findings-for-the-tune.md`.
+
+---
+
+## 1300. The 8 lean moments since 20.18a have no common map cell: 2 are only the sensor reading late, 3 are fast load rises, 3 last up to a second or two at level pressure although the injector pulse is right for the air read — **CAR LOGS; ANSWERS plan row 1300; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/lean_moments_trace.txt`. Checks: `scripts/trace/lean_moments.py`.
+
+* **Sensor late (2):** 8-8 and 8-14 at 9705.8 s. Against the command of 0.32 s earlier at most 0.15 over.
+* **Fast load rise (3):** 7-15 and both of 8-22, pressure up 6 to 15 psi in 0.6 s, 0.6 to 0.9 over after the delay. The kind of item 927.
+* **Level pressure (3):** 7-17, 7-19 and 8-14 at 10022.6 s, 0.8 to 0.9 over. Pulse within 0.5 % of usual for the air read; the same rpm and pressure are normally within about 0.5 of the command.
+* **No table edit follows.** The cause of the last three is not settled: fuel pressure is not logged.
