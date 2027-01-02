@@ -15995,3 +15995,21 @@ python3 scripts/trace/find_tool.py boost spool
 ```
 
 * **On the page:** commands for a tune file, for a log and for a new experiment, and eight traps (warm-up of 45 s, same starting moment, living network, cranking flag ...).
+
+---
+
+## 692. Heat takes timing out by table: 1° for every 9 °F of coolant over 194 °F, 0.7° for every 18 °F of intake air over 77 °F — **ANSWERS plan row 497; COMPLETES items 551 and 645; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/timing_by_temperature_trace.txt`. Script: `scripts/trace/timing_by_temperature.py`.
+
+Change of finished timing at load 1.5 and more, 20.19e, against 185 °F coolant and 77 °F intake air:
+
+| Coolant | air 32 °F | 77 | 95 | 113 | 131 | 158 |
+|---|---|---|---|---|---|---|
+| 158 to 194 °F | +1.4 | 0 | −0.7 | −1.4 | −2.1 | −3.2 |
+| 203 °F | +0.4 | −1.1 | −1.8 | −2.5 | −3.2 | −4.2 |
+| 212 °F | −0.7 | −2.1 | −2.8 | −3.5 | −4.2 | −5.3 |
+| 221 °F | −1.6 | −3.0 | −3.7 | −4.4 | −5.1 | −6.2 |
+
+* **For a hot log:** take this off the expected timing before calling a drop knock. FBKC and FLKC show knock.
+* **At light load** (0.5) the intake air part is about half.
