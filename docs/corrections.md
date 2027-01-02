@@ -16711,3 +16711,14 @@ Trace: `disassembly/analysis/unrun_codes_trace.txt`. Checks: `scripts/trace/unru
 * **Cruise switched off by the ignition or a message** leaves one bit in `0xFFFF61CC`, `0xFFFF61CE` or `0xFFFF61D0`; the list is now in `cruise_off_reasons_trace.txt`.
 * **Permanent codes** are emptied in both copies by the tool setting 0xA5 in `[36B8]`.
 * **Still only read:** a few start-up resets, the misfire short cut `0x079D7C`, P0137 / P0140 and the service-tool paths.
+
+---
+
+## 1135. No limit on the front pages is written the wrong way round (20 pairs of runs) — **CONFIRMS; EMULATION; ANSWERS plan row 934; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/front_limits_trace.txt`. Checks: `scripts/trace/front_limits.py`.
+
+* **No limit is reversed.** 20 pairs of runs in the whole program, just under and just over: launch and rev limiter, parked limiter, P0108, fan, Cruise maps, hot-engine fuel, fuel learning, wastegate duty and timing by air and coolant temperature.
+* **Added to the front page:** the extra fuel of a hot engine at cruise needs about 2,800 rpm with the throttle some 12° open (item 487).
+* **Fuel learning** also wants coolant between 75 and 95 °C, not only intake air under 70 °C.
+* **Not run here:** tip-in 0.85, cam follow limits, the boost cut, fuel after a rev cut, flash voltages, the 70 °C of the cold-start retard. Their own items ran them or read them.

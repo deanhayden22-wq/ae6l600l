@@ -157,7 +157,7 @@ Cold intake air takes wastegate duty: 7 % less at 41 F, 13 % at 32 F, and the li
 Cold coolant adds timing at full pedal: 2.1 degrees at 104 F, 3.9 at 68 F, 0 from 122 F (486). In the first 100 s after a cool start 4.9 degrees are missing at part load; that is not knock (486).
 Full wastegate duty is allowed from 68 F coolant. From 140 F the program treats the engine as warm.
 
-Hot coolant: 1.3 degrees less timing at 207 F is normal. From 214 F the ECU adds 10 to 20 % fuel, at cruise too, but it never lowers boost and sets no code (487). Watch the gauge: the program does not back off for you.
+Hot coolant: 1.3 degrees less timing at 207 F is normal. From 214 F the ECU adds 10 to 20 % fuel, at cruise too from about 2800 rpm (1135), but it never lowers boost and sets no code (487). Watch the gauge: the program does not back off for you.
 
 Low boost: a "Target Boost" of 12.5 psi or less on its own gives MORE boost, 18 to 22 psi, because the correction switches off (530). Down to 13.5 psi is fine. Lower needs the 4 / 5 psi threshold and a lower start duty too, or both duty tables at 0.
 
