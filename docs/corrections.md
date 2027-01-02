@@ -6217,7 +6217,7 @@ up to 20.04 deg at 20-50 degC. It is a cold-running retard, relevant to warm-up 
 retard is excluded by observation (no retard during the short shift cut, so nothing to ramp out). `0xFFFF803C`
 fits the shape (stab size follows a small request; recovery is fast). **NOT established:** that frame `0x421` is
 present on this car, which module sends it, or that the channel is what fires. Settle by logging floats
-`0xFFFF803C`, `0xFFFF8028` and `0xFFFF5E64` through a shift.
+`0xFFFF803C`, `0xFFFF8028` and `0xFFFF5E64` through a shift. **Settled since (item 1149):** on a manual car the permit `[5DD8]` is always 0 (`0x014EB6`), so this retard never starts here; no log is needed.
 
 ---
 
@@ -12069,7 +12069,7 @@ Trace: `disassembly/analysis/kept_cells_named_trace.txt`. Emulation: `scripts/tr
 * **Wrong names:** `[3C90]` "knock_status_shadow" is km driven with the lamp on; `[36F0]` "diag_mode_status" is the cylinder bits of the last misfire code; `[323C]` "FLKC_BASE_STEP" belongs to IAM; `[3D08]`..`[3D1C]` "inj_..." only test the memory at key-on; `[2368]` "evap_..." is the front O2 sensor.
 * **`[3654]`** = coolant temperature when the engine stopped, used at the next start for the air pump.
 * **Left out on purpose:** `[33F4]`, `[341A]`, `[341C]`, `[3420]` (anti-theft).
-* **`[322C]`** is a learned timing term, 0 to 1.0 degree, added to timing only while IAM is under 1 and falling 0.1 per call on knock (`0x042F48`, `timing_sum_trace.txt`). At IAM = 1 it adds nothing.
+* **`[322C]`** is a learned timing term, 0 to 1.0 degree, added to timing only while IAM is under 1 and falling 0.1 per call on knock (`0x042F48`, `timing_sum_trace.txt`). At IAM = 1 it adds nothing after the first 40 passes (0.3 s) of a phase; in those the stored value, 1 degree at most, is added at any IAM from 0.6 (item 1149).
 
 ---
 
@@ -16925,3 +16925,14 @@ Trace: `disassembly/analysis/blind_medium_open_loop_trace.txt`. Checks: `scripts
 * **After a hot restart** the extra fuel `0xFFFF7A14` goes down to 0.20 and stays there until the front sensor is ready, 90 s at most. With a ready sensor it goes to 0.
 * **Accelerating with cold intake air:** the limit of the closed-loop target `0xFFFF7BDC` goes to 0.85 at 10 °C and under, 0.95 from 20 °C; it needs 2.1 s or 0.5 s to come back.
 * **Speed signal suspect `[7CD3]`:** several short clutch slips at standstill add up to the 1 s. Driving off clears it.
+
+---
+
+## 1149. 20 medium injector and ignition functions read blind: 13 agree, one label was wrong, six were incomplete; the timing stab after a shift cannot be a request from another unit — **CORRECTS item 104 and a label of item 225; EMULATION; ANSWERS plan row 950; 2027-01-02; SEPARATE READER, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_medium_ignition_trace.txt`. Checks: `scripts/trace/blind_medium_ignition.py`.
+
+* **13 of 20 agree.** Nothing that feeds a tune number was wrong.
+* **Item 104 is settled without a log:** the retard `0xFFFF803C` that another unit can ask for needs the permit `0xFFFF5DD8`, which is always 0 on a manual car. Timing stabs after a shift are the clutch-lift pull (item 226) or the tip-in pull (item 224).
+* **Idle cylinder balance** starts as soon as the engine idles under 850 rpm; the 5 s counts from the last change of a switch bit.
+* **Learned timing term `[322C]`:** at most 1 degree, added for 0.3 s at any IAM from 0.6 up. Afterwards nothing at IAM 1.

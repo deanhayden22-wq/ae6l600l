@@ -19,7 +19,7 @@ THE QUESTION (row 58): what do the last undecoded functions in the tuned code do
   2. KEPT PAIR.  After 78 passes in a row with both outputs off and vapour flow [69F4] under 100 g/s, [31F0] := [7E68] and [31F8] := [7E64] [A1]:
      the last quiet pressure, kept over key-off.  With fault byte [9713] set [31F0] becomes 760 [A2].  No reader outside this block was found [C1].
   3. TWO OUTPUTS on port F bit 14 ([7E58]) and register F75E bit 1 ([7E60]).  Each follows a request byte of the monitor
-     ([ACDD], [ACDE]) or a scan-tool test [B1, B2].  Both are held off while the test pressure [AC6C] is under -38.3 mmHg, until it is back over -36.96,
+     ([ACDD], [ACDE]) or a scan-tool test [B1, B2].  Both are held off while the test pressure [AC6C] is under -38.3 mmHg, until it is back over -36.96, and with a sensor fault [9723] (item 1149),
      so the test cannot pull too much vacuum.
   4. WHICH PARTS.  Outputs that seal and pump a space whose pressure is compared with outside air fit the pump and valve of the tank leak test
      (codes P2401 to P2420).  Inferred, not proven from the pins.

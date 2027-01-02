@@ -26712,10 +26712,10 @@
    "address": "0x042A78",
    "kind": "function",
    "name": "idle_balance_timing_gate",
-   "comment": "Bit 5 of [8098]: idle control on, rpm < 850, within 300 of target, coolant >= 75, for 5 s. (item 225)",
-   "trace": "disassembly/analysis/idle_cylinder_balance_trace.txt",
-   "item": 225,
-   "cluster": "idle_cylinder_balance",
+   "comment": "Bit 5 of [8098] = 1 while idle control is on, rpm < 850 and within 300 of the target, coolant >= 75, and more than 625 passes (5 s) since bit 7 of [6A29] last changed. The 5 s is not how long the idle conditions have held. (item 1149)",
+   "trace": "disassembly/analysis/blind_medium_ignition_trace.txt",
+   "item": 1149,
+   "cluster": "blind_medium_ignition",
    "decoded_name": "idle_balance_timing_gate"
   },
   {
@@ -26812,10 +26812,10 @@
    "address": "0x03EEB2",
    "kind": "function",
    "name": "clutch_lift_retard_trigger",
-   "comment": "[7EEC] := 1 when pedal closed, clutch pressed, rpm rising >= 10 per update, >= 20 km/h; holds until the pedal opens. (item 226)",
-   "trace": "disassembly/analysis/clutch_lift_retard_trace.txt",
-   "item": 226,
-   "cluster": "clutch_lift_retard",
+   "comment": "[7EEC] := 1 when pedal closed, clutch pressed, rpm rising >= 10 per update and not over 7900, >= 20 km/h, coolant >= 0, manual car. Then held only while the pull runs ([7EED] = 1) and the pedal is closed. (item 1149)",
+   "trace": "disassembly/analysis/blind_medium_ignition_trace.txt",
+   "item": 1149,
+   "cluster": "blind_medium_ignition",
    "decoded_name": "clutch_lift_retard_trigger"
   },
   {
@@ -26842,10 +26842,10 @@
    "address": "0x03E8DC",
    "kind": "function",
    "name": "spark_mode_7E88",
-   "comment": "[7E88]: 2 running, 1 cranking with spark, 0 cranking without spark (cold restart). Counts [3200]. (item 227)",
-   "trace": "disassembly/analysis/cold_restart_no_spark_trace.txt",
-   "item": 227,
-   "cluster": "cold_restart_no_spark",
+   "comment": "[7E88]: 2 running, 1 cranking with spark, 0 cranking without spark (cold restart). Worked out only at crank step [65F1] = 0. Counts [3200]. (item 1149)",
+   "trace": "disassembly/analysis/blind_medium_ignition_trace.txt",
+   "item": 1149,
+   "cluster": "blind_medium_ignition",
    "decoded_name": "spark_mode_7E88"
   },
   {
@@ -29592,10 +29592,10 @@
    "address": "0x03E54C",
    "kind": "function",
    "name": "leak_test_out2_run",
-   "comment": "Output [7E60] as 0x03E4C4, plus the scan-tool test pattern. (item 253)",
-   "trace": "disassembly/analysis/tank_pressure_pair_trace.txt",
-   "item": 253,
-   "cluster": "tank_pressure_pair",
+   "comment": "Output [7E60] as 0x03E4C4, plus the scan-tool test pattern; 0 with a pressure sensor fault [9723]. (item 1149)",
+   "trace": "disassembly/analysis/blind_medium_ignition_trace.txt",
+   "item": 1149,
+   "cluster": "blind_medium_ignition",
    "decoded_name": "leak_test_out2_run"
   },
   {

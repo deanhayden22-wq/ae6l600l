@@ -11484,8 +11484,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Output [7E60] from request [ACDE]; same pressure limit. Called on the [8EDC] = 0xFF "
             + "path. (item 253) Trace: tank_pressure_pair_trace.txt (corrections item 253).");
         count += labelComment(0x0003E54CL, "leak_test_out2_run",
-            "[DECODED] Output [7E60] as 0x03E4C4, plus the scan-tool test pattern. (item 253) Trace: "
-            + "tank_pressure_pair_trace.txt (corrections item 253).");
+            "[DECODED] Output [7E60] as 0x03E4C4, plus the scan-tool test pattern; 0 with a pressure sensor "
+            + "fault [9723]. (item 1149) Trace: blind_medium_ignition_trace.txt (corrections item 1149).");
         count += labelComment(0x0003E654L, "quiet_pressure_init",
             "[DECODED] First start: kept [31F0], [31F8] := 760. (item 253) Trace: "
             + "tank_pressure_pair_trace.txt (corrections item 253).");
@@ -11521,7 +11521,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "kept_memory_checks_trace.txt (corrections item 244).");
         count += labelComment(0x0003E8DCL, "spark_mode_7E88",
             "[DECODED] [7E88]: 2 running, 1 cranking with spark, 0 cranking without spark (cold restart). "
-            + "Counts [3200]. (item 227) Trace: cold_restart_no_spark_trace.txt (corrections item 227).");
+            + "Worked out only at crank step [65F1] = 0. Counts [3200]. (item 1149) Trace: "
+            + "blind_medium_ignition_trace.txt (corrections item 1149).");
         count += labelComment(0x0003E9C8L, "no_spark_count_limit_7E74",
             "[DECODED] Counts without spark by coolant: 4 at -25..-15, 3 at -15..-3, else 0. (item 227) "
             + "Trace: cold_restart_no_spark_trace.txt (corrections item 227).");
@@ -11555,9 +11556,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "0x0ADAC0/0x0ADAD4/0x0ADAE8(x), 4/5 -> 10.0, other -> 69.7; [7ECC] = max([7ED0], "
             + "0x0ADAAC([6350])). Lowest [7ECC] -2.07. Trace: overrun_timing_trace.txt (corrections item 114).");
         count += labelComment(0x0003EEB2L, "clutch_lift_retard_trigger",
-            "[DECODED] [7EEC] := 1 when pedal closed, clutch pressed, rpm rising >= 10 per update, >= 20 "
-            + "km/h; holds until the pedal opens. (item 226) Trace: clutch_lift_retard_trace.txt (corrections "
-            + "item 226).");
+            "[DECODED] [7EEC] := 1 when pedal closed, clutch pressed, rpm rising >= 10 per update and not "
+            + "over 7900, >= 20 km/h, coolant >= 0, manual car. Then held only while the pull runs ([7EED] = 1) "
+            + "and the pedal is closed. (item 1149) Trace: blind_medium_ignition_trace.txt (corrections item "
+            + "1149).");
         count += labelComment(0x0003EF58L, "trigger_7EED",
             "[DECODED] [7EFE] = [6254]==1 ? sat16(+1) : 0; [7EED] = 0 if ([6254]==1 and [7EFE] > 100) or 0 > "
             + "x, else ([7EEC]==1). No cut byte read. Trace: overrun_timing_trace.txt (corrections item 114).");
@@ -11778,8 +11780,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [8084] = 0 when [7EEB] is set, else let down by 10 to 0. (item 426) Trace: "
             + "undefined_numbers_timing_knock_trace.txt (corrections item 426).");
         count += labelComment(0x00042A78L, "idle_balance_timing_gate",
-            "[DECODED] Bit 5 of [8098]: idle control on, rpm < 850, within 300 of target, coolant >= 75, for "
-            + "5 s. (item 225) Trace: idle_cylinder_balance_trace.txt (corrections item 225).");
+            "[DECODED] Bit 5 of [8098] = 1 while idle control is on, rpm < 850 and within 300 of the target, "
+            + "coolant >= 75, and more than 625 passes (5 s) since bit 7 of [6A29] last changed. The 5 s is not "
+            + "how long the idle conditions have held. (item 1149) Trace: blind_medium_ignition_trace.txt "
+            + "(corrections item 1149).");
         count += labelComment(0x00042B5AL, "timer_80AC_5s",
             "[DECODED] 5 s counter [80AC], restarted when bit 7 of [6A29] changes. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
