@@ -16933,3 +16933,13 @@ Trace: `disassembly/analysis/clutch_up_neutral_stuck_trace.txt`. Script: `script
 * **The rpm drop** when the clutch bites lasts 0.3 to 1.2 s. It is equally deep with both switch states, without and with pedal.
 * **After that,** at 4 % pedal the car rolls at 1350 rpm in place of 1620.
 * **So the stuck switch** is felt as less pull at light pedal (items 724, 730), not as stalling.
+
+---
+
+## 748. Learned fuel hardly blurs the comparison of pulls: 0 ± 1 % in 15 of 16 drives — **ANSWERS plan row 553; APPLIES item 538; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/learned_fuel_in_pulls_trace.txt`. Script: `scripts/trace/leak_in_logs.py pulls`.
+
+* **65 pulls** with over 60 % pedal and 100 g/s. Middle AFL per drive: 0.0 in ten drives, −0.8 in three, +0.8 in two.
+* **The exception** is 21 June (20.18): −2.6 %. Take 2.6 points off before comparing its mixture.
+* **20.19e and 20.19f have no such pull in the logs yet.** Everything said about their full pedal comes from the program.
