@@ -15422,3 +15422,17 @@ Trace: `disassembly/analysis/front_oxygen_cells_trace.txt`. Emulation: `scripts/
 * **Constant:** the front sensor test always swings the fuel round lambda 1.0 (`[93E4]`).
 
 No lever. To judge the front sensor, read u16 `0xFFFF2438` once, parked, after a cruise: its delay in ms (424 is the limit), valid when byte `0xFFFF2470` is 0.
+
+---
+
+## 811. 54 cells of the front heater, pedal, brake contact, air pump, cruise button and vapour valve checks have a meaning now — **ANSWERS plan row 611; CLOSES an open point of item 314; REPLACES names of item 445; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/small_check_cells_trace.txt`. Emulation: `scripts/trace/emu_small_check_cells.py` (47 checks, all PASS).
+
+* **Kept results:** `[2474]` front sensor resistance (P0030), `[2480]` / `[2488]` heater line counts (P0031 / P0032), `[24A8]` air pump line pressure (P2444), `[24B8]` and `[24C8]` valve test (P1410). Each has a limit or count, a mark (0 = filled in) and a copy.
+* **Closed (item 314):** the air pump results are written by `0x06DEB2`, `0x06E0D4` and `0x06DD20`, through pointers.
+* **Cruise:** a cruise button held for 130 s sets kept byte `[24E4]`; cruise stays off until a start after a normal key-off.
+* **Brake:** `[95C9]` tells which brake contact changed last (1 / 2 = `[5FC4]` on / off, 3 / 4 = `[5FC5]`).
+* **Crank:** `[96A0]` = 1 when a crank pulse came since the last look.
+
+No lever. Only if cruise control will not switch on: read bytes `0xFFFF24A4` (brake contacts) and `0xFFFF24E4` (stuck button) once.

@@ -90851,302 +90851,302 @@
   {
    "address": "0xFFFF2474",
    "kind": "ram",
-   "name": "at_06B716_out_2474",
-   "comment": "32 bit: worked out in the writer. Written by 0x06B418, 0x06B450, 0x06B484 and 1 more; read by 0x06B4A4. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06B716_out_2474"
+   "name": "p0030_resistance",
+   "comment": "u32 pair: Kept: front sensor resistance in ohms at the end of the heater test (P0030). Scan tool test 9B. Written by 0x06B418, 0x06B450, 0x06B484 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p0030_resistance"
   },
   {
    "address": "0xFFFF2478",
    "kind": "ram",
-   "name": "at_06B716_out_2478",
-   "comment": "32 bit: worked out in the writer. Written by 0x06B418, 0x06B450, 0x06B4A4 and 1 more; read by 0x06B484. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06B716_out_2478"
+   "name": "p0030_resistance_copy",
+   "comment": "u32 pair: Copy of [2474], used to repair it. Written by 0x06B418, 0x06B450, 0x06B4A4 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p0030_resistance_copy"
   },
   {
    "address": "0xFFFF247C",
    "kind": "ram",
-   "name": "at_06B716_out_247C",
-   "comment": "u16: worked out in the writer. Written by 0x06B418, 0x06B450, 0x06B484 and 1 more; read by 0x06B4A4. Trace kept_test_counters_trace.txt: \"CONTRACT   1 when [2474] or [247C] is damaged.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06B716_out_247C"
+   "name": "p0030_result_not_done",
+   "comment": "u8 pair: Kept: 0 = [2474] is filled in, 1 = not done since the last clear. Written by 0x06B418, 0x06B450, 0x06B484 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p0030_result_not_done"
   },
   {
    "address": "0xFFFF247E",
    "kind": "ram",
-   "name": "at_06B716_out_247E",
-   "comment": "u16: worked out in the writer. Written by 0x06B418, 0x06B450, 0x06B4A4 and 1 more; read by 0x06B484. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06B716_out_247E"
+   "name": "p0030_result_not_done_copy",
+   "comment": "u8 pair: Copy of [247C]. Written by 0x06B418, 0x06B450, 0x06B4A4 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p0030_result_not_done_copy"
   },
   {
    "address": "0xFFFF2480",
    "kind": "ram",
-   "name": "at_06BA6A_06B754_out_2480",
-   "comment": "32 bit: worked out in the writer. Written by 0x06B754, 0x06B7A4, 0x06B7F4 and 1 more; read by 0x06B82C. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06BA6A_06B754_out_2480"
+   "name": "p0031_last_count",
+   "comment": "u32 pair: Kept: wrong passes of 4 ms at the last P0031 judgement (front heater line). Over 250 = code. Written by 0x06B754, 0x06B7A4, 0x06B7F4 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p0031_last_count"
   },
   {
    "address": "0xFFFF2484",
    "kind": "ram",
-   "name": "at_06BA6A_06B754_out_2484",
-   "comment": "32 bit: worked out in the writer. Written by 0x06B754, 0x06B7A4, 0x06B82C and 1 more; read by 0x06B7F4. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06BA6A_06B754_out_2484"
+   "name": "p0031_last_count_copy",
+   "comment": "u32 pair: Copy of [2480]. Written by 0x06B754, 0x06B7A4, 0x06B82C and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p0031_last_count_copy"
   },
   {
    "address": "0xFFFF2488",
    "kind": "ram",
-   "name": "at_06BA6A_06B754_out_2488",
-   "comment": "32 bit: worked out in the writer. Written by 0x06B754, 0x06B7A4, 0x06B7F4 and 1 more; read by 0x06B82C. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06BA6A_06B754_out_2488"
+   "name": "p0032_last_count",
+   "comment": "u32 pair: Kept: wrong passes of 4 ms at the last P0032 judgement. Over 500 = code. Written by 0x06B754, 0x06B7A4, 0x06B7F4 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p0032_last_count"
   },
   {
    "address": "0xFFFF248C",
    "kind": "ram",
-   "name": "at_06BA6A_06B754_out_248C",
-   "comment": "32 bit: worked out in the writer. Written by 0x06B754, 0x06B7A4, 0x06B82C and 1 more; read by 0x06B7F4. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06BA6A_06B754_out_248C"
+   "name": "p0032_last_count_copy",
+   "comment": "u32 pair: Copy of [2488]. Written by 0x06B754, 0x06B7A4, 0x06B82C and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p0032_last_count_copy"
   },
   {
    "address": "0xFFFF2490",
    "kind": "ram",
-   "name": "at_06BA6A_06B754_out_2490",
-   "comment": "u16: worked out in the writer. Written by 0x06B754, 0x06B7A4, 0x06B7F4 and 1 more; read by 0x06B82C. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06BA6A_06B754_out_2490"
+   "name": "p0031_result_not_done",
+   "comment": "u8 pair: Kept: 0 = [2480] is filled in, 1 = not done since the last clear. Written by 0x06B754, 0x06B7A4, 0x06B7F4 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p0031_result_not_done"
   },
   {
    "address": "0xFFFF2492",
    "kind": "ram",
-   "name": "at_06BA6A_06B754_out_2492",
-   "comment": "u16: worked out in the writer. Written by 0x06B754, 0x06B7A4, 0x06B82C and 1 more; read by 0x06B7F4. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06BA6A_06B754_out_2492"
+   "name": "p0031_result_not_done_copy",
+   "comment": "u8 pair: Copy of [2490]. Written by 0x06B754, 0x06B7A4, 0x06B82C and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p0031_result_not_done_copy"
   },
   {
    "address": "0xFFFF2494",
    "kind": "ram",
-   "name": "at_06BA6A_06B754_out_2494",
-   "comment": "u16: worked out in the writer. Written by 0x06B754, 0x06B7A4, 0x06B7F4 and 1 more; read by 0x06B82C. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06BA6A_06B754_out_2494"
+   "name": "p0032_result_not_done",
+   "comment": "u8 pair: Kept: 0 = [2488] is filled in, 1 = not done since the last clear. Written by 0x06B754, 0x06B7A4, 0x06B7F4 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p0032_result_not_done"
   },
   {
    "address": "0xFFFF2496",
    "kind": "ram",
-   "name": "at_06BA6A_06B754_out_2496",
-   "comment": "u16: worked out in the writer. Written by 0x06B754, 0x06B7A4, 0x06B82C and 1 more; read by 0x06B7F4. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06BA6A_06B754_out_2496"
+   "name": "p0032_result_not_done_copy",
+   "comment": "u8 pair: Copy of [2494]. Written by 0x06B754, 0x06B7A4, 0x06B82C and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p0032_result_not_done_copy"
   },
   {
    "address": "0xFFFF24AC",
    "kind": "ram",
-   "name": "at_06D8A2_out_24AC",
-   "comment": "32 bit: worked out in the writer. Written by 0x06D5D8, 0x06D5EA, 0x06D770 and 1 more; read by 0x06D712. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06D8A2_out_24AC"
+   "name": "p2444_pressure_copy",
+   "comment": "u32 pair: Copy of [24A8], used to repair it. Written by 0x06D5D8, 0x06D5EA, 0x06D770 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p2444_pressure_copy"
   },
   {
    "address": "0xFFFF24B0",
    "kind": "ram",
-   "name": "at_06D8A2_out_24B0",
-   "comment": "32 bit: worked out in the writer. Written by 0x06D5D8, 0x06D5EA, 0x06D712 and 1 more; read by 0x06D770. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06D8A2_out_24B0"
+   "name": "p2444_pressure_limit",
+   "comment": "u32 pair: Kept: limit for [24A8]: 850 mmHg with the key off, else the pressure at pump start + 50 mmHg. Steps of 0.01 kPa. Written by 0x06D5D8, 0x06D5EA, 0x06D712 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p2444_pressure_limit"
   },
   {
    "address": "0xFFFF24B4",
    "kind": "ram",
-   "name": "at_06D8A2_out_24B4",
-   "comment": "32 bit: worked out in the writer. Written by 0x06D5D8, 0x06D5EA, 0x06D770 and 1 more; read by 0x06D712. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06D8A2_out_24B4"
+   "name": "p2444_pressure_limit_copy",
+   "comment": "u32 pair: Copy of [24B0]. Written by 0x06D5D8, 0x06D5EA, 0x06D770 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p2444_pressure_limit_copy"
   },
   {
    "address": "0xFFFF24B8",
    "kind": "ram",
-   "name": "at_06D8A2_out_24B8",
-   "comment": "32 bit: worked out in the writer. Written by 0x06D5D8, 0x06D5EA, 0x06D712 and 1 more; read by 0x06D770. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06D8A2_out_24B8"
+   "name": "p1410_movement_sum",
+   "comment": "u32 pair: Kept: sum of the pressure sensor's movements in the last window judged, mV. Scan tool test 9F. Written by 0x06D5D8, 0x06D5EA, 0x06D712 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p1410_movement_sum"
   },
   {
    "address": "0xFFFF24BC",
    "kind": "ram",
-   "name": "at_06D8A2_out_24BC",
-   "comment": "32 bit: worked out in the writer. Written by 0x06D5D8, 0x06D5EA, 0x06D770 and 1 more; read by 0x06D712. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06D8A2_out_24BC"
+   "name": "p1410_movement_sum_copy",
+   "comment": "u32 pair: Copy of [24B8]. Written by 0x06D5D8, 0x06D5EA, 0x06D770 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p1410_movement_sum_copy"
   },
   {
    "address": "0xFFFF24C0",
    "kind": "ram",
-   "name": "at_06D8A2_out_24C0",
-   "comment": "32 bit: worked out in the writer. Written by 0x06D5D8, 0x06D5EA, 0x06D712 and 1 more; read by 0x06D770. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06D8A2_out_24C0"
+   "name": "p1410_movement_sum_limit",
+   "comment": "u32 pair: Kept: limit for [24B8]: 5000 mV. Written by 0x06D5D8, 0x06D5EA, 0x06D712 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p1410_movement_sum_limit"
   },
   {
    "address": "0xFFFF24C4",
    "kind": "ram",
-   "name": "at_06D8A2_out_24C4",
-   "comment": "32 bit: worked out in the writer. Written by 0x06D5D8, 0x06D5EA, 0x06D770 and 1 more; read by 0x06D712. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06D8A2_out_24C4"
+   "name": "p1410_movement_sum_limit_copy",
+   "comment": "u32 pair: Copy of [24C0]. Written by 0x06D5D8, 0x06D5EA, 0x06D770 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p1410_movement_sum_limit_copy"
   },
   {
    "address": "0xFFFF24C8",
    "kind": "ram",
-   "name": "at_06D8A2_out_24C8",
-   "comment": "32 bit: worked out in the writer. Written by 0x06D5D8, 0x06D5EA, 0x06D712 and 1 more; read by 0x06D770. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06D8A2_out_24C8"
+   "name": "p1410_span",
+   "comment": "u32 pair: Kept: highest minus lowest sensor voltage in the last window judged, mV. Scan tool test A1. Written by 0x06D5D8, 0x06D5EA, 0x06D712 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p1410_span"
   },
   {
    "address": "0xFFFF24CC",
    "kind": "ram",
-   "name": "at_06D8A2_out_24CC",
-   "comment": "32 bit: worked out in the writer. Written by 0x06D5D8, 0x06D5EA, 0x06D770 and 1 more; read by 0x06D712. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06D8A2_out_24CC"
+   "name": "p1410_span_copy",
+   "comment": "u32 pair: Copy of [24C8]. Written by 0x06D5D8, 0x06D5EA, 0x06D770 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p1410_span_copy"
   },
   {
    "address": "0xFFFF24D0",
    "kind": "ram",
-   "name": "at_06D8A2_out_24D0",
-   "comment": "32 bit: worked out in the writer. Written by 0x06D5D8, 0x06D5EA, 0x06D712 and 1 more; read by 0x06D770. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06D8A2_out_24D0"
+   "name": "p1410_span_limit",
+   "comment": "u32 pair: Kept: limit for [24C8]: 50 mV. Written by 0x06D5D8, 0x06D5EA, 0x06D712 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p1410_span_limit"
   },
   {
    "address": "0xFFFF24D4",
    "kind": "ram",
-   "name": "at_06D8A2_out_24D4",
-   "comment": "32 bit: worked out in the writer. Written by 0x06D5D8, 0x06D5EA, 0x06D770 and 1 more; read by 0x06D712. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06D8A2_out_24D4"
+   "name": "p1410_span_limit_copy",
+   "comment": "u32 pair: Copy of [24D0]. Written by 0x06D5D8, 0x06D5EA, 0x06D770 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p1410_span_limit_copy"
   },
   {
    "address": "0xFFFF24D8",
    "kind": "ram",
-   "name": "at_06D8A2_out_24D8",
-   "comment": "u16: worked out in the writer. Written by 0x06D5D8, 0x06D5EA, 0x06D712 and 1 more; read by 0x06D770. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06D8A2_out_24D8"
+   "name": "p2444_result_not_done",
+   "comment": "u8 pair: Kept: 0 = [24A8] is filled in, 1 = not done since the last clear. Written by 0x06D5D8, 0x06D5EA, 0x06D712 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p2444_result_not_done"
   },
   {
    "address": "0xFFFF24DA",
    "kind": "ram",
-   "name": "at_06D8A2_out_24DA",
-   "comment": "u16: worked out in the writer. Written by 0x06D5D8, 0x06D5EA, 0x06D770 and 1 more; read by 0x06D712. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06D8A2_out_24DA"
+   "name": "p2444_result_not_done_copy",
+   "comment": "u8 pair: Copy of [24D8]. Written by 0x06D5D8, 0x06D5EA, 0x06D770 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p2444_result_not_done_copy"
   },
   {
    "address": "0xFFFF24DC",
    "kind": "ram",
-   "name": "at_06D8A2_out_24DC",
-   "comment": "u16: worked out in the writer. Written by 0x06D5D8, 0x06D5EA, 0x06D712 and 1 more; read by 0x06D770. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06D8A2_out_24DC"
+   "name": "p1410_movement_sum_not_done",
+   "comment": "u8 pair: Kept: 0 = [24B8] is filled in, 1 = not done since the last clear. Written by 0x06D5D8, 0x06D5EA, 0x06D712 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p1410_movement_sum_not_done"
   },
   {
    "address": "0xFFFF24DE",
    "kind": "ram",
-   "name": "at_06D8A2_out_24DE",
-   "comment": "u16: worked out in the writer. Written by 0x06D5D8, 0x06D5EA, 0x06D770 and 1 more; read by 0x06D712. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06D8A2_out_24DE"
+   "name": "p1410_movement_sum_not_done_copy",
+   "comment": "u8 pair: Copy of [24DC]. Written by 0x06D5D8, 0x06D5EA, 0x06D770 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p1410_movement_sum_not_done_copy"
   },
   {
    "address": "0xFFFF24E0",
    "kind": "ram",
-   "name": "at_06D8A2_out_24E0",
-   "comment": "u16: worked out in the writer. Written by 0x06D5D8, 0x06D5EA, 0x06D712 and 1 more; read by 0x06D770. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06D8A2_out_24E0"
+   "name": "p1410_span_not_done",
+   "comment": "u8 pair: Kept: 0 = [24C8] is filled in, 1 = not done since the last clear. Written by 0x06D5D8, 0x06D5EA, 0x06D712 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p1410_span_not_done"
   },
   {
    "address": "0xFFFF24E2",
    "kind": "ram",
-   "name": "at_06D8A2_out_24E2",
-   "comment": "u16: worked out in the writer. Written by 0x06D5D8, 0x06D5EA, 0x06D770 and 1 more; read by 0x06D712. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_06D8A2_out_24E2"
+   "name": "p1410_span_not_done_copy",
+   "comment": "u8 pair: Copy of [24E0]. Written by 0x06D5D8, 0x06D5EA, 0x06D770 and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p1410_span_not_done_copy"
   },
   {
    "address": "0xFFFF24E4",
    "kind": "ram",
-   "name": "cruise_button_stuck_check_out_24E4",
-   "comment": "u16: worked out in the writer. Written by 0x06E224, 0x06E250, 0x06E26A and 1 more; read by 0x018660, 0x0188A8, 0x01C13E and 1 more. Trace last_leftovers_047000_trace.txt: \"CONTRACT   r0 = 1 if pair [24E4] is damaged.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cruise_button_stuck_check_out_24E4"
+   "name": "cruise_button_stuck_kept",
+   "comment": "u8 pair: Kept: 1 = a cruise button (main, set, resume, cancel or distance) was held for 130 s. Cruise control stays off until a start after a normal key-off. Written by 0x06E224, 0x06E250, 0x06E26A and 1 more. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "cruise_button_stuck_kept"
   },
   {
    "address": "0xFFFF24F4",
@@ -101471,32 +101471,32 @@
   {
    "address": "0xFFFF9548",
    "kind": "ram",
-   "name": "front_heater_line_count_out_9548",
-   "comment": "u16: the store was not reached in the runs. Written by 0x06B8B6; read by 0x06B864, 0x06B93C. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "front_heater_line_count_out_9548"
+   "name": "p0031_wrong_passes",
+   "comment": "u16: 4 ms passes in a row with the heater line wrong for P0031 under 87.5 % duty. Written by 0x06B8B6. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p0031_wrong_passes"
   },
   {
    "address": "0xFFFF954A",
    "kind": "ram",
-   "name": "front_heater_line_count_out_954A",
-   "comment": "u16: the store was not reached in the runs. Written by 0x06B8B6; read by 0x06B864, 0x06B93C. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "front_heater_line_count_out_954A"
+   "name": "p0032_wrong_passes",
+   "comment": "u16: 4 ms passes in a row with the heater line wrong for P0032 at 12.5 % duty or more. Written by 0x06B8B6. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p0032_wrong_passes"
   },
   {
    "address": "0xFFFF954C",
    "kind": "ram",
-   "name": "front_heater_line_allowed_out_954C",
-   "comment": "u8: worked out in the writer. Written by 0x06B872; read by 0x06B8B6, 0x06B978. Trace kept_test_counters_trace.txt: \"CONTRACT   [954C]: test may run.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "front_heater_line_allowed_out_954C"
+   "name": "front_heater_line_check_allowed",
+   "comment": "u8: 1 = P0031 and P0032 may be judged: 10.9 V or more, front sensor in use, no stored fault that forbids it. Written by 0x06B872. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "front_heater_line_check_allowed"
   },
   {
    "address": "0xFFFF9555",
@@ -101661,22 +101661,22 @@
   {
    "address": "0xFFFF9584",
    "kind": "ram",
-   "name": "set_9584_0_out_9584",
-   "comment": "u8: worked out in the writer. Written by 0x06C3CE, 0x06C448; read by 0x06C414, 0x06C4A2. Trace pedal_and_brake_checks_trace.txt: \"CONTRACT   [9584]: check allowed\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "set_9584_0_out_9584"
+   "name": "pedal_compare_allowed_9584",
+   "comment": "u8: 1 = the two pedal sensors may be compared (P2138): power good and none of them out of range. Written by 0x06C3CE, 0x06C448. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "pedal_compare_allowed_9584"
   },
   {
    "address": "0xFFFF9585",
    "kind": "ram",
-   "name": "pedal_compare_counters_out_9585",
-   "comment": "u8: worked out in the writer. Written by 0x06C414, 0x06C4A2; read by 0x06FC1E, 0x070006, 0x070768 and 1 more. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_compare_counters_out_9585"
+   "name": "pedal_sensors_agreed",
+   "comment": "u8: 1 = the two pedal sensors agreed for 15 passes of 8 ms since the start. Written by 0x06C414, 0x06C4A2. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "pedal_sensors_agreed"
   },
   {
    "address": "0xFFFF9588",
@@ -101741,22 +101741,22 @@
   {
    "address": "0xFFFF9598",
    "kind": "ram",
-   "name": "pedal1_high_judge_out_9598",
-   "comment": "u8: worked out in the writer. Written by 0x06C790; read by 0x06FC1E, 0x070006, 0x070768 and 1 more. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal1_high_judge_out_9598"
+   "name": "pedal1_not_high_seen",
+   "comment": "u8: 1 = first pedal signal was not too high for 4 passes since the start. Written by 0x06C790. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "pedal1_not_high_seen"
   },
   {
    "address": "0xFFFF9599",
    "kind": "ram",
-   "name": "pedal1_range_task_out_9599",
-   "comment": "u8: worked out in the writer. Written by 0x06C736, 0x06C80A; read by 0x06FC1E, 0x070006, 0x070768 and 1 more. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal1_range_task_out_9599"
+   "name": "pedal1_not_low_seen",
+   "comment": "u8: 1 = first pedal signal was not too low for 13 passes since the start. Written by 0x06C736, 0x06C80A. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "pedal1_not_low_seen"
   },
   {
    "address": "0xFFFF959A",
@@ -101821,22 +101821,22 @@
   {
    "address": "0xFFFF95A4",
    "kind": "ram",
-   "name": "pedal2_high_judge_out_95A4",
-   "comment": "u8: worked out in the writer. Written by 0x06C9B8; read by 0x06FC1E, 0x070006, 0x070768 and 1 more. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal2_high_judge_out_95A4"
+   "name": "pedal2_not_high_seen",
+   "comment": "u8: 1 = second pedal signal was not too high for 13 passes since the start. Written by 0x06C9B8. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "pedal2_not_high_seen"
   },
   {
    "address": "0xFFFF95A5",
    "kind": "ram",
-   "name": "pedal2_range_task_out_95A5",
-   "comment": "u8: worked out in the writer. Written by 0x06C95E, 0x06CA32; read by 0x06FC1E, 0x070006, 0x070768 and 1 more. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal2_range_task_out_95A5"
+   "name": "pedal2_not_low_seen",
+   "comment": "u8: 1 = second pedal signal was not too low for 13 passes since the start. Written by 0x06C95E, 0x06CA32. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "pedal2_not_low_seen"
   },
   {
    "address": "0xFFFF95A6",
@@ -102001,12 +102001,12 @@
   {
    "address": "0xFFFF95C5",
    "kind": "ram",
-   "name": "brake_contact_check_allowed_out_95C5",
-   "comment": "u8: worked out in the writer. Written by 0x06CE5E; read by 0x06CE2E, 0x06CE8A. Trace pedal_and_brake_checks_trace.txt: \"CONTRACT   [95C5]: check allowed\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "brake_contact_check_allowed_out_95C5"
+   "name": "brake_contact_compare_allowed",
+   "comment": "u8: 1 = the two brake contacts may be compared: 10.9 V or more and no fault kept in [24A4]. Written by 0x06CE5E. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "brake_contact_compare_allowed"
   },
   {
    "address": "0xFFFF95C6",
@@ -102041,12 +102041,12 @@
   {
    "address": "0xFFFF95C9",
    "kind": "ram",
-   "name": "brake_contact_check_out_95C9",
-   "comment": "u8: worked out in the writer. Written by 0x06CDDC, 0x06CE2E, 0x06CE8A; read by 0x06D07E. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "brake_contact_check_out_95C9"
+   "name": "brake_contact_last_change",
+   "comment": "u8: Brake contact that changed last: 1 [5FC4] on, 2 [5FC4] off, 3 [5FC5] on, 4 [5FC5] off, 0 none since the start. Written by 0x06CDDC, 0x06CE2E, 0x06CE8A. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "brake_contact_last_change"
   },
   {
    "address": "0xFFFF95CA",
@@ -102241,12 +102241,12 @@
   {
    "address": "0xFFFF95EC",
    "kind": "ram",
-   "name": "air_pressure_change_out_95EC",
-   "comment": "32 bit: worked out in the writer. Written by 0x06DA9E; read by 0x06DB50, 0x089C18, 0x089F12 and 1 more. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "air_pressure_change_out_95EC"
+   "name": "air_pump_sensor_movement",
+   "comment": "f32: Volts the pressure sensor moved since the last sample. Written by 0x06DA9E. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "air_pump_sensor_movement"
   },
   {
    "address": "0xFFFF95F4",
@@ -102271,22 +102271,22 @@
   {
    "address": "0xFFFF9600",
    "kind": "ram",
-   "name": "air_valve_window_judge_out_9600",
-   "comment": "32 bit: worked out in the writer. Written by 0x06DC40; read by 0x06DD20. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "air_valve_window_judge_out_9600"
+   "name": "p1410_window_span",
+   "comment": "f32: Volts between highest and lowest in the last window judged. Written by 0x06DC40. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p1410_window_span"
   },
   {
    "address": "0xFFFF9604",
    "kind": "ram",
-   "name": "air_valve_window_judge_out_9604",
-   "comment": "32 bit: worked out in the writer. Written by 0x06DC40; read by 0x06DD20. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "air_valve_window_judge_out_9604"
+   "name": "p1410_window_movement_sum",
+   "comment": "f32: Sum of movements in volts in the last window judged. Written by 0x06DC40. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p1410_window_movement_sum"
   },
   {
    "address": "0xFFFF9608",
@@ -102301,22 +102301,22 @@
   {
    "address": "0xFFFF960A",
    "kind": "ram",
-   "name": "air_valve_window_judge_out_960A",
-   "comment": "u8: worked out in the writer. Written by 0x06DC40; read by 0x06DD20. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "air_valve_window_judge_out_960A"
+   "name": "p1410_bad_windows",
+   "comment": "u8: Bad windows counted; 0 again after one quiet window. 20 = P1410. Written by 0x06DC40. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p1410_bad_windows"
   },
   {
    "address": "0xFFFF960B",
    "kind": "ram",
-   "name": "air_valve_test_allowed_out_960B",
-   "comment": "u8: worked out in the writer. Written by 0x06D95C; read by 0x06D890, 0x06DA60, 0x06DB50 and 3 more. Trace air_pump_checks_trace.txt: \"CONTRACT   [960B]: valve test may run\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "air_valve_test_allowed_out_960B"
+   "name": "air_valve_test_allowed_960B",
+   "comment": "u8: 1 = the stuck-open valve test (P1410) may run: engine driven, no fuel cut, pump and valves off long enough. Written by 0x06D95C. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "air_valve_test_allowed_960B"
   },
   {
    "address": "0xFFFF960C",
@@ -102341,12 +102341,12 @@
   {
    "address": "0xFFFF960E",
    "kind": "ram",
-   "name": "air_pump_test_allowed_out_960E",
-   "comment": "u8: worked out in the writer. Written by 0x06DE44; read by 0x06D7CE, 0x06DE82, 0x06DEB2. Trace air_pump_checks_trace.txt: \"CONTRACT   [960E]: pump test may run\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "air_pump_test_allowed_out_960E"
+   "name": "air_pump_test_allowed_960E",
+   "comment": "u8: 1 = the pump-stuck-on test (P2444) may run: 7 V or more and the engine not stopped. Written by 0x06DE44. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "air_pump_test_allowed_960E"
   },
   {
    "address": "0xFFFF960F",
@@ -102361,12 +102361,12 @@
   {
    "address": "0xFFFF9610",
    "kind": "ram",
-   "name": "air_pressure_volts_out_9610",
-   "comment": "32 bit: worked out in the writer. Written by 0x06DA84; read by 0x06D890, 0x06DA9E, 0x06DB80. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "air_pressure_volts_out_9610"
+   "name": "air_pump_sensor_volts",
+   "comment": "f32: Pressure sensor voltage, from A/D value [402E]. Written by 0x06DA84. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "air_pump_sensor_volts"
   },
   {
    "address": "0xFFFF9614",
@@ -102391,12 +102391,12 @@
   {
    "address": "0xFFFF9620",
    "kind": "ram",
-   "name": "air_pump_off_time_out_9620",
-   "comment": "u16: worked out in the writer. Written by 0x06D92C; read by 0x06D7CE, 0x06D95C, 0x06E0D4. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "air_pump_off_time_out_9620"
+   "name": "air_pump_and_valves_off_passes",
+   "comment": "u16: Passes in a row with the air pump and its valves off, up to 65535. Written by 0x06D92C. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "air_pump_and_valves_off_passes"
   },
   {
    "address": "0xFFFF9622",
@@ -102521,12 +102521,12 @@
   {
    "address": "0xFFFF9634",
    "kind": "ram",
-   "name": "cruise_button_check_allowed_out_9634",
-   "comment": "u8: worked out in the writer. Written by 0x06E29A; read by 0x06E26A, 0x06E2C6. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cruise_button_check_allowed_out_9634"
+   "name": "cruise_button_check_allowed_9634",
+   "comment": "u8: 1 = the cruise buttons may be checked: 10.9 V or more and [24E4] not set. Written by 0x06E29A. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "cruise_button_check_allowed_9634"
   },
   {
    "address": "0xFFFF9635",
@@ -102631,32 +102631,32 @@
   {
    "address": "0xFFFF9648",
    "kind": "ram",
-   "name": "purge_line_low_count_out_9648",
-   "comment": "u16: worked out in the writer. Written by 0x06E632; read by 0x06E67E. Trace air_pump_kept_results_trace.txt: \"CONTRACT   [9648]: status 2 or 3 with [69F0] under 0.75.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "purge_line_low_count_out_9648"
+   "name": "p0458_low_passes",
+   "comment": "u16: Passes with the vapour valve line low while the valve is under 75 % open. Written by 0x06E632. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p0458_low_passes"
   },
   {
    "address": "0xFFFF964A",
    "kind": "ram",
-   "name": "purge_line_high_count_out_964A",
-   "comment": "u16: worked out in the writer. Written by 0x06E6AC; read by 0x06E6EE. Trace air_pump_kept_results_trace.txt: \"CONTRACT   [964A]: status 1 with [69F0] 0.25 or more.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "purge_line_high_count_out_964A"
+   "name": "p0459_high_passes",
+   "comment": "u16: Passes with the vapour valve line high while the valve is 25 % open or more. Written by 0x06E6AC. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "p0459_high_passes"
   },
   {
    "address": "0xFFFF964C",
    "kind": "ram",
-   "name": "purge_line_allowed_out_964C",
-   "comment": "u8: worked out in the writer. Written by 0x06E5F2; read by 0x06E632, 0x06E67E, 0x06E6AC and 1 more. Trace air_pump_kept_results_trace.txt: \"CONTRACT   [964C] := 1 from 125 passes after cranking.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "purge_line_allowed_out_964C"
+   "name": "purge_line_check_allowed",
+   "comment": "u8: 1 = the vapour valve line may be checked (P0458, P0459): 125 passes after cranking, 10.9 V or more. Written by 0x06E5F2. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "purge_line_check_allowed"
   },
   {
    "address": "0xFFFF964D",
@@ -102831,12 +102831,12 @@
   {
    "address": "0xFFFF96A0",
    "kind": "ram",
-   "name": "crank_no_signal_p0335_out_96A0",
-   "comment": "u8: worked out in the writer. Written by 0x06EFE4; read by 0x0281CC. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "crank_no_signal_p0335_out_96A0"
+   "name": "crank_pulse_since_last_look",
+   "comment": "u8: 1 = a crank pulse came since the last look, 0 = none. Used for P0335. Written by 0x06EFE4. (item 811)",
+   "trace": "disassembly/analysis/small_check_cells_trace.txt",
+   "item": 811,
+   "cluster": "small_check_cells",
+   "decoded_name": "crank_pulse_since_last_look"
   },
   {
    "address": "0xFFFF96A1",
