@@ -1,6 +1,6 @@
 # The next steps with the car, one page
 
-> **20.19g (2027-01-01) is not in this page.** It is 20.19f plus the airflow curve, the cam half of the plan and up to 1.05 degrees MORE base timing at 4000 to 5200 rpm, load 1.44 to 1.9, half the tip-in timing pull, 2 to 6 points more throttle plate at 2400 to 3200 rpm from 40 to 75 % pedal, radiator fans about 5 °F earlier, and 7 % instead of 15 % extra fuel after a fuel cut.
+> **20.19g (2027-01-01) is not in this page.** It is 20.19f plus the airflow curve, the cam half of the plan and up to 1.05 degrees MORE base timing at 4000 to 5200 rpm, load 1.44 to 1.9, half the tip-in timing pull, 2 to 6 points more throttle plate at 2400 to 3200 rpm from 40 to 75 % pedal, radiator fans about 5 °F earlier, 7 % instead of 15 % extra fuel after a fuel cut, and 2 to 7 points more throttle at 37 to 64 % pedal from 2800 to 4800 rpm.
 > Once it is flashed, score against 20.19f drives and read section 1 as "the tune on the car". Anything further from section 2 goes on top of 20.19g, not 20.19f.
 
 From items 545 and 580 to 595. **Corrected 2027-01-01 (item 607): the car runs the real 20.19f (MAF curve, load compensation, open loop fuel) since 2026-12-31.** The timing and cam edits below are
