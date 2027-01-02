@@ -15711,10 +15711,22 @@ Trace: `disassembly/analysis/second_read_engine_load_trace.txt`. Checks: `script
 
 ## 910. The last 1 to 2 points of the throttle plate are learned idle air plus the air conditioning: 99.7 % of steady rows fit with one air value per log; the learned part dropped from about 2.0 to 0.3 with the 20.19e flash — **CAR LOGS; ANSWERS plan row 710; CLOSES the open part of the Throttle row in the channel index; 2027-01-01; SECOND READER; EMULATION**
 
-Trace: `disassembly/analysis/second_read_plate_target_trace.txt`. Checks: `scripts/trace/second_read_plate_target.py` (5, all PASS).
+Trace: `disassembly/analysis/second_read_plate_target_trace.txt`. Checks: `scripts/trace/second_read_plate_target.py` (4, all PASS).
 
 * **What was missing:** learned idle air (`[345C]`, `[8A14]`) and load air (`[8A50]`) are added to the air floor while driving too. One air value per log brings steady rows within one point from 49 % to 99.7 %.
 * **Air conditioning:** ten August logs switch between two levels about 1.15 air units apart, which is 0.8 point of plate. No log from November on does.
 * **Learned part:** about 2.0 in August, 1.5 on 11-20, 0 to 0.9 after the 20.19e flash on 11-24. No floor table differs between the two revisions, so the flash most likely cleared it.
 * **For comparing revisions:** after a flash the plate sits about 1.5 points lower at the same light pedal until idle air is learned again.
 * **Proof in a log:** f32 `0xFFFF345C` and `0xFFFF8A50`.
+
+---
+
+## 911. The torque request follows the pedal map in all of 1.07 million still-pedal rows; nothing ever capped it; cruise control was used once, asks for up to 290 and runs on the same timing and fuel maps — **CAR LOGS; ANSWERS plan row 711; CONFIRMS items 120 and 221; ANSWERS in part the cruise control question of the car log list (item 332); 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_torque_request_trace.txt`. Checks: `scripts/trace/second_read_torque_request.py` (6, all PASS).
+
+* **Request = pedal map** (or the limit by gear) in all 1,071,583 rows with a still pedal, within 5 units, in 16 revisions.
+* **Never capped:** no row in 121 logs is 8 or more under the map, so the other control unit never held the engine back with a still pedal.
+* **Cruise control was on once:** 7-12 20.18, 3 minutes at 58 to 62 mph. It asked for 20 to 290 and used up to 2 psi of boost on a hill.
+* **Same maps as with the pedal:** timing within 0.2°, mixture within 0.1, cam within 0.1° at the same rpm and load. The 20° coasting plateau does not apply.
+* **In a log:** request over 20 with the pedal at 0 means cruise control. Those rows count for judging maps.

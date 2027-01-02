@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-01 19:49",
+ "generated": "2027-01-01 19:53",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 633
+  "disassembly_corpus_files": 634
  },
  "taxonomy": [
   {
@@ -30510,7 +30510,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "27 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/cruise_gain_trace.txt ..."
+     "detail": "28 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/cruise_gain_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32448,7 +32448,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/double_kept_values_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/double_kept_values_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32470,7 +32470,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "12 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/cruise_map_switch_gates_trace.txt, disassembly/analysis/double_kept_values_trace.txt ..."
+     "detail": "13 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/cruise_map_switch_gates_trace.txt, disassembly/analysis/double_kept_values_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -63692,7 +63692,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/dash_messages_trace.txt, disassembly/analysis/helpers_desc_read_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/dash_messages_trace.txt, disassembly/analysis/helpers_desc_read_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -66135,7 +66135,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -81379,7 +81379,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/double_kept_values_trace.txt, disassembly/analysis/region_080000_descriptor_tables.txt ..."
+     "detail": "6 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/double_kept_values_trace.txt, disassembly/analysis/region_080000_descriptor_tables.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -81872,7 +81872,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/requested_torque_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/requested_torque_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -82280,7 +82280,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/double_kept_values_trace.txt, disassembly/analysis/helpers_desc_read_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/double_kept_values_trace.txt, disassembly/analysis/helpers_desc_read_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -82297,7 +82297,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/double_kept_values_trace.txt, disassembly/analysis/requested_torque_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/double_kept_values_trace.txt, disassembly/analysis/requested_torque_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -82365,7 +82365,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/double_kept_values_trace.txt, disassembly/analysis/requested_torque_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/double_kept_values_trace.txt, disassembly/analysis/requested_torque_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -84158,7 +84158,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt, disassembly/analysis/torque_map_backwards_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/second_read_torque_request_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -84175,7 +84175,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/dash_messages_trace.txt, disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/rpm_679C_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/dash_messages_trace.txt, disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/rpm_679C_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

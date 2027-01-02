@@ -60,7 +60,7 @@ Steady 65 to 75 mph, once with cruise control. 10 bytes.
 |---|---|---|---|---|---|
 | `0xFFFF90A8` | float | CruiseW | How often do the Cruise maps apply? | 0 = Cruise, 1 = Non-Cruise | 219 |
 | `0xFFFF90BE` | byte | CruiseReq | same | 1 = cruise maps asked for | 219 |
-| `0xFFFF6155` | byte | CCtorque | Does cruise control ask for full torque on hills? | 1 = its torque request is active | 332 |
+| `0xFFFF6155` | byte | CCtorque | Does cruise control ask for full torque on hills? One old log shows up to 290 (item 911) | 1 = its torque request is active | 332 |
 | `0xFFFF60AC` | float | CCreq | same | size of the request | 332 |
 
 ## D2. Highway: cams and misfires
