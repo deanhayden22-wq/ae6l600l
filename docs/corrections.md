@@ -17038,3 +17038,17 @@ Trace: `disassembly/analysis/front_sensor_by_month_trace.txt`. Script: `scripts/
 
 * **Difference** 0.00 to +0.19 AFR from 28 May to 31 December, mostly 0.02 to 0.1, no trend. 31 December: +0.06.
 * **Good to know** because no code would report a drift in this tune (item 513).
+
+---
+
+## 756. Warm-up is normal all year: 160 °F after 5 to 6 minutes in summer and 7 to 9 in December — **ANSWERS plan row 561; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/warm_up_by_drive_trace.txt`. Script: `scripts/trace/drive_by_drive.py warm`.
+
+| Start | Easy driving | Air used |
+|---|---|---|
+| 59 to 72 °F | 282 to 371 s | 2.6 to 2.8 kg |
+| 36 to 45 °F | 425 to 523 s | 3.5 to 4.1 kg |
+
+* **The thermostat closes.** Nothing drifted from May to December.
+* **Before boost in winter:** allow nine minutes, by the gauge rather than the clock.
