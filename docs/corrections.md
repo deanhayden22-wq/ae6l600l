@@ -17393,7 +17393,7 @@ Trace: `disassembly/analysis/idle_trim_why_trace.txt`. Checks: `scripts/trace/id
 * **Tank vapour:** none at idle. `0x027032` takes table `0x0AB230` (air conditioning on) or `0x0AB244` (off) with the throttle closed; both are 0 everywhere. Open: 7 %.
 * **Heat while standing:** trim holds within 0.4 % for three minutes, in both states.
 * **Pulse length:** a guess that failed its test (`scripts/trace/trim_by_pulse.py`).
-* **Left:** the sensor curve at 1.25 to 1.40 V, or air past the sensor (about 0.6 g/s). Not settled.
+* **Left:** the sensor curve at 1.25 to 1.40 V, or air past the sensor (about 0.6 g/s). Not settled. *(Settled in item 1302: the sensor curve.)*
 
 ---
 
@@ -17402,7 +17402,7 @@ Trace: `disassembly/analysis/idle_trim_why_trace.txt`. Checks: `scripts/trace/id
 Trace: `disassembly/analysis/fans_and_trim_trace.txt`. Checks: `scripts/trace/fans_and_trim.py` (1, PASS).
 
 * **Fan on less off (5 logs):** airflow +0.02 g/s, trim 0.0 % (−0.4 to +0.5).
-* **No airflow edit for idle:** closed loop holds it (wideband 14.47) and the cause is not known.
+* **No airflow edit for idle:** closed loop holds it (wideband 14.47) and the cause is not known. *(The cause is known since item 1302: a bump in the curve at 1.36 V.)*
 * **Not tested:** the second fan step with the air conditioning on.
 
 ---
@@ -17506,3 +17506,16 @@ Trace: `disassembly/analysis/tune_or_season_trace.txt`. Checks: `scripts/trace/t
 * **Knock at equal intake air and load:** 0.14 times the early rate (0.02 to 0.33), 13 hits where about 92 were due.
 * **July alone:** 7-12 on 20.18 12 in 37 minutes, 7-15 to 7-19 on 20.18a and 20.19 3 in 126. Only the intake cam maps changed between 20.18 and 20.18a.
 * **Lean:** 0.04 times (0.00 to 0.39), but 27 of 43 early hits are one day, and the leaks were repaired in June. Tune and repair cannot be told apart.
+
+---
+
+## 1302. The lower idle trim with the air conditioning on comes from a bump in the tuned airflow curve: 8 % over the stock shape at 1.36 V, 0 at 1.28 V; through the stock shape the difference falls from -5.0 to +0.2 % — **ROM TABLE AND CAR LOGS; ANSWERS plan row 1302; CLOSES the open point of items 1263 and 1268; CORRECTS item 1269; 2027-01-02**
+
+Trace: `disassembly/analysis/idle_trim_curve_trace.txt`. Checks: `scripts/trace/idle_trim_curve.py` (5, all PASS).
+
+* **The curve:** "MAF Sensor Scaling" of 20.18a to 20.19g against stock: 0 % at 1.28 V, +8 at 1.36, +2 at 1.40, +16 at 1.48. Stock is smooth.
+* **Idle** sits at 1.24 to 1.28 V with the air conditioning off and at 1.34 to 1.42 V with it on, on the bump.
+* **On less off, 13 logs:** −5.0 % as driven (−6.3 to −3.6), +0.2 % through the stock shape (−1.0 to +1.5).
+* **Not a leak:** one of 0.8 g/s closes that difference too, but leaves 4.8 points of swing by volts; the stock shape leaves 2.7 of 7.2.
+* **While driving** the same bumps show in the trim from 1.38 to 1.78 V, more weakly.
+* **No harm now:** closed loop holds it. Smoothing 1.302 to 1.593 V would end it; not proposed, these volts also carry light cruise.

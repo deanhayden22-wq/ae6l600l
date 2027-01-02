@@ -83,7 +83,7 @@ Source cells were read from the logger's own routines in the 20.19c bytes on 202
 | **load** | none (MAF x 60 / RPM) | `[63F8]` | Up to 7 % low, and not lagged: the ECU trails it by 0.18 s at 2000 rpm, 0.12 s at 3000, 0.07 s at 5000 (item 909). See the top of this page |
 | **RPM** | `[6624]` | `[6624]`, or map speed `[679C]` for torque, base timing and knock advance | Differ only in part-load transients (item 133) |
 | **MAF** | `[63C4]` | same | Average of the highest and lowest sample since the last pass, capped at the MAF limit (`fn_01FE46_trace`) |
-| **MAF(V)** | word `[4042]` | same, through "MAF Sensor Scaling" | None found |
+| **MAF(V)** | word `[4042]` | same, through "MAF Sensor Scaling" | Logged in steps of 0.02 V. The tuned curve is not smooth from 1.30 to 1.60 V: +8 % over the stock shape at 1.36 V, +16 % at 1.48 V, so trims jump there (item 1302) |
 | **MAP**, **mrp** | `[620C]` | `[620C]`, `[6210]` for dead time | Logged in 1 kPa steps, so small pressure rates are hidden |
 | **ATM** | `[689C]` | `[6898]` | Two different cells, equal within 0.06 psi in the logs (item 908) |
 | **IAT** | `[4128]` | `[6364]` | Tables see 20 C if the sensor has a fault, otherwise a copy |

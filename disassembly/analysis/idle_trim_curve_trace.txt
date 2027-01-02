@@ -1,0 +1,49 @@
+====================================================================================================================
+WHY IS THE WARM IDLE TRIM LOWER WITH THE AIR CONDITIONING ON? THE SHAPE OF THE AIRFLOW CURVE
+====================================================================================================================
+Date           : 2027-01-02 (Batch 106 row 1302, corrections item 1302)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock curve; 20.18a, 20.19, 20.19b, 20.19e, 20.19f curves, each log with its own
+Method         : Every warm idle row of 20.18a to 20.19f turned back into sensor volts through the curve of its own tune, then read through the shape of the stock curve; trim by volts and air conditioning on less off in the same log, as driven, through the stock shape and through a fixed leak.
+Builds on      : items 1258, 1263, 1268, 1269, 1270
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1302): the term that is left, with its size
+
+IT IS "MAF Sensor Scaling" (sensor axis and data), NOT THE AIR CONDITIONING. ITEM 1268 LEFT TWO CANDIDATES, THE CURVE AND AIR PAST THE SENSOR; THE CURVE IS IT.
+  1. THE CURVE OF THE TUNE IS NOT SMOOTH THERE. Against the stock curve it reads 0 % at 1.28 V, +8 % at 1.36 V, +2 % at 1.40 V, +16 % at 1.48 V. In g/s per 0.01 V the steps go 0.15, 0.17, 0.03, 0.18, 0.38, 0.08. A sensor does not do that.
+  2. WITH THE AIR CONDITIONING OFF idle sits at 1.24 to 1.28 V, WITH IT ON at 1.34 to 1.42 V, on the bump. The engine is told of more air than comes in, so the trim takes fuel out.
+  3. SIZE: on less off in the same log, 13 logs: -5.0 % as driven (-6.3 to -3.6). The same rows through the stock shape: +0.2 % (-1.0 to +1.5). Nothing is left to explain.
+  4. TRIM BY VOLTS: swings by 7.2 points as driven, 2.7 through the stock shape.
+  5. A LEAK INSTEAD: 0.8 g/s would also close the on / off difference, but it leaves 4.8 points of swing by volts, because a leak has no bump at 1.36 V. So it is not that.
+  6. THE SAME BUMPS SHOW WHILE DRIVING: trim +3.4 % at 1.38 V, -2.7 at 1.46, -1.4 at 1.50, +4.7 at 1.58. From step to step it goes against the bump of the curve (correlation -0.59, 10 steps, weak on its own).
+WHAT IT MEANS: closed loop holds the mixture, so nothing is wrong with how the engine runs. But the learned trim of the lowest airflow cell moves with the air conditioning, and idle trims of two days can only be compared with it in the same state. Smoothing the points from 1.302 to 1.593 V would end that. NOT PROPOSED HERE: it is a tune decision, and these volts also carry light cruise.
+CORRECTS: item 1268 ("the airflow reading is what is left, not settled"), item 1269 ("the cause is not known") and point 2 of item 1270, which is right that the curve is the same in 20.19g, bump and all.
+INFERRED: that the true sensor curve has the smooth shape of the stock one. The flat trim in point 3 supports it. The level (5 to 6 % over stock) is not settled by this.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/idle_trim_curve.py)
+====================================================================================================================
+    Q1 PASS 244630 rows (163 min): volts from airflow less logged volts -0.0006 V
+         tune / stock curve: 1.20 V +0.3 %, 1.22 V +3.7 %, 1.24 V +2.3 %, 1.26 V +1.0 %, 1.28 V -0.1 %, 1.30 V +2.0 %, 1.32 V +4.4 %, 1.34 V +6.4 %, 1.36 V +8.0 %, 1.38 V +4.7 %, 1.40 V +2.3 %, 1.42 V +3.8 %, 1.44 V +5.0 %, 1.46 V +9.3 %, 1.48 V +16.3 %, 1.50 V +13.4 %, 1.52 V +10.6 %, 1.54 V +8.0 %
+         g/s per 0.01 V, 20.19c: 1.220-1.280 0.08, 1.280-1.302 0.15, 1.302-1.363 0.17, 1.363-1.395 0.03, 1.395-1.450 0.18, 1.450-1.480 0.38, 1.480-1.547 0.08, 1.547-1.593 0.25, 1.593-1.642 0.14
+    Q2 PASS table above
+         trim by volts, as driven / stock shape (logs): 1.21 V +4.2 / +7.6 (3), 1.23 V +3.8 / +6.6 (23), 1.25 V +4.7 / +6.3 (36), 1.27 V +5.2 / +5.7 (28), 1.29 V +4.8 / +5.2 (11), 1.33 V -0.1 / +5.7 (7), 1.35 V -2.0 / +5.3 (15), 1.37 V -1.5 / +5.7 (16), 1.39 V +0.5 / +4.9 (13), 1.41 V +0.9 / +6.0 (7), 1.43 V +1.2 / +6.6 (5)
+    Q3 PASS highest less lowest: 7.2 points as driven, 2.7 through the stock shape
+    Q4 PASS on less off, 13 logs: as driven -5.0 (-6.3 to -3.6) %, through the stock shape +0.2 (-1.0 to +1.5) %
+         a leak of 0.1 g/s instead: on less off -4.2 (-5.6 to -2.8) %, highest less lowest by volts 6.4 points
+         a leak of 0.2 g/s instead: on less off -3.5 (-4.9 to -2.0) %, highest less lowest by volts 5.8 points
+         a leak of 0.3 g/s instead: on less off -2.8 (-4.1 to -1.4) %, highest less lowest by volts 5.1 points
+         a leak of 0.4 g/s instead: on less off -2.1 (-3.4 to -0.7) %, highest less lowest by volts 4.5 points
+         a leak of 0.6 g/s instead: on less off -1.0 (-2.4 to +0.5) %, highest less lowest by volts 4.4 points
+         a leak of 0.8 g/s instead: on less off -0.0 (-1.4 to +1.4) %, highest less lowest by volts 4.8 points
+         driving, trim (tune / stock curve): 1.38 V +3.4 (+4.7), 1.42 V +2.5 (+3.8), 1.46 V -2.7 (+9.3), 1.50 V -1.4 (+13.4), 1.54 V +2.6 (+8.0), 1.58 V +4.7 (+10.1), 1.62 V +2.4 (+9.3), 1.66 V +1.5 (+9.5), 1.70 V +0.8 (+9.1), 1.74 V +3.7 (+5.4), 1.78 V +3.8 (+8.7)
+    Q5 PASS step to step the trim goes against the bump of the curve: correlation -0.59 over 10 steps
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+None: no ROM code was read for this item.

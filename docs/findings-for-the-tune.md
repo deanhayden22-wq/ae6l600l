@@ -142,7 +142,7 @@ Checked against the logs, not only the program. The same checks on a new log: `p
 | After a cold start | the edit 0x0D29C4 of 20.18 holds the 20 degree retard off for 4.4 s after each pedal release (1240, seen in old logs 1244); no reason to change it |
 | What all knock costs | 0.022 degrees on average at load 1.0 and more since 20.18a (1246): no edit against knock is worth making now |
 | Air conditioning in old logs | at a warm idle airflow under 4.35 g/s is off, over 4.75 on (1258); compare idle figures within one group only: with it on the trim is about 5 to 7 % lower (1263) |
-| Cause of that lower trim | open; not tank vapour, heat or fans (1268, 1269) |
+| Cause of that lower trim | a bump in the tuned airflow curve: 8 % over the stock shape at 1.36 V, where idle sits with the air conditioning on (1302) |
 | Warm idle in 20.19g | reads the same as now, 3.8 g/s with the air conditioning off: the new airflow curve starts above it (1270) |
 | Health of the car in the logs | the clutch does not slip (1284); boost after a press the same in August as in May (1285); warm-up normal (1286) |
 | What an edit could be | only less timing or less cam in the cells themselves: no term acts on a rise alone (1231) |

@@ -39,7 +39,7 @@ python3 scripts/knock_or_noise.py "logs/<folder>"
 
 It says whether knock in the first second after a press is real or a threshold that sank in the fuel cut (item 1209). It needs about an hour of mixed driving with `logs/logcfg.txt` as it is. `scripts/which_cylinder.py` reads the same logs and names the cylinder behind each knock (item 1221).
 
-**Warm idle to compare with** (20.19e, air conditioning off, 41 minutes, item 1263): timing 11.9 degrees, airflow 3.8 g/s, plate 2.0 %, AFL +1.6 %. Airflow over 4.75 g/s at a warm idle means the air conditioning is on (item 1258); the fuel trim is then about 5 to 7 % lower, which is normal. The new airflow curve of 20.19g does not change anything at idle, so these should read the same.
+**Warm idle to compare with** (20.19e, air conditioning off, 41 minutes, item 1263): timing 11.9 degrees, airflow 3.8 g/s, plate 2.0 %, AFL +1.6 %. Airflow over 4.75 g/s at a warm idle means the air conditioning is on (item 1258); the fuel trim is then about 5 to 7 % lower, which is normal (a bump in the airflow curve at 1.36 V, item 1302). The new airflow curve of 20.19g does not change anything at idle, so these should read the same.
 
 ## What to put back, and when
 
