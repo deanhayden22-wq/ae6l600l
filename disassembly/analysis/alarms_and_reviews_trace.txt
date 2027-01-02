@@ -1,0 +1,64 @@
+====================================================================================================================
+WOULD THE ALARMS HAVE MISSED WHAT THE LOG REVIEWS FOUND?
+====================================================================================================================
+Date           : 2027-01-02 (batch 106, row 1304, corrections item 1611)
+Reference      : car logs (read only), findings as written in docs/tune-state.md
+Method         : scripts/trace/alarms_missed.py and scripts/trace/alarms_check.py (both ALL PASS)
+Builds on      : item 1292.  The first draft of the script and the injector alarm was left unfinished in an earlier run of the same night.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1304): which findings of the reviews of 2026 would scripts/alarms.py not have shown, and should a limit change?
+
+SHORT ANSWER: one kind was missing, injectors open all the time, and is now a seventh alarm.  With it 13 of 18 findings are shown.  The five others are
+small: one boost peak of 0.28 s, and four learned knock steps of one degree.  No limit has to change for them.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    5-30 20.16: FBKC -11.8 twice: knock x 6
+    5-30 20.16: injectors 101.9 %: injectors x 2
+    7-12 20.18: injectors 114.9 %: injectors x 1
+    7-17 20.18a: FBKC -4.2 in 2nd gear: knock x 2
+    7-18 20.18a: injectors 100.5 %: injectors x 1
+    7-18 20.18a: boost to 22.5 psi: not shown
+    7-19 20.19: injectors 104.3 %: injectors x 1
+    7-19 20.19: FBKC -2.8 at 1600 rpm: knock x 1
+    7-19 20.19: FLKC learned -1.0: not shown
+    8-2 20.19c: FBKC -2.8 at 1779 rpm: knock x 1
+    8-4 2 20.19c: FLKC -1.0 held from before: not shown
+    8-8 20.19c: injectors 106.4 %: injectors x 1
+    8-8 20.19c: boost 22.3 psi, as asked: boost x 2
+    8-14 weekend 20.19c: FBKC -4.2 at 3151 rpm: knock x 1
+    8-14 weekend 20.19c: FLKC learned -1.0: not shown
+    11-28 20.19e: two of -2.8: knock x 2
+    12-9 20.19e: three of -2.8 in pull-aways, one -4.2 on the highway: knock x 6
+    12-31 20.19f: FLKC learned -1.0: not shown
+    M1 PASS 13 of 18 shown; not shown: boost 7-18 20.18a, single knock 7-19 20.19, single knock 8-4 2 20.19c, single knock 8-14 weekend 20.19c, single knock 12-31 20.19f
+    M3 PASS logs since 20.18a with the injector alarm: 7-18 20.18a log0006, 7-19 20.19 log0014, 7-26 20.19b log0002, 8-8 20.19c log0001; none since 20.19e
+    M2 PASS boost over 20 psi, longest under 0.5 s: 7-18 20.18a log0006 21.3 psi 0.28 s, 7-18 20.18a log0011 22.5 psi 0.28 s, 7-19 20.19 log0014 21.9 psi 0.32 s, 7-26 20.19b log0003 20.7 psi 0.20 s, 8-22 20.19c log0002 20.7 psi 0.20 s; single learned knocks 11 in 8 logs; injectors over 95 %: 5-30 20.16 log0001 102 %, 7-12 20.18 log0005 115 %, 7-18 20.18a log0006 101 %, 7-19 20.19 log0014 104 %, 7-26 20.19b log0002 102 %, 8-8 20.19c log0001 106 %, 8-8 20.19c log0002 100 %
+    ALL PASS 3
+
+  All logs again with the seven alarms:
+    N1 PASS 20.18a to 20.19f, 42 h: knock 13 (0.3 an hour), lean 8 (0.2 an hour), injectors 4 (0.1 an hour), boost 2 (0.0 an hour); 20.15 to 20.18, 10 h: knock 37 (3.6 an hour), lean 43 (4.2 an hour), injectors 3 (0.3 an hour)
+    N2 PASS calm []; put in / just under: {'boost': (['boost'], []), 'knock': (['knock'], []), 'learning': (['learning'], []), 'lean': (['lean'], []), 'duty': (['duty'], []), 'hot': (['hot'], []), 'injectors': (['injectors'], [])}
+    N3 PASS STOP AND LOOK: 4
+    ALL PASS 3
+    ALL PASS 3
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+  * Injectors: rpm x pulse / 1200 = share of the time open.  At 100 % they cannot give more fuel, whatever the map asks.  Since 20.18a this happened in
+    four logs, the last on 8-8 in 20.19c.  None in 20.19e and 20.19f, which ask for less boost.  The hit of 7-26 (20.19b, 102 %) is not in the review.
+  * Single learned knocks: FLKC goes down by 1.0 in one step, 11 times in 8 logs.  The reviews saw them come back to 0 within minutes.  An alarm for
+    each would teach the reader to skip the list, so they stay out.
+  * Boost over 20 psi for less than half a second came five times, up to 22.5 psi.  Those are peaks at the end of spool-up; the limit keeps its 0.5 s.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+  * 18 findings picked by hand from docs/tune-state.md: the strongest of each review.  Findings that need a comparison of drives (trims, airflow curve)
+    are not what an alarm can show and are left out.
+  * The open share includes the injector's opening time, so the true limit is a little below 100 %.

@@ -16,9 +16,17 @@ before making a decision.
 - [findings-for-the-tune.md](findings-for-the-tune.md) — **one page: what the ROM work means for the tune.**
   What to look at first, what to know before an edit, how to read odd log values.
 - [full-pedal-limits.md](full-pedal-limits.md) — at full pedal, by rpm and gear: which table is in charge (item 465)
+- [`self-tests-in-a-log.md`](self-tests-in-a-log.md): which ECU self tests change the fuel while driving, and how they look in a log
 - [`sensor-failures.md`](sensor-failures.md): one sensor fails: the code, how fast, and what the engine does (item 467)
 - [when-something-fails.md](when-something-fails.md): from what is seen to the likely cause, and what to do after the repair (item 733)
+- [which-code-hides-which.md](which-code-hides-which.md): a stored code keeps other tests quiet: which ones (item 1601)
 - [health-check.md](health-check.md): one log against the normal values of this car (item 749)
+- [which-table-for-which-effect.md](which-table-for-which-effect.md): what to edit for a wanted change, strongest first
+- [what-each-table-moves.md](what-each-table-moves.md): every table raised and lowered, and what moved (item 685 has the same by revision:
+  [what-each-revision-changed.md](what-each-revision-changed.md))
+- [cells-used-in-logs.md](cells-used-in-logs.md): the cells of the main maps the car really drives in, in seconds
+- [emulation-tools.md](emulation-tools.md): which script answers which question
+- [constants/self-tests.md](constants/self-tests.md): single numbers of the self tests
 - [replay-a-log.md](replay-a-log.md) — run a car log through any ROM in the emulator (items 461-464)
 - [tune-state.md](tune-state.md) — what each 20.x rev changed, what's
   baselined where, the 4-25 baseline log, what's been verified vs
@@ -45,6 +53,7 @@ before making a decision.
 - `scripts/check_19g.py "logs/<folder>"` — does each edit of 20.19g show in a log, and how often does it knock there (item 980)
 - `scripts/knock_or_noise.py "logs/<folder>"` — is the knock in the first second after a pedal press real (item 1209)
 - `scripts/which_cylinder.py "logs/<folder>"` — which cylinder knocks, from the new knock counters (item 1221)
+- `scripts/loud_cylinder.py "logs/<folder>"` — is one cylinder loud all the time under load, which the knock counters cannot show (item 1790)
 - [car-log-list.md](car-log-list.md) — every open question that only a log can settle, with the channels for it
 - [staged-20.19f.md](staged-20.19f.md) — the December plan (timing and cam) tried in a copy; the cam half is in 20.19g
 - [tune-edits.md](tune-edits.md) — does each edit in the tune reach the engine?
@@ -53,6 +62,7 @@ before making a decision.
 - [which-byte-says-why.md](which-byte-says-why.md) — by symptom: the address in the ECU that keeps the reason (item 885)
 - [flat-tables.md](flat-tables.md) — lookup tables that hold one value in every cell, and the cell each would move (item 886)
 - [checks-switched-off.md](checks-switched-off.md) — conditions that can only ever have one answer, all stock (item 888)
+- [limits-near-driving.md](limits-near-driving.md) — fixed limits of the code the car comes close to, by situation (item 1602)
 - [edit-side-effects.md](edit-side-effects.md) — which outputs move when one table is edited
 - [workflow.md](workflow.md) — the drive→log→ingest→diff→propose→flash
   iteration loop. Read this before running any analysis script.

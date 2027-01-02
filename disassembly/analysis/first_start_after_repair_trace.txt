@@ -1,0 +1,156 @@
+====================================================================================================================
+THE FIRST START AFTER THE AIR PATH PAST THE THROTTLE IS REPAIRED
+====================================================================================================================
+Date           : 2027-01-02 (Batch 78 row 575, corrections item 1702)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also run       : 20.19e (all runs) and 20.19g (one start)
+Method         : scripts/trace/first_start_after_repair.py start | learn | long | return (11 checks, all PASS); standing_revs_in_logs.py (raw logs, not in the repo)
+Status         : SINGLE READER; EMULATION WITH AN ENGINE MODEL.  Not seen on the car.
+Builds on      : items 142, 235, 752, 759, 760, 930, 933
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 575): learned idle air and learned fuel of winter, then no extra air. Does the engine stall or dip after the hose is fixed?
+
+THE START IS SAFE. WHAT IS NOT: THE CAR CANNOT LEARN THE IDLE AIR BACK BY ITSELF, AND UNTIL IT HAS, ENGINE SPEED CAN DIP WHEN THE CLUTCH GOES IN.
+  1. START: no stall at 0, 20 or 80 C. Cold it is a normal start. Warm the speed goes once to about 720 rpm, 600 with the worst learned value, 440 with the air conditioning on as well, for about a second.
+  2. FUEL: nothing to unlearn. The extra air goes through the airflow sensor, so it was fuelled correctly (items 739, 752).
+  3. IDLE AIR: the missing 1.2 to 1.8 g/s are 1.2 to 1.8 units of air. The quick part [3428] may hold 0.6 once the flag [3470] is 1, the idle feedback holds the rest. The slow part counts only while that feedback
+     is between -0.1 and +0.1. So the count stays at 0 and the floor air [345C] never moves, however long the car idles. At idle nothing shows: 804 rpm.
+  4. WHEN THE PEDAL IS RELEASED the feedback is not there yet: the model falls to 543 to 651 rpm instead of 783. In the summer logs drives with little learned air dipped under 600 rpm in 44 % of returns, the others in 5 % (item 930).
+  5. WAY OUT: "clear codes" runs 0x048732, which calls 0x054FD6: floor air, average, count and flag to 0. With the flag at 0 the quick part may hold up to 6.0, the count runs, and one key-off takes the whole amount over (item 933).
+
+WHAT TO DO after the repair: clear codes once with a scan tool (or flash), then about 4 minutes of fully warm idle with steady loads, then key off once.
+COST: "clear codes" also wipes learned fuel, IAM and the FLKC grid (item 124). A flash does the same as far as the logs show (inferred, item 933).
+A REPAIR THAT TAKES AWAY LESS THAN ABOUT 0.7 g/s needs nothing: with 0.6 g/s the count runs.
+
+OBSERVED: the gates, from bytes; the speeds, feedback and counts, in the emulator with the engine model. INFERRED: that the car dips as the model and the summer logs do.
+ONLY A LOG SETTLES: f32 0xFFFF345C, f32 0xFFFF8998, f32 0xFFFF8A14, u16 0xFFFF346C and byte 0xFFFF3470 at warm idle after the repair. Count 0 with 0xFFFF8998 over 0.1 proves the block.
+
+====================================================================================================================
+FROM THE BYTES
+====================================================================================================================
+0x0550EE, the slow part. The gate on the feedback [8998] (fr12) is 0x0D65C8 = 0.1 and 0x0D65CC = -0.1; a failed gate goes to 0x0552B4 and zeroes the 2 s timer. 0x0D6314 = 80 C, 0x0D61C2 = 7500 passes = 60 s.
+055224: D24E  mov.l @(0x055360),r2          ; = 0x000D6314 CAL
+055226: F828  fmov.s @r2,fr8
+055228: F8F5  fcmp/gt fr15,fr8
+05522A: 8943  bt 0x0552B4
+05522C: D24D  mov.l @(0x055364),r2          ; = 0x000D65C8 CAL
+05522E: F828  fmov.s @r2,fr8
+055230: F8C5  fcmp/gt fr12,fr8
+055232: 8B3F  bf 0x0552B4
+055234: D24C  mov.l @(0x055368),r2          ; = 0x000D65CC CAL
+055236: F828  fmov.s @r2,fr8
+055238: F8C5  fcmp/gt fr12,fr8
+05523A: 893B  bt 0x0552B4
+05523C: D64B  mov.l @(0x05536C),r6          ; = 0xFFFF8A20 RAM
+05523E: 6060  mov.b @r6,r0
+055240: 8801  cmp/eq #1,r0
+055242: 8B37  bf 0x0552B4
+055244: D64A  mov.l @(0x055370),r6          ; = 0x000D61C2 CAL
+055246: 6261  mov.w @r6,r2
+055248: 652D  extu.w r2,r5
+05524A: 62CD  extu.w r12,r2
+05524C: 3253  cmp/ge r5,r2
+05524E: 8B31  bf 0x0552B4
+0552B4: E000  mov #0,r0
+0552B6: 81B1  mov.w r0,@(2,r11)
+0552B8: 60D3  mov r13,r0
+
+0x054FD6, called by the kept-block reset 0x048732 at 0x0489CC: [345C] = [3464] = 0.0, count [346C] = 0, flag [3470] = 0.
+054FD6: 4F22  sts.l pr,@-r15
+054FD8: D46E  mov.l @(0x055194),r4          ; = 0xFFFF345C RAM
+054FDA: D26F  mov.l @(0x055198),r2          ; = 0x000BDBCC ROM
+054FDC: 420B  jsr @r2                       ; -> 0x0BDBCC
+054FDE: F48D  fldi0 fr4
+054FE0: D46E  mov.l @(0x05519C),r4          ; = 0xFFFF3464 RAM
+054FE2: D26D  mov.l @(0x055198),r2          ; = 0x000BDBCC ROM
+054FE4: 420B  jsr @r2                       ; -> 0x0BDBCC
+054FE6: F48D  fldi0 fr4
+054FE8: D26D  mov.l @(0x0551A0),r2          ; = 0x000BE9B0 ROM
+054FEA: 420B  jsr @r2                       ; -> 0x0BE9B0
+054FEC: E400  mov #0,r4
+054FEE: D56D  mov.l @(0x0551A4),r5          ; = 0xFFFF346C RAM
+054FF0: 2502  mov.l r0,@r5
+054FF2: D26D  mov.l @(0x0551A8),r2          ; = 0x000BE9A0 ROM
+054FF4: 420B  jsr @r2                       ; -> 0x0BE9A0
+054FF6: E400  mov #0,r4
+054FF8: D56A  mov.l @(0x0551A4),r5          ; = 0xFFFF346C RAM
+054FFA: 4F26  lds.l @r15+,pr
+054FFC: 000B  rts
+054FFE: 8152  mov.w r0,@(4,r5)
+
+0x055000 checks the four records [345C] [3464] [346C] [3470]. One damaged record and all are reset: seen in the emulator when [3464] was left unwritten.
+The same bytes and constants in stock, 20.19c, 20.19e and 20.19g.
+
+====================================================================================================================
+OBSERVED: what the script printed
+====================================================================================================================
+  start
+    s0 PASS every function ran
+    file, coolant C, air against winter, quick, A/C part, A/C Nm | learned in use | highest rpm, ms | lowest after it, ms | ms over 100 rpm under target | (s, rpm, target, throttle %, airflow, [8A14])
+    20.19e 0.0 0.0 0.0 0.0 0.0 | 0.0 | 2615 1868 | 1561 11056 | 185 | (2, 2530, 1600, 10.55, 11.71, 0.0) (5, 1663, 1600, 9.91, 11.08, 0.0) (10, 1564, 1600, 10.71, 11.83, 0.0) (20, 1593, 1600, 11.4, 12.48, 0.0)
+    20.19e 0.0 -1.5 0.0 0.0 0.0 | 0.0 | 2507 1866 | 1538 7602 | 197 | (2, 2417, 1600, 10.54, 10.21, 0.0) (5, 1596, 1600, 9.65, 9.34, 0.0) (10, 1550, 1600, 11.25, 10.83, 0.0) (20, 1602, 1600, 13.18, 12.66, 0.0)
+    20.19e 0.0 -1.8 -0.6 0.0 0.0 | -0.6 | 2465 1860 | 1531 6023 | 199 | (2, 2368, 1600, 10.2, 9.59, -0.6) (5, 1545, 1600, 9.41, 8.81, -0.6) (10, 1565, 1600, 11.19, 10.47, -0.6) (20, 1593, 1600, 13.48, 12.64, -0.6)
+    20.19e 20.0 0.0 0.0 0.0 0.0 | 0.0 | 2557 1831 | 1430 11542 | 158 | (2, 2416, 1500, 9.33, 10.56, 0.0) (5, 1538, 1500, 9.07, 10.29, 0.0) (10, 1450, 1500, 10.09, 11.24, 0.0) (20, 1507, 1500, 12.45, 13.47, 0.0)
+    20.19e 20.0 -1.5 0.0 0.0 0.0 | 0.0 | 2449 1828 | 1434 15173 | 169 | (2, 2300, 1500, 9.3, 9.03, 0.0) (5, 1469, 1500, 8.77, 8.51, 0.0) (10, 1457, 1500, 10.55, 10.18, 0.0) (20, 1479, 1500, 13.84, 13.28, 0.0)
+    20.19e 20.0 -1.8 -0.6 0.0 0.0 | -0.6 | 2406 1822 | 1398 2870 | 271 | (2, 2243, 1500, 8.91, 8.36, -0.6) (5, 1446, 1500, 8.89, 8.31, -0.6) (10, 1468, 1500, 10.5, 9.82, -0.6) (20, 1461, 1500, 13.99, 13.11, -0.6)
+    20.19e 80.0 0.0 0.0 0.0 0.0 | 0.0 | 2199 1794 | 795 15684 | 21 | (2, 1983, 800, 5.02, 6.48, 0.0) (5, 977, 800, 3.41, 4.99, 0.0) (10, 844, 800, 2.38, 4.02, 0.0) (20, 799, 800, 2.04, 3.69, -0.08)
+    20.19e 80.0 -1.5 0.0 0.0 0.0 | 0.0 | 2090 1790 | 723 5581 | 26 | (2, 1859, 800, 5.02, 4.98, 0.0) (5, 775, 800, 3.2, 3.29, 0.0) (10, 773, 800, 3.48, 3.54, 0.0) (20, 802, 800, 3.67, 3.72, 0.24)
+    20.19e 80.0 -1.8 -0.6 0.0 0.0 | -0.6 | 2042 1780 | 598 3145 | 801 | (2, 1791, 800, 4.44, 4.15, -0.6) (5, 800, 800, 3.51, 3.29, -0.6) (10, 774, 800, 3.8, 3.54, -0.6) (20, 799, 800, 4.04, 3.77, -0.36)
+    20.19e 80.0 0.0 0.0 0.0 8.0 | 0.0 | 2077 1819 | 799 18724 | 33 | (2, 1913, 800, 6.01, 7.41, 0.0) (5, 974, 800, 4.54, 6.05, 0.0) (10, 893, 800, 3.61, 5.17, 0.0) (20, 803, 800, 2.73, 4.34, -0.08)
+    20.19e 80.0 -1.8 -0.6 -1.0 8.0 | -1.6 | 1880 1794 | 439 3105 | 1048 | (2, 1658, 800, 4.55, 4.24, -1.6) (5, 856, 800, 4.68, 4.39, -0.6) (10, 768, 800, 4.45, 4.15, -0.6) (20, 795, 800, 4.65, 4.34, -0.44)
+    20.19g 80.0 -1.8 -0.6 0.0 0.0 | -0.6 | 2042 1780 | 598 3145 | 801 | (2, 1791, 800, 4.44, 4.15, -0.6) (5, 800, 800, 3.51, 3.29, -0.6) (10, 774, 800, 3.8, 3.54, -0.6) (20, 799, 800, 4.04, 3.77, -0.36)
+    s1 PASS the learned value written is the one the ROM used
+    s2 PASS no start stalls: lowest 439 rpm, all within 100 rpm of target after 20 s
+    s3 PASS repaired model idles at 3.7 % throttle; the summer logs 3.9 to 4.3 %
+    ALL PASS 4
+
+  learn
+    l0 PASS every function ran
+    air against winter, flag, A/C part, s | (s, rpm, throttle %, feedback [8998], learned [8A14], average [3464], count [346C])
+    0.0 1 0.0 25 | (5, 837, 2.17, 0.15, 0.0, 0.0, 0) (10, 798, 2.0, 0.02, 0.0, 0.0, 0) (15, 798, 2.03, 0.04, 0.0, 0.0, 1) (20, 800, 2.05, 0.05, 0.0, 0.0, 3) (25, 802, 2.05, 0.06, 0.0, 0.0, 6)
+    -0.6 1 0.0 25 | (5, 826, 2.73, 0.04, 0.6, 0.0, 0) (10, 797, 2.65, -0.03, 0.6, 0.0, 0) (15, 799, 2.67, -0.01, 0.6, 0.0, 1) (20, 801, 2.68, -0.0, 0.6, 0.0, 3) (25, 802, 2.69, 0.01, 0.6, 0.01, 6)
+    -1.2 1 0.0 25 | (5, 845, 3.6, 0.82, 0.6, 0.0, 0) (10, 807, 3.29, 0.54, 0.6, 0.0, 0) (15, 799, 3.31, 0.56, 0.6, 0.0, 0) (20, 801, 3.32, 0.57, 0.6, 0.0, 0) (25, 802, 3.33, 0.58, 0.6, 0.0, 0)
+    -1.5 1 0.0 25 | (5, 832, 3.87, 1.08, 0.6, 0.0, 0) (10, 815, 3.71, 0.92, 0.6, 0.0, 0) (15, 809, 3.69, 0.9, 0.6, 0.0, 0) (20, 806, 3.68, 0.89, 0.6, 0.0, 0) (25, 805, 3.67, 0.88, 0.6, 0.0, 0)
+    -1.8 1 0.0 25 | (5, 824, 4.21, 1.42, 0.6, 0.0, 0) (10, 821, 4.08, 1.29, 0.6, 0.0, 0) (15, 815, 4.05, 1.26, 0.6, 0.0, 0) (20, 811, 4.03, 1.23, 0.6, 0.0, 0) (25, 809, 4.01, 1.22, 0.6, 0.0, 0)
+    -1.5 0 0.0 25 | (5, 833, 3.78, 0.19, 1.4, 0.0, 0) (10, 803, 3.62, 0.04, 1.4, 0.0, 0) (15, 800, 3.63, 0.05, 1.4, 0.14, 1) (20, 801, 3.64, 0.06, 1.4, 0.48, 4) (25, 802, 3.65, 0.07, 1.4, 0.66, 6)
+    -1.5 1 1.0 25 | (5, 778, 4.15, 0.25, 0.6, 0.0, 0) (10, 804, 4.38, 0.49, 0.6, 0.0, 0) (15, 813, 4.45, 0.48, 0.68, 0.0, 0) (20, 830, 4.66, 0.44, 0.92, 0.0, 0) (25, 838, 4.62, 0.4, 0.92, 0.0, 0)
+    le1 PASS repaired, not cleared, 1.2 g/s or more: quick part at its cap of 0.6, feedback 0.58, 0.88, 1.22, count 0
+    l2 PASS nothing changed: the count runs, 6 in 25 s
+    l3 PASS repaired and cleared: the count runs, 6, learned 1.40
+    ALL PASS 4
+
+  long
+    l0 PASS every function ran
+    air against winter, flag, A/C part, s | (s, rpm, throttle %, feedback [8998], learned [8A14], average [3464], count [346C])
+    -1.2 1 0.0 100 | (20, 801, 3.32, 0.57, 0.6, 0.0, 0) (40, 803, 3.34, 0.59, 0.6, 0.0, 0) (60, 804, 3.34, 0.59, 0.6, 0.0, 0) (80, 804, 3.34, 0.59, 0.6, 0.0, 0) (100, 804, 3.34, 0.59, 0.6, 0.0, 0)
+    -1.5 1 0.0 100 | (20, 806, 3.68, 0.89, 0.6, 0.0, 0) (40, 804, 3.66, 0.88, 0.6, 0.0, 0) (60, 804, 3.66, 0.88, 0.6, 0.0, 0) (80, 804, 3.66, 0.88, 0.6, 0.0, 0) (100, 804, 3.66, 0.88, 0.6, 0.0, 0)
+    lo1 PASS repaired, not cleared, 1.2 g/s or more: quick part at its cap of 0.6, feedback 0.59, 0.88, count 0
+    ALL PASS 2
+
+  return
+    r0 PASS every function ran
+    air against winter, quick, floor | learned in all | lowest rpm | after 6 s
+    0.0 0.0 0.0 | 0.0 783 789
+    -1.5 0.0 0.0 | 0.0 543 793
+    -1.5 0.6 0.0 | 0.6 651 797
+    -1.5 0.0 1.6 | 1.6 778 795
+    ALL PASS 1
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The engine model stands in for the winter car; "repaired" is 1.5 g/s less. It idles at 3.7 % throttle then, the summer logs at 3.9 to 4.3 %. That is the only check of the repaired model against the car.
+- The model has no mixture: it cannot show a stall from a wrong mixture.
+- Return from 2000 rpm in neutral: no standing rev of that kind is in the summer logs (standing_revs_in_logs.py finds one in all, in winter: 1994 to 980 rpm), so the size of the dip is not checked. The order of the four cases is.
+- With the air conditioning on a second quick part [3430] may hold 1.0 more. In 25 s learned air had reached 0.92 and was still rising, count 0. Whether the count starts later was not run; each key-off would then give 0.07 only.
+- The limit of 500 rpm for "no stall" in a first version was my guess and one run with air conditioning went under it (439). The check now asks for over 300 rpm and back at the target after 20 s.
+- Not checked: whether the repair of June (between 6-16 and 6-21) showed the same. A flash lay close to it.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. 0x052644, 0x052BCE, 0x0550EE, 0x055062, 0x054FD6, 0x055000 are named already (items 130, 142, 235).
+

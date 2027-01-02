@@ -25,7 +25,7 @@ One command for everything, short answer first (item 1276):
 python3 scripts/after_a_drive.py "logs/<folder>"
 ```
 
-It starts with what means stop and look (boost over 20 psi, FBKC at −2.8, learning under 1.0, lean under load, duty off under boost, coolant over 225 °F; item 1292). Then it runs the scripts below and looks at the warm idle. Log with the `logs/logcfg.txt` of item 1277: it now has the air conditioning, throttle-closed, neutral and clutch switches, at the same speed.
+It starts with what means stop and look (boost over 20 psi, FBKC at −2.8, learning under 1.0, lean under load, duty off under boost, coolant over 225 °F; item 1292). A line "fault modes" says whether a stored code was changing the engine (item 1723). Then it runs the scripts below and looks at the warm idle. Log with the `logs/logcfg.txt` of item 1277: it now has the air conditioning, throttle-closed, neutral and clutch switches, at the same speed.
 
 ```bash
 python3 scripts/check_19g.py "logs/<folder>"
@@ -37,7 +37,7 @@ It says which file is in the car, whether each edit shows, and how often it knoc
 python3 scripts/knock_or_noise.py "logs/<folder>"
 ```
 
-It says whether knock in the first second after a press is real or a threshold that sank in the fuel cut (item 1209). It needs about an hour of mixed driving with `logs/logcfg.txt` as it is. `scripts/which_cylinder.py` reads the same logs and names the cylinder behind each knock (item 1221).
+It says whether knock in the first second after a press is real or a threshold that sank in the fuel cut (item 1209). It needs about an hour of mixed driving with `logs/logcfg.txt` as it is. `scripts/which_cylinder.py` reads the same logs and names the cylinder behind each knock (item 1221), and `scripts/loud_cylinder.py` says whether one cylinder is loud all the time, which FBKC does not show (item 1790).
 
 **Warm idle to compare with** (20.19e, air conditioning off, 41 minutes, item 1263): timing 11.9 degrees, airflow 3.8 g/s, plate 2.0 %, AFL +1.6 %. Airflow over 4.75 g/s at a warm idle means the air conditioning is on (item 1258); the fuel trim is then about 5 to 7 % lower, which is normal. The new airflow curve of 20.19g does not change anything at idle, so these should read the same.
 

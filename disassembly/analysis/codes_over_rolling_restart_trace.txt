@@ -1,0 +1,57 @@
+====================================================================================================================
+KEY OFF AND ON WHILE ROLLING: WHAT HAPPENS TO THE TROUBLE CODES OF THAT DRIVE  (plan row 1920, item 1793, 2027-01-02)
+====================================================================================================================
+Image: rom/AE5L600L 20g rev 20.19c.bin; the code table is the same in stock and 20.19e (item 349).  Script: scripts/trace/codes_over_rolling_restart.py.
+Builds on: item 1760 (branch key-off-on-while-rolling-2027-01-02), items 269, 349 (code_storing_trace.txt).
+
+ANSWER
+  A1  The codes survive.  A code stored at its first failure stays stored, and the lamp stays on [R1].                     observed (emulation)
+  A2  The restart counts as a new drive.  Event 3 (0x05ADF4) runs the key-off code routine 0x09ED4C before it stops.      observed (bytes)
+      A code that needs two drives is stored when it fails once before and once after the restart [R2].                   observed (emulation)
+      A passed test between the two starts the count again [R5].                                                          observed (emulation)
+  A3  After a repair the lamp goes out with the third restart in which the test passed [R3], as with three drives.         observed (emulation)
+  A4  A reset without the key-off routine, by the watchdog in the middle of a drive, keeps stored codes too, but forgets
+      a first failure of a two-drive code [R2b].                                                                          observed (emulation)
+  A5  The same holds for any key-off of more than about 0.2 s, parked or rolling: it is the same routine.                  inferred
+
+--- event 3: key-off routine first, then the endless loop that ends in the reset ---
+05ADF4: 4F22  sts.l pr,@-r15
+05ADF6: D215  mov.l @(0x05AE4C),r2          ; = 0x0005CC9A ROM
+05ADF8: 420B  jsr @r2                       ; -> 0x05CC9A
+05ADFA: 0009  nop
+05ADFC: 620C  extu.b r0,r2
+05ADFE: D614  mov.l @(0x05AE50),r6          ; = 0xFFFFAF60 RAM
+05AE00: 2228  tst r2,r2
+05AE02: 8F06  bf/s 0x05AE12
+05AE04: 6560  mov.b @r6,r5
+05AE06: 605C  extu.b r5,r0
+05AE08: 885A  cmp/eq #90,r0
+05AE0A: 8902  bt 0x05AE12
+05AE0C: D211  mov.l @(0x05AE54),r2          ; = 0x0009ED4C ROM
+05AE0E: 420B  jsr @r2                       ; -> 0x09ED4C
+05AE10: 0009  nop
+05AE12: D211  mov.l @(0x05AE58),r2          ; = 0x0000FBA4 ROM
+05AE14: 422B  jmp @r2                       ; -> 0x00FBA4
+05AE16: 4F26  lds.l @r15+,pr
+
+RUN
+letters: N failed in this drive, p failed in the last one (kept), S stored, * lamp on
+   1R  NS* > pS*  (87 codes)
+   1r  NS* > S*  (87 codes)
+   2R  N > p > NpS*  (40 codes)
+   2r  N > - > N  (40 codes)
+   2c  N > N  (40 codes)
+   2g  N > p > p > - > N  (40 codes)
+   3   NS* > pS* > pS* > S* > S* > S* > S* > S > S  (12 codes)
+   3c  NS* > NS* > NS* > NS* > NS* > NS*  (12 codes)
+R1 PASS 87 codes stored at the first failure: still stored, lamp still on after the restart, with and without the key-off routine
+R2 PASS 40 codes that need two drives: failure, restart, failure = stored with the lamp: the restart counts as a new drive
+R2b PASS without the key-off routine the first failure is forgotten
+R4 PASS control: two failures without a restart store nothing
+R5 PASS a pass between the two starts the count again
+R3 PASS lamp after a repair goes out after [3] restarts with a passed test (step [7]); without a restart it stays on: True
+ALL PASS 6
+
+NOT COVERED
+  0x09ED4C also posts event 6, a later save.  The endless loop comes before anybody can answer it.  What that save would have added was not looked at;
+  the code bits and their copies are written by 0x09FA72 and 0x09F90A before it.

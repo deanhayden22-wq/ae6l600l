@@ -38,6 +38,8 @@ and 5000 rpm, overrun. Airflow, pressure and rpm are held, so the answer of the 
 Move both numbers of an on/off pair by the same amount. If only one is moved past the other, the gap is gone and one of the two does nothing: for the rev limit a resume above the cut is
 ignored and fuel goes off and on at the cut; for "Feedback Correction Minimum Load" and "TD Activation Thresholds" the lower number decides. If they are moved apart, the gap grows.
 
+Knock windows (items 1600, 1729): at the bottom ends (rpm of Feedback, rpm and load of Rough and Fine Correction) the upper number decides. At the top ends, and in "Feedback Correction Minimum Load", the lower one does.
+
 ## Nothing moves in these states
 
 These act only in other moments (rev limit, knock, tip-in, boost error, transitions, cold engine, failures) or not at all; see [tables-without-effect.md](tables-without-effect.md).

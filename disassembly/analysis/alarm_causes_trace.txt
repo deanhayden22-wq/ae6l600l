@@ -1,0 +1,63 @@
+====================================================================================================================
+WHAT CAUSED THE LEAN MOMENTS AND THE DEEP KNOCK STEPS SINCE 20.18A?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 106 rows 1300 and 1301, corrections item 1300)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19e, 20.19f
+Method         : All logs of 20.18a to 20.19f. Each lean moment of scripts/alarms.py against the command 0.24 s earlier, against calm driving at the same airflow volts and rpm, and airflow against calm driving at the same pressure and rpm. Deep knocks against single knocks.
+Builds on      : items 522, 1228, 1237, 1238, 1292
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (rows 1300 and 1301): What caused the lean moments and the deep knock steps since 20.18a?
+
+LEAN (row 1300), 8 moments:
+  1. FIVE COME WITH A FAST LOAD RISE OR A SECOND PRESS: 7-15, 8-14 at 9706 s, 8-22 twice, 8-8. The command drops at once, the wideband answers about 0.24 s later. With that delay taken out only one of the five (8-22 at 1430 s) still lasts 0.4 s. The rest of the gap is the known lean moment of a load rise (items 1237, 1238).
+  2. THREE COME WITH LOAD HELD: 7-17 (2364 rpm, 1.0 lean), 7-19 (3681 rpm, 17.8 psi, 1.1 lean), 8-14 at 10023 s (1.2 lean, a hard pull in a low gear, engine speed climbing fast).
+     Not a fuel cut (none in the second before, by the rule of the alarm). Not the map cell or the airflow curve: calm driving at the same volts and rpm reads within 0.12 of the command.
+     Airflow agrees with pressure within 1 % in the first two; it reads 5 % high in the third, which would make it rich, not lean.
+     SO THEIR CAUSE IS NOT FOUND. What is left is fuel delivery or the wideband itself; the logs hold no fuel pressure, so neither can be shown.
+  3. Load rises as large happened 590 times; 3 brought an alarm.
+KNOCK (row 1301), 13 deep ones against 111 single ones:
+  4. WHAT THEY SHARE: a second knock soon after the first. In 10 of 13 it follows within 2.5 engine cycles, in 11 of 13 within 0.2 s, where chance gives about 1. That fits one cylinder knocking again on its next turn, as item 522 showed for 8-14. The log does not name the cylinder, so this is inferred.
+  5. LOW ENGINE SPEED: middle 2310 rpm against 3106 for single knocks (chance under 0.1 %). Under 1900 rpm 5 of 13 knocks go deep, over 2600 rpm 5 of 90.
+  6. NOT SHOWN TO DIFFER: load, load rise, intake air, coolant, time since a press. The mixture reads 0.8 lean of the command against 0.0; with seven things compared, a chance of 4 % proves nothing.
+LIMITS: single knocks are found at all only from load 1.0 or so (item 1206). Rows are 0.04 s apart, about one engine cycle, so the cycle counts are rough.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/alarm_causes.py)
+====================================================================================================================
+         7-15 20.18a log0006 at 46326 s: 1.8 lean at 4467 rpm, load 3.02 (+0.64 since 0.4 s before), 3.94 V, press 1.6 s and closed pedal 2.3 s before, coolant 135 F; with the delay out 0.36 s over 0.7, worst 1.2; calm driving there -0.09 (6 rows); airflow reading against calm driving at that pressure and rpm +nan % (2 rows)
+         7-17 2 20.18a log0003 at 9535 s: 1.0 lean at 2364 rpm, load 1.32 (+0.05 since 0.4 s before), 2.64 V, press 24.4 s and closed pedal 24.9 s before, coolant 183 F; with the delay out 0.32 s over 0.7, worst 1.0; calm driving there -0.03 (669 rows); airflow reading against calm driving at that pressure and rpm -1 % (119 rows)
+         7-19 20.19 log0014 at 28469 s: 1.1 lean at 3681 rpm, load 2.93 (+0.06 since 0.4 s before), 3.70 V, press 4.2 s and closed pedal 4.7 s before, coolant 185 F; with the delay out 0.48 s over 0.7, worst 1.1; calm driving there +0.12 (70 rows); airflow reading against calm driving at that pressure and rpm +1 % (10 rows)
+         8-14 weekend 20.19c log0006 at 9706 s: 1.7 lean at 3372 rpm, load 1.60 (-0.58 since 0.4 s before), 3.06 V, press 0.0 s and closed pedal 7.1 s before, coolant 178 F; with the delay out 0.12 s over 0.7, worst 1.0; calm driving there -0.18 (262 rows); airflow reading against calm driving at that pressure and rpm +0 % (343 rows)
+         8-14 weekend 20.19c log0006 at 10023 s: 1.2 lean at 4116 rpm, load 1.32 (+0.02 since 0.4 s before), 3.08 V, press 0.4 s and closed pedal 2.3 s before, coolant 190 F; with the delay out 0.48 s over 0.7, worst 1.2; calm driving there -0.02 (132 rows); airflow reading against calm driving at that pressure and rpm +5 % (46 rows)
+         8-22 20.19c log0002 at 1430 s: 2.1 lean at 4638 rpm, load 3.26 (+1.41 since 0.4 s before), 4.06 V, press 0.1 s and closed pedal 1.4 s before, coolant 176 F; with the delay out 0.56 s over 0.7, worst 1.6; calm driving there +nan (0 rows); airflow reading against calm driving at that pressure and rpm +nan % (1 rows)
+         8-22 20.19c log0002 at 1555 s: 1.2 lean at 4030 rpm, load 1.83 (+0.44 since 0.4 s before), 3.24 V, press 1.1 s and closed pedal 1.9 s before, coolant 178 F; with the delay out 0.16 s over 0.7, worst 0.9; calm driving there -0.71 (26 rows); airflow reading against calm driving at that pressure and rpm +nan % (5 rows)
+         8-8 20.19c log0001 at 114 s: 2.8 lean at 3878 rpm, load 1.38 (+0.64 since 0.4 s before), 3.04 V, press 0.0 s and closed pedal 4.8 s before, coolant 165 F; with the delay out 0.28 s over 0.7, worst 2.9; calm driving there -0.08 (231 rows); airflow reading against calm driving at that pressure and rpm -7 % (76 rows)
+    L1 PASS 4 of 8 while load rose by 0.25 and more; 3 of 8 still last 0.4 s with the delay taken out
+    L2 PASS 590 rises of 0.5 and more in 0.4 s to load 1.3 and more, 3 with an alarm
+         11-28 20.19e log0004 at 234882 s: 2754 rpm, load 1.09, rise -0.03, lean of command -0.5, air 61 F, press 1.1 s before; steps to -2.8 , second after 0.16 s = 3.7 cycles
+         11-28 20.19e log0004 at 235424 s: 1700 rpm, load 1.05, rise +0.10, lean of command +0.8, air 86 F, press 0.9 s before; steps to -2.8 , second after 0.08 s = 1.1 cycles
+         12-9 20.19e log0001 at 2055 s: 3338 rpm, load 0.96, rise -0.01, lean of command -1.0, air 39 F, press 30.0 s before; steps to -4.2 , second after 0.48 s = 13.4 cycles
+         12-9 20.19e log0002 at 14527 s: 2310 rpm, load 1.02, rise -0.03, lean of command +0.6, air 52 F, press 9.4 s before; steps to -2.8 , second after 0.12 s = 2.3 cycles
+         12-9 20.19e log0004 at 91403 s: 1720 rpm, load 1.18, rise +0.04, lean of command +1.6, air 70 F, press 1.3 s before; steps to -2.8 , second after 0.08 s = 1.1 cycles
+         12-9 20.19e log0005 at 95946 s: 3372 rpm, load 0.93, rise -0.01, lean of command -0.0, air 54 F, press 30.0 s before; steps to -2.8 , second after 0.04 s = 1.1 cycles
+         12-9 20.19e log0008 at 162488 s: 2183 rpm, load 1.02, rise -0.09, lean of command +1.8, air 54 F, press 2.0 s before; steps to -2.8 , second after 0.04 s = 0.7 cycles
+         12-9 20.19e log0011 at 285053 s: 2810 rpm, load 1.11, rise +0.39, lean of command +0.8, air 41 F, press 0.0 s before; steps to -2.8 , second after 0.08 s = 1.9 cycles
+         7-17 20.18a log0002 at 15131 s: 2543 rpm, load 1.36, rise -0.05, lean of command -0.0, air 93 F, press 0.2 s before; steps to -2.8 , second after 0.36 s = 7.6 cycles
+         7-17 20.18a log0004 at 27098 s: 1674 rpm, load 1.10, rise +0.37, lean of command +1.1, air 99 F, press 0.0 s before; steps to -4.2 , second after 0.08 s = 1.1 cycles
+         7-19 20.19 log0012 at 5150 s: 1630 rpm, load 1.11, rise -0.02, lean of command +0.9, air 90 F, press 1.3 s before; steps to -2.8 , second after 0.16 s = 2.2 cycles
+         8-14 weekend 20.19c log0005 at 1730 s: 3151 rpm, load 1.49, rise +0.04, lean of command -0.0, air 79 F, press 30.0 s before; steps to -4.2 , second after 0.04 s = 1.1 cycles
+         8-2 20.19c log0006 at 108004 s: 1779 rpm, load 1.01, rise +0.04, lean of command +1.1, air 127 F, press 0.9 s before; steps to -2.8 , second after 0.08 s = 1.2 cycles
+    K1 PASS 13 deep and 111 single knocks in 4.6 hours at load 0.9 and more; second step within 2.5 cycles in 10 of 13
+    K2 PASS rpm 2310.25 deep, 3105.75 single, chance 0 %; load 1.09 deep, 1.12 single, chance 28 %; rise -0.01 deep, 0.04 single, chance 39 %; lean of command 0.83 deep, 0.00 single, chance 4 %; intake air 69.80 deep, 84.20 single, chance 27 %; coolant 176.00 deep, 181.40 single, chance 6 %; seconds since a press 1.28 deep, 5.80 single, chance 15 %
+         deep by rpm: 1000 to 1900: 5 of 13, 1900 to 2600: 3 of 21, 2600 to 3600: 5 of 80, 3600 to 7000: 0 of 10; by load: 0 to 1.2: 11 of 78, 1.2 to 1.6: 2 of 33, 1.6 to 2.2: 0 of 5, 2.2 to 5: 0 of 8
+    K3 PASS second steps within 0.2 s: 11; at the highest rate seen in rising load (2.4 a minute, item 1228) chance gives 1.0
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+    none: logs and pages only

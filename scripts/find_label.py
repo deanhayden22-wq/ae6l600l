@@ -39,6 +39,7 @@ def log_lines(r, forms):
     t = {'f32': ['isfloat = 1'], 'long': ['isfloat = 1'], '4 bytes': ['isfloat = 1'], 'u16': ['databits = 16'], '2 bytes': ['databits = 16'], 'u16 pair': ['databits = 16'], 'u8': [], 'u8 pair': []}.get(f)
     if t is None: return [f'; {r["address"]} {r["name"]}: width not known, left out']
     note = '  (copied as four bytes: float or whole number)' if f in ('long', '4 bytes') else '  (kept value)' if 'pair' in f else ''
+    if r['comment'][:2] in ('s8', 's1'): note += f'  (SIGNED: a logged number over {127 if "u8" in f else 32767} means that number less {256 if "u8" in f else 65536})'
     return [f'; {r["comment"][:110]}{note}', f'paramname = {r["name"][:24]}', f'paramid = 0xFF{a:04X}'] + t + ['scalingrpn = x', '']
 
 

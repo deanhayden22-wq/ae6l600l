@@ -1,0 +1,146 @@
+====================================================================================================================
+WHICH RAM CELLS CAN GO BELOW ZERO: 18 THAT THE CODE READS AS SIGNED (16 OF THEM IN THE THROTTLE MOTOR CONTROL) AND 16 KEPT CAM VALUES
+====================================================================================================================
+Date           : 2027-01-02 (Batch 82 row 1603)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Method         : every load of one or two bytes in every routine followed to its first deciding use, and every routine run on random states;
+                 scripts/trace/signed_cells.py (5 checks, all PASS, 25 s).
+Builds on      : items 889 (width of each cell), 139, 803, 804 (throttle motor control), 140 (cam monitors).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1603): which byte and 16-bit cells can go negative, so that the logger needs a signed type?
+
+  WHY THE LOAD ITSELF SAYS NOTHING   mov.b and mov.w always extend the sign.  The next use tells: extu or an unsigned compare = unsigned;
+  a signed compare, a 32-bit product or a straight turn into a float = signed.
+
+  OBSERVED [S1]   6748 cells of one or two bytes are loaded somewhere.  3815 are used as unsigned, 2902 only in ways where the sign does not
+  matter (0 or 1 flags, copies, counters, equal tests), 33 have a signed use.
+  Of the 33, 18 hold a number that may be below 0:
+     throttle motor control (16 bit)   [8D14] target less measured plate      [8D16] plate looked ahead       [8D18] [8D1A] plate filter, this pass and last
+                                       [8D1C] motor error                     [8D28] P part                   [8D2A] error for the integrator
+                                       [8D2C] target change                   [8D30] extra duty, new target   [8D32] integral plus kick
+                                       [8D34] I part                          [8D36] friction, always 0       [8D38] sum of the parts
+                                       [8D3A] motor command                   [8D48] integrator (kept with its inverse)     [8D56] target change, last pass
+     bytes                             [5E7E] byte 6 of frame 0x420, from an automatic gearbox     [8F08] extra fuel asked by a scan tool, 0 to 20
+  The other 15 are positive in use: seven gains and a kick size of the same motor control, three timer cells where a 16-bit difference is cut to
+  16 bits again, four spare timers, and the first address byte of a log request (tested for FF).
+
+  SEEN BELOW 0 [S2]   Nine of the 18 took a negative number while the routines ran on random states.  The other nine are inferred from their use.
+
+  KEPT CAM VALUES [S3]   16 more cells, [30E4]..[3100] and [3114]..[3130] in steps of 4, hold sums and limits of the cam follow test.  The code
+  only copies them, so the search has no word on them.  The routine that fills them clips to -32768..32767 before it stores, and was run with a
+  sum of -1000 and a limit of -5300: it keeps 63536 and 54936, which are -2000 and -10600.  So "ahead" sums need the signed reading.
+
+  THE LOG LISTS [S4]   None of the 100 RAM channels in logs/logcfg*.txt and the car-log list is a signed cell.  Nothing to change there.
+
+  IF ONE IS LOGGED   Read as unsigned, a number over 32767 means that number less 65536 (a byte over 127: less 256).  For the throttle motor no RAM
+  address is needed: id 0x0FA sends the duty [8D4C] with its sign, raw x 0.78 - 100 (item 400).
+
+NOT COVERED   A load through an address that neither the registers nor the runs gave.  Four-byte whole numbers.  Whether the plate filter and the
+looked-ahead plate ever go below 0 on the car: their counts are positive at any plate opening over a small margin (inferred).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+==== 0x056FB0 (first part) ====  target count less plate count, clamped to -32768..32767 by the signed clamp 0x0BDD5A
+056FB0: 4F22  sts.l pr,@-r15
+056FB2: 4F13  stc.l gbr,@-r15
+056FB4: D064  mov.l @(0x057148),r0          ; = 0xFFFF8D14 RAM
+056FB6: 401E  ldc r0,gbr                    ; GBR = 0xFFFF8D14
+056FB8: B0EC  bsr 0x057194
+056FBA: 0009  nop
+056FBC: C514  mov.w @(40,gbr),r0            ; gbr+40 = 0xFFFF8D3C
+056FBE: 640D  extu.w r0,r4
+056FC0: C501  mov.w @(2,gbr),r0             ; gbr+2 = 0xFFFF8D16
+056FC2: 3408  sub r0,r4
+056FC4: D15B  mov.l @(0x057134),r1          ; = 0x000BDD5A ROM
+056FC6: E680  mov #-128,r6
+056FC8: 9537  mov.w @(0x05703A),r5          ; = 0x7FFF (32767)
+056FCA: 410B  jsr @r1                       ; -> 0x0BDD5A
+056FCC: 4618  shll8 r6
+056FCE: C104  mov.w r0,@(8,gbr)             ; gbr+8 = 0xFFFF8D1C
+056FD0: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF8D14
+056FD2: 6403  mov r0,r4
+056FD4: D25F  mov.l @(0x057154),r2          ; = 0x000BDD88 ROM
+056FD6: 420B  jsr @r2                       ; -> 0x0BDD88
+056FD8: E500  mov #0,r5
+
+==== 0x0573A2 (first part) ====  [8D30] := minus [8D2E] when the target change [8D2C] is not above 0
+0573A2: 4F22  sts.l pr,@-r15
+0573A4: D11F  mov.l @(0x057424),r1          ; = 0xFFFF8D2C RAM
+0573A6: 6211  mov.w @r1,r2
+0573A8: 4215  cmp/pl r2
+0573AA: 8D07  bt/s 0x0573BC
+0573AC: 8511  mov.w @(2,r1),r0
+0573AE: 640B  neg r0,r4
+0573B0: D206  mov.l @(0x0573CC),r2          ; = 0x000BDD5A ROM
+0573B2: E680  mov #-128,r6
+0573B4: 9508  mov.w @(0x0573C8),r5          ; = 0x7FFF (32767)
+0573B6: 420B  jsr @r2                       ; -> 0x0BDD5A
+
+==== 0x05721E (part) ====  the gains are compared as signed numbers but come from tables less 0x8000: 704 to 768 and 960 to 1280
+057238: C123  mov.w r0,@(70,gbr)            ; gbr+70 = 0xFFFF8D5A
+05723A: C523  mov.w @(70,gbr),r0            ; gbr+70 = 0xFFFF8D5A
+05723C: D471  mov.l @(0x057404),r4          ; = 0x000AE850 DESC
+05723E: D172  mov.l @(0x057408),r1          ; = 0x000BE8C4 ROM
+057240: 410B  jsr @r1                       ; -> 0x0BE8C4
+057242: 650D  extu.w r0,r5
+057244: DE65  mov.l @(0x0573DC),r14         ; = 0x00008000 ROM
+057246: 600F  exts.w r0,r0
+057248: 30E8  sub r14,r0
+05724A: C105  mov.w r0,@(10,gbr)            ; gbr+10 = 0xFFFF8D1E
+05724C: C523  mov.w @(70,gbr),r0            ; gbr+70 = 0xFFFF8D5A
+05724E: D46F  mov.l @(0x05740C),r4          ; = 0x000AE85C DESC
+057250: D16D  mov.l @(0x057408),r1          ; = 0x000BE8C4 ROM
+057252: 410B  jsr @r1                       ; -> 0x0BE8C4
+057254: 650D  extu.w r0,r5
+057256: 600F  exts.w r0,r0
+057258: 30E8  sub r14,r0
+05725A: C106  mov.w r0,@(12,gbr)            ; gbr+12 = 0xFFFF8D20
+05725C: C505  mov.w @(10,gbr),r0            ; gbr+10 = 0xFFFF8D1E
+05725E: 6D03  mov r0,r13
+057260: C507  mov.w @(14,gbr),r0            ; gbr+14 = 0xFFFF8D22
+057262: 3D07  cmp/gt r0,r13
+057264: 8B02  bf 0x05726C
+057266: C505  mov.w @(10,gbr),r0            ; gbr+10 = 0xFFFF8D1E
+057268: 2F02  mov.l r0,@r15
+05726A: C107  mov.w r0,@(14,gbr)            ; gbr+14 = 0xFFFF8D22
+05726C: C506  mov.w @(12,gbr),r0            ; gbr+12 = 0xFFFF8D20
+05726E: 6D03  mov r0,r13
+057270: C508  mov.w @(16,gbr),r0            ; gbr+16 = 0xFFFF8D24
+057272: 3D03  cmp/ge r0,r13
+057274: 8902  bt 0x05727C
+
+==== 0x090BE0 (part) ====  the kept limit: half-scale division, clip, cut to 16 bits
+090CDE: 52D7  mov.l @(28,r13),r2
+090CE0: F828  fmov.s @r2,fr8
+090CE2: F843  fdiv fr4,fr8
+090CE4: F585  fcmp/gt fr8,fr5
+090CE6: 8D02  bt/s 0x090CEE
+090CE8: 065A  sts fpul,r6
+090CEA: A00A  bra 0x090D02
+090CEC: F65C  fmov fr5,fr6
+090CEE: 52D7  mov.l @(28,r13),r2
+090CF0: F828  fmov.s @r2,fr8
+090CF2: F843  fdiv fr4,fr8
+090CF4: C728  mova @(0x090D98),r0           ; -> 0x090D98: long 0xC7000000 f32 -32768
+090CF6: F608  fmov.s @r0,fr6
+090CF8: F865  fcmp/gt fr6,fr8
+090CFA: 8B02  bf 0x090D02
+090CFC: 52D7  mov.l @(28,r13),r2
+090CFE: F628  fmov.s @r2,fr6
+090D00: F643  fdiv fr4,fr6
+090D02: F63D  ftrc fr6,fpul
+090D04: 025A  sts fpul,r2
+090D06: 622D  extu.w r2,r2
+090D08: 2F26  mov.l r2,@-r15
+090D0A: 57DF  mov.l @(60,r13),r7
+090D0C: 55DD  mov.l @(52,r13),r5
+090D0E: E044  mov #68,r0
+090D10: D122  mov.l @(0x090D9C),r1          ; = 0x00058318 ROM
+090D12: 410B  jsr @r1                       ; -> 0x058318
+090D14: 04DE  mov.l @(r0,r13),r4
+090D16: 7F04  add #4,r15

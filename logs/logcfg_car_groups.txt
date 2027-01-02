@@ -22,7 +22,7 @@ paramid = 0xFF8360
 isfloat = 1
 scalingrpn = x
 
-;---------------- B1. Normal mixed drive with lifts and shifts (12 bytes) ----------------
+;---------------- B1. Normal mixed drive with lifts and shifts (13 bytes) ----------------
 paramname = CL_tgt
 paramid = 0xFF77C8
 isfloat = 1
@@ -36,6 +36,10 @@ scalingrpn = x
 paramname = TipAmt
 paramid = 0xFF7C3C
 isfloat = 1
+scalingrpn = x
+
+paramname = CodeLamp
+paramid = 0xFFAD44
 scalingrpn = x
 
 ;---------------- B2. Normal mixed drive: load, engine speed and torque the maps use (9 bytes) ----------------

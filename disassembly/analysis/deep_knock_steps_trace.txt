@@ -1,0 +1,53 @@
+====================================================================================================================
+WHAT DID THE DEEP KNOCK STEPS SINCE 20.18A HAVE IN COMMON?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 106 row 1301, corrections item 1301)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Method         : every FBKC step at load 0.8 and more in the logs of 20.18a to 20.19f, split into deep (-2.8 or lower within a second) and single (-1.4), compared in the same logs. No ROM code was decoded for this row.
+Builds on      : items 961, 974, 1205, 1212, 1292
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+MOSTLY ONE MOMENT: LOW SPEED, JUST AFTER THE PEDAL LEFT CLOSED. NOT ONE TABLE CELL.
+  1. NINE OF 13 came within 2.5 s of the pedal leaving closed (after a gear change or when pulling away), single steps 34 of 112. Seven of 13 were under 25 mph, single steps 17 of 112.
+  2. THEY ARE QUICK DOUBLES: 11 of 13 reached -2.8 within 0.16 s of the first fall, so two or three firings in short order were flagged. They are not a slow build-up.
+  3. THREE WERE ON THE HIGHWAY (80 to 86 mph, pedal held for 30 s and more): 12-9 twice, 8-14 once. One more was at 37 mph with 145 F coolant.
+  4. A COLD ENGINE STANDS OUT: 4 of 13 had coolant under 165 F against 3 of 112 single steps. Four events only.
+  5. NOT IN COMMON: load rise (4 of 13 against 47 of 112), load itself (1.09 against 1.12 in the middle), cam (13.0 against 12.5). The mixture over the command is higher (+0.7 against +0.1), but so soon after the pedal the wideband is late (item 1300), so this says little.
+  6. DAYS: 12-9 has 6 of 13 in 24 % of the loaded time; chance gives a day that busy in 6 %, before allowing for having picked the busiest. Not a bad day proven.
+LIMIT: 13 events and nine comparisons. Only the low speed and the cold engine would stay under 5 in 100 after allowing for nine tries, highway just misses. Real knock and noise cannot be told apart from these logs; KnkSig, KnkThr and KnkCnt1..4 of logs/logcfg.txt would (item 1209).
+
+====================================================================================================================
+OBSERVED: what the check scripts printed
+====================================================================================================================
+--- scripts/trace/deep_knock_steps.py
+         11-28 20.19e log0004 234882.1 s: -2.80 after 0.16 s from 0.00; after the pedal left closed; 1.4 s after closed; 2754 rpm, 33 mph, load 1.09 (+0.00 in 0.6 s), -0.3 AFR over command, air 61 F, coolant 181 F, cam 13
+         11-28 20.19e log0004 235424.0 s: -2.80 after 0.08 s from 0.00; after the pedal left closed; 1.5 s after closed; 1700 rpm, 9 mph, load 1.05 (+0.12 in 0.6 s), +0.5 AFR over command, air 86 F, coolant 187 F, cam 12
+         12-9 20.19e log0001 2054.8 s: -4.20 after 0.48 s from 0.00; highway, over 55 mph; 66.3 s after closed; 3338 rpm, 84 mph, load 0.96 (+0.01 in 0.6 s), -1.2 AFR over command, air 39 F, coolant 178 F, cam 14
+         12-9 20.19e log0002 14527.2 s: -2.80 after 0.12 s from 0.00; other; 9.7 s after closed; 2310 rpm, 37 mph, load 1.02 (+0.01 in 0.6 s), +0.8 AFR over command, air 52 F, coolant 145 F, cam 14
+         12-9 20.19e log0004 91402.8 s: -2.80 after 0.08 s from 0.00; pulling away, under 25 mph; 2.1 s after closed; 1720 rpm, 21 mph, load 1.18 (+0.04 in 0.6 s), +1.3 AFR over command, air 70 F, coolant 183 F, cam 13
+         12-9 20.19e log0005 95946.0 s: -2.80 after 0.04 s from 0.00; highway, over 55 mph; 99.0 s after closed; 3372 rpm, 86 mph, load 0.93 (+0.01 in 0.6 s), +0.1 AFR over command, air 54 F, coolant 176 F, cam 14
+         12-9 20.19e log0008 162488.2 s: -2.80 after 0.04 s from 0.00; pulling away, under 25 mph; 2.4 s after closed; 2183 rpm, 12 mph, load 1.02 (+0.05 in 0.6 s), +1.5 AFR over command, air 54 F, coolant 176 F, cam 14
+         12-9 20.19e log0011 285052.7 s: -2.80 after 0.08 s from 0.00; after the pedal left closed; 0.7 s after closed; 2810 rpm, 45 mph, load 1.11 (+0.89 in 0.6 s), +1.8 AFR over command, air 41 F, coolant 144 F, cam 16
+         7-17 20.18a log0002 15131.4 s: -2.80 after 0.36 s from 0.00; after the pedal left closed; 0.8 s after closed; 2543 rpm, 25 mph, load 1.36 (+0.05 in 0.6 s), +0.5 AFR over command, air 93 F, coolant 199 F, cam 13
+         7-17 20.18a log0004 27098.2 s: -4.20 after 0.08 s from 0.00; after the pedal left closed; 0.7 s after closed; 1674 rpm, 16 mph, load 1.10 (+0.70 in 0.6 s), +1.0 AFR over command, air 99 F, coolant 162 F, cam 11
+         7-19 20.19 log0012 5150.3 s: -2.80 after 0.16 s from 0.00; pulling away, under 25 mph; 1.7 s after closed; 1630 rpm, 4 mph, load 1.11 (+0.29 in 0.6 s), +0.7 AFR over command, air 90 F, coolant 160 F, cam 11
+         8-14 weekend 20.19c log0005 1730.4 s: -4.20 after 0.04 s from 0.00; highway, over 55 mph; 30.8 s after closed; 3151 rpm, 80 mph, load 1.49 (+0.05 in 0.6 s), +0.1 AFR over command, air 79 F, coolant 176 F, cam 19
+         8-2 20.19c log0006 108003.9 s: -2.80 after 0.08 s from 0.00; after the pedal left closed; 1.2 s after closed; 1779 rpm, 17 mph, load 1.01 (+0.05 in 0.6 s), +1.1 AFR over command, air 127 F, coolant 185 F, cam 13
+    D1 PASS 13 deep and 112 single steps at load 0.8 and more; alarms.py has 13
+    D2 PASS seconds from first fall to -2.8: 0.04, 0.04, 0.04, 0.08, 0.08, 0.08, 0.08, 0.08, 0.12, 0.16, 0.16, 0.36, 0.48
+         after the pedal left closed: deep 6 of 13, single 20 of 112, luck 0.0280
+         the pedal left closed 2.5 s ago or less: deep 9 of 13, single 34 of 112, luck 0.0106
+         under 25 mph: deep 7 of 13, single 17 of 112, luck 0.0033
+         highway: deep 3 of 13, single 71 of 112, luck 0.0070
+         load up 0.1 and more in 0.6 s: deep 4 of 13, single 47 of 112, luck 0.5571
+         0.5 AFR or more lean: deep 9 of 13, single 38 of 112, luck 0.0171
+         air under 60 F: deep 5 of 13, single 17 of 112, luck 0.0523
+         coolant under 165 F: deep 4 of 13, single 3 of 112, luck 0.0021
+         under 2500 rpm: deep 7 of 13, single 23 of 112, luck 0.0141
+         middle values, deep / single: rpm 2310.25 / 3110.88, load 1.09 / 1.12, rise 0.05 / 0.07, lean 0.68 / 0.07, iat 69.80 / 83.30, cam 13.00 / 12.50, since 1.68 / 7.26, pedal 20.78 / 22.75
+    D3 PASS table above
+         per day, deep / single / minutes at load 1.0 and more: 11-20 20.19c 0 / 1 / 5; 11-24 20.19e 0 / 1 / 1; 11-28 20.19e 2 / 2 / 2; 12-31 20.19f 0 / 0 / 7; 12-9 20.19e 6 / 20 / 39; 5-10 20.11 0 / 0 / 0; 5-11 20.11 0 / 0 / 0; 5-17 20.12 0 / 0 / 0; 5-22 20.13 0 / 0 / 0; 5-23 20.14 0 / 0 / 0; 7-15 20.18a 0 / 2 / 2; 7-16 20.18a 0 / 2 / 2; 7-17 2 20.18a 0 / 5 / 8; 7-17 20.18a 2 / 7 / 9; 7-18 20.18a 0 / 28 / 30; 7-19 20.19 1 / 22 / 29; 7-26 20.19b 0 / 2 / 2; 7-29 20.19c 0 / 1 / 1; 8-14 weekend 20.19c 1 / 11 / 10; 8-2 20.19c 1 / 0 / 9; 8-22 20.19c 0 / 0 / 2; 8-4 2 20.19c 0 / 1 / 3; 8-4 20.19c 0 / 1 / 2; 8-8 20.19c 0 / 6 / 2
+    D4 PASS 166 minutes at load 1.0 and more; busiest day 12-9 20.19e: 6 of 13 in 24 % of the time; chance for that day 0.064
+    ALL PASS 4

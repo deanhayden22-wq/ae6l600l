@@ -74,7 +74,17 @@ def corpora():
     for f in glob.glob(ANALYSIS):
         traced += open(f, encoding='utf-8', errors='replace').read().upper()
     cited = open(CORRECTIONS, encoding='utf-8', errors='replace').read().upper()
-    return traced, cited
+    return windows(traced), windows(cited)
+
+
+def windows(text):
+    """Every run of 5, 6 or 8 hex digits that occurs in the text, as a set.  `form in windows(text)` gives the same answer
+    as `form in text` for the three address forms below, without a search through 50 MB for each of 18,000 labels."""
+    out = set()
+    for run in set(re.findall(r'[0-9A-F]{5,}', text)):
+        for n in (5, 6, 8):
+            out.update(run[i:i + n] for i in range(len(run) - n + 1))
+    return out
 
 
 def classify(addr, traced, cited, decoded=frozenset()):

@@ -1,0 +1,55 @@
+====================================================================================================================
+HOW LONG A DISTURBED CHIP REGISTER CAN STAY WRONG
+====================================================================================================================
+Date           : 2027-01-02 (Batch 107 row 1717, corrections item 1722)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Method         : scripts/trace/chip_registers_how_often.py: every bit of 95 registers flipped, one real round of the idle loop 0x00E1B0, looked at again;
+                 then every periodic list run once with its register writes noted.  Times of one round are those of item 457
+Builds on      : items 203, 218, 364, 365, 372, 457
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1717): how often are the chip registers checked again, and how long could a disturbed output stay wrong?
+
+ABOUT EVERY 1 MS AT IDLE AND EVERY 4 MS AT 7000 RPM.  Nothing that a setting holds stays wrong longer than one round; a switched output at most 128 ms.
+  The check has no clock of its own: 0x00E1B0 runs it over and over whenever no task needs the processor.  The times are estimates (item 457 counted instructions).
+
+SETTINGS (pin directions, timer clocks, interrupt enables, periods)
+  78 of 95 registers have every bit back after one round [H1].  The other 17 hold flags or the work of the moment; no bit that the start-up sets in them is left wrong [H2].
+  The bits that keep the wastegate, vapour and spare outputs going are among those put back [H2].
+
+OUTPUT VALUES, written again whether they changed or not [H3]
+  throttle motor duty            every 2 ms      (servo 0x057018, item 203; not run here)
+  intake cam valves, fuel pump   every 16 ms
+  throttle motor driver, supply  every 8 ms
+  other switched outputs         every 4 to 128 ms: 32 ms for most, 128 ms for the vent valve and the boost side valve
+
+INFERRED
+  Wastegate, vapour and spare outputs write their next edge at each edge.  If that one word is disturbed the output waits for the 16 bit timer to come round, 0.26 s
+  at 250 kHz, then goes on.
+  Injector and coil edges are set anew for each firing, so a disturbed one costs one firing.  (Item 1742: not always; a missed switch-on time silences two coils for 0.13 s.)
+
+FOR TUNING: nothing.  An output that is wrong for seconds is not a disturbed register.
+
+====================================================================================================================
+OBSERVED: what the check script printed
+====================================================================================================================
+    every bit back: EC00 EC04 EC08 EC12 ECB0 ED00 ED02 ED04 ED06 ED08 ED0A ED0C ED0E ED10 ED12 ED14 ED16 F010 F011 F013 F016 F018 F019 F020 F021 F400 F401 F402 F404 F406 F408 F40A F466 F4AB F4AC F4CC F4EC F508 F50A F50C F50E F520 F521 F58C F5A0 F5A1 F5C8 F668 F6D4 F6E0 F6E4 F708 F70A F718 F71C F720 F722 F724 F728 F72C F730 F732 F734 F736 F73A F73C F740 F748 F74A F750 F756 F758 F75A F75C F766 F770 F772 F774
+    H1 PASS 78 of 95 registers have every bit back after one round of the idle loop; in 17 only some bits are looked at
+    H2 PASS bits the start-up sets and one round leaves wrong: none; no fixed setting to compare (job or flag registers): F66C F76C F012 F014 F630 F6EA
+      F510 {16: 'whole word'}
+      F512 {16: 'whole word'}
+      F594 {16: 'whole word'}
+      F738 {32: 'bits 0080'}
+      F74E {8: 'bits 3000', 64: 'bits 4000', 128: 'bits 8000'}
+      F754 {4: 'bits 0C00', 8: 'bits 0002', 32: 'bits 0070', 64: 'bits 0080'}
+      F75E {8: 'bits 0200', 32: 'bits 0020', 64: 'bits 0042', 128: 'bits 0008'}
+    H3 PASS cam valves and fuel pump duty are written every 16 ms, switched outputs every 4 to 128 ms, whether they changed or not
+    ALL PASS 3
+
+====================================================================================================================
+NOT CHECKED
+====================================================================================================================
+  The network chip (0xFFFFD000 to 0xFFFFDFFF): item 365 has it.  Registers inside the companion chips, which are reached by serial words.
+  The real time of one round on the car; the two INFERRED points were not run.

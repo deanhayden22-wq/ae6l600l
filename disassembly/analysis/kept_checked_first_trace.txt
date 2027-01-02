@@ -1,0 +1,41 @@
+====================================================================================================================
+KEPT VALUES ARE TESTED BEFORE ANYTHING WRITES THEM AGAIN
+====================================================================================================================
+Date           : 2027-01-02 (Batch 109 row 1816, corrections item 1753)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449; K1 and K2 also in stock and 20.19e
+Method         : scripts/trace/kept_checked_first.py: the start task run for real from the kernel start 0x003324 to the end of the key-on check 0x04793C
+Builds on      : items 117, 244, 277, 379, 1708
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1816): about fifteen places write a fresh check value over a kept one without testing it (item 1708).  Does that hide damage?
+
+NO, NOT DAMAGE FROM THE TIME THE KEY WAS OFF.
+  Order      nothing writes to kept memory from the kernel start to the key-on check [K1], and the code before it names none of these cells [K4].
+  Inside     the check writes only its own two test cells and the count of timer wake-ups before they are tested [K2].
+  Catches    160 of 160 values, damaged one at a time, give a cold start; with all good the start is warm [K3].
+  1588 values are compared (item 244 found 1571).  The request word [36BE] is tested too: it must be AA55 or 4055.
+
+WHAT STAYS OPEN BY DESIGN: a value that is damaged while the engine runs, and then written by one of those fifteen places, gets a good check value.  The ECU cannot tell.
+
+WHAT THE CHECK DOES NOT COMPARE (read from the labels, not run): second copies, the VIN, the crash log, stored snapshots of codes, the code memory (it has its own, item 368),
+  the starter's count and the anti-theft cells.  By their labels none of them feeds fuel, timing, boost or the throttle.
+  One more: byte 0xFFFF3440 is not compared; damaged from 1 to 0 it sets the learned idle air back to 0 (item 1771).
+
+FOR THE CAR: if AFL, FLKC and IAM are still there after a start, the kept memory was whole.
+
+====================================================================================================================
+OBSERVED: what the check script printed
+====================================================================================================================
+    K1 PASS 1588 kept values are compared; from the kernel start to the check nothing writes to kept memory: 0 writes in 18 runs (3 bins, 6 memory fillings)
+    K2 PASS written inside the check before their own test: [3694], [3D08], [3D18]: two cells of the memory test itself and the count of timer wake-ups; all writes in the check: [3694], [3D08], [3D0C], [3D0E], [3D18]
+    K3 PASS real compare routines, all values good: cold start 0; one of them damaged beforehand, 160 values spread over the memory and the request word [36BE] tried one at a time: cold start in 160
+    K4 PASS the 230 functions below the kernel start name one kept address only, [3000] (the loader of a flash tool, item 379)
+    ALL PASS 4
+
+====================================================================================================================
+NOT CHECKED
+====================================================================================================================
+  Chip registers read 0 in the run; a wait loop gets its register turned round.  One start path, not all.
+  A damage that changes a value and its complement in step passes any such test.

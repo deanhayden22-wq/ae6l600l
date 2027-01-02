@@ -1,0 +1,64 @@
+====================================================================================================================
+BYTE [A188] KEEPS ONE MISFIRE FROM BEING COUNTED TWICE: ONE BIT PER CYLINDER, SET BY TESTS B AND C, READ BY TEST A ONE FIRING LATER
+====================================================================================================================
+Date           : 2027-01-02 (batch 111, row 1904, corrections item 1785)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin  (md5 92cae8275cd4f9b473a3a9e36efe6449); the monitor code is the same in every bin (item 322)
+Method         : scripts/trace/misfire_counted_once.py (6 checks, ALL PASS, some seconds).  0x079108 and 0x0792A2 run from the ROM bytes, one after the other as the whole program calls them (0x075B82, 0x075B88);
+                 what the three tests found ([A16F], [A186], [A170]) is set by hand.
+Builds on      : items 322 (counts and codes), 331 (the three tests), 1145 and 1158 (which bit is which cylinder; [A188] was read there, not run)
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1904): what does [A188] do when it is run?
+
+  A misfire can be seen by three tests.  B and C are counted by 0x0792A2, test A one firing later by 0x079108.  0x0792A2 sets the cylinder's bit in [A188] when it has counted one, and 0x079108
+  leaves that cylinder out while the bit is set.  A cycle later the bit is gone, so the next misfire counts again.
+  BITS         cylinder 1, 3, 2, 4 = bit 0, 1, 2, 3, as in the other three bytes (confirms item 1158).
+  WITHOUT IT   the same misfire would count twice.
+  SO           the counts [9FD1]..[9FD4] and the totals are true numbers of misfires, whichever tests saw them.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+     cylinder 1 seen by A  : counts [1, 0, 0, 0], total 1, [A188] after each firing [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+     cylinder 1 seen by B  : counts [1, 0, 0, 0], total 1, [A188] after each firing [0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
+     cylinder 1 seen by C  : counts [1, 0, 0, 0], total 1, [A188] after each firing [0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
+     cylinder 1 seen by AB : counts [1, 0, 0, 0], total 1, [A188] after each firing [0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
+     cylinder 1 seen by AC : counts [1, 0, 0, 0], total 1, [A188] after each firing [0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
+     cylinder 1 seen by ABC: counts [1, 0, 0, 0], total 1, [A188] after each firing [0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
+     cylinder 2 seen by A  : counts [0, 1, 0, 0], total 1, [A188] after each firing [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+     cylinder 2 seen by B  : counts [0, 1, 0, 0], total 1, [A188] after each firing [0, 0, 0, 4, 4, 4, 4, 0, 0, 0, 0, 0]
+     cylinder 2 seen by C  : counts [0, 1, 0, 0], total 1, [A188] after each firing [0, 0, 0, 4, 4, 4, 4, 0, 0, 0, 0, 0]
+     cylinder 2 seen by AB : counts [0, 1, 0, 0], total 1, [A188] after each firing [0, 0, 0, 4, 4, 4, 4, 0, 0, 0, 0, 0]
+     cylinder 2 seen by AC : counts [0, 1, 0, 0], total 1, [A188] after each firing [0, 0, 0, 4, 4, 4, 4, 0, 0, 0, 0, 0]
+     cylinder 2 seen by ABC: counts [0, 1, 0, 0], total 1, [A188] after each firing [0, 0, 0, 4, 4, 4, 4, 0, 0, 0, 0, 0]
+     cylinder 3 seen by A  : counts [0, 0, 1, 0], total 1, [A188] after each firing [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+     cylinder 3 seen by B  : counts [0, 0, 1, 0], total 1, [A188] after each firing [0, 0, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0]
+     cylinder 3 seen by C  : counts [0, 0, 1, 0], total 1, [A188] after each firing [0, 0, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0]
+     cylinder 3 seen by AB : counts [0, 0, 1, 0], total 1, [A188] after each firing [0, 0, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0]
+     cylinder 3 seen by AC : counts [0, 0, 1, 0], total 1, [A188] after each firing [0, 0, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0]
+     cylinder 3 seen by ABC: counts [0, 0, 1, 0], total 1, [A188] after each firing [0, 0, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0]
+     cylinder 4 seen by A  : counts [0, 0, 0, 1], total 1, [A188] after each firing [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+     cylinder 4 seen by B  : counts [0, 0, 0, 1], total 1, [A188] after each firing [8, 8, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0]
+     cylinder 4 seen by C  : counts [0, 0, 0, 1], total 1, [A188] after each firing [8, 8, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0]
+     cylinder 4 seen by AB : counts [0, 0, 0, 1], total 1, [A188] after each firing [8, 8, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0]
+     cylinder 4 seen by AC : counts [0, 0, 0, 1], total 1, [A188] after each firing [8, 8, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0]
+     cylinder 4 seen by ABC: counts [0, 0, 0, 1], total 1, [A188] after each firing [8, 8, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0]
+  M1 PASS bit 0, 1, 2, 3 = cylinder 1, 3, 2, 4; set by the routine of tests B and C
+  M2 PASS one misfire counts once, whichever tests see it
+  M3 PASS control, [A188] wiped before every firing: the same misfire counts twice
+  M4 PASS one seen by B and the next, a cycle later, by A only: both count
+  M5 PASS the clearing routine leaves no bit
+  M6 PASS with the high bits of [A171] and [A173] both set test C alone does not count, test B does
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+  * In the code: 0x079146 to 0x07914E and its three copies (bit set = no count); 0x0792F0 and 0x079358 and their copies clear and set the bit.
+  * Test C alone counts only while the two high bits of its cylinder in [A171] and [A173] are not both set; test B always counts (0x0792E4 to 0x0792EE).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+  * What the tests found was set by hand; no crank signal was played here.  No tune number is involved.

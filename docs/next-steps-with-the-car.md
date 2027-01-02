@@ -78,6 +78,7 @@ After each drive: `python3 scripts/after_a_drive.py "logs/<day>"` gives the shor
 * **Airflow sensor code or plug off (646):** drive gently, no boost. The load worked out from pressure is 10 to 16 % too low in boost on this car.
 * **How to drive the test (991):** 3rd gear from 50 mph, steady 20 to 24 % pedal to about 60, lift, again. 2 to 4 s in the added timing zone each time; usual driving gives only 4 s an hour. More pedal leaves the zone.
 * **Look here first (987):** 37 to 66 % pedal at 2600 to 5000 rpm, 0.5 to 2 s after a press. It already takes 148 knock steps an hour there against 32 elsewhere under load, and 20.19g adds plate and timing at that moment. Most of that is the time after the press, not the pedal: steps bunch from 0.5 to 1 s after every press (1205), and whether that is knock or noise is open; treat it as knock until a log says otherwise (1212). On the highway too it comes while load is rising (1224).
+* **Boost (1745):** same peak as 20.19f at full pedal, 19 to 19.5 psi. At half pedal up to 2 psi more on the way up and up to 0.9 psi more at the peak. More than that is not the tune.
 * **First log of 20.19g (980):** `python3 scripts/check_19g.py "logs/<day>"` says which file is in the car, whether each edit shows and whether the car answers as forecast.
 * **Scoring 20.19g (648):** `python scripts/score_log.py "logs/<day>"` now has a line for the added timing: minutes in the zone, minutes missing, knock.
 
@@ -86,4 +87,4 @@ After each drive: `python3 scripts/after_a_drive.py "logs/<day>"` gives the shor
 * Learning below load 1.25 (593): takes off nothing more than now.
 * The airflow curve at 8 to 12 g/s (528, 594): the signal itself moved between summer and November. Look at the sensor first.
 
-The stop limits for FBKC and the wideband in step 3, and how to tell noise from knock in step 1, are judgement, not measured on this car.
+The stop limits for FBKC and the wideband in step 3, and how to tell noise from knock in step 1, are judgement, not measured on this car. The ECU has no answer of its own to a lean mixture at full pedal; to boost, knock and heat it has (item 1704).

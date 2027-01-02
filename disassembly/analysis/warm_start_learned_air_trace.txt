@@ -1,0 +1,81 @@
+====================================================================================================================
+A WARM START WITH TOO LITTLE AIR, WITH WHAT THE CAR HAS LEARNED
+====================================================================================================================
+Date           : 2027-01-02 (Batch 107 row 1713, corrections item 1707)
+Reference bin  : rom/AE5L600L 20g rev 20.19e.bin
+Method         : scripts/trace/warm_start_learned_air.py warm | cold | learn (8 checks, all PASS; about 1 minute each)
+Status         : SINGLE READER; EMULATION WITH AN ENGINE MODEL.  Not seen on the car.
+Builds on      : items 142, 933 (floor air steps), 1702, 1703
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1713): item 1703 started with nothing learned. How much better is a real start?
+
+IT DEPENDS ON HOW THE AIR WENT.  SLOWLY: THE START IS ALMOST NORMAL UP TO 6 g/s.  IN ONE GO: ONLY A LITTLE BETTER THAN WITH NOTHING LEARNED, AND IT STAYS THAT WAY.
+  1. ALL LEARNED: lowest speed after a warm start 799, 797, 767 and 709 rpm with 2, 3, 4 and 6 g/s less air; 797 with nothing wrong.
+  2. AIR GONE BETWEEN TWO DRIVES: the quick part may hold 0.6 and no more, so 730, 557 and 320 rpm with 2, 3 and 4 g/s less.  Nothing learned: 650, 440, 155.
+  3. THE EDGE IS 0.7 g/s.  Up to there the slow count [346C] runs at warm idle and the floor air [345C] can follow at key-off.  From 0.8 the idle feedback stays over 0.1 and the count stands at 0, for good.
+  4. HOW FAST IT FOLLOWS (item 933): 0.07 per key-off after 202 s of settled warm idle in all.  Dirt that grows faster than that builds up to the edge, then the learning stops (inferred from 3 and item 933).
+  5. THE END OF THE FLOOR AIR is 6.0 (number 0x0D630C).  With 8 g/s less even a full floor air does not help: 303 rpm.
+  6. COLD (20 C): no low speed in any state.  Lowest 1152 rpm with 4 g/s less and nothing learned.  Cold idle air is large and hides it.
+  7. CLEARING THE CODES WITH THE FAULT STILL THERE makes the next warm start the worst one: everything learned goes to 0 (0x054FD6, item 1702).  Clear after the repair, not before.
+
+WHAT IT MEANS FOR THE CAR: a warm start that dips and a cold start that is fine, from one day to the next, points to a path that closed or a plate that stuck, not to slow dirt.  This car shows too much air, not too little.
+
+====================================================================================================================
+OBSERVED: what the script printed
+====================================================================================================================
+  w0 PASS every function ran
+  coolant C, less air g/s, learned | highest | lowest after it, at s | 5 s | 10 s | 25 s | throttle % | feedback | learned in all
+  90.0 0.0 none | 2194 | 797 14.163 | 907 809 800 | 2.05 0.05 0.0
+  90.0 2.0 none | 2049 | 650 1.707 | 775 778 830 | 4.46 1.78 0.48
+  90.0 2.0 sudden | 2066 | 730 4.194 | 785 778 793 | 4.13 1.33 0.6
+  90.0 2.0 full | 2131 | 799 20.299 | 898 815 800 | 4.17 -0.02 2.0
+  90.0 3.0 none | 1990 | 440 1.797 | 755 783 832 | 5.49 2.88 0.48
+  90.0 3.0 sudden | 2006 | 557 1.742 | 766 779 792 | 5.18 2.43 0.6
+  90.0 3.0 full | 2108 | 797 14.095 | 881 804 800 | 5.24 0.08 3.0
+  90.0 4.0 none | 1933 | 155 1.873 | 602 815 832 | 6.51 4.39 0.16
+  90.0 4.0 sudden | 1948 | 320 1.863 | 731 796 796 | 6.28 3.67 0.6
+  90.0 4.0 full | 2086 | 767 9.046 | 852 768 808 | 6.38 0.16 4.24
+  90.0 6.0 full | 1990 | 709 1.664 | 783 773 816 | 8.55 0.96 6.4
+  90.0 8.0 full | 1601 | 303 1.919 | 674 810 839 | 10.82 4.76 6.4
+  w2, w3, w4 PASS
+
+  c0 PASS every function ran
+  coolant C, less air g/s, learned | highest | lowest after it, at s | 5 s | 10 s | 25 s | throttle % | feedback | learned in all
+  20.0 0.0 none | 2561 | 1430 10.117 | 1507 1430 1539 | 12.19 4.63 0.0
+  20.0 3.0 none | 2345 | 1296 1.492 | 1421 1476 1470 | 14.91 9.9 0.0
+  20.0 3.0 sudden | 2359 | 1340 1.468 | 1446 1467 1472 | 14.91 9.3 0.6
+  20.0 3.0 full | 2443 | 1424 13.339 | 1445 1447 1474 | 14.91 6.9 3.0
+  20.0 4.0 none | 2274 | 1152 1.54 | 1322 1478 1412 | 14.91 9.9 0.0
+  20.0 4.0 sudden | 2286 | 1205 1.521 | 1361 1483 1410 | 14.91 9.3 0.6
+  20.0 4.0 full | 2412 | 1403 24.779 | 1439 1454 1403 | 14.91 5.9 4.0
+  c3 PASS 3 g/s less: lowest 1296, 1340, 1424 rpm with nothing, 0.6 and all learned; nothing wrong: 1430
+  c4 PASS 4 g/s less: lowest 1152, 1205, 1403 rpm with nothing, 0.6 and all learned; nothing wrong: 1430
+  ALL PASS 3
+
+  l0 PASS every function ran
+  air | (s, rpm, throttle, feedback [8998], quick [8A14], average [3464], count [346C])
+  -0.5 | (20, 794, 2.53, -0.05, 0.52, 0.0, 2) (25, 798, 2.56, -0.03, 0.52, 0.01, 5)
+  -0.6 | (20, 801, 2.68, -0.0, 0.6, 0.0, 3) (25, 802, 2.69, 0.01, 0.6, 0.01, 6)
+  -0.7 | (20, 800, 2.79, 0.09, 0.6, 0.0, 3) (25, 802, 2.8, 0.1, 0.6, 0.01, 6)
+  -0.8 | (20, 801, 2.9, 0.19, 0.6, 0.0, 0) (25, 802, 2.9, 0.2, 0.6, 0.0, 0)
+  -1.0 | (20, 801, 3.11, 0.39, 0.6, 0.0, 0) (25, 802, 3.12, 0.39, 0.6, 0.0, 0)
+  -2.0 | (20, 820, 4.3, 1.51, 0.6, 0.0, 0) (25, 816, 4.27, 1.48, 0.6, 0.0, 0)
+
+  0x055062 limits the floor air on every pass: 0550D0 D641 mov.l -> 0x0D630C = 6.0, 0550D4 D641 mov.l -> 0x0D6308 = 0.0, 0550D6 420B jsr 0x0BE56C.  Listing: idle_air_learning_speed_trace.txt.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The engine model goes on at low speed where a real engine stalls: read everything under about 400 rpm as a stall.
+- It takes the same air away at every throttle angle; real dirt takes less as the plate opens, so real starts are somewhat better.
+- "All learned" was written into the kept cells, not learned drive by drive.  Point 4 joins two proven parts; the weeks between were not run.
+- The learning runs end after 25 s; that the count stays at 0 for longer was seen for 100 s in item 1702, for the opposite direction of air.
+- Only 20.19e, in neutral, without air conditioning.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

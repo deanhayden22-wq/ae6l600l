@@ -1,0 +1,41 @@
+====================================================================================================================
+THE CHECKS OF BATCH 111, RUN TOGETHER, AND WHERE THE SAME ROW WAS DONE TWICE
+====================================================================================================================
+Date           : 2027-01-02 (batch 111, row 1907, corrections item 1800)
+Method         : scripts/trace/run_checks.py on nine scripts: four of this line, five of the lines loud-cylinder-check, front-sensor-test-in-a-drive, three-findings-read-again, second-reader-knock-coils
+                 and coil-left-on (all ...-2027-01-02), copied here for the run and not kept here
+Builds on      : items 1773, 1780, 1785, 1786, 1788, 1790 (two texts), 1791, 1792
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+ALL NINE PASS.
+
+ROW     DONE ON                                             ITEM      SECOND TIME
+1900    steady-weak-knock                                   1790      -
+1901    loud-cylinder-check                                 1790      -
+1902    cam-rise-over-a-year                                1780      -
+1903    front-sensor-test-in-a-drive                        1791      front-test-in-logs, item 1788: agree (AFC swings round where it was, AFL stands still)
+1904    misfire-counted-once                                1785      begun on misfire-counted-byte, not pushed at this hour
+1905    coil-left-on                                        1792      tried here too and not kept: 8 of 48 stops at 500 rpm, 16 of 48 at 900, none of 96 after key-off.  Agrees
+1906    three-findings-read-again                           1786      second-reader-knock-coils, item 1773: agree on knock and coil; 1786 alone finds P0011 with pulls in a row
+ITEM 1790 STANDS FOR TWO DIFFERENT TEXTS: steady knock (steady-weak-knock) and the script for a loud cylinder (loud-cylinder-check).  Name the branch with it until the lines are joined.
+CORRECTED HERE: item 1790 of this line said the gap is steady running only.  In a pull the flags stop as fast (table of item 1735).
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+  PASS  cam_rise_in_logs.py: 34 s, ALL PASS 3
+  PASS  front_test_fuel_in_logs.py: 85 s, ALL PASS 4
+  PASS  misfire_counted_once.py: 5 s, ALL PASS 6
+  PASS  steady_weak_knock.py: 191 s, ALL PASS 3
+  PASS  front_test_trims.py: 70 s, ALL PASS 4
+  PASS  second_read_knock_cam_coil.py: 70 s, ALL PASS 5
+  PASS  coil_left_on.py: 299 s, ALL PASS 4
+  PASS  loud_cylinder.py --test: 13 s, ALL PASS 9
+  PASS  three_findings_again.py: 508 s, ALL PASS 7
+
+====================================================================================================================
+NOT CHECKED
+====================================================================================================================
+  The lines are not merged here.  Where two lines changed the same page of docs/, nobody has looked yet.

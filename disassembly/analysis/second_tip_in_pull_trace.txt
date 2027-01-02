@@ -1,0 +1,73 @@
+====================================================================================================================
+THE SECOND AND THIRD TIP-IN TIMING PULL IN A ROW
+====================================================================================================================
+Date           : 2027-01-02 (batch 107, row 1715, corrections item 1720)
+Reference      : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19f, 20.19g
+Method         : scripts/trace/second_tip_in_pull.py (6 checks, ALL PASS) runs the ROM's own chain; "logs" counts timing drops in 61 car logs.
+Builds on      : items 224, 699, 1130, 1133
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1715): the count that shrinks the pull was read from bytes only.  What happens with the pedal on and off in traffic?
+
+SHORT ANSWER: inside ONE press the second pull is half the first and the third is gone (1st gear: 1.25, 0.75, 0.25 of the table).  But every lift of the
+pedal starts the count again: the next press gets a whole pull, however short the lift was.  So on-off-on driving pulls the full amount every time.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+  The count is byte [8074].  0x042506 puts it to 0 while bit 1 of [8075] (armed) is off, and adds 1 at the end of each pull, 3 at most:
+
+04252E: C802  tst #2,r0
+042530: 8913  bt 0x04255A
+04254A: 8D08  bt/s 0x04255E
+042552: 7001  add #1,r0
+04255A: E000  mov #0,r0
+04255C: C018  mov.b r0,@(24,gbr)            ; gbr+24 = 0xFFFF8074
+
+  The factor is read at [8074] from the gear's list: 3rd gear 0x0D3E80 = 1.0, 0.5, 0, 0;  1st under 3000 rpm 0x0D3DC0 = 1.25, 0.75, 0.25, 0.
+  0x042368 takes "armed" away when the window closes (pedal released), after 88 passes, or when one pull has lasted 25 passes (0x0D29D6 = 0.2 s):
+
+04244E: 6671  mov.w @r7,r6
+042454: 3622  cmp/hs r2,r6
+042456: 890E  bt 0x042476
+
+  A pedal counts as released after 3 passes of 0x0218F6 (0x0C30B0 = 3) at closed.
+
+  Emulator:
+    S1 PASS 3rd gear, one press, short swings: pulls [ms, length, degrees] [[24, 56, -23.7], [144, 32, -11.9]]: whole, half, then none
+    S2 PASS second press after the released flag was up for so many ms: {0: [], 8: [-23.7, -11.9], 16: [-23.7, -11.9], 40: [-23.7, -11.9], 96: [-23.7, -11.9], 320: [-23.7, -11.9]}: one pass is enough for a whole new pull
+    S3 PASS engine speed running away for the whole window (3000 rpm/s): [[16, 192, -23.7], [248, 192, -23.7], [480, 192, -23.7]]: each pull ends by itself after about 0.2 s and the next is whole again
+    S4 PASS plate standing still from the start: []; plate moves only in the first 80 ms: [[16, 192, -23.7]]: a new start needs the plate to move again
+    S5 PASS by tune: {'20.19c': [-23.7, -11.9], '20.19f': [-23.7, -11.9], '20.19g': [-11.9, -5.9]}
+    S6 PASS by gear: {1: [-29.6, -17.8, -5.9], 2: [-23.7, -11.9], 3: [-23.7, -11.9], 4: [-17.8, -5.9], 5: [-11.9, -5.9]}
+    ALL PASS 6
+
+  Car logs:
+    61 logs, 2858 presses from closed pedal, rolling, held 0.5 s, FBKC 0
+      pedal closed 0 to 0.15 s before:   330 presses, a drop of 5 or more in  26 %, first drop median 17.2, 1 / 2 / 3 drops [45, 38, 2]
+      pedal closed 0.15 to 0.5 s before:   306 presses, a drop of 5 or more in  40 %, first drop median 15.0, 1 / 2 / 3 drops [59, 52, 9]
+      pedal closed 0.5 to 1 s before:   768 presses, a drop of 5 or more in  68 %, first drop median 14.0, 1 / 2 / 3 drops [309, 204, 8]
+      pedal closed 1 to 2 s before:   516 presses, a drop of 5 or more in  46 %, first drop median 11.0, 1 / 2 / 3 drops [156, 74, 8]
+      pedal closed 2 to 5 s before:   551 presses, a drop of 5 or more in  48 %, first drop median 15.8, 1 / 2 / 3 drops [166, 95, 1]
+      pedal closed 5 to more s before:   387 presses, a drop of 5 or more in  59 %, first drop median 16.2, 1 / 2 / 3 drops [122, 97, 9]
+      600 presses with two drops: first 16.2, second 8.5 (medians), second / first 0.50, start 0.16 and 0.44 s
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+  * 600 logged presses have two drops.  The second is 0.50 of the first (median), as the list says.  This is the first check of the count on the car.
+  * The first drop is as deep after a lift of 0.15 to 0.5 s (15.0 degrees) as after more than 5 s (16.2).  The count does start again.
+  * After a lift under 0.15 s only 26 % of the presses show a drop.  The amount is the same (17.2), it is the trigger that is missing: engine speed has to
+    jump and the plate has to move again (inferred).
+  * A long pull is different: after 0.2 s it ends by itself and the next one is WHOLE again [S3], if the plate is still opening [S4].  That corrects
+    "the third nearly nothing" for the case of a speed that runs away, such as wheel spin or a slipping clutch.
+  * 20.19g halves all of them: 11.9 and 5.9 degrees in 3rd gear.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+  * [805C] is not logged.  A drop of 5 degrees or more in two rows with FBKC 0 is taken as a pull; gear changes with the pedal closed are in the count.
+  * The logs hold no drive with 20.19g.

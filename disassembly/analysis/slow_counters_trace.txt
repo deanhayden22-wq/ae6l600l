@@ -1,0 +1,103 @@
+====================================================================================================================
+TWO-BYTE CELLS THAT ACT ONLY AFTER MORE THAN 0.4 s, OR ONLY IN A START
+====================================================================================================================
+Date           : 2027-01-02 (Batch 110 row 1826, corrections item 1775)
+Reference bin  : search on rom/AE5L600L 20g rev 20.19c.bin, sizes measured on 20.19e
+Method         : the search of item 1125 again with 5 s in place of 0.4 s.  A cell held at 30000 is a counter that has run out, at 0 one that never moves, so a
+                 counter that needs minutes is seen too.  scripts/trace/every_flag_byte.py --size 2 --ms 5000; sizes: scripts/trace/slow_counters.py (2 checks)
+Builds on      : items 1118, 1125, 1126, 1750
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1826): is there a slow two-byte counter that moves fuel, timing or air and was missed?   No.
+
+  892 cells, six states (cruise, full pedal, idle, closed pedal, start at 20 C, start at -10 C) and the second after a fuel cut: 14 more cells act, and every one
+  already has a name and a traced writer.
+  WHILE DRIVING OR AT IDLE, only these:
+    [90B6]  how long the valve motor has pushed the tumble valves open.  Forced full it sets P2006 / P2007, then 10 degrees less timing at full pedal: the
+            valve fault, not a counter that runs by itself in a healthy car.
+    [8D3A]  the throttle motor output, and [9770] the limit of a throttle test.  Forced wrong they set P2119 and P0606 and fuel stops: the throttle safety.
+    [7A1C]  calls since the start: a small after-start fuel term, 84 us of 2332 at idle.
+  AFTER A FUEL CUT also [7404], the length of a transient fuel hold.
+  IN A START: the stumble score [67F0] with its limit [6804] (up to 11 degrees), the after-start fuel [736A] [736E] [73A0] [7404], the timing wait [7FD8], the
+  fade of the after-start air [8AF6], and the throttle safety cells again ([8CC8] P2109).
+
+So with item 1125 all two-byte cells are searched.  Nothing in the tune moves, and nothing needs a log.
+
+====================================================================================================================
+OBSERVED: the search
+====================================================================================================================
+    1104 cells are loaded or stored as 2 byte; 892 of them are loaded somewhere
+    cruise       1175 trials, 2 change something (2 cells)
+    full pedal   1175 trials, 3 change something (3 cells)
+    idle         1175 trials, 1 change something (1 cells)
+    closed pedal 1182 trials, 1 change something (1 cells)
+    start:20     1738 trials, 15 change something (11 cells)
+    start:-10    1738 trials, 14 change something (11 cells)
+      67F0      start_stumble_score                    start:20 0>30000: mixture factor, plate, pulse us, timing ; start:-10 0>30000: mixture factor, plate, pulse us, timing
+      6804 NEW  start_stumble_sum_wanted               start:20 1000>0: mixture factor, plate, pulse us, timing ; start:-10 1000>0: mixture factor, plate, pulse us, timing
+      736A NEW  post_start_a_count                     start:20 0>0/0>30000: mixture factor, pulse us ; start:-10 0>0/0>30000: mixture factor, pulse us
+      736E NEW  post_start_a_hold                      start:20 38>0/38>30000: mixture factor, pulse us ; start:-10 38>0/38>30000: mixture factor, pulse us
+      73A0 NEW  addend_b_decay_threshold               start:20 0>30000: mixture factor ; start:-10 0>30000: mixture factor
+      7404 NEW  transient_hold_limit                   start:20 625>0/625>30000: mixture factor ; start:-10 625>0: mixture factor
+      7A1C NEW  post_start_calls                       idle 374>0: mixture factor, pulse us ; closed pedal 374>0: mixture factor
+      7FD8 NEW  timing_int_delay_a                     start:20 0>0: mixture factor, plate, timing ; start:-10 0>0: mixture factor, plate, pulse us, timing
+      8AF6 NEW  after_start_fade_passes                start:20 2>30000/2>0: mixture factor, plate, timing ; start:-10 2>30000/2>0: mixture factor, plate, pulse us, timing
+      8CC8 NEW  stop_found_passes                      start:20 0>30000: load, pulse us, timing ; start:-10 0>30000: load, mixture factor, pulse us, timing
+      8D3A NEW  servo_output                           cruise 0>30000: pulse us ; full pedal 0>30000: pulse us ; start:20 0>30000: load, mixture factor, pulse us, timing ; start:-10 0>30000: mixture factor, pulse us, timing
+      90B6      tgv_open_hold_time                     full pedal 0>30000: duty, pulse us, timing
+      9770      p2119_too_open_limit                   cruise 46>30000: pulse us ; full pedal 31>30000: pulse us ; start:20 87>30000: load, mixture factor, pulse us, timing ; start:-10 87>30000: load, mixture factor, pulse us, timing
+    1104 cells are loaded or stored as 2 byte; 892 of them are loaded somewhere
+    after a cut  1180 trials, 3 change something (2 cells)
+      4040      manifold_pressure_raw                  after a cut 15651>0/15651>30000: mixture factor, pulse us
+      7404 NEW  transient_hold_limit                   after a cut 25>30000: mixture factor, pulse us
+
+  [4040] (after a cut) is the raw pressure sensor count, no counter.
+
+====================================================================================================================
+OBSERVED: the sizes
+====================================================================================================================
+    full pedal, untouched after 5 s: timing 14.4 plate 96.4 pulse 14657 us; codes []
+      90B6=30000 tgv_open_hold_time         largest change: timing -10.3 plate  +0.0 pulse    -60 | codes ['P2006', 'P2007']
+      9770=30000 p2119_too_open_limit       largest change: timing  +0.0 plate  +0.0 pulse -14657 | codes ['P0606']
+      8D3A=30000 servo_output               largest change: timing  +0.0 plate  +0.0 pulse -14657 | codes ['P2119']
+    cruise, untouched after 5 s: timing 28.7 plate 21.5 pulse 1497 us; codes []
+      9770=30000 p2119_too_open_limit       largest change: timing  +0.0 plate  +0.0 pulse  -1497 | codes ['P0606']
+      8D3A=30000 servo_output               largest change: timing  +0.0 plate  +0.0 pulse  -1497 | codes ['P2119']
+    idle, untouched after 5 s: timing 11.9 plate 12.2 pulse 2332 us; codes []
+      7A1C=0     post_start_calls           largest change: timing  +0.0 plate  +0.0 pulse    +84 | codes []
+    closed pedal, untouched after 5 s: timing 20.1 plate 16.7 pulse 0 us; codes []
+      7A1C=0     post_start_calls           largest change: timing  +0.0 plate  +0.0 pulse     +4 | codes []
+    start, untouched after 5 s: timing 6.7 plate 18.1 pulse 3038 us; codes ['P0038', 'P0340', 'P0345', 'P0616', 'U0122']
+      67F0=30000 start_stumble_score        largest change: timing +11.5 plate  -1.4 pulse   +326 | codes []
+      6804=0     start_stumble_sum_wanted   largest change: timing +11.5 plate  -1.4 pulse   +326 | codes []
+      736A=0     post_start_a_count         largest change: timing  +0.0 plate  +0.0 pulse   +970 | codes []
+      736A=30000 post_start_a_count         largest change: timing  +0.0 plate  +0.0 pulse   -644 | codes []
+      736E=0     post_start_a_hold          largest change: timing  +0.0 plate  +0.0 pulse    -79 | codes []
+      736E=30000 post_start_a_hold          largest change: timing  +0.0 plate  +0.0 pulse   +970 | codes []
+      73A0=30000 addend_b_decay_threshold   largest change: timing  +0.0 plate  +0.0 pulse   +174 | codes []
+      7404=0     transient_hold_limit       largest change: timing  +0.0 plate  +0.0 pulse   +282 | codes []
+      7A1C=0     post_start_calls           largest change: timing  +0.0 plate  +0.0 pulse     +0 | codes []
+      7A1C=30000 post_start_calls           largest change: timing  +0.0 plate  +0.0 pulse     +0 | codes []
+      7FD8=0     timing_int_delay_a         largest change: timing  +7.8 plate  -1.1 pulse   -489 | codes []
+      8AF6=0     after_start_fade_passes    largest change: timing  -2.3 plate  +1.2 pulse   +390 | codes []
+      8AF6=30000 after_start_fade_passes    largest change: timing  +8.8 plate  -0.9 pulse   -494 | codes []
+      8CC8=30000 stop_found_passes          largest change: timing  -6.4 plate  +0.3 pulse -14001 | codes ['P2109']
+      8D3A=30000 servo_output               largest change: timing  -7.1 plate  +0.5 pulse  -3624 | codes ['P2119']
+      9770=30000 p2119_too_open_limit       largest change: timing  -6.0 plate  +0.2 pulse  -3710 | codes ['P0606']
+    C1 PASS 21 of 23 trials act again; [7A1C] not in a start
+    C2 PASS while driving or at idle only ['7A1C', '8D3A', '90B6', '9770']
+    ALL PASS 2
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Values 0 and 30000 only.  A cell that acts only at some value in between is not seen after 0.4 s; item 1125 had 1 and 200 more than now for the first 0.4 s.
+- Model of the car, 5 s per trial.  The states are steady; a counter that matters only in a shift or on a lift is covered only by the second after a cut.
+- The codes of the untouched start (P0038, P0340 and so on) come from the model having no such sensors then.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

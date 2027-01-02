@@ -1,0 +1,81 @@
+====================================================================================================================
+KNOCK AT EVERY FIRING IS FLAGGED FOR LESS THAN A SECOND; THEN THE ECU TAKES IT FOR NORMAL.  KNOCK NOW AND THEN GOES ON BEING FLAGGED
+====================================================================================================================
+Date           : 2027-01-02 (batch 110, row 1820, corrections item 1735)
+Reference      : rom/AE5L600L 20g rev 20.19e.bin   md5 8218227088515ae8565b136be6377e73  (this code and its numbers are the same in every bin: item 148)
+Method         : scripts/trace/lasting_knock.py (3 checks, ALL PASS).  The ECU's detector 0x043782, gain choice 0x043B7C, rates 0x043D68 and rpm change 0x043F78 run
+                 once per firing on a made-up signal: normal noise for 4 s, then 6 s in which the knocking firings are N times as loud.
+Builds on      : items 148 (level follows the signal), 156 (one count), 473 (answer to a knock), 1204 and 1218 (the other way round: a level that sank)
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1820): real knock that goes on for seconds raises the level it is compared with.  After how long is it no longer flagged, how much louder must it be?
+
+  1. ALL FOUR CYLINDERS AT EVERY FIRING: flagged for 0.1 to 0.3 s (7 to 23 flags), then never again, at 4, 8 and 20 times the normal signal alike.
+  2. ONE CYLINDER AT EVERY FIRING OF ITS OWN: 1 to 2 flags at 4 times normal, 5 to 11 at 8 to 20 times.  The last one comes within 0.7 s.
+  3. KNOCK NOW AND THEN, one firing in four or in two: flagged to the end, from 8 times normal on most of it.  This is how knock usually comes.
+  4. To be flagged again a lasting knock must become about three times louder than it is: the threshold stays 42 to 50 counts over the level, and 32 counts are a doubling.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+  The level of the cylinder [817C + 4 x slot] is taken off the signal, and the gap moves the level: at 043886 to 043894.
+
+04387A: DE50  mov.l @(0x0439BC),r14         ; = 0xFFFF8158 RAM
+04387E: 7624  add #36,r6
+043886: F866  fmov.s @(r0,r6),fr8
+043888: F981  fsub fr8,fr9
+04388A: FC95  fcmp/gt fr9,fr12
+043892: F896  fmov.s @(r0,r9),fr8
+043894: F982  fmul fr8,fr9
+
+    share of the knocking firings that are flagged, in %, by seconds since the knock began: 0 to 0.5, 0.5 to 2, 2 to 4, 4 to 6 | last flag at s | level and threshold at the end, counts over normal (32 = double)
+         all             steady x  1 |   0,   0,   0,   0 |  0.0 |   +1,  +45 | flags in 6 s 0
+         all             steady x  4 |  14,   0,   0,   0 |  0.1 |  +65, +109 | flags in 6 s 7
+         all             steady x  8 |  37,   0,   0,   0 |  0.2 |  +97, +142 | flags in 6 s 18
+         all             steady x 20 |  47,   0,   0,   0 |  0.3 | +140, +190 | flags in 6 s 23
+         all             pull   x  1 |   0,   0,   0,   0 |  0.0 |   +1,  +42 | flags in 6 s 0
+         all             pull   x  4 |  16,   0,   0,   0 |  0.2 |  +65, +107 | flags in 6 s 7
+         all             pull   x  8 |  40,   0,   0,   0 |  0.2 |  +97, +142 | flags in 6 s 17
+         all             pull   x 20 |  49,   0,   0,   0 |  0.2 | +139, +186 | flags in 6 s 21
+         one cylinder    steady x  4 |   8,   0,   0,   0 |  0.0 |  +17,  +62 | flags in 6 s 1
+         one cylinder    steady x  8 |  50,   0,   0,   0 |  0.2 |  +25,  +70 | flags in 6 s 6
+         one cylinder    steady x 20 |  83,   3,   0,   0 |  0.7 |  +36,  +80 | flags in 6 s 11
+         one cylinder    pull   x  4 |  18,   0,   0,   0 |  0.1 |  +18,  +61 | flags in 6 s 2
+         one cylinder    pull   x  8 |  45,   0,   0,   0 |  0.2 |  +26,  +70 | flags in 6 s 5
+         one cylinder    pull   x 20 |  55,   0,   0,   0 |  0.3 |  +36,  +82 | flags in 6 s 6
+         one firing in 4 steady x  4 |  73,  54,  42,  31 |  5.9 |  +13,  +66 | flags in 6 s 65
+         one firing in 4 steady x  8 | 100,  94,  92,  96 |  6.0 |  +19,  +59 | flags in 6 s 141
+         one firing in 4 steady x 20 | 100, 100, 100,  98 |  6.0 |  +20,  +53 | flags in 6 s 148
+         one firing in 4 pull   x  4 |  64,  43,  46,  68 |  5.9 |   +6,  +51 | flags in 6 s 105
+         one firing in 4 pull   x  8 |  91,  94,  96, 100 |  5.9 |   +8,  +40 | flags in 6 s 186
+         one firing in 4 pull   x 20 | 100, 100,  99, 100 |  5.9 |   +9,  +40 | flags in 6 s 192
+         one firing in 2 steady x  4 |  63,   5,  14,  39 |  5.9 |  +32,  +62 | flags in 6 s 68
+         one firing in 2 steady x  8 |  89,  20,  76,  87 |  6.0 |  +46,  +75 | flags in 6 s 191
+         one firing in 2 pull   x  4 |  32,  15,  51,  53 |  6.0 |  +27,  +56 | flags in 6 s 171
+         one firing in 2 pull   x  8 |  58,  58,  71,  69 |  6.0 |  +39,  +67 | flags in 6 s 261
+         one cyl, 1 in 2 steady x  4 |  71,  15,  19,  26 |  5.8 |   +7,  +46 | flags in 6 s 19
+         one cyl, 1 in 2 steady x  8 | 100,  50,  81,  85 |  5.8 |  +11,  +50 | flags in 6 s 57
+         one cyl, 1 in 2 pull   x  4 |  67,  24,  34,  38 |  5.9 |  +12,  +53 | flags in 6 s 36
+         one cyl, 1 in 2 pull   x  8 | 100,  62,  91,  90 |  6.0 |  +15,  +58 | flags in 6 s 87
+    K1 PASS all cylinders, 4 and 8 times normal: flagged at first, no flag after 4 s
+    K2 PASS one firing in four, 8 and 20 times normal: still flagged after 4 s
+    K3 PASS control without knock
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+  * It matters little while the first flags do their work: each takes 1.4 degrees, down to -11.8 (item 473), so loud lasting knock costs 7 to 12 degrees within 0.3 s, and
+    that normally ends it.
+  * The weak spot is weak but steady knock in ONE cylinder: one or two flags, so 1.4 to 2.8 degrees for 2 to 4 s.  Then the timing comes back (0.35 degrees every
+    0.56 s) while the knock goes on, and learning may even add timing.  The log then shows one single FBKC step and after it nothing (inferred).
+  * So a quiet FBKC does not prove that a cylinder is quiet.  The level itself does: f32 0xFFFF8148 with the slot byte 0xFFFF81AC, or KnkThr and KnkCyl of logcfg.txt.  In the runs one knocking cylinder
+    stood 17 to 36 counts higher than normal.
+  * No number in the tune is wrong here.  A slower level (0x0D2D74) would hear lasting knock longer but flag more noise after a cut (item 1218).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+  * The signal is made up: how loud real knock is on this engine is not known.  One run per case, so single flags are chance; the pattern is the same at all strengths.
+  * The timing answer is not fed back: on the car less timing makes the knock weaker and rarer, which helps the detector.

@@ -3726,7 +3726,7 @@ LISTING
 ;   pool 0x08355C: .long 0x00098080  ROM
 
 ==== 0x08340C ====
-CONTRACT   [A48A]: 32 ms passes from 0.5 down to 0.2 V; [A488] the smallest ever.
+CONTRACT   [A488]: 32 ms passes from 0.5 down to 0.2 V, last fall; [A48A] the smallest.
 LISTING
 ; function 0x08340C..0x0834F6  117 instructions  rom AE5L600L 20g rev 20.19c.bin
 08340C: D654  mov.l @(0x083560),r6          ; = 0x000980BC ROM
@@ -5193,7 +5193,7 @@ LISTING
 ;   pool 0x0840DC: .long 0x000981A0  ROM
 
 ==== 0x083F8E ====
-CONTRACT   Fuel back for long enough, front lambda on target, load over about 0.22-0.25.
+CONTRACT   [A4D5] = 1 ends the rise test: after 78 passes (5 s) the first one with front lambda 0.0996 or more off target, or load under about 0.22-0.25.
 LISTING
 ; function 0x083F8E..0x084028  77 instructions  rom AE5L600L 20g rev 20.19c.bin
 083F8E: 4F22  sts.l pr,@-r15
@@ -6305,7 +6305,7 @@ LISTING
 ;   pool 0x084850: .long 0xFFFFA508  RAM
 
 ==== 0x08477C ====
-CONTRACT   Lowest voltage and "it moved" flag.
+CONTRACT   Lowest voltage; [A50E] = 1 when it comes back up by more than 1 V.
 LISTING
 ; function 0x08477C..0x084816  77 instructions  rom AE5L600L 20g rev 20.19c.bin
 08477C: D635  mov.l @(0x084854),r6          ; = 0x000981D4 ROM

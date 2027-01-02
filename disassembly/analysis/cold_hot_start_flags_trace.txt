@@ -1,0 +1,102 @@
+WHICH ONE-BYTE MEMORY CELLS ACT ONLY IN A COLD OR IN A HOT START?
+====================================================================================================================
+Date           2027-01-02          Plan row 1722, corrections item 1750
+Reference bin  rom/AE5L600L 20g rev 20.19e.bin
+Method         scripts/trace/every_flag_byte.py 5 start:-10 start:100: whole program, small engine model (emu_idle_whole_program.py), each of 2,876 one-byte
+               cells held at the other value (and at 0 / 1) through the start: 5,752 trials per temperature.  The 237 cells known to act (items 1118, 1126) were
+               left out.  scripts/trace/cold_hot_start_flags.py then holds each cell it found again, for 5 s.
+Evidence       observed = printed by the scripts.   SINGLE READER
+
+ANSWER
+====================================================================================================================
+  27 cells act, 21 at -10 C, 17 at 100 C, 11 at both.  All 27 had a name and a meaning already; none is a switch that was missed.
+  1. COLD-START RETARD (only at -10 C): [69E6] allowed, [7FF4], [7FF5], and the stumble marks [67FC], [67FD], [67FE].  All six do the same thing: the
+     retard is given up at once, so timing is up to 13.5 degrees higher.  On the car [67FC] needs 0 C or warmer (item 234), and [67FE] is always 0 (item 806).
+  2. TUMBLE VALVES (only at -10 C): [647C], [90BB], [90C1].  Open in place of shut: 4.4 degrees more timing and 8 % more fuel.
+  3. AFTER-START FUEL: [7368] picks the table set; the other set takes 0.88 ms (-10 C) or 0.23 ms (100 C) off at the most.  [7A0C] is 0 on this car (item 409).
+  4. IDLE SPEED CONTROL: [6259] [7FA4] [7FA5] [7FA7] [7FAC] [844E] [8910] [8911] [891D] [891E] [891F] [8AE0] [8AF8]: when the idle control by timing and air may
+     begin.  Up to 11 degrees and 230 rpm for a moment; engine speed after 5 s within 11 % of the untouched start, [8AF8] at 100 C: 24 %.
+  5. FANS: [8E0A], [8E0B]: idle air for the fan load, as at any temperature.
+  6. ONE FAULT RESULT: [8CAE] "plate stood still while the motor pushed": sets P2109 and switches the throttle motor off.
+  NOT COVERED: effects later than 3 s in the search, values other than 0 and 1, cells of two or four bytes, and the anti-theft cells.
+No lever for the tune and nothing to log.
+
+OBSERVED: what cold_hot_start_flags.py printed
+====================================================================================================================
+    start at -10 C, untouched after 5 s: timing 8.1 plate 19.5 pulse 3504 us rpm 1693 cold retard 15.0; codes ['P0340', 'P0345', 'P0616', 'U0122']
+      647C=0 tumble_valves_closed             largest change: timing  +4.4 plate  +2.0 pulse   +292 rpm  +162 | at 5 s rpm 1791 | codes [] motor off 0 ms
+      67FC=1 start_stumbled                   largest change: timing +13.5 plate  -1.5 pulse   -654 rpm   +85 | at 5 s rpm 1778 | codes [] motor off 0 ms
+      67FD=1 start_stumble_latch              largest change: timing +13.5 plate  -1.5 pulse   -654 rpm   +85 | at 5 s rpm 1778 | codes [] motor off 0 ms
+      67FE=1 start_stumble_second_off         largest change: timing +13.5 plate  -1.5 pulse   -654 rpm   +85 | at 5 s rpm 1778 | codes [] motor off 0 ms
+      69E6=0 cold_start_retard_allowed        largest change: timing +13.5 plate  -1.5 pulse   -654 rpm   +85 | at 5 s rpm 1778 | codes [] motor off 0 ms
+      7368=0 post_start_a_start_kind          largest change: timing  +0.0 plate  +0.0 pulse   -881 rpm    +0 | at 5 s rpm 1693 | codes [] motor off 0 ms
+      7A0C=1 drive_off_enrich_trigger         largest change: timing  +0.0 plate  +0.0 pulse   +171 rpm    +0 | at 5 s rpm 1693 | codes [] motor off 0 ms
+      7FA4=0 idle_speed_timing_slow_enough    largest change: timing  +4.5 plate  +0.1 pulse   -282 rpm   +83 | at 5 s rpm 1742 | codes [] motor off 0 ms
+      7FA5=0 idle_speed_timing_rpm_ok         largest change: timing  +4.5 plate  +0.1 pulse   -282 rpm   +83 | at 5 s rpm 1742 | codes [] motor off 0 ms
+      7FA7=0 idle_speed_timing_band_high      largest change: timing  -2.6 plate  -0.0 pulse    +98 rpm   -19 | at 5 s rpm 1686 | codes [] motor off 0 ms
+      7FAC=1 blower_on_last                   largest change: timing +11.1 plate  +0.1 pulse   -448 rpm  +161 | at 5 s rpm 1796 | codes [] motor off 0 ms
+      7FF4=1 integ_7FBC_latch                 largest change: timing +13.5 plate  -1.5 pulse   -654 rpm   +85 | at 5 s rpm 1778 | codes [] motor off 0 ms
+      7FF5=1 cold_retard_at_floor             largest change: timing +13.5 plate  -1.5 pulse   -654 rpm   +85 | at 5 s rpm 1778 | codes [] motor off 0 ms
+      8910=1 idle_speed_feedback_on           largest change: timing  -0.7 plate  +0.4 pulse    +96 rpm   +38 | at 5 s rpm 1692 | codes [] motor off 0 ms
+      8911=1 target_not_reached_in_2s         largest change: timing  -0.7 plate  +0.4 pulse    +96 rpm   +38 | at 5 s rpm 1692 | codes [] motor off 0 ms
+      891E=1 rpm_came_back_under_target       largest change: timing  -0.7 plate  +0.4 pulse    +96 rpm   +38 | at 5 s rpm 1692 | codes [] motor off 0 ms
+      891F=1 plate_opened_since_start_891F    largest change: timing  -0.7 plate  +0.4 pulse    +96 rpm   +38 | at 5 s rpm 1692 | codes [] motor off 0 ms
+      8AF8=0 after_start_fade_may_run         largest change: timing  -2.9 plate  +2.0 pulse   +349 rpm  +110 | at 5 s rpm 1800 | codes [] motor off 0 ms
+      8CAE=1 plate_on_closed_stop             largest change: timing  +4.1 plate  +0.2 pulse -31690 rpm  +231 | at 5 s rpm 1808 | codes ['P2109'] motor off 4909 ms
+      90BB=1 tgv_direction_open               largest change: timing  +4.5 plate  +2.0 pulse   +285 rpm  +162 | at 5 s rpm 1794 | codes [] motor off 0 ms
+      90C1=1 tgv_start_open                   largest change: timing  +4.5 plate  +2.0 pulse  +9300 rpm  +162 | at 5 s rpm 1794 | codes [] motor off 0 ms
+    start at 100 C, untouched after 5 s: timing 8.0 plate 13.1 pulse 2427 us rpm 920 cold retard 0.0; codes ['P0038', 'P0340', 'P0345', 'P0616', 'U0122']
+      6259=0 plate_at_idle_plate_last         largest change: timing  -4.6 plate  -0.3 pulse   -157 rpm   +70 | at 5 s rpm 899 | codes [] motor off 0 ms
+      7368=0 post_start_a_start_kind          largest change: timing  +0.0 plate  +0.0 pulse   -233 rpm    +0 | at 5 s rpm 920 | codes [] motor off 0 ms
+      7FA4=0 idle_speed_timing_slow_enough    largest change: timing  -4.6 plate  -0.0 pulse   -113 rpm   +72 | at 5 s rpm 946 | codes [] motor off 0 ms
+      7FA5=0 idle_speed_timing_rpm_ok         largest change: timing  -4.6 plate  -0.0 pulse   -113 rpm   +72 | at 5 s rpm 946 | codes [] motor off 0 ms
+      7FA7=0 idle_speed_timing_band_high      largest change: timing  -3.6 plate  +0.0 pulse   +362 rpm  -130 | at 5 s rpm 891 | codes [] motor off 0 ms
+      7FAC=1 blower_on_last                   largest change: timing  +7.0 plate  +0.0 pulse   +362 rpm  -227 | at 5 s rpm 1002 | codes [] motor off 0 ms
+      844E=0 plate_target_without_pedal       largest change: timing  -4.6 plate  -0.3 pulse   -157 rpm   +70 | at 5 s rpm 899 | codes [] motor off 0 ms
+      8910=1 idle_speed_feedback_on           largest change: timing  -0.7 plate  +0.7 pulse   +187 rpm  +103 | at 5 s rpm 934 | codes [] motor off 0 ms
+      8911=1 target_not_reached_in_2s         largest change: timing  -0.7 plate  +0.7 pulse   +187 rpm  +103 | at 5 s rpm 934 | codes [] motor off 0 ms
+      891D=1 rpm_went_over_target             largest change: timing  -0.7 plate  +0.7 pulse   +187 rpm  +103 | at 5 s rpm 934 | codes [] motor off 0 ms
+      891E=1 rpm_came_back_under_target       largest change: timing  -0.7 plate  +0.7 pulse   +187 rpm  +103 | at 5 s rpm 934 | codes [] motor off 0 ms
+      891F=1 plate_opened_since_start_891F    largest change: timing  -0.7 plate  +0.7 pulse   +187 rpm  +103 | at 5 s rpm 934 | codes [] motor off 0 ms
+      8AE0=1 rpm_over_10050_8AE0              largest change: timing  -6.1 plate  -0.3 pulse    -84 rpm   -46 | at 5 s rpm 884 | codes [] motor off 0 ms
+      8AF8=0 after_start_fade_may_run         largest change: timing  -0.5 plate  +1.7 pulse   +323 rpm  +217 | at 5 s rpm 1137 | codes [] motor off 0 ms
+      8CAE=1 plate_on_closed_stop             largest change: timing  -7.5 plate  +0.0 pulse  -2652 rpm  +992 | at 5 s rpm 1912 | codes ['P2109'] motor off 4909 ms
+      8E0A=0 fan_1_on                         largest change: timing  -6.1 plate  -0.3 pulse    -84 rpm   -46 | at 5 s rpm 884 | codes [] motor off 0 ms
+      8E0B=1 fan_2_on                         largest change: timing  -0.2 plate  +0.2 pulse    +68 rpm   +30 | at 5 s rpm 921 | codes [] motor off 0 ms
+    C1 PASS 38 of 38 trials act again
+    C2 PASS only [8CAE] sets a code or switches the throttle motor off: ['0x8cae', '0x8cae']
+    ALL PASS 2
+
+OBSERVED: what every_flag_byte.py printed
+====================================================================================================================
+    3573 cells are loaded or stored as 1 byte; 3128 of them are loaded somewhere
+    start:-10    5752 trials, 21 change something (21 cells)
+    start:100    5752 trials, 17 change something (17 cells)
+      6259      plate_at_idle_plate_last               start:100 1>0: load, pulse us, timing
+      647C      tumble_valves_closed                   start:-10 1>0: load, mixture factor, plate, pulse us, timing
+      67FC      start_stumbled                         start:-10 0>1: plate, pulse us, timing
+      67FD NEW  start_stumble_latch                    start:-10 0>1: plate, pulse us, timing
+      67FE NEW  start_stumble_second_off               start:-10 0>1: plate, pulse us, timing
+      69E6      cold_start_retard_allowed              start:-10 1>0: plate, pulse us, timing
+      7368 NEW  post_start_a_start_kind                start:-10 1>0: mixture factor, pulse us ; start:100 1>0: mixture factor, pulse us
+      7A0C NEW  drive_off_enrich_trigger               start:-10 0>1: mixture factor
+      7FA4 NEW  idle_speed_timing_slow_enough          start:-10 1>0: timing ; start:100 1>0: pulse us, timing
+      7FA5 NEW  idle_speed_timing_rpm_ok               start:-10 0>0: timing ; start:100 0>0: pulse us, timing
+      7FA7 NEW  idle_speed_timing_band_high            start:-10 0>0: timing ; start:100 0>0: mixture factor, pulse us, timing
+      7FAC NEW  blower_on_last                         start:-10 0>1: timing ; start:100 0>1: boost target mm, load, mixture factor, pulse us, timing
+      7FF4      integ_7FBC_latch                       start:-10 0>1: plate, pulse us, timing
+      7FF5      cold_retard_at_floor                   start:-10 0>1: plate, pulse us, timing
+      844E      plate_target_without_pedal             start:100 1>0: load, pulse us, timing
+      8910      idle_speed_feedback_on                 start:-10 0>1: pulse us, timing ; start:100 0>1: pulse us
+      8911 NEW  target_not_reached_in_2s               start:-10 0>1: pulse us, timing ; start:100 0>1: pulse us
+      891D NEW  rpm_went_over_target                   start:100 0>1: pulse us
+      891E NEW  rpm_came_back_under_target             start:-10 0>1: pulse us, timing ; start:100 0>1: pulse us
+      891F NEW  plate_opened_since_start_891F          start:-10 0>1: pulse us, timing ; start:100 0>1: pulse us
+      8AE0 NEW  rpm_over_10050_8AE0                    start:100 0>1: mixture factor
+      8AF8 NEW  after_start_fade_may_run               start:-10 0>0: plate, pulse us, timing ; start:100 0>0: load, plate
+      8CAE NEW  plate_on_closed_stop                   start:-10 0>1: load, mixture factor, pulse us, timing ; start:100 0>1: load, mixture factor,
+                                                       pulse us, timing
+      8E0A      fan_1_on                               start:100 1>0: mixture factor
+      8E0B      fan_2_on                               start:100 0>1: pulse us
+      90BB      tgv_direction_open                     start:-10 0>1: load, mixture factor, plate, pulse us, timing
+      90C1      tgv_start_open                         start:-10 0>1: load, mixture factor, plate, pulse us, timing

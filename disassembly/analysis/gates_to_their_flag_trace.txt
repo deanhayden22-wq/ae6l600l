@@ -1,0 +1,88 @@
+====================================================================================================================
+THE GATES OF THE FAULT TESTS, EACH RUN UNTIL ITS FLAG SWITCHES ON
+====================================================================================================================
+Date           : 2027-01-02 (Batch 110 row 1824, corrections item 1770)
+Reference bin  : rom/AE5L600L 20g rev 20.19e.bin; gates and limits equal in 20.19g
+Method         : whole car at cruise, then a search for the memory state that lets each gate say yes; in that state only the answer of the stored-code list
+                 0x0582D2 is turned.  Each limit is then tried just under and just over.  scripts/trace/gates_to_their_flag.py (40 s)
+Builds on      : items 254, 312, 323, 329, 864, 1134, 1144, 1601
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1824): do the points of items 1134 and 1601 that were only read hold?   YES, all of them.
+
+Left from item 1134:
+  P0137 / P0140, the misfire short cut 0x079D7C and 0x09710C were run in item 1144; the work-value reset 0x067136 in emu_cruise_cam_self_test_cells.py (B3).
+Left from item 1601: six gates not run to their flag.
+  misfire 0x077774 and front sensor response 0x0693EC: already run with the list turned, in emu_misfire_learning.py (G1) and emu_front_sensor_test.py (C1).
+  P0420, P2195 / P2196, P014C / P014D / P015A / P015B (data conditions) and P013F: run here.  With no code stored the flag comes on, with one stored it stays off.
+So the page docs/which-code-hides-which.md holds for these tests too.
+
+WHAT THE GATES ASK FOR, as measured (temperatures in C, speed in km/h, pressure in mmHg, other cells as stored):
+  P0420           coolant over 68.5, exhaust estimate [A484] over 450; also 208 to 459 s and an amount of air since the start, both from tables (item 864)
+  P2195 / P2196   coolant over 70, speed over 20, 7500 passes since cranking (60 s), rear sensor [43FC] up to 0.2 V or from 0.7 V, front sensor resistance 0..50
+  P014C .. P015B  rpm 1000..10000, outside pressure from 563, 375 passes without a fuel cut, front sensor resistance 0..50
+  P013F           in a fuel cut, rpm over 500, coolant over 70, exhaust estimate over 450, more than 156 passes of cut, rear sensor [A530] up to 0.15 V
+
+NO TUNE NUMBER IS INVOLVED.  P0420 is switched off in the tune.
+
+====================================================================================================================
+OBSERVED: what the script printed
+====================================================================================================================
+    PASS  073A74 P0420: flag 984C = 1 with no code stored, 0 with one stored, all else equal (state found after 244 tries)
+            6350 at least 68.5
+            9FA8 at most 65535
+            A484 at least 450.0
+    PASS  06665E P2195 P2196: flag 932C = 1 with no code stored, 0 with one stored, all else equal (state found after 558 tries)
+            40C8 at least 0.0
+            40C8 at most 50.0
+            43FC at most 0.2
+            43FC at least 0.7
+            6350 at least 70.0
+            63C4 at least 6.0
+            63FC at most 0.02
+            65FC at least 20.0
+            67EC at least 7500
+            6A22 at least 19
+            77DC at least -1.0
+            77DC at most 1.0
+            7D68 at most 0.2
+    PASS  067B38 P014C P014D P015A P015B: flag 94AA 94AB = 1 with no code stored, 0 with one stored, all else equal (state found after 596 tries)
+            40C8 at least 0.0
+            40C8 at most 50.0
+            6350 at least 0.0
+            6624 at least 1000.0
+            6624 at most 9999.0
+            6624 at most 10000.0
+            67EC at least 5000
+            6898 at least 563.0
+            77C8 at least 0.0
+            77C8 at most 2.0
+            9358 at least 10.0
+            9358 at most 100.0
+            94D0 at least 375
+            951C at least 125
+            9524 at least 375
+    PASS  084AC2 P013F: flag A526 = 1 with no code stored, 0 with one stored, all else equal (state found after 2199 tries)
+            6350 at least 70.0
+            6624 at least 500.0
+            A484 at least 450.0
+            A508 at least 156
+            A508 at least 157
+            A530 at most 0.15
+    PASS  gates and their limits are the same in 20.19e and 20.19g
+    ALL PASS 5
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The states are found by search, not taken from a drive.  They show what the gate does, not how often the car meets it.
+- A limit is listed only where a number of the gate itself flips the flag; limits that come out of a table are not in the list.
+- The list is turned at the call 0x0582D2.  That the call answers 0 for a stored code is item 1601.
+- Two neighbouring values of one limit (A508 156 and 157, 6624 9999 and 10000) are one edge met twice.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

@@ -105,7 +105,7 @@ Two separate guards on what can be written:
   values in its lists.
 - `j2534_bridge.exe` checks every K-line frame itself (`KlineAllowed`):
   well-formed, addressed to the ECU, and only 0xA8 reads of, or 0xB8
-  writes to, 0x6F / 0x70 / 0x71, plus the frames of `keep_test.py` below.
+  writes to, 0x6F / 0x70 / 0x71, plus the frames of `keep_test.py` and `ram_test.py` below.
   Anything else is refused before it reaches the cable. Tested offline: reset (0x60), other RAM writes, other block writes (0xB0),
   reads of other addresses and bad checksums are all refused.
 
@@ -129,6 +129,7 @@ confirmed yet.
 | `kline.py` | the three adjustments: allowed values, scaling, K-line frames |
 | `j2534_bridge.cs` | 32-bit J2534 helper (op20pt32.dll is 32-bit only; Python here is 64-bit); CAN reads, K-line with its own write allow-list |
 | `keep_test.py` | one-off test, run from a terminal: does the ECU's kept memory survive key-off? Writes four fixed bytes to 0xFFFF3FE4 over K-line with the engine off, and reads them back later. Checked by `scripts/trace/emu_keep_test.py`, not tried with a cable |
+| `ram_test.py` | one-off test, run from a terminal, before any patch uses RAM: is the spare block 0xFFFFB740..BEFF really unused with the engine running, does writing it over K-line work (single cells, a whole 306-byte table, damaged messages), can CAN logging go on meanwhile, and does anything touch the unused kept memory. Writes only that spare block. Checked by `scripts/trace/emu_ram_test.py`, not tried with a cable |
 | `build_bridge.ps1` | builds `j2534_bridge.exe` (not tracked) |
 | `static/index.html` | the page |
 

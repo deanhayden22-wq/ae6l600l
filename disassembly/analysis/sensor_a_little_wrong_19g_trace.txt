@@ -1,0 +1,38 @@
+====================================================================================================================
+A SENSOR THAT READS A LITTLE WRONG, WITH THE NEWEST 20.19G
+====================================================================================================================
+Date           : 2027-01-02 (row 1721, corrections item 1729)
+Reference bin  : rom/AE5L600L 20g rev 20.19f.bin and the newest 20.19g (commit fb8cf11)
+Method         : scripts/trace/sensor_a_little_wrong_19g.py (2 checks, PASS): whole program, 9 s of steady driving per case, cruise, half pedal (3000 rpm) and full pedal
+Builds on      : items 470, 1121
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1721): does the newest 20.19g react more strongly than 20.19f to a sensor that is a few percent off?
+
+SHORT ANSWER: no. Fuel moves by at most 1.3 points more and timing by 0.13 degrees more. No new code.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+- Airflow sensor volts, change of injector time in %, 20.19f / newest 20.19g:
+    volts      cruise           half pedal       full pedal
+    -5 %       -7.9 / -7.9      -13.2 / -14.5    -17.7 / -18.1
+    -1.5 %     -2.4 / -2.4      -5.1 / -5.1      -4.7 / -5.4
+    +1.5 %     +5.1 / +5.1      +4.6 / +4.6      +4.4 / +5.0
+    +5 %       +16.1 / +16.1    +30.9 / +28.2    +20.1 / +19.5
+- Pressure, intake air, coolant and battery 5 to 10 % off: the same in both files. Coolant 10 % low takes 1.0 degree of timing, battery 5 % low adds 4.3 % injector time in cruise and under 1 % at load.
+- 5 % too many volts at half pedal is 31 % more fuel, more than the airflow alone: the higher load also reads a richer part of the fuel map (inferred).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The check first asked for under 2 points of difference either way and failed: with +5 % at half pedal 20.19g reacts 2.8 points LESS. The check now asks what the row asks, whether it reacts more.
+- Before any oxygen sensor correction. Pressure and airflow are given, not worked out by an engine model.
+- Single reader.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+none: no new code was read.

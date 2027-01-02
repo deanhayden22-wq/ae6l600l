@@ -216,8 +216,8 @@ and coolant at 60 or more. It reads the real engine speed, not the patched one. 
 ## Fuel returns only when boost has dropped (item 435)
 
 After any rev cut, the launch limit included, being back under the resume speed is not enough. The cut also
-stays on until manifold pressure is under "Rev Limit Fuel Resume (Boost)" (`0x0CC518`), 1260 mmHg = 9.67 psi
-boost, the same in stock and in every ROM here (`0x03B72C`; byte `[7CB8]`). The cut itself comes 1 to 5 ms after the limit (item 716). Seen in the code, in the emulator
+stays on until manifold pressure is under "Rev Limit Fuel Resume (Boost)" (`0x0CC518`), 1260 mmHg = 24.36 psi
+absolute (the editor shows 9.67 psi; about 10 psi of boost with 14.3 psi outside, item 1727), the same in stock and in every ROM here (`0x03B72C`; byte `[7CB8]`). The cut itself comes 1 to 5 ms after the limit (item 716). Seen in the code, in the emulator
 and once in a log (item 901: 4282 rpm, MAP 26.2 psi absolute, still no fuel).
 
 ## When launch control works, on one page (item 454)
@@ -226,13 +226,13 @@ and once in a log (item 901: 4282 rpm, MAP 26.2 psi absolute, still no fuel).
 |---|---|---|
 | standing or under 8.05 km/h (5 mph), clutch in or out | cut at 4000, fuel back under 3980 rpm | the patch; the clutch does not matter |
 | over 5 mph | 6700 / 6680 | normal limit |
-| boost over 9.67 psi when the cut comes | fuel stays off, whatever the rpm, until boost is under 9.67 psi | `0x0CC518` (item 435) |
+| MAP over 24.36 psi absolute (about 10 psi boost) when the cut comes | fuel stays off, whatever the rpm, until MAP is under it | `0x0CC518` (item 435) |
 | speed signal lost, speed code or network fault | 6700, no launch control | speed is then fixed at 10 km/h (items 282, 300, 388) |
 | held about 70 s with the pedal down, coolant from 60 °C | all fuel off until the pedal is released or rpm is under 1250 | parked limit, starts counting at 4000 rpm (item 223) |
 
 * **Fuel only.** The cut stops all four injectors. Spark timing is not changed by the patch, so this is not an ignition-cut launch.
 * **Only fuel is cut** (whole program run, item 466): timing, throttle request, boost target and wastegate duty stay as at full pedal.
-* **Boost while waiting** is held down by the fuel rule: above 9.67 psi each cut lasts until boost has fallen.
+* **Boost while waiting** is held down by the fuel rule: above about 10 psi each cut lasts until boost has fallen.
 * **The 70 s** also run when the engine swings around the limit (3850 to 4010 rpm). A steady 3990 rpm does not start them; from 2600 rpm the longer 300 s limit counts.
 * **Misfires** are not counted during the cut or for about 1 s after it (item 323).
 * All 19 ROMs with the patch agree at a standstill. 20.8 to 20.11 also had flat-foot shifting: 4700 rpm with the clutch in while moving.
