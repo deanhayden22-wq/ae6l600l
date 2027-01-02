@@ -15768,3 +15768,15 @@ Trace: `disassembly/analysis/second_read_timing_drops_trace.txt`. Checks: `scrip
 * **Pedal closed:** 229 ends of a fuel cut, 152 clutch lifts, 130 steps down to the coasting floor.
 * **Left over:** 31 with the pedal down (14 of them over 1.1 s after the press, at 0.4 to 7 % pedal), 51 with it closed. The ROM routines do not give those 31 from the logged pedal. No knock in any.
 * **To settle:** log f32 `0xFFFF805C`, bytes `0xFFFF64F5` and `0xFFFF8075` in light-pedal driving.
+
+---
+
+## 916. The overrun cut starts at the table time to one log row in all cells used; fuel comes back at 1800 rpm, or at 2100 with the air conditioning on, and a cut can only start from 2000 or 2400 — **CAR LOGS; ANSWERS plan row 716; CONFIRMS items 113, 120 and 520 on the car; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_overrun_cut_trace.txt`. Checks: `scripts/trace/second_read_overrun_cut.py` (4, all PASS).
+
+* **Wait:** logged injector time goes to 0 at count × 8 ms + 16 ms in all 13 cells used, 2,508 cuts. The logged injector is the one that stops first.
+* **Fuel back:** 1796 rpm in the middle, as the rule says (1000 + 800). A second group near 2100.
+* **Air conditioning** (`[5BE3]`) or power steering (`[65BF]`) adds 300 rpm to the return; the compressor adds another 100 to the start.
+* **Start:** from 2000 rpm, or 2400 with the air conditioning. 99.8 % of 1,968 lifts above that are cut.
+* **Inferred:** that the 2100 group is the compressor. Log byte `0xFFFF5BE3` to prove it.
