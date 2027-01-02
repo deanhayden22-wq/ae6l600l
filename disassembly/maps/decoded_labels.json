@@ -184731,6 +184731,1066 @@
    "item": 882,
    "cluster": "sensor_fuel_last_cells",
    "decoded_name": "base_idle_air_choose_value_4"
+  },
+  {
+   "address": "0xFFFF9321",
+   "kind": "ram",
+   "name": "front_stuck_low_passes",
+   "comment": "u8: Passes counted in 0x066A0C front_stuck_low_count; back to 0 when its condition ends. Test: it >= 78 (0x0C478D front_stuck_low_count_limit). Written by 0x066A0C. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_stuck_low_passes"
+  },
+  {
+   "address": "0xFFFF9322",
+   "kind": "ram",
+   "name": "front_stuck_high_passes",
+   "comment": "u8: Passes counted in 0x066ABC front_stuck_high_count; back to 0 when its condition ends. Test: it >= 78 (0x0C478D front_stuck_low_count_limit). Written by 0x066ABC. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_stuck_high_passes"
+  },
+  {
+   "address": "0xFFFF932F",
+   "kind": "ram",
+   "name": "front_stuck_run_count_a_step_flag",
+   "comment": "u8: 1 or 0, set in 0x066D5E front_stuck_run_count_a_step. No direct reader found. Written by 0x066D5E. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_stuck_run_count_a_step_flag"
+  },
+  {
+   "address": "0xFFFF9330",
+   "kind": "ram",
+   "name": "front_stuck_run_count_a_step_flag_2",
+   "comment": "u8: 1 or 0, set in 0x066D5E front_stuck_run_count_a_step. No direct reader found. Written by 0x066D5E. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_stuck_run_count_a_step_flag_2"
+  },
+  {
+   "address": "0xFFFF9331",
+   "kind": "ram",
+   "name": "front_stuck_run_count_b_step_flag",
+   "comment": "u8: 1 or 0, set in 0x066E2E front_stuck_run_count_b_step. No direct reader found. Written by 0x066E2E. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_stuck_run_count_b_step_flag"
+  },
+  {
+   "address": "0xFFFF9332",
+   "kind": "ram",
+   "name": "front_stuck_run_count_b_step_flag_2",
+   "comment": "u8: 1 or 0, set in 0x066E2E front_stuck_run_count_b_step. No direct reader found. Written by 0x066E2E. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_stuck_run_count_b_step_flag_2"
+  },
+  {
+   "address": "0xFFFF937C",
+   "kind": "ram",
+   "name": "front_mean_fall_size",
+   "comment": "f32: Distance between the two turning means. = /[9378] - [9370]/. No direct reader found. Written by 0x06819E. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_mean_fall_size"
+  },
+  {
+   "address": "0xFFFF9384",
+   "kind": "ram",
+   "name": "o2mon_collected_time_value",
+   "comment": "f32: Worked out in 0x0685C0 o2mon_collected_time. Test: it > 0.1 (0x0C5250 front_o2_verdict_limit_low) or 0.25 (0x0C5274 front_o2_verdict_limit_high). Written by 0x0685C0. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_collected_time_value"
+  },
+  {
+   "address": "0xFFFF9390",
+   "kind": "ram",
+   "name": "o2mon_lambda_copies_value",
+   "comment": "f32: Worked out in 0x0680C0 o2mon_lambda_copies. No direct reader found. Written by 0x0680C0. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_lambda_copies_value"
+  },
+  {
+   "address": "0xFFFF9394",
+   "kind": "ram",
+   "name": "o2mon_sharpness_sum_value",
+   "comment": "f32: Worked out in 0x06874C o2mon_sharpness_sum. = /(? - ?) - (? - [9368])/. No direct reader found. Written by 0x06874C. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_sharpness_sum_value"
+  },
+  {
+   "address": "0xFFFF939C",
+   "kind": "ram",
+   "name": "o2mon_movement_sum_value",
+   "comment": "f32: Worked out in 0x0686CA o2mon_movement_sum. = /[9364] - ?/. No direct reader found. Written by 0x0686CA. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_movement_sum_value"
+  },
+  {
+   "address": "0xFFFF93D4",
+   "kind": "ram",
+   "name": "front_side_time_share",
+   "comment": "f32: Share of the time on one side. = (([9476] * 8 + 0) / (([9482] * 8 + 0) + ([9476] * 8 + 0))). No direct reader found. Written by 0x068F62. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_side_time_share"
+  },
+  {
+   "address": "0xFFFF940C",
+   "kind": "ram",
+   "name": "o2test_middle_and_turn_mark_value_2",
+   "comment": "f32: Worked out in 0x069C80 o2test_middle_and_turn_mark. = 0.01 (0x0C5218 o2test_middle_and_turn_mark_value) or (([93F8] - [93F4]) * 0.25 (0x0C521C o2test_middle_and_turn_mark_factor)). Test: (? - ?) > it, (? - [93F4]) > it. Written by 0x069C80. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_middle_and_turn_mark_value_2"
+  },
+  {
+   "address": "0xFFFF9410",
+   "kind": "ram",
+   "name": "o2test_middle_and_turn_mark_value_3",
+   "comment": "f32: Worked out in 0x069C80 o2test_middle_and_turn_mark. = 0.01 (0x0C5218 o2test_middle_and_turn_mark_value) or (([9408] - [9400]) * 0.25 (0x0C521C o2test_middle_and_turn_mark_factor)). Test: (? - ?) > it, ([9408] - ?) > it. Written by 0x069C80. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_middle_and_turn_mark_value_3"
+  },
+  {
+   "address": "0xFFFF941C",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_a_value",
+   "comment": "f32: Worked out in 0x069EDE o2test_mean_flow_rpm_a. No direct reader found. Written by 0x069EDE. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_a_value"
+  },
+  {
+   "address": "0xFFFF9420",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_a_value_2",
+   "comment": "f32: Worked out in 0x069EDE o2test_mean_flow_rpm_a. No direct reader found. Written by 0x069EDE. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_a_value_2"
+  },
+  {
+   "address": "0xFFFF9424",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_a_value_3",
+   "comment": "f32: Worked out in 0x069EDE o2test_mean_flow_rpm_a. Test: 5 (0x0C5248 front_o2_test_delay_average_limit_low) > (it - [9428]). Written by 0x069EDE. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_a_value_3"
+  },
+  {
+   "address": "0xFFFF9428",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_a_value_4",
+   "comment": "f32: Worked out in 0x069EDE o2test_mean_flow_rpm_a. Test: 5 (0x0C5248 front_o2_test_delay_average_limit_low) > ([9424] - it). Written by 0x069EDE. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_a_value_4"
+  },
+  {
+   "address": "0xFFFF942C",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_a_value_5",
+   "comment": "f32: Worked out in 0x069EDE o2test_mean_flow_rpm_a. No direct reader found. Written by 0x069EDE. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_a_value_5"
+  },
+  {
+   "address": "0xFFFF9430",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_a_value_6",
+   "comment": "f32: Worked out in 0x069EDE o2test_mean_flow_rpm_a. No direct reader found. Written by 0x069EDE. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_a_value_6"
+  },
+  {
+   "address": "0xFFFF9434",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_a_value_7",
+   "comment": "f32: Worked out in 0x069EDE o2test_mean_flow_rpm_a. = ([942C] / ([948C] * 1 + 0)). Test: it > 10 (0x0C5240 front_o2_test_delay_average_limit_high). Written by 0x069EDE. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_a_value_7"
+  },
+  {
+   "address": "0xFFFF9438",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_a_value_8",
+   "comment": "f32: Worked out in 0x069EDE o2test_mean_flow_rpm_a. = ([9430] / ([948C] * 1 + 0)). No direct reader found. Written by 0x069EDE. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_a_value_8"
+  },
+  {
+   "address": "0xFFFF943C",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_b_value",
+   "comment": "f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. No direct reader found. Written by 0x06A0B0. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_b_value"
+  },
+  {
+   "address": "0xFFFF9440",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_b_value_2",
+   "comment": "f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. No direct reader found. Written by 0x06A0B0. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_b_value_2"
+  },
+  {
+   "address": "0xFFFF9444",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_b_value_3",
+   "comment": "f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. Test: 5 (0x0C5248 front_o2_test_delay_average_limit_low) > (it - [9448]). Written by 0x06A0B0. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_b_value_3"
+  },
+  {
+   "address": "0xFFFF9448",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_b_value_4",
+   "comment": "f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. Test: 5 (0x0C5248 front_o2_test_delay_average_limit_low) > ([9444] - it). Written by 0x06A0B0. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_b_value_4"
+  },
+  {
+   "address": "0xFFFF944C",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_b_value_5",
+   "comment": "f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. No direct reader found. Written by 0x06A0B0. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_b_value_5"
+  },
+  {
+   "address": "0xFFFF9450",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_b_value_6",
+   "comment": "f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. No direct reader found. Written by 0x06A0B0. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_b_value_6"
+  },
+  {
+   "address": "0xFFFF9454",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_b_value_7",
+   "comment": "f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. = ([944C] / ([9490] * 1 + 0)). Test: it > 10 (0x0C5240 front_o2_test_delay_average_limit_high). Written by 0x06A0B0. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_b_value_7"
+  },
+  {
+   "address": "0xFFFF9458",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_b_value_8",
+   "comment": "f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. = ([9450] / ([9490] * 1 + 0)). No direct reader found. Written by 0x06A0B0. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_b_value_8"
+  },
+  {
+   "address": "0xFFFF945C",
+   "kind": "ram",
+   "name": "o2mon_lambda_copies_passes",
+   "comment": "u16: Passes counted in 0x0680C0 o2mon_lambda_copies; back to 0 when its condition ends. Test: (it + 1) >= 15 (0x0C48F2 o2mon_lambda_copies_limit). Written by 0x0680C0. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_lambda_copies_passes"
+  },
+  {
+   "address": "0xFFFF946A",
+   "kind": "ram",
+   "name": "o2mon_turn_dwell_passes",
+   "comment": "u16: Passes counted in 0x068972 o2mon_turn_dwell; back to 0 when its condition ends. Test: it >= 10 (0x0C4908 o2mon_turn_dwell_limit_high) or 3 (0x0C490A o2mon_turn_dwell_limit_low). Written by 0x068972. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_turn_dwell_passes"
+  },
+  {
+   "address": "0xFFFF946C",
+   "kind": "ram",
+   "name": "o2mon_turn_dwell_passes_2",
+   "comment": "u16: Passes counted in 0x068972 o2mon_turn_dwell; back to 0 when its condition ends. No direct reader found. Written by 0x068972. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_turn_dwell_passes_2"
+  },
+  {
+   "address": "0xFFFF9472",
+   "kind": "ram",
+   "name": "o2mon_turn_dwell_copy",
+   "comment": "u16: Copy of [946C]. No direct reader found. Written by 0x068972. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_turn_dwell_copy"
+  },
+  {
+   "address": "0xFFFF9474",
+   "kind": "ram",
+   "name": "o2mon_turn_dwell_copy_2",
+   "comment": "u16: Copy of [946C]. No direct reader found. Written by 0x068972. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_turn_dwell_copy_2"
+  },
+  {
+   "address": "0xFFFF9476",
+   "kind": "ram",
+   "name": "o2mon_side_timers_value",
+   "comment": "u16: Worked out in 0x068E7E o2mon_side_timers. = [9478]. No direct reader found. Written by 0x068E7E, 0x068F62. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_side_timers_value"
+  },
+  {
+   "address": "0xFFFF9478",
+   "kind": "ram",
+   "name": "o2mon_side_time_compare_cleared",
+   "comment": "u16: Only ever set to 0 (in 0x068F62 o2mon_side_time_compare). Written by 0x068F62. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_side_time_compare_cleared"
+  },
+  {
+   "address": "0xFFFF947A",
+   "kind": "ram",
+   "name": "o2mon_side_time_compare_copy",
+   "comment": "u16: Copy of [9476]. No direct reader found. Written by 0x068F62. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_side_time_compare_copy"
+  },
+  {
+   "address": "0xFFFF947C",
+   "kind": "ram",
+   "name": "o2mon_side_time_compare_copy_2",
+   "comment": "u16: Copy of [9482]. No direct reader found. Written by 0x068F62. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_side_time_compare_copy_2"
+  },
+  {
+   "address": "0xFFFF947E",
+   "kind": "ram",
+   "name": "o2mon_side_timers_value_2",
+   "comment": "u16: Worked out in 0x068E7E o2mon_side_timers. = [9480]. Test: 4000 (0x0C51A4 o2mon_side_time_compare_front_swing_ms_one_side_limit_low) > (it * 8 + 0), it >= 500 (0x0C490C o2mon_side_time_compare_limit_low). Written by 0x068E7E, 0x068F62. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_side_timers_value_2"
+  },
+  {
+   "address": "0xFFFF9480",
+   "kind": "ram",
+   "name": "o2mon_side_timers_passes",
+   "comment": "u16: Passes counted in 0x068E7E o2mon_side_timers; back to 0 when its condition ends. No direct reader found. Written by 0x068E7E, 0x068F62. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_side_timers_passes"
+  },
+  {
+   "address": "0xFFFF9482",
+   "kind": "ram",
+   "name": "o2mon_side_timers_value_3",
+   "comment": "u16: Worked out in 0x068E7E o2mon_side_timers. = [9484]. No direct reader found. Written by 0x068E7E, 0x068F62. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_side_timers_value_3"
+  },
+  {
+   "address": "0xFFFF9484",
+   "kind": "ram",
+   "name": "o2mon_side_timers_passes_2",
+   "comment": "u16: Passes counted in 0x068E7E o2mon_side_timers; back to 0 when its condition ends. No direct reader found. Written by 0x068E7E, 0x068F62. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_side_timers_passes_2"
+  },
+  {
+   "address": "0xFFFF9488",
+   "kind": "ram",
+   "name": "front_o2_test_square_wave_passes",
+   "comment": "u16: Passes counted in 0x069A56 front_o2_test_square_wave; back to 0 when its condition ends. No direct reader found. Written by 0x069A56. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_o2_test_square_wave_passes"
+  },
+  {
+   "address": "0xFFFF948A",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_a_passes",
+   "comment": "u16: Passes counted in 0x069EDE o2test_mean_flow_rpm_a; back to 0 when its condition ends. No direct reader found. Written by 0x069EDE. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_a_passes"
+  },
+  {
+   "address": "0xFFFF948C",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_a_value_9",
+   "comment": "u16: Worked out in 0x069EDE o2test_mean_flow_rpm_a. No direct reader found. Written by 0x069EDE. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_a_value_9"
+  },
+  {
+   "address": "0xFFFF948E",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_b_passes",
+   "comment": "u16: Passes counted in 0x06A0B0 o2test_mean_flow_rpm_b; back to 0 when its condition ends. No direct reader found. Written by 0x06A0B0. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_b_passes"
+  },
+  {
+   "address": "0xFFFF9490",
+   "kind": "ram",
+   "name": "o2test_mean_flow_rpm_b_value_9",
+   "comment": "u16: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. No direct reader found. Written by 0x06A0B0. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2test_mean_flow_rpm_b_value_9"
+  },
+  {
+   "address": "0xFFFF94A4",
+   "kind": "ram",
+   "name": "front_o2_test_square_wave_passes_2",
+   "comment": "u8: Passes counted in 0x069A56 front_o2_test_square_wave; back to 0 when its condition ends. Test: it > 1 (0x0C4797 o2test_middle_and_turn_mark_limit), it > (1 (0x0C4797 o2test_middle_and_turn_mark_limit) + 1). Written by 0x069A56, 0x069D38. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_o2_test_square_wave_passes_2"
+  },
+  {
+   "address": "0xFFFF94A8",
+   "kind": "ram",
+   "name": "front_o2_test_counts_flag",
+   "comment": "u8: 1 or 0, set in 0x06AFD4 front_o2_test_counts. No direct reader found. Written by 0x06AFD4. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_o2_test_counts_flag"
+  },
+  {
+   "address": "0xFFFF94A9",
+   "kind": "ram",
+   "name": "front_o2_test_counts_flag_2",
+   "comment": "u8: 1 or 0, set in 0x06AFD4 front_o2_test_counts. No direct reader found. Written by 0x06AFD4. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_o2_test_counts_flag_2"
+  },
+  {
+   "address": "0xFFFF94AA",
+   "kind": "ram",
+   "name": "front_o2_data_conditions_flag",
+   "comment": "u8: 1 or 0, set in 0x067D18 front_o2_data_conditions. Test: it = 1. Written by 0x067D18. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_o2_data_conditions_flag"
+  },
+  {
+   "address": "0xFFFF94AB",
+   "kind": "ram",
+   "name": "front_o2_data_conditions_value",
+   "comment": "u8: Worked out in 0x067D18 front_o2_data_conditions. Test: it = 1. Written by 0x067D18. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_o2_data_conditions_value"
+  },
+  {
+   "address": "0xFFFF94AC",
+   "kind": "ram",
+   "name": "o2mon_average_extremes_flag",
+   "comment": "u8: 1 or 0, set in 0x06819E o2mon_average_extremes. Test: it = 1. Written by 0x06819E. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_average_extremes_flag"
+  },
+  {
+   "address": "0xFFFF94AD",
+   "kind": "ram",
+   "name": "rear_o2_flag_conditions_value",
+   "comment": "u8: Worked out in 0x06847E rear_o2_flag_conditions. Test: it = 1. Written by 0x06847E. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "rear_o2_flag_conditions_value"
+  },
+  {
+   "address": "0xFFFF94AE",
+   "kind": "ram",
+   "name": "o2mon_target_moved_flag",
+   "comment": "u8: 1 or 0, set in 0x068D92 o2mon_target_moved. Test: it = 1. Written by 0x068D92. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_target_moved_flag"
+  },
+  {
+   "address": "0xFFFF94AF",
+   "kind": "ram",
+   "name": "o2mon_side_and_extremes_flag",
+   "comment": "u8: 1 or 0, set in 0x068CAC o2mon_side_and_extremes. Test: it = 1. Written by 0x068CAC. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "o2mon_side_and_extremes_flag"
+  },
+  {
+   "address": "0xFFFF951C",
+   "kind": "ram",
+   "name": "front_o2_data_conditions_value_2",
+   "comment": "u16: Worked out in 0x067D18 front_o2_data_conditions. Test: it >= 125 (0x0C48E0 front_o2_data_conditions_limit_1). Written by 0x067D18. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_o2_data_conditions_value_2"
+  },
+  {
+   "address": "0xFFFF951E",
+   "kind": "ram",
+   "name": "front_o2_data_conditions_passes",
+   "comment": "u16: Passes counted in 0x067D18 front_o2_data_conditions; back to 0 when its condition ends. Test: it >= 125 (0x0C48E0 front_o2_data_conditions_limit_1). Written by 0x067D18. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_o2_data_conditions_passes"
+  },
+  {
+   "address": "0xFFFF9520",
+   "kind": "ram",
+   "name": "front_o2_data_conditions_passes_2",
+   "comment": "u16: Passes counted in 0x067D18 front_o2_data_conditions; back to 0 when its condition ends. Test: it >= 0 (0x0C48E6 front_o2_data_conditions_limit_2). Written by 0x067D18. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_o2_data_conditions_passes_2"
+  },
+  {
+   "address": "0xFFFF952A",
+   "kind": "ram",
+   "name": "front_o2_test_gate_value",
+   "comment": "u16: Worked out in 0x0693EC front_o2_test_gate. Test: it >= 5313 (0x0C4918 front_o2_test_gate_limit_2). Written by 0x0693EC. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_o2_test_gate_value"
+  },
+  {
+   "address": "0xFFFF952E",
+   "kind": "ram",
+   "name": "front_o2_test_gate_value_2",
+   "comment": "u16: Worked out in 0x0693EC front_o2_test_gate. Test: it >= 938 (0x0C4920 front_o2_test_gate_limit_3). Written by 0x0693EC. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_o2_test_gate_value_2"
+  },
+  {
+   "address": "0xFFFF9530",
+   "kind": "ram",
+   "name": "front_o2_test_gate_passes",
+   "comment": "u16: Passes counted in 0x0693EC front_o2_test_gate; back to 0 when its condition ends. Test: it >= 31 (0x0C4922 front_o2_test_gate_limit_4). Written by 0x0693EC. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_o2_test_gate_passes"
+  },
+  {
+   "address": "0xFFFF9532",
+   "kind": "ram",
+   "name": "front_o2_test_gate_passes_2",
+   "comment": "u16: Passes counted in 0x0693EC front_o2_test_gate; back to 0 when its condition ends. Test: it >= 938 (0x0C4924 front_o2_test_gate_limit_5). Written by 0x0693EC. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_o2_test_gate_passes_2"
+  },
+  {
+   "address": "0xFFFF9545",
+   "kind": "ram",
+   "name": "p0030_conditions_passes",
+   "comment": "u8: Passes counted in 0x06B4CE p0030_conditions; back to 0 when its condition ends. Test: it >= 82 (0x0C479A p0030_conditions_limit_1) or 82 (0x0C479B p0030_conditions_limit_2). Written by 0x06B4CE. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "p0030_conditions_passes"
+  },
+  {
+   "address": "0xFFFF9546",
+   "kind": "ram",
+   "name": "p0030_judge_passes",
+   "comment": "u8: Passes counted in 0x06B5CC p0030_judge; back to 0 when its condition ends. Test: it >= 20 (0x0C479D p0030_judge_limit). Written by 0x06B5CC. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "p0030_judge_passes"
+  },
+  {
+   "address": "0xFFFF9547",
+   "kind": "ram",
+   "name": "p0030_judge_passes_2",
+   "comment": "u8: Passes counted in 0x06B5CC p0030_judge; back to 0 when its condition ends. Test: it >= 20 (0x0C479D p0030_judge_limit). Written by 0x06B5CC. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "p0030_judge_passes_2"
+  },
+  {
+   "address": "0xFFFF956C",
+   "kind": "ram",
+   "name": "front_sensor_pin_check_passes",
+   "comment": "u16: Passes counted in 0x06C00A front_sensor_pin_check; back to 0 when its condition ends. Test: it >= 8 (0x0D8A78 front_sensor_pin_limit_2). Written by 0x06C00A. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_sensor_pin_check_passes"
+  },
+  {
+   "address": "0xFFFF956E",
+   "kind": "ram",
+   "name": "front_sensor_pin_check_passes_2",
+   "comment": "u16: Passes counted in 0x06C00A front_sensor_pin_check; back to 0 when its condition ends. Test: it >= 8 (0x0D8A7A front_sensor_pin_limit_3). Written by 0x06C00A. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_sensor_pin_check_passes_2"
+  },
+  {
+   "address": "0xFFFF9570",
+   "kind": "ram",
+   "name": "front_sensor_pin_check_passes_3",
+   "comment": "u16: Passes counted in 0x06C00A front_sensor_pin_check; back to 0 when its condition ends. Test: it >= 8 (0x0D8A7C front_sensor_pin_limit_4). Written by 0x06C00A. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_sensor_pin_check_passes_3"
+  },
+  {
+   "address": "0xFFFF9572",
+   "kind": "ram",
+   "name": "front_sensor_pin_check_passes_4",
+   "comment": "u16: Passes counted in 0x06C00A front_sensor_pin_check; back to 0 when its condition ends. Test: it >= 8 (0x0D8A7E front_sensor_pin_limit_5). Written by 0x06C00A. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "front_sensor_pin_check_passes_4"
+  },
+  {
+   "address": "0xFFFF9574",
+   "kind": "ram",
+   "name": "P0134_front_o2_cold_passes",
+   "comment": "u16: Passes counted in 0x06C2A8 dtc_P0134_front_o2_cold; back to 0 when its condition ends. Test: it >= 39 (0x0C493A dtc_P0134_front_o2_cold_limit_low). Written by 0x06C2A8. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "P0134_front_o2_cold_passes"
+  },
+  {
+   "address": "0xFFFF9576",
+   "kind": "ram",
+   "name": "P0134_front_o2_cold_passes_2",
+   "comment": "u16: Passes counted in 0x06C2A8 dtc_P0134_front_o2_cold; back to 0 when its condition ends. Test: it >= 281 (0x0C493C dtc_P0134_front_o2_cold_limit_high). Written by 0x06C2A8. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "P0134_front_o2_cold_passes_2"
+  },
+  {
+   "address": "0xFFFF9650",
+   "kind": "ram",
+   "name": "cam_rest_rpm_max",
+   "comment": "f32: Highest engine speed in the cam rest learning window. = max([9650], [6624]). Test: 100 (0x0C552C cam_rest_angle_learn_limit_3) > /it - [9654]/. Written by 0x06EDC6. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "cam_rest_rpm_max"
+  },
+  {
+   "address": "0xFFFF9658",
+   "kind": "ram",
+   "name": "cam_rest_angle_corrected_value",
+   "comment": "f32: Worked out in 0x06E876 cam_rest_angle_corrected. No direct reader found. Written by 0x06E876. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "cam_rest_angle_corrected_value"
+  },
+  {
+   "address": "0xFFFF965C",
+   "kind": "ram",
+   "name": "cam_rest_angle_corrected_value_2",
+   "comment": "f32: Worked out in 0x06E876 cam_rest_angle_corrected. = smooth([9658], [965C], 0.5 (0x0C54FC cam_rest_angle_corrected_smoothing)). Test: /it - ([24E8] * 0.00274658 + 0)/ > 8.5 (0x0C5514 cam_rest_mon_vs_learned_limit_low). Written by 0x06E876. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "cam_rest_angle_corrected_value_2"
+  },
+  {
+   "address": "0xFFFF9660",
+   "kind": "ram",
+   "name": "cam_rest_angle_max_1",
+   "comment": "f32: Highest smoothed angle of cam 1 in the window. = max([9660], [965C]). Test: 2 (0x0C5528 cam_rest_angle_learn_limit_2) > /it - [9664]/. Written by 0x06EDC6. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "cam_rest_angle_max_1"
+  },
+  {
+   "address": "0xFFFF9670",
+   "kind": "ram",
+   "name": "cam_rest_angle_max_2",
+   "comment": "f32: Highest smoothed angle of cam 2 in the window. = max([9670], [966C]). Test: 2 (0x0C5528 cam_rest_angle_learn_limit_2) > /it - [9674]/. Written by 0x06EDC6. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "cam_rest_angle_max_2"
+  },
+  {
+   "address": "0xFFFF9678",
+   "kind": "ram",
+   "name": "cam_rest_angle_learn_passes",
+   "comment": "u16: Passes counted in 0x06EDC6 cam_rest_angle_learn; back to 0 when its condition ends. Test: it >= 625 (0x0C49D2 cam_rest_angle_learn_limit_1). Written by 0x06EDC6. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "cam_rest_angle_learn_passes"
+  },
+  {
+   "address": "0xFFFF9680",
+   "kind": "ram",
+   "name": "cam_rest_mon_vs_learned_flag",
+   "comment": "u8: 1 or 0, set in 0x06EBBE cam_rest_mon_vs_learned. Test: it = 1. Written by 0x06EBBE. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "cam_rest_mon_vs_learned_flag"
+  },
+  {
+   "address": "0xFFFF968C",
+   "kind": "ram",
+   "name": "cam_rest_mon_cam_still_passes",
+   "comment": "u16: Passes counted in 0x06EA58 cam_rest_mon_cam_still; back to 0 when its condition ends. Test: it >= 375 (0x0C49CA cam_rest_mon_cam_still_limit_high). Written by 0x06EA58. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "cam_rest_mon_cam_still_passes"
+  },
+  {
+   "address": "0xFFFF968E",
+   "kind": "ram",
+   "name": "cam_rest_mon_cam_still_passes_2",
+   "comment": "u16: Passes counted in 0x06EA58 cam_rest_mon_cam_still; back to 0 when its condition ends. Test: it >= 375 (0x0C49CA cam_rest_mon_cam_still_limit_high). Written by 0x06EA58. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "cam_rest_mon_cam_still_passes_2"
+  },
+  {
+   "address": "0xFFFF9690",
+   "kind": "ram",
+   "name": "cam_rest_mon_vs_learned_passes",
+   "comment": "u16: Passes counted in 0x06EBBE cam_rest_mon_vs_learned; back to 0 when its condition ends. Test: it >= 2500 (0x0C49CC cam_rest_mon_vs_learned_limit_high). Written by 0x06EBBE. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "cam_rest_mon_vs_learned_passes"
+  },
+  {
+   "address": "0xFFFF9692",
+   "kind": "ram",
+   "name": "cam_rest_mon_window_passes",
+   "comment": "u16: Passes counted in 0x06EC64 cam_rest_mon_window; back to 0 when its condition ends. Test: it >= 2500 (0x0C49CE cam_rest_mon_window_limit_1). Written by 0x06EC64. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "cam_rest_mon_window_passes"
+  },
+  {
+   "address": "0xFFFF9694",
+   "kind": "ram",
+   "name": "cam_rest_mon_window_passes_2",
+   "comment": "u16: Passes counted in 0x06EC64 cam_rest_mon_window; back to 0 when its condition ends. Test: it >= 125 (0x0C49D0 cam_rest_mon_window_limit_2). Written by 0x06EC64. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "cam_rest_mon_window_passes_2"
+  },
+  {
+   "address": "0xFFFF96AD",
+   "kind": "ram",
+   "name": "air_valve_line_high_judge_passes",
+   "comment": "u8: Passes counted in 0x06F356 air_valve_line_high_judge; back to 0 when its condition ends. Test: it >= 20 (0x0D8A5E air_valve_line_high_judge_limit). Written by 0x06F356. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "air_valve_line_high_judge_passes"
+  },
+  {
+   "address": "0xFFFF97BC",
+   "kind": "ram",
+   "name": "p0172_count_permit_flag",
+   "comment": "u8: 1 or 0, set in 0x071D14 p0172_count_permit. Test: it = 1. Written by 0x071D14. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "p0172_count_permit_flag"
+  },
+  {
+   "address": "0xFFFF97DE",
+   "kind": "ram",
+   "name": "lean_count_p0171_passes",
+   "comment": "u8: Passes counted in 0x071F48 lean_count_p0171; back to 0 when its condition ends. Test: it >= 39 (0x0C4783 lean_count_p0171_lean_passes_limit). Written by 0x071F48. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "lean_count_p0171_passes"
+  },
+  {
+   "address": "0xFFFF97DF",
+   "kind": "ram",
+   "name": "rich_code_passes",
+   "comment": "u8: Passes counted in 0x072108 rich_code_count; back to 0 when its condition ends. Test: it >= 39 (0x0C4787 rich_code_count_rich_passes_limit). Written by 0x072108. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "rich_code_passes"
+  },
+  {
+   "address": "0xFFFF9808",
+   "kind": "ram",
+   "name": "catalyst_front_last_move",
+   "comment": "f32: Size of the last move of the front sensor signal. = /[98B4] - [98A0]/. No direct reader found. Written by 0x074054. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "catalyst_front_last_move"
+  },
+  {
+   "address": "0xFFFF9810",
+   "kind": "ram",
+   "name": "catalyst_rear_last_move",
+   "comment": "f32: Size of the last move of the rear sensor signal. = /[98BC] - [98A4]/. No direct reader found. Written by 0x07411E. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "catalyst_rear_last_move"
+  },
+  {
+   "address": "0xFFFF9838",
+   "kind": "ram",
+   "name": "catalyst_airflow_change",
+   "comment": "f32: Airflow against its lagged value. = ([98C8] - [98CC]). Test: -0.0456 (0x0C4EBC catalyst_test_measuring_flag_limit_4) > it, 0.0456 (0x0C4EC0 catalyst_test_measuring_flag_limit_5) > it. Written by 0x073BF0. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "catalyst_airflow_change"
+  },
+  {
+   "address": "0xFFFF9844",
+   "kind": "ram",
+   "name": "catalyst_rear_fall_time_value",
+   "comment": "u16: Worked out in 0x0742C4 catalyst_rear_fall_time. = [98E0]. No direct reader found. Written by 0x0742C4. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "catalyst_rear_fall_time_value"
+  },
+  {
+   "address": "0xFFFF984F",
+   "kind": "ram",
+   "name": "catalyst_rear_fall_time_flag",
+   "comment": "u8: 1 or 0, set in 0x0742C4 catalyst_rear_fall_time. Test: it = 1. Written by 0x0742C4. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "catalyst_rear_fall_time_flag"
+  },
+  {
+   "address": "0xFFFF98D8",
+   "kind": "ram",
+   "name": "catalyst_test_measuring_flag_passes",
+   "comment": "u16: Passes counted in 0x073BF0 catalyst_test_measuring_flag; back to 0 when its condition ends. Test: it >= 31 (0x0C4870 catalyst_test_measuring_flag_limit_3). Written by 0x0731C4, 0x073BF0. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "catalyst_test_measuring_flag_passes"
+  },
+  {
+   "address": "0xFFFF98DA",
+   "kind": "ram",
+   "name": "catalyst_test_measuring_flag_passes_2",
+   "comment": "u16: Passes counted in 0x073BF0 catalyst_test_measuring_flag; back to 0 when its condition ends. Test: it >= 31 (0x0C486E catalyst_test_measuring_flag_limit_2). Written by 0x0731C4, 0x073BF0. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "catalyst_test_measuring_flag_passes_2"
+  },
+  {
+   "address": "0xFFFF98DE",
+   "kind": "ram",
+   "name": "catalyst_cut_wait_passes",
+   "comment": "u16: Passes counted in 0x07396E catalyst_cut_wait; back to 0 when its condition ends. Test: it >= 313 (0x0C486A catalyst_cut_wait_limit). Written by 0x07396E. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "catalyst_cut_wait_passes"
+  },
+  {
+   "address": "0xFFFF98E0",
+   "kind": "ram",
+   "name": "catalyst_rear_fall_time_passes",
+   "comment": "u16: Passes counted in 0x0742C4 catalyst_rear_fall_time; back to 0 when its condition ends. No direct reader found. Written by 0x0731C4, 0x0742C4. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "catalyst_rear_fall_time_passes"
+  },
+  {
+   "address": "0xFFFF98E2",
+   "kind": "ram",
+   "name": "catalyst_front_swing_sum_passes",
+   "comment": "u8: Passes counted in 0x074054 catalyst_front_swing_sum; back to 0 when its condition ends. Test: it >= 3 (0x0C474E catalyst_front_swing_sum_limit). Written by 0x0731C4, 0x074054. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "catalyst_front_swing_sum_passes"
+  },
+  {
+   "address": "0xFFFF98E3",
+   "kind": "ram",
+   "name": "catalyst_rear_swing_sum_passes",
+   "comment": "u8: Passes counted in 0x07411E catalyst_rear_swing_sum; back to 0 when its condition ends. Test: it >= 3 (0x0C474E catalyst_front_swing_sum_limit). Written by 0x0731C4, 0x07411E. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "catalyst_rear_swing_sum_passes"
+  },
+  {
+   "address": "0xFFFF98E4",
+   "kind": "ram",
+   "name": "catalyst_test_measuring_flag_passes_3",
+   "comment": "u8: Passes counted in 0x073BF0 catalyst_test_measuring_flag; back to 0 when its condition ends. Test: it >= 31 (0x0C474C catalyst_test_measuring_flag_limit_1). Written by 0x0731C4, 0x073BF0. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "catalyst_test_measuring_flag_passes_3"
+  },
+  {
+   "address": "0xFFFF98EC",
+   "kind": "ram",
+   "name": "catalyst_cut_wait_flag",
+   "comment": "u8: 1 or 0, set in 0x07396E catalyst_cut_wait. Test: it = 1. Written by 0x0731C4, 0x07396E. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "catalyst_cut_wait_flag"
+  },
+  {
+   "address": "0xFFFF98EF",
+   "kind": "ram",
+   "name": "catalyst_test_cleared",
+   "comment": "u8: Only ever set to 0 (in 0x0731C4 catalyst_test_clear). Written by 0x0731C4. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "catalyst_test_cleared"
+  },
+  {
+   "address": "0xFFFF98F0",
+   "kind": "ram",
+   "name": "catalyst_test_cleared_2",
+   "comment": "u8: Only ever set to 0 (in 0x0731C4 catalyst_test_clear). Written by 0x0731C4. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "catalyst_test_cleared_2"
+  },
+  {
+   "address": "0xFFFF98F4",
+   "kind": "ram",
+   "name": "misfire_mark_cylinder_flag",
+   "comment": "u8: 1 or 0, set in 0x076032 misfire_mark_cylinder. No direct reader found. Written by 0x074A54, 0x076032. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "misfire_mark_cylinder_flag"
+  },
+  {
+   "address": "0xFFFF992C",
+   "kind": "ram",
+   "name": "misfire_mon_start_cleared",
+   "comment": "f32: Only ever set to 0 (in 0x076164 misfire_mon_start). Written by 0x076164. (item 883)",
+   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
+   "item": 883,
+   "cluster": "front_sensor_catalyst_last_cells",
+   "decoded_name": "misfire_mon_start_cleared"
   }
  ]
 }

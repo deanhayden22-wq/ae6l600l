@@ -16450,3 +16450,15 @@ Trace: `disassembly/analysis/sensor_fuel_last_cells_trace.txt`. Emulation: `scri
 - **Seen in the emulator:** 99 of 132. The rest say "bytes" in the trace.
 - **Left out on purpose:** cells of the anti-theft and access-lock code.
 - **Lever:** none new.
+
+---
+
+## 883. 106 RAM cells of the front sensor, cam rest and catalyst tests that had no name at all are named (row 683)
+
+Trace: `disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt`. Emulation: `scripts/trace/emu_front_sensor_catalyst_last_cells.py` (2 checks, all PASS).
+
+- **Names:** most names say which routine writes the cell and what kind of cell it is. They do not claim more than that.
+- **Limits:** where a counter is compared with a number, the label gives the number, its address and its value.
+- **Seen in the emulator:** 71 of 106. The rest say "bytes" in the trace.
+- **Left out on purpose:** cells of the anti-theft and access-lock code.
+- **Lever:** none new.

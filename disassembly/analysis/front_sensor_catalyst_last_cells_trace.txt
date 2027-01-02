@@ -1,0 +1,238 @@
+====================================================================================================================
+Item 883 (plan row 683). The last unnamed RAM cells of the front sensor, cam rest and catalyst tests.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 80 row 683, corrections item 883)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : every store to the cell found in the bytes; the writers run on 300 random states and each write compared with the kind claimed;
+                 scripts/trace/emu_front_sensor_catalyst_last_cells.py (all PASS); fn_dump listings.
+Builds on      : items 444 to 449 and 800 to 848
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+106 RAM cells of the front sensor, cam rest and catalyst tests had no label. 40 are pass counters, 15 are 1 or 0, 4 copy another cell, 4 are only ever cleared and 43 hold a worked-out value. In the emulator 71 of them were seen being written, and every write did what the label says. The other 35 are read from the bytes only.
+
+====================================================================================================================
+THE 106 CELLS
+====================================================================================================================
+Evidence: a letter and number = the check of that name in the script (OBSERVED).  "bytes" = read from the instructions, not run (OBSERVED in the code).
+"inferred" = the value is observed, the purpose is a conclusion.
+
+  [9321]  u8   front_stuck_low_passes
+          Passes counted in 0x066A0C front_stuck_low_count; back to 0 when its condition ends. Test: it >= 78 (0x0C478D front_stuck_low_count_limit). Written by 0x066A0C.  [bytes]
+  [9322]  u8   front_stuck_high_passes
+          Passes counted in 0x066ABC front_stuck_high_count; back to 0 when its condition ends. Test: it >= 78 (0x0C478D front_stuck_low_count_limit). Written by 0x066ABC.  [bytes]
+  [932F]  u8   front_stuck_run_count_a_step_flag
+          1 or 0, set in 0x066D5E front_stuck_run_count_a_step. No direct reader found. Written by 0x066D5E.  [bytes]
+  [9330]  u8   front_stuck_run_count_a_step_flag_2
+          1 or 0, set in 0x066D5E front_stuck_run_count_a_step. No direct reader found. Written by 0x066D5E.  [bytes]
+  [9331]  u8   front_stuck_run_count_b_step_flag
+          1 or 0, set in 0x066E2E front_stuck_run_count_b_step. No direct reader found. Written by 0x066E2E.  [bytes]
+  [9332]  u8   front_stuck_run_count_b_step_flag_2
+          1 or 0, set in 0x066E2E front_stuck_run_count_b_step. No direct reader found. Written by 0x066E2E.  [bytes]
+  [937C]  f32  front_mean_fall_size
+          Distance between the two turning means. = /[9378] - [9370]/. No direct reader found. Written by 0x06819E.  [O1]
+  [9384]  f32  o2mon_collected_time_value
+          Worked out in 0x0685C0 o2mon_collected_time. Test: it > 0.1 (0x0C5250 front_o2_verdict_limit_low) or 0.25 (0x0C5274 front_o2_verdict_limit_high). Written by 0x0685C0.  [O1]
+  [9390]  f32  o2mon_lambda_copies_value
+          Worked out in 0x0680C0 o2mon_lambda_copies. No direct reader found. Written by 0x0680C0.  [O1]
+  [9394]  f32  o2mon_sharpness_sum_value
+          Worked out in 0x06874C o2mon_sharpness_sum. = /(? - ?) - (? - [9368])/. No direct reader found. Written by 0x06874C.  [bytes]
+  [939C]  f32  o2mon_movement_sum_value
+          Worked out in 0x0686CA o2mon_movement_sum. = /[9364] - ?/. No direct reader found. Written by 0x0686CA.  [bytes]
+  [93D4]  f32  front_side_time_share
+          Share of the time on one side. = (([9476] * 8 + 0) / (([9482] * 8 + 0) + ([9476] * 8 + 0))). No direct reader found. Written by 0x068F62.  [O1]
+  [940C]  f32  o2test_middle_and_turn_mark_value_2
+          Worked out in 0x069C80 o2test_middle_and_turn_mark. = 0.01 (0x0C5218 o2test_middle_and_turn_mark_value) or (([93F8] - [93F4]) * 0.25 (0x0C521C o2test_middle_and_turn_mark_factor)). Test: (? - ?) > it, (? - [93F4]) > it. Written by 0x069C80.  [O1]
+  [9410]  f32  o2test_middle_and_turn_mark_value_3
+          Worked out in 0x069C80 o2test_middle_and_turn_mark. = 0.01 (0x0C5218 o2test_middle_and_turn_mark_value) or (([9408] - [9400]) * 0.25 (0x0C521C o2test_middle_and_turn_mark_factor)). Test: (? - ?) > it, ([9408] - ?) > it. Written by 0x069C80.  [O1]
+  [941C]  f32  o2test_mean_flow_rpm_a_value
+          Worked out in 0x069EDE o2test_mean_flow_rpm_a. No direct reader found. Written by 0x069EDE.  [O1]
+  [9420]  f32  o2test_mean_flow_rpm_a_value_2
+          Worked out in 0x069EDE o2test_mean_flow_rpm_a. No direct reader found. Written by 0x069EDE.  [O1]
+  [9424]  f32  o2test_mean_flow_rpm_a_value_3
+          Worked out in 0x069EDE o2test_mean_flow_rpm_a. Test: 5 (0x0C5248 front_o2_test_delay_average_limit_low) > (it - [9428]). Written by 0x069EDE.  [O1]
+  [9428]  f32  o2test_mean_flow_rpm_a_value_4
+          Worked out in 0x069EDE o2test_mean_flow_rpm_a. Test: 5 (0x0C5248 front_o2_test_delay_average_limit_low) > ([9424] - it). Written by 0x069EDE.  [O1]
+  [942C]  f32  o2test_mean_flow_rpm_a_value_5
+          Worked out in 0x069EDE o2test_mean_flow_rpm_a. No direct reader found. Written by 0x069EDE.  [O1]
+  [9430]  f32  o2test_mean_flow_rpm_a_value_6
+          Worked out in 0x069EDE o2test_mean_flow_rpm_a. No direct reader found. Written by 0x069EDE.  [O1]
+  [9434]  f32  o2test_mean_flow_rpm_a_value_7
+          Worked out in 0x069EDE o2test_mean_flow_rpm_a. = ([942C] / ([948C] * 1 + 0)). Test: it > 10 (0x0C5240 front_o2_test_delay_average_limit_high). Written by 0x069EDE.  [O1]
+  [9438]  f32  o2test_mean_flow_rpm_a_value_8
+          Worked out in 0x069EDE o2test_mean_flow_rpm_a. = ([9430] / ([948C] * 1 + 0)). No direct reader found. Written by 0x069EDE.  [O1]
+  [943C]  f32  o2test_mean_flow_rpm_b_value
+          Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. No direct reader found. Written by 0x06A0B0.  [O1]
+  [9440]  f32  o2test_mean_flow_rpm_b_value_2
+          Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. No direct reader found. Written by 0x06A0B0.  [O1]
+  [9444]  f32  o2test_mean_flow_rpm_b_value_3
+          Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. Test: 5 (0x0C5248 front_o2_test_delay_average_limit_low) > (it - [9448]). Written by 0x06A0B0.  [O1]
+  [9448]  f32  o2test_mean_flow_rpm_b_value_4
+          Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. Test: 5 (0x0C5248 front_o2_test_delay_average_limit_low) > ([9444] - it). Written by 0x06A0B0.  [O1]
+  [944C]  f32  o2test_mean_flow_rpm_b_value_5
+          Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. No direct reader found. Written by 0x06A0B0.  [O1]
+  [9450]  f32  o2test_mean_flow_rpm_b_value_6
+          Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. No direct reader found. Written by 0x06A0B0.  [O1]
+  [9454]  f32  o2test_mean_flow_rpm_b_value_7
+          Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. = ([944C] / ([9490] * 1 + 0)). Test: it > 10 (0x0C5240 front_o2_test_delay_average_limit_high). Written by 0x06A0B0.  [O1]
+  [9458]  f32  o2test_mean_flow_rpm_b_value_8
+          Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. = ([9450] / ([9490] * 1 + 0)). No direct reader found. Written by 0x06A0B0.  [O1]
+  [945C]  u16  o2mon_lambda_copies_passes
+          Passes counted in 0x0680C0 o2mon_lambda_copies; back to 0 when its condition ends. Test: (it + 1) >= 15 (0x0C48F2 o2mon_lambda_copies_limit). Written by 0x0680C0.  [O1]
+  [946A]  u16  o2mon_turn_dwell_passes
+          Passes counted in 0x068972 o2mon_turn_dwell; back to 0 when its condition ends. Test: it >= 10 (0x0C4908 o2mon_turn_dwell_limit_high) or 3 (0x0C490A o2mon_turn_dwell_limit_low). Written by 0x068972.  [O1]
+  [946C]  u16  o2mon_turn_dwell_passes_2
+          Passes counted in 0x068972 o2mon_turn_dwell; back to 0 when its condition ends. No direct reader found. Written by 0x068972.  [O1]
+  [9472]  u16  o2mon_turn_dwell_copy
+          Copy of [946C]. No direct reader found. Written by 0x068972.  [O1]
+  [9474]  u16  o2mon_turn_dwell_copy_2
+          Copy of [946C]. No direct reader found. Written by 0x068972.  [O1]
+  [9476]  u16  o2mon_side_timers_value
+          Worked out in 0x068E7E o2mon_side_timers. = [9478]. No direct reader found. Written by 0x068E7E, 0x068F62.  [O1]
+  [9478]  u16  o2mon_side_time_compare_cleared
+          Only ever set to 0 (in 0x068F62 o2mon_side_time_compare). Written by 0x068F62.  [O1]
+  [947A]  u16  o2mon_side_time_compare_copy
+          Copy of [9476]. No direct reader found. Written by 0x068F62.  [O1]
+  [947C]  u16  o2mon_side_time_compare_copy_2
+          Copy of [9482]. No direct reader found. Written by 0x068F62.  [O1]
+  [947E]  u16  o2mon_side_timers_value_2
+          Worked out in 0x068E7E o2mon_side_timers. = [9480]. Test: 4000 (0x0C51A4 o2mon_side_time_compare_front_swing_ms_one_side_limit_low) > (it * 8 + 0), it >= 500 (0x0C490C o2mon_side_time_compare_limit_low). Written by 0x068E7E, 0x068F62.  [O1]
+  [9480]  u16  o2mon_side_timers_passes
+          Passes counted in 0x068E7E o2mon_side_timers; back to 0 when its condition ends. No direct reader found. Written by 0x068E7E, 0x068F62.  [O1]
+  [9482]  u16  o2mon_side_timers_value_3
+          Worked out in 0x068E7E o2mon_side_timers. = [9484]. No direct reader found. Written by 0x068E7E, 0x068F62.  [O1]
+  [9484]  u16  o2mon_side_timers_passes_2
+          Passes counted in 0x068E7E o2mon_side_timers; back to 0 when its condition ends. No direct reader found. Written by 0x068E7E, 0x068F62.  [O1]
+  [9488]  u16  front_o2_test_square_wave_passes
+          Passes counted in 0x069A56 front_o2_test_square_wave; back to 0 when its condition ends. No direct reader found. Written by 0x069A56.  [O1]
+  [948A]  u16  o2test_mean_flow_rpm_a_passes
+          Passes counted in 0x069EDE o2test_mean_flow_rpm_a; back to 0 when its condition ends. No direct reader found. Written by 0x069EDE.  [O1]
+  [948C]  u16  o2test_mean_flow_rpm_a_value_9
+          Worked out in 0x069EDE o2test_mean_flow_rpm_a. No direct reader found. Written by 0x069EDE.  [O1]
+  [948E]  u16  o2test_mean_flow_rpm_b_passes
+          Passes counted in 0x06A0B0 o2test_mean_flow_rpm_b; back to 0 when its condition ends. No direct reader found. Written by 0x06A0B0.  [O1]
+  [9490]  u16  o2test_mean_flow_rpm_b_value_9
+          Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. No direct reader found. Written by 0x06A0B0.  [O1]
+  [94A4]  u8   front_o2_test_square_wave_passes_2
+          Passes counted in 0x069A56 front_o2_test_square_wave; back to 0 when its condition ends. Test: it > 1 (0x0C4797 o2test_middle_and_turn_mark_limit), it > (1 (0x0C4797 o2test_middle_and_turn_mark_limit) + 1). Written by 0x069A56, 0x069D38.  [O1]
+  [94A8]  u8   front_o2_test_counts_flag
+          1 or 0, set in 0x06AFD4 front_o2_test_counts. No direct reader found. Written by 0x06AFD4.  [bytes]
+  [94A9]  u8   front_o2_test_counts_flag_2
+          1 or 0, set in 0x06AFD4 front_o2_test_counts. No direct reader found. Written by 0x06AFD4.  [bytes]
+  [94AA]  u8   front_o2_data_conditions_flag
+          1 or 0, set in 0x067D18 front_o2_data_conditions. Test: it = 1. Written by 0x067D18.  [bytes]
+  [94AB]  u8   front_o2_data_conditions_value
+          Worked out in 0x067D18 front_o2_data_conditions. Test: it = 1. Written by 0x067D18.  [bytes]
+  [94AC]  u8   o2mon_average_extremes_flag
+          1 or 0, set in 0x06819E o2mon_average_extremes. Test: it = 1. Written by 0x06819E.  [O1]
+  [94AD]  u8   rear_o2_flag_conditions_value
+          Worked out in 0x06847E rear_o2_flag_conditions. Test: it = 1. Written by 0x06847E.  [bytes]
+  [94AE]  u8   o2mon_target_moved_flag
+          1 or 0, set in 0x068D92 o2mon_target_moved. Test: it = 1. Written by 0x068D92.  [O1]
+  [94AF]  u8   o2mon_side_and_extremes_flag
+          1 or 0, set in 0x068CAC o2mon_side_and_extremes. Test: it = 1. Written by 0x068CAC.  [O1]
+  [951C]  u16  front_o2_data_conditions_value_2
+          Worked out in 0x067D18 front_o2_data_conditions. Test: it >= 125 (0x0C48E0 front_o2_data_conditions_limit_1). Written by 0x067D18.  [bytes]
+  [951E]  u16  front_o2_data_conditions_passes
+          Passes counted in 0x067D18 front_o2_data_conditions; back to 0 when its condition ends. Test: it >= 125 (0x0C48E0 front_o2_data_conditions_limit_1). Written by 0x067D18.  [bytes]
+  [9520]  u16  front_o2_data_conditions_passes_2
+          Passes counted in 0x067D18 front_o2_data_conditions; back to 0 when its condition ends. Test: it >= 0 (0x0C48E6 front_o2_data_conditions_limit_2). Written by 0x067D18.  [bytes]
+  [952A]  u16  front_o2_test_gate_value
+          Worked out in 0x0693EC front_o2_test_gate. Test: it >= 5313 (0x0C4918 front_o2_test_gate_limit_2). Written by 0x0693EC.  [bytes]
+  [952E]  u16  front_o2_test_gate_value_2
+          Worked out in 0x0693EC front_o2_test_gate. Test: it >= 938 (0x0C4920 front_o2_test_gate_limit_3). Written by 0x0693EC.  [bytes]
+  [9530]  u16  front_o2_test_gate_passes
+          Passes counted in 0x0693EC front_o2_test_gate; back to 0 when its condition ends. Test: it >= 31 (0x0C4922 front_o2_test_gate_limit_4). Written by 0x0693EC.  [bytes]
+  [9532]  u16  front_o2_test_gate_passes_2
+          Passes counted in 0x0693EC front_o2_test_gate; back to 0 when its condition ends. Test: it >= 938 (0x0C4924 front_o2_test_gate_limit_5). Written by 0x0693EC.  [bytes]
+  [9545]  u8   p0030_conditions_passes
+          Passes counted in 0x06B4CE p0030_conditions; back to 0 when its condition ends. Test: it >= 82 (0x0C479A p0030_conditions_limit_1) or 82 (0x0C479B p0030_conditions_limit_2). Written by 0x06B4CE.  [O1]
+  [9546]  u8   p0030_judge_passes
+          Passes counted in 0x06B5CC p0030_judge; back to 0 when its condition ends. Test: it >= 20 (0x0C479D p0030_judge_limit). Written by 0x06B5CC.  [bytes]
+  [9547]  u8   p0030_judge_passes_2
+          Passes counted in 0x06B5CC p0030_judge; back to 0 when its condition ends. Test: it >= 20 (0x0C479D p0030_judge_limit). Written by 0x06B5CC.  [bytes]
+  [956C]  u16  front_sensor_pin_check_passes
+          Passes counted in 0x06C00A front_sensor_pin_check; back to 0 when its condition ends. Test: it >= 8 (0x0D8A78 front_sensor_pin_limit_2). Written by 0x06C00A.  [O1]
+  [956E]  u16  front_sensor_pin_check_passes_2
+          Passes counted in 0x06C00A front_sensor_pin_check; back to 0 when its condition ends. Test: it >= 8 (0x0D8A7A front_sensor_pin_limit_3). Written by 0x06C00A.  [O1]
+  [9570]  u16  front_sensor_pin_check_passes_3
+          Passes counted in 0x06C00A front_sensor_pin_check; back to 0 when its condition ends. Test: it >= 8 (0x0D8A7C front_sensor_pin_limit_4). Written by 0x06C00A.  [O1]
+  [9572]  u16  front_sensor_pin_check_passes_4
+          Passes counted in 0x06C00A front_sensor_pin_check; back to 0 when its condition ends. Test: it >= 8 (0x0D8A7E front_sensor_pin_limit_5). Written by 0x06C00A.  [O1]
+  [9574]  u16  P0134_front_o2_cold_passes
+          Passes counted in 0x06C2A8 dtc_P0134_front_o2_cold; back to 0 when its condition ends. Test: it >= 39 (0x0C493A dtc_P0134_front_o2_cold_limit_low). Written by 0x06C2A8.  [O1]
+  [9576]  u16  P0134_front_o2_cold_passes_2
+          Passes counted in 0x06C2A8 dtc_P0134_front_o2_cold; back to 0 when its condition ends. Test: it >= 281 (0x0C493C dtc_P0134_front_o2_cold_limit_high). Written by 0x06C2A8.  [O1]
+  [9650]  f32  cam_rest_rpm_max
+          Highest engine speed in the cam rest learning window. = max([9650], [6624]). Test: 100 (0x0C552C cam_rest_angle_learn_limit_3) > /it - [9654]/. Written by 0x06EDC6.  [O1]
+  [9658]  f32  cam_rest_angle_corrected_value
+          Worked out in 0x06E876 cam_rest_angle_corrected. No direct reader found. Written by 0x06E876.  [bytes]
+  [965C]  f32  cam_rest_angle_corrected_value_2
+          Worked out in 0x06E876 cam_rest_angle_corrected. = smooth([9658], [965C], 0.5 (0x0C54FC cam_rest_angle_corrected_smoothing)). Test: /it - ([24E8] * 0.00274658 + 0)/ > 8.5 (0x0C5514 cam_rest_mon_vs_learned_limit_low). Written by 0x06E876.  [bytes]
+  [9660]  f32  cam_rest_angle_max_1
+          Highest smoothed angle of cam 1 in the window. = max([9660], [965C]). Test: 2 (0x0C5528 cam_rest_angle_learn_limit_2) > /it - [9664]/. Written by 0x06EDC6.  [O1]
+  [9670]  f32  cam_rest_angle_max_2
+          Highest smoothed angle of cam 2 in the window. = max([9670], [966C]). Test: 2 (0x0C5528 cam_rest_angle_learn_limit_2) > /it - [9674]/. Written by 0x06EDC6.  [O1]
+  [9678]  u16  cam_rest_angle_learn_passes
+          Passes counted in 0x06EDC6 cam_rest_angle_learn; back to 0 when its condition ends. Test: it >= 625 (0x0C49D2 cam_rest_angle_learn_limit_1). Written by 0x06EDC6.  [O1]
+  [9680]  u8   cam_rest_mon_vs_learned_flag
+          1 or 0, set in 0x06EBBE cam_rest_mon_vs_learned. Test: it = 1. Written by 0x06EBBE.  [bytes]
+  [968C]  u16  cam_rest_mon_cam_still_passes
+          Passes counted in 0x06EA58 cam_rest_mon_cam_still; back to 0 when its condition ends. Test: it >= 375 (0x0C49CA cam_rest_mon_cam_still_limit_high). Written by 0x06EA58.  [O1]
+  [968E]  u16  cam_rest_mon_cam_still_passes_2
+          Passes counted in 0x06EA58 cam_rest_mon_cam_still; back to 0 when its condition ends. Test: it >= 375 (0x0C49CA cam_rest_mon_cam_still_limit_high). Written by 0x06EA58.  [O1]
+  [9690]  u16  cam_rest_mon_vs_learned_passes
+          Passes counted in 0x06EBBE cam_rest_mon_vs_learned; back to 0 when its condition ends. Test: it >= 2500 (0x0C49CC cam_rest_mon_vs_learned_limit_high). Written by 0x06EBBE.  [bytes]
+  [9692]  u16  cam_rest_mon_window_passes
+          Passes counted in 0x06EC64 cam_rest_mon_window; back to 0 when its condition ends. Test: it >= 2500 (0x0C49CE cam_rest_mon_window_limit_1). Written by 0x06EC64.  [bytes]
+  [9694]  u16  cam_rest_mon_window_passes_2
+          Passes counted in 0x06EC64 cam_rest_mon_window; back to 0 when its condition ends. Test: it >= 125 (0x0C49D0 cam_rest_mon_window_limit_2). Written by 0x06EC64.  [bytes]
+  [96AD]  u8   air_valve_line_high_judge_passes
+          Passes counted in 0x06F356 air_valve_line_high_judge; back to 0 when its condition ends. Test: it >= 20 (0x0D8A5E air_valve_line_high_judge_limit). Written by 0x06F356.  [bytes]
+  [97BC]  u8   p0172_count_permit_flag
+          1 or 0, set in 0x071D14 p0172_count_permit. Test: it = 1. Written by 0x071D14.  [O1]
+  [97DE]  u8   lean_count_p0171_passes
+          Passes counted in 0x071F48 lean_count_p0171; back to 0 when its condition ends. Test: it >= 39 (0x0C4783 lean_count_p0171_lean_passes_limit). Written by 0x071F48.  [O1]
+  [97DF]  u8   rich_code_passes
+          Passes counted in 0x072108 rich_code_count; back to 0 when its condition ends. Test: it >= 39 (0x0C4787 rich_code_count_rich_passes_limit). Written by 0x072108.  [O1]
+  [9808]  f32  catalyst_front_last_move
+          Size of the last move of the front sensor signal. = /[98B4] - [98A0]/. No direct reader found. Written by 0x074054.  [bytes]
+  [9810]  f32  catalyst_rear_last_move
+          Size of the last move of the rear sensor signal. = /[98BC] - [98A4]/. No direct reader found. Written by 0x07411E.  [bytes]
+  [9838]  f32  catalyst_airflow_change
+          Airflow against its lagged value. = ([98C8] - [98CC]). Test: -0.0456 (0x0C4EBC catalyst_test_measuring_flag_limit_4) > it, 0.0456 (0x0C4EC0 catalyst_test_measuring_flag_limit_5) > it. Written by 0x073BF0.  [bytes]
+  [9844]  u16  catalyst_rear_fall_time_value
+          Worked out in 0x0742C4 catalyst_rear_fall_time. = [98E0]. No direct reader found. Written by 0x0742C4.  [bytes]
+  [984F]  u8   catalyst_rear_fall_time_flag
+          1 or 0, set in 0x0742C4 catalyst_rear_fall_time. Test: it = 1. Written by 0x0742C4.  [bytes]
+  [98D8]  u16  catalyst_test_measuring_flag_passes
+          Passes counted in 0x073BF0 catalyst_test_measuring_flag; back to 0 when its condition ends. Test: it >= 31 (0x0C4870 catalyst_test_measuring_flag_limit_3). Written by 0x0731C4, 0x073BF0.  [O1]
+  [98DA]  u16  catalyst_test_measuring_flag_passes_2
+          Passes counted in 0x073BF0 catalyst_test_measuring_flag; back to 0 when its condition ends. Test: it >= 31 (0x0C486E catalyst_test_measuring_flag_limit_2). Written by 0x0731C4, 0x073BF0.  [O1]
+  [98DE]  u16  catalyst_cut_wait_passes
+          Passes counted in 0x07396E catalyst_cut_wait; back to 0 when its condition ends. Test: it >= 313 (0x0C486A catalyst_cut_wait_limit). Written by 0x07396E.  [bytes]
+  [98E0]  u16  catalyst_rear_fall_time_passes
+          Passes counted in 0x0742C4 catalyst_rear_fall_time; back to 0 when its condition ends. No direct reader found. Written by 0x0731C4, 0x0742C4.  [O1]
+  [98E2]  u8   catalyst_front_swing_sum_passes
+          Passes counted in 0x074054 catalyst_front_swing_sum; back to 0 when its condition ends. Test: it >= 3 (0x0C474E catalyst_front_swing_sum_limit). Written by 0x0731C4, 0x074054.  [O1]
+  [98E3]  u8   catalyst_rear_swing_sum_passes
+          Passes counted in 0x07411E catalyst_rear_swing_sum; back to 0 when its condition ends. Test: it >= 3 (0x0C474E catalyst_front_swing_sum_limit). Written by 0x0731C4, 0x07411E.  [O1]
+  [98E4]  u8   catalyst_test_measuring_flag_passes_3
+          Passes counted in 0x073BF0 catalyst_test_measuring_flag; back to 0 when its condition ends. Test: it >= 31 (0x0C474C catalyst_test_measuring_flag_limit_1). Written by 0x0731C4, 0x073BF0.  [O1]
+  [98EC]  u8   catalyst_cut_wait_flag
+          1 or 0, set in 0x07396E catalyst_cut_wait. Test: it = 1. Written by 0x0731C4, 0x07396E.  [O1]
+  [98EF]  u8   catalyst_test_cleared
+          Only ever set to 0 (in 0x0731C4 catalyst_test_clear). Written by 0x0731C4.  [O1]
+  [98F0]  u8   catalyst_test_cleared_2
+          Only ever set to 0 (in 0x0731C4 catalyst_test_clear). Written by 0x0731C4.  [O1]
+  [98F4]  u8   misfire_mark_cylinder_flag
+          1 or 0, set in 0x076032 misfire_mark_cylinder. No direct reader found. Written by 0x074A54, 0x076032.  [O1]
+  [992C]  f32  misfire_mon_start_cleared
+          Only ever set to 0 (in 0x076164 misfire_mon_start). Written by 0x076164.  [O1]
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
