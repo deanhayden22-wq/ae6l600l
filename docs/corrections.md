@@ -16118,3 +16118,14 @@ Trace: `disassembly/analysis/fuel_keeps_up_trace.txt`. Checks: `scripts/trace/fu
 * **May to December:** within 1.8 %.
 * **Each test was proven** by taking 5 to 6 % of the fuel away in the data: all then fail.
 * **Limits:** 156 rows over 90 % duty; a fuel loss and an airflow curve error look the same at the very top.
+
+---
+
+## 944. Fuel use from 75-80 to 80-85 mph rises by 17 g a mile: 14 for the work, 3 for the open loop mixture; the work follows one smooth drag line, so there is no fault at 80 mph, and 20.19g should give about 0.7 mpg back — **CAR LOGS; ANSWERS plan row 744; FOLLOWS items 936 and 940; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/fuel_at_80_mph_trace.txt`. Checks: `scripts/trace/fuel_at_80_mph.py` (5, all PASS).
+
+* **Of 17.3 g more per mile** 14.0 are work and 3.2 rich mixture.
+* **The work** follows one line from 65 to 95 mph within 3 %; the extra step at 80 is roads and wind.
+* **Rich running:** +7 % at 65 to 75 mph, +9 % at 80 to 85, +13 % at 90 to 95; open loop 21, 50 and 80 % of the time.
+* **20.19g:** about 19.9 mpg in place of 19.2 at 75 mph and up (worked out from its map).
