@@ -950,6 +950,14 @@ the journal on another model. About 3 hours.
 | 568 | ✓ **The airflow and throttle plausibility codes with air past the throttle** — done 2027-01-02 (batch 77) | items 712, 752; P0068, P0101 with 1.5, 3 and 6 g/s | item 763: not at idle: neither in 150 s with up to 10 g/s; only P0507 comes, from 3 g/s up. Driving was not run |
 | 569 | ✓ **Do the cam monitors still judge in the tune** — done 2027-01-02 (batch 77) | items 140, 708, 750; `[AC08]`, `[AC24]` in a pull with the cam maps of 20.19e and of stock | item 764: yes: with a stuck cam P0011 comes at 4 of 5 points up to 3600 rpm in the tune (29 to 39 s), at 2 in stock; the target must be over 16.93 degrees |
 | 570 | ✓ **Findings that lean on logged throttle at small openings** — done 2027-01-02 (batch 77) | items 628 to 752; text search and the 2 points of item 752 | item 765: one: the idle model of item 475 carries the winter air (2 % throttle; a tight engine has about 4 %). No conclusion changes |
+| 571 | **Which stored code silences which test** (batch 78) | items 140, 758; the 111 lists at `0x0AA3E4`, read by `0x0A6742` | one stored code can hide others: a table of what stays untested with each code |
+| 572 | **P0068 and P0101 while driving with air past the throttle** (batch 78) | items 712, 763; 2500 to 4000 rpm with the path of item 752, and two and four times as large | item 763 ran idle only |
+| 573 | **The air path under boost** (batch 78) | items 739, 752; air going backwards through a hole that passes 1.5 g/s at idle | how much metered air is lost in a pull, and what the mixture does |
+| 574 | **Other flags that can never be set in the tune** (batch 78) | items 750, 761; conditions against cells the tune holds at 0 (`[318C]`, `[7904]` and what follows from them) | item 761 found one by reading; are there more? |
+| 575 | **The first start after the repair** (batch 78) | items 759, 760; learned idle air -0.6 and learned fuel of winter, then no extra air | does the engine stall or dip after the hose is fixed? |
+| 576 | **Idle with too little air** (batch 78) | items 326, 751, 758; a dirty plate or a blocked path, P0506 | the other direction of items 751 and 758 |
+| 577 | **Where a stuck cam is never reported** (batch 78) | items 140, 764; every cam cell of 20.19e, 20.19g and stock under 16.93 degrees | a map of the blind area before the next cam edit |
+| 578 | **Coasting air in the health check** (batch 78) | items 757, 762; `health_check.py` | a second value for air past the throttle that needs no idling |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
