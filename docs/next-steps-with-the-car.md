@@ -67,7 +67,7 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 * **Knock in the added zone (632)** shows as FLKC −1.0 for about 3 s; FBKC stays 0.
 * **Timing low by 2 to 5° with FBKC and FLKC at 0 (638):** look at byte `0xFFFF6254`; at 1 with the pedal down it switches the knock advance off.
 * **Code P0068 (641)** sets wastegate duty to 0 at once. Clear its cause before judging boost.
-* **One press, two edits (642):** FBKC within 0.3 s of the press points to the halved timing pull, later knock to the extra throttle.
+* **One press, two edits (642, corrected by 994):** the time of the knock cannot tell them apart: FBKC takes no step in the first half second after a press. Put the added throttle back first, then compare.
 * **How long to test the added timing (643):** about 2.5 minutes inside the zone, collected over several drives; two FLKC falls of 1.0 there are enough to take it out again.
 * **Never edit 18 small undefined tables (644)**, `0x0AB6C4` to `0x0ABD10` as listed there: they are the torque self-test's own questions, and a change gives P0606 and a fuel cut.
 * **Airflow sensor code or plug off (646):** drive gently, no boost. The load worked out from pressure is 10 to 16 % too low in boost on this car.

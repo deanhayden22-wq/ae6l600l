@@ -15365,7 +15365,7 @@ Trace: `disassembly/analysis/one_press_19g_trace.txt`. Check: `scripts/trace/emu
 | Plate, 20.19f | 29 | 47 | 48 | 49 | 50 |
 | Plate, 20.19g rebuilt | 29 | 50 | 51 | 52 | 54 |
 
-* **They can be told apart in a log.** FBKC within 0.3 s of the press points to the smaller pull, later FBKC or FLKC to the throttle. Item 629 said either could be the cause; time decides.
+* ~~They can be told apart in a log: FBKC within 0.3 s of the press points to the smaller pull, later FBKC or FLKC to the throttle.~~ Wrong (item 994): FBKC takes no step in the first half second. Item 629 was right, either could be the cause.
 * **At 89 % pedal** the throttle is the same in both files, so only the smaller pull is new.
 * **Load** during the first 0.3 s is about 0.7 or less. How fast it rises after that is a guess here; the log has to show it.
 
@@ -16703,3 +16703,14 @@ Trace: `disassembly/analysis/all_checks_again_trace.txt`. Checks: `scripts/check
 * **The most that moved:** item 918, +1.19 to +1.28 with an uncertainty of 0.26.
 * **`check_car.py --test`** failed where the repo copy has no logs; fixed.
 * **Left out of the split run:** items 946, 971 and 980.
+
+---
+
+## 994. The numbers quoted for 20.19g hold for the newest of the four files except the plate figures of items 628 and 642; and the rule "FBKC within 0.3 s means the timing pull" was wrong: no step has ever come that early — **CHECK OF THE NOTES; BINS, LOGS, EMULATION; CORRECTS the last point of item 642 and its line in `docs/next-steps-with-the-car.md`; ANSWERS plan row 795; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/four_19g_files_trace.txt`. Checks: `scripts/trace/four_19g_files.py` (3, all PASS).
+
+* **Same in all four files:** airflow curve, base timing, intake cam. Items 621 to 624, 629, 631, 632, 944, 968, 975 hold.
+* **Item 628 is out of date:** the newest file adds 5 to 6.5 points of plate at 41 to 62 % pedal from 2800 to 3600 rpm, and up to 0.2 psi of boost target at 2600 to 3000 rpm.
+* **Wrong rule, corrected:** FBKC takes no step in the first half second after a press (0 of 70 within 0.3 s), so time cannot tell the halved pull from the added throttle.
+* **To tell them apart:** put one back. Items 987 and 990 say the throttle first.
