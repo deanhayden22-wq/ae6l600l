@@ -16132,3 +16132,15 @@ Trace: `disassembly/analysis/fuel_timing_knock_routine_names_trace.txt`. Emulati
 - **Correction to item 232:** the trip count (`0x037FBA`) also needs 330 s since cranking (`0x0CBC78` = 322 counts of 1.024 s), not only 50 km/h. It has no effect in this tune.
 - **Anti-theft:** two routines belong to that code. Their names say so and nothing more.
 - **Lever:** none new.
+
+---
+
+## 864. 145 idle, throttle, air pump and self-test routines named after their job (row 664)
+
+Trace: `disassembly/analysis/idle_throttle_test_routine_names_trace.txt`. Emulation: `scripts/trace/emu_idle_throttle_test_routine_names.py` (11 checks, all PASS).
+
+- **Idle:** the idle speed has a floor of 800 rpm after a long time under 12 V (`0x051558`) and a second floor while a cam is out of its window (`0x05149A`).
+- **Throttle faults:** level byte `[972B]` is 0, 3 or 4. From 3 the fault flag `[9742]` is set; from 4 the pedal level `[972A]` goes to 3 too.
+- **Always 0 in this tune:** `0x053498`, `0x0533DE`, `0x05408C`, `0x0518BE`, `0x0518FC`, `0x05390A`.
+- **Anti-theft:** one routine belongs to that code. Its name says so and nothing more.
+- **Lever:** none new.

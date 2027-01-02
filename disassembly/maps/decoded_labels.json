@@ -8873,12 +8873,12 @@
   {
    "address": "0x050222",
    "kind": "function",
-   "name": "base_idle_air_by_coolant_87E8",
-   "comment": "Ten coolant records -> ten cells, a cell taking a new record value only while previous + 0.5 > new; [87EC] = the cell selected by flag, [90BE], state [8970], [69E4]; [87E8] follows [87EC] (+100 / -0.01 per pass, equal while cranking; a computed step in state 7).",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "base_idle_air_by_coolant_87E8"
+   "name": "base_idle_air_choose",
+   "comment": "Ten coolant records -> ten cells, a cell taking a new record value only while previous + 0.5 > new; [87EC] = the cell selected by flag, [90BE], state [8970], [69E4]; [87E8] follows [87EC] (+100 / -0.01 per pass, equal while cranking; a computed step in state 7). (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "base_idle_air_choose"
   },
   {
    "address": "0x050720",
@@ -8893,21 +8893,21 @@
   {
    "address": "0x0508AA",
    "kind": "function",
-   "name": "min_idle_air_floor_88EC",
-   "comment": "[88EC] = max([88F4],[88F0]); with flag [65C5] == 1 (shipped) byte [8904] = 0 and [88F0] = 0, record 0x0AEAD0 not read.",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "min_idle_air_floor_88EC"
+   "name": "min_idle_air_floor_calc",
+   "comment": "[88EC] = max([88F4],[88F0]); with flag [65C5] == 1 (shipped) byte [8904] = 0 and [88F0] = 0, record 0x0AEAD0 not read. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "min_idle_air_floor_calc"
   },
   {
    "address": "0x050A5A",
    "kind": "function",
-   "name": "idle_feedback_enable_50A5A",
-   "comment": "GBR 0xFFFF890C. Writes byte [8910] (050D8A/050D8E) on 8-pass sample reloads and trigger events; [8916] counts passes with [6254]!=0, zeroed by a [6254]==0 pass, initialised to 0xFFFF by 0x050A48 and saturating, so the >=18 dwell applies only after a [6254]==0 pass.",
-   "trace": "disassembly/analysis/idle_speed_trace.txt",
-   "item": 120,
-   "cluster": "idle_speed",
+   "name": "idle_feedback_enable",
+   "comment": "GBR 0xFFFF890C. Writes byte [8910] (050D8A/050D8E) on 8-pass sample reloads and trigger events; [8916] counts passes with [6254]!=0, zeroed by a [6254]==0 pass, initialised to 0xFFFF by 0x050A48 and saturating, so the >=18 dwell applies only after a [6254]==0 pass. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
    "decoded_name": "idle_feedback_enable"
   },
   {
@@ -8973,22 +8973,22 @@
   {
    "address": "0x052084",
    "kind": "function",
-   "name": "idle_feedback_term_limiter_8998",
-   "comment": "Every pass: seven saturating pass counters [8A00..8A0C], bytes [8A10..8A13]. Sample pass only: [8998] = 0.0 if [8910] != 1; else candidate cut to 10.0 when [65BF]==0, floored at 0 under any of hold tests H1-H14 (H1: [88EC] not zero), limited to [89E0]..[89E4], then capped last at record 0x0AEFA8(engine speed) when [8A13]==1, [65C0]==0, [6634] >= -50.",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "idle_feedback_term_limiter_8998"
+   "name": "idle_feedback_term_limiter",
+   "comment": "Every pass: seven saturating pass counters [8A00..8A0C], bytes [8A10..8A13]. Sample pass only: [8998] = 0.0 if [8910] != 1; else candidate cut to 10.0 when [65BF]==0, floored at 0 under any of hold tests H1-H14 (H1: [88EC] not zero), limited to [89E0]..[89E4], then capped last at record 0x0AEFA8(engine speed) when [8A13]==1, [65C0]==0, [6634] >= -50. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_feedback_term_limiter"
   },
   {
    "address": "0x052F80",
    "kind": "function",
-   "name": "air_term_8A40_step",
-   "comment": "Step term [8A40]: 1.5 on a 0 -> 1 step of [65BF] under listed conditions, then -0.012 per pass. Read from the listing, not emulated.",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "air_term_8A40_step"
+   "name": "steering_air_step",
+   "comment": "Step term [8A40]: 1.5 on a 0 -> 1 step of [65BF] under listed conditions, then -0.012 per pass. Read from the listing, not emulated. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "steering_air_step"
   },
   {
    "address": "0x05305E",
@@ -9013,22 +9013,22 @@
   {
    "address": "0x0530C2",
    "kind": "function",
-   "name": "sum5_to_8A4C",
-   "comment": "[8A4C] = [8A54] + [8A5C] + [8A68] + [8A8C] + [8AC4] (listing only).",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "sum5_to_8A4C"
+   "name": "idle_load_air_sum",
+   "comment": "[8A4C] = [8A54] + [8A5C] + [8A68] + [8A8C] + [8AC4] (listing only). (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_load_air_sum"
   },
   {
    "address": "0x0530E4",
    "kind": "function",
-   "name": "air_term_8A50_follow",
-   "comment": "[8A50] = max([8A50] - cal 0x0D6638, [8A4C]).",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "air_term_8A50_follow"
+   "name": "idle_load_air_follow",
+   "comment": "[8A50] = max([8A50] - cal 0x0D6638, [8A4C]). (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_load_air_follow"
   },
   {
    "address": "0x053228",
@@ -9133,12 +9133,12 @@
   {
    "address": "0x05408C",
    "kind": "function",
-   "name": "air_term_8B14",
-   "comment": "[8B14] = record 0x0AEF04([6644]) under eight conditions else decays; record and step are 0.0, so 0.0 as shipped. Read from the listing, not emulated.",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "air_term_8B14"
+   "name": "idle_air_rpm_falls_term",
+   "comment": "[8B14] = record 0x0AEF04([6644]) under eight conditions else decays; record and step are 0.0, so 0.0 as shipped. Read from the listing, not emulated. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_air_rpm_falls_term"
   },
   {
    "address": "0x054F36",
@@ -9173,22 +9173,22 @@
   {
    "address": "0x0553C4",
    "kind": "function",
-   "name": "air_term_8BF4_carry_over",
-   "comment": "Carry-over term [8BF4]: takes the previous [8998] (clamped -1..5) when [8910] falls 1 -> 0, then decays by records of [6634] within bounds scaled by records of [62F8]. Read from the listing, not emulated.",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "air_term_8BF4_carry_over"
+   "name": "idle_feedback_carry_over_calc",
+   "comment": "Carry-over term [8BF4]: takes the previous [8998] (clamped -1..5) when [8910] falls 1 -> 0, then decays by records of [6634] within bounds scaled by records of [62F8]. Read from the listing, not emulated. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_feedback_carry_over_calc"
   },
   {
    "address": "0x0554EC",
    "kind": "function",
-   "name": "plate_floor_8C14",
-   "comment": "[8C18] = [5F5C] (or [5F5C]-[5D90]); [8C14] = min(record 0x0AF100([6624],[8C18]), cal 0x0D6330) when u8 [5FB6] == 1, else 0.0.",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "plate_floor_8C14"
+   "name": "idle_plate_floor_calc",
+   "comment": "[8C18] = [5F5C] (or [5F5C]-[5D90]); [8C14] = min(record 0x0AF100([6624],[8C18]), cal 0x0D6330) when u8 [5FB6] == 1, else 0.0. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_plate_floor_calc"
   },
   {
    "address": "0x055568",
@@ -9213,12 +9213,12 @@
   {
    "address": "0x0556A0",
    "kind": "function",
-   "name": "subtracted_air_term_8C20",
-   "comment": "[8C20] ramps to [8C24] while s8 [8C41] == 1, else decays to 0 by cal 0x0D676C; stays 0.0 from 0.0 while [8C41] != 1.",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "subtracted_air_term_8C20"
+   "name": "idle_air_subtracted_ramp",
+   "comment": "[8C20] ramps to [8C24] while s8 [8C41] == 1, else decays to 0 by cal 0x0D676C; stays 0.0 from 0.0 while [8C41] != 1. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_air_subtracted_ramp"
   },
   {
    "address": "0x0559C4",
@@ -9283,12 +9283,12 @@
   {
    "address": "0x055F62",
    "kind": "function",
-   "name": "count_passes_65A9",
-   "comment": "One read of byte [65A9]: word [8C9A] = sat(+1) if it is 0 else 0; byte [8CA0] = ([65A9] == 0 and [8C9A] >= 6); word [8C98] = sat(+1) if it is 1 else 0. Call 148 of the task-9 pass (149 counting the helpers), inside a mask-16 section.",
-   "trace": "disassembly/analysis/tipin_gate_trace.txt",
-   "item": 125,
-   "cluster": "tipin_gate",
-   "decoded_name": "count_passes_65A9"
+   "name": "key_off_passes_count",
+   "comment": "One read of byte [65A9]: word [8C9A] = sat(+1) if it is 0 else 0; byte [8CA0] = ([65A9] == 0 and [8C9A] >= 6); word [8C98] = sat(+1) if it is 1 else 0. Call 148 of the task-9 pass (149 counting the helpers), inside a mask-16 section. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "key_off_passes_count"
   },
   {
    "address": "0x055FB8",
@@ -9313,22 +9313,22 @@
   {
    "address": "0x0563D8",
    "kind": "function",
-   "name": "output_bit_0200_F75E",
-   "comment": "byte [8CA8] = 1 if byte [8CA1] == 0 and word [8C9C] < 446 else 0; 0x00E6E4(0xFFFFF75E, 0x0200, [8CA8]) sets or clears that bit.",
-   "trace": "disassembly/analysis/tipin_gate_trace.txt",
-   "item": 125,
-   "cluster": "tipin_gate",
-   "decoded_name": "output_bit_0200_F75E"
+   "name": "throttle_motor_supply_drive",
+   "comment": "byte [8CA8] = 1 if byte [8CA1] == 0 and word [8C9C] < 446 else 0; 0x00E6E4(0xFFFFF75E, 0x0200, [8CA8]) sets or clears that bit. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "throttle_motor_supply_drive"
   },
   {
    "address": "0x0565A2",
    "kind": "function",
-   "name": "delayed_copy_of_65A9",
-   "comment": "byte [8CAD] = 1 while [65A9] == 1; cleared when word [8C9A] >= 2000 or word [8C9C] >= 1225, else kept. Posts 0x00DCE4(0,5) on the fall of [65A9] and 0x00DCE4(0,6) on the fall of [8CAD]; [8CD0] = [65A9], [8CCF] = [8CAD].",
-   "trace": "disassembly/analysis/tipin_gate_trace.txt",
-   "item": 125,
-   "cluster": "tipin_gate",
-   "decoded_name": "delayed_copy_of_65A9"
+   "name": "key_off_work_open_flag",
+   "comment": "byte [8CAD] = 1 while [65A9] == 1; cleared when word [8C9A] >= 2000 or word [8C9C] >= 1225, else kept. Posts 0x00DCE4(0,5) on the fall of [65A9] and 0x00DCE4(0,6) on the fall of [8CAD]; [8CD0] = [65A9], [8CCF] = [8CAD]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "key_off_work_open_flag"
   },
   {
    "address": "0x0567A6",
@@ -9383,12 +9383,12 @@
   {
    "address": "0x0579B4",
    "kind": "function",
-   "name": "motor_target_count_8D5E",
-   "comment": "word [8D5E] = clamp(trunc([8CE0] * 32.768 + 0.5), 0, 65535); [8D58] previous; word [8D60] the same of [2150]; s16 [8D2C] = change of max(count([20F4]), count) since the last pass.",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "motor_target_count_8D5E"
+   "name": "motor_target_count_calc",
+   "comment": "word [8D5E] = clamp(trunc([8CE0] * 32.768 + 0.5), 0, 65535); [8D58] previous; word [8D60] the same of [2150]; s16 [8D2C] = change of max(count([20F4]), count) since the last pass. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "motor_target_count_calc"
   },
   {
    "address": "0x057AD6",
@@ -9403,12 +9403,12 @@
   {
    "address": "0x057B90",
    "kind": "function",
-   "name": "anti_theft_8D75_zero",
-   "comment": "[8D75] := 0. (item 855)",
-   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
-   "item": 855,
-   "cluster": "shape_named_routines",
-   "decoded_name": "anti_theft_8D75_zero"
+   "name": "anti_theft_cell_zero_2",
+   "comment": "Writes 0. It belongs to the anti-theft code. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "anti_theft_cell_zero_2"
   },
   {
    "address": "0x057FC8",
@@ -9423,12 +9423,12 @@
   {
    "address": "0x0582AC",
    "kind": "function",
-   "name": "classify_byte_36F4",
-   "comment": "r0 = 1 if byte 0xFFFF36F4 == 0xFF, 2 if it is 0xA5, else 0. No write.",
-   "trace": "disassembly/analysis/revlim_freeze_gate_trace.txt",
-   "item": 111,
-   "cluster": "revlim_freeze_gate",
-   "decoded_name": "classify_byte_36F4"
+   "name": "code_storing_mode_ask",
+   "comment": "r0 = 1 if byte 0xFFFF36F4 == 0xFF, 2 if it is 0xA5, else 0. No write. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "code_storing_mode_ask"
   },
   {
    "address": "0x0584D2",
@@ -9643,12 +9643,12 @@
   {
    "address": "0x0594F8",
    "kind": "function",
-   "name": "latch_8E38_from_4144",
-   "comment": "[8E38]:=f32[4144]; [8E61]:=([65F6]==1); u16 [8E3C]:=0xFFFF.",
-   "trace": "disassembly/analysis/special_exit_gate_trace.txt",
-   "item": 111,
-   "cluster": "special_exit_gate",
-   "decoded_name": "latch_8E38_from_4144"
+   "name": "air_pump_coolant_latch",
+   "comment": "[8E38]:=f32[4144]; [8E61]:=([65F6]==1); u16 [8E3C]:=0xFFFF. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "air_pump_coolant_latch"
   },
   {
    "address": "0x05951C",
@@ -9663,12 +9663,12 @@
   {
    "address": "0x05979C",
    "kind": "function",
-   "name": "relatch_8E38_on_65C2_edge",
-   "comment": "If [8E5B]==1 && [8E5C]==0: [8E38] := [9705]==0 ? [4144] : 70.0.",
-   "trace": "disassembly/analysis/special_exit_gate_trace.txt",
-   "item": 111,
-   "cluster": "special_exit_gate",
-   "decoded_name": "relatch_8E38_on_65C2_edge"
+   "name": "air_pump_coolant_latch_again",
+   "comment": "If [8E5B]==1 && [8E5C]==0: [8E38] := [9705]==0 ? [4144] : 70.0. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "air_pump_coolant_latch_again"
   },
   {
    "address": "0x059862",
@@ -9713,52 +9713,52 @@
   {
    "address": "0x05A066",
    "kind": "function",
-   "name": "request_byte_8E65",
-   "comment": "[8E6C]/[8E70] := T1D 0x0AF51C/0x0AF530([6624]); [8E79] hysteresis ([63C4] >= [8E6C] on, < [8E6C]-5 off); [8E7A] hysteresis ([2200]-[620C] <= [8E70] on, > [8E70]+100 off); u16 [8E74] counts consecutive [7C68]==1; [8E65]:=1 if [8E79] or [8E7A] or [8E74]>=313 or ([8E66]==1&&[A733]==0&&[A734]==0), else ([8E6A]==1). u8 [0x0D93B1] term dead.",
-   "trace": "disassembly/analysis/special_exit_gate_trace.txt",
-   "item": 111,
-   "cluster": "special_exit_gate",
-   "decoded_name": "request_byte_8E65"
+   "name": "air_pump_start_block_check",
+   "comment": "[8E6C]/[8E70] := T1D 0x0AF51C/0x0AF530([6624]); [8E79] hysteresis ([63C4] >= [8E6C] on, < [8E6C]-5 off); [8E7A] hysteresis ([2200]-[620C] <= [8E70] on, > [8E70]+100 off); u16 [8E74] counts consecutive [7C68]==1; [8E65]:=1 if [8E79] or [8E7A] or [8E74]>=313 or ([8E66]==1&&[A733]==0&&[A734]==0), else ([8E6A]==1). u8 [0x0D93B1] term dead. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "air_pump_start_block_check"
   },
   {
    "address": "0x05A218",
    "kind": "function",
-   "name": "latch_8E66_8E67",
-   "comment": "If sat_s32([8E3E]-[3660]) <= u16[0x0D93BA]=78: [8E66]:=1 if [A733]==1 or [A734]==1; [8E67]:=1 if both. Never clears; only resolved writer of both bytes.",
-   "trace": "disassembly/analysis/special_exit_gate_trace.txt",
-   "item": 111,
-   "cluster": "special_exit_gate",
-   "decoded_name": "latch_8E66_8E67"
+   "name": "air_pump_pressure_faults_latch",
+   "comment": "If sat_s32([8E3E]-[3660]) <= u16[0x0D93BA]=78: [8E66]:=1 if [A733]==1 or [A734]==1; [8E67]:=1 if both. Never clears; only resolved writer of both bytes. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "air_pump_pressure_faults_latch"
   },
   {
    "address": "0x05A26E",
    "kind": "function",
-   "name": "request_byte_8E68",
-   "comment": "[8E7C]:=0 if [8E46]==0, :=1 on rising edge of [8E65] with [365C]>=3125 or [3664]>=1; [8E68] by 12 ordered rules, rule 1 [225C]==0 -> 1; [8E69]=1 only on rules 10/11. Writes only [8E68] [8E69] [8E7C].",
-   "trace": "disassembly/analysis/special_exit_gate_trace.txt",
-   "item": 111,
-   "cluster": "special_exit_gate",
-   "decoded_name": "request_byte_8E68"
+   "name": "air_pump_stop_check",
+   "comment": "[8E7C]:=0 if [8E46]==0, :=1 on rising edge of [8E65] with [365C]>=3125 or [3664]>=1; [8E68] by 12 ordered rules, rule 1 [225C]==0 -> 1; [8E69]=1 only on rules 10/11. Writes only [8E68] [8E69] [8E7C]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "air_pump_stop_check"
   },
   {
    "address": "0x05A3F6",
    "kind": "function",
-   "name": "inhibit_8E6A",
-   "comment": "[8E6A] := ([68ED]==1&&[8E45]==0) || [68EC]==1 || ([3666]==1&&[225C]==1).",
-   "trace": "disassembly/analysis/special_exit_gate_trace.txt",
-   "item": 111,
-   "cluster": "special_exit_gate",
-   "decoded_name": "inhibit_8E6A"
+   "name": "air_pump_no_more_check",
+   "comment": "[8E6A] := ([68ED]==1&&[8E45]==0) || [68EC]==1 || ([3666]==1&&[225C]==1). (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "air_pump_no_more_check"
   },
   {
    "address": "0x05A498",
    "kind": "function",
-   "name": "output_sequencer_8E7E",
-   "comment": "Output sequencer. [8E7E] := ([8E7F]==1||[8E80]==1) on P1 (diag==1 and bit0 [8F1E] or bit7 [8F21]); := 1 on BOTH/ON20/ON40; := 0 on CLEAR; else unchanged. In normal mode every set sits behind r5==1 (0x05A79A); CLEAR needs r14 and (r5==0 or r5==1 with [A733]==[A734]==1). Drives bits 0x20/0x40 of 0xFFFFF754 every call.",
-   "trace": "disassembly/analysis/special_exit_gate_trace.txt",
-   "item": 111,
-   "cluster": "special_exit_gate",
-   "decoded_name": "output_sequencer_8E7E"
+   "name": "air_pump_valve_sequencer",
+   "comment": "Output sequencer. [8E7E] := ([8E7F]==1||[8E80]==1) on P1 (diag==1 and bit0 [8F1E] or bit7 [8F21]); := 1 on BOTH/ON20/ON40; := 0 on CLEAR; else unchanged. In normal mode every set sits behind r5==1 (0x05A79A); CLEAR needs r14 and (r5==0 or r5==1 with [A733]==[A734]==1). Drives bits 0x20/0x40 of 0xFFFFF754 every call. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "air_pump_valve_sequencer"
   },
   {
    "address": "0x05A8B8",
@@ -9793,12 +9793,12 @@
   {
    "address": "0x05AAB2",
    "kind": "function",
-   "name": "pairs_366C_set",
-   "comment": "words [366C] = [366E] = [3670] = 0x01FE.",
-   "trace": "disassembly/analysis/tipin_gate_trace.txt",
-   "item": 125,
-   "cluster": "tipin_gate",
-   "decoded_name": "pairs_366C_set"
+   "name": "key_off_pairs_start",
+   "comment": "words [366C] = [366E] = [3670] = 0x01FE. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "key_off_pairs_start"
   },
   {
    "address": "0x05AB14",
@@ -9843,12 +9843,12 @@
   {
    "address": "0x05B5D8",
    "kind": "function",
-   "name": "window_test_to_8EDA",
-   "comment": "8EDA := 1 iff A and B lie within +-60 of F (on the first or second try, registers re-read for the second) and F lies within +-60 of 3600 (CNT<8) or 5400 (CNT>=8).",
-   "trace": "disassembly/analysis/revlim_freeze_gate_trace.txt",
-   "item": 111,
-   "cluster": "revlim_freeze_gate",
-   "decoded_name": "window_test_to_8EDA"
+   "name": "wake_time_check",
+   "comment": "8EDA := 1 iff A and B lie within +-60 of F (on the first or second try, registers re-read for the second) and F lies within +-60 of 3600 (CNT<8) or 5400 (CNT>=8). (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "wake_time_check"
   },
   {
    "address": "0x05B690",
@@ -9863,12 +9863,12 @@
   {
    "address": "0x05B73C",
    "kind": "function",
-   "name": "update_cnt_3694_lim_8EEE",
-   "comment": "CNT (byte 3694) +1 saturating when V==1 and byte ACF6==0. LIM (8EEE) := cal 9/7/5 selected by 36A6/36A2, floored at 2 when 8EE8==1. Float 8EBC is updated only when 8EE8==1.",
-   "trace": "disassembly/analysis/revlim_freeze_gate_trace.txt",
-   "item": 111,
-   "cluster": "revlim_freeze_gate",
-   "decoded_name": "update_cnt_3694_lim_8EEE"
+   "name": "wake_count_update",
+   "comment": "CNT (byte 3694) +1 saturating when V==1 and byte ACF6==0. LIM (8EEE) := cal 9/7/5 selected by 36A6/36A2, floored at 2 when 8EE8==1. Float 8EBC is updated only when 8EE8==1. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "wake_count_update"
   },
   {
    "address": "0x05CA22",
@@ -9943,12 +9943,12 @@
   {
    "address": "0x05D1CA",
    "kind": "function",
-   "name": "rom_const_byte_064238",
-   "comment": "Class 67 (3): r0 = s8[C], C a fixed ROM address (0x05D1CA returns s8[0x064238] = 0).",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_shapes_b",
-   "decoded_name": "rom_byte_getter"
+   "name": "scan_reply_rom_byte_zero",
+   "comment": "r0 = s8[C], C a fixed ROM address (0x05D1CA returns s8[0x064238] = 0). (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "scan_reply_rom_byte_zero"
   },
   {
    "address": "0x05D1D0",
@@ -9984,12 +9984,12 @@
   {
    "address": "0x05D31E",
    "kind": "function",
-   "name": "float_to_u8_scaled_5D31E",
-   "comment": "Class 14 (18 members): r0 = clamp(trunc(float[K]/C + 0.5), 0, 255) via 0x0BE5A8. Saturation starts at x/C = 254.5. On return r4 = r0, r5 = 255, r2 = 0x0BE5A8, fr2 = x/C+0.5, fr3 = 0.5, fr4 = x/C, fr5 = C, fr6 = 0, FPUL = the pre-clamp trunc, and T = (that trunc >= 0).",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_shapes_a",
-   "decoded_name": "float_to_u8_scaled"
+   "name": "scan_reply_float_scaled",
+   "comment": "r0 = clamp(trunc(float[K]/C + 0.5), 0, 255) via 0x0BE5A8. Saturation starts at x/C = 254.5. On return r4 = r0, r5 = 255, r2 = 0x0BE5A8, fr2 = x/C+0.5, fr3 = 0.5, fr4 = x/C, fr5 = C, fr6 = 0, FPUL = the pre-clamp trunc, and T = (that trunc >= 0). (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "scan_reply_float_scaled"
   },
   {
    "address": "0x05D334",
@@ -10024,12 +10024,12 @@
   {
    "address": "0x05D37E",
    "kind": "function",
-   "name": "ssm_get_7E90",
-   "comment": "SSM getter table 0x06423C entry 0x11: r0 = clamp(trunc(([7E90] + 64)/0.5 + 0.5), 0, 255).",
-   "trace": "disassembly/analysis/overrun_timing_trace.txt",
-   "item": 114,
-   "cluster": "overrun_timing",
-   "decoded_name": "ssm_get_7E90"
+   "name": "scan_reply_timing",
+   "comment": "SSM getter table 0x06423C entry 0x11: r0 = clamp(trunc(([7E90] + 64)/0.5 + 0.5), 0, 255). (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "scan_reply_timing"
   },
   {
    "address": "0x05D396",
@@ -11295,12 +11295,12 @@
   {
    "address": "0x05E872",
    "kind": "function",
-   "name": "ssm_set_8F22",
-   "comment": "byte [8F22] = r4. It is the setter-table slot of SSM address 0x18A.",
-   "trace": "disassembly/analysis/timing_sum_trace.txt",
-   "item": 125,
-   "cluster": "timing_sum",
-   "decoded_name": "ssm_set_8F22"
+   "name": "scan_tool_setting_18A_store",
+   "comment": "byte [8F22] = r4. It is the setter-table slot of SSM address 0x18A. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "scan_tool_setting_18A_store"
   },
   {
    "address": "0x05E878",
@@ -11415,12 +11415,12 @@
   {
    "address": "0x05E99E",
    "kind": "function",
-   "name": "keepalive_8F24_from_8F12",
-   "comment": "Test mode [8F24] on after an unlock; off after 7 passes without one. (item 415)",
-   "trace": "disassembly/analysis/names_sched_trace.txt",
-   "item": 415,
-   "cluster": "names_sched",
-   "decoded_name": "keepalive_8F24_from_8F12"
+   "name": "scan_tool_key_keepalive",
+   "comment": "Test mode [8F24] on after an unlock; off after 7 passes without one. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "scan_tool_key_keepalive"
   },
   {
    "address": "0x05EA4E",
@@ -11798,12 +11798,12 @@
   {
    "address": "0x061486",
    "kind": "function",
-   "name": "sel_90BC_eq1",
-   "comment": "Shape class 41: r0 = V1 if u8[A] == K else V0, with K = 1. 0x01FD7C: (== 1) ? 2 : 0. The other four: (== 1) ? 0 : 2. Member parameters: A=0xffff90bc K=1 V0=2 V1=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "sel_90BC_eq1"
+   "name": "tumble_closed_two_if_not",
+   "comment": "r0 = V1 if u8[A] == K else V0, with K = 1. 0x01FD7C: (== 1) ? 2 : 0. The other four: (== 1) ? 0 : 2. Member parameters: A=0xffff90bc K=1 V0=2 V1=0. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "tumble_closed_two_if_not"
   },
   {
    "address": "0x061496",
@@ -11948,32 +11948,32 @@
   {
    "address": "0x06297E",
    "kind": "function",
-   "name": "cam_gate_9258",
-   "comment": "Counter byte [927B] and latch byte [9258]: [9258] := 0 when 0x022CF4()==0, [65C0]==1, [85D7]==1, NOT([0D9F0C] > speed) or 0x01CF16()==1; := 1 when speed/pedal/rpm window holds and [927B] >= byte [0D9E5F]; else kept. With [0D9F0C]=0.0 it is 0 for every speed >= 0.",
-   "trace": "disassembly/analysis/avcs_target_trace.txt",
-   "item": 125,
-   "cluster": "avcs_target",
-   "decoded_name": "cam_gate_9258"
+   "name": "cam_target_permit",
+   "comment": "Counter byte [927B] and latch byte [9258]: [9258] := 0 when 0x022CF4()==0, [65C0]==1, [85D7]==1, NOT([0D9F0C] > speed) or 0x01CF16()==1; := 1 when speed/pedal/rpm window holds and [927B] >= byte [0D9E5F]; else kept. With [0D9F0C]=0.0 it is 0 for every speed >= 0. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "cam_target_permit"
   },
   {
    "address": "0x062A46",
    "kind": "function",
-   "name": "cam_gate_9259",
-   "comment": "byte [9259] = 1 iff 0x01CF16()==0 and NOT(speed > [0D9F1C]=-10.0) and (0x022CF4()==1 or [65C0]==1); else 0. Always 0 for speed > -10.",
-   "trace": "disassembly/analysis/avcs_target_trace.txt",
-   "item": 125,
-   "cluster": "avcs_target",
-   "decoded_name": "cam_gate_9259"
+   "name": "cam_target_zero_standing_check",
+   "comment": "byte [9259] = 1 iff 0x01CF16()==0 and NOT(speed > [0D9F1C]=-10.0) and (0x022CF4()==1 or [65C0]==1); else 0. Always 0 for speed > -10. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "cam_target_zero_standing_check"
   },
   {
    "address": "0x062A8E",
    "kind": "function",
-   "name": "cam_gate_925A",
-   "comment": "word [9278] = u16 table 0x0AF7C0([8E38]); f32 [9274] = table 0x0AF7CC([8E38]); byte [925A] := 1 on a 0->1 step of [65C2] with [3654]-[8E38] >= [0D9F20]; else := 0 when [67EC] >= [9278] or NOT([9274] > [364C]); byte [927A] := [65C2]. Reached from 0x06291A in the 32-tick function.",
-   "trace": "disassembly/analysis/avcs_target_trace.txt",
-   "item": 125,
-   "cluster": "avcs_target",
-   "decoded_name": "cam_gate_925A"
+   "name": "cam_target_zero_hot_stop_check",
+   "comment": "word [9278] = u16 table 0x0AF7C0([8E38]); f32 [9274] = table 0x0AF7CC([8E38]); byte [925A] := 1 on a 0->1 step of [65C2] with [3654]-[8E38] >= [0D9F20]; else := 0 when [67EC] >= [9278] or NOT([9274] > [364C]); byte [927A] := [65C2]. Reached from 0x06291A in the 32-tick function. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "cam_target_zero_hot_stop_check"
   },
   {
    "address": "0x062BB8",
@@ -12699,12 +12699,12 @@
   {
    "address": "0x071AFA",
    "kind": "function",
-   "name": "lambda_error_sum_97B0",
-   "comment": "If byte [65F6]==1 or byte [7449]==0: [97B0]=[97B4]=1.0; else [97B0] = max([653C]-[77C8]+[76D4]+[7878], 0), [97B4] = lag k 0.125 of [97B0].",
-   "trace": "disassembly/analysis/afl_other_readers_trace.txt",
-   "item": 120,
-   "cluster": "afl_other_readers",
-   "decoded_name": "lambda_error_sum_97B0"
+   "name": "lambda_error_lag",
+   "comment": "If byte [65F6]==1 or byte [7449]==0: [97B0]=[97B4]=1.0; else [97B0] = max([653C]-[77C8]+[76D4]+[7878], 0), [97B4] = lag k 0.125 of [97B0]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "lambda_error_lag"
   },
   {
    "address": "0x072F54",
@@ -12879,12 +12879,12 @@
   {
    "address": "0x077A54",
    "kind": "function",
-   "name": "misfire_mon_pass_counter_2000",
-   "comment": "Word [9FA6] = 0 when >= 2000, then +1 (saturating) when bit 0 of [A176] is set.",
-   "trace": "disassembly/analysis/fn_077FA0_trace.txt",
-   "item": 125,
-   "cluster": "fn_077FA0",
-   "decoded_name": "misfire_mon_pass_counter_2000"
+   "name": "misfire_200_turn_count",
+   "comment": "Word [9FA6] = 0 when >= 2000, then +1 (saturating) when bit 0 of [A176] is set. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "misfire_200_turn_count"
   },
   {
    "address": "0x077BBA",
@@ -12989,12 +12989,12 @@
   {
    "address": "0x079E8A",
    "kind": "function",
-   "name": "misfire_mon_export_bit_A179",
-   "comment": "Bit 0 of byte [A179] = bit 0 of [A178] AND (status bit of DTC record 40 or 39 in the word array 0xFFFF399E or 0xFFFF3B06); other bits kept; nothing else written. Chain call 46 of 64.",
-   "trace": "disassembly/analysis/fn_077FA0_trace.txt",
-   "item": 125,
-   "cluster": "fn_077FA0",
-   "decoded_name": "misfire_mon_export_bit_A179"
+   "name": "misfire_failed_and_stored_bit",
+   "comment": "Bit 0 of byte [A179] = bit 0 of [A178] AND (status bit of DTC record 40 or 39 in the word array 0xFFFF399E or 0xFFFF3B06); other bits kept; nothing else written. Chain call 46 of 64. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "misfire_failed_and_stored_bit"
   },
   {
    "address": "0x079F8E",
@@ -14249,12 +14249,12 @@
   {
    "address": "0x09148E",
    "kind": "function",
-   "name": "code_mode_ACF6_if_woken_by_timer",
-   "comment": "[ACF6] := 1 when the timer woke the ECU and the leak test step is not 0 or 20. (item 855)",
-   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
-   "item": 855,
-   "cluster": "shape_named_routines",
-   "decoded_name": "code_mode_ACF6_if_woken_by_timer"
+   "name": "leak_wake_count_block_if_timer",
+   "comment": "[ACF6] := 1 when the timer woke the ECU and the leak test step is not 0 or 20. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "leak_wake_count_block_if_timer"
   },
   {
    "address": "0x095A90",
@@ -14670,12 +14670,12 @@
   {
    "address": "0x09EE48",
    "kind": "function",
-   "name": "dtc_record_clear_ADAC_bit",
-   "comment": "Clears the record's mask in byte [0xFFFFADAC + status index] inside an SR bracket; nothing else (bytes only, not emulated).",
-   "trace": "disassembly/analysis/fn_077FA0_trace.txt",
-   "item": 125,
-   "cluster": "fn_077FA0",
-   "decoded_name": "dtc_record_clear_ADAC_bit"
+   "name": "code_bit_byte_clear",
+   "comment": "Clears the record's mask in byte [0xFFFFADAC + status index] inside an SR bracket; nothing else (bytes only, not emulated). (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "code_bit_byte_clear"
   },
   {
    "address": "0x09EF10",
@@ -14830,22 +14830,22 @@
   {
    "address": "0x0BBC5E",
    "kind": "function",
-   "name": "plate_above_stop_cells_9758_975C",
-   "comment": "Mode 0: u8 [9739] == 0: [9758] = [44B4]-[20F4], [975C] = [8CE0]-[20F4]; any other [9739]: [44B8]-[20FC], [8CE0]-[20FC]; complements to [6AA8]/[6AAC]. Mode 1: [6A9C] = 3.0; other modes: [6AA0] = 6.0.",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "plate_above_stop_cells_9758_975C"
+   "name": "plate_and_target_above_stop",
+   "comment": "Mode 0: u8 [9739] == 0: [9758] = [44B4]-[20F4], [975C] = [8CE0]-[20F4]; any other [9739]: [44B8]-[20FC], [8CE0]-[20FC]; complements to [6AA8]/[6AAC]. Mode 1: [6A9C] = 3.0; other modes: [6AA0] = 6.0. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "plate_and_target_above_stop"
   },
   {
    "address": "0x0BBF98",
    "kind": "function",
-   "name": "final_plate_target_842C",
-   "comment": "Mode 0: [842C] = clamp(max([8444], [8440] + [8798]), 0, 86) unless selector byte [844C] is 1, 2 or 3 (then [8430] / [8430]+[8798] / [8444]+[843C], clamped); complements and [8438] [8544] [8548]. Modes 1-3 store 40 / 30 / 86 from calibration triples to [8450] [8454] [8458].",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "final_plate_target_842C"
+   "name": "final_plate_target_calc",
+   "comment": "Mode 0: [842C] = clamp(max([8444], [8440] + [8798]), 0, 86) unless selector byte [844C] is 1, 2 or 3 (then [8430] / [8430]+[8798] / [8444]+[843C], clamped); complements and [8438] [8544] [8548]. Modes 1-3 store 40 / 30 / 86 from calibration triples to [8450] [8454] [8458]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "final_plate_target_calc"
   },
   {
    "address": "0x0BC1E0",
@@ -14860,12 +14860,12 @@
   {
    "address": "0x0BC328",
    "kind": "function",
-   "name": "start_plate_adder_8440",
-   "comment": "Mode 0: [8440] = clamp(record 0x0AF130(coolant), 0, 84) under a start condition (latch [854C], [65BD], [67EC] < 250, speed < 4, [65F6], [65C0]), else 0; the record is sixteen zeros so 0.0 always. Modes 1/2 replace only engine speed (10000 / 8000) and store 0.0 to [845C] / [8460].",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "start_plate_adder_8440"
+   "name": "start_plate_adder_calc",
+   "comment": "Mode 0: [8440] = clamp(record 0x0AF130(coolant), 0, 84) under a start condition (latch [854C], [65BD], [67EC] < 250, speed < 4, [65F6], [65C0]), else 0; the record is sixteen zeros so 0.0 always. Modes 1/2 replace only engine speed (10000 / 8000) and store 0.0 to [845C] / [8460]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "start_plate_adder_calc"
   },
   {
    "address": "0x0BCEA4",
@@ -14880,22 +14880,22 @@
   {
    "address": "0x0BD7C0",
    "kind": "function",
-   "name": "idle_air_plate_8798",
-   "comment": "Mode 0: A = 0x0AF1CC([87B0]); K = 0x0AF194([6898]); V = 0x0AF398(A,[679C]) * K; INV = inverse lookup 0x0BDD9C(0x0AF398, V, [679C]); [8798] = clamp(max(INV,[8C14]), 0.1, 26.8). Modes 1/2 store 20.0 to [87BC] / [87C0].",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "idle_air_plate_8798"
+   "name": "idle_air_plate_calc",
+   "comment": "Mode 0: A = 0x0AF1CC([87B0]); K = 0x0AF194([6898]); V = 0x0AF398(A,[679C]) * K; INV = inverse lookup 0x0BDD9C(0x0AF398, V, [679C]); [8798] = clamp(max(INV,[8C14]), 0.1, 26.8). Modes 1/2 store 20.0 to [87BC] / [87C0]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_air_plate_calc"
   },
   {
    "address": "0x0BD914",
    "kind": "function",
-   "name": "motor_position_target_8CE0",
-   "comment": "Mode 0: [8CE0] = clamp([842C] + [20F4], 0, [2138]) unless one of override bytes [8CA2..8CA5] is 1 ([8C88]+[20F4], [8C7C], [8CF8]+[20F4] limited by TOP; [8CF0] limited by [2150]); [8CDC] = TOP; complement [8CE4]. Modes 1/2 store 20.0 / 93.91 to [8CE8] / [8CEC].",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "motor_position_target_8CE0"
+   "name": "motor_position_target_calc",
+   "comment": "Mode 0: [8CE0] = clamp([842C] + [20F4], 0, [2138]) unless one of override bytes [8CA2..8CA5] is 1 ([8C88]+[20F4], [8C7C], [8CF8]+[20F4] limited by TOP; [8CF0] limited by [2150]); [8CDC] = TOP; complement [8CE4]. Modes 1/2 store 20.0 / 93.91 to [8CE8] / [8CEC]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "motor_position_target_calc"
   },
   {
    "address": "0x0BDB30",
@@ -22565,12 +22565,12 @@
   {
    "address": "0x0A61C4",
    "kind": "function",
-   "name": "dtc_mode_36F4_update",
-   "comment": "Word [36F4]=v:~v. v=0xA5 while kept byte [36B8] (SSM setting 0x0E8) is 0xA5; else decided once per run (rpm>=400, battery>=8, [67EC]>62): 0xFF if byte [65AD]==1, else 0. Latch [AF5C] cleared while the engine is stopped.",
-   "trace": "disassembly/analysis/boost_disable_inputs_trace.txt",
-   "item": 141,
-   "cluster": "boost_disable_inputs",
-   "decoded_name": "dtc_mode_36F4_update"
+   "name": "code_storing_mode_decide",
+   "comment": "Word [36F4]=v:~v. v=0xA5 while kept byte [36B8] (SSM setting 0x0E8) is 0xA5; else decided once per run (rpm>=400, battery>=8, [67EC]>62): 0xFF if byte [65AD]==1, else 0. Latch [AF5C] cleared while the engine is stopped. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "code_storing_mode_decide"
   },
   {
    "address": "0xFFFF97F9",
@@ -22875,52 +22875,52 @@
   {
    "address": "0x073A74",
    "kind": "function",
-   "name": "cat_monitor_enable_984C",
-   "comment": "Sets byte [984C] = 1 when the catalyst-monitor (record 29 P0420) preconditions hold, incl. u16 [9FA8] < 65535; from 0x0734E6.",
-   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
-   "item": 143,
-   "cluster": "misfire_signal_writer",
-   "decoded_name": "cat_monitor_enable_984C"
+   "name": "cat_monitor_permit",
+   "comment": "Sets byte [984C] = 1 when the catalyst-monitor (record 29 P0420) preconditions hold, incl. u16 [9FA8] < 65535; from 0x0734E6. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "cat_monitor_permit"
   },
   {
    "address": "0x074568",
    "kind": "function",
-   "name": "cat_monitor_enable_984C_A5",
-   "comment": "The [36F4] == 0xA5 variant of 0x073A74: [984C] from P0420 bit, speed 72..104 km/h, [9FA8] < 65535.",
-   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
-   "item": 143,
-   "cluster": "misfire_signal_writer",
-   "decoded_name": "cat_monitor_enable_984C_A5"
+   "name": "cat_monitor_permit_short_mode",
+   "comment": "The [36F4] == 0xA5 variant of 0x073A74: [984C] from P0420 bit, speed 72..104 km/h, [9FA8] < 65535. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "cat_monitor_permit_short_mode"
   },
   {
    "address": "0x08054A",
    "kind": "function",
-   "name": "rear_o2_enable_A3AE",
-   "comment": "Bit 7 of [A3AE] = 156-pass count of rear-O2 (record 44 P0138 family) preconditions, incl. u16 [9FA8] < 65535; bit 3 with [A3BE].",
-   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
-   "item": 143,
-   "cluster": "misfire_signal_writer",
-   "decoded_name": "rear_o2_enable_A3AE"
+   "name": "rear_o2_test_permit",
+   "comment": "Bit 7 of [A3AE] = 156-pass count of rear-O2 (record 44 P0138 family) preconditions, incl. u16 [9FA8] < 65535; bit 3 with [A3BE]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "rear_o2_test_permit"
   },
   {
    "address": "0x080E92",
    "kind": "function",
-   "name": "p0140_enable_A3FA",
-   "comment": "Byte [A3FA] = 1 after 3125 passes of the record-114 (P0140) preconditions, incl. u16 [9FA8] < 65535.",
-   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
-   "item": 143,
-   "cluster": "misfire_signal_writer",
-   "decoded_name": "p0140_enable_A3FA"
+   "name": "p0140_permit_a",
+   "comment": "Byte [A3FA] = 1 after 3125 passes of the record-114 (P0140) preconditions, incl. u16 [9FA8] < 65535. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "p0140_permit_a"
   },
   {
    "address": "0x081240",
    "kind": "function",
-   "name": "p0140_enable_A3FB",
-   "comment": "Twin of 0x080E92: byte [A3FB], count [A3EE].",
-   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
-   "item": 143,
-   "cluster": "misfire_signal_writer",
-   "decoded_name": "p0140_enable_A3FB"
+   "name": "p0140_permit_b",
+   "comment": "Twin of 0x080E92: byte [A3FB], count [A3EE]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "p0140_permit_b"
   },
   {
    "address": "0xFFFF25CC",
@@ -23965,12 +23965,12 @@
   {
    "address": "0x060E50",
    "kind": "function",
-   "name": "cruise_edge_timer_90B0",
-   "comment": "u16 [90B0]: 0 while armed; with byte [65C5]==1, 375 on a 0->1 and 250 on a 1->0 edge of byte [65C0]; else -1 to 0.",
-   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
-   "item": 151,
-   "cluster": "cruise_map_switch_gates",
-   "decoded_name": "cruise_edge_timer_90B0"
+   "name": "cruise_maps_neutral_timer",
+   "comment": "u16 [90B0]: 0 while armed; with byte [65C5]==1, 375 on a 0->1 and 250 on a 1->0 edge of byte [65C0]; else -1 to 0. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "cruise_maps_neutral_timer"
   },
   {
    "address": "0x060ECC",
@@ -23985,32 +23985,32 @@
   {
    "address": "0x0610E6",
    "kind": "function",
-   "name": "cruise_arm_90C4",
-   "comment": "[90C4] = dwell [90B2] >= 250 and (speed < 4.0 or [90B0]==0) and lockout [90B4] >= 375.",
-   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
-   "item": 151,
-   "cluster": "cruise_map_switch_gates",
-   "decoded_name": "cruise_arm_90C4"
+   "name": "cruise_maps_arm",
+   "comment": "[90C4] = dwell [90B2] >= 250 and (speed < 4.0 or [90B0]==0) and lockout [90B4] >= 375. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "cruise_maps_arm"
   },
   {
    "address": "0x061120",
    "kind": "function",
-   "name": "cruise_lockout_90B4",
-   "comment": "u16 [90B4] +1 per pass (saturating), 0 on each falling edge of [90C4].",
-   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
-   "item": 151,
-   "cluster": "cruise_map_switch_gates",
-   "decoded_name": "cruise_lockout_90B4"
+   "name": "cruise_maps_lockout",
+   "comment": "u16 [90B4] +1 per pass (saturating), 0 on each falling edge of [90C4]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "cruise_maps_lockout"
   },
   {
    "address": "0x0611EC",
    "kind": "function",
-   "name": "cruise_permit_90C3",
-   "comment": "[90C3] = ([90A0] < 6.25) (no [90A0] writer found: 1); [36C8] += 1 on threshold crossings of [90AE]/[90AC].",
-   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
-   "item": 151,
-   "cluster": "cruise_map_switch_gates",
-   "decoded_name": "cruise_permit_90C3"
+   "name": "cruise_maps_valve_permit",
+   "comment": "[90C3] = ([90A0] < 6.25) (no [90A0] writer found: 1); [36C8] += 1 on threshold crossings of [90AE]/[90AC]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "cruise_maps_valve_permit"
   },
   {
    "address": "0xFFFF90A8",
@@ -24435,62 +24435,62 @@
   {
    "address": "0x054BF2",
    "kind": "function",
-   "name": "idle_target_ramp_8B8C",
-   "comment": "[8B8C] := idle target [895C], falls at once, rises +1 rpm per pass after 126 passes; the target itself while cranking.",
-   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
-   "item": 154,
-   "cluster": "idle_air_term_8b60",
-   "decoded_name": "idle_target_ramp_8B8C"
+   "name": "idle_target_ramp_step",
+   "comment": "[8B8C] := idle target [895C], falls at once, rises +1 rpm per pass after 126 passes; the target itself while cranking. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_target_ramp_step"
   },
   {
    "address": "0x054B18",
    "kind": "function",
-   "name": "anti_stall_enable_8BA1",
-   "comment": "[8BA1] := speed <= 4 km/h (off > 5), ECT >= 60 (off < 55), [65D0] = 1, [65C5] = 1, bit 7 of [61F4] clear, 0x0D6186 = 1.",
-   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
-   "item": 154,
-   "cluster": "idle_air_term_8b60",
-   "decoded_name": "anti_stall_enable_8BA1"
+   "name": "anti_stall_permit",
+   "comment": "[8BA1] := speed <= 4 km/h (off > 5), ECT >= 60 (off < 55), [65D0] = 1, [65C5] = 1, bit 7 of [61F4] clear, 0x0D6186 = 1. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "anti_stall_permit"
   },
   {
    "address": "0x054BB8",
    "kind": "function",
-   "name": "rpm_lag_8B7C",
-   "comment": "[8B7C] := lag 0.25 of rpm [6624]; 0 while the engine is stopped.",
-   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
-   "item": 154,
-   "cluster": "idle_air_term_8b60",
-   "decoded_name": "rpm_lag_8B7C"
+   "name": "idle_sag_rpm_lag_step",
+   "comment": "[8B7C] := lag 0.25 of rpm [6624]; 0 while the engine is stopped. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_sag_rpm_lag_step"
   },
   {
    "address": "0x0549FA",
    "kind": "function",
-   "name": "rpm_step_change_8B88",
-   "comment": "Smoothed rpm and rpm change per step for the pull-away and anti-stall air. (item 412)",
-   "trace": "disassembly/analysis/names_idle_air_trace.txt",
-   "item": 412,
-   "cluster": "names_idle_air",
-   "decoded_name": "rpm_step_change_8B88"
+   "name": "anti_stall_rpm_change_calc",
+   "comment": "Smoothed rpm and rpm change per step for the pull-away and anti-stall air. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "anti_stall_rpm_change_calc"
   },
   {
    "address": "0x0549D4",
    "kind": "function",
-   "name": "battery_max2_8B9C",
-   "comment": "[8B9C] := max of the last two battery readings [4130] ([8B94] / [8B98]).",
-   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
-   "item": 154,
-   "cluster": "idle_air_term_8b60",
-   "decoded_name": "battery_max2_8B9C"
+   "name": "idle_battery_max_calc",
+   "comment": "[8B9C] := max of the last two battery readings [4130] ([8B94] / [8B98]). (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_battery_max_calc"
   },
   {
    "address": "0x054F18",
    "kind": "function",
-   "name": "battery_lag_8B90",
-   "comment": "[8B90] := 0.5 lag of battery voltage [4130].",
-   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
-   "item": 154,
-   "cluster": "idle_air_term_8b60",
-   "decoded_name": "battery_lag_8B90"
+   "name": "idle_battery_lag_step",
+   "comment": "[8B90] := 0.5 lag of battery voltage [4130]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_battery_lag_step"
   },
   {
    "address": "0xFFFF8B60",
@@ -24665,12 +24665,12 @@
   {
    "address": "0x059FB4",
    "kind": "function",
-   "name": "sai_request_8E64",
-   "comment": "[8E64] = battery >= 10.9 V (hyst. 8.9) and no secondary-air code and ([8E7D]: [68E4] <= 60 while [8E46] = 1, sticky; or [8E46] on >= 10 passes). Only reader of [68E4] (item 155).",
-   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
-   "item": 155,
-   "cluster": "iat_factor_68f4",
-   "decoded_name": "sai_request_8E64"
+   "name": "air_pump_valve_request",
+   "comment": "[8E64] = battery >= 10.9 V (hyst. 8.9) and no secondary-air code and ([8E7D]: [68E4] <= 60 while [8E46] = 1, sticky; or [8E46] on >= 10 passes). Only reader of [68E4] (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "air_pump_valve_request"
   },
   {
    "address": "0x021E96",
@@ -26285,12 +26285,12 @@
   {
    "address": "0x055A02",
    "kind": "function",
-   "name": "torque_cap_value_8C58",
-   "comment": "[8C58] := max(([5F60] - [5D90]) + table 0x0AE83C(error) + integral, 0). (item 221)",
-   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
-   "item": 221,
-   "cluster": "torque_request_cap",
-   "decoded_name": "torque_cap_value_8C58"
+   "name": "torque_cap_calc",
+   "comment": "[8C58] := max(([5F60] - [5D90]) + table 0x0AE83C(error) + integral, 0). (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "torque_cap_calc"
   },
   {
    "address": "0x055A74",
@@ -26975,12 +26975,12 @@
   {
    "address": "0x06FF1A",
    "kind": "function",
-   "name": "throttle_fault_level_972B",
-   "comment": "[972B] = highest level of the active rows of 0x0979F0 (0, 3 or 4); sets kept [2504]. (item 228)",
-   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
-   "item": 228,
-   "cluster": "throttle_fault_bytes",
-   "decoded_name": "throttle_fault_level_972B"
+   "name": "throttle_fault_level_find",
+   "comment": "[972B] = highest level of the active rows of 0x0979F0 (0, 3 or 4); sets kept [2504]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "throttle_fault_level_find"
   },
   {
    "address": "0x06FF7C",
@@ -26995,12 +26995,12 @@
   {
    "address": "0x06FFC8",
    "kind": "function",
-   "name": "pedal_fault_level_972A",
-   "comment": "[972A] = 3 when [972B] >= 4, else level [9754]. (item 228)",
-   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
-   "item": 228,
-   "cluster": "throttle_fault_bytes",
-   "decoded_name": "pedal_fault_level_972A"
+   "name": "pedal_fault_level_find",
+   "comment": "[972A] = 3 when [972B] >= 4, else level [9754]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "pedal_fault_level_find"
   },
   {
    "address": "0x06FFDC",
@@ -27015,22 +27015,22 @@
   {
    "address": "0x070188",
    "kind": "function",
-   "name": "throttle_motor_supply_low_9740",
-   "comment": "[9740] := 1 after 625 calls with [6598] under 6.0 V, ignition and relay on. No code of its own. (item 228)",
-   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
-   "item": 228,
-   "cluster": "throttle_fault_bytes",
-   "decoded_name": "throttle_motor_supply_low_9740"
+   "name": "throttle_motor_supply_check",
+   "comment": "[9740] := 1 after 625 calls with [6598] under 6.0 V, ignition and relay on. No code of its own. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "throttle_motor_supply_check"
   },
   {
    "address": "0x070242",
    "kind": "function",
-   "name": "fault_cut_3000_flag_9741",
-   "comment": "[9741] := [9756] != 0; fuel cut from 3000 rpm. (item 228)",
-   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
-   "item": 228,
-   "cluster": "throttle_fault_bytes",
-   "decoded_name": "fault_cut_3000_flag_9741"
+   "name": "fault_cut_3000_rpm_check",
+   "comment": "[9741] := [9756] != 0; fuel cut from 3000 rpm. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "fault_cut_3000_rpm_check"
   },
   {
    "address": "0x07034A",
@@ -28035,12 +28035,12 @@
   {
    "address": "0x053A76",
    "kind": "function",
-   "name": "idle_air_8E46",
-   "comment": "[8ADC] := 0.5 at 0..40 C while byte [8E46] = 1. (item 235)",
-   "trace": "disassembly/analysis/idle_load_air_trace.txt",
-   "item": 235,
-   "cluster": "idle_load_air",
-   "decoded_name": "idle_air_8E46"
+   "name": "idle_air_for_air_pump",
+   "comment": "[8ADC] := 0.5 at 0..40 C while byte [8E46] = 1. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_air_for_air_pump"
   },
   {
    "address": "0x053AF8",
@@ -30825,12 +30825,12 @@
   {
    "address": "0x06C488",
    "kind": "function",
-   "name": "pedal_opening_957C",
-   "comment": "[957C] := max(second pedal sensor - its rest value, 0). (item 272)",
-   "trace": "disassembly/analysis/pedal_and_brake_checks_trace.txt",
-   "item": 272,
-   "cluster": "pedal_and_brake_checks",
-   "decoded_name": "pedal_opening_957C"
+   "name": "pedal_2_opening_calc",
+   "comment": "[957C] := max(second pedal sensor - its rest value, 0). (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "pedal_2_opening_calc"
   },
   {
    "address": "0x06C4A2",
@@ -32645,12 +32645,12 @@
   {
    "address": "0x0983E4",
    "kind": "function",
-   "name": "no_unit_heard_B01A",
-   "comment": "[B01A] = 1 when none of [5E9C], [5EF4], [5F9F], [5F48] was set in 250 passes with the ignition on. (item 292)",
-   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
-   "item": 292,
-   "cluster": "cruise_unit_messages",
-   "decoded_name": "no_unit_heard_B01A"
+   "name": "no_other_unit_heard_check",
+   "comment": "[B01A] = 1 when none of [5E9C], [5EF4], [5F9F], [5F48] was set in 250 passes with the ignition on. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "no_other_unit_heard_check"
   },
   {
    "address": "0xFFFF5F30",
@@ -37685,22 +37685,22 @@
   {
    "address": "0x05E7A8",
    "kind": "function",
-   "name": "diag_monitor_write_8F11",
-   "comment": "Setter or bit test of a scan-tool byte. (item 316)",
-   "trace": "disassembly/analysis/scan_tool_forced_outputs_trace.txt",
-   "item": 316,
-   "cluster": "scan_tool_forced_outputs",
-   "decoded_name": "diag_monitor_write_8F11"
+   "name": "scan_tool_setting_083_store",
+   "comment": "Setter or bit test of a scan-tool byte. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "scan_tool_setting_083_store"
   },
   {
    "address": "0x05E7AE",
    "kind": "function",
-   "name": "diag_monitor_write_8F1D",
-   "comment": "Setter or bit test of a scan-tool byte. (item 316)",
-   "trace": "disassembly/analysis/scan_tool_forced_outputs_trace.txt",
-   "item": 316,
-   "cluster": "scan_tool_forced_outputs",
-   "decoded_name": "diag_monitor_write_8F1D"
+   "name": "scan_tool_setting_089_store",
+   "comment": "Setter or bit test of a scan-tool byte. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "scan_tool_setting_089_store"
   },
   {
    "address": "0x05E96C",
@@ -37815,12 +37815,12 @@
   {
    "address": "0x0601C2",
    "kind": "function",
-   "name": "switch_65D1_debounce",
-   "comment": "[9071] := [65D1] seen for 3 passes. (item 317)",
-   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
-   "item": 317,
-   "cluster": "starter_key_on_leftovers",
-   "decoded_name": "switch_65D1_debounce"
+   "name": "starter_switch_debounce",
+   "comment": "[9071] := [65D1] seen for 3 passes. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "starter_switch_debounce"
   },
   {
    "address": "0x0601F8",
@@ -38125,12 +38125,12 @@
   {
    "address": "0x05CE50",
    "kind": "function",
-   "name": "pair_36B4_bad",
-   "comment": "r0 = 1 if pair [36B4] is damaged. (item 318)",
-   "trace": "disassembly/analysis/engine_off_time_trace.txt",
-   "item": 318,
-   "cluster": "engine_off_time",
-   "decoded_name": "pair_36B4_bad"
+   "name": "ignition_was_on_kept_damaged",
+   "comment": "r0 = 1 if pair [36B4] is damaged. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "ignition_was_on_kept_damaged"
   },
   {
    "address": "0x05CE6C",
@@ -38165,12 +38165,12 @@
   {
    "address": "0x05CF7C",
    "kind": "function",
-   "name": "rom_stamp_copy_BF90",
-   "comment": "[BF90..BF9F] := 16 identification bytes of the ROM. (item 318)",
-   "trace": "disassembly/analysis/engine_off_time_trace.txt",
-   "item": 318,
-   "cluster": "engine_off_time",
-   "decoded_name": "rom_stamp_copy_BF90"
+   "name": "rom_stamp_to_ram",
+   "comment": "[BF90..BF9F] := 16 identification bytes of the ROM. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "rom_stamp_to_ram"
   },
   {
    "address": "0x05CFF4",
@@ -38315,12 +38315,12 @@
   {
    "address": "0x0535B6",
    "kind": "function",
-   "name": "idle_block_8A9C_start",
-   "comment": "[8A9C] := 1, [8A9E] := FFFF, [8AA5] := neutral switch. (item 319)",
-   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
-   "item": 319,
-   "cluster": "last_leftovers_047000",
-   "decoded_name": "idle_block_8A9C_start"
+   "name": "at_gear_air_start",
+   "comment": "[8A9C] := 1, [8A9E] := FFFF, [8AA5] := neutral switch. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "at_gear_air_start"
   },
   {
    "address": "0x0556F0",
@@ -38335,22 +38335,22 @@
   {
    "address": "0x056032",
    "kind": "function",
-   "name": "pair_3474_bad",
-   "comment": "r0 = 1 if pair [3474] is damaged. (item 319)",
-   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
-   "item": 319,
-   "cluster": "last_leftovers_047000",
-   "decoded_name": "pair_3474_bad"
+   "name": "throttle_proven_damaged",
+   "comment": "r0 = 1 if pair [3474] is damaged. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "throttle_proven_damaged"
   },
   {
    "address": "0x056A28",
    "kind": "function",
-   "name": "pair_3474_check_locked",
-   "comment": "0x056032 with interrupts held. (item 319)",
-   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
-   "item": 319,
-   "cluster": "last_leftovers_047000",
-   "decoded_name": "pair_3474_check_locked"
+   "name": "throttle_proven_check_locked",
+   "comment": "0x056032 with interrupts held. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "throttle_proven_check_locked"
   },
   {
    "address": "0x0582E0",
@@ -38485,12 +38485,12 @@
   {
    "address": "0x06E234",
    "kind": "function",
-   "name": "pair_24E4_bad",
-   "comment": "r0 = 1 if pair [24E4] is damaged. (item 319)",
-   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
-   "item": 319,
-   "cluster": "last_leftovers_047000",
-   "decoded_name": "pair_24E4_bad"
+   "name": "cruise_button_stuck_damaged",
+   "comment": "r0 = 1 if pair [24E4] is damaged. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "cruise_button_stuck_damaged"
   },
   {
    "address": "0x06E844",
@@ -38945,12 +38945,12 @@
   {
    "address": "0x079F70",
    "kind": "function",
-   "name": "misfire_limit_load_2000",
-   "comment": "At firing 2000: limits [9FCF] := 17, [9FD0] := 3. (item 322)",
-   "trace": "disassembly/analysis/misfire_counting_trace.txt",
-   "item": 322,
-   "cluster": "misfire_counting",
-   "decoded_name": "misfire_limit_load_2000"
+   "name": "misfire_200_limits_load",
+   "comment": "At firing 2000: limits [9FCF] := 17, [9FD0] := 3. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "misfire_200_limits_load"
   },
   {
    "address": "0x079558",
@@ -40045,12 +40045,12 @@
   {
    "address": "0x071CE0",
    "kind": "function",
-   "name": "lean_rich_6254_timer",
-   "comment": "[97C8]: 128 ms passes with [6254] = 1. (item 328)",
-   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
-   "item": 328,
-   "cluster": "lean_rich_codes",
-   "decoded_name": "lean_rich_6254_timer"
+   "name": "closed_throttle_passes_count",
+   "comment": "[97C8]: 128 ms passes with [6254] = 1. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "closed_throttle_passes_count"
   },
   {
    "address": "0x071D08",
@@ -44425,12 +44425,12 @@
   {
    "address": "0x07A192",
    "kind": "function",
-   "name": "misfire_rpm_8000_flags",
-   "comment": "[A166], [A167] by engine speed below or above 8000 rpm. (item 342)",
-   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
-   "item": 342,
-   "cluster": "misfire_clearing",
-   "decoded_name": "misfire_rpm_8000_flags"
+   "name": "misfire_rpm_flags_8000",
+   "comment": "[A166], [A167] by engine speed below or above 8000 rpm. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "misfire_rpm_flags_8000"
   },
   {
    "address": "0x07AEEC",
@@ -46485,12 +46485,12 @@
   {
    "address": "0x0A2DFC",
    "kind": "function",
-   "name": "dtc_store_misfire_1000",
-   "comment": "Type 2 (record 39): two failing drives, same-conditions rule. (item 349)",
-   "trace": "disassembly/analysis/code_storing_trace.txt",
-   "item": 349,
-   "cluster": "code_storing",
-   "decoded_name": "dtc_store_misfire_1000"
+   "name": "misfire_code_store_two_drives",
+   "comment": "Type 2 (record 39): two failing drives, same-conditions rule. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "misfire_code_store_two_drives"
   },
   {
    "address": "0x0A4FE4",
@@ -50985,12 +50985,12 @@
   {
    "address": "0x0A1630",
    "kind": "function",
-   "name": "misfire_stored_by_cylinder_1000",
-   "comment": "Stored bits of the cylinders in [AD50]. (item 368)",
-   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
-   "item": 368,
-   "cluster": "scan_tool_codes",
-   "decoded_name": "misfire_stored_by_cylinder_1000"
+   "name": "misfire_stored_by_cylinder",
+   "comment": "Stored bits of the cylinders in [AD50]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "misfire_stored_by_cylinder"
   },
   {
    "address": "0x0A18C2",
@@ -51005,12 +51005,12 @@
   {
    "address": "0x0A17E6",
    "kind": "function",
-   "name": "misfire_count_1000_clear",
-   "comment": "[3702] to 0 when its code failed or is stored. (item 368)",
-   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
-   "item": 368,
-   "cluster": "scan_tool_codes",
-   "decoded_name": "misfire_count_1000_clear"
+   "name": "misfire_count_clear",
+   "comment": "[3702] to 0 when its code failed or is stored. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "misfire_count_clear"
   },
   {
    "address": "0x0A1A5E",
@@ -51135,12 +51135,12 @@
   {
    "address": "0x0A84A4",
    "kind": "function",
-   "name": "cold_or_high_drives_3CA0",
-   "comment": "[3CA0]: drives in a row without that; 0x0A718C counts a group as finished at 3. (item 371)",
-   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
-   "item": 371,
-   "cluster": "code_snapshot_values",
-   "decoded_name": "cold_or_high_drives_3CA0"
+   "name": "leak_test_no_chance_drives_count",
+   "comment": "[3CA0]: drives in a row without that; 0x0A718C counts a group as finished at 3. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "leak_test_no_chance_drives_count"
   },
   {
    "address": "0x0A84F6",
@@ -51155,22 +51155,22 @@
   {
    "address": "0x0A8518",
    "kind": "function",
-   "name": "cold_or_high_drives_3CA4",
-   "comment": "[3CA4]: the same count for the second flag. (item 371)",
-   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
-   "item": 371,
-   "cluster": "code_snapshot_values",
-   "decoded_name": "cold_or_high_drives_3CA4"
+   "name": "cold_or_high_drives_count_step",
+   "comment": "[3CA4]: the same count for the second flag. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "cold_or_high_drives_count_step"
   },
   {
    "address": "0x0A8598",
    "kind": "function",
-   "name": "cold_or_high_reset_3CA4",
-   "comment": "[3CA4] = 0 once [AFC0] is set. (item 371)",
-   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
-   "item": 371,
-   "cluster": "code_snapshot_values",
-   "decoded_name": "cold_or_high_reset_3CA4"
+   "name": "cold_or_high_reset",
+   "comment": "[3CA4] = 0 once [AFC0] is set. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "cold_or_high_reset"
   },
   {
    "address": "0x0A85B2",
@@ -55695,12 +55695,12 @@
   {
    "address": "0x0703E4",
    "kind": "function",
-   "name": "throttle_fault_level_flag_9742",
-   "comment": "[9742] := fault level byte [972B] at least 3 or [972A] at least 2. (item 394)",
-   "trace": "disassembly/analysis/idle_and_vapour_with_codes_trace.txt",
-   "item": 394,
-   "cluster": "idle_and_vapour_with_codes",
-   "decoded_name": "throttle_fault_level_flag_9742"
+   "name": "throttle_fault_level_check",
+   "comment": "[9742] := fault level byte [972B] at least 3 or [972A] at least 2. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "throttle_fault_level_check"
   },
   {
    "address": "0x0535CA",
@@ -55755,22 +55755,22 @@
   {
    "address": "0x0BCD46",
    "kind": "function",
-   "name": "request_follower_85DC",
-   "comment": "r4 = 0: request [85DC] moves to its target [85B8] by at most the step. r4 = 1, 2: self-test, results [862C], [8630]. (item 395)",
-   "trace": "disassembly/analysis/small_results_trace.txt",
-   "item": 395,
-   "cluster": "small_results",
-   "decoded_name": "request_follower_85DC"
+   "name": "request_follow_target",
+   "comment": "r4 = 0: request [85DC] moves to its target [85B8] by at most the step. r4 = 1, 2: self-test, results [862C], [8630]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "request_follow_target"
   },
   {
    "address": "0x0BCBBA",
    "kind": "function",
-   "name": "request_cap_85C0",
-   "comment": "r4 = 0: cap [85C0]: 500 with a manual gearbox. r4 = 1, 2: self-test, results [8648], [864C]. (item 395)",
-   "trace": "disassembly/analysis/small_results_trace.txt",
-   "item": 395,
-   "cluster": "small_results",
-   "decoded_name": "request_cap_85C0"
+   "name": "gearbox_request_cap",
+   "comment": "r4 = 0: cap [85C0]: 500 with a manual gearbox. r4 = 1, 2: self-test, results [8648], [864C]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "gearbox_request_cap"
   },
   {
    "address": "0xFFFF8604",
@@ -55955,12 +55955,12 @@
   {
    "address": "0x07D2C4",
    "kind": "function",
-   "name": "cold_start_ratio_A240",
-   "comment": "[A240] := tests / drives in 1/8192; 65535 when no drive yet. (item 396)",
-   "trace": "disassembly/analysis/key_on_checks_trace.txt",
-   "item": 396,
-   "cluster": "key_on_checks",
-   "decoded_name": "cold_start_ratio_A240"
+   "name": "cold_start_checks_share_calc",
+   "comment": "[A240] := tests / drives in 1/8192; 65535 when no drive yet. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "cold_start_checks_share_calc"
   },
   {
    "address": "0x07D312",
@@ -58425,12 +58425,12 @@
   {
    "address": "0x0717B2",
    "kind": "function",
-   "name": "step_counter_979D",
-   "comment": "[979D] + 1 when it equals r4, else 0xFF. No memory chip involved. (item 406)",
-   "trace": "disassembly/analysis/two_names_trace.txt",
-   "item": 406,
-   "cluster": "two_names",
-   "decoded_name": "step_counter_979D"
+   "name": "program_steps_count",
+   "comment": "[979D] + 1 when it equals r4, else 0xFF. No memory chip involved. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "program_steps_count"
   },
   {
    "address": "0x000BFA",
@@ -59235,12 +59235,12 @@
   {
    "address": "0x077B8E",
    "kind": "function",
-   "name": "misfire_limit_factor_9A44",
-   "comment": "[9A44] = record 0x0ABEB4 (rpm, load) when byte [90C8] is 1, else 1.0. Every cell is 1.0. (item 407)",
-   "trace": "disassembly/analysis/last_sensor_pieces_trace.txt",
-   "item": 407,
-   "cluster": "last_sensor_pieces",
-   "decoded_name": "misfire_limit_factor_9A44"
+   "name": "misfire_limit_factor_hold",
+   "comment": "[9A44] = record 0x0ABEB4 (rpm, load) when byte [90C8] is 1, else 1.0. Every cell is 1.0. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "misfire_limit_factor_hold"
   },
   {
    "address": "0x0990B6",
@@ -61795,22 +61795,22 @@
   {
    "address": "0x0518FC",
    "kind": "function",
-   "name": "idle_target_offset_8948",
-   "comment": "[8948] by neutral, A/C and state; 0.0 in every case. (item 412)",
-   "trace": "disassembly/analysis/names_idle_air_trace.txt",
-   "item": 412,
-   "cluster": "names_idle_air",
-   "decoded_name": "idle_target_offset_8948"
+   "name": "idle_target_offset_choose",
+   "comment": "[8948] by neutral, A/C and state; 0.0 in every case. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_target_offset_choose"
   },
   {
    "address": "0x053498",
    "kind": "function",
-   "name": "idle_air_steering_edge_8A6C",
-   "comment": "[8A6C] for a while after the steering pump comes on; its constants are 0. (item 412)",
-   "trace": "disassembly/analysis/names_idle_air_trace.txt",
-   "item": 412,
-   "cluster": "names_idle_air",
-   "decoded_name": "idle_air_steering_edge_8A6C"
+   "name": "steering_edge_air_zero",
+   "comment": "[8A6C] for a while after the steering pump comes on; its constants are 0. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "steering_edge_air_zero"
   },
   {
    "address": "0x055856",
@@ -61825,42 +61825,42 @@
   {
    "address": "0x056220",
    "kind": "function",
-   "name": "ecu_test_step_counter_8C9C",
-   "comment": "Step counter of the key-off throttle test. (item 412)",
-   "trace": "disassembly/analysis/names_idle_air_trace.txt",
-   "item": 412,
-   "cluster": "names_idle_air",
-   "decoded_name": "ecu_test_step_counter_8C9C"
+   "name": "ecu_test_step_count",
+   "comment": "Step counter of the key-off throttle test. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "ecu_test_step_count"
   },
   {
    "address": "0x056DB8",
    "kind": "function",
-   "name": "throttle_driver_enable_8D04",
-   "comment": "[8D04] = 1 holds the throttle motor driver off; one port bit. (item 412)",
-   "trace": "disassembly/analysis/names_idle_air_trace.txt",
-   "item": 412,
-   "cluster": "names_idle_air",
-   "decoded_name": "throttle_driver_enable_8D04"
+   "name": "throttle_driver_off_set",
+   "comment": "[8D04] = 1 holds the throttle motor driver off; one port bit. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "throttle_driver_off_set"
   },
   {
    "address": "0x051558",
    "kind": "function",
-   "name": "idle_target_low_battery_8944",
-   "comment": "[8944] = 800 rpm floor after a long time under 12 V. (item 412)",
-   "trace": "disassembly/analysis/names_idle_air_trace.txt",
-   "item": 412,
-   "cluster": "names_idle_air",
-   "decoded_name": "idle_target_low_battery_8944"
+   "name": "idle_target_low_battery_calc",
+   "comment": "[8944] = 800 rpm floor after a long time under 12 V. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_target_low_battery_calc"
   },
   {
    "address": "0x051400",
    "kind": "function",
-   "name": "idle_target_floor_by_cams_8968",
-   "comment": "[8968]: idle speed floor from the cam position. (item 412)",
-   "trace": "disassembly/analysis/names_idle_air_trace.txt",
-   "item": 412,
-   "cluster": "names_idle_air",
-   "decoded_name": "idle_target_floor_by_cams_8968"
+   "name": "idle_target_by_cams_calc",
+   "comment": "[8968]: idle speed floor from the cam position. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_target_by_cams_calc"
   },
   {
    "address": "0xFFFF8680",
@@ -66345,12 +66345,12 @@
   {
    "address": "0x05149A",
    "kind": "function",
-   "name": "idle_floor_cams_8968",
-   "comment": "Idle speed floor [8968] while a cam works outside its window; times it in [898C]. (item 427)",
-   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
-   "item": 427,
-   "cluster": "undefined_numbers_throttle_idle",
-   "decoded_name": "idle_floor_cams_8968"
+   "name": "idle_floor_cams_timer",
+   "comment": "Idle speed floor [8968] while a cam works outside its window; times it in [898C]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_floor_cams_timer"
   },
   {
    "address": "0x0516B0",
@@ -66365,52 +66365,52 @@
   {
    "address": "0x0518BE",
    "kind": "function",
-   "name": "idle_offset_8934",
-   "comment": "[8934], idle target offset for the air conditioning; both values are 0. (item 427)",
-   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
-   "item": 427,
-   "cluster": "undefined_numbers_throttle_idle",
-   "decoded_name": "idle_offset_8934"
+   "name": "idle_offset_for_aircon",
+   "comment": "[8934], idle target offset for the air conditioning; both values are 0. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_offset_for_aircon"
   },
   {
    "address": "0x0533DE",
    "kind": "function",
-   "name": "idle_air_term_8A64",
-   "comment": "[8A64] is let down to 0; its constants are 0. (item 427)",
-   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
-   "item": 427,
-   "cluster": "undefined_numbers_throttle_idle",
-   "decoded_name": "idle_air_term_8A64"
+   "name": "wheel_far_idle_air_zero",
+   "comment": "[8A64] is let down to 0; its constants are 0. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "wheel_far_idle_air_zero"
   },
   {
    "address": "0x05363A",
    "kind": "function",
-   "name": "at_gear_load_flag_8A9C",
-   "comment": "Flag [8A9C] for the automatic's idle air term, from [65C0] and the slip [8A84] - [8A88]. (item 427)",
-   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
-   "item": 427,
-   "cluster": "undefined_numbers_throttle_idle",
-   "decoded_name": "at_gear_load_flag_8A9C"
+   "name": "at_gear_air_permit",
+   "comment": "Flag [8A9C] for the automatic's idle air term, from [65C0] and the slip [8A84] - [8A88]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "at_gear_air_permit"
   },
   {
    "address": "0x05390A",
    "kind": "function",
-   "name": "idle_in_gear_term_8A98",
-   "comment": "[8A98] = 0 on a manual car. (item 427)",
-   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
-   "item": 427,
-   "cluster": "undefined_numbers_throttle_idle",
-   "decoded_name": "idle_in_gear_term_8A98"
+   "name": "at_gear_step_air_calc",
+   "comment": "[8A98] = 0 on a manual car. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "at_gear_step_air_calc"
   },
   {
    "address": "0x055B24",
    "kind": "function",
-   "name": "flag_8C78_by_8C70",
-   "comment": "[8C78] = 0 when [8C70] is under 0, 1 when it is over 10.4, else kept. (item 427)",
-   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
-   "item": 427,
-   "cluster": "undefined_numbers_throttle_idle",
-   "decoded_name": "flag_8C78_by_8C70"
+   "name": "torque_cap_falling_fast_check",
+   "comment": "[8C78] = 0 when [8C70] is under 0, 1 when it is over 10.4, else kept. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "torque_cap_falling_fast_check"
   },
   {
    "address": "0x0567F6",
@@ -68995,22 +68995,22 @@
   {
    "address": "0x0584BE",
    "kind": "function",
-   "name": "checks_allowed_AE08",
-   "comment": "r0 = ([AE08] == 1). (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "checks_allowed_AE08"
+   "name": "are_self_tests_allowed",
+   "comment": "r0 = ([AE08] == 1). (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "are_self_tests_allowed"
   },
   {
    "address": "0x0584C8",
    "kind": "function",
-   "name": "checks_allowed_AE09",
-   "comment": "r0 = ([AE09] == 1): as AE08, and battery 10.9 V or more. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "checks_allowed_AE09"
+   "name": "are_self_tests_allowed_on_battery",
+   "comment": "r0 = ([AE09] == 1): as AE08, and battery 10.9 V or more. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "are_self_tests_allowed_on_battery"
   },
   {
    "address": "0x05850E",
@@ -69045,62 +69045,62 @@
   {
    "address": "0x05D1DA",
    "kind": "function",
-   "name": "ram_byte_8F0B_get",
-   "comment": "r0 = byte [8F0B]. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "ram_byte_8F0B_get"
+   "name": "scan_reply_setting_000",
+   "comment": "r0 = byte [8F0B]. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "scan_reply_setting_000"
   },
   {
    "address": "0x05D1E0",
    "kind": "function",
-   "name": "cal_byte_0D97F0_get",
-   "comment": "r0 = ROM byte 0x0D97F0. A reply value, not a code switch. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "cal_byte_0D97F0_get"
+   "name": "scan_reply_rom_byte_D97F0",
+   "comment": "r0 = ROM byte 0x0D97F0. A reply value, not a code switch. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "scan_reply_rom_byte_D97F0"
   },
   {
    "address": "0x05D1E6",
    "kind": "function",
-   "name": "cal_byte_0D97F1_get",
-   "comment": "r0 = ROM byte 0x0D97F1. A reply value, not a code switch. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "cal_byte_0D97F1_get"
+   "name": "scan_reply_rom_byte_D97F1",
+   "comment": "r0 = ROM byte 0x0D97F1. A reply value, not a code switch. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "scan_reply_rom_byte_D97F1"
   },
   {
    "address": "0x05D1EC",
    "kind": "function",
-   "name": "cal_byte_0D97F2_get",
-   "comment": "r0 = ROM byte 0x0D97F2. A reply value, not a code switch. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "cal_byte_0D97F2_get"
+   "name": "scan_reply_rom_byte_D97F2",
+   "comment": "r0 = ROM byte 0x0D97F2. A reply value, not a code switch. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "scan_reply_rom_byte_D97F2"
   },
   {
    "address": "0x05D1F2",
    "kind": "function",
-   "name": "cal_byte_0D97F3_get",
-   "comment": "r0 = ROM byte 0x0D97F3. A reply value, not a code switch. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "cal_byte_0D97F3_get"
+   "name": "scan_reply_rom_byte_D97F3",
+   "comment": "r0 = ROM byte 0x0D97F3. A reply value, not a code switch. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "scan_reply_rom_byte_D97F3"
   },
   {
    "address": "0x05D1F8",
    "kind": "function",
-   "name": "cal_byte_0D97F4_get",
-   "comment": "r0 = ROM byte 0x0D97F4. A reply value, not a code switch. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "cal_byte_0D97F4_get"
+   "name": "scan_reply_rom_byte_D97F4",
+   "comment": "r0 = ROM byte 0x0D97F4. A reply value, not a code switch. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "scan_reply_rom_byte_D97F4"
   },
   {
    "address": "0x05D1FE",
@@ -69115,22 +69115,22 @@
   {
    "address": "0x05E76E",
    "kind": "function",
-   "name": "word_36BE_set_byte",
-   "comment": "Byte [36BE] = r4. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "word_36BE_set_byte"
+   "name": "startup_reinit_byte_store",
+   "comment": "Byte [36BE] = r4. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "startup_reinit_byte_store"
   },
   {
    "address": "0x05E774",
    "kind": "function",
-   "name": "value_8F04_set",
-   "comment": "[8F04] = r4 as a float. No interpolation. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "value_8F04_set"
+   "name": "scan_tool_retard_store",
+   "comment": "[8F04] = r4 as a float. No interpolation. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "scan_tool_retard_store"
   },
   {
    "address": "0x0662D0",
@@ -69195,12 +69195,12 @@
   {
    "address": "0x071D14",
    "kind": "function",
-   "name": "rich_check_allowed_97BC",
-   "comment": "[97BC] = 1 when P0172 may count: vapour valve off, or on long enough. (item 116) (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "rich_check_allowed_97BC"
+   "name": "p0172_count_permit",
+   "comment": "[97BC] = 1 when P0172 may count: vapour valve off, or on long enough. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "p0172_count_permit"
   },
   {
    "address": "0x071F48",
@@ -76485,22 +76485,22 @@
   {
    "address": "0x050A24",
    "kind": "function",
-   "name": "idle_air_words_8906_start",
-   "comment": "[8906] [8908] := 0xFFFF, [890B] := neutral switch. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "idle_air_words_8906_start"
+   "name": "idle_passes_start",
+   "comment": "[8906] [8908] := 0xFFFF, [890B] := neutral switch. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_passes_start"
   },
   {
    "address": "0x050A48",
    "kind": "function",
-   "name": "idle_air_counts_8912_start",
-   "comment": "[8912] := 8, three counters := 0xFFFF. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "idle_air_counts_8912_start"
+   "name": "idle_feedback_counts_start",
+   "comment": "[8912] := 8, three counters := 0xFFFF. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_feedback_counts_start"
   },
   {
    "address": "0x050DCC",
@@ -76515,22 +76515,22 @@
   {
    "address": "0x051AF4",
    "kind": "function",
-   "name": "idle_words_8A02_start",
-   "comment": "six words from [8A02] := 0xFFFF. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "idle_words_8A02_start"
+   "name": "idle_six_counts_start",
+   "comment": "six words from [8A02] := 0xFFFF. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "idle_six_counts_start"
   },
   {
    "address": "0x053610",
    "kind": "function",
-   "name": "idle_rpm_low_in_gear_8A88",
-   "comment": "[8A88] and the lowest value [8A84] in gear. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "idle_rpm_low_in_gear_8A88"
+   "name": "at_lowest_slip_keep",
+   "comment": "[8A88] and the lowest value [8A84] in gear. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "at_lowest_slip_keep"
   },
   {
    "address": "0x053BFC",
@@ -76585,12 +76585,12 @@
   {
    "address": "0x055896",
    "kind": "function",
-   "name": "torque_cap_flag_8C44",
-   "comment": "1 when [8C41] == 1 or [8C42] == 0. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "torque_cap_flag_8C44"
+   "name": "torque_cap_air_active",
+   "comment": "1 when [8C41] == 1 or [8C42] == 0. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "torque_cap_air_active"
   },
   {
    "address": "0x055B48",
@@ -76605,12 +76605,12 @@
   {
    "address": "0x056EB4",
    "kind": "function",
-   "name": "servo_enable_8D54",
-   "comment": "[8D54] from the permission and the motor-off byte. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "servo_enable_8D54"
+   "name": "servo_enable",
+   "comment": "[8D54] from the permission and the motor-off byte. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "servo_enable"
   },
   {
    "address": "0x0570C0",
@@ -76675,12 +76675,12 @@
   {
    "address": "0x05782C",
    "kind": "function",
-   "name": "servo_output_negative_8D53",
-   "comment": "[8D53] := 1 when the output [8D3A] is negative. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "servo_output_negative_8D53"
+   "name": "motor_drives_closed_check",
+   "comment": "[8D53] := 1 when the output [8D3A] is negative. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "motor_drives_closed_check"
   },
   {
    "address": "0x0579A0",
@@ -76735,22 +76735,22 @@
   {
    "address": "0x05CBF6",
    "kind": "function",
-   "name": "wake_time_seconds_8EB0",
-   "comment": "[8EB0] = wake timer count in seconds (60 each, or 0.002 in the fast test mode). (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "wake_time_seconds_8EB0"
+   "name": "wake_chip_seconds_read",
+   "comment": "[8EB0] = wake timer count in seconds (60 each, or 0.002 in the fast test mode). (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "wake_chip_seconds_read"
   },
   {
    "address": "0x05D070",
    "kind": "function",
-   "name": "startup_reinit_request_36BE_set",
-   "comment": "writes the request word [36BE]; from the clear-codes service. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "startup_reinit_request_36BE_set"
+   "name": "startup_reinit_ask",
+   "comment": "writes the request word [36BE]; from the clear-codes service. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "startup_reinit_ask"
   },
   {
    "address": "0x05E7C2",
@@ -76815,12 +76815,12 @@
   {
    "address": "0x05F7D2",
    "kind": "function",
-   "name": "kline_bit8_of_904A",
-   "comment": "1 when bit 8 of [904A] is set. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "kline_bit8_of_904A"
+   "name": "is_kline_bit_8_set",
+   "comment": "1 when bit 8 of [904A] is set. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "is_kline_bit_8_set"
   },
   {
    "address": "0x0614F4",
@@ -76925,12 +76925,12 @@
   {
    "address": "0x0621DA",
    "kind": "function",
-   "name": "cam_ready_passes_91D4",
-   "comment": "[91D4]: passes with [9127] set. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "cam_ready_passes_91D4"
+   "name": "cams_dropped_passes_count",
+   "comment": "[91D4]: passes with [9127] set. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "cams_dropped_passes_count"
   },
   {
    "address": "0x0622A0",
@@ -76965,12 +76965,12 @@
   {
    "address": "0x0633EC",
    "kind": "function",
-   "name": "factors_92E0_92E4_start",
-   "comment": "[92E0] and [92E4] := 1.0. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "factors_92E0_92E4_start"
+   "name": "cam_valve_gains_start",
+   "comment": "[92E0] and [92E4] := 1.0. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "cam_valve_gains_start"
   },
   {
    "address": "0x067B04",
@@ -76985,12 +76985,12 @@
   {
    "address": "0x06847E",
    "kind": "function",
-   "name": "o2mon_flag_94AD_conditions",
-   "comment": "conditions of a rear-sensor monitor flag. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "o2mon_flag_94AD_conditions"
+   "name": "rear_o2_flag_conditions",
+   "comment": "conditions of a rear-sensor monitor flag. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "rear_o2_flag_conditions"
   },
   {
    "address": "0x06FC1E",
@@ -77075,12 +77075,12 @@
   {
    "address": "0x0719DC",
    "kind": "function",
-   "name": "values_97B0_97B4_start",
-   "comment": "[97B0] and [97B4] := 1.0. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "values_97B0_97B4_start"
+   "name": "fuel_correction_start",
+   "comment": "[97B0] and [97B4] := 1.0. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "fuel_correction_start"
   },
   {
    "address": "0x0758C4",
@@ -77095,22 +77095,22 @@
   {
    "address": "0x077A82",
    "kind": "function",
-   "name": "misfire_mon_coolant_factors_9A38",
-   "comment": "three factors by coolant. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "misfire_mon_coolant_factors_9A38"
+   "name": "misfire_coolant_factors",
+   "comment": "three factors by coolant. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "misfire_coolant_factors"
   },
   {
    "address": "0x077ADE",
    "kind": "function",
-   "name": "misfire_mon_offset_9A4C",
-   "comment": "[9A4C] from the timing difference. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "misfire_mon_offset_9A4C"
+   "name": "misfire_retard_shift",
+   "comment": "[9A4C] from the timing difference. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "misfire_retard_shift"
   },
   {
    "address": "0x077BC4",
@@ -77125,22 +77125,22 @@
   {
    "address": "0x078142",
    "kind": "function",
-   "name": "misfire_mon_level_9A34",
-   "comment": "[9A34], one of eight tables. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "misfire_mon_level_9A34"
+   "name": "misfire_rough_level_choose",
+   "comment": "[9A34], one of eight tables. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "misfire_rough_level_choose"
   },
   {
    "address": "0x07CAF0",
    "kind": "function",
-   "name": "bytes_A22D_start_FF",
-   "comment": "four bytes from [A22D] := 0xFF. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "bytes_A22D_start_FF"
+   "name": "injector_latches_start",
+   "comment": "four bytes from [A22D] := 0xFF. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "injector_latches_start"
   },
   {
    "address": "0x07D1B0",
@@ -77155,12 +77155,12 @@
   {
    "address": "0x07D9F8",
    "kind": "function",
-   "name": "rec159_coast_flag_A291",
-   "comment": "[A291]: pedal released and speed not over 2.0. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "rec159_coast_flag_A291"
+   "name": "p219a_idling_check",
+   "comment": "[A291]: pedal released and speed not over 2.0. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "p219a_idling_check"
   },
   {
    "address": "0x07DA1C",
@@ -77245,12 +77245,12 @@
   {
    "address": "0x080530",
    "kind": "function",
-   "name": "rear_o2_word_A3B4_start",
-   "comment": "[A3B4] := 0xFFFF. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "rear_o2_word_A3B4_start"
+   "name": "p0137_passes_start",
+   "comment": "[A3B4] := 0xFFFF. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "p0137_passes_start"
   },
   {
    "address": "0x0806BC",
@@ -77265,12 +77265,12 @@
   {
    "address": "0x082804",
    "kind": "function",
-   "name": "bytes_A448_start",
-   "comment": "[A448] [A44B] [A44C] := 0. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "bytes_A448_start"
+   "name": "stuck_valve_bytes_start",
+   "comment": "[A448] [A44B] [A44C] := 0. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "stuck_valve_bytes_start"
   },
   {
    "address": "0x087EF8",
@@ -77315,12 +77315,12 @@
   {
    "address": "0x08FA30",
    "kind": "function",
-   "name": "coolant_max_ABB0_start",
-   "comment": "[ABB0] := coolant reading. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "coolant_max_ABB0_start"
+   "name": "p0125_coldest_start",
+   "comment": "[ABB0] := coolant reading. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "p0125_coldest_start"
   },
   {
    "address": "0x090090",
@@ -77395,12 +77395,12 @@
   {
    "address": "0x0951F8",
    "kind": "function",
-   "name": "code_mode_ACF6_set",
-   "comment": "goes to 0x09148E when the code mode check gives 0 or 1. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "code_mode_ACF6_set"
+   "name": "leak_wake_count_block_gate",
+   "comment": "goes to 0x09148E when the code mode check gives 0 or 1. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "leak_wake_count_block_gate"
   },
   {
    "address": "0x0988A6",
@@ -77415,32 +77415,32 @@
   {
    "address": "0x098940",
    "kind": "function",
-   "name": "bytes_B048_store",
-   "comment": "[B048] := r4, [B049] := r5. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "bytes_B048_store"
+   "name": "network_note_1_store",
+   "comment": "[B048] := r4, [B049] := r5. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "network_note_1_store"
   },
   {
    "address": "0x098950",
    "kind": "function",
-   "name": "bytes_B04D_store",
-   "comment": "[B04D] := r4, [B04E] := r5. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "bytes_B04D_store"
+   "name": "network_note_3_store",
+   "comment": "[B04D] := r4, [B04E] := r5. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "network_note_3_store"
   },
   {
    "address": "0x098982",
    "kind": "function",
-   "name": "bytes_B04F_store",
-   "comment": "[B04F] := r4, [B050] := r5. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "bytes_B04F_store"
+   "name": "network_note_4_store",
+   "comment": "[B04F] := r4, [B050] := r5. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "network_note_4_store"
   },
   {
    "address": "0x09CB88",
@@ -77585,12 +77585,12 @@
   {
    "address": "0x0A6122",
    "kind": "function",
-   "name": "battery_over_10_9_AE0E",
-   "comment": "[AE0E] := battery not under 10.9 V. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "battery_over_10_9_AE0E"
+   "name": "battery_gate_update",
+   "comment": "[AE0E] := battery not under 10.9 V. (item 864)",
+   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
+   "item": 864,
+   "cluster": "idle_throttle_test_routine_names",
+   "decoded_name": "battery_gate_update"
   },
   {
    "address": "0x0BB52C",
