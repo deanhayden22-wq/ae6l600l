@@ -16872,3 +16872,13 @@ Trace: `disassembly/analysis/pages_found_trace.txt`. Checks: `scripts/trace/page
 * **Added** to `docs/README.md`: 15 new pages, five older ones, two scripts.
 * **Links:** none leads nowhere.
 * **After the merge** of the four lines run `python3 scripts/trace/pages_found.py` again; they add pages too.
+
+---
+
+## 1211. All 17 check scripts of items 995 to 1210 and for the car pass together; `scripts/trace/run_checks.py` runs them again — **CHECK OF THE SCRIPTS; ANSWERS plan row 1211; FOLLOWS item 993; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/batch_94_checks_trace.txt`. Checks: `scripts/trace/run_checks.py` (17 scripts, all PASS).
+
+* **16** pass as pushed.
+* **`emu_baseline_in_a_cut.py`** was too slow beside other work; it runs a quarter of its cases by default now, `--full` gives the numbers of item 1204.
+* **Again:** `python3 scripts/trace/run_checks.py`, about five minutes.

@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Run several check scripts, two at a time, and say which pass.  Plan row 1211, item 1211.
+
+    python3 scripts/trace/run_checks.py                     the scripts of items 995 to 1210 and the scripts for the car (about 5 minutes)
+    python3 scripts/trace/run_checks.py knock_flag.py ...   only these, from scripts/trace/ or scripts/
+"""
+import os, subprocess, sys, time
+from multiprocessing.pool import ThreadPool
+H = os.path.dirname(os.path.abspath(__file__)); ALL = ['emu_baseline_in_a_cut.py', 'press_knock.py', 'put_back_19g.py', 'heat_or_tune.py', 'plate_and_air.py', 'knock_flag.py', 'lines_agree.py', 'december_timing_and_presses.py', 'knock_by_day.py', 'blind_time_after_press.py', 'where_no_knock_answer.py', 'what_gets_into_flkc.py', 'pages_found.py', 'year_in_the_logs.py', 'knock_or_noise.py --test', 'check_19g.py --test', 'check_car.py --test']
+
+
+def one(c):
+    n, *a = c.split(); f = next((p for p in (os.path.join(H, n), os.path.join(H, '..', n)) if os.path.exists(p)), None); t = time.time()
+    if not f: return c, False, 0, 'no such script'
+    try: r = subprocess.run([sys.executable, f, *a], capture_output=True, text=True, timeout=900, cwd=os.path.join(H, '..', '..')); o = (r.stdout.strip().split('\n') or [''])[-1]; ok = r.returncode == 0
+    except subprocess.TimeoutExpired: ok, o = False, 'over 15 minutes'
+    print(f'{"PASS" if ok else "FAIL"}  {c}: {time.time() - t:.0f} s, {o[:80]}', flush=True); return c, ok, 0, o
+
+
+if __name__ == '__main__':
+    R = ThreadPool(2).map(one, sys.argv[1:] or ALL, 1); bad = [r[0] for r in R if not r[1]]; print(f'ALL PASS {len(R)}' if not bad else f'FAIL: {bad}'); sys.exit(bool(bad))
