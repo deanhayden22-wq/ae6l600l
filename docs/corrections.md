@@ -16508,6 +16508,8 @@ Trace: `disassembly/analysis/lag_noise_in_logs_trace.txt`. Script: `scripts/trac
 
 ## 722. A press with a cold engine is 10 to 20 % richer for 0.3 s and 2 to 4° more timing; after a second it is like a warm one — **ANSWERS plan row 527; ADDS to items 121 and 664; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
 
+> **Checked with 7 presses in the logs:** item 728.
+
 Trace: `disassembly/analysis/cold_press_trace.txt`. Script: `scripts/trace/press_wrong_sensor.py cold`.
 
 | Coolant | Lambda against warm: first 0.3 s | 0.3 to 1 s | later | Tip-in amount | Timing after 0.3 s |
@@ -16596,3 +16598,20 @@ Trace: `disassembly/analysis/airflow_late_in_logs_trace.txt`. Script: `scripts/t
 
 * **With item 720:** 100 ms would cost 16 % fuel in the first 0.3 s. 0 to 20 ms costs little. A lean first moment is then a matter of tip-in fuel, not of this sensor.
 * **Limit:** both signals could be late by the same time.
+
+---
+
+## 728. In the few cold presses in the logs the mixture is right: 11 % more fuel is asked for, the wideband shows 3 to 4 % richer than warm and no lean moment — **ANSWERS plan row 533; CHECKS item 722 on the car; 2027-01-02; SINGLE READER; CAR LOGS, 7 PRESSES**
+
+Trace: `disassembly/analysis/cold_press_in_logs_trace.txt`. Script: `scripts/trace/cold_press_in_logs.py`.
+
+| After the press | Commanded, cold / warm | Wideband, cold / warm | Timing, cold / warm |
+|---|---|---|---|
+| 0 to 0.3 s | 12.75 / 14.27 | 13.58 / 13.96 | 21.3 / 18.7° |
+| 0.3 to 0.6 s | 11.24 / 12.68 | 13.08 / 13.58 | 16.8 / 15.5° |
+| 0.6 to 1.0 s | 11.81 / 13.30 | 12.63 / 12.98 | 16.2 / 14.6° |
+
+Cold = coolant 120 to 150 °F (7 presses), warm = over 170 °F (224).
+
+* **So no edit** of the cold tip-in tables is called for.
+* **Open:** under 120 °F. Logs with `wbo2` and a few gentle presses in the first three minutes would do.

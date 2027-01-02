@@ -1,0 +1,60 @@
+====================================================================================================================
+PRESSES WITH A COLD ENGINE IN THE LOGS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 73 row 533, corrections item 728)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/cold_press_in_logs.py (raw logs, not in the repo; a list, no pass/fail checks)
+Builds on      : items 121, 571, 722
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 533): is the mixture right, rich or lean when the pedal is pressed on a cold engine?
+
+SHORT ANSWER: as good as warm: a little richer than warm and never lean. The program asks for about 11 % more fuel than warm and the wideband shows 3 to 4 % of it. But there are only 7 such presses between 120 and 150 F and 3 below that.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Presses of 12 points of throttle or more within 0.35 s from light load, no fuel cut before. Middle values by coolant. The wideband is read 0.14 s later (item 571).
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    238 presses
+    coolant F | presses | seconds after the press | wideband, front sensor, FFB, timing, pressure psi absolute (medians); share with wideband over 16
+    60-120 | 3 presses, rpm 1871, with FBKC steps 1
+    120-150 | 7 presses, rpm 2179, with FBKC steps 0
+       -0.3 to +0.0 | 13.71 14.06 13.45 21.14 7.97 | 0 %
+       +0.0 to +0.3 | 13.58 13.54 12.75 21.31 10.15 | 0 %
+       +0.3 to +0.6 | 13.08 12.92 11.24 16.81 13.63 | 0 %
+       +0.6 to +1.0 | 12.63 12.94 11.81 16.22 13.34 | 0 %
+       +1.0 to +1.6 | 12.18 12.10 12.21 16.53 13.34 | 14 %
+    150-170 | 4 presses, rpm 1741, with FBKC steps 0
+    170-215 | 224 presses, rpm 2216, with FBKC steps 7
+       -0.3 to +0.0 | 14.08 14.01 14.40 20.00 6.67 | 3 %
+       +0.0 to +0.3 | 13.96 13.88 14.27 18.69 7.32 | 2 %
+       +0.3 to +0.6 | 13.58 13.61 12.68 15.47 13.63 | 0 %
+       +0.6 to +1.0 | 12.98 12.98 13.30 14.63 12.90 | 1 %
+       +1.0 to +1.6 | 14.15 13.81 13.53 15.10 13.48 | 26 %
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, 0.3 to 0.6 s into the press: commanded 11.24 cold against 12.68 warm, wideband 13.08 against 13.58.
+- OBSERVED, 0 to 0.3 s: commanded 12.75 against 14.27, wideband 13.58 against 13.96.
+- OBSERVED: wideband over 16 during the first second: none cold, 0 to 2 % warm.
+- OBSERVED: no knock step in the 7 presses. Timing 1 to 2.6 degrees higher than warm, as in item 722.
+- INFERRED: the rest of the extra fuel goes onto the cold walls, which is what it is for.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- 7 presses are few, and rpm and pressure are not exactly those of the warm ones.
+- Nothing below 120 F: three presses only.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.
