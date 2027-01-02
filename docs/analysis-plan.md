@@ -925,7 +925,7 @@ the journal on another model. About 3 hours.
 | 693 | ✓ **What the names used for two things should be** — done 2027-01-02 (batch 81) | names that a routine and a cell, or two cells, share | item 893: 25 names stood for two or three addresses; 28 labels got a name of their own |
 | 694 | ✓ **What the RAM labels without a type word hold** — done 2027-01-02 (batch 81) | about 600 RAM labels that do not say byte, 16 bit or float | item 894: 570 labels now say byte, 16 bit, float or value with inverse |
 | 695 | **What the checks of batches 70 to 81 say together is** (batch 81) | every check script of items 800 to 893 | do they all still pass on the final labels? |
-| 696 | **What the "Written by" lists leave out is** (batch 81) | about 120 labels whose named writer no search confirms | is the writer wrong, or is the store out of reach of the search? |
+| 696 | ✓ **What the "Written by" lists leave out is** — done 2027-01-02 (batch 81) | about 120 labels whose named writer no search confirms | item 896: 127 named writers confirmed, none wrong; 52 store through addresses read from the bytes |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

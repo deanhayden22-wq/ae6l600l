@@ -16611,3 +16611,16 @@ Trace: `disassembly/analysis/ram_labels_without_type_trace.txt`. Emulation: `scr
 - **Left without one:** 59 cells: anti-theft code, cells copied as four bytes (a float or a whole number, the store does not tell), and a few with more than one form.
 - **Sign:** the store does not show whether a byte or 16-bit value can be negative. The comment says so where a trace found it.
 - **Lever:** none.
+
+---
+
+## 896. 127 named writers that a simple search did not confirm are right: the address comes through a pointer (row 696)
+
+Trace: `disassembly/analysis/named_writers_trace.txt`. Emulation: `scripts/trace/emu_named_writers.py` (3 checks, all PASS).
+
+**No label was wrong.** 127 named writers were not found by a search that looks at each routine alone. Each has its store on file now.
+
+- **75** write the cell when another routine calls them; the address comes from the caller.
+- **52** are read from the bytes. Most take the address from a table of addresses in the ROM, such as `0x0743EE` for `0xFFFF9844` (table entry `0x097D68`). They were not seen running.
+- **For the next search:** a cell without a writer may be reached through such a table. Look for its address as a 4-byte number in the ROM before calling it constant.
+- **Lever:** none.

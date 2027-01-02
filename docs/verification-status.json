@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 04:43",
+ "generated": "2027-01-02 04:44",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 693
+  "disassembly_corpus_files": 694
  },
  "taxonomy": [
   {
@@ -59834,7 +59834,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/spark_output_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/named_writers_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/spark_output_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -59851,7 +59851,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/named_writers_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
