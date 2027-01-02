@@ -34167,9 +34167,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: 0 (stock the same). Use: [7820] = this or 0 in 0x0343CE "
             + "ol_delay_window_term_update. [7820] = ol_delay_window_term. Changing it changes the result in "
             + "the emulator. (item 865) Trace: fuel_number_names_trace.txt (corrections item 865).");
-        count += labelComment(0x000CC020L, "afl_learn_airflow_max",
-            "[TRACED] f32 70; it > [788C]; read by 0x0345A4 learned_fuel_steady_check. (item 430) Trace: "
-            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC020L, "afl_learn_intake_air_max",
+            "[TRACED] f32 70 C: learned fuel is only updated with intake air [788C] under this; also in "
+            + "0x0724C8 with [6364]. Not an airflow. (items 430, 1602) Trace: limits_near_driving_trace.txt "
+            + "(corrections item 1602).");
         count += labelComment(0x000CC024L, "afl_coolant_from",
             "[TRACED] f32 75, learned fuel is updated from this coolant temperature. (item 424) Trace: "
             + "undefined_numbers_fuel_trace.txt (corrections item 424).");

@@ -53,6 +53,7 @@ before making a decision.
 - [which-byte-says-why.md](which-byte-says-why.md) — by symptom: the address in the ECU that keeps the reason (item 885)
 - [flat-tables.md](flat-tables.md) — lookup tables that hold one value in every cell, and the cell each would move (item 886)
 - [checks-switched-off.md](checks-switched-off.md) — conditions that can only ever have one answer, all stock (item 888)
+- [limits-near-driving.md](limits-near-driving.md) — fixed limits of the code the car comes close to, by situation (item 1602)
 - [edit-side-effects.md](edit-side-effects.md) — which outputs move when one table is edited
 - [workflow.md](workflow.md) — the drive→log→ingest→diff→propose→flash
   iteration loop. Read this before running any analysis script.

@@ -67455,12 +67455,12 @@
   {
    "address": "0x0CC020",
    "kind": "rom",
-   "name": "afl_learn_airflow_max",
-   "comment": "f32 70; it > [788C]; read by 0x0345A4 learned_fuel_steady_check. (item 430)",
-   "trace": "disassembly/analysis/calibration_names_trace.txt",
-   "item": 430,
+   "name": "afl_learn_intake_air_max",
+   "comment": "f32 70 C: learned fuel is only updated with intake air [788C] under this; also in 0x0724C8 with [6364]. Not an airflow. (items 430, 1602)",
+   "trace": "disassembly/analysis/limits_near_driving_trace.txt",
+   "item": 1602,
    "cluster": "calibration_names",
-   "decoded_name": "afl_learn_airflow_max"
+   "decoded_name": "afl_learn_intake_air_max"
   },
   {
    "address": "0x0CC05C",
