@@ -22026,7 +22026,7 @@ Row 1717; answers what item 365 left open. `disassembly/analysis/chip_registers_
 * **Settings:** one round of the idle loop `0x00E1B0` puts back every bit of 78 of 95 registers. The other 17 hold flags or current work; no bit the start-up sets in them stays wrong.
 * **How often:** no fixed rate. About 1 ms at idle and 4 ms at 7000 rpm, estimated from item 457.
 * **Outputs are written again even when nothing changed:** throttle motor duty every 2 ms, intake cam valves and fuel pump every 16 ms, other switched outputs every 4 to 128 ms.
-* **Inferred:** a disturbed wastegate edge costs up to 0.26 s, an injector or coil edge one firing.
+* **Inferred:** a disturbed wastegate edge costs up to 0.26 s, an injector or coil edge one firing. (Measured in item 1742: a coil can cost more, two coils for 0.13 s.)
 * **For the tune:** nothing. An output that is wrong for seconds has another cause.
 
 ---
@@ -22111,3 +22111,24 @@ Trace: `disassembly/analysis/cold_hot_start_flags_trace.txt`. Checks: `scripts/t
 * **Not covered:** effects later than 3 s after the start, cells of two or four bytes. No tune number changes, nothing to log.
 
 ---
+---
+
+## 1742. One disturbed timer value puts itself right, but a missed switch-on time can silence two coils for 0.13 s — **ANSWERS plan row 1815; CORRECTS the "one firing" of item 1722 for coils; 2027-01-02; SINGLE READER; EMULATION ON MODELLED TIMERS**
+
+Trace: `disassembly/analysis/disturbed_output_edge_trace.txt`. Checks: `scripts/trace/disturbed_output_edge.py` (5, all PASS). Same code in all 22 bins.
+
+* **Wastegate:** held open or shut for up to 0.25 s, then the right duty again.
+* **Injector:** one injection lost, or one that stays open until that cylinder's next injection.
+* **Coil:** mostly one spark. If the switch-on time is already past, the program takes the coil for charging and does not write the time again for 131 ms. Two coils stay silent: 3 sparks at 1000 rpm, 8 at 3000, 14 at 6000.
+* **For the tune:** nothing. A misfire that lasts longer, or comes back, has another cause.
+
+---
+
+## 1752. Only two self tests change the engine while driving, and both move fuel only; the overview is `docs/self-tests-in-a-log.md` — **ANSWERS plan row 1811; 2027-01-02; SINGLE READER; BYTES, EMULATION AND 141 CAR LOGS**
+
+Trace: `disassembly/analysis/tests_that_act_trace.txt`. Script: `scripts/trace/tests_that_act.py`.
+
+* **Front oxygen sensor test:** fuel 3 % up and down. In the logs 1.0 % of the time it could run, 3 s at a time.
+* **Rear oxygen sensor test:** richer aim for up to 140 s after a long lift (items 932, 1732).
+* **How complete:** 169 cells are stored by test code and read by control code. The rest are faults, kept results, scan-tool and parked tests, or tests that never start in this tune.
+* **For a log review:** timing, boost, throttle and cams are never moved by a self test while driving. A change there has another cause.
