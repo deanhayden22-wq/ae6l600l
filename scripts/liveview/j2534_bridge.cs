@@ -14,6 +14,9 @@
 //   KOPEN                -> "OK"                       open a K-line (ISO9141, 4800 baud) channel
 //   KREQ <hex frame>     -> "KRSP <hex frame>"         one full SSM K-line frame (80 10 F0 ..), reply frame
 //   KCHECK <hex frame>   -> "OK" or "ERR <why>"        is this K-line frame allowed? sends nothing
+//   KCUT <n> <hex frame> -> "OK <hex>"                 send only the first n bytes of an allowed frame, as if the cable
+//                                                      came off; <hex> = whatever the ECU said in the next 300 ms (nothing expected)
+//   KBAD <hex frame>     -> "OK <hex>"                 send an allowed frame with a wrong checksum, same reply
 //   KCLOSE               -> "OK"
 //   CLOSE                -> "OK"                       close everything
 //   QUIT                 -> exits
@@ -28,7 +31,10 @@
 // address) to exactly 0x00006F (timing retard), 0x000070 or 0x000071 (idle
 // adjust). keep_test.py (does kept memory survive key-off?) adds one block
 // write, 0xB0 to 0xFF3FE4 with A5 5A C3 3C or 00 00 00 00, and reads of the
-// few cells in KeepRead. Anything else is refused before it reaches the cable. The K-line
+// few cells in KeepRead. ram_test.py (is the spare RAM really spare, and does writing it work?)
+// adds block writes (0xB0) that stay inside 0xFFB740..0xFFBEFF, the block no code uses, and
+// block reads (0xA0) inside that block and inside 0xFF3D20..0xFF3FFF, 128 bytes at most.
+// Anything else is refused before it reaches the cable. The K-line
 // setup copies RomRaider's J2534ConnectionISO9141 (the path that worked on
 // this car): ISO9141_NO_CHECKSUM, 4800 baud, P1_MAX=1, P3_MIN=1, P4_MIN=0,
 // LOOPBACK=1, 8 data bits, no parity, pass-all filter.
@@ -265,6 +271,10 @@ static class Bridge
             || (a >= 0xFF316C && a <= 0xFF3187 && ((a - 0xFF316C) & 4) == 0);
     }
 
+    // ram_test.py: the block no code uses (zeroed at every start), and the unused end of the kept memory.
+    static bool FreeBlock(int a, int n) { return n >= 1 && n <= 128 && a >= 0xFFB740 && a + n - 1 <= 0xFFBEFF; }
+    static bool KeptBlock(int a, int n) { return n >= 1 && n <= 128 && a >= 0xFF3D20 && a + n - 1 <= 0xFF3FFF; }
+
     // The bridge's own allow-list for K-line frames (see header).
     static string KlineAllowed(byte[] f)
     {
@@ -293,9 +303,16 @@ static class Bridge
         {
             string body = BitConverter.ToString(f, 5, f.Length - 6);
             if (body == "FF-3F-E4-A5-5A-C3-3C" || body == "FF-3F-E4-00-00-00-00") return null;
-            return "block write refused: only the kept-memory test bytes at 0xFF3FE4 are allowed";
+            if (f.Length >= 10 && FreeBlock(f[5] << 16 | f[6] << 8 | f[7], f.Length - 9)) return null;
+            return "block write refused: only the spare block 0xFFB740..0xFFBEFF and the kept-memory test bytes at 0xFF3FE4 are allowed";
         }
-        return "only 0xA8, 0xB8 and the kept-memory test write are allowed on K-line";
+        if (cmd == 0xA0)
+        {
+            if (f.Length != 11 || f[5] != 0) return "bad block read frame";
+            int a = f[6] << 16 | f[7] << 8 | f[8], n = f[9] + 1;
+            return FreeBlock(a, n) || KeptBlock(a, n) ? null : "block read of 0x" + a.ToString("X6") + " is not on the list";
+        }
+        return "only 0xA8, 0xB8 and the block reads and writes of the memory tests are allowed on K-line";
     }
 
     static string KReq(byte[] frame)
@@ -333,6 +350,33 @@ static class Bridge
         var raw = new StringBuilder();
         foreach (var b in buf) raw.Append(b.ToString("X2"));
         throw new Exception("no K-line reply from ECU within 1500 ms (received: " + (raw.Length > 0 ? raw.ToString() : "nothing") + ")");
+    }
+
+    // Send a damaged copy of an allowed frame (n bytes of it, or all of it with a wrong checksum) and report what comes back.
+    static string KDamaged(byte[] frame, int n)
+    {
+        string why = KlineAllowed(frame);
+        if (why != null) throw new Exception("refused by bridge: " + why);
+        if (!kconnected) throw new Exception("K-line not open");
+        if (n < 1 || n > frame.Length) throw new Exception("bad byte count");
+        var part = new byte[n];
+        Array.Copy(frame, part, n);
+        if (n == frame.Length) part[n - 1] ^= 0xFF;
+        pIoctl(kchan, CLEAR_RX_BUFFER, IntPtr.Zero, IntPtr.Zero);
+        var tx = Msg(ISO9141, 0, part);
+        uint k = 1;
+        Check(pWrite(kchan, ref tx, ref k, 1000), "PassThruWriteMsgs(K-line)");
+        var sb = new StringBuilder("OK ");
+        var sw = Stopwatch.StartNew();
+        while (sw.ElapsedMilliseconds < 300)
+        {
+            var rx = new PASSTHRU_MSG { Data = new byte[4128] };
+            uint m = 1;
+            pRead(kchan, ref rx, ref m, 50);
+            if (m == 1 && (rx.RxStatus & RX_TX_MSG_TYPE) == 0)
+                for (int i = 0; i < rx.DataSize; i++) sb.Append(rx.Data[i].ToString("X2"));
+        }
+        return sb.ToString().Trim();
     }
 
     static string KClose()
@@ -380,6 +424,15 @@ static class Bridge
                     case "KOPEN": reply = KOpen(); break;
                     case "KCHECK": { string why = KlineAllowed(Hex(arg)); reply = why == null ? "OK" : "ERR " + why; break; }  // no cable needed
                     case "KREQ": reply = KReq(Hex(arg)); break;
+                    case "KBAD": { var f = Hex(arg); reply = KDamaged(f, f.Length); break; }
+                    case "KCUT":
+                    {
+                        int sp = arg.IndexOf(' ');
+                        if (sp < 0) throw new Exception("KCUT needs a byte count and a frame");
+                        var f = Hex(arg.Substring(sp + 1)); int n = int.Parse(arg.Substring(0, sp));
+                        if (n >= f.Length) throw new Exception("KCUT must leave something out");
+                        reply = KDamaged(f, n); break;
+                    }
                     case "KCLOSE": reply = KClose(); break;
                     case "CLOSE": reply = Close(); break;
                     case "QUIT": try { Close(); } catch { } return 0;
