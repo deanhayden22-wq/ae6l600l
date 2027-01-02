@@ -15674,3 +15674,18 @@ Trace: `disassembly/analysis/vapour_air_pump_inner_cells_trace.txt`. Emulation: 
 * **Three names were wrong:** `[A550]` is a sum of tank readings, `[A654]` the highest airflow, `[A67C]` a running sum.
 
 Lever: none. No log is needed.
+
+---
+
+## 828. 140 more self test cells have a meaning now: between drives only drive counts, shares and final faults are kept, never a count on its way to a code — **ANSWERS plan row 628; ADDS to items 228, 330, 346, 348, 352, 358, 360, 363, 367, 815; CORRECTS the name of `[A848]` (item 330); REPLACES names of item 447; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/starter_thermostat_sensor_cells_trace.txt`. Emulation: `scripts/trace/emu_starter_thermostat_sensor_cells.py` (92 checks, all PASS).
+
+* **In these tests no count on its way to a code is kept between drives.** Kept are drive counts, shares and a throttle sensor fault once it is final. A fault must last long enough within one drive.
+* **Tumble valves:** u32 `0xFFFF3088`, `308C` (valve 1) and `3094`, `3098` (valve 2) hold, in the upper half, the drives tested and the drives that count.
+* **Thermostat:** float `0xFFFFA8B4` is how far the real coolant is behind the model. Over 11.1 C for 30 s is P0128.
+* **Two plate sensors apart (P2135):** u16 `0xFFFFAB70` climbs to 53 (0.21 s). The other throttle sensor faults need only 6 calls of 4 ms, too quick for a log.
+* **Cam signal while cranking:** byte `0xFFFFABF6` climbs to 94 (3 s) when cam 1 gives no pulse.
+* **`[A848]` had the opposite name:** 1 means the clutch interlock output is fine. That check does not run on this ROM.
+
+Lever: none. Optional log on a cold drive: `0xFFFFA8B4` beside `0xFFFFA8AC` shows how healthy the thermostat is.

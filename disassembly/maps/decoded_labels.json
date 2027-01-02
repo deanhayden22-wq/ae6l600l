@@ -41711,12 +41711,12 @@
   {
    "address": "0xFFFFA848",
    "kind": "ram",
-   "name": "clutch_interlock_fault",
-   "comment": "u8 1 = chip reports a fault on the interlock output. (item 330)",
-   "trace": "disassembly/analysis/switch_codes_trace.txt",
-   "item": 330,
-   "cluster": "switch_codes",
-   "decoded_name": "clutch_interlock_fault"
+   "name": "clutch_interlock_output_good",
+   "comment": "u8: 1 = the chip reported the clutch interlock output as fine. The old name said the opposite. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "clutch_interlock_output_good"
   },
   {
    "address": "0x076164",
@@ -111191,62 +111191,62 @@
   {
    "address": "0xFFFF3088",
    "kind": "ram",
-   "name": "tumble_statistics_defaults_work_3088",
-   "comment": "32 bit: worked out in the writer. Written by 0x08DD8C; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "tumble_statistics_defaults_work_3088"
+   "name": "tumble_valve_1_tested_drives",
+   "comment": "u16 pair: Kept: drives in which the position test of tumble valve 1 was finished. Written by 0x08DD8C. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "tumble_valve_1_tested_drives"
   },
   {
    "address": "0xFFFF308C",
    "kind": "ram",
-   "name": "tumble_statistics_defaults_work_308C",
-   "comment": "32 bit: worked out in the writer. Written by 0x08DD8C; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "tumble_statistics_defaults_work_308C"
+   "name": "tumble_valve_1_standard_drives",
+   "comment": "u16 pair: Kept: standard drives in which the valve motor worked. Written by 0x08DD8C. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "tumble_valve_1_standard_drives"
   },
   {
    "address": "0xFFFF3090",
    "kind": "ram",
-   "name": "tumble_statistics_defaults_work_3090",
-   "comment": "32 bit: worked out in the writer. Written by 0x08DD8C; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "tumble_statistics_defaults_work_3090"
+   "name": "tumble_valve_1_tested_share",
+   "comment": "u16 pair: Kept: the first divided by the second, steps of 1/8192. 65535 = no drive counted. Written by 0x08DD8C. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "tumble_valve_1_tested_share"
   },
   {
    "address": "0xFFFF3094",
    "kind": "ram",
-   "name": "tumble_statistics_defaults_work_3094",
-   "comment": "32 bit: worked out in the writer. Written by 0x08DD8C; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "tumble_statistics_defaults_work_3094"
+   "name": "tumble_valve_2_tested_drives",
+   "comment": "u16 pair: Kept: drives in which the position test of tumble valve 2 was finished. Written by 0x08DD8C. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "tumble_valve_2_tested_drives"
   },
   {
    "address": "0xFFFF3098",
    "kind": "ram",
-   "name": "tumble_statistics_defaults_work_3098",
-   "comment": "32 bit: worked out in the writer. Written by 0x08DD8C; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "tumble_statistics_defaults_work_3098"
+   "name": "tumble_valve_2_standard_drives",
+   "comment": "u16 pair: Kept: standard drives in which the valve motor worked. Written by 0x08DD8C. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "tumble_valve_2_standard_drives"
   },
   {
    "address": "0xFFFF309C",
    "kind": "ram",
-   "name": "tumble_statistics_defaults_work_309C",
-   "comment": "32 bit: worked out in the writer. Written by 0x08DD8C; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "tumble_statistics_defaults_work_309C"
+   "name": "tumble_valve_2_tested_share",
+   "comment": "u16 pair: Kept: the first divided by the second, steps of 1/8192. 65535 = no drive counted. Written by 0x08DD8C. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "tumble_valve_2_tested_share"
   },
   {
    "address": "0xFFFF30B0",
@@ -116811,22 +116811,22 @@
   {
    "address": "0xFFFFA6EC",
    "kind": "ram",
-   "name": "air_service_test_steps_work_A6EC",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08B5AA; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_steps_work_A6EC"
+   "name": "air_service_step_1_rise_wanted",
+   "comment": "f32: Pressure rise wanted in step 1, mmHg, table 0x0AB638 by start coolant: 10. Written by 0x08B5AA. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "air_service_step_1_rise_wanted"
   },
   {
    "address": "0xFFFFA6F0",
    "kind": "ram",
-   "name": "air_service_test_steps_work_A6F0",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08B5AA; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_steps_work_A6F0"
+   "name": "air_service_step_1_rise",
+   "comment": "f32: Pressure rise when step 1 was judged, mmHg. Written by 0x08B5AA. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "air_service_step_1_rise"
   },
   {
    "address": "0xFFFFA6F4",
@@ -116871,12 +116871,12 @@
   {
    "address": "0xFFFFA708",
    "kind": "ram",
-   "name": "air_service_test_judge_work_A708",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08B8BE; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_judge_work_A708"
+   "name": "air_service_shut_limit",
+   "comment": "f32: Pressure rise wanted with both valves shut, mmHg, table 0x0AB64C: 90. Written by 0x08B8BE. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "air_service_shut_limit"
   },
   {
    "address": "0xFFFFA70C",
@@ -117021,22 +117021,22 @@
   {
    "address": "0xFFFFA731",
    "kind": "ram",
-   "name": "air_pump_drive_counts_count_A731",
-   "comment": "u8: steps up by 1. Written by 0x08BDB8; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pump_drive_counts_count_A731"
+   "name": "air_pump_test_counted",
+   "comment": "u8: 1 = the finished pump tests of this drive are in [2F74]. Written by 0x08BDB8. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "air_pump_test_counted"
   },
   {
    "address": "0xFFFFA732",
    "kind": "ram",
-   "name": "air_pump_drive_counts_count_A732",
-   "comment": "u8: steps up by 1. Written by 0x08BDB8; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pump_drive_counts_count_A732"
+   "name": "air_pump_drive_counted",
+   "comment": "u8: 1 = this drive is in [2F78]. Written by 0x08BDB8. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "air_pump_drive_counted"
   },
   {
    "address": "0xFFFFA737",
@@ -117351,12 +117351,12 @@
   {
    "address": "0xFFFFA758",
    "kind": "ram",
-   "name": "p2440_p2442_valve_open_work_A758",
-   "comment": "u8: worked out in the writer. Written by 0x08B00E, 0x08B2FC; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p2440_p2442_valve_open_work_A758"
+   "name": "p2440_p2442_bad",
+   "comment": "u8: 1 = a pressure valve stays open: P2440 or P2442. Written by 0x08B00E, 0x08B2FC. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2440_p2442_bad"
   },
   {
    "address": "0xFFFFA759",
@@ -117381,12 +117381,12 @@
   {
    "address": "0xFFFFA75B",
    "kind": "ram",
-   "name": "p0411_air_flow_work_A75B",
-   "comment": "u8: worked out in the writer. Written by 0x08B11E, 0x08B2FC; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0411_air_flow_work_A75B"
+   "name": "p0411_bad",
+   "comment": "u8: 1 = an air flow was over its limit: P0411. Written by 0x08B11E, 0x08B2FC. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0411_bad"
   },
   {
    "address": "0xFFFFA75C",
@@ -117731,22 +117731,22 @@
   {
    "address": "0xFFFFA7B4",
    "kind": "ram",
-   "name": "p2440_p2442_valve_open_table_A7B4",
-   "comment": "32 bit: result of table 0x0ABB74. Written by 0x08B00E; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p2440_p2442_valve_open_table_A7B4"
+   "name": "p2440_p2442_limit_air_flow",
+   "comment": "f32: Factor of the limit [A670] is compared with, by the lower of the two highest allowed air flows, table 0x0ABB74: 1 to 4. Written by 0x08B00E. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2440_p2442_limit_air_flow"
   },
   {
    "address": "0xFFFFA7B8",
    "kind": "ram",
-   "name": "air_pump_state_times_count_A7B8",
-   "comment": "u16: steps up by 1. Written by 0x08B366; read by 0x089948, 0x08A028, 0x08A27C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pump_state_times_count_A7B8"
+   "name": "air_valve_step_wait_passes",
+   "comment": "u16: Passes in which the valves were not yet in the state the test asks for. Written by 0x08B366. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "air_valve_step_wait_passes"
   },
   {
    "address": "0xFFFFA7BA",
@@ -117991,32 +117991,32 @@
   {
    "address": "0xFFFFA800",
    "kind": "ram",
-   "name": "air_service_test_steps_work_A800",
-   "comment": "u16: worked out in the writer. Written by 0x08B5AA; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_steps_work_A800"
+   "name": "air_service_step_1_state_passes",
+   "comment": "u16: Workshop test: passes with pump and valve 2 on. Judging starts at 16. Written by 0x08B5AA. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "air_service_step_1_state_passes"
   },
   {
    "address": "0xFFFFA802",
    "kind": "ram",
-   "name": "air_service_test_steps_work_A802",
-   "comment": "u16: worked out in the writer. Written by 0x08B5AA; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_steps_work_A802"
+   "name": "air_service_step_2_state_passes",
+   "comment": "u16: Workshop test: passes with the pump on and valve 2 off. Judging starts at 16. Written by 0x08B5AA. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "air_service_step_2_state_passes"
   },
   {
    "address": "0xFFFFA804",
    "kind": "ram",
-   "name": "air_service_test_steps_work_A804",
-   "comment": "u16: worked out in the writer. Written by 0x08B5AA; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_steps_work_A804"
+   "name": "air_service_steady_passes",
+   "comment": "u16: Workshop test: passes with a steady airflow of 1 to 25 g/s. 31 are wanted. Written by 0x08B5AA. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "air_service_steady_passes"
   },
   {
    "address": "0xFFFFA806",
@@ -118061,12 +118061,12 @@
   {
    "address": "0xFFFFA80E",
    "kind": "ram",
-   "name": "air_service_test_judge_work_A80E",
-   "comment": "u16: worked out in the writer. Written by 0x08B8BE; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_judge_work_A80E"
+   "name": "air_service_shut_state_passes",
+   "comment": "u16: Workshop test: passes with both valves off and the pump on. Judging starts at 16. Written by 0x08B8BE. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "air_service_shut_state_passes"
   },
   {
    "address": "0xFFFFA810",
@@ -118181,12 +118181,12 @@
   {
    "address": "0xFFFFA821",
    "kind": "ram",
-   "name": "kept_3060_code_values_clear_work_A821",
-   "comment": "u8: worked out in the writer. Written by 0x08C326; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_3060_code_values_clear_work_A821"
+   "name": "p2096_times_reached",
+   "comment": "u8: Times the rich limit was held for 4 passes. 1 sets P2096. Written by 0x08C326. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2096_times_reached"
   },
   {
    "address": "0xFFFFA824",
@@ -118211,172 +118211,172 @@
   {
    "address": "0xFFFFA826",
    "kind": "ram",
-   "name": "bit_off_sequence_state_copy_A826",
-   "comment": "u8: copy of [8E98] (follows it in 60% of the runs of 0x08C3F4). Written by 0x08C3F4; read by 0x08C4B2, 0x08C7A4. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "bit_off_sequence_state_copy_A826"
+   "name": "rear_trim_codes_key_off",
+   "comment": "u8: Copy of [8E98], the key-off sequence. Written by 0x08C3F4. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "rear_trim_codes_key_off"
   },
   {
    "address": "0xFFFFA827",
    "kind": "ram",
-   "name": "bit_off_sequence_state_copy_A827",
-   "comment": "u8: copy of [8E98] (follows it in 60% of the runs of 0x08C3F4). Written by 0x08C31E, 0x08C3F4; read by 0x08C4B2, 0x08C7A4. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "bit_off_sequence_state_copy_A827"
+   "name": "rear_trim_codes_key_off_last",
+   "comment": "u8: The same at the last pass. Written by 0x08C31E, 0x08C3F4. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "rear_trim_codes_key_off_last"
   },
   {
    "address": "0xFFFFA828",
    "kind": "ram",
-   "name": "ctl7904_centre_rec_copy_A828",
-   "comment": "32 bit: copy of [318C] (follows it in 100% of the runs of 0x08C3F4). Written by 0x08C3F4; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "ctl7904_centre_rec_copy_A828"
+   "name": "rear_trim_centre_checked",
+   "comment": "f32: Copy of the rear trim centre [318C] that P2096 and P2097 judge, lambda. Written by 0x08C3F4. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "rear_trim_centre_checked"
   },
   {
    "address": "0xFFFFA82C",
    "kind": "ram",
-   "name": "kept_3060_code_values_clear_work_A82C",
-   "comment": "u8: worked out in the writer. Written by 0x08C326; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_3060_code_values_clear_work_A82C"
+   "name": "rear_trim_codes_ready_passes",
+   "comment": "u8: Passes of 256 ms with all conditions met. After 4 [A822] goes to 1. Written by 0x08C326. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "rear_trim_codes_ready_passes"
   },
   {
    "address": "0xFFFFA82D",
    "kind": "ram",
-   "name": "kept_3060_code_values_clear_work_A82D",
-   "comment": "u8: worked out in the writer. Written by 0x08C326; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_3060_code_values_clear_work_A82D"
+   "name": "p2097_passes",
+   "comment": "u8: Passes in a row with the trim centre at +0.028 lambda or more. 4, then one more pass, make one hit for P2097. Written by 0x08C326. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2097_passes"
   },
   {
    "address": "0xFFFFA82E",
    "kind": "ram",
-   "name": "kept_3060_code_values_clear_work_A82E",
-   "comment": "u8: worked out in the writer. Written by 0x08C326; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_3060_code_values_clear_work_A82E"
+   "name": "p2096_passes",
+   "comment": "u8: Passes in a row with the trim centre at -0.024 lambda or less. 4, then one more pass, make one hit for P2096. Written by 0x08C326. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2096_passes"
   },
   {
    "address": "0xFFFFA82F",
    "kind": "ram",
-   "name": "kept_3060_code_values_clear_work_A82F",
-   "comment": "u8: worked out in the writer. Written by 0x08C326; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_3060_code_values_clear_work_A82F"
+   "name": "p2097_good_passes",
+   "comment": "u8: Good passes in a row for P2097. 4 clear the hits. Written by 0x08C326. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2097_good_passes"
   },
   {
    "address": "0xFFFFA830",
    "kind": "ram",
-   "name": "kept_3060_code_values_clear_work_A830",
-   "comment": "u8: worked out in the writer. Written by 0x08C326; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_3060_code_values_clear_work_A830"
+   "name": "p2096_good_passes",
+   "comment": "u8: Good passes in a row for P2096. 4 clear the hits. Written by 0x08C326. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2096_good_passes"
   },
   {
    "address": "0xFFFFA831",
    "kind": "ram",
-   "name": "kept_3060_code_values_clear_work_A831",
-   "comment": "u8: worked out in the writer. Written by 0x08C326; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_3060_code_values_clear_work_A831"
+   "name": "p2097_good_same_state_passes",
+   "comment": "u8: Good passes for P2097 in the rpm, load and coolant of the failure. Written by 0x08C326. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2097_good_same_state_passes"
   },
   {
    "address": "0xFFFFA832",
    "kind": "ram",
-   "name": "kept_3060_code_values_clear_work_A832",
-   "comment": "u8: worked out in the writer. Written by 0x08C326; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_3060_code_values_clear_work_A832"
+   "name": "p2096_good_same_state_passes",
+   "comment": "u8: Good passes for P2096 in the rpm, load and coolant of the failure. Written by 0x08C326. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2096_good_same_state_passes"
   },
   {
    "address": "0xFFFFA833",
    "kind": "ram",
-   "name": "kept_3060_code_values_clear_work_A833",
-   "comment": "u8: worked out in the writer. Written by 0x08C326; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_3060_code_values_clear_work_A833"
+   "name": "p2097_passes_failed_before",
+   "comment": "u8: The same with the wider limit +0.043, used when P2097 failed in an earlier drive. Written by 0x08C326. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2097_passes_failed_before"
   },
   {
    "address": "0xFFFFA834",
    "kind": "ram",
-   "name": "kept_3060_code_values_clear_work_A834",
-   "comment": "u8: worked out in the writer. Written by 0x08C326; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_3060_code_values_clear_work_A834"
+   "name": "p2096_passes_failed_before",
+   "comment": "u8: The same with the wider limit -0.030, used when P2096 failed in an earlier drive. Written by 0x08C326. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2096_passes_failed_before"
   },
   {
    "address": "0xFFFFA835",
    "kind": "ram",
-   "name": "kept_3060_code_values_clear_work_A835",
-   "comment": "u8: worked out in the writer. Written by 0x08C326; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_3060_code_values_clear_work_A835"
+   "name": "p2097_good_passes_failed_before",
+   "comment": "u8: Good passes for P2097 when it failed in an earlier drive. Written by 0x08C326. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2097_good_passes_failed_before"
   },
   {
    "address": "0xFFFFA836",
    "kind": "ram",
-   "name": "kept_3060_code_values_clear_work_A836",
-   "comment": "u8: worked out in the writer. Written by 0x08C326; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_3060_code_values_clear_work_A836"
+   "name": "p2096_good_passes_failed_before",
+   "comment": "u8: Good passes for P2096 when it failed in an earlier drive. Written by 0x08C326. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2096_good_passes_failed_before"
   },
   {
    "address": "0xFFFFA837",
    "kind": "ram",
-   "name": "kept_3060_code_values_clear_work_A837",
-   "comment": "u8: worked out in the writer. Written by 0x08C326; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_3060_code_values_clear_work_A837"
+   "name": "p2097_good_same_state_passes_failed_before",
+   "comment": "u8: Good passes for P2097 in the same running state when it failed in an earlier drive. Written by 0x08C326. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2097_good_same_state_passes_failed_before"
   },
   {
    "address": "0xFFFFA838",
    "kind": "ram",
-   "name": "kept_3060_code_values_clear_work_A838",
-   "comment": "u8: worked out in the writer. Written by 0x08C326; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_3060_code_values_clear_work_A838"
+   "name": "p2096_good_same_state_passes_failed_before",
+   "comment": "u8: Good passes for P2096 in the same running state when it failed in an earlier drive. Written by 0x08C326. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2096_good_same_state_passes_failed_before"
   },
   {
    "address": "0xFFFFA839",
    "kind": "ram",
-   "name": "ctl7904_learn_allowed_copy_A839",
-   "comment": "u8: copy of [7950] (follows it in 60% of the runs of 0x08C3F4). Written by 0x08C3F4; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "ctl7904_learn_allowed_copy_A839"
+   "name": "rear_trim_codes_learn_allowed",
+   "comment": "u8: Copy of [7950], the rear trim may learn. Written by 0x08C3F4. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "rear_trim_codes_learn_allowed"
   },
   {
    "address": "0xFFFFA83C",
@@ -118411,12 +118411,12 @@
   {
    "address": "0xFFFFA83F",
    "kind": "ram",
-   "name": "starter_relay_low_test_work_A83F",
-   "comment": "u8: worked out in the writer. Written by 0x08CD4E, 0x08CE14; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "starter_relay_low_test_work_A83F"
+   "name": "starter_relay_line_seen",
+   "comment": "u8: 1 = the starter relay line was on. Not run on this ROM. Written by 0x08CD4E, 0x08CE14. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "starter_relay_line_seen"
   },
   {
    "address": "0xFFFFA840",
@@ -118441,62 +118441,62 @@
   {
    "address": "0xFFFFA842",
    "kind": "ram",
-   "name": "starter_relay_high_test_work_A842",
-   "comment": "u16: worked out in the writer. Written by 0x08CD78; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "starter_relay_high_test_work_A842"
+   "name": "starter_relay_high_passes",
+   "comment": "u16: Passes in a row with the starter relay line on and no crank. After 31 it is a fault. Not run on this ROM. Written by 0x08CD78. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "starter_relay_high_passes"
   },
   {
    "address": "0xFFFFA844",
    "kind": "ram",
-   "name": "starter_relay_low_test_work_A844",
-   "comment": "u8: worked out in the writer. Written by 0x08CD4E, 0x08CE14; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "starter_relay_low_test_work_A844"
+   "name": "starter_relay_crank_passes",
+   "comment": "u8: Passes of this crank. 13 make [A83E] 1. Not run on this ROM. Written by 0x08CD4E, 0x08CE14. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "starter_relay_crank_passes"
   },
   {
    "address": "0xFFFFA845",
    "kind": "ram",
-   "name": "starter_relay_low_test_work_A845",
-   "comment": "u8: worked out in the writer. Written by 0x08CD4E, 0x08CE14; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "starter_relay_low_test_work_A845"
+   "name": "starter_relay_crank_long_last",
+   "comment": "u8: [A83E], crank long enough, at the last pass. Not run on this ROM. Written by 0x08CD4E, 0x08CE14. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "starter_relay_crank_long_last"
   },
   {
    "address": "0xFFFFA849",
    "kind": "ram",
-   "name": "set_A849_FF_work_A849",
-   "comment": "u8: worked out in the writer. Written by 0x08CF40, 0x08CF48, 0x08CF84; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "set_A849_FF_work_A849"
+   "name": "clutch_interlock_status_byte",
+   "comment": "u8: Last status byte of output 12 of the driver chip. 0 = fine. Not run on this ROM. Written by 0x08CF40, 0x08CF48, 0x08CF84. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "clutch_interlock_status_byte"
   },
   {
    "address": "0xFFFFA84A",
    "kind": "ram",
-   "name": "set_A84A_0_work_A84A",
-   "comment": "u8: worked out in the writer. Written by 0x08CF38, 0x08CF62, 0x08CFBA; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "set_A84A_0_work_A84A"
+   "name": "clutch_interlock_verdict_byte",
+   "comment": "u8: 165 = P081A, 90 = good, 0 = not judged. Not run on this ROM. Written by 0x08CF38, 0x08CF62, 0x08CFBA. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "clutch_interlock_verdict_byte"
   },
   {
    "address": "0xFFFFA84B",
    "kind": "ram",
-   "name": "starter_relay_low_test_out_copy_A84B",
-   "comment": "u8: copy of [A83E] (follows it in 60% of the runs of 0x08CFBA). Written by 0x08CF62, 0x08CFBA; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "starter_relay_low_test_out_copy_A84B"
+   "name": "clutch_interlock_crank_long_last",
+   "comment": "u8: [A83E], crank long enough, at the last pass of this check. Written by 0x08CF62, 0x08CFBA. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "clutch_interlock_crank_long_last"
   },
   {
    "address": "0xFFFFA84D",
@@ -118511,42 +118511,42 @@
   {
    "address": "0xFFFFA84E",
    "kind": "ram",
-   "name": "starter_signal_low_test_work_A84E",
-   "comment": "u8: worked out in the writer. Written by 0x08D09E; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "starter_signal_low_test_work_A84E"
+   "name": "p0616_crank_long",
+   "comment": "u8: 1 = this crank lasted 13 passes, 0.83 s. Written by 0x08D09E. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0616_crank_long"
   },
   {
    "address": "0xFFFFA84F",
    "kind": "ram",
-   "name": "starter_signal_low_test_work_A84F",
-   "comment": "u8: the store was not reached in the runs. Written by 0x08D09E; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "starter_signal_low_test_work_A84F"
+   "name": "p0616_signal_seen",
+   "comment": "u8: 1 = the start signal [65CF] was seen. Written by 0x08D09E. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0616_signal_seen"
   },
   {
    "address": "0xFFFFA850",
    "kind": "ram",
-   "name": "starter_signal_low_test_work_A850",
-   "comment": "u8: worked out in the writer. Written by 0x08D09E; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "starter_signal_low_test_work_A850"
+   "name": "p0616_crank_passes",
+   "comment": "u8: Passes of 64 ms of this crank. 13 make it long enough to judge. Written by 0x08D09E. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0616_crank_passes"
   },
   {
    "address": "0xFFFFA851",
    "kind": "ram",
-   "name": "starter_signal_low_test_work_A851",
-   "comment": "u8: worked out in the writer. Written by 0x08D09E; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "starter_signal_low_test_work_A851"
+   "name": "p0616_crank_long_last",
+   "comment": "u8: [A84E] at the last pass. Its end starts the judgement. Written by 0x08D09E. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0616_crank_long_last"
   },
   {
    "address": "0xFFFFA855",
@@ -118561,42 +118561,42 @@
   {
    "address": "0xFFFFA856",
    "kind": "ram",
-   "name": "starter_signal_high_test_work_A856",
-   "comment": "u16: worked out in the writer. Written by 0x08D1DE; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "starter_signal_high_test_work_A856"
+   "name": "p0617_signal_passes",
+   "comment": "u16: Passes of 64 ms in a row with the start signal on and no crank. After 469 (30 s) P0617. Written by 0x08D1DE. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0617_signal_passes"
   },
   {
    "address": "0xFFFFA858",
    "kind": "ram",
-   "name": "intake_air_cells_lag_copy_A858",
-   "comment": "32 bit: copy of [636C] (follows it in 72% of the runs of 0x08D6F4). Written by 0x08D398, 0x08D6F4; read by 0x08D39C, 0x08D6BE. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "intake_air_cells_lag_copy_A858"
+   "name": "p0111_intake_air_highest",
+   "comment": "f32: Highest intake air reading of the test. [A85C] is the lowest. Written by 0x08D398, 0x08D6F4. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0111_intake_air_highest"
   },
   {
    "address": "0xFFFFA85C",
    "kind": "ram",
-   "name": "at_08D6F4_limit_A85C",
-   "comment": "32 bit: result of min(). Written by 0x08D378, 0x08D398, 0x08D6F4; read by 0x08D39C, 0x08D6BE. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "at_08D6F4_limit_A85C"
+   "name": "p0111_intake_air_lowest",
+   "comment": "f32: Lowest intake air reading of the test. Too little between the two is P0111. Written by 0x08D378, 0x08D398, 0x08D6F4. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0111_intake_air_lowest"
   },
   {
    "address": "0xFFFFA864",
    "kind": "ram",
-   "name": "p0111_drive_gate_work_A864",
-   "comment": "u8: worked out in the writer. Written by 0x08D498; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0111_drive_gate_work_A864"
+   "name": "p0111_airflow_passes",
+   "comment": "u8: Passes since the last counted stop with 15 g/s or more and 4 km/h or more. 15 are wanted. Written by 0x08D498. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0111_airflow_passes"
   },
   {
    "address": "0xFFFFA865",
@@ -118631,172 +118631,172 @@
   {
    "address": "0xFFFFA868",
    "kind": "ram",
-   "name": "p0111_drive_counts_step_work_A868",
-   "comment": "u8: the store was not reached in the runs. Written by 0x08D720; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0111_drive_counts_step_work_A868"
+   "name": "p0111_test_counted",
+   "comment": "u8: 1 = the finished test of this drive is in [3080]. Written by 0x08D720. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0111_test_counted"
   },
   {
    "address": "0xFFFFA869",
    "kind": "ram",
-   "name": "p0111_drive_counts_step_work_A869",
-   "comment": "u8: the store was not reached in the runs. Written by 0x08D720; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0111_drive_counts_step_work_A869"
+   "name": "p0111_drive_counted",
+   "comment": "u8: 1 = this drive is in [3084]. Written by 0x08D720. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0111_drive_counted"
   },
   {
    "address": "0xFFFFA86C",
    "kind": "ram",
-   "name": "p0111_warm_gate_table_A86C",
-   "comment": "32 bit: result of table 0x0AB754. Written by 0x08D43A; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0111_warm_gate_table_A86C"
+   "name": "p0111_air_wanted",
+   "comment": "f32: Air wanted since the start, g, by start coolant, table 0x0AB754. Written by 0x08D43A. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0111_air_wanted"
   },
   {
    "address": "0xFFFFA870",
    "kind": "ram",
-   "name": "p0111_allowed_count_A870",
-   "comment": "u16: steps up by 1. Written by 0x08D5EE; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0111_allowed_count_A870"
+   "name": "p0111_speed_ok_passes",
+   "comment": "u16: Passes in a row under 200 km/h. Written by 0x08D5EE. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0111_speed_ok_passes"
   },
   {
    "address": "0xFFFFA872",
    "kind": "ram",
-   "name": "p0111_stops_copy_A872",
-   "comment": "u8: copy of [A863] (follows it in 60% of the runs of 0x08D498). Written by 0x08D498; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0111_stops_copy_A872"
+   "name": "p0111_stops_last",
+   "comment": "u8: Counted stops [A863] at the last pass. Written by 0x08D498. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0111_stops_last"
   },
   {
    "address": "0xFFFFA873",
    "kind": "ram",
-   "name": "p0111_drive_gate_count_A873",
-   "comment": "u8: steps up by 1. Written by 0x08D498; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0111_drive_gate_count_A873"
+   "name": "p0111_speed_passes",
+   "comment": "u8: Passes in a row at 40 km/h or more. 15 are wanted. Written by 0x08D498. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0111_speed_passes"
   },
   {
    "address": "0xFFFFA874",
    "kind": "ram",
-   "name": "p0111_stop_count_work_A874",
-   "comment": "u8: worked out in the writer. Written by 0x08D3D6; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0111_stop_count_work_A874"
+   "name": "p0111_stop_seconds_wanted",
+   "comment": "u8: Standing time that makes a stop count, by start coolant, table 0x0AB2A4: 23 to 244. Written by 0x08D3D6. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0111_stop_seconds_wanted"
   },
   {
    "address": "0xFFFFA878",
    "kind": "ram",
-   "name": "intake_air_high_p0113_work_A878",
-   "comment": "u8: worked out in the writer. Written by 0x08D912; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "intake_air_high_p0113_work_A878"
+   "name": "p0113_passes",
+   "comment": "u8: Passes in a row with the intake air line at 4.71 V or more. 8, then one more, set P0113. Written by 0x08D912. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0113_passes"
   },
   {
    "address": "0xFFFFA879",
    "kind": "ram",
-   "name": "at_08D912_then_08D982_work_A879",
-   "comment": "u8: worked out in the writer. Written by 0x08D908, 0x08D982; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "at_08D912_then_08D982_work_A879"
+   "name": "p0112_passes",
+   "comment": "u8: Passes in a row with the intake air line under 0.40 V. 8, then one more, set P0112. Written by 0x08D908, 0x08D982. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0112_passes"
   },
   {
    "address": "0xFFFFA889",
    "kind": "ram",
-   "name": "tumble_cruise_weight_counter_count_A889",
-   "comment": "u8: steps up by 1. Written by 0x08E1A4; read by 0x08E09C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "tumble_cruise_weight_counter_count_A889"
+   "name": "tumble_motor_passes",
+   "comment": "u8: Passes with the valve motor driven in this drive. Over 10 make the drive count. Written by 0x08E1A4. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "tumble_motor_passes"
   },
   {
    "address": "0xFFFFA88A",
    "kind": "ram",
-   "name": "tumble_cruise_weight_counter_count_A88A",
-   "comment": "u8: steps up by 1. Written by 0x08E1A4; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "tumble_cruise_weight_counter_count_A88A"
+   "name": "tumble_motor_passes_on_end",
+   "comment": "u8: Passes on end with the valve motor driven. Written by 0x08E1A4. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "tumble_motor_passes_on_end"
   },
   {
    "address": "0xFFFFA88B",
    "kind": "ram",
-   "name": "tumble_cruise_weight_counter_count_A88B",
-   "comment": "u8: steps up by 1. Written by 0x08E1A4; read by 0x08E09C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "tumble_cruise_weight_counter_count_A88B"
+   "name": "tumble_motor_times",
+   "comment": "u8: Times the valve motor was driven for 2 passes or more. 2 make the drive count. Written by 0x08E1A4. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "tumble_motor_times"
   },
   {
    "address": "0xFFFFA893",
    "kind": "ram",
-   "name": "tumble_position_codes_step_work_A893",
-   "comment": "u8: worked out in the writer. Written by 0x08DE2E; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "tumble_position_codes_step_work_A893"
+   "name": "tumble_valve_2_stuck_open_passes",
+   "comment": "u8: Passes with valve 2 still at 64.3 or more after 400 passes of closing. 94, then one more, set its code. Written by 0x08DE2E. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "tumble_valve_2_stuck_open_passes"
   },
   {
    "address": "0xFFFFA897",
    "kind": "ram",
-   "name": "tumble_sensor_high_codes_both_work_A897",
-   "comment": "u8: worked out in the writer. Written by 0x08E2DE; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "tumble_sensor_high_codes_both_work_A897"
+   "name": "tumble_sensor_2_high_passes",
+   "comment": "u8: Passes in a row with the sensor of valve 2 too high. 125 set its code. Written by 0x08E2DE. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "tumble_sensor_2_high_passes"
   },
   {
    "address": "0xFFFFA898",
    "kind": "ram",
-   "name": "at_08E2AE_08E346_work_A898",
-   "comment": "u8: worked out in the writer. Written by 0x08E2A0, 0x08E346; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "at_08E2AE_08E346_work_A898"
+   "name": "tumble_sensor_2_low_passes",
+   "comment": "u8: Passes in a row with the sensor of valve 2 too low. 125 set its code. Written by 0x08E2A0, 0x08E346. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "tumble_sensor_2_low_passes"
   },
   {
    "address": "0xFFFFA8A0",
    "kind": "ram",
-   "name": "p0128_model_heat_work_A8A0",
-   "comment": "32 bit: worked out in the writer. Written by 0x08E408, 0x08E694; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_model_heat_work_A8A0"
+   "name": "p0128_model_heat_in",
+   "comment": "f32: Heat into the modelled coolant now, from load and rpm. Written by 0x08E408, 0x08E694. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0128_model_heat_in"
   },
   {
    "address": "0xFFFFA8A4",
    "kind": "ram",
-   "name": "p0128_model_heat_lag_A8A4",
-   "comment": "32 bit: result of lag(). Written by 0x08E408, 0x08E694; read by 0x08E774. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_model_heat_lag_A8A4"
+   "name": "p0128_model_heat_slow",
+   "comment": "f32: Smoothed heat, 3 % a step: the value the model uses. Written by 0x08E408, 0x08E694. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0128_model_heat_slow"
   },
   {
    "address": "0xFFFFA8B0",
@@ -118811,12 +118811,12 @@
   {
    "address": "0xFFFFA8B4",
    "kind": "ram",
-   "name": "p0128_difference_sums_work_A8B4",
-   "comment": "32 bit: worked out in the writer. Written by 0x08E408, 0x08E964; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_difference_sums_work_A8B4"
+   "name": "p0128_difference",
+   "comment": "f32: Modelled less real coolant now, C. An average over 11.1 for 30 s sets P0128. Written by 0x08E408, 0x08E964. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0128_difference"
   },
   {
    "address": "0xFFFFA8B8",
@@ -118841,12 +118841,12 @@
   {
    "address": "0xFFFFA8C0",
    "kind": "ram",
-   "name": "p0128_difference_sums_work_A8C0",
-   "comment": "32 bit: worked out in the writer. Written by 0x08E408, 0x08E964; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_difference_sums_work_A8C0"
+   "name": "p0128_sum_ms",
+   "comment": "f32: Time of the sum [A8BC], ms. Restarts after 29952. Written by 0x08E408, 0x08E964. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0128_sum_ms"
   },
   {
    "address": "0xFFFFA8C4",
@@ -118861,22 +118861,22 @@
   {
    "address": "0xFFFFA8CC",
    "kind": "ram",
-   "name": "p0128_drive_counts_step_work_A8CC",
-   "comment": "u8: the store was not reached in the runs. Written by 0x08EDAA; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_drive_counts_step_work_A8CC"
+   "name": "p0128_test_counted",
+   "comment": "u8: 1 = the finished test of this drive is in [30A8]. Written by 0x08EDAA. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0128_test_counted"
   },
   {
    "address": "0xFFFFA8CD",
    "kind": "ram",
-   "name": "p0128_drive_counts_step_work_A8CD",
-   "comment": "u8: the store was not reached in the runs. Written by 0x08EDAA; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_drive_counts_step_work_A8CD"
+   "name": "p0128_drive_counted",
+   "comment": "u8: 1 = this drive is in [30AC]. Written by 0x08EDAA. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0128_drive_counted"
   },
   {
    "address": "0xFFFFA8CE",
@@ -118951,142 +118951,142 @@
   {
    "address": "0xFFFFA8D8",
    "kind": "ram",
-   "name": "p0128_difference_sums_work_A8D8",
-   "comment": "32 bit: worked out in the writer. Written by 0x08E408, 0x08E964; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_difference_sums_work_A8D8"
+   "name": "p0128_sum_30s_running",
+   "comment": "f32: Running sum of the last 156 differences. [A8C4] is its copy. Written by 0x08E408, 0x08E964. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0128_sum_30s_running"
   },
   {
    "address": "0xFFFFAB5C",
    "kind": "ram",
-   "name": "p0128_difference_sums_count_AB5C",
-   "comment": "u8: steps up by 1. Written by 0x08E408, 0x08E964; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_difference_sums_count_AB5C"
+   "name": "p0128_list_place",
+   "comment": "u8: Place in the list of 156 differences from [A8DC] on. Written by 0x08E408, 0x08E964. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0128_list_place"
   },
   {
    "address": "0xFFFFAB5D",
    "kind": "ram",
-   "name": "p0128_step_count_AB5D",
-   "comment": "u8: steps up by 1. Written by 0x08E408, 0x08E4F4; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_step_count_AB5D"
+   "name": "p0128_model_divider",
+   "comment": "u8: Counts 0 to 2: the coolant model runs every third pass. Written by 0x08E408, 0x08E4F4. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0128_model_divider"
   },
   {
    "address": "0xFFFFAB5E",
    "kind": "ram",
-   "name": "p0128_step_work_AB5E",
-   "comment": "u8: worked out in the writer. Written by 0x08E408, 0x08E4F4; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_step_work_AB5E"
+   "name": "p0128_sum_divider",
+   "comment": "u8: Counts 0 to 2: the sums run every third pass. Written by 0x08E408, 0x08E4F4. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0128_sum_divider"
   },
   {
    "address": "0xFFFFAB5F",
    "kind": "ram",
-   "name": "p0128_drive_counts_step_count_AB5F",
-   "comment": "u8: steps up by 1. Written by 0x08EDAA; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_drive_counts_step_count_AB5F"
+   "name": "p0128_warm_passes",
+   "comment": "u8: Passes with the coolant reading under 200 C. 10 set [AB61]. Written by 0x08EDAA. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0128_warm_passes"
   },
   {
    "address": "0xFFFFAB60",
    "kind": "ram",
-   "name": "crank_request_not_running_copy_AB60",
-   "comment": "u8: copy of [65C2] (follows it in 60% of the runs of 0x08E774). Written by 0x08E3E4, 0x08E774; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "crank_request_not_running_copy_AB60"
+   "name": "p0128_crank_request_last",
+   "comment": "u8: Crank request [65C2] at the last pass. Its start puts the model on the real coolant. Written by 0x08E3E4, 0x08E774. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0128_crank_request_last"
   },
   {
    "address": "0xFFFFAB61",
    "kind": "ram",
-   "name": "p0128_drive_counts_step_work_AB61",
-   "comment": "u8: worked out in the writer. Written by 0x08EDAA; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_drive_counts_step_work_AB61"
+   "name": "p0128_drive_may_count",
+   "comment": "u8: 1 = the coolant reading was usable for 10 passes, so the drive may count. Written by 0x08EDAA. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0128_drive_may_count"
   },
   {
    "address": "0xFFFFAB62",
    "kind": "ram",
-   "name": "p0128_model_limit_work_AB62",
-   "comment": "u8: worked out in the writer. Written by 0x08E408, 0x08E84E; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_model_limit_work_AB62"
+   "name": "p0128_model_was_warm",
+   "comment": "u8: 1 = the model has passed 84 C in this run. Written by 0x08E408, 0x08E84E. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0128_model_was_warm"
   },
   {
    "address": "0xFFFFAB63",
    "kind": "ram",
-   "name": "p0128_start_work_AB63",
-   "comment": "u8: worked out in the writer. Written by 0x08E408, 0x08E58C; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_start_work_AB63"
+   "name": "p0128_start_air_too_warm",
+   "comment": "u8: 1 = the start reading was over 5 C above the kept coldest one, so the lower is used as outside temperature. Written by 0x08E408, 0x08E58C. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0128_start_air_too_warm"
   },
   {
    "address": "0xFFFFAB68",
    "kind": "ram",
-   "name": "p2135_openings_limit_AB68",
-   "comment": "32 bit: result of max(). Written by 0x08F094; read by 0x08F020, 0x08F0E2. Trace check_and_code_cells_trace.txt: \"CONTRACT   [AB64], [AB68] = opening of plate sensor 1 and 2 over their learned closed values, not under 0.\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p2135_openings_limit_AB68"
+   "name": "plate_2_opening",
+   "comment": "f32: Opening by plate sensor 2 over its learned closed value. Written by 0x08F094. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "plate_2_opening"
   },
   {
    "address": "0xFFFFAB6C",
    "kind": "ram",
-   "name": "throttle_sensor_disagree_P2135_work_AB6C",
-   "comment": "32 bit: worked out in the writer. Written by 0x08F020, 0x08F0E2; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "throttle_sensor_disagree_P2135_work_AB6C"
+   "name": "p2135_limit",
+   "comment": "f32: Difference of the two plate sensors that is allowed now: 5.15 to 12.4 by opening, 125 more until the closed stop is learned. Written by 0x08F020, 0x08F0E2. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2135_limit"
   },
   {
    "address": "0xFFFFAB70",
    "kind": "ram",
-   "name": "p2135_run_count_AB70",
-   "comment": "u16: steps up by 1. Written by 0x08F020, 0x08F0E2; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p2135_run_count_AB70"
+   "name": "p2135_bad_calls_kept",
+   "comment": "u16: The same count for the kept fault [30B0]: 53 calls, 0.21 s. Written by 0x08F020, 0x08F0E2. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2135_bad_calls_kept"
   },
   {
    "address": "0xFFFFAB72",
    "kind": "ram",
-   "name": "p2135_run_count_AB72",
-   "comment": "u16: steps up by 1. Written by 0x08F020, 0x08F0E2; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p2135_run_count_AB72"
+   "name": "p2135_bad_calls",
+   "comment": "u16: Calls of 4 ms with the two plate sensors apart. 6 act at once [AB78]. Written by 0x08F020, 0x08F0E2. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2135_bad_calls"
   },
   {
    "address": "0xFFFFAB74",
    "kind": "ram",
-   "name": "p2135_run_work_AB74",
-   "comment": "u16: worked out in the writer. Written by 0x08F020, 0x08F0E2; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p2135_run_work_AB74"
+   "name": "p2135_good_calls",
+   "comment": "u16: Good calls. 6 clear both counts. Written by 0x08F020, 0x08F0E2. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2135_good_calls"
   },
   {
    "address": "0xFFFFAB77",
@@ -119111,62 +119111,62 @@
   {
    "address": "0xFFFFAB79",
    "kind": "ram",
-   "name": "setpair_30B0_0_out_copy_AB79",
-   "comment": "u8: copy of [30B0] (follows it in 60% of the runs of 0x08F020). Written by 0x08F020, 0x08F0E2; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "setpair_30B0_0_out_copy_AB79"
+   "name": "p2135_fault_repair",
+   "comment": "u8: Copy of the kept fault [30B0], used to repair it. Written by 0x08F020, 0x08F0E2. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p2135_fault_repair"
   },
   {
    "address": "0xFFFFAB7E",
    "kind": "ram",
-   "name": "throttle_sensor_main_high_P0123_work_AB7E",
-   "comment": "u16: worked out in the writer. Written by 0x08F328; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "throttle_sensor_main_high_P0123_work_AB7E"
+   "name": "p0123_bad_calls_kept",
+   "comment": "u16: The same count for the kept fault [30B4], also 6. Written by 0x08F328. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0123_bad_calls_kept"
   },
   {
    "address": "0xFFFFAB80",
    "kind": "ram",
-   "name": "throttle_sensor_main_high_P0123_work_AB80",
-   "comment": "u16: worked out in the writer. Written by 0x08F328; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "throttle_sensor_main_high_P0123_work_AB80"
+   "name": "p0123_bad_calls",
+   "comment": "u16: Calls of 4 ms with the main plate sensor over its highest voltage. 6 act at once. Written by 0x08F328. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0123_bad_calls"
   },
   {
    "address": "0xFFFFAB82",
    "kind": "ram",
-   "name": "main_sensor_low_check_work_AB82",
-   "comment": "u16: worked out in the writer. Written by 0x08F41C; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "main_sensor_low_check_work_AB82"
+   "name": "p0122_good_calls",
+   "comment": "u16: Good calls. 6 clear both counts. Written by 0x08F41C. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0122_good_calls"
   },
   {
    "address": "0xFFFFAB84",
    "kind": "ram",
-   "name": "main_sensor_low_check_work_AB84",
-   "comment": "u16: worked out in the writer. Written by 0x08F41C; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "main_sensor_low_check_work_AB84"
+   "name": "p0122_bad_calls_kept",
+   "comment": "u16: The same count for the kept fault [30B6], also 6. Written by 0x08F41C. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0122_bad_calls_kept"
   },
   {
    "address": "0xFFFFAB86",
    "kind": "ram",
-   "name": "main_sensor_low_check_work_AB86",
-   "comment": "u16: worked out in the writer. Written by 0x08F41C; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "main_sensor_low_check_work_AB86"
+   "name": "p0122_bad_calls",
+   "comment": "u16: Calls of 4 ms with the main plate sensor under its lowest voltage. 6 act at once. Written by 0x08F41C. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0122_bad_calls"
   },
   {
    "address": "0xFFFFAB88",
@@ -119211,62 +119211,62 @@
   {
    "address": "0xFFFFAB8C",
    "kind": "ram",
-   "name": "throttle_sensor_main_high_P0123_out_copy_AB8C",
-   "comment": "u8: copy of [30B4] (follows it in 60% of the runs of 0x08F328). Written by 0x08F328; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "throttle_sensor_main_high_P0123_out_copy_AB8C"
+   "name": "p0123_fault_repair",
+   "comment": "u8: Copy of the kept fault [30B4], used to repair it. Written by 0x08F328. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0123_fault_repair"
   },
   {
    "address": "0xFFFFAB8D",
    "kind": "ram",
-   "name": "main_sensor_low_check_work_AB8D",
-   "comment": "u8: worked out in the writer. Written by 0x08F41C; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "main_sensor_low_check_work_AB8D"
+   "name": "p0122_fault_repair",
+   "comment": "u8: Copy of the kept fault [30B6], used to repair it. Written by 0x08F41C. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0122_fault_repair"
   },
   {
    "address": "0xFFFFAB92",
    "kind": "ram",
-   "name": "p0223_check_work_AB92",
-   "comment": "u16: worked out in the writer. Written by 0x08F5B0; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0223_check_work_AB92"
+   "name": "p0223_bad_calls_kept",
+   "comment": "u16: The same count for the kept fault [30B8], also 6. Written by 0x08F5B0. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0223_bad_calls_kept"
   },
   {
    "address": "0xFFFFAB94",
    "kind": "ram",
-   "name": "p0223_check_work_AB94",
-   "comment": "u16: worked out in the writer. Written by 0x08F5B0; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0223_check_work_AB94"
+   "name": "p0223_bad_calls",
+   "comment": "u16: Calls of 4 ms with the second plate sensor over its highest voltage. 6 act at once. Written by 0x08F5B0. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0223_bad_calls"
   },
   {
    "address": "0xFFFFAB98",
    "kind": "ram",
-   "name": "p0222_check_work_AB98",
-   "comment": "u16: worked out in the writer. Written by 0x08F6C2; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0222_check_work_AB98"
+   "name": "p0222_bad_calls_kept",
+   "comment": "u16: The same count for the kept fault [30BA], also 6. Written by 0x08F6C2. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0222_bad_calls_kept"
   },
   {
    "address": "0xFFFFAB9A",
    "kind": "ram",
-   "name": "p0222_check_work_AB9A",
-   "comment": "u16: worked out in the writer. Written by 0x08F6C2; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0222_check_work_AB9A"
+   "name": "p0222_bad_calls",
+   "comment": "u16: Calls of 4 ms with the second plate sensor under its lowest voltage. 6 act at once. Written by 0x08F6C2. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0222_bad_calls"
   },
   {
    "address": "0xFFFFAB9C",
@@ -119311,52 +119311,52 @@
   {
    "address": "0xFFFFABA0",
    "kind": "ram",
-   "name": "p0223_check_out_copy_ABA0",
-   "comment": "u8: copy of [30B8] (follows it in 60% of the runs of 0x08F5B0). Written by 0x08F5B0; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0223_check_out_copy_ABA0"
+   "name": "p0223_fault_repair",
+   "comment": "u8: Copy of the kept fault [30B8], used to repair it. Written by 0x08F5B0. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0223_fault_repair"
   },
   {
    "address": "0xFFFFABA1",
    "kind": "ram",
-   "name": "p0222_check_out_copy_ABA1",
-   "comment": "u8: copy of [30BA] (follows it in 60% of the runs of 0x08F6C2). Written by 0x08F6C2; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0222_check_out_copy_ABA1"
+   "name": "p0222_fault_repair",
+   "comment": "u8: Copy of the kept fault [30BA], used to repair it. Written by 0x08F6C2. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0222_fault_repair"
   },
   {
    "address": "0xFFFFABA4",
    "kind": "ram",
-   "name": "throttle_reading_pair_check_work_ABA4",
-   "comment": "u16: worked out in the writer. Written by 0x08F864; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "throttle_reading_pair_check_work_ABA4"
+   "name": "p060b_bad_calls_kept",
+   "comment": "u16: The same count for the kept fault [30BC], also 6. Written by 0x08F864. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p060b_bad_calls_kept"
   },
   {
    "address": "0xFFFFABA6",
    "kind": "ram",
-   "name": "throttle_reading_pair_check_work_ABA6",
-   "comment": "u16: worked out in the writer. Written by 0x08F864; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "throttle_reading_pair_check_work_ABA6"
+   "name": "p060b_bad_calls",
+   "comment": "u16: Calls of 4 ms with the normal and the magnified plate reading apart. 6 act at once. Written by 0x08F864. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p060b_bad_calls"
   },
   {
    "address": "0xFFFFABA8",
    "kind": "ram",
-   "name": "throttle_reading_pair_check_work_ABA8",
-   "comment": "u16: worked out in the writer. Written by 0x08F864; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "throttle_reading_pair_check_work_ABA8"
+   "name": "p060b_good_calls",
+   "comment": "u16: Good calls. 6 clear both counts. Written by 0x08F864. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p060b_good_calls"
   },
   {
    "address": "0xFFFFABAA",
@@ -119381,62 +119381,62 @@
   {
    "address": "0xFFFFABAC",
    "kind": "ram",
-   "name": "throttle_reading_pair_check_work_ABAC",
-   "comment": "u16: worked out in the writer. Written by 0x08F864; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "throttle_reading_pair_check_work_ABAC"
+   "name": "p060b_magnified_end",
+   "comment": "u16: Reading at which the magnified line ends, by sensor supply, table 0x0AAF3C. Written by 0x08F864. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p060b_magnified_end"
   },
   {
    "address": "0xFFFFABAE",
    "kind": "ram",
-   "name": "throttle_reading_pair_check_work_ABAE",
-   "comment": "u8: worked out in the writer. Written by 0x08F864; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "throttle_reading_pair_check_work_ABAE"
+   "name": "p060b_fault_repair",
+   "comment": "u8: Copy of the kept fault [30BC], used to repair it. Written by 0x08F864. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p060b_fault_repair"
   },
   {
    "address": "0xFFFFABAF",
    "kind": "ram",
-   "name": "throttle_reading_pair_check_work_ABAF",
-   "comment": "u8: worked out in the writer. Written by 0x08F864; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "throttle_reading_pair_check_work_ABAF"
+   "name": "p060b_past_magnified_end",
+   "comment": "u8: 1 = the normal reading is past that end, back to 0 at 98 under it. Written by 0x08F864. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p060b_past_magnified_end"
   },
   {
    "address": "0xFFFFABB0",
    "kind": "ram",
-   "name": "coolant_temp_from_adc_copy_ABB0",
-   "comment": "32 bit: copy of [4144] (follows it in 100% of the runs of 0x08FA30). Written by 0x08FA30, 0x08FA50, 0x08FB88; read by 0x08FA54, 0x08FA78. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [ABB0] := coolant reading.\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "coolant_temp_from_adc_copy_ABB0"
+   "name": "p0125_coolant_coldest",
+   "comment": "f32: Coldest coolant reading since the start, C. Written by 0x08FA30, 0x08FA50, 0x08FB88. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0125_coolant_coldest"
   },
   {
    "address": "0xFFFFABB4",
    "kind": "ram",
-   "name": "p0125_speed_credit_table_ABB4",
-   "comment": "32 bit: result of table 0x0ABFD8. Written by 0x08FA78; read by 0x08FAA4. Trace warm_up_codes_trace.txt: \"CONTRACT   [ABB4]: extra ms counted per pass while driving.\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0125_speed_credit_table_ABB4"
+   "name": "p0125_ms_by_speed",
+   "comment": "f32: Time counted in this pass, ms, by speed and start coolant, table 0x0ABFD8. Written by 0x08FA78. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0125_ms_by_speed"
   },
   {
    "address": "0xFFFFABB8",
    "kind": "ram",
-   "name": "p0125_time_limit_limit_ABB8",
-   "comment": "32 bit: result of max(). Written by 0x08FA54; read by 0x08FA3A, 0x08FB58. Trace warm_up_codes_trace.txt: \"CONTRACT   [ABB8]: ms allowed, 451 s - 25.87 s per degree of the start coolant, at least 192 s.\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0125_time_limit_limit_ABB8"
+   "name": "p0125_ms_allowed",
+   "comment": "f32: Time the coolant may take to warm up, ms: 451 s less 25.87 s per C of start coolant, at least 192 s. Written by 0x08FA54. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0125_ms_allowed"
   },
   {
    "address": "0xFFFFABC0",
@@ -119451,12 +119451,12 @@
   {
    "address": "0xFFFFABC8",
    "kind": "ram",
-   "name": "p0116_keyon_average_clear_ABC8",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x08FDEE; read by 0x08FF28. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0116_keyon_average_clear_ABC8"
+   "name": "p0116_air_mean",
+   "comment": "f32: Mean of 10 intake air readings after key-on, C. Written by 0x08FDEE. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0116_air_mean"
   },
   {
    "address": "0xFFFFABCC",
@@ -119491,202 +119491,202 @@
   {
    "address": "0xFFFFABD4",
    "kind": "ram",
-   "name": "coolant_temp_copy_ABD4",
-   "comment": "32 bit: copy of [6350] (follows it in 100% of the runs of 0x08FDEE). Written by 0x08FDEE; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "coolant_temp_copy_ABD4"
+   "name": "p0116_coolant_first",
+   "comment": "f32: First coolant reading after key-on. Would be used without any mean. Written by 0x08FDEE. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0116_coolant_first"
   },
   {
    "address": "0xFFFFABD8",
    "kind": "ram",
-   "name": "intake_air_temp_copy_ABD8",
-   "comment": "32 bit: copy of [6364] (follows it in 100% of the runs of 0x08FDEE). Written by 0x08FDEE; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "intake_air_temp_copy_ABD8"
+   "name": "p0116_air_first",
+   "comment": "f32: First intake air reading after key-on. Would be used without any mean. Written by 0x08FDEE. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0116_air_first"
   },
   {
    "address": "0xFFFFABDC",
    "kind": "ram",
-   "name": "p0116_judge_work_ABDC",
-   "comment": "u16: worked out in the writer. Written by 0x08FF28; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0116_judge_work_ABDC"
+   "name": "p0116_bad_passes",
+   "comment": "u16: Passes with the coolant mean over 45 C and 15 C above the air mean. 4, then one more, fail. Written by 0x08FF28. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0116_bad_passes"
   },
   {
    "address": "0xFFFFABDE",
    "kind": "ram",
-   "name": "p0116_judge_work_ABDE",
-   "comment": "u16: worked out in the writer. Written by 0x08FF28; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0116_judge_work_ABDE"
+   "name": "p0116_good_passes",
+   "comment": "u16: Plausible passes. 4, then one more, pass. Written by 0x08FF28. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0116_good_passes"
   },
   {
    "address": "0xFFFFABE0",
    "kind": "ram",
-   "name": "p0116_keyon_average_flag_ABE0",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x08FDEE; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0116_keyon_average_flag_ABE0"
+   "name": "p0116_first_reading_taken",
+   "comment": "u8: 1 = the first readings after key-on are taken. Written by 0x08FDEE. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0116_first_reading_taken"
   },
   {
    "address": "0xFFFFABE1",
    "kind": "ram",
-   "name": "bit_off_sequence_state_copy_ABE1",
-   "comment": "u8: copy of [8E98] (follows it in 60% of the runs of 0x08FDBA). Written by 0x08FDBA; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "bit_off_sequence_state_copy_ABE1"
+   "name": "p0116_key_off_last",
+   "comment": "u8: Key-off sequence [8E98] at the last pass. Its start keeps the coolant in [30C0]. Written by 0x08FDBA. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "p0116_key_off_last"
   },
   {
    "address": "0xFFFFABE9",
    "kind": "ram",
-   "name": "at_09021A_then_090334_clear_ABE9",
-   "comment": "u8: only 0 was stored in the runs. Written by 0x0900AA, 0x090334; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "at_09021A_then_090334_clear_ABE9"
+   "name": "cam0_missing_running",
+   "comment": "u8: 1 = no pulse of cam 0 with the engine running: P0340. Written by 0x0900AA, 0x090334. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam0_missing_running"
   },
   {
    "address": "0xFFFFABEA",
    "kind": "ram",
-   "name": "at_09021A_then_090334_work_ABEA",
-   "comment": "u8: worked out in the writer. Written by 0x0900AA, 0x090334; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "at_09021A_then_090334_work_ABEA"
+   "name": "cam0_good_running",
+   "comment": "u8: 1 = pulses of cam 0 seen with the engine running. Written by 0x0900AA, 0x090334. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam0_good_running"
   },
   {
    "address": "0xFFFFABEB",
    "kind": "ram",
-   "name": "at_09021A_then_090334_timer_ABEB",
-   "comment": "u8: steps down by 1. Written by 0x0900AA, 0x090334; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "at_09021A_then_090334_timer_ABEB"
+   "name": "cam0_missing_cranking",
+   "comment": "u8: 1 = no pulse of cam 0 for 94 passes of cranking: P0340. Written by 0x0900AA, 0x090334. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam0_missing_cranking"
   },
   {
    "address": "0xFFFFABEC",
    "kind": "ram",
-   "name": "at_09021A_then_090334_work_ABEC",
-   "comment": "u8: worked out in the writer. Written by 0x0900AA, 0x090334; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "at_09021A_then_090334_work_ABEC"
+   "name": "cam0_good_cranking",
+   "comment": "u8: 1 = a pulse of cam 0 seen while cranking. Written by 0x0900AA, 0x090334. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam0_good_cranking"
   },
   {
    "address": "0xFFFFABF0",
    "kind": "ram",
-   "name": "at_09021A_then_090334_timer_ABF0",
-   "comment": "u8: steps down by 1. Written by 0x0900AA, 0x090334; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "at_09021A_then_090334_timer_ABF0"
+   "name": "cam1_missing_running",
+   "comment": "u8: 1 = no pulse of cam 1 with the engine running: P0345. Written by 0x0900AA, 0x090334. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam1_missing_running"
   },
   {
    "address": "0xFFFFABF1",
    "kind": "ram",
-   "name": "at_09021A_then_090334_work_ABF1",
-   "comment": "u8: worked out in the writer. Written by 0x0900AA, 0x090334; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "at_09021A_then_090334_work_ABF1"
+   "name": "cam1_good_running",
+   "comment": "u8: 1 = pulses of cam 1 seen with the engine running. Written by 0x0900AA, 0x090334. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam1_good_running"
   },
   {
    "address": "0xFFFFABF2",
    "kind": "ram",
-   "name": "at_09021A_then_090334_timer_ABF2",
-   "comment": "u8: steps down by 1. Written by 0x0900AA, 0x090334; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "at_09021A_then_090334_timer_ABF2"
+   "name": "cam1_missing_cranking",
+   "comment": "u8: 1 = no pulse of cam 1 for 94 passes of cranking: P0345. Written by 0x0900AA, 0x090334. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam1_missing_cranking"
   },
   {
    "address": "0xFFFFABF3",
    "kind": "ram",
-   "name": "at_09021A_then_090334_work_ABF3",
-   "comment": "u8: worked out in the writer. Written by 0x0900AA, 0x090334; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "at_09021A_then_090334_work_ABF3"
+   "name": "cam1_good_cranking",
+   "comment": "u8: 1 = a pulse of cam 1 seen while cranking. Written by 0x0900AA, 0x090334. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam1_good_cranking"
   },
   {
    "address": "0xFFFFABF6",
    "kind": "ram",
-   "name": "cam_missing_cranking_check_work_ABF6",
-   "comment": "u8: worked out in the writer. Written by 0x09021A; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_missing_cranking_check_work_ABF6"
+   "name": "cam1_cranking_passes",
+   "comment": "u8: Passes of 32 ms of cranking without a pulse of cam 1. 94, then one more, make it missing. Written by 0x09021A. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam1_cranking_passes"
   },
   {
    "address": "0xFFFFABF7",
    "kind": "ram",
-   "name": "cam0_pulse_count_copy_ABF7",
-   "comment": "u8: copy of [44E8] (follows it in 100% of the runs of 0x0900D2). Written by 0x090090; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam0_pulse_count_copy_ABF7"
+   "name": "cam0_pulses_last_running",
+   "comment": "u8: Pulse count of cam 0 at the last step of the running check. Written by 0x090090. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam0_pulses_last_running"
   },
   {
    "address": "0xFFFFABF8",
    "kind": "ram",
-   "name": "cam1_pulse_count_copy_ABF8",
-   "comment": "u8: copy of [44E9] (follows it in 100% of the runs of 0x0900D2). Written by 0x090090; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam1_pulse_count_copy_ABF8"
+   "name": "cam1_pulses_last_running",
+   "comment": "u8: Pulse count of cam 1 at the last step of the running check. Written by 0x090090. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam1_pulses_last_running"
   },
   {
    "address": "0xFFFFABF9",
    "kind": "ram",
-   "name": "cam0_pulse_count_copy_ABF9",
-   "comment": "u8: copy of [44E8] (follows it in 100% of the runs of 0x09021A). Written by 0x090090; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam0_pulse_count_copy_ABF9"
+   "name": "cam0_pulses_last_cranking",
+   "comment": "u8: Pulse count of cam 0 at the last pass of the cranking check. Written by 0x090090. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam0_pulses_last_cranking"
   },
   {
    "address": "0xFFFFABFA",
    "kind": "ram",
-   "name": "cam1_pulse_count_copy_ABFA",
-   "comment": "u8: copy of [44E9] (follows it in 100% of the runs of 0x09021A). Written by 0x090090; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam1_pulse_count_copy_ABFA"
+   "name": "cam1_pulses_last_cranking",
+   "comment": "u8: Pulse count of cam 1 at the last pass of the cranking check. Written by 0x090090. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam1_pulses_last_cranking"
   },
   {
    "address": "0xFFFFABFE",
    "kind": "ram",
-   "name": "at_090408_work_ABFE",
-   "comment": "u8: worked out in the writer. Written by 0x0903E6, 0x0903EA, 0x0903EE and 1 more; used only there. Trace key_on_checks_trace.txt: \"CONTRACT   [ABFE] := 0 with the engine stopped.\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "at_090408_work_ABFE"
+   "name": "cam_count_check_ready",
+   "comment": "u8: 1 = the conditions of the cam count check were met at the last pass. 0 with the engine stopped. Written by 0x0903E6, 0x0903EA, 0x0903EE and 1 more. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam_count_check_ready"
   },
   {
    "address": "0xFFFFAC00",
@@ -119731,82 +119731,82 @@
   {
    "address": "0xFFFFAC0C",
    "kind": "ram",
-   "name": "cam_track_mon_arm_work_AC0C",
-   "comment": "32 bit: worked out in the writer. Written by 0x090A2C; used only there. Trace avcs_follow_monitor_trace.txt: \"0x090A2C: if byte [65F6] == 1: byte [AC07] = 0, f32 [AC0C] = [AC28] = 0.0\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_arm_work_AC0C"
+   "name": "cam_track_ch0_target_sum",
+   "comment": "f32: Sum of the cam target since the start, degrees times passes. Both must reach 8000 before the cams are judged. Written by 0x090A2C. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam_track_ch0_target_sum"
   },
   {
    "address": "0xFFFFAC10",
    "kind": "ram",
-   "name": "cam_track_mon_limits_work_AC10",
-   "comment": "32 bit: worked out in the writer. Written by 0x090E2A; used only there. Trace avcs_follow_monitor_trace.txt: \"CONTRACT   0x090E2A: byte [36F4] != 0xA5:  word [AC00] = 313;  [AC10] = 5300, [AC14] = -5300, [AC2C] = 5300, [AC30] = -5300\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_limits_work_AC10"
+   "name": "cam_track_ch0_upper_limit",
+   "comment": "f32: Upper limit of the cam error sum over one window: +5300 in normal use, +3000 in the workshop mode. Written by 0x090E2A. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam_track_ch0_upper_limit"
   },
   {
    "address": "0xFFFFAC14",
    "kind": "ram",
-   "name": "cam_track_mon_limits_work_AC14",
-   "comment": "32 bit: worked out in the writer. Written by 0x090E2A; used only there. Trace avcs_follow_monitor_trace.txt: \"CONTRACT   0x090E2A: byte [36F4] != 0xA5:  word [AC00] = 313;  [AC10] = 5300, [AC14] = -5300, [AC2C] = 5300, [AC30] = -5300\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_limits_work_AC14"
+   "name": "cam_track_ch0_lower_limit",
+   "comment": "f32: Lower limit of the cam error sum over one window: -5300 in normal use, -3000 in the workshop mode. Written by 0x090E2A. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam_track_ch0_lower_limit"
   },
   {
    "address": "0xFFFFAC28",
    "kind": "ram",
-   "name": "cam_track_mon_arm_work_AC28",
-   "comment": "32 bit: worked out in the writer. Written by 0x090A2C; used only there. Trace avcs_follow_monitor_trace.txt: \"0x090A2C: if byte [65F6] == 1: byte [AC07] = 0, f32 [AC0C] = [AC28] = 0.0\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_arm_work_AC28"
+   "name": "cam_track_ch1_target_sum",
+   "comment": "f32: The same for the other cam. Written by 0x090A2C. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam_track_ch1_target_sum"
   },
   {
    "address": "0xFFFFAC2C",
    "kind": "ram",
-   "name": "cam_track_mon_limits_work_AC2C",
-   "comment": "32 bit: worked out in the writer. Written by 0x090E2A; used only there. Trace avcs_follow_monitor_trace.txt: \"CONTRACT   0x090E2A: byte [36F4] != 0xA5:  word [AC00] = 313;  [AC10] = 5300, [AC14] = -5300, [AC2C] = 5300, [AC30] = -5300\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_limits_work_AC2C"
+   "name": "cam_track_ch1_upper_limit",
+   "comment": "f32: Upper limit of the cam error sum over one window: +5300 in normal use, +3000 in the workshop mode. Written by 0x090E2A. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam_track_ch1_upper_limit"
   },
   {
    "address": "0xFFFFAC30",
    "kind": "ram",
-   "name": "cam_track_mon_limits_work_AC30",
-   "comment": "32 bit: worked out in the writer. Written by 0x090E2A; used only there. Trace avcs_follow_monitor_trace.txt: \"CONTRACT   0x090E2A: byte [36F4] != 0xA5:  word [AC00] = 313;  [AC10] = 5300, [AC14] = -5300, [AC2C] = 5300, [AC30] = -5300\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_limits_work_AC30"
+   "name": "cam_track_ch1_lower_limit",
+   "comment": "f32: Lower limit of the cam error sum over one window: -5300 in normal use, -3000 in the workshop mode. Written by 0x090E2A. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam_track_ch1_lower_limit"
   },
   {
    "address": "0xFFFFAC48",
    "kind": "ram",
-   "name": "cam_target_ch0_f32_copy_AC48",
-   "comment": "32 bit: copy of [9244] (follows it in 100% of the runs of 0x0906B2). Written by 0x09068A, 0x0906B2; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_target_ch0_f32_copy_AC48"
+   "name": "cam_track_ch0_target_last",
+   "comment": "f32: Cam target [9244] at the last pass. Written by 0x09068A, 0x0906B2. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam_track_ch0_target_last"
   },
   {
    "address": "0xFFFFAC58",
    "kind": "ram",
-   "name": "cam_target_ch1_f32_copy_AC58",
-   "comment": "32 bit: copy of [9248] (follows it in 100% of the runs of 0x0906B2). Written by 0x09068A, 0x0906B2; used only there. Trace avcs_monitors_trace.txt: \"the previous target [AC48] / [AC58] is updated on every pass.  [bytes, emulated A]\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_target_ch1_f32_copy_AC58"
+   "name": "cam_track_ch1_target_last",
+   "comment": "f32: Cam target [9248] at the last pass. Written by 0x09068A, 0x0906B2. (item 828)",
+   "trace": "disassembly/analysis/starter_thermostat_sensor_cells_trace.txt",
+   "item": 828,
+   "cluster": "starter_thermostat_sensor_cells",
+   "decoded_name": "cam_track_ch1_target_last"
   },
   {
    "address": "0xFFFFAC65",
