@@ -1381,7 +1381,7 @@ the journal on another model. About 3 hours.
 | 1903 | **The front oxygen sensor test in the whole program** (batch 111) | item 1706; `0x069856`, `[94B4]`, `[76D8]`, `[76DC]` | its routines were run one by one. How often and how long does it run in a real drive, and what do AFC and AFL do in it? |
 | 1904 | **Byte `[A188]` as one bit per cylinder, run** (batch 111) | item 1158 order of the bits, `0xFFFFA170`, `0xFFFFA186`, `0xFFFFA188` | the only one of the three misfire bytes that was read and not run |
 | 1905 | **Does a coil stay on when the engine is switched off or stalls, and how often?** (batch 111) | item 1755; `0x008696`, `0x0088F8`, key-off path | item 1755 saw it once by chance; a share of stalls says whether it matters |
-| 1906 | **The findings of items 1730, 1735 and 1755 read by someone who did not write them** (batch 111) | `0x061652`, `0x043782`, `0x008696`, `0x0084D8` | all three are by a single reader |
+| 1906 | ✓ **The findings of items 1730, 1735 and 1755 read by someone who did not write them** — done 2027-01-02 (batch 111) | `0x061652`, `0x043782`, `0x008696`, `0x0084D8` | item 1786: knock and coil hold; a slow cam does set P0011 when short pulls follow each other |
 | 1907 | **Do the checks of batch 111 pass together?** (batch 111) | `scripts/trace/run_checks.py` | one line that says what was run and passed |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the

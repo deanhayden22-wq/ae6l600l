@@ -21636,3 +21636,27 @@ Trace: `disassembly/analysis/highest_boost_19g_trace.txt`. Emulation with a turb
 - **No code** in any of the 24 pulls.
 - **Limit:** the gain at half pedal hangs on a guess of what a part-open plate takes away. The ceiling does not.
 - **Lever:** none needed.
+
+---
+
+## 1786. Three findings read again: lasting knock and the coil left on hold; a slow cam does set P0011 when short pulls follow each other — **ANSWERS plan row 1906; CORRECTS item 1730; CONFIRMS items 1735 and 1755; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/three_findings_again_trace.txt`. Script: `scripts/trace/three_findings_again.py` (7 checks, all pass).
+
+* **Slow cam (item 1730), CORRECTED:** "no code, not even at a hundredth of its speed" is true for this car's own drives and for one long pull. It is not true for pulls in a row:
+
+| Pulls at 30° of cam | 5° per second | 3 | 2 and less |
+|---|---|---|---|
+| 10 s, then 10 s off | no code | no code | P0011 after 49 s |
+| 7 s, then 10 s off | no code | no code | after 89 s |
+| 7 s, then 30 s off | no code | no code | after 189 s |
+| 5 s, then 10 s off | no code | after 154 s | after 154 s |
+
+* **Why:** the error is added up over several pulls until 20 s are full, and a slow cam never catches up in a short pull.
+* **So:** P0011 after a few hard pulls, with no code in normal driving, fits a slow cam. A healthy cam (48° per second and more) stays far from it.
+* **Lasting knock (item 1735) holds:** the detector written again from its bytes gives the same 764 flags as the ROM. It counts firings, not seconds: at 1500 rpm one loud cylinder is flagged for 1.0 to 1.6 s, at 4500 rpm for 0.2 to 0.5.
+* **Coil (item 1755) holds:** 100 ms is the most, set by a timer of the chip.
+
+Not established: the cam patterns are made up (4000 rpm, target 0 between pulls).
+
+---
