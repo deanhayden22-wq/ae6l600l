@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-01 23:36",
+ "generated": "2027-01-01 23:42",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 629
+  "disassembly_corpus_files": 630
  },
  "taxonomy": [
   {
@@ -29794,7 +29794,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "55 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
+     "detail": "56 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -29986,7 +29986,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "15 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/crank_window_trace.txt ..."
+     "detail": "16 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30074,7 +30074,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/driver_chip_codes_trace.txt, disassembly/analysis/maf_scaling_analysis.txt ..."
+     "detail": "6 file(s): disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/driver_chip_codes_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30096,7 +30096,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/factory_frame_and_open_points_trace.txt, disassembly/analysis/gear_byte_cruise_switches_trace.txt ..."
+     "detail": "11 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/factory_frame_and_open_points_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -52308,7 +52308,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/program_errors_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/program_errors_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58015,7 +58015,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/cells_without_store_trace.txt, disassembly/analysis/fuel_pump_raw.txt ..."
+     "detail": "11 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/cells_without_store_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58100,7 +58100,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/cells_without_store_trace.txt, disassembly/analysis/fuel_pump_raw.txt ..."
+     "detail": "8 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/cells_without_store_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58270,7 +58270,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/analysis/tipin_gate_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/analysis/tipin_gate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58916,7 +58916,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "23 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/cam_cruise_cells_trace.txt, disassembly/analysis/cam_signal_input_trace.txt ..."
+     "detail": "24 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/cam_cruise_cells_trace.txt, disassembly/analysis/cam_signal_input_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58933,7 +58933,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58984,7 +58984,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/crank_and_valve_line_tests_trace.txt, disassembly/analysis/crank_decoder_cold_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/crank_and_valve_line_tests_trace.txt, disassembly/analysis/crank_decoder_cold_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59001,7 +59001,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "12 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/crank_and_valve_line_tests_trace.txt, disassembly/analysis/crank_window_trace.txt ..."
+     "detail": "13 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/crank_and_valve_line_tests_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59018,7 +59018,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/crank_window_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt ..."
+     "detail": "10 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/crank_window_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59035,7 +59035,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/injector_place_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/injector_path_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59052,7 +59052,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/fan_key_off_cells_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/fan_key_off_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59766,7 +59766,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/descriptor_width_cleanup_trace.txt, disassembly/analysis/fuel_pump_raw.txt ..."
+     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/descriptor_width_cleanup_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59783,7 +59783,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/sensor_filters_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/fuel_pump_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59800,7 +59800,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/sensor_filters_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/sensor_filters_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -59817,7 +59817,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/sensor_filters_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/fuel_pump_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59851,7 +59851,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/spark_output_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59868,7 +59868,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/cylinder_throttle_inner_cells_trace.txt, disassembly/analysis/knock_coil_codes_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/cylinder_throttle_inner_cells_trace.txt, disassembly/analysis/knock_coil_codes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59885,7 +59885,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/spark_output_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/spark_output_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -59902,7 +59902,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/spark_output_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/spark_output_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -59919,7 +59919,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/spark_output_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/spark_output_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -59936,7 +59936,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/spark_output_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/spark_output_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60437,7 +60437,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/injector_place_trace.txt, disassembly/analysis/maf_scaling_analysis.txt, disassembly/analysis/maf_scaling_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/injector_place_trace.txt, disassembly/analysis/maf_scaling_analysis.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60692,7 +60692,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/program_errors_trace.txt, disassembly/analysis/tank_pressure_pair_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/program_errors_trace.txt, disassembly/analysis/tank_pressure_pair_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60709,7 +60709,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/program_errors_trace.txt, disassembly/analysis/raw_sensor_cells_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/program_errors_trace.txt, disassembly/analysis/raw_sensor_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60726,7 +60726,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/program_errors_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/program_errors_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60743,7 +60743,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/crank_window_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/fn_077FA0_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/crank_window_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60760,7 +60760,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/crank_window_trace.txt, disassembly/analysis/fn_077FA0_trace.txt, disassembly/analysis/misfire_cells_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/crank_window_trace.txt, disassembly/analysis/fn_077FA0_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60777,7 +60777,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/crank_window_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/fn_077FA0_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/crank_window_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60794,7 +60794,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/crank_window_trace.txt, disassembly/analysis/fn_077FA0_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/crank_window_trace.txt, disassembly/analysis/fn_077FA0_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60811,7 +60811,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60828,7 +60828,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/crank_window_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/crank_window_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60845,7 +60845,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/crank_window_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/crank_window_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60862,7 +60862,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60879,7 +60879,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/program_errors_trace.txt, disassembly/analysis/rear_sensor_heater_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/program_errors_trace.txt, disassembly/analysis/rear_sensor_heater_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60896,7 +60896,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/cam_angle_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/cam_angle_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60947,7 +60947,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/rev_counter_output_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/rev_counter_output_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60964,7 +60964,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/crank_window_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/crank_window_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60981,7 +60981,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/sensor_filters_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/sensor_filters_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60998,7 +60998,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/background_jobs_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/program_errors_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/background_jobs_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61032,7 +61032,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/program_errors_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/program_errors_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61049,7 +61049,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/driver_status_bytes_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/driver_status_bytes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61066,7 +61066,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/maf_scaling_analysis.txt, disassembly/analysis/maf_scaling_raw.txt ..."
+     "detail": "5 file(s): disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/maf_scaling_analysis.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61083,7 +61083,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/factory_frame_and_open_points_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/factory_frame_and_open_points_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61100,7 +61100,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/analysis/sensor_cells_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61117,7 +61117,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/gear_byte_cruise_switches_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61134,7 +61134,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/analysis/switch_status_block_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61151,7 +61151,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/analysis/torque_cruise_cells_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61168,7 +61168,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61185,7 +61185,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61202,7 +61202,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61219,7 +61219,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61236,7 +61236,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/raw_switch_inputs_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61253,7 +61253,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/analysis/tipin_gate_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/analysis/tipin_gate_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61270,7 +61270,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/raw_switch_inputs_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61287,7 +61287,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/rev_counter_output_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61304,7 +61304,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/rev_counter_output_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/rev_counter_output_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61321,7 +61321,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/rev_counter_output_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/rev_counter_output_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61338,7 +61338,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/rev_counter_output_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/rev_counter_output_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61355,7 +61355,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/rev_counter_output_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/rev_counter_output_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61372,7 +61372,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/rev_counter_output_trace.txt, disassembly/analysis/task10_analysis.txt"
+     "detail": "4 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/rev_counter_output_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61389,7 +61389,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/cruise_sensor_cells_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61406,7 +61406,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/cam_angle_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61423,7 +61423,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "15 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/helpers_wrap_trace.txt ..."
+     "detail": "16 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/cruise_sensor_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61440,7 +61440,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/injection_timing_analysis.txt ..."
+     "detail": "6 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61457,7 +61457,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/fan_key_off_cells_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61478,7 +61478,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/fan_key_off_cells_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61495,7 +61495,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/coolant_cam_supply_checks_trace.txt, disassembly/analysis/fan_key_off_cells_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/coolant_cam_supply_checks_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61529,7 +61529,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61546,7 +61546,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61563,7 +61563,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/names_for_traced_functions_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61580,7 +61580,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/fan_key_off_cells_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/fan_key_off_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61597,7 +61597,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61614,7 +61614,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61631,7 +61631,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/names_for_traced_functions_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61648,7 +61648,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/fan_key_off_cells_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/fan_key_off_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61665,7 +61665,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61682,7 +61682,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61699,7 +61699,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/names_for_traced_functions_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61716,7 +61716,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/fan_key_off_cells_trace.txt, disassembly/maps/disassembly.txt"
+     "detail": "4 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/fan_key_off_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61733,7 +61733,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61750,7 +61750,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61767,7 +61767,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/names_for_traced_functions_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61784,7 +61784,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/fan_key_off_cells_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/fan_key_off_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61801,7 +61801,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61818,7 +61818,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61835,7 +61835,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/names_for_traced_functions_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61852,7 +61852,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/lost_network_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61869,7 +61869,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/program_errors_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_injector_network_driver_cells_trace.txt, disassembly/analysis/program_errors_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

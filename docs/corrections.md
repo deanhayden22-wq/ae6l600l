@@ -15718,3 +15718,17 @@ Trace: `disassembly/analysis/start_up_chip_driver_cells_trace.txt`. Emulation: `
 * The wastegate, vapour valve and spare output share one routine. A pulse under 126 timer counts is left out.
 
 Lever: none. This is the lowest layer, under the tables.
+
+---
+
+## 831. 76 driver cells have a meaning now: a lost cam signal shows in the pulse counts, a lost crank signal does not show here — **ANSWERS plan row 631; REPLACES names of items 447 and 449; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/crank_injector_network_driver_cells_trace.txt`. Emulation: `scripts/trace/emu_crank_injector_network_driver_cells.py` (35 checks, all PASS).
+
+* **A lost cam signal shows here.** Bytes `0xFFFF44E8`..`0xFFFF44EB` count the pulses of the four cam signals. One that stands still while the engine runs is lost. Bytes `0xFFFF44E4`..`0xFFFF44E7` give the verdict: 0 right, 1 too few, 2 too many, 3 not known yet.
+* **A lost crank signal does not show here.** Use bytes `0xFFFF4192` and `0xFFFF4193` (item 830).
+* A switch bit changes only after two equal readings. The cruise stalk is read once in 16 ms.
+* The second set of crank windows starts above 8000 rpm, so it never runs with this rev limit.
+* The rev counter signal is a square wave with a period of half a turn. It starts after two half turns with the ignition on.
+
+Lever: none. This is the driver layer, under the tables.
