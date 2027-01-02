@@ -41687,7 +41687,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] 18 bytes: first of three kept copies of the VIN (strong inference). (item 258) Trace: "
             + "memory_chip_id_trace.txt (corrections item 258).");
         count += labelComment(0xFFFF2016L, "vin_copy_1_copy",
-            "[UNVERIFIED] u8: Copy of [2004]. No direct reader found. Written by 0x02E45C. (item 882) Trace: "
+            "[TRACED] u8: Copy of [2004]. No direct reader found. Written by 0x02E45C. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF2028L, "vin_copy_1_copy_2",
             "[TRACED] u8: Copy of [2004]. No direct reader found. Written by 0x02E050, 0x02E1A2, 0x02E45C. "
@@ -41760,7 +41760,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16 pair: kept fault log, up to 5 entries of 12 bytes; count in [2060]. (item 423) "
             + "Trace: kept_cells_named_trace.txt (corrections item 423).");
         count += labelComment(0xFFFF206CL, "trap_log_entries_2",
-            "[UNVERIFIED] u8: Entries added to the trap log. = ([206C] + 1). No direct reader found. Written by "
+            "[TRACED] u8: Entries added to the trap log. = ([206C] + 1). No direct reader found. Written by "
             + "0x01076A, 0x010B2A. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF20A0L, "trap_log_last_code",
             "[TRACED] u16 pair, code of the last program error. (item 423) Trace: kept_cells_named_trace.txt "
@@ -42727,13 +42727,13 @@ public class ImportAE5L600L extends GhidraScript {
             + "stays. Setting 0x0C48B8. (item 841) Trace: misfire_signal_kept_cells_trace.txt (corrections item "
             + "841).");
         count += labelComment(0xFFFF2C00L, "misfire_tables_set_neutral_value",
-            "[TRACED] u8 pair: Worked out in 0x07C6A4 misfire_tables_set_neutral. = 15 or 63. No direct "
-            + "reader found. Written by 0x07C6A4, 0x07C994. (item 882) Trace: sensor_fuel_last_cells_trace.txt "
-            + "(corrections item 882).");
+            "[TRACED] u8 pair: Worked out in 0x07C6A4 misfire_tables_set_neutral. = 15 or 63. Read by "
+            + "0x07C81A, 0x07C8BE through a pointer. Written by 0x07C6A4, 0x07C994. (item 882) Trace: "
+            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF2C9CL, "misfire_tables_set_neutral_value_2",
-            "[TRACED] u8 pair: Worked out in 0x07C6A4 misfire_tables_set_neutral. = 15 or 63. No direct "
-            + "reader found. Written by 0x07C6A4, 0x07C994. (item 882) Trace: sensor_fuel_last_cells_trace.txt "
-            + "(corrections item 882).");
+            "[TRACED] u8 pair: Worked out in 0x07C6A4 misfire_tables_set_neutral. = 15 or 63. Read by "
+            + "0x07C86C, 0x07C912 through a pointer. Written by 0x07C6A4, 0x07C994. (item 882) Trace: "
+            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF2D38L, "misfire_kept_value_1",
             "[TRACED] f32 record of the misfire results; copy in [2D40]. Not a timer. (item 423) Trace: "
             + "kept_cells_named_trace.txt (corrections item 423).");
@@ -45361,9 +45361,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = the reading was started, its value comes 8 ms later. Written by 0x004C68. (item "
             + "830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
         count += labelComment(0xFFFF40F7L, "front_sensor_ohms_wait",
-            "[TRACED] u8: Counts down to the next resistance reading of the front sensor. = ([40F7] + -1). No "
-            + "direct reader found. Written by 0x005004. (item 882) Trace: sensor_fuel_last_cells_trace.txt "
-            + "(corrections item 882).");
+            "[TRACED] u8: Counts down to the next resistance reading of the front sensor. = ([40F7] + -1). "
+            + "Read by 0x004F5E, 0x005004 through a pointer. Written by 0x005004. (item 882) Trace: "
+            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF40F8L, "front_sensor_ohms_started",
             "[TRACED] u8: 1 = a first resistance is stored. Written by 0x004C68. (item 830) Trace: "
             + "start_up_chip_driver_cells_trace.txt (corrections item 830).");
@@ -45847,11 +45847,12 @@ public class ImportAE5L600L extends GhidraScript {
             + "(item 846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
         count += labelComment(0xFFFF43ECL, "pwm_blocked_channels_step_passes",
             "[TRACED] u8: Passes counted in 0x00C3DA pwm_blocked_channels_step; back to 0 when its condition "
-            + "ends. No direct reader found. Written by 0x00C3DA. (item 882) Trace: "
+            + "ends. Read by 0x00C3DA through a pointer. Written by 0x00C3DA. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF43F4L, "pwm_blocked_channels_step_flag",
-            "[TRACED] u8: 1 or 0, set in 0x00C3DA pwm_blocked_channels_step. No direct reader found. Written "
-            + "by 0x00C3DA. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            "[TRACED] u8: 1 or 0, set in 0x00C3DA pwm_blocked_channels_step. Read by 0x00C3DA through a "
+            + "pointer. Written by 0x00C3DA. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections "
+            + "item 882).");
         count += labelComment(0xFFFF43F8L, "cam_valve_pwm_init_cleared",
             "[TRACED] u8: Only ever set to 0 (in 0x00BF80 cam_valve_pwm_init). Written by 0x00BF80. (item "
             + "882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
@@ -46213,9 +46214,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "Written by 0x00DC58. (item 831) Trace: crank_injector_network_driver_cells_trace.txt "
             + "(corrections item 831).");
         count += labelComment(0xFFFF451CL, "cam_angle_measure_value",
-            "[TRACED] u8: Worked out in 0x00D940 cam_angle_measure. = 3. No direct reader found. Written by "
-            + "0x00D7BC, 0x00D8D0, 0x00D940. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections "
-            + "item 882).");
+            "[TRACED] u8: Worked out in 0x00D940 cam_angle_measure. = 3. Read by 0x00D940 through a pointer. "
+            + "Written by 0x00D7BC, 0x00D8D0, 0x00D940. (item 882) Trace: sensor_fuel_last_cells_trace.txt "
+            + "(corrections item 882).");
         count += labelComment(0xFFFF4572L, "messages_waiting_queue_1",
             "[CITED] u8: Messages waiting in queue 1, for system task 1. (item 848) Trace: "
             + "messages_scan_wake_cells_trace.txt (corrections item 848).");
@@ -46286,14 +46287,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: Spare count-up timer, 0 at start-up. Not used. Written by 0x010DF4. (item 821) "
             + "Trace: boost_network_cells_trace.txt (corrections item 821).");
         count += labelComment(0xFFFF5BC4L, "spare_timers_step_a_value",
-            "[UNVERIFIED] f32: Worked out in 0x010E12 spare_timers_step_a. = (? + [5BC4]). No direct reader "
+            "[TRACED] f32: Worked out in 0x010E12 spare_timers_step_a. = (? + [5BC4]). No direct reader "
             + "found. Written by 0x010E12. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item "
             + "882).");
         count += labelComment(0xFFFF5BC8L, "spare_timer_up_5BC8",
             "[TRACED] u16: Spare count-up timer, 0 at start-up. Not used. Written by 0x010DF4. (item 821) "
             + "Trace: boost_network_cells_trace.txt (corrections item 821).");
         count += labelComment(0xFFFF5BCCL, "spare_timers_step_b_value",
-            "[UNVERIFIED] f32: Worked out in 0x010F4C spare_timers_step_b. = (? + [5BCC]). No direct reader "
+            "[TRACED] f32: Worked out in 0x010F4C spare_timers_step_b. = (? + [5BCC]). No direct reader "
             + "found. Written by 0x010F4C. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item "
             + "882).");
         count += labelComment(0xFFFF5BD0L, "spare_timer_up_5BD0",
@@ -46456,8 +46457,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Smoothed heater duty, %. (item 319) Trace: last_leftovers_047000_trace.txt "
             + "(corrections item 319).");
         count += labelComment(0xFFFF5C18L, "front_o2_heater_duty_value_2",
-            "[TRACED] f32: Worked out in 0x012B16 front_o2_heater_duty. No direct reader found. Written by "
-            + "0x012B16. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            "[TRACED] f32: Worked out in 0x012B16 front_o2_heater_duty. Read by 0x012B16 through a pointer. "
+            + "Written by 0x012B16. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF5C1CL, "front_o2_heater_duty_value_3",
             "[TRACED] f32: Worked out in 0x012B16 front_o2_heater_duty. = (min(table 0AA820, [5C50]) * "
             + "[5C54]). Test: it > smooth([5C10], [5C14], 1 (0x0C0398 front_o2_heater_duty_limit_low)). Written "
@@ -46491,8 +46492,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "battery 9 to 16 V, coolant over -40 C. Written by 0x012928. (item 872) Trace: "
             + "names_without_address_trace.txt (corrections item 872).");
         count += labelComment(0xFFFF5C42L, "front_o2_full_heat_time_passes",
-            "[UNVERIFIED] u16: Passes counted in 0x013040 front_o2_full_heat_time; back to 0 when its condition "
-            + "ends. No direct reader found. Written by 0x013040. (item 882) Trace: "
+            "[TRACED] u16: Passes counted in 0x013040 front_o2_full_heat_time; back to 0 when its condition "
+            + "ends. Read by 0x012B16, 0x013040 through a pointer. Written by 0x013040. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF5C44L, "front_o2_usable",
             "[TRACED] Byte: 0 = front sensor not used, lambda set to 1.0 (14.70). (item 248) Trace: "
@@ -46509,8 +46510,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = pedal at 36 % or more and rising 0.5 % or more in a pass. Written by 0x013108. "
             + "(item 821) Trace: boost_network_cells_trace.txt (corrections item 821).");
         count += labelComment(0xFFFF5C49L, "front_o2_heater_duty_flag",
-            "[TRACED] u8: 1 or 0, set in 0x012B16 front_o2_heater_duty. No direct reader found. Written by "
-            + "0x012B16. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            "[TRACED] u8: 1 or 0, set in 0x012B16 front_o2_heater_duty. Read by 0x012B16 through a pointer. "
+            + "Written by 0x012B16. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF5C4AL, "front_heater_second_step",
             "[TRACED] u8: 1 = second step of a warm-up (modes 2, 4, 6, 8), or the sensor is hot (under 45 "
             + "ohm). 0 = first step, or sensor not in use. (item 847) Trace: sensor_heater_test_cells_trace.txt "
@@ -46561,8 +46562,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 or 0, set in 0x012B16 front_o2_heater_duty. Test: it = 1. Written by 0x012B16. "
             + "(item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF5C6EL, "front_o2_heater_duty_value_4",
-            "[TRACED] u8: Worked out in 0x012B16 front_o2_heater_duty. No direct reader found. Written by "
-            + "0x012B16. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            "[TRACED] u8: Worked out in 0x012B16 front_o2_heater_duty. Read by 0x012B16 through a pointer. "
+            + "Written by 0x012B16. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF5C6FL, "key_state_last_pass_heater",
             "[TRACED] u8: [8E98] of the last pass. Written by 0x012928. (item 835) Trace: "
             + "boost_network_helper_cells_trace.txt (corrections item 835).");
@@ -49122,7 +49123,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Newest of six samples of plate sensor 1. Written by 0x01EBE0, 0x01EFAA. (item 836) "
             + "Trace: cruise_sensor_helper_cells_trace.txt (corrections item 836).");
         count += labelComment(0xFFFF62C4L, "plate_1_sample_newest_copy",
-            "[UNVERIFIED] f32: Copy of [62B0]. No direct reader found. Written by 0x01EBE0. (item 882) Trace: "
+            "[TRACED] f32: Copy of [62B0]. No direct reader found. Written by 0x01EBE0. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF62C8L, "count_8C98_copy",
             "[TRACED] u16: Word: copy of word [8C98] taken by 0x01ED6C at 01ED90. Trace: tipin_gate_trace.txt "
@@ -50173,13 +50174,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: 14 floats, newest first, shifted by 0x0238B2 every 8 ticks. From item 125. (item "
             + "856) Trace: old_address_names_trace.txt (corrections item 856).");
         count += labelComment(0xFFFF6688L, "rpm_histories_shift_copy",
-            "[UNVERIFIED] f32: Copy of [6684]. No direct reader found. Written by 0x0238B2. (item 882) Trace: "
+            "[TRACED] f32: Copy of [6684]. No direct reader found. Written by 0x0238B2. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF668CL, "map_rpm_history_14",
             "[TRACED] f32: 14 floats, newest first, shifted by 0x0238B2 every 8 ticks. From item 125. (item "
             + "856) Trace: old_address_names_trace.txt (corrections item 856).");
         count += labelComment(0xFFFF66C0L, "rpm_histories_shift_copy_2",
-            "[UNVERIFIED] f32: Copy of [66BC]. No direct reader found. Written by 0x0238B2. (item 882) Trace: "
+            "[TRACED] f32: Copy of [66BC]. No direct reader found. Written by 0x0238B2. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF6764L, "cyl_speed_loss_avg",
             "[TRACED] f32: f32[4]: average crank-speed loss of each cylinder over ten firings; 4000 = none. "
@@ -50240,7 +50241,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Time of the last half turn, microseconds. Written by 0x0232A6. (item 822) Trace: "
             + "cruise_sensor_cells_trace.txt (corrections item 822).");
         count += labelComment(0xFFFF67D0L, "half_turn_time_us_copy",
-            "[UNVERIFIED] f32: Copy of [67CC]. No direct reader found. Written by 0x0232A6. (item 882) Trace: "
+            "[TRACED] f32: Copy of [67CC]. No direct reader found. Written by 0x0232A6. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF67D4L, "rpm_smoothed_a_last",
             "[TRACED] f32: First smoothed rpm of the last pass. Written by 0x023270, 0x023274, 0x0232A6 and 1 "
@@ -50822,37 +50823,37 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 list of 15 samples of six values, one every 512 ms. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
         count += labelComment(0xFFFF6956L, "hard_stop_record_copy",
-            "[UNVERIFIED] u8: Copy of [6955]. No direct reader found. Written by 0x025D4A. (item 882) Trace: "
+            "[TRACED] u8: Copy of [6955]. No direct reader found. Written by 0x025D4A. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF6957L, "hard_stop_pedal_list",
             "[TRACED] u8: Pedal, %, newest of 15 readings 0.5 s apart ([6957] to [6965]). Written by "
             + "0x025D4A. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
         count += labelComment(0xFFFF6965L, "hard_stop_record_copy_2",
-            "[UNVERIFIED] u8: Copy of [6964]. No direct reader found. Written by 0x025D4A. (item 882) Trace: "
+            "[TRACED] u8: Copy of [6964]. No direct reader found. Written by 0x025D4A. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF6966L, "hard_stop_newest_brake",
             "[TRACED] u8: Newest brake sample of the hard stop record. Written by 0x025D4A. (item 837) Trace: "
             + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6974L, "hard_stop_record_copy_3",
-            "[UNVERIFIED] u8: Copy of [6973]. No direct reader found. Written by 0x025D4A. (item 882) Trace: "
+            "[TRACED] u8: Copy of [6973]. No direct reader found. Written by 0x025D4A. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF6975L, "hard_stop_plate_list",
             "[TRACED] u8: Throttle plate, newest of 15 readings ([6975] to [6983]). Written by 0x025D4A. "
             + "(item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
         count += labelComment(0xFFFF6983L, "hard_stop_record_copy_4",
-            "[UNVERIFIED] u8: Copy of [6982]. No direct reader found. Written by 0x025D4A. (item 882) Trace: "
+            "[TRACED] u8: Copy of [6982]. No direct reader found. Written by 0x025D4A. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF6984L, "hard_stop_speed_list",
             "[TRACED] u8: Speed, km/h, newest of 15 readings ([6984] to [6992]). Written by 0x025D4A. (item "
             + "823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
         count += labelComment(0xFFFF6992L, "hard_stop_record_copy_5",
-            "[UNVERIFIED] u8: Copy of [6991]. No direct reader found. Written by 0x025D4A. (item 882) Trace: "
+            "[TRACED] u8: Copy of [6991]. No direct reader found. Written by 0x025D4A. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF6993L, "hard_stop_newest_gear",
             "[TRACED] u8: Newest gear sample of the hard stop record. Written by 0x025D4A. (item 837) Trace: "
             + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF69A1L, "hard_stop_record_copy_6",
-            "[UNVERIFIED] u8: Copy of [69A0]. No direct reader found. Written by 0x025D4A. (item 882) Trace: "
+            "[TRACED] u8: Copy of [69A0]. No direct reader found. Written by 0x025D4A. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF69A2L, "hard_stop_passes_since",
             "[TRACED] u8: Passes since the hard stop. At 4 the 15 readings are kept. 255 at the start. "
@@ -51100,10 +51101,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32 last reading in the analogue input test. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
         count += labelComment(0xFFFF6A68L, "adc_self_test_start_value",
-            "[UNVERIFIED] f32: Worked out in 0x027C20 adc_self_test_start. = -1. No direct reader found. Written "
+            "[TRACED] f32: Worked out in 0x027C20 adc_self_test_start. = -1. No direct reader found. Written "
             + "by 0x027C20. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF6A70L, "adc_reference_steady_test_copy",
-            "[UNVERIFIED] f32: Copy of [6A6C]. No direct reader found. Written by 0x027E34. (item 882) Trace: "
+            "[TRACED] f32: Copy of [6A6C]. No direct reader found. Written by 0x027E34. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF6A74L, "adc_reference_mean",
             "[TRACED] f32 running mean in the analogue input test. (item 421) Trace: "
@@ -51285,11 +51286,12 @@ public class ImportAE5L600L extends GhidraScript {
             + "snapshot_saves_cells_trace.txt (corrections item 823).");
         count += labelComment(0xFFFF6AE4L, "ecu_test_second_chip_answers_passes",
             "[TRACED] u8: Passes counted in 0x02A46C ecu_test_second_chip_answers; back to 0 when its "
-            + "condition ends. No direct reader found. Written by 0x02A46C. (item 882) Trace: "
-            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            + "condition ends. Read by 0x02A5E6, 0x02A63A through a pointer. Written by 0x02A46C. (item 882) "
+            + "Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF6AF7L, "ecu_test_second_chip_answers_value",
-            "[TRACED] u8: Worked out in 0x02A46C ecu_test_second_chip_answers. No direct reader found. "
-            + "Written by 0x02A46C. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            "[TRACED] u8: Worked out in 0x02A46C ecu_test_second_chip_answers. Read by 0x02A63A through a "
+            + "pointer. Written by 0x02A46C. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections "
+            + "item 882).");
         count += labelComment(0xFFFF6B0AL, "second_chip_questions_failed",
             "[TRACED] u8: Questions answered wrong too often. Written by 0x02A46C, 0x02A63A. (item 837) "
             + "Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
@@ -51984,8 +51986,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Phase flag of the chip write session. From item 439. (item 856) Trace: "
             + "old_address_names_trace.txt (corrections item 856).");
         count += labelComment(0xFFFF725DL, "eeprom_kept_block_write_step_flag",
-            "[TRACED] u8: 1 or 0, set in 0x02E968 eeprom_kept_block_write_step. No direct reader found. "
-            + "Written by 0x02E968. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            "[TRACED] u8: 1 or 0, set in 0x02E968 eeprom_kept_block_write_step. Read by 0x02EB02 through a "
+            + "pointer. Written by 0x02E968. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections "
+            + "item 882).");
         count += labelComment(0xFFFF7263L, "eeprom_phase_1_result",
             "[TRACED] u8, set by 0x02E968. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections "
             + "item 439).");
@@ -52553,11 +52556,11 @@ public class ImportAE5L600L extends GhidraScript {
             + "enables the +0.15 fuel term. Written through 0x06395C by 0x031A6A, cleared by 0x031A4C. (item "
             + "220) Trace: closed_loop_permission_trace.txt (corrections item 220).");
         count += labelComment(0xFFFF7465L, "post_cut_hold_count_flag",
-            "[TRACED] u8: 1 or 0, set in 0x031A6A post_cut_hold_count. No direct reader found. Written by "
-            + "0x031A6A. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            "[TRACED] u8: 1 or 0, set in 0x031A6A post_cut_hold_count. Read by 0x031A6A through a pointer. "
+            + "Written by 0x031A6A. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF7466L, "post_cut_hold_count_flag_2",
-            "[TRACED] u8: 1 or 0, set in 0x031A6A post_cut_hold_count. No direct reader found. Written by "
-            + "0x031A6A. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            "[TRACED] u8: 1 or 0, set in 0x031A6A post_cut_hold_count. Read by 0x031A6A through a pointer. "
+            + "Written by 0x031A6A. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF7467L, "post_cut_hold_drop",
             "[TRACED] u8: Firings taken off the hold [7464] when the throttle opens, 0 to 100 by rpm. Written "
             + "by 0x031A6A. (item 817) Trace: fuel_inner_cells_trace.txt (corrections item 817).");
@@ -52565,8 +52568,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 +1 per pass while the overrun cut tier is 1 or more. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
         count += labelComment(0xFFFF7469L, "overrun_cut_tier_copy",
-            "[UNVERIFIED] u8: Copy of [7C9A]. No direct reader found. Written by 0x031A6A. (item 882) Trace: "
-            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            "[TRACED] u8: Copy of [7C9A]. Read by 0x031A6A through a pointer. Written by 0x031A6A. (item 882) "
+            + "Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF746CL, "post_cut_hold_count_value",
             "[TRACED] f32: Worked out in 0x031A6A post_cut_hold_count. Test: 0 (0x0CBEB8 "
             + "post_cut_hold_count_limit_4) > it. Written by 0x031A6A. (item 882) Trace: "
@@ -52575,7 +52578,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Copy of [7466]. Test: it = 1. Written by 0x031A6A. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF7471L, "post_cut_hold_count_flag_3",
-            "[UNVERIFIED] u8: 1 or 0, set in 0x031A6A post_cut_hold_count. No direct reader found. Written by "
+            "[TRACED] u8: 1 or 0, set in 0x031A6A post_cut_hold_count. No direct reader found. Written by "
             + "0x031A6A. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF7474L, "afc_model_T",
             "[TRACED] f32: T = 30.0 / [0xFFFF6624], written by 0x031D88. Trace: afc_coefficients_trace.txt "
@@ -52593,57 +52596,57 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: W = 1.9 (constant branch) or lookup 0x0AD864 (table branch), written by 0x031DB4. "
             + "Second reader 0x06847E not decoded. Trace: afc_coefficients_trace.txt (corrections item 111).");
         count += labelComment(0xFFFF7488L, "afc_model_operating_point_value",
-            "[TRACED] f32: Worked out in 0x031DB4 afc_model_operating_point. = ([7484] * [7474]). No direct "
-            + "reader found. Written by 0x031DB4. (item 882) Trace: sensor_fuel_last_cells_trace.txt "
-            + "(corrections item 882).");
+            "[TRACED] f32: Worked out in 0x031DB4 afc_model_operating_point. = ([7484] * [7474]). Read by "
+            + "0x032042 through a pointer. Written by 0x031DB4. (item 882) Trace: "
+            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF748CL, "afc_model_pole_delay_coeffs_value",
-            "[TRACED] f32: Worked out in 0x031F98 afc_model_pole_delay_coeffs. = ([7474] / [7480]). No direct "
-            + "reader found. Written by 0x031F98. (item 882) Trace: sensor_fuel_last_cells_trace.txt "
-            + "(corrections item 882).");
+            "[TRACED] f32: Worked out in 0x031F98 afc_model_pole_delay_coeffs. = ([7474] / [7480]). Read by "
+            + "0x031F98 through a pointer. Written by 0x031F98. (item 882) Trace: "
+            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF7490L, "afc_model_pole_delay_coeffs_value_2",
-            "[TRACED] f32: Worked out in 0x031F98 afc_model_pole_delay_coeffs. = 0x03286C(). No direct reader "
-            + "found. Written by 0x031F98. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item "
-            + "882).");
+            "[TRACED] f32: Worked out in 0x031F98 afc_model_pole_delay_coeffs. = 0x03286C(). Read by "
+            + "0x031F98, 0x0320AC through a pointer. Written by 0x031F98. (item 882) Trace: "
+            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF7494L, "afc_model_pole_delay_coeffs_value_3",
             "[TRACED] f32: Worked out in 0x031F98 afc_model_pole_delay_coeffs. = [7478]. Test: it > 1, ? >= "
             + "(it + 3). Written by 0x031F98. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections "
             + "item 882).");
         count += labelComment(0xFFFF7498L, "afc_model_pole_delay_coeffs_value_4",
             "[TRACED] f32: Worked out in 0x031F98 afc_model_pole_delay_coeffs. = ([747C] + [7494] * -[7474]). "
-            + "No direct reader found. Written by 0x031F98. (item 882) Trace: sensor_fuel_last_cells_trace.txt "
-            + "(corrections item 882).");
+            + "Read by 0x031F98 through a pointer. Written by 0x031F98. (item 882) Trace: "
+            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF749CL, "afc_model_pole_delay_coeffs_value_5",
             "[TRACED] f32: Worked out in 0x031F98 afc_model_pole_delay_coeffs. = (([7474] - [7498]) / "
-            + "[7480]). No direct reader found. Written by 0x031F98. (item 882) Trace: "
+            + "[7480]). Read by 0x031F98 through a pointer. Written by 0x031F98. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF74A0L, "afc_model_pole_delay_coeffs_value_6",
-            "[TRACED] f32: Worked out in 0x031F98 afc_model_pole_delay_coeffs. = (1 - 0x03286C()). No direct "
-            + "reader found. Written by 0x031F98. (item 882) Trace: sensor_fuel_last_cells_trace.txt "
-            + "(corrections item 882).");
+            "[TRACED] f32: Worked out in 0x031F98 afc_model_pole_delay_coeffs. = (1 - 0x03286C()). Read by "
+            + "0x031F98, 0x0320AC through a pointer. Written by 0x031F98. (item 882) Trace: "
+            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF74A4L, "afc_model_pole_delay_coeffs_value_7",
-            "[TRACED] f32: Worked out in 0x031F98 afc_model_pole_delay_coeffs. = ((1 - [7490]) - [74A0]). No "
-            + "direct reader found. Written by 0x031F98. (item 882) Trace: sensor_fuel_last_cells_trace.txt "
-            + "(corrections item 882).");
+            "[TRACED] f32: Worked out in 0x031F98 afc_model_pole_delay_coeffs. = ((1 - [7490]) - [74A0]). "
+            + "Read by 0x0320AC through a pointer. Written by 0x031F98. (item 882) Trace: "
+            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF74A8L, "afc_target_pole_coeffs_value",
             "[TRACED] f32: Worked out in 0x032042 afc_target_pole_coeffs. = (1 (0x0CBEC8 "
-            + "afc_target_pole_coeffs_factor) * [7488]). No direct reader found. Written by 0x032042. (item "
-            + "882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            + "afc_target_pole_coeffs_factor) * [7488]). Read by 0x032042 through a pointer. Written by "
+            + "0x032042. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF74ACL, "afc_target_pole_coeffs_value_2",
-            "[TRACED] f32: Worked out in 0x032042 afc_target_pole_coeffs. = ([74A8] * (1 + 1)). No direct "
-            + "reader found. Written by 0x032042. (item 882) Trace: sensor_fuel_last_cells_trace.txt "
-            + "(corrections item 882).");
+            "[TRACED] f32: Worked out in 0x032042 afc_target_pole_coeffs. = ([74A8] * (1 + 1)). Read by "
+            + "0x032042 through a pointer. Written by 0x032042. (item 882) Trace: "
+            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF74B0L, "afc_target_pole_coeffs_value_3",
             "[TRACED] f32: Worked out in 0x032042 afc_target_pole_coeffs. = ((0x03286C() * (1 - (((1 + -1 "
             + "(0x0CBEC8 afc_target_pole_coeffs_factor) * 1 (0x0CBEC8 afc_target_pole_coeffs_factor)) * ([7488] "
-            + "* [7488])) / (1 + 1)))) * -2). No direct reader found. Written by 0x032042. (item 882) Trace: "
-            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            + "* [7488])) / (1 + 1)))) * -2). Read by 0x0320AC through a pointer. Written by 0x032042. (item "
+            + "882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF74B4L, "afc_target_pole_coeffs_value_4",
-            "[TRACED] f32: Worked out in 0x032042 afc_target_pole_coeffs. = 0x03286C(). No direct reader "
-            + "found. Written by 0x032042. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item "
-            + "882).");
+            "[TRACED] f32: Worked out in 0x032042 afc_target_pole_coeffs. = 0x03286C(). Read by 0x0320AC "
+            + "through a pointer. Written by 0x032042. (item 882) Trace: sensor_fuel_last_cells_trace.txt "
+            + "(corrections item 882).");
         count += labelComment(0xFFFF74B8L, "afc_controller_coeff_polynomial_value",
             "[TRACED] f32: Worked out in 0x0320AC afc_controller_coeff_polynomial. = ((([74B0] + [74B4]) + 1) "
-            + "/ ([74A0] + [74A4])). No direct reader found. Written by 0x0320AC. (item 882) Trace: "
+            + "/ ([74A0] + [74A4])). Read by 0x032892 through a pointer. Written by 0x0320AC. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF74BCL, "afc_model_P1",
             "[TRACED] f32 coefficient P1 of the closed-loop model. Not a flag. (item 408) Trace: "
@@ -52769,8 +52772,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: CAP = clamp(1/((1+[7BE4])*[772C]), 0.5, 1.5), written by 0x0331C6; used as the min "
             + "for HI/LO in 0x0330CA/0x033128. Trace: afc_coefficients_trace.txt (corrections item 111).");
         count += labelComment(0xFFFF7734L, "load_x_injector_scaling_copy",
-            "[TRACED] f32: Copy of [7348]. No direct reader found. Written by 0x032AA8, 0x032E28. (item 882) "
-            + "Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            "[TRACED] f32: Copy of [7348]. Read by 0x032E28 through a pointer. Written by 0x032AA8, 0x032E28. "
+            + "(item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF77A8L, "post_cut_fuel_term_last",
             "[TRACED] f32 last value of [7BCC]. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
@@ -52790,8 +52793,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Byte down-counter in 0x032B5E. Reloaded to 1 in MODE 5/21; forces MODE 8 while nonzero. "
             + "Trace: cl_target_to_fuel_trace.txt (corrections item 111).");
         count += labelComment(0xFFFF77B7L, "afc_lo_bound_update_flag",
-            "[TRACED] u8: 1 or 0, set in 0x032E28 afc_lo_bound_update. No direct reader found. Written by "
-            + "0x032E28. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            "[TRACED] u8: 1 or 0, set in 0x032E28 afc_lo_bound_update. Read by 0x032E28 through a pointer. "
+            + "Written by 0x032E28. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF77B8L, "afc_bound_prev_event",
             "[TRACED] Byte: the previous call's CUR (byte [98F4]); written last by 0x032B5E. Trace: "
             + "cl_target_to_fuel_trace.txt (corrections item 111).");
@@ -52844,8 +52847,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Part of the closed-loop target sum, written by 0x033CC0. From item 408. (item 856) "
             + "Trace: old_address_names_trace.txt (corrections item 856).");
         count += labelComment(0xFFFF77E0L, "cl_target_vapour_term_calc_value",
-            "[TRACED] f32: Worked out in 0x033D1C cl_target_vapour_term_calc. No direct reader found. Written "
-            + "by 0x033D1C. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            "[TRACED] f32: Worked out in 0x033D1C cl_target_vapour_term_calc. Read by 0x033D1C through a "
+            + "pointer. Written by 0x033D1C. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections "
+            + "item 882).");
         count += labelComment(0xFFFF77E4L, "cl_target_vapour_term",
             "[TRACED] f32: 0 to 0.015, subtracted from the closed-loop target while tank vapour is drawn in. "
             + "(item 231) Trace: cl_target_helpers_trace.txt (corrections item 231).");
@@ -53131,71 +53135,73 @@ public class ImportAE5L600L extends GhidraScript {
             + "(corrections item 439).");
         count += labelComment(0xFFFF78BCL, "rear_trim_target_gain",
             "[TRACED] f32: Worked out in 0x035340 rear_o2_step_direction. = 0.995 (0x0CC0EC "
-            + "rear_o2_step_direction_value_1) or 0.98 (0x0CC0F0 rear_o2_step_direction_value_2). No direct "
-            + "reader found. Written by 0x035340. (item 882) Trace: sensor_fuel_last_cells_trace.txt "
-            + "(corrections item 882).");
+            + "rear_o2_step_direction_value_1) or 0.98 (0x0CC0F0 rear_o2_step_direction_value_2). Read by "
+            + "0x0355B8 through a pointer. Written by 0x035340. (item 882) Trace: "
+            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF78C0L, "rear_trim_step_term",
-            "[TRACED] f32: Worked out in 0x035340 rear_o2_step_direction. No direct reader found. Written by "
-            + "0x035340. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            "[TRACED] f32: Worked out in 0x035340 rear_o2_step_direction. Read by 0x0355B8 through a pointer. "
+            + "Written by 0x035340. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF78C4L, "rear_trim_p_gain",
             "[TRACED] f32: Worked out in 0x0353BC ctl7904_gain_and_window_select. = ((-1.25 (0x0CC0FC "
             + "ctl7904_gain_and_window_select_factor_low) * table 0AC558) * table 0AC56C) or ((0 (0x0CC100 "
-            + "ctl7904_gain_and_window_select_factor_high) * table 0AC580) * table 0AC594). No direct reader "
-            + "found. Written by 0x0353BC. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item "
-            + "882).");
+            + "ctl7904_gain_and_window_select_factor_high) * table 0AC580) * table 0AC594). Read by 0x0355B8 "
+            + "through a pointer. Written by 0x0353BC. (item 882) Trace: sensor_fuel_last_cells_trace.txt "
+            + "(corrections item 882).");
         count += labelComment(0xFFFF78C8L, "rear_trim_i_gain",
             "[TRACED] f32: Worked out in 0x0353BC ctl7904_gain_and_window_select. = -0.001 (0x0CC0B0 "
-            + "ctl7904_init_tail_divisor) or -0.001 (0x0CC104 ctl7904_gain_and_window_select_value_low). No "
-            + "direct reader found. Written by 0x0353BC. (item 882) Trace: sensor_fuel_last_cells_trace.txt "
-            + "(corrections item 882).");
+            + "ctl7904_init_tail_divisor) or -0.001 (0x0CC104 ctl7904_gain_and_window_select_value_low). Read "
+            + "by 0x0355B8 through a pointer. Written by 0x0353BC. (item 882) Trace: "
+            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF78CCL, "rear_trim_p_low_limit",
             "[TRACED] f32: Worked out in 0x0353BC ctl7904_gain_and_window_select. = table 0ACF3C or table "
-            + "0ACF8C. No direct reader found. Written by 0x0353BC. (item 882) Trace: "
+            + "0ACF8C. Read by 0x0355B8 through a pointer. Written by 0x0353BC. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF78D0L, "rear_trim_p_high_limit",
             "[TRACED] f32: Worked out in 0x0353BC ctl7904_gain_and_window_select. = table 0ACF50 or table "
-            + "0ACFA0. No direct reader found. Written by 0x0353BC. (item 882) Trace: "
+            + "0ACFA0. Read by 0x0355B8 through a pointer. Written by 0x0353BC. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF78D4L, "ctl7904_gain_and_window_select_value",
             "[TRACED] f32: Worked out in 0x0353BC ctl7904_gain_and_window_select. = table 0ACF64 or table "
-            + "0ACFB4. No direct reader found. Written by 0x0353BC. (item 882) Trace: "
+            + "0ACFB4. Read by 0x0353BC through a pointer. Written by 0x0353BC. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF78D8L, "ctl7904_gain_and_window_select_value_2",
             "[TRACED] f32: Worked out in 0x0353BC ctl7904_gain_and_window_select. = 0.07 (0x0CC108 "
-            + "ctl7904_gain_and_window_select_value_high) or 0. No direct reader found. Written by 0x0353BC. "
-            + "(item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            + "ctl7904_gain_and_window_select_value_high) or 0. Read by 0x0353BC through a pointer. Written by "
+            + "0x0353BC. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF78DCL, "ctl7904_gain_and_window_select_value_3",
-            "[TRACED] f32: Worked out in 0x0353BC ctl7904_gain_and_window_select. = max([78D4], [78D8]). No "
-            + "direct reader found. Written by 0x0353BC. (item 882) Trace: sensor_fuel_last_cells_trace.txt "
-            + "(corrections item 882).");
+            "[TRACED] f32: Worked out in 0x0353BC ctl7904_gain_and_window_select. = max([78D4], [78D8]). Read "
+            + "by 0x0355B8 through a pointer. Written by 0x0353BC. (item 882) Trace: "
+            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF78E0L, "ctl7904_gain_and_window_select_value_4",
-            "[TRACED] f32: Worked out in 0x0353BC ctl7904_gain_and_window_select. No direct reader found. "
-            + "Written by 0x0353BC. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            "[TRACED] f32: Worked out in 0x0353BC ctl7904_gain_and_window_select. Read by 0x0355B8 through a "
+            + "pointer. Written by 0x0353BC. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections "
+            + "item 882).");
         count += labelComment(0xFFFF78E4L, "rear_trim_volts_error",
             "[TRACED] f32: Target error less the sensor error. = ((([792C] - [78B8]) * [78BC]) - ([78B4] - "
             + "[78B8])). Test: 0 > it. Written by 0x0355B8. (item 882) Trace: sensor_fuel_last_cells_trace.txt "
             + "(corrections item 882).");
         count += labelComment(0xFFFF78E8L, "rear_trim_volts_error_used",
-            "[TRACED] f32: Worked out in 0x0355B8 rear_trim_controller. = [78E4]. No direct reader found. "
-            + "Written by 0x0355B8. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            "[TRACED] f32: Worked out in 0x0355B8 rear_trim_controller. = [78E4]. Read by 0x0355B8 through a "
+            + "pointer. Written by 0x0355B8. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections "
+            + "item 882).");
         count += labelComment(0xFFFF78ECL, "rear_trim_volts_error_lag",
             "[TRACED] f32: Worked out in 0x0355B8 rear_trim_controller. = smooth([78E4], [78E8], 0.25 "
-            + "(0x0CC10C rear_trim_controller_smoothing)). No direct reader found. Written by 0x0355B8. (item "
-            + "882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
-        count += labelComment(0xFFFF78F0L, "rear_trim_controller_value",
-            "[TRACED] f32: Worked out in 0x0355B8 rear_trim_controller. = table 0AD004 or table 0AD02C. No "
-            + "direct reader found. Written by 0x0355B8. (item 882) Trace: sensor_fuel_last_cells_trace.txt "
-            + "(corrections item 882).");
-        count += labelComment(0xFFFF78F4L, "rear_trim_controller_value_2",
-            "[TRACED] f32: Worked out in 0x0355B8 rear_trim_controller. No direct reader found. Written by "
+            + "(0x0CC10C rear_trim_controller_smoothing)). Read by 0x0355B8 through a pointer. Written by "
             + "0x0355B8. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+        count += labelComment(0xFFFF78F0L, "rear_trim_controller_value",
+            "[TRACED] f32: Worked out in 0x0355B8 rear_trim_controller. = table 0AD004 or table 0AD02C. Read "
+            + "by 0x0355B8 through a pointer. Written by 0x0355B8. (item 882) Trace: "
+            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
+        count += labelComment(0xFFFF78F4L, "rear_trim_controller_value_2",
+            "[TRACED] f32: Worked out in 0x0355B8 rear_trim_controller. Read by 0x0355B8 through a pointer. "
+            + "Written by 0x0355B8. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF78F8L, "rear_trim_p_term",
             "[TRACED] f32: Worked out in 0x0355B8 rear_trim_controller. = limit(([78E8] * [78C4]), [78CC] to "
-            + "[78D0]). No direct reader found. Written by 0x0355B8. (item 882) Trace: "
+            + "[78D0]). Read by 0x0355B8 through a pointer. Written by 0x0355B8. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF78FCL, "rear_trim_controller_value_3",
-            "[TRACED] f32: Worked out in 0x0355B8 rear_trim_controller. No direct reader found. Written by "
-            + "0x0355B8. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            "[TRACED] f32: Worked out in 0x0355B8 rear_trim_controller. Read by 0x0355B8 through a pointer. "
+            + "Written by 0x0355B8. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF7900L, "rear_trim_wanted",
             "[TRACED] f32: Worked out in 0x0355B8 rear_trim_controller. = (([78F8] + ([78C8] * ([7908] + "
             + "[78E8]))) + [78C0]). Test: it > [7930], [7934] > it. Written by 0x0355B8. (item 882) Trace: "
@@ -53209,11 +53215,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7908L, "rear_trim_i_sum",
             "[TRACED] f32: Worked out in 0x034F28 ctl7904_init_tail. = ([7904] / -0.001 (0x0CC0B0 "
             + "ctl7904_init_tail_divisor)) or ([318C] / -0.001 (0x0CC0B0 ctl7904_init_tail_divisor)) or (? / "
-            + "-0.001 (0x0CC0B0 ctl7904_init_tail_divisor)). No direct reader found. Written by 0x034F28, "
-            + "0x034F94, 0x0355B8. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            + "-0.001 (0x0CC0B0 ctl7904_init_tail_divisor)). Read by 0x0355B8 through a pointer. Written by "
+            + "0x034F28, 0x034F94, 0x0355B8. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections "
+            + "item 882).");
         count += labelComment(0xFFFF790CL, "rear_trim_centre_copy",
-            "[TRACED] f32: Copy of [318C]. No direct reader found. Written by 0x034F28. (item 882) Trace: "
-            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            "[TRACED] f32: Copy of [318C]. Read by 0x034F94 through a pointer. Written by 0x034F28. (item "
+            + "882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF7910L, "rear_o2_trim_enable_count",
             "[TRACED] u16: consecutive passes with [7912] = 1 (saturating), 0 otherwise. (item 158) Trace: "
             + "lean_step_7912_trace.txt (corrections item 158).");
@@ -54630,26 +54637,26 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Four 40-byte channel records; the layout is in the file's RAM LAYOUT. Pads +13..15, "
             + "+18, +19, +37..39 are never written. Trace: fns_03D856_02EB02_trace.txt (corrections item 114).");
         count += labelComment(0xFFFF7DA9L, "angle_scheduler_4ch_flag",
-            "[UNVERIFIED] u8: 1 or 0, set in 0x03D856 angle_scheduler_4ch. No direct reader found. Written by "
+            "[TRACED] u8: 1 or 0, set in 0x03D856 angle_scheduler_4ch. No direct reader found. Written by "
             + "0x03D856, 0x03DB16. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF7DAAL, "angle_scheduler_4ch_value",
-            "[UNVERIFIED] u8: Worked out in 0x03D856 angle_scheduler_4ch. No direct reader found. Written by "
+            "[TRACED] u8: Worked out in 0x03D856 angle_scheduler_4ch. No direct reader found. Written by "
             + "0x03D856, 0x03DB16. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF7DABL, "angle_scheduler_4ch_flag_2",
-            "[UNVERIFIED] u8: 1 or 0, set in 0x03D856 angle_scheduler_4ch. No direct reader found. Written by "
+            "[TRACED] u8: 1 or 0, set in 0x03D856 angle_scheduler_4ch. No direct reader found. Written by "
             + "0x03D856, 0x03DB16. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF7DACL, "angle_scheduler_4ch_value_2",
-            "[UNVERIFIED] u16: Worked out in 0x03D856 angle_scheduler_4ch. = ((? + ?) + 1). No direct reader "
+            "[TRACED] u16: Worked out in 0x03D856 angle_scheduler_4ch. = ((? + ?) + 1). No direct reader "
             + "found. Written by 0x03D856. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item "
             + "882).");
         count += labelComment(0xFFFF7DAEL, "sched_records_flag6_set_flag",
-            "[UNVERIFIED] u8: 1 or 0, set in 0x03D698 sched_records_flag6_set. No direct reader found. Written by "
+            "[TRACED] u8: 1 or 0, set in 0x03D698 sched_records_flag6_set. No direct reader found. Written by "
             + "0x03D698, 0x03D856. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF7DAFL, "angle_scheduler_4ch_cleared",
             "[UNVERIFIED] u8: Only ever set to 0 (in 0x03D856 angle_scheduler_4ch). Written by 0x03D856, "
             + "0x03DB16. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF7DB0L, "injector_records_init_value",
-            "[UNVERIFIED] f32: Worked out in 0x03D7F0 injector_records_init. No direct reader found. Written by "
+            "[TRACED] f32: Worked out in 0x03D7F0 injector_records_init. No direct reader found. Written by "
             + "0x03D7F0. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF7DB4L, "injector_records_init_cleared",
             "[UNVERIFIED] u8: Only ever set to 0 (in 0x03D7F0 injector_records_init). Written by 0x03D7F0. (item "
@@ -55574,7 +55581,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "each event, 7 at engine stop (0x043FE0). (item 156) Trace: knock_acquisition_trace.txt "
             + "(corrections item 156).");
         count += labelComment(0xFFFF81D4L, "knock_range_lo_copy",
-            "[UNVERIFIED] u8: Copy of [8DB0]. No direct reader found. Written by 0x043FE0. (item 882) Trace: "
+            "[TRACED] u8: Copy of [8DB0]. No direct reader found. Written by 0x043FE0. (item 882) Trace: "
             + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF81D8L, "knock_rpm_over_12800",
             "[TRACED] u8: 1 = 12,800 rpm or more: never. Written by 0x043750, 0x043B7C, 0x043FE0. (item 818) "
@@ -55916,17 +55923,17 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF82BCL, "spark_pair_mask_cell",
             "[TRACED] u16: 0x0FC0 or 0. (item 233) Trace: spark_output_trace.txt (corrections item 233).");
         count += labelComment(0xFFFF82C0L, "spark_mode_change_value",
-            "[TRACED] u8: Worked out in 0x04767C spark_mode_change. = argument r5 or [82C0]. No direct reader "
-            + "found. Written by 0x0471E8, 0x047468, 0x04767C. (item 882) Trace: "
-            + "sensor_fuel_last_cells_trace.txt (corrections item 882).");
+            "[TRACED] u8: Worked out in 0x04767C spark_mode_change. = argument r5 or [82C0]. Read by "
+            + "0x046CEA, 0x0471E8, 0x047468 and 2 more through a pointer. Written by 0x0471E8, 0x047468, "
+            + "0x04767C. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF82C1L, "spark_driver_step_value",
-            "[UNVERIFIED] u8: Worked out in 0x0471E8 spark_driver_step. No direct reader found. Written by "
+            "[TRACED] u8: Worked out in 0x0471E8 spark_driver_step. No direct reader found. Written by "
             + "0x0471E8, 0x047468. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF82C2L, "spark_groups_arm_flag",
-            "[UNVERIFIED] u8: 1 or 0, set in 0x046CD0 spark_groups_arm. No direct reader found. Written by "
+            "[TRACED] u8: 1 or 0, set in 0x046CD0 spark_groups_arm. No direct reader found. Written by "
             + "0x046CD0, 0x0471E8. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF82C9L, "spark_driver_step_flag",
-            "[UNVERIFIED] u8: 1 or 0, set in 0x0471E8 spark_driver_step. No direct reader found. Written by "
+            "[TRACED] u8: 1 or 0, set in 0x0471E8 spark_driver_step. No direct reader found. Written by "
             + "0x0471E8, 0x047468. (item 882) Trace: sensor_fuel_last_cells_trace.txt (corrections item 882).");
         count += labelComment(0xFFFF8318L, "spark_mode_in_use",
             "[TRACED] u8: Spark output mode [7E88], as the spark driver took it over at the last re-arm. "
@@ -60029,9 +60036,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Mean lambda when it last began to fall. Written by 0x067034. (item 839) Trace: "
             + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF937CL, "front_mean_fall_size",
-            "[UNVERIFIED] f32: Distance between the two turning means. = /[9378] - [9370]/. No direct reader "
-            + "found. Written by 0x06819E. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt "
-            + "(corrections item 883).");
+            "[TRACED] f32: Distance between the two turning means. = /[9378] - [9370]/. Read by 0x0685C0 "
+            + "through a pointer. Written by 0x06819E. (item 883) Trace: "
+            + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF9380L, "front_sharp_airflow_sum",
             "[TRACED] f32: Sum of the air flow over those calls. [9384] is the mean, g/s. Written by "
             + "0x067136. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
@@ -60046,12 +60053,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Front lambda smoothed by 0.5, 0.75 to 2.0. Written by 0x067034. (item 839) Trace: "
             + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9390L, "o2mon_lambda_copies_value",
-            "[UNVERIFIED] f32: Worked out in 0x0680C0 o2mon_lambda_copies. No direct reader found. Written by "
-            + "0x0680C0. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
+            "[TRACED] f32: Worked out in 0x0680C0 o2mon_lambda_copies. Read by 0x0680C0 through a pointer. "
+            + "Written by 0x0680C0. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections "
+            + "item 883).");
         count += labelComment(0xFFFF9394L, "o2mon_sharpness_sum_value",
-            "[TRACED] f32: Worked out in 0x06874C o2mon_sharpness_sum. = /(? - ?) - (? - [9368])/. No direct "
-            + "reader found. Written by 0x06874C. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt "
-            + "(corrections item 883).");
+            "[TRACED] f32: Worked out in 0x06874C o2mon_sharpness_sum. = /(? - ?) - (? - [9368])/. Read by "
+            + "0x06874C through a pointer. Written by 0x06874C. (item 883) Trace: "
+            + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF9398L, "o2mon_sharpness",
             "[TRACED] f32: sum of bends of the front lambda signal; under [93A0] = slow sensor. (item 273) "
             + "Trace: front_sensor_sharpness_trace.txt (corrections item 273).");
@@ -60100,7 +60108,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Front lambda [654C] for the side timers, not smoothed. Written by 0x067034. (item "
             + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF93D4L, "front_side_time_share",
-            "[UNVERIFIED] f32: Share of the time on one side. = (([9476] * 8 + 0) / (([9482] * 8 + 0) + ([9476] * "
+            "[TRACED] f32: Share of the time on one side. = (([9476] * 8 + 0) / (([9482] * 8 + 0) + ([9476] * "
             + "8 + 0))). No direct reader found. Written by 0x068F62. (item 883) Trace: "
             + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF93D8L, "front_target_before_move",
@@ -60161,11 +60169,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: shift added to the centre of the fuel swing. (item 274) Trace: "
             + "fuel_swing_control_trace.txt (corrections item 274).");
         count += labelComment(0xFFFF941CL, "o2test_mean_flow_rpm_a_value",
-            "[UNVERIFIED] f32: Worked out in 0x069EDE o2test_mean_flow_rpm_a. No direct reader found. Written by "
-            + "0x069EDE. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
+            "[TRACED] f32: Worked out in 0x069EDE o2test_mean_flow_rpm_a. Read by 0x069EDE through a pointer. "
+            + "Written by 0x069EDE. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections "
+            + "item 883).");
         count += labelComment(0xFFFF9420L, "o2test_mean_flow_rpm_a_value_2",
-            "[UNVERIFIED] f32: Worked out in 0x069EDE o2test_mean_flow_rpm_a. No direct reader found. Written by "
-            + "0x069EDE. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
+            "[TRACED] f32: Worked out in 0x069EDE o2test_mean_flow_rpm_a. Read by 0x069EDE through a pointer. "
+            + "Written by 0x069EDE. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections "
+            + "item 883).");
         count += labelComment(0xFFFF9424L, "o2test_mean_flow_rpm_a_value_3",
             "[UNVERIFIED] f32: Worked out in 0x069EDE o2test_mean_flow_rpm_a. Test: 5 (0x0C5248 "
             + "front_o2_test_delay_average_limit_low) > (it - [9428]). Written by 0x069EDE. (item 883) Trace: "
@@ -60189,11 +60199,13 @@ public class ImportAE5L600L extends GhidraScript {
             + "direct reader found. Written by 0x069EDE. (item 883) Trace: "
             + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF943CL, "o2test_mean_flow_rpm_b_value",
-            "[UNVERIFIED] f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. No direct reader found. Written by "
-            + "0x06A0B0. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
+            "[TRACED] f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. Read by 0x06A0B0 through a pointer. "
+            + "Written by 0x06A0B0. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections "
+            + "item 883).");
         count += labelComment(0xFFFF9440L, "o2test_mean_flow_rpm_b_value_2",
-            "[UNVERIFIED] f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. No direct reader found. Written by "
-            + "0x06A0B0. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
+            "[TRACED] f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. Read by 0x06A0B0 through a pointer. "
+            + "Written by 0x06A0B0. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections "
+            + "item 883).");
         count += labelComment(0xFFFF9444L, "o2test_mean_flow_rpm_b_value_3",
             "[UNVERIFIED] f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. Test: 5 (0x0C5248 "
             + "front_o2_test_delay_average_limit_low) > (it - [9448]). Written by 0x06A0B0. (item 883) Trace: "
@@ -60203,17 +60215,19 @@ public class ImportAE5L600L extends GhidraScript {
             + "front_o2_test_delay_average_limit_low) > ([9444] - it). Written by 0x06A0B0. (item 883) Trace: "
             + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF944CL, "o2test_mean_flow_rpm_b_value_5",
-            "[UNVERIFIED] f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. No direct reader found. Written by "
-            + "0x06A0B0. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
+            "[TRACED] f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. Read by 0x06A0B0 through a pointer. "
+            + "Written by 0x06A0B0. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections "
+            + "item 883).");
         count += labelComment(0xFFFF9450L, "o2test_mean_flow_rpm_b_value_6",
-            "[UNVERIFIED] f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. No direct reader found. Written by "
-            + "0x06A0B0. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
+            "[TRACED] f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. Read by 0x06A0B0 through a pointer. "
+            + "Written by 0x06A0B0. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections "
+            + "item 883).");
         count += labelComment(0xFFFF9454L, "o2test_mean_flow_rpm_b_value_7",
             "[UNVERIFIED] f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. = ([944C] / ([9490] * 1 + 0)). "
             + "Test: it > 10 (0x0C5240 front_o2_test_delay_average_limit_high). Written by 0x06A0B0. (item 883) "
             + "Trace: front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF9458L, "o2test_mean_flow_rpm_b_value_8",
-            "[UNVERIFIED] f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. = ([9450] / ([9490] * 1 + 0)). No "
+            "[TRACED] f32: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. = ([9450] / ([9490] * 1 + 0)). No "
             + "direct reader found. Written by 0x06A0B0. (item 883) Trace: "
             + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF945CL, "o2mon_lambda_copies_passes",
@@ -60245,8 +60259,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "o2mon_turn_dwell_limit_low). Written by 0x068972. (item 883) Trace: "
             + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF946CL, "o2mon_turn_dwell_passes_2",
-            "[UNVERIFIED] u16: Passes counted in 0x068972 o2mon_turn_dwell; back to 0 when its condition ends. No "
-            + "direct reader found. Written by 0x068972. (item 883) Trace: "
+            "[TRACED] u16: Passes counted in 0x068972 o2mon_turn_dwell; back to 0 when its condition ends. "
+            + "Read by 0x068972 through a pointer. Written by 0x068972. (item 883) Trace: "
             + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF946EL, "front_rich_turns",
             "[TRACED] u16: Rich turns of the front sensor found in this test. Written by 0x067136. (item 824) "
@@ -60255,23 +60269,23 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: Lean turns found. Written by 0x067136. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
         count += labelComment(0xFFFF9472L, "o2mon_turn_dwell_copy",
-            "[UNVERIFIED] u16: Copy of [946C]. No direct reader found. Written by 0x068972. (item 883) Trace: "
+            "[TRACED] u16: Copy of [946C]. No direct reader found. Written by 0x068972. (item 883) Trace: "
             + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF9474L, "o2mon_turn_dwell_copy_2",
-            "[UNVERIFIED] u16: Copy of [946C]. No direct reader found. Written by 0x068972. (item 883) Trace: "
+            "[TRACED] u16: Copy of [946C]. No direct reader found. Written by 0x068972. (item 883) Trace: "
             + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF9476L, "o2mon_side_timers_value",
-            "[UNVERIFIED] u16: Worked out in 0x068E7E o2mon_side_timers. = [9478]. No direct reader found. "
-            + "Written by 0x068E7E, 0x068F62. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt "
-            + "(corrections item 883).");
+            "[TRACED] u16: Worked out in 0x068E7E o2mon_side_timers. = [9478]. Read by 0x068F62 through a "
+            + "pointer. Written by 0x068E7E, 0x068F62. (item 883) Trace: "
+            + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF9478L, "o2mon_side_time_compare_cleared",
             "[UNVERIFIED] u16: Only ever set to 0 (in 0x068F62 o2mon_side_time_compare). Written by 0x068F62. "
             + "(item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF947AL, "o2mon_side_time_compare_copy",
-            "[UNVERIFIED] u16: Copy of [9476]. No direct reader found. Written by 0x068F62. (item 883) Trace: "
+            "[TRACED] u16: Copy of [9476]. No direct reader found. Written by 0x068F62. (item 883) Trace: "
             + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF947CL, "o2mon_side_time_compare_copy_2",
-            "[UNVERIFIED] u16: Copy of [9482]. No direct reader found. Written by 0x068F62. (item 883) Trace: "
+            "[TRACED] u16: Copy of [9482]. No direct reader found. Written by 0x068F62. (item 883) Trace: "
             + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF947EL, "o2mon_side_timers_value_2",
             "[UNVERIFIED] u16: Worked out in 0x068E7E o2mon_side_timers. = [9480]. Test: 4000 (0x0C51A4 "
@@ -60279,38 +60293,39 @@ public class ImportAE5L600L extends GhidraScript {
             + "o2mon_side_time_compare_limit_low). Written by 0x068E7E, 0x068F62. (item 883) Trace: "
             + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF9480L, "o2mon_side_timers_passes",
-            "[UNVERIFIED] u16: Passes counted in 0x068E7E o2mon_side_timers; back to 0 when its condition ends. "
-            + "No direct reader found. Written by 0x068E7E, 0x068F62. (item 883) Trace: "
+            "[TRACED] u16: Passes counted in 0x068E7E o2mon_side_timers; back to 0 when its condition ends. "
+            + "Read by 0x068E7E through a pointer. Written by 0x068E7E, 0x068F62. (item 883) Trace: "
             + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF9482L, "o2mon_side_timers_value_3",
-            "[UNVERIFIED] u16: Worked out in 0x068E7E o2mon_side_timers. = [9484]. No direct reader found. "
-            + "Written by 0x068E7E, 0x068F62. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt "
-            + "(corrections item 883).");
+            "[TRACED] u16: Worked out in 0x068E7E o2mon_side_timers. = [9484]. Read by 0x068F62 through a "
+            + "pointer. Written by 0x068E7E, 0x068F62. (item 883) Trace: "
+            + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF9484L, "o2mon_side_timers_passes_2",
             "[TRACED] u16: Passes counted in 0x068E7E o2mon_side_timers; back to 0 when its condition ends. "
-            + "No direct reader found. Written by 0x068E7E, 0x068F62. (item 883) Trace: "
+            + "Read by 0x068E7E through a pointer. Written by 0x068E7E, 0x068F62. (item 883) Trace: "
             + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF9486L, "swing_wait_after_step",
             "[TRACED] u16: Passes left to wait after a step of the closed loop. Both waits are 0. Written by "
             + "0x067136. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9488L, "front_o2_test_square_wave_passes",
-            "[UNVERIFIED] u16: Passes counted in 0x069A56 front_o2_test_square_wave; back to 0 when its condition "
-            + "ends. No direct reader found. Written by 0x069A56. (item 883) Trace: "
+            "[TRACED] u16: Passes counted in 0x069A56 front_o2_test_square_wave; back to 0 when its condition "
+            + "ends. Read by 0x069A56 through a pointer. Written by 0x069A56. (item 883) Trace: "
             + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF948AL, "o2test_mean_flow_rpm_a_passes",
-            "[UNVERIFIED] u16: Passes counted in 0x069EDE o2test_mean_flow_rpm_a; back to 0 when its condition "
-            + "ends. No direct reader found. Written by 0x069EDE. (item 883) Trace: "
+            "[TRACED] u16: Passes counted in 0x069EDE o2test_mean_flow_rpm_a; back to 0 when its condition "
+            + "ends. Read by 0x069EDE through a pointer. Written by 0x069EDE. (item 883) Trace: "
             + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF948CL, "o2test_mean_flow_rpm_a_value_9",
             "[TRACED] u16: Worked out in 0x069EDE o2test_mean_flow_rpm_a. No direct reader found. Written by "
             + "0x069EDE. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF948EL, "o2test_mean_flow_rpm_b_passes",
-            "[UNVERIFIED] u16: Passes counted in 0x06A0B0 o2test_mean_flow_rpm_b; back to 0 when its condition "
-            + "ends. No direct reader found. Written by 0x06A0B0. (item 883) Trace: "
+            "[TRACED] u16: Passes counted in 0x06A0B0 o2test_mean_flow_rpm_b; back to 0 when its condition "
+            + "ends. Read by 0x06A0B0 through a pointer. Written by 0x06A0B0. (item 883) Trace: "
             + "front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
         count += labelComment(0xFFFF9490L, "o2test_mean_flow_rpm_b_value_9",
-            "[UNVERIFIED] u16: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. No direct reader found. Written by "
-            + "0x06A0B0. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections item 883).");
+            "[TRACED] u16: Worked out in 0x06A0B0 o2test_mean_flow_rpm_b. Read by 0x06A0B0 through a pointer. "
+            + "Written by 0x06A0B0. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections "
+            + "item 883).");
         count += labelComment(0xFFFF9492L, "front_delay_a_table",
             "[TRACED] u16: Amount added to the measured delay, one direction, by air flow and rpm: table "
             + "0x0ABED0, 0 to 21 passes of 8 ms. Written by 0x067136. (item 824) Trace: "
@@ -61026,9 +61041,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Lowest rpm while the cam rest position is learned. Starts at 10000. Written by "
             + "0x06E79C. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
         count += labelComment(0xFFFF9658L, "cam_rest_angle_corrected_value",
-            "[TRACED] f32: Worked out in 0x06E876 cam_rest_angle_corrected. No direct reader found. Written "
-            + "by 0x06E876. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections item "
-            + "883).");
+            "[TRACED] f32: Worked out in 0x06E876 cam_rest_angle_corrected. Read by 0x06E876 through a "
+            + "pointer. Written by 0x06E876. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt "
+            + "(corrections item 883).");
         count += labelComment(0xFFFF965CL, "cam_rest_angle_corrected_value_2",
             "[TRACED] f32: Worked out in 0x06E876 cam_rest_angle_corrected. = smooth([9658], [965C], 0.5 "
             + "(0x0C54FC cam_rest_angle_corrected_smoothing)). Test: /it - ([24E8] * 0.00274658 + 0)/ > 8.5 "
@@ -62234,9 +62249,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = the rear sensor falls fast enough: no correction. Written by 0x0734E6. (item "
             + "824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
         count += labelComment(0xFFFF98F4L, "misfire_mark_cylinder_flag",
-            "[TRACED] u8: 1 or 0, set in 0x076032 misfire_mark_cylinder. No direct reader found. Written by "
-            + "0x074A54, 0x076032. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt (corrections "
-            + "item 883).");
+            "[TRACED] u8: 1 or 0, set in 0x076032 misfire_mark_cylinder. Read by 0x074A54 through a pointer. "
+            + "Written by 0x074A54, 0x076032. (item 883) Trace: front_sensor_catalyst_last_cells_trace.txt "
+            + "(corrections item 883).");
         count += labelComment(0xFFFF98F6L, "misfire_mon_chain_ran",
             "[TRACED] byte; 1 when the caller ran the chain this call, else 0; read by 0x04AED4 / 0x04AF12. "
             + "Trace: fn_077FA0_trace.txt (corrections item 125).");
@@ -63420,8 +63435,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = the last driving window passed. Both 1 clear P219A. Written by 0x07D400. (item "
             + "825) Trace: cylinder_throttle_inner_cells_trace.txt (corrections item 825).");
         count += labelComment(0xFFFFA294L, "rec159_window_decide_value",
-            "[TRACED] u8: Worked out in 0x07DC88 rec159_window_decide. No direct reader found. Written by "
-            + "0x07DC88. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
+            "[TRACED] u8: Worked out in 0x07DC88 rec159_window_decide. Read by 0x07DC88 through a pointer. "
+            + "Written by 0x07DC88. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item "
+            + "884).");
         count += labelComment(0xFFFFA295L, "p219a_similar_now",
             "[TRACED] u8: 1 = conditions like those of the kept failure. (item 343) Trace: "
             + "cylinder_mixture_gate_trace.txt (corrections item 343).");
@@ -63818,8 +63834,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "0x0808C2. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFFA3ACL, "p0137_airflow_pass_passes",
             "[TRACED] u16: Passes counted in 0x080852 p0137_airflow_pass_count; back to 0 when its condition "
-            + "ends. No direct reader found. Written by 0x080852, 0x0808C2. (item 884) Trace: "
-            + "rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
+            + "ends. Read by 0x080852, 0x0808C2 through a pointer. Written by 0x080852, 0x0808C2. (item 884) "
+            + "Trace: rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
         count += labelComment(0xFFFFA3AEL, "rear_o2_enable_bits",
             "[TRACED] Byte: bit 7 / bit 3 rear-O2 monitor enables, written by 0x08054A. Trace: "
             + "misfire_signal_writer_trace.txt (corrections item 143).");
@@ -64172,8 +64188,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 or 0, set in 0x08340C rear_fall_time. No direct reader found. Written by "
             + "0x08340C. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
         count += labelComment(0xFFFFA497L, "rear_fall_arm_flag",
-            "[UNVERIFIED] u8: 1 or 0, set in 0x08356C rear_fall_arm. No direct reader found. Written by 0x08356C. "
-            + "(item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
+            "[TRACED] u8: 1 or 0, set in 0x08356C rear_fall_arm. Read by 0x08356C through a pointer. Written "
+            + "by 0x08356C. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
         count += labelComment(0xFFFFA498L, "rear_fall_pass_flag",
             "[TRACED] u8 1 = P013A passed. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
             + "329).");
@@ -64270,8 +64286,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 result byte of the rear O2 rising test. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
         count += labelComment(0xFFFFA4D5L, "rear_rise_steady_value",
-            "[UNVERIFIED] u8: Worked out in 0x083F8E rear_rise_steady. No direct reader found. Written by "
-            + "0x083F8E. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
+            "[TRACED] u8: Worked out in 0x083F8E rear_rise_steady. Read by 0x083F48 through a pointer. "
+            + "Written by 0x083F8E. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item "
+            + "884).");
         count += labelComment(0xFFFFA4D6L, "rear_rise_allowed_value",
             "[UNVERIFIED] u8: Worked out in 0x083ADC rear_rise_allowed. Test: it = 1. Written by 0x083ADC. (item "
             + "884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
@@ -64279,8 +64296,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 or 0, set in 0x083C70 rear_rise_time. No direct reader found. Written by "
             + "0x083C70. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
         count += labelComment(0xFFFFA4D8L, "rear_rise_arm_flag",
-            "[UNVERIFIED] u8: 1 or 0, set in 0x083EC0 rear_rise_arm. No direct reader found. Written by 0x083EC0. "
-            + "(item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
+            "[TRACED] u8: 1 or 0, set in 0x083EC0 rear_rise_arm. Read by 0x083EC0, 0x083F48 through a "
+            + "pointer. Written by 0x083EC0. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt "
+            + "(corrections item 884).");
         count += labelComment(0xFFFFA4D9L, "rear_rise_pass_flag",
             "[TRACED] u8 1 = P013B passed. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
             + "329).");
@@ -64383,10 +64401,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] u8: 1 or 0, set in 0x08447A rear_stuck_rich_arm. Test: it = 1. Written by 0x08447A. "
             + "(item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
         count += labelComment(0xFFFFA50DL, "rear_stuck_rich_count_flag",
-            "[UNVERIFIED] u8: 1 or 0, set in 0x0846BE rear_stuck_rich_count. No direct reader found. Written by "
-            + "0x0846BE. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
+            "[TRACED] u8: 1 or 0, set in 0x0846BE rear_stuck_rich_count. Read by 0x08477C through a pointer. "
+            + "Written by 0x0846BE. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item "
+            + "884).");
         count += labelComment(0xFFFFA50EL, "rear_stuck_rich_fall_seen_flag",
-            "[UNVERIFIED] u8: 1 or 0, set in 0x08477C rear_stuck_rich_fall_seen. No direct reader found. Written "
+            "[TRACED] u8: 1 or 0, set in 0x08477C rear_stuck_rich_fall_seen. No direct reader found. Written "
             + "by 0x08477C. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
         count += labelComment(0xFFFFA50FL, "rear_cut_test_failed_run",
             "[TRACED] u8: 1 = the P013E test ended with a fail in this drive. (item 847) Trace: "
@@ -66028,12 +66047,13 @@ public class ImportAE5L600L extends GhidraScript {
             + "cam_missing_count_step_down). Written by 0x090156. (item 884) Trace: "
             + "rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
         count += labelComment(0xFFFFABE6L, "cam_missing_running_count_value_2",
-            "[TRACED] u8: Worked out in 0x090156 cam_missing_running_count. No direct reader found. Written "
-            + "by 0x090156. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
+            "[TRACED] u8: Worked out in 0x090156 cam_missing_running_count. Read by 0x090156 through a "
+            + "pointer. Written by 0x090156. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt "
+            + "(corrections item 884).");
         count += labelComment(0xFFFFABE7L, "cam_missing_running_count_value_3",
-            "[TRACED] u8: Worked out in 0x090156 cam_missing_running_count. = [ABE6]. No direct reader found. "
-            + "Written by 0x090156. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item "
-            + "884).");
+            "[TRACED] u8: Worked out in 0x090156 cam_missing_running_count. = [ABE6]. Read by 0x090156 "
+            + "through a pointer. Written by 0x090156. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt "
+            + "(corrections item 884).");
         count += labelComment(0xFFFFABE8L, "cam_missing_running_count_value_4",
             "[TRACED] u8: Worked out in 0x090156 cam_missing_running_count. = [ABE7]. No direct reader found. "
             + "Written by 0x090156. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item "
@@ -66137,8 +66157,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: Drives with the cam 1 test finished / drives counted, 8192 = 1. 65535 = none yet. "
             + "(item 846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
         count += labelComment(0xFFFFAC1CL, "cam_monitor_ratio_count_flag",
-            "[TRACED] u8: 1 or 0, set in 0x090EF2 cam_monitor_ratio_count. No direct reader found. Written by "
-            + "0x090EF2. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
+            "[TRACED] u8: 1 or 0, set in 0x090EF2 cam_monitor_ratio_count. Read by 0x090EF2 through a "
+            + "pointer. Written by 0x090EF2. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt "
+            + "(corrections item 884).");
         count += labelComment(0xFFFFAC1DL, "cam_monitor_ratio_count_flag_2",
             "[TRACED] u8: 1 or 0, set in 0x090EF2 cam_monitor_ratio_count. No direct reader found. Written by "
             + "0x090EF2. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
@@ -66764,9 +66785,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = 600 s running, 300 s above 40 km/h, one 30 s idle. (item 373) Trace: "
             + "failed_test_report_trace.txt (corrections item 373).");
         count += labelComment(0xFFFFAF40L, "permanent_codes_update_value",
-            "[TRACED] u16: Worked out in 0x0A1200 permanent_codes_update. = [7204]. No direct reader found. "
-            + "Written by 0x0A1200. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item "
-            + "884).");
+            "[TRACED] u16: Worked out in 0x0A1200 permanent_codes_update. = [7204]. Read by 0x099AB8 through "
+            + "a pointer. Written by 0x0A1200. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt "
+            + "(corrections item 884).");
         count += labelComment(0xFFFFAF48L, "full_drive_running_passes",
             "[TRACED] u16: Passes with the engine running; 586 = 600 s. Written by 0x09E96C, 0x09F0BC. (item "
             + "832) Trace: late_driver_helper_cells_trace.txt (corrections item 832).");
@@ -67343,8 +67364,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Number of pending codes in the answer. Written by 0x0994D8. (item 829) Trace: "
             + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
         count += labelComment(0xFFFFB234L, "pending_codes_list_value",
-            "[TRACED] u8: Worked out in 0x099590 pending_codes_list. No direct reader found. Written by "
-            + "0x099590. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item 884).");
+            "[TRACED] u8: Worked out in 0x099590 pending_codes_list. Read by 0x099590 through a pointer. "
+            + "Written by 0x099590. (item 884) Trace: rear_sensor_cam_last_cells_trace.txt (corrections item "
+            + "884).");
         count += labelComment(0xFFFFB290L, "obd_length_forced_test",
             "[TRACED] u16: Length of the answer, bytes (forced test). Written by 0x099630, 0x0996BA. (item "
             + "829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");

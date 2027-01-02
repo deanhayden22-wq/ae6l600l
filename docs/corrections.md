@@ -16638,3 +16638,17 @@ Trace: `disassembly/analysis/labels_two_lines_trace.txt`. Emulation: `scripts/tr
 - **Neither was exact:** `[94B4]` compares two closed loop model values, `[950C]` and `[9510]`. Which physical side it stands for is open.
 - **When merging:** the trace lists all 72 with both names.
 - **Lever:** none.
+
+---
+
+## 898. 81 of 157 RAM cells "without a reader" are read through a pointer; their labels name the reader now (row 699)
+
+Trace: `disassembly/analysis/readers_through_pointers_trace.txt`. Emulation: `scripts/trace/emu_readers_through_pointers.py` (3 checks, all PASS).
+
+**81 of 157 cells "without a reader" do have one.** The older search only saw fixed addresses. Now every routine was run on random states and each read recorded.
+
+- **Changed:** these labels name the reader ("Read by ... through a pointer").
+- **Not certain (22):** read with another width or through an index, which random states can push past the end of an array. Left as they were.
+- **Not read in any run (54):** probably for the scan tool or for nothing. Not proven.
+- **Tool:** `scripts/trace/cell_readers.py 0xFFFF....` lists the readers of any cell. Use it before calling a cell unused.
+- **Lever:** none.

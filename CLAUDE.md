@@ -564,6 +564,7 @@ wrong answer. Import them; do not re-derive.
 | `scripts/mapping/sync_decoded_labels.py` | Apply `disassembly/maps/decoded_labels.json` (labels a byte-level trace settled) to `ImportAE5L600L.java` as one managed block placed last (so primary); removes every older statement at those addresses and adds contradicted names to `RetireStaleLabels.java`. Idempotent. Item 107. |
 | `scripts/mapping/table_triage.py` | Triage every ROM descriptor no definition names: geometry, cell type, scale, data range, flat?, axis names where an axis is shared with a defined table, consumers, RAM context, subsystem hint. `--live` drops flat and diagnostic. **947 unnamed → 73 worth looking at.** Built 2026-08-19; see `docs/analysis-plan.md`. |
 | `scripts/mapping/old_name.py` | What is an old label name called today? Also finds label comments that quote a retired name (item 887). |
+| `scripts/trace/cell_readers.py` | Who READS a RAM cell, also through a pointer or a table of addresses (every routine run, reads recorded). Use it before calling a cell unused (item 898). |
 | `scripts/find_label.py` | **Find an address by words** (`fuel pump duty`), what an address is, and `--log` prints the logcfg lines with the stored width (item 892). |
 | `scripts/trace/ram_forms.py` | The form of every RAM cell measured from the stores: byte, 16 bit, float, value with its inverse (item 889). |
 | `scripts/mapping/find_writers.py` | Find every WRITE to a RAM address. Handles direct, displacement, indexed `@(r0,Rn)` and GBR-relative forms, and tracks `r0` through `add`/`extu`. |
