@@ -77971,22 +77971,22 @@
   {
    "address": "0xFFFF2248",
    "kind": "ram",
-   "name": "at_024ED8_work_2248",
-   "comment": "u16: worked out in the writer. Written by 0x024D7C, 0x024DE4, 0x024E7C and 1 more; used only there. Trace undefined_numbers_sensors_trace.txt: \"CONTRACT   [68B4] = 1 when the engine has stood for 625 passes or [2248] is 1; clears [2248].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_024ED8_work_2248"
+   "name": "atm_est_take_manifold_once",
+   "comment": "u8 pair: Kept: 1 = take the manifold sensor as outside pressure at the next pass; then 0 again. Written by 0x024D7C, 0x024DE4, 0x024E7C and 1 more. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "atm_est_take_manifold_once"
   },
   {
    "address": "0xFFFF2278",
    "kind": "ram",
-   "name": "hard_stop_record_work_2278",
-   "comment": "32 bit: worked out in the writer. Written by 0x025C2C, 0x025D4A; used only there. Trace distance_counter_trace.txt: \"SO THE HARD-STOP RECORD (item 250) CARRIES A MILEAGE: [2278] = the ECU's distance at the recorded stop.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hard_stop_record_work_2278"
+   "name": "hard_stop_distance",
+   "comment": "u16 pair: Kept: distance count [3140] (2 km each) at the last hard stop. Written by 0x025C2C, 0x025D4A. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "hard_stop_distance"
   },
   {
    "address": "0xFFFF2338",
@@ -78011,12 +78011,12 @@
   {
    "address": "0xFFFF233E",
    "kind": "ram",
-   "name": "adc_self_test_start_work_233E",
-   "comment": "u8: worked out in the writer. Written by 0x027C20; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "adc_self_test_start_work_233E"
+   "name": "adc_averages_valid",
+   "comment": "u8: Kept: 255 = the averages from [2340] on are valid. Anything else clears them. Written by 0x027C20. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "adc_averages_valid"
   },
   {
    "address": "0xFFFF2350",
@@ -78111,22 +78111,22 @@
   {
    "address": "0xFFFF3144",
    "kind": "ram",
-   "name": "odometer_copies_load_work_3144",
-   "comment": "u16: the store was not reached in the runs. Written by 0x02D398, 0x02D45A, 0x02D67E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "odometer_copies_load_work_3144"
+   "name": "odometer_2km_copy_2",
+   "comment": "u16: Distance count, second copy. At a start two equal copies of three win; three different ones give 0. Written by 0x02D398, 0x02D45A, 0x02D67E. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "odometer_2km_copy_2"
   },
   {
    "address": "0xFFFF3148",
    "kind": "ram",
-   "name": "odometer_copies_load_work_3148",
-   "comment": "u16: the store was not reached in the runs. Written by 0x02D398, 0x02D45A, 0x02D67E; used only there. Trace flags_415C_36BE_trace.txt: \"0x02D398: words [3140] [3144] [3148] = external words 0x033 0x034 0x035, the odd one overwritten by\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "odometer_copies_load_work_3148"
+   "name": "odometer_2km_copy_3",
+   "comment": "u16: Distance count, third copy. Written by 0x02D398, 0x02D45A, 0x02D67E. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "odometer_2km_copy_3"
   },
   {
    "address": "0xFFFF3150",
@@ -86361,12 +86361,12 @@
   {
    "address": "0xFFFF6828",
    "kind": "ram",
-   "name": "gear_steady_update_work_6828",
-   "comment": "u16: worked out in the writer. Written by 0x024024, 0x0240C8; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gear_steady_update_work_6828"
+   "name": "gear_estimate_same_passes",
+   "comment": "u16: Passes the gear estimate [6811] has not changed. 31 in gear make it the steady gear. Written by 0x024024, 0x0240C8. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "gear_estimate_same_passes"
   },
   {
    "address": "0xFFFF682A",
@@ -86431,592 +86431,592 @@
   {
    "address": "0xFFFF683E",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_683E",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_683E"
+   "name": "log_throttle_plate",
+   "comment": "u16: Log block: [62DC] packed, value = raw x 0.00190735. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_throttle_plate"
   },
   {
    "address": "0xFFFF6840",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6840",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6840"
+   "name": "log_coolant",
+   "comment": "u16: Log block: [6350] packed, value = raw x 0.00244141 - 40. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_coolant"
   },
   {
    "address": "0xFFFF6842",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6842",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6842"
+   "name": "log_maf",
+   "comment": "u16: Log block: [63C4] packed, value = raw x 0.00457764. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_maf"
   },
   {
    "address": "0xFFFF6844",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6844",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6844"
+   "name": "log_front_lambda",
+   "comment": "u16: Log block: [653C] packed, value = raw x 0.00012207. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_front_lambda"
   },
   {
    "address": "0xFFFF6846",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6846",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6846"
+   "name": "log_air_pump_pressure",
+   "comment": "u16: Log block: [6570] packed, value = raw x 1. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_air_pump_pressure"
   },
   {
    "address": "0xFFFF6848",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6848",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6848"
+   "name": "log_rpm",
+   "comment": "u16: Log block: [6624] packed, value = raw x 0.195312. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_rpm"
   },
   {
    "address": "0xFFFF684A",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_684A",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_684A"
+   "name": "log_rpm_change",
+   "comment": "u16: Log block: [6634] packed, value = raw x 0.195312 - 6400. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_rpm_change"
   },
   {
    "address": "0xFFFF684C",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_684C",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_684C"
+   "name": "log_outside_pressure",
+   "comment": "u16: Log block: [6898] packed, value = raw x 1. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_outside_pressure"
   },
   {
    "address": "0xFFFF684E",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_684E",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_684E"
+   "name": "log_injector_time_cyl1",
+   "comment": "u16: Log block: [7D94] packed, value = raw x 4. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_injector_time_cyl1"
   },
   {
    "address": "0xFFFF6850",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6850",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6850"
+   "name": "log_injector_time_slot1",
+   "comment": "u16: Log block: [7D98] packed, value = raw x 4. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_injector_time_slot1"
   },
   {
    "address": "0xFFFF6852",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6852",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. Trace ffb_residual_trace.txt: \"fldi0 at 0243D0, so [6852] = round([730C]*2048)); C19 (and +15.92 cold, P10); C29 (036CD6-036CE0; 188 =\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6852"
+   "name": "log_ffb",
+   "comment": "u16: Log block: [730C] packed, value = raw x 0.000488281. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_ffb"
   },
   {
    "address": "0xFFFF6854",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6854",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6854"
+   "name": "log_transient_fuel",
+   "comment": "u16: Log block: [73B4] packed, value = raw x 0.000488281 - 16. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_transient_fuel"
   },
   {
    "address": "0xFFFF6856",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6856",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6856"
+   "name": "log_afc",
+   "comment": "u16: Log block: [76D4] packed, value = raw x 0.00012207. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_afc"
   },
   {
    "address": "0xFFFF6858",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6858",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. Trace hole9_identity_trace.txt: \"0x0243B6  u16 [6858] = round([77C8] * 8192), one item of a packed export block (GBR 0xFFFF683C).\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6858"
+   "name": "log_lambda_target",
+   "comment": "u16: Log block: [77C8] packed, value = raw x 0.00012207. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_lambda_target"
   },
   {
    "address": "0xFFFF685A",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_685A",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_685A"
+   "name": "log_afl",
+   "comment": "u16: Log block: [7878] packed, value = raw x 0.000488281 - 0.5. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_afl"
   },
   {
    "address": "0xFFFF685C",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_685C",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_685C"
+   "name": "log_lambda_target_trim",
+   "comment": "u16: Log block: [7904] packed, value = raw x 1.52588e-05 - 0.5. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_lambda_target_trim"
   },
   {
    "address": "0xFFFF685E",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_685E",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_685E"
+   "name": "log_rear_trim_centre",
+   "comment": "u16: Log block: [318C] packed, value = raw x 1.52588e-05 - 0.5. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_rear_trim_centre"
   },
   {
    "address": "0xFFFF6860",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6860",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6860"
+   "name": "log_open_loop_enrichment",
+   "comment": "u16: Log block: [798C] packed, value = raw x 3.05176e-05. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_open_loop_enrichment"
   },
   {
    "address": "0xFFFF6862",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6862",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6862"
+   "name": "log_exhaust_temp",
+   "comment": "u16: Log block: [79A4] packed, value = raw x 1. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_exhaust_temp"
   },
   {
    "address": "0xFFFF6864",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6864",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6864"
+   "name": "log_exhaust_temp_slow",
+   "comment": "u16: Log block: [79A8] packed, value = raw x 1. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_exhaust_temp_slow"
   },
   {
    "address": "0xFFFF6866",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6866",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6866"
+   "name": "log_rich_target_fuel",
+   "comment": "u16: Log block: [7BA8] packed, value = raw x 3.05176e-05. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_rich_target_fuel"
   },
   {
    "address": "0xFFFF6868",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6868",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6868"
+   "name": "log_idle_air_plate",
+   "comment": "u16: Log block: [8798] packed, value = raw x 0.00190735. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_idle_air_plate"
   },
   {
    "address": "0xFFFF686A",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_686A",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_686A"
+   "name": "log_idle_target",
+   "comment": "u16: Log block: [895C] packed, value = raw x 0.195312. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_idle_target"
   },
   {
    "address": "0xFFFF686C",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_686C",
-   "comment": "u16: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_686C"
+   "name": "log_target_boost",
+   "comment": "u16: Log block: [5CA8] packed, value = raw x 1. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_target_boost"
   },
   {
    "address": "0xFFFF686E",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_686E",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_686E"
+   "name": "log_battery",
+   "comment": "u8: Log block: [4130] packed, value = raw x 0.1. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_battery"
   },
   {
    "address": "0xFFFF686F",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_686F",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_686F"
+   "name": "log_rear_sensor",
+   "comment": "u8: Log block: [43FC] packed, value = raw x 0.00488281. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_rear_sensor"
   },
   {
    "address": "0xFFFF6870",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6870",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6870"
+   "name": "log_iat",
+   "comment": "u8: Log block: [6364] packed, value = raw x 0.625 - 40. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_iat"
   },
   {
    "address": "0xFFFF6871",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6871",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6871"
+   "name": "log_load",
+   "comment": "u8: Log block: [63F8] packed, value = raw x 0.015625. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_load"
   },
   {
    "address": "0xFFFF6872",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6872",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6872"
+   "name": "log_tumble_sensor_1",
+   "comment": "u8: Log block: [6460] packed, value = raw x 0.488281. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_tumble_sensor_1"
   },
   {
    "address": "0xFFFF6873",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6873",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6873"
+   "name": "log_tumble_sensor_2",
+   "comment": "u8: Log block: [6464] packed, value = raw x 0.488281. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_tumble_sensor_2"
   },
   {
    "address": "0xFFFF6874",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6874",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6874"
+   "name": "log_pedal",
+   "comment": "u8: Log block: [64D8] packed, value = raw x 0.392157. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_pedal"
   },
   {
    "address": "0xFFFF6875",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6875",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6875"
+   "name": "log_speed",
+   "comment": "u8: Log block: [65FC] packed, value = raw x 1. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_speed"
   },
   {
    "address": "0xFFFF6876",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6876",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6876"
+   "name": "log_coldest_temp",
+   "comment": "u8: Log block: [682C] packed, value = raw x 0.625 - 40. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_coldest_temp"
   },
   {
    "address": "0xFFFF6877",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6877",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6877"
+   "name": "log_vapour_fuel",
+   "comment": "u8: Log block: [7D68] packed, value = raw x 0.00195312. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_vapour_fuel"
   },
   {
    "address": "0xFFFF6878",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6878",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6878"
+   "name": "log_timing_slot0",
+   "comment": "u8: Log block: [7E90] packed, value = raw x 0.351562 - 20. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_timing_slot0"
   },
   {
    "address": "0xFFFF6879",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6879",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6879"
+   "name": "log_timing_slot1",
+   "comment": "u8: Log block: [7E94] packed, value = raw x 0.351562 - 20. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_timing_slot1"
   },
   {
    "address": "0xFFFF687A",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_687A",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_687A"
+   "name": "log_cold_start_retard",
+   "comment": "u8: Log block: [7FBC] packed, value = raw x 0.351562. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_cold_start_retard"
   },
   {
    "address": "0xFFFF687B",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_687B",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_687B"
+   "name": "log_fbkc",
+   "comment": "u8: Log block: [81F0] packed, value = raw x 0.351562 - 45. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_fbkc"
   },
   {
    "address": "0xFFFF687C",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_687C",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_687C"
+   "name": "log_knock_advance_max",
+   "comment": "u8: Log block: [8258] packed, value = raw x 0.351562. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_knock_advance_max"
   },
   {
    "address": "0xFFFF687D",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_687D",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_687D"
+   "name": "log_iam",
+   "comment": "u8: Log block: [3234] packed, value = raw x 0.0625. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_iam"
   },
   {
    "address": "0xFFFF687E",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_687E",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_687E"
+   "name": "log_flkc",
+   "comment": "u8: Log block: [828C] packed, value = raw x 0.351562 - 45. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_flkc"
   },
   {
    "address": "0xFFFF687F",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_687F",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_687F"
+   "name": "log_request_as_pedal",
+   "comment": "u8: Log block: [8584] packed, value = raw x 0.392157. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_request_as_pedal"
   },
   {
    "address": "0xFFFF6881",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6881",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6881"
+   "name": "log_idle_air_demand",
+   "comment": "u8: Log block: [87A0] packed, value = raw x 0.390625. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_idle_air_demand"
   },
   {
    "address": "0xFFFF6882",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6882",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6882"
+   "name": "log_idle_air_base",
+   "comment": "u8: Log block: [87E8] packed, value = raw x 0.195312. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_idle_air_base"
   },
   {
    "address": "0xFFFF6883",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6883",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6883"
+   "name": "log_idle_air_feedback",
+   "comment": "u8: Log block: [8998] packed, value = raw x 0.195312 - 25. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_idle_air_feedback"
   },
   {
    "address": "0xFFFF6884",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6884",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6884"
+   "name": "log_idle_air_learned",
+   "comment": "u8: Log block: [8A14] packed, value = raw x 0.195312 - 25. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_idle_air_learned"
   },
   {
    "address": "0xFFFF6885",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6885",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6885"
+   "name": "log_idle_air_8A50",
+   "comment": "u8: Log block: [8A50] packed, value = raw x 0.195312. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_idle_air_8A50"
   },
   {
    "address": "0xFFFF6886",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6886",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6886"
+   "name": "log_idle_air_learned_kept",
+   "comment": "u8: Log block: [345C] packed, value = raw x 0.195312 - 25. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_idle_air_learned_kept"
   },
   {
    "address": "0xFFFF6887",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6887",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6887"
+   "name": "log_wastegate_limit",
+   "comment": "u8: Log block: [5CC4] packed, value = raw x 0.392157. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_wastegate_limit"
   },
   {
    "address": "0xFFFF6888",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_6888",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_6888"
+   "name": "log_wastegate_duty",
+   "comment": "u8: Log block: [5C98] packed, value = raw x 0.392157. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_wastegate_duty"
   },
   {
    "address": "0xFFFF688D",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_688D",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_688D"
+   "name": "log_purge_valve",
+   "comment": "u8: Log block: [69F0] packed, value = raw x 0.00392157. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_purge_valve"
   },
   {
    "address": "0xFFFF688E",
    "kind": "ram",
-   "name": "snapshot_pack_numbers_work_688E",
-   "comment": "u8: worked out in the writer. Written by 0x0243B6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "snapshot_pack_numbers_work_688E"
+   "name": "log_purge_flow",
+   "comment": "u8: Log block: [69FC] packed, value = raw x 0.00392157. Fresh every 64 ms; cleared by a reset. Written by 0x0243B6. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_purge_flow"
   },
   {
    "address": "0xFFFF688F",
    "kind": "ram",
-   "name": "at_0243B6_then_02487C_work_688F",
-   "comment": "u8: worked out in the writer. Written by 0x0243AC, 0x02487C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0243B6_then_02487C_work_688F"
+   "name": "log_flags_1",
+   "comment": "u8: Log block, flag byte. Bits: 0 ignition on, 1 crank request, 2 neutral, 3 pedal released, 4 stop light, 5 clutch, 6 SI-DRIVE mode. Written by 0x0243AC, 0x02487C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_flags_1"
   },
   {
    "address": "0xFFFF6890",
    "kind": "ram",
-   "name": "at_0243B6_then_02487C_work_6890",
-   "comment": "u8: worked out in the writer. Written by 0x0243AC, 0x02487C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0243B6_then_02487C_work_6890"
+   "name": "log_flags_2",
+   "comment": "u8: Log block, flag byte. Bits: 0 A/C on, 1 power steering, 2 wiper, 4 cruise maps asked, 5 purge allowed. Written by 0x0243AC, 0x02487C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_flags_2"
   },
   {
    "address": "0xFFFF6891",
    "kind": "ram",
-   "name": "at_0243B6_then_02487C_work_6891",
-   "comment": "u8: worked out in the writer. Written by 0x0243AC, 0x02487C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0243B6_then_02487C_work_6891"
+   "name": "log_flags_3",
+   "comment": "u8: Log block, flag byte. Bits: 0 wiper, 1 A/C on, 2 A/C pressure switch, 3 lights, 4 blower, 5 rear defogger, 7 air pump on. Written by 0x0243AC, 0x02487C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_flags_3"
   },
   {
    "address": "0xFFFF6892",
    "kind": "ram",
-   "name": "at_0243B6_then_02487C_work_6892",
-   "comment": "u8: worked out in the writer. Written by 0x0243AC, 0x02487C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0243B6_then_02487C_work_6892"
+   "name": "log_flags_4",
+   "comment": "u8: Log block, flag byte. Bits: 0 plate open wide for its air flow, 1 rpm step, 2 rich target limit, 3 wastegate cap latch, 4 rpm filter mode. Written by 0x0243AC, 0x02487C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_flags_4"
   },
   {
    "address": "0xFFFF6893",
    "kind": "ram",
-   "name": "at_0243B6_then_02487C_work_6893",
-   "comment": "u8: worked out in the writer. Written by 0x0243AC, 0x02487C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0243B6_then_02487C_work_6893"
+   "name": "log_flags_5",
+   "comment": "u8: Log block, flag byte. Bits: 0 knock sensor code, 1 knock flag, 2 FBKC slow return, 3 FBKC rpm window, 5 FBKC acting, 6 FBKC step allowed. Written by 0x0243AC, 0x02487C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_flags_5"
   },
   {
    "address": "0xFFFF6894",
    "kind": "ram",
-   "name": "at_0243B6_then_02487C_work_6894",
-   "comment": "u8: worked out in the writer. Written by 0x0243AC, 0x02487C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0243B6_then_02487C_work_6894"
+   "name": "log_flags_6",
+   "comment": "u8: Log block, flag byte. Bits: 0 [3244] bit 0, 1 IAM window, 2 FLKC window, 4 FLKC waiting, 5 FLKC stepped, 6 IAM learning, 7 [3244] bit 2. Written by 0x0243AC, 0x02487C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_flags_6"
   },
   {
    "address": "0xFFFF6895",
    "kind": "ram",
-   "name": "at_0243B6_then_02487C_work_6895",
-   "comment": "u8: worked out in the writer. Written by 0x0243AC, 0x02487C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0243B6_then_02487C_work_6895"
+   "name": "log_flags_7",
+   "comment": "u8: Log block, flag byte. Bits: 0 IAM has stepped, 1 last IAM step up, 2 IAM stepped now, 3 many FLKC cells high. Written by 0x0243AC, 0x02487C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "log_flags_7"
   },
   {
    "address": "0xFFFF689C",
@@ -87111,52 +87111,52 @@
   {
    "address": "0xFFFF68BA",
    "kind": "ram",
-   "name": "atm_estimate_coasting_work_68BA",
-   "comment": "u16: worked out in the writer. Written by 0x0250FC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "atm_estimate_coasting_work_68BA"
+   "name": "coasting_speed_last",
+   "comment": "u16: Speed of the last pass, whole km/h. Written by 0x0250FC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "coasting_speed_last"
   },
   {
    "address": "0xFFFF68BC",
    "kind": "ram",
-   "name": "outside_pressure_stopped_work_68BC",
-   "comment": "u16: worked out in the writer. Written by 0x024E7C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "outside_pressure_stopped_work_68BC"
+   "name": "engine_stopped_passes_68BC",
+   "comment": "u16: Passes the engine has stood still. 625 (10 s) let the manifold sensor give the outside pressure. Written by 0x024E7C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "engine_stopped_passes_68BC"
   },
   {
    "address": "0xFFFF68BE",
    "kind": "ram",
-   "name": "outside_pressure_flag_68B7_work_68BE",
-   "comment": "u16: worked out in the writer. Written by 0x0250AA; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "outside_pressure_flag_68B7_work_68BE"
+   "name": "overrun_cut_passes_68BE",
+   "comment": "u16: Passes of full overrun fuel cut. 625 (10 s) set [68B7]. Written by 0x0250AA. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "overrun_cut_passes_68BE"
   },
   {
    "address": "0xFFFF68C0",
    "kind": "ram",
-   "name": "atm_estimate_coasting_work_68C0",
-   "comment": "u16: worked out in the writer. Written by 0x0250FC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "atm_estimate_coasting_work_68C0"
+   "name": "coasting_downhill_passes",
+   "comment": "u16: Passes of coasting in gear without losing speed. 188 (3 s) set [68B8]. Written by 0x0250FC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "coasting_downhill_passes"
   },
   {
    "address": "0xFFFF68C2",
    "kind": "ram",
-   "name": "atm_estimate_wide_open_work_68C2",
-   "comment": "u16: worked out in the writer. Written by 0x024EE8; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "atm_estimate_wide_open_work_68C2"
+   "name": "wide_open_passes",
+   "comment": "u16: Passes with the plate wide open and all else right. 63 (1 s) set [68B5]. Written by 0x024EE8. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "wide_open_passes"
   },
   {
    "address": "0xFFFF68C4",
@@ -87171,32 +87171,32 @@
   {
    "address": "0xFFFF68E0",
    "kind": "ram",
-   "name": "sai_flow_model_work_68E0",
-   "comment": "32 bit: worked out in the writer. Written by 0x025660; used only there. Trace iat_factor_68f4_trace.txt: \"[68E0] = 0x0AAF08([68D0])      0 .. 740 on 0 .. 200: a flow from a pressure rise\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "sai_flow_model_work_68E0"
+   "name": "air_pump_flow_from_table",
+   "comment": "f32: Pump air flow from table 0x0AAF08 by the pressure difference [68D0]. Written by 0x025660. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "air_pump_flow_from_table"
   },
   {
    "address": "0xFFFF68E8",
    "kind": "ram",
-   "name": "sai_pressure_rise_learn_work_68E8",
-   "comment": "u16: worked out in the writer. Written by 0x02538C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "sai_pressure_rise_learn_work_68E8"
+   "name": "air_pump_test_samples",
+   "comment": "u16: Samples taken in the air pump pressure test. 16 finish it. Written by 0x02538C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "air_pump_test_samples"
   },
   {
    "address": "0xFFFF68EA",
    "kind": "ram",
-   "name": "sai_pressure_rise_learn_work_68EA",
-   "comment": "u16: worked out in the writer. Written by 0x02538C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "sai_pressure_rise_learn_work_68EA"
+   "name": "air_pump_test_samples_mean",
+   "comment": "u16: The same count, used to work out the mean. Written by 0x02538C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "air_pump_test_samples_mean"
   },
   {
    "address": "0xFFFF68EC",
@@ -87231,32 +87231,32 @@
   {
    "address": "0xFFFF6900",
    "kind": "ram",
-   "name": "sai_pressure_rise_learn_work_6900",
-   "comment": "u16: worked out in the writer. Written by 0x02538C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "sai_pressure_rise_learn_work_6900"
+   "name": "air_pump_test_wait_first",
+   "comment": "u16: Passes before the samples, pressure rise never learned. 62. Written by 0x02538C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "air_pump_test_wait_first"
   },
   {
    "address": "0xFFFF6902",
    "kind": "ram",
-   "name": "sai_pressure_rise_learn_work_6902",
-   "comment": "u16: worked out in the writer. Written by 0x02538C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "sai_pressure_rise_learn_work_6902"
+   "name": "air_pump_test_wait_normal",
+   "comment": "u16: Passes before the samples, normal start. 62. Written by 0x02538C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "air_pump_test_wait_normal"
   },
   {
    "address": "0xFFFF6904",
    "kind": "ram",
-   "name": "sai_pressure_rise_learn_work_6904",
-   "comment": "u16: worked out in the writer. Written by 0x02538C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "sai_pressure_rise_learn_work_6904"
+   "name": "air_pump_test_wait_8E69",
+   "comment": "u16: Passes before the samples, start with [8E69] = 1. 15. Written by 0x02538C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "air_pump_test_wait_8E69"
   },
   {
    "address": "0xFFFF6906",
@@ -87281,22 +87281,22 @@
   {
    "address": "0xFFFF6909",
    "kind": "ram",
-   "name": "sai_cut_recent_flag_work_6909",
-   "comment": "u8: worked out in the writer. Written by 0x0252D4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "sai_cut_recent_flag_work_6909"
+   "name": "air_pump_rpm_over_11000",
+   "comment": "u8: 1 = rpm was over 11000, until under 10000. Never in practice. Written by 0x0252D4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "air_pump_rpm_over_11000"
   },
   {
    "address": "0xFFFF690A",
    "kind": "ram",
-   "name": "sai_cut_recent_flag_work_690A",
-   "comment": "u8: worked out in the writer. Written by 0x0252D4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "sai_cut_recent_flag_work_690A"
+   "name": "air_pump_maf_negative",
+   "comment": "u8: 1 = air flow under 0. Never in practice. Written by 0x0252D4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "air_pump_maf_negative"
   },
   {
    "address": "0xFFFF690C",
@@ -87311,42 +87311,42 @@
   {
    "address": "0xFFFF6910",
    "kind": "ram",
-   "name": "intake_heat_soak_work_6910",
-   "comment": "32 bit: worked out in the writer. Written by 0x0259E0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "intake_heat_soak_work_6910"
+   "name": "intake_temp_smooth_change",
+   "comment": "f32: Change of the smoothed intake temperature in this pass, C. Written by 0x0259E0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "intake_temp_smooth_change"
   },
   {
    "address": "0xFFFF6914",
    "kind": "ram",
-   "name": "at_0259E0_then_025B28_work_6914",
-   "comment": "32 bit: worked out in the writer. Written by 0x0258D4, 0x025B28; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0259E0_then_025B28_work_6914"
+   "name": "intake_temp_less_heat",
+   "comment": "f32: Intake temperature less the heat [2260] picked up, C. Written by 0x0258D4, 0x025B28. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "intake_temp_less_heat"
   },
   {
    "address": "0xFFFF6918",
    "kind": "ram",
-   "name": "intake_heat_soak_work_6918",
-   "comment": "32 bit: worked out in the writer. Written by 0x0259E0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "intake_heat_soak_work_6918"
+   "name": "intake_heat_limit",
+   "comment": "f32: Most heat that may be booked: intake temperature less the coldest reading of this drive, C. Written by 0x0259E0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "intake_heat_limit"
   },
   {
    "address": "0xFFFF691C",
    "kind": "ram",
-   "name": "at_0258DE_work_691C",
-   "comment": "u16: worked out in the writer. Written by 0x025848, 0x0258D0, 0x0258DE; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0258DE_work_691C"
+   "name": "heat_soak_count",
+   "comment": "u16: Up to 1024 with the throttle closed or under 10 km/h, down while driving, 0 while cranking. 0 = heat driven away. Written by 0x025848, 0x0258D0, 0x0258DE. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "heat_soak_count"
   },
   {
    "address": "0xFFFF691E",
@@ -87361,32 +87361,32 @@
   {
    "address": "0xFFFF6920",
    "kind": "ram",
-   "name": "at_0259E0_then_025B28_work_6920",
-   "comment": "32 bit: worked out in the writer. Written by 0x0258D4, 0x025B28; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0259E0_then_025B28_work_6920"
+   "name": "outside_air_rise_step",
+   "comment": "f32: How much the outside air estimate may rise in a pass, table 0x0AAF28 by air flow. Written by 0x0258D4, 0x025B28. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "outside_air_rise_step"
   },
   {
    "address": "0xFFFF6924",
    "kind": "ram",
-   "name": "at_0258DE_work_6924",
-   "comment": "u16: worked out in the writer. Written by 0x0258D0, 0x0258DE; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0258DE_work_6924"
+   "name": "heat_soak_step_down",
+   "comment": "u16: How much [691C] goes down in a pass, table 0x0AAF1C by speed: 0 to 2. Written by 0x0258D0, 0x0258DE. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "heat_soak_step_down"
   },
   {
    "address": "0xFFFF6926",
    "kind": "ram",
-   "name": "at_025BA8_then_025978_work_6926",
-   "comment": "u8: worked out in the writer. Written by 0x025848, 0x0258C6, 0x025978; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_025BA8_then_025978_work_6926"
+   "name": "cranking_last_926",
+   "comment": "u8: 1 = cranking in the last pass. Its end starts the intake heat. Written by 0x025848, 0x0258C6, 0x025978. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cranking_last_926"
   },
   {
    "address": "0xFFFF6927",
@@ -87481,12 +87481,12 @@
   {
    "address": "0xFFFF6957",
    "kind": "ram",
-   "name": "hard_stop_record_work_6957",
-   "comment": "u8: worked out in the writer. Written by 0x025D4A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hard_stop_record_work_6957"
+   "name": "hard_stop_pedal_list",
+   "comment": "u8: Pedal, %, newest of 15 readings 0.5 s apart ([6957] to [6965]). Written by 0x025D4A. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "hard_stop_pedal_list"
   },
   {
    "address": "0xFFFF6966",
@@ -87501,22 +87501,22 @@
   {
    "address": "0xFFFF6975",
    "kind": "ram",
-   "name": "hard_stop_record_work_6975",
-   "comment": "u8: worked out in the writer. Written by 0x025D4A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hard_stop_record_work_6975"
+   "name": "hard_stop_plate_list",
+   "comment": "u8: Throttle plate, newest of 15 readings ([6975] to [6983]). Written by 0x025D4A. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "hard_stop_plate_list"
   },
   {
    "address": "0xFFFF6984",
    "kind": "ram",
-   "name": "hard_stop_record_work_6984",
-   "comment": "u8: worked out in the writer. Written by 0x025D4A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hard_stop_record_work_6984"
+   "name": "hard_stop_speed_list",
+   "comment": "u8: Speed, km/h, newest of 15 readings ([6984] to [6992]). Written by 0x025D4A. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "hard_stop_speed_list"
   },
   {
    "address": "0xFFFF6993",
@@ -87531,12 +87531,12 @@
   {
    "address": "0xFFFF69A2",
    "kind": "ram",
-   "name": "at_byte_FF_work_69A2",
-   "comment": "u8: worked out in the writer. Written by 0x025C24, 0x025D4A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_byte_FF_work_69A2"
+   "name": "hard_stop_passes_since",
+   "comment": "u8: Passes since the hard stop. At 4 the 15 readings are kept. 255 at the start. Written by 0x025C24, 0x025D4A. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "hard_stop_passes_since"
   },
   {
    "address": "0xFFFF69A3",
@@ -87551,12 +87551,12 @@
   {
    "address": "0xFFFF69A4",
    "kind": "ram",
-   "name": "hard_stop_record_work_69A4",
-   "comment": "u8: the store was not reached in the runs. Written by 0x025D4A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hard_stop_record_work_69A4"
+   "name": "hard_stop_seen",
+   "comment": "u8: 1 = a hard stop happened in this drive, the readings are to be kept. Written by 0x025D4A. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "hard_stop_seen"
   },
   {
    "address": "0xFFFF69CC",
@@ -87601,32 +87601,32 @@
   {
    "address": "0xFFFF69D5",
    "kind": "ram",
-   "name": "unused_block_conditions_work_69D5",
-   "comment": "u8: worked out in the writer. Written by 0x0263FA, 0x026410; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "unused_block_conditions_work_69D5"
+   "name": "unused_block_held_a",
+   "comment": "u8: Always 1: it clears only with the coolant at 200 C and under -100 C. Written by 0x0263FA, 0x026410. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "unused_block_held_a"
   },
   {
    "address": "0xFFFF69D6",
    "kind": "ram",
-   "name": "unused_block_conditions_work_69D6",
-   "comment": "u8: worked out in the writer. Written by 0x0263FA, 0x026410; used only there. Trace unused_block_69ac_trace.txt: \"CONTRACT   [69D1], [69D5], [69D6] := 1 at start.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "unused_block_conditions_work_69D6"
+   "name": "unused_block_held_b",
+   "comment": "u8: Always 1, for the same reason. Written by 0x0263FA, 0x026410. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "unused_block_held_b"
   },
   {
    "address": "0xFFFF69D7",
    "kind": "ram",
-   "name": "at_026512_work_69D7",
-   "comment": "u8: worked out in the writer. Written by 0x0263F2, 0x026512; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_026512_work_69D7"
+   "name": "unused_airflow_up",
+   "comment": "u8: 1 = air flow 0 or more: the unused sum [69CC] would count up. Written by 0x0263F2, 0x026512. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "unused_airflow_up"
   },
   {
    "address": "0xFFFF69D8",
@@ -87821,12 +87821,12 @@
   {
    "address": "0xFFFF6A44",
    "kind": "ram",
-   "name": "purge_control_32ms_work_6A44",
-   "comment": "u8: worked out in the writer. Written by 0x0267D8, 0x027778; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "purge_control_32ms_work_6A44"
+   "name": "purge_slow_part_passes",
+   "comment": "u8: Passes since the slow part of the purge work ran. The limit is 1: it runs every pass. Written by 0x0267D8, 0x027778. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "purge_slow_part_passes"
   },
   {
    "address": "0xFFFF6A46",
@@ -87891,12 +87891,12 @@
   {
    "address": "0xFFFF6A4C",
    "kind": "ram",
-   "name": "purge_permission_bit7_work_6A4C",
-   "comment": "u8: worked out in the writer. Written by 0x0268AE; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "purge_permission_bit7_work_6A4C"
+   "name": "purge_ACF0_last",
+   "comment": "u8: Last value of [ACF0]. Written by 0x0268AE. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "purge_ACF0_last"
   },
   {
    "address": "0xFFFF6A4D",
@@ -87921,22 +87921,22 @@
   {
    "address": "0xFFFF6A4F",
    "kind": "ram",
-   "name": "purge_permission_bit7_work_6A4F",
-   "comment": "u8: worked out in the writer. Written by 0x0268AE, 0x027778; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "purge_permission_bit7_work_6A4F"
+   "name": "purge_pedal_under_105",
+   "comment": "u8: 1 = pedal under 105 %. Always 1. Written by 0x0268AE, 0x027778. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "purge_pedal_under_105"
   },
   {
    "address": "0xFFFF6A50",
    "kind": "ram",
-   "name": "purge_permission_bit7_work_6A50",
-   "comment": "u8: worked out in the writer. Written by 0x0268AE; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "purge_permission_bit7_work_6A50"
+   "name": "purge_speed_ok",
+   "comment": "u8: 1 = speed 0 or more. Always 1. Written by 0x0268AE. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "purge_speed_ok"
   },
   {
    "address": "0xFFFF6A51",
@@ -87971,42 +87971,42 @@
   {
    "address": "0xFFFF6A55",
    "kind": "ram",
-   "name": "drive_data_frame_6A54_work_6A55",
-   "comment": "u8: worked out in the writer. Written by 0x02796C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "drive_data_frame_6A54_work_6A55"
+   "name": "tank_vent_pulse_done",
+   "comment": "u8: 1 = the single test pulse is finished. Written by 0x02796C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "tank_vent_pulse_done"
   },
   {
    "address": "0xFFFF6A56",
    "kind": "ram",
-   "name": "drain_valve_pin_first_work_6A56",
-   "comment": "u8: worked out in the writer. Written by 0x027918, 0x02796C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "drain_valve_pin_first_work_6A56"
+   "name": "tank_vent_reason",
+   "comment": "u8: Why it is driven: 1 blinking scan test, 2 single pulse, 3 normal use, 0 off. Written by 0x027918, 0x02796C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "tank_vent_reason"
   },
   {
    "address": "0xFFFF6A57",
    "kind": "ram",
-   "name": "drive_data_frame_6A54_work_6A57",
-   "comment": "u8: the store was not reached in the runs. Written by 0x02796C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "drive_data_frame_6A54_work_6A57"
+   "name": "tank_vent_blink_passes",
+   "comment": "u8: Passes since the output last changed in the blinking scan test. 12. Written by 0x02796C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "tank_vent_blink_passes"
   },
   {
    "address": "0xFFFF6A58",
    "kind": "ram",
-   "name": "drive_data_frame_6A54_work_6A58",
-   "comment": "u8: the store was not reached in the runs. Written by 0x02796C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "drive_data_frame_6A54_work_6A58"
+   "name": "tank_vent_pulse_passes",
+   "comment": "u8: Passes of the single test pulse. 23 on, 23 off. Written by 0x02796C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "tank_vent_pulse_passes"
   },
   {
    "address": "0xFFFF6A5C",
@@ -88021,22 +88021,22 @@
   {
    "address": "0xFFFF6A5D",
    "kind": "ram",
-   "name": "boost_side_valve_output_work_6A5D",
-   "comment": "u8: worked out in the writer. Written by 0x027AB8; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "boost_side_valve_output_work_6A5D"
+   "name": "boost_output_pulse_done",
+   "comment": "u8: 1 = the single test pulse is finished. Written by 0x027AB8. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "boost_output_pulse_done"
   },
   {
    "address": "0xFFFF6A5E",
    "kind": "ram",
-   "name": "boost_side_valve_output_work_6A5E",
-   "comment": "u8: worked out in the writer. Written by 0x027AB8; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "boost_side_valve_output_work_6A5E"
+   "name": "boost_output_reason",
+   "comment": "u8: Why it is driven: 1 blinking scan test, 2 single pulse, 3 normal use, 0 off. Written by 0x027AB8. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "boost_output_reason"
   },
   {
    "address": "0xFFFF6A5F",
@@ -88061,12 +88061,12 @@
   {
    "address": "0xFFFF6A61",
    "kind": "ram",
-   "name": "boost_side_valve_output_work_6A61",
-   "comment": "u8: worked out in the writer. Written by 0x027AB8; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "boost_side_valve_output_work_6A61"
+   "name": "boost_50mmhg",
+   "comment": "u8: 1 = manifold pressure 50 mmHg or more over outside pressure. Written by 0x027AB8. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "boost_50mmhg"
   },
   {
    "address": "0xFFFF6A7C",
@@ -88131,52 +88131,52 @@
   {
    "address": "0xFFFF6A8C",
    "kind": "ram",
-   "name": "adc_reference_level_test_work_6A8C",
-   "comment": "u16: worked out in the writer. Written by 0x027D86; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "adc_reference_level_test_work_6A8C"
+   "name": "adc_reference_off_looks",
+   "comment": "u16: Looks the reference voltage was off by over 0.078 V. The 26th is a fault. Written by 0x027D86. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "adc_reference_off_looks"
   },
   {
    "address": "0xFFFF6A8E",
    "kind": "ram",
-   "name": "adc_reference_level_test_work_6A8E",
-   "comment": "u16: worked out in the writer. Written by 0x027D86; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "adc_reference_level_test_work_6A8E"
+   "name": "adc_reference_ok_looks",
+   "comment": "u16: Looks the reference voltage was right. 250 pass the test. Written by 0x027D86. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "adc_reference_ok_looks"
   },
   {
    "address": "0xFFFF6A90",
    "kind": "ram",
-   "name": "adc_reference_steady_test_work_6A90",
-   "comment": "u16: worked out in the writer. Written by 0x027E34; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "adc_reference_steady_test_work_6A90"
+   "name": "adc_reference_jump_looks",
+   "comment": "u16: Looks the voltage was over 0.029 V from its average. The 26th is a fault. Written by 0x027E34. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "adc_reference_jump_looks"
   },
   {
    "address": "0xFFFF6A92",
    "kind": "ram",
-   "name": "adc_reference_steady_test_work_6A92",
-   "comment": "u16: worked out in the writer. Written by 0x027E34; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "adc_reference_steady_test_work_6A92"
+   "name": "adc_reference_no_average_looks",
+   "comment": "u16: Looks without a good average. The 26th is a fault. Written by 0x027E34. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "adc_reference_no_average_looks"
   },
   {
    "address": "0xFFFF6A94",
    "kind": "ram",
-   "name": "adc_reference_steady_test_work_6A94",
-   "comment": "u16: worked out in the writer. Written by 0x027E34; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "adc_reference_steady_test_work_6A94"
+   "name": "adc_reference_steady_looks",
+   "comment": "u16: Looks the voltage was steady. 250 pass the test. Written by 0x027E34. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "adc_reference_steady_looks"
   },
   {
    "address": "0xFFFF6A96",
@@ -88231,22 +88231,22 @@
   {
    "address": "0xFFFF6AB8",
    "kind": "ram",
-   "name": "p2101_monitor_work_6AB8",
-   "comment": "u16: worked out in the writer. Written by 0x029C2A, 0x029CBA; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p2101_monitor_work_6AB8"
+   "name": "throttle_motor_ok_passes",
+   "comment": "u16: Passes the throttle motor answered right. 125 pass the test P2101. Written by 0x029C2A, 0x029CBA. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "throttle_motor_ok_passes"
   },
   {
    "address": "0xFFFF6ABA",
    "kind": "ram",
-   "name": "p2101_test_enable_work_6ABA",
-   "comment": "u16: worked out in the writer. Written by 0x029C5A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p2101_test_enable_work_6ABA"
+   "name": "servo_on_passes_p2101",
+   "comment": "u16: Passes the throttle servo is on. 3 allow the motor test P2101. Written by 0x029C5A. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "servo_on_passes_p2101"
   },
   {
    "address": "0xFFFF6ABC",
@@ -88261,12 +88261,12 @@
   {
    "address": "0xFFFF6AC6",
    "kind": "ram",
-   "name": "ecu_test_second_chip_counter_work_6AC6",
-   "comment": "u16: worked out in the writer. Written by 0x029EFE; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ecu_test_second_chip_counter_work_6AC6"
+   "name": "second_chip_count_moving_looks",
+   "comment": "u16: Looks that the count of the second chip moved. 250 pass the test. Written by 0x029EFE. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "second_chip_count_moving_looks"
   },
   {
    "address": "0xFFFF6ACE",
@@ -88331,62 +88331,62 @@
   {
    "address": "0xFFFF6ADC",
    "kind": "ram",
-   "name": "ecu_test_throttle_cutoff_work_6ADC",
-   "comment": "u16: worked out in the writer. Written by 0x02A0C0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ecu_test_throttle_cutoff_work_6ADC"
+   "name": "plate_moved_in_cutoff_passes",
+   "comment": "u16: Passes the plate moved although it was cut off. The 4th is a fault. Written by 0x02A0C0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "plate_moved_in_cutoff_passes"
   },
   {
    "address": "0xFFFF6ADE",
    "kind": "ram",
-   "name": "ecu_test_throttle_cutoff_work_6ADE",
-   "comment": "u16: worked out in the writer. Written by 0x02A0C0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ecu_test_throttle_cutoff_work_6ADE"
+   "name": "plate_stayed_in_cutoff_passes",
+   "comment": "u16: Passes the plate stayed during the cut-off. 10 pass the test. Written by 0x02A0C0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "plate_stayed_in_cutoff_passes"
   },
   {
    "address": "0xFFFF6AE0",
    "kind": "ram",
-   "name": "throttle_cutoff_test_start_work_6AE0",
-   "comment": "u8: worked out in the writer. Written by 0x02A04A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_cutoff_test_start_work_6AE0"
+   "name": "plate_still_passes",
+   "comment": "u8: Passes the plate has stood still. Once it was 4 the throttle cut-off test starts. Written by 0x02A04A. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "plate_still_passes"
   },
   {
    "address": "0xFFFF6AE1",
    "kind": "ram",
-   "name": "ecu_test_ten_steps_work_6AE1",
-   "comment": "u8: worked out in the writer. Written by 0x02A1BC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ecu_test_ten_steps_work_6AE1"
+   "name": "ten_step_number_before",
+   "comment": "u8: The step before that one. Written by 0x02A1BC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "ten_step_number_before"
   },
   {
    "address": "0xFFFF6AE2",
    "kind": "ram",
-   "name": "ecu_test_ten_steps_work_6AE2",
-   "comment": "u8: worked out in the writer. Written by 0x02A1BC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ecu_test_ten_steps_work_6AE2"
+   "name": "ten_step_number_last",
+   "comment": "u8: Step of the key-off test at the last look. Written by 0x02A1BC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "ten_step_number_last"
   },
   {
    "address": "0xFFFF6AE3",
    "kind": "ram",
-   "name": "ecu_test_ten_steps_work_6AE3",
-   "comment": "u8: worked out in the writer. Written by 0x02A1BC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ecu_test_ten_steps_work_6AE3"
+   "name": "ten_step_tries_last",
+   "comment": "u8: Failed tries at the last look. Written by 0x02A1BC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "ten_step_tries_last"
   },
   {
    "address": "0xFFFF6B0A",
@@ -88411,12 +88411,12 @@
   {
    "address": "0xFFFF6B0C",
    "kind": "ram",
-   "name": "ecu_test_second_chip_counter_work_6B0C",
-   "comment": "u8: worked out in the writer. Written by 0x029EFE; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ecu_test_second_chip_counter_work_6B0C"
+   "name": "second_chip_count_last",
+   "comment": "u8: Last count read from the second chip. Written by 0x029EFE. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "second_chip_count_last"
   },
   {
    "address": "0xFFFF6B17",
@@ -88501,42 +88501,42 @@
   {
    "address": "0xFFFF6B24",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B24",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B24"
+   "name": "cat_heat_high_500_ms",
+   "comment": "f32: The same in ms. 120 s end the after-start reduction [6BB3]. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_high_500_ms"
   },
   {
    "address": "0xFFFF6B28",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B28",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B28"
+   "name": "cat_heat_low_260_ms",
+   "comment": "f32: The same in ms. From 120 s on the added part is a fixed 30. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_low_260_ms"
   },
   {
    "address": "0xFFFF6B2C",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B2C",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B2C"
+   "name": "cat_heat_low_320_ms",
+   "comment": "f32: The same in ms. From 60 s on the cool-down help [6B48] loses its extra 10. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_low_320_ms"
   },
   {
    "address": "0xFFFF6B34",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B34",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B34"
+   "name": "cat_heat_pressure_in",
+   "comment": "f32: Manifold pressure while the engine turns over 460 rpm, else 0. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_pressure_in"
   },
   {
    "address": "0xFFFF6B38",
@@ -88551,112 +88551,112 @@
   {
    "address": "0xFFFF6B3C",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B3C",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B3C"
+   "name": "cat_heat_rise_5s",
+   "comment": "f32: Change of [6B4C] over ten passes (5 s). Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_rise_5s"
   },
   {
    "address": "0xFFFF6B40",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B40",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B40"
+   "name": "cat_heat_target",
+   "comment": "f32: Estimate before smoothing: [6B4C] plus 30, the table value or [6B48]. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_target"
   },
   {
    "address": "0xFFFF6B44",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B44",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B44"
+   "name": "cat_heat_rises",
+   "comment": "f32: Long rises counted in this drive: one for each 15 s of [6B3C] at 5 or more. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_rises"
   },
   {
    "address": "0xFFFF6B48",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B48",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B48"
+   "name": "cat_heat_rises_add",
+   "comment": "f32: 10 for each long rise, 10 more from the second on until a 60 s low spell. Added while the load was never high. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_rises_add"
   },
   {
    "address": "0xFFFF6B4C",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B4C",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B4C"
+   "name": "cat_heat_pressure_slow",
+   "comment": "f32: Slow average of [6B34]: the load the catalyst has seen. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_pressure_slow"
   },
   {
    "address": "0xFFFF6B50",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B50",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B50"
+   "name": "cat_heat_smooth",
+   "comment": "f32: Smoothed estimate before the after-start reduction. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_smooth"
   },
   {
    "address": "0xFFFF6B54",
    "kind": "ram",
-   "name": "catalyst_hot_steady_flag_work_6B54",
-   "comment": "32 bit: worked out in the writer. Written by 0x02B0D0, 0x02B1DC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_hot_steady_flag_work_6B54"
+   "name": "cat_hot_ms",
+   "comment": "f32: The same in ms. 90 s lift the block. Written by 0x02B0D0, 0x02B1DC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_hot_ms"
   },
   {
    "address": "0xFFFF6B58",
    "kind": "ram",
-   "name": "catalyst_hot_steady_flag_work_6B58",
-   "comment": "32 bit: worked out in the writer. Written by 0x02B0D0, 0x02B1DC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_hot_steady_flag_work_6B58"
+   "name": "cat_pedal_released_ms",
+   "comment": "f32: The same in ms. 120 s block [6B62]. Written by 0x02B0D0, 0x02B1DC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_pedal_released_ms"
   },
   {
    "address": "0xFFFF6B5C",
    "kind": "ram",
-   "name": "catalyst_hot_steady_flag_work_6B5C",
-   "comment": "32 bit: worked out in the writer. Written by 0x02B0D0, 0x02B1DC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_hot_steady_flag_work_6B5C"
+   "name": "cat_fuel_cut_ms",
+   "comment": "f32: The same in ms. 25.6 s block [6B62]. Written by 0x02B0D0, 0x02B1DC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_fuel_cut_ms"
   },
   {
    "address": "0xFFFF6B60",
    "kind": "ram",
-   "name": "catalyst_hot_steady_flag_work_6B60",
-   "comment": "u8: worked out in the writer. Written by 0x02B0D0, 0x02B1DC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_hot_steady_flag_work_6B60"
+   "name": "cat_steady_blocked",
+   "comment": "u8: 1 = a long fuel cut or a long released pedal came; 90 s of hot running lift it. Written by 0x02B0D0, 0x02B1DC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_steady_blocked"
   },
   {
    "address": "0xFFFF6B61",
    "kind": "ram",
-   "name": "catalyst_hot_steady_flag_work_6B61",
-   "comment": "u8: worked out in the writer. Written by 0x02B0D0, 0x02B1DC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_hot_steady_flag_work_6B61"
+   "name": "cat_hot",
+   "comment": "u8: 1 = estimate over 460, until 450. Written by 0x02B0D0, 0x02B1DC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_hot"
   },
   {
    "address": "0xFFFF6B62",
@@ -88671,92 +88671,92 @@
   {
    "address": "0xFFFF6B64",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B64",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B64"
+   "name": "cat_heat_pressure_6_ago",
+   "comment": "f32: [6B4C] 6 passes ago (3.1 s). Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_pressure_6_ago"
   },
   {
    "address": "0xFFFF6B68",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B68",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B68"
+   "name": "cat_heat_pressure_5_ago",
+   "comment": "f32: [6B4C] 5 passes ago (2.6 s). Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_pressure_5_ago"
   },
   {
    "address": "0xFFFF6B6C",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B6C",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B6C"
+   "name": "cat_heat_pressure_4_ago",
+   "comment": "f32: [6B4C] 4 passes ago (2.0 s). Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_pressure_4_ago"
   },
   {
    "address": "0xFFFF6B70",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B70",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B70"
+   "name": "cat_heat_pressure_3_ago",
+   "comment": "f32: [6B4C] 3 passes ago (1.5 s). Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_pressure_3_ago"
   },
   {
    "address": "0xFFFF6B74",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B74",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B74"
+   "name": "cat_heat_pressure_2_ago",
+   "comment": "f32: [6B4C] 2 passes ago (1.0 s). Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_pressure_2_ago"
   },
   {
    "address": "0xFFFF6B78",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B78",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B78"
+   "name": "cat_heat_pressure_10_ago",
+   "comment": "f32: [6B4C] 10 passes ago (5.1 s). Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_pressure_10_ago"
   },
   {
    "address": "0xFFFF6B7C",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B7C",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B7C"
+   "name": "cat_heat_rises_last",
+   "comment": "f32: Last value of [6B44]. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_rises_last"
   },
   {
    "address": "0xFFFF6B80",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B80",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B80"
+   "name": "cat_heat_pressure_9_ago",
+   "comment": "f32: [6B4C] 9 passes ago (4.6 s). Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_pressure_9_ago"
   },
   {
    "address": "0xFFFF6B84",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B84",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B84"
+   "name": "cat_heat_pressure_8_ago",
+   "comment": "f32: [6B4C] 8 passes ago (4.1 s). Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_pressure_8_ago"
   },
   {
    "address": "0xFFFF6B88",
@@ -88771,152 +88771,152 @@
   {
    "address": "0xFFFF6B8C",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B8C",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B8C"
+   "name": "cat_heat_pressure_1_ago",
+   "comment": "f32: [6B4C] 1 pass ago (0.5 s). Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_pressure_1_ago"
   },
   {
    "address": "0xFFFF6B90",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B90",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B90"
+   "name": "cat_heat_est_last",
+   "comment": "f32: Last value of the estimate [6B30]. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_est_last"
   },
   {
    "address": "0xFFFF6B94",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B94",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B94"
+   "name": "cat_heat_rising_passes",
+   "comment": "f32: Passes [6B3C] has been 5 or more. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_rising_passes"
   },
   {
    "address": "0xFFFF6B98",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B98",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B98"
+   "name": "cat_heat_high_500_passes",
+   "comment": "f32: Passes of [6B4C] at 500 or more. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_high_500_passes"
   },
   {
    "address": "0xFFFF6B9C",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6B9C",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6B9C"
+   "name": "cat_heat_low_260_passes",
+   "comment": "f32: Passes of [6B4C] at 260 or less. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_low_260_passes"
   },
   {
    "address": "0xFFFF6BA0",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6BA0",
-   "comment": "32 bit: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6BA0"
+   "name": "cat_heat_low_320_passes",
+   "comment": "f32: Passes (0.5 s) of [6B4C] at 320 or less. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_low_320_passes"
   },
   {
    "address": "0xFFFF6BA4",
    "kind": "ram",
-   "name": "catalyst_hot_steady_flag_work_6BA4",
-   "comment": "32 bit: worked out in the writer. Written by 0x02B0D0, 0x02B1DC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_hot_steady_flag_work_6BA4"
+   "name": "cat_hot_passes",
+   "comment": "f32: Passes of [6B61] in one piece. Written by 0x02B0D0, 0x02B1DC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_hot_passes"
   },
   {
    "address": "0xFFFF6BA8",
    "kind": "ram",
-   "name": "catalyst_hot_steady_flag_work_6BA8",
-   "comment": "32 bit: worked out in the writer. Written by 0x02B0D0, 0x02B1DC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_hot_steady_flag_work_6BA8"
+   "name": "cat_pedal_released_passes",
+   "comment": "f32: Passes of released pedal in one piece. Written by 0x02B0D0, 0x02B1DC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_pedal_released_passes"
   },
   {
    "address": "0xFFFF6BAC",
    "kind": "ram",
-   "name": "catalyst_hot_steady_flag_work_6BAC",
-   "comment": "32 bit: worked out in the writer. Written by 0x02B0D0, 0x02B1DC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_hot_steady_flag_work_6BAC"
+   "name": "cat_fuel_cut_passes",
+   "comment": "f32: Passes of fuel cut in one piece. Written by 0x02B0D0, 0x02B1DC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_fuel_cut_passes"
   },
   {
    "address": "0xFFFF6BB0",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6BB0",
-   "comment": "u8: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6BB0"
+   "name": "cat_heat_was_350",
+   "comment": "u8: 1 = [6B4C] has reached 350 in this drive. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_was_350"
   },
   {
    "address": "0xFFFF6BB1",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6BB1",
-   "comment": "u8: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6BB1"
+   "name": "cat_heat_est_was_550",
+   "comment": "u8: 1 = the estimate has reached 550 in this drive. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_est_was_550"
   },
   {
    "address": "0xFFFF6BB2",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6BB2",
-   "comment": "u8: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6BB2"
+   "name": "cat_heat_was_390",
+   "comment": "u8: 1 = [6B4C] has reached 390 in this drive. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_was_390"
   },
   {
    "address": "0xFFFF6BB3",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6BB3",
-   "comment": "u8: worked out in the writer. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6BB3"
+   "name": "cat_heat_start_reduction",
+   "comment": "u8: 1 = the estimate is reduced because the engine was started not long ago. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_start_reduction"
   },
   {
    "address": "0xFFFF6BB4",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_6BB4",
-   "comment": "u8: worked out in the writer. Written by 0x02ACD4; used only there. Trace catalyst_heat_estimate_trace.txt: \"[6B20]..[6BB4]: A SLOW CATALYST HEAT ESTIMATE MADE FROM MANIFOLD PRESSURE; ONLY MONITORS READ IT\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_6BB4"
+   "name": "cat_heat_rising_15s",
+   "comment": "u8: 1 = [6B4C] has been rising for 15 s. Written by 0x02ACD4. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cat_heat_rising_15s"
   },
   {
    "address": "0xFFFF6BC0",
    "kind": "ram",
-   "name": "p050e_input_filters_work_6BC0",
-   "comment": "32 bit: worked out in the writer. Written by 0x02B68E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050e_input_filters_work_6BC0"
+   "name": "cold_start_pressure_slow",
+   "comment": "f32: Very slow average of manifold pressure from 1 to 30 s after the start: the main part of the heat score [6BC4]. Written by 0x02B68E. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cold_start_pressure_slow"
   },
   {
    "address": "0xFFFF6BC4",
@@ -88931,22 +88931,22 @@
   {
    "address": "0xFFFF6BC8",
    "kind": "ram",
-   "name": "p050e_counter_work_6BC8",
-   "comment": "32 bit: worked out in the writer. Written by 0x02B7C0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050e_counter_work_6BC8"
+   "name": "p050e_retard_ms",
+   "comment": "f32: The same in ms. Over 4 s are needed for the check. Written by 0x02B7C0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050e_retard_ms"
   },
   {
    "address": "0xFFFF6BCC",
    "kind": "ram",
-   "name": "p050e_counter_work_6BCC",
-   "comment": "32 bit: worked out in the writer. Written by 0x02B7C0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050e_counter_work_6BCC"
+   "name": "p050e_least_heat",
+   "comment": "f32: Least heat score wanted: by start coolant and outside pressure, 150 more with the air pump. Written by 0x02B7C0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050e_least_heat"
   },
   {
    "address": "0xFFFF6BD4",
@@ -88961,22 +88961,22 @@
   {
    "address": "0xFFFF6BD8",
    "kind": "ram",
-   "name": "p050a_counter_work_6BD8",
-   "comment": "32 bit: worked out in the writer. Written by 0x02B940; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050a_counter_work_6BD8"
+   "name": "p050a_idle_low_ms",
+   "comment": "f32: The same in ms. Written by 0x02B940. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050a_idle_low_ms"
   },
   {
    "address": "0xFFFF6BE0",
    "kind": "ram",
-   "name": "timing_vs_reference_monitor_work_6BE0",
-   "comment": "32 bit: worked out in the writer. Written by 0x02BB10; used only there. Trace timing_sum_trace.txt: \"f32 [6BE0] = 32 * [6C20],  f32 [6BDC] = 32 * [6C1C]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "timing_vs_reference_monitor_work_6BE0"
+   "name": "p050b_timing_over_ms",
+   "comment": "f32: Time the cold start timing was 6 degrees or more over its reference, ms. Written by 0x02BB10. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050b_timing_over_ms"
   },
   {
    "address": "0xFFFF6BE8",
@@ -89021,152 +89021,152 @@
   {
    "address": "0xFFFF6BEE",
    "kind": "ram",
-   "name": "p050b_judge_work_6BEE",
-   "comment": "u8: worked out in the writer. Written by 0x02BC6E; used only there. Trace timing_monitor_group_trace.txt: \"[6BEF] = ([6BEC] == 0 and [6BED] != 0); [6BEE] = ([6BEC] != 0 and [6BED] != 0); state [6BF0] = 0 if [B71C] != 0,\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050b_judge_work_6BEE"
+   "name": "p050b_bad",
+   "comment": "u8: 1 = P050B checked in this drive and bad. Written by 0x02BC6E. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050b_bad"
   },
   {
    "address": "0xFFFF6BEF",
    "kind": "ram",
-   "name": "p050b_judge_work_6BEF",
-   "comment": "u8: worked out in the writer. Written by 0x02BC6E; used only there. Trace timing_monitor_group_trace.txt: \"[6BEF] = ([6BEC] == 0 and [6BED] != 0); [6BEE] = ([6BEC] != 0 and [6BED] != 0); state [6BF0] = 0 if [B71C] != 0,\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050b_judge_work_6BEF"
+   "name": "p050b_good",
+   "comment": "u8: 1 = P050B checked in this drive and good. Written by 0x02BC6E. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050b_good"
   },
   {
    "address": "0xFFFF6BF1",
    "kind": "ram",
-   "name": "p050e_judge_work_6BF1",
-   "comment": "u8: worked out in the writer. Written by 0x02BCD0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050e_judge_work_6BF1"
+   "name": "p050e_good",
+   "comment": "u8: 1 = P050E checked in this drive and good. Written by 0x02BCD0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050e_good"
   },
   {
    "address": "0xFFFF6BF2",
    "kind": "ram",
-   "name": "p050e_judge_work_6BF2",
-   "comment": "u8: worked out in the writer. Written by 0x02BCD0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050e_judge_work_6BF2"
+   "name": "p050e_bad",
+   "comment": "u8: 1 = P050E checked in this drive and bad. Written by 0x02BCD0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050e_bad"
   },
   {
    "address": "0xFFFF6BF3",
    "kind": "ram",
-   "name": "p050e_judge_work_6BF3",
-   "comment": "u8: worked out in the writer. Written by 0x02BCD0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050e_judge_work_6BF3"
+   "name": "p050e_state",
+   "comment": "u8: Answer for P050E: 0 nothing yet, 1 good, 2 bad. Written by 0x02BCD0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050e_state"
   },
   {
    "address": "0xFFFF6BF4",
    "kind": "ram",
-   "name": "p050a_judge_work_6BF4",
-   "comment": "u8: worked out in the writer. Written by 0x02BD32, 0x02BDDC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050a_judge_work_6BF4"
+   "name": "p050a_good",
+   "comment": "u8: 1 = P050A checked in this drive and good. Written by 0x02BD32, 0x02BDDC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050a_good"
   },
   {
    "address": "0xFFFF6BF5",
    "kind": "ram",
-   "name": "p050a_judge_work_6BF5",
-   "comment": "u8: worked out in the writer. Written by 0x02BD32, 0x02BDDC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050a_judge_work_6BF5"
+   "name": "p050a_bad",
+   "comment": "u8: 1 = P050A checked in this drive and bad. Written by 0x02BD32, 0x02BDDC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050a_bad"
   },
   {
    "address": "0xFFFF6BF6",
    "kind": "ram",
-   "name": "p050a_judge_work_6BF6",
-   "comment": "u8: worked out in the writer. Written by 0x02BD32, 0x02BDDC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050a_judge_work_6BF6"
+   "name": "p050a_state",
+   "comment": "u8: Answer for P050A: 0 nothing yet, 1 good, 2 bad. Written by 0x02BD32, 0x02BDDC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050a_state"
   },
   {
    "address": "0xFFFF6BF8",
    "kind": "ram",
-   "name": "cold_start_monitor_enables_work_6BF8",
-   "comment": "32 bit: worked out in the writer. Written by 0x02B334; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cold_start_monitor_enables_work_6BF8"
+   "name": "idle_plate_passes_cold_checks",
+   "comment": "f32: Passes with the plate under 0.37, for the cold start checks. Written by 0x02B334. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "idle_plate_passes_cold_checks"
   },
   {
    "address": "0xFFFF6BFC",
    "kind": "ram",
-   "name": "cold_start_monitor_enables_work_6BFC",
-   "comment": "32 bit: worked out in the writer. Written by 0x02B334; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cold_start_monitor_enables_work_6BFC"
+   "name": "neutral_unchanged_passes",
+   "comment": "f32: Passes the neutral switch has not changed. Written by 0x02B334. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "neutral_unchanged_passes"
   },
   {
    "address": "0xFFFF6C00",
    "kind": "ram",
-   "name": "cold_start_monitor_enables_work_6C00",
-   "comment": "32 bit: worked out in the writer. Written by 0x02B334; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cold_start_monitor_enables_work_6C00"
+   "name": "idle_control_on_passes",
+   "comment": "f32: Passes idle control has been on. Written by 0x02B334. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "idle_control_on_passes"
   },
   {
    "address": "0xFFFF6C04",
    "kind": "ram",
-   "name": "p050e_counter_work_6C04",
-   "comment": "32 bit: worked out in the writer. Written by 0x02B7C0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050e_counter_work_6C04"
+   "name": "p050e_timing_taken_sum",
+   "comment": "f32: Sum of the timing really taken out [6BBC]. Written by 0x02B7C0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050e_timing_taken_sum"
   },
   {
    "address": "0xFFFF6C08",
    "kind": "ram",
-   "name": "p050e_counter_work_6C08",
-   "comment": "32 bit: worked out in the writer. Written by 0x02B7C0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050e_counter_work_6C08"
+   "name": "p050e_timing_asked_sum",
+   "comment": "f32: Sum of the timing the cold start retard asked out [7FBC]. Written by 0x02B7C0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050e_timing_asked_sum"
   },
   {
    "address": "0xFFFF6C0C",
    "kind": "ram",
-   "name": "p050e_counter_work_6C0C",
-   "comment": "32 bit: worked out in the writer. Written by 0x02B7C0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050e_counter_work_6C0C"
+   "name": "p050e_retard_passes",
+   "comment": "f32: Passes the cold start retard was 5 degrees or more. Written by 0x02B7C0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050e_retard_passes"
   },
   {
    "address": "0xFFFF6C10",
    "kind": "ram",
-   "name": "p050a_counter_work_6C10",
-   "comment": "32 bit: worked out in the writer. Written by 0x02B940; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050a_counter_work_6C10"
+   "name": "p050a_idle_right_passes",
+   "comment": "f32: Passes the cold idle was right. Written by 0x02B940. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050a_idle_right_passes"
   },
   {
    "address": "0xFFFF6C14",
@@ -89181,22 +89181,22 @@
   {
    "address": "0xFFFF6C18",
    "kind": "ram",
-   "name": "p050a_counter_work_6C18",
-   "comment": "32 bit: worked out in the writer. Written by 0x02B940; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050a_counter_work_6C18"
+   "name": "p050a_idle_low_passes",
+   "comment": "f32: Passes the cold idle was too far under its target. Over 156 fail the check. Written by 0x02B940. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050a_idle_low_passes"
   },
   {
    "address": "0xFFFF6C24",
    "kind": "ram",
-   "name": "cold_start_condition_6BE4_work_6C24",
-   "comment": "u8: worked out in the writer. Written by 0x02B2D0; used only there. Trace timing_monitor_group_trace.txt: \"|[6350] - [6364]| <= 5.0 (0x0C5624) and [8EAC] >= 0.0 (0x0C562C); else [6BE4] = [6C24].  [6C24] = [6BE4].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cold_start_condition_6BE4_work_6C24"
+   "name": "cold_start_condition_last",
+   "comment": "u8: Last cold start answer [6BE4]. Held from 30 s after the start on. Written by 0x02B2D0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cold_start_condition_last"
   },
   {
    "address": "0xFFFF6C25",
@@ -89221,42 +89221,42 @@
   {
    "address": "0xFFFF6C27",
    "kind": "ram",
-   "name": "p050e_counter_work_6C27",
-   "comment": "u8: worked out in the writer. Written by 0x02B7C0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050e_counter_work_6C27"
+   "name": "p050e_too_little_heat_last",
+   "comment": "u8: Last [6BE9]: 1 = failed; stays for the drive. Written by 0x02B7C0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050e_too_little_heat_last"
   },
   {
    "address": "0xFFFF6C28",
    "kind": "ram",
-   "name": "p050e_counter_work_6C28",
-   "comment": "u8: worked out in the writer. Written by 0x02B7C0; used only there. Trace timing_monitor_group_trace.txt: \"0, kept in [6C26] / [6C27], and [6C28] = ([67EC] >= 1750).  The count logic is not decoded here.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050e_counter_work_6C28"
+   "name": "p050e_28s_over",
+   "comment": "u8: 1 = 1750 passes (28 s) since the start are over: the check is made once, at this point. Written by 0x02B7C0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050e_28s_over"
   },
   {
    "address": "0xFFFF6C29",
    "kind": "ram",
-   "name": "p050a_counter_work_6C29",
-   "comment": "u8: worked out in the writer. Written by 0x02B940; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050a_counter_work_6C29"
+   "name": "cold_start_retard_seen",
+   "comment": "u8: 1 = timing was taken out by the cold start retard in this drive. Written by 0x02B940. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "cold_start_retard_seen"
   },
   {
    "address": "0xFFFF6C2A",
    "kind": "ram",
-   "name": "p050a_counter_work_6C2A",
-   "comment": "u8: worked out in the writer. Written by 0x02B940; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050a_counter_work_6C2A"
+   "name": "p050a_check_done_last",
+   "comment": "u8: Last [6BEA]. Written by 0x02B940. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050a_check_done_last"
   },
   {
    "address": "0xFFFF6C2B",
@@ -89271,12 +89271,12 @@
   {
    "address": "0xFFFF6C2C",
    "kind": "ram",
-   "name": "timing_vs_reference_monitor_work_6C2C",
-   "comment": "u8: worked out in the writer. Written by 0x02BB10; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "timing_vs_reference_monitor_work_6C2C"
+   "name": "p050b_check_done_last",
+   "comment": "u8: Last [6BED]. Written by 0x02BB10. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050b_check_done_last"
   },
   {
    "address": "0xFFFF6C2D",
@@ -89291,52 +89291,52 @@
   {
    "address": "0xFFFF6C2E",
    "kind": "ram",
-   "name": "p050b_judge_work_6C2E",
-   "comment": "u8: worked out in the writer. Written by 0x02BC6E; used only there. Trace timing_monitor_group_trace.txt: \"else 2 if [6BEE], else 1 if [6BEF], else [6C2E]; 0x07D0E4(state); [6C2E] = state.  [emulated J1 W1]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050b_judge_work_6C2E"
+   "name": "p050b_state_last",
+   "comment": "u8: Last answer for P050B. Written by 0x02BC6E. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050b_state_last"
   },
   {
    "address": "0xFFFF6C2F",
    "kind": "ram",
-   "name": "p050e_judge_work_6C2F",
-   "comment": "u8: worked out in the writer. Written by 0x02BCD0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050e_judge_work_6C2F"
+   "name": "p050e_state_last",
+   "comment": "u8: Last answer for P050E. Written by 0x02BCD0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050e_state_last"
   },
   {
    "address": "0xFFFF6C30",
    "kind": "ram",
-   "name": "p050a_judge_work_6C30",
-   "comment": "u8: worked out in the writer. Written by 0x02BD32, 0x02BDDC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050a_judge_work_6C30"
+   "name": "p050a_state_last",
+   "comment": "u8: Last answer for P050A. Written by 0x02BD32, 0x02BDDC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "p050a_state_last"
   },
   {
    "address": "0xFFFF6C40",
    "kind": "ram",
-   "name": "at_02BF00_then_02BF54_work_6C40",
-   "comment": "u16: worked out in the writer. Written by 0x02BEF6, 0x02BF54; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_02BF00_then_02BF54_work_6C40"
+   "name": "second_chip_fault_looks",
+   "comment": "u16: Looks the fault line of the second chip was on. The 7th is P0606. Written by 0x02BEF6, 0x02BF54. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "second_chip_fault_looks"
   },
   {
    "address": "0xFFFF6C42",
    "kind": "ram",
-   "name": "at_02BF00_then_02BF54_work_6C42",
-   "comment": "u16: worked out in the writer. Written by 0x02BEF6, 0x02BF54; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_02BF00_then_02BF54_work_6C42"
+   "name": "second_chip_quiet_looks",
+   "comment": "u16: Looks that line was quiet. The 251st passes the test. Written by 0x02BEF6, 0x02BF54. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "second_chip_quiet_looks"
   },
   {
    "address": "0xFFFF6C44",
@@ -89401,32 +89401,32 @@
   {
    "address": "0xFFFF6C50",
    "kind": "ram",
-   "name": "memory_chip_steps_finish_work_6C50",
-   "comment": "u8: worked out in the writer. Written by 0x02C078, 0x02C0A2, 0x02C116; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "memory_chip_steps_finish_work_6C50"
+   "name": "self_test_word_to_write",
+   "comment": "u8: 0xA5 = the fault word still has to be written to the chip, 0x5A = written. Written by 0x02C078, 0x02C0A2, 0x02C116. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "self_test_word_to_write"
   },
   {
    "address": "0xFFFF6C51",
    "kind": "ram",
-   "name": "memory_chip_write_step_work_6C51",
-   "comment": "u8: the store was not reached in the runs. Written by 0x02C116; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "memory_chip_write_step_work_6C51"
+   "name": "self_test_write_busy_looks",
+   "comment": "u8: Looks the chip was busy. After 32 the step gives up. Written by 0x02C116. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "self_test_write_busy_looks"
   },
   {
    "address": "0xFFFF6C52",
    "kind": "ram",
-   "name": "memory_chip_write_step_work_6C52",
-   "comment": "u16: the store was not reached in the runs. Written by 0x02C116; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "memory_chip_write_step_work_6C52"
+   "name": "self_test_word_written",
+   "comment": "u16: Word written to chip word 127: the two fault numbers, or 0 to clear them. Written by 0x02C116. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "self_test_word_written"
   },
   {
    "address": "0xFFFF6C54",
@@ -89441,32 +89441,32 @@
   {
    "address": "0xFFFF6C55",
    "kind": "ram",
-   "name": "memory_chip_write_after_keyoff_work_6C55",
-   "comment": "u8: worked out in the writer. Written by 0x02C078, 0x02C0BC, 0x02C116; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "memory_chip_write_after_keyoff_work_6C55"
+   "name": "self_test_word_clear",
+   "comment": "u8: 0xA5 = write 0 instead of the fault numbers. Written by 0x02C078, 0x02C0BC, 0x02C116. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "self_test_word_clear"
   },
   {
    "address": "0xFFFF6C58",
    "kind": "ram",
-   "name": "misfire_save_write_cells_work_6C58",
-   "comment": "u8: worked out in the writer. Written by 0x02C7C0, 0x02CFAC, 0x02D128; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "misfire_save_write_cells_work_6C58"
+   "name": "misfire_save_wrong_tries",
+   "comment": "u8: Wrong read-backs in a row. 3 end the save. Written by 0x02C7C0, 0x02CFAC, 0x02D128. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "misfire_save_wrong_tries"
   },
   {
    "address": "0xFFFF6C59",
    "kind": "ram",
-   "name": "misfire_save_sequence_work_6C59",
-   "comment": "u8: worked out in the writer. Written by 0x02C270; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "misfire_save_sequence_work_6C59"
+   "name": "key_off_last_6C59",
+   "comment": "u8: Last key-off state [8E98]. Written by 0x02C270. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "key_off_last_6C59"
   },
   {
    "address": "0xFFFF6C5A",
@@ -89501,92 +89501,92 @@
   {
    "address": "0xFFFF6C5D",
    "kind": "ram",
-   "name": "misfire_save_write_cells_work_6C5D",
-   "comment": "u8: the store was not reached in the runs. Written by 0x02C7C0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "misfire_save_write_cells_work_6C5D"
+   "name": "misfire_save_counts_written",
+   "comment": "u8: 1 = no marked count is left to write. Written by 0x02C7C0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "misfire_save_counts_written"
   },
   {
    "address": "0xFFFF6C5E",
    "kind": "ram",
-   "name": "misfire_save_write_cells_work_6C5E",
-   "comment": "u8: the store was not reached in the runs. Written by 0x02C7C0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "misfire_save_write_cells_work_6C5E"
+   "name": "misfire_save_flags_written",
+   "comment": "u8: 1 = no marked flag is left to write. Written by 0x02C7C0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "misfire_save_flags_written"
   },
   {
    "address": "0xFFFF6C5F",
    "kind": "ram",
-   "name": "misfire_save_write_cells_work_6C5F",
-   "comment": "u8: the store was not reached in the runs. Written by 0x02C7C0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "misfire_save_write_cells_work_6C5F"
+   "name": "misfire_save_mark_to_clear",
+   "comment": "u8: 1 = the mark of the cell just written is still to be cleared. Written by 0x02C7C0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "misfire_save_mark_to_clear"
   },
   {
    "address": "0xFFFF6C60",
    "kind": "ram",
-   "name": "misfire_save_write_cells_work_6C60",
-   "comment": "u16: the store was not reached in the runs. Written by 0x02C7C0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "misfire_save_write_cells_work_6C60"
+   "name": "misfire_save_chip_address",
+   "comment": "u16: Chip word being written. Written by 0x02C7C0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "misfire_save_chip_address"
   },
   {
    "address": "0xFFFF71E4",
    "kind": "ram",
-   "name": "misfire_save_write_cells_work_71E4",
-   "comment": "u16: the store was not reached in the runs. Written by 0x02C7C0, 0x02CFAC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "misfire_save_write_cells_work_71E4"
+   "name": "misfire_save_read_back",
+   "comment": "u16: Word read back from the chip. Written by 0x02C7C0, 0x02CFAC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "misfire_save_read_back"
   },
   {
    "address": "0xFFFF71E7",
    "kind": "ram",
-   "name": "misfire_save_write_cells_work_71E7",
-   "comment": "u8: the store was not reached in the runs. Written by 0x02C7C0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "misfire_save_write_cells_work_71E7"
+   "name": "misfire_save_row",
+   "comment": "u8: Row of that cell. Written by 0x02C7C0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "misfire_save_row"
   },
   {
    "address": "0xFFFF71E8",
    "kind": "ram",
-   "name": "misfire_save_write_cells_work_71E8",
-   "comment": "u8: the store was not reached in the runs. Written by 0x02C7C0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "misfire_save_write_cells_work_71E8"
+   "name": "misfire_save_cell",
+   "comment": "u8: Cell being written. Written by 0x02C7C0. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "misfire_save_cell"
   },
   {
    "address": "0xFFFF71E9",
    "kind": "ram",
-   "name": "misfire_save_write_cells_work_71E9",
-   "comment": "u8: the store was not reached in the runs. Written by 0x02C7C0, 0x02CFAC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "misfire_save_write_cells_work_71E9"
+   "name": "misfire_save_looks",
+   "comment": "u8: Looks of the writing step. Written by 0x02C7C0, 0x02CFAC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "misfire_save_looks"
   },
   {
    "address": "0xFFFF71EB",
    "kind": "ram",
-   "name": "memory_chip_read_all_work_71EB",
-   "comment": "u8: the store was not reached in the runs. Written by 0x02C37C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "memory_chip_read_all_work_71EB"
+   "name": "chip_words_since_kick",
+   "comment": "u8: Words read from the chip at the start since 0x0118AC last ran. Every 100 it runs. Written by 0x02C37C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "chip_words_since_kick"
   },
   {
    "address": "0xFFFF71EC",
@@ -89621,12 +89621,12 @@
   {
    "address": "0xFFFF71EF",
    "kind": "ram",
-   "name": "misfire_save_sequence_work_71EF",
-   "comment": "u8: the store was not reached in the runs. Written by 0x02C270; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "misfire_save_sequence_work_71EF"
+   "name": "misfire_save_over",
+   "comment": "u8: 1 = saving the misfire counts is over, or there was nothing to save. Written by 0x02C270. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "misfire_save_over"
   },
   {
    "address": "0xFFFF71F0",
@@ -89651,42 +89651,42 @@
   {
    "address": "0xFFFF71F2",
    "kind": "ram",
-   "name": "misfire_save_mark_changes_work_71F2",
-   "comment": "u8: worked out in the writer. Written by 0x02C47C, 0x02C7C0, 0x02CFAC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "misfire_save_mark_changes_work_71F2"
+   "name": "misfire_save_step_running",
+   "comment": "u8: 0x5A = this step of the save has begun. Written by 0x02C47C, 0x02C7C0, 0x02CFAC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "misfire_save_step_running"
   },
   {
    "address": "0xFFFF71F3",
    "kind": "ram",
-   "name": "misfire_save_mark_changes_work_71F3",
-   "comment": "u8: worked out in the writer. Written by 0x02C47C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "misfire_save_mark_changes_work_71F3"
+   "name": "misfire_save_compare_cell",
+   "comment": "u8: Cell being compared with the chip, 0 to 77. Written by 0x02C47C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "misfire_save_compare_cell"
   },
   {
    "address": "0xFFFF71F4",
    "kind": "ram",
-   "name": "misfire_save_mark_changes_work_71F4",
-   "comment": "u8: worked out in the writer. Written by 0x02C47C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "misfire_save_mark_changes_work_71F4"
+   "name": "misfire_save_difference",
+   "comment": "u8: 1 = a cell differs from the chip and has to be written. Written by 0x02C47C. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "misfire_save_difference"
   },
   {
    "address": "0xFFFF71F5",
    "kind": "ram",
-   "name": "misfire_save_write_cells_work_71F5",
-   "comment": "u8: worked out in the writer. Written by 0x02C7C0, 0x02CFAC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "misfire_save_write_cells_work_71F5"
+   "name": "misfire_save_check_due",
+   "comment": "u8: 1 = the last write is still to be read back. Written by 0x02C7C0, 0x02CFAC. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "misfire_save_check_due"
   },
   {
    "address": "0xFFFF71F6",
@@ -89741,32 +89741,32 @@
   {
    "address": "0xFFFF71FD",
    "kind": "ram",
-   "name": "odometer_save_at_key_off_work_71FD",
-   "comment": "u8: worked out in the writer. Written by 0x02D554; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "odometer_save_at_key_off_work_71FD"
+   "name": "odometer_save_begun",
+   "comment": "u8: 1 = saving the distance count at key-off has begun. Written by 0x02D554. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "odometer_save_begun"
   },
   {
    "address": "0xFFFF71FE",
    "kind": "ram",
-   "name": "odometer_save_at_key_off_work_71FE",
-   "comment": "u8: the store was not reached in the runs. Written by 0x02D554; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "odometer_save_at_key_off_work_71FE"
+   "name": "odometer_save_copies_written",
+   "comment": "u8: Copies written, 3 in all. Written by 0x02D554. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "odometer_save_copies_written"
   },
   {
    "address": "0xFFFF71FF",
    "kind": "ram",
-   "name": "odometer_save_at_key_off_work_71FF",
-   "comment": "u8: the store was not reached in the runs. Written by 0x02D554; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "odometer_save_at_key_off_work_71FF"
+   "name": "odometer_save_done",
+   "comment": "u8: 1 = all copies are written, or given up. Written by 0x02D554. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "odometer_save_done"
   },
   {
    "address": "0xFFFF7200",
@@ -89781,12 +89781,12 @@
   {
    "address": "0xFFFF7201",
    "kind": "ram",
-   "name": "odometer_save_at_key_off_work_7201",
-   "comment": "u8: the store was not reached in the runs. Written by 0x02D554; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "odometer_save_at_key_off_work_7201"
+   "name": "odometer_save_busy_looks",
+   "comment": "u8: Looks the chip was busy. 254 give up. Written by 0x02D554. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "odometer_save_busy_looks"
   },
   {
    "address": "0xFFFF7202",
@@ -89841,32 +89841,32 @@
   {
    "address": "0xFFFF721E",
    "kind": "ram",
-   "name": "permanent_codes_write_chip_work_721E",
-   "comment": "u16: the store was not reached in the runs. Written by 0x02DC7E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "permanent_codes_write_chip_work_721E"
+   "name": "permanent_save_chip_address",
+   "comment": "u16: Chip word being written: copy 1 from 54, copy 2 from 60. Written by 0x02DC7E. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "permanent_save_chip_address"
   },
   {
    "address": "0xFFFF7220",
    "kind": "ram",
-   "name": "permanent_codes_write_chip_work_7220",
-   "comment": "u16: the store was not reached in the runs. Written by 0x02DC7E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "permanent_codes_write_chip_work_7220"
+   "name": "permanent_save_word_written",
+   "comment": "u16: Word written. Written by 0x02DC7E. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "permanent_save_word_written"
   },
   {
    "address": "0xFFFF7222",
    "kind": "ram",
-   "name": "permanent_codes_write_chip_work_7222",
-   "comment": "u16: the store was not reached in the runs. Written by 0x02DC7E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "permanent_codes_write_chip_work_7222"
+   "name": "permanent_save_read_back",
+   "comment": "u16: Word read back. Written by 0x02DC7E. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "permanent_save_read_back"
   },
   {
    "address": "0xFFFF7224",
@@ -89881,42 +89881,42 @@
   {
    "address": "0xFFFF7225",
    "kind": "ram",
-   "name": "permanent_codes_write_chip_work_7225",
-   "comment": "u8: the store was not reached in the runs. Written by 0x02DC7E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "permanent_codes_write_chip_work_7225"
+   "name": "permanent_save_looks",
+   "comment": "u8: Looks of the writing step. Written by 0x02DC7E. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "permanent_save_looks"
   },
   {
    "address": "0xFFFF7226",
    "kind": "ram",
-   "name": "permanent_codes_write_chip_work_7226",
-   "comment": "u8: worked out in the writer. Written by 0x02DC7E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "permanent_codes_write_chip_work_7226"
+   "name": "permanent_save_step_running",
+   "comment": "u8: 0x5A = the writing step has begun. Written by 0x02DC7E. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "permanent_save_step_running"
   },
   {
    "address": "0xFFFF7227",
    "kind": "ram",
-   "name": "permanent_codes_write_chip_work_7227",
-   "comment": "u8: worked out in the writer. Written by 0x02DC7E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "permanent_codes_write_chip_work_7227"
+   "name": "permanent_save_part",
+   "comment": "u8: Part being written: 0 check words of copy 1 cleared, 1 copy 1, 2 check words of copy 2 cleared, 3 copy 2, 4 done. Written by 0x02DC7E. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "permanent_save_part"
   },
   {
    "address": "0xFFFF7228",
    "kind": "ram",
-   "name": "permanent_codes_write_chip_work_7228",
-   "comment": "u8: worked out in the writer. Written by 0x02DC7E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "permanent_codes_write_chip_work_7228"
+   "name": "permanent_save_word",
+   "comment": "u8: Word in that part. Written by 0x02DC7E. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "permanent_save_word"
   },
   {
    "address": "0xFFFF7229",
@@ -89981,22 +89981,22 @@
   {
    "address": "0xFFFF722F",
    "kind": "ram",
-   "name": "permanent_codes_save_task_work_722F",
-   "comment": "u8: the store was not reached in the runs. Written by 0x02D7BC, 0x02D9B8; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "permanent_codes_save_task_work_722F"
+   "name": "permanent_save_told",
+   "comment": "u8: 1 = every step of the permanent code save is over and key-off was told. Written by 0x02D7BC, 0x02D9B8. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "permanent_save_told"
   },
   {
    "address": "0xFFFF7230",
    "kind": "ram",
-   "name": "permanent_codes_write_chip_work_7230",
-   "comment": "u8: worked out in the writer. Written by 0x02DC7E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "permanent_codes_write_chip_work_7230"
+   "name": "permanent_save_check_due",
+   "comment": "u8: 1 = the last write is still to be read back. Written by 0x02DC7E. (item 823)",
+   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
+   "item": 823,
+   "cluster": "snapshot_saves_cells",
+   "decoded_name": "permanent_save_check_due"
   },
   {
    "address": "0xFFFF7231",

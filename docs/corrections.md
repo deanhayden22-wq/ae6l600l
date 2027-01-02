@@ -15588,3 +15588,17 @@ Trace: `disassembly/analysis/cruise_sensor_cells_trace.txt`. Emulation: `scripts
 * **Do nothing as shipped:** the cruise factors by gear `[60C8]`, `[60D4]` (1.0), and six switch cells.
 
 Lever: none. Optional log for a suspected stuck-open thermostat: float `0xFFFF4144` (sensor) beside `0xFFFF6350` (in use).
+
+---
+
+## 823. 222 more cells have a meaning now; none of them is saved when a code sets: the log block is always fresh and lost at a reset, and the misfire counts, permanent codes, distance and self-test fault go to the memory chip at key-off — **ANSWERS plan row 623; ADDS to items 244, 245, 249, 250, 251, 259, 263, 307, 351, 421, 808; REPLACES names of items 444 to 449; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/snapshot_saves_cells_trace.txt`. Emulation: `scripts/trace/emu_snapshot_saves_cells.py` (68 checks, all PASS).
+
+* **Saved when a code sets:** nothing in this group. That snapshot is `[3718]` to `[3774]` (item 351). The block `[683C]` to `[6895]` is packed every 64 ms and lost at a reset.
+* **Saved at key-off, memory chip:** changed misfire counts (each read back), permanent codes (two copies), distance (three copies, two equal ones win), first self-test fault.
+* **Saved at a hard stop, kept RAM:** 15 readings of rpm, pedal, brake, plate, speed and gear, and the distance count.
+* **Cold start codes:** `[6BF0]` P050B, `[6BF3]` P050E, `[6BF6]` P050A: 0 not checked, 1 good, 2 bad. P050E is judged once, 28 s after the start.
+* **Never change on a car:** `[69D5]`, `[69D6]`, `[6A4F]`, `[6A50]` are 1; `[6909]`, `[690A]` are never set.
+
+Lever: none. Optional log for a cold start code: bytes `0xFFFF6BF0`, `0xFFFF6BF3`, `0xFFFF6BF6`, floats `0xFFFF6BC4` beside `0xFFFF6BCC`.
