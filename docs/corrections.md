@@ -16724,6 +16724,8 @@ Trace: `disassembly/analysis/zero_tables_rare_states_trace.txt`. Script: `script
 
 ## 735. At idle a mixture code needs 38 % of correction, from 9 g/s only 27 %: that is why one dead cylinder gives no P0171 at idle — **ANSWERS plan row 540; CLOSES the open point of item 731; 2027-01-02; SINGLE READER; EMULATION**
 
+> **In the logs** the trims stay 13 points from P0171 and 9 from P0172: item 741.
+
 Trace: `disassembly/analysis/lean_code_at_idle_trace.txt`. Script: `scripts/trace/lean_code_at_idle.py`.
 
 | Airflow g/s | P0171 over | P0172 under |
@@ -16816,3 +16818,21 @@ Trace: `disassembly/analysis/learned_fuel_goes_back_trace.txt`. Script: `scripts
 
 * **Cells:** under 6, 6 to 23, 23 to 40 and over 40 g/s. Full pedal uses the last one.
 * **After a repair:** clear the codes (that wipes the learned fuel too), or hold 45 to 50 g/s in closed loop for two minutes before the first pull.
+
+---
+
+## 741. In the logs the trims stay at least 13 points away from P0171 and 9 from P0172 — **ANSWERS plan row 546; APPLIES items 328 and 735; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/trims_against_code_limits_trace.txt`. Script: `scripts/trace/trims_against_code_limits.py`.
+
+| Revision | Stretches of 10 s | AFC + AFL: 1 % lowest / middle / 1 % highest |
+|---|---|---|
+| 20.18 | 852 | −7.0 / −1.7 / +7.1 % |
+| 20.18a | 831 | −11.8 / 0.0 / +8.4 % |
+| 20.19 | 231 | −6.0 / +1.6 / +7.2 % |
+| 20.19b | 230 | −13.2 / −2.2 / +6.9 % |
+| 20.19c | 1766 | −7.7 / +0.4 / +7.9 % |
+| 20.19e | 1035 | −8.9 / +0.1 / +8.1 % |
+| 20.19f | 276 | −4.4 / +0.4 / +9.3 % |
+
+* **For new injectors:** a flow number that is off by 15 % still sets no code. No code is therefore no proof that the scaling is right; look at AFC + AFL.
