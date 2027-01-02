@@ -17495,3 +17495,16 @@ Trace: `disassembly/analysis/lean_moments_trace.txt`. Checks: `scripts/trace/lea
 * **Fast load rise (3):** 7-15 and both of 8-22, pressure up 6 to 15 psi in 0.6 s, 0.6 to 0.9 over after the delay. The kind of item 927.
 * **Level pressure (3):** 7-17, 7-19 and 8-14 at 10022.6 s, 0.8 to 0.9 over. Pulse within 0.5 % of usual for the air read; the same rpm and pressure are normally within about 0.5 of the command.
 * **No table edit follows.** The cause of the last three is not settled: fuel pressure is not logged.
+
+---
+
+## 1301. The 13 deep knock steps since 20.18a are quick doubles, 9 of them within 2.5 s of the pedal leaving closed and 7 under 25 mph; load, load rise and cam are as in single steps — **CAR LOGS; ANSWERS plan row 1301; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/deep_knock_steps_trace.txt`. Checks: `scripts/trace/deep_knock_steps.py`.
+
+* **When:** 9 of 13 within 2.5 s of the pedal leaving closed (single steps 34 of 112); 7 of 13 under 25 mph (17 of 112).
+* **Quick:** 11 of 13 reached −2.8 within 0.16 s of the first fall.
+* **Highway:** 3, all after 30 s and more of held pedal.
+* **Coolant under 165 °F:** 4 of 13 against 3 of 112. Few events.
+* **No table is named.** Load, load rise and cam do not differ from single steps.
+* **Open:** knock or noise. KnkSig, KnkThr and KnkCnt1..4 of `logs/logcfg.txt` tell them apart (item 1209).
