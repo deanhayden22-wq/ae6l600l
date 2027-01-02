@@ -11928,7 +11928,7 @@ Named 10 functions, 28 cells and 3 table records (cluster `names_idle_air`). No 
 Trace: `disassembly/analysis/names_cam_trace.txt`; listings in `avcs_target_trace.txt`. Emulation: `scripts/trace/emu_names_cam.py` (5 checks, all PASS). The code and tables run here are the same in stock, 20.19c and 20.19e.
 
 * **Duty = hold duty `[9288]` + error part `[91E0]`.** At 3000 rpm the error part is +3.3 % for a cam 3° short of target, +4.7 % at most, and −9.0 % for a cam 10° too far. Both cams and both pedal states use the same numbers.
-* **The hold duty is learned anew on every drive.** It starts at 40 %, moves only while target and cam stand still for 63 passes and the target is above 3°, and stays within 24.4 to 52.8 %. While the target moves, nothing corrects a wrong hold duty, so the cam then lags or overshoots by a steady amount.
+* **The hold duty is learned anew on every drive.** It starts at 40 %, moves only while target and cam stand still for 63 passes and the target is above 3°, and stays within 24.4 to 52.8 %. (Corrected by item 1140: it also learns while the target moves by under 2° per pass.) While the target moves, nothing corrects a wrong hold duty, so the cam then lags or overshoots by a steady amount.
 * **For a log of cam following** take the error f32 `0xFFFF9184` and the hold duty f32 `0xFFFF9288`. Compare cam error late in a drive, not in the first minutes. How large the error is on the car is not established; only a log shows it.
 * **Wrong old names:** `[920C]` `[9210]` `[9220]` `[9228]` were "vvt error feedback" and are coolant factors, all 1.0. `[9314]` `[9318]` were "evap pressure" and are a band around the kept rear sensor trim; no reader was found.
 
@@ -16831,3 +16831,15 @@ Trace: `disassembly/analysis/blind_sensors_trace.txt`. Checks: `scripts/trace/bl
 * **Names:** `[2210]`, `[2218]` are the slow pump pressure, not offsets (item 239); `[67F0]` is a score, not a count (item 421).
 * **Thin, now complete:** the reference voltage fault `[233A]` needs no jumps, one steady step of 0.03 V is enough; the catalyst estimate remembers that the engine has pulled.
 * **Checked by the reader only:** the scan tool pulses of `0x02796C` and `0x027AB8`. No tune number changes.
+
+---
+
+## 1140. The cam hold duty is also learned while the cam target moves; of 14 large functions two sentences were wrong — **CORRECTS items 264 and 413; EMULATION; ANSWERS plan row 941; 2027-01-02; SEPARATE READERS, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_cams_trace.txt`. Checks: `scripts/trace/blind_cams.py`.
+
+* **Cam hold duty** learns whenever target and cam move by less than 2° per pass, so also during normal sweeps (corrects item 413; item 140 had it right). A cam that lags for long is therefore not explained by "the target was moving".
+* **Starter:** on a manual car neutral is not looked at, and the 10 s limit does not act with this car's equipment bits (corrects item 264). The second starter output is always 0.
+* **Air pump on a cold start:** 22.6 s is the longest run. Air flow of 30 g/s or more ends it earlier, so a brisk pull-away does too (adds to item 238).
+* **The rest agrees:** the cruise map switch, the cam targets, the tumble valve motor, the pump valves.
+* No tune number changes.

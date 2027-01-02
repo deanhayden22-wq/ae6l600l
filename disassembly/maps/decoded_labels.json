@@ -30232,10 +30232,10 @@
    "address": "0x05F954",
    "kind": "function",
    "name": "starter_output_control",
-   "comment": "Decides [905A] and puts it on port 17 bit 0; always off with equipment bits [69A9] = [69AA] = 0. (item 264)",
-   "trace": "disassembly/analysis/starter_control_trace.txt",
-   "item": 264,
-   "cluster": "starter_control",
+   "comment": "Decides [905A] and puts it on port 17 bit 0. With [69A9] = 0, [69AA] = 1 (this car) and a manual gearbox it is on until the engine runs: neutral, requests and the 10 s limit are not looked at. Always off with [69AA] = 0. (item 1140)",
+   "trace": "disassembly/analysis/blind_cams_trace.txt",
+   "item": 1140,
+   "cluster": "blind_cams",
    "decoded_name": "starter_output_control"
   },
   {
@@ -30262,10 +30262,10 @@
    "address": "0x060044",
    "kind": "function",
    "name": "starter_second_output",
-   "comment": "[9070] on port F bit 12, beside the starter output. (item 264)",
-   "trace": "disassembly/analysis/starter_control_trace.txt",
-   "item": 264,
-   "cluster": "starter_control",
+   "comment": "[9070] on port F bit 12, a second starter output; always 0 with the equipment bits of this car ([69A9] = 0, [69AA] = 1). (item 1140)",
+   "trace": "disassembly/analysis/blind_cams_trace.txt",
+   "item": 1140,
+   "cluster": "blind_cams",
    "decoded_name": "starter_second_output"
   },
   {
@@ -62242,10 +62242,10 @@
    "address": "0x062F08",
    "kind": "function",
    "name": "cam_hold_duty_learn",
-   "comment": "Learns the hold duty [9288] [928C] while target and position stand still; 24.4 to 52.8 %. (item 413)",
-   "trace": "disassembly/analysis/names_cam_trace.txt",
-   "item": 413,
-   "cluster": "names_cam",
+   "comment": "Learns the hold duty [9288] [928C] while target and position change by less than 2 degrees per pass for 63 passes and the target is above 3 degrees: also during a normal sweep. 24.4 to 52.8 %. (item 1140)",
+   "trace": "disassembly/analysis/blind_cams_trace.txt",
+   "item": 1140,
+   "cluster": "blind_cams",
    "decoded_name": "cam_hold_duty_learn"
   },
   {

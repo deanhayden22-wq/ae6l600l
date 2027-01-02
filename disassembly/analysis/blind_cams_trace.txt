@@ -1,0 +1,34 @@
+====================================================================================================================
+THE LARGE AIR PUMP, CAM, STARTER AND TUMBLE VALVE FUNCTIONS READ BLIND
+====================================================================================================================
+Date           : 2027-01-02 (Batch 99 row 941, corrections item 1140)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 14 functions of 0x059080 to 0x062F08 given to one reader who had only the listing and the ROM numbers; then compared with label and trace.  What was called wrong or missing was run here again
+Builds on      : items 140, 222, 238, 264, 282, 413
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 941): the same blind test for air pump, starter, cruise switch of the maps, tumble valves and cams.
+
+THE RULES STAND: the switch between cruise and non-cruise maps (0x060ECC), the cam targets, the tumble valve motor, the pump valves.  9 of 14 agree completely.
+WRONG:
+  0x062F08  CAM HOLD DUTY.  The page said it learns only while target and cam stand still, so that a wrong hold duty shows as a lasting error while the target moves.
+            "Still" means under 2 degrees PER PASS.  Sweeps of 0.1 to 1.8 degrees a pass learn exactly as much as a standing target; at 2.5 nothing is learned [C1].
+            So a cam that lags for long in normal driving is not explained by "the target was moving".  Item 140 had it right.
+  0x05F954  STARTER.  On a manual car the neutral switch and the request bytes are not looked at [C2], and with this car's equipment bits the 10 s limit does not act (read).
+            The clutch switch must then act outside this routine (inferred).
+THIN:
+  0x060044  The second starter output is always 0 on this car [C3].
+  0x05A066  The air pump stops early, after 31 passes at least, when air flow reaches 30 g/s [C4] or the manifold pressure its limit.  22.6 s is the longest run.
+  0x059080  Calm-cruise fan rule: small details of its on and off limits (read by the reader).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_cams.py)
+====================================================================================================================
+    C1 PASS hold duty after 120 passes by target movement in degrees a pass: {0.0: 41.97, 0.1: 41.97, 1.0: 41.97, 1.8: 41.97, 2.5: 40.0}
+    C2 PASS starter output on in 200 passes: manual car not in neutral 200, automatic not in P/N 0, in P/N 200
+    C3 PASS second starter output with the equipment bits of this car: on 0 of 200; with both bits 0: 200
+    C4 PASS air pump off at pass (0 = stays on) by air flow in g/s: {20.0: 0, 29.0: 0, 31.0: 31}
+    ALL PASS 4

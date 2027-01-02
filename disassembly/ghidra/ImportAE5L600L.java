@@ -14534,8 +14534,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "command, one try fewer. (item 317) Trace: starter_key_on_leftovers_trace.txt (corrections item "
             + "317).");
         count += labelComment(0x0005F954L, "starter_output_control",
-            "[DECODED] Decides [905A] and puts it on port 17 bit 0; always off with equipment bits [69A9] = "
-            + "[69AA] = 0. (item 264) Trace: starter_control_trace.txt (corrections item 264).");
+            "[DECODED] Decides [905A] and puts it on port 17 bit 0. With [69A9] = 0, [69AA] = 1 (this car) "
+            + "and a manual gearbox it is on until the engine runs: neutral, requests and the 10 s limit are "
+            + "not looked at. Always off with [69AA] = 0. (item 1140) Trace: blind_cams_trace.txt (corrections "
+            + "item 1140).");
         count += labelComment(0x0005FD78L, "starter_output_off",
             "[DECODED] [905A] := 0 and port 17 bit 0 off. (item 264) Trace: starter_control_trace.txt "
             + "(corrections item 264).");
@@ -14561,8 +14563,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00060044L, "starter_second_output",
-            "[DECODED] [9070] on port F bit 12, beside the starter output. (item 264) Trace: "
-            + "starter_control_trace.txt (corrections item 264).");
+            "[DECODED] [9070] on port F bit 12, a second starter output; always 0 with the equipment bits of "
+            + "this car ([69A9] = 0, [69AA] = 1). (item 1140) Trace: blind_cams_trace.txt (corrections item "
+            + "1140).");
         count += labelComment(0x000601C2L, "switch_65D1_debounce",
             "[DECODED] [9071] := [65D1] seen for 3 passes. (item 317) Trace: "
             + "starter_key_on_leftovers_trace.txt (corrections item 317).");
@@ -14869,8 +14872,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Hold duties = 40.0 at start-up. (item 413) Trace: names_cam_trace.txt (corrections "
             + "item 413).");
         count += labelComment(0x00062F08L, "cam_hold_duty_learn",
-            "[DECODED] Learns the hold duty [9288] [928C] while target and position stand still; 24.4 to 52.8 "
-            + "%. (item 413) Trace: names_cam_trace.txt (corrections item 413).");
+            "[DECODED] Learns the hold duty [9288] [928C] while target and position change by less than 2 "
+            + "degrees per pass for 63 passes and the target is above 3 degrees: also during a normal sweep. "
+            + "24.4 to 52.8 %. (item 1140) Trace: blind_cams_trace.txt (corrections item 1140).");
         count += labelComment(0x00063150L, "cam_p_term_ch0",
             "[DECODED] P term [92AC] of cam 0: 0 unless error [9184] and its fast part [92BC] are both past 5 "
             + "degrees; then fast part times 1.25 (positive) or 1.5 (negative) times two tables. (item 428) "
