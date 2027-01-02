@@ -16545,6 +16545,8 @@ Trace: `disassembly/analysis/downshift_full_pedal_trace.txt`. Script: `scripts/t
 
 ## 724. A stuck neutral switch takes 4 to 6 points of throttle at light pedal and after a lift, a stuck clutch switch next to nothing; full pedal never changes — **ANSWERS plan row 529; USES item 216; 2027-01-02; SINGLE READER; EMULATION**
 
+> **Starting and walking speed:** item 730.
+
 Trace: `disassembly/analysis/stuck_switch_trace.txt`. Script: `scripts/trace/stuck_switch.py`.
 
 | Stuck switch | Cruise | After a lift | Full pedal, press | Idle |
@@ -16633,3 +16635,19 @@ Trace: `disassembly/analysis/downshift_in_logs_trace.txt`. Script: `scripts/trac
 
 * **To settle it:** one log with a downshift from 5th to 4th and one from 5th to 3rd at 65 mph, full pedal, where it is safe and legal. Channels as usual.
 * **By the way:** in all logs of 20.19c, e and f only two presses stay over 40 % pedal for 1.5 s.
+
+---
+
+## 730. Stuck switches do not change a start; at walking speed only a neutral switch stuck at "neutral" matters, by half of the small throttle opening — **ANSWERS plan row 535; COMPLETES item 724; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/stuck_switch_slow_trace.txt`. Script: `scripts/trace/stuck_switch_slow.py`.
+
+| Neutral switch stuck at "neutral" | Plate | Right |
+|---|---|---|
+| 9 km/h, a little pedal | 5.1 % | 6.2 % |
+| 7 km/h, no pedal | 1.4 % | 3.1 % |
+| rolling, clutch down | 1.5 % | 3.0 % |
+| just stopped | 1.2 % | 2.4 % |
+
+* **What the driver may feel:** a car that wants to stall when crawling in first without pedal (inferred). Look at byte `0xFFFF65C0`: it must be 0 in gear.
+* **Nothing else:** clutch and brake switch change neither start nor crawling, and no code comes within a minute.
