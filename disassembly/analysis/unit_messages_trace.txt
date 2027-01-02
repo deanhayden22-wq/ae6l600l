@@ -1337,7 +1337,7 @@ LISTING
 ;   pool 0x017A94: .long 0xFFFF5EEC  RAM
 
 ==== 0x0179C8 ====
-CONTRACT   debounce of byte 7: [5EDB] -> [5EFE] after 0x0C21B8 (1) equal passes.
+CONTRACT   debounce of byte 7: [5EDB] -> [5EFE] after 10 equal passes (byte 0x0C21B8 = 10; "1" stood here, corrections item 1101).
 LISTING
 ; function 0x0179C8..0x017A46  63 instructions  rom AE5L600L 20g rev 20.19c.bin
 ; GBR is set once in this function: 0xFFFF5EDB

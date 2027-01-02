@@ -16296,3 +16296,14 @@ Trace: `disassembly/analysis/hot_restart_trace.txt`. Checks: `scripts/trace/hot_
 * **From 60 s on** it is right within 1 %.
 * **Heat soak:** none in the fuel. Intake air over 110 °F gives the same as under 95 °F (uncertainty 1.5 %).
 * **For log work:** leave out the first 60 s after every start when trims are used.
+
+---
+
+## 1101. Of 2,119 numbers quoted beside a ROM address one was wrong: a CAN debounce is 10 passes, not 1; two old notes quote stock values without saying so — **CHECK OF THE NOTES; CORRECTS the label of `0x0179C8`; EXTENDS item 98; ANSWERS plan row 900; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/quoted_numbers_trace.txt`. Checks: `scripts/trace/quoted_numbers.py`.
+
+* **Wrong:** byte `0x0C21B8` is 10 in every bin. Byte 7 of frame `0x514` counts only after 10 equal readings. No tune use.
+* **Stock values in old notes:** rev limit resume 6650 (the tunes have 6680), `0x0D2ADC`, `0x0D2CD8`, `0x0D2D38`. Now marked.
+* **Everything else holds,** the front pages and the corrections included.
+* **Limit:** the check flags 70 % of addresses moved by 4 bytes. It only reads numbers that stand right beside an address.

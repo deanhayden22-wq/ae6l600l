@@ -32382,7 +32382,7 @@
    "address": "0x0179C8",
    "kind": "function",
    "name": "rx514_byte7_debounce",
-   "comment": "[5EDB] -> [5EFE] after 0x0C21B8 (1) equal passes. (item 291)",
+   "comment": "[5EDB] -> [5EFE] after 10 equal passes (byte 0x0C21B8). (item 291)",
    "trace": "disassembly/analysis/unit_messages_trace.txt",
    "item": 291,
    "cluster": "unit_messages",

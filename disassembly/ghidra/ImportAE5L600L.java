@@ -7575,7 +7575,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Bits 3, 2, 1 -> [5EEC]..[5EEE], bit 0 -> [5EF3]. (item 291) Trace: "
             + "unit_messages_trace.txt (corrections item 291).");
         count += labelComment(0x000179C8L, "rx514_byte7_debounce",
-            "[DECODED] [5EDB] -> [5EFE] after 0x0C21B8 (1) equal passes. (item 291) Trace: "
+            "[DECODED] [5EDB] -> [5EFE] after 10 equal passes (byte 0x0C21B8). (item 291) Trace: "
             + "unit_messages_trace.txt (corrections item 291).");
         count += labelComment(0x00017A46L, "rx620_blower_select",
             "[DECODED] 0x0C1499 == 0: [5EF9] = [5EFA] (blower on), [5EF6] = min([5EF7], 7) (level); else the "
