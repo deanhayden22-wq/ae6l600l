@@ -21660,3 +21660,16 @@ Trace: `disassembly/analysis/three_findings_again_trace.txt`. Script: `scripts/t
 Not established: the cam patterns are made up (4000 rpm, target 0 between pulls).
 
 ---
+
+## 1791. The front oxygen sensor test leaves nothing behind: AFC averages out over its swings and is back at once, AFL does not learn from it — **ANSWERS plan row 1903; ADDS to items 254, 1137 and 1142; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/front_test_trims_trace.txt`. Script: `scripts/trace/front_test_trims.py` (4 checks, all pass; 83 runs of the test against 349 control spans).
+
+* **How often, how long:** already known. Nearly every drive of ten minutes or more, about 5 s (items 1137, 1142).
+* **AFC** jumps 3 % to each side and averages to within 1 % of where it was (−0.4 %, error 0.3). One, three and ten seconds later nothing is left.
+* **AFL** learns nothing meanwhile: byte `0xFFFF94B1` pauses it. If logged AFL jumps in the test, the airflow has crossed 23 g/s and another learned cell is shown.
+* **For a log review:** an average over a whole drive needs no correction for this test. Leave it out only when a MAF cell has few rows (softens the advice of item 254).
+
+No lever.
+
+---
