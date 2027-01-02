@@ -15792,3 +15792,15 @@ Trace: `disassembly/analysis/second_read_fuel_after_cut_trace.txt`. Checks: `scr
 * **Closed loop** is back after 0.80 s in the middle.
 * **Wideband:** about 20 for the first half second (the gas is on its way), then 14.0; without the extra fuel 14.2.
 * **For the tune:** FFB 12.67 after a lift is normal. No case for a change.
+
+---
+
+## 919. Idle holds its target: 804 rpm in the middle over 146 warm minutes, on "Idle Speed Target A" from 40 F up; five of 126 stops dip under 600 rpm and recover — **CAR LOGS; ANSWERS plan row 719; CONFIRMS items 120 and 664 on the car; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_idle_trace.txt`. Checks: `scripts/trace/second_read_idle.py` (4, all PASS).
+
+* **Warm:** 782 to 829 rpm for nine rows in ten, target 800; 97 % within 50.
+* **Warming up:** within 14 rpm of "Idle Speed Target A" at every coolant temperature from 40 °F.
+* **Coming to a stop:** 5 of 126 dip under 600 rpm (440 at the lowest) and recover. 6 more end with the engine off; key or stall is not in the log.
+* **Timing** 12° (10 to 14) and the mixture on the command, warm.
+* **Open:** at 40 to 80 °F coolant the wideband reads 0.8 leaner than the command at idle.
