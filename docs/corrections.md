@@ -15574,3 +15574,17 @@ Trace: `disassembly/analysis/boost_network_cells_trace.txt`. Emulation: `scripts
 * **Sent frames:** every byte of 0x410, 0x411, 0x412, 0x600 and 0x601 is named, `[5D28]`..`[5D4E]`.
 
 Lever: none. Optional log for a torque dip with no cause in the maps: byte `0xFFFF5FB9` beside `0xFFFF5FB5` (item 221).
+
+---
+
+## 822. 152 more cells of cruise control and the sensor inputs have a meaning now; `[6361]` = 1 is what makes the ECU use 70 C for a colder reading, and every bit of the kept cruise refusal byte `[20DA]` is known — **ANSWERS plan row 622; ADDS to items 201, 216, 246, 247, 257, 287, 292, 307, 333, 338, 806, 807; REPLACES names of items 444 to 449; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/cruise_sensor_cells_trace.txt`. Emulation: `scripts/trace/emu_cruise_sensor_cells.py` (74 checks, all PASS).
+
+* **Coolant stand-in:** `[6361]` = 1 once the engine has been at 70 C. From then on `[6350]` is 70 in gear whenever the sensor reads lower (item 201). A sensor code does the same through `[9705]`.
+* **Manifold pressure stand-in:** only the fault byte `[9707]`. The value is then worked out from load.
+* **Learned positions:** `[6539]` = 1 pedal rest still to be learned; `[21CE]`, `[21D0]` tumble valve ends learned in this drive; `[221C]` good outside pressure from the last key-off.
+* **Cruise refused, kept byte `[20DA]`, all bits:** 0x80 brake contacts disagree, 0x40 neutral switch code, 0x20 a button held at key-on, 0x10 speed signal jumped, 0x08 check-engine lamp on or throttle motor cut, 0x04 a button held for 130 s. This completes item 287.
+* **Do nothing as shipped:** the cruise factors by gear `[60C8]`, `[60D4]` (1.0), and six switch cells.
+
+Lever: none. Optional log for a suspected stuck-open thermostat: float `0xFFFF4144` (sensor) beside `0xFFFF6350` (in use).
