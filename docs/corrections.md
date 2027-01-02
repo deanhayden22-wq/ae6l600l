@@ -16894,3 +16894,13 @@ Trace: `disassembly/analysis/blind_faults_trace.txt`. Checks: `scripts/trace/bli
 * **P0131** can also mean the two front sensor wires touch each other: neither pin reads low then.
 * **30 kept throttle fault bytes**, not 29, store a code, and so does `[96B0]` (corrects item 228).
 * **`0x068F62`** compares rising with falling time of the sensor (corrects item 273; read only).
+
+---
+
+## 1143. 33 of the last 62 list cells have their filling routine; the other 29 are scan tool answer lengths, wake-up timer tries and "unit heard" marks — **CLOSES part of item 1129; EMULATION; ANSWERS plan row 943; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/lists_again_trace.txt`. Checks: `scripts/trace/lists_again.py`.
+
+* **33 of 62 cells** now have the routine that fills them (table in the trace). The output driver states `0xFFFF97F3`..`9801` (injectors, coils, valves) come from `0x072F5E`: 0, 1 or 2 per line.
+* **29 left:** 8 showed only a 0, 21 no store at all. By their names they are answer lengths for the scan tool, wake-up timer tries and "unit heard" marks.
+* A search that finds no store does not prove there is none. No tune number changes.
