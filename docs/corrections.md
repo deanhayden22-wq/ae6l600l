@@ -16508,3 +16508,16 @@ Trace: `disassembly/analysis/new_cell_names_trace.txt`. Checks: `scripts/trace/n
 * **Trap:** 324 cells are filled through a list of pointers in ROM (`0x097000` to `0x09AFFF`). Their labels name only the routine that sets them to 0. Read "Written by" there as "set to 0 by". The trace lists each with the place of its pointer.
 * **None of them** is a fuel, timing, boost or throttle value; they are counters of the code checks and scan tool answers.
 * **Not changed:** the labels are on the tandem line, not in this branch.
+
+---
+
+## 1118. Of 3,128 one-byte cells 164 change timing, fuel, throttle, boost or cam; 163 were described before, the last one is a fuel cut by two network bits at the start — **EMULATION; ANSWERS plan row 918; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/every_flag_byte_trace.txt`. Checks: `scripts/trace/every_flag_byte.py`.
+
+* **164 of 3,128** bytes change timing, fuel, throttle, boost or cam within 0.4 s, in cruise, at full pedal, at idle or with the pedal closed at speed.
+* **All but one were described.** They are fuel cuts, fault flags, the "pedal released" flag, cam permissions and boost gates. None is a hidden switch for tuning.
+* **New: `0xFFFF7D48`** turns all injectors off while `[5F07]` is 1, which takes start bits from network frames 0x514 and 0x620. The front page sentence "can never cut cylinders" now names this exception.
+* **At idle** lights, blower, rear window heater, fans and air conditioning each move timing by 0.36°. When the compressor switches off, timing drops 7.9° for a short time (standing, warm); that is not knock.
+* **Not covered:** slower effects, starts, and the meaning of the two start bits (theft protection code is left unread).
+* **Log to confirm:** `0xFFFF7D48` should read 0 in every running log.

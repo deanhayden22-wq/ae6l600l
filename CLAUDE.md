@@ -324,7 +324,7 @@ its status. Two worth carrying in your head:
 - **"Cruise" maps = tumble valves (TGV) closed, "Non-Cruise" = open** (item 222): the cruise flag `[90BE]` also drives the valve motor, and
   a valve fault does not stop the map switch. The valves also pick the transient-fuel tables (items 247, 433). Whether the car still has the valves is not recorded; log `0xFFFF6458` / `0xFFFF645C`.
 - **Another control unit can cap the torque request** (item 221): received frame 0x501 bit 0 with a target in byte 3 × 1.6 caps logged
-  RQTQ below the pedal map (`[5FB5]`, `[8C58]`). It can never cut cylinders: byte `[5DE0]` is always 1 (items 270, 1104). Log `0xFFFF5FB5` before
+  RQTQ below the pedal map (`[5FB5]`, `[8C58]`). This request can never cut cylinders: byte `[5DE0]` is always 1 (items 270, 1104). Only the start bits of frames 0x514 and 0x620 can (`[7D48]`, item 1118). Log `0xFFFF5FB5` before
   blaming a map for an RQTQ drop at steady pedal.
 - **After every fuel cut the ECU holds closed loop off and adds 15 % fuel** (item 220): counter `[7464]`, up to 144 firings (about 0.95 s
   with the throttle open), term `[7BCC]` = 0.15, 0.07 in 20.19g (`0x0CC410`..`0x0CC41C`) until the rear sensor goes rich. A logged FFB of 12.67 just

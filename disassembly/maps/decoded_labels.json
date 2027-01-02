@@ -129567,6 +129567,16 @@
    "item": 1114,
    "cluster": "open_points",
    "decoded_name": "state_2_if_972D"
+  },
+  {
+   "address": "0xFFFF7D48",
+   "kind": "ram",
+   "name": "cut_start_request_can",
+   "comment": "u8: 1 = all injectors off while [5F07] is 1 (two bits from frames 0x514 and 0x620, used at the start). Written by 0x03CB90; read by 0x03AAA4, 0x03D2FC. (item 1118)",
+   "trace": "disassembly/analysis/every_flag_byte_trace.txt",
+   "item": 1118,
+   "cluster": "every_flag_byte",
+   "decoded_name": "cut_start_request_can"
   }
  ]
 }
