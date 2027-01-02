@@ -16714,3 +16714,15 @@ Trace: `disassembly/analysis/four_19g_files_trace.txt`. Checks: `scripts/trace/f
 * **Item 628 is out of date:** the newest file adds 5 to 6.5 points of plate at 41 to 62 % pedal from 2800 to 3600 rpm, and up to 0.2 psi of boost target at 2600 to 3000 rpm.
 * **Wrong rule, corrected:** FBKC takes no step in the first half second after a press (0 of 70 within 0.3 s), so time cannot tell the halved pull from the added throttle.
 * **To tell them apart:** put one back. Items 987 and 990 say the throttle first.
+
+---
+
+## 995. A pedal press knocks mainly because of its load (0.6 a minute at 1.0, 3.2 over 2.0); at the same rpm, load and tune cam, timing, mixture, air and boost are the same as in quiet presses — **CAR LOGS; ANSWERS plan row 796; ADDS to item 987; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/press_knock_trace.txt`. Checks: `scripts/trace/press_knock.py` (3, all PASS).
+
+* **By load, knocks a minute:** 0.6 (1.0 to 1.25), 1.1, 1.7 (1.5 to 2.0), 3.2 over 2.0.
+* **At the same rpm, load and tune nothing else differs:** cam +0.1°, timing +0.05°, air −0.4 °F, all within chance.
+* **Cam between tunes:** x 3.5 for 16° and more, but x 1.3 without 20.18, whose cam map is already put right.
+* **So** less load or less timing are the ways left; no single table is the cause.
+* **Limit:** 50 knocks.

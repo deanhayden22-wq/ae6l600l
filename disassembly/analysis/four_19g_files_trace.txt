@@ -20,7 +20,7 @@ NEARLY ALL HOLD. TWO ITEMS NEED NEW NUMBERS, AND ONE RULE FOR READING A LOG WAS 
   5. WHAT CAN: put one of the two back and compare (items 987 and 990 say which first: the throttle).
   6. Only the third and the newest file have the earlier fans and 7 % fuel after a cut. Check number of the newest in an OBD app: 739D B4AC (item 1108).
 
-OBSERVED: bins and logs. EMULATED: points 1 to 3. Not run again: items 620 and 630 (full pedal), whose tables the newest file does not change there; item 1109 ran full pedal on it and found no difference.
+OBSERVED: bins and logs. EMULATED: points 1 to 3. Items 620, 621 and 630 were run again after this was first written: the same output to the last digit.
 
 ====================================================================================================================
 OBSERVED: what the check script printed (scripts/trace/four_19g_files.py)
