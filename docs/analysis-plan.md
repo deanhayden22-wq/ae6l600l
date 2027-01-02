@@ -1022,11 +1022,11 @@ the journal on another model. About 3 hours.
 | 1282 | ✓ **Do the four lines still fit together?** — done 2027-01-02 (batch 102) | `scripts/check_lines.py` | item 1283: numbers, rows and files fit; only names clash |
 | 1283 | ✓ **Do the checks of batch 102 pass together?** — done 2027-01-02 (batch 102) | `scripts/trace/run_checks.py` | item 1283: 8 scripts pass |
 | 1268 | ✓ **Why is the warm idle trim lower with the air conditioning on?** — done 2027-01-02 (batch 103) | open point of item 1263; `0x027032` and the logs of 20.18a to 20.19f | item 1268: not vapour, heat or pulse length; the airflow reading is what is left |
-| 1269 | **Do the radiator fans change the airflow reading or the trim at idle?** (batch 103) | items 988, 1258: coolant falling or rising, air conditioning off | size in airflow and trim, or none |
+| 1269 | ✓ **Do the radiator fans change the airflow reading or the trim at idle?** — done 2027-01-02 (batch 103) | items 988, 1258: coolant falling or rising, air conditioning off | item 1269: no: airflow +0.02 g/s, trim 0.0 % |
 | 1270 | **What will a warm idle read with the airflow curve of 20.19g?** (batch 103) | logged sensor volts of 20.19c, e and f through both curves | airflow off and on, and what would be a surprise |
 | 1271 | **Does the air conditioning rule of item 1258 hold in 20.19g?** (batch 103) | the same volts; limits 4.35 and 4.75 g/s | the limits for 20.19g |
 | 1272 | **Which lines of CLAUDE.md are out of date after items 900 to 1270?** (batch 103) | `CLAUDE.md` against the corrections of this line of work | each line with its replacement, for the owner |
-| 1273 | **Is an airflow edit for idle worth making?** (batch 103) | items 1263, 1268 to 1270 | yes with values, or no with the reason |
+| 1273 | ✓ **Is an airflow edit for idle worth making?** — done 2027-01-02 (batch 103) | items 1263, 1268 to 1270 | item 1269: no: closed loop holds idle and the cause is not known |
 | 1274 | **Do the four lines still fit together at the end of the night?** (batch 103) | `scripts/check_lines.py`, `scripts/trace/names_that_clash.py` | clashes, or none |
 | 1275 | **Do the checks of batch 103 pass together, and do the pages agree?** (batch 103) | `scripts/trace/run_checks.py`, `docs/findings-for-the-tune.md` | one line that says what was run and passed |
 

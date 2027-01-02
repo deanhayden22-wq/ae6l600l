@@ -17394,3 +17394,13 @@ Trace: `disassembly/analysis/idle_trim_why_trace.txt`. Checks: `scripts/trace/id
 * **Heat while standing:** trim holds within 0.4 % for three minutes, in both states.
 * **Pulse length:** a guess that failed its test (`scripts/trace/trim_by_pulse.py`).
 * **Left:** the sensor curve at 1.25 to 1.40 V, or air past the sensor (about 0.6 g/s). Not settled.
+
+---
+
+## 1269. The radiator fan does not change the airflow reading or the fuel trim at idle (0.0 %, range -0.4 to +0.5); no airflow edit for idle is worth making — **CAR LOGS; ANSWERS plan rows 1269 and 1273; NARROWS item 1268; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/fans_and_trim_trace.txt`. Checks: `scripts/trace/fans_and_trim.py` (1, PASS).
+
+* **Fan on less off (5 logs):** airflow +0.02 g/s, trim 0.0 % (−0.4 to +0.5).
+* **No airflow edit for idle:** closed loop holds it (wideband 14.47) and the cause is not known.
+* **Not tested:** the second fan step with the air conditioning on.
