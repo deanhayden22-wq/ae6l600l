@@ -16903,3 +16903,21 @@ Trace: `disassembly/analysis/load_by_month_trace.txt`. Script: `scripts/trace/le
 * **After that correction** every drive is within 2 % of the others, except 13 and 15 June (+3 %), the days of the PCV leak (item 744).
 * **So the airflow sensor has not drifted** by more than about 2 % in seven months. A dirty one would read low.
 * **For comparing two revisions:** correct load for intake air, or a 50 °F colder day looks like 3 to 4 % more air.
+
+---
+
+## 746. A 30 mm split before the turbo gives no code, and full pedal stays at lambda 0.95 until over 40 g/s has been learned — **ANSWERS plan row 551; EXTENDS item 739; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/hose_leak_learned_trace.txt`. Script: `scripts/trace/hose_leak_learned.py`.
+
+| Split | Full pedal after cruising at 43 g/s | After cruising at 56 g/s | Timing | Code |
+|---|---|---|---|---|
+| none | 0.81 | 0.82 | | |
+| 20 mm | 0.89 | 0.83 | +0.8° | none |
+| 30 mm | 0.95 | 0.84 | +2.3° | none |
+| 40 mm | 1.17 | 1.18 | +4.4° | P0171 after 51 s |
+
+* **Why 43 g/s does not help:** the sensor sees less than 40, so the cell for 23 to 40 g/s learns. Full pedal uses the one over 40.
+* **Worst case of all leaks:** lean and too much timing at once, with normal cruising.
+* **Before a pull:** AFC + AFL over +5 % at 24 to 33 g/s is a reason not to pull. In the logs it was never above 0 there (item 749).
+* **Assumption:** 3 kPa of suction before the turbo at 200 g/s.

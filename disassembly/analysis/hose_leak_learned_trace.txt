@@ -1,0 +1,54 @@
+====================================================================================================================
+A SPLIT HOSE BEFORE THE TURBO ONCE IT IS LEARNED
+====================================================================================================================
+Date           : 2027-01-02 (Batch 75 row 551, corrections item 746)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/hose_leak_learned.py (8 runs, engine model of item 287; a list, no pass/fail checks)
+Builds on      : items 706, 739, 740
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 551): is full pedal safe once the leak has been learned, and does a code come first?
+
+SHORT ANSWER: only if it was learned over 40 measured g/s. After two minutes at a true 43 g/s the sensor sees under 40, so another cell learns and full pedal stays at lambda 0.89 (20 mm) or 0.95 (30 mm). After two minutes at 56 g/s it is right. A code comes only for a 40 mm split.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Splits of 20, 30 and 40 mm between airflow sensor and turbo. Two minutes of closed loop at 43 or 56 g/s, then full pedal at 4500 rpm and load 2.4.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    split mm | learned at | missing air g/s | AFC AFL lambda after 120 s | full pedal: AFC AFL lambda, missing air, timing | codes at s | learned cells
+    0 | cruise 43 g/s, 4000 rpm | -0.0 | +0.0 +0.0 0.985 | +0.0 +0.0 0.811, -0.0, 15.5 | none | [0.0, 0.0, 0.0, 0.0]
+    20 | cruise 43 g/s, 4000 rpm | -3.4 | +0.9 +7.6 0.985 | +0.0 +0.0 0.885, -13.9, 16.3 | none | [0.0, 0.0, 7.6, 0.0]
+    30 | cruise 43 g/s, 4000 rpm | -7.6 | +0.9 +20.5 0.985 | +0.0 +4.7 0.951, -31.3, 17.8 | none | [0.0, 0.0, 20.5, 0.0]
+    40 | cruise 43 g/s, 4000 rpm | -13.6 | +24.0 +21.6 0.985 | +0.0 +4.9 1.165, -55.6, 19.9 | {'P0171': 51} | [0.0, 0.0, 21.6, 0.0]
+    0 | cruise 56 g/s, 4200 rpm | -0.0 | -0.8 +0.0 0.983 | +0.0 +0.0 0.821, -0.0, 15.5 | none | [0.0, 0.0, 0.0, 0.0]
+    20 | cruise 56 g/s, 4200 rpm | -4.4 | -0.0 +7.6 0.984 | +0.0 +7.6 0.832, -13.9, 16.3 | none | [0.0, 0.0, 0.0, 7.6]
+    30 | cruise 56 g/s, 4200 rpm | -9.9 | +0.8 +20.5 0.985 | +0.0 +20.5 0.837, -31.3, 17.8 | none | [0.0, 0.0, 0.0, 20.5]
+    40 | cruise 56 g/s, 4200 rpm | -17.5 | +23.9 +21.6 0.985 | +0.0 +4.9 1.178, -55.6, 19.9 | {'P0171': 51} | [0.0, 0.0, 21.6, 0.0]
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, learned at 43 g/s: 20 mm +7.6 % in the cell for 23 to 40 g/s, full pedal 0.885. 30 mm +20.5 %, 0.951. 40 mm 1.165, far too lean to burn.
+- OBSERVED, learned at 56 g/s: 20 mm +7.6 % in the cell over 40 g/s, full pedal 0.832. 30 mm +20.5 %, 0.837. 40 mm: 17.5 g/s missing puts the reading under 40 g/s again, 1.178.
+- OBSERVED, without leak: 0.811 and 0.821.
+- OBSERVED, codes: P0171 after 51 s with 40 mm, at both airflows. None with 20 or 30 mm in 120 s.
+- OBSERVED, timing at full pedal: +0.8, +2.3 and +4.4 degrees, because the load reads low. Lean and early together.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Suction before the turbo is an assumption: 3 kPa at 200 g/s.
+- Load is given; the real engine would ask for more throttle and boost.
+- Codes were watched during the two minutes only.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.
