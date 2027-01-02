@@ -17248,3 +17248,14 @@ Trace: `disassembly/analysis/cold_only_rise_fuel_trace.txt`. Checks: `scripts/tr
 * **Raised by half up to 60 C:** 9.7, 7.8 and 2.2 %. `0x0AD82C` has no part in it.
 * **Driving under 60 C:** 32 of 1,867 minutes, 7 at load 0.7 and more.
 * **No edit:** go easy until the engine is warm.
+
+---
+
+## 1253. The control of item 1250 failed because five long logs hold 56 % of the rows; with at most 300 rows a log it holds, and no tune stands out — **CAR LOGS; ANSWERS plan row 1253; COMPLETES item 1250; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/why_the_control_failed_trace.txt`. Checks: `scripts/trace/lean_control_by_log.py` (3, all PASS).
+
+* **Cause:** five of 82 logs hold 56 % of the rows.
+* **At most 300 rows a log:** every second log differs by 0.4 points, random halves as much in 18 %.
+* **Tunes:** 20.18 1.2 points less lean (5 %, four looked at); the others within 0.5. None stands out.
+* **Limit:** the cap was chosen after the first control had failed.
