@@ -21648,3 +21648,15 @@ Trace: `disassembly/analysis/key_off_while_rolling_trace.txt`. Emulation: `scrip
 - **No code, and no learned value lost.**
 - **Not covered:** the time the reset itself takes, and whether codes set during that drive survive.
 - **Lever:** none. Do not try it on the road: the steering can lock.
+
+---
+
+## 1781. Every "over / under" limit of the tuned code is now proven by a run; the checker had been testing nothing since the name column came in — **ANSWERS plan row 1823; CLOSES the 13 open statements of item 1160; 2027-01-02; EMULATION**
+
+Trace: `disassembly/analysis/constants_sides_last_trace.txt`. Script: `scripts/trace/constants_sides_last.py`.
+
+* **The 13 left by item 1160** all hold: fuel aim, AFC lower bound, cam smoothing, idle feedback, plate heat, front heater. None is a timing, boost or knock limit.
+* **The 41 proven only by direction** now have their cell proven too.
+* **Broken check repaired:** `constants_sides.py` found 0 statements after item 871 changed the pages, and reported no error. It now stops if it finds too few.
+* **857 statements on `docs/constants/self-tests.md` had never been run.** 821 hold, 0 are wrong, 36 are open (8 of them with the direction proven). All are self-test limits.
+* No tune number moves.

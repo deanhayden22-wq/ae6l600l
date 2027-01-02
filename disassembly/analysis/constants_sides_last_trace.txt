@@ -1,0 +1,91 @@
+====================================================================================================================
+THE LAST "OVER / UNDER" LIMITS, AND A CHECK THAT HAD BEEN TESTING NOTHING
+====================================================================================================================
+Date           : 2027-01-02 (row 1823, corrections item 1781)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Method         : scripts/trace/constants_sides_last.py (new: the caller runs, every cell holds its own random value); constants_sides.py repaired; constants_sides_steered.py
+Builds on      : items 1146, 1160, 871
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1823): which of the unreached limits touch the tuned code, and do they hold when the gate before them is opened?
+
+SHORT ANSWER: 13 were left after item 1160, 11 of them in fuel, throttle, idle and cam code. All 13 hold, with the cell itself proven. None was a timing, boost or knock limit.
+No statement about a tuned limit in docs/constants/ is left unproven by a run. None was wrong.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+- THE WAY. Items 1146 and 1160 held the cell next to the number. That fails where the cell comes as a pointer from the caller or is changed first. Now the caller runs,
+  all RAM is filled with different random values, and the value that meets the number in the compare is looked up: which cell held it?
+- THE 13:
+    PASS 0x0D9FB4   it > [6624] compare at 061926 (run from 0x061850, 41 times)
+    PASS 0x0CBC36 cell > [7858] compare at 0337F2 (run from 0x033658, 47 times), 0337F2 (run from 0x033304, 24 times)
+    PASS 0x0CBC36 cell > [785A] compare at 03380C (run from 0x033658, 13 times), 03380C (run from 0x033304, 9 times)
+    PASS 0x0CBF00 cell > [76D4] compare at 032ED6 (run from 0x032B10, 23 times)
+    PASS 0x0CBF04   it > [771C] compare at 032EB0 (run from 0x032B10, 26 times)
+    PASS 0x0CBF08   it > [771C] compare at 032EBC (run from 0x032B10, 23 times)
+    PASS 0x0CBF74   it > [77CC] compare at 0337D6 (run from 0x033304, 27 times)
+    PASS 0x0CBF78   it > [77CC] compare at 033848 (run from 0x033304, 22 times), 0337CA (run from 0x033304, 19 times)
+    PASS 0x0CBFA0   it > [7834] compare at 033A86 (run from 0x033380, 53 times)
+    PASS 0x0CBFA4   it > [7834] compare at 033A62 (run from 0x033380, 51 times)
+    PASS 0x0CBBFD cell >= [7AF1] compare at 0380A8 (run from 0x038002, 24 times)
+    PASS 0x0C0356 cell >= [5C64] compare at 012D0A (run from 0x0129E6, 50 times)
+    PASS 0x0C30A0 cell >= [6224] compare at 01D5F8 (run from 0x01D31C, 51 times), 01D5F8 (run from 0x01D540, 49 times)
+    PASS 0x0C30A0 cell >= [6226] compare at 01D5F8 (run from 0x01D31C, 44 times), 01D5F8 (run from 0x01D540, 44 times)
+    PASS 0x0D6236 cell > [8A0A] compare at 0523FA (run from 0x052084, 10 times), 0523FA (run from 0x051EF4, 7 times)
+    ALL PASS 15 statements, 13 numbers
+- THE 41 of item 1160 that were proven "only with the value in a register": run the same way, the cell itself is now proven for all 41.
+- THE CHECK THAT TESTED NOTHING. Item 871 gave the pages a name column. constants_sides.py read the type from the old place, found no usable statement, and still ended without an
+  error. It now reads the right column and stops when it finds fewer than 1000 statements. The results of item 1146 stand: they were made before the column came in.
+- 857 STATEMENTS NEVER RUN. They are all on self-tests.md, which grew after item 1146. Same test: 548. Branches steered: 192. This method: 81. Wrong: 0. Open: 36.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Of the 36 open ones, 28 never met their number in a compare. For the other 8 the direction holds, but the value was changed before the compare, so the cell rests on the older trace.
+  All 36 are self-test limits:
+    FAIL 0x0C47A1 cell >= [A494] compare at {}
+    FAIL 0x0C47A2 cell >= [A4B8] compare at {}
+    FAIL 0x0C47A2 cell >= [A4B9] compare at {}
+    FAIL 0x0C47A3 cell >= [A4D4] compare at {}
+    FAIL 0x0C47A4 cell >= [A4F8] compare at {}
+    FAIL 0x0C493E cell > [9548] compare at {('06B996', 'gt', 'value', 'other: ', True, 440696): 52}
+    FAIL 0x0C4940 cell > [954A] compare at {('06BA38', 'gt', 'value', 'other: ', True, 440696): 52}
+    FAIL 0x0C4942 cell >= [A3EC] compare at {}
+    FAIL 0x0C4942 cell >= [A3EE] compare at {}
+    FAIL 0x0C4946 cell >= [A3E0] compare at {}
+    FAIL 0x0C4962 cell >= [A3E0] compare at {}
+    FAIL 0x0C4970 cell > [A4D2] compare at {}
+    FAIL 0x0C4972 cell >= [A4F4] compare at {}
+    FAIL 0x0C4972 cell >= [A4F6] compare at {}
+    FAIL 0x0C499C cell > [A42C] compare at {('08247E', 'hi', 'value', 'other: BFA0', True, 533596): 29, ('08247E', 'hi', 'value', 'other: ', True, 533596)
+    FAIL 0x0C499E cell > [A42E] compare at {('0824C8', 'hi', 'value', 'other: ', True, 533596): 53}
+    FAIL 0x0C49A2 cell > [A428] compare at {('0820EA', 'gt', 'value', 'other: ', True, 532688): 60}
+    FAIL 0x0C49CE cell >= [9692] compare at {}
+    FAIL 0x0C49D0 cell >= [9694] compare at {}
+    FAIL 0x0C52B8   it > [63C4] compare at {}
+    FAIL 0x0C52BC   it > [6350] compare at {}
+    FAIL 0x0C52CC   it > [A3E4] compare at {}
+    FAIL 0x0C52D0 cell > [A3E8] compare at {}
+    FAIL 0x0C5374   it > [A4E0] compare at {}
+    FAIL 0x0C5408   it > [8D7C] compare at {('0820B4', 'gt', 'number', 'other: BEFC', True, 532636): 56}
+    FAIL 0x0C596C   it > [A198] compare at {}
+    FAIL 0x0C5974   it > [A198] compare at {}
+    FAIL 0x0C5978   it > [A198] compare at {}
+    FAIL 0x0C597C   it > [A198] compare at {}
+    FAIL 0x0C5980   it > [A198] compare at {}
+    FAIL 0x0C5984   it > [A198] compare at {}
+    FAIL 0x0C5988   it > [A198] compare at {}
+    FAIL 0x0C598C   it > [A198] compare at {}
+    FAIL 0x0C5990   it > [A198] compare at {}
+    FAIL 0x0D8A5D cell >= [96AC] compare at {('06F2F8', 'hs', 'value', 'other: BEE8', True, 455326): 51}
+    FAIL 0x0D8A5E cell >= [96AD] compare at {('06F396', 'hs', 'value', 'other: BEE8', True, 455510): 44, ('06F396', 'hs', 'value', 'other: ', True, 455510
+- A match by value can be chance for one-byte cells. Each pass needs at least five runs with the right cell and none with the wrong direction.
+- Only the form "cell over / under its number" is tested. Sums and factors on the same pages are not.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+none newly read.
