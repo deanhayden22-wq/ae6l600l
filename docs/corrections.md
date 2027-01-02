@@ -16971,6 +16971,8 @@ python3 scripts/trace/health_check.py "logs/<day>"
 
 ## 750. No further code was switched off by accident: only P219A, P2096 and P2097 went with the rear trim — **ANSWERS plan row 555; ADDS to item 742; 2027-01-02; SINGLE READER; EMULATION**
 
+> **The cam monitor cells:** P0011 still comes with a stuck cam: item 764.
+
 Trace: `disassembly/analysis/codes_switched_off_trace.txt`. Script: `scripts/trace/codes_switched_off.py`.
 
 * **114 tests compared with stock:** only the waiting times of P0107 and P0108 differ (31 checks, 8 in the tune), on purpose.
@@ -17146,3 +17148,20 @@ Trace: `disassembly/analysis/more_air_codes_trace.txt`. Script: `scripts/trace/m
 * **150 s of warm idle:** P0507 from 3 g/s up. P0068 and P0101 never, not even with 10 g/s.
 * **Not run:** the same while driving.
 * **So for a small path like the present one** the log is the only warning: `health_check.py` (item 757).
+
+---
+
+## 764. A stuck cam still sets P0011 in the tune, and on boost more surely than in stock — **ANSWERS plan row 569; CLOSES the open point of item 750; 2027-01-02; SINGLE READER; EMULATION WITH A CAM MODEL**
+
+Trace: `disassembly/analysis/cam_monitor_in_tune_trace.txt`. Script: `scripts/trace/cam_monitor_in_tune.py`.
+
+| One cam stuck at 0° | Target stock | P0011 | Target 20.19e | P0011 |
+|---|---|---|---|---|
+| 1900 rpm, load 0.55 | 37.5° | 24 s | 18.0° | 38 s |
+| 2400, 0.8 | 29.7° | 27 s | 17.5° | 39 s |
+| 2800, 1.0 | 15.0° | none | 14.7° | none |
+| 3200, 1.6 | 15.0° | none | 22.9° | 32 s |
+| 3600, 2.2 | 11.7° | none | 26.9° | 29 s |
+
+* **The limit** is an average gap of 16.93° over 20 s (item 140). Under that target a stuck cam is never reported.
+* **For a cam-map edit:** lowering the light-cruise cells by one more degree takes them under the limit. Then only boost driving would find a stuck cam.
