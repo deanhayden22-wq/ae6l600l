@@ -16262,3 +16262,14 @@ Trace: `disassembly/analysis/year_in_the_logs_trace.txt`. Checks: `scripts/trace
 * **Log list:** `docs/car-log-list.md` has four new groups, K to N.
 * **Checked:** each number on the page stands in the item it names.
 * **Edits kept:** two lines changed by hand in the log list (items 900, 911) are now in its source.
+
+---
+
+## 957. The manifold pressure sensor agrees with the outside pressure sensor within one log step (0.145 psi) at the first turns of 143 starts, from May to December; airflow shows no drift either — **CAR LOGS; ANSWERS plan row 757; BUILDS ON item 245; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/pressure_sensors_trace.txt`. Checks: `scripts/trace/pressure_sensors.py` (5, all PASS).
+
+* **Two sensors, independent** (item 245): manifold reads 0.08 to 0.23 psi under outside in the cleanest starts of each month, never above.
+* **No drift:** −0.15 psi early in the year, −0.11 in winter. From airflow: 0.00.
+* **So** load, boost and the P0108 limit need no allowance for the sensor.
+* **Quick check any time:** key on, engine off: MAP and ATM should be equal. No log has that yet; start the logger before the starter once.
