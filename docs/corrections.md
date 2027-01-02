@@ -17484,3 +17484,15 @@ Trace: `disassembly/analysis/batch_104_checks_trace.txt`. Checks: `scripts/trace
 
 * **Run:** 6 scripts, all pass.
 * **Page:** `docs/findings-for-the-tune.md`.
+
+---
+
+## 1300. Of the 8 lean moments since 20.18a five are load rises, mostly the 0.24 s delay of the wideband; three with load held have no cause in the logs. Deep knocks are a second knock within a cycle or two, mostly at low rpm — **CAR LOGS; ANSWERS plan rows 1300 and 1301; ADDS to items 522, 1237 and 1292; 2027-01-02; SECOND READER**
+
+Trace: `disassembly/analysis/alarm_causes_trace.txt`. Checks: `scripts/trace/alarm_causes.py` (5, all PASS).
+
+* **Lean in a load rise (5 of 8):** with the delay out only one still lasts 0.4 s. 590 rises as large brought 3 alarms.
+* **Lean with load held (3 of 8):** 7-17, 7-19 and 8-14. No cut, map cell and airflow fit. Fuel delivery or the wideband is what is left; not settled, the logs hold no fuel pressure.
+* **Deep knocks (13):** the second follows within 2.5 cycles in 10 of 13; chance gives about 1 within 0.2 s, seen are 11. One cylinder again is inferred, not logged.
+* **Low rpm:** middle 2310 against 3106 for the 111 single ones. Load, load rise, air and coolant are not shown to differ.
+* **To name the cylinder:** `0xFFFF81AD` to `0xFFFF81B0`, in `logs/logcfg.txt` since item 610.
