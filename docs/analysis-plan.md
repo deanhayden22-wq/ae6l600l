@@ -971,7 +971,7 @@ the journal on another model. About 3 hours.
 | 1223 | ✓ **Which open points of the old traces are answered by now?** — done 2027-01-02 (batch 96) | 155 "NOT ESTABLISHED" lists in `disassembly/analysis/`, `decoded_labels.json` | item 1223: no open code point that bears on the tune among the 61 read; 140 need a log |
 | 1224 | ✓ **What comes just before a knock step on the highway?** — done 2027-01-02 (batch 96) | 69 single steps of item 974; pedal, pressure, timing and rpm in the second before, against other moments of the same drive | item 1224: load rising: 0.3 a minute when steady, 1.9 when it rises fast |
 | 1225 | ✓ **Does the page for the first 20.19g drives still hold after items 1205 to 1219?** — done 2027-01-02 (batch 96) | `docs/first-drives-20.19g.md`, `docs/next-steps-with-the-car.md`, `docs/knock.md` | item 1225: yes; two old lines on the next-steps page corrected (check number 739D B4AC) |
-| 1226 | **One page of results of items 956 to 1219** (batch 96) | item 955 did this for 900 to 954 | what matters for the car and the tune, in order, each with its item |
+| 1226 | ✓ **One page of results of items 956 to 1219** — done 2027-01-02 (batch 96) | item 955 did this for 900 to 954 | item 1226: section "Knock and the rest" in `docs/findings-for-the-tune.md` |
 | 1227 | **Do the checks of batches 95 and 96 pass together?** (batch 96) | `scripts/trace/run_checks.py` (item 1211) | one line that says what was run and passed |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the

@@ -127,6 +127,35 @@ Checked against the logs, not only the program. The same checks on a new log: `p
 | Timing at a walk | moves by +4.6 to -8.2 degrees to hold idle speed (924) |
 | Folders 3-30 and 4-1 | carry the tables of 20.8, not stock (923) |
 
+## Knock and the rest, from items 956 to 1225
+
+`python3 scripts/trace/results_page_2.py` tests this page against its items.
+
+**Knock that is left**
+
+| Subject | What the logs show |
+|---|---|
+| Where | mostly single steps of 1.4 degrees on the highway: 69 of 124 events since 20.18a (974) |
+| When | while load is rising: at load 1.0 to 1.2 0.3 a minute when steady, 1.9 when it rises by over 0.1 in 0.3 s (1224) |
+| After a pedal press | 7.3 times as frequent from 0.52 to 1 s after it as later (1212), 1.4 degrees for about 2 s, about 16 of 2,349 presses (1217). So no edit for it |
+| Knock or noise | a threshold that sank in the fuel cut is back after 46 firings (1218); 24 of 28 steps come later (1212). Treat it as knock. An hour of driving with the new `logcfg.txt` settles it (1209) |
+| Which table | none can be named: 14 logged figures are as in quiet presses (1220) |
+| Which cylinder | not known yet; `scripts/which_cylinder.py` names one bad cylinder after 5 steps (1221) |
+| No answer under load 1.0 | the car spent 238 minutes at load 0.8 to 1.0, where "FBKC 0" says nothing (1206) |
+| Fuel and heat | no day knocked more than chance allows since 20.18 (1203); 10 F more intake air changes nothing for certain (997) |
+| Cam edit of 20.18a | still the clearest gain: 20.18 knocks 3.2 times as often, at equal seconds after a press too (1213) |
+
+**The rest**
+
+| Subject | What the logs show |
+|---|---|
+| Power | the strongest pull is about 274 hp at the wheels, good to 10 % (979) |
+| Passing | 4th gear gains 10 mph in 3.3 s, 5th in 7.3 s at the same pedal (977) |
+| Injectors | over 90 % open at part pedal more often than at full pedal: 14 s against 6 s in 52 hours (992) |
+| Wideband | no drift: 19.86 to 19.94 in long fuel cuts in every month (983) |
+| Cold start | costs about 58 g of fuel (970) |
+| First logs of 20.19g | the OBD check number must be 739D (1225); then `docs/first-drives-20.19g.md` |
+
 ## If something goes wrong on the car
 
 | Sign | First thing to know |

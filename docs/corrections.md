@@ -17002,3 +17002,12 @@ Trace: `disassembly/analysis/first_drive_page_trace.txt`. Checks: `scripts/trace
 * **Added throttle:** 5 to 6.5 points at 41 to 62 % pedal, boost target up by 0.2 psi at most.
 * **Knock after a press:** treat it as knock until `knock_or_noise.py` says otherwise.
 * **Unchanged:** drives, limits, order and old values.
+
+---
+
+## 1226. One page of results of items 956 to 1225: the knock left is single small steps while load rises, no table is to blame, and one log with the new channels settles what is open — **PAGE; ANSWERS plan row 1226; FOLLOWS item 955; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/results_page_2_trace.txt`. Checks: `scripts/trace/results_page_2.py` (3, all PASS).
+
+* **Page:** `docs/findings-for-the-tune.md`, section "Knock and the rest, from items 956 to 1225".
+* **Checked:** each of its 43 numbers stands in the item it names.
