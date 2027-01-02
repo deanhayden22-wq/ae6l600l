@@ -16526,6 +16526,8 @@ Trace: `disassembly/analysis/cold_press_trace.txt`. Script: `scripts/trace/press
 
 ## 723. From 65 mph a downshift brings 16 psi 0.25 to 0.37 s sooner than staying in 5th, and the program puts nothing in the way — **ANSWERS plan row 528; 2027-01-02; SINGLE READER; EMULATION WITH A TURBO MODEL**
 
+> **Best case only:** the logs hold no such downshift to check it with, and pressure rises slower at part pedal: item 729.
+
 Trace: `disassembly/analysis/downshift_full_pedal_trace.txt`. Script: `scripts/trace/downshift_full_pedal.py`.
 
 | From 5th at 65 mph | Rpm in the new gear | 10 psi after | 16 psi after | Rev limit |
@@ -16615,3 +16617,19 @@ Cold = coolant 120 to 150 °F (7 presses), warm = over 170 °F (224).
 
 * **So no edit** of the cold tip-in tables is called for.
 * **Open:** under 120 °F. Logs with `wbo2` and a few gentle presses in the first three minutes would do.
+
+---
+
+## 729. The logs hold no downshift with full pedal; at about 30 % pedal zero boost takes 0.7 to 1.2 s, so the times of item 723 are the best case — **ANSWERS plan row 534 as far as the logs go; LIMITS item 723; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/downshift_in_logs_trace.txt`. Script: `scripts/trace/downshift_in_logs.py`.
+
+| Rpm | Shift before | Presses | Zero boost after |
+|---|---|---|---|
+| 1500 to 2500 | no | 11 | 1.16 s |
+| 2500 to 3000 | no | 16 | 1.12 s |
+| 3000 to 3500 | no | 9 | 0.72 s |
+| 1500 to 2500 | downshift | 5 | 1.18 s |
+
+* **To settle it:** one log with a downshift from 5th to 4th and one from 5th to 3rd at 65 mph, full pedal, where it is safe and legal. Channels as usual.
+* **By the way:** in all logs of 20.19c, e and f only two presses stay over 40 % pedal for 1.5 s.
