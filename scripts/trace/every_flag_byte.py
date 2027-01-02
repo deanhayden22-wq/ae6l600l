@@ -8,6 +8,7 @@ running machine one byte is held at another value for 0.4 s and timing, fuel, th
 (change_and_compare.py).  States: steady cruise, full pedal, idle and closed pedal at speed.  An effect slower than 0.4 s is not seen.
 --size 2 takes the cells loaded or stored as 16 bits and holds them at 0, 1, 200 more than now, and 30000.
 Two more states, each followed longer: 'start' = the first 3 s of a start at 20 C with the small engine model of emu_idle_whole_program.py, 'after a cut' = 1.2 s after the pedal comes back at speed.
+--ms 5000 follows the steady states for 5 s instead of 0.4 s, at the values 0 and 30000 only (size 2, plan row 1826); the starts then also take 0 and 30000.
 start:-10 is a start at -10 C, start:100 at 100 C, and so on (plan row 1722)."""
 import collections, json, os, sys
 from multiprocessing import get_context
@@ -27,7 +28,7 @@ def find(workers, size=1):
 
 
 def main():
-    A = sys.argv[1:]; opt = {k: A.pop(A.index(k) + 1) for k in ('--bytes', '--out', '--size', '--skip') if k in A}; A = [x for x in A if not x.startswith('--')]
+    A = sys.argv[1:]; opt = {k: A.pop(A.index(k) + 1) for k in ('--bytes', '--out', '--size', '--skip', '--ms') if k in A}; A = [x for x in A if not x.startswith('--')]
     skip = json.load(open(opt['--skip'])) if '--skip' in opt else ()      # cells already known to act: the --out file of an earlier run
     size = int(opt.get('--size', 1)); n = int(A.pop(0)) if A and A[0].isdigit() else 6
     if os.path.exists(opt.get('--bytes', '')): B = {int(k, 16): v for k, v in json.load(open(opt['--bytes'])).items()}
@@ -37,16 +38,16 @@ def main():
     import change_and_compare as D, whole_car as W
     print('%d cells are loaded or stored as %d byte; %d of them are loaded somewhere' % (len(B), size, sum(bool(v[0]) for v in B.values())), flush=True); R = {}
     for s in A or STATES:
-        ms, step = 400, None
+        ms, step = int(opt.get('--ms', 400)), None
         if s.startswith('start'):
             import emu_idle_whole_program as I
-            c = I.Idle('20.19c', 900., start=float(s[6:] or 20)); ms, step = 3000, lambda c, ms, each: c.run(ms, each)
+            c = I.Idle('20.19c', 900., start=float(s[6:] or 20)); ms, step = max(3000, ms), lambda c, ms, each: c.run(ms, each)
         else: c = W.Car('20.19c', 'cruise' if s == 'after a cut' else STATES[s], force={0x6354: 90.}); c.drive(3000 if s == 'after a cut' else 6000)
         if s == 'after a cut': c.state(STATES['closed pedal']); c.drive(5000); assert c.b(0x7C68) == 1, 'no fuel cut'
         if s == 'after a cut': ms, step = 1200, lambda c, ms, each: (c.state('cruise'), c.drive(ms, each))
-        now = (lambda a: c.b(a)) if size == 1 else (lambda a: c.u16(a)); V = lambda a: ((0, 1) if s[:5] in ('start', 'after') else (0, 1, 2)) if size == 1 else (0, 1, min(65535, now(a) + 200), 30000)
+        now = (lambda a: c.b(a)) if size == 1 else (lambda a: c.u16(a)); V = lambda a: ((0, 1) if s[:5] in ('start', 'after') else (0, 1, 2)) if size == 1 else (0, 30000) if '--ms' in opt else (0, 1, min(65535, now(a) + 200), 30000)
         J = {(a, v): (lambda c, a=a, v=v: hold(c, a, v, size)) for a, x in B.items() if x[0] and '%04X' % a not in skip and not any(c.e.c.flen[a + i] for i in range(size)) for v in V(a) if s[:5] == 'start' or now(a) != v}
-        r = D.compare(c, J, ms, workers=n, step=step, group=24 if s[:5] in ('start', 'after') else 8); print('%-12s %d trials, %d change something (%d cells)' % (s, len(J), len(r), len({a for a, _ in r})), flush=True)
+        r = D.compare(c, J, ms, workers=n, step=step, group=24 if s[:5] in ('start', 'after') or '--ms' in opt else 8); print('%-12s %d trials, %d change something (%d cells)' % (s, len(J), len(r), len({a for a, _ in r})), flush=True)
         for (a, v), d in r.items(): R.setdefault('%04X' % a, {}).setdefault(s, {})[v] = [now(a), d]
     if '--out' in opt: json.dump(R, open(opt['--out'], 'w'))
     L = {r['address'][6:]: r for r in json.load(open('disassembly/maps/decoded_labels.json'))['records'] if r['address'].startswith('0xFFFF')}; T = open('docs/corrections.md').read()

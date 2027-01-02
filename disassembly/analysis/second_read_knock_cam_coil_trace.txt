@@ -1,0 +1,52 @@
+====================================================================================================================
+ITEMS 1730, 1735 AND 1755 READ BY SOMEONE WHO DID NOT WRITE THEM
+====================================================================================================================
+Date           : 2027-01-02 (Batch 111 row 1906, corrections item 1773)
+Reference bin  : rom/AE5L600L 20g rev 20.19g.bin; the limits are equal in 20.19e
+Method         : 0x043782, 0x061652, 0x0084D8 and 0x008696 decoded first, then the three items and their scripts read, then the doubtful points run.
+                 scripts/trace/second_read_knock_cam_coil.py (5 checks, 1 to 2 minutes)
+Builds on      : items 1730, 1735, 1755 (on the branches slow-cam, lasting-knock and position-lost-coils of 2027-01-02); 140, 148, 156, 233
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1906): do the three findings hold for a second reader?   Yes.  One number in item 1735 is wrong, and the right one is better news.
+
+1735, LASTING KNOCK
+  HOLDS   the detector keeps level, spread and threshold for each cylinder by itself (index [81AC]); the level follows the signal both ways, so knock at every
+          firing is flagged in the first half second only.
+  WRONG   "one knocking cylinder stood 17 to 36 counts higher" and "15 counts or more above its usual value".  The script took the mean over all four
+          cylinders.  The loud cylinder itself stands 65, 96 and 139 counts higher at 4, 8 and 20 times the normal signal, its threshold 66, 102 and 142.
+          The other three stay within 6 counts.
+  SO      in a log compare KnkThr of each KnkCyl at like rpm.  A cylinder 40 counts or more over its own usual value is more than twice as loud as normal
+          all the time (32 counts = a doubling).  15 counts is too near to ordinary movement to say anything (inferred: no log with these channels exists).
+1730, SLOW CAM
+  HOLDS   the watch 0x061652 counts passes in a row with the valve duty of EITHER cam over 56 or under 18 %, 438 of them; one pass in between starts it
+          again.  It also asks for [9294] = 1 and both hold duties different from 0, which the item does not say.  The whole-program runs were not repeated.
+1755, COIL
+  HOLDS   0x0084D8 clears only the two request bytes of each coil, no timer.  0x008856 passes the off time over when 125 counts (0.5 ms) or more are left after
+          this step, and the one-shot of 25000 counts (100 ms) at 0x008730 is then the only end.
+
+====================================================================================================================
+OBSERVED: what the script printed
+====================================================================================================================
+    x4: level, threshold over its own normal by cylinder slot {0: (0, -1), 1: (-2, -6), 2: (65, 66), 3: (4, -1)}; flags {2: 1}, last after 0.02 s
+    x8: level, threshold over its own normal by cylinder slot {0: (0, -2), 1: (-1, -5), 2: (96, 102), 3: (4, 0)}; flags {2: 7}, last after 0.46 s
+    x20: level, threshold over its own normal by cylinder slot {0: (0, -3), 1: (-1, -5), 2: (139, 142), 3: (5, -2)}; flags {2: 12}, last after 0.46 s
+    K1 PASS the loud cylinder itself stands 65 to 140 counts higher, as much as its own signal
+    K2 PASS the other three stay within 10 counts
+    K3 PASS flags only on the loud cylinder and only in the first second
+    C1 PASS passes until the drop-out {'high': 438, 'second': 438, 'low': 438, 'good': None, 'gap': 639}
+    S1 PASS one-shot 25000 counts of 4 us = 100 ms; off time written only when under 125 counts = 0.5 ms are left after this step
+    ALL PASS 5
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The knock signal is made up, as in item 1735.  The counts are those of the detector for a known ratio, not of this engine.
+- Of items 1730 and 1755 the code and the limits were read again and the watch was run; their long runs were not.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

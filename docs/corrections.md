@@ -21116,7 +21116,7 @@ Trace: `disassembly/analysis/every_two_byte_cell_trace.txt`. Checks: `scripts/tr
 * **22 of 892 act:** seven sensor counts, seven cells of the fuel cuts, six timers, two boost fault counters. All were known.
 * **Worth a log when an injector seems to be missing:** u16 `0xFFFF7D80` (0 = all four run) and `0xFFFF7D08` (255 = no torque cut).
 * **Six labels completed** that said only who writes the cell.
-* **Not covered:** counters that need more than 0.4 s, or act only in a start.
+* **Not covered:** counters that need more than 0.4 s, or act only in a start. **Done since: none was missed (item 1775).**
 
 ---
 
@@ -22373,3 +22373,39 @@ No lever, nothing to log.
 **State of the list:** with this row the four sources of new rows are used up. What is left without a description is lock code, left alone on purpose, and points that need the car.
 
 ---
+---
+
+## 1773. Items 1730, 1735 and 1755 hold for a second reader; but one loud cylinder shows far more clearly in a log than item 1735 says — **CORRECTS item 1735; CONFIRMS items 1730 and 1755; EMULATION; ANSWERS plan row 1906; 2027-01-02; SECOND READER**
+
+Trace: `disassembly/analysis/second_read_knock_cam_coil_trace.txt`. Checks: `scripts/trace/second_read_knock_cam_coil.py`.
+
+* **Wrong in item 1735:** "15 counts or more above its usual value". Its script took the mean of all four cylinders. The loud one itself has its KnkThr 66, 102 or 142 counts higher, at 4, 8 and 20 times the normal signal. The other three move by 6 at most.
+* **What to look for:** compare KnkThr for each KnkCyl at like rpm. **40 counts or more** over its own usual value means loud all the time. 15 is too close to ordinary movement (inferred).
+* **Holds:** lasting knock is flagged for half a second at most; the slow-cam watch; the coil that stays on for up to 100 ms.
+* The three items stand on other branches. Keep this correction when they are joined.
+* Another reader found a different point at the same time, on the slow cam (item 1786, branch `three-findings-read-again-2027-01-02`). The two do not clash.
+
+Needs the next log: `KnkThr`, `KnkSig`, `KnkCyl` (`logs/logcfg.txt` has them).
+
+---
+
+## 1775. No slow two-byte counter was missed: 14 more cells act after more than 0.4 s or only in a start, all already traced — **CLOSES the open part of item 1125; EMULATION; ANSWERS plan row 1826; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/slow_counters_trace.txt`. Checks: `scripts/trace/slow_counters.py`.
+
+* **All 892 two-byte cells** were held for 5 s, run out and standing still, in six states and after a fuel cut.
+* **While driving or at idle** only four more act: the tumble valve fault time `[90B6]`, two cells of the throttle safety, and the small after-start fuel term `[7A1C]`.
+* **In a start** the known ones: stumble score, after-start fuel and air, a timing wait.
+* Nothing in the tune moves, and nothing needs a log.
+
+---
+
+## 1776. Today's lines pass together once joined; three checks had aged, none of them about the ROM; eleven item numbers stand for two texts — **ANSWERS plan rows 1306, 1307, 1827 and 1936; 2027-01-02; CHECK OF THE SCRIPTS AND NOTES**
+
+Trace: `disassembly/analysis/joined_lines_pass_trace.txt`. Tools: `scripts/join_lines.py --tips` / `--twice`, `scripts/trace/run_checks.py`.
+
+* **Joined in a scratch copy,** all gates are clean. Nothing was merged in the repo.
+* **Hidden failures:** 77 older scripts print FAIL but end as if all was well, so the runner counted them as passed. It no longer does. Of 73 that finished, 66 passed at once.
+* **What failed:** `emu_claude_md.py` and `emu_tune_edits.py` had gaps and are mended. `emu_names_for_traced_functions.py` and `emu_old_names_in_notes.py` only ask for old wording and are left.
+* **Doubled numbers:** 1300, 1301, 1602, 1604, 1611, 1707, 1723, 1729, 1742 and 1790 on different lines, and 38 in main. Name the branch with the number until the lines are joined. Eight plan rows were answered twice.
+* **Not run on the joined copy:** the standard list of `run_checks.py`, `emu_stock_tip_in.py` to its end, and four more named in the trace.
