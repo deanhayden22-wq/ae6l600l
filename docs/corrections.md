@@ -15083,6 +15083,7 @@ Trace: `disassembly/analysis/which_19g_file_trace.txt`. Tool: `scripts/trace/whi
 | 20.19g, first file (commit a78722c) | `214E B4AC` |
 | 20.19g, rebuilt (commit a21d01e, the one on main) | `42AA B4AC` |
 
+* **Added 2027-01-02 (item 1108): there is a third 20.19g since the evening of 2027-01-01,** `EBA9 B4AC` (commit d22d4a1). That is the one to flash.
 * **No two different files in `rom/` share a number.**
 * **The two files differ in 58 bytes:** 12 cells in each throttle target map (at most 7.6 points more plate, at torque ratio 0.96 to 0.99), the two tip-in pull steps `0x0D2C9C` and `0x0D2CA4` (1.0 to 0.5), and the checksum.
 * **`check_tune.py` prints the trap "unnamed" for the rebuilt file.** That is those two steps, which have no definition. It is the intended edit, not an error.
@@ -16379,3 +16380,17 @@ Trace: `disassembly/analysis/idle_codes_trace.txt`. Checks: `scripts/trace/emu_i
 * **The car, three logged cold starts:** at most 56 rpm under the target, and 140 to 144 against a limit of 81 to 82. Both far from failing.
 * **Same numbers** in all 22 files; both codes are on.
 * **Set by hand in the replay:** the list of codes still to test and the idle feedback switch `[8910]`. Not looked at: on which failed start the lamp comes on.
+
+---
+
+## 1108. The front pages hold on 20.19g except for four numbers, now corrected; and there is a THIRD file named 20.19g, with check number EBA9 — **CHECK OF THE NOTES; EXTENDS item 625 (a third file); CORRECTS front page lines of items 128, 158, 220, 224; ANSWERS plan row 907; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/front_page_revs_trace.txt`. Checks: `scripts/trace/front_page_revs.py`.
+
+* **Three files have had the name 20.19g.** Check number (CVN) in an OBD app: first `214E B4AC`, second `42AA B4AC`, **third `EBA9 B4AC`, the only one to flash.** It is on branch `claude/project-thread-4850gk`, not yet on main. Item 625 knew two.
+* **Different in the third file:** extra fuel after a fuel cut 7 % instead of 15 % (`0x0CC410`..`0x0CC41C`); tip-in timing pull half; fans 5 to 14 °F earlier.
+* **Different since 20.19e:** the two Knock Correction Advance Max tables have the same rpm axis, so switching between Cruise and Non-Cruise no longer moves timing (0.79° in 20.19c).
+* **Load compensation** runs from 0.973 to 1.078 in 20.19f and g.
+* **Still true in 20.19g:** SI-DRIVE maps the same, Torque Limit A = B, Cruise maps = Non-Cruise maps, base timing = reference twin, top airflow 440.6 g/s, boost target 18.0 psi, duty cap 80. 123 of 127 addresses on the front pages hold the same value.
+* **Also corrected in CLAUDE.md:** the richer step `[77D8]` can last 140 s after a long fuel cut (item 932), not 15.
+* **Not done:** whole-program results were not run again for the third file.

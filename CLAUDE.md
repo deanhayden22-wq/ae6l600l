@@ -264,7 +264,7 @@ its status. Two worth carrying in your head:
   SI-DRIVE selector bytes are only ever written 0, so the Intelligent and Sport Sharp maps are
   computed and discarded. Keep the three maps identical and Limit B equal to Limit A.
 - **`0xFFFF895C` is the idle speed target, and the overrun resume threshold is that table PLUS it**
-  (item 120): 1000 + 800 = 1800 rpm warm in 20.19c/e, 300 + 700 in stock.
+  (item 120): 1000 + 800 = 1800 rpm warm in 20.19c to g, 300 + 700 in stock.
 - **OL enrichment `0xFFFF798C` never exceeds its map** (item 123); "Primary Open Loop Fueling (KCA
   Additive B Low/High)" and "(Failsafe)" are never read; the CL→OL delay is 0 in the tune; and the
   definition "AFL Ramp Rate (CL to OL Transition Speed)" is really the OL enrichment ramp step
@@ -272,7 +272,7 @@ its status. Two worth carrying in your head:
 - **A scan-tool "clear codes" (service 0x04) resets AFL, IAM and the FLKC grid at the next start**
   (item 124). `0xFFFF65F6` (copy of `0xFFFF415C`) means "engine stopped", not closed loop.
 - **Boost control is decoded** (item 126): duty `0xFFFF5C98` = clamp(initial × comps + P + I, 0, limit), limit
-  capped by "Max Wastegate Duty Limit Post-Compensation" (**80 in 20.19c/e — Max Wastegate Duty cells above 80 act
+  capped by "Max Wastegate Duty Limit Post-Compensation" (**80 in 20.19c to g — Max Wastegate Duty cells above 80 act
   as 80**). Turbo Dynamics is off below a 12-psi target-minus-atmosphere, with a hold band to 13. **The boost-limit
   fuel cut also zeroes duty, P and I** (through DTC record 57 and `[971A]`), **but in 20.19c/e/f it cannot come above about
   2300 rpm at 13.7 psi outside or more: P0108 (36.48 psi absolute for 0.58 s) is set first and holds its counter at 0; duty goes to 0 then too
@@ -282,7 +282,7 @@ its status. Two worth carrying in your head:
 - **Logged timing = base + coolant + IAT term + "Knock Correction Advance Max" × IAM (+ FBKC, FLKC)** (item 128):
   in 20.19c the knock-advance term adds 5.27° from load 1.2 (7.38° in the top columns). **Its Cruise and Non-Cruise
   records hold the same data on different RPM axes, so `[90A8]` moves timing by up to 0.79°** although the base maps
-  are equal. Per-gear timing is dead (multiplier 0.0). Edit Primary base timing and its "Reference (AVCS related)"
+  are equal (20.19e, f and g: same axis, so no step; item 1108). Per-gear timing is dead (multiplier 0.0). Edit Primary base timing and its "Reference (AVCS related)"
   twin together (item 127).
   The timing-vs-reference monitor's 157-call latch `[6BEC]` only sets DTC **P050B** (record 141, enabled in all bins;
   item 144) — no timing, fuel or throttle reader — and it runs only standing still with `[7FBC]` ≥ 6.0.
@@ -313,11 +313,11 @@ its status. Two worth carrying in your head:
 - **The Cruise maps are chosen by one condition, `0x060ECC`, held 2.0 s** (item 151): torque `[85E4]` below SET(rpm) (0 from
   3200 rpm) and above CLEAR(rpm) exits (0 from 3600), MAF 45/50 g/s, 3.0 s re-entry lockout, 1.0 s ramp of `[90A8]` (0 = Cruise).
   The maps start on Cruise at every power-on. `[85E4]` is logged RQTQ (item 219): at 3000 rpm cruise ends at 10.9 % pedal, and in
-  the logs the Cruise maps run 10-15 % of the time at 70-80 mph and never above 80. The big table pairs are identical in 20.19c/e.
+  the logs the Cruise maps run 10-15 % of the time at 70-80 mph and never above 80. The big table pairs are identical in 20.19c to g.
 - **Idle cylinder balance** (item 225): under 850 rpm warm, each cylinder learns its own timing trim (up to 3.5 degrees, `[320C + 8j]`) and,
   under 900, fuel trim (up to 3 %, `[31BC + 8j]`). Logging those eight cells at idle is a free cylinder health check.
 - **Tip-in timing pull** (item 224): for 0.7 s after the pedal leaves closed, each quick rpm rise takes 12 to 30 degrees out (`[805C]`, by gear).
-  Stock, no definition. In logs: a one-to-three-row timing drop with FBKC 0. It is not knock.
+  "Tip-in Timing Pull Multiplier" scales it (0.5 in 20.19g). In logs: a one-to-three-row timing drop with FBKC 0. It is not knock.
 - **A parked rev limit by time** (item 223): stopped, pedal down, warm, all injectors are cut after 30 s at 5600 rpm, 70 s at 4000 or 300 s
   at 2600 (`[7CD5]`). It sees the real rpm, so it also ends a two-step hold of over 70 s.
 - **"Cruise" maps = tumble valves (TGV) closed, "Non-Cruise" = open** (item 222): the cruise flag `[90BE]` also drives the valve motor, and
@@ -326,10 +326,10 @@ its status. Two worth carrying in your head:
   RQTQ below the pedal map (`[5FB5]`, `[8C58]`). It can never cut cylinders: byte `[5DE0]` is always 1 (items 270, 1104). Log `0xFFFF5FB5` before
   blaming a map for an RQTQ drop at steady pedal.
 - **After every fuel cut the ECU holds closed loop off and adds 15 % fuel** (item 220): counter `[7464]`, up to 144 firings (about 0.95 s
-  with the throttle open), term `[7BCC]` = 0.15 (`0x0CC410`..`0x0CC41C`) until the rear sensor goes rich. A logged FFB of 12.67 just
+  with the throttle open), term `[7BCC]` = 0.15, 0.07 in 20.19g (`0x0CC410`..`0x0CC41C`) until the rear sensor goes rich. A logged FFB of 12.67 just
   after a cut is this, not a lean-out or tip-in. The full closed-loop condition list is in that item.
 - **`[77D8]` HAS a writer** (item 152, correcting item 83): `0x033A22` sets −0.06 into the closed-loop target after a lean
-  episode (lagged front lambda > 1.18) while `[43FC]` < 0.25, for up to 15 s, ECT ≥ 70. `[7868]` is "engine stopped", `[7830]` ECT.
+  episode (lagged front lambda > 1.18) while `[43FC]` < 0.25, for up to 15 s (140 s after a fuel cut of over 5 s, item 932), ECT ≥ 70. `[7868]` is "engine stopped", `[7830]` ECT.
   `[7912]` is written every pass by `0x034F94` through table `0x063A88` (item 158): the rear-O2 trim enable, 1 in warm closed loop
   once `[63A4]` (rear O2 ≥ 0.45 for 32 passes) has latched and 400..4,250 g of air have passed since start. No gate is pinned off,
   so the step is live for the rest of the drive after the first such pass — log `0xFFFF77D8` and `0xFFFF7912` around a fuel cut.

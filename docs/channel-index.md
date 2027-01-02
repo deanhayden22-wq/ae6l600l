@@ -26,7 +26,7 @@ them without switching branch, `git show <branch>:<path>`.
 ## Read this before using any load cell
 
 **The log's `load` column is not the load the ECU looks tables up with.** The log computes MAF x 60 / RPM. The ECU then
-multiplies by "Engine Load Compensation (MP)" (record `0x0AB004`, 0.984 to 1.074 in 20.19b/c/d/e, to 1.066 in 20.18 to 20.19a, **up to 1.137 in 20.9 to 20.17a**, 1.121 in 20.8) and lags the result
+multiplies by "Engine Load Compensation (MP)" (record `0x0AB004`, 0.984 to 1.074 in 20.19b/c/d/e, 0.973 to 1.078 in 20.19f/g, to 1.066 in 20.18 to 20.19a, **up to 1.137 in 20.9 to 20.17a**, 1.121 in 20.8) and lags the result
 (`fn_01FE46_trace.txt`). The biggest difference is at 3300-3900 rpm from about 8 to 1 psi of vacuum: typically +5 %, up to 7 %.
 Near atmospheric at 2000-3300 rpm it is 2-4 %. Checked by a second method: the best-fit load factor follows the map, not a flat 5 %.
 With an airflow sensor code the ECU works load out from pressure: mmHg x 0.001751 - 0.0834 (item 646); the log's column then shows nothing useful.

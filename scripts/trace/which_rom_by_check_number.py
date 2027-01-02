@@ -3,13 +3,15 @@
   which_rom_by_check_number.py            the list, and how the two 20.19g files differ
   which_rom_by_check_number.py 0x1234     files with that first number
   which_rom_by_check_number.py FILE.bin   the number of that file and the files that are the same byte for byte"""
-import glob,hashlib,os,sys
+import glob,hashlib,os,subprocess,sys
 H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,os.path.join(H,'..')]
 import defs,emu_editor_limits as M,files_19g,emu_calibration_check_number as E
 files_19g.put(M.ROMS); R=os.path.join(H,'..','..','rom')
 def every():
     o={os.path.basename(f)[:-4]:open(f,'rb').read() for f in sorted(glob.glob(R+'/*.bin'))}
-    o={k:v for k,v in o.items() if len(v)==1<<20 and '20.19g' not in k}; o['20.19g, first file (commit a78722c)']=M.ROMS['20.19g first']; o['20.19g, rebuilt (commit a21d01e)']=M.ROMS['20.19g']; return o
+    o={k:v for k,v in o.items() if len(v)==1<<20 and '20.19g' not in k}; o['20.19g, first file (commit a78722c)']=M.ROMS['20.19g first']; o['20.19g, rebuilt (commit a21d01e)']=M.ROMS['20.19g']
+    o['20.19g, third and last file (commit d22d4a1)']=subprocess.run(['git','show','d22d4a1:rom/AE5L600L 20g rev 20.19g.bin'],cwd=H,capture_output=True,check=True).stdout
+    return o
 if __name__=='__main__':
     A=every(); N={k:E.cvn(v) for k,v in A.items()}; a=sys.argv[1] if len(sys.argv)>1 else ''
     if os.path.exists(a):
