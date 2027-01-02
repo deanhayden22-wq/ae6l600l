@@ -16044,6 +16044,8 @@ python3 scripts/compare_on_engine.py 20.19e 20.19g road
 
 ## 694. 28 of 195 code records change something at the engine; a knock sensor code costs 10.3° in boost, twice what FBKC shows — **ANSWERS plan row 499; ADDS to items 300 and 646; 2027-01-01; SINGLE READER; EMULATION**
 
+> **Cam, speed and idle speed codes run since:** item 708. Every cam code parks both cams at 0 degrees.
+
 > **When a stored code stops acting:** once its test passes, not when the lamp goes off (item 702). Cam codes: item 708.
 
 Trace: `disassembly/analysis/every_stored_code_trace.txt`. Script: `scripts/trace/every_stored_code.py`.
@@ -16263,3 +16265,15 @@ Trace: `disassembly/analysis/cold_start_heat_check_trace.txt`. Checks: `scripts/
 * **Only judged** when at least 5° of cold-start retard were asked for.
 * **For the tune:** taking the cold-start retard out does not set P050E while intake pressure at idle is over about 290 mmHg (limit 81 = 0.28 × pressure).
 * **`[5DBC]`** is set in scan tool session 2 or 3 after service 0x85. It goes out in frame 0x411.
+
+---
+
+## 708. Any cam code parks both cams at 0°, and nothing else shows it: timing, fuel and the cam target stay as they were — **ANSWERS plan row 513; COMPLETES item 694; 2027-01-02; SINGLE READER; EMULATION WITH A CAM MODEL**
+
+Trace: `disassembly/analysis/cam_speed_idle_codes_trace.txt`. Script: `scripts/trace/cam_speed_idle_codes.py`.
+
+* **P0011, P0021, P0016, P0018, P0340, P0345, P2088, P2089, P2092, P2093:** 28° became 0° at 3200 rpm / load 2.0.
+* **In a log:** look at `avcs` (the measured angle), not at the target `0xFFFF9244`.
+* **Timing is not corrected for it.** The timing map was tuned with the cam in place; whether it is too much or too little then is not in the program.
+* **P0500:** plate 1.8 points further open at idle; speed reads 10 km/h (item 300).
+* **P0506, P0507, U0122, U0140:** nothing in these runs.
