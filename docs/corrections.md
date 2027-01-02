@@ -15657,3 +15657,14 @@ Trace: `disassembly/analysis/tables_by_gear_and_limit_trace.txt`. Script: `scrip
 * **Top speed:** between 141.6 and 142.8 mph the throttle plate goes from 96 to 34 %. The table is "Speed Limiting **B** (Throttle)" `0x0F8960`; "A" does nothing.
 * **Rev limit:** "Rev Limit (Fuel Cut)" and "Rev Limit On" are one number with two names.
 * **Gears:** no table acts in 1st only or in 5th only at high load.
+
+---
+
+## 667. Fuel learning is steered by the airflow, injector and closed loop target tables; the "Learning" tables are only borders — **ANSWERS plan row 471; CONFIRMS item 116; 2027-01-01; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/tables_of_the_fuel_learning_trace.txt`. Script: `scripts/trace/emu_what_tables_move_more.py learning`.
+
+* **Nine tables act** in 40 s at 28 g/s: airflow curve, its intake air factor, load compensation, injector flow, per-injector factor, two closed loop target factors, and the coolant and intake air sensor curves.
+* **Target:** the two "CL Fueling Target Compensation" tables move it by up to 0.07. They change cruise mixture directly.
+* **Borders:** "A/F Learning #1 Limits" and "Airflow Ranges" matter only near 25 % or near 6, 23 and 40 g/s.
+* **Not tested:** the front sensor's own scaling tables.

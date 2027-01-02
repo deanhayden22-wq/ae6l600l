@@ -2419,6 +2419,129 @@
 },
 "tried": 621
 },
+"learning": {
+"moved": {
+"CL Fueling Target Compensation A (Load)": {
+"+10%": {
+"AFL": -0.05,
+"closed loop target": 0.01,
+"mixture factor": -0.01,
+"pulse us": -42.5
+},
+"-10%": {
+"AFC": 0.03,
+"AFL": -0.05,
+"closed loop target": -0.05,
+"mixture factor": 0.02,
+"pulse us": 151.75
+}
+},
+"CL Fueling Target Compensation Imm. Non-Cruise (ECT)": {
+"+10%": {
+"AFC": 0.06,
+"AFL": -0.01,
+"closed loop target": -0.07,
+"pulse us": 208.5
+},
+"-10%": {
+"closed loop target": 0.01,
+"mixture factor": -0.01
+}
+},
+"Coolant Temp Sensor Scaling": {
+"+10%": {
+"AFC": -0.06,
+"AFL": -0.05,
+"mixture factor": 0.1,
+"pulse us": 131.0,
+"timing": -2.46
+}
+},
+"Engine Load Compensation Non-Cruise (MP)": {
+"+10%": {
+"AFC": -0.06,
+"AFL": -0.05,
+"load": 0.03,
+"timing": -0.78
+},
+"-10%": {
+"AFC": 0.07,
+"AFL": 0.02,
+"load": -0.03,
+"pulse us": -154.5,
+"timing": 0.8
+}
+},
+"Injector Flow Scaling": {
+"+10%": {
+"AFC": -0.06,
+"AFL": -0.05,
+"pulse us": 135.25
+},
+"-10%": {
+"AFC": 0.12,
+"AFL": 0.02,
+"pulse us": -280.25
+}
+},
+"Intake Temp Sensor Scaling": {
+"+10%": {
+"timing": -0.71
+},
+"-10%": {
+"timing": 0.91
+}
+},
+"MAF Compensation (IAT)": {
+"+10%": {
+"AFC": -0.05,
+"AFL": -0.05,
+"load": 0.03,
+"timing": -0.69
+},
+"-10%": {
+"AFC": 0.06,
+"AFL": 0.02,
+"load": -0.03,
+"pulse us": -133.5,
+"timing": 0.69
+}
+},
+"MAF Sensor Scaling": {
+"+10%": {
+"AFC": -0.06,
+"AFL": -0.05,
+"cam target": -6.0,
+"load": 0.94,
+"mixture factor": 0.15,
+"pulse us": 5771.25,
+"timing": -9.19
+},
+"-10%": {
+"AFC": 0.19,
+"AFL": -0.05,
+"cam target": -5.0,
+"closed loop target": 0.0,
+"load": -0.94,
+"pulse us": -2502.75,
+"timing": 2.68
+}
+},
+"Per Injector Pulse Width Compensation A": {
+"+10%": {
+"AFC": -0.06,
+"AFL": -0.05,
+"pulse us": 159.5
+},
+"-10%": {
+"AFC": 0.11,
+"AFL": 0.02,
+"pulse us": -310.25
+}
+}
+},
+"tried": 87
+},
 "lift": {
 "moved": {
 "Base Timing Idle Minimum": {
