@@ -15780,3 +15780,15 @@ Trace: `disassembly/analysis/second_read_overrun_cut_trace.txt`. Checks: `script
 * **Air conditioning** (`[5BE3]`) or power steering (`[65BF]`) adds 300 rpm to the return; the compressor adds another 100 to the start.
 * **Start:** from 2000 rpm, or 2400 with the air conditioning. 99.8 % of 1,968 lifts above that are cut.
 * **Inferred:** that the 2100 group is the compressor. Log byte `0xFFFF5BE3` to prove it.
+
+---
+
+## 917. The 15 % extra fuel follows every cut of a second or more, about 126 times an hour, for 0.8 s; the wideband then reads 14.0 and nothing lean follows — **CAR LOGS; ANSWERS plan row 717; CONFIRMS item 220 on the car; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_fuel_after_cut_trace.txt`. Checks: `scripts/trace/second_read_fuel_after_cut.py` (4, all PASS).
+
+* **How often:** 92 % of 2,403 returns in 19.1 warm hours; all of the 1,418 after a cut of 1 s or more.
+* **How long:** 0.76 s in the middle with the pedal down, 0.84 s with it released. 14 of 1,850 last longer than the longest hold of item 220.
+* **Closed loop** is back after 0.80 s in the middle.
+* **Wideband:** about 20 for the first half second (the gas is on its way), then 14.0; without the extra fuel 14.2.
+* **For the tune:** FFB 12.67 after a lift is normal. No case for a change.
