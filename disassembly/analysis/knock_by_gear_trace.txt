@@ -1,0 +1,43 @@
+====================================================================================================================
+DOES THE GEAR ITSELF MAKE NOISE THE KNOCK SENSOR HEARS?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 88 row 765, corrections item 965)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : FBKC steps by gear, set against what the same rpm and pressure give over all gears. First all driving, then only steady driving (pedal within 3 points, pressure within 1.5 psi for a second, not after a closed pedal), as 5th is mostly highway and the other gears are mostly on the move.
+Builds on      : items 903, 961
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 765): do the swapped 3rd and 4th gears set off the knock sensor?
+
+NO SIGN OF IT.
+  1. ALL DRIVING: 3rd 3.4 times and 4th 2.1 times their share, 2nd 1.4, 5th 0.7. That looks like the swapped gears, but those gears are also the ones with the most shifts.
+  2. STEADY DRIVING: 2nd (stock) 3.6, 3rd 2.6, 4th 3.0, 5th 0.7. The stock 2nd is no quieter than the swapped ones, so the gears are not it.
+  3. NO NOISE BAND: no gear shows a peak at one engine speed that the numbers can carry; 12 knocks of 4th gear at 2000 to 2400 rpm are the largest group, and that is where the engine is loaded most at low speed.
+  4. LEFT OPEN: in steady driving gears 2 to 4 still have about 3 times their share (37 knocks in 21 minutes; 55 in 187 minutes in 5th). The ranges are wide (1.0 to 5.9).
+
+FOR COMPARING TUNES: compare knocks within one gear. A drive with more town has more knocks with the same tune.
+OBSERVED: logs.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/knock_by_gear.py)
+====================================================================================================================
+       all: 2. gear x 1.4 (1.1 to 1.8, 47 knocks, 27 min), 3. gear x 3.4 (1.9 to 4.7, 54 knocks, 17 min), 4. gear x 2.1 (1.4 to 2.6, 61 knocks, 28 min), 5. gear x 0.7 (0.5 to 0.8, 163 knocks, 333 min)
+       steady driving only: 2. gear x 3.6 (1.1 to 5.9, 13 knocks, 6 min), 3. gear x 2.6 (0.0 to 5.0, 5 knocks, 4 min), 4. gear x 3.0 (1.0 to 5.2, 19 knocks, 11 min), 5. gear x 0.7 (0.5 to 0.9, 55 knocks, 187 min)
+       steady, without 20.18: 2. gear x 3.9 (0.7 to 6.7, 12 knocks, 6 min), 3. gear x 3.3 (0.8 to 6.4, 5 knocks, 4 min), 4. gear x 3.2 (0.3 to 6.5, 11 knocks, 7 min), 5. gear x 0.7 (0.4 to 1.0, 49 knocks, 180 min)
+    G1 PASS knocks with no gear engaged or between gears: 79 of 404
+    G2 PASS steady driving: 2. x 3.6 (1.1 to 5.9), 3. x 2.6 (0.0 to 5.0), 4. x 3.0 (1.0 to 5.2), 5. x 0.7 (0.5 to 0.9)
+    G3 PASS without 20.18: 2. x 3.9, 3. x 3.3, 4. x 3.2, 5. x 0.7
+       knocks per 10 minutes by rpm, steady (knocks)
+         2. gear, 12 to 18 psi: 2400 14.5 (2), 2800 28.1 (4), 3200 15.8 (2)
+         3. gear, 12 to 18 psi: 2800 19.2 (2), 3200 0.0 (0)
+         4. gear, 12 to 18 psi: 2000 106.8 (12), 2400 6.8 (2), 2800 15.0 (5), 3200 0.0 (0)
+         5. gear, 12 to 18 psi: 1600 0.0 (0), 2000 4.6 (7), 2400 6.8 (8), 2800 1.9 (7), 3200 3.3 (31), 3600 0.9 (2)
+    G5 PASS control, gears at random: x 0.9, x 1.1, x 1.1, x 0.8
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

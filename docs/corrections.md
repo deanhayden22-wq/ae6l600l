@@ -16358,3 +16358,15 @@ Trace: `disassembly/analysis/check_the_car_trace.txt`. Checks: `scripts/check_ca
 * **Now:** 12-9 and 12-31 are in order.
 * **After a repair or new injectors** the normal changes: `--build` makes the reference again from all logs.
 * **Test:** `--test` (half a minute).
+
+---
+
+## 965. The swapped gears do not set off the knock sensor: in steady driving the stock 2nd has as many knocks for its load as the swapped 3rd and 4th; 5th has the fewest — **CAR LOGS; ANSWERS plan row 765; ADDS to item 961; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/knock_by_gear_trace.txt`. Checks: `scripts/trace/knock_by_gear.py` (4, all PASS).
+
+* **Steady driving, knocks against the average of the same rpm and pressure:** 2nd 3.6, 3rd 2.6, 4th 3.0, 5th 0.7.
+* **So not the swapped gears:** the stock 2nd is no quieter.
+* **No gear has a noise band** by engine speed that the numbers can carry.
+* **Open:** why gears 2 to 4 have about 3 times their share even when steady (37 knocks, wide ranges).
+* **For comparing tunes:** compare within one gear.
