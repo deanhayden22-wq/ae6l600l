@@ -106,6 +106,7 @@ Checked against the logs, not only the program. The same checks on a new log: `p
 |---|---|
 | Rear sensor test | the long richer spells after a lift of over 5 s are this test. Read stored and pending codes once, P013F above all (932) |
 | First drives after a flash | let it idle warm for about 3.5 minutes in total, then key off once: idle air is learned then (933). Until then engine speed can dip under 600 rpm on a clutch-in (930) |
+| Rpm between gears | with fuel off rpm falls alike in every tune; the longer "Overrun Fuel Cut Delay" of 20.19e holds it up 0.1 to 0.2 s longer at each shift (976) |
 | More air past the plate | since some day between 8-22 and 11-20 1.6 g/s more air passes at every plate opening (958). Throttle body cleaned or changed then: fine. If not, check the crankcase (PCV) valve and its hoses, where a leak was fixed in June |
 | Quarter pedal | boost target asks for 4 to 14 psi more than the plate opening can give (929). From 4000 rpm one step of the pedal sensor moves the target by up to 2.4 psi (949) |
 | Airflow curve, 7.58 g/s at 1.48 V | stands 10 % over its neighbours; optional edit (942) |

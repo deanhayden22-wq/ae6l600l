@@ -16493,3 +16493,15 @@ Trace: `disassembly/analysis/airflow_curve_19f_trace.txt`. Checks: `scripts/trac
 * **Forecast for 20.19g:** 2.6 to 4.5 % rich from 1.8 to 2.8 V, 1 % at 2.9 to 3.0 V, 3.5 % at 3.3 V (3 logs). Nothing lean at load.
 * **Nearly the same share from 1.8 to 2.8 V,** so it may sit in the injector scaling too. Better settled after the new injectors are in.
 * **Not checked:** no logs of 20.19g exist yet.
+
+---
+
+## 976. Rpm hangs after a lift because fuel stays on, not because of idle air: with fuel off it falls 1400 to 1600 rpm a second in every tune; the longer "Overrun Fuel Cut Delay" of 20.19e makes each shift 0.1 to 0.2 s slower — **CAR LOGS AND BINS; ANSWERS plan row 776; ADDS to items 130, 916 and 969; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/rpm_hang_trace.txt`. Checks: `scripts/trace/rpm_hang.py` (5, all PASS).
+
+* **Fall:** 1525 rpm a second in the middle; only 340 to 660 from under 2400 rpm, where there is no or a late fuel cut.
+* **With fuel off** every tune falls alike (1390 to 1630 from 2400 to 3600 rpm), so the idle air tables and the extra air since November hardly matter.
+* **20.19e:** the cut comes after 0.36 s in place of 0.20 s; 400 rpm lower after 0.68 s in place of 0.56 s.
+* **If rpm feels hung between gears:** the delays of 20.19c bring back 0.1 to 0.2 s, for a harder stop of the torque at each lift.
+* **A shift needs** 1.28 s for 1-2 from 3700 rpm, 0.74 s for 2-3, 0.84 s for 3-4, 1.12 s for 4-5.
