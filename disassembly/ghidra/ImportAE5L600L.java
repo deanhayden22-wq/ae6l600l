@@ -9582,14 +9582,19 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Enables [6BE5] P050B (needs [7FBC] >= 6.0), [6BE6] P050A, [6BE7] P050E; common chain "
             + "incl. speed <= 2 km/h. Trace: timing_monitor_group_trace.txt (corrections item 144).");
         count += labelComment(0x0002B68EL, "p050e_input_filters",
-            "[DECODED] P050E inputs: filters [6BC0]/[6BC4], [6BBC] (not decoded further). Trace: "
+            "[DECODED] P050E inputs, every 32 ms: [6BBC] = base timing minus mean final timing; [6BC0] = slow "
+            + "lag (0.0008) of manifold pressure from 0.5 to 15 s after the start; [6BC4] = lag (0.1) of [6BC0] "
+            + "+ 50 if the shown retard is over 5 (0 under 2) + 150 with the air pump on. (item 1107) Trace: "
             + "timing_monitor_group_trace.txt (corrections item 144).");
         count += labelComment(0x0002B7C0L, "p050e_counter",
-            "[DECODED] P050E counter: completion [6BE8], fail [6BE9] (count logic not decoded). Trace: "
-            + "timing_monitor_group_trace.txt (corrections item 144).");
+            "[DECODED] P050E: one verdict 14 s after the start, if the asked retard [7FBC] was 5 or more for "
+            + "126 passes (4 s): fails when [6BC4] is under limit [6BCC] (71 to 83 by start coolant, +150 with "
+            + "the pump). [6BE8] done, [6BE9] failed. (item 1107) Trace: timing_monitor_group_trace.txt "
+            + "(corrections item 144).");
         count += labelComment(0x0002B940L, "p050a_counter",
-            "[DECODED] P050A counter from [6624] vs idle target [895C]: completion [6BEA], fail [6BEB]. "
-            + "Trace: timing_monitor_group_trace.txt (corrections item 144).");
+            "[DECODED] P050A: 157 passes of 32 ms in a row. Fails with rpm under the idle target by 150 (to "
+            + "10 C) to 300 (from 20 C), or by 100 while no cold start retard has been there yet. [6BEA] done, "
+            + "[6BEB] failed. (item 1107) Trace: timing_monitor_group_trace.txt (corrections item 144).");
         count += labelComment(0x0002BB10L, "timing_vs_reference_monitor",
             "[DECODED] Monitor: exceed = any slot [7E90+4k]-[7EA0+4k] > record 0x0AB69C([6350]) (6.00128). "
             + "While byte [6BE5]!=0 it counts consecutive exceed calls in f32 [6C20] and non-exceed calls in "
@@ -31051,23 +31056,25 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x02B68E; used only there. (item 444) "
             + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
         count += labelComment(0xFFFF6BC4L, "p050e_input_filters_out_6BC4",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x02B68E; read by 0x02B7C0. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+            "[TRACED] f32 warm-up index of P050E: lagged manifold pressure + 50 for shown retard + 150 for "
+            + "the air pump. (item 1107) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
         count += labelComment(0xFFFF6BC8L, "p050e_counter_work_6BC8",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x02B7C0; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+            "[UNVERIFIED] f32 32 x passes with asked retard [7FBC] of 5 or more, for P050E; over 125 x 32 needed. "
+            + "(item 1107) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
         count += labelComment(0xFFFF6BCCL, "p050e_counter_work_6BCC",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x02B7C0; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+            "[UNVERIFIED] f32 limit for [6BC4] in P050E: table 0x0AB688 of start coolant, +150 with the air pump, "
+            + "times an air pressure factor (1). (item 1107) Trace: cells_sensor_messages_trace.txt "
+            + "(corrections item 444).");
         count += labelComment(0xFFFF6BD0L, "p050a_low_rpm_sum",
-            "[TRACED] f32 sum of rpm under the idle target in the cold start idle check. (item 421) Trace: "
-            + "sensor_area_cells_trace.txt (corrections item 421).");
+            "[TRACED] f32 32 x passes in a row with rpm 150 to 300 under the idle target; over 156 x 32 fails "
+            + "P050A. (item 1107) Trace: sensor_area_cells_trace.txt (corrections item 421).");
         count += labelComment(0xFFFF6BD4L, "p050a_counter_clear_6BD4",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x02B940; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+            "[UNVERIFIED] f32 32 x passes in a row with rpm over 100 under the target before any cold start "
+            + "retard; over 156 x 32 fails P050A. (item 1107) Trace: cells_sensor_messages_trace.txt "
+            + "(corrections item 444).");
         count += labelComment(0xFFFF6BD8L, "p050a_counter_work_6BD8",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x02B940; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+            "[UNVERIFIED] f32 32 x passes in a row with rpm near enough to the target; over 156 x 32 passes "
+            + "P050A. (item 1107) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
         count += labelComment(0xFFFF6BDCL, "timing_under_reference_time",
             "[TRACED] f32 32 x its pass count (item 128's timing check). (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");

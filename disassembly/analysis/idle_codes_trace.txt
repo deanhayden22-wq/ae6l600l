@@ -1,0 +1,56 @@
+====================================================================================================================
+THE TWO COLD START CODES P050A (IDLE SPEED) AND P050E (EXHAUST WARM-UP)
+====================================================================================================================
+Date           : 2027-01-01 (Batch 90 row 906, corrections item 1107)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : all 22 files in the editor list, stock included
+Method         : The three functions were read from the ROM bytes and run alone over a grid. Then three logged cold starts of the car (20.19e) were run through the whole program, with the two things the logs do not hold set by hand: the key-on list of codes still to test, and the idle feedback switch [8910] on.
+Builds on      : items 144, 421, 464
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 906): how do these two codes count, and can an idle edit set them?
+
+P050A, IDLE SPEED.  Watched from 2 s after the start, standing still, pedal up, until the cold start phase ends (air used since the start, or coolant over 60 C).
+  It fails when the engine runs too far UNDER the idle target for 157 passes of 32 ms in a row, 5.0 s:
+    150 rpm with coolant up to 10 C, 300 rpm from 20 C, a straight line between [I2]
+    100 rpm if there has been no cold start retard at all yet [I3]
+  Running OVER the target never fails.
+  SO YES, AN IDLE EDIT CAN SET IT: raise the cold cells of the Idle Speed Target tables more than the idle air can follow, or take away idle air.
+
+P050E, EXHAUST WARM-UP.  One verdict, 14.0 s after the start.  Only with coolant 0 to 40 C, intake air within 5 C of it, and 5 degrees or more of retard asked for over 4 s.
+  index = 0.28 x manifold pressure in mmHg + 50 if the engine really shows 5 degrees of retard or more (nothing under 2) ; it must reach 71 to 83.
+  The air pump adds 150 to both sides, so it changes nothing [W1].
+  With 300 mmHg it passes even with no retard at all.  With 250 mmHg it needs about 3 degrees, with 200 mmHg about 3.5.
+  SHOWN RETARD is the base timing minus the final timing, so what counts is how far the corrections pull timing below the base map.  The base map itself does not matter.
+
+THE CAR, three logged cold starts on 20.19e [D]:
+  start coolant    most rpm under the target    P050A           P050E index / limit
+       2 C                  56                  passes 7.4 s    144 / 81
+      15 C                  40                  passes 7.4 s    140 / 82
+      35 C                  33                  passes 7.4 s    not watched: intake air 16 C colder than coolant
+  Both far from failing.  The numbers of both checks are stock in every file [B], and both codes are switched on.
+
+LIMITS.  Two inputs were set by hand, as said under METHOD.  Whether the fault lamp comes on at the first or second failed start was not looked at.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/emu_idle_codes.py)
+====================================================================================================================
+    I1 PASS P050A: the verdict comes after 157 passes of 32 ms in a row (5.0 s) on one side
+    I2 PASS P050A: smallest step under the idle target that fails once the cold start retard has been there, by coolant C: {0.0: 151, 15.0: 226, 25.0: 301, 50.0: 301}
+    I3 PASS P050A: with no retard at all so far, more than 100 rpm under the target fails
+       P050E index / limit at 14.0 s after the starter, rows: coolant, manifold mmHg, degrees of retard the engine really shows
+         10 C  200 mmHg  0 deg:  56.4 / 83.0 fails   3 deg:  73.1 / 83.0 fails   6 deg: 106.4 / 83.0 passes
+         10 C  250 mmHg  0 deg:  70.5 / 83.0 fails   3 deg:  87.2 / 83.0 passes   6 deg: 120.5 / 83.0 passes
+         10 C  300 mmHg  0 deg:  84.6 / 83.0 passes   3 deg: 101.3 / 83.0 passes   6 deg: 134.6 / 83.0 passes
+         35 C  200 mmHg  0 deg:  56.4 / 74.5 fails   3 deg:  73.1 / 74.5 fails   6 deg: 106.4 / 74.5 passes
+         35 C  250 mmHg  0 deg:  70.5 / 74.5 fails   3 deg:  87.2 / 74.5 passes   6 deg: 120.5 / 74.5 passes
+         35 C  300 mmHg  0 deg:  84.6 / 74.5 passes   3 deg: 101.3 / 74.5 passes   6 deg: 134.6 / 74.5 passes
+    W1 PASS P050E: the secondary air pump adds 150 to both sides and changes no verdict
+    W2 PASS P050E: with the asked retard under 5 degrees it is never judged
+    D 2C PASS logged start: P050A passes at 7.4 s, rpm at most 56 under the target while watched; P050E passes at 14.3 s with 144 against 81, manifold 367 mmHg
+    D 15C PASS logged start: P050A passes at 7.4 s, rpm at most 40 under the target while watched; P050E passes at 14.2 s with 140 against 82, manifold 345 mmHg
+    D 35C PASS logged start: P050A passes at 7.4 s, rpm at most 33 under the target while watched; P050E not watched (intake air more than 5 C from coolant)
+    B PASS the numbers of both checks are the same in 22 files: 20.10 tiny wrex, 20.11, 20.12, 20.13, 20.14, 20.15, 20.16, 20.17, 20.17a, 20.18, 20.18a, 20.19, 20.19a, 20.19b, 20.19c, 20.19d, 20.19e, 20.19f, 20.19g, 20.8 tiny wrex, 20.9 tiny wrex, stock
+    ALL PASS 0

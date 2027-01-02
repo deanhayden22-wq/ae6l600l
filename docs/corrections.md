@@ -16366,3 +16366,16 @@ Trace: `disassembly/analysis/stray_log_byte_trace.txt`. Checks: `scripts/trace/s
 * **How likely:** 10 to 22 % of the possible values of coolant, timing, airflow, intake air and battery voltage hit something; rpm and pressure never.
 * **Rule, unchanged:** single-byte items, or at most 22 four-byte items.
 * **Assumed:** that the chip accepts a single byte in a 16-bit timer register. Not checked in the chip manual.
+
+---
+
+## 1107. Cold start codes: P050A comes after 5 s of idle 150 to 300 rpm under the target, P050E only if manifold pressure and timing retard are both low 14 s after a start; the car passes both with room — **ANSWERS plan row 906; SETTLES the open points of items 144 and 656; ANSWERS plan row 906; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/idle_codes_trace.txt`. Checks: `scripts/trace/emu_idle_codes.py`.
+
+* **P050A (idle speed)** fails when rpm stays under the idle target for 5.0 s in a row: by 150 rpm up to 10 °C coolant, by 300 rpm from 20 °C. Before any cold start retard, 100 rpm is enough. Over the target never fails.
+* **An idle edit can set P050A:** cold Idle Speed Target cells raised more than the idle air can follow, or less idle air.
+* **P050E (exhaust warm-up)** gives one verdict 14 s after a start, at 0 to 40 °C. It fails only with low manifold pressure and little retard together: 250 mmHg needs about 3 degrees of retard, 300 mmHg none. Retard here is the base map minus the final timing, so an edit of the base map does not change it.
+* **The car, three logged cold starts:** at most 56 rpm under the target, and 140 to 144 against a limit of 81 to 82. Both far from failing.
+* **Same numbers** in all 22 files; both codes are on.
+* **Set by hand in the replay:** the list of codes still to test and the idle feedback switch `[8910]`. Not looked at: on which failed start the lamp comes on.
