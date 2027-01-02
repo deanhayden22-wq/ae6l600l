@@ -17301,3 +17301,13 @@ Trace: `disassembly/analysis/batch_100_checks_trace.txt`. Checks: `scripts/trace
 
 * **Run:** 9 scripts, all pass.
 * **Pages:** `docs/transient-fuel.md`, `docs/findings-for-the-tune.md`.
+
+---
+
+## 1260. Holding the throttle-closed byte helps the replay only standing or crawling with the pedal up (1.70 to 1.26 degrees); driving does not change, so no earlier finding needs to be redone — **CAR LOGS AND EMULATION; ANSWERS plan rows 1260 and 1261; LIMITS item 1252; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/warm_pedal_up_replay_trace.txt`. Checks: `scripts/trace/emu_warm_pedal_up.py` (3, all PASS).
+
+* **Pedal up under 14 km/h:** timing error 1.70 to 1.26 degrees, nearly all from one August drive.
+* **Pedal up at speed, pedal down, mixture:** no change.
+* **Earlier findings** made with the replay stand. That is reasoning from these numbers; the old scripts were not all run again.
