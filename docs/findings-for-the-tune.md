@@ -66,7 +66,7 @@ is 14 % at idle and 1.3 % at full pedal: trims that are off only at idle mean de
 | AFR stuck at 11.14 | the end of the sensor table; the mixture may be richer (239) |
 | timing 0 to 4° for 20 to 60 s after a cold start, FBKC 0 | the cold-start retard; it ends by air used, not by time (464) |
 | AFR exactly 14.70 after a start | a stand-in until the sensor is hot, up to 47 s (248) |
-| about 15 % richer for a while after a fuel cut | on purpose, while the catalyst recovers (220) |
+| about 15 % richer for a while after a fuel cut (7 % in 20.19g) | on purpose, while the catalyst recovers (220) |
 | fuel swinging ±3 % once a second at cruise | the front sensor test (254) |
 | timing drops about 15° for one to three rows just after the pedal goes down, FBKC 0 | an anti-shunt term, not knock (224) |
 | timing drops 7 to 20° with the clutch in and rpm rising | the same kind of term, about 0.9 s (226) |

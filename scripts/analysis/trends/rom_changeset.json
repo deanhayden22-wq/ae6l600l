@@ -1328,8 +1328,8 @@
       "after_rev": "20.19g",
       "before_bin": "AE5L600L 20g rev 20.19f.bin",
       "after_bin": "AE5L600L 20g rev 20.19g.bin",
-      "n_diff_bytes": 152,
-      "n_runs": 35,
+      "n_diff_bytes": 176,
+      "n_runs": 37,
       "tables": [
         {
           "name": "Target Throttle Plate Position Cruise",
@@ -1410,9 +1410,9 @@
         },
         {
           "name": "(unknown region)",
-          "n_runs": 1,
-          "n_bytes": 4,
-          "addr_min": 1047516,
+          "n_runs": 3,
+          "n_bytes": 49,
+          "addr_min": 836624,
           "addr_max": 1047520
         }
       ]
