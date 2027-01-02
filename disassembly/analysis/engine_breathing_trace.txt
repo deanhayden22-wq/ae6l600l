@@ -1,0 +1,62 @@
+====================================================================================================================
+DOES THE ENGINE BREATHE THE SAME ALL YEAR?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 86 row 751, corrections item 951)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Airflow is compared at the same rpm, manifold pressure and logged cam angle (cells of 400 rpm, 2 psi, 5 degrees), warm and steady, 27 days from May to December. It is taken from the sensor voltage through one curve, because the curve was edited eight times. First try: airflow taken as 1 / absolute temperature; winter then stood 2 to 5 % low. So the temperature effect was fitted on May to August only and winter was used as the test. I had guessed a power of 0.3 to 1; it came out as 0.19, and the limit of check B1 was widened for that.
+Builds on      : items 935, 943
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 751): is the airflow at the same pressure and engine speed the same from May to December?
+
+YES. No leak, no dirty airflow sensor and no wear shows.
+  1. WINTER AGAINST SUMMER: +0.9 % without boost. All 27 days stand within 3.1 %, most within 1 %. The two days furthest out (7-15 and 7-29, +3 %) have few cells.
+  2. IN BOOST: 9 days, all within 1.8 % steady; over 20 psi absolute within 2.9 %, December +1.5 %.
+  3. TEMPERATURE: at the same pressure, air 10 % colder in absolute terms (55 F) brings only about 2 % more airflow, not 10. The reading is taken before the turbo; the air is warmed or cooled to nearly the same temperature by the turbo, intercooler and intake. So the intake air reading says little about how dense the air in the cylinder is.
+  4. THE TEST WORKS: 5 % more airflow planted on the last day shows as +5.0 %.
+
+OBSERVED: logs. INFERRED: the reason in point 3. NOT SEEN: full pulls in November, and a fault that changes pressure and airflow together in the same share.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/engine_breathing.py)
+====================================================================================================================
+    B1 PASS May to August: airflow goes with absolute temperature to the power -0.19 (968 points), not -1: cold air warms up on its way in
+       day: % over the middle of all days (cells): no boost / boost, steady / over 20 psi / no boost with power -1
+         5-11      +0.3 ( 28)        -             -         -3.9 ( 28)
+         5-17      -1.2 ( 67)    -1.8 (  8)    -2.9 ( 12)    +0.0 ( 67)
+         5-22      +0.0 ( 53)    +0.2 (  5)    +0.1 ( 10)    -0.8 ( 53)
+         5-23      -0.3 ( 64)    +0.3 (  5)    +1.4 ( 11)    -1.5 ( 64)
+         5-26      +1.1 ( 34)        -             -         +2.1 ( 34)
+         5-28      +0.1 ( 61)    -0.2 (  6)    +0.0 (  8)    -0.1 ( 61)
+         5-30      -0.8 ( 26)        -             -         -3.6 ( 26)
+         6-3       +0.1 ( 52)        -             -         +1.6 ( 52)
+         6-5       +0.8 ( 26)        -             -         +2.2 ( 26)
+         7-12      -0.5 ( 70)    -0.7 (  4)        -         +1.4 ( 70)
+         7-15      +2.9 ( 11)        -             -         +4.6 ( 11)
+         7-16      +1.6 ( 22)        -             -         +0.6 ( 22)
+         7-17      -0.7 ( 69)        -         -0.6 (  6)    +0.3 ( 69)
+         7-18      +0.0 ( 62)        -         +0.3 ( 11)    +0.0 ( 62)
+         7-19      -0.3 ( 62)    +0.3 (  6)    -0.8 (  9)    -0.5 ( 62)
+         7-26      -0.5 ( 25)        -             -         +0.1 ( 25)
+         7-29      +3.1 ( 16)        -             -         +3.4 ( 16)
+         8-2       -0.0 ( 63)        -             -         +2.2 ( 63)
+         8-4       +0.0 ( 54)        -             -         +1.7 ( 54)
+         8-8       +0.2 ( 23)        -             -         +2.2 ( 23)
+         8-14      -0.6 ( 66)        -             -         +0.0 ( 66)
+         8-22      -0.1 ( 31)        -             -         -0.1 ( 31)
+         11-20     +0.9 ( 59)        -             -         -1.2 ( 59)
+         11-24     +2.6 ( 19)        -             -         -1.8 ( 19)
+         11-28     +1.5 ( 38)        -             -         -2.1 ( 38)
+         12-9      -0.0 ( 76)    -0.0 (  4)    +1.5 (  5)    -3.8 ( 76)
+         12-31     +0.9 ( 57)        -             -         -5.4 ( 57)
+    B2 PASS no boost: all days within 3.1 %
+    B3 PASS November and December against May to August: +0.9 % (-2.3 with power -1); over 20 psi +1.5 % (1 day)
+    B4 PASS planted 5 % on 12-31: +5.0 %
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

@@ -1,0 +1,108 @@
+====================================================================================================================
+DOWNSHIFT AND FULL PEDAL AT 65 MPH
+====================================================================================================================
+Date           : 2027-01-02 (Batch 72 row 528, corrections item 723)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/downshift_full_pedal.py (4 runs, turbo model of item 478; a list, no pass/fail checks)
+Builds on      : items 484, 490, 709, 711
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 528): how long until full fuel, timing and boost, and does a cut or a pull get in the way?
+
+SHORT ANSWER: nothing gets in the way. 16 psi comes 1.7 s after the press in 5th, 1.45 s with a shift to 4th and 1.35 s with a shift to 3rd, shift time included. In 3rd the rev limit follows 1.9 s after the start.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+65 mph in 5th (3000 rpm), then full pedal in 5th, or 0.35 s of clutch and full pedal in 4th (3950 rpm) or 3rd (5230 rpm), and 3rd once more with a blip of the pedal.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+    5th kept: full pedal open plate after 0.055 s, 0 psi 0.086 s, 10 psi 1.161 s, 16 psi 1.703 s, 17.5 psi 1.83 s; fuel cut (any channel) 0 ms, tip-in pull over 1 deg 0 ms, most 0.0
+         0 ms  2988 rpm  -4.4 psi | timing  19.0 cut  0 plate 18.0 duty 75.0 fuel factor 1.07 tip-in pull 0.0 lift pull 0.0 load 0.94
+       100 ms  3021 rpm   0.1 psi | timing  18.8 cut  0 plate 86.0 duty 80.0 fuel factor 1.23 tip-in pull 0.0 lift pull 0.0 load 1.12
+       200 ms  3054 rpm   0.9 psi | timing  18.1 cut  0 plate 86.0 duty 79.5 fuel factor 1.21 tip-in pull 0.0 lift pull 0.0 load 1.33
+       300 ms  3087 rpm   1.8 psi | timing  17.7 cut  0 plate 86.0 duty 79.2 fuel factor 1.22 tip-in pull 0.0 lift pull 0.0 load 1.44
+       350 ms  3104 rpm   2.2 psi | timing  17.6 cut  0 plate 86.0 duty 79.0 fuel factor 1.22 tip-in pull 0.0 lift pull 0.0 load 1.49
+       400 ms  3120 rpm   2.7 psi | timing  17.5 cut  0 plate 86.0 duty 78.7 fuel factor 1.23 tip-in pull 0.0 lift pull 0.0 load 1.53
+       500 ms  3153 rpm   3.6 psi | timing  17.3 cut  0 plate 86.0 duty 78.5 fuel factor 1.24 tip-in pull 0.0 lift pull 0.0 load 1.62
+       600 ms  3186 rpm   4.5 psi | timing  17.0 cut  0 plate 86.0 duty 78.0 fuel factor 1.25 tip-in pull 0.0 lift pull 0.0 load 1.70
+       800 ms  3252 rpm   6.4 psi | timing  16.3 cut  0 plate 86.0 duty 77.3 fuel factor 1.27 tip-in pull 0.0 lift pull 0.0 load 1.88
+      1000 ms  3318 rpm   8.3 psi | timing  15.4 cut  0 plate 86.0 duty 76.6 fuel factor 1.29 tip-in pull 0.0 lift pull 0.0 load 2.06
+      1500 ms  3483 rpm  13.7 psi | timing  13.3 cut  0 plate 86.0 duty 74.8 fuel factor 1.33 tip-in pull 0.0 lift pull 0.0 load 2.56
+      2000 ms  3648 rpm  19.3 psi | timing  10.8 cut  0 plate 86.0 duty 61.5 fuel factor 1.40 tip-in pull 0.0 lift pull 0.0 load 3.11
+      3000 ms  3978 rpm  18.3 psi | timing  11.2 cut  0 plate 86.0 duty 60.1 fuel factor 1.34 tip-in pull 0.0 lift pull 0.0 load 3.11
+      4500 ms  4473 rpm  17.7 psi | timing  11.8 cut  0 plate 86.0 duty 58.7 fuel factor 1.34 tip-in pull 0.0 lift pull 0.0 load 3.04
+
+    5th to 4: full pedal open plate after 0.415 s, 0 psi 0.64 s, 10 psi 1.142 s, 16 psi 1.449 s, 17.5 psi 1.597 s; fuel cut (any channel) 0 ms, tip-in pull over 1 deg 0 ms, most 0.0
+         0 ms  2987 rpm  -4.6 psi | timing  19.0 cut  0 plate 18.0 duty 75.0 fuel factor 1.07 tip-in pull 0.0 lift pull 0.0 load 0.94
+       100 ms  2867 rpm  -8.0 psi | timing  21.0 cut  0 plate  6.5 duty  0.0 fuel factor 0.88 tip-in pull 0.0 lift pull 0.0 load 0.83
+       200 ms  2747 rpm  -9.3 psi | timing  22.5 cut  0 plate  6.3 duty  0.0 fuel factor 0.89 tip-in pull 0.0 lift pull 0.0 load 0.65
+       300 ms  2654 rpm  -9.7 psi | timing  22.5 cut  0 plate  6.1 duty  0.0 fuel factor 0.96 tip-in pull 0.0 lift pull 0.0 load 0.54
+       350 ms  3947 rpm  -9.9 psi | timing  15.4 cut  0 plate  6.5 duty  0.0 fuel factor 0.97 tip-in pull 0.0 lift pull 7.4 load 0.50
+       400 ms  3973 rpm -10.5 psi | timing  23.5 cut  0 plate 52.0 duty 78.0 fuel factor 0.92 tip-in pull 0.0 lift pull 0.0 load 0.45
+       500 ms  4025 rpm  -8.4 psi | timing  26.0 cut  0 plate 86.0 duty 69.3 fuel factor 1.22 tip-in pull 0.0 lift pull 0.0 load 0.41
+       600 ms  4077 rpm  -2.4 psi | timing  22.5 cut  0 plate 86.0 duty 68.6 fuel factor 1.21 tip-in pull 0.0 lift pull 0.0 load 0.76
+       800 ms  4181 rpm   3.1 psi | timing  20.1 cut  0 plate 86.0 duty 67.5 fuel factor 1.26 tip-in pull 0.0 lift pull 0.0 load 1.47
+      1000 ms  4285 rpm   7.1 psi | timing  18.2 cut  0 plate 86.0 duty 66.5 fuel factor 1.33 tip-in pull 0.0 lift pull 0.0 load 1.88
+      1500 ms  4545 rpm  16.7 psi | timing  13.3 cut  0 plate 86.0 duty 61.8 fuel factor 1.42 tip-in pull 0.0 lift pull 0.0 load 2.84
+      2000 ms  4805 rpm  17.8 psi | timing  11.7 cut  0 plate 86.0 duty 58.2 fuel factor 1.37 tip-in pull 0.0 lift pull 0.0 load 3.06
+      3000 ms  5325 rpm  18.0 psi | timing  13.0 cut  0 plate 86.0 duty 58.4 fuel factor 1.34 tip-in pull 0.0 lift pull 0.0 load 3.08
+      4500 ms  6105 rpm  16.7 psi | timing  16.3 cut  0 plate 86.0 duty 51.6 fuel factor 1.33 tip-in pull 0.0 lift pull 0.0 load 2.98
+
+    5th to 3: full pedal open plate after 0.423 s, 0 psi 0.635 s, 10 psi 1.066 s, 16 psi 1.336 s, 17.5 psi None s; fuel cut (any channel) 3100 ms, tip-in pull over 1 deg 0 ms, most 0.0
+         0 ms  2987 rpm  -4.6 psi | timing  19.0 cut  0 plate 18.0 duty 75.0 fuel factor 1.07 tip-in pull 0.0 lift pull 0.0 load 0.94
+       100 ms  2867 rpm  -8.0 psi | timing  21.0 cut  0 plate  6.5 duty  0.0 fuel factor 0.88 tip-in pull 0.0 lift pull 0.0 load 0.83
+       200 ms  2747 rpm  -9.3 psi | timing  22.5 cut  0 plate  6.3 duty  0.0 fuel factor 0.89 tip-in pull 0.0 lift pull 0.0 load 0.65
+       300 ms  2680 rpm  -9.7 psi | timing  22.5 cut  0 plate  6.1 duty  0.0 fuel factor 0.96 tip-in pull 0.0 lift pull 0.0 load 0.54
+       350 ms  5230 rpm  -9.8 psi | timing  15.8 cut  0 plate  6.5 duty  0.0 fuel factor 0.99 tip-in pull 0.0 lift pull 7.4 load 0.48
+       400 ms  5278 rpm -10.4 psi | timing  23.9 cut  0 plate 46.1 duty 72.6 fuel factor 1.00 tip-in pull 0.0 lift pull 0.0 load 0.44
+       500 ms  5373 rpm  -8.1 psi | timing  26.4 cut  0 plate 86.0 duty 71.4 fuel factor 1.17 tip-in pull 0.0 lift pull 0.0 load 0.43
+       600 ms  5468 rpm  -2.1 psi | timing  22.7 cut  0 plate 86.0 duty 71.2 fuel factor 1.17 tip-in pull 0.0 lift pull 0.0 load 0.84
+       800 ms  5658 rpm   3.8 psi | timing  21.8 cut  0 plate 86.0 duty 70.8 fuel factor 1.20 tip-in pull 0.0 lift pull 0.0 load 1.58
+      1000 ms  5848 rpm   8.5 psi | timing  20.4 cut  0 plate 86.0 duty 70.4 fuel factor 1.26 tip-in pull 0.0 lift pull 0.0 load 2.03
+      1500 ms  6323 rpm  14.9 psi | timing  18.1 cut  0 plate 86.0 duty 38.8 fuel factor 1.35 tip-in pull 0.0 lift pull 0.0 load 2.84
+      2000 ms  6798 rpm   7.4 psi | timing  21.7 cut 15 plate 21.6 duty 30.0 fuel factor 1.27 tip-in pull 0.0 lift pull 0.0 load 2.15
+      3000 ms  7748 rpm   0.9 psi | timing  24.2 cut 15 plate 21.6 duty 30.0 fuel factor 1.30 tip-in pull 0.0 lift pull 0.0 load 1.46
+      4500 ms  9173 rpm   0.5 psi | timing  24.3 cut 15 plate 21.6 duty 30.0 fuel factor 1.30 tip-in pull 0.0 lift pull 0.0 load 1.42
+
+    5th to 3 with a blip: full pedal open plate after 0.423 s, 0 psi 0.567 s, 10 psi 0.998 s, 16 psi 1.254 s, 17.5 psi None s; fuel cut (any channel) 3101 ms, tip-in pull over 1 deg 160 ms, most 7.6
+         0 ms  2994 rpm  -4.6 psi | timing  19.0 cut  0 plate 18.0 duty 75.0 fuel factor 1.07 tip-in pull 0.0 lift pull 0.0 load 0.94
+       100 ms  3635 rpm  -6.7 psi | timing  21.8 cut  0 plate 23.0 duty  0.0 fuel factor 1.03 tip-in pull 0.0 lift pull 0.0 load 0.81
+       200 ms  4275 rpm  -4.4 psi | timing  14.5 cut  0 plate 52.6 duty 67.2 fuel factor 1.04 tip-in pull -7.6 lift pull 0.0 load 0.86
+       300 ms  4916 rpm  -6.3 psi | timing  12.9 cut  0 plate  8.0 duty 65.0 fuel factor 0.92 tip-in pull 0.0 lift pull 9.6 load 0.90
+       350 ms  5230 rpm  -7.7 psi | timing  13.8 cut  0 plate  8.3 duty  0.0 fuel factor 1.00 tip-in pull 0.0 lift pull 9.6 load 0.78
+       400 ms  5278 rpm  -5.6 psi | timing  23.7 cut  0 plate 47.8 duty 72.6 fuel factor 1.12 tip-in pull 0.0 lift pull 0.0 load 0.77
+       500 ms  5373 rpm  -4.0 psi | timing  23.9 cut  0 plate 86.0 duty 71.4 fuel factor 1.20 tip-in pull 0.0 lift pull 0.0 load 0.81
+       600 ms  5468 rpm   0.8 psi | timing  22.4 cut  0 plate 86.0 duty 71.2 fuel factor 1.20 tip-in pull 0.0 lift pull 0.0 load 1.21
+       800 ms  5658 rpm   5.4 psi | timing  21.2 cut  0 plate 86.0 duty 70.8 fuel factor 1.26 tip-in pull 0.0 lift pull 0.0 load 1.74
+      1000 ms  5848 rpm  10.0 psi | timing  19.7 cut  0 plate 86.0 duty 70.4 fuel factor 1.33 tip-in pull 0.0 lift pull 0.0 load 2.19
+      1500 ms  6323 rpm  14.7 psi | timing  17.9 cut  0 plate 86.0 duty 38.3 fuel factor 1.36 tip-in pull 0.0 lift pull 0.0 load 2.86
+      2000 ms  6798 rpm   7.4 psi | timing  21.7 cut 15 plate 21.6 duty 30.0 fuel factor 1.27 tip-in pull 0.0 lift pull 0.0 load 2.16
+      3000 ms  7748 rpm   0.9 psi | timing  24.2 cut 15 plate 21.6 duty 30.0 fuel factor 1.30 tip-in pull 0.0 lift pull 0.0 load 1.46
+      4500 ms  9173 rpm   0.5 psi | timing  24.3 cut 15 plate 21.6 duty 30.0 fuel factor 1.30 tip-in pull 0.0 lift pull 0.0 load 1.42
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: plate open 0.06 s after the pedal in 5th, 0.07 s after the clutch is up in 4th and 3rd.
+- OBSERVED: no fuel cut before the rev limit, no tip-in timing pull without a blip.
+- OBSERVED: with a blip up to 7.6 degrees of pull for 0.16 s and 9.6 degrees as the pedal closes again, both over 0.05 s after the gear is in.
+- OBSERVED: the blip saves 0.08 s.
+- OBSERVED: fuel factor 1.17 to 1.23 within 0.15 s of full pedal in every case.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The speed at which boost returns is the turbo model's, 60 psi per second up to zero boost. Real shifts are slower (item 711).
+- Above 6700 rpm the run in 3rd means nothing: the model lets the engine climb on with the fuel cut.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

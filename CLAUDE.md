@@ -264,7 +264,7 @@ its status. Two worth carrying in your head:
   SI-DRIVE selector bytes are only ever written 0, so the Intelligent and Sport Sharp maps are
   computed and discarded. Keep the three maps identical and Limit B equal to Limit A.
 - **`0xFFFF895C` is the idle speed target, and the overrun resume threshold is that table PLUS it**
-  (item 120): 1000 + 800 = 1800 rpm warm in 20.19c/e, 300 + 700 in stock.
+  (item 120): 1000 + 800 = 1800 rpm warm in 20.19c to g, 300 + 700 in stock.
 - **OL enrichment `0xFFFF798C` never exceeds its map** (item 123); "Primary Open Loop Fueling (KCA
   Additive B Low/High)" and "(Failsafe)" are never read; the CL→OL delay is 0 in the tune; and the
   definition "AFL Ramp Rate (CL to OL Transition Speed)" is really the OL enrichment ramp step
@@ -272,7 +272,7 @@ its status. Two worth carrying in your head:
 - **A scan-tool "clear codes" (service 0x04) resets AFL, IAM and the FLKC grid at the next start**
   (item 124). `0xFFFF65F6` (copy of `0xFFFF415C`) means "engine stopped", not closed loop.
 - **Boost control is decoded** (item 126): duty `0xFFFF5C98` = clamp(initial × comps + P + I, 0, limit), limit
-  capped by "Max Wastegate Duty Limit Post-Compensation" (**80 in 20.19c/e — Max Wastegate Duty cells above 80 act
+  capped by "Max Wastegate Duty Limit Post-Compensation" (**80 in 20.19c to g — Max Wastegate Duty cells above 80 act
   as 80**). Turbo Dynamics is off below a 12-psi target-minus-atmosphere, with a hold band to 13. **The boost-limit
   fuel cut also zeroes duty, P and I** (through DTC record 57 and `[971A]`), **but in 20.19c/e/f it cannot come above about
   2300 rpm at 13.7 psi outside or more: P0108 (36.48 psi absolute for 0.58 s) is set first and holds its counter at 0; duty goes to 0 then too
@@ -282,7 +282,7 @@ its status. Two worth carrying in your head:
 - **Logged timing = base + coolant + IAT term + "Knock Correction Advance Max" × IAM (+ FBKC, FLKC)** (item 128):
   in 20.19c the knock-advance term adds 5.27° from load 1.2 (7.38° in the top columns). **Its Cruise and Non-Cruise
   records hold the same data on different RPM axes, so `[90A8]` moves timing by up to 0.79°** although the base maps
-  are equal. Per-gear timing is dead (multiplier 0.0). Edit Primary base timing and its "Reference (AVCS related)"
+  are equal (20.19e, f and g: same axis, so no step; item 1108). Per-gear timing is dead (multiplier 0.0). Edit Primary base timing and its "Reference (AVCS related)"
   twin together (item 127).
   The timing-vs-reference monitor's 157-call latch `[6BEC]` only sets DTC **P050B** (record 141, enabled in all bins;
   item 144) — no timing, fuel or throttle reader — and it runs only standing still with `[7FBC]` ≥ 6.0.
@@ -312,8 +312,9 @@ its status. Two worth carrying in your head:
   `0x0AD508` / `0x0AD4EC` blended by `[90A8]`; cam maps and the cruise weight cannot move it.
 - **The Cruise maps are chosen by one condition, `0x060ECC`, held 2.0 s** (item 151): torque `[85E4]` below SET(rpm) (0 from
   3200 rpm) and above CLEAR(rpm) exits (0 from 3600), MAF 45/50 g/s, 3.0 s re-entry lockout, 1.0 s ramp of `[90A8]` (0 = Cruise).
+  One more gate, far from ordinary driving: under 6.25 intake-valve moves per km (item 317).
   The maps start on Cruise at every power-on. `[85E4]` is logged RQTQ (item 219): at 3000 rpm cruise ends at 10.9 % pedal, and in
-  the logs the Cruise maps run 10-15 % of the time at 70-80 mph and never above 80. The big table pairs are identical in 20.19c/e.
+  the logs the Cruise maps run 10-15 % of the time at 70-80 mph and never above 80. The big table pairs are identical in 20.19c to g.
 - **Idle cylinder balance** (item 225): under 850 rpm warm, each cylinder learns its own timing trim (up to 3.5 degrees, `[320C + 8j]`) and,
   under 900, fuel trim (up to 3 %, `[31BC + 8j]`). Logging those eight cells at idle is a free cylinder health check.
 - **Tip-in timing pull** (item 224): for 0.7 s after the pedal leaves closed, each quick rpm rise takes 12 to 30 degrees out (`[805C]`, by gear).
@@ -323,13 +324,13 @@ its status. Two worth carrying in your head:
 - **"Cruise" maps = tumble valves (TGV) closed, "Non-Cruise" = open** (item 222): the cruise flag `[90BE]` also drives the valve motor, and
   a valve fault does not stop the map switch. The valves also pick the transient-fuel tables (items 247, 433). Whether the car still has the valves is not recorded; log `0xFFFF6458` / `0xFFFF645C`.
 - **Another control unit can cap the torque request** (item 221): received frame 0x501 bit 0 with a target in byte 3 × 1.6 caps logged
-  RQTQ below the pedal map (`[5FB5]`, `[8C58]`); a target of 0 also cuts six firings of eight (`[7D10]`). Log `0xFFFF5FB5` before
+  RQTQ below the pedal map (`[5FB5]`, `[8C58]`). This request can never cut cylinders: byte `[5DE0]` is always 1 (items 270, 1104). The start bits of frames 0x514 / 0x620 can (`[7D48]`), but only when they come within 2 s of key-on (item 1124). Log `0xFFFF5FB5` before
   blaming a map for an RQTQ drop at steady pedal.
 - **After every fuel cut the ECU holds closed loop off and adds 15 % fuel** (item 220): counter `[7464]`, up to 144 firings (about 0.95 s
   with the throttle open), term `[7BCC]` = 0.15, 0.07 in 20.19g (`0x0CC410`..`0x0CC41C`) until the rear sensor goes rich. A logged FFB of 12.67 just
   after a cut is this, not a lean-out or tip-in. The full closed-loop condition list is in that item.
 - **`[77D8]` HAS a writer** (item 152, correcting item 83): `0x033A22` sets −0.06 into the closed-loop target after a lean
-  episode (lagged front lambda > 1.18) while `[43FC]` < 0.25, for up to 15 s, ECT ≥ 70. `[7868]` is "engine stopped", `[7830]` ECT.
+  episode (lagged front lambda > 1.18) while `[43FC]` < 0.25, for up to 15 s (140 s after a fuel cut of over 5 s, item 932), ECT ≥ 70. `[7868]` is "engine stopped", `[7830]` ECT.
   `[7912]` is written every pass by `0x034F94` through table `0x063A88` (item 158): the rear-O2 trim enable, 1 in warm closed loop
   once `[63A4]` (rear O2 ≥ 0.45 for 32 passes) has latched and 400..4,250 g of air have passed since start. No gate is pinned off,
   so the step is live for the rest of the drive after the first such pass — log `0xFFFF77D8` and `0xFFFF7912` around a fuel cut.
@@ -568,8 +569,13 @@ wrong answer. Import them; do not re-derive.
 | `scripts/mapping/stub_member_names.py` | Name the members of the 127 small-function shape classes from each member's own parameters (`get_s8_FFFF5B6C`, `irq_v72_ack_halt` ...), parsing the member maps in `stub_shapes_a/b_trace.txt`. Members that already have a label keep it. `--apply` merges into `decoded_labels.json`; then run `sync_decoded_labels.py --apply`. 918 named, item 111. |
 | `scripts/mapping/sync_decoded_labels.py` | Apply `disassembly/maps/decoded_labels.json` (labels a byte-level trace settled) to `ImportAE5L600L.java` as one managed block placed last (so primary); removes every older statement at those addresses and adds contradicted names to `RetireStaleLabels.java`. Idempotent. Item 107. |
 | `scripts/mapping/table_triage.py` | Triage every ROM descriptor no definition names: geometry, cell type, scale, data range, flat?, axis names where an axis is shared with a defined table, consumers, RAM context, subsystem hint. `--live` drops flat and diagnostic. **947 unnamed → 73 worth looking at.** Built 2026-08-19; see `docs/analysis-plan.md`. |
+| `scripts/mapping/old_name.py` | What is an old label name called today? Also finds label comments that quote a retired name (item 887). |
+| `scripts/trace/cell_readers.py` | Who READS a RAM cell, also through a pointer or a table of addresses (every routine run, reads recorded). Use it before calling a cell unused (item 898). |
+| `scripts/find_label.py` | **Find an address by words** (`fuel pump duty`), what an address is, and `--log` prints the logcfg lines with the stored width (item 892). |
+| `scripts/trace/ram_forms.py` | The form of every RAM cell measured from the stores: byte, 16 bit, float, value with its inverse (item 889). |
 | `scripts/mapping/find_writers.py` | Find every WRITE to a RAM address. Handles direct, displacement, indexed `@(r0,Rn)` and GBR-relative forms, and tracks `r0` through `add`/`extu`. |
 | `scripts/trace/ram_writers.py` | Run every function and record which RAM cells it reads and writes. Finds writes through a pointer argument that `find_writers.py` misses. |
+| `scripts/trace/never_always.py` | Tests "always 0 / never written / never read" claims: runs every writer, and lists the defined tables no function reads (item 1105). |
 | `scripts/trace/table_probe.py` | Which RAM cell arrives at a table's axis and where the result goes, measured in the emulator (items 369, 370, 451). |
 | `scripts/trace/definition_tables.py` | A defined table against the code that reads it: axes, shown numbers, input cells (items 433-435). |
 | `scripts/mapping/constant_uses.py` | Every use of a single calibration number (items 424-429). |
@@ -580,6 +586,7 @@ wrong answer. Import them; do not re-derive.
 | `scripts/mapping/dedupe_import_java_labels.py` | Resolve addresses carrying two `desc_*` labels. |
 | `scripts/liveview/` | **Live view**: gauges, live cell on any ROM table, CSV recording, from the car over CAN (OpenPort) or replaying a log. Reads only over CAN; the only writes are the three K-line ECU adjustments (timing retard, idle A/C off/on), allow-listed in the bridge itself. Searchable channel picker built from `logs/logcfg.txt` + RomRaider's logger def, with ECU support read from the ROM's 0xAA info block (0x0D97ED). See its `README.md`. Not yet tested on the car. |
 | `scripts/rom_checksum.py` | Validate the checksum table exactly as the ECU does (`0x01002A`); `--fix OUT` writes a repaired copy, never in place. Proven on all 19 bins + mutation controls (`--selftest`). |
+| `scripts/join_lines.py` | Rehearse the merge of the overnight branch lines in a throwaway clone, with all clashes settled the same way each time; then run `check.sh` there. Merges nothing in the repo (item 1123). |
 | `scripts/rom_allocation.py` | The ROM/RAM allocation registry `docs/allocation.json`: `--audit` proves every off-table byte in a bin is claimed, `--free` lists free ROM, `--check-claims` tests a new patch's ranges. |
 | `scripts/patch_lint.py` | Flash-safety gates 1-5 (diff whitelist, checksum, never-touch, SH-2E legality, calling convention). `--live` lints the two patches on the car from `docs/patch-specs/`. |
 | `scripts/check.sh` | Linux twin of `check.ps1`, plus the checksum, patch-lint and patch-emulation gates. `--full` adds the emulator and checksum self-tests (~2 min). |
@@ -628,6 +635,7 @@ image        1,048,576 bytes
 | …**named** by a definition | **147** |
 | …**unnamed** | **947** (open-holes #7) |
 | data bytes claimed by neither defs nor disassembly | **256,237 of 321,468 = 79.7%** |
+| bytes of the ROM with no known reader or job (`scripts/trace/what_every_byte_is.py`, item 1127) | **441**; scrambled, they move nothing |
 | entities `VERIFIED-BOTH` | 367 of 4,727 = 7.8% |
 
 **Analysed is not the same as proven on the car.** Nearly all of it was read by one reader and checked in the emulator.

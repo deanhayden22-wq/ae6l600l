@@ -1,0 +1,146 @@
+====================================================================================================================
+Item 896 (plan row 696). Writers that no search confirmed.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 81 row 696, corrections item 896)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : each named store looked up in the bytes;
+                 scripts/trace/emu_named_writers.py (all PASS); fn_dump listings.
+Builds on      : items 444 to 449, 856 and 881 to 884
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+127 times a RAM label named a writer that the search by routine did not find. All 127 are right. 75 were seen writing when a caller ran them, and for 52 the store is read from the bytes: most take the address from a table of addresses in the ROM.
+
+====================================================================================================================
+THE WRITERS: CELL, ROUTINE, SEEN OR FROM THE BYTES, STORE, WHERE THE ROM HOLDS THE ADDRESS
+====================================================================================================================
+  0xFFFF2028 vin_copy_1_copy_2 0x02E050 bytes 0x02E12E -
+  0xFFFF2028 vin_copy_1_copy_2 0x02E1A2 bytes 0x02E2CA -
+  0xFFFF2C00 misfire_tables_set_neutral_value 0x07C6A4 bytes 0x07C722 0x02C9F4
+  0xFFFF2C9C misfire_tables_set_neutral_value_2 0x07C6A4 bytes 0x07C72E 0x02CC60
+  0xFFFF3478 leak_test_key_off_check_value 0x0914B6 bytes 0x09151A 0x0915F0
+  0xFFFF3810 code_memory_save_copy_value 0x09F952 bytes 0x09FA5C 0x09F9B8
+  0xFFFF4000 ram_tests_value 0x010290 bytes 0x0102CE 0x011CE4
+  0xFFFF4000 ram_tests_value 0x010398 bytes 0x0103CC 0x011CE4
+  0xFFFF41F4 coils_and_dwell_cleared 0x0083B8 bytes 0x0083E4 0x008390
+  0xFFFF41F5 coils_and_dwell_cleared_2 0x0083B8 bytes 0x0083E8 0x00839C
+  0xFFFF4210 coils_and_dwell_cleared_3 0x0083B8 bytes 0x0083EC 0x00850C
+  0xFFFF4510 cam_angle_measure_flag 0x00D940 bytes 0x00DB02 0x00D8C4
+  0xFFFF4510 cam_angle_measure_flag 0x00D7BC bytes 0x00D7E4 0x00D8C4
+  0xFFFF451C cam_angle_measure_value 0x00D7BC bytes 0x00D7F0 0x00D8BC
+  0xFFFF5C18 front_o2_heater_duty_value_2 0x012B16 seen 0x012CEE -
+  0xFFFF5C1C front_o2_heater_duty_value_3 0x012B16 seen 0x012C4A -
+  0xFFFF5C30 front_o2_heater_output_value 0x012EBE seen 0x012ED8 -
+  0xFFFF5C49 front_o2_heater_duty_flag 0x012B16 seen 0x012D64 -
+  0xFFFF5C64 front_o2_heater_duty_passes 0x012B16 seen 0x012C6C -
+  0xFFFF5C6C front_o2_heater_duty_flag_2 0x012B16 seen 0x012B42 -
+  0xFFFF5C6D front_o2_heater_duty_flag_3 0x012B16 seen 0x012C14 -
+  0xFFFF5C6E front_o2_heater_duty_value_4 0x012B16 seen 0x012E9A -
+  0xFFFF6556 front_o2_hot_flags_flag 0x021B64 seen 0x021BC6 -
+  0xFFFF6B0D ecu_test_ten_steps_flag 0x02A1BC bytes 0x02A312 -
+  0xFFFF725D eeprom_kept_block_write_step_flag 0x02E968 bytes 0x02E9FE 0x02ED60
+  0xFFFF7488 afc_model_operating_point_value 0x031DB4 seen 0x031EC6 -
+  0xFFFF748C afc_model_pole_delay_coeffs_value 0x031F98 seen 0x031FCE -
+  0xFFFF7490 afc_model_pole_delay_coeffs_value_2 0x031F98 seen 0x031FD8 -
+  0xFFFF7494 afc_model_pole_delay_coeffs_value_3 0x031F98 seen 0x031FE6 -
+  0xFFFF7498 afc_model_pole_delay_coeffs_value_4 0x031F98 seen 0x031FF4 -
+  0xFFFF749C afc_model_pole_delay_coeffs_value_5 0x031F98 seen 0x032012 -
+  0xFFFF74A0 afc_model_pole_delay_coeffs_value_6 0x031F98 seen 0x032022 -
+  0xFFFF74A4 afc_model_pole_delay_coeffs_value_7 0x031F98 seen 0x032032 -
+  0xFFFF74A8 afc_target_pole_coeffs_value 0x032042 seen 0x03205A -
+  0xFFFF74AC afc_target_pole_coeffs_value_2 0x032042 seen 0x03206A -
+  0xFFFF74B0 afc_target_pole_coeffs_value_3 0x032042 seen 0x032096 -
+  0xFFFF74B4 afc_target_pole_coeffs_value_4 0x032042 seen 0x03209E -
+  0xFFFF74B8 afc_controller_coeff_polynomial_value 0x0320AC seen 0x03210E -
+  0xFFFF74CC afc_controller_coeff_polynomial_value_2 0x0320AC seen 0x032150 -
+  0xFFFF7578 state_block_update_value 0x032204 seen 0x032342 -
+  0xFFFF757C state_block_update_value_2 0x032204 bytes 0x0324C6 0x031EF4
+  0xFFFF7624 state_block_update_value_3 0x032204 bytes 0x0323CA 0x0639D4
+  0xFFFF7628 state_block_update_value_4 0x032204 bytes 0x0323D8 0x0639D8
+  0xFFFF762C state_block_update_value_5 0x032204 seen 0x0324E6 -
+  0xFFFF7734 load_x_injector_scaling_copy 0x032E28 seen 0x032EA6 -
+  0xFFFF77B7 afc_lo_bound_update_flag 0x032E28 seen 0x032F88 -
+  0xFFFF77E0 cl_target_vapour_term_calc_value 0x033D1C seen 0x033D8A -
+  0xFFFF7AE8 neutral_fuel_target_value 0x03802E seen 0x038054 -
+  0xFFFF7AF1 trip_trim_off_store_passes 0x038076 seen 0x0380F0 -
+  0xFFFF932F front_stuck_run_count_a_step_flag 0x066D5E bytes 0x066DA6 0x09756C
+  0xFFFF9330 front_stuck_run_count_a_step_flag_2 0x066D5E bytes 0x066DC6 0x097570
+  0xFFFF9331 front_stuck_run_count_b_step_flag 0x066E2E bytes 0x066E76 0x097574
+  0xFFFF9332 front_stuck_run_count_b_step_flag_2 0x066E2E bytes 0x066E96 0x097578
+  0xFFFF9394 o2mon_sharpness_sum_value 0x06874C seen 0x068776 -
+  0xFFFF939C o2mon_movement_sum_value 0x0686CA seen 0x0686E4 -
+  0xFFFF942C o2test_mean_flow_rpm_a_value_5 0x069EDE bytes 0x069FB8 0x0977B4
+  0xFFFF9430 o2test_mean_flow_rpm_a_value_6 0x069EDE bytes 0x069FBE 0x0977B8
+  0xFFFF9434 o2test_mean_flow_rpm_a_value_7 0x069EDE bytes 0x069FD8 0x0977C0
+  0xFFFF9438 o2test_mean_flow_rpm_a_value_8 0x069EDE bytes 0x069FE0 0x0977C4
+  0xFFFF9484 o2mon_side_timers_passes_2 0x068E7E bytes 0x068EEA 0x09766C
+  0xFFFF948C o2test_mean_flow_rpm_a_value_9 0x069EDE bytes 0x069FC6 0x0977BC
+  0xFFFF94A8 front_o2_test_counts_flag 0x06AFD4 bytes 0x06B12C 0x097588
+  0xFFFF94A9 front_o2_test_counts_flag_2 0x06AFD4 bytes 0x06B14C 0x09758C
+  0xFFFF94AA front_o2_data_conditions_flag 0x067D18 seen 0x067FFC -
+  0xFFFF94AB front_o2_data_conditions_value 0x067D18 seen 0x06807A -
+  0xFFFF94AD rear_o2_flag_conditions_value 0x06847E seen 0x0685AA -
+  0xFFFF951C front_o2_data_conditions_value_2 0x067D18 seen 0x068004 -
+  0xFFFF951E front_o2_data_conditions_passes 0x067D18 seen 0x068014 -
+  0xFFFF9520 front_o2_data_conditions_passes_2 0x067D18 seen 0x067DE6 -
+  0xFFFF952A front_o2_test_gate_value 0x0693EC seen 0x0694EC -
+  0xFFFF952E front_o2_test_gate_value_2 0x0693EC seen 0x069576 -
+  0xFFFF9530 front_o2_test_gate_passes 0x0693EC seen 0x0695B2 -
+  0xFFFF9532 front_o2_test_gate_passes_2 0x0693EC seen 0x0695F4 -
+  0xFFFF9658 cam_rest_angle_corrected_value 0x06E876 seen 0x06E8BA -
+  0xFFFF965C cam_rest_angle_corrected_value_2 0x06E876 seen 0x06E8D2 -
+  0xFFFF9680 cam_rest_mon_vs_learned_flag 0x06EBBE seen 0x06EC42 -
+  0xFFFF9690 cam_rest_mon_vs_learned_passes 0x06EBBE seen 0x06EC32 -
+  0xFFFF9692 cam_rest_mon_window_passes 0x06EC64 seen 0x06ED48 -
+  0xFFFF9694 cam_rest_mon_window_passes_2 0x06EC64 seen 0x06ED4E -
+  0xFFFF9808 catalyst_front_last_move 0x074054 seen 0x07410C -
+  0xFFFF9810 catalyst_rear_last_move 0x07411E seen 0x0741D6 -
+  0xFFFF9838 catalyst_airflow_change 0x073BF0 seen 0x073C7E -
+  0xFFFF9844 catalyst_rear_fall_time_value 0x0742C4 bytes 0x0743EE 0x097D68
+  0xFFFF984F catalyst_rear_fall_time_flag 0x0742C4 bytes 0x0742DE 0x097D60
+  0xFFFF98D8 catalyst_test_measuring_flag_passes 0x073BF0 seen 0x073EBA -
+  0xFFFF98DA catalyst_test_measuring_flag_passes_2 0x073BF0 seen 0x073E9E -
+  0xFFFF98DE catalyst_cut_wait_passes 0x07396E seen 0x073A64 -
+  0xFFFF98E0 catalyst_rear_fall_time_passes 0x0742C4 seen 0x074442 -
+  0xFFFF98E2 catalyst_front_swing_sum_passes 0x074054 seen 0x0740C0 -
+  0xFFFF98E3 catalyst_rear_swing_sum_passes 0x07411E seen 0x07418A -
+  0xFFFF98E4 catalyst_test_measuring_flag_passes_3 0x073BF0 seen 0x073E7E -
+  0xFFFF98EC catalyst_cut_wait_flag 0x07396E seen 0x07398E -
+  0xFFFFA270 p219a_test_counts_cleared 0x07DF6C bytes 0x07DF90 0x07DD60
+  0xFFFFA278 p219a_test_counts_cleared_2 0x07DF6C bytes 0x07DFBA 0x07DD64
+  0xFFFFA280 p219a_test_counts_cleared_3 0x07DF6C bytes 0x07DF94 0x07DD6C
+  0xFFFFA288 p219a_test_counts_cleared_4 0x07DF6C bytes 0x07DFBE 0x07DD70
+  0xFFFFA3AC p0137_airflow_pass_passes 0x0808C2 bytes 0x080A3C 0x097F34
+  0xFFFFA3AC p0137_airflow_pass_passes 0x080852 seen 0x08086E -
+  0xFFFFA3C4 p0137_verdict_passes 0x0808C2 seen 0x080AA4 -
+  0xFFFFA3C6 p0137_verdict_passes_2 0x0808C2 seen 0x080AA8 -
+  0xFFFFA3C8 p0137_verdict_passes_3 0x0808C2 seen 0x080AAC -
+  0xFFFFA3CA p0137_verdict_passes_4 0x0808C2 seen 0x080AB0 -
+  0xFFFFA3CC p0137_verdict_passes_5 0x0808C2 seen 0x080AB4 -
+  0xFFFFA3F4 p0140_low_verdict_flag 0x081120 bytes 0x0811D0 0x097FFC
+  0xFFFFA3F6 p0140_high_verdict_flag 0x081468 bytes 0x0814F4 0x098004
+  0xFFFFA3F8 p0140_done_counters_flag 0x080C7C bytes 0x080CF2 0x097F50
+  0xFFFFA3F9 p0140_done_counters_flag_2 0x080C7C bytes 0x080D12 0x097F54
+  0xFFFFA400 p0140_low_verdict_flag_3 0x081120 bytes 0x0811A2 0x097FEC
+  0xFFFFA400 p0140_low_verdict_flag_3 0x081766 seen 0x081786 -
+  0xFFFFA401 p0140_service_verdict_flag 0x081626 seen 0x0816D4 -
+  0xFFFFA402 p0140_high_verdict_flag_3 0x081468 bytes 0x0814C4 0x097FF4
+  0xFFFFA402 p0140_high_verdict_flag_3 0x081766 seen 0x08178A -
+  0xFFFFA403 p0140_service_verdict_flag_2 0x081626 seen 0x0816D8 -
+  0xFFFFA488 rear_fall_time_value 0x08340C bytes 0x0834BC 0x09809C
+  0xFFFFA496 rear_fall_time_flag 0x08340C bytes 0x0834D6 0x0980C0
+  0xFFFFA4D0 rear_rise_time_value 0x083C70 bytes 0x083D9E 0x083C0C
+  0xFFFFA4D7 rear_rise_time_flag 0x083C70 bytes 0x083DC0 0x098180
+  0xFFFFA526 rear_stuck_lean_arm_flag 0x084B1A seen 0x084BDC -
+  0xFFFFABE4 cam_missing_running_count_value 0x090156 seen 0x0901E2 -
+  0xFFFFABE6 cam_missing_running_count_value_2 0x090156 seen 0x090182 -
+  0xFFFFABE7 cam_missing_running_count_value_3 0x090156 seen 0x09016E -
+  0xFFFFABE8 cam_missing_running_count_value_4 0x090156 seen 0x090166 -
+  0xFFFFAC1C cam_monitor_ratio_count_flag 0x090EF2 seen 0x090F3A -
+  0xFFFFAC1D cam_monitor_ratio_count_flag_2 0x090EF2 bytes 0x090F6C 0x098340
+  0xFFFFAD65 status_set_state0_value 0x0A1CC0 bytes 0x0A22D6 -
+  0xFFFFADAA status_set_state0_value_2 0x0A1CC0 bytes 0x0A23E8 -
+  0xFFFFB3F4 diag_read_by_index_handler_value 0x09A3AC bytes 0x09A44E 0x09A4E8

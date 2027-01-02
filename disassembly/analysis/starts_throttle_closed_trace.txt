@@ -1,0 +1,42 @@
+====================================================================================================================
+WHY DO SOME LOGGED STARTS OF ITEM 1244 FIT THE PROGRAM BADLY WITH THE PEDAL UP?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 100 row 1252, corrections item 1252)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The seven starts of item 1244 through the whole program of their own tune: as before, with the air conditioning bytes [5BE2] and [5BE3] on, with the clutch taken from rpm / mph, and with the throttle-closed byte [6254] held at 1 while the pedal is up. Mean timing error with the pedal up.
+Builds on      : items 120, 924, 1244
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1252): the input that closes the gap
+
+THE REPLAY TAKES THE THROTTLE FOR OPEN WHEN THE CAR HAD IT CLOSED. A FAULT OF THE REPLAY, NOT OF THE TUNE.
+  1. WHAT HAPPENS: with the throttle closed the ECU moves timing by several degrees to hold idle speed ([7F74], items 120 and 924). It calls the throttle closed (byte 0xFFFF6254) when the plate is near the opening it asks for itself.
+  2. IN THE REPLAY the plate comes from the log, but what the ECU asks for is worked out without knowing what was switched on. So the byte is 1 for only 27 % of the pedal-up time on 7-29 and 57 % on 8-8.
+  3. HELD AT 1 no start fits worse, and the error over all seven falls by about half (D3 under OBSERVED).
+  4. ONE LIKELY REASON on 7-29 and 8-8 is the air conditioning: with it on the ECU asks for more air, and the error falls from 2.5 and 1.7 to 0.8 and 0.7. Intake air was 99 and 106 F. Not proven, no switch is logged. 8-2 and 8-4 do not change with it.
+  5. THE CLUTCH is not the cause: 1.20 to 1.14 degrees when it is taken from the gears.
+INFERRED: point 2, that this is why the byte is wrong.
+FOR THE NEXT REPLAYS: hold 0xFFFF6254 at 1 with the pedal up. FOR THE NEXT LOGS: bytes 0xFFFF6254 and 0xFFFF5BE3.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/starts_throttle_closed.py)
+====================================================================================================================
+         20.19c 11-20 log0002.csv, coolant 104 F, intake air 79 F, pedal up 21 s: mean error 0.3 A/C off, 0.2 A/C on, 0.3 clutch, 0.2 closed; byte [6254] at 1: 98 % off, 100 % on
+         20.19f 12-31 log0003.csv, coolant 140 F, intake air 66 F, pedal up 19 s: mean error 0.9 A/C off, 1.3 A/C on, 0.5 clutch, 0.4 closed; byte [6254] at 1: 88 % off, 91 % on
+         20.19e 12-9 log0006.csv, coolant 79 F, intake air 57 F, pedal up 22 s: mean error 0.7 A/C off, 1.4 A/C on, 0.6 clutch, 0.6 closed; byte [6254] at 1: 91 % off, 91 % on
+         20.19c 7-29 log0002.csv, coolant 145 F, intake air 99 F, pedal up 19 s: mean error 2.5 A/C off, 0.8 A/C on, 2.5 clutch, 1.1 closed; byte [6254] at 1: 27 % off, 83 % on
+         20.19c 8-2 log0006.csv, coolant 144 F, intake air 118 F, pedal up 32 s: mean error 1.2 A/C off, 1.2 A/C on, 1.2 clutch, 0.5 closed; byte [6254] at 1: 68 % off, 68 % on
+         20.19c 8-4 log0004.csv, coolant 100 F, intake air 91 F, pedal up 34 s: mean error 1.2 A/C off, 1.2 A/C on, 1.2 clutch, 1.0 closed; byte [6254] at 1: 79 % off, 79 % on
+         20.19c 8-8 log0001.csv, coolant 135 F, intake air 106 F, pedal up 24 s: mean error 1.7 A/C off, 0.7 A/C on, 1.7 clutch, 0.3 closed; byte [6254] at 1: 57 % off, 85 % on
+         first guess, summer better with the A/C on and winter with it off: better by (degrees, A/C on) summer +1.7, +0.0, +0.0, +1.0; winter +0.1, -0.4, -0.7: holds for 4 of 7
+    D1 PASS starts over 1.5 degrees off with the A/C off: 7-29 log0002.csv, 8-8 log0001.csv; with it on all under 1
+    D2 PASS all starts, A/C off: 1.20 by road speed, 1.14 by gear
+    D3 PASS byte [6254] held at 1 with the pedal up: no start fits worse, all together 1.20 to 0.61 degrees
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

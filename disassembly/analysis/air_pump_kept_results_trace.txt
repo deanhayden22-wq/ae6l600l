@@ -1,3 +1,4 @@
+LATER: item 395 completes this (docs/corrections.md): An OBD app still shows a leaking air valve or a stuck air pump, although the tune has those codes off; three other groups of small results do nothing
 ====================================================================================================================
 KEPT AIR-PUMP TEST RESULTS, THE TWO TIMED VALVE CHECKS (P04AC / P04AD), AND P0458 / P0459
 ====================================================================================================================
@@ -28,6 +29,7 @@ OBSERVED: all of the above by running the ROM code.
 INFERRED: which valve P04AC / P04AD belong to: by the code list, the second vapour valve.  The ROM shows only the port bit.
 NEEDS A LOG: nothing.  These are wiring faults; no fuel, boost or timing table can cause them.
 NOT CHECKED: whether the nine kept values are also written through a pointer.  No direct writer of a test result was found; 0x06D770 only copies them.
+  Settled in item 811: 0x06DEB2 and 0x06E0D4 write the P2444 result, 0x06DD20 the two P1410 results, through pointers.
 
 ====================================================================================================================
 FUNCTIONS

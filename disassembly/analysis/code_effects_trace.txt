@@ -1,3 +1,5 @@
+LATER: item 467 narrows this (docs/corrections.md): One sensor fails at a time, in the whole program: the code, the time and what the engine does
+LATER: item 394 completes this (docs/corrections.md): A stored MAP or speed sensor code switches the idle speed feedback off; mixture, front O2 and MAF codes stop the closed-loop vapour purge
 ====================================================================================================================
 WHAT A STORED TROUBLE CODE CHANGES IN FUEL, TIMING, BOOST AND IDLE
 ====================================================================================================================

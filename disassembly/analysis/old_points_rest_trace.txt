@@ -1,0 +1,31 @@
+====================================================================================================================
+THE OLD OPEN POINTS THAT NAME NONE OF FUEL, TIMING, BOOST OR THROTTLE
+====================================================================================================================
+Date           : 2027-01-02 (Batch 99 row 1249, corrections item 1249)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The 176 points left after item 1240, from traces before item 215, read by eye in their first 150 letters; the RAM cells they ask about looked up in decoded_labels.json.
+Builds on      : items 1223, 1240
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1249): any that bears on driving or on a warning lamp, else none
+
+NONE.
+  1. THEY ASK ABOUT 316 CELLS. 308 have a record by now, 249 with a name that says what they are. So most of these questions were answered later without being ticked off.
+  2. WHAT IS LEFT is about the real-time kernel, the exact rounding of one instruction, test messages and what a monitor counts.
+  3. THE ONE ABOUT A LAMP: whether the lamp code for a slow cam (P0011 / P0021) needs one or two detections after it was cleared once. It matters only if that code ever comes.
+LIMIT: read by eye and only the start of each point; a name in the record is not proof that the point is closed.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/old_points_rest.py)
+====================================================================================================================
+    Q1 PASS 176 points ask about 316 cells: 308 have a record now, 249 of them a name that says what they are
+         without a record: 1289, 1290, 1298, 78A7, 78A8, 94AD, 9680, 9685
+    Q2 PASS cells of items 444 to 449: 3395 of 5091 say what they are
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

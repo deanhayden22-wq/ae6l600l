@@ -1,0 +1,43 @@
+====================================================================================================================
+7 % INSTEAD OF 15 % EXTRA FUEL AFTER A FUEL CUT
+====================================================================================================================
+Date           : 2027-01-02 (Batch 92 row 909, corrections item 1110)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19f and the newest 20.19g (fb8cf11)
+Method         : The fuel cut of item 489 was run through the whole program in both files. In the raw logs of 20.19c and e the air of the 15 % phase and of the richer closed-loop aim after it (item 928) was added up for each cut, and turned into extra fuel.
+Builds on      : items 152, 220, 329, 489, 928, 932
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 909): with less extra fuel after a cut, does the catalyst stay lean longer, and do the rear sensor codes come closer?
+
+THE PROGRAM.  After a cut the newest 20.19g commands 13.62 instead of 12.68.  The phase ends at the same moment and closed loop comes back at the same moment, in all four cases tried.
+
+TWO PHASES REFILL THE CATALYST.  First this open-loop phase (about 0.8 s).  Then closed loop aims 0.06 lambda richer until the rear sensor turns rich (items 152, 928).
+
+HOW MUCH EACH GIVES (472 logged cuts of 1.5 s or more with 10 s of driving behind them)
+  The first phase gives 14 % of the extra fuel, the second the rest.
+  Going from 15 to 7 % leaves out about 0.7 g of air worth of fuel.  The second phase makes that up in about 0.5 s.
+
+THE CODES.  P013F needs the rear sensor to stay under 0.3 V for 2 minutes, P013B over 4.0 s from 0.3 to 0.5 V (item 329).  Half a second more at the start moves P013F by under 1 %.  P013B times the rise itself, which comes later, on the richer aim; that part is the same in both files (inferred).
+
+NOT EXPLAINED BY THIS: the three drives in which the richer aim ran about 2 minutes (item 932).  The change neither causes nor cures that.
+
+LIMITS.  The logs do not hold the rear sensor.  The richer aim is recognised by its level in the front sensor (item 928), so the amounts are estimates, good to perhaps a third.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/less_fuel_after_cut_19g.py)
+====================================================================================================================
+    C1 PASS commanded after a cut: 12.68 in 20.19f, 13.62 in the newest 20.19g
+    C2 PASS the extra fuel ends at the same moment and closed loop returns at the same moment (front sensor back after ms, pedal: seconds f, g): {(600, 0): (0.61, 0.61), (600, 1): (0.61, 0.61), (0, 0): (2.55, 2.55), (0, 1): (1.05, 1.05)}
+    cuts in the logs: 1970
+    cut 0.3 to 1.5 s, all: 886 cuts | hold 0.40 s, extra fuel worth 2.28 g of air, 1.06 at 7 % | richer aim 2.4 s, 3.78 g | the hold is 38 % of both | missing 1.22 g = 0.8 s more on the richer aim
+       and at least 10 s until the next cut: 308 cuts | hold 0.44 s, extra fuel worth 1.83 g of air, 0.85 at 7 % | richer aim 5.4 s, 8.81 g | the hold is 17 % of both | missing 0.98 g = 0.6 s more on the richer aim
+    cut 1.5 to 5 s, all: 777 cuts | hold 0.72 s, extra fuel worth 1.19 g of air, 0.56 at 7 % | richer aim 2.8 s, 3.62 g | the hold is 25 % of both | missing 0.64 g = 0.5 s more on the richer aim
+       and at least 10 s until the next cut: 325 cuts | hold 0.80 s, extra fuel worth 1.31 g of air, 0.61 at 7 % | richer aim 5.3 s, 6.87 g | the hold is 16 % of both | missing 0.70 g = 0.5 s more on the richer aim
+    cut 5 to 200 s, all: 307 cuts | hold 0.80 s, extra fuel worth 1.19 g of air, 0.55 at 7 % | richer aim 3.9 s, 5.42 g | the hold is 18 % of both | missing 0.63 g = 0.5 s more on the richer aim
+       and at least 10 s until the next cut: 147 cuts | hold 0.84 s, extra fuel worth 1.24 g of air, 0.58 at 7 % | richer aim 7.3 s, 10.16 g | the hold is 11 % of both | missing 0.66 g = 0.5 s more on the richer aim
+    L1 PASS 472 cuts of 1.5 s or more with 10 s of driving after them: the hold gives 14 % of the extra fuel, the richer aim the rest
+    L2 PASS the same fuel then takes 0.5 s more on the richer aim (limits: 15 s after a short lean spell, 140 s after a cut of over 5 s)
+    ALL PASS 4

@@ -1,0 +1,98 @@
+====================================================================================================================
+TABLES AND NUMBERS WITHOUT A DEFINITION WHEN THE PEDAL IS RELEASED
+====================================================================================================================
+Date           : 2027-01-01 (Batch 64 row 460, corrections item 654)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : 5857 changes one at a time during a lift with fuel cut and a new press, scripts/trace/emu_undefined_levers_more.py lift (a list, no pass/fail checks; 3.5 minutes)
+Builds on      : items 113, 220, 226, 636, 637
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 460): is there a lever for lift, fuel cut and return of fuel that no definition names?
+
+SHORT ANSWER: no new one. What acts is known: the extra fuel after a cut (0x0CC258), the transient fuel, the idle air tables that hold the plate open while coasting, and steps the factory left at 0.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e, 5th gear, 4000 rpm at load 0.6, pedal released for 1.5 s (fuel cut after about 0.5 s), then pressed again; 2.8 s in all.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    5857 changes tried, 54 move an output
+      0x0AB0B8 table lift: plate +1.49, torque request +18.61, duty -1.43, boost target mm +23.73 | 
+      0x0AB134 table lift: timing +5.13, mixture factor -0.03, pulse us +1006.25, plate +7.03, torque request +64.3, duty +68.85, boost target mm +133.22, cam target +5.5 | 
+      0x0AB6C4 table lift: pulse us -261.25 | 
+      0x0AB70C table lift: pulse us -261.25 | 
+      0x0AB718 table lift: pulse us -261.25 | 
+      0x0AB730 table lift: pulse us -261.25 | 
+      0x0AB73C table lift: pulse us -261.25 | 
+      0x0AB748 table lift: pulse us -261.25 | 
+      0x0ABBC8 table lift: pulse us -261.25 | 
+      0x0ABBE4 table lift: pulse us -261.25 | 
+      0x0ABC00 table lift: pulse us -261.25 | 
+      0x0ABC84 table lift: pulse us -261.25 | 
+      0x0ABCA0 table lift: pulse us -261.25 | 
+      0x0ABCBC table lift: pulse us -261.25 | 
+      0x0ABCD8 table lift: pulse us -261.25 | 
+      0x0ABCF4 table lift: pulse us -261.25 | 
+      0x0ABD10 table lift: pulse us -261.25 | 
+      0x0ACB54 table lift: mixture factor +0.16 | 
+      0x0ACBA4 table lift: mixture factor +0.01 | 
+      0x0ACBB8 table lift: mixture factor -0.01 | 
+      0x0ACCA8 table lift: mixture factor +0.09, pulse us +116 | 
+      0x0ACCBC table lift: mixture factor +0.01 | 
+      0x0ACCD0 table lift: mixture factor -0.02 | 
+      0x0AD440 table lift: pulse us -330 | 
+      0x0AD810 table lift: mixture factor +0.01, pulse us +62.75 | 
+      0x0AE7C4 table lift: plate +0.58 | 
+      0x0AF194 table lift: plate +0.8 | 
+      0x0AF1CC table lift: plate +2.34 | 
+      0x0AF764 table lift: cam target +1.66 | 
+      0x0C30B0 up    lift: mixture factor -0.03 | ('u16', ['3', '3', [('[64F0] >= **it**', 137462), ('[64F0] = **it**', 135708)]])
+      0x0C30DC down  lift: mixture factor +0.02 | ('f32', ['15', '15', [('**it** > [6200]', 118656)]])
+      0x0C30DC up    lift: mixture factor -0.02 | ('f32', ['15', '15', [('**it** > [6200]', 118656)]])
+      0x0C3440 down  lift: torque request +4.84 | ('f32', ['0.84', '0.84', [('[64C8] = (**it** - 0.56)', 135708), ('[64CC] = **it**', 135708), ('[64D0] = **it**', 135708)]])
+      0x0CBBD4 down  lift: mixture factor -0.52, pulse us -42 | ('u8', ['0', '0', [('**it** = 1', 201404), ('returns **it**', 201404)]])
+      0x0CBBD4 up    lift: mixture factor -0.52, pulse us -42 | ('u8', ['0', '0', [('**it** = 1', 201404), ('returns **it**', 201404)]])
+      0x0CBE28 down  lift: mixture factor -0.05, pulse us -138.5 | ('f32', ['0', '0', [('[73F8] = ((table 0ACD0C * ([73DC] * **it**)) * [73E8])', 200450), ('returns ((table 0ACD0C * ([73DC] * **it**)) * [73E8])', 2004
+      0x0CBE28 up    lift: mixture factor +0.07, pulse us +305.25 | ('f32', ['0', '0', [('[73F8] = ((table 0ACD0C * ([73DC] * **it**)) * [73E8])', 200450), ('returns ((table 0ACD0C * ([73DC] * **it**)) * [73E8])', 2004
+      0x0CBE2C down  lift: mixture factor +0.04 | ('f32', ['0', '0', [('([73DC] * **it**)', 200450), ('((table 0ACD0C * ([73DC] * 0)) or table 0ACD20 * [73E8] or ([73DC] * **it**))', 200450)]])
+      0x0CBE2C up    lift: mixture factor -0.04 | ('f32', ['0', '0', [('([73DC] * **it**)', 200450), ('((table 0ACD0C * ([73DC] * 0)) or table 0ACD20 * [73E8] or ([73DC] * **it**))', 200450)]])
+      0x0CC258 down  lift: mixture factor -0.01, pulse us -44.5 | ('f32', ['0.15', '0.15', [('[7A14] = min([7A18], **it**)', 224328), ('returns min([7A18], **it**)', 224328)]])
+      0x0CC258 up    lift: mixture factor +0.01, pulse us +44.25 | ('f32', ['0.15', '0.15', [('[7A14] = min([7A18], **it**)', 224328), ('returns min([7A18], **it**)', 224328)]])
+      0x0D2AD8 down  lift: timing +5.13 | ('f32', ['0', '0', [('[7F14] = min(([7F14] + **it**), [7F50])', 261282)]])
+      0x0D2D10 down  lift: timing -29.67 | ('f32', ['0', '0', [('[80C4] = min(([80C4] + **it**), 0)', 274864), ('returns min(([80C4] + **it**), 0) or table 0AE530', 274864)]])
+      0x0D2D30 down  lift: timing -29.67 | ('f32', ['0', '0', [('[80E8] = max(([80E8] - **it**), 0)', 275698), ('returns max(([80E8] - **it**), 0)', 275698)]])
+      0x0D617D down  lift: plate +1.29 | ('u8', ['1', '1', [('**it** = 0', 327168), ('**it** = 1', 327168)]])
+      0x0D617D up    lift: plate +1.29 | ('u8', ['1', '1', [('**it** = 0', 327168), ('**it** = 1', 327168)]])
+      0x0D668C down  lift: plate +9.67 | ('f32', ['0', '0', [('[8A64] = max(([8A64] - **it**), 0)', 340958)]])
+      0x0D67C4 down  lift: plate +2.61 | ('f32', ['0', '0', [('[8B14] = table 0AEF04 or max(([8B14] - **it**), 0)', 344204), ('returns table 0AEF04 or max(([8B14] - **it**), 0)', 344204)]])
+      0x0D8AE8 down  lift: torque request -5.19, duty -1.57 | ('f32', ['6.6', '6.6', [('[8DA0] = **it**', 362496)]])
+      0x0D8AE8 up    lift: timing +5.13, mixture factor -0.03, pulse us +1006.25, plate +5.72, torque request +43.83, duty +68.85, boost target mm +96.17, cam target +5.5 | ('f32', ['6.6', '6.6', [('[8DA0] = **it**', 362496)]])
+      0x0D9AC4 down  lift: mixture factor -0.02 | ('u8', ['0', '0', [('**it** >= 1', 397646), ('**it** > 4', 397646), ('**it** = 1', 397646)]])
+      0x0D9AC4 up    lift: mixture factor -0.02 | ('u8', ['0', '0', [('**it** >= 1', 397646), ('**it** > 4', 397646), ('**it** = 1', 397646)]])
+      0x0D9E5E down  lift: cam target -4.43 | ('u8', ['0', '0', [('**it** = 1', 403742), ('**it** = 2', 403742)]])
+      0x0D9E5E up    lift: cam target -4.43 | ('u8', ['0', '0', [('**it** = 1', 403742), ('**it** = 2', 403742)]])
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 54 changes act. 15 of them are the self-test tables of item 644 (P0606).
+- OBSERVED: plate while coasting: 0x0AF1CC (+2.3 points for a tenth of its largest value), 0x0AF194, 0x0AE7C4. 0x0D668C and 0x0D67C4 are 0; below 0 they open the plate without end.
+- OBSERVED: fuel after the cut: 0x0CC258 = 0.15 (item 220), and 0x0AD440, the order in which cylinders are cut.
+- OBSERVED: filters of the pedal and the pressure: 0x0C30B0 = 3 passes, 0x0C30DC = 15, 0x0C3440 = 0.84 V. Small effects.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Burble as heard cannot be judged by a program.
+- One gear, one speed. The times and limits of the cut itself have a definition and were not part of this.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

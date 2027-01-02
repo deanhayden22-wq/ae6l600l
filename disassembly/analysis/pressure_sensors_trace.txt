@@ -1,0 +1,43 @@
+====================================================================================================================
+IS THE PRESSURE SENSOR RIGHT WITH THE ENGINE OFF?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 87 row 757, corrections item 957)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Outside pressure has its own sensor, on the secondary air pump (item 245), so the two columns are independent. No log holds a row at 0 rpm; the first row of 143 starts under 260 rpm was used instead. As a second way, an offset of the manifold sensor was worked out from the airflow: it bends airflow per pressure most at low pressure.
+Builds on      : items 245, 418, 945, 951
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 757): do the two sensors agree, and does it stay so?
+
+YES. They agree within one step of the log (0.145 psi), and nothing moved from May to December.
+  1. AT THE FIRST TURNS the manifold reads 0.08 to 0.23 psi under outside in the cleanest starts of every month, never above it. The middle start is 0.44 under: the starter has begun to pull the manifold down by then, and it goes on falling.
+  2. OVER THE YEAR: cleanest starts -0.15 psi in May to mid July, -0.11 in November and December.
+  3. FROM AIRFLOW: no change either (0.00 psi, winter against summer). One day alone scatters by 0.21 psi, so this way finds a fault of 0.3 psi only over several days.
+  4. WHAT IT MEANS: load, boost and the P0108 limit stand on a sound sensor. The boost limits in this project need no allowance for it.
+
+OBSERVED: logs. NOT SEEN: the sensor at the top of its range against a gauge; its column ends at 22.3 psi of boost (item 418). A check with the key on and the engine off takes ten seconds: MAP and ATM should be equal.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/pressure_sensors.py)
+====================================================================================================================
+       month: starts, manifold minus outside pressure in the first row: lowest, middle, highest psi
+          5   32  -1.02 -0.44 -0.15
+          6   16  -0.44 -0.44 -0.15
+          7   39  -0.73 -0.59 -0.15
+          8   29  -0.73 -0.44 -0.01
+         11   13  -0.73 -0.59 -0.15
+         12   14  -0.59 -0.30 -0.01
+    S1 PASS 143 starts; the top eighth of each month (least pulled down): 5 -0.15, 6 -0.15, 7 -0.15, 8 -0.11, 11 -0.23, 12 -0.08 psi; both columns have steps of 0.145
+    S2 PASS top eighth May to mid July -0.15, November and December -0.11 psi; middle -0.44 and -0.44
+    S3 PASS the starter pulls it down: -0.44 (429 rows), -0.44 (331 rows), -0.58 (63 rows) psi in steps of 0.1 s
+       day: offset against the other days, psi: 5-17 -0.08, 5-22 +0.17, 5-23 +0.19, 5-26 -0.41, 5-28 -0.23, 6-3 -0.45, 7-12 +0.18, 7-17 +0.01, 7-18 -0.02, 7-19 +0.16, 8-2 -0.03, 8-14 +0.09, 11-20 -0.30, 12-9 +0.12, 12-31 -0.01
+    S4 PASS from airflow: 15 days, one day scatters by 0.21, largest -0.45 psi; November and December against May to August -0.00 psi
+    S5 PASS planted +0.30 psi on 12-31: +0.29 found
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

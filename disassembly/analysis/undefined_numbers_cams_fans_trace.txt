@@ -17,7 +17,7 @@ THE QUESTION (row 238): which single numbers decide wastegate, cam control, pump
   CHECK (emu_constants.py): 189 plain comparisons in this area, 155 reached and right, 0 wrong, 34 not reached.
   THE TUNE changed none of the 350.
   LEFT OUT ON PURPOSE: the anti-theft code in 0x04B000..0x04FFFF.
-  WHAT STANDS OUT: cams work from 0..5 C to 110..115 C and 200..300 to 8500..8600 rpm; P term only past 5 degrees of error (1.25 or 1.5 by sign); learned holding duty
+  WHAT STANDS OUT: cams work from 0..5 C to 110..115 C and 200..300 to 8500..8600 rpm; a short kick only when the error jumps (item 1157; 1.25 or 1.5 by sign); learned holding duty
   24.4 to 52.8 %.  The wastegate numbers are not here: the boost code sits in 0x013000..0x016FFF and 0x02xxxx (sensor page).
 
 ====================================================================================================================

@@ -1,0 +1,97 @@
+====================================================================================================================
+HOW OLD A LOGGED VALUE CAN BE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 68 row 494, corrections item 689)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/channel_age.py (every channel of logs/logcfg.txt, each ms, 3000 and 6000 rpm; a list, no pass/fail checks)
+Builds on      : items 263, 386; docs/channel-index.md
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 494): do the columns of one log row belong to the same moment?
+
+SHORT ANSWER: not quite. FFB, target boost, wastegate duty and CL/OL are renewed only every 64 ms. Torque request, pedal and plate every 8 ms. Timing, airflow, pressure and injector time at every
+firing (10 ms at 3000 rpm). So in a quick tip-in FFB can be 64 ms behind timing, before the logger adds its own delay.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+rpm, pressure, airflow and pedal move without a stop for 5 s, so a cell that is renewed also changes. Each channel's RAM cell was looked at every ms. For scan-tool numbers the cell is the first
+address its getter loads.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    channel        address     cell      changes  gap ms: middle / longest, 3000 rpm        6000 rpm
+    AFR           0x000046  FFFF653C      0       - / -               0       - / -     
+    FFB           0xFF6852  FFFF6852     70      64 / 192            68      64 / 320   
+    EGT           0x000044  FFFF40C8      0       - / -               0       - / -     
+    AFC           0x000009  FFFF76D4      0       - / -               0       - / -     
+    AFL           0x00000A  FFFF7878      0       - / -               0       - / -     
+    RPM           0x00000E  FFFF6624  set by the run itself, not measured
+    MPH           0x000010  FFFF6600  set by the run itself, not measured
+    Timing        0x000011  FFFF7E90    505      10 / 11           1005       5 / 6     
+    IAT           0x000012  FFFF4128      0       - / -               0       - / -     
+    MAF           0x000013  FFFF63C4    496      10 / 68            986       5 / 49    
+    MAF(V)        0x00001D  FFFF4024   4512       1 / 35           3287       1 / 41    
+    Accelerator   0x000029  FFFF64D8    619       8 / 32            619       8 / 32    
+    Throttle      0x000015  FFFF62D4    617       8 / 40            610       8 / 40    
+    RQTQ          0xFF8558  FFFF8558    625       8 / 8             625       8 / 8     
+    ATM(psi)      0x000023  FFFF689C      0       - / -               0       - / -     
+    MAP           0x00000D  FFFF620C    503      10 / 20            999       5 / 24    
+    Trgt_Boost    0xFF5CA4  FFFF5CA4     78      64 / 64             33      64 / 1536  
+    IAM           0x0000F9  FFFF3234      0       - / -               6     208 / 210   
+    CL/OL         0xFFAF71  FFFFAF71     62      64 / 256            62      64 / 512   
+    FLKC          0x000199  FFFF828C    127      10 / 1182            0       - / -     
+    FBKC          0xFF81F0  FFFF81F0      5     488 / 578             0       - / -     
+    avcs          0x00003D  FFFF9168      0       - / -               0       - / -     
+    wgdc          0x000030  FFFF5C98     56      64 / 896            78      64 / 64    
+    tdi           0xFF5CB0  FFFF5CB0      0       - / -               0       - / -     
+    Tdp           0xFF5CAC  FFFF5CAC      0       - / -               0       - / -     
+    IPW           0x000020  FFFF7D84    501      10 / 29            985       5 / 29    
+    ECT           0x000008  FFFF4144      0       - / -               0       - / -     
+    KnkCnt1       0xFF81AD  FFFF81AD      3     852 / 1603            3     852 / 1602  
+    KnkCnt2       0xFF81AE  FFFF81AE      0       - / -               0       - / -     
+    KnkCnt3       0xFF81AF  FFFF81AF      0       - / -               0       - / -     
+    KnkCnt4       0xFF81B0  FFFF81B0      0       - / -               0       - / -     
+    KnkTrans      0xFF7BE2  FFFF7BE2      2     400 / 400             2      16 / 16    
+    KnkMode       0xFF3244  FFFF3244      0       - / -               3     626 / 1142  
+    CutTier       0xFF7C9A  FFFF7C9A      0       - / -               0       - / -     
+    TipCount      0xFF7C5C  FFFF7C5C      0       - / -               0       - / -     
+    KnkSig        0xFF8138  FFFF8138      0       - / -               0       - / -     
+    KnkThr        0xFF8154  FFFF8154      0       - / -               0       - / -     
+    KnkCyl        0xFF81AC  FFFF81AC      3     852 / 1603            3     852 / 1602  
+    KnkGain0      0xFF81D0  FFFF81D0      0       - / -               0       - / -     
+    KnkGain1      0xFF81D1  FFFF81D1      0       - / -               0       - / -     
+    KnkGain2      0xFF81D2  FFFF81D2      0       - / -               0       - / -     
+    KnkGain3      0xFF81D3  FFFF81D3      0       - / -               0       - / -     
+    KnkOfs0       0xFF81B6  FFFF81B6      0       - / -               0       - / -     
+    KnkOfs1       0xFF81B7  FFFF81B7      6      11 / 1593            6       5 / 1597  
+    KnkOfs2       0xFF81B8  FFFF81B8      6      11 / 1593            6       5 / 1597  
+    KnkOfs3       0xFF81B9  FFFF81B9      6      11 / 1593            6       5 / 1597  
+    FBKC_en       0xFF8234  FFFF8234      3    1774 / 2388            5     980 / 1263  
+    (fuel factor) 0xFF7310  FFFF7310    504      10 / 19           1004       5 / 10    
+    (ECU load)    0xFF63F8  FFFF63F8    505      10 / 11           1005       5 / 6     
+    (plate target) 0xFF8CE0  FFFF8CE0    625       8 / 8             625       8 / 8
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: FFB is read from the snapshot block (0xFFFF6852), which is packed every 64 ms (item 263).
+- OBSERVED: the fuel factor of one cylinder, f32 0xFFFF7310, is renewed at every firing. 14.7 divided by it is the commanded mixture.
+- OBSERVED: the ECU's own load, f32 0xFFFF63F8, is renewed at every firing.
+- OBSERVED: a 0 in the list means the value stood still in this run (coolant, learned fuel, closed loop correction with the front sensor held). It says nothing about its age.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- rpm and speed are set by the run itself, so their rate is not measured.
+- The logger's own order and delay within one row come on top and were not measured. The log rows are about 40 ms apart.
+- The wideband (wbo2) comes from the adapter, and the exhaust needs time to reach it.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

@@ -1,0 +1,290 @@
+====================================================================================================================
+Item 882 (plan row 682). The last unnamed RAM cells of sensors, fuel, idle and timing.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 80 row 682, corrections item 882)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : every store to the cell found in the bytes; the writers run on 300 random states and each write compared with the kind claimed;
+                 scripts/trace/emu_sensor_fuel_last_cells.py (all PASS); fn_dump listings.
+Builds on      : items 444 to 449 and 800 to 848
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+132 RAM cells of sensors, fuel, idle and timing had no label. 10 are pass counters, 19 are 1 or 0, 20 copy another cell, 10 are only ever cleared and 73 hold a worked-out value. In the emulator 99 of them were seen being written, and every write did what the label says. The other 33 are read from the bytes only.
+
+====================================================================================================================
+THE 132 CELLS
+====================================================================================================================
+Evidence: a letter and number = the check of that name in the script (OBSERVED).  "bytes" = read from the instructions, not run (OBSERVED in the code).
+"inferred" = the value is observed, the purpose is a conclusion.
+
+  [2016]  u8   vin_copy_1_copy
+          Copy of [2004]. No direct reader found. Written by 0x02E45C.  [O1]
+  [2028]  u8   vin_copy_1_copy_2
+          Copy of [2004]. No direct reader found. Written by 0x02E050, 0x02E1A2, 0x02E45C.  [O1]
+  [206C]  u8   trap_log_entries_2
+          Entries added to the trap log. = ([206C] + 1). No direct reader found. Written by 0x01076A, 0x010B2A.  [O1]
+  [219C]  f32  fuel_level_average_value
+          Worked out in 0x01FAFC fuel_level_average. = [637C]. No direct reader found. Written by 0x01FA78, 0x01FAFC.  [O1]
+  [2340]  f32  adc_self_test_result_value
+          Worked out in 0x0280CC adc_self_test_result. = [6A64]. No direct reader found. Written by 0x027C20, 0x0280CC.  [O1]
+  [2C00]  u16  misfire_tables_set_neutral_value
+          Worked out in 0x07C6A4 misfire_tables_set_neutral. = 15 or 63. No direct reader found. Written by 0x07C6A4, 0x07C994.  [O1]
+  [2C9C]  u16  misfire_tables_set_neutral_value_2
+          Worked out in 0x07C6A4 misfire_tables_set_neutral. = 15 or 63. No direct reader found. Written by 0x07C6A4, 0x07C994.  [O1]
+  [3060]  f32  rear_trim_code_rpm
+          Engine speed kept when a rear trim code (P2096 / P2097) was set. = [6624]. Test: 375 > /[6624] - it/. Written by 0x08C326, 0x08C374, 0x08C3D0.  [O1]
+  [3068]  f32  rear_trim_code_load
+          Load kept when a rear trim code was set. = ([AF73] * 0.392157 + 0). Test: 20 > /([AF73] * 0.392157 + 0) - it/. Written by 0x08C326, 0x08C374, 0x08C3D0.  [O1]
+  [3070]  f32  rear_trim_code_coolant
+          Coolant kept when a rear trim code was set; -40 = none. = -40 or [6350]. Test: 71 > it. Written by 0x08C326, 0x08C374, 0x08C3D0.  [O1]
+  [31E8]  f32  vapour_step_save_at_key_off_value
+          Worked out in 0x03CF96 vapour_step_save_at_key_off. = [31E0]. No direct reader found. Written by 0x03CCA4, 0x03CF96.  [O1]
+  [3478]  f32  leak_test_key_off_check_value
+          Worked out in 0x0914B6 leak_test_key_off_check. = [637C]. No direct reader found. Written by 0x09139A, 0x0914B6.  [O1]
+  [3810]  f32  code_memory_save_copy_value
+          Worked out in 0x09F952 code_memory_save_copy. = [3800]. No direct reader found. Written by 0x09F952.  [O1]
+  [4000]  f32  ram_tests_value
+          Worked out in 0x010290 reset_ram_tests. = [0000] or [0020]. No direct reader found. Written by 0x010290, 0x010398.  [bytes]
+  [40F7]  u8   front_sensor_ohms_wait
+          Counts down to the next resistance reading of the front sensor. = ([40F7] + -1). No direct reader found. Written by 0x005004.  [O1]
+  [41F4]  u8   coils_and_dwell_cleared
+          Only ever set to 0 (in 0x0083B8 coils_and_dwell_clear). Written by 0x0083B8, 0x0084D8.  [O1]
+  [41F5]  u8   coils_and_dwell_cleared_2
+          Only ever set to 0 (in 0x0083B8 coils_and_dwell_clear). Written by 0x0083B8, 0x0084D8.  [O1]
+  [4210]  f32  coils_and_dwell_cleared_3
+          Only ever set to 0 (in 0x0083B8 coils_and_dwell_clear). Written by 0x0083B8.  [bytes]
+  [429B]  u8   injector_timers_init_cleared
+          Only ever set to 0 (in 0x009860 injector_timers_init). Written by 0x009860.  [O1]
+  [429C]  u8   injector_timers_init_cleared_2
+          Only ever set to 0 (in 0x009860 injector_timers_init). Written by 0x009860.  [O1]
+  [43EC]  u8   pwm_blocked_channels_step_passes
+          Passes counted in 0x00C3DA pwm_blocked_channels_step; back to 0 when its condition ends. No direct reader found. Written by 0x00C3DA.  [O1]
+  [43F4]  u8   pwm_blocked_channels_step_flag
+          1 or 0, set in 0x00C3DA pwm_blocked_channels_step. No direct reader found. Written by 0x00C3DA.  [O1]
+  [43F8]  u8   cam_valve_pwm_init_cleared
+          Only ever set to 0 (in 0x00BF80 cam_valve_pwm_init). Written by 0x00BF80.  [O1]
+  [4510]  u8   cam_angle_measure_flag
+          1 or 0, set in 0x00D940 cam_angle_measure. No direct reader found. Written by 0x00D7BC, 0x00D8D0, 0x00D940.  [O1]
+  [451C]  u8   cam_angle_measure_value
+          Worked out in 0x00D940 cam_angle_measure. = 3. No direct reader found. Written by 0x00D7BC, 0x00D8D0, 0x00D940.  [O1]
+  [5BC4]  f32  spare_timers_step_a_value
+          Worked out in 0x010E12 spare_timers_step_a. = (? + [5BC4]). No direct reader found. Written by 0x010E12.  [O1]
+  [5BCC]  f32  spare_timers_step_b_value
+          Worked out in 0x010F4C spare_timers_step_b. = (? + [5BCC]). No direct reader found. Written by 0x010F4C.  [O1]
+  [5C18]  f32  front_o2_heater_duty_value_2
+          Worked out in 0x012B16 front_o2_heater_duty. No direct reader found. Written by 0x012B16.  [bytes]
+  [5C1C]  f32  front_o2_heater_duty_value_3
+          Worked out in 0x012B16 front_o2_heater_duty. = (min(table 0AA820, [5C50]) * [5C54]). Test: it > smooth([5C10], [5C14], 1 (0x0C0398 front_o2_heater_duty_limit_low)). Written by 0x012B16.  [bytes]
+  [5C30]  f32  front_o2_heater_output_value
+          Worked out in 0x012EBE front_o2_heater_output. = ([5C10] - [5C5C]). Test: 20 (0x0C03BC front_o2_heater_pedal_stop_limit_low) > it. Written by 0x012EBE.  [bytes]
+  [5C42]  u16  front_o2_full_heat_time_passes
+          Passes counted in 0x013040 front_o2_full_heat_time; back to 0 when its condition ends. No direct reader found. Written by 0x013040.  [O1]
+  [5C49]  u8   front_o2_heater_duty_flag
+          1 or 0, set in 0x012B16 front_o2_heater_duty. No direct reader found. Written by 0x012B16.  [bytes]
+  [5C64]  u16  front_o2_heater_duty_passes
+          Passes counted in 0x012B16 front_o2_heater_duty; back to 0 when its condition ends. Test: it >= 234 (0x0C0356 front_o2_heater_duty_limit_high). Written by 0x012B16.  [bytes]
+  [5C6C]  u8   front_o2_heater_duty_flag_2
+          1 or 0, set in 0x012B16 front_o2_heater_duty. Test: it = 1. Written by 0x012B16.  [bytes]
+  [5C6D]  u8   front_o2_heater_duty_flag_3
+          1 or 0, set in 0x012B16 front_o2_heater_duty. Test: it = 1. Written by 0x012B16.  [bytes]
+  [5C6E]  u8   front_o2_heater_duty_value_4
+          Worked out in 0x012B16 front_o2_heater_duty. No direct reader found. Written by 0x012B16.  [bytes]
+  [62C4]  f32  plate_1_sample_newest_copy
+          Copy of [62B0]. No direct reader found. Written by 0x01EBE0.  [O1]
+  [6556]  u8   front_o2_hot_flags_flag
+          1 or 0, set in 0x021B64 front_o2_hot_flags. Test: it = 1. Written by 0x021B64.  [O1]
+  [6557]  u8   front_o2_hot_flags_flag_2
+          1 or 0, set in 0x021B64 front_o2_hot_flags. Test: it = 1. Written by 0x021B64.  [O1]
+  [6558]  u8   front_o2_hot_flags_flag_3
+          1 or 0, set in 0x021B64 front_o2_hot_flags. Test: it = 1. Written by 0x021B64.  [O1]
+  [6688]  f32  rpm_histories_shift_copy
+          Copy of [6684]. No direct reader found. Written by 0x0238B2.  [O1]
+  [66C0]  f32  rpm_histories_shift_copy_2
+          Copy of [66BC]. No direct reader found. Written by 0x0238B2.  [O1]
+  [6784]  u8   cyl_speed_loss_none_cleared
+          Only ever set to 0 (in 0x0239F2 cyl_speed_loss_none). Written by 0x0239F2.  [O1]
+  [67D0]  f32  half_turn_time_us_copy
+          Copy of [67CC]. No direct reader found. Written by 0x0232A6.  [O1]
+  [6956]  u8   hard_stop_record_copy
+          Copy of [6955]. No direct reader found. Written by 0x025D4A.  [O1]
+  [6965]  u8   hard_stop_record_copy_2
+          Copy of [6964]. No direct reader found. Written by 0x025D4A.  [O1]
+  [6974]  u8   hard_stop_record_copy_3
+          Copy of [6973]. No direct reader found. Written by 0x025D4A.  [O1]
+  [6983]  u8   hard_stop_record_copy_4
+          Copy of [6982]. No direct reader found. Written by 0x025D4A.  [O1]
+  [6992]  u8   hard_stop_record_copy_5
+          Copy of [6991]. No direct reader found. Written by 0x025D4A.  [O1]
+  [69A1]  u8   hard_stop_record_copy_6
+          Copy of [69A0]. No direct reader found. Written by 0x025D4A.  [O1]
+  [6A68]  f32  adc_self_test_start_value
+          Worked out in 0x027C20 adc_self_test_start. = -1. No direct reader found. Written by 0x027C20.  [O1]
+  [6A70]  f32  adc_reference_steady_test_copy
+          Copy of [6A6C]. No direct reader found. Written by 0x027E34.  [O1]
+  [6AE4]  u8   ecu_test_second_chip_answers_passes
+          Passes counted in 0x02A46C ecu_test_second_chip_answers; back to 0 when its condition ends. No direct reader found. Written by 0x02A46C.  [O1]
+  [6AF7]  u8   ecu_test_second_chip_answers_value
+          Worked out in 0x02A46C ecu_test_second_chip_answers. No direct reader found. Written by 0x02A46C.  [O1]
+  [6B0D]  u8   ecu_test_ten_steps_flag
+          1 or 0, set in 0x02A1BC ecu_test_ten_steps. No direct reader found. Written by 0x02A1BC.  [O1]
+  [725D]  u8   eeprom_kept_block_write_step_flag
+          1 or 0, set in 0x02E968 eeprom_kept_block_write_step. No direct reader found. Written by 0x02E968.  [bytes]
+  [7465]  u8   post_cut_hold_count_flag
+          1 or 0, set in 0x031A6A post_cut_hold_count. No direct reader found. Written by 0x031A6A.  [O1]
+  [7466]  u8   post_cut_hold_count_flag_2
+          1 or 0, set in 0x031A6A post_cut_hold_count. No direct reader found. Written by 0x031A6A.  [O1]
+  [7469]  u8   overrun_cut_tier_copy
+          Copy of [7C9A]. No direct reader found. Written by 0x031A6A.  [O1]
+  [746C]  f32  post_cut_hold_count_value
+          Worked out in 0x031A6A post_cut_hold_count. Test: 0 (0x0CBEB8 post_cut_hold_count_limit_4) > it. Written by 0x031A6A.  [O1]
+  [7470]  u8   post_cut_hold_count_copy
+          Copy of [7466]. Test: it = 1. Written by 0x031A6A.  [O1]
+  [7471]  u8   post_cut_hold_count_flag_3
+          1 or 0, set in 0x031A6A post_cut_hold_count. No direct reader found. Written by 0x031A6A.  [O1]
+  [7488]  f32  afc_model_operating_point_value
+          Worked out in 0x031DB4 afc_model_operating_point. = ([7484] * [7474]). No direct reader found. Written by 0x031DB4.  [bytes]
+  [748C]  f32  afc_model_pole_delay_coeffs_value
+          Worked out in 0x031F98 afc_model_pole_delay_coeffs. = ([7474] / [7480]). No direct reader found. Written by 0x031F98.  [bytes]
+  [7490]  f32  afc_model_pole_delay_coeffs_value_2
+          Worked out in 0x031F98 afc_model_pole_delay_coeffs. = 0x03286C(). No direct reader found. Written by 0x031F98.  [bytes]
+  [7494]  f32  afc_model_pole_delay_coeffs_value_3
+          Worked out in 0x031F98 afc_model_pole_delay_coeffs. = [7478]. Test: it > 1, ? >= (it + 3). Written by 0x031F98.  [bytes]
+  [7498]  f32  afc_model_pole_delay_coeffs_value_4
+          Worked out in 0x031F98 afc_model_pole_delay_coeffs. = ([747C] + [7494] * -[7474]). No direct reader found. Written by 0x031F98.  [bytes]
+  [749C]  f32  afc_model_pole_delay_coeffs_value_5
+          Worked out in 0x031F98 afc_model_pole_delay_coeffs. = (([7474] - [7498]) / [7480]). No direct reader found. Written by 0x031F98.  [bytes]
+  [74A0]  f32  afc_model_pole_delay_coeffs_value_6
+          Worked out in 0x031F98 afc_model_pole_delay_coeffs. = (1 - 0x03286C()). No direct reader found. Written by 0x031F98.  [bytes]
+  [74A4]  f32  afc_model_pole_delay_coeffs_value_7
+          Worked out in 0x031F98 afc_model_pole_delay_coeffs. = ((1 - [7490]) - [74A0]). No direct reader found. Written by 0x031F98.  [bytes]
+  [74A8]  f32  afc_target_pole_coeffs_value
+          Worked out in 0x032042 afc_target_pole_coeffs. = (1 (0x0CBEC8 afc_target_pole_coeffs_factor) * [7488]). No direct reader found. Written by 0x032042.  [bytes]
+  [74AC]  f32  afc_target_pole_coeffs_value_2
+          Worked out in 0x032042 afc_target_pole_coeffs. = ([74A8] * (1 + 1)). No direct reader found. Written by 0x032042.  [bytes]
+  [74B0]  f32  afc_target_pole_coeffs_value_3
+          Worked out in 0x032042 afc_target_pole_coeffs. = ((0x03286C() * (1 - (((1 + -1 (0x0CBEC8 afc_target_pole_coeffs_factor) * 1 (0x0CBEC8 afc_target_pole_coeffs_factor)) * ([7488] * [7488])) / (1 + 1)))) * -2). No direct reader found. Written by 0x032042.  [bytes]
+  [74B4]  f32  afc_target_pole_coeffs_value_4
+          Worked out in 0x032042 afc_target_pole_coeffs. = 0x03286C(). No direct reader found. Written by 0x032042.  [bytes]
+  [74B8]  f32  afc_controller_coeff_polynomial_value
+          Worked out in 0x0320AC afc_controller_coeff_polynomial. = ((([74B0] + [74B4]) + 1) / ([74A0] + [74A4])). No direct reader found. Written by 0x0320AC.  [bytes]
+  [74C8]  f32  state_block_of_cleared
+          Only ever set to 0 (in 0x031C9C reset_state_block_of_0x032204). Written by 0x031C9C.  [O1]
+  [74CC]  f32  afc_controller_coeff_polynomial_value_2
+          Worked out in 0x0320AC afc_controller_coeff_polynomial. = ((-1 - [74B0]) - [7490]). No direct reader found. Written by 0x0320AC.  [bytes]
+  [7578]  f32  state_block_update_value
+          Worked out in 0x032204 ptr_table_state_block_update_0x032204. = [7570] or (? - (1 / ([7624] + 1))). No direct reader found. Written by 0x032204.  [bytes]
+  [757C]  f32  state_block_update_value_2
+          Worked out in 0x032204 ptr_table_state_block_update_0x032204. No direct reader found. Written by 0x031C9C, 0x032204.  [O1]
+  [7624]  f32  state_block_update_value_3
+          Worked out in 0x032204 ptr_table_state_block_update_0x032204. = (((? * [7624]) + ? * ?) + ? * ?). No direct reader found. Written by 0x032204.  [bytes]
+  [7628]  f32  state_block_update_value_4
+          Worked out in 0x032204 ptr_table_state_block_update_0x032204. No direct reader found. Written by 0x032204.  [bytes]
+  [762C]  f32  state_block_update_value_5
+          Worked out in 0x032204 ptr_table_state_block_update_0x032204. = (1 / [7574]). No direct reader found. Written by 0x032204.  [bytes]
+  [7734]  f32  load_x_injector_scaling_copy
+          Copy of [7348]. No direct reader found. Written by 0x032AA8, 0x032E28.  [O1]
+  [77B7]  u8   afc_lo_bound_update_flag
+          1 or 0, set in 0x032E28 afc_lo_bound_update. No direct reader found. Written by 0x032E28.  [bytes]
+  [77E0]  f32  cl_target_vapour_term_calc_value
+          Worked out in 0x033D1C cl_target_vapour_term_calc. No direct reader found. Written by 0x033D1C.  [bytes]
+  [78A7]  u8   closed_loop_call_counts_passes
+          Passes counted in 0x034DD6 closed_loop_call_counts; back to 0 when its condition ends. Test: it >= 128 (0x0CBBE4 learned_fuel_steady_limit_1). Written by 0x034DD6.  [O1]
+  [78A8]  u8   closed_loop_call_counts_passes_2
+          Passes counted in 0x034DD6 closed_loop_call_counts; back to 0 when its condition ends. Test: it >= 128 (0x0CBBE5 learned_fuel_steady_limit_2). Written by 0x034DD6.  [O1]
+  [78BC]  f32  rear_trim_target_gain
+          Worked out in 0x035340 rear_o2_step_direction. = 0.995 (0x0CC0EC rear_o2_step_direction_value_1) or 0.98 (0x0CC0F0 rear_o2_step_direction_value_2). No direct reader found. Written by 0x035340.  [O1]
+  [78C0]  f32  rear_trim_step_term
+          Worked out in 0x035340 rear_o2_step_direction. No direct reader found. Written by 0x035340.  [O1]
+  [78C4]  f32  rear_trim_p_gain
+          Worked out in 0x0353BC ctl7904_gain_and_window_select. = ((-1.25 (0x0CC0FC ctl7904_gain_and_window_select_factor_low) * table 0AC558) * table 0AC56C) or ((0 (0x0CC100 ctl7904_gain_and_window_select_factor_high) * table 0AC580) * table 0AC594). No direct reader found. Written by 0x0353BC.  [O1]
+  [78C8]  f32  rear_trim_i_gain
+          Worked out in 0x0353BC ctl7904_gain_and_window_select. = -0.001 (0x0CC0B0 ctl7904_init_tail_divisor) or -0.001 (0x0CC104 ctl7904_gain_and_window_select_value_low). No direct reader found. Written by 0x0353BC.  [O1]
+  [78CC]  f32  rear_trim_p_low_limit
+          Worked out in 0x0353BC ctl7904_gain_and_window_select. = table 0ACF3C or table 0ACF8C. No direct reader found. Written by 0x0353BC.  [O1]
+  [78D0]  f32  rear_trim_p_high_limit
+          Worked out in 0x0353BC ctl7904_gain_and_window_select. = table 0ACF50 or table 0ACFA0. No direct reader found. Written by 0x0353BC.  [O1]
+  [78D4]  f32  ctl7904_gain_and_window_select_value
+          Worked out in 0x0353BC ctl7904_gain_and_window_select. = table 0ACF64 or table 0ACFB4. No direct reader found. Written by 0x0353BC.  [O1]
+  [78D8]  f32  ctl7904_gain_and_window_select_value_2
+          Worked out in 0x0353BC ctl7904_gain_and_window_select. = 0.07 (0x0CC108 ctl7904_gain_and_window_select_value_high) or 0. No direct reader found. Written by 0x0353BC.  [O1]
+  [78DC]  f32  ctl7904_gain_and_window_select_value_3
+          Worked out in 0x0353BC ctl7904_gain_and_window_select. = max([78D4], [78D8]). No direct reader found. Written by 0x0353BC.  [O1]
+  [78E0]  f32  ctl7904_gain_and_window_select_value_4
+          Worked out in 0x0353BC ctl7904_gain_and_window_select. No direct reader found. Written by 0x0353BC.  [O1]
+  [78E4]  f32  rear_trim_volts_error
+          Target error less the sensor error. = ((([792C] - [78B8]) * [78BC]) - ([78B4] - [78B8])). Test: 0 > it. Written by 0x0355B8.  [O1]
+  [78E8]  f32  rear_trim_volts_error_used
+          Worked out in 0x0355B8 rear_trim_controller. = [78E4]. No direct reader found. Written by 0x0355B8.  [O1]
+  [78EC]  f32  rear_trim_volts_error_lag
+          Worked out in 0x0355B8 rear_trim_controller. = smooth([78E4], [78E8], 0.25 (0x0CC10C rear_trim_controller_smoothing)). No direct reader found. Written by 0x0355B8.  [O1]
+  [78F0]  f32  rear_trim_controller_value
+          Worked out in 0x0355B8 rear_trim_controller. = table 0AD004 or table 0AD02C. No direct reader found. Written by 0x0355B8.  [O1]
+  [78F4]  f32  rear_trim_controller_value_2
+          Worked out in 0x0355B8 rear_trim_controller. No direct reader found. Written by 0x0355B8.  [O1]
+  [78F8]  f32  rear_trim_p_term
+          Worked out in 0x0355B8 rear_trim_controller. = limit(([78E8] * [78C4]), [78CC] to [78D0]). No direct reader found. Written by 0x0355B8.  [O1]
+  [78FC]  f32  rear_trim_controller_value_3
+          Worked out in 0x0355B8 rear_trim_controller. No direct reader found. Written by 0x0355B8.  [O1]
+  [7900]  f32  rear_trim_wanted
+          Worked out in 0x0355B8 rear_trim_controller. = (([78F8] + ([78C8] * ([7908] + [78E8]))) + [78C0]). Test: it > [7930], [7934] > it. Written by 0x0355B8.  [O1]
+  [7908]  f32  rear_trim_i_sum
+          Worked out in 0x034F28 ctl7904_init_tail. = ([7904] / -0.001 (0x0CC0B0 ctl7904_init_tail_divisor)) or ([318C] / -0.001 (0x0CC0B0 ctl7904_init_tail_divisor)) or (? / -0.001 (0x0CC0B0 ctl7904_init_tail_divisor)). No direct reader found. Written by 0x034F28, 0x034F94, 0x0355B8.  [O1]
+  [790C]  f32  rear_trim_centre_copy
+          Copy of [318C]. No direct reader found. Written by 0x034F28.  [O1]
+  [7930]  f32  rear_trim_controller_value_4
+          Worked out in 0x0355B8 rear_trim_controller. Test: [7900] > it. Written by 0x0355B8.  [O1]
+  [7934]  f32  rear_trim_controller_value_5
+          Worked out in 0x0355B8 rear_trim_controller. Test: it > [7900]. Written by 0x0355B8.  [O1]
+  [794A]  u16  rear_trim_filter_and_vote_passes
+          Passes counted in 0x0359A4 rear_trim_filter_and_vote; back to 0 when its condition ends. Test: it >= 156 (0x0CBC56 rear_trim_filter_and_vote_limit_3), it = 156 (0x0CBC56 rear_trim_filter_and_vote_limit_3). Written by 0x0359A4.  [O1]
+  [794E]  u8   rear_trim_filter_and_vote_passes_2
+          Passes counted in 0x0359A4 rear_trim_filter_and_vote; back to 0 when its condition ends. Test: it >= 1 (0x0CBBF0 rear_trim_filter_and_vote_limit_1). Written by 0x0359A4.  [O1]
+  [794F]  u8   rear_trim_filter_and_vote_passes_3
+          Passes counted in 0x0359A4 rear_trim_filter_and_vote; back to 0 when its condition ends. Test: it >= 1 (0x0CBBF1 rear_trim_filter_and_vote_limit_2). Written by 0x0359A4.  [O1]
+  [7AE8]  f32  neutral_fuel_target_value
+          Worked out in 0x03802E neutral_fuel_target. = 0 (0x0CC33C neutral_fuel_target_value_1) or 0 (0x0CC340 neutral_fuel_target_value_2). No direct reader found. Written by 0x03802E.  [bytes]
+  [7AF1]  u8   trip_trim_off_store_passes
+          Passes counted in 0x038076 trip_trim_off_store; back to 0 when its condition ends. Test: it >= 32 (0x0CBBFD trip_trim_off_store_limit_high). Written by 0x038076.  [bytes]
+  [7DA9]  u8   angle_scheduler_4ch_flag
+          1 or 0, set in 0x03D856 angle_scheduler_4ch. No direct reader found. Written by 0x03D856, 0x03DB16.  [O1]
+  [7DAA]  u8   angle_scheduler_4ch_value
+          Worked out in 0x03D856 angle_scheduler_4ch. No direct reader found. Written by 0x03D856, 0x03DB16.  [O1]
+  [7DAB]  u8   angle_scheduler_4ch_flag_2
+          1 or 0, set in 0x03D856 angle_scheduler_4ch. No direct reader found. Written by 0x03D856, 0x03DB16.  [O1]
+  [7DAC]  u16  angle_scheduler_4ch_value_2
+          Worked out in 0x03D856 angle_scheduler_4ch. = ((? + ?) + 1). No direct reader found. Written by 0x03D856.  [O1]
+  [7DAE]  u8   sched_records_flag6_set_flag
+          1 or 0, set in 0x03D698 sched_records_flag6_set. No direct reader found. Written by 0x03D698, 0x03D856.  [O1]
+  [7DAF]  u8   angle_scheduler_4ch_cleared
+          Only ever set to 0 (in 0x03D856 angle_scheduler_4ch). Written by 0x03D856, 0x03DB16.  [O1]
+  [7DB0]  f32  injector_records_init_value
+          Worked out in 0x03D7F0 injector_records_init. No direct reader found. Written by 0x03D7F0.  [O1]
+  [7DB4]  u8   injector_records_init_cleared
+          Only ever set to 0 (in 0x03D7F0 injector_records_init). Written by 0x03D7F0.  [O1]
+  [8099]  u8   idle_balance_timing_gate_value_2
+          Worked out in 0x042A78 idle_balance_timing_gate. = 255 (0x0D2985 idle_balance_timing_gate_value). Written by 0x042A78.  [O1]
+  [81D4]  u8   knock_range_lo_copy
+          Copy of [8DB0]. No direct reader found. Written by 0x043FE0.  [O1]
+  [82C0]  u8   spark_mode_change_value
+          Worked out in 0x04767C spark_mode_change. = argument r5 or [82C0]. No direct reader found. Written by 0x0471E8, 0x047468, 0x04767C.  [O1]
+  [82C1]  u8   spark_driver_step_value
+          Worked out in 0x0471E8 spark_driver_step. No direct reader found. Written by 0x0471E8, 0x047468.  [O1]
+  [82C2]  u8   spark_groups_arm_flag
+          1 or 0, set in 0x046CD0 spark_groups_arm. No direct reader found. Written by 0x046CD0, 0x0471E8.  [O1]
+  [82C9]  u8   spark_driver_step_flag
+          1 or 0, set in 0x0471E8 spark_driver_step. No direct reader found. Written by 0x0471E8, 0x047468.  [O1]
+  [87FC]  f32  idle_air_manual_state_1_valves_closed_copy
+          Copy of [87F8]. Test: (it + 0.5 (0x0D647C base_idle_air_choose_margin)) or (? + 0.5 (0x0D647C base_idle_air_choose_margin)) > ?. Written by 0x050222.  [O1]
+  [8824]  f32  idle_air_auto_state_1_valves_closed_copy
+          Copy of [8800]. Test: (it + 0.5 (0x0D647C base_idle_air_choose_margin)) or (? + 0.5 (0x0D647C base_idle_air_choose_margin)) > ?. Written by 0x050222.  [O1]
+  [8898]  f32  base_idle_air_choose_value
+          Worked out in 0x050222 base_idle_air_choose. = table 0AE940. No direct reader found. Written by 0x050222.  [O1]
+  [88C0]  f32  base_idle_air_choose_value_4
+          Worked out in 0x050222 base_idle_air_choose. = table 0AEA30. No direct reader found. Written by 0x050222.  [O1]
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

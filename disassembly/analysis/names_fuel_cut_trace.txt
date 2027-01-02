@@ -13,11 +13,11 @@ ANSWER
 ====================================================================================================================
 THE QUESTION (row 220): which guessed names are wrong; what do 0x03952C and 0x039F42 decide?
 
-  0x039F42   extra fuel [7BE4] while the cold-start air pump runs [C3 C4].  Up to about 0.21 at normal coolant, between about 2 and 18 s
+  0x039F42   extra fuel [7BE4] while the cold-start air pump runs [C3 C4].  Up to 0.297 (0.21 is the value at 5 s; corrected, item 1132) at normal coolant, until 18 s
              after the start, 0 at 0 C and below.  Grows 0.03 per call; falls 0.02 with the pedal pressed, 0.03 with it released.
   0x03952C   extra fuel [7BA8] when the closed-loop target is richer than 1.0, at most 0.03; 0 as soon as open-loop enrichment runs [C2].
              Nothing here is a measured deviation or a fault: "afr_deviation..." and "afr_fault..." were guesses.
-  0x039668   [7BB0]: the rear sensor has been rich long enough.  My inputs did not set it [C5], so its action is read, not run.
+  0x039668   [7BB0]: holds closed loop off above about 4550 rpm.  NOT "rear sensor rich long enough" [corrected and run, item 1131].
   WRONG NAMES WITH A RISK   "cl_enable_final" [7BE2] is not the closed-loop switch ([7448] is); "transient_fuel_comp" [7BE4] is not tip-in
              (that is [7C30]); "torque_..." [7CBC] [7CC8] hold no torque.
 
@@ -217,7 +217,7 @@ LISTING
 ;   pool 0x039774: .long 0x000CC3E8  CAL
 
 ==== 0x039668 ====
-CONTRACT   [7BB0] = 1 after 0x0CBC8C calls of rear voltage above a limit with closed loop on and learning paused.
+CONTRACT   [7BB0] = 1 at the first call with [7448] = 1, [7453] = 0, [63A4] = 1 and rear voltage at most 1.0 V [corrected, item 1131].
 LISTING
 ; function 0x039668..0x03972C  98 instructions  rom AE5L600L 20g rev 20.19c.bin
 039668: 2FE6  mov.l r14,@-r15
@@ -349,7 +349,7 @@ LISTING
 ;   pool 0x039BE4: .long 0xFFFF7BDC  RAM
 
 ==== 0x039D1C ====
-CONTRACT   Upper limit [7BDC] of the closed-loop target, 0.95 or 1.05, and flag [7BE2] (hole9_identity).
+CONTRACT   Upper limit [7BDC] of the closed-loop target, 1.05 or, while accelerating, 0.85 to 0.95 by intake air (item 1148), and flag [7BE2] (hole9_identity).
 LISTING
 ; function 0x039D1C..0x039DCC  88 instructions  rom AE5L600L 20g rev 20.19c.bin
 039D1C: 2FE6  mov.l r14,@-r15

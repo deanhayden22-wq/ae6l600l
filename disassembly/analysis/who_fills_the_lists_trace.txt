@@ -1,0 +1,355 @@
+====================================================================================================================
+WHO FILLS THE 324 CELLS OF THE POINTER LISTS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 95 row 928, corrections item 1129)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only; the 324 cells are those listed in new_cell_names_trace.txt (item 1117)
+Method         : the list starts that stand as constants in the code, the functions that take each start, then each of those functions run 240 times with mixed memory; the instruction that stores to a listed cell is written down. Stores by address are added.
+Builds on      : item 1117
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 928): 324 cells are filled through lists of pointers, and their labels name only the routine that sets them to 0 (item 1117).  Who fills them?
+
+207 ANSWERED.  The listing above gives the function and the storing instruction.
+  23 HALF.      Only stores of 0 were seen, mostly counters whose condition the made-up memory never met.
+  94 OPEN.      No store seen.  The results of the front sensor test among them are answered: 0x06A61C fills all of them (item 1137).  The rest are the wake-up timer, driver chip lines and the lengths and buffers of scan tool answers.
+
+WHAT IT MEANS FOR THE TUNE: nothing.  Item 1118 and item 1126 held the one-byte cells of these lists, item 1125 the two-byte ones, and the ones that acted were fault results.
+
+LABELS.  Not changed: the 324 labels are on the tandem line, and a change here would clash when the lines are joined.  The list above is meant for the day after the join.
+   The 157 comments that read only beside the cell before (item 1117) are left for the same day.
+
+LIMIT.  A store seen with made-up memory shows that the instruction can write there, not that it does so on the road.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/who_fills_the_lists.py)
+====================================================================================================================
+    90 list starts, 150 functions take one, 324 cells asked
+    cell  name | filled by function @ instruction (values seen)
+      2358 p2196_test_runs                              066D5E @ 066DD2, 066F94 @ 06700A
+      235C p2195_test_runs                              066E2E @ 066EA2, 066F94 @ 06701E
+      2360 p2196_test_chances                           066D5E @ 066DDE, 066F94 @ 067000
+      2364 p2195_test_chances                           066E2E @ 066EAE, 066F94 @ 067014
+      238C front_slow_test_runs                         06AFD4 @ 06B158, 06B1D8 @ 06B21E
+      2390 front_slow_test_chances                      06AFD4 @ 06B164, 06B1D8 @ 06B212
+      2394 front_slow_test_ratio                        06B17A @ 06B1CC
+      23A0 front_test_response_limit                    no store seen
+      23A8 front_test_offset                            no store seen
+      23B0 front_test_offset_limit                      no store seen
+      23B8 front_test_balance_low                       no store seen
+      23C0 front_test_balance_low_limit                 no store seen
+      23C8 front_test_rich_side_time                    no store seen
+      23D0 front_test_rich_side_time_limit              no store seen
+      23D8 front_test_balance_high                      no store seen
+      23E0 front_test_balance_high_limit                no store seen
+      23E8 front_test_lean_side_time                    no store seen
+      23F0 front_test_lean_side_time_limit              no store seen
+      23F8 front_test_rich_turn_time                    no store seen
+      2400 front_test_rich_turn_time_limit              no store seen
+      2408 front_test_rich_side_time_slow               no store seen
+      2410 front_test_rich_side_time_slow_limit         no store seen
+      2418 front_test_lean_turn_time                    no store seen
+      2420 front_test_lean_turn_time_limit              no store seen
+      2428 front_test_lean_side_time_slow               no store seen
+      2430 front_test_lean_side_time_slow_limit         no store seen
+      2438 front_test_delay_ms                          no store seen
+      2440 front_test_delay_ms_limit                    no store seen
+      2448 front_test_response_not_done                 no store seen
+      244C front_test_offset_not_done                   no store seen
+      2450 front_test_balance_low_not_done              no store seen
+      2454 front_test_rich_side_time_not_done           no store seen
+      2458 front_test_balance_high_not_done             no store seen
+      245C front_test_lean_side_time_not_done           no store seen
+      2460 front_test_rich_turn_time_not_done           no store seen
+      2464 front_test_rich_side_time_slow_not_done      no store seen
+      2468 front_test_lean_turn_time_not_done           no store seen
+      246C front_test_lean_side_time_slow_not_done      no store seen
+      2470 front_test_delay_ms_not_done                 no store seen
+      2E20 p219a_passed_like_failure                    07DC88 @ 07DF4A
+      2E40 p0140_drives_tested                          080C7C @ 080D1E, 080D9C @ 080DD6
+      2E44 p0140_drives_possible                        080C7C @ 080D2A, 080D9C @ 080DE2
+      2E74 rear_volt_change_tests_done                  081D86 @ 081DCC
+      2E78 rear_volt_change_tests_possible              081D86 @ 081DC2
+      2E7C rear_cut_tests_done                          081D86 @ 081E08
+      2E80 rear_cut_tests_possible                      081D86 @ 081DFE
+      2EC4 p013a_result_not_done                        0582E0 @ 058306
+      2ED0 p013b_result_not_done                        no store seen
+      3078 p2097_passed_as_stored                       08C64E @ 08C75E
+      307A p2096_passed_as_stored                       08C922 @ 08C9B2
+      3088 tumble_valve_1_tested_drives                 08E09C @ 08E122, 08E202 @ 08E246
+      308C tumble_valve_1_standard_drives               08E09C @ 08E12E, 08E202 @ 08E23A
+      3090 tumble_valve_1_tested_share                  08E148 @ 08E198
+      3094 tumble_valve_2_tested_drives                 08E09C @ 08E122, 08E202 @ 08E246
+      3098 tumble_valve_2_standard_drives               08E09C @ 08E12E, 08E202 @ 08E23A
+      309C tumble_valve_2_tested_share                  08E148 @ 08E198
+      30DC cam_1_test_drives_done                       090EF2 @ 090F78, 091008 @ 0910CA
+      30E0 cam_1_test_drives                            090EF2 @ 090F84, 091008 @ 091040
+      30F4 cam_1_follow_behind_limit                    058318 @ 05834C
+      30FC cam_1_follow_ahead_limit                     058318 @ 05834C
+      3104 cam_1_follow_behind_not_done                 058318 @ 058356
+      3108 cam_1_follow_ahead_not_done                  058318 @ 058356
+      310C cam_2_test_drives_done                       090EF2 @ 090F78, 091008 @ 0910CA
+      3110 cam_2_test_drives                            090EF2 @ 090F84, 091008 @ 091040
+      3124 cam_2_follow_behind_limit                    058318 @ 05834C
+      312C cam_2_follow_ahead_limit                     058318 @ 05834C
+      3134 cam_2_follow_behind_not_done                 058318 @ 058356
+      3138 cam_2_follow_ahead_not_done                  058318 @ 058356
+      5E9C gearbox_frame_seen                           no store seen
+      5EF4 body_frame_seen                              no store seen
+      5F48 cruise_unit_frame_seen                       no store seen
+      5F9F brake_unit_frame_seen                        no store seen
+      8EB8 wake_timer_short_test_seconds                no store seen
+      8EC0 wake_timer_long_test_passes                  no store seen
+      8EC6 wake_timer_short_test_passes                 no store seen
+      8EC8 wake_timer_refused_tries                     no store seen
+      8ED2 wake_timer_long_reading_taken                no store seen
+      8ED3 wake_timer_short_reading_taken               no store seen
+      8EE6 wake_chip_busy_passes_test                   no store seen
+      9380 front_sharp_airflow_sum                      0685C0 @ 06865A
+      9388 front_sharp_airflow_change_sum               0685C0 @ 068662
+      93B0 front_rich_turn_extra_ms                     068972 @ 068C2A
+      93B4 front_lean_turn_extra_ms                     068972 @ 068C48
+      93B8 front_rich_turn_still_ms                     068972 @ 068BE2
+      93C0 front_swing_ms_one_side                      068F62 @ 069058
+      93C4 front_swing_share                            068F62 @ 069094
+      93DC front_swing_ms_other_side                    068F62 @ 06904A
+      93E4 front_test_centre_lambda                     069856 @ 06997A
+      93EC front_test_middle_lambda                     069856 @ 069952
+      93F0 front_target_slow_mean                       069856 @ 069996
+      9414 front_half_swing_middle                      069C80 @ 069D34
+      945E front_sharp_calls                            0685C0 @ 06866A
+      9460 front_sharp_calls_used                       0687BE @ 0687F0
+      9462 front_level                                  0688A6 @ 068902
+      9464 front_level_newest                           0688A6 @ 068966
+      946E front_rich_turns                             068972 @ 068AD0
+      9470 front_lean_turns                             068972 @ 068B86
+      9492 front_delay_a_table                          no store seen
+      9494 front_delay_a_total                          no store seen
+      9496 front_delay_a_sum                            no store seen
+      949A front_delay_b_table                          06A2E0 @ 06A4D6
+      949C front_delay_b_total                          06A2E0 @ 06A4F4
+      949E front_delay_b_sum                            06A2E0 @ 06A510
+      94A2 front_mean_passes_restart                    069856 @ 069980
+      94A3 front_mean_passes_all                        069856 @ 069972
+      94A5 front_swing_waves                            069A56 @ 069AC4
+      94A6 front_delay_a_swings                         no store seen
+      94A7 front_delay_b_swings                         06A2E0 @ 06A528
+      94B0 front_catalyst_factor_ready                  06A61C @ 06AF94
+      94B2 front_test_waits                             0693EC @ 0697F4
+      94B5 front_lean_turn_found                        069EDE @ 06A08C
+      94B6 front_lean_turn_holds                        069EDE @ 06A092
+      94B7 front_rich_turn_found                        06A0B0 @ 06A2B6
+      94B8 front_rich_turn_holds                        06A0B0 @ 06A2BE
+      9514 front_lean_end_last                          069EDE @ 06A09E
+      9528 front_level_last                             068972 @ 068C56
+      952C front_test_closed_loop_passes                0693EC @ 06952C
+      953C front_94AE_last                              068F62 @ 06911E
+      953F front_94B3_last                              no store seen
+      9568 front_pin_40D0_copy                          06C00A @ 06C028
+      9578 front_pin_1_raw                              06C00A @ 06C01C
+      957A front_pin_2_raw                              06C00A @ 06C020
+      95B6 brake_5FC5_off_alone_passes                  only set to 0, by 06CE8A, 06D07E
+      95B8 brake_5FC4_on_alone_passes                   only set to 0, by 06CE8A, 06D07E
+      95BA brake_5FC4_off_alone_passes                  only set to 0, by 06CE8A, 06D07E
+      95BC brake_both_on_passes                         06D07E @ 06D140
+      95BE brake_both_off_passes                        06D07E @ 06D140
+      95C0 brake_5FC5_on_alone_times                    only set to 0, by 06CE8A, 06D07E
+      95C1 brake_5FC5_off_alone_times                   only set to 0, by 06CE8A, 06D07E
+      95C2 brake_5FC4_on_alone_times                    only set to 0, by 06CE8A, 06D07E
+      95C3 brake_5FC4_off_alone_times                   only set to 0, by 06CE8A, 06D07E
+      95C7 brake_speed_was_40                           06CE8A @ 06CEB0
+      95C8 brake_speed_was_0                            06CE8A @ 06CEBC
+      95CD brake_5FC4_steady_on                         06CE8A @ 06CF08
+      95CE brake_5FC5_steady_on                         06CE8A @ 06CF54
+      95D1 brake_5FC4_steady_off                        06CE8A @ 06CF04
+      95D2 brake_5FC5_steady_off                        06CE8A @ 06CF30
+      9654 cam_rest_rpm_min                             06EDC6 @ 06EF88
+      9664 cam_rest_angle_min_1                         06EDC6 @ 06EF78
+      9674 cam_rest_angle_min_2                         06EDC6 @ 06EF7C
+      967E cam1_rest_far                                06EBBE @ 06EC08
+      967F cam1_rest_good                               06EBBE @ 06EC26
+      9681 cam1_outside_window                          06EC64 @ 06ED30
+      9682 cam1_inside_window                           06EC64 @ 06ED08
+      9683 cam2_rest_far                                06EBBE @ 06EC08
+      9684 cam2_rest_good                               06EBBE @ 06EC26
+      9686 cam2_outside_window                          06EC64 @ 06ED30
+      9687 cam2_inside_window                           06EC64 @ 06ED08
+      97DC lean_passes                                  071F48 @ 071FB4
+      97DD rich_passes                                  072108 @ 072174
+      97E0 lean_back_passes                             072066 @ 0720F6
+      97E1 lean_back_passes_same                        072066 @ 0720FC
+      97E2 rich_back_passes                             072272 @ 072302
+      97E3 rich_back_passes_same                        072272 @ 072308
+      97E5 p0171_reported_now                           07200C @ 07205E
+      97E6 p0172_reported_now                           072218 @ 07226A
+      97F3 air_valve_line_1_status                      no store seen
+      97F4 air_valve_line_2_status                      no store seen
+      97F6 leak_pump_line_status                        no store seen
+      97F7 leak_valve_line_status                       no store seen
+      97FA injector_1_driver_status                     no store seen
+      97FB injector_2_driver_status                     no store seen
+      97FC injector_3_driver_status                     no store seen
+      97FD injector_4_driver_status                     no store seen
+      97FF coil_2_driver_status                         no store seen
+      9800 coil_3_driver_status                         no store seen
+      9801 coil_4_driver_status                         no store seen
+      983E catalyst_sum_count_2                         only set to 0, by 0744B2
+      9840 catalyst_sum_count_3                         only set to 0, by 0744B2
+      9842 catalyst_sum_count_4                         only set to 0, by 073FC4, 0744B2
+      98DC catalyst_measuring_run_passes                only set to 0, by 0733DE
+      98E7 rear_fall_end_band                           0742C4 @ 074438
+      98E8 rear_fall_band                               0742C4 @ 07443C
+      98E9 rear_fall_end_band_last                      0742C4 @ 0744A0
+      98EA rear_fall_band_last                          0742C4 @ 0744A8
+      98ED catalyst_trim_allowed                        0733DE @ 0733FA
+      98EE catalyst_trim_allowed_last                   0733DE @ 073492
+      98F1 catalyst_measuring_last                      no store seen
+      98FC misfire_sig_E_ch2                            0764EE @ 077168
+      9910 misfire_sig_D_ch2                            0764EE @ 077144
+      9950 misfire_sig_S1_ch2                           0764EE @ 07724A
+      9954 misfire_sig_S1pos_ch1                        0764EE @ 07725A
+      9958 misfire_sig_S1pos_ch2                        0764EE @ 07725A
+      9970 misfire_sig_S2_ch2                           0764EE @ 07727A
+      9974 misfire_sig_S2pos_ch1                        0764EE @ 07728A
+      9978 misfire_sig_S2pos_ch2                        0764EE @ 07728A
+      99BC misfire_limit_upper_1                        077BC4 @ 077E46
+      99C0 misfire_limit_upper_2                        077BC4 @ 077E46
+      99DC misfire_limit_lower_1                        077BC4 @ 077E88
+      99E0 misfire_limit_lower_2                        077BC4 @ 077E88
+      99FC misfire_limit_second_1                       077BC4 @ 077EC8
+      9A00 misfire_limit_second_2                       077BC4 @ 077EC8
+      9A14 misfire_limit_third_1                        077BC4 @ 077F08
+      9A18 misfire_limit_third_2                        077BC4 @ 077F08
+      A20A misfire_load_over_line_1                     0764EE @ 0772A0
+      A20B misfire_load_over_line_2                     0764EE @ 0772A0
+      A292 p219a_idle_window_passed                     only set to 0, by 07DC88
+      A293 p219a_driving_window_passed                  07DC88 @ 07DF04
+      A3C2 p0137_heater_on_passes                       08070E @ 080730
+      A3D0 rear_volt_test_front_ready                   08054A @ 080564
+      A3D1 rear_volt_test_trim_on                       08054A @ 08056A
+      A3D2 p0137_lean_step_on                           08070E @ 080728
+      A3D3 rear_volt_test_afc_in_window                 08054A @ 08059C
+      A3D4 rear_volt_test_sensor_class                  0806AC @ 0806B8
+      A3E8 p0140_lowest_volts_now                       081468 @ 08150E, 0818B0 @ 0818D8
+      A3EC p0140_high_half_passes                       only set to 0, by 080E92, 081120
+      A3EE p0140_low_half_passes                        only set to 0, by 081240, 081468
+      A3F2 p0140_lean_cuts_a                            only set to 0, by 081038, 081120
+      A3F3 p0140_lean_cuts_b                            only set to 0, by 08138A, 081468
+      A410 p0140_rear_target                            080E92 @ 080EB0
+      A414 p0140_still_to_test                          081120 @ 081144
+      A415 p0140_front_ready                            080E92 @ 080EA2
+      A416 p0140_trim_on                                080E92 @ 080EA8
+      A417 p0140_afc_in_window                          080E92 @ 080EE8
+      A418 p0140_sensor_state                           081038 @ 081042
+      A434 rear_heater_duty_for_line_test               08232E @ 082336
+      A4A4 rear_fall_volts                              0833A4 @ 0833AA
+      A4A8 rear_fall_volts_at_cut                       08356C @ 083572
+      A4AC rear_fall_heater_duty                        082B4A @ 082B52
+      A4B4 rear_fall_running_passes                     only set to 0, by 08340C
+      A4B8 rear_fall_passes_after_cut                   0836CE @ 083856
+      A4B9 rear_fall_passes_still_high                  0836CE @ 0838D6
+      A4BA rear_fall_run_state                          0833A4 @ 0833BE
+      A4BB rear_fall_volt_zone                          0833A4 @ 083400
+      A4BC rear_fall_run_state_last                     08340C @ 0834E4
+      A4BD rear_fall_zone_last                          08340C @ 0834EC
+      A4BE rear_fall_still_to_test                      083688 @ 0836B6
+      A4BF rear_fall_not_masked                         082CF4 @ 082D00
+      A4C0 rear_fall_front_state                        082CF4 @ 082D06
+      A4C8 rear_rise_largest_step                       083DF0 @ 083E6C
+      A4CC rear_rise_smallest_step                      083DF0 @ 083E74
+      A4E0 rear_rise_volts                              083B6C @ 083B72
+      A4E4 rear_rise_volts_last                         083DF0 @ 083E82
+      A4EC rear_rise_heater_warm_passes                 083ADC @ 083AF6
+      A4EE rear_rise_heater_on_passes                   083ADC @ 083AFC
+      A4F0 rear_rise_running_passes                     only set to 0, by 083C70
+      A4F4 rear_rise_passes_still_low                   08406E @ 084266
+      A4F6 rear_rise_passes_waiting                     08406E @ 0842C8
+      A4F8 rear_rise_passes_after_cut                   08406E @ 0841DC
+      A4F9 rear_rise_run_state                          083B6C @ 083BDA
+      A4FA rear_rise_volt_zone                          083B6C @ 083BDE
+      A4FB rear_rise_over_quarter_volt                  083B6C @ 083BE2
+      A4FC rear_rise_run_state_last                     083C70 @ 083DDA
+      A4FD rear_rise_zone_last                          083C70 @ 083DE2
+      A4FE rear_rise_still_to_test                      084028 @ 084056
+      A502 rear_rise_not_masked                         083ADC @ 083AE8
+      A503 rear_rise_front_state                        083ADC @ 083AEE
+      A504 rear_cut_lowest_volts                        08477C @ 0847D2
+      A51C rear_cut_volts                               no store seen
+      A520 rear_cut_still_to_test                       08447A @ 0844F4
+      A521 rear_cut_not_masked                          08447A @ 0844FE
+      A522 rear_cut_front_state                         08447A @ 084502
+      A523 rear_cut_fell_low                            0846BE @ 084700
+      A530 rear_lean_test_volts                         084AB2 @ 084ABA
+      A534 rear_lean_still_to_test                      084AC2 @ 084AF8
+      A535 rear_lean_not_masked                         084AC2 @ 084B02
+      A536 rear_lean_front_state                        084AC2 @ 084B08
+      A821 p2096_times_reached                          08C84C @ 08C8D8
+      A824 p2097_failed_earlier                         08C4B2 @ 08C508
+      A825 p2096_failed_earlier                         08C7A4 @ 08C7FA
+      A828 rear_trim_centre_checked                     no store seen
+      A82C rear_trim_codes_ready_passes                 only set to 0, by 08C442
+      A82D p2097_passes                                 08C578 @ 08C626
+      A82E p2096_passes                                 08C84C @ 08C8FA
+      A82F p2097_good_passes                            08C64E @ 08C788
+      A830 p2096_good_passes                            08C922 @ 08CA5C
+      A831 p2097_good_same_state_passes                 08C64E @ 08C78C
+      A832 p2096_good_same_state_passes                 08C922 @ 08CA60
+      A833 p2097_passes_failed_before                   08C578 @ 08C62C
+      A834 p2096_passes_failed_before                   08C84C @ 08C900
+      A835 p2097_good_passes_failed_before              08C64E @ 08C792
+      A836 p2096_good_passes_failed_before              08C922 @ 08CA66
+      A837 p2097_good_same_state_passes_failed_before   08C64E @ 08C798
+      A838 p2096_good_same_state_passes_failed_before   08C922 @ 08CA6C
+      A839 rear_trim_codes_learn_allowed                no store seen
+      ABE9 cam0_missing_running                         090156 @ 090212
+      ABEA cam0_good_running                            090156 @ 09020C
+      ABEB cam0_missing_cranking                        only set to 0, by 090272
+      ABEC cam0_good_cranking                           090272 @ 0902CC
+      ABF0 cam1_missing_running                         only set to 0, by 090156
+      ABF1 cam1_good_running                            090156 @ 09020C
+      ABF2 cam1_missing_cranking                        only set to 0, by 090272
+      ABF3 cam1_good_cranking                           090272 @ 0902CC
+      ABF7 cam0_pulses_last_running                     090156 @ 09018A
+      ABF8 cam1_pulses_last_running                     090156 @ 09018A
+      ABF9 cam0_pulses_last_cranking                    090272 @ 090296
+      ABFA cam1_pulses_last_cranking                    090272 @ 090296
+      AC10 cam_track_ch0_upper_limit                    090E2A @ 090E46
+      AC14 cam_track_ch0_lower_limit                    090E2A @ 090E4E
+      AC2C cam_track_ch1_upper_limit                    090E2A @ 090E56
+      AC30 cam_track_ch1_lower_limit                    090E2A @ 090E86
+      AC48 cam_track_ch0_target_last                    091128 @ 091152
+      AC58 cam_track_ch1_target_last                    091128 @ 091152
+      AD30 wake_chip_step_seconds                       no store seen
+      AD38 p2610_long_test_again                        only set to 0, by 096B64
+      AF53 permanent_codes_updated                      no store seen
+      AFEC obd_frozen_code_1                            no store seen
+      AFFC obd_cleared_while_977C                       no store seen
+      B01A no_other_unit_heard                          no store seen
+      B020 obd_list_mask_byte                           no store seen
+      B030 obd_answer_id                                no store seen
+      B038 obd_answer_data                              no store seen
+      B040 obd_refused_service                          no store seen
+      B048 network_note_1_first                         no store seen
+      B04A network_note_2                               no store seen
+      B04B obd_request_channel                          no store seen
+      B04D network_note_3_first                         no store seen
+      B04F network_note_4_first                         no store seen
+      B074 obd_length_stored_codes                      no store seen
+      B1FC obd_stored_codes_sent                        no store seen
+      B20C obd_test_group_index                         no store seen
+      B230 obd_length_pending_codes                     no store seen
+      B290 obd_length_forced_test                       no store seen
+      B298 obd_length_vehicle_info                      no store seen
+      B2CC obd_length_permanent_codes                   no store seen
+      B2D8 obd_length_session                           no store seen
+      B2E8 obd_length_bus_silence                       no store seen
+      B2EC bus_silence_passes                           no store seen
+      B2F0 obd_length_code_storing_off                  no store seen
+      B2F4 obd_length_logger                            no store seen
+      B3F3 logger_answer_first_byte                     no store seen
+      B448 obd_length_fixed_bytes                       no store seen
+      B44C obd_length_write_by_number                   no store seen
+      B450 diag_mode_byte                               no store seen
+    filled: 207   only set to 0: 23   no store seen: 94

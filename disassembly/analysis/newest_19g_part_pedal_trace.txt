@@ -1,0 +1,112 @@
+====================================================================================================================
+THE NEWEST 20.19G AT PART PEDAL
+====================================================================================================================
+Date           : 2027-01-02 (Batch 92 row 908, corrections item 1109)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19f, the second 20.19g (commit a21d01e), the fourth 20.19g (commit fb8cf11, check number 739D B4AC)
+Method         : Whole program, steady pedal in 12 steps, 2800 to 4800 rpm, 1100 mmHg in the manifold, air flow for a load of 1.9 held fixed. Then the raw logs of 20.18a to 20.19f: time and knock steps in the pedal and rpm range where the new file opens the throttle further (mid_pedal_zone_in_logs.py).
+Builds on      : items 620, 622, 628, 1108
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 908): what does the newest 20.19g change in torque, throttle, boost, duty and timing, and does a limit come closer?
+
+WHAT CHANGES (against 20.19f, emulated)
+  torque asked for: up to 10.2 more, at 41 to 62 % pedal.  The full pedal value of 350 is not reached there.
+  throttle plate: 4 to 7 points more from 2800 to 4400 rpm, about 2 at 4800.  At 31 % pedal under one point, from 82 % pedal none.
+  boost target: up to 0.4 psi more, and only where the target still rises with torque (2800, 4400 and 4800 rpm).  From 3200 rpm it is at its full value of 18.3 psi from 41 % pedal on already in 20.19f.
+  wastegate duty: the same within 0.6 points.
+  timing at the same load: unchanged by this step; the +0.2 to +1.0 degree in the table is the timing edit of the first 20.19g at load 1.9.
+
+WHAT THAT MEANS.  The boost target at half pedal was already full.  Until now the throttle plate held the air back.  So the new file lets more of the boost through at half pedal (inferred), and load rises.  At higher load the map gives less timing and more fuel by itself.
+
+NO LIMIT COMES CLOSER AT THE TOP: full pedal is the same in every number looked at.
+
+THE LOGS: the changed zone (34 to 70 % pedal, 2600 to 5000 rpm, warm) holds 504 s of driving in all logs since 20.18a, with 17 knock steps.  With 20.19c, e and f it is 191 s with 6 steps and not one stay of 3 s.  That is about 2 steps a minute in both groups, before this edit.
+
+ONLY THE CAR CAN SETTLE whether knock grows there.  Four or five steady stays of 3 s or more at 50 % pedal in 4th gear from 2800 to 4400 rpm, with FBKC and FLKC logged.
+
+LIMITS.  Air flow and pressure were held fixed in the emulator, so the rise in load is not computed here.  The throttle self-tests are row 915.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/emu_mid_pedal_newest_19g.py)
+====================================================================================================================
+    pedal % |     20     31     41     51     62     72     82     92    100    100    100    100
+    torque asked for | 20.19f, then the newest 20.19g minus 20.19f
+      2800 |  194.2  285.9  303.6  312.1  316.5  325.4  350.0  350.0  350.0  350.0  350.0  350.0
+           |   +0.0   +0.0   +4.5   +4.7   +3.2   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      3200 |  193.0  285.7  302.6  311.1  317.7  325.4  350.0  350.0  350.0  350.0  350.0  350.0
+           |   +0.0   +0.0   +7.9   +7.9   +5.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      3600 |  180.5  284.4  301.9  310.2  317.3  325.4  350.0  350.0  350.0  350.0  350.0  350.0
+           |   +0.0   +0.0   +8.9  +10.1   +7.0   +0.6   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      4000 |  175.1  283.1  301.2  309.4  316.8  325.4  350.0  350.0  350.0  350.0  350.0  350.0
+           |   +0.0   +0.0   +8.6   +9.5   +6.2   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      4400 |  170.6  272.5  298.5  308.0  316.4  325.4  350.0  350.0  350.0  350.0  350.0  350.0
+           |   +0.0   +0.0   +9.4  +10.2   +5.9   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      4800 |  165.0  260.7  296.0  306.4  315.4  325.4  350.0  350.0  350.0  350.0  350.0  350.0
+           |   +0.0   +0.0   +4.9   +5.2   +2.9   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+    plate asked for, % | 20.19f, then the newest 20.19g minus 20.19f
+      2800 |   30.0   37.8   44.7   48.4   50.4   58.0   96.4   96.4   96.4   96.4   96.4   96.4
+           |   +0.0   +0.3   +5.0   +6.1   +6.7   +5.9   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      3200 |   30.3   38.4   45.3   49.1   52.4   59.7   96.4   96.4   96.4   96.4   96.4   96.4
+           |   +0.0   +0.1   +5.0   +6.2   +6.3   +3.2   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      3600 |   30.9   38.7   45.8   49.8   53.3   61.3   96.4   96.4   96.4   96.4   96.4   96.4
+           |   +0.0   +0.8   +4.3   +5.9   +6.2   +1.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      4000 |   31.7   39.5   46.5   50.7   54.4   63.1   96.4   96.4   96.4   96.4   96.4   96.4
+           |   +0.0   +0.5   +4.3   +5.5   +5.1   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      4400 |   32.9   40.8   47.7   52.0   56.1   65.3   96.4   96.4   96.4   96.4   96.4   96.4
+           |   +0.0   +0.0   +4.3   +5.4   +4.9   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      4800 |   33.6   41.2   48.4   52.7   56.9   67.0   96.4   96.4   96.4   96.4   96.4   96.4
+           |   +0.0   +0.0   +1.8   +2.4   +2.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+    boost target, psi absolute | 20.19f, then the newest 20.19g minus 20.19f
+      2800 |    1.9   10.8   14.5   14.9   15.1   15.6   17.3   17.3   17.3   17.3   17.3   17.3
+           |   +0.0   +0.0   +0.2   +0.2   +0.2   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      3200 |    2.8   16.9   18.3   18.3   18.3   18.3   18.3   18.3   18.3   18.3   18.3   18.3
+           |   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      3600 |    2.0   16.7   18.3   18.3   18.3   18.3   18.3   18.3   18.3   18.3   18.3   18.3
+           |   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      4000 |    3.7   16.6   18.3   18.3   18.3   18.3   18.3   18.3   18.3   18.3   18.3   18.3
+           |   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      4400 |    6.5   16.1   18.1   18.3   18.3   18.3   18.3   18.3   18.3   18.3   18.3   18.3
+           |   +0.0   +0.0   +0.1   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      4800 |    5.5   15.8   17.9   18.3   18.3   18.3   18.3   18.3   18.3   18.3   18.3   18.3
+           |   +0.0   +0.0   +0.4   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+    duty % | 20.19f, then the newest 20.19g minus 20.19f
+      2800 |   75.0   75.0   80.0   80.0   80.0   80.0   80.0   80.0   80.0   80.0   80.0   80.0
+           |   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      3200 |   75.0   75.9   75.9   75.9   75.9   75.9   77.7   77.7   77.7   77.7   77.7   77.7
+           |   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      3600 |   71.8   73.3   72.3   72.3   72.3   72.3   73.5   73.5   73.5   73.5   73.5   73.5
+           |   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      4000 |   68.7   70.2   68.6   68.6   68.6   68.6   69.2   69.2   69.2   69.2   69.2   69.2
+           |   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      4400 |   65.6   69.7   65.2   65.0   65.0   65.0   65.0   65.0   65.0   65.0   65.0   65.0
+           |   +0.0   +0.0   -0.2   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      4800 |   64.2   71.1   65.6   65.0   65.0   65.0   65.0   65.0   65.0   65.0   65.0   65.0
+           |   +0.0   +0.0   -0.6   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+    timing | 20.19f, then the newest 20.19g minus 20.19f
+      2800 |   14.6   14.6   14.6   14.6   14.6   14.6   14.6   14.6   14.6   14.6   14.6   14.6
+           |   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0   +0.0
+      3200 |   15.9   15.9   15.9   15.9   15.9   15.9   15.9   15.9   15.9   15.9   15.9   15.9
+           |   +0.2   +0.2   +0.2   +0.2   +0.2   +0.2   +0.2   +0.2   +0.2   +0.2   +0.2   +0.2
+      3600 |   17.0   17.0   17.0   17.0   17.0   17.0   17.0   17.0   17.0   17.0   17.0   17.0
+           |   +0.3   +0.3   +0.3   +0.3   +0.3   +0.3   +0.3   +0.3   +0.3   +0.3   +0.3   +0.3
+      4000 |   18.0   18.0   18.0   18.0   18.0   18.0   18.0   18.0   18.0   18.0   18.0   18.0
+           |   +0.6   +0.6   +0.6   +0.6   +0.6   +0.6   +0.6   +0.6   +0.6   +0.6   +0.6   +0.6
+      4400 |   18.7   18.7   18.7   18.7   18.7   18.7   18.7   18.7   18.7   18.7   18.7   18.7
+           |   +0.7   +0.7   +0.7   +0.7   +0.7   +0.7   +0.7   +0.7   +0.7   +0.7   +0.7   +0.7
+      4800 |   19.4   19.4   19.4   19.4   19.4   19.4   19.4   19.4   19.4   19.4   19.4   19.4
+           |   +1.0   +1.0   +1.0   +1.0   +1.0   +1.0   +1.0   +1.0   +1.0   +1.0   +1.0   +1.0
+    M0 PASS every function ran
+    M1 PASS the newest file never asks less: torque up to +10.2, plate up to +6.7 points, boost target up to +0.40 psi
+    M2 PASS at full pedal nothing changes
+    M3 PASS no plate above the full pedal plate of 20.19f
+    ALL PASS 4
+    rev      pedal down min | in the zone s | of it load 2 or more s | stays | held 3 s | knock steps
+    20.18a            225 |          212 |           61 |    251 |     11 |    7
+    20.19             112 |           87 |           37 |     92 |      6 |    2
+    20.19b             14 |           14 |           10 |     38 |      0 |    2
+    20.19c            229 |          136 |           29 |    281 |      0 |    3
+    20.19e            232 |           51 |           12 |     93 |      0 |    3
+    20.19f             42 |            4 |            0 |     14 |      0 |    0

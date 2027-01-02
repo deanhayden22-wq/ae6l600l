@@ -1,0 +1,44 @@
+====================================================================================================================
+EXHAUST TEMPERATURE IN THE LOGS
+====================================================================================================================
+Date           : 2027-01-01 (Batch 84 row 737, corrections item 937)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : All dated log folders of the year, 4.77 million rows (the duplicate folder "_stale_from_8-8" is left out). Pulls = spells over 100 g/s of 0.8 s or longer; the control is the same test 30 s before each.
+The first version of the script asked whether the column stays within 2 ohm everywhere and failed that, because of the 255 after starts and the dip after pulls. That is the known behaviour of item 610, so the checks were rewritten to measure it.
+Builds on      : items 252, 329, 610
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 737): is the column usable, what raises it most, and how hot did it get?
+
+NOT AS A TEMPERATURE. EGT IS THE FRONT OXYGEN SENSOR'S RESISTANCE IN OHMS (ITEMS 252, 610), AND THE ECU HOLDS IT NEAR 31. HOW HOT THE EXHAUST GOT CANNOT BE READ FROM ANY LOG SO FAR.
+  1. OVER THE YEAR 95 % of the warm rows are at 30 to 32 ohm, and 0.3 % at 28 or lower. The lowest is 24.
+  2. WHAT HEATS IT MOST: hard pulls. In the 8 s after one the middle low is 28, against 30 in the 8 s starting 30 s earlier. Of 232 dips to 28 or lower 121 start right after a pull, 69 after a fuel cut, 34 after 50 to 100 g/s.
+  3. IT DOES NOT SCALE: a pull with 80 to 200 g of air gives 29, and everything from 200 to 1200 g gives 28. So it cannot rank pulls or tunes by heat.
+  4. AFTER A START it shows 255 until the sensor is warm, then falls under 40 ohm in 12 to 16 s (warm engine) or 17 to 21 s (cold), with no slowing from May to December. The sensor heater shows no ageing.
+
+WHAT WOULD ANSWER "HOW HOT": a probe in the exhaust on the logger's second analog input. The ROM's own figures are estimates (item 329), not a measurement.
+
+OBSERVED: all numbers. INFERRED: that the dip is heat from the exhaust; it fits the timing, the control and item 610.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/exhaust_temperature_column.py)
+====================================================================================================================
+    L1 PASS 4765739 rows; of the warm ones 95.1% at 30 to 32 ohm, 0.33% at 28 or lower; lowest 24
+       lowest in the 8 s after a spell over 100 g/s, by grams of air; and 30 s before it:
+         80 to 200 g: 29 (lowest 26), before 30, 131 spells
+         200 to 400 g: 28 (lowest 24), before 30, 152 spells
+         400 to 700 g: 28 (lowest 24), before 30, 115 spells
+         700 to 1200 g: 28 (lowest 26), before 30, 44 spells
+    L2 PASS more air, deeper dip
+    L5 PASS middle 28 after, 30 before
+       dips to 28 or lower start {'after a pull': 121, 'after a fuel cut': 69, 'after 50 to 100 g/s': 34, 'other': 8}
+       seconds from start to under 40 ohm, by month: 5 cold 21 (2), 5 no coolant column 17 (21), 5 warm 12 (4), 6 cold 17 (7), 6 warm 12 (9), 7 cold 17 (14), 7 warm 15 (25), 8 cold 17 (12), 8 warm 16 (17), 11 cold 18 (5), 11 warm 15 (8), 12 cold 17 (10), 12 warm 16 (3)
+    L4 PASS warm starts: 12 to 16 s in all months
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

@@ -1,0 +1,31 @@
+====================================================================================================================
+CAN ONE COMMAND READ A NEW LOG AND GIVE THE SHORT ANSWER FIRST?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 102 row 1276, corrections item 1276)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : scripts/after_a_drive.py runs the five log scripts and looks at the warm idle; held against its parts on three old days, and against a log copy with the four new columns built from rules.
+Builds on      : items 963, 987, 1209, 1221, 1258, 1263
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1276): scripts/after_a_drive.py, checked on three old days
+
+YES: python3 scripts/after_a_drive.py "logs/<folder>"   (--short for the short answer only)
+  1. ON TOP, about 15 lines: which tune is in the car, which edits show, knock by zone, is the car in order, the warm idle against 20.19e, and what was missing. Below it everything the five scripts say.
+  2. ON THREE OLD DAYS the short answer holds the same figures as the scripts run alone. On 7-29 it points at the throttle plate at idle, the known step of item 958.
+  3. THE NEW CHANNELS of item 1277 are read when they are there (row 1280): 95 % and more right on a copy built for the test, 5 % and less with the columns turned round.
+LIMIT: the new channels were tried on a built copy only, not on a real log.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/after_a_drive_check.py)
+====================================================================================================================
+    A1 PASS [True, True, True]; 7-29: warm idle: 5.8 minutes with the air conditioning off, 0.0 on; off: timing 11.5 (20.19e 11.9), airflow 4.0 (20.19e 3.8), plate 4.3 (20.19e 2.0, LOOK), trim 3.1 (20.19e 1.6)
+    A2 PASS percent right, columns as built [100, 100, 100, 100], turned round [0, 0, 0, 0]
+    A3 PASS no log files in /tmp/tmpmxkf_4su
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

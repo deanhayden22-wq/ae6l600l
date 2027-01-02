@@ -20,7 +20,7 @@ ANSWERED
      the messages themselves are read again: the hardware's fault flag [5E44] clears [N2];
      THE USED SPEED STAYS AT 10 km/h, 5 s later and, by the code, until the next start-up of the ECU (0x01675C) or "clear codes" (0x016776) [N2, N4].
   So after a short network fault while driving, speed in the log stands at 10 km/h (6 mph) for the rest of the drive.
-  Everything that works by speed then works as at 10 km/h: gear estimate, rev limit choice (launch limiter stays off, 8.05 km/h), idle rules, cruise (read, not run).
+  Everything that works by speed then works as at 10 km/h: gear estimate, rev limit choice (launch limiter stays off, 8.05 km/h), idle rules (read); cruise can not be set, it wants 32 km/h (run: item 1134).
 
   SENDING AND RECEIVING AGAIN
      The ECU's software never restarts the network hardware while driving.  Only after key-off, once, when status bit 1 is set (0x01672C) [N5].

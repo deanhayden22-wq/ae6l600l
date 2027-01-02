@@ -550,7 +550,7 @@ LISTING
 ;   pool 0x0184D4: .long 0xFFFF5F92  RAM
 
 ==== 0x018348 ====
-CONTRACT   defaults when the frames are lost: [5F5C] = 0, [5F60] = 408, bits 0. [observed X1]
+CONTRACT   defaults when the frames are lost: [5F5C] = 0, [5F60] = 408, bits 0 (at low battery [5F95] = [5F96] = 1, item 1141). [observed X1]
 LISTING
 ; function 0x018348..0x0183A4  46 instructions  rom AE5L600L 20g rev 20.19c.bin
 018348: 2FD6  mov.l r13,@-r15

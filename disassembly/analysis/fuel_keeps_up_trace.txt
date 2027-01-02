@@ -1,0 +1,51 @@
+====================================================================================================================
+DOES THE FUEL KEEP UP AT FULL LOAD?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 85 row 743, corrections item 943)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Fuel that burned = airflow over wideband. Fuel asked = injector time less the dead time, times rpm. Their ratio is the fuel per ms of opening. 99,615 steady open-loop rows, May to December, airflow from the logged MAF volts through one curve so that changes of the tune do not count.
+The first version judged injector duty inside cells of equal airflow. A planted fault showed that this can see nothing: the same airflow is the same duty. Duty is now judged on the absolute ratio, and every test is run again with a fault planted in the data.
+Builds on      : airflow_curve_trace.txt, front_sensor_wideband_trace.txt, items 115, 324, 527, 535, 571, 935
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 743): fuel from injector time against fuel from airflow and wideband, by duty and boost: is there less than asked at high duty, and did it change from May to December?
+
+THE FUEL KEEPS UP. Nothing in the logs points to a weak pump, a clogged filter or a bad regulator.
+  1. BY DUTY: over 70 % injector duty the engine gets 1.0 % less fuel per ms than from 20 to 70 %. The bumps of the airflow curve alone make 4 %, so this is nothing. A loss of 6 % would show.
+  2. BY BOOST: the same within 0.9 % from 16 to 36 psi absolute, at equal airflow. So the regulator follows the manifold pressure. A loss of 5 % over 28 psi would show.
+  3. BY TIME: no fall in pulls of 5 to 8 s and longer. So the pump and the rail do not run empty. 5 % would show.
+  4. BY MONTH: May to December within 1.8 %. Over 60 % duty the groups of June, August, November and December are small (35 to 322 rows, -0.9 to -6.6 %); June's -6.6 % is 35 rows and is not backed by any later month.
+LIMITS. Only 156 rows lie over 90 % duty. The ratio cannot tell a fuel loss from an error of the airflow curve at the very top (item 527 shows such errors up to 8 %). It is a check of the supply, not of the single injectors.
+
+OBSERVED: logs. INFERRED: the health of pump, filter and regulator from it. TO WATCH: run the script again on new logs; the month line should stay within 2 to 3 %.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/fuel_keeps_up.py)
+====================================================================================================================
+       99615 rows, duty up to 115 %, 36.5 psi absolute
+       injector duty %, absolute: 20-30 -0.5% (71274), 30-40 +4.0% (11797), 40-50 +3.1% (4878), 50-60 +3.2% (3865), 60-70 +0.7% (1045), 70-80 +1.5% (966), 80-90 +0.7% (470), 90-100 +1.0% (156)
+    L1 PASS over 70 % duty -1.0% against 20 to 70 %
+       psi absolute: 16-20 -0.2% (46393), 20-24 -0.3% (10326), 24-28 -0.3% (4103), 28-32 -0.5% (2985), 32-36 -1.1% (932)
+    L2 PASS within 0.9% from 16 to 36 psi absolute
+       seconds into the pull, over 50 % duty: 0.6-1.5 -0.7% (959), 1.5-3 -0.4% (2086), 3-5 +0.1% (1881), 5-8 +0.8% (945), 8-30 +0.5% (523)
+    L3 PASS no fall with time in the pull
+         month  5: -0.3% (35052), over 60 % duty +0.5% (1032)
+         month  6: -0.9% (1268), over 60 % duty -6.6% (35)
+         month  7: +0.0% (39956), over 60 % duty +0.1% (985)
+         month  8: -0.4% (7463), over 60 % duty -2.0% (322)
+         month 11: -0.4% (2103), over 60 % duty -1.5% (93)
+         month 12: +0.9% (13773), over 60 % duty -0.9% (62)
+    L4 PASS between the months 1.8%
+       with fuel taken away:
+       6 % over 70 % duty: 20-30 -0.4% (71274), 30-40 +4.1% (11797), 40-50 +3.2% (4878), 50-60 +3.3% (3865), 60-70 +0.8% (1045), 70-80 -4.5% (966), 80-90 -5.2% (470), 90-100 -5.0% (156)
+       5 % over 28 psi: 16-20 -0.2% (46393), 20-24 -0.1% (10326), 24-28 +0.7% (4103), 28-32 -2.3% (2985), 32-36 -2.3% (932)
+       5 % after 5 s: 0.6-1.5 +0.1% (959), 1.5-3 +0.7% (2086), 3-5 +1.4% (1881), 5-8 -2.9% (945), 8-30 -3.2% (523)
+    L5 PASS each test fails when its fault is put in
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

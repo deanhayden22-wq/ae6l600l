@@ -523,7 +523,7 @@ LISTING
 ;   pool 0x06B744: .long 0x000BE53C  ROM
 
 ==== 0x06D222 ====
-CONTRACT   [95D8] set allowed, [95D9] clear allowed: engine running, starter off, over 10.9 V.
+CONTRACT   [95D8] set allowed: engine running, starter off, over 10.9 V; [95D9] clear allowed: engine running (item 1164).
 LISTING
 ; function 0x06D222..0x06D27A  44 instructions  rom AE5L600L 20g rev 20.19c.bin
 06D222: 2FE6  mov.l r14,@-r15

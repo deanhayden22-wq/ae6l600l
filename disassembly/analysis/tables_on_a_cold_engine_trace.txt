@@ -1,0 +1,46 @@
+====================================================================================================================
+THE SAME WITH A COLD AND A HALF-WARM ENGINE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 65 row 468, corrections item 664)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/emu_what_tables_move_more.py cold, coldstart, mild
+Builds on      : items 464, 661, 662
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 468): which tables matter only when the engine is cold?
+
+SHORT ANSWER: for driving at 40 C coolant none that do not also act on a warm engine (32 act). For a start at 0 or 50 C the cranking, after-start,
+idle timing and idle speed tables (25 and 27 act).
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e in the whole running program. Every table or number with a definition, trouble code switches left out (316), is raised and lowered by a tenth of its largest value, one at a time. The highest and lowest value of the watched outputs is compared with an untouched copy. Stored ROM sums are corrected. Here: driving at 2400 rpm / load 0.6 and 3600 / 1.6 with coolant at 40 C; starts at 0 and 50 C with real cranking (item 661).
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: starts: "Cranking Fuel Injector Pulse Width A" and its factors for pedal, intake air, pressure and rpm.
+- OBSERVED: after the start: "Post_Start_Enrich" High_Speed Start_1A and Start_2A and Low_Speed 2A.
+- OBSERVED: idle speed: "Idle Speed Target A" after a start at 0 and 50 C, "C" on the hot idle of item 662.
+- OBSERVED: at 40 C the coolant timing tables (Imm. B) act the same as warm.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- A tenth of the largest value is a lot for small cells of the same table.
+- Cylinder 1 is watched. Dead time and the tables of cylinders 2 to 4 therefore do not show; see item 668.
+- The B and C versions of the cranking and after-start tables did not act at any of the temperatures tried.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

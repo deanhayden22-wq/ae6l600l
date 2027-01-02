@@ -26,7 +26,7 @@ THE QUESTION (row 32): is anything besides AFL and FLKC learned into fuelling?
 
   2. THE KEPT BYTES
      [3158] "this is a restart": set at a new crank request if injectors had fired and the engine passed 800 rpm or was cranked for 500 passes;
-            cleared by 0x02F768 once the ignition has been off for 63..1875 passes of 32 ms (2 to 60 s, by coolant).  Not a diagnostic flag:
+            cleared by 0x02F768 once the ignition has been off for 63..1875 passes of 32 ms (2 to 60 s, by coolant; 2 s with the battery under 11.0 V, item 1147).  Not a diagnostic flag:
             the old label "afl_diagnostic_flag" is wrong.
      [3202] "the last start worked": 0 while cranking, 1 above idle target - 300 rpm [R1].
      [3200] counts crank position [65F1] = 4.  Set to 0 at power-up only if [3202] = 1, so failed attempts add up over a reset [R1].

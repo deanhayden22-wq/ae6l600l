@@ -35,6 +35,8 @@ if __name__=='__main__':
         open(P('x.csv'),'w').write('time,RPM\n1,2\n'); t,c=score(P('x.csv')); say('S5','columns missing' in t and c==1,'a file without the columns is named and left out')
         log(P('p.csv'),[(5,4000,3.,8.,100,{})]); say('S6','longest 5.0 s' in score(P('p.csv'))[0] and 'still to be driven' not in score(P('p.csv'))[0],'a pull of 5 s is seen')
         log(P('q.csv'),[(3600,*HW,30,{})]); t=score(P('q.csv'))[0]; say('S7','FEWER' in t.split('\n')[2] if t.startswith('1 log') else False,'an hour without an incident is called fewer')
+    with tempfile.TemporaryDirectory() as d:
+        f=os.path.join(d,'r.csv'); log(f,[(2,2000,1.1,12.,0,{}),(5,2000,1.1,12.,40,{.7:(-1.4,0),4.5:(-2.8,0)})]); t=score(f)[0]; say('S9','1 of 2 in the first second after a press' in t and '0.8 s after a press' in t,'a step 0.7 s after a press is named, one at 4.5 s is not (item 1219)')
     M,N=52.,17; random.seed(4); w=[0,0,0]; n=4000
     for _ in range(n):                                                                     # nothing changed: both counts drawn from one rate, 30 new minutes
         a,b=[sum(1 for _ in iter(lambda q=[0.]:(q.__setitem__(0,q[0]+random.expovariate(.33)),q[0]<T)[1],False)) for T in(30.,M)]; v=S.verdict(a,30.,b,M); w[0]+=v[0]=='F'; w[1]+=v[0]=='M'

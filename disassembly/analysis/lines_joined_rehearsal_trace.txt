@@ -1,0 +1,149 @@
+====================================================================================================================
+THE OVERNIGHT LINES JOINED IN A SCRATCH COPY
+====================================================================================================================
+Date           : 2027-01-02 (Batch 93 row 922, corrections item 1123)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : none (repo work); rom/ of the joined copy holds the newest 20.19g
+Method         : scripts/join_lines.py makes a clone of the repo in an empty folder, without the car logs, and merges origin/main, the first line, tandem, lane3 and lane4 there in that order. Then scripts/check.sh ran in the clone. In the repo itself no branch, index or file was touched, and nothing of the clone was pushed.
+Builds on      : item 971 (order and check_lines.py), 1115
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 922): item 971 said the lines fit together but did not run the checks on the joined state.  Do they pass, and what are the steps?
+
+THEY PASS: "All gates clean" on the joined copy [last block].  rom/ there holds the newest 20.19g (739D B4AC), because main moved on after the lanes started.
+
+WHAT NEEDS MORE THAN GIT
+   corrections.md, analysis-plan.md, four other pages   both sides are kept.  16 plan rows stood there twice (open in one line, done in the other); the script keeps the done one.
+   decoded_labels.json     joined address by address, not line by line.
+   RetireStaleLabels.java  each line has its own long list of old label names.  Taking one file whole would have lost about 4,800 entries, and those old names would have stayed in Ghidra.  The script adds the lists up.
+   ImportAE5L600L.java, verification status   made again from the joined state.
+
+LEFT TO CHOOSE BY HAND (both versions stand in the joined pages)
+   next-steps-with-the-car.md (2 lines), channel-index.md (the AFL row), corrections.md (one "not explained" line of an old item), findings-for-the-tune.md (fuel after a cut), undefined-tables.md (0x0ABF54).
+   Label 0xFFFF6BD4: take the name of tandem (cold_idle_low_ms) with the comment of lane4 (item 1107).  The other names changed in two lines are right as the script leaves them (items 1113, 1115).
+
+THE STEPS
+   1. git fetch origin, then python3 scripts/join_lines.py <new empty folder>      2. bash scripts/check.sh in that folder      3. choose the lines it prints
+   4. only then merge for real, one line after the other, in the same order, or push the joined copy as one branch.  That is for Dean to decide; nothing was merged.
+
+LIMITS.  The branches moved on while this was written; the script takes the newest of each line every time.  It does not judge whether two findings contradict each other; item 1115 did that for the state of 01:00.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/join_lines.py)
+====================================================================================================================
+    joining origin/main, origin/batch-70-rows-2027-01-01, origin/tandem-learned-kept-value-cells-2027-01-02, origin/lane3-batch-94-rows-2027-01-02, origin/lane4-three-findings-again-2027-01-02
+    
+    origin/batch-70-rows-2027-01-01: 5 files to settle
+       disassembly/maps/decoded_labels.json           12944 records, 0 changed in both (the later line wins)
+       docs/analysis-plan.md                          both sides kept; lines both sides changed: 5
+            rows that were there twice, now once: 5
+       docs/corrections.md                            both sides kept; lines both sides changed: 0
+       docs/next-steps-with-the-car.md                both sides kept; lines both sides changed: 2
+            was: | One pull in 3rd, full pedal from 2500 rpm, **off at 5200**, warm, 40 s or more after a start, on a road where that is allowed (it ends near 63 mph) 
+            was: > **20.19g (2027-01-01) is not in this page.** It is 20.19f plus the airflow curve, the cam half of the plan and up to 1.05 degrees MORE base timing a
+       docs/verification-status.json                  from the later line, made again below
+       docs/verification-status.md                    from the later line, made again below
+    
+    origin/tandem-learned-kept-value-cells-2027-01-02: 8 files to settle
+       disassembly/ghidra/ImportAE5L600L.java         from the later line, made again below
+       disassembly/ghidra/RetireStaleLabels.java      from the later line, made again below
+       disassembly/maps/decoded_labels.json           12944 records, 16 changed in both (the later line wins)
+            0xFFFF8DC0 cam_0_angle_step_a_8DC0 -> cam_0_angle_step_1
+            0xFFFF8DC1 cam_0_angle_step_b_8DC1 -> cam_0_angle_step_2
+            0xFFFF8DC2 cam_1_angle_step_a_8DC2 -> cam_1_angle_step_1
+            0xFFFF8DC3 cam_1_angle_step_b_8DC3 -> cam_1_angle_step_2
+            0xFFFF8DC4 cam_2_angle_step_a_8DC4 -> cam_2_angle_step_1
+            0xFFFF8DC5 cam_2_angle_step_b_8DC5 -> cam_2_angle_step_2
+            0xFFFF8DC6 cam_3_angle_step_a_8DC6 -> cam_3_angle_step_1
+            0xFFFF8DC7 cam_3_angle_step_b_8DC7 -> cam_3_angle_step_2
+            0xFFFF8DC8 cam_0_count_step_8DC8 -> cam_0_count_step
+            0xFFFF8DC9 cam_1_count_step_8DC9 -> cam_1_count_step
+            0xFFFF8DCA cam_2_count_step_8DCA -> cam_2_count_step
+            0xFFFF8DCB cam_3_count_step_8DCB -> cam_3_count_step
+            0xFFFF8DCC cam_0_pulses_expected_8DCC -> cam_0_pulses_expected
+            0xFFFF8DCD cam_1_pulses_expected_8DCD -> cam_1_pulses_expected
+            0xFFFF8DCE cam_2_pulses_expected_8DCE -> cam_2_pulses_expected
+            0xFFFF8DCF cam_3_pulses_expected_8DCF -> cam_3_pulses_expected
+       disassembly/maps/function_census.json          from the later line, made again below
+       docs/analysis-plan.md                          both sides kept; lines both sides changed: 0
+            rows that were there twice, now once: 8
+       docs/corrections.md                            both sides kept; lines both sides changed: 0
+       docs/verification-status.json                  from the later line, made again below
+       docs/verification-status.md                    from the later line, made again below
+    
+    origin/lane3-batch-94-rows-2027-01-02: 6 files to settle
+       disassembly/ghidra/ImportAE5L600L.java         from the later line, made again below
+       disassembly/maps/decoded_labels.json           12944 records, 0 changed in both (the later line wins)
+       disassembly/maps/function_census.json          from the later line, made again below
+       docs/analysis-plan.md                          both sides kept; lines both sides changed: 0
+            rows that were there twice, now once: 0
+       docs/channel-index.md                          both sides kept; lines both sides changed: 1
+            was: | **AFL** | Applied learned trim; follows one of four airflow cells (20.19c edges 6 / 23 / 40 g/s) | `afl_learning_trace`, items 70, 116 | **Traced** 
+       docs/corrections.md                            both sides kept; lines both sides changed: 1
+            was: * **Not explained:** why injector time goes up by more than 6 %.
+       docs/verification-status.json                  from the later line, made again below
+    
+    origin/lane4-three-findings-again-2027-01-02: 9 files to settle
+       disassembly/ghidra/RetireStaleLabels.java      from the later line, made again below
+       disassembly/maps/decoded_labels.json           12950 records, 5 changed in both (the later line wins)
+            0x02B7C0 (same name, other comment)
+            0x02B940 (same name, other comment)
+            0xFFFF6BD4 cold_idle_low_ms -> p050a_counter_clear_6BD4
+            0xFFFF8D08 plate_speed_estimate_part -> throttle_position_filter_part
+            0xFFFF8D1A plate_speed_last_pass -> throttle_position_filter_old
+       disassembly/maps/function_census.json          from the later line, made again below
+       docs/analysis-plan.md                          both sides kept; lines both sides changed: 0
+            rows that were there twice, now once: 3
+       docs/corrections.md                            both sides kept; lines both sides changed: 0
+       docs/findings-for-the-tune.md                  both sides kept; lines both sides changed: 1
+            was: | about 15 % richer for a while after a fuel cut | on purpose, while the catalyst recovers (220) |
+       docs/undefined-tables.md                       both sides kept; lines both sides changed: 1
+            was: | `0x0ABF54` | 2x11 | -300 to -150 | `[6350]` coolant_temp x worked out in the code | `0x02B940` p050a_counter | `[6BD0]` p050a_low_rpm_sum, `[6C10]` 
+       docs/verification-status.json                  from the later line, made again below
+       docs/verification-status.md                    from the later line, made again below
+    
+    RetireStaleLabels.java: 4866 entries of the other lines added, 7134 in all
+    
+    scripts/mapping/sync_decoded_labels.py: done
+    
+    scripts/mapping/label_provenance.py: done
+    
+    scripts/coverage_map.py: done
+    
+    choose by hand, both versions stand there now: docs/next-steps-with-the-car.md (2), docs/channel-index.md (1), docs/corrections.md (1), docs/findings-for-the-tune.md (1), docs/undefined-tables.md (1)
+    
+    scripts/check.sh in the joined copy:
+    == verification registry ==
+    coverage_map.py -- regenerating verification status from scratch
+      definitions: 419 project tables, 211 addressed axes
+      indexing ROM literal pool ...
+      scanning table descriptors from ROM bytes ...
+        818 descriptors decoded (584 1D, 234 2D)
+      tracing RAM -> table-lookup axis feeds ...
+        98 RAM variables reach a lookup axis at 638 call sites
+      indexing disassembly-corpus mentions of 4620 addresses ...
+        4577 of 4620 addresses are mentioned somewhere in 830 corpus files
+    registry is current
+    
+    == ROM checksums ==
+    22 of 22 bins valid
+    
+    == live patches: lint + emulation ==
+    == valet_limiter: DRAFT, not on the car -- skipped here; run its build script with --gates
+    == launch_control on AE5L600L 20g rev 20.19g.bin: pass (432 grid points)
+    == ssm_read: no oracle -- gate 8 NOT run (write one before this patch is changed)
+    
+    == doc coherence (report only) ==
+    invalidating corrections items with a subject address: 107
+    files checked: 50   ubiquitous addresses ignored: 0
+    
+    No file mentions an address re-settled after it was last changed.
+    
+    == prose -> Ghidra label sync (report only) ==
+    1281 address(es) discussed in corrections.md carry no Ghidra label.
+    Not all of them should -- decide per address, then add the ones that
+    matter to ImportAE5L600L.java in the SAME commit as the prose.
+    
+    All gates clean.

@@ -1,0 +1,247 @@
+====================================================================================================================
+THE OVERNIGHT LINES JOINED IN A SCRATCH COPY, END OF THE NIGHT
+====================================================================================================================
+Date           : 2027-01-02 (Batch 95 row 931, corrections item 1163)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : none (repo work); rom/ of the joined copy holds the newest 20.19g
+Method         : scripts/join_lines.py merged the newest pushed branch of each line at 04:45 in a clone without the car logs; then scripts/check.sh ran there. Nothing of the clone was pushed and no branch of the repo was touched.
+Builds on      : items 971, 1115, 1123
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 931): item 1123 was the state of 01:45.  Do the later branches still join, and which lines are left to choose?
+
+THEY JOIN, and the joined copy ends with "All gates clean" [last block].  Branches taken: see the first line of the block below.  Items 1155 to 1162 of this line were not pushed yet.
+
+THE SCRIPT HAD TO CHANGE
+   It stopped at two traces that two lines had both corrected.  Traces are now joined like the other texts.
+   Labels are joined field by field: a new name of one line and a new comment of another are both kept.
+   33 cells were named in two lines on their own, and the name of the earlier line says more (0xFFFFA30C to A325 and seven others, list EARLIER in the script).  Those names win.
+
+LEFT TO CHOOSE BY HAND: TWO VERSIONS OF THE SAME PLACE STAND THERE, AND NONE CONTRADICTS THE OTHER
+   corrections.md and catalyst_heat_estimate_trace.txt: [6B62].  Items 808 and 1154 found the same on their own: only one cut of 25 s in one piece counts.  Keep either.
+   front_sensor_limits_trace.txt: the delay allowance is ADDED.  Items 824 and 1145 found the same on their own.  Keep the second.
+   corrections.md: why injector time goes up by more than 6 %: both give the "Per Injector Pulse Width Compensation" tables.  Keep either.
+   channel-index.md, AFL row: keep the second ("Rebuilt", item 913) and add item 613 from the first.
+   findings-for-the-tune.md, fuel after a cut: keep the one with "7 % in 20.19g".
+   rev-limit-patch.md, limiter paragraph: keep the one with "1 to 5 ms after the limit" (item 716) and check the end of the other.
+   undefined-tables.md, 0x0ABF54: names only; keep the row with p050a_idle_check.
+   next-steps-with-the-car.md (3 places): for "Which 20.19g is in the car" keep the second, it lists all four files.
+
+THE STEPS are those of item 1123.  Merging is for Dean to decide.
+
+LIMITS.  Agreement was judged for the lines both sides changed.  Two findings that contradict each other in different places would not show here.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/join_lines.py)
+====================================================================================================================
+    joining origin/main, origin/batch-76-rows-2027-01-02, origin/tandem-ram-labels-without-type-2027-01-02, origin/lane3-batch-101-checks-2027-01-02, origin/lane4-batch-102-rows-2027-01-02
+    
+    origin/batch-76-rows-2027-01-02: 5 files to settle
+       disassembly/maps/decoded_labels.json           12944 records, 0 changed in both (the later line wins)
+       docs/analysis-plan.md                          both sides kept; lines both sides changed: 5
+            rows that were there twice, now once: 5
+       docs/corrections.md                            both sides kept; lines both sides changed: 0
+       docs/next-steps-with-the-car.md                both sides kept; lines both sides changed: 2
+            was: | One pull in 3rd, full pedal from 2500 rpm, **off at 5200**, warm, 40 s or more after a start, on a road where that is allowed (it ends near 63 mph) 
+            was: > **20.19g (2027-01-01) is not in this page.** It is 20.19f plus the airflow curve, the cam half of the plan and up to 1.05 degrees MORE base timing a
+       docs/verification-status.json                  from the later line, made again below
+       docs/verification-status.md                    from the later line, made again below
+    
+    origin/tandem-ram-labels-without-type-2027-01-02: 8 files to settle
+       disassembly/ghidra/ImportAE5L600L.java         from the later line, made again below
+       disassembly/ghidra/RetireStaleLabels.java      from the later line, made again below
+       disassembly/maps/decoded_labels.json           18655 records, 22 changed in both (the later line wins)
+            0x034488 afl_seed_7878 -> learned_fuel_seed
+            0x038E30 force_flag_bits_7B9F_7BA0 -> tumble_fuel_flags_force
+            0xFFFF6458 u0_ratio_6458 -> tumble_valve_1_open_pct
+            0xFFFF7484 (same name, other comment)
+            0xFFFF76D4 afc_factor_76D4 -> afc_correction
+            0xFFFF8EDC gate_8EDC -> woken_by_timer_gate
+            0xFFFF8DC0 cam_0_angle_step_a_8DC0 -> cam_0_angle_step_1
+            0xFFFF8DC1 cam_0_angle_step_b_8DC1 -> cam_0_angle_step_2
+            0xFFFF8DC2 cam_1_angle_step_a_8DC2 -> cam_1_angle_step_1
+            0xFFFF8DC3 cam_1_angle_step_b_8DC3 -> cam_1_angle_step_2
+            0xFFFF8DC4 cam_2_angle_step_a_8DC4 -> cam_2_angle_step_1
+            0xFFFF8DC5 cam_2_angle_step_b_8DC5 -> cam_2_angle_step_2
+            0xFFFF8DC6 cam_3_angle_step_a_8DC6 -> cam_3_angle_step_1
+            0xFFFF8DC7 cam_3_angle_step_b_8DC7 -> cam_3_angle_step_2
+            0xFFFF8DC8 cam_0_count_step_8DC8 -> cam_0_count_step
+            0xFFFF8DC9 cam_1_count_step_8DC9 -> cam_1_count_step
+            0xFFFF8DCA cam_2_count_step_8DCA -> cam_2_count_step
+            0xFFFF8DCB cam_3_count_step_8DCB -> cam_3_count_step
+            0xFFFF8DCC cam_0_pulses_expected_8DCC -> cam_0_pulses_expected
+            0xFFFF8DCD cam_1_pulses_expected_8DCD -> cam_1_pulses_expected
+            0xFFFF8DCE cam_2_pulses_expected_8DCE -> cam_2_pulses_expected
+            0xFFFF8DCF cam_3_pulses_expected_8DCF -> cam_3_pulses_expected
+       disassembly/maps/function_census.json          from the later line, made again below
+       docs/analysis-plan.md                          both sides kept; lines both sides changed: 0
+            rows that were there twice, now once: 8
+       docs/corrections.md                            both sides kept; lines both sides changed: 0
+       docs/verification-status.json                  from the later line, made again below
+       docs/verification-status.md                    from the later line, made again below
+    
+    origin/lane3-batch-101-checks-2027-01-02: 10 files to settle
+       disassembly/ghidra/ImportAE5L600L.java         from the later line, made again below
+       disassembly/maps/decoded_labels.json           18659 records, 4 changed in both (the later line wins)
+            0xFFFF78A7 closed_loop_call_counts_passes -> afl_gate_7448_passes
+            0xFFFF78A8 closed_loop_call_counts_passes_2 -> afl_gate_7453_passes
+            0xFFFF94AD rear_o2_flag_conditions_value -> front_o2_test_collect
+            0xFFFF9680 cam_rest_mon_vs_learned_flag -> cam_corr_at_reference_0
+       disassembly/maps/function_census.json          from the later line, made again below
+       docs/analysis-plan.md                          both sides kept; lines both sides changed: 0
+            rows that were there twice, now once: 0
+       docs/channel-index.md                          both sides kept; lines both sides changed: 1
+            was: | **AFL** | Applied learned trim; follows one of four airflow cells (20.19c edges 6 / 23 / 40 g/s) | `afl_learning_trace`, items 70, 116 | **Traced** 
+       docs/corrections.md                            both sides kept; lines both sides changed: 1
+            was: * **Not explained:** why injector time goes up by more than 6 %.
+       docs/findings-for-the-tune.md                  both sides kept; lines both sides changed: 0
+       docs/next-steps-with-the-car.md                both sides kept; lines both sides changed: 0
+       docs/rev-limit-patch.md                        both sides kept; lines both sides changed: 1
+            was: boost, the same in stock and in every ROM here (`0x03B72C`; byte `[7CB8]`). Seen in the code and in the emulator,
+       docs/verification-status.json                  from the later line, made again below
+    
+    origin/lane4-batch-102-rows-2027-01-02: 14 files to settle
+       disassembly/analysis/catalyst_heat_estimate_trace.txt both sides kept; lines both sides changed: 1
+            was:   3. [6B62] = 1 when [6B30] has been high enough (over 450) for a while, no fuel cut in the last 25 to 30 s, and the pedal not released for over 120 s
+       disassembly/analysis/front_sensor_limits_trace.txt both sides kept; lines both sides changed: 1
+            was:      The delay is counted from the fuel step to the sensor's turn in 8 ms steps, less an allowance by rpm and air flow (table 0x0ABED0).
+       disassembly/ghidra/ImportAE5L600L.java         from the later line, made again below
+       disassembly/ghidra/RetireStaleLabels.java      from the later line, made again below
+       disassembly/maps/decoded_labels.json           18666 records, 84 changed in both (the later line wins)
+            0xFFFF9724 code_set_vapour_four -> dtcflag_evap_4_9724
+            0x02B7C0 (same name, other comment)
+            0x02B940 (same name, other comment)
+            0x033AD4 post_lean_passes_count -> post_lean_counter_7824
+            0xFFFF6568 air_pump_pressure_mmhg_copy -> air_pump_line_mid_pressure
+            0x03C440 torque_cut_choose -> torque_cut_index_7D10
+            0x03B810 speed_signal_check -> speed_signal_suspect_7CD3
+            0x04209A tipin_pull_speed_compare -> tipin_pull_speed_lag_804C
+            0x038940 idle_balance_fuel_gate -> idle_balance_fuel_gate_7B62
+            0x03E8DC spark_mode_choose -> spark_mode_7E88
+            0x03740C vapour_drawn_sum -> vapour_flow_sum_3194
+            0x03A4FE high_load_check -> narrow_window_flag_7C20
+            0xFFFF822E (same name, other comment)
+            0xFFFF822F (same name, other comment)
+            0xFFFF8230 (same name, other comment)
+            0x033658 cl_target_step_on_enable -> cl_target_step_on_enable_77CC
+            0xFFFF7450 cl_ready_rear_tests -> cl_ready_byte_7450
+            0xFFFF7451 cl_ready_purge_test -> cl_ready_byte_7451
+            0xFFFF7453 cl_ready_learned_and_rear_trim -> cl_ready_byte_7453
+            0x036C48 post_start_count_and_limit -> post_start_7A14_count_and_limit
+            0x036D14 post_start_step_down -> post_start_7A14_step_down
+            0x037E70 injector_factor_part_b_step -> injector_factor_part_7AC0
+            0x039668 rear_o2_rich_hold_check -> cl_hold_off_7BB0_writer
+            0x039D1C cl_target_upper_limit_choose -> cl_target_max_by_rear_trim_7BDC
+            0x039F42 air_pump_fuel_calc -> air_pump_fuel_7BE4
+            0xFFFF7BB0 rear_o2_rich_hold -> cl_hold_off
+            0xFFFF7BE2 (same name, other comment)
+            0x0518FC idle_target_offset_choose -> idle_target_offset_8948
+            0x056220 ecu_test_step_count -> ecu_test_step_counter_8C9C
+            0x051558 idle_target_low_battery_calc -> idle_floors_battery_and_start
+            0xFFFF8A24 idle_air_learn_long_done -> idle_air_learn_blocked
+            0xFFFFA224 unused_misfire_byte -> unused_A224
+            0x05149A idle_floor_cams_timer -> idle_floor_7_8954
+            0x05703C throttle_speed_estimate_calc -> throttle_position_filter
+            0x02796C tank_vent_output_drive -> vent_valve_output
+            0xFFFF5E96 gearbox_byte_zero -> gearbox_byte_5E96_zero
+            0xFFFF5EF5 msg_start_wait_passes -> can514_620_init_timer_5EF5
+            0xFFFF658C air_pump_pressure_slow_a -> sai_pressure_highest_658C
+            0xFFFF6590 air_pump_pressure_slow_b -> sai_pressure_lowest_6590
+            0xFFFF659C throttle_motor_supply_raw_mean -> sensor_supply_counts
+            0xFFFF659E throttle_motor_supply_raw -> sensor_supply_counts_raw
+            0xFFFF6BD4 cold_idle_low_ms -> p050a_counter_clear_6BD4
+            0xFFFF8912 idle_work_countdown -> idle_feedback_enable_50A5A_timer_8912
+            0xFFFF8950 idle_floor_cranking -> idle_floor_after_start
+            0xFFFF8A21 idle_rpm_off_while_steady -> idle_air_learn_rpm_off_target
+            0xFFFF8A9D at_no_gear_air -> idle_in_gear_settled
+            0xFFFF8CCC engine_turning_300rpm -> engine_still_turning_8CCC
+            0xFFFF8D08 plate_speed_estimate_part -> throttle_position_filter_part
+            0xFFFF8D1A plate_speed_last_pass -> throttle_position_filter_old
+            0xFFFF8DF8 fan_on_temp_step_1 -> fan_on_temp_1
+            0xFFFF9136 cam_off_cold -> cam_enable_limits_out_9136
+            0xFFFFA188 misfire_last_firing_counted -> misfire_mon_cylinder_bits_A188
+            0xFFFFA30C torque_test_01_wrong_pedal_raw -> self_test_result_7E664
+            0xFFFFA30D torque_test_02_wrong_pedal_percent -> self_test_result_7E6D2
+            0xFFFFA30E torque_test_03_wrong_final_pedal -> self_test_result_7E714
+            0xFFFFA30F torque_test_04_wrong_pedal_speed_factor -> self_test_result_7E7D0
+            0xFFFFA310 torque_test_05_wrong_8604 -> self_test_result_7E82A
+            0xFFFFA311 torque_test_06_wrong_862C -> self_test_result_7E864
+            0xFFFFA312 torque_test_07_wrong_torque_request -> self_test_result_7E890
+            0xFFFFA313 torque_test_08_wrong_torque_request_2 -> self_test_result_7E8C0
+            0xFFFFA314 torque_test_09_wrong_plate_from_maps -> self_test_result_7E8F2
+            0xFFFFA315 torque_test_10_wrong_start_plate -> self_test_result_7E91E
+            0xFFFFA316 torque_test_11_wrong_idle_plate -> self_test_result_7E94A
+            0xFFFFA317 torque_test_12_wrong_final_plate -> self_test_result_7E976
+            0xFFFFA318 torque_test_13_wrong_motor_target -> self_test_result_7E9B4
+            0xFFFFA319 torque_test_14_wrong_8634 -> self_test_result_7EADC
+            0xFFFFA31A torque_test_15_wrong_torque_fall -> self_test_result_7EB08
+            0xFFFFA31B torque_test_16_wrong_8648 -> self_test_result_7EB38
+            0xFFFFA31C torque_test_17_wrong_8650 -> self_test_result_7EB7A
+            0xFFFFA31D torque_test_18_wrong_8658 -> self_test_result_7EBA6
+            0xFFFFA31E torque_test_19_wrong_8660 -> self_test_result_7EBD2
+            0xFFFFA31F torque_test_20_wrong_gearbox_request -> self_test_result_7EC02
+            0xFFFFA320 torque_test_21_wrong_866C -> self_test_result_7EC42
+            0xFFFFA321 torque_test_22_wrong_cruise_request -> self_test_result_7EC6E
+            0xFFFFA322 torque_test_23_wrong_follow_permit -> self_test_result_7ECAE
+            0xFFFFA323 torque_test_24_wrong_plate_over_stop -> self_test_result_7ECD0
+            0xFFFFA324 torque_test_25_wrong_follow_fault -> self_test_result_7ECFC
+            0xFFFFA325 torque_test_26_wrong_8674 -> self_test_result_7EE00
+            0xFFFF412C intake_air_count_smoothed -> intake_air_sensor_counts
+            0xFFFF4148 coolant_count_smoothed -> coolant_sensor_counts
+            0xFFFF6242 throttle_counts_main -> throttle_plate_counts
+            0xFFFF7445 cranking_copy -> transient_stalled_copy
+            0xFFFF7D0A torque_cut_pattern_turned -> torque_cut_pattern_next_7D0A
+            0xFFFF94B4 front_test_value_under_mean -> front_o2_test_fuel_side_94B4
+       disassembly/maps/function_census.json          from the later line, made again below
+       docs/analysis-plan.md                          both sides kept; lines both sides changed: 0
+            rows that were there twice, now once: 3
+       docs/constants/sensors-and-network.md          both sides kept; lines both sides changed: 0
+       docs/corrections.md                            both sides kept; lines both sides changed: 1
+            was: * `[6B62]` = hot for a while, no recent fuel cut, pedal not released for over two minutes.
+       docs/findings-for-the-tune.md                  both sides kept; lines both sides changed: 1
+            was: | about 15 % richer for a while after a fuel cut | on purpose, while the catalyst recovers (220) |
+       docs/next-steps-with-the-car.md                both sides kept; lines both sides changed: 1
+            was: * **Which 20.19g is in the car (625):** an OBD app shows the calibration number (CVN): `42AA B4AC` is the rebuilt file, `214E B4AC` the first one, `EE
+       docs/undefined-tables.md                       both sides kept; lines both sides changed: 1
+            was: | `0x0ABF54` | 2x11 | -300 to -150 | `[6350]` coolant_temp x worked out in the
+    scripts/mapping/label_provenance.py: done
+    
+    scripts/coverage_map.py: done
+    
+    choose by hand, both versions stand there now: docs/next-steps-with-the-car.md (3), docs/channel-index.md (1), docs/corrections.md (2), docs/rev-limit-patch.md (1), disassembly/analysis/catalyst_heat_estimate_trace.txt (1), disassembly/analysis/front_sensor_limits_trace.txt (1), docs/findings-for-the-tune.md (1), docs/undefined-tables.md (1)
+    
+    scripts/check.sh in the joined copy:
+    
+    == ROM checksums ==
+    22 of 22 bins valid
+    
+    == live patches: lint + emulation ==
+    == valet_limiter: DRAFT, not on the car -- skipped here; run its build script with --gates
+    == launch_control on AE5L600L 20g rev 20.19g.bin: pass (432 grid points)
+    == ssm_read: no oracle -- gate 8 NOT run (write one before this patch is changed)
+    
+    == doc coherence (report only) ==
+    invalidating corrections items with a subject address: 111
+    files checked: 55   ubiquitous addresses ignored: 0
+    
+    2 file(s) may be stale:
+    
+    docs/tables-worth-a-definition.md  (last changed 2027-01-01)
+        item 1254 2027-01-02  The undefined table `0x0AD810` adds load-rise fuel on a cold engine only
+            shared: 0xAD810
+    
+    docs/tune-edits.md  (last changed 2027-01-01)
+        item 1240 2027-01-02  The tuned number 0x0D29C4 (438 since 20.18) does work on this car: after
+            shared: 0xD29C4
+    
+    A flag is a QUESTION, not a verdict. Check the file; if it is already
+    correct, touch it in the commit that adds the correction so the dates align.
+    
+    == prose -> Ghidra label sync (report only) ==
+    1040 address(es) discussed in corrections.md carry no Ghidra label.
+    Not all of them should -- decide per address, then add the ones that
+    matter to ImportAE5L600L.java in the SAME commit as the prose.
+    
+    All gates clean.

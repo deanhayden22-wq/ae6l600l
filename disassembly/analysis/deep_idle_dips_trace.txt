@@ -1,0 +1,434 @@
+====================================================================================================================
+STOPS THAT DIP UNDER 600 RPM
+====================================================================================================================
+Date           : 2027-01-01 (Batch 83 row 730, corrections item 930)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The question was widened from 126 stops to every warm return to idle with the pedal closed (730 in the 20.18 to 20.19g logs), because most dips happen while still rolling with the clutch in. Learned air of a log = what the
+plate holds over pedal table plus air floor at a steady light pedal, by the method of item 910, with each log's own tune. The limits of the checks were set after the first look at the numbers.
+Builds on      : second_read_idle_trace.txt, second_read_plate_target_trace.txt, idle_air_learned_term_trace.txt, idle_load_air_trace.txt, items 130, 212, 235, 910, 919
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 730): 5 deep dips and 6 stops with the engine off. What did they have in common that the other 121 did not?
+
+LITTLE LEARNED IDLE AIR ON A HOT DAY, AND A FAST FALL OF ENGINE SPEED. THE WORST DRIVES ARE THE FIRST ONES AFTER A FLASH.
+  1. HOW OFTEN: 49 of 730 returns (7 %) dip under 600 rpm, 299 at the lowest, one second after 1100 rpm. All recover. 42 of the 49 are still rolling.
+  2. LEARNED AIR: in July and August the five logs with under 1.4 units of it dip in 44 % of 36 returns, the other 49 logs in 5 % of 475. The worst is 7-19 log0012, the first log on 20.19: 0.24 units, 6 of 6 dip.
+     Later that day log0014 had 1.02 units and 6 of 17; by 7-26 it was 1.7 and none of 13. 7-15 and 7-16 show the same on 20.18a.
+  3. SAME AT EQUAL SPEED OF FALL: falling over 900 rpm a second 69 % against 12 %, 500 to 900 57 % against 6 %. So it is not only the way the clutch was used. A fast fall alone makes dips more likely as well.
+  4. WHY: while the speed falls the plate stands on the air floor plus learned air. It is 4.3 % in the dips, 5.1 % in fast falls that stay over 700, with 10 % less air per turn. Timing is the same.
+  5. COLD WEATHER: in November and December the learned air is again near 0 to 0.5 after the 20.19e flash, and only 3 % of 174 dip. Cold air is denser, so the same plate gives more [INFERRED].
+  6. THE TUNE MAPS are not it: 20.18a to 20.19 changed timing and knock tables only, and no idle table.
+  7. THE 6 STOPS WITH THE ENGINE OFF cannot be told from key-off; nothing new here.
+
+WHAT TO DO, no edit needed: after a flash let the fully warm engine stand at idle for about 4 minutes, then switch it off. The idle air learns only standing still, pedal closed, from 70 C, with loads steady; the floor part
+only at key-off after 202 s or more of it (item 235). CORRECTED by item 933: the first such key-off after a flash takes over the whole amount at once, and the 202 s may be made up of several stops; only later ones step by 0.07.
+(Item 933 also corrected the learned air of the 20.19c logs in the list below: it was read against a wrong file and about a third too high. The counts and the finding did not change.)
+If dips stay after that, "Idle Airflow Min Target Decel Adder (RPM x ECT)" at 800 and 1200 rpm is the table that holds the plate then. NOT A PROPOSAL.
+
+OBSERVED: counts, learned air, plate. INFERRED: that the flash is what clears it, and air density in the cold.
+ONLY A LOG SETTLES: f32 0xFFFF345C and 0xFFFF8A14 on the first and a later drive after a flash.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/deep_idle_dips.py)
+====================================================================================================================
+       folder: returns, share under 600 rpm, middle of the lowest speeds, learned air of its logs
+         11-20 20.19c              25    0%    980   1.53 1.55
+         11-24 20.19e              21    5%    830   0.21 0.35 0.37 0.39 0.87
+         11-28 20.19e              28    0%    888   0.32 0.39 0.48
+         12-31 20.19f              15    7%    834   0.36 0.41
+         12-9 20.19e               98    4%    835   0.02 0.04 0.24 0.27 0.30 0.36 0.41 0.45 0.48 0.54
+         7-12 20.18                93    6%    795   1.72 1.76 1.77 1.84 1.88 2.43 2.72
+         7-15 20.18a               24   38%    674   1.00 2.67 3.23 3.35
+         7-16 20.18a               10   40%    658   0.93 2.68
+         7-17 2 20.18a             48   12%    798   1.65 2.31 2.79 3.73
+         7-17 20.18a               48    0%    903   1.67 1.96 2.38 3.43
+         7-18 20.18a               30    0%    794   1.27 1.56 1.61 1.79 3.01
+         7-19 20.19                23   52%    597   0.24 1.02
+         7-26 20.19b               15    0%    806   1.65 1.73 1.78
+         8-14 weekend 20.19c       88    0%    873   1.94 2.00 2.24 2.25 2.28 2.53 2.54
+         8-2 20.19c                91    5%    822   1.98 2.00 2.08 2.54 3.35 3.46
+         8-22 20.19c               13    0%    848   1.82 1.84
+         8-4 2 20.19c              23    0%    864   3.04 3.12
+         8-4 20.19c                20    5%    877   2.00 2.31 3.09 3.19
+         8-8 20.19c                13    0%    828   2.00 2.20
+       by learned air: -2 to 0.6: 7% of 162 (840), 0.6 to 1.2: 38% of 26 (697), 1.2 to 2: 2% of 191 (842), 2 to 9: 6% of 321 (834)
+       by fall of engine speed, rpm a second: -3000 to -1000: 31% of 48 (685), -1000 to -700: 10% of 151 (804), -700 to -400: 7% of 180 (800), -400 to 50: 2% of 323 (890)
+       by plate at 1300 to 800 rpm: 0 to 3: 10% of 52 (741), 3 to 4: 13% of 97 (846), 4 to 5: 7% of 163 (806), 5 to 6: 5% of 239 (848), 6 to 12: 4% of 179 (909)
+       by air per turn: 0 to 4: 26% of 50 (706), 4 to 4.5: 9% of 119 (791), 4.5 to 5: 4% of 196 (846), 5 to 6: 4% of 234 (865), 6 to 20: 5% of 131 (851)
+       by timing: -20 to 11: 0% of 59 (821), 11 to 14: 7% of 509 (846), 14 to 18: 8% of 159 (807), 18 to 40: 0% of 3 (814)
+       by intake air F: 0 to 60: 5% of 102 (854), 60 to 90: 8% of 259 (856), 90 to 120: 6% of 286 (815), 120 to 200: 8% of 83 (788)
+         7-19 20.19/log0012.csv             learned 0.24: 6 of 6, fall -1054, plate 3.9, air 3.7
+         7-16 20.18a/log0001.csv            learned 0.93: 2 of 4, fall -1087, plate 3.9, air 4.0
+         7-15 20.18a/log0002.csv            learned 1.00: 2 of 4, fall -918, plate 4.7, air 4.4
+         7-19 20.19/log0014.csv             learned 1.02: 6 of 17, fall -599, plate 4.7, air 4.5
+         7-18 20.18a/log0005.csv            learned 1.27: 0 of 5, fall -397, plate 5.1, air 4.8
+         7-18 20.18a/log0006.csv            learned 1.56: 0 of 6, fall -259, plate 5.5, air 4.6
+         7-18 20.18a/log0009.csv            learned 1.61: 0 of 4, fall -268, plate 5.4, air 4.7
+         7-26 20.19b/log0002.csv            learned 1.65: 0 of 6, fall -383, plate 5.3, air 4.7
+         7-17 2 20.18a/log0004.csv          learned 1.65: 1 of 5, fall -212, plate 5.5, air 5.0
+         7-17 20.18a/log0001.csv            learned 1.67: 0 of 5, fall -515, plate 4.7, air 4.8
+         7-12 20.18/log0004.csv             learned 1.72: 0 of 6, fall -189, plate 5.5, air 5.2
+         7-26 20.19b/log0003.csv            learned 1.73: 0 of 7, fall -261, plate 4.7, air 4.6
+         7-12 20.18/log0005.csv             learned 1.76: 0 of 7, fall -253, plate 5.5, air 5.1
+         7-12 20.18/log0008.csv             learned 1.77: 1 of 36, fall -500, plate 4.3, air 4.6
+         7-18 20.18a/log0010.csv            learned 1.79: 0 of 5, fall -517, plate 5.1, air 5.0
+         8-22 20.19c/log0002.csv            learned 1.82: 0 of 8, fall -234, plate 5.3, air 4.7
+         7-12 20.18/log0003.csv             learned 1.84: 1 of 5, fall -179, plate 5.9, air 4.8
+         8-22 20.19c/log0001.csv            learned 1.84: 0 of 5, fall -330, plate 4.7, air 4.7
+         7-12 20.18/log0007.csv             learned 1.88: 0 of 6, fall -318, plate 4.7, air 4.7
+         7-17 20.18a/log0002.csv            learned 1.96: 0 of 14, fall -660, plate 4.7, air 4.7
+         8-2 20.19c/log0004.csv             learned 1.98: 0 of 7, fall -331, plate 5.5, air 4.7
+         8-2 20.19c/log0009.csv             learned 1.98: 0 of 7, fall -387, plate 4.7, air 4.5
+         8-2 20.19c/log0003.csv             learned 2.00: 0 of 4, fall -264, plate 5.8, air 5.0
+         8-2 20.19c/log0008.csv             learned 2.00: 1 of 3, fall -291, plate 5.9, air 5.0
+         8-4 20.19c/log0005.csv             learned 2.00: 0 of 6, fall -592, plate 5.9, air 5.0
+         8-14 weekend 20.19c/log0003.csv    learned 2.00: 0 of 4, fall -409, plate 4.9, air 4.6
+         8-8 20.19c/log0001.csv             learned 2.00: 0 of 5, fall -298, plate 4.7, air 5.0
+         8-2 20.19c/log0001.csv             learned 2.08: 0 of 6, fall -257, plate 6.1, air 5.3
+         8-8 20.19c/log0002.csv             learned 2.20: 0 of 8, fall -428, plate 5.4, air 4.6
+         8-14 weekend 20.19c/log0005.csv    learned 2.24: 0 of 15, fall -480, plate 5.1, air 4.5
+         8-14 weekend 20.19c/log0010.csv    learned 2.25: 0 of 22, fall -117, plate 5.9, air 5.2
+         8-14 weekend 20.19c/log0007.csv    learned 2.28: 0 of 12, fall -509, plate 5.9, air 5.2
+         7-17 2 20.18a/log0003.csv          learned 2.31: 3 of 17, fall -598, plate 5.9, air 6.1
+         8-4 20.19c/log0001.csv             learned 2.31: 0 of 3, fall -1111, plate 6.3, air 5.9
+         7-17 20.18a/log0003.csv            learned 2.38: 0 of 24, fall -531, plate 5.9, air 5.3
+         7-12 20.18/log0002.csv             learned 2.43: 2 of 6, fall -407, plate 5.9, air 5.2
+         8-14 weekend 20.19c/log0009.csv    learned 2.53: 0 of 15, fall -366, plate 5.9, air 5.6
+         8-2 20.19c/log0005.csv             learned 2.54: 1 of 5, fall -735, plate 5.9, air 5.5
+         8-14 weekend 20.19c/log0006.csv    learned 2.54: 0 of 18, fall -497, plate 5.9, air 5.0
+         7-15 20.18a/log0005.csv            learned 2.67: 0 of 4, fall -561, plate 6.7, air 6.8
+         7-16 20.18a/log0002.csv            learned 2.68: 2 of 6, fall -424, plate 6.3, air 6.2
+         7-12 20.18/log0001.csv             learned 2.72: 2 of 23, fall -847, plate 5.9, air 5.5
+         7-17 2 20.18a/log0002.csv          learned 2.79: 2 of 21, fall -434, plate 5.9, air 5.3
+         7-18 20.18a/log0011.csv            learned 3.01: 0 of 6, fall -602, plate 5.9, air 5.4
+         8-4 2 20.19c/log0002.csv           learned 3.04: 0 of 8, fall -364, plate 6.9, air 6.2
+         8-4 20.19c/log0004.csv             learned 3.09: 1 of 5, fall -727, plate 6.1, air 5.8
+         8-4 2 20.19c/log0001.csv           learned 3.12: 0 of 15, fall -478, plate 5.9, air 5.2
+         8-4 20.19c/log0006.csv             learned 3.19: 0 of 5, fall -619, plate 7.1, air 7.1
+         7-15 20.18a/log0006.csv            learned 3.23: 1 of 4, fall -988, plate 6.7, air 6.5
+         7-15 20.18a/log0004.csv            learned 3.35: 1 of 3, fall -323, plate 6.3, air 6.4
+         8-2 20.19c/log0006.csv             learned 3.35: 3 of 40, fall -604, plate 6.3, air 6.1
+         7-17 20.18a/log0004.csv            learned 3.43: 0 of 5, fall -380, plate 6.3, air 5.4
+         8-2 20.19c/log0007.csv             learned 3.46: 0 of 13, fall -188, plate 7.1, air 7.0
+         7-17 2 20.18a/log0001.csv          learned 3.73: 0 of 5, fall -771, plate 6.1, air 5.4
+       July and August: learned under 1.4 44% of 36, 1.4 or more 5% of 475; November and December 3% of 174
+         fall -3000 to -900: 69% of 16 / 12% of 68 / 10% of 10
+         fall -900 to -500: 57% of 7 / 6% of 157 / 4% of 46
+         fall -500 to 50: 8% of 12 / 2% of 234 / 3% of 110
+    L1 PASS 49 of 730 returns dip under 600 rpm (7%)
+    L2 PASS in the hot months 44% in the 5 logs with little learned air against 5% in the other 49
+    L3 PASS at the same speed of fall too; and a fast fall dips more with either
+    L4 PASS while it falls: plate 4.3 against 5.1, air 4.5 against 5.0, timing 12 against 12 (dips against fast falls that stay over 700)
+    L5 PASS all 49 dips recover, lowest 299 rpm, 1.0 s after 1100 rpm; 42 of them still rolling
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+
+0x052BCE  learned idle air [8A14]
+; function 0x052BCE..0x052E62  256 instructions  rom AE5L600L 20g rev 20.19c.bin
+052BCE: 2FB6  mov.l r11,@-r15
+052BD0: 2FC6  mov.l r12,@-r15
+052BD2: 2FD6  mov.l r13,@-r15
+052BD4: 2FE6  mov.l r14,@-r15
+052BD6: 4F22  sts.l pr,@-r15
+052BD8: FFEB  fmov.s fr14,@-r15
+052BDA: FFFB  fmov.s fr15,@-r15
+052BDC: D254  mov.l @(0x052D30),r2          ; = 0xFFFF6354 RAM
+052BDE: FE28  fmov.s @r2,fr14
+052BE0: D254  mov.l @(0x052D34),r2          ; = 0xFFFF8998 RAM
+052BE2: FF28  fmov.s @r2,fr15
+052BE4: DB54  mov.l @(0x052D38),r11         ; = 0xFFFF8A20 RAM
+052BE6: E0F4  mov #-12,r0
+052BE8: F9B6  fmov.s @(r0,r11),fr9
+052BEA: D654  mov.l @(0x052D3C),r6          ; = 0xFFFF5BE3 RAM
+052BEC: 6660  mov.b @r6,r6
+052BEE: D554  mov.l @(0x052D40),r5          ; = 0xFFFF3470 RAM
+052BF0: 6E50  mov.b @r5,r14
+052BF2: D554  mov.l @(0x052D44),r5          ; = 0xFFFF65C3 RAM
+052BF4: 6D50  mov.b @r5,r13
+052BF6: 60B0  mov.b @r11,r0
+052BF8: 8801  cmp/eq #1,r0
+052BFA: 8F18  bf/s 0x052C2E
+052BFC: 6C6C  extu.b r6,r12
+052BFE: D252  mov.l @(0x052D48),r2          ; = 0x000D65C8 CAL
+052C00: F828  fmov.s @r2,fr8
+052C02: F8F5  fcmp/gt fr15,fr8
+052C04: 8906  bt 0x052C14
+052C06: D251  mov.l @(0x052D4C),r2          ; = 0x000BE554 ROM
+052C08: 85B4  mov.w @(8,r11),r0
+052C0A: 640D  extu.w r0,r4
+052C0C: 420B  jsr @r2                       ; -> 0x0BE554
+052C0E: E501  mov #1,r5
+052C10: A00E  bra 0x052C30
+052C12: 0009  nop
+052C14: D24E  mov.l @(0x052D50),r2          ; = 0x000D65CC CAL
+052C16: F828  fmov.s @r2,fr8
+052C18: F8F5  fcmp/gt fr15,fr8
+052C1A: 8B08  bf 0x052C2E
+052C1C: E000  mov #0,r0
+052C1E: 81B4  mov.w r0,@(8,r11)
+052C20: D24A  mov.l @(0x052D4C),r2          ; = 0x000BE554 ROM
+052C22: E501  mov #1,r5
+052C24: 85B5  mov.w @(10,r11),r0
+052C26: 420B  jsr @r2                       ; -> 0x0BE554
+052C28: 640D  extu.w r0,r4
+052C2A: A003  bra 0x052C34
+052C2C: 0009  nop
+052C2E: E000  mov #0,r0
+052C30: 81B4  mov.w r0,@(8,r11)
+052C32: E000  mov #0,r0
+052C34: 81B5  mov.w r0,@(10,r11)
+052C36: D247  mov.l @(0x052D54),r2          ; = 0x000D65C0 CAL
+052C38: F828  fmov.s @r2,fr8
+052C3A: F8E5  fcmp/gt fr14,fr8
+052C3C: 8B04  bf 0x052C48
+052C3E: 60EC  extu.b r14,r0
+052C40: 8801  cmp/eq #1,r0
+052C42: 8B01  bf 0x052C48
+052C44: A009  bra 0x052C5A
+052C46: E501  mov #1,r5
+052C48: 60C3  mov r12,r0
+052C4A: 8801  cmp/eq #1,r0
+052C4C: 8B04  bf 0x052C58
+052C4E: 2DD8  tst r13,r13
+052C50: 8F03  bf/s 0x052C5A
+052C52: E504  mov #4,r5
+052C54: A001  bra 0x052C5A
+052C56: E503  mov #3,r5
+052C58: E502  mov #2,r5
+052C5A: D63F  mov.l @(0x052D58),r6          ; = 0xFFFF8912 RAM
+052C5C: 6661  mov.w @r6,r6
+052C5E: D43F  mov.l @(0x052D5C),r4          ; = 0x000D6218 CAL
+052C60: 6241  mov.w @r4,r2
+052C62: 3620  cmp/eq r2,r6
+052C64: 8901  bt 0x052C6A
+052C66: A0D2  bra 0x052E0E
+052C68: 0009  nop
+052C6A: 6053  mov r5,r0
+052C6C: 8801  cmp/eq #1,r0
+052C6E: 8F07  bf/s 0x052C80
+052C70: 6453  mov r5,r4
+052C72: E0FC  mov #-4,r0
+052C74: F4B6  fmov.s @(r0,r11),fr4
+052C76: D23A  mov.l @(0x052D60),r2          ; = 0x000D6600 CAL
+052C78: F828  fmov.s @r2,fr8
+052C7A: D23A  mov.l @(0x052D64),r2          ; = 0x000D660C CAL
+052C7C: A034  bra 0x052CE8
+052C7E: F928  fmov.s @r2,fr9
+052C80: 6043  mov r4,r0
+052C82: 8802  cmp/eq #2,r0
+052C84: 8F10  bf/s 0x052CA8
+052C86: 62EC  extu.b r14,r2
+052C88: D623  mov.l @(0x052D18),r6          ; = 0xFFFF3438 RAM
+052C8A: E0F0  mov #-16,r0
+052C8C: F466  fmov.s @(r0,r6),fr4
+052C8E: 6023  mov r2,r0
+052C90: 8801  cmp/eq #1,r0
+052C92: 8B04  bf 0x052C9E
+052C94: D234  mov.l @(0x052D68),r2          ; = 0x000D65D8 CAL
+052C96: F828  fmov.s @r2,fr8
+052C98: D234  mov.l @(0x052D6C),r2          ; = 0x000D65DC CAL
+052C9A: A025  bra 0x052CE8
+052C9C: F928  fmov.s @r2,fr9
+052C9E: D234  mov.l @(0x052D70),r2          ; = 0x000D65E8 CAL
+052CA0: F828  fmov.s @r2,fr8
+052CA2: D234  mov.l @(0x052D74),r2          ; = 0x000D65EC CAL
+052CA4: A020  bra 0x052CE8
+052CA6: F928  fmov.s @r2,fr9
+052CA8: 6043  mov r4,r0
+052CAA: 8803  cmp/eq #3,r0
+052CAC: D61A  mov.l @(0x052D18),r6          ; = 0xFFFF3438 RAM
+052CAE: 8B0E  bf 0x052CCE
+052CB0: E0F8  mov #-8,r0
+052CB2: F466  fmov.s @(r0,r6),fr4
+052CB4: 6023  mov r2,r0
+052CB6: 8801  cmp/eq #1,r0
+052CB8: 8B04  bf 0x052CC4
+052CBA: D22F  mov.l @(0x052D78),r2          ; = 0x000D65F8 CAL
+052CBC: F828  fmov.s @r2,fr8
+052CBE: D22F  mov.l @(0x052D7C),r2          ; = 0x000D6604 CAL
+052CC0: A012  bra 0x052CE8
+052CC2: F928  fmov.s @r2,fr9
+052CC4: D22E  mov.l @(0x052D80),r2          ; = 0x000D6610 CAL
+052CC6: F828  fmov.s @r2,fr8
+052CC8: D22E  mov.l @(0x052D84),r2          ; = 0x000D6618 CAL
+052CCA: A00D  bra 0x052CE8
+052CCC: F928  fmov.s @r2,fr9
+052CCE: 6023  mov r2,r0
+052CD0: 8801  cmp/eq #1,r0
+052CD2: 8F05  bf/s 0x052CE0
+052CD4: F468  fmov.s @r6,fr4
+052CD6: D22C  mov.l @(0x052D88),r2          ; = 0x000D65FC CAL
+052CD8: F828  fmov.s @r2,fr8
+052CDA: D22C  mov.l @(0x052D8C),r2          ; = 0x000D6608 CAL
+052CDC: A004  bra 0x052CE8
+052CDE: F928  fmov.s @r2,fr9
+052CE0: D22B  mov.l @(0x052D90),r2          ; = 0x000D6614 CAL
+052CE2: F828  fmov.s @r2,fr8
+052CE4: D22B  mov.l @(0x052D94),r2          ; = 0x000D661C CAL
+052CE6: F928  fmov.s @r2,fr9
+052CE8: 60B0  mov.b @r11,r0
+052CEA: 8801  cmp/eq #1,r0
+052CEC: 8B66  bf 0x052DBC
+052CEE: D216  mov.l @(0x052D48),r2          ; = 0x000D65C8 CAL
+052CF0: F628  fmov.s @r2,fr6
+052CF2: F6F5  fcmp/gt fr15,fr6
+052CF4: 8954  bt 0x052DA0
+052CF6: 85B4  mov.w @(8,r11),r0
+052CF8: D527  mov.l @(0x052D98),r5          ; = 0x000D6248 CAL
+052CFA: 6251  mov.w @r5,r2
+052CFC: 3022  cmp/hs r2,r0
+052CFE: 8B5D  bf 0x052DBC
+052D00: D226  mov.l @(0x052D9C),r2          ; = 0x000D65D0 CAL
+052D02: F628  fmov.s @r2,fr6
+052D04: F460  fadd fr6,fr4
+052D06: E000  mov #0,r0
+052D08: A058  bra 0x052DBC
+052D0A: 81B4  mov.w r0,@(8,r11)
+;   pool 0x052D0C: .long 0xFFFF3428  RAM
+;   pool 0x052D10: .long 0x000BDBCC  ROM
+;   pool 0x052D14: .long 0xFFFF3430  RAM
+;   pool 0x052D18: .long 0xFFFF3438  RAM
+;   pool 0x052D1C: .long 0xFFFF8A1C  RAM
+;   pool 0x052D20: .long 0x000D6246  CAL
+;   pool 0x052D24: .long 0x000BE9A0  ROM
+;   pool 0x052D28: .long 0x000D623E  CAL
+;   pool 0x052D2C: .long 0xFFFF3440  RAM
+;   pool 0x052D30: .long 0xFFFF6354  RAM
+;   pool 0x052D34: .long 0xFFFF8998  RAM
+;   pool 0x052D38: .long 0xFFFF8A20  RAM
+;   pool 0x052D3C: .long 0xFFFF5BE3  RAM
+;   pool 0x052D40: .long 0xFFFF3470  RAM
+;   pool 0x052D44: .long 0xFFFF65C3  RAM
+;   pool 0x052D48: .long 0x000D65C8  CAL
+;   pool 0x052D4C: .long 0x000BE554  ROM
+;   pool 0x052D50: .long 0x000D65CC  CAL
+;   pool 0x052D54: .long 0x000D65C0  CAL
+;   pool 0x052D58: .long 0xFFFF8912  RAM
+;   pool 0x052D5C: .long 0x000D6218  CAL
+;   pool 0x052D60: .long 0x000D6600  CAL
+;   pool 0x052D64: .long 0x000D660C  CAL
+;   pool 0x052D68: .long 0x000D65D8  CAL
+;   pool 0x052D6C: .long 0x000D65DC  CAL
+;   pool 0x052D70: .long 0x000D65E8  CAL
+;   pool 0x052D74: .long 0x000D65EC  CAL
+;   pool 0x052D78: .long 0x000D65F8  CAL
+;   pool 0x052D7C: .long 0x000D6604  CAL
+;   pool 0x052D80: .long 0x000D6610  CAL
+;   pool 0x052D84: .long 0x000D6618  CAL
+;   pool 0x052D88: .long 0x000D65FC  CAL
+;   pool 0x052D8C: .long 0x000D6608  CAL
+;   pool 0x052D90: .long 0x000D6614  CAL
+;   pool 0x052D94: .long 0x000D661C  CAL
+;   pool 0x052D98: .long 0x000D6248  CAL
+;   pool 0x052D9C: .long 0x000D65D0  CAL
+052DA0: D261  mov.l @(0x052F28),r2          ; = 0x000D65CC CAL
+052DA2: F628  fmov.s @r2,fr6
+052DA4: F6F5  fcmp/gt fr15,fr6
+052DA6: 8B09  bf 0x052DBC
+052DA8: 85B5  mov.w @(10,r11),r0
+052DAA: D560  mov.l @(0x052F2C),r5          ; = 0x000D6248 CAL
+052DAC: 6251  mov.w @r5,r2
+052DAE: 3022  cmp/hs r2,r0
+052DB0: 8B04  bf 0x052DBC
+052DB2: D25F  mov.l @(0x052F30),r2          ; = 0x000D65D4 CAL
+052DB4: F628  fmov.s @r2,fr6
+052DB6: F461  fsub fr6,fr4
+052DB8: E000  mov #0,r0
+052DBA: 81B5  mov.w r0,@(10,r11)
+052DBC: F485  fcmp/gt fr8,fr4
+052DBE: 8901  bt 0x052DC4
+052DC0: A003  bra 0x052DCA
+052DC2: F48C  fmov fr8,fr4
+052DC4: F945  fcmp/gt fr4,fr9
+052DC6: 8902  bt 0x052DCE
+052DC8: F49C  fmov fr9,fr4
+052DCA: A001  bra 0x052DD0
+052DCC: E001  mov #1,r0
+052DCE: E000  mov #0,r0
+052DD0: 80B2  mov.b r0,@(2,r11)
+052DD2: 6043  mov r4,r0
+052DD4: 8801  cmp/eq #1,r0
+052DD6: 8B02  bf 0x052DDE
+052DD8: E0FC  mov #-4,r0
+052DDA: A018  bra 0x052E0E
+052DDC: FB47  fmov.s fr4,@(r0,r11)
+052DDE: F88D  fldi0 fr8
+052DE0: E0FC  mov #-4,r0
+052DE2: FB87  fmov.s fr8,@(r0,r11)
+052DE4: 6043  mov r4,r0
+052DE6: 8802  cmp/eq #2,r0
+052DE8: 8B05  bf 0x052DF6
+052DEA: D452  mov.l @(0x052F34),r4          ; = 0xFFFF3428 RAM
+052DEC: D252  mov.l @(0x052F38),r2          ; = 0x000BDBCC ROM
+052DEE: 420B  jsr @r2                       ; -> 0x0BDBCC
+052DF0: 0009  nop
+052DF2: A00C  bra 0x052E0E
+052DF4: 0009  nop
+052DF6: 8803  cmp/eq #3,r0
+052DF8: 8B05  bf 0x052E06
+052DFA: D450  mov.l @(0x052F3C),r4          ; = 0xFFFF3430 RAM
+052DFC: D24E  mov.l @(0x052F38),r2          ; = 0x000BDBCC ROM
+052DFE: 420B  jsr @r2                       ; -> 0x0BDBCC
+052E00: 0009  nop
+052E02: A004  bra 0x052E0E
+052E04: 0009  nop
+052E06: D44E  mov.l @(0x052F40),r4          ; = 0xFFFF3438 RAM
+052E08: D24B  mov.l @(0x052F38),r2          ; = 0x000BDBCC ROM
+052E0A: 420B  jsr @r2                       ; -> 0x0BDBCC
+052E0C: 0009  nop
+052E0E: E0FC  mov #-4,r0
+052E10: F4B6  fmov.s @(r0,r11),fr4
+052E12: D64B  mov.l @(0x052F40),r6          ; = 0xFFFF3438 RAM
+052E14: E0F0  mov #-16,r0
+052E16: F866  fmov.s @(r0,r6),fr8
+052E18: 60C3  mov r12,r0
+052E1A: 8801  cmp/eq #1,r0
+052E1C: 8F08  bf/s 0x052E30
+052E1E: F480  fadd fr8,fr4
+052E20: 2DD8  tst r13,r13
+052E22: 8B03  bf 0x052E2C
+052E24: E0F8  mov #-8,r0
+052E26: F866  fmov.s @(r0,r6),fr8
+052E28: A002  bra 0x052E30
+052E2A: F480  fadd fr8,fr4
+052E2C: F868  fmov.s @r6,fr8
+052E2E: F480  fadd fr8,fr4
+052E30: D244  mov.l @(0x052F44),r2          ; = 0x000BE56C ROM
+052E32: C745  mova @(0x052F48),r0           ; -> 0x052F48: long 0x43160000 f32 150
+052E34: FF08  fmov.s @r0,fr15
+052E36: F6FC  fmov fr15,fr6
+052E38: C744  mova @(0x052F4C),r0           ; -> 0x052F4C: long 0xC3160000 f32 -150
+052E3A: FE08  fmov.s @r0,fr14
+052E3C: 420B  jsr @r2                       ; -> 0x0BE56C
+052E3E: F5EC  fmov fr14,fr5
+052E40: F40C  fmov fr0,fr4
+052E42: E0F8  mov #-8,r0
+052E44: FB07  fmov.s fr0,@(r0,r11)
+052E46: D23F  mov.l @(0x052F44),r2          ; = 0x000BE56C ROM
+052E48: F6FC  fmov fr15,fr6
+052E4A: 420B  jsr @r2                       ; -> 0x0BE56C
+052E4C: F5EC  fmov fr14,fr5
+052E4E: E0F4  mov #-12,r0
+052E50: FB07  fmov.s fr0,@(r0,r11)
+052E52: FFF9  fmov.s @r15+,fr15
+052E54: FEF9  fmov.s @r15+,fr14
+052E56: 4F26  lds.l @r15+,pr
+052E58: 6EF6  mov.l @r15+,r14
+052E5A: 6DF6  mov.l @r15+,r13
+052E5C: 6CF6  mov.l @r15+,r12
+052E5E: 000B  rts
+052E60: 6BF6  mov.l @r15+,r11
+;   pool 0x052F28: .long 0x000D65CC  CAL
+;   pool 0x052F2C: .long 0x000D6248  CAL
+;   pool 0x052F30: .long 0x000D65D4  CAL
+;   pool 0x052F34: .long 0xFFFF3428  RAM
+;   pool 0x052F38: .long 0x000BDBCC  ROM
+;   pool 0x052F3C: .long 0xFFFF3430  RAM
+;   pool 0x052F40: .long 0xFFFF3438  RAM
+;   pool 0x052F44: .long 0x000BE56C  ROM

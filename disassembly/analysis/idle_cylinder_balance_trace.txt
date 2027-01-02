@@ -31,7 +31,7 @@ They are one system with two outputs.  Yes, there is another learned fuel value,
   3. FUEL, 0x038940, 0x0389C4, 0x038BD2
      Gate [F1]: idle control on, rpm < 900, within 100 of the target, coolant >= 70, load < 0.5.
      Trim [F2]: every ten firings, if all four scatters differ by more than 0.2, the roughest cylinder gets +0.001 and the steadiest -0.001, up
-     to +/-0.03 (3 % of the base fuel factor).  Kept over a restart in [31BC + 8j].
+     to +/-0.03 (3 % of the base fuel factor; once one of the two is there neither moves, item 1132).  Kept over a restart in [31BC + 8j].
      Applied [F3]: only under 900 rpm and load 0.5, in [7B44 + 4j].  It is not in logged FFB, which leaves the per-cylinder terms out.
 
   4. 0x04322A only clears the request bytes of the timing term [80C4], which is dead (item 128) [D1].

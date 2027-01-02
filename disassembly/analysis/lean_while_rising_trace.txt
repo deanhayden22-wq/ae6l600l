@@ -1,0 +1,39 @@
+====================================================================================================================
+HAS THE ENGINE MORE TIMING THAN ITS MAP WHILE LOAD RISES?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 97 row 1229, corrections item 1229)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 6,949 rows with load rising over 50 mph (pedal open 3 s, load 1.0 to 1.5, 2000 to 4000 rpm, 20.18a to 20.19f) held against steady rows of the same log at the same rpm and load: timing, cam, plate, FFB, and the wideband from 0.2 s before to 0.36 s after the row.
+Builds on      : items 709, 909, 927, 935, 1224
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1229): degrees too much at the moment of the knock, if any; percent lean by speed of the rise
+
+NO EXTRA TIMING. BUT THE MIXTURE IS LEAN WHILE LOAD RISES, MORE SO THE FASTER IT RISES.
+  1. TIMING: 0.00 degrees more or less than in steady driving at the same rpm and load, at every speed of the rise. Cam the same in the middle.
+  2. MIXTURE against what the ECU asks for, at the worst moment: load rising 0.02 to 0.05 in 0.28 s 0.8 % lean, 0.05 to 0.1 2.3 %, over 0.1 3.9 % (by log 3.6 to 7.4). About 0.3 s later it is 1 to 2 % rich.
+  3. THE SAME ORDER AS THE KNOCK: 0.3 a minute when steady, 1.9 when load rises by over 0.1 (item 1224). So the lean moment is the best candidate for the cause. NOT PROVEN: rises that knocked were no leaner than rises as fast that did not (item 1224).
+  4. WHY LEAN, inferred: fuel wets the port walls, and the ECU adds only about 2 % for it (item 927). Stock does the same, so this is no fault of the tune.
+
+WHAT TO DO: nothing yet. The number that would fill the gap is 0x0CBE20 (item 927); changing it stays NOT a proposal, because it also acts on every gentle press and holds on longer than the gap. First settle whether these knocks are real (scripts/knock_or_noise.py).
+LIMIT: FFB is what was asked for, not what was injected. The wideband's own delay is not known, so the moment is uncertain by about 0.1 s, the depth is not.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/lean_while_rising.py)
+====================================================================================================================
+    T1 PASS 6949 rising rows with steady ones to compare, from 25 logs
+         load rising 0.02 to 0.05 in 0.28 s, 4269 rows: timing +0.00 (by log +0.00 to +0.00) deg, cam +0.00 (by log +0.00 to +0.50), plate +0.39 (by log +0.00 to +0.39), FFB -0.03 (by log -0.05 to +0.02)
+             wideband leaner than FFB would have it, %: -0.20 s +0.53 (by log -0.75 to +1.68), -0.12 s +0.54 (by log -1.17 to +1.83), +0.00 s +0.81 (by log -1.36 to +2.09), +0.12 s +0.62 (by log -0.63 to +1.58), +0.20 s +0.29 (by log -0.95 to +1.54), +0.28 s +0.17 (by log -0.95 to +0.92), +0.36 s +0.01 (by log -1.23 to +0.76)
+         load rising 0.05 to 0.1 in 0.28 s, 1848 rows: timing +0.00 (by log +0.00 to +0.00) deg, cam +0.00 (by log +0.00 to +1.00), plate +0.78 (by log +0.39 to +1.18), FFB -0.04 (by log -0.11 to +0.15)
+             wideband leaner than FFB would have it, %: -0.20 s +1.39 (by log -0.13 to +2.64), -0.12 s +1.66 (by log +0.58 to +2.75), +0.00 s +2.30 (by log +0.83 to +4.00), +0.12 s +1.40 (by log +0.45 to +2.50), +0.20 s +0.16 (by log -0.22 to +1.54), +0.28 s -0.54 (by log -1.40 to +0.57), +0.36 s -1.11 (by log -2.17 to -0.33)
+         load rising over 0.1 in 0.28 s, 832 rows: timing +0.00 (by log +0.00 to +0.25) deg, cam +0.00 (by log -1.00 to +3.00), plate +1.18 (by log +0.78 to +1.96), FFB -0.02 (by log -0.14 to +0.61)
+             wideband leaner than FFB would have it, %: -0.20 s +3.81 (by log +1.31 to +8.27), -0.12 s +3.93 (by log +2.70 to +8.44), +0.00 s +3.94 (by log +3.55 to +7.40), +0.12 s +2.41 (by log +1.92 to +4.83), +0.20 s +0.34 (by log +0.00 to +3.18), +0.28 s -1.10 (by log -1.54 to -0.17), +0.36 s -1.87 (by log -2.73 to -1.19)
+    T2 PASS timing while load rises less steady: [0.0, 0.0, 0.0]
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

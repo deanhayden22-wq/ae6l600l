@@ -1,0 +1,41 @@
+====================================================================================================================
+THE TUNED AREA READ BLIND, FUNCTIONS OF 30 TO 60 INSTRUCTIONS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 103 row 964, corrections item 1162)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 131 functions, read by three readers who had only the listing and the ROM numbers; then compared with label and trace.  Points marked with a check were run again here; those marked (read) were only read
+Builds on      : items 225, 245, 409, 425, 431, 440
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 964): do the small functions of the tuned area, which hold the gates and delays, do what their labels say?
+
+114 OF 131 AGREE.  Four had a wrong name or sentence, thirteen were thin.  NO NUMBER IN THE TUNE MOVES.
+With this row every function of 30 instructions and more in 0x02E000 to 0x046FFF has been read twice.
+
+WRONG
+  0x045A3E  Named as the window of fine knock learning.  It is that of IAM, the same mix-up as in item 1155.
+  0x03EA62  The byte for the one-shot coil path [7E75] is 1 at 119 C or MORE, not under it [M1].  In normal use it is 0, so that path is off, also on a cold start.
+  0x035DE4  Keeps a counter only.  The learning step on the rear trim [318C] is in 0x0359A4 [M3].
+  0x03E77E  [7E68] follows [2240] only for the first 16 passes, then it is a slow copy of [7E64] [M4].
+
+WORTH KNOWING FOR A LOG
+  0x035218  The rear sensor target [78B8] is 0.70 V; 0.679 V only during the catalyst test [M2].  That test byte stays 0 in the tune (item 356).
+
+THIN, COMPLETED (read, except 0x03EA0C)
+  0x03EA0C  "Last start worked" is cleared only while cranking with the ignition on [M5].
+  0x038C50  It applies the learned idle fuel trims under 900 rpm and load 0.5; its old name said "limit".
+  0x04592E  It clears cells at the stop and keeps nothing; its old name said "save".
+  The others miss side conditions, see the labels.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_small_tuned.py)
+====================================================================================================================
+    M1 PASS [7E75] with the engine stopped, by coolant C: {-10.0: 0, 20.0: 0, 90.0: 0, 118.0: 0, 119.0: 1, 120.0: 1}
+    M2 PASS [78B8] in V after 300 calls, by test byte [7941]: {0: 0.7, 1: 0.679}
+    M3 PASS ([7948], [318C]), before (5, 0.25): {'counting': (6, 0.25), 'trim not allowed': (5, 0.25), 'cleared': (0, 0.25)}
+    M4 PASS [7E68] from 750, [2240] = 700, [7E64] = 800, by pass count: {5: 700.0, 15: 700.0, 16: 751.6, 20: 751.6}
+    M5 PASS bytes [3202], [3203] by (cranking, ignition): {(0, 0): (1, 254), (0, 1): (1, 254), (1, 0): (1, 254), (1, 1): (0, 255)}
+    ALL PASS 5

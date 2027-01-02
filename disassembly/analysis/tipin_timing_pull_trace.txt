@@ -27,6 +27,7 @@ They run a timing pull that damps the shunt when the pedal is pressed.  It is la
     [804C] is engine speed with a lag (each 8 ms it moves 0.2 of the way).  While real speed is over it by 22 rpm (under 3000 rpm) or 50 (from
     3000), the pull is on.  It goes off when speed is no longer over it by about 2 (30 from 3000), after 24 calls at a time, or at the end of
     the window.  So it acts on each quick RISE of speed, and not on a steady or falling one [N1].
+    The second rise in a window pulls about half as much as the first and the third (almost) nothing [read, item 1133].
 
   HOW MUCH [G1 G2]   (corrected 2027-01-01: it is not one figure per gear; the figures of [G1] are the deepest case only)
     [805C] = table x step x coolant factor (0x042506, mechanism in fn_042506_trace.txt).

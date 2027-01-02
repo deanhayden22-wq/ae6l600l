@@ -1,0 +1,39 @@
+====================================================================================================================
+DOES THE CAR KNOCK MORE AT SOME ENGINE SPEEDS THAN OTHERS AT EQUAL LOAD?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 99 row 1246, corrections item 1246)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : All knock steps (FBKC or FLKC) of 20.18a to 20.19f at load 1.0 and more per 250 rpm, against what load and its rise alone give; then the timing taken out by FBKC and FLKC together in every row since 20.18a.
+Builds on      : items 1206, 1217, 1224
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1246): a narrow peak points to noise from a part, a broad one to knock
+
+NO ENGINE SPEED STANDS OUT, AND ALL KNOCK TOGETHER COSTS ALMOST NOTHING.
+  1. BY RPM: 99 steps in 157 minutes. As uneven as seen by chance in 6.8 % of draws; the largest excess, 1750 to 2000 rpm (6 against 2.3), turns up by chance in 22 %. So no sign of a part that rattles at one speed.
+  2. WHAT IT COSTS (row 1247), load 1.0 and more: 0.022 degrees on average; something is taken out 2.0 % of the time; over 3 degrees for 3 s in 29 hours.
+     By load: 1.0 to 1.5 0.017 degrees, 1.5 to 2.0 0.042, over 2.0 0.086 (in 6 minutes only).
+  3. SO NO EDIT AGAINST KNOCK IS WORTH MAKING NOW: taking 1 degree out of the maps would cost about 50 times what knock takes.
+LIMIT: under load 1.0 the ECU does not answer knock (item 1206), so this says nothing about it.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/knock_by_rpm_and_cost.py)
+====================================================================================================================
+         rpm: seen / expected (minutes)
+         1750: 6 / 2.3 (4); 2000: 6 / 5.1 (11); 2250: 3 / 6.9 (14); 2500: 8 / 8.4 (15); 2750: 13 / 12.8 (21); 3000: 22 / 18.8 (30); 3250: 25 / 19.4 (31); 3500: 5 / 13.3 (21); 3750: 2 / 3.5 (4); 4000: 4 / 2.6 (2); 4250: 1 / 2.2 (1); 4500: 0 / 1.5 (1); 4750: 2 / 1.1 (1); 5000: 2 / 0.6 (0); 5250: 0 / 0.3 (0); 5500: 0 / 0.1 (0); 5750: 0 / 0.0 (0); 6000: 0 / 0.0 (0)
+    N1 PASS 99 steps in 157 minutes; as uneven as this by chance: 6.8 %
+    N2 PASS largest excess 1750 to 2000 rpm, 6 against 2.3; a bin standing out as far by chance: 21.6 %
+         load 0 to 0.5: 985 min, 0.000 degrees out on average, any at all 0.0 % of the time
+         load 0.5 to 1: 593 min, 0.002 degrees out on average, any at all 0.1 % of the time
+         load 1 to 1.5: 147 min, 0.017 degrees out on average, any at all 1.5 % of the time
+         load 1.5 to 2: 12 min, 0.042 degrees out on average, any at all 4.0 % of the time
+         load 2 to 4: 6 min, 0.086 degrees out on average, any at all 9.2 % of the time
+    N3 PASS load 1.0 and more together: 0.022 degrees on average, 2.0 % of the time, over 3 degrees 3 s in 29 h
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

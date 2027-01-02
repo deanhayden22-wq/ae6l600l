@@ -380,7 +380,7 @@ LISTING
 ;   pool 0x03D6F0: .long 0x00009E44  ROM
 
 ==== 0x03EA62 ====
-CONTRACT   Engine stopped: spark mode [7E88] = 0, [7E76] = 1, and [7E75] = 1 only under 119 C with 0x0D8A6C at 250 or more.
+CONTRACT   Engine stopped: spark mode [7E88] = 0, [7E76] = 1, and [7E75] = 1 only at 119 C or more (item 1162) with 0x0D8A6C at 250 or more.
 LISTING
 ; function 0x03EA62..0x03EAA8  35 instructions  rom AE5L600L 20g rev 20.19c.bin
 03EA62: 4F22  sts.l pr,@-r15

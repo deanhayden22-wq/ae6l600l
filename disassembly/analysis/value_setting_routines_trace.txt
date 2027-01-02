@@ -1,0 +1,100 @@
+====================================================================================================================
+Item 859 (plan row 659). 150 small routines that set, clear or copy a value.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 77 row 659, corrections item 859)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : each meaning written as a rule and compared with the ROM routine on random inputs,
+                 scripts/trace/emu_value_setting_routines.py (all PASS); fn_dump listings.
+Builds on      : items 111, 400, 808 and 842
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+Each name now says which value is written. The label comment says what is written and when. 52 of them set one kept value back to its start value, and nearly all of those run only when the kept memory was lost, for example after the battery was off. 17 copy a value at start-up, so that the first pass compares it with itself. 22 store a value the scan tool sends. The timing and fuel ones among them had a good description already and only lost the address in their name. None of them holds a number that can be tuned.
+
+====================================================================================================================
+THE 0 CELLS
+====================================================================================================================
+Evidence: a letter and number = the check of that name in the script (OBSERVED).  "bytes" = read from the instructions, not run (OBSERVED in the code).
+"inferred" = the value is observed, the purpose is a conclusion.
+
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+; function 0x05E7B4..0x05E7BA  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E7B4: D258  mov.l @(0x05E918),r2          ; = 0xFFFF8F1E RAM
+05E7B6: 000B  rts
+05E7B8: 2240  mov.b r4,@r2
+;   pool 0x05E918: .long 0xFFFF8F1E  RAM
+
+; function 0x01DEB8..0x01DEC0  4 instructions  rom AE5L600L 20g rev 20.19c.bin
+01DEB8: D46A  mov.l @(0x01E064),r4          ; = 0xFFFF2104 RAM
+01DEBA: D26B  mov.l @(0x01E068),r2          ; = 0x000BDBCC ROM
+01DEBC: 422B  jmp @r2                       ; -> 0x0BDBCC
+01DEBE: F48D  fldi0 fr4
+;   pool 0x01E064: .long 0xFFFF2104  RAM
+;   pool 0x01E068: .long 0x000BDBCC  ROM
+
+; function 0x029BD4..0x029BE4  8 instructions  rom AE5L600L 20g rev 20.19c.bin
+029BD4: 4F22  sts.l pr,@-r15
+029BD6: D253  mov.l @(0x029D24),r2          ; = 0x000BE9A0 ROM
+029BD8: 420B  jsr @r2                       ; -> 0x0BE9A0
+029BDA: E400  mov #0,r4
+029BDC: D252  mov.l @(0x029D28),r2          ; = 0xFFFF2560 RAM
+029BDE: 4F26  lds.l @r15+,pr
+029BE0: 000B  rts
+029BE2: 2201  mov.w r0,@r2
+;   pool 0x029D24: .long 0x000BE9A0  ROM
+;   pool 0x029D28: .long 0xFFFF2560  RAM
+
+; function 0x05CFC8..0x05CFF4  22 instructions  rom AE5L600L 20g rev 20.19c.bin
+05CFC8: 2FC6  mov.l r12,@-r15
+05CFCA: 2FD6  mov.l r13,@-r15
+05CFCC: 2FE6  mov.l r14,@-r15
+05CFCE: 4F22  sts.l pr,@-r15
+05CFD0: DD97  mov.l @(0x05D230),r13         ; = 0x000BE9A0 ROM
+05CFD2: 4D0B  jsr @r13                      ; -> 0x0BE9A0
+05CFD4: E400  mov #0,r4
+05CFD6: DC97  mov.l @(0x05D234),r12         ; = 0xFFFF36B8 RAM
+05CFD8: 2C01  mov.w r0,@r12
+05CFDA: EE80  mov #-128,r14
+05CFDC: 6EEC  extu.b r14,r14
+05CFDE: 4D0B  jsr @r13                      ; -> 0x0BE9A0
+05CFE0: 64E3  mov r14,r4
+05CFE2: 81C1  mov.w r0,@(2,r12)
+05CFE4: 4D0B  jsr @r13                      ; -> 0x0BE9A0
+05CFE6: 64E3  mov r14,r4
+05CFE8: 81C2  mov.w r0,@(4,r12)
+05CFEA: 4F26  lds.l @r15+,pr
+05CFEC: 6EF6  mov.l @r15+,r14
+05CFEE: 6DF6  mov.l @r15+,r13
+05CFF0: 000B  rts
+05CFF2: 6CF6  mov.l @r15+,r12
+;   pool 0x05D230: .long 0x000BE9A0  ROM
+;   pool 0x05D234: .long 0xFFFF36B8  RAM
+
+; function 0x086096..0x0860A4  7 instructions  rom AE5L600L 20g rev 20.19c.bin
+086096: E000  mov #0,r0
+086098: D683  mov.l @(0x0862A8),r6          ; = 0xFFFFA589 RAM
+08609A: 2600  mov.b r0,@r6
+08609C: 8061  mov.b r0,@(1,r6)
+08609E: 8063  mov.b r0,@(3,r6)
+0860A0: 000B  rts
+0860A2: 8064  mov.b r0,@(4,r6)
+;   pool 0x0862A8: .long 0xFFFFA589  RAM
+
+; function 0x07D3EC..0x07D3FC  8 instructions  rom AE5L600L 20g rev 20.19c.bin
+07D3EC: 4F22  sts.l pr,@-r15
+07D3EE: D281  mov.l @(0x07D5F4),r2          ; = 0x000BE9A0 ROM
+07D3F0: 420B  jsr @r2                       ; -> 0x0BE9A0
+07D3F2: E400  mov #0,r4
+07D3F4: D280  mov.l @(0x07D5F8),r2          ; = 0xFFFF2E20 RAM
+07D3F6: 4F26  lds.l @r15+,pr
+07D3F8: 000B  rts
+07D3FA: 2201  mov.w r0,@r2
+;   pool 0x07D5F4: .long 0x000BE9A0  ROM
+;   pool 0x07D5F8: .long 0xFFFF2E20  RAM

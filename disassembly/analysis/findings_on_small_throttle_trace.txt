@@ -1,0 +1,47 @@
+====================================================================================================================
+FINDINGS THAT LEAN ON LOGGED THROTTLE AT SMALL OPENINGS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 77 row 570, corrections item 765)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : a search through docs/corrections.md; no script
+Builds on      : items 475, 628, 752
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 570): which earlier comparisons between summer and winter drives need a second look?
+
+SHORT ANSWER: one needs a note: the idle engine model of item 475 was fitted to winter logs, so its 2 % throttle is the winter state. A tight engine idles at about 4 %. No other conclusion changes.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Every item whose script reads the logged throttle, and what it does with it.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    Checked by search: every item of docs/corrections.md whose script reads the logged throttle, and what it does with it.
+    475 idle engine model          fitted to winter logs: 2.0 % throttle at 3.75 g/s.  A tight engine (May, 21 June to August) has 3.9 to 4.3 %.
+    751, 564, 565                  use that model: "0 g/s more" is the winter state.
+    744, 749, 752, 757             written with the difference known.
+    628 plate against load         plate of 25 points and more (throttle 31 % and up): the shift there is under half a point of throttle.  Stands.
+    490, 495, 499, 501, 560, 678, 727, 728   use throttle only to find a press or a full pedal.  Stand.
+    485, 489, 536                  c and e logs of August to December together: idle and coasting airflow.  The difference (up to 1.4 g/s while coasting) is inside their spread.  Stand.
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: the shift is 2.0 points of throttle at 4 g/s and 0.4 at 27 g/s (item 752). Only work at small openings that mixes summer and winter can be touched.
+- RESULT: item 475 gets a note. Items 628, 490, 495, 499, 501, 560, 678, 727 and 728 use larger openings or only look for a press.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Read, not run again. Items before 440 were searched only by the name of their script.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

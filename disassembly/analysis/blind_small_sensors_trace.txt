@@ -1,0 +1,39 @@
+====================================================================================================================
+THE SMALL SENSOR AND OUTPUT FUNCTIONS READ BLIND
+====================================================================================================================
+Date           : 2027-01-02 (Batch 102 row 963, corrections item 1161)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 52 functions, read by two readers who had only the listing and the ROM numbers; then compared with label and trace.  Points marked with a check were run again here; those marked (read) were only read
+Builds on      : items 234, 237, 266, 318, 319, 415
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 963): do the small sensor and output functions do what their labels say?
+
+42 OF 52 AGREE.  Two had a wrong sentence, eight were thin.  No number in the tune moves.
+
+WORTH KNOWING FOR A LOG
+  0x025B28, 0x0258DE  OUTSIDE AIR ESTIMATE, f32 0xFFFF2270.  Item 237 said it should read near the weather.  It falls at once, but it climbs very slowly:
+            in 100 calls (102 s) 0 C at 15 g/s, 0.24 at 20, 0.49 at 30, 0.73 from 60 g/s on [N3].
+            Before it may climb at all, the standing time must be driven off at 40 km/h or more.  Between 10 and 40 km/h nothing counts [N2].
+            So after a cold night or in town it can stay well below the real temperature.  It only serves the 35 C limit of a fan rule.
+
+WRONG
+  0x05CA42  The wake-up timer is reset when it is about to run out (2 counts left or fewer) or has run past, not when it is far off [N1].
+  0x059348  These 43 registers are the input and output ports, not timers [N4].
+
+THIN, COMPLETED (read)
+  0x023B18  The byte for a stumbled start also goes back to 0 when one of its fault codes comes.
+  0x02423E  The coldest temperature is stored at the stop; the 60 s over 50 km/h only allow it.
+  0x0596F8, 0x05CE9C, 0x05BB38, 0x05B158: side conditions, see the labels.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_small_sensors.py)
+====================================================================================================================
+    N1 PASS timer set to 60 minutes: reset or not, by minutes counted: {0: 0, 30: 0, 57: 0, 58: 1, 60: 1, 61: 1, 500: 1}
+    N2 PASS [691C] from 1000 after 100 calls of 64 ms, by km/h: {0.0: 1024, 10.0: 1000, 39.9: 1000, 40.0: 900, 99.0: 900, 100.0: 800}
+    N3 PASS rise of [2270] in C after 100 calls of 1.024 s, by air flow g/s: {10.0: 0.0, 15.0: 0.0, 20.0: 0.24, 30.0: 0.49, 60.0: 0.73, 100.0: 0.73}
+    N4 PASS 43 words from 0xFFFFF720 to 0xFFFFF778; not 0: 0xF738 = 0xFFFF8000, 0xF730 = 0xFFFF8000, 0xF740 = 0x0100, 0xF74A = 0xFFFF8000, 0xF770 = 0x3F00, 0xF758 = 0x0050
+    ALL PASS 4

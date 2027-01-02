@@ -1,0 +1,189 @@
+====================================================================================================================
+HOW FAST MAY THE PEDAL GO DOWN?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 69 row 503, corrections item 699)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/press_speed.py (2 files, 56 presses each; a list, no pass/fail checks)
+Builds on      : items 121, 224, 501, 629
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 503): is there a pedal speed that avoids tip-in fuel and the tip-in timing pull?
+
+SHORT ANSWER: the timing pull does not depend on pedal speed but on where the pedal starts. From a closed pedal it comes with slow presses as well. From 10 % pedal it never comes. Tip-in fuel is largest with a press of 0.7 to 1 s and goes away only with small, slow ones.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+3rd gear, from 2300 and 3200 rpm, from coasting or from 10 % pedal, to 30 or 65 %, in 0.1 to 3 s. The engine speed swings a little in the same way in every press, as in the logs; without swings there is no pull at all.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+    20.19e, 2300 rpm, coasting to 30 % pedal in
+       0.1 s: plate  255 %/s at most; tip-in  5 pulses,  4462 us together; timing pull -15.4, lowest timing   5.1
+       0.2 s: plate  153 %/s at most; tip-in  5 pulses,  4251 us together; timing pull -16.9, lowest timing   4.6
+       0.4 s: plate   88 %/s at most; tip-in 10 pulses,  7222 us together; timing pull -20.2, lowest timing   0.3
+       0.7 s: plate   52 %/s at most; tip-in 10 pulses,  6633 us together; timing pull -22.1, lowest timing  -0.8
+       1.0 s: plate   45 %/s at most; tip-in  2 pulses,  1389 us together; timing pull -22.4, lowest timing  -1.3
+       1.5 s: plate   38 %/s at most; tip-in  2 pulses,  1463 us together; timing pull -23.5, lowest timing  -2.3
+       3.0 s: plate   33 %/s at most; tip-in  0 pulses,     0 us together; timing pull -23.4, lowest timing  -2.2
+
+    20.19e, 2300 rpm, coasting to 65 % pedal in
+       0.1 s: plate 1483 %/s at most; tip-in  5 pulses,  4539 us together; timing pull -15.3, lowest timing   5.2
+       0.2 s: plate  966 %/s at most; tip-in  5 pulses,  4499 us together; timing pull -15.2, lowest timing   5.2
+       0.4 s: plate  943 %/s at most; tip-in 10 pulses,  8546 us together; timing pull -16.4, lowest timing   5.6
+       0.7 s: plate  864 %/s at most; tip-in 15 pulses, 11758 us together; timing pull -19.2, lowest timing   1.3
+       1.0 s: plate  463 %/s at most; tip-in 17 pulses, 11815 us together; timing pull -19.8, lowest timing   1.7
+       1.5 s: plate  717 %/s at most; tip-in 15 pulses, 10674 us together; timing pull -22.0, lowest timing  -0.7
+       3.0 s: plate  575 %/s at most; tip-in  7 pulses,  7577 us together; timing pull -23.2, lowest timing  -1.9
+
+    20.19e, 2300 rpm, 10 % to 30 % pedal in
+       0.1 s: plate  256 %/s at most; tip-in  5 pulses,  4069 us together; timing pull   0.0, lowest timing  17.0
+       0.2 s: plate  126 %/s at most; tip-in  5 pulses,  3706 us together; timing pull   0.0, lowest timing  16.9
+       0.4 s: plate   65 %/s at most; tip-in  6 pulses,  3784 us together; timing pull   0.0, lowest timing  16.9
+       0.7 s: plate   46 %/s at most; tip-in  2 pulses,  1262 us together; timing pull   0.0, lowest timing  16.9
+       1.0 s: plate   40 %/s at most; tip-in  0 pulses,     0 us together; timing pull   0.0, lowest timing  17.0
+       1.5 s: plate   34 %/s at most; tip-in  0 pulses,     0 us together; timing pull   0.0, lowest timing  17.2
+       3.0 s: plate   22 %/s at most; tip-in  0 pulses,     0 us together; timing pull   0.0, lowest timing  17.6
+
+    20.19e, 2300 rpm, 10 % to 65 % pedal in
+       0.1 s: plate 1338 %/s at most; tip-in  5 pulses,  4174 us together; timing pull   0.0, lowest timing  15.7
+       0.2 s: plate  923 %/s at most; tip-in  5 pulses,  4093 us together; timing pull   0.0, lowest timing  15.7
+       0.4 s: plate  901 %/s at most; tip-in 10 pulses,  8119 us together; timing pull   0.0, lowest timing  15.6
+       0.7 s: plate  800 %/s at most; tip-in 15 pulses, 10726 us together; timing pull   0.0, lowest timing  15.7
+       1.0 s: plate  753 %/s at most; tip-in 12 pulses,  8293 us together; timing pull   0.0, lowest timing  15.9
+       1.5 s: plate  719 %/s at most; tip-in  8 pulses,  5849 us together; timing pull   0.0, lowest timing  16.2
+       3.0 s: plate  394 %/s at most; tip-in  6 pulses,  6289 us together; timing pull   0.0, lowest timing  17.0
+
+    20.19e, 3200 rpm, coasting to 30 % pedal in
+       0.1 s: plate  272 %/s at most; tip-in  5 pulses,  5371 us together; timing pull   0.0, lowest timing  19.1
+       0.2 s: plate  191 %/s at most; tip-in  5 pulses,  5112 us together; timing pull   0.0, lowest timing  19.1
+       0.4 s: plate   90 %/s at most; tip-in 10 pulses,  8395 us together; timing pull   0.0, lowest timing  19.2
+       0.7 s: plate   57 %/s at most; tip-in 10 pulses,  7912 us together; timing pull -21.2, lowest timing   0.3
+       1.0 s: plate   50 %/s at most; tip-in  2 pulses,  1707 us together; timing pull   0.0, lowest timing  19.4
+       1.5 s: plate   39 %/s at most; tip-in  2 pulses,  1640 us together; timing pull   0.0, lowest timing  19.6
+       3.0 s: plate   21 %/s at most; tip-in  0 pulses,     0 us together; timing pull -23.6, lowest timing  -3.0
+
+    20.19e, 3200 rpm, coasting to 65 % pedal in
+       0.1 s: plate 1430 %/s at most; tip-in  5 pulses,  5428 us together; timing pull   0.0, lowest timing  18.1
+       0.2 s: plate  850 %/s at most; tip-in  5 pulses,  5400 us together; timing pull   0.0, lowest timing  18.0
+       0.4 s: plate  829 %/s at most; tip-in 10 pulses,  9092 us together; timing pull   0.0, lowest timing  17.9
+       0.7 s: plate  755 %/s at most; tip-in 15 pulses, 13248 us together; timing pull   0.0, lowest timing  17.8
+       1.0 s: plate  398 %/s at most; tip-in 20 pulses, 15808 us together; timing pull   0.0, lowest timing  17.9
+       1.5 s: plate  637 %/s at most; tip-in 14 pulses, 11561 us together; timing pull -21.2, lowest timing   0.4
+       3.0 s: plate  495 %/s at most; tip-in  6 pulses,  6580 us together; timing pull   0.0, lowest timing  19.2
+
+    20.19e, 3200 rpm, 10 % to 30 % pedal in
+       0.1 s: plate  287 %/s at most; tip-in  5 pulses,  4367 us together; timing pull   0.0, lowest timing  19.1
+       0.2 s: plate  117 %/s at most; tip-in  5 pulses,  4073 us together; timing pull   0.0, lowest timing  19.1
+       0.4 s: plate   79 %/s at most; tip-in  5 pulses,  3925 us together; timing pull   0.0, lowest timing  19.2
+       0.7 s: plate   55 %/s at most; tip-in  2 pulses,  1662 us together; timing pull   0.0, lowest timing  19.2
+       1.0 s: plate   45 %/s at most; tip-in  2 pulses,  1608 us together; timing pull   0.0, lowest timing  19.3
+       1.5 s: plate   35 %/s at most; tip-in  1 pulses,   808 us together; timing pull   0.0, lowest timing  19.4
+       3.0 s: plate   14 %/s at most; tip-in  0 pulses,     0 us together; timing pull   0.0, lowest timing  19.5
+
+    20.19e, 3200 rpm, 10 % to 65 % pedal in
+       0.1 s: plate 1321 %/s at most; tip-in  5 pulses,  4337 us together; timing pull   0.0, lowest timing  17.9
+       0.2 s: plate  801 %/s at most; tip-in  5 pulses,  4384 us together; timing pull   0.0, lowest timing  17.9
+       0.4 s: plate  782 %/s at most; tip-in 10 pulses,  8318 us together; timing pull   0.0, lowest timing  17.8
+       0.7 s: plate  700 %/s at most; tip-in 15 pulses, 11974 us together; timing pull   0.0, lowest timing  17.7
+       1.0 s: plate  664 %/s at most; tip-in 15 pulses, 11651 us together; timing pull   0.0, lowest timing  17.8
+       1.5 s: plate  640 %/s at most; tip-in  8 pulses,  6664 us together; timing pull   0.0, lowest timing  18.2
+       3.0 s: plate  317 %/s at most; tip-in  7 pulses,  7414 us together; timing pull   0.0, lowest timing  19.1
+
+    20.19g, 2300 rpm, coasting to 30 % pedal in
+       0.1 s: plate  298 %/s at most; tip-in  5 pulses,  4462 us together; timing pull  -7.7, lowest timing  12.8
+       0.2 s: plate  174 %/s at most; tip-in  5 pulses,  4251 us together; timing pull  -8.4, lowest timing  12.6
+       0.4 s: plate  102 %/s at most; tip-in 10 pulses,  7222 us together; timing pull -10.1, lowest timing  10.4
+       0.7 s: plate   70 %/s at most; tip-in 10 pulses,  6680 us together; timing pull -11.1, lowest timing  10.3
+       1.0 s: plate   54 %/s at most; tip-in  4 pulses,  2861 us together; timing pull -11.2, lowest timing   9.9
+       1.5 s: plate   46 %/s at most; tip-in  2 pulses,  1504 us together; timing pull -11.8, lowest timing   9.5
+       3.0 s: plate   34 %/s at most; tip-in  0 pulses,     0 us together; timing pull -11.7, lowest timing   9.6
+
+    20.19g, 2300 rpm, coasting to 65 % pedal in
+       0.1 s: plate 1483 %/s at most; tip-in  5 pulses,  4539 us together; timing pull  -7.6, lowest timing  12.8
+       0.2 s: plate  898 %/s at most; tip-in  5 pulses,  4499 us together; timing pull  -7.6, lowest timing  12.9
+       0.4 s: plate  869 %/s at most; tip-in 10 pulses,  8562 us together; timing pull  -8.2, lowest timing  13.2
+       0.7 s: plate  768 %/s at most; tip-in 15 pulses, 12153 us together; timing pull  -9.6, lowest timing  10.9
+       1.0 s: plate  375 %/s at most; tip-in 20 pulses, 13937 us together; timing pull  -9.9, lowest timing  11.6
+       1.5 s: plate  608 %/s at most; tip-in 15 pulses, 10367 us together; timing pull -11.0, lowest timing  10.3
+       3.0 s: plate  567 %/s at most; tip-in  8 pulses,  7344 us together; timing pull -11.6, lowest timing   9.7
+
+    20.19g, 2300 rpm, 10 % to 30 % pedal in
+       0.1 s: plate  293 %/s at most; tip-in  5 pulses,  4069 us together; timing pull   0.0, lowest timing  17.2
+       0.2 s: plate  126 %/s at most; tip-in  5 pulses,  3706 us together; timing pull   0.0, lowest timing  17.2
+       0.4 s: plate   81 %/s at most; tip-in 10 pulses,  6550 us together; timing pull   0.0, lowest timing  17.0
+       0.7 s: plate   58 %/s at most; tip-in  3 pulses,  1979 us together; timing pull   0.0, lowest timing  17.0
+       1.0 s: plate   50 %/s at most; tip-in  3 pulses,  1947 us together; timing pull   0.0, lowest timing  17.1
+       1.5 s: plate   44 %/s at most; tip-in  0 pulses,     0 us together; timing pull   0.0, lowest timing  17.3
+       3.0 s: plate   23 %/s at most; tip-in  0 pulses,     0 us together; timing pull   0.0, lowest timing  17.9
+
+    20.19g, 2300 rpm, 10 % to 65 % pedal in
+       0.1 s: plate 1338 %/s at most; tip-in  5 pulses,  4174 us together; timing pull   0.0, lowest timing  15.8
+       0.2 s: plate  839 %/s at most; tip-in  5 pulses,  4093 us together; timing pull   0.0, lowest timing  15.7
+       0.4 s: plate  812 %/s at most; tip-in 10 pulses,  8140 us together; timing pull   0.0, lowest timing  15.6
+       0.7 s: plate  684 %/s at most; tip-in 15 pulses, 11236 us together; timing pull   0.0, lowest timing  15.6
+       1.0 s: plate  627 %/s at most; tip-in 15 pulses, 10609 us together; timing pull   0.0, lowest timing  15.9
+       1.5 s: plate  614 %/s at most; tip-in 10 pulses,  7644 us together; timing pull   0.0, lowest timing  16.5
+       3.0 s: plate  392 %/s at most; tip-in  8 pulses,  7132 us together; timing pull   0.0, lowest timing  17.1
+
+    20.19g, 3200 rpm, coasting to 30 % pedal in
+       0.1 s: plate  283 %/s at most; tip-in  5 pulses,  5371 us together; timing pull   0.0, lowest timing  19.1
+       0.2 s: plate  202 %/s at most; tip-in  5 pulses,  5112 us together; timing pull   0.0, lowest timing  19.1
+       0.4 s: plate   93 %/s at most; tip-in 10 pulses,  8395 us together; timing pull   0.0, lowest timing  19.2
+       0.7 s: plate   59 %/s at most; tip-in 10 pulses,  7914 us together; timing pull -10.6, lowest timing  10.9
+       1.0 s: plate   50 %/s at most; tip-in  2 pulses,  1707 us together; timing pull   0.0, lowest timing  19.5
+       1.5 s: plate   39 %/s at most; tip-in  2 pulses,  1640 us together; timing pull   0.0, lowest timing  19.6
+       3.0 s: plate   21 %/s at most; tip-in  0 pulses,     0 us together; timing pull -11.8, lowest timing   8.7
+
+    20.19g, 3200 rpm, coasting to 65 % pedal in
+       0.1 s: plate 1430 %/s at most; tip-in  5 pulses,  5428 us together; timing pull   0.0, lowest timing  18.6
+       0.2 s: plate  824 %/s at most; tip-in  5 pulses,  5400 us together; timing pull   0.0, lowest timing  18.6
+       0.4 s: plate  803 %/s at most; tip-in 10 pulses,  9082 us together; timing pull   0.0, lowest timing  18.6
+       0.7 s: plate  754 %/s at most; tip-in 15 pulses, 13216 us together; timing pull   0.0, lowest timing  18.7
+       1.0 s: plate  398 %/s at most; tip-in 19 pulses, 15024 us together; timing pull   0.0, lowest timing  19.0
+       1.5 s: plate  637 %/s at most; tip-in 14 pulses, 11562 us together; timing pull -10.6, lowest timing  11.0
+       3.0 s: plate  495 %/s at most; tip-in  6 pulses,  6580 us together; timing pull   0.0, lowest timing  19.6
+
+    20.19g, 3200 rpm, 10 % to 30 % pedal in
+       0.1 s: plate  302 %/s at most; tip-in  5 pulses,  4367 us together; timing pull   0.0, lowest timing  19.1
+       0.2 s: plate  121 %/s at most; tip-in  5 pulses,  4073 us together; timing pull   0.0, lowest timing  19.2
+       0.4 s: plate   82 %/s at most; tip-in  5 pulses,  3925 us together; timing pull   0.0, lowest timing  19.2
+       0.7 s: plate   56 %/s at most; tip-in  2 pulses,  1680 us together; timing pull   0.0, lowest timing  19.3
+       1.0 s: plate   45 %/s at most; tip-in  2 pulses,  1609 us together; timing pull   0.0, lowest timing  19.4
+       1.5 s: plate   35 %/s at most; tip-in  1 pulses,   808 us together; timing pull   0.0, lowest timing  19.4
+       3.0 s: plate   14 %/s at most; tip-in  0 pulses,     0 us together; timing pull   0.0, lowest timing  19.6
+
+    20.19g, 3200 rpm, 10 % to 65 % pedal in
+       0.1 s: plate 1321 %/s at most; tip-in  5 pulses,  4337 us together; timing pull   0.0, lowest timing  18.5
+       0.2 s: plate  770 %/s at most; tip-in  5 pulses,  4384 us together; timing pull   0.0, lowest timing  18.5
+       0.4 s: plate  751 %/s at most; tip-in 10 pulses,  8278 us together; timing pull   0.0, lowest timing  18.5
+       0.7 s: plate  695 %/s at most; tip-in 15 pulses, 11923 us together; timing pull   0.0, lowest timing  18.5
+       1.0 s: plate  664 %/s at most; tip-in 14 pulses, 10994 us together; timing pull   0.0, lowest timing  19.0
+       1.5 s: plate  640 %/s at most; tip-in  8 pulses,  6693 us together; timing pull   0.0, lowest timing  19.2
+       3.0 s: plate  317 %/s at most; tip-in  7 pulses,  7415 us together; timing pull   0.0, lowest timing  19.4
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, 20.19e, 2300 rpm from coasting: pull -15 to -24 degrees at every pedal speed, lowest timing 5 to -2.
+- OBSERVED, 20.19g: -8 to -12 degrees, lowest timing 10 to 13.
+- OBSERVED: from 3200 rpm the pull comes in 3 of 14 presses. The limit there is 50 rpm over the lagged speed, and the swings just reach it.
+- OBSERVED: from 10 % pedal no pull in any of the presses.
+- OBSERVED, tip-in fuel together, 2300 rpm, coasting to 65 %: 4.5 ms in 0.1 s, 11.8 ms in 0.7 and 1.0 s, 7.6 ms in 3 s. A quick press has 5 pulses, a slower one up to 20, because pulses come as long as the plate moves.
+- OBSERVED: 10 to 30 % in 1.5 s or more at 2300 rpm: no tip-in fuel.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The swings are the same for a slow and a quick press here. On the road a gentle press shakes the driveline less, so the pull will be rarer then.
+- Load follows the plate by a table and a lag, not by a model of the intake.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

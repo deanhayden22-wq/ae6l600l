@@ -14,6 +14,7 @@ class Start(Idle):
         s.hold(0x6552,1,0); s.hold(0x653C,4,bits(1.)); s.hold(0x9709,1,0)
     def go(s,ms,each=None):
         def f(c,t):
+            t-=s.t0   # seconds from the end of cranking
             x=s.ect+.00024*t
             if t%100==0:
                 for a in(0x6350,0x4144): s.hold(a,4,bits(x))

@@ -16,7 +16,7 @@ THE QUESTION (row 52): what are the kept values, and can a bad one switch the Cr
   1. WHAT THEY ARE.  The sensor reading of each tumble valve when closed ([21AC], [21B4]) and when open ([21BC], [21C4]).
      0x0209DC (every 64 ms) makes the position from them: (reading - closed) / (open - closed) x 100 = [6458], [645C] [A1].
      Start values 39.9 and 88.6.  The first full close and open teaches the real ends [A2].  No learning at under 10 V or with a valve fault [A3].
-     Each key-on backs the ends off by 1.7 and 9.2 so that they are learned again [B1].
+     A key-on after new learning (marks [21CE], [21D0], item 1154) backs the ends off by 1.7 and 9.2 so that they are learned again [B1].
 
   2. THE CRUISE MAPS DO NOT DEPEND ON THEM.  The map switch follows the command [90BE], not the position (item 222).  A bad learned value, a dead
      sensor or a removed valve cannot switch the maps.
@@ -30,7 +30,7 @@ THE QUESTION (row 52): what are the kept values, and can a bad one switch the Cr
      So an edit to one plane of the Tau tables may be an edit to a plane the car never uses.
 
   4. WITHOUT WORKING VALVES the plane depends on what the sensor wires do [C1]:
-       reading 0 (unplugged, low)      always "closed"     -> third plane, closed falling tables
+       reading 0 (unplugged, low)      always "closed" until a code is stored, then the last command counts (item 1139)     -> third plane, closed falling tables
        reading very high               always "open"       -> first two planes, open falling tables
        a middle reading (60)           neither, 41 %       -> treated as open
 

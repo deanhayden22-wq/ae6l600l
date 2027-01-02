@@ -1,0 +1,1810 @@
+====================================================================================================================
+Item 851 (plan row 651). 145 ROM labels named after a quantity: 124 table scales and 21 tables.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 76 row 651, corrections item 851)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : each meaning written as a rule and compared with the ROM routine on random inputs,
+                 scripts/trace/emu_table_scale_labels.py (all PASS); fn_dump listings.
+Builds on      : items 121, 153, 369, 370 and 433 to 435
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+All 124 scales carry the right quantity, but dozens had the same name, so a name did not say which table it was. Each now names its table or tables and the RAM cell that reaches it. The other 21 are not scales: they are the numbers of a table and keep their name. Three tables are never read, so changing their scales does nothing.
+
+====================================================================================================================
+THE 145 LABELS
+====================================================================================================================
+Evidence: a letter and number = the check of that name in the script (OBSERVED).  "bytes" = read from the instructions, not run (OBSERVED in the code).
+"inferred" = the value is observed, the purpose is a conclusion.
+
+  [0AAE20]  table cal_Engine_Load_Limit_B_Maximum_RPM_Multiplier
+          Numbers of the definition table "Engine Load Limit B Maximum (RPM) - Multiplier".  [A3]
+  [0C0C08]  table cal_Target_Boost_Compensation_1st_Gear_Speed_Disable
+          Numbers of the definition table "Target Boost Compensation (1st Gear) Speed Disable".  [A3]
+  [0C0C0C]  table cal_Target_Boost_Compensation_1st_Gear
+          Numbers of the definition table "Target Boost Compensation (1st Gear)".  [A3]
+  [0C0C14]  scale axis_coolant_of_2_tables_target_boost_comp_ect
+          Scale for Coolant Temperature (16 points) of "Target Boost Compensation (ECT)"; Initial/Max Wastegate Duty Compensation (ECT). Input: coolant_temp [6350].  [A1 A2 B1]
+  [0C0C54]  scale axis_intake_air_of_4_tables_initial_max_wastegate_duty_comp_iat
+          Scale for Intake Temperature (16 points) of "Initial/Max Wastegate Duty Compensation (IAT)"; TD Proportional Compensation (IAT); TD Integral Positive Compensation (IAT); TD Integral Negative Compensation (IAT). Input: intake_air_temp [6364].  [A1 A2 B1]
+  [0C0CF4]  table cal_Target_Boost_Compensation_ECT
+          Numbers of the definition table "Target Boost Compensation (ECT)".  [A3]
+  [0C0D04]  scale axis_boost_error_of_turbo_dynamics_proportional
+          Scale for Boost Error (9 points) of "Turbo Dynamics Proportional". Input: boost_error [5CA0].  [A1 A2 B1]
+  [0C0D3C]  scale axis_boost_error_of_turbo_dynamics_integral_negative
+          Scale for Boost Error (9 points) of "Turbo Dynamics Integral Negative". Input: boost_error [5CA0].  [A1 A2 B1]
+  [0C0D74]  scale axis_boost_error_of_turbo_dynamics_integral_positive
+          Scale for Boost Error (9 points) of "Turbo Dynamics Integral Positive". Input: boost_error [5CA0].  [A1 A2 B1]
+  [0C0E24]  scale axis_intake_air_of_target_boost_comp_iat
+          Scale for Intake Temperature (6 points) of "Target Boost Compensation (IAT)_". Input: intake_air_temp [6364].  [A1 A2 B1]
+  [0C0E3C]  table cal_Target_Boost_Compensation_IAT
+          Numbers of the definition table "Target Boost Compensation (IAT)_".  [A3]
+  [0C0E6C]  scale axis_rpm_of_initial_max_wastegate_duty_comp_atm_pressure
+          Scale for Engine Speed (4 points) of "Initial/Max Wastegate Duty Compensation (Atm. Pressure)". Input: rpm [6624].  [A1 A2 B1]
+  [0C0EAC]  scale axis_rpm_of_target_boost_comp_atm_pressure
+          Scale for Engine Speed (6 points) of "Target Boost Compensation (Atm. Pressure)_". Input: rpm [6624].  [A1 A2 B1]
+  [0C0EC4]  table cal_Target_Boost_Compensation_Atm_Pressure
+          Numbers of the definition table "Target Boost Compensation (Atm. Pressure)_".  [A3]
+  [0C0F24]  scale axis_rpm_of_max_wastegate_duty
+          Scale for Engine Speed (13 points) of "Max Wastegate Duty_". Input: rpm [6624].  [A1 A2 B1]
+  [0C111C]  scale axis_rpm_of_initial_wastegate_duty
+          Scale for Engine Speed (13 points) of "Initial Wastegate Duty_". Input: rpm [6624].  [A1 A2 B1]
+  [0C1304]  scale axis_rpm_of_target_boost
+          Scale for Engine Speed (15 points) of "Target Boost_". Input: rpm [6624].  [A1 A2 B1]
+  [0C1780]  scale axis_load_of_calculated_engine_torque_a
+          Scale for Engine Load (16 points) of "Calculated Engine Torque A". Input: engine_load [63F8].  [A1 A2 B1]
+  [0C17C0]  scale axis_rpm_of_calculated_engine_torque_a
+          Scale for Engine Speed (16 points) of "Calculated Engine Torque A". Input: rpm [6624].  [A1 A2 B1]
+  [0C1A00]  scale axis_load_of_calculated_engine_torque_b
+          Scale for Engine Load (16 points) of "Calculated Engine Torque B". Input: engine_load [63F8].  [A1 A2 B1]
+  [0C1A40]  scale axis_rpm_of_calculated_engine_torque_b
+          Scale for Engine Speed (16 points) of "Calculated Engine Torque B". Input: rpm [6624].  [A1 A2 B1]
+  [0C1C80]  scale axis_load_of_calculated_engine_torque_c
+          Scale for Engine Load (16 points) of "Calculated Engine Torque C". Input: engine_load [63F8].  [A1 A2 B1]
+  [0C1CC0]  scale axis_rpm_of_calculated_engine_torque_c
+          Scale for Engine Speed (16 points) of "Calculated Engine Torque C". Input: rpm [6624].  [A1 A2 B1]
+  [0C1F00]  scale axis_load_of_calculated_engine_torque_d
+          Scale for Engine Load (16 points) of "Calculated Engine Torque D". Input: engine_load [63F8].  [A1 A2 B1]
+  [0C1F40]  scale axis_rpm_of_calculated_engine_torque_d
+          Scale for Engine Speed (16 points) of "Calculated Engine Torque D". Input: rpm [6624].  [A1 A2 B1]
+  [0C3474]  table cal_Gear_Determination_Thresholds_A
+          Numbers of the definition table "Gear Determination Thresholds A".  [A3]
+  [0C3488]  table cal_Gear_Determination_Thresholds_B
+          Numbers of the definition table "Gear Determination Thresholds B".  [A3]
+  [0C349C]  table cal_Gear_Determination_Thresholds_C
+          Numbers of the definition table "Gear Determination Thresholds C".  [A3]
+  [0C3600]  scale axis_rpm_of_engine_load_limit_b_maximum_rpm
+          Scale for Engine Speed (2 points) of "Engine Load Limit B Maximum (RPM)". Input: rpm [6624].  [A1 A2 B1]
+  [0C3B7C]  scale axis_intake_air_of_maf_comp_iat
+          Scale for Intake Temperature (5 points) of "MAF Compensation (IAT)". Input: intake_air_temp [6364].  [A1 A2 B1]
+  [0C3B90]  scale axis_airflow_of_maf_comp_iat
+          Scale for Mass Airflow (8 points) of "MAF Compensation (IAT)". Input: maf_window_max [6420].  [A1 A2 B1]
+  [0C3BB0]  table cal_MAF_Compensation_IAT
+          Numbers of the definition table "MAF Compensation (IAT)".  [A3]
+  [0C3BD8]  scale axis_manifold_pressure_of_engine_load_comp_cruise_mp
+          Scale for Manifold Pressure (11 points) of "Engine Load Compensation Cruise (MP)". Input: manifold_pressure [620C].  [A1 A2 B1]
+  [0C3C04]  scale axis_rpm_of_engine_load_comp_cruise_mp
+          Scale for Engine Speed (14 points) of "Engine Load Compensation Cruise (MP)". Input: rpm [6624].  [A1 A2 B1]
+  [0C3C3C]  table cal_Engine_Load_Compensation_Cruise_MP
+          Numbers of the definition table "Engine Load Compensation Cruise (MP)".  [A3]
+  [0C3CD8]  scale axis_manifold_pressure_of_engine_load_comp_non_cruise_mp
+          Scale for Manifold Pressure (11 points) of "Engine Load Compensation Non-Cruise (MP)". Input: manifold_pressure [620C].  [A1 A2 B1]
+  [0C3D04]  scale axis_rpm_of_engine_load_comp_non_cruise_mp
+          Scale for Engine Speed (14 points) of "Engine Load Compensation Non-Cruise (MP)". Input: rpm [6624].  [A1 A2 B1]
+  [0C3D3C]  table cal_Engine_Load_Compensation_Non_Cruise_MP
+          Numbers of the definition table "Engine Load Compensation Non-Cruise (MP)".  [A3]
+  [0CC840]  scale axis_manifold_pressure_of_cranking_fuel_ipw_comp_map
+          Scale for Manifold Pressure (10 points) of "Cranking Fuel IPW Compensation (MAP)". Input: manifold_pressure [620C].  [A1 A2 B1]
+  [0CC874]  scale axis_pedal_of_cranking_fuel_ipw_comp_accelerator
+          Scale for Accelerator Pedal Angle (10 points) of "Cranking Fuel IPW Compensation (Accelerator)". Input: accel_pedal [64D8].  [A1 A2 B1]
+  [0CC8A8]  scale axis_intake_air_of_cranking_fuel_ipw_comp_iat
+          Scale for Intake Temperature (5 points) of "Cranking Fuel IPW Compensation (IAT)". Input: intake_air_temp [6364].  [A1 A2 B1]
+  [0CCD38]  scale axis_rpm_of_cl_to_ol_transition_with_delay_throttle
+          Scale for Engine Speed (16 points) of "CL to OL Transition with Delay (Throttle)". Input: rpm [6624].  [A1 A2 B1]
+  [0CCD88]  scale axis_plate_of_minimum_primary_open_loop_enrichment_throttle
+          Scale for Throttle Plate Opening Angle (6 points) of "Minimum Primary Open Loop Enrichment (Throttle)". Input: throttle_plate_angle [62DC].  [A1 A2 B1]
+  [0CCDA8]  scale axis_pedal_of_minimum_primary_open_loop_enrichment_accelerator
+          Scale for Accelerator Pedal Angle (6 points) of "Minimum Primary Open Loop Enrichment (Accelerator)". Input: accel_pedal [64D8].  [A1 A2 B1]
+  [0CD128]  scale axis_boost_error_of_tip_in_enrichment_comp_boost_error
+          Scale for Boost Error (9 points) of "Tip-in Enrichment Compensation (Boost Error)". Input: target boost [5CA8] or outside pressure, the larger, minus manifold pressure [620C].  [A1 A2 B1]
+  [0CE5B8]  scale axis_rpm_of_cl_to_ol_transition_with_delay_base_pulse_width
+          Scale for Engine Speed (16 points) of "CL to OL Transition with Delay (Base Pulse Width)". Input: rpm [6624].  [A1 A2 B1]
+  [0CE618]  scale axis_airflow_of_cl_to_ol_transition_counter_step_value_maf
+          Scale for Mass Airflow (10 points) of "CL to OL Transition Counter Step Value (MAF)". Input: mass_airflow_gps [63C4].  [A1 A2 B1]
+  [0CED74]  scale axis_plate_change_of_throttle_tip_in_enrichment_b
+          Scale for Throttle Angle Change (18 points) of "Throttle Tip-in Enrichment B". Input: plate_change_2calls [62E4].  [A1 A2 B1]
+  [0CF680]  scale axis_rpm_of_cranking_fuel_ipw_comp_imm_non_cruise_rpm
+          Scale for Engine Speed (5 points) of "Cranking Fuel IPW Compensation Imm. Non-Cruise (RPM)". Input: rpm [6624].  [A1 A2 B1]
+  [0CF694]  scale axis_coolant_of_cranking_fuel_ipw_comp_imm_non_cruise_rpm
+          Scale for Coolant Temperature (7 points) of "Cranking Fuel IPW Compensation Imm. Non-Cruise (RPM)". Input: coolant_temp [6350].  [A1 A2 B1]
+  [0CF6D4]  scale axis_rpm_of_cranking_fuel_ipw_comp_imm_cruise_rpm
+          Scale for Engine Speed (5 points) of "Cranking Fuel IPW Compensation Imm. Cruise (RPM)". Input: rpm [6624].  [A1 A2 B1]
+  [0CF6E8]  scale axis_coolant_of_cranking_fuel_ipw_comp_imm_cruise_rpm
+          Scale for Coolant Temperature (7 points) of "Cranking Fuel IPW Compensation Imm. Cruise (RPM)". Input: coolant_temp [6350].  [A1 A2 B1]
+  [0CF898]  scale axis_load_of_min_primary_base_enrichment_1_non_cruise
+          Scale for Engine Load (8 points) of "Min Primary Base Enrichment 1 Non-Cruise". Input: engine_load [63F8].  [A1 A2 B1]
+  [0CF938]  scale axis_load_of_min_primary_base_enrichment_1_cruise
+          Scale for Engine Load (9 points) of "Min Primary Base Enrichment 1 Cruise". Input: engine_load [63F8].  [A1 A2 B1]
+  [0CFCA4]  scale axis_load_of_primary_open_loop_fueling_kca_alternate_mode
+          Scale for Engine Load (17 points) of "Primary Open Loop Fueling (KCA Alternate Mode)". Input: engine_load [63F8].  [A1 A2 B1]
+  [0CFCE8]  scale axis_rpm_of_primary_open_loop_fueling_kca_alternate_mode
+          Scale for Engine Speed (18 points) of "Primary Open Loop Fueling (KCA Alternate Mode)". Input: rpm [6624].  [A1 A2 B1]
+  [0CFE64]  scale axis_load_of_primary_open_loop_fueling_failsafe_kca_alternate_mode
+          Scale for Engine Load (17 points) of "Primary Open Loop Fueling (Failsafe)(KCA Alternate Mode)". Input: engine_load [63F8].  [A1 A2 B1]
+  [0CFEA8]  scale axis_rpm_of_primary_open_loop_fueling_failsafe_kca_alternate_mode
+          Scale for Engine Speed (18 points) of "Primary Open Loop Fueling (Failsafe)(KCA Alternate Mode)". Input: rpm [6624].  [A1 A2 B1]
+  [0D01B8]  scale axis_load_of_primary_open_loop_fueling_kca_additive_b_low
+          Scale for Engine Load (17 points) of "Primary Open Loop Fueling (KCA Additive B Low)". The table is never read.  [A1 A2 B1]
+  [0D01FC]  scale axis_rpm_of_primary_open_loop_fueling_kca_additive_b_low
+          Scale for Engine Speed (18 points) of "Primary Open Loop Fueling (KCA Additive B Low)". The table is never read.  [A1 A2 B1]
+  [0D0378]  scale axis_load_of_primary_open_loop_fueling_kca_additive_b_high
+          Scale for Engine Load (17 points) of "Primary Open Loop Fueling (KCA Additive B High)". The table is never read.  [A1 A2 B1]
+  [0D03BC]  scale axis_rpm_of_primary_open_loop_fueling_kca_additive_b_high
+          Scale for Engine Speed (18 points) of "Primary Open Loop Fueling (KCA Additive B High)". The table is never read.  [A1 A2 B1]
+  [0D0538]  scale axis_load_of_primary_open_loop_fueling_failsafe
+          Scale for Engine Load (17 points) of "Primary Open Loop Fueling (Failsafe)". The table is never read.  [A1 A2 B1]
+  [0D057C]  scale axis_rpm_of_primary_open_loop_fueling_failsafe
+          Scale for Engine Speed (18 points) of "Primary Open Loop Fueling (Failsafe)". The table is never read.  [A1 A2 B1]
+  [0D07A4]  scale axis_rpm_of_per_injector_pulse_width_comp_a
+          Scale for Engine Speed (17 points) of "Per Injector Pulse Width Compensation A". Input: rpm [6624].  [A1 A2 B1]
+  [0D0950]  scale axis_rpm_of_per_injector_pulse_width_comp_b
+          Scale for Engine Speed (17 points) of "Per Injector Pulse Width Compensation B". Input: rpm [6624].  [A1 A2 B1]
+  [0D0AFC]  scale axis_rpm_of_per_injector_pulse_width_comp_c
+          Scale for Engine Speed (17 points) of "Per Injector Pulse Width Compensation C". Input: rpm [6624].  [A1 A2 B1]
+  [0D0CA8]  scale axis_rpm_of_per_injector_pulse_width_comp_d
+          Scale for Engine Speed (17 points) of "Per Injector Pulse Width Compensation D". Input: rpm [6624].  [A1 A2 B1]
+  [0D13A4]  scale axis_load_of_cl_fueling_target_comp_imm_cruise_ect
+          Scale for Engine Load (3 points) of "CL Fueling Target Compensation Imm. Cruise (ECT)". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D1410]  scale axis_load_of_cl_fueling_target_comp_imm_non_cruise_ect
+          Scale for Engine Load (3 points) of "CL Fueling Target Compensation Imm. Non-Cruise (ECT)". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D147C]  scale axis_load_of_cl_fueling_target_comp_a_load
+          Scale for Engine Load (11 points) of "CL Fueling Target Compensation A (Load)". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D14A8]  scale axis_rpm_of_cl_fueling_target_comp_a_load
+          Scale for Engine Speed (10 points) of "CL Fueling Target Compensation A (Load)". Input: rpm [6624].  [A1 A2 B1]
+  [0D16DC]  scale axis_load_of_cl_fueling_target_comp_b_load
+          Scale for Engine Load (13 points) of "CL Fueling Target Compensation B (Load)". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D1710]  scale axis_rpm_of_cl_fueling_target_comp_b_load
+          Scale for Engine Speed (12 points) of "CL Fueling Target Compensation B (Load)". Input: rpm [6624].  [A1 A2 B1]
+  [0D2548]  scale axis_rpm_of_boost_limit_fuel_cut
+          Scale for Engine Speed (6 points) of "Boost Limit (Fuel Cut)_". Input: rpm [6624].  [A1 A2 B1]
+  [0D2F8C]  scale axis_coolant_of_8_tables_base_timing_idle_a_in_gear
+          Scale for Coolant Temperature (16 points) of "Base Timing Idle A (In-Gear)"; Base Timing Idle B (In-Gear); Base Timing Idle A (Neutral); Base Timing Idle B (Neutral); Timing Compensation Imm. Cruise A (ECT); Timing Compensation Imm. Cruise B (ECT); Timing Compensation Imm. Non-Cruise A (ECT); Timing Compensation Imm. Non-Cruise B (ECT). Input: coolant_temp [6350].  [A1 A2 B1]
+  [0D300C]  scale axis_rpm_of_base_timing_idle_minimum
+          Scale for Engine Speed (9 points) of "Base Timing Idle Minimum". Input: rpm [6624].  [A1 A2 B1]
+  [0D3248]  scale axis_intake_air_of_timing_comp_a_iat
+          Scale for Intake Temperature (16 points) of "Timing Compensation A (IAT)". Input: intake_air_temp [6364].  [A1 A2 B1]
+  [0D3860]  scale axis_intake_air_of_timing_comp_b_iat
+          Scale for Intake Temperature (16 points) of "Timing Compensation B (IAT)". Input: intake_air_temp [6364].  [A1 A2 B1]
+  [0D3C04]  scale axis_rpm_of_rough_correction_learning_delay_increasing
+          Scale for Engine Speed (10 points) of "Rough Correction Learning Delay (Increasing)_". Input: rpm [6624].  [A1 A2 B1]
+  [0D4688]  scale axis_load_of_base_timing_primary_cruise
+          Scale for Engine Load (17 points) of "Base Timing Primary Cruise". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D46CC]  scale axis_rpm_of_base_timing_primary_cruise
+          Scale for Engine Speed (18 points) of "Base Timing Primary Cruise". Input: rec8_rpm_map_speed_mode_filtered [679C].  [A1 A2 B1]
+  [0D4848]  scale axis_load_of_base_timing_primary_non_cruise
+          Scale for Engine Load (17 points) of "Base Timing Primary Non-Cruise". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D488C]  scale axis_rpm_of_base_timing_primary_non_cruise
+          Scale for Engine Speed (18 points) of "Base Timing Primary Non-Cruise". Input: rec8_rpm_map_speed_mode_filtered [679C].  [A1 A2 B1]
+  [0D4A08]  scale axis_load_of_base_timing_reference_cruise_avcs_related
+          Scale for Engine Load (17 points) of "Base Timing Reference Cruise (AVCS related)". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D4A4C]  scale axis_rpm_of_base_timing_reference_cruise_avcs_related
+          Scale for Engine Speed (18 points) of "Base Timing Reference Cruise (AVCS related)". Input: rec8_rpm_map_speed_mode_filtered [679C].  [A1 A2 B1]
+  [0D4BC8]  scale axis_load_of_base_timing_reference_non_cruise_avcs_related
+          Scale for Engine Load (17 points) of "Base Timing Reference Non-Cruise (AVCS related)". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D4C0C]  scale axis_rpm_of_base_timing_reference_non_cruise_avcs_related
+          Scale for Engine Speed (18 points) of "Base Timing Reference Non-Cruise (AVCS related)". Input: rec8_rpm_map_speed_mode_filtered [679C].  [A1 A2 B1]
+  [0D4D88]  scale axis_rpm_of_timing_comp_a_iat_activation
+          Scale for Engine Speed (8 points) of "Timing Compensation A (IAT) Activation". Input: rpm [6624].  [A1 A2 B1]
+  [0D4DA8]  scale axis_load_of_timing_comp_a_iat_activation
+          Scale for Engine Load (8 points) of "Timing Compensation A (IAT) Activation". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D5374]  scale axis_load_of_timing_comp_per_gear_1st
+          Scale for Engine Load (5 points) of "Timing Compensation Per Gear (1st)". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D5388]  scale axis_rpm_of_timing_comp_per_gear_1st
+          Scale for Engine Speed (3 points) of "Timing Compensation Per Gear (1st)". Input: rpm [6624].  [A1 A2 B1]
+  [0D53A4]  scale axis_load_of_timing_comp_per_gear_2nd
+          Scale for Engine Load (5 points) of "Timing Compensation Per Gear (2nd)". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D53B8]  scale axis_rpm_of_timing_comp_per_gear_2nd
+          Scale for Engine Speed (3 points) of "Timing Compensation Per Gear (2nd)". Input: rpm [6624].  [A1 A2 B1]
+  [0D53D4]  scale axis_load_of_timing_comp_per_gear_3rd
+          Scale for Engine Load (5 points) of "Timing Compensation Per Gear (3rd)". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D53E8]  scale axis_rpm_of_timing_comp_per_gear_3rd
+          Scale for Engine Speed (3 points) of "Timing Compensation Per Gear (3rd)". Input: rpm [6624].  [A1 A2 B1]
+  [0D5404]  scale axis_load_of_timing_comp_per_gear_4th
+          Scale for Engine Load (5 points) of "Timing Compensation Per Gear (4th)". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D5418]  scale axis_rpm_of_timing_comp_per_gear_4th
+          Scale for Engine Speed (3 points) of "Timing Compensation Per Gear (4th)". Input: rpm [6624].  [A1 A2 B1]
+  [0D5434]  scale axis_load_of_timing_comp_per_gear_5th
+          Scale for Engine Load (5 points) of "Timing Compensation Per Gear (5th)". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D5448]  scale axis_rpm_of_timing_comp_per_gear_5th
+          Scale for Engine Speed (3 points) of "Timing Compensation Per Gear (5th)". Input: rpm [6624].  [A1 A2 B1]
+  [0D5464]  scale axis_rpm_of_timing_comp_per_cylinder_a
+          Scale for Engine Speed (14 points) of "Timing Compensation Per Cylinder A". Input: rpm [6624].  [A1 A2 B1]
+  [0D549C]  scale axis_load_of_timing_comp_per_cylinder_a
+          Scale for Engine Load (5 points) of "Timing Compensation Per Cylinder A". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D54F8]  scale axis_rpm_of_timing_comp_per_cylinder_b
+          Scale for Engine Speed (14 points) of "Timing Compensation Per Cylinder B". Input: rpm [6624].  [A1 A2 B1]
+  [0D5530]  scale axis_load_of_timing_comp_per_cylinder_b
+          Scale for Engine Load (5 points) of "Timing Compensation Per Cylinder B". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D558C]  scale axis_rpm_of_timing_comp_per_cylinder_c
+          Scale for Engine Speed (14 points) of "Timing Compensation Per Cylinder C". Input: rpm [6624].  [A1 A2 B1]
+  [0D55C4]  scale axis_load_of_timing_comp_per_cylinder_c
+          Scale for Engine Load (5 points) of "Timing Compensation Per Cylinder C". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D5620]  scale axis_rpm_of_timing_comp_per_cylinder_d
+          Scale for Engine Speed (14 points) of "Timing Compensation Per Cylinder D". Input: rpm [6624].  [A1 A2 B1]
+  [0D5658]  scale axis_load_of_timing_comp_per_cylinder_d
+          Scale for Engine Load (6 points) of "Timing Compensation Per Cylinder D". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D5878]  scale axis_load_of_knock_correction_advance_max_cruise
+          Scale for Engine Load (17 points) of "Knock Correction Advance Max Cruise". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D58BC]  scale axis_rpm_of_knock_correction_advance_max_cruise
+          Scale for Engine Speed (18 points) of "Knock Correction Advance Max Cruise". Input: base_map_speed_input [7F4C].  [A1 A2 B1]
+  [0D5A38]  scale axis_load_of_knock_correction_advance_max_non_cruise
+          Scale for Engine Load (17 points) of "Knock Correction Advance Max Non-Cruise". Input: engine_load [63F8].  [A1 A2 B1]
+  [0D5A7C]  scale axis_rpm_of_knock_correction_advance_max_non_cruise
+          Scale for Engine Speed (18 points) of "Knock Correction Advance Max Non-Cruise". Input: base_map_speed_input [7F4C].  [A1 A2 B1]
+  [0D67C8]  scale axis_coolant_of_4_tables_idle_speed_target_a
+          Scale for Coolant Temperature (16 points) of "Idle Speed Target A"; Idle Speed Target B; Idle Speed Target C; Idle Speed Target D. Input: coolant_temp [6350].  [A1 A2 B1]
+  [0D7DF8]  scale axis_rpm_of_idle_airflow_min_target_decel_adder_rpm_x_ect
+          Scale for Engine Speed (16 points) of "Idle Airflow Min Target Decel Adder (RPM x ECT)". Input: rpm [6624].  [A1 A2 B1]
+  [0D7EC4]  scale axis_rpm_error_of_idle_speed_stability_a
+          Scale for Engine Speed Delta (9 points) of "Idle Speed Stability A". Input: rpm_change [6634].  [A1 A2 B1]
+  [0D8060]  scale axis_rpm_error_of_idle_speed_stability_b
+          Scale for Engine Speed Delta (9 points) of "Idle Speed Stability B". Input: rpm_change [6634].  [A1 A2 B1]
+  [0D8A39]  table cal_Manifold_Pressure_Sensor_CEL_Delays
+          Numbers of the definition table "Manifold Pressure Sensor CEL Delays".  [A3]
+  [0D8A88]  table cal_Manifold_Pressure_Sensor_Limits_CEL
+          Numbers of the definition table "Manifold Pressure Sensor Limits (CEL)".  [A3]
+  [0D8BC4]  scale axis_maf_volts_of_maf_sensor_scaling
+          Scale for MAF sensor (54 points) of "MAF Sensor Scaling". Input: MAF sensor volts [4000].  [A1 A2 B1]
+  [0D8C9C]  table cal_MAF_Sensor_Scaling
+          Numbers of the definition table "MAF Sensor Scaling".  [A3]
+  [0D918C]  scale axis_rpm_of_ignition_dwell
+          Scale for Engine Speed (16 points) of "Ignition Dwell". Input: rpm_last_180deg [4150].  [A1 A2 B1]
+  [0D91CC]  scale axis_battery_of_ignition_dwell
+          Scale for Battery Volts (5 points) of "Ignition Dwell". Input: battery_voltage [4130].  [A1 A2 B1]
+  [0F8B14]  scale axis_rpm_of_torque_request_base_rpm
+          Scale for Engine Speed (16 points) of "Requested Torque Base (RPM)". Input: rec8_rpm_map_speed_mode_filtered [679C].  [A1 A2 B1]
+  [0F8F84]  scale axis_requested_torque_of_throttle_target_cruise_torque_request_ratio
+          Scale for Requested Torque (Accelerator Pedal) (16 points) of "Target Throttle Plate Position Cruise (Requested Torque Ratio)". Input: request_after_rpm_cap [8558].  [A1 A2 B1]
+  [0F8FC4]  scale axis_rpm_of_throttle_target_cruise_torque_request_ratio
+          Scale for Engine Speed (16 points) of "Target Throttle Plate Position Cruise (Requested Torque Ratio)". Input: rec8_rpm_map_speed_mode_filtered [679C].  [A1 A2 B1]
+  [0F9004]  table cal_Target_Throttle_Plate_Position_Cruise_Requested_Torque_R
+          Numbers of the definition table "Target Throttle Plate Position Cruise (Requested Torque Ratio)".  [A3]
+  [0F9204]  scale axis_requested_torque_of_throttle_target_non_cruise_torque_request_ratio
+          Scale for Requested Torque (Accelerator Pedal) (16 points) of "Target Throttle Plate Position Non-Cruise (Requested Torque Ratio)". Input: request_after_rpm_cap [8558].  [A1 A2 B1]
+  [0F9244]  scale axis_rpm_of_throttle_target_non_cruise_torque_request_ratio
+          Scale for Engine Speed (16 points) of "Target Throttle Plate Position Non-Cruise (Requested Torque Ratio)". Input: rec8_rpm_map_speed_mode_filtered [679C].  [A1 A2 B1]
+  [0F9284]  table cal_Target_Throttle_Plate_Position_Non_Cruise_Requested_Torq
+          Numbers of the definition table "Target Throttle Plate Position Non-Cruise (Requested Torque Ratio)".  [A3]
+  [0F9484]  scale axis_requested_torque_of_throttle_target_maximum_torque_request_ratio
+          Scale for Requested Torque (Accelerator Pedal) (16 points) of "Target Throttle Plate Position Maximum (Requested Torque Ratio)". Input: request_after_rpm_cap [8558].  [A1 A2 B1]
+  [0F94C4]  scale axis_rpm_of_throttle_target_maximum_torque_request_ratio
+          Scale for Engine Speed (16 points) of "Target Throttle Plate Position Maximum (Requested Torque Ratio)". Input: rec8_rpm_map_speed_mode_filtered [679C].  [A1 A2 B1]
+  [0F9504]  table cal_Target_Throttle_Plate_Position_Maximum_Requested_Torque
+          Numbers of the definition table "Target Throttle Plate Position Maximum (Requested Torque Ratio)".  [A3]
+  [0F9730]  scale axis_rpm_of_torque_request_limit_a_per_gear_engine_speed
+          Scale for Engine Speed (16 points) of "Requested Torque Limit A (Per Gear/Engine Speed)". Input: rec8_rpm_map_speed_mode_filtered [679C].  [A1 A2 B1]
+  [0F9770]  scale axis_gear_of_torque_request_limit_a_per_gear_engine_speed
+          Scale for Gear (6 points) of "Requested Torque Limit A (Per Gear/Engine Speed)". Input: gear_5FC0 [5FC0].  [A1 A2 B1]
+  [0F9848]  scale axis_rpm_of_torque_request_limit_b_per_gear_engine_speed
+          Scale for Engine Speed (16 points) of "Requested Torque Limit B (Per Gear/Engine Speed)". Input: rec8_rpm_map_speed_mode_filtered [679C].  [A1 A2 B1]
+  [0F9888]  scale axis_gear_of_torque_request_limit_b_per_gear_engine_speed
+          Scale for Gear (6 points) of "Requested Torque Limit B (Per Gear/Engine Speed)". Input: gear_5FC0 [5FC0].  [A1 A2 B1]
+  [0F9960]  scale axis_pedal_of_torque_request_pedal_si_drive_sport
+          Scale for Accelerator Pedal Angle (15 points) of "Requested Torque (Accelerator Pedal) SI-DRIVE Sport". Input: accel_pedal [64D8].  [A1 A2 B1]
+  [0F999C]  scale axis_rpm_of_torque_request_pedal_si_drive_sport
+          Scale for Engine Speed (17 points) of "Requested Torque (Accelerator Pedal) SI-DRIVE Sport". Input: rec8_rpm_map_speed_mode_filtered [679C].  [A1 A2 B1]
+  [0F99E0]  table cal_Requested_Torque_Accelerator_Pedal_SI_DRIVE_Sport
+          Numbers of the definition table "Requested Torque (Accelerator Pedal) SI-DRIVE Sport".  [A3]
+  [0F9BE0]  scale axis_pedal_of_torque_request_pedal_si_drive_sport_sharp
+          Scale for Accelerator Pedal Angle (15 points) of "Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp". Input: accel_pedal [64D8].  [A1 A2 B1]
+  [0F9C1C]  scale axis_rpm_of_torque_request_pedal_si_drive_sport_sharp
+          Scale for Engine Speed (17 points) of "Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp". Input: rec8_rpm_map_speed_mode_filtered [679C].  [A1 A2 B1]
+  [0F9C60]  table cal_Requested_Torque_Accelerator_Pedal_SI_DRIVE_Sport_Sharp
+          Numbers of the definition table "Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp".  [A3]
+  [0F9E60]  scale axis_pedal_of_torque_request_pedal_si_drive_intelligent
+          Scale for Accelerator Pedal Angle (15 points) of "Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent". Input: accel_pedal [64D8].  [A1 A2 B1]
+  [0F9E9C]  scale axis_rpm_of_torque_request_pedal_si_drive_intelligent
+          Scale for Engine Speed (17 points) of "Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent". Input: rec8_rpm_map_speed_mode_filtered [679C].  [A1 A2 B1]
+  [0F9EE0]  table cal_Requested_Torque_Accelerator_Pedal_SI_DRIVE_Intelligent
+          Numbers of the definition table "Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent".  [A3]
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+; function 0x0139F0..0x013A74  66 instructions  rom AE5L600L 20g rev 20.19c.bin
+0139F0: 2FE6  mov.l r14,@-r15
+0139F2: 4F22  sts.l pr,@-r15
+0139F4: FFCB  fmov.s fr12,@-r15
+0139F6: FFEB  fmov.s fr14,@-r15
+0139F8: FFFB  fmov.s fr15,@-r15
+0139FA: D235  mov.l @(0x013AD0),r2          ; = 0xFFFF6898 RAM
+0139FC: FC28  fmov.s @r2,fr12
+0139FE: D235  mov.l @(0x013AD4),r2          ; = 0xFFFF8558 RAM
+013A00: F428  fmov.s @r2,fr4
+013A02: D235  mov.l @(0x013AD8),r2          ; = 0xFFFF6624 RAM
+013A04: F528  fmov.s @r2,fr5
+013A06: D235  mov.l @(0x013ADC),r2          ; = 0xFFFF6350 RAM
+013A08: FE28  fmov.s @r2,fr14
+013A0A: D235  mov.l @(0x013AE0),r2          ; = 0xFFFF6364 RAM
+013A0C: FF28  fmov.s @r2,fr15
+013A0E: DE35  mov.l @(0x013AE4),r14         ; = 0xFFFF5D00 RAM
+013A10: 84E3  mov.b @(3,r14),r0
+013A12: 885A  cmp/eq #90,r0
+013A14: 8B02  bf 0x013A1C
+013A16: D234  mov.l @(0x013AE8),r2          ; = 0x000C0C04 CAL
+013A18: A020  bra 0x013A5C
+013A1A: F828  fmov.s @r2,fr8
+013A1C: D433  mov.l @(0x013AEC),r4          ; = 0x000AA9F0 DESC
+013A1E: D234  mov.l @(0x013AF0),r2          ; = 0x000BE8E4 ROM
+013A20: 420B  jsr @r2                       ; -> 0x0BE8E4
+013A22: 0009  nop
+013A24: E0E8  mov #-24,r0
+013A26: FE07  fmov.s fr0,@(r0,r14)
+013A28: D432  mov.l @(0x013AF4),r4          ; = 0x000AA900 DESC
+013A2A: D233  mov.l @(0x013AF8),r2          ; = 0x000BE830 ROM
+013A2C: 420B  jsr @r2                       ; -> 0x0BE830
+013A2E: F4EC  fmov fr14,fr4
+013A30: E0EC  mov #-20,r0
+013A32: FE07  fmov.s fr0,@(r0,r14)
+013A34: D431  mov.l @(0x013AFC),r4          ; = 0x000AA974 DESC
+013A36: D230  mov.l @(0x013AF8),r2          ; = 0x000BE830 ROM
+013A38: 420B  jsr @r2                       ; -> 0x0BE830
+013A3A: F4FC  fmov fr15,fr4
+013A3C: E0F8  mov #-8,r0
+013A3E: FE07  fmov.s fr0,@(r0,r14)
+013A40: E0E8  mov #-24,r0
+013A42: F8E6  fmov.s @(r0,r14),fr8
+013A44: E0F0  mov #-16,r0
+013A46: F9E6  fmov.s @(r0,r14),fr9
+013A48: F892  fmul fr9,fr8
+013A4A: E0EC  mov #-20,r0
+013A4C: F9E6  fmov.s @(r0,r14),fr9
+013A4E: F892  fmul fr9,fr8
+013A50: E0F4  mov #-12,r0
+013A52: F9E6  fmov.s @(r0,r14),fr9
+013A54: F892  fmul fr9,fr8
+013A56: E0F8  mov #-8,r0
+013A58: F9E6  fmov.s @(r0,r14),fr9
+013A5A: F892  fmul fr9,fr8
+013A5C: E0A8  mov #-88,r0
+013A5E: FE87  fmov.s fr8,@(r0,r14)
+013A60: F9E6  fmov.s @(r0,r14),fr9
+013A62: F9C1  fsub fr12,fr9
+013A64: E0A4  mov #-92,r0
+013A66: FE97  fmov.s fr9,@(r0,r14)
+013A68: FFF9  fmov.s @r15+,fr15
+013A6A: FEF9  fmov.s @r15+,fr14
+013A6C: FCF9  fmov.s @r15+,fr12
+013A6E: 4F26  lds.l @r15+,pr
+013A70: 000B  rts
+013A72: 6EF6  mov.l @r15+,r14
+;   pool 0x013AD0: .long 0xFFFF6898  RAM
+;   pool 0x013AD4: .long 0xFFFF8558  RAM
+;   pool 0x013AD8: .long 0xFFFF6624  RAM
+;   pool 0x013ADC: .long 0xFFFF6350  RAM
+;   pool 0x013AE0: .long 0xFFFF6364  RAM
+;   pool 0x013AE4: .long 0xFFFF5D00  RAM
+;   pool 0x013AE8: .long 0x000C0C04  CAL
+;   pool 0x013AEC: .long 0x000AA9F0  DESC
+;   pool 0x013AF0: .long 0x000BE8E4  ROM
+;   pool 0x013AF4: .long 0x000AA900  DESC
+;   pool 0x013AF8: .long 0x000BE830  ROM
+;   pool 0x013AFC: .long 0x000AA974  DESC
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AA900 1D uint8 x16 data 1..1
+;   DESC 0x0AA974 1D float32 x6 data 0.849481..1
+;   DESC 0x0AA9F0 2D uint16 11x15 data 243..1898
+
+; function 0x01FE46..0x02035E  559 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF63B4
+01FE46: 2F86  mov.l r8,@-r15
+01FE48: 2F96  mov.l r9,@-r15
+01FE4A: 2FA6  mov.l r10,@-r15
+01FE4C: 2FB6  mov.l r11,@-r15
+01FE4E: 2FC6  mov.l r12,@-r15
+01FE50: 2FD6  mov.l r13,@-r15
+01FE52: 2FE6  mov.l r14,@-r15
+01FE54: 4F22  sts.l pr,@-r15
+01FE56: FFCB  fmov.s fr12,@-r15
+01FE58: FFDB  fmov.s fr13,@-r15
+01FE5A: FFEB  fmov.s fr14,@-r15
+01FE5C: FFFB  fmov.s fr15,@-r15
+01FE5E: 4F13  stc.l gbr,@-r15
+01FE60: D072  mov.l @(0x02002C),r0          ; = 0xFFFF63B4 RAM
+01FE62: 401E  ldc r0,gbr                    ; GBR = 0xFFFF63B4
+01FE64: 7FB8  add #-72,r15
+01FE66: D272  mov.l @(0x020030),r2          ; = 0xFFFF620C RAM
+01FE68: F828  fmov.s @r2,fr8
+01FE6A: FF8A  fmov.s fr8,@r15
+01FE6C: D271  mov.l @(0x020034),r2          ; = 0xFFFF6350 RAM
+01FE6E: F828  fmov.s @r2,fr8
+01FE70: E004  mov #4,r0
+01FE72: FF87  fmov.s fr8,@(r0,r15)
+01FE74: D270  mov.l @(0x020038),r2          ; = 0xFFFF6624 RAM
+01FE76: FC28  fmov.s @r2,fr12
+01FE78: D270  mov.l @(0x02003C),r2          ; = 0xFFFF65FC RAM
+01FE7A: FF28  fmov.s @r2,fr15
+01FE7C: D270  mov.l @(0x020040),r2          ; = 0xFFFF62E4 RAM
+01FE7E: FD28  fmov.s @r2,fr13
+01FE80: D270  mov.l @(0x020044),r2          ; = 0xFFFF62DC RAM
+01FE82: F828  fmov.s @r2,fr8
+01FE84: E008  mov #8,r0
+01FE86: FF87  fmov.s fr8,@(r0,r15)
+01FE88: D26F  mov.l @(0x020048),r2          ; = 0xFFFF69F4 RAM
+01FE8A: FE28  fmov.s @r2,fr14
+01FE8C: D26F  mov.l @(0x02004C),r2          ; = 0xFFFF73D0 RAM
+01FE8E: F828  fmov.s @r2,fr8
+01FE90: E00C  mov #12,r0
+01FE92: FF87  fmov.s fr8,@(r0,r15)
+01FE94: D26E  mov.l @(0x020050),r2          ; = 0xFFFF679C RAM
+01FE96: F828  fmov.s @r2,fr8
+01FE98: E010  mov #16,r0
+01FE9A: FF87  fmov.s fr8,@(r0,r15)
+01FE9C: D26D  mov.l @(0x020054),r2          ; = 0xFFFF90A8 RAM
+01FE9E: F828  fmov.s @r2,fr8
+01FEA0: E014  mov #20,r0
+01FEA2: FF87  fmov.s fr8,@(r0,r15)
+01FEA4: D26C  mov.l @(0x020058),r2          ; = 0xFFFF6364 RAM
+01FEA6: F828  fmov.s @r2,fr8
+01FEA8: E018  mov #24,r0
+01FEAA: FF87  fmov.s fr8,@(r0,r15)
+01FEAC: D26B  mov.l @(0x02005C),r2          ; = 0xFFFF6898 RAM
+01FEAE: F828  fmov.s @r2,fr8
+01FEB0: E01C  mov #28,r0
+01FEB2: FF87  fmov.s fr8,@(r0,r15)
+01FEB4: D66A  mov.l @(0x020060),r6          ; = 0xFFFF67EC RAM
+01FEB6: 6861  mov.w @r6,r8
+01FEB8: D66A  mov.l @(0x020064),r6          ; = 0xFFFF5E94 RAM
+01FEBA: D26B  mov.l @(0x020068),r2          ; = 0x000298C8 ROM
+01FEBC: 420B  jsr @r2                       ; -> 0x0298C8
+01FEBE: 6D60  mov.b @r6,r13
+01FEC0: 6503  mov r0,r5
+01FEC2: E020  mov #32,r0
+01FEC4: D269  mov.l @(0x02006C),r2          ; = 0x0002F8EA ROM
+01FEC6: 420B  jsr @r2                       ; -> 0x02F8EA
+01FEC8: 0F54  mov.b r5,@(r0,r15)
+01FECA: 6603  mov r0,r6
+01FECC: E024  mov #36,r0
+01FECE: 0F64  mov.b r6,@(r0,r15)
+01FED0: D667  mov.l @(0x020070),r6          ; = 0xFFFF7C9D RAM
+01FED2: 6C60  mov.b @r6,r12
+01FED4: D667  mov.l @(0x020074),r6          ; = 0xFFFF65C0 RAM
+01FED6: 6E60  mov.b @r6,r14
+01FED8: D667  mov.l @(0x020078),r6          ; = 0xFFFF6254 RAM
+01FEDA: 6A60  mov.b @r6,r10
+01FEDC: D667  mov.l @(0x02007C),r6          ; = 0xFFFF647C RAM
+01FEDE: 6260  mov.b @r6,r2
+01FEE0: E028  mov #40,r0
+01FEE2: 0F24  mov.b r2,@(r0,r15)
+01FEE4: D266  mov.l @(0x020080),r2          ; = 0x000614E4 ROM
+01FEE6: 420B  jsr @r2                       ; -> 0x0614E4
+01FEE8: 0009  nop
+01FEEA: D166  mov.l @(0x020084),r1          ; = 0xFFFF6430 RAM
+01FEEC: E0C8  mov #-56,r0
+01FEEE: F816  fmov.s @(r0,r1),fr8
+01FEF0: E02C  mov #44,r0
+01FEF2: FF87  fmov.s fr8,@(r0,r15)
+01FEF4: D264  mov.l @(0x020088),r2          ; = 0x0000317C ROM
+01FEF6: 420B  jsr @r2                       ; -> 0x00317C
+01FEF8: E410  mov #16,r4
+01FEFA: 6403  mov r0,r4
+01FEFC: D161  mov.l @(0x020084),r1          ; = 0xFFFF6430 RAM
+01FEFE: E0F0  mov #-16,r0
+01FF00: F816  fmov.s @(r0,r1),fr8
+01FF02: E088  mov #-120,r0
+01FF04: F187  fmov.s fr8,@(r0,r1)
+01FF06: E0F4  mov #-12,r0
+01FF08: F816  fmov.s @(r0,r1),fr8
+01FF0A: E08C  mov #-116,r0
+01FF0C: F187  fmov.s fr8,@(r0,r1)
+01FF0E: E084  mov #-124,r0
+01FF10: F816  fmov.s @(r0,r1),fr8
+01FF12: E0F4  mov #-12,r0
+01FF14: F187  fmov.s fr8,@(r0,r1)
+01FF16: F916  fmov.s @(r0,r1),fr9
+01FF18: E0F0  mov #-16,r0
+01FF1A: D25C  mov.l @(0x02008C),r2          ; = 0x00003190 ROM
+01FF1C: 420B  jsr @r2                       ; -> 0x003190
+01FF1E: F197  fmov.s fr9,@(r0,r1)
+01FF20: D158  mov.l @(0x020084),r1          ; = 0xFFFF6430 RAM
+01FF22: E088  mov #-120,r0
+01FF24: F816  fmov.s @(r0,r1),fr8
+01FF26: E08C  mov #-116,r0
+01FF28: F916  fmov.s @(r0,r1),fr9
+01FF2A: F890  fadd fr9,fr8
+01FF2C: C758  mova @(0x020090),r0           ; -> 0x020090: long 0x3F000000 f32 0.5
+01FF2E: F408  fmov.s @r0,fr4
+01FF30: F842  fmul fr4,fr8
+01FF32: E090  mov #-112,r0
+01FF34: F187  fmov.s fr8,@(r0,r1)
+01FF36: D457  mov.l @(0x020094),r4          ; = 0x000AAFE8 DESC
+01FF38: DB57  mov.l @(0x020098),r11         ; = 0x000BE8E4 ROM
+01FF3A: F516  fmov.s @(r0,r1),fr5
+01FF3C: E018  mov #24,r0
+01FF3E: 4B0B  jsr @r11                      ; -> 0x0BE8E4
+01FF40: F4F6  fmov.s @(r0,r15),fr4
+01FF42: D150  mov.l @(0x020084),r1          ; = 0xFFFF6430 RAM
+01FF44: E0C0  mov #-64,r0
+01FF46: F107  fmov.s fr0,@(r0,r1)
+01FF48: D254  mov.l @(0x02009C),r2          ; = 0x000C3104 CAL
+01FF4A: F828  fmov.s @r2,fr8
+01FF4C: FE82  fmul fr8,fr14
+01FF4E: E090  mov #-112,r0
+01FF50: F016  fmov.s @(r0,r1),fr0
+01FF52: E0C0  mov #-64,r0
+01FF54: F816  fmov.s @(r0,r1),fr8
+01FF56: FE8E  fmac fr0,fr8,fr14
+01FF58: F4EC  fmov fr14,fr4
+01FF5A: D951  mov.l @(0x0200A0),r9          ; = 0x000BE970 ROM
+01FF5C: D251  mov.l @(0x0200A4),r2          ; = 0x000C3100 CAL
+01FF5E: 490B  jsr @r9                       ; -> 0x0BE970
+01FF60: F528  fmov.s @r2,fr5
+01FF62: D148  mov.l @(0x020084),r1          ; = 0xFFFF6430 RAM
+01FF64: E094  mov #-108,r0
+01FF66: F107  fmov.s fr0,@(r0,r1)
+01FF68: D24F  mov.l @(0x0200A8),r2          ; = 0x000C3144 CAL
+01FF6A: F828  fmov.s @r2,fr8
+01FF6C: F8F5  fcmp/gt fr15,fr8
+01FF6E: 8906  bt 0x01FF7E
+01FF70: D44E  mov.l @(0x0200AC),r4          ; = 0x000AAE64 DESC
+01FF72: D24F  mov.l @(0x0200B0),r2          ; = 0x000BE830 ROM
+01FF74: 1F2C  mov.l r2,@(48,r15)
+01FF76: 420B  jsr @r2                       ; -> 0x0BE830
+01FF78: F4CC  fmov fr12,fr4
+01FF7A: A005  bra 0x01FF88
+01FF7C: 0009  nop
+01FF7E: D44D  mov.l @(0x0200B4),r4          ; = 0x000AAE78 DESC
+01FF80: D14B  mov.l @(0x0200B0),r1          ; = 0x000BE830 ROM
+01FF82: 1F1C  mov.l r1,@(48,r15)
+01FF84: 410B  jsr @r1                       ; -> 0x0BE830
+01FF86: F4CC  fmov fr12,fr4
+01FF88: D63E  mov.l @(0x020084),r6          ; = 0xFFFF6430 RAM
+01FF8A: E0D4  mov #-44,r0
+01FF8C: F607  fmov.s fr0,@(r0,r6)
+01FF8E: E004  mov #4,r0
+01FF90: F9F6  fmov.s @(r0,r15),fr9
+01FF92: D249  mov.l @(0x0200B8),r2          ; = 0x000C3138 CAL
+01FF94: F828  fmov.s @r2,fr8
+01FF96: F895  fcmp/gt fr9,fr8
+01FF98: 8928  bt 0x01FFEC
+01FF9A: D248  mov.l @(0x0200BC),r2          ; = 0x000C313C CAL
+01FF9C: F828  fmov.s @r2,fr8
+01FF9E: F8C5  fcmp/gt fr12,fr8
+01FFA0: 8924  bt 0x01FFEC
+01FFA2: E008  mov #8,r0
+01FFA4: F6F6  fmov.s @(r0,r15),fr6
+01FFA6: D246  mov.l @(0x0200C0),r2          ; = 0x000C3140 CAL
+01FFA8: F828  fmov.s @r2,fr8
+01FFAA: F865  fcmp/gt fr6,fr8
+01FFAC: 891E  bt 0x01FFEC
+01FFAE: E00C  mov #12,r0
+01FFB0: F1F6  fmov.s @(r0,r15),fr1
+01FFB2: E0D4  mov #-44,r0
+01FFB4: F866  fmov.s @(r0,r6),fr8
+01FFB6: F815  fcmp/gt fr1,fr8
+01FFB8: 8918  bt 0x01FFEC
+01FFBA: D242  mov.l @(0x0200C4),r2          ; = 0x000C3148 CAL
+01FFBC: F828  fmov.s @r2,fr8
+01FFBE: F8D5  fcmp/gt fr13,fr8
+01FFC0: 8B14  bf 0x01FFEC
+01FFC2: D641  mov.l @(0x0200C8),r6          ; = 0xFFFF65C5 RAM
+01FFC4: 6060  mov.b @r6,r0
+01FFC6: 8801  cmp/eq #1,r0
+01FFC8: 890C  bt 0x01FFE4
+01FFCA: 62DC  extu.b r13,r2
+01FFCC: 6023  mov r2,r0
+01FFCE: 8804  cmp/eq #4,r0
+01FFD0: 8908  bt 0x01FFE4
+01FFD2: 60EC  extu.b r14,r0
+01FFD4: 8801  cmp/eq #1,r0
+01FFD6: 8905  bt 0x01FFE4
+01FFD8: 2228  tst r2,r2
+01FFDA: 8B07  bf 0x01FFEC
+01FFDC: D63B  mov.l @(0x0200CC),r6          ; = 0x000C302F CAL
+01FFDE: 6060  mov.b @r6,r0
+01FFE0: 885A  cmp/eq #90,r0
+01FFE2: 8B03  bf 0x01FFEC
+01FFE4: E001  mov #1,r0
+01FFE6: C068  mov.b r0,@(104,gbr)           ; gbr+104 = 0xFFFF641C
+01FFE8: A013  bra 0x020012
+01FFEA: C066  mov.b r0,@(102,gbr)           ; gbr+102 = 0xFFFF641A
+01FFEC: E000  mov #0,r0
+01FFEE: C066  mov.b r0,@(102,gbr)           ; gbr+102 = 0xFFFF641A
+01FFF0: D237  mov.l @(0x0200D0),r2          ; = 0x000C314C CAL
+01FFF2: F828  fmov.s @r2,fr8
+01FFF4: F8D5  fcmp/gt fr13,fr8
+01FFF6: 8B0A  bf 0x02000E
+01FFF8: D236  mov.l @(0x0200D4),r2          ; = 0x000C3150 CAL
+01FFFA: F828  fmov.s @r2,fr8
+01FFFC: F8C5  fcmp/gt fr12,fr8
+01FFFE: 8906  bt 0x02000E
+020000: 60CC  extu.b r12,r0
+020002: 8801  cmp/eq #1,r0
+020004: 8903  bt 0x02000E
+020006: C467  mov.b @(103,gbr),r0           ; gbr+103 = 0xFFFF641B
+020008: 2008  tst r0,r0
+02000A: 8F02  bf/s 0x020012
+02000C: 1F0D  mov.l r0,@(52,r15)
+02000E: E000  mov #0,r0
+020010: C068  mov.b r0,@(104,gbr)           ; gbr+104 = 0xFFFF641C
+020012: C466  mov.b @(102,gbr),r0           ; gbr+102 = 0xFFFF641A
+020014: 8801  cmp/eq #1,r0
+020016: 8B5F  bf 0x0200D8
+020018: E001  mov #1,r0
+02001A: A079  bra 0x020110
+02001C: C067  mov.b r0,@(103,gbr)           ; gbr+103 = 0xFFFF641B
+;   pool 0x02001E: .word 0x0000
+;   pool 0x020020: .long 0xFFFF21A4  RAM
+;   pool 0x020022: .word 0x21A4
+;   pool 0x020024: .long 0x000BDBCC  ROM
+;   pool 0x020026: .word 0xDBCC
+;   pool 0x020028: .long 0x000BDCB6  ROM
+;   pool 0x02002A: .word 0xDCB6
+;   pool 0x02002C: .long 0xFFFF63B4  RAM
+;   pool 0x02002E: .word 0x63B4
+;   pool 0x020030: .long 0xFFFF620C  RAM
+;   pool 0x020032: .word 0x620C
+;   pool 0x020034: .long 0xFFFF6350  RAM
+;   pool 0x020036: .word 0x6350
+;   pool 0x020038: .long 0xFFFF6624  RAM
+;   pool 0x02003A: .word 0x6624
+;   pool 0x02003C: .long 0xFFFF65FC  RAM
+;   pool 0x02003E: .word 0x65FC
+;   pool 0x020040: .long 0xFFFF62E4  RAM
+;   pool 0x020042: .word 0x62E4
+;   pool 0x020044: .long 0xFFFF62DC  RAM
+;   pool 0x020046: .word 0x62DC
+;   pool 0x020048: .long 0xFFFF69F4  RAM
+;   pool 0x02004A: .word 0x69F4
+;   pool 0x02004C: .long 0xFFFF73D0  RAM
+;   pool 0x02004E: .word 0x73D0
+;   pool 0x020050: .long 0xFFFF679C  RAM
+;   pool 0x020052: .word 0x679C
+;   pool 0x020054: .long 0xFFFF90A8  RAM
+;   pool 0x020056: .word 0x90A8
+;   pool 0x020058: .long 0xFFFF6364  RAM
+;   pool 0x02005A: .word 0x6364
+;   pool 0x02005C: .long 0xFFFF6898  RAM
+;   pool 0x02005E: .word 0x6898
+;   pool 0x020060: .long 0xFFFF67EC  RAM
+;   pool 0x020062: .word 0x67EC
+;   pool 0x020064: .long 0xFFFF5E94  RAM
+;   pool 0x020066: .word 0x5E94
+;   pool 0x020068: .long 0x000298C8  ROM
+;   pool 0x02006A: .word 0x98C8
+;   pool 0x02006C: .long 0x0002F8EA  ROM
+;   pool 0x02006E: .word 0xF8EA
+;   pool 0x020070: .long 0xFFFF7C9D  RAM
+;   pool 0x020072: .word 0x7C9D
+;   pool 0x020074: .long 0xFFFF65C0  RAM
+;   pool 0x020076: .word 0x65C0
+;   pool 0x020078: .long 0xFFFF6254  RAM
+;   pool 0x02007A: .word 0x6254
+;   pool 0x02007C: .long 0xFFFF647C  RAM
+;   pool 0x02007E: .word 0x647C
+;   pool 0x020080: .long 0x000614E4  ROM
+;   pool 0x020082: .word 0x14E4
+;   pool 0x020084: .long 0xFFFF6430  RAM
+;   pool 0x020086: .word 0x6430
+;   pool 0x020088: .long 0x0000317C  ROM
+;   pool 0x02008A: .word 0x317C
+;   pool 0x02008C: .long 0x00003190  ROM
+;   pool 0x02008E: .word 0x3190
+;   pool 0x020090: .long 0x3F000000  const f32 0.5
+;   pool 0x020092: .word 0x0000
+;   pool 0x020094: .long 0x000AAFE8  DESC
+;   pool 0x020096: .word 0xAFE8
+;   pool 0x020098: .long 0x000BE8E4  ROM
+;   pool 0x02009A: .word 0xE8E4
+;   pool 0x02009C: .long 0x000C3104  CAL
+;   pool 0x02009E: .word 0x3104
+;   pool 0x0200A0: .long 0x000BE970  ROM
+;   pool 0x0200A2: .word 0xE970
+;   pool 0x0200A4: .long 0x000C3100  CAL
+;   pool 0x0200A6: .word 0x3100
+;   pool 0x0200A8: .long 0x000C3144  CAL
+;   pool 0x0200AA: .word 0x3144
+;   pool 0x0200AC: .long 0x000AAE64  DESC
+;   pool 0x0200AE: .word 0xAE64
+;   pool 0x0200B0: .long 0x000BE830  ROM
+;   pool 0x0200B2: .word 0xE830
+;   pool 0x0200B4: .long 0x000AAE78  DESC
+;   pool 0x0200B6: .word 0xAE78
+;   pool 0x0200B8: .long 0x000C3138  CAL
+;   pool 0x0200BA: .word 0x3138
+;   pool 0x0200BC: .long 0x000C313C  CAL
+;   pool 0x0200BE: .word 0x313C
+;   pool 0x0200C0: .long 0x000C3140  CAL
+;   pool 0x0200C2: .word 0x3140
+;   pool 0x0200C4: .long 0x000C3148  CAL
+;   pool 0x0200C6: .word 0x3148
+;   pool 0x0200C8: .long 0xFFFF65C5  RAM
+;   pool 0x0200CA: .word 0x65C5
+;   pool 0x0200CC: .long 0x000C302F  CAL
+;   pool 0x0200CE: .word 0x302F
+;   pool 0x0200D0: .long 0x000C314C  CAL
+;   pool 0x0200D2: .word 0x314C
+;   pool 0x0200D4: .long 0x000C3150  CAL
+;   pool 0x0200D6: .word 0x3150
+0200D8: E008  mov #8,r0
+0200DA: F6F6  fmov.s @(r0,r15),fr6
+0200DC: D5A0  mov.l @(0x020360),r5          ; = 0x000C3154 CAL
+0200DE: F858  fmov.s @r5,fr8
+0200E0: F865  fcmp/gt fr6,fr8
+0200E2: 8B07  bf 0x0200F4
+0200E4: C464  mov.b @(100,gbr),r0           ; gbr+100 = 0xFFFF6418
+0200E6: 1F0E  mov.l r0,@(56,r15)
+0200E8: 640C  extu.b r0,r4
+0200EA: D69E  mov.l @(0x020364),r6          ; = 0x000C3030 CAL
+0200EC: 6260  mov.b @r6,r2
+0200EE: 662C  extu.b r2,r6
+0200F0: 3463  cmp/ge r6,r4
+0200F2: 890B  bt 0x02010C
+0200F4: D59A  mov.l @(0x020360),r5          ; = 0x000C3154 CAL
+0200F6: F858  fmov.s @r5,fr8
+0200F8: F865  fcmp/gt fr6,fr8
+0200FA: 8909  bt 0x020110
+0200FC: C464  mov.b @(100,gbr),r0           ; gbr+100 = 0xFFFF6418
+0200FE: 1F0F  mov.l r0,@(60,r15)
+020100: 640C  extu.b r0,r4
+020102: D699  mov.l @(0x020368),r6          ; = 0x000C3031 CAL
+020104: 6260  mov.b @r6,r2
+020106: 662C  extu.b r2,r6
+020108: 3463  cmp/ge r6,r4
+02010A: 8B01  bf 0x020110
+02010C: E000  mov #0,r0
+02010E: C067  mov.b r0,@(103,gbr)           ; gbr+103 = 0xFFFF641B
+020110: D496  mov.l @(0x02036C),r4          ; = 0x000AB004 DESC
+020112: F5CC  fmov fr12,fr5
+020114: FFF8  fmov.s @r15,fr15
+020116: 4B0B  jsr @r11                      ; -> 0x0BE8E4
+020118: F4FC  fmov fr15,fr4
+02011A: FE0C  fmov fr0,fr14
+02011C: D494  mov.l @(0x020370),r4          ; = 0x000AB020 DESC
+02011E: F5CC  fmov fr12,fr5
+020120: 4B0B  jsr @r11                      ; -> 0x0BE8E4
+020122: F4FC  fmov fr15,fr4
+020124: E014  mov #20,r0
+020126: F9F6  fmov.s @(r0,r15),fr9
+020128: F092  fmul fr9,fr0
+02012A: F80C  fmov fr0,fr8
+02012C: F09D  fldi1 fr0
+02012E: F091  fsub fr9,fr0
+020130: F8EE  fmac fr0,fr14,fr8
+020132: D690  mov.l @(0x020374),r6          ; = 0xFFFF6430 RAM
+020134: E0C4  mov #-60,r0
+020136: F687  fmov.s fr8,@(r0,r6)
+020138: C78F  mova @(0x020378),r0           ; -> 0x020378: long 0x3E480000 f32 0.1953125
+02013A: FE08  fmov.s @r0,fr14
+02013C: FCE5  fcmp/gt fr14,fr12
+02013E: 8B0E  bf 0x02015E
+020140: DE8C  mov.l @(0x020374),r14         ; = 0xFFFF6430 RAM
+020142: E094  mov #-108,r0
+020144: F4E6  fmov.s @(r0,r14),fr4
+020146: C78D  mova @(0x02037C),r0           ; -> 0x02037C: long 0x42700000 f32 60
+020148: F808  fmov.s @r0,fr8
+02014A: F482  fmul fr8,fr4
+02014C: D28C  mov.l @(0x020380),r2          ; = 0x000BE628 ROM
+02014E: 420B  jsr @r2                       ; -> 0x0BE628
+020150: F5CC  fmov fr12,fr5
+020152: F40C  fmov fr0,fr4
+020154: C78B  mova @(0x020384),r0           ; -> 0x020384: long 0x41000000 f32 8
+020156: 490B  jsr @r9                       ; -> 0x0BE970
+020158: F508  fmov.s @r0,fr5
+02015A: E0B0  mov #-80,r0
+02015C: FE07  fmov.s fr0,@(r0,r14)
+02015E: E010  mov #16,r0
+020160: F7F6  fmov.s @(r0,r15),fr7
+020162: F7E5  fcmp/gt fr14,fr7
+020164: 8B0E  bf 0x020184
+020166: DE83  mov.l @(0x020374),r14         ; = 0xFFFF6430 RAM
+020168: E094  mov #-108,r0
+02016A: F4E6  fmov.s @(r0,r14),fr4
+02016C: C783  mova @(0x02037C),r0           ; -> 0x02037C: long 0x42700000 f32 60
+02016E: F808  fmov.s @r0,fr8
+020170: F482  fmul fr8,fr4
+020172: D283  mov.l @(0x020380),r2          ; = 0x000BE628 ROM
+020174: 420B  jsr @r2                       ; -> 0x0BE628
+020176: F57C  fmov fr7,fr5
+020178: F40C  fmov fr0,fr4
+02017A: C782  mova @(0x020384),r0           ; -> 0x020384: long 0x41000000 f32 8
+02017C: 490B  jsr @r9                       ; -> 0x0BE970
+02017E: F508  fmov.s @r0,fr5
+020180: E0AC  mov #-84,r0
+020182: FE07  fmov.s fr0,@(r0,r14)
+020184: D480  mov.l @(0x020388),r4          ; = 0x000AAE14 DESC
+020186: 51FC  mov.l @(48,r15),r1
+020188: 410B  jsr @r1                       ; -> target NOT statically resolved
+02018A: F4CC  fmov fr12,fr4
+02018C: DD79  mov.l @(0x020374),r13         ; = 0xFFFF6430 RAM
+02018E: E0F8  mov #-8,r0
+020190: FD07  fmov.s fr0,@(r0,r13)
+020192: D47E  mov.l @(0x02038C),r4          ; = 0x000AAE28 DESC
+020194: E018  mov #24,r0
+020196: 51FC  mov.l @(48,r15),r1
+020198: 410B  jsr @r1                       ; -> target NOT statically resolved
+02019A: F4F6  fmov.s @(r0,r15),fr4
+02019C: E0FC  mov #-4,r0
+02019E: FD07  fmov.s fr0,@(r0,r13)
+0201A0: D47B  mov.l @(0x020390),r4          ; = 0x000AAE3C DESC
+0201A2: E01C  mov #28,r0
+0201A4: 51FC  mov.l @(48,r15),r1
+0201A6: 410B  jsr @r1                       ; -> target NOT statically resolved
+0201A8: F4F6  fmov.s @(r0,r15),fr4
+0201AA: FD0A  fmov.s fr0,@r13
+0201AC: E0F8  mov #-8,r0
+0201AE: F8D6  fmov.s @(r0,r13),fr8
+0201B0: E0FC  mov #-4,r0
+0201B2: F9D6  fmov.s @(r0,r13),fr9
+0201B4: F892  fmul fr9,fr8
+0201B6: F9D8  fmov.s @r13,fr9
+0201B8: F892  fmul fr9,fr8
+0201BA: E0BC  mov #-68,r0
+0201BC: FD87  fmov.s fr8,@(r0,r13)
+0201BE: DE75  mov.l @(0x020394),r14         ; = 0x000BEA40 ROM
+0201C0: E0AC  mov #-84,r0
+0201C2: F4D6  fmov.s @(r0,r13),fr4
+0201C4: C774  mova @(0x020398),r0           ; -> 0x020398: long 0x38800000 f32 6.103516e-05
+0201C6: FE08  fmov.s @r0,fr14
+0201C8: F7EC  fmov fr14,fr7
+0201CA: D274  mov.l @(0x02039C),r2          ; = 0x000C310C CAL
+0201CC: F628  fmov.s @r2,fr6
+0201CE: E0B4  mov #-76,r0
+0201D0: 4E0B  jsr @r14                      ; -> 0x0BEA40
+0201D2: F5D6  fmov.s @(r0,r13),fr5
+0201D4: F40C  fmov fr0,fr4
+0201D6: E0BC  mov #-68,r0
+0201D8: 490B  jsr @r9                       ; -> 0x0BE970
+0201DA: F5D6  fmov.s @(r0,r13),fr5
+0201DC: E0B4  mov #-76,r0
+0201DE: FD07  fmov.s fr0,@(r0,r13)
+0201E0: F8D6  fmov.s @(r0,r13),fr8
+0201E2: E0C4  mov #-60,r0
+0201E4: F9D6  fmov.s @(r0,r13),fr9
+0201E6: F892  fmul fr9,fr8
+0201E8: E0D8  mov #-40,r0
+0201EA: FD87  fmov.s fr8,@(r0,r13)
+0201EC: C465  mov.b @(101,gbr),r0           ; gbr+101 = 0xFFFF6419
+0201EE: D66C  mov.l @(0x0203A0),r6          ; = 0x000C302E CAL
+0201F0: 6260  mov.b @r6,r2
+0201F2: 3022  cmp/hs r2,r0
+0201F4: 891D  bt 0x020232
+0201F6: 60AC  extu.b r10,r0
+0201F8: 8801  cmp/eq #1,r0
+0201FA: 8B1A  bf 0x020232
+0201FC: FFF8  fmov.s @r15,fr15
+0201FE: D269  mov.l @(0x0203A4),r2          ; = 0x000C3110 CAL
+020200: F928  fmov.s @r2,fr9
+020202: FF92  fmul fr9,fr15
+020204: D268  mov.l @(0x0203A8),r2          ; = 0x000C3114 CAL
+020206: F928  fmov.s @r2,fr9
+020208: FF91  fsub fr9,fr15
+02020A: E0DC  mov #-36,r0
+02020C: FDF7  fmov.s fr15,@(r0,r13)
+02020E: D25C  mov.l @(0x020380),r2          ; = 0x000BE628 ROM
+020210: E0D8  mov #-40,r0
+020212: F5D6  fmov.s @(r0,r13),fr5
+020214: E0DC  mov #-36,r0
+020216: 420B  jsr @r2                       ; -> 0x0BE628
+020218: F4D6  fmov.s @(r0,r13),fr4
+02021A: F40C  fmov fr0,fr4
+02021C: D263  mov.l @(0x0203AC),r2          ; = 0x000BE56C ROM
+02021E: F59D  fldi1 fr5
+020220: D663  mov.l @(0x0203B0),r6          ; = 0x000C3118 CAL
+020222: 420B  jsr @r2                       ; -> 0x0BE56C
+020224: F668  fmov.s @r6,fr6
+020226: E0E0  mov #-32,r0
+020228: FD07  fmov.s fr0,@(r0,r13)
+02022A: F8D6  fmov.s @(r0,r13),fr8
+02022C: E0E4  mov #-28,r0
+02022E: A00D  bra 0x02024C
+020230: FD87  fmov.s fr8,@(r0,r13)
+020232: DD50  mov.l @(0x020374),r13         ; = 0xFFFF6430 RAM
+020234: E0E4  mov #-28,r0
+020236: F4D6  fmov.s @(r0,r13),fr4
+020238: D25E  mov.l @(0x0203B4),r2          ; = 0x000C311C CAL
+02023A: F828  fmov.s @r2,fr8
+02023C: F481  fsub fr8,fr4
+02023E: D25B  mov.l @(0x0203AC),r2          ; = 0x000BE56C ROM
+020240: F59D  fldi1 fr5
+020242: D65B  mov.l @(0x0203B0),r6          ; = 0x000C3118 CAL
+020244: 420B  jsr @r2                       ; -> 0x0BE56C
+020246: F668  fmov.s @r6,fr6
+020248: E0E4  mov #-28,r0
+02024A: FD07  fmov.s fr0,@(r0,r13)
+02024C: DD49  mov.l @(0x020374),r13         ; = 0xFFFF6430 RAM
+02024E: E0D8  mov #-40,r0
+020250: F8D6  fmov.s @(r0,r13),fr8
+020252: E0E4  mov #-28,r0
+020254: F9D6  fmov.s @(r0,r13),fr9
+020256: F892  fmul fr9,fr8
+020258: E0B8  mov #-72,r0
+02025A: FD87  fmov.s fr8,@(r0,r13)
+02025C: E020  mov #32,r0
+02025E: 00FC  mov.b @(r0,r15),r0
+020260: 8802  cmp/eq #2,r0
+020262: 8B0D  bf 0x020280
+020264: F4F8  fmov.s @r15,fr4
+020266: D254  mov.l @(0x0203B8),r2          ; = 0x000C312C CAL
+020268: F828  fmov.s @r2,fr8
+02026A: F482  fmul fr8,fr4
+02026C: D253  mov.l @(0x0203BC),r2          ; = 0x000C3130 CAL
+02026E: F828  fmov.s @r2,fr8
+020270: F481  fsub fr8,fr4
+020272: D253  mov.l @(0x0203C0),r2          ; = 0x000BE960 ROM
+020274: 420B  jsr @r2                       ; -> 0x0BE960
+020276: F58D  fldi0 fr5
+020278: D63E  mov.l @(0x020374),r6          ; = 0xFFFF6430 RAM
+02027A: E0C8  mov #-56,r0
+02027C: A04D  bra 0x02031A
+02027E: F607  fmov.s fr0,@(r0,r6)
+020280: E024  mov #36,r0
+020282: 00FC  mov.b @(r0,r15),r0
+020284: 8801  cmp/eq #1,r0
+020286: 8940  bt 0x02030A
+020288: D64E  mov.l @(0x0203C4),r6          ; = 0x000C3052 CAL
+02028A: 6261  mov.w @r6,r2
+02028C: 652D  extu.w r2,r5
+02028E: 628D  extu.w r8,r2
+020290: 3253  cmp/ge r5,r2
+020292: 8B3A  bf 0x02030A
+020294: C468  mov.b @(104,gbr),r0           ; gbr+104 = 0xFFFF641C
+020296: 6203  mov r0,r2
+020298: E040  mov #64,r0
+02029A: 0F26  mov.l r2,@(r0,r15)
+02029C: 602C  extu.b r2,r0
+02029E: 8801  cmp/eq #1,r0
+0202A0: 8B0D  bf 0x0202BE
+0202A2: E0AC  mov #-84,r0
+0202A4: F8D6  fmov.s @(r0,r13),fr8
+0202A6: E0C8  mov #-56,r0
+0202A8: F9D6  fmov.s @(r0,r13),fr9
+0202AA: F891  fsub fr9,fr8
+0202AC: F58D  fldi0 fr5
+0202AE: F855  fcmp/gt fr5,fr8
+0202B0: 8B05  bf 0x0202BE
+0202B2: E02C  mov #44,r0
+0202B4: F8F6  fmov.s @(r0,r15),fr8
+0202B6: D62F  mov.l @(0x020374),r6          ; = 0xFFFF6430 RAM
+0202B8: E0C8  mov #-56,r0
+0202BA: A02E  bra 0x02031A
+0202BC: F687  fmov.s fr8,@(r0,r6)
+0202BE: C468  mov.b @(104,gbr),r0           ; gbr+104 = 0xFFFF641C
+0202C0: 6203  mov r0,r2
+0202C2: E044  mov #68,r0
+0202C4: 0F26  mov.l r2,@(r0,r15)
+0202C6: 602C  extu.b r2,r0
+0202C8: 8801  cmp/eq #1,r0
+0202CA: 8B0B  bf 0x0202E4
+0202CC: DD29  mov.l @(0x020374),r13         ; = 0xFFFF6430 RAM
+0202CE: E0C8  mov #-56,r0
+0202D0: F5D6  fmov.s @(r0,r13),fr5
+0202D2: E0AC  mov #-84,r0
+0202D4: F4D6  fmov.s @(r0,r13),fr4
+0202D6: F7EC  fmov fr14,fr7
+0202D8: D23B  mov.l @(0x0203C8),r2          ; = 0x000C3120 CAL
+0202DA: 4E0B  jsr @r14                      ; -> 0x0BEA40
+0202DC: F628  fmov.s @r2,fr6
+0202DE: E0C8  mov #-56,r0
+0202E0: A01B  bra 0x02031A
+0202E2: FD07  fmov.s fr0,@(r0,r13)
+0202E4: E028  mov #40,r0
+0202E6: 00FC  mov.b @(r0,r15),r0
+0202E8: 8801  cmp/eq #1,r0
+0202EA: 8B02  bf 0x0202F2
+0202EC: D237  mov.l @(0x0203CC),r2          ; = 0x000C3128 CAL
+0202EE: A002  bra 0x0202F6
+0202F0: F628  fmov.s @r2,fr6
+0202F2: D237  mov.l @(0x0203D0),r2          ; = 0x000C3124 CAL
+0202F4: F628  fmov.s @r2,fr6
+0202F6: DD1F  mov.l @(0x020374),r13         ; = 0xFFFF6430 RAM
+0202F8: E0C8  mov #-56,r0
+0202FA: F5D6  fmov.s @(r0,r13),fr5
+0202FC: F7EC  fmov fr14,fr7
+0202FE: E0B8  mov #-72,r0
+020300: 4E0B  jsr @r14                      ; -> 0x0BEA40
+020302: F4D6  fmov.s @(r0,r13),fr4
+020304: E0C8  mov #-56,r0
+020306: A008  bra 0x02031A
+020308: FD07  fmov.s fr0,@(r0,r13)
+02030A: D432  mov.l @(0x0203D4),r4          ; = 0x000AAE50 DESC
+02030C: E004  mov #4,r0
+02030E: 51FC  mov.l @(48,r15),r1
+020310: 410B  jsr @r1                       ; -> target NOT statically resolved
+020312: F4F6  fmov.s @(r0,r15),fr4
+020314: D617  mov.l @(0x020374),r6          ; = 0xFFFF6430 RAM
+020316: E0C8  mov #-56,r0
+020318: F607  fmov.s fr0,@(r0,r6)
+02031A: D616  mov.l @(0x020374),r6          ; = 0xFFFF6430 RAM
+02031C: E0C8  mov #-56,r0
+02031E: F866  fmov.s @(r0,r6),fr8
+020320: E02C  mov #44,r0
+020322: F9F6  fmov.s @(r0,r15),fr9
+020324: F891  fsub fr9,fr8
+020326: E0CC  mov #-52,r0
+020328: F687  fmov.s fr8,@(r0,r6)
+02032A: E0C8  mov #-56,r0
+02032C: F466  fmov.s @(r0,r6),fr4
+02032E: F7EC  fmov fr14,fr7
+020330: D229  mov.l @(0x0203D8),r2          ; = 0x000C3134 CAL
+020332: F628  fmov.s @r2,fr6
+020334: E0D0  mov #-48,r0
+020336: 4E0B  jsr @r14                      ; -> 0x0BEA40
+020338: F566  fmov.s @(r0,r6),fr5
+02033A: D60E  mov.l @(0x020374),r6          ; = 0xFFFF6430 RAM
+02033C: E0D0  mov #-48,r0
+02033E: F607  fmov.s fr0,@(r0,r6)
+020340: 7F48  add #72,r15
+020342: 4F17  ldc.l @r15+,gbr
+020344: FFF9  fmov.s @r15+,fr15
+020346: FEF9  fmov.s @r15+,fr14
+020348: FDF9  fmov.s @r15+,fr13
+02034A: FCF9  fmov.s @r15+,fr12
+02034C: 4F26  lds.l @r15+,pr
+02034E: 6EF6  mov.l @r15+,r14
+020350: 6DF6  mov.l @r15+,r13
+020352: 6CF6  mov.l @r15+,r12
+020354: 6BF6  mov.l @r15+,r11
+020356: 6AF6  mov.l @r15+,r10
+020358: 69F6  mov.l @r15+,r9
+02035A: 000B  rts
+02035C: 68F6  mov.l @r15+,r8
+;   pool 0x020360: .long 0x000C3154  CAL
+;   pool 0x020364: .long 0x000C3030  CAL
+;   pool 0x020368: .long 0x000C3031  CAL
+;   pool 0x02036C: .long 0x000AB004  DESC
+;   pool 0x020370: .long 0x000AB020  DESC
+;   pool 0x020374: .long 0xFFFF6430  RAM
+;   pool 0x020380: .long 0x000BE628  ROM
+;   pool 0x020388: .long 0x000AAE14  DESC
+;   pool 0x02038C: .long 0x000AAE28  DESC
+;   pool 0x020390: .long 0x000AAE3C  DESC
+;   pool 0x020394: .long 0x000BEA40  ROM
+;   pool 0x02039C: .long 0x000C310C  CAL
+;   pool 0x0203A0: .long 0x000C302E  CAL
+;   pool 0x0203A4: .long 0x000C3110  CAL
+;   pool 0x0203A8: .long 0x000C3114  CAL
+;   pool 0x0203AC: .long 0x000BE56C  ROM
+;   pool 0x0203B0: .long 0x000C3118  CAL
+;   pool 0x0203B4: .long 0x000C311C  CAL
+;   pool 0x0203B8: .long 0x000C312C  CAL
+;   pool 0x0203BC: .long 0x000C3130  CAL
+;   pool 0x0203C0: .long 0x000BE960  ROM
+;   pool 0x0203C4: .long 0x000C3052  CAL
+;   pool 0x0203C8: .long 0x000C3120  CAL
+;   pool 0x0203CC: .long 0x000C3128  CAL
+;   pool 0x0203D0: .long 0x000C3124  CAL
+;   pool 0x0203D4: .long 0x000AAE50  DESC
+;   pool 0x0203D8: .long 0x000C3134  CAL
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AAE14 1D uint16 x2 data 7.99988..7.99988
+;   DESC 0x0AAE28 1D uint16 x16 data 1..1
+;   DESC 0x0AAE3C 1D uint16 x2 data 1..1
+;   DESC 0x0AAE50 1D uint16 x16 data 0.299988..1.12
+;   DESC 0x0AAE64 1D uint16 x8 data 10..13
+;   DESC 0x0AAE78 1D uint16 x8 data 31.9995..31.9995
+;   DESC 0x0AAFE8 2D uint8 5x8 data 1..1
+;   DESC 0x0AB004 2D uint8 11x14 data 0.984375..1.07422
+;   DESC 0x0AB020 2D uint8 11x14 data 0.984375..1.07422
+
+; function 0x03A684..0x03A826  209 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF7C30
+03A684: 2FB6  mov.l r11,@-r15
+03A686: 2FC6  mov.l r12,@-r15
+03A688: 2FD6  mov.l r13,@-r15
+03A68A: 2FE6  mov.l r14,@-r15
+03A68C: 4F22  sts.l pr,@-r15
+03A68E: FFCB  fmov.s fr12,@-r15
+03A690: FFEB  fmov.s fr14,@-r15
+03A692: FFFB  fmov.s fr15,@-r15
+03A694: 4F13  stc.l gbr,@-r15
+03A696: D075  mov.l @(0x03A86C),r0          ; = 0xFFFF7C30 RAM
+03A698: 401E  ldc r0,gbr                    ; GBR = 0xFFFF7C30
+03A69A: 7FF0  add #-16,r15
+03A69C: D268  mov.l @(0x03A840),r2          ; = 0xFFFF734C RAM
+03A69E: FC28  fmov.s @r2,fr12
+03A6A0: D273  mov.l @(0x03A870),r2          ; = 0xFFFF6350 RAM
+03A6A2: FE28  fmov.s @r2,fr14
+03A6A4: D273  mov.l @(0x03A874),r2          ; = 0xFFFF62E4 RAM
+03A6A6: FF28  fmov.s @r2,fr15
+03A6A8: D666  mov.l @(0x03A844),r6          ; = 0xFFFF6254 RAM
+03A6AA: 6D60  mov.b @r6,r13
+03A6AC: D672  mov.l @(0x03A878),r6          ; = 0xFFFF844F RAM
+03A6AE: 6E60  mov.b @r6,r14
+03A6B0: D666  mov.l @(0x03A84C),r6          ; = 0xFFFF7D18 RAM
+03A6B2: 6C60  mov.b @r6,r12
+03A6B4: D171  mov.l @(0x03A87C),r1          ; = 0x000BE53C ROM
+03A6B6: C434  mov.b @(52,gbr),r0            ; gbr+52 = 0xFFFF7C64
+03A6B8: 640C  extu.b r0,r4
+03A6BA: 410B  jsr @r1                       ; -> 0x0BE53C
+03A6BC: E501  mov #1,r5
+03A6BE: F88D  fldi0 fr8
+03A6C0: F8F5  fcmp/gt fr15,fr8
+03A6C2: 8F03  bf/s 0x03A6CC
+03A6C4: C034  mov.b r0,@(52,gbr)            ; gbr+52 = 0xFFFF7C64
+03A6C6: E000  mov #0,r0
+03A6C8: A00C  bra 0x03A6E4
+03A6CA: C02C  mov.b r0,@(44,gbr)            ; gbr+44 = 0xFFFF7C5C
+03A6CC: C434  mov.b @(52,gbr),r0            ; gbr+52 = 0xFFFF7C64
+03A6CE: D56C  mov.l @(0x03A880),r5          ; = 0x000CBC08 CAL
+03A6D0: 6250  mov.b @r5,r2
+03A6D2: 3022  cmp/hs r2,r0
+03A6D4: 8B01  bf 0x03A6DA
+03A6D6: E000  mov #0,r0
+03A6D8: C02C  mov.b r0,@(44,gbr)            ; gbr+44 = 0xFFFF7C5C
+03A6DA: C434  mov.b @(52,gbr),r0            ; gbr+52 = 0xFFFF7C64
+03A6DC: D569  mov.l @(0x03A884),r5          ; = 0x000CBC09 CAL
+03A6DE: 6250  mov.b @r5,r2
+03A6E0: 3022  cmp/hs r2,r0
+03A6E2: 8B02  bf 0x03A6EA
+03A6E4: DB68  mov.l @(0x03A888),r11         ; = 0xFFFF7C64 RAM
+03A6E6: E0E4  mov #-28,r0
+03A6E8: FB87  fmov.s fr8,@(r0,r11)
+03A6EA: 60EC  extu.b r14,r0
+03A6EC: 8801  cmp/eq #1,r0
+03A6EE: 8B0B  bf 0x03A708
+03A6F0: D466  mov.l @(0x03A88C),r4          ; = 0x000AC7EC DESC
+03A6F2: D267  mov.l @(0x03A890),r2          ; = 0x000BE874 ROM
+03A6F4: 420B  jsr @r2                       ; -> 0x0BE874
+03A6F6: F4EC  fmov fr14,fr4
+03A6F8: C02D  mov.b r0,@(45,gbr)            ; gbr+45 = 0xFFFF7C5D
+03A6FA: D466  mov.l @(0x03A894),r4          ; = 0x000AD3D8 DESC
+03A6FC: D54F  mov.l @(0x03A83C),r5          ; = 0x000BE830 ROM
+03A6FE: 2F52  mov.l r5,@r15
+03A700: 450B  jsr @r5                       ; -> 0x0BE830
+03A702: F4EC  fmov fr14,fr4
+03A704: A00A  bra 0x03A71C
+03A706: 0009  nop
+03A708: D463  mov.l @(0x03A898),r4          ; = 0x000AC7F8 DESC
+03A70A: D261  mov.l @(0x03A890),r2          ; = 0x000BE874 ROM
+03A70C: 420B  jsr @r2                       ; -> 0x0BE874
+03A70E: F4EC  fmov fr14,fr4
+03A710: C02D  mov.b r0,@(45,gbr)            ; gbr+45 = 0xFFFF7C5D
+03A712: D462  mov.l @(0x03A89C),r4          ; = 0x000AD3EC DESC
+03A714: D249  mov.l @(0x03A83C),r2          ; = 0x000BE830 ROM
+03A716: 2F22  mov.l r2,@r15
+03A718: 420B  jsr @r2                       ; -> 0x0BE830
+03A71A: F4EC  fmov fr14,fr4
+03A71C: DB5A  mov.l @(0x03A888),r11         ; = 0xFFFF7C64 RAM
+03A71E: E0E8  mov #-24,r0
+03A720: B16E  bsr 0x03AA00
+03A722: FB07  fmov.s fr0,@(r0,r11)
+03A724: B148  bsr 0x03A9B8
+03A726: 0009  nop
+03A728: D25D  mov.l @(0x03A8A0),r2          ; = 0x000CC4A0 CAL
+03A72A: F828  fmov.s @r2,fr8
+03A72C: F8F5  fcmp/gt fr15,fr8
+03A72E: 896D  bt 0x03A80C
+03A730: C42C  mov.b @(44,gbr),r0            ; gbr+44 = 0xFFFF7C5C
+03A732: 6603  mov r0,r6
+03A734: C42D  mov.b @(45,gbr),r0            ; gbr+45 = 0xFFFF7C5D
+03A736: 3602  cmp/hs r0,r6
+03A738: 8968  bt 0x03A80C
+03A73A: 2DD8  tst r13,r13
+03A73C: 8B66  bf 0x03A80C
+03A73E: D659  mov.l @(0x03A8A4),r6          ; = 0xFFFF726C RAM
+03A740: 6260  mov.b @r6,r2
+03A742: 2228  tst r2,r2
+03A744: 8B62  bf 0x03A80C
+03A746: E0E4  mov #-28,r0
+03A748: F9B6  fmov.s @(r0,r11),fr9
+03A74A: E0E8  mov #-24,r0
+03A74C: F8B6  fmov.s @(r0,r11),fr8
+03A74E: F895  fcmp/gt fr9,fr8
+03A750: 8B5C  bf 0x03A80C
+03A752: 2CC8  tst r12,r12
+03A754: 8B5A  bf 0x03A80C
+03A756: D254  mov.l @(0x03A8A8),r2          ; = 0x00023E48 ROM
+03A758: 420B  jsr @r2                       ; -> 0x023E48
+03A75A: 0009  nop
+03A75C: 620C  extu.b r0,r2
+03A75E: 2228  tst r2,r2
+03A760: 8B03  bf 0x03A76A
+03A762: F89D  fldi1 fr8
+03A764: E0E0  mov #-32,r0
+03A766: A006  bra 0x03A776
+03A768: FB87  fmov.s fr8,@(r0,r11)
+03A76A: D450  mov.l @(0x03A8AC),r4          ; = 0x000AC7D8 DESC
+03A76C: 65F2  mov.l @r15,r5
+03A76E: 450B  jsr @r5                       ; -> target NOT statically resolved
+03A770: F4EC  fmov fr14,fr4
+03A772: E0E0  mov #-32,r0
+03A774: FB07  fmov.s fr0,@(r0,r11)
+03A776: D24E  mov.l @(0x03A8B0),r2          ; = 0xFFFF6624 RAM
+03A778: F428  fmov.s @r2,fr4
+03A77A: D44E  mov.l @(0x03A8B4),r4          ; = 0x000AC7B0 DESC
+03A77C: 65F2  mov.l @r15,r5
+03A77E: 450B  jsr @r5                       ; -> target NOT statically resolved
+03A780: 0009  nop
+03A782: E004  mov #4,r0
+03A784: FF07  fmov.s fr0,@(r0,r15)
+03A786: D44C  mov.l @(0x03A8B8),r4          ; = 0x000AC7C4 DESC
+03A788: 65F2  mov.l @r15,r5
+03A78A: E0EC  mov #-20,r0
+03A78C: 450B  jsr @r5                       ; -> target NOT statically resolved
+03A78E: F4B6  fmov.s @(r0,r11),fr4
+03A790: D24A  mov.l @(0x03A8BC),r2          ; = 0x000CC4A8 CAL
+03A792: F828  fmov.s @r2,fr8
+03A794: F8F5  fcmp/gt fr15,fr8
+03A796: E0F0  mov #-16,r0
+03A798: F8B6  fmov.s @(r0,r11),fr8
+03A79A: E004  mov #4,r0
+03A79C: F9F6  fmov.s @(r0,r15),fr9
+03A79E: F892  fmul fr9,fr8
+03A7A0: F802  fmul fr0,fr8
+03A7A2: E0F4  mov #-12,r0
+03A7A4: 8D03  bt/s 0x03A7AE
+03A7A6: F9B6  fmov.s @(r0,r11),fr9
+03A7A8: F892  fmul fr9,fr8
+03A7AA: E0D4  mov #-44,r0
+03A7AC: F9B6  fmov.s @(r0,r11),fr9
+03A7AE: F892  fmul fr9,fr8
+03A7B0: E0E0  mov #-32,r0
+03A7B2: F9B6  fmov.s @(r0,r11),fr9
+03A7B4: F892  fmul fr9,fr8
+03A7B6: E0CC  mov #-52,r0
+03A7B8: FB87  fmov.s fr8,@(r0,r11)
+03A7BA: F9B6  fmov.s @(r0,r11),fr9
+03A7BC: D240  mov.l @(0x03A8C0),r2          ; = 0x000CC4A4 CAL
+03A7BE: F828  fmov.s @r2,fr8
+03A7C0: F895  fcmp/gt fr9,fr8
+03A7C2: 8923  bt 0x03A80C
+03A7C4: D224  mov.l @(0x03A858),r2          ; = 0x0000317C ROM
+03A7C6: 420B  jsr @r2                       ; -> 0x00317C
+03A7C8: E410  mov #16,r4
+03A7CA: 1F02  mov.l r0,@(8,r15)
+03A7CC: E0CC  mov #-52,r0
+03A7CE: F8B6  fmov.s @(r0,r11),fr8
+03A7D0: E0D8  mov #-40,r0
+03A7D2: FB87  fmov.s fr8,@(r0,r11)
+03A7D4: F9B6  fmov.s @(r0,r11),fr9
+03A7D6: F9C0  fadd fr12,fr9
+03A7D8: E0DC  mov #-36,r0
+03A7DA: FB97  fmov.s fr9,@(r0,r11)
+03A7DC: D639  mov.l @(0x03A8C4),r6          ; = 0xFFFF7C3C RAM
+03A7DE: D721  mov.l @(0x03A864),r7          ; = 0x0000DCE4 ROM
+03A7E0: E507  mov #7,r5
+03A7E2: 470B  jsr @r7                       ; -> 0x00DCE4
+03A7E4: E400  mov #0,r4
+03A7E6: D620  mov.l @(0x03A868),r6          ; = 0x00003190 ROM
+03A7E8: 460B  jsr @r6                       ; -> 0x003190
+03A7EA: 54F2  mov.l @(8,r15),r4
+03A7EC: D123  mov.l @(0x03A87C),r1          ; = 0x000BE53C ROM
+03A7EE: E501  mov #1,r5
+03A7F0: C42C  mov.b @(44,gbr),r0            ; gbr+44 = 0xFFFF7C5C
+03A7F2: 1F03  mov.l r0,@(12,r15)
+03A7F4: 410B  jsr @r1                       ; -> 0x0BE53C
+03A7F6: 640C  extu.b r0,r4
+03A7F8: C02C  mov.b r0,@(44,gbr)            ; gbr+44 = 0xFFFF7C5C
+03A7FA: E0E4  mov #-28,r0
+03A7FC: F8B6  fmov.s @(r0,r11),fr8
+03A7FE: F8F0  fadd fr15,fr8
+03A800: FB87  fmov.s fr8,@(r0,r11)
+03A802: E02E  mov #46,r0
+03A804: CF80  or.b #128,@(r0,gbr)
+03A806: E000  mov #0,r0
+03A808: A002  bra 0x03A810
+03A80A: C034  mov.b r0,@(52,gbr)            ; gbr+52 = 0xFFFF7C64
+03A80C: E02E  mov #46,r0
+03A80E: CD7F  and.b #127,@(r0,gbr)
+03A810: 7F10  add #16,r15
+03A812: 4F17  ldc.l @r15+,gbr
+03A814: FFF9  fmov.s @r15+,fr15
+03A816: FEF9  fmov.s @r15+,fr14
+03A818: FCF9  fmov.s @r15+,fr12
+03A81A: 4F26  lds.l @r15+,pr
+03A81C: 6EF6  mov.l @r15+,r14
+03A81E: 6DF6  mov.l @r15+,r13
+03A820: 6CF6  mov.l @r15+,r12
+03A822: 000B  rts
+03A824: 6BF6  mov.l @r15+,r11
+;   pool 0x03A83C: .long 0x000BE830  ROM
+;   pool 0x03A840: .long 0xFFFF734C  RAM
+;   pool 0x03A844: .long 0xFFFF6254  RAM
+;   pool 0x03A84C: .long 0xFFFF7D18  RAM
+;   pool 0x03A858: .long 0x0000317C  ROM
+;   pool 0x03A864: .long 0x0000DCE4  ROM
+;   pool 0x03A868: .long 0x00003190  ROM
+;   pool 0x03A86C: .long 0xFFFF7C30  RAM
+;   pool 0x03A870: .long 0xFFFF6350  RAM
+;   pool 0x03A874: .long 0xFFFF62E4  RAM
+;   pool 0x03A878: .long 0xFFFF844F  RAM
+;   pool 0x03A87C: .long 0x000BE53C  ROM
+;   pool 0x03A880: .long 0x000CBC08  CAL
+;   pool 0x03A884: .long 0x000CBC09  CAL
+;   pool 0x03A888: .long 0xFFFF7C64  RAM
+;   pool 0x03A88C: .long 0x000AC7EC  DESC
+;   pool 0x03A890: .long 0x000BE874  ROM
+;   pool 0x03A894: .long 0x000AD3D8  DESC
+;   pool 0x03A898: .long 0x000AC7F8  DESC
+;   pool 0x03A89C: .long 0x000AD3EC  DESC
+;   pool 0x03A8A0: .long 0x000CC4A0  CAL
+;   pool 0x03A8A4: .long 0xFFFF726C  RAM
+;   pool 0x03A8A8: .long 0x00023E48  ROM
+;   pool 0x03A8AC: .long 0x000AC7D8  DESC
+;   pool 0x03A8B0: .long 0xFFFF6624  RAM
+;   pool 0x03A8B4: .long 0x000AC7B0  DESC
+;   pool 0x03A8B8: .long 0x000AC7C4  DESC
+;   pool 0x03A8BC: .long 0x000CC4A8  CAL
+;   pool 0x03A8C0: .long 0x000CC4A4  CAL
+;   pool 0x03A8C4: .long 0xFFFF7C3C  RAM
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AC7B0 1D uint8 x16 data 1..1.99219
+;   DESC 0x0AC7C4 1D uint8 x9 data 0.117188..1
+;   DESC 0x0AC7D8 1D uint8 x16 data 1..1
+;   DESC 0x0AC7EC 1D uint8 x16 data 5..5 (cell type set by wrapper 0x0BE874, typecode byte 0x04 not read; axis float32)
+;   DESC 0x0AC7F8 1D uint8 x16 data 5..5 (cell type set by wrapper 0x0BE874, typecode byte 0x04 not read; axis float32)
+;   DESC 0x0AD3D8 1D uint16 x16 data 23.0007..23.0007
+;   DESC 0x0AD3EC 1D uint16 x16 data 23.0007..23.0007
+
+; function 0x03606C..0x036322  280 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF798C
+03606C: 2FC6  mov.l r12,@-r15
+03606E: 2FE6  mov.l r14,@-r15
+036070: 4F22  sts.l pr,@-r15
+036072: FFCB  fmov.s fr12,@-r15
+036074: FFDB  fmov.s fr13,@-r15
+036076: FFEB  fmov.s fr14,@-r15
+036078: FFFB  fmov.s fr15,@-r15
+03607A: 4F13  stc.l gbr,@-r15
+03607C: D082  mov.l @(0x036288),r0          ; = 0xFFFF798C RAM
+03607E: 401E  ldc r0,gbr                    ; GBR = 0xFFFF798C
+036080: 7FD4  add #-44,r15
+036082: D282  mov.l @(0x03628C),r2          ; = 0xFFFF6624 RAM
+036084: F828  fmov.s @r2,fr8
+036086: FF8A  fmov.s fr8,@r15
+036088: D281  mov.l @(0x036290),r2          ; = 0xFFFF63F8 RAM
+03608A: F728  fmov.s @r2,fr7
+03608C: E004  mov #4,r0
+03608E: FF77  fmov.s fr7,@(r0,r15)
+036090: D280  mov.l @(0x036294),r2          ; = 0xFFFF3234 RAM
+036092: FD28  fmov.s @r2,fr13
+036094: D280  mov.l @(0x036298),r2          ; = 0xFFFF62DC RAM
+036096: F428  fmov.s @r2,fr4
+036098: D280  mov.l @(0x03629C),r2          ; = 0xFFFF64D8 RAM
+03609A: FF28  fmov.s @r2,fr15
+03609C: D280  mov.l @(0x0362A0),r2          ; = 0xFFFF8200 RAM
+03609E: F828  fmov.s @r2,fr8
+0360A0: E008  mov #8,r0
+0360A2: FF87  fmov.s fr8,@(r0,r15)
+0360A4: D27F  mov.l @(0x0362A4),r2          ; = 0xFFFF7F6C RAM
+0360A6: FC28  fmov.s @r2,fr12
+0360A8: C51B  mov.w @(54,gbr),r0            ; gbr+54 = 0xFFFF79C2
+0360AA: 6603  mov r0,r6
+0360AC: C51C  mov.w @(56,gbr),r0            ; gbr+56 = 0xFFFF79C4
+0360AE: 3602  cmp/hs r0,r6
+0360B0: 8905  bt 0x0360BE
+0360B2: F58D  fldi0 fr5
+0360B4: FE5C  fmov fr5,fr14
+0360B6: F05C  fmov fr5,fr0
+0360B8: D57B  mov.l @(0x0362A8),r5          ; = 0x000BE830 ROM
+0360BA: A00A  bra 0x0360D2
+0360BC: 1F53  mov.l r5,@(12,r15)
+0360BE: D47B  mov.l @(0x0362AC),r4          ; = 0x000AC5D0 DESC
+0360C0: D279  mov.l @(0x0362A8),r2          ; = 0x000BE830 ROM
+0360C2: 1F23  mov.l r2,@(12,r15)
+0360C4: 420B  jsr @r2                       ; -> 0x0BE830
+0360C6: 0009  nop
+0360C8: FE0C  fmov fr0,fr14
+0360CA: D479  mov.l @(0x0362B0),r4          ; = 0x000AC5E4 DESC
+0360CC: D276  mov.l @(0x0362A8),r2          ; = 0x000BE830 ROM
+0360CE: 420B  jsr @r2                       ; -> 0x0BE830
+0360D0: F4FC  fmov fr15,fr4
+0360D2: DC6C  mov.l @(0x036284),r12         ; = 0xFFFF79F0 RAM
+0360D4: E0A8  mov #-88,r0
+0360D6: FCE7  fmov.s fr14,@(r0,r12)
+0360D8: E0AC  mov #-84,r0
+0360DA: FC07  fmov.s fr0,@(r0,r12)
+0360DC: C51B  mov.w @(54,gbr),r0            ; gbr+54 = 0xFFFF79C2
+0360DE: 6603  mov r0,r6
+0360E0: C51C  mov.w @(56,gbr),r0            ; gbr+56 = 0xFFFF79C4
+0360E2: 3602  cmp/hs r0,r6
+0360E4: 8B69  bf 0x0361BA
+0360E6: D673  mov.l @(0x0362B4),r6          ; = 0x000D299B CAL
+0360E8: 6260  mov.b @r6,r2
+0360EA: 2228  tst r2,r2
+0360EC: 8B33  bf 0x036156
+0360EE: D672  mov.l @(0x0362B8),r6          ; = 0x000CBBF2 CAL
+0360F0: 6060  mov.b @r6,r0
+0360F2: 885A  cmp/eq #90,r0
+0360F4: 8918  bt 0x036128
+0360F6: D471  mov.l @(0x0362BC),r4          ; = 0x000AD674 DESC
+0360F8: D271  mov.l @(0x0362C0),r2          ; = 0x000BE8E4 ROM
+0360FA: F5F8  fmov.s @r15,fr5
+0360FC: E004  mov #4,r0
+0360FE: 420B  jsr @r2                       ; -> 0x0BE8E4
+036100: F4F6  fmov.s @(r0,r15),fr4
+036102: E010  mov #16,r0
+036104: FF07  fmov.s fr0,@(r0,r15)
+036106: D46F  mov.l @(0x0362C4),r4          ; = 0x000AD6AC DESC
+036108: F5F8  fmov.s @r15,fr5
+03610A: E004  mov #4,r0
+03610C: D26C  mov.l @(0x0362C0),r2          ; = 0x000BE8E4 ROM
+03610E: 420B  jsr @r2                       ; -> 0x0BE8E4
+036110: F4F6  fmov.s @(r0,r15),fr4
+036112: E0F4  mov #-12,r0
+036114: FC07  fmov.s fr0,@(r0,r12)
+036116: F79D  fldi1 fr7
+036118: F07C  fmov fr7,fr0
+03611A: F0D1  fsub fr13,fr0
+03611C: E010  mov #16,r0
+03611E: F5F6  fmov.s @(r0,r15),fr5
+036120: E0F4  mov #-12,r0
+036122: F9C6  fmov.s @(r0,r12),fr9
+036124: A045  bra 0x0361B2
+036126: F59E  fmac fr0,fr9,fr5
+036128: D467  mov.l @(0x0362C8),r4          ; = 0x000AC5A8 DESC
+03612A: 55F3  mov.l @(12,r15),r5
+03612C: 450B  jsr @r5                       ; -> target NOT statically resolved
+03612E: F4CC  fmov fr12,fr4
+036130: E014  mov #20,r0
+036132: FF07  fmov.s fr0,@(r0,r15)
+036134: D265  mov.l @(0x0362CC),r2          ; = 0x000CC16C CAL
+036136: F828  fmov.s @r2,fr8
+036138: F8D5  fcmp/gt fr13,fr8
+03613A: D465  mov.l @(0x0362D0),r4          ; = 0x000AD690 DESC
+03613C: 8900  bt 0x036140
+03613E: D45F  mov.l @(0x0362BC),r4          ; = 0x000AD674 DESC
+036140: D25F  mov.l @(0x0362C0),r2          ; = 0x000BE8E4 ROM
+036142: F5F8  fmov.s @r15,fr5
+036144: E004  mov #4,r0
+036146: F7F6  fmov.s @(r0,r15),fr7
+036148: 420B  jsr @r2                       ; -> 0x0BE8E4
+03614A: F47C  fmov fr7,fr4
+03614C: E014  mov #20,r0
+03614E: F8F6  fmov.s @(r0,r15),fr8
+036150: F080  fadd fr8,fr0
+036152: A02E  bra 0x0361B2
+036154: F50C  fmov fr0,fr5
+036156: D45C  mov.l @(0x0362C8),r4          ; = 0x000AC5A8 DESC
+036158: 55F3  mov.l @(12,r15),r5
+03615A: 450B  jsr @r5                       ; -> target NOT statically resolved
+03615C: F4CC  fmov fr12,fr4
+03615E: E018  mov #24,r0
+036160: FF07  fmov.s fr0,@(r0,r15)
+036162: D25A  mov.l @(0x0362CC),r2          ; = 0x000CC16C CAL
+036164: F828  fmov.s @r2,fr8
+036166: F8D5  fcmp/gt fr13,fr8
+036168: 8909  bt 0x03617E
+03616A: D45A  mov.l @(0x0362D4),r4          ; = 0x000AD6C8 DESC
+03616C: D254  mov.l @(0x0362C0),r2          ; = 0x000BE8E4 ROM
+03616E: F5F8  fmov.s @r15,fr5
+036170: E004  mov #4,r0
+036172: 420B  jsr @r2                       ; -> 0x0BE8E4
+036174: F4F6  fmov.s @(r0,r15),fr4
+036176: E01C  mov #28,r0
+036178: D457  mov.l @(0x0362D8),r4          ; = 0x000AD6E4 DESC
+03617A: A009  bra 0x036190
+03617C: FF07  fmov.s fr0,@(r0,r15)
+03617E: D457  mov.l @(0x0362DC),r4          ; = 0x000AD700 DESC
+036180: D24F  mov.l @(0x0362C0),r2          ; = 0x000BE8E4 ROM
+036182: F5F8  fmov.s @r15,fr5
+036184: E004  mov #4,r0
+036186: 420B  jsr @r2                       ; -> 0x0BE8E4
+036188: F4F6  fmov.s @(r0,r15),fr4
+03618A: E01C  mov #28,r0
+03618C: FF07  fmov.s fr0,@(r0,r15)
+03618E: D451  mov.l @(0x0362D4),r4          ; = 0x000AD6C8 DESC
+036190: F5F8  fmov.s @r15,fr5
+036192: E004  mov #4,r0
+036194: D24A  mov.l @(0x0362C0),r2          ; = 0x000BE8E4 ROM
+036196: 420B  jsr @r2                       ; -> 0x0BE8E4
+036198: F4F6  fmov.s @(r0,r15),fr4
+03619A: F80C  fmov fr0,fr8
+03619C: F09D  fldi1 fr0
+03619E: E008  mov #8,r0
+0361A0: F6F6  fmov.s @(r0,r15),fr6
+0361A2: F061  fsub fr6,fr0
+0361A4: E018  mov #24,r0
+0361A6: F5F6  fmov.s @(r0,r15),fr5
+0361A8: E01C  mov #28,r0
+0361AA: F7F6  fmov.s @(r0,r15),fr7
+0361AC: F57E  fmac fr0,fr7,fr5
+0361AE: F06C  fmov fr6,fr0
+0361B0: F58E  fmac fr0,fr8,fr5
+0361B2: D24B  mov.l @(0x0362E0),r2          ; = 0x000CC170 CAL
+0361B4: F828  fmov.s @r2,fr8
+0361B6: F855  fcmp/gt fr5,fr8
+0361B8: 8B00  bf 0x0361BC
+0361BA: F58D  fldi0 fr5
+0361BC: E0A4  mov #-92,r0
+0361BE: FC57  fmov.s fr5,@(r0,r12)
+0361C0: D248  mov.l @(0x0362E4),r2          ; = 0x000BE960 ROM
+0361C2: E0A8  mov #-88,r0
+0361C4: F5C6  fmov.s @(r0,r12),fr5
+0361C6: E0A4  mov #-92,r0
+0361C8: 420B  jsr @r2                       ; -> 0x0BE960
+0361CA: F4C6  fmov.s @(r0,r12),fr4
+0361CC: F40C  fmov fr0,fr4
+0361CE: E0AC  mov #-84,r0
+0361D0: D244  mov.l @(0x0362E4),r2          ; = 0x000BE960 ROM
+0361D2: 420B  jsr @r2                       ; -> 0x0BE960
+0361D4: F5C6  fmov.s @(r0,r12),fr5
+0361D6: FF0C  fmov fr0,fr15
+0361D8: D243  mov.l @(0x0362E8),r2          ; = 0x000BE608 ROM
+0361DA: F58D  fldi0 fr5
+0361DC: C743  mova @(0x0362EC),r0           ; -> 0x0362EC: long 0x38000000 f32 3.051758e-05
+0361DE: FE08  fmov.s @r0,fr14
+0361E0: F6EC  fmov fr14,fr6
+0361E2: 420B  jsr @r2                       ; -> 0x0BE608
+0361E4: F40C  fmov fr0,fr4
+0361E6: 6603  mov r0,r6
+0361E8: E020  mov #32,r0
+0361EA: 0F64  mov.b r6,@(r0,r15)
+0361EC: C43A  mov.b @(58,gbr),r0            ; gbr+58 = 0xFFFF79C6
+0361EE: 6E03  mov r0,r14
+0361F0: D23D  mov.l @(0x0362E8),r2          ; = 0x000BE608 ROM
+0361F2: F6EC  fmov fr14,fr6
+0361F4: E0A0  mov #-96,r0
+0361F6: F5C6  fmov.s @(r0,r12),fr5
+0361F8: E09C  mov #-100,r0
+0361FA: 420B  jsr @r2                       ; -> 0x0BE608
+0361FC: F4C6  fmov.s @(r0,r12),fr4
+0361FE: 6203  mov r0,r2
+036200: E024  mov #36,r0
+036202: 0F24  mov.b r2,@(r0,r15)
+036204: D43A  mov.l @(0x0362F0),r4          ; = 0x000AD090 DESC
+036206: 55F3  mov.l @(12,r15),r5
+036208: 450B  jsr @r5                       ; -> target NOT statically resolved
+03620A: F4F8  fmov.s @r15,fr4
+03620C: E0F0  mov #-16,r0
+03620E: FC07  fmov.s fr0,@(r0,r12)
+036210: 60EC  extu.b r14,r0
+036212: 8801  cmp/eq #1,r0
+036214: 8B04  bf 0x036220
+036216: E0C8  mov #-56,r0
+036218: F8C6  fmov.s @(r0,r12),fr8
+03621A: E09C  mov #-100,r0
+03621C: A074  bra 0x036308
+03621E: FC87  fmov.s fr8,@(r0,r12)
+036220: 8802  cmp/eq #2,r0
+036222: 8B09  bf 0x036238
+036224: E0CC  mov #-52,r0
+036226: F8C6  fmov.s @(r0,r12),fr8
+036228: E0A4  mov #-92,r0
+03622A: F0C6  fmov.s @(r0,r12),fr0
+03622C: E0B0  mov #-80,r0
+03622E: F9C6  fmov.s @(r0,r12),fr9
+036230: F89E  fmac fr0,fr9,fr8
+036232: E09C  mov #-100,r0
+036234: A068  bra 0x036308
+036236: FC87  fmov.s fr8,@(r0,r12)
+036238: E020  mov #32,r0
+03623A: 06FC  mov.b @(r0,r15),r6
+03623C: 2668  tst r6,r6
+03623E: 8903  bt 0x036248
+036240: C466  mov.b @(102,gbr),r0           ; gbr+102 = 0xFFFF79F2
+036242: 2008  tst r0,r0
+036244: 8D04  bt/s 0x036250
+036246: 1F0A  mov.l r0,@(40,r15)
+036248: E024  mov #36,r0
+03624A: 02FC  mov.b @(r0,r15),r2
+03624C: 2228  tst r2,r2
+03624E: 8953  bt 0x0362F8
+036250: E0B0  mov #-80,r0
+036252: F9C6  fmov.s @(r0,r12),fr9
+036254: FF92  fmul fr9,fr15
+036256: E0A0  mov #-96,r0
+036258: FCF7  fmov.s fr15,@(r0,r12)
+03625A: E09C  mov #-100,r0
+03625C: F4C6  fmov.s @(r0,r12),fr4
+03625E: E0F0  mov #-16,r0
+036260: F8C6  fmov.s @(r0,r12),fr8
+036262: F480  fadd fr8,fr4
+036264: D223  mov.l @(0x0362F4),r2          ; = 0x000BE970 ROM
+036266: E0A0  mov #-96,r0
+036268: 420B  jsr @r2                       ; -> 0x0BE970
+03626A: F5C6  fmov.s @(r0,r12),fr5
+03626C: E09C  mov #-100,r0
+03626E: A04B  bra 0x036308
+036270: FC07  fmov.s fr0,@(r0,r12)
+;   pool 0x036272: .word 0x0000
+;   pool 0x036274: .long 0x43B40000  const f32 360
+;   pool 0x036276: .word 0x0000
+;   pool 0x036278: .long 0xFFFF79F4  RAM
+;   pool 0x03627A: .word 0x79F4
+;   pool 0x03627C: .long 0x000AD998  DESC
+;   pool 0x03627E: .word 0xD998
+;   pool 0x036280: .long 0x00022F92  ROM
+;   pool 0x036282: .word 0x2F92
+;   pool 0x036284: .long 0xFFFF79F0  RAM
+;   pool 0x036286: .word 0x79F0
+;   pool 0x036288: .long 0xFFFF798C  RAM
+;   pool 0x03628A: .word 0x798C
+;   pool 0x03628C: .long 0xFFFF6624  RAM
+;   pool 0x03628E: .word 0x6624
+;   pool 0x036290: .long 0xFFFF63F8  RAM
+;   pool 0x036292: .word 0x63F8
+;   pool 0x036294: .long 0xFFFF3234  RAM
+;   pool 0x036296: .word 0x3234
+;   pool 0x036298: .long 0xFFFF62DC  RAM
+;   pool 0x03629A: .word 0x62DC
+;   pool 0x03629C: .long 0xFFFF64D8  RAM
+;   pool 0x03629E: .word 0x64D8
+;   pool 0x0362A0: .long 0xFFFF8200  RAM
+;   pool 0x0362A2: .word 0x8200
+;   pool 0x0362A4: .long 0xFFFF7F6C  RAM
+;   pool 0x0362A6: .word 0x7F6C
+;   pool 0x0362A8: .long 0x000BE830  ROM
+;   pool 0x0362AA: .word 0xE830
+;   pool 0x0362AC: .long 0x000AC5D0  DESC
+;   pool 0x0362AE: .word 0xC5D0
+;   pool 0x0362B0: .long 0x000AC5E4  DESC
+;   pool 0x0362B2: .word 0xC5E4
+;   pool 0x0362B4: .long 0x000D299B  CAL
+;   pool 0x0362B6: .word 0x299B
+;   pool 0x0362B8: .long 0x000CBBF2  CAL
+;   pool 0x0362BA: .word 0xBBF2
+;   pool 0x0362BC: .long 0x000AD674  DESC
+;   pool 0x0362BE: .word 0xD674
+;   pool 0x0362C0: .long 0x000BE8E4  ROM
+;   pool 0x0362C2: .word 0xE8E4
+;   pool 0x0362C4: .long 0x000AD6AC  DESC
+;   pool 0x0362C6: .word 0xD6AC
+;   pool 0x0362C8: .long 0x000AC5A8  DESC
+;   pool 0x0362CA: .word 0xC5A8
+;   pool 0x0362CC: .long 0x000CC16C  CAL
+;   pool 0x0362CE: .word 0xC16C
+;   pool 0x0362D0: .long 0x000AD690  DESC
+;   pool 0x0362D2: .word 0xD690
+;   pool 0x0362D4: .long 0x000AD6C8  DESC
+;   pool 0x0362D6: .word 0xD6C8
+;   pool 0x0362D8: .long 0x000AD6E4  DESC
+;   pool 0x0362DA: .word 0xD6E4
+;   pool 0x0362DC: .long 0x000AD700  DESC
+;   pool 0x0362DE: .word 0xD700
+;   pool 0x0362E0: .long 0x000CC170  CAL
+;   pool 0x0362E2: .word 0xC170
+;   pool 0x0362E4: .long 0x000BE960  ROM
+;   pool 0x0362E6: .word 0xE960
+;   pool 0x0362E8: .long 0x000BE608  ROM
+;   pool 0x0362EA: .word 0xE608
+;   pool 0x0362EC: .long 0x38000000  const f32 3.051758e-05
+;   pool 0x0362EE: .word 0x0000
+;   pool 0x0362F0: .long 0x000AD090  DESC
+;   pool 0x0362F2: .word 0xD090
+;   pool 0x0362F4: .long 0x000BE970  ROM
+;   pool 0x0362F6: .word 0xE970
+0362F8: E0B0  mov #-80,r0
+0362FA: F9C6  fmov.s @(r0,r12),fr9
+0362FC: FF92  fmul fr9,fr15
+0362FE: E0A0  mov #-96,r0
+036300: FCF7  fmov.s fr15,@(r0,r12)
+036302: F8C6  fmov.s @(r0,r12),fr8
+036304: E09C  mov #-100,r0
+036306: FC87  fmov.s fr8,@(r0,r12)
+036308: E020  mov #32,r0
+03630A: 00FC  mov.b @(r0,r15),r0
+03630C: C066  mov.b r0,@(102,gbr)           ; gbr+102 = 0xFFFF79F2
+03630E: 7F2C  add #44,r15
+036310: 4F17  ldc.l @r15+,gbr
+036312: FFF9  fmov.s @r15+,fr15
+036314: FEF9  fmov.s @r15+,fr14
+036316: FDF9  fmov.s @r15+,fr13
+036318: FCF9  fmov.s @r15+,fr12
+03631A: 4F26  lds.l @r15+,pr
+03631C: 6EF6  mov.l @r15+,r14
+03631E: 000B  rts
+036320: 6CF6  mov.l @r15+,r12
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AC5A8 1D uint8 x6 data 0..0
+;   DESC 0x0AC5D0 1D uint8 x6 data 0..0.109375
+;   DESC 0x0AC5E4 1D uint8 x6 data 0..0
+;   DESC 0x0AD090 1D uint16 x9 data 0.00112915..0.00305176
+;   DESC 0x0AD674 2D uint8 17x18 data 0..0.335938
+;   DESC 0x0AD690 2D uint8 17x18 data 0..0.546875
+;   DESC 0x0AD6AC 2D uint8 15x18 data 0..0
+;   DESC 0x0AD6C8 2D uint8 17x18 data 0..0.335938
+;   DESC 0x0AD6E4 2D uint8 17x18 data 0..0.335938
+;   DESC 0x0AD700 2D uint8 17x18 data 0..0.546875
+
+; function 0x04FC54..0x04FCF6  81 instructions  rom AE5L600L 20g rev 20.19c.bin
+04FC54: 2FD6  mov.l r13,@-r15
+04FC56: 2FE6  mov.l r14,@-r15
+04FC58: 4F22  sts.l pr,@-r15
+04FC5A: FFCB  fmov.s fr12,@-r15
+04FC5C: FFDB  fmov.s fr13,@-r15
+04FC5E: FFEB  fmov.s fr14,@-r15
+04FC60: FFFB  fmov.s fr15,@-r15
+04FC62: D52E  mov.l @(0x04FD1C),r5          ; = 0xFFFF85D0 RAM
+04FC64: E0A4  mov #-92,r0
+04FC66: FC56  fmov.s @(r0,r5),fr12
+04FC68: E0D0  mov #-48,r0
+04FC6A: FF56  fmov.s @(r0,r5),fr15
+04FC6C: D62C  mov.l @(0x04FD20),r6          ; = 0xFFFF5DB5 RAM
+04FC6E: 6D60  mov.b @r6,r13
+04FC70: D62C  mov.l @(0x04FD24),r6          ; = 0xFFFF5E94 RAM
+04FC72: D22D  mov.l @(0x04FD28),r2          ; = 0x00022CF4 ROM
+04FC74: 420B  jsr @r2                       ; -> 0x022CF4
+04FC76: 6E60  mov.b @r6,r14
+04FC78: 620C  extu.b r0,r2
+04FC7A: 2228  tst r2,r2
+04FC7C: 8B18  bf 0x04FCB0
+04FC7E: D22B  mov.l @(0x04FD2C),r2          ; = 0x000F8A87 CAL
+04FC80: 6620  mov.b @r2,r6
+04FC82: 666C  extu.b r6,r6
+04FC84: 62EC  extu.b r14,r2
+04FC86: 3263  cmp/ge r6,r2
+04FC88: 8912  bt 0x04FCB0
+04FC8A: D429  mov.l @(0x04FD30),r4          ; = 0x000AF328 DESC
+04FC8C: D229  mov.l @(0x04FD34),r2          ; = 0x000BDD9C ROM
+04FC8E: F4CC  fmov fr12,fr4
+04FC90: 420B  jsr @r2                       ; -> 0x0BDD9C
+04FC92: F5FC  fmov fr15,fr5
+04FC94: FD0C  fmov fr0,fr13
+04FC96: D428  mov.l @(0x04FD38),r4          ; = 0x000AF360 DESC
+04FC98: F4CC  fmov fr12,fr4
+04FC9A: D226  mov.l @(0x04FD34),r2          ; = 0x000BDD9C ROM
+04FC9C: 420B  jsr @r2                       ; -> 0x0BDD9C
+04FC9E: F5FC  fmov fr15,fr5
+04FCA0: FE0C  fmov fr0,fr14
+04FCA2: D426  mov.l @(0x04FD3C),r4          ; = 0x000AF344 DESC
+04FCA4: F4CC  fmov fr12,fr4
+04FCA6: D223  mov.l @(0x04FD34),r2          ; = 0x000BDD9C ROM
+04FCA8: 420B  jsr @r2                       ; -> 0x0BDD9C
+04FCAA: F5FC  fmov fr15,fr5
+04FCAC: A00F  bra 0x04FCCE
+04FCAE: 0009  nop
+04FCB0: D423  mov.l @(0x04FD40),r4          ; = 0x000AF2D4 DESC
+04FCB2: DE20  mov.l @(0x04FD34),r14         ; = 0x000BDD9C ROM
+04FCB4: F4CC  fmov fr12,fr4
+04FCB6: 4E0B  jsr @r14                      ; -> 0x0BDD9C
+04FCB8: F5FC  fmov fr15,fr5
+04FCBA: FD0C  fmov fr0,fr13
+04FCBC: D421  mov.l @(0x04FD44),r4          ; = 0x000AF30C DESC
+04FCBE: F4CC  fmov fr12,fr4
+04FCC0: 4E0B  jsr @r14                      ; -> 0x0BDD9C
+04FCC2: F5FC  fmov fr15,fr5
+04FCC4: FE0C  fmov fr0,fr14
+04FCC6: D420  mov.l @(0x04FD48),r4          ; = 0x000AF2F0 DESC
+04FCC8: F4CC  fmov fr12,fr4
+04FCCA: 4E0B  jsr @r14                      ; -> 0x0BDD9C
+04FCCC: F5FC  fmov fr15,fr5
+04FCCE: 60DC  extu.b r13,r0
+04FCD0: 8803  cmp/eq #3,r0
+04FCD2: 8B02  bf 0x04FCDA
+04FCD4: D511  mov.l @(0x04FD1C),r5          ; = 0xFFFF85D0 RAM
+04FCD6: A006  bra 0x04FCE6
+04FCD8: F5EA  fmov.s fr14,@r5
+04FCDA: 8802  cmp/eq #2,r0
+04FCDC: D50F  mov.l @(0x04FD1C),r5          ; = 0xFFFF85D0 RAM
+04FCDE: 8B01  bf 0x04FCE4
+04FCE0: A001  bra 0x04FCE6
+04FCE2: F50A  fmov.s fr0,@r5
+04FCE4: F5DA  fmov.s fr13,@r5
+04FCE6: FFF9  fmov.s @r15+,fr15
+04FCE8: FEF9  fmov.s @r15+,fr14
+04FCEA: FDF9  fmov.s @r15+,fr13
+04FCEC: FCF9  fmov.s @r15+,fr12
+04FCEE: 4F26  lds.l @r15+,pr
+04FCF0: 6EF6  mov.l @r15+,r14
+04FCF2: 000B  rts
+04FCF4: 6DF6  mov.l @r15+,r13
+;   pool 0x04FD1C: .long 0xFFFF85D0  RAM
+;   pool 0x04FD20: .long 0xFFFF5DB5  RAM
+;   pool 0x04FD24: .long 0xFFFF5E94  RAM
+;   pool 0x04FD28: .long 0x00022CF4  ROM
+;   pool 0x04FD2C: .long 0x000F8A87  CAL
+;   pool 0x04FD30: .long 0x000AF328  DESC
+;   pool 0x04FD34: .long 0x000BDD9C  ROM
+;   pool 0x04FD38: .long 0x000AF360  DESC
+;   pool 0x04FD3C: .long 0x000AF344  DESC
+;   pool 0x04FD40: .long 0x000AF2D4  DESC
+;   pool 0x04FD44: .long 0x000AF30C  DESC
+;   pool 0x04FD48: .long 0x000AF2F0  DESC
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AF2D4 2D uint16 15x17 data 0..382.797
+;   DESC 0x0AF2F0 2D uint16 15x17 data 0..382.797
+;   DESC 0x0AF30C 2D uint16 15x17 data 0..382.797
+;   DESC 0x0AF328 2D uint16 2x2 data 0..0
+;   DESC 0x0AF344 2D uint16 2x2 data 0..0
+;   DESC 0x0AF360 2D uint16 2x2 data 0..0

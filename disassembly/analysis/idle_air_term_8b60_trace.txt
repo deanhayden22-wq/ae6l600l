@@ -34,7 +34,7 @@ decode, and say whether it can move while driving.
         [8B68] = table(d): 0x0AEE1C (0 .. 1.75 for d 25 .. 300) while rpm rises ([8B84] > 0), else 0x0AEE30
                  (0 .. 3.0, full at d >= 100);
         [8B6C] = slow lag (k 0.003) of [8B68]; [8B70] holds its peak while it is falling, else decays by 0x0AEE44(d)
-                 (0.0015 per pass, only when rpm is 50+ above the target);
+                 (0 at the target to 0.0015 per pass at 50 rpm above; the peak is taken on one pass only, when the lag overtakes: item 1136);
         [8B78] = table(rpm fall rate [8B88]) 0x0AEE58 / 0x0AEE6C (equal): 3.0 at a fall of 15+ rpm per crank step,
                  2.0 at 10, 0 at 5 or less ([8B88] from 0x0549FA, emulated R1);
         [8BBC] = max([8B70], [8B68], [8B78]).

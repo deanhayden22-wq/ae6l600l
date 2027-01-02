@@ -1,0 +1,86 @@
+====================================================================================================================
+THIRTY RANDOM FUNCTIONS OF THE TUNED CODE, READ WITHOUT THEIR LABELS
+====================================================================================================================
+Date           : 2027-01-01 (Batch 90 row 903, corrections item 1104)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : every bin in rom/
+Method         : 30 of the 367 labelled functions of 0x02E000..0x046FFF with 15 to 130 instructions were drawn with a fixed seed. Their listings were printed without names and a reading was written down for each. Then the labels were opened and compared. What differed was settled in the emulator.
+Builds on      : items 221, 270, 1102, 1103
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 903): how many of the names settled by a trace are wrong?
+
+IN THIS SAMPLE NONE.  30 functions, 1,317 instructions: 27 readings said the same as the label.
+  With 0 of 30 wrong, up to about 1 in 10 of the labels of this size could still be wrong (95 % bound).
+
+THREE LABELS LEFT SOMETHING OUT.  All three are completed.
+  0x03C440   cylinder cut on a torque request from another unit.  The first test is byte [5DE0] = 1: then never a cut.
+             [5DE0] is 1 in every state tried: 22 bins, coolant -50 to 130 C.  Item 270 had found this on 2026-12-30, but the label and the front page
+             (CLAUDE.md) still said that a target of 0 cuts six firings of eight.  It does not.  The cap on the torque request itself is real.
+  0x03740C   the sum of vapour valve flow also starts again at 0 after 720 s with the engine off.
+  0x038940   the idle fuel balance also needs neutral, or a manual car.  Always true here.
+
+LESSON.  A later item corrected an earlier one and the front page was not touched.  Row 904 looks for more of these.
+
+LIMITS.  The reader had worked on this ROM the same night and had seen some of these labels before, the rev limit and the leak test among them, so this is not a fully independent reading.
+Functions longer than 130 instructions were not in the draw.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_sample.py)
+====================================================================================================================
+    367 labelled functions of that size, 30 read, 1317 instructions
+      0x02F974 mode0_factor_lookups               same
+      0x02FE7E pump_step_count_3164               same
+      0x030BCA wall_model_reset_at_stop           same
+      0x0312BC load_or_pressure_for_wall_model    same
+      0x031528 clol_mode_flag_writer              same
+      0x031C9C reset_state_block_of_0x032204      same
+      0x032B10 afc_bounds_update_gated            same
+      0x034F28 ctl7904_init_tail                  same
+      0x03528A ctl7904_offset_by_speed            same
+      0x035318 air_mass_sum_78B0                  same
+      0x03740C vapour_flow_sum_3194               INCOMPLETE: leaves out the restart at 0 after 720 s with the engine off
+      0x037492 vapour_flow_lag_gain_7A58          same
+      0x037C52 iat_ect_soak_filter_task           same
+      0x038940 idle_balance_fuel_gate_7B62        INCOMPLETE: leaves out "neutral, or a manual car" (always true on this car)
+      0x038CA6 idle_fuel_trims_clear              same
+      0x038D16 idle_balance_start                 same
+      0x03AAA4 any_cut_byte_7C68                  same
+      0x03B6B2 rev_limit_hysteresis_latch         same
+      0x03C2DE fault_cut_zone_pick_6              same
+      0x03C314 fault_cut_zone_pick_7              same
+      0x03C440 torque_cut_index_7D10              INCOMPLETE: leaves out the first test, byte [5DE0] = 1 -> never a cut
+      0x03D7F0 injector_records_init              same
+      0x03E2BC leak_test_out1_soak                same
+      0x03EADE ignition_kept_3200_bad             same
+      0x042B5A timer_80AC_5s                      same
+      0x043022 low_target_calls_80C0              same
+      0x045670 knock_probe_ramp_821C              same
+      0x045874 iam_records_reset                  same
+      0x0459F6 knock_advance_applied_8260         same
+      0x0460B4 flkc_grid_clear                    same
+    [5DE0] after 0x0152A4, 22 bins, coolant -50..130 C, five running states: 4070 runs, 0 not 1
+    [7D10] after 0x03C440 (8 = no cut), all bins:
+      [5DE0]=0  frame bit 0  [7D04]=  0.0  ->  [8]
+      [5DE0]=0  frame bit 0  [7D04]=  3.0  ->  [8]
+      [5DE0]=0  frame bit 0  [7D04]= 50.0  ->  [8]
+      [5DE0]=0  frame bit 0  [7D04]=100.0  ->  [8]
+      [5DE0]=0  frame bit 1  [7D04]=  0.0  ->  [2]
+      [5DE0]=0  frame bit 1  [7D04]=  3.0  ->  [8]
+      [5DE0]=0  frame bit 1  [7D04]= 50.0  ->  [8]
+      [5DE0]=0  frame bit 1  [7D04]=100.0  ->  [8]
+      [5DE0]=1  frame bit 0  [7D04]=  0.0  ->  [8]
+      [5DE0]=1  frame bit 0  [7D04]=  3.0  ->  [8]
+      [5DE0]=1  frame bit 0  [7D04]= 50.0  ->  [8]
+      [5DE0]=1  frame bit 0  [7D04]=100.0  ->  [8]
+      [5DE0]=1  frame bit 1  [7D04]=  0.0  ->  [8]
+      [5DE0]=1  frame bit 1  [7D04]=  3.0  ->  [8]
+      [5DE0]=1  frame bit 1  [7D04]= 50.0  ->  [8]
+      [5DE0]=1  frame bit 1  [7D04]=100.0  ->  [8]
+    [3194] after 0x03740C, 50.0 before, [7A54] = 1.5:
+      engine has run 1 (before 0), off for  800 s  ->  0.0
+      engine has run 1 (before 0), off for  719 s  ->  51.5
+      engine has run 1 (before 1), off for  800 s  ->  51.5
+      engine has run 0 (before 0), off for  800 s  ->  51.5

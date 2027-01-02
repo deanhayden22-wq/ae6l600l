@@ -1,0 +1,109 @@
+====================================================================================================================
+WHICH CHANNELS CAN STILL GO INTO EVERY LOG AT NO COST IN TIME?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 102 row 1277, corrections item 1277)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Item 610 measured that 69 to 75 bytes take the ECU the same time. Four one-byte cells that open points ask for were added; width, request length and list checked with the routines of the ROM.
+Builds on      : items 226, 610, 901, 916, 938, 1252, 1258
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1277): logs/logcfg.txt with them, widths checked
+
+FOUR SWITCHES, NOW IN logs/logcfg.txt. 75 OF 84 BYTES, SAME SPEED.
+  1. ACon 0xFFFF5BE3: air conditioning asked for. Explains idle air, trim and the second cold-start retard.
+  2. ThrClosed 0xFFFF6254: the ECU takes the throttle for closed.
+  3. Neutral 0xFFFF65C0: still to be proven; the first log does it (item 901).
+  4. Clutch 0xFFFF65D0: clutch pressed. Makes gear changes certain.
+  5. CHECKED (row 1281): each is one byte wide in the ROM; the ECU routine accepts the request; 34.7 of the 40 ms between two rows, as before.
+  6. THE SPECIAL GROUPS lost these four where they stood, so nothing is asked for twice.
+  7. THE CHECK OF THE LIST (row 1278) failed since groups K to N came in tonight: it could not read "items 916, 938", and three cells named an item that does not mention them. The list is corrected; the check now needs every item listed to exist and one of them to name the cell.
+TO DO: copy logs/logcfg.txt to the logging laptop after the merge. NOT TRIED ON THE CAR.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/emu_car_log_list.py)
+====================================================================================================================
+    L1 PASS 69 cells; width seen directly for 57; reached only through pointers or record helpers: {'320C': [], '3214': [], '321C': [], '3224': [], '31BC': [], '31C4': [], '31CC': [], '31D4': [], '7D8C': [], '2060': [], '5BAE': [], 'B740': []}
+    L2 PASS bytes per group {'A': 16, 'B1': 12, 'B2': 9, 'C': 14, 'D1': 10, 'D2': 13, 'E1': 16, 'E2': 18, 'F': 14, 'H': 14, 'I': 12, 'J': 9, 'K': 15, 'L': 14, 'M': 12, 'N': 12}; logcfg.txt 57 + 18 in its SWAP block, of 84
+    L3 PASS files match the script: True; cells not named in their item: []
+    L4 PASS 67 channels, names unique and not used in logcfg.txt; cells asked for twice: []
+    ALL PASS 4
+    logcfg_types.py:
+         KnkMode    FFFF3244 asked 1, written {1: 10}
+         ACon       FFFF5BE3 asked 1, written {1: 2}
+         Trgt_Boost FFFF5CA4 asked 4, written {4: 1}
+         Tdp        FFFF5CAC asked 4, written {4: 3}
+         tdi        FFFF5CB0 asked 4, written {4: 4}
+         ThrClosed  FFFF6254 asked 1, written {1: 2}
+         Neutral    FFFF65C0 asked 1, written {1: 2}
+         Clutch     FFFF65D0 asked 1, written {1: 4}
+         FFB        FFFF6852 asked 2, written {2: 1}
+         KnkTrans   FFFF7BE2 asked 1, written {1: 4}
+         TipCount   FFFF7C5C asked 1, written {1: 4}
+         CutTier    FFFF7C9A asked 1, written {1: 5}
+         KnkSig     FFFF8138 asked 4, written {4: 201}
+         KnkThr     FFFF8154 asked 4, written {4: 202}
+         KnkCyl     FFFF81AC asked 1, written {1: 203}
+         KnkCnt1    FFFF81AD asked 1, written {1: 50}
+         KnkCnt2    FFFF81AE asked 1, written {1: 50}
+         KnkCnt3    FFFF81AF asked 1, written {1: 50}
+         KnkCnt4    FFFF81B0 asked 1, written {1: 50}
+         KnkOfs0    FFFF81B6 asked 1, written {1: 50}
+         KnkOfs1    FFFF81B7 asked 1, written {1: 50}
+         KnkOfs2    FFFF81B8 asked 1, written {1: 50}
+         KnkOfs3    FFFF81B9 asked 1, written {1: 50}
+         KnkGain0   FFFF81D0 asked 1, written {1: 50}
+         KnkGain1   FFFF81D1 asked 1, written {1: 50}
+         KnkGain2   FFFF81D2 asked 1, written {1: 50}
+         KnkGain3   FFFF81D3 asked 1, written {1: 50}
+         FBKC       FFFF81F0 asked 4, written {4: 12}
+         FBKC_en    FFFF8234 asked 1, written {1: 1}
+         RQTQ       FFFF8558 asked 4, written {4: 1}
+         CL/OL      FFFFAF71 asked 1, written {1: 2}
+    L1 PASS 31 RAM channels; wrong width []; no store found []
+         CL/OL      1 changes, [1]
+         KnkCnt1    100 changes, [94, 95, 96, 97, 98, 99]
+         KnkCnt2    1 changes, [0]
+         KnkCnt3    1 changes, [0]
+         KnkCnt4    1 changes, [0]
+         KnkTrans   1 changes, [0]
+         KnkMode    4 changes, [0, 4, 6, 5]
+         CutTier    1 changes, [0]
+         TipCount   4 changes, [0, 1, 2, 0]
+         ACon       1 changes, [0]
+         ThrClosed  3 changes, [1, 0, 1]
+         Neutral    1 changes, [0]
+         Clutch     1 changes, [0]
+         KnkCyl     1 changes, [0]
+         KnkGain0   2 changes, [0, 6]
+         KnkGain1   1 changes, [0]
+         KnkGain2   1 changes, [0]
+         KnkGain3   1 changes, [0]
+         KnkOfs0    1 changes, [0]
+         KnkOfs1    1 changes, [0]
+         KnkOfs2    1 changes, [0]
+         KnkOfs3    1 changes, [0]
+         FBKC_en    4 changes, [0, 1, 0, 1]
+    L2 PASS values as the comments in the file say; detector alone with a signal rising and falling: slot [0, 1, 2, 3], gain [0, 2, 4, 5, 6, 7], offset [0] (the whole program takes knock as given, so these stand still there)
+    L3 PASS 51 channels from the ECU, 75 bytes
+         TipCount (ms, count): [(1, 0), (2536, 1), (2544, 2), (2720, 0)]
+    ALL PASS 3
+    emu_log_request_limit.py:
+    L1 PASS one-byte items: first count with each result {'ok': 1, 'no 13': 85}
+    L2 PASS two-byte items {'ok': 1, 'length cell': 45, 'mode byte': 47, 'buffer header': 51, 'no 13': 85}
+    L3 PASS four-byte items {'ok': 1, 'length cell': 23, 'mode byte': 24, 'buffer header': 26, 'no 13': 85}
+    L4 PASS 25 four-byte items, value of the 25th -> address that gets one stray byte: {1.0: '0xfffff3da', 1.5: '0xfffff41a', 14.7: '0xfffff5c5', 30.0: '0xfffff64a', 100.0: '0xfffff722', 350.0: '0xfffff809', 3000.0: '0xfffff995'}
+    L5 PASS logs/logcfg.txt: 51 channels, 75 bytes, address tags ['0x00', '0xFF']
+    ALL PASS 5
+    log_request_time.py:
+    46 bytes: 23.7 ms of the 40 ms between two rows
+    64 bytes: 31.7 ms of the 40 ms between two rows
+    69 bytes: 34.7 ms of the 40 ms between two rows
+    73 bytes: 34.7 ms of the 40 ms between two rows
+    84 bytes: 39.7 ms of the 40 ms between two rows
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

@@ -1,0 +1,72 @@
+====================================================================================================================
+EVERYTHING THAT READS THE SLOW REAR TRIM
+====================================================================================================================
+Date           : 2027-01-02 (Batch 77 row 566, corrections item 761)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/rear_trim_at_zero.py (14 states of 0x03A230, PASS)
+Builds on      : items 109, 312, 363, 439, 513, 742
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 566): are there more silent effects of switching the rear trim off?
+
+SHORT ANSWER: one more: the program can no longer take the after-start fuel away when the engine misfires from being too rich. It is a stock safety step that needs the rear trim at -0.009 or lower. Nothing else beyond P219A, P2096 and P2097.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+All functions that name 0xFFFF318C, one by one. 0x03A230 run alone with learned fuel, misfire count and rear trim around their limits, in stock and 20.19e.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    1. named in the code of:
+       0243B6 snapshot_pack_numbers
+       034F28 ctl7904_init_tail
+       034F94 enable_gate_7912
+       0355B8 windowed_pi_controller_out_7904
+       0357E8 zero_rec_318C
+       0357F0 ctl7904_kept_value_clear
+       035F48 store_318C_clamped
+       03A230 misfire_count_to_flag_7C18
+       05DD12 ssm_id_0D1
+       066626 ctl7904_window_edges_copy
+       07DC88 rec159_window_decide
+       08C3F4 p2096_p2097_task
+       0A951C scan_rear_trim_kept
+    2. 0x03A230: learned fuel, misfires counted, slow rear trim -> [7C18]
+       ae5l600l.bin                 learned -0.10, count    18, trim -0.010 -> 1
+       ae5l600l.bin                 learned -0.10, count    18, trim +0.000 -> 0
+       ae5l600l.bin                 learned -0.10, count    18, trim -0.008 -> 0
+       ae5l600l.bin                 learned -0.10, count    17, trim -0.010 -> 0
+       ae5l600l.bin                 learned -0.08, count    18, trim -0.010 -> 0
+       ae5l600l.bin                 learned -0.10, count    18, trim -0.010, after 1000 passes -> 0
+       ae5l600l.bin                 learned -0.25, count 65000, trim +0.000 -> 0
+       AE5L600L 20g rev 20.19e.bin  learned -0.10, count    18, trim -0.010 -> 1
+       AE5L600L 20g rev 20.19e.bin  learned -0.10, count    18, trim +0.000 -> 0
+       AE5L600L 20g rev 20.19e.bin  learned -0.10, count    18, trim -0.008 -> 0
+       AE5L600L 20g rev 20.19e.bin  learned -0.10, count    17, trim -0.010 -> 0
+       AE5L600L 20g rev 20.19e.bin  learned -0.08, count    18, trim -0.010 -> 0
+       AE5L600L 20g rev 20.19e.bin  learned -0.10, count    18, trim -0.010, after 1000 passes -> 0
+       AE5L600L 20g rev 20.19e.bin  learned -0.25, count 65000, trim +0.000 -> 0
+    PASS
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 13 functions name it. Seven belong to the trim itself. Two send it to a scan tool (0x05DD12, 0x0A951C), one to the stored picture of a code (0x0243B6).
+- OBSERVED: 0x07DC88 is P219A (item 742), 0x08C3F4 P2096 / P2097 (item 363, off in the tune). 0x066626 makes the window for P2195 / P2196, which still come with the trim at 0 (item 312, both checked again).
+- OBSERVED: 0x03A230 sets [7C18] = 1 with learned fuel at -0.09 or lower, 18 misfires and rear trim at -0.009 or lower, in the first 1000 counted passes. With the trim at 0 it stays 0 whatever the others are, even at -25 % and 65000 misfires.
+- FROM ITEM 439 AND THE LABELS: [7C18] = 1 runs three fuel additions down: air pump fuel, after-start step and the per-cylinder addition.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Only code that names the cell is listed; a read through a pointer would be missed. [7904], the sum with the quick part, goes to the closed-loop target (item 108) and is 0 as well.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

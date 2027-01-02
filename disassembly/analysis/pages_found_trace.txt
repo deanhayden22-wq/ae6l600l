@@ -1,0 +1,32 @@
+====================================================================================================================
+CAN EVERY PAGE MADE THIS WEEK BE FOUND FROM DOCS/README.MD?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 94 row 1210, corrections item 1210)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Every .md file under docs/ against the names and links in docs/README.md, and from there on from page to page; every link checked for a file behind it.
+Builds on      : items 424 to 429, 443, 996, 1209
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1210): no page that only its author knows
+
+NOW YES. BEFORE, 15 OF THE 24 NEW PAGES WERE NOT NAMED THERE.
+  1. ADDED to docs/README.md: the list of questions for the car, the pages on tables (without effect, names checked, editor limits, without a definition), the six pages of single numbers, the logger ids, the December plan, the tune edits; also five older pages (architecture, corrections, verification status, pipeline plan, valet limiter) and two scripts.
+  2. NO LINK in docs/ leads nowhere.
+  3. NOT REACHED, on purpose: one superseded note and six notes in docs/exploration/.
+The pages the other three lines of work add need the same look after the merge: run the script again then.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/pages_found.py)
+====================================================================================================================
+    P1 PASS 24 pages added since 2026-12-30, not named: []
+    P2 PASS links that lead nowhere: []
+         not reached: ['docs/code_chase_2026-08-16b.md', 'docs/exploration/20.10_to_20.12_data_exploration.md', 'docs/exploration/HANDOFF_2026-10-11.md', 'docs/exploration/SESSION_2026-12-19.md', 'docs/exploration/doc_value_check.md', 'docs/exploration/skill-audit-2026-12-15.md', 'docs/exploration/table_hypotheses/report_trial1_fixed_window.md']
+    P3 PASS 71 pages, 7 not reached
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

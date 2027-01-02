@@ -26,7 +26,7 @@ THE QUESTION (row 43): what sets [8E46], the byte read by the fuel target, idle 
   3. NEEDS [P3]: coolant at least 25 C lower than at the last key-off, [682C] (coldest temperature) 3 C or more, battery 10.9 V, no secondary-air,
      coolant, air or other listed sensor code.  So a warm restart never runs it.
      The valves close at once when the car moves off (4 km/h) or when the pedal is up and [7FBC] is under 0; or after much engine air [P4].
-     The pump itself still runs to 22.6 s.
+     The pump itself still runs to 22.6 s, unless air flow reaches 30 g/s or the manifold pressure its limit: then it stops after 31 passes at least (item 1140).
      With no learned pump pressure ([225C] = 0, after a battery reset) the first cold start runs the pump alone, to learn it [P5].
 
   4. WHAT IT DOES TO THE TUNE: while a valve is open ([8E7E] = 1) the closed-loop target is pinned at 1.0, or 1.20 at a standstill (item 108).

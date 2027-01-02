@@ -1,0 +1,62 @@
+====================================================================================================================
+WHAT TAKES AWAY THE MARK OF A FAILED TEST
+====================================================================================================================
+Date           : 2027-01-02 (Batch 72 row 523, corrections item 718)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/kept_mark_ways_out.py (a list, no pass/fail checks)
+Builds on      : items 349, 350, 702, 712
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 523): does the mark ever go by itself when the test gives no answer, as with P2257?
+
+SHORT ANSWER: no. Only a passed test or "clear codes" takes it away. 60 good drives without an answer change nothing: mark, code and lamp all stay. So P2257 never heals by itself.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The real key-on, report, key-off and lamp functions, drive by drive. The code fails once or twice, then 60 warm drives follow in which its test passes every time, or gives no answer.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    code: plan | last drive with the mark set at its end, with the code stored, with the lamp on
+    P2257: fails in 1 drive(s), then no answer in 60 good drives | 61, 61, 61
+    P2257: fails in 1 drive(s), then test passes in every drive | 1, 40, 4
+    P0245: fails in 1 drive(s), then no answer in 60 good drives | 61, 61, 61
+    P0245: fails in 1 drive(s), then test passes in every drive | 1, 40, 4
+    P0116: fails in 2 drive(s), then no answer in 60 good drives | 62, 62, 62
+    P0116: fails in 2 drive(s), then test passes in every drive | 2, 41, 5
+    P0125: fails in 2 drive(s), then no answer in 60 good drives | 62, 62, 62
+    P0125: fails in 2 drive(s), then test passes in every drive | 2, 41, 5
+    P0111: fails in 2 drive(s), then no answer in 60 good drives | 62, 62, 62
+    P0111: fails in 2 drive(s), then test passes in every drive | 2, 41, 5
+    P0068: fails in 2 drive(s), then no answer in 60 good drives | 62, 62, 62
+    P0068: fails in 2 drive(s), then test passes in every drive | 2, 41, 5
+    P0101: fails in 2 drive(s), then no answer in 60 good drives | 62, 62, 62
+    P0101: fails in 2 drive(s), then test passes in every drive | 2, 41, 5
+    P2257 before "clear codes": mark True NpS | after: False -
+
+    [exited with code 0]
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, P2257 and P0245 without an answer: mark, stored code and lamp still there after 60 drives.
+- OBSERVED, test passes: the mark is gone in the next drive, the lamp after 3 good drives, the stored code after 40.
+- OBSERVED, P0116, P0125, P0111, P0068, P0101: the same two ways out.
+- OBSERVED: "clear codes" removes mark and code of P2257 at once.
+- FROM ITEM 712: the P2257 test gives no answer while its own mark is set, so for this code the first case is the real one.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- A dead battery was not tried. The ECU keeps a copy of the codes in a second memory chip (0x09F880), so it may bring them back.
+- Reports were called directly; the tests themselves were not run here.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

@@ -1,0 +1,33 @@
+====================================================================================================================
+DO THE CHECKS OF BATCH 100 PASS TOGETHER, AND DO THE PAGES AGREE?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 100 row 1259, corrections item 1259)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The scripts of items 1252 to 1258 and the page checks run together; docs/transient-fuel.md and docs/findings-for-the-tune.md brought up to item 1258.
+Builds on      : items 1252 to 1258
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1259): one line that says what was run and passed
+
+YES. 9 scripts, all PASS (list under OBSERVED). The pages now name the table that acts on a cold engine only, and the rule that shows the air conditioning in old logs.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/run_checks.py)
+====================================================================================================================
+    PASS  emu_cold_only_rise_fuel.py: 42 s, ALL PASS 3
+    PASS  lean_control_by_log.py: 20 s, ALL PASS 3
+    PASS  emu_last_eight_cells.py: 19 s, ALL PASS 3
+    PASS  starts_throttle_closed.py: 272 s, ALL PASS 3
+    PASS  ac_from_old_logs.py: 19 s, ALL PASS 3
+    PASS  results_page_2.py: 0 s, ALL PASS 3
+    PASS  year_in_the_logs.py: 1 s, ALL PASS 4
+    PASS  pages_found.py: 0 s, ALL PASS 3
+    PASS  emu_cold_start_f_g.py: 316 s, ALL PASS 2
+    ALL PASS 9
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

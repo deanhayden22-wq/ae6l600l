@@ -1,0 +1,101 @@
+====================================================================================================================
+A PEDAL PRESS WITH A COLD ENGINE
+====================================================================================================================
+Date           : 2027-01-02 (Batch 72 row 527, corrections item 722)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/press_wrong_sensor.py cold (4 runs, engine model of item 287; a list, no pass/fail checks)
+Builds on      : items 121, 664, 720
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 527): what do fuel and timing do in a press at 20, 40 and 60 C coolant?
+
+SHORT ANSWER: the mixture is much richer in the first 0.3 s: lambda 10 % lower at 60 C, 14 % at 40 and 20 % at 20, and there are 2 to 4 degrees more timing at 40 and 20 C. After a second the mixture is the same as warm within about 2 %.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+As in item 720, with the coolant held. The engine was started long ago, so after-start fuel is not in it.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+    coolant 85 C: trims before the press AFC +0.0 AFL +0.0 % | mean lambda 0-0.3 s 1.074, 0.3-1 s 0.848, 1-2.5 s 0.821; against "coolant 85 C" +0.0 +0.0 +0.0 % (+ = leaner)
+         0 ms lambda 0.986 | fuel factor 1.014 AFC 1.000 timing  25.3 tip-in pull   0.0 load 0.60 after-cut term 0.00 | tip-in pulses 0 amount 1803
+        50 ms lambda 0.986 | fuel factor 1.115 AFC 1.000 timing  24.8 tip-in pull   0.0 load 0.63 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       100 ms lambda 1.038 | fuel factor 1.149 AFC 1.000 timing  22.8 tip-in pull   0.0 load 0.74 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       150 ms lambda 1.141 | fuel factor 1.172 AFC 1.000 timing  20.5 tip-in pull   0.0 load 0.85 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       200 ms lambda 1.149 | fuel factor 1.197 AFC 1.000 timing  18.7 tip-in pull   0.0 load 1.01 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       300 ms lambda 1.108 | fuel factor 1.262 AFC 1.000 timing  17.8 tip-in pull   0.0 load 1.37 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       400 ms lambda 1.004 | fuel factor 1.220 AFC 1.000 timing  16.8 tip-in pull   0.0 load 1.63 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       600 ms lambda 0.814 | fuel factor 1.255 AFC 1.000 timing  16.3 tip-in pull   0.0 load 1.77 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       800 ms lambda 0.769 | fuel factor 1.272 AFC 1.000 timing  17.0 tip-in pull   0.0 load 1.79 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      1000 ms lambda 0.783 | fuel factor 1.259 AFC 1.000 timing  17.4 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      1500 ms lambda 0.814 | fuel factor 1.239 AFC 1.000 timing  18.2 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      2500 ms lambda 0.840 | fuel factor 1.237 AFC 1.000 timing  19.3 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+
+    coolant 60 C: trims before the press AFC +0.0 AFL +0.0 % | mean lambda 0-0.3 s 0.971, 0.3-1 s 0.820, 1-2.5 s 0.818; against "coolant 85 C" -9.6 -3.3 -0.4 % (+ = leaner)
+         0 ms lambda 0.986 | fuel factor 1.014 AFC 1.000 timing  21.4 tip-in pull   0.0 load 0.60 after-cut term 0.00 | tip-in pulses 0 amount 732
+        50 ms lambda 0.986 | fuel factor 1.322 AFC 1.000 timing  23.8 tip-in pull   0.0 load 0.63 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       100 ms lambda 1.038 | fuel factor 1.363 AFC 1.000 timing  21.8 tip-in pull   0.0 load 0.74 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       150 ms lambda 0.940 | fuel factor 1.369 AFC 1.000 timing  19.6 tip-in pull   0.0 load 0.85 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       200 ms lambda 0.981 | fuel factor 1.359 AFC 1.000 timing  17.8 tip-in pull   0.0 load 1.01 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       300 ms lambda 1.002 | fuel factor 1.418 AFC 1.000 timing  17.5 tip-in pull   0.0 load 1.37 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       400 ms lambda 0.967 | fuel factor 1.251 AFC 1.000 timing  16.8 tip-in pull   0.0 load 1.63 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       600 ms lambda 0.797 | fuel factor 1.278 AFC 1.000 timing  16.3 tip-in pull   0.0 load 1.77 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       800 ms lambda 0.757 | fuel factor 1.289 AFC 1.000 timing  17.0 tip-in pull   0.0 load 1.79 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      1000 ms lambda 0.775 | fuel factor 1.272 AFC 1.000 timing  17.4 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      1500 ms lambda 0.811 | fuel factor 1.245 AFC 1.000 timing  18.2 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      2500 ms lambda 0.839 | fuel factor 1.238 AFC 1.000 timing  19.3 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+
+    coolant 40 C: trims before the press AFC -2.0 AFL +0.0 % | mean lambda 0-0.3 s 0.925, 0.3-1 s 0.809, 1-2.5 s 0.833; against "coolant 85 C" -13.9 -4.6 +1.5 % (+ = leaner)
+         0 ms lambda 0.986 | fuel factor 1.037 AFC 0.980 timing  24.1 tip-in pull   0.0 load 0.60 after-cut term 0.00 | tip-in pulses 0 amount 928
+        50 ms lambda 0.986 | fuel factor 1.476 AFC 0.980 timing  25.9 tip-in pull   0.0 load 0.63 after-cut term 0.00 | tip-in pulses 3 amount 3257
+       100 ms lambda 1.038 | fuel factor 1.489 AFC 1.000 timing  23.9 tip-in pull   0.0 load 0.74 after-cut term 0.00 | tip-in pulses 3 amount 3257
+       150 ms lambda 0.870 | fuel factor 1.481 AFC 1.000 timing  21.7 tip-in pull   0.0 load 0.85 after-cut term 0.00 | tip-in pulses 3 amount 3257
+       200 ms lambda 0.908 | fuel factor 1.468 AFC 1.000 timing  19.9 tip-in pull   0.0 load 1.01 after-cut term 0.00 | tip-in pulses 3 amount 3257
+       300 ms lambda 0.928 | fuel factor 1.532 AFC 1.000 timing  19.6 tip-in pull   0.0 load 1.37 after-cut term 0.00 | tip-in pulses 0 amount 3257
+       400 ms lambda 0.942 | fuel factor 1.271 AFC 1.000 timing  18.9 tip-in pull   0.0 load 1.63 after-cut term 0.00 | tip-in pulses 0 amount 3257
+       600 ms lambda 0.787 | fuel factor 1.293 AFC 1.000 timing  18.4 tip-in pull   0.0 load 1.77 after-cut term 0.00 | tip-in pulses 0 amount 3257
+       800 ms lambda 0.765 | fuel factor 1.278 AFC 1.000 timing  19.2 tip-in pull   0.0 load 1.79 after-cut term 0.00 | tip-in pulses 0 amount 3257
+      1000 ms lambda 0.785 | fuel factor 1.257 AFC 1.000 timing  19.5 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 3257
+      1500 ms lambda 0.825 | fuel factor 1.224 AFC 1.000 timing  20.3 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 3257
+      2500 ms lambda 0.858 | fuel factor 1.213 AFC 1.000 timing  21.4 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 3257
+
+    coolant 20 C: trims before the press AFC -2.5 AFL +0.0 % | mean lambda 0-0.3 s 0.857, 0.3-1 s 0.789, 1-2.5 s 0.839; against "coolant 85 C" -20.2 -6.9 +2.3 % (+ = leaner)
+         0 ms lambda 0.936 | fuel factor 1.100 AFC 0.975 timing  26.1 tip-in pull   0.0 load 0.60 after-cut term 0.00 | tip-in pulses 0 amount 1224
+        50 ms lambda 0.937 | fuel factor 1.655 AFC 0.975 timing  27.7 tip-in pull   0.0 load 0.63 after-cut term 0.00 | tip-in pulses 3 amount 4343
+       100 ms lambda 0.985 | fuel factor 1.663 AFC 1.000 timing  25.7 tip-in pull   0.0 load 0.74 after-cut term 0.00 | tip-in pulses 3 amount 4343
+       150 ms lambda 0.792 | fuel factor 1.644 AFC 1.000 timing  23.5 tip-in pull   0.0 load 0.85 after-cut term 0.00 | tip-in pulses 3 amount 4343
+       200 ms lambda 0.828 | fuel factor 1.609 AFC 1.000 timing  21.6 tip-in pull   0.0 load 1.01 after-cut term 0.00 | tip-in pulses 3 amount 4343
+       300 ms lambda 0.859 | fuel factor 1.656 AFC 1.000 timing  21.4 tip-in pull   0.0 load 1.37 after-cut term 0.00 | tip-in pulses 0 amount 4343
+       400 ms lambda 0.908 | fuel factor 1.323 AFC 1.000 timing  20.7 tip-in pull   0.0 load 1.63 after-cut term 0.00 | tip-in pulses 0 amount 4343
+       600 ms lambda 0.761 | fuel factor 1.321 AFC 1.000 timing  20.2 tip-in pull   0.0 load 1.77 after-cut term 0.00 | tip-in pulses 0 amount 4343
+       800 ms lambda 0.760 | fuel factor 1.294 AFC 1.000 timing  20.9 tip-in pull   0.0 load 1.79 after-cut term 0.00 | tip-in pulses 0 amount 4343
+      1000 ms lambda 0.784 | fuel factor 1.270 AFC 1.000 timing  21.2 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 4343
+      1500 ms lambda 0.828 | fuel factor 1.229 AFC 1.000 timing  22.0 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 4343
+      2500 ms lambda 0.871 | fuel factor 1.204 AFC 1.000 timing  23.1 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 4343
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, fuel factor 0.1 s into the press: 1.15 warm, 1.49 at 40 C, 1.66 at 20 C.
+- OBSERVED, tip-in amount per pulse: 2714 warm, 3257 at 40 C, 4343 at 20 C; three pulses each time.
+- OBSERVED: closed loop stops with the press and AFC goes back to 0.
+- OBSERVED, timing 0.3 s into the press: 17.8 warm, 19.6 at 40 C, 21.4 at 20 C.
+- OBSERVED, from 1 s on: 1.5 % leaner at 40 C and 2.3 % at 20 C than warm.
+- INFERRED: the extra fuel is for the film on cold intake walls.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The model has no fuel film. Whether the extra fuel is right for this engine cannot be seen here; only a log of a cold press with the wideband can.
+- The first minutes after a start add after-start fuel and timing retard (items 464, 476).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

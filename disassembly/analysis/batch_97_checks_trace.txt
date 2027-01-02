@@ -1,0 +1,36 @@
+====================================================================================================================
+DO THE CHECKS OF BATCH 97 PASS TOGETHER, AND DO THE PAGES AGREE?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 97 row 1235, corrections item 1235)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The scripts of items 1223 to 1234 and the page checks run together; docs/knock.md and docs/findings-for-the-tune.md brought up to item 1234.
+Builds on      : items 1223 to 1234
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1235): one line that says what was run and passed
+
+YES. 11 scripts, all PASS (list under OBSERVED). The two pages now hold what batch 97 found on knock in rising load.
+  TWO FILES RENAMED, because another run of the same night has files of the same name: open_points is now old_open_points (item 1223), rev_cut_in_logs is now rev_cut_old_logs (item 901). Contents unchanged.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/run_checks.py)
+====================================================================================================================
+    PASS  lean_while_rising.py: 10 s, ALL PASS 2
+    PASS  rising_load_everywhere.py: 12 s, ALL PASS 2
+    PASS  knock_forecast_19g.py: 8 s, ALL PASS 2
+    PASS  emu_rising_load_terms.py: 87 s, ALL PASS 4
+    PASS  old_open_points.py: 1 s, ALL PASS 1 756 points
+    PASS  emu_margin_in_a_rise.py: 81 s, ALL PASS 2
+    PASS  pages_found.py: 0 s, ALL PASS 3
+    PASS  first_drive_page.py: 1 s, ALL PASS 4
+    PASS  results_page_2.py: 0 s, ALL PASS 3
+    PASS  year_in_the_logs.py: 1 s, ALL PASS 4
+    PASS  rev_cut_old_logs.py: 32 s, ALL PASS 9
+    ALL PASS 11
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

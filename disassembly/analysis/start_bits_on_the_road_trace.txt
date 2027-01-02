@@ -1,0 +1,40 @@
+====================================================================================================================
+THE START BITS OF THE NETWORK AND THE INJECTORS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 95 row 924, corrections item 1124)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the count is the same in all 22 bins of rom/
+Method         : 0x017722, 0x017704, 0x017758, the last part of 0x017798 and the start bit part of 0x016FAA (0x017526 to 0x01760C) read from the bytes, then run in the emulator with made-up messages, pass by pass.
+Builds on      : items 1118, 291, 392, 807 (tandem line)
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 924): item 1118 found that [7D48] shuts all injectors while two start bits from the network are on.  Can that happen while driving?
+
+NO, NOT FROM A MESSAGE THAT COMES LATER.
+   0x017758 sets the count [5EF5] to 250 at key-on, 0x017704 takes one off per pass of 8 ms while the battery has 8 V or more.  The bits are only accepted while the count is over 0, in two passes running [B1]: 2.0 s.
+   After that no message can switch the request on [B1].
+
+WHEN THE REQUEST IS THERE
+   It needs both bits [B2b].  It lasts as long as both stay on, also past the 2 s, and ends with the first pass without one of them.  After the 2 s it cannot come back [B2].
+   Under 8 V the count stands still, so a weak battery at the start keeps the door open until the voltage is back [B3].
+
+ONE CORNER.  If both messages stop while the bits are on, the request stays on [B4]: the routine for a lost unit, 0x017798, clears it only at key-on or with its first argument at 1, not for this case.
+   The engine then gets no fuel until the next key-on.  That is a failed start, not a cut on the road.
+
+WHAT IT IS FOR is not settled: no fuel while the starter is asked for by message, or a start that another unit holds back.  The side of the other unit is not in this ROM.
+   Whether this car sends the bits at all is not known either.
+
+CORRECTED.  The label of 0x017758 and the trace of item 291 said the count starts at 60.  The byte 0x0C149B is 250 in every bin [B5].
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/start_bits_on_the_road.py)
+====================================================================================================================
+    B1 PASS the request is taken when both bits come on up to 248 passes after key-on (1.98 s), not from 249 on; also not after 260, 400, 1000 and 3000 passes
+    B2 PASS bits on from key-on: taken after 2 passes, still there after 3000 more; one pass without them: 0; on again after that: 0
+    B2b PASS one of the two bits alone: 0
+    B3 PASS at 7.5 V the count stays 250 for 1000 passes, and the request is still taken when the battery is back
+    B4 PASS both messages stop while the bits are on: after 400 passes the unit counts as lost [5EBC] = 1, and the request is still 1
+    B5 PASS start value of the count (0x0C149B) in all bins: {250}
+    ALL PASS 6

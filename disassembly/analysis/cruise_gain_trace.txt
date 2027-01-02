@@ -40,7 +40,7 @@ FUNCTIONS
 ====================================================================================================================
 
 ==== 0x018DC0 ====
-CONTRACT   Every 2nd call: speed [5FFC] := lagged [5FA0] (x 1.06 with [5F00] = 1), error [6060] := speed - target [61B0], speed change [6050] / [6054] over 8 samples, lagged rpm [6064]; [6068] := two speed sources disagree by 10 km/h or more.
+CONTRACT   Every 4th call (item 1141): speed [5FFC] := lagged [5FA0] (x 1.06 with [5F00] = 1), error [6060] := speed - target [61B0], speed change [6050] / [6054] over 8 samples, lagged rpm [6064]; [6068] := two speed sources disagree by 10 km/h or more.
 LISTING
 ; function 0x018DC0..0x018FFE  287 instructions  rom AE5L600L 20g rev 20.19c.bin
 ; GBR is set once in this function: 0xFFFF5FFC
@@ -581,7 +581,7 @@ LISTING
 ;   DESC 0x0AAD24 2D uint16 11x6 data 1.41146..331.075
 
 ==== 0x019720 ====
-CONTRACT   [6098] := one power step when the target jumps by more than 8 PS worth; its factor per gear 0x0C267C is 1.0 in all six.
+CONTRACT   [6098] := one step per run while road load is more than 8 above the integral (corrected by item 1141); its factor per gear 0x0C267C is 1.0 in all six.
 LISTING
 ; function 0x019720..0x01991A  172 instructions  rom AE5L600L 20g rev 20.19c.bin
 019720: 2FE6  mov.l r14,@-r15

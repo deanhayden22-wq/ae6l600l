@@ -19,11 +19,11 @@ THE QUESTION (row 40): does the idle air learn while driving?
 
   2. A SECOND, SLOWER LEARNER: the minimum idle air [345C] (0..6) [M1] [M2]
      0x0550EE: with the permit on, coolant 80 or more, over 60 s since the start and the idle feedback within 0.1, every 2 s it moves the average
-     [3464] by 0.002 of the difference (0.001 with [5BE3] = 1; up to 0.1 around count 100) toward [8A14] + a small speed-warmth term [8BD8].
+     [3464] by 0.002 of the difference (0.1 until the first learning after a memory loss, item 1136; 0.001 with [5BE3] = 1; up to 0.1 around count 100) toward [8A14] + a small speed-warmth term [8BD8].
      One count per move in [346C].
      At key-off, with over 100 counts (at least 202 s of such idle, kept over restarts), 0x055062 steps [345C]: +0.07 if the average is 0.1 or
      more, -0.04 if -0.1 or less, and starts over.  So it moves at most once per key cycle.
-     [8BD8] is -0.2 to +0.2 from [8BDC], which rises with speed over 19 km/h and falls when slower [H1].  Purpose not established.
+     [8BD8] is -0.2 to +0.2 from [8BDC], which rises with speed over 19 km/h, holds from 11 to 19 and falls under 11 (item 1156) [H1].  Purpose not established.
 
   3. THE LOAD AIR [8A50] = [8A54] + [8A5C] + [8A68] + [8A8C] + [8AC4], in air units (all five now decoded)
        [8A5C]  1.1 with byte [5BE3] = 1 (air conditioning on, inferred: the pressure switch [65C3] picks its table) [L3]

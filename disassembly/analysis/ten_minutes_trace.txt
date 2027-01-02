@@ -1,0 +1,189 @@
+====================================================================================================================
+TEN MINUTES WITH NOTHING CHANGED
+====================================================================================================================
+Date           : 2027-01-02 (Batch 93 row 919, corrections item 1120)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : none (20.19c only)
+Method         : The whole program of 20.19c with the simple car of whole_car.py, warm, in four steady states for 600 s each: highway 3000 rpm, light cruise 2200 rpm, idle, full load 4000 rpm. Thirteen outputs and the learned terms were read every 10 s, then every 50 ms for 30 s more. Every byte of working memory was compared from one reading to the next.
+Builds on      : items 659, 700, 636, 637, 805, 818 (tandem line)
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 919): is there a slow term that only shows after minutes?
+
+NO.  Between 60 s and 600 s all thirteen outputs keep the same value in all four states [M1], and nothing moves between the readings either [M4].
+   Item 700 had this for one minute of full load and item 659 for 5 s per number; this adds ten minutes, cruise and idle.
+
+WHAT THIS MEANS FOR A LOG.  If timing, fuel or boost creeps while rpm, pedal and road stay the same, look at an input: coolant, intake air, airflow, outside pressure, knock steps or the learned fuel.
+   The ECU has no clock of its own that changes them.
+
+WHAT DOES RUN ON A CLOCK, WITHOUT ANY EFFECT ON THE ENGINE [M2]
+   Tests that open after some minutes: catalyst monitor, coolant and intake air plausibility, fuel pump relay (3 minutes after the start), cam rest check at idle.
+   Tumble valves: after about 10 s of holding them open the motor gets a pulse of 0.1 s toward closed [90BA], again and again.  Item 805 found it.  Fuel and timing do not see it.
+
+THE CODES IN THE LIST COME FROM THE MODEL, NOT FROM THE PROGRAM.  P0230 comes at 182 s, when that test opens, because the model has no fuel pump relay line (item 396 gives the 3 minutes).
+   P0016 / P0018 come at idle because the cams of the model do not rest where the test expects them.
+
+LIMITS.  The inputs were perfectly steady and the oxygen sensor sat on target, so closed loop and learned fuel had nothing to correct.  The engine in the model does not knock, and the coolant does not drift.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/ten_minutes.py)
+====================================================================================================================
+    
+    highway 3000 rpm, 600 s
+       M1 load            at 60 s     0.619   at the end     0.619   range    0.000 
+       M1 timing          at 60 s    25.138   at the end    25.138   range    0.000 
+       M1 mixture factor  at 60 s     1.014   at the end     1.014   range    0.000 
+       M1 pulse us        at 60 s  3229.250   at the end  3229.250   range    0.000 
+       M1 plate           at 60 s    28.429   at the end    28.429   range    0.000 
+       M1 torque request  at 60 s   159.872   at the end   159.872   range    0.000 
+       M1 duty            at 60 s    74.980   at the end    74.980   range    0.000 
+       M1 boost target mm at 60 s    -4.355   at the end    -4.355   range    0.000 
+       M1 cam target      at 60 s    20.001   at the end    20.001   range    0.000 
+       M1 AFC             at 60 s     1.000   at the end     1.000   range    0.000 
+       M1 AFL             at 60 s    -0.014   at the end    -0.014   range    0.000 
+       M1 FBKC            at 60 s     0.000   at the end     0.000   range    0.000 
+       M1 target shift    at 60 s     0.000   at the end     0.000   range    0.000 
+       M1 coolant         at 60 s    90.002   at the end    90.002   range    0.000 
+       M1 knock advance   at 60 s     0.000   at the end     0.000   range    0.000 
+       M2 single bytes that changed once or twice after 60 s: 22
+            5C87 tgv_motor_output_out_5C87                [(370, 1, 2), (380, 2, 1)]
+            6838 coldest_temp_keep_timer_6838             [(70, 0, 1)]
+            6872 snapshot_pack_numbers_work_6872          [(380, 181, 180), (390, 180, 181)]
+            6873 snapshot_pack_numbers_work_6873          [(380, 181, 180), (390, 180, 181)]
+            691E at_0258DE_out_691E                       [(70, 0, 1)]
+            6BB1 catalyst_heat_estimate_work_6BB1         [(150, 0, 1)]
+            6BB3 catalyst_heat_estimate_work_6BB3         [(200, 1, 0)]
+            6BB4 catalyst_heat_estimate_work_6BB4         [(110, 1, 0)]
+            7AEE trip_count_31B8_work_7AEE                [(330, 0, 1)]
+            7FEC timing_integrator_reset_at_stop_work_7FE [(530, 0, 1)]
+            90BA tgv_command_from_cruise_out_90BA         [(370, 0, 1), (380, 1, 0)]
+            90BB tgv_direction_open                       [(370, 1, 0), (380, 0, 1)]
+            9356 front_stuck_conditions_work_9356         [(70, 0, 1)]
+            9634 cruise_button_check_allowed_out_9634     [(140, 1, 0)]
+            9642 cruise_button_stuck_check_out_copy_9642  [(140, 0, 1)]
+            97A0 fuel_pump_relay_p0230_work_97A0          [(180, 0, 1), (190, 1, 78)]
+            989D cat_monitor_enable_984C_work_989D        [(200, 0, 1)]
+            A231 injector_check_allowed_work_A231         [(70, 231, 255)]
+            A866 p0111_warm_gate_out_A866                 [(190, 0, 1)]
+            A867 p0111_drive_gate_out_A867                [(210, 0, 1)]
+            AB62 p0128_model_limit_work_AB62              [(420, 0, 1)]
+            ABC0 p0125_allowed_out_ABC0                   [(160, 1, 0)]
+       M4 30 s at 50 ms: nothing moves; [90BA] on 3 times, 300 ms in all
+       M3 codes after 60 s: [(182, 'P0230')]
+    
+    light cruise 2200 rpm, 600 s
+       M1 load            at 60 s     0.328   at the end     0.328   range    0.000 
+       M1 timing          at 60 s    28.339   at the end    28.339   range    0.000 
+       M1 mixture factor  at 60 s     1.010   at the end     1.010   range    0.000 
+       M1 pulse us        at 60 s  1631.250   at the end  1631.250   range    0.000 
+       M1 plate           at 60 s    20.117   at the end    20.117   range    0.000 
+       M1 torque request  at 60 s    62.872   at the end    62.872   range    0.000 
+       M1 duty            at 60 s    75.000   at the end    75.000   range    0.000 
+       M1 boost target mm at 60 s  -371.856   at the end  -371.856   range    0.000 
+       M1 cam target      at 60 s    17.427   at the end    17.427   range    0.000 
+       M1 AFC             at 60 s     1.000   at the end     1.000   range    0.000 
+       M1 AFL             at 60 s    -0.010   at the end    -0.010   range    0.000 
+       M1 FBKC            at 60 s     0.000   at the end     0.000   range    0.000 
+       M1 target shift    at 60 s     0.000   at the end     0.000   range    0.000 
+       M1 coolant         at 60 s    90.002   at the end    90.002   range    0.000 
+       M1 knock advance   at 60 s     0.000   at the end     0.000   range    0.000 
+       M2 single bytes that changed once or twice after 60 s: 18
+            6838 coldest_temp_keep_timer_6838             [(70, 0, 1)]
+            691E at_0258DE_out_691E                       [(70, 0, 1)]
+            6B61 catalyst_hot_steady_flag_work_6B61       [(320, 0, 1)]
+            6B62 catalyst_hot_steady_flag_out_6B62        [(320, 0, 1)]
+            6BB2 catalyst_heat_estimate_work_6BB2         [(90, 0, 1)]
+            6BB3 catalyst_heat_estimate_work_6BB3         [(90, 0, 1)]
+            6BB4 catalyst_heat_estimate_work_6BB4         [(90, 1, 0)]
+            7AEE trip_count_31B8_work_7AEE                [(330, 0, 1)]
+            7FEC timing_integrator_reset_at_stop_work_7FE [(530, 0, 1)]
+            9356 front_stuck_conditions_work_9356         [(70, 0, 1)]
+            94E8 front_o2_test_conditions_work_94E8       [(80, 0, 1)]
+            9634 cruise_button_check_allowed_out_9634     [(140, 1, 0)]
+            9642 cruise_button_stuck_check_out_copy_9642  [(140, 0, 1)]
+            97A0 fuel_pump_relay_p0230_work_97A0          [(180, 0, 1), (190, 1, 78)]
+            989D cat_monitor_enable_984C_work_989D        [(390, 0, 1)]
+            A231 injector_check_allowed_work_A231         [(70, 231, 255)]
+            A866 p0111_warm_gate_out_A866                 [(490, 0, 1)]
+            ABC0 p0125_allowed_out_ABC0                   [(160, 1, 0)]
+       M4 30 s at 50 ms: nothing moves; [90BA] on 0 times, 0 ms in all
+       M3 codes after 60 s: [(182, 'P0230')]
+    
+    idle, 600 s
+       M1 load            at 60 s     0.369   at the end     0.369   range    0.000 
+       M1 timing          at 60 s    10.259   at the end    10.259   range    0.000 
+       M1 mixture factor  at 60 s     1.014   at the end     1.014   range    0.000 
+       M1 pulse us        at 60 s  1726.500   at the end  1726.500   range    0.000 
+       M1 plate           at 60 s    10.623   at the end    10.623   range    0.000 
+       M1 torque request  at 60 s     0.000   at the end     0.000   range    0.000 
+       M1 duty            at 60 s     0.000   at the end     0.000   range    0.000 
+       M1 boost target mm at 60 s  -465.250   at the end  -465.250   range    0.000 
+       M1 cam target      at 60 s     0.000   at the end     0.000   range    0.000 
+       M1 AFC             at 60 s     1.000   at the end     1.000   range    0.000 
+       M1 AFL             at 60 s    -0.013   at the end    -0.013   range    0.000 
+       M1 FBKC            at 60 s     0.000   at the end     0.000   range    0.000 
+       M1 target shift    at 60 s     0.000   at the end     0.000   range    0.000 
+       M1 coolant         at 60 s    90.002   at the end    90.002   range    0.000 
+       M1 knock advance   at 60 s     0.000   at the end     0.000   range    0.000 
+       M2 single bytes that changed once or twice after 60 s: 19
+            65F0 crank_step_accept_out_65F0               [(80, 1, 0), (590, 0, 1)]
+            65F1 crank_step_in_half_turn                  [(80, 1, 0), (590, 0, 1)]
+            65F4 crank_step_accept_out_copy_65F4          [(80, 1, 0), (590, 0, 1)]
+            69E8 purge_warmup_done                        [(100, 0, 1)]
+            6B60 catalyst_hot_steady_flag_work_6B60       [(120, 0, 1)]
+            6BB4 catalyst_heat_estimate_work_6BB4         [(80, 1, 0)]
+            7FEC timing_integrator_reset_at_stop_work_7FE [(530, 0, 1)]
+            831C spark_driver_step_out_831C               [(80, 1, 0), (590, 0, 1)]
+            9634 cruise_button_check_allowed_out_9634     [(140, 1, 0)]
+            9642 cruise_button_stuck_check_out_copy_9642  [(140, 0, 1)]
+            967A cam_rest_mon_enabled                     [(70, 0, 1)]
+            967B cam_rest_learning_on                     [(70, 0, 1)]
+            967C cam_rest_test_learned_on                 [(70, 0, 1)]
+            967D cam_rest_test_window_on                  [(70, 0, 1)]
+            967F cam_test_bytes_clear_work_967F           [(70, 0, 1), (90, 1, 0)]
+            9684 cam_test_bytes_clear_work_9684           [(70, 0, 1), (90, 1, 0)]
+            97A0 fuel_pump_relay_p0230_work_97A0          [(180, 0, 1), (190, 1, 78)]
+            A231 injector_check_allowed_work_A231         [(70, 231, 255)]
+            ABC0 p0125_allowed_out_ABC0                   [(460, 1, 0)]
+       M4 30 s at 50 ms: nothing moves; [90BA] on 0 times, 0 ms in all
+       M3 codes after 60 s: [(83, 'P0016'), (83, 'P0018'), (182, 'P0230')]
+    
+    full load 4000 rpm, 600 s
+       M1 load            at 60 s     2.660   at the end     2.660   range    0.000 
+       M1 timing          at 60 s    13.183   at the end    13.183   range    0.000 
+       M1 mixture factor  at 60 s     1.286   at the end     1.286   range    0.000 
+       M1 pulse us        at 60 s 16159.500   at the end 16159.500   range    0.000 
+       M1 plate           at 60 s    96.384   at the end    96.384   range    0.000 
+       M1 torque request  at 60 s   350.000   at the end   350.000   range    0.000 
+       M1 duty            at 60 s    71.129   at the end    71.129   range    0.000 
+       M1 boost target mm at 60 s  1049.000   at the end  1049.000   range    0.000 
+       M1 cam target      at 60 s    22.571   at the end    22.571   range    0.000 
+       M1 AFC             at 60 s     1.000   at the end     1.000   range    0.000 
+       M1 AFL             at 60 s    -0.020   at the end    -0.020   range    0.000 
+       M1 FBKC            at 60 s     0.000   at the end     0.000   range    0.000 
+       M1 target shift    at 60 s     0.000   at the end     0.000   range    0.000 
+       M1 coolant         at 60 s    90.002   at the end    90.002   range    0.000 
+       M1 knock advance   at 60 s     5.273   at the end     5.273   range    0.000 
+       M2 single bytes that changed once or twice after 60 s: 18
+            5C87 tgv_motor_output_out_5C87                [(370, 1, 2), (380, 2, 1)]
+            6838 coldest_temp_keep_timer_6838             [(70, 0, 1)]
+            6872 snapshot_pack_numbers_work_6872          [(380, 181, 180), (390, 180, 181)]
+            6873 snapshot_pack_numbers_work_6873          [(380, 181, 180), (390, 180, 181)]
+            691E at_0258DE_out_691E                       [(70, 0, 1)]
+            6BB3 catalyst_heat_estimate_work_6BB3         [(200, 1, 0)]
+            6BB4 catalyst_heat_estimate_work_6BB4         [(140, 1, 0)]
+            7AEE trip_count_31B8_work_7AEE                [(330, 0, 1)]
+            7FEC timing_integrator_reset_at_stop_work_7FE [(530, 0, 1)]
+            90BA tgv_command_from_cruise_out_90BA         [(370, 0, 1), (380, 1, 0)]
+            90BB tgv_direction_open                       [(370, 1, 0), (380, 0, 1)]
+            9356 front_stuck_conditions_work_9356         [(70, 0, 1)]
+            9634 cruise_button_check_allowed_out_9634     [(140, 1, 0)]
+            9642 cruise_button_stuck_check_out_copy_9642  [(140, 0, 1)]
+            97A0 fuel_pump_relay_p0230_work_97A0          [(180, 0, 1), (190, 1, 78)]
+            A231 injector_check_allowed_work_A231         [(70, 231, 255)]
+            AB62 p0128_model_limit_work_AB62              [(260, 0, 1)]
+            ABC0 p0125_allowed_out_ABC0                   [(160, 1, 0)]
+       M4 30 s at 50 ms: nothing moves; [90BA] on 3 times, 300 ms in all
+       M3 codes after 60 s: [(182, 'P0230')]

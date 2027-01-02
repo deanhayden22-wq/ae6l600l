@@ -1,0 +1,97 @@
+====================================================================================================================
+CHECK_TUNE.PY AND THE SELF-TEST TABLES
+====================================================================================================================
+Date           : 2027-01-01 (Batch 64 row 463, corrections item 657)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/emu_check_tune.py (8 checks, all PASS)
+Builds on      : items 547, 634, 644
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 463): the check before a flash does not know the 18 tables that stop the engine, and gives a false alarm for three numbers of 20.19g.
+
+SHORT ANSWER: both fixed. A file with one of the 18 tables changed gets a TRAP line with its address. The three known numbers no longer count as unnamed bytes.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Each of the 18 tables was changed in a copy of 20.19e and the script asked. Then every tune file in rom/ was read.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    20.19e itself: ['cut', 'duty', 'feed', 'gear4']
+       checksum    checksum wrong; the throttle motor stays off at key-on (299): record 0 @0xffb80: 0x02000-0xffaf7 stored 0xf2bd27c8, needs 0xf2bc27c8
+       unnamed     bytes changed that no definition names: 0x31000..31000
+       axis        an axis of "MAF Sensor Scaling" goes down somewhere; lookups there are wrong
+       dead        edited, but these do nothing in this tune (417, tables-without-effect.md): Primary Open Loop Fueling (KCA Additive B High)
+       p0108       highest boost target 21.0 psi, P0108 comes at 22.1 psi after 0.58 s and takes the wastegate duty to 0 (358, 478); leave about 2 psi
+       lowtarget   boost target 11.0 psi at 2800 rpm is under the 13.0 psi from which the boost correction works; that gives MORE boost, 18 to 22 psi (515, 530)
+       duty        84 cells of Max Wastegate Duty are over 80 and act as 80 (126)
+       twin        "Base Timing Primary Non-Cruise" raised in 99 cells above its "Reference" twin; the twin is the upper limit (127, 537)
+       iam         46 cells of Knock Correction Advance Max at load 1.2 and up are under 3.8 deg; IAM does not work there (537)
+       geartiming  factor 0x0D2D48 is 1.00: the per-gear timing tables now ADD timing (297, 524)
+       sidrive     the three SI-DRIVE pedal maps differ; only Sport is used (120)
+       limitab     Requested Torque Limit A and B differ; only A is used (120)
+       rev         rev limit 6900 / 6880 and its second stage 6700 / 6680 differ; the lower one counts (108)
+       revorder    rev limit resume 6750 is not under the cut 6700
+       cldelay     CL to OL Delay changed from 0 to 2: above 0 the delay tables, asleep until now, come back to life (417)
+       maf         the airflow curve goes down somewhere
+       lean        open loop mixture 13.1 at 3700 rpm, load 2.6
+       injectors   Injector Flow Scaling changed by x0.551, but these did not move with it (518): Cranking Fuel Injector Pulse Width A (ECT), Cranking Fuel Injector Pulse Width B (ECT), Cra
+       zero        torque request 0 past the first pedal columns at 2000 rpm (385)
+       column      "Target Boost_" edited in only one of the columns 350 and 360 at 3600, 4000, 4400, 4800, 5200 rpm; a full pull in 3rd reads 360, in 4th 350, so the gears will differ (553
+       deadrows    the three rows of Injector Latency_ are no longer the same; fill in all three
+       deadshape   dead time does not fall with rising battery voltage in every step
+       deadbig     dead time at 14 V goes from 0.81 to 1.16 ms with the same injector flow; 0.3 ms wrong is a cold start at lambda 1.2 (554)
+       deadsize    dead time 0.20 ms at 14 V; 0.3 to 1.6 is normal. Microseconds typed in?
+       halfswap    tables that belong to an injector swap changed, but Injector Flow Scaling did not (518): Cranking Fuel Injector Pulse Width A (ECT), Cranking Fuel Injector Pulse Width B 
+       selftest    questions of the torque self-test changed: P0606 and a fuel cut within a second (644). Put them back: records 0x0AB73C
+    C1 PASS 26 bad edits, each seen; missed: []
+    C2 PASS no other trap named for them: {}
+    C3 PASS 6 harmless edits stay quiet {}
+    C4 PASS repaired setups lose their trap: {'boost cut 21 psi, wait 5 (517)': (True, False), 'target the injectors can feed (519)': (True, False)}
+    C5 PASS whole 1000 cc worksheet: nothing forgotten, only the dead time is asked for, target within reach
+       rev rev 20.10 tiny wrex ['dead', 'p0108', 'cut', 'lowtarget', 'duty', 'feed', 'lean']
+       rev rev 20.11 ['dead', 'p0108', 'cut', 'lowtarget', 'duty', 'feed', 'lean']
+       rev rev 20.12 ['dead', 'p0108', 'cut', 'lowtarget', 'duty', 'feed', 'lean']
+       rev rev 20.13 ['dead', 'p0108', 'cut', 'lowtarget', 'duty', 'feed']
+       rev rev 20.14 ['dead', 'p0108', 'cut', 'lowtarget', 'duty', 'feed']
+       rev rev 20.15 ['dead', 'p0108', 'cut', 'lowtarget', 'duty', 'feed']
+       rev rev 20.16 ['dead', 'p0108', 'cut', 'duty', 'feed']
+       rev rev 20.17 ['dead', 'p0108', 'cut', 'feed']
+       rev rev 20.17a ['dead', 'p0108', 'cut', 'feed']
+       rev rev 20.18 ['dead', 'p0108', 'cut', 'feed']
+       rev rev 20.18a ['dead', 'p0108', 'cut', 'feed']
+       rev rev 20.19 ['dead', 'p0108', 'cut', 'feed']
+       rev rev 20.19a ['dead', 'p0108', 'cut', 'feed']
+       rev rev 20.19b ['dead', 'p0108', 'cut', 'feed']
+       rev rev 20.19c ['dead', 'p0108', 'cut', 'feed']
+       rev rev 20.19d ['dead', 'p0108', 'cut', 'feed']
+       rev rev 20.19e ['cut', 'feed']
+       rev rev 20.19f ['dead', 'cut', 'feed']
+       rev rev 20.19g ['dead', 'cut', 'feed']
+       rev rev 20.8 tiny wrex ['dead', 'p0108', 'cut', 'lowtarget', 'duty', 'feed', 'lean']
+       rev rev 20.9 tiny wrex ['dead', 'p0108', 'cut', 'lowtarget', 'duty', 'feed', 'lean']
+    C6 PASS 21 tune files read, no checksum, axis or airflow curve trap in any
+    C7 PASS each of the 18 self-test tables (item 644) is seen when changed; missed: []
+    C8 PASS no tune file changes them; 20.19f and 20.19g give no false alarm for unnamed bytes: {'rev 20.19f': ['dead', 'cut', 'feed'], 'rev 20.19g': ['dead', 'cut', 'feed']}
+    ALL PASS 8
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: all 18 are seen (C7), no tune file from 20.8 to 20.19g changes them (C8), 20.19f and 20.19g give no alarm for unnamed bytes (C8).
+- OBSERVED: the six old checks pass as before.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The numbers 0x0D2C9C, 0x0D2CA4 and 0x0D29C4 are now accepted at any value. Their effect: items 629 and 464.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

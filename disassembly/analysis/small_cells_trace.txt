@@ -29,7 +29,7 @@ FUNCTIONS
 ====================================================================================================================
 
 ==== 0x021FE0 ====
-CONTRACT   Air-pump pressure minus the resting pressure, averaged over two passes, into [6574]; the resting values [2200]/[2208] are learned while the pump is off.
+CONTRACT   Air-pump pressure minus the resting pressure, middle of highest and lowest since the last pass and then smoothed (item 1139), into [6574]; the resting values [2200]/[2208] are learned while the pump is off.
 LISTING
 ; function 0x021FE0..0x022210  201 instructions  rom AE5L600L 20g rev 20.19c.bin
 ; GBR is set once in this function: 0xFFFF655C

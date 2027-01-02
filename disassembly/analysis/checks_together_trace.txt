@@ -1,0 +1,143 @@
+====================================================================================================================
+Item 895 (plan row 695). All check scripts of items 800 on, run again together.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 81 row 695, corrections item 895)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : each check script named in docs/corrections.md run again;
+                 scripts/trace/emu_checks_together.py (first run: 2 of 96 failed; see below); fn_dump listings.
+Builds on      : items 870 and 871
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+Later items renamed labels and reworded comments that earlier items had checked. All 96 check scripts of items 800 to 896 were run again on the labels as of item 896. 94 passed. 870 and 871 failed on three numbers; the fault was in their test, not in the labels. After the fix both pass.
+
+====================================================================================================================
+FIRST RUN, LABELS OF ITEM 896
+====================================================================================================================
+  800 ok   emu_fuel_knock_cells.py 19 s
+  801 ok   emu_boost_ac_cells.py 10 s
+  802 ok   emu_torque_test_copies.py 36 s
+  803 ok   emu_throttle_cells.py 40 s
+  804 ok   emu_idle_cells.py 40 s
+  805 ok   emu_cam_cruise_cells.py 32 s
+  806 ok   emu_sensor_cells.py 20 s
+  807 ok   emu_torque_cruise_cells.py 39 s
+  808 ok   emu_fault_memory_cells.py 47 s
+  809 ok   emu_fault_group_cells.py 10 s
+  810 ok   emu_front_oxygen_cells.py 47 s
+  811 ok   emu_small_check_cells.py 89 s
+  812 ok   emu_output_line_cells.py 67 s
+  813 ok   emu_misfire_cells.py 39 s
+  814 ok   emu_drive_air_pump_cells.py 381 s
+  815 ok   emu_air_valve_range_cells.py 349 s
+  816 ok   emu_leak_scan_cells.py 123 s
+  817 ok   emu_fuel_inner_cells.py 157 s
+  818 ok   emu_timing_inner_cells.py 240 s
+  819 ok   emu_throttle_inner_cells.py 311 s
+  820 ok   emu_fan_key_off_cells.py 171 s
+  821 ok   emu_boost_network_cells.py 234 s
+  822 ok   emu_cruise_sensor_cells.py 396 s
+  823 ok   emu_snapshot_saves_cells.py 189 s
+  824 ok   emu_self_test_inner_cells.py 156 s
+  825 ok   emu_cylinder_throttle_inner_cells.py 33 s
+  826 ok   emu_rear_sensor_inner_cells.py 47 s
+  827 ok   emu_vapour_air_pump_inner_cells.py 17 s
+  828 ok   emu_starter_thermostat_sensor_cells.py 51 s
+  829 ok   emu_leak_steps_scan_answer_cells.py 282 s
+  830 ok   emu_start_up_chip_driver_cells.py 124 s
+  831 ok   emu_crank_injector_network_driver_cells.py 91 s
+  832 ok   emu_late_driver_helper_cells.py 344 s
+  833 ok   emu_scan_torque_request_helper_cells.py 117 s
+  834 ok   emu_throttle_idle_helper_cells.py 187 s
+  835 ok   emu_boost_network_helper_cells.py 96 s
+  836 ok   emu_cruise_sensor_helper_cells.py 83 s
+  837 ok   emu_sensor_air_snapshot_helper_cells.py 157 s
+  838 ok   emu_fan_key_off_helper_cells.py 60 s
+  839 ok   emu_cruise_cam_self_test_cells.py 88 s
+  840 ok   emu_misfire_catalyst_helper_cells.py 94 s
+  841 ok   emu_misfire_signal_kept_cells.py 40 s
+  842 ok   emu_learned_kept_value_cells.py 77 s
+  843 ok   emu_converter_input_cells.py 34 s
+  844 ok   emu_network_frame_byte_cells.py 54 s
+  845 ok   emu_idle_air_injection_helper_cells.py 63 s
+  846 ok   emu_cam_angle_helper_cells.py 30 s
+  847 ok   emu_sensor_heater_test_cells.py 87 s
+  848 ok   emu_messages_scan_wake_cells.py 24 s
+  849 ok   emu_old_ram_labels.py 44 s
+  850 ok   emu_trouble_code_switches.py 39 s
+  851 ok   emu_table_scale_labels.py 78 s
+  852 ok   emu_old_calibration_labels.py 36 s
+  853 ok   emu_table_record_labels.py 91 s
+  854 ok   emu_old_code_labels.py 12 s
+  855 ok   emu_shape_named_routines.py 33 s
+  856 ok   emu_old_address_names.py 38 s
+  857 ok   emu_jump_routines.py 10 s
+  858 ok   emu_value_handing_routines.py 1 s
+  859 ok   emu_value_setting_routines.py 1 s
+  860 ok   emu_routines_without_work.py 1 s
+  861 ok   emu_small_question_routines.py 3 s
+  862 ok   emu_routines_below_030000.py 15 s
+  863 ok   emu_fuel_timing_knock_routine_names.py 10 s
+  864 ok   emu_idle_throttle_test_routine_names.py 15 s
+  865 ok   emu_fuel_number_names.py 89 s
+  866 ok   emu_timing_knock_number_names.py 120 s
+  867 ok   emu_open_loop_cut_number_names.py 87 s
+  868 ok   emu_throttle_idle_torque_number_names.py 144 s
+  869 ok   emu_boost_cam_pump_number_names.py 124 s
+  870 FAIL emu_sensor_network_number_names.py 235 s FAIL  D1  every label that says "seen in a comparison" was seen there again ['0xd61e4']
+  871 FAIL emu_self_test_number_names.py 398 s FAIL  D1  every label that says "seen in a comparison" was seen there again ['0xd61d4', '0xd61d8']
+  872 ok   emu_names_without_address.py 0 s
+  873 ok   emu_fuel_table_names.py 40 s
+  874 ok   emu_open_loop_table_names.py 33 s
+  875 ok   emu_timing_knock_table_names.py 16 s
+  876 ok   emu_throttle_table_names.py 25 s
+  877 ok   emu_idle_table_names.py 9 s
+  878 ok   emu_boost_cam_fan_table_names.py 8 s
+  879 ok   emu_sensor_table_names.py 32 s
+  880 ok   emu_self_test_table_names.py 52 s
+  881 ok   emu_stores_behind_labels.py 79 s
+  882 ok   emu_sensor_fuel_last_cells.py 75 s
+  883 ok   emu_front_sensor_catalyst_last_cells.py 11 s
+  884 ok   emu_rear_sensor_cam_last_cells.py 17 s
+  885 ok   emu_which_byte_says_why.py 4 s
+  886 ok   emu_flat_tables.py 58 s
+  887 ok   emu_old_names_in_comments.py 1 s
+  888 ok   emu_checks_switched_off.py 33 s
+  889 ok   emu_ram_label_types.py 46 s
+  890 ok   emu_log_list_widths.py 0 s
+  891 ok   emu_findings_of_items_800_on.py 0 s
+  892 ok   emu_find_label.py 21 s
+  893 ok   emu_one_name_one_thing.py 2 s
+  894 ok   emu_ram_labels_without_type.py 1 s
+  896 ok   emu_named_writers.py 1 s
+
+====================================================================================================================
+AFTER THE FIX OF TEST D1 (emu_fuel_number_names.py)
+====================================================================================================================
+  865 ok   emu_fuel_number_names.py 57 s
+  866 ok   emu_timing_knock_number_names.py 81 s
+  867 ok   emu_open_loop_cut_number_names.py 65 s
+  868 ok   emu_throttle_idle_torque_number_names.py 90 s
+  869 ok   emu_boost_cam_pump_number_names.py 71 s
+  870 ok   emu_sensor_network_number_names.py 126 s
+  871 ok   emu_self_test_number_names.py 286 s
+
+====================================================================================================================
+ITEMS 885 TO 898 AGAIN, LABELS OF ITEM 898
+====================================================================================================================
+  885 ok   emu_which_byte_says_why.py 3 s
+  886 ok   emu_flat_tables.py 31 s
+  887 ok   emu_old_names_in_comments.py 0 s
+  888 ok   emu_checks_switched_off.py 18 s
+  889 ok   emu_ram_label_types.py 31 s
+  890 ok   emu_log_list_widths.py 0 s
+  891 ok   emu_findings_of_items_800_on.py 0 s
+  892 ok   emu_find_label.py 10 s
+  893 ok   emu_one_name_one_thing.py 1 s
+  894 ok   emu_ram_labels_without_type.py 0 s
+  896 ok   emu_named_writers.py 0 s
+  897 ok   emu_labels_two_lines.py 2 s
+  898 ok   emu_readers_through_pointers.py 20 s

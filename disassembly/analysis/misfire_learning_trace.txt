@@ -18,7 +18,7 @@ THE QUESTION (row 128): when are misfires not counted, and can the tune's cams, 
   3. TIMING: ALLOWED FOR.  Counting needs a least manifold pressure, about 190 mmHg at 3000 rpm and 380 mmHg at 6500 rpm.  It is worked out from the timing the cylinder really gets; retard lifts it by 7 to 24 mmHg between 45 and 0 degrees [G3].
   4. ALSO NOT COUNTED: fuel level below 9.6 l, battery below 8.0 V, load, throttle or rpm moving fast, the tank leak test, and a start below -6.67 C until 21.11 C [G1].
   5. CAMS: MOSTLY LEARNED AWAY.  The monitor learns, per cylinder, the normal difference in crank speed in 78 cells (13 rpm x 6 load, load 0.6 to 2.2) [L1].
-     A cell needs 30 samples in one run.  The first value is taken as is, later ones move it 1/8 of the way [L3].  A steady change from cams, injectors or a worn mount is therefore learned (inferred).
+     A cell needs 30 samples; they add up over rounds unless a round is spoiled (corrected by item 1145).  The first value is taken as is, later ones move it 1/8 of the way [L3].  A steady change from cams, injectors or a worn mount is therefore learned (inferred).
      Learning runs only warm (70 C), steady, with no cut, with the vapour valve nearly shut, and 2500 passes after the start [L2].
      One misfire or one rough pass during a run throws that run away [L4], so a real misfire is not learned as normal.
   6. WHAT CAN STILL LOOK LIKE A MISFIRE (inferred): driving just after "clear codes" (item 294: the tables reload), before the cells are learned again.

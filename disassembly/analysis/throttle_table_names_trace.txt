@@ -1,0 +1,367 @@
+====================================================================================================================
+Item 876 (plan row 676). Lookup tables of throttle and torque.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 79 row 676, corrections item 876)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : inputs traced by address-tagged RAM values, effects by changing the looked-up value,
+                 scripts/trace/emu_throttle_table_names.py (all PASS); fn_dump listings.
+Builds on      : items 369, 370 and 853
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+Each of the 37 table records now has a name for its job in place of its size and address. 1 belong to a table in the definition and take that name. The other 36 are named after the cell they move and the input they follow. 34 were reached in the emulator, and 34 of those moved a cell or an answer when the looked-up value was changed. 10 hold one value in every cell.
+
+====================================================================================================================
+THE 37 TABLES
+====================================================================================================================
+Evidence: a letter and number = the check of that name in the script (OBSERVED).  "bytes" = read from the instructions, not run (OBSERVED in the code).
+"inferred" = the value is observed, the purpose is a conclusion.
+
+  [0AE774]  record desc_fuel_pump_flow_lph_by_battery_and_manifold_pressure_minus
+          Record without a definition (data 0x0D6058). 4 cells, -21 to 40. Read by 0x04B970 fuel_pump_start_value. Measured: in [4130] battery_voltage x [6210] manifold_pressure_minus_outside; moves [8360] fuel_pump_flow_lph.  [A1 B1]
+  [0AE788]  record desc_fuel_pump_step_by_flow_by_battery_and_manifold_pressure_minus
+          Record without a definition (data 0x0D6078). 4 cells, -58.54 to 21.46. Read by 0x04BDAA fuel_pump_step_by_flow. Measured: in [4130] battery_voltage x [6210] manifold_pressure_minus_outside; moves the answer of the routine.  [A1 B1]
+  [0AE79C]  record desc_request_rise_free_below_by_speed
+          Record without a definition (data 0x0D6870). 10 cells, 15 to 100. Read by 0x04F6E8 request_rise_limits_by_gear. Measured: in [65FC] vehicle_speed_kmh; moves [8588] request_rise_free_below, [86D0] rise_step_1_by_speed.  [A1 B1]
+  [0AE7B0]  record desc_request_rise_first_step_up_to_by_speed
+          Record without a definition (data 0x0D68A4). 10 cells, 45 to 110. Read by 0x04F6E8 request_rise_limits_by_gear. Measured: in [65FC] vehicle_speed_kmh; moves [858C] request_rise_first_step_up_to, [86D4] rise_step_2_by_speed.  [A1 B1]
+  [0AE7C4]  record desc_idle_air_demand_floor_by_pedal_flat
+          Record without a definition (data 0x0D68DC). 11 cells, every cell 1. Read by 0x04FE00 idle_air_demand_calc. Measured: in [64D8] accel_pedal; moves [87AC] idle_air_demand_floor, [87A0] idle_air_demand_clamped. As shipped the input does not matter.  [A1 B1]
+  [0AE88C]  record desc_idle_air_least_total_by_coolant_flat
+          Record without a definition (data 0x0D6AF8). 16 cells, every cell 0. Read by 0x04FD8E idle_air_demand_limits. Measured: in [6350] coolant_temp; moves [87C4] idle_air_least_total. As shipped the input does not matter.  [A1 B1]
+  [0AE8A0]  record desc_idle_air_demand_ceiling_by_coolant
+          Record without a definition (data 0x0D6B18). 16 cells, 18 to 35. Read by 0x04FD8E idle_air_demand_limits. Measured: in [6350] coolant_temp; moves [87C8] idle_air_demand_ceiling.  [A1 B1]
+  [0AE8B4]  record desc_idle_air_pedal_part_by_pedal_flat
+          Record without a definition (data 0x0D6B64). 11 cells, every cell 0.9995. Read by 0x04FEF2 idle_air_sum_second_calc. Measured: in [64D8] accel_pedal; moves [87A8] idle_air_pedal_part. As shipped the input does not matter.  [A1 B1]
+  [0AE9CC]  record desc_idle_air_auto_state_8_valves_by_coolant_1
+          Record without a definition (data 0x0D6D1A). 16 cells, 2.64 to 17. Read by 0x0500E8 base_idle_air_cells_seed. Measured: in [6350] coolant_temp; moves [886C] idle_air_auto_state_8_valves_open.  [A1 B1]
+  [0AE9E0]  record desc_idle_air_auto_state_8_valves_by_coolant_2
+          Record without a definition (data 0x0D6D3A). 16 cells, 2.64 to 17. Read by 0x0500E8 base_idle_air_cells_seed. Measured: in [6350] coolant_temp; moves [886C] idle_air_auto_state_8_valves_open.  [A1 B1]
+  [0AEA08]  record desc_idle_air_auto_state_8_valves_by_coolant_3
+          Record without a definition (data 0x0D6D7A). 16 cells, 2.499 to 13. Read by 0x0500E8 base_idle_air_cells_seed. Measured: in [6350] coolant_temp; moves [8820] idle_air_auto_state_8_valves_closed.  [A1 B1]
+  [0AEA1C]  record desc_idle_air_auto_state_8_valves_by_coolant_4
+          Record without a definition (data 0x0D6D9A). 16 cells, 2.499 to 13. Read by 0x0500E8 base_idle_air_cells_seed. Measured: in [6350] coolant_temp; moves [8820] idle_air_auto_state_8_valves_closed.  [A1 B1]
+  [0AEA30]  record desc_idle_air_auto_state_4_valves_by_coolant_1
+          Record without a definition (data 0x0D6DBA). 16 cells, 3 to 14.5. Read by 0x0500E8 base_idle_air_cells_seed. Measured: in [6350] coolant_temp; moves [8864] idle_air_auto_state_4_valves_open.  [A1 B1]
+  [0AEA44]  record desc_idle_air_auto_state_4_valves_by_coolant_2
+          Record without a definition (data 0x0D6DDA). 16 cells, 3 to 14.5. Read by 0x0500E8 base_idle_air_cells_seed. Measured: in [6350] coolant_temp; moves [8864] idle_air_auto_state_4_valves_open.  [A1 B1]
+  [0AEA58]  record desc_idle_air_auto_state_4_valves_by_coolant_3
+          Record without a definition (data 0x0D6DFA). 16 cells, 2.901 to 13. Read by 0x0500E8 base_idle_air_cells_seed. Measured: in [6350] coolant_temp; moves [8818] idle_air_auto_state_4_valves_closed.  [A1 B1]
+  [0AEA6C]  record desc_idle_air_auto_state_4_valves_by_coolant_4
+          Record without a definition (data 0x0D6E1A). 16 cells, 2.901 to 13. Read by 0x0500E8 base_idle_air_cells_seed. Measured: in [6350] coolant_temp; moves [8818] idle_air_auto_state_4_valves_closed.  [A1 B1]
+  [0AEAD0]  record desc_min_idle_air_automatic_neutral_by_speed
+          Record without a definition (data 0x0D6ECC). 4 cells, 0 to 5.2. Read by 0x0508AA min_idle_air_floor_calc. Measured: in [65FC] vehicle_speed_kmh; moves [88F0] min_idle_air_automatic_neutral, [88EC] min_idle_air_floor.  [A1 B1]
+  [0AEAE4]  record desc_idle_target_ramp_ms_left_by_coolant_flat
+          Record without a definition (data 0x0D6ED4). 16 cells, every cell 0.1007. Read by 0x050E0C idle_target_state_table_floors. Measured: in [6350] coolant_temp; moves [8928] idle_target_ramp_ms_left, [8978] idle_target_step. As shipped the input does not matter.  [A1 B1]
+  [0AEAF8]  record desc_idle_target_ramp_ms_left_by_coolant_1
+          Record without a definition (data 0x0D6EF4). 16 cells, 0.1999 to 0.3006. Read by 0x050E0C idle_target_state_table_floors. Measured: in [6350] coolant_temp; moves [8928] idle_target_ramp_ms_left, [8978] idle_target_step.  [A1 B1]
+  [0AEB0C]  record desc_idle_target_ramp_ms_left_by_coolant_2
+          Record without a definition (data 0x0D6F14). 16 cells, 2.499 to 3.999. Read by 0x050E0C idle_target_state_table_floors. Measured: in [6350] coolant_temp; moves [8928] idle_target_ramp_ms_left, [8978] idle_target_step.  [A1 B1]
+  [0AEB34]  record desc_idle_target_base_by_coolant_1
+          Record without a definition (data 0x0D6F54). 16 cells, 700 to 1700. Read by 0x050E0C idle_target_state_table_floors. Measured: in [6350] coolant_temp; moves [8920] idle_target_base, [8924] idle_target_after_ramp.  [A1 B1]
+  [0AEB5C]  record desc_idle_target_base_by_coolant_2
+          Record without a definition (data 0x0D6F94). 16 cells, 700 to 1700. Read by 0x050E0C idle_target_state_table_floors. Measured: in [6350] coolant_temp; moves [8920] idle_target_base, [8924] idle_target_after_ramp.  [A1 B1]
+  [0AEB84]  record desc_idle_target_base_by_coolant_3
+          Record without a definition (data 0x0D6FD4). 16 cells, 700 to 1350. Read by 0x050E0C idle_target_state_table_floors. Measured: in [6350] coolant_temp; moves [8920] idle_target_base, [8924] idle_target_after_ramp.  [A1 B1]
+  [0AEB98]  record desc_idle_target_base_by_coolant_4
+          Record without a definition (data 0x0D6FF4). 16 cells, 700 to 1350. Read by 0x050E0C idle_target_state_table_floors. Measured: in [6350] coolant_temp; moves [8920] idle_target_base, [8924] idle_target_after_ramp.  [A1 B1]
+  [0AEBAC]  record desc_idle_target_ramp_ms_left_by_worked_out_value
+          Record without a definition (data 0x0D7014). 16 cells, 700 to 1700. Read by 0x050E0C idle_target_state_table_floors. Measured: in a value worked out in the code; moves [8928] idle_target_ramp_ms_left, [892C] idle_target_table.  [A1 B1]
+  [0AEBC0]  record desc_idle_target_base_by_coolant_5
+          Record without a definition (data 0x0D7034). 16 cells, 700 to 1700. Read by 0x050E0C idle_target_state_table_floors. Measured: in [6350] coolant_temp; moves [8920] idle_target_base, [8924] idle_target_after_ramp.  [A1 B1]
+  [0AEF54]  record desc_request_rise_step_1_by_rpm_flat
+          Record without a definition (data 0x0D7820). 8 cells, every cell 0.4. Read by 0x04F6E8 request_rise_limits_by_gear. Measured: in [6624] rpm; moves [8590] request_rise_step_1, [86C8] rise_step_1_by_rpm. As shipped the input does not matter.  [A1 B1]
+  [0AEF60]  record desc_request_rise_step_1_by_rpm
+          Record without a definition (data 0x0D7860). 8 cells, 0.5 to 10. Read by 0x04F6E8 request_rise_limits_by_gear. Measured: in [6624] rpm; moves [8590] request_rise_step_1, [86C8] rise_step_1_by_rpm.  [A1 B1]
+  [0AEF6C]  record desc_request_rise_step_1_by_request_as_sport_pedal
+          Record without a definition (data 0x0D7894). 5 cells, 1 to 3. Read by 0x04F6E8 request_rise_limits_by_gear. Measured: in [8584] request_as_sport_pedal_percent; moves [8590] request_rise_step_1, [86D8] rise_step_1_by_pedal.  [A1 B1]
+  [0AEF78]  record desc_request_rise_step_2_by_rpm_flat
+          Record without a definition (data 0x0D78C8). 8 cells, every cell 4. Read by 0x04F6E8 request_rise_limits_by_gear. Measured: in [6624] rpm; moves [8594] request_rise_step_2, [86CC] rise_step_2_by_rpm. As shipped the input does not matter.  [A1 B1]
+  [0AEF84]  record desc_request_rise_step_2_by_rpm
+          Record without a definition (data 0x0D7908). 8 cells, 1 to 10. Read by 0x04F6E8 request_rise_limits_by_gear. Measured: in [6624] rpm; moves [8594] request_rise_step_2, [86CC] rise_step_2_by_rpm.  [A1 B1]
+  [0AEF90]  record desc_request_rise_step_2_by_request_as_sport_pedal
+          Record without a definition (data 0x0D793C). 5 cells, 1 to 5. Read by 0x04F6E8 request_rise_limits_by_gear. Measured: in [8584] request_as_sport_pedal_percent; moves [8594] request_rise_step_2, [86DC] rise_step_2_by_pedal.  [A1 B1]
+  [0AF090]  record desc_idle_airflow_min_target_decel_adder_rpm_x_ect
+          Record of "Idle Airflow Min Target Decel Adder (RPM x ECT)" (data 0x0D7E40). 32 cells, 2.501 to 16, changed by the tune. Read by 0x050720 min_idle_air_target_and_slew. Measured: in [6624] rpm x [6350] coolant_temp; moves [88FC] decel_floor_air, [88F8] min_idle_air_target.  [A1 B1]
+  [0AF328]  record desc_request_as_pedal_percent_table_flat_1
+          Record without a definition (data 0x0FA0F0). 4 cells, every cell 0. Read by 0x04FC54 request_as_pedal_percent. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter.  [bytes]
+  [0AF344]  record desc_request_as_pedal_percent_table_flat_2
+          Record without a definition (data 0x0FA108). 4 cells, every cell 0. Read by 0x04FC54 request_as_pedal_percent. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter.  [bytes]
+  [0AF360]  record desc_request_as_pedal_percent_table_flat_3
+          Record without a definition (data 0x0FA120). 4 cells, every cell 0. Read by 0x04FC54 request_as_pedal_percent. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter.  [bytes]
+  [0AF37C]  record desc_plate_angle_low_cam_part_by_request_part_of_base_and_map_rpm_flat
+          Record without a definition (data 0x0FA158). 32 cells, every cell 0. Read by 0x04FAA8 cam_part_of_plate_angle. Measured: in [8554] request_part_of_base_torque x [679C] rec8_rpm_map_speed_mode_filtered; moves [8578] plate_angle_low_cam_part. As shipped the input does not matter.  [A1 B1]
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+; function 0x04B970..0x04B9A2  25 instructions  rom AE5L600L 20g rev 20.19c.bin
+04B970: 4F22  sts.l pr,@-r15
+04B972: D286  mov.l @(0x04BB8C),r2          ; = 0xFFFF4130 RAM
+04B974: F428  fmov.s @r2,fr4
+04B976: D286  mov.l @(0x04BB90),r2          ; = 0xFFFF6210 RAM
+04B978: F528  fmov.s @r2,fr5
+04B97A: D486  mov.l @(0x04BB94),r4          ; = 0x000AE774 DESC
+04B97C: D286  mov.l @(0x04BB98),r2          ; = 0x000BE8E4 ROM
+04B97E: 420B  jsr @r2                       ; -> 0x0BE8E4
+04B980: 0009  nop
+04B982: D586  mov.l @(0x04BB9C),r5          ; = 0xFFFF8364 RAM
+04B984: E0FC  mov #-4,r0
+04B986: F507  fmov.s fr0,@(r0,r5)
+04B988: C785  mova @(0x04BBA0),r0           ; -> 0x04BBA0: long 0x42C80000 f32 100
+04B98A: F808  fmov.s @r0,fr8
+04B98C: E0F0  mov #-16,r0
+04B98E: F587  fmov.s fr8,@(r0,r5)
+04B990: E0FF  mov #-1,r0
+04B992: 2501  mov.w r0,@r5
+04B994: 8155  mov.w r0,@(10,r5)
+04B996: E0F0  mov #-16,r0
+04B998: F456  fmov.s @(r0,r5),fr4
+04B99A: F483  fdiv fr8,fr4
+04B99C: D281  mov.l @(0x04BBA4),r2          ; = 0x000080C6 ROM
+04B99E: 422B  jmp @r2                       ; -> 0x0080C6
+04B9A0: 4F26  lds.l @r15+,pr
+;   pool 0x04BB8C: .long 0xFFFF4130  RAM
+;   pool 0x04BB90: .long 0xFFFF6210  RAM
+;   pool 0x04BB94: .long 0x000AE774  DESC
+;   pool 0x04BB98: .long 0x000BE8E4  ROM
+;   pool 0x04BB9C: .long 0xFFFF8364  RAM
+;   pool 0x04BBA4: .long 0x000080C6  ROM
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AE774 2D float32 2x2 data -21..40
+
+; function 0x04BDAA..0x04BF56  137 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF8358
+04BDAA: 4F22  sts.l pr,@-r15
+04BDAC: FFCB  fmov.s fr12,@-r15
+04BDAE: FFDB  fmov.s fr13,@-r15
+04BDB0: FFEB  fmov.s fr14,@-r15
+04BDB2: FFFB  fmov.s fr15,@-r15
+04BDB4: 4F13  stc.l gbr,@-r15
+04BDB6: D02A  mov.l @(0x04BE60),r0          ; = 0xFFFF8358 RAM
+04BDB8: 401E  ldc r0,gbr                    ; GBR = 0xFFFF8358
+04BDBA: 7FF8  add #-8,r15
+04BDBC: D229  mov.l @(0x04BE64),r2          ; = 0xFFFF7A14 RAM
+04BDBE: F428  fmov.s @r2,fr4
+04BDC0: D229  mov.l @(0x04BE68),r2          ; = 0xFFFF7D94 RAM
+04BDC2: FF28  fmov.s @r2,fr15
+04BDC4: D229  mov.l @(0x04BE6C),r2          ; = 0xFFFF7328 RAM
+04BDC6: F928  fmov.s @r2,fr9
+04BDC8: D229  mov.l @(0x04BE70),r2          ; = 0xFFFF6624 RAM
+04BDCA: FE28  fmov.s @r2,fr14
+04BDCC: D229  mov.l @(0x04BE74),r2          ; = 0xFFFF4130 RAM
+04BDCE: FD28  fmov.s @r2,fr13
+04BDD0: D229  mov.l @(0x04BE78),r2          ; = 0xFFFF6210 RAM
+04BDD2: FC28  fmov.s @r2,fr12
+04BDD4: D229  mov.l @(0x04BE7C),r2          ; = 0x000BE608 ROM
+04BDD6: C72A  mova @(0x04BE80),r0           ; -> 0x04BE80: long 0x3A800000 f32 0.0009765625
+04BDD8: F608  fmov.s @r0,fr6
+04BDDA: 420B  jsr @r2                       ; -> 0x0BE608
+04BDDC: F58D  fldi0 fr5
+04BDDE: 620C  extu.b r0,r2
+04BDE0: 2228  tst r2,r2
+04BDE2: 8B51  bf 0x04BE88
+04BDE4: F58D  fldi0 fr5
+04BDE6: D527  mov.l @(0x04BE84),r5          ; = 0xFFFF8374 RAM
+04BDE8: E0E4  mov #-28,r0
+04BDEA: A052  bra 0x04BE92
+04BDEC: F557  fmov.s fr5,@(r0,r5)
+;   pool 0x04BDEE: .word 0x0000
+;   pool 0x04BDF0: .long 0xFFFF8366  RAM
+;   pool 0x04BDF2: .word 0x8366
+;   pool 0x04BDF4: .long 0xFFFF8373  RAM
+;   pool 0x04BDF6: .word 0x8373
+;   pool 0x04BDF8: .long 0xFFFF8364  RAM
+;   pool 0x04BDFA: .word 0x8364
+;   pool 0x04BDFC: .long 0xFFFF65D2  RAM
+;   pool 0x04BDFE: .word 0x65D2
+;   pool 0x04BE00: .long 0xFFFF65A9  RAM
+;   pool 0x04BE02: .word 0x65A9
+;   pool 0x04BE04: .long 0x0002F8EA  ROM
+;   pool 0x04BE06: .word 0xF8EA
+;   pool 0x04BE08: .long 0x000D6012  CAL
+;   pool 0x04BE0A: .word 0x6012
+;   pool 0x04BE0C: .long 0x000D6011  CAL
+;   pool 0x04BE0E: .word 0x6011
+;   pool 0x04BE10: .long 0x000BE554  ROM
+;   pool 0x04BE12: .word 0xE554
+;   pool 0x04BE14: .long 0x000D6014  CAL
+;   pool 0x04BE16: .word 0x6014
+;   pool 0x04BE18: .long 0x000BE53C  ROM
+;   pool 0x04BE1A: .word 0xE53C
+;   pool 0x04BE1C: .long 0x000D6016  CAL
+;   pool 0x04BE1E: .word 0x6016
+;   pool 0x04BE20: .long 0xFFFF6354  RAM
+;   pool 0x04BE22: .word 0x6354
+;   pool 0x04BE24: .long 0xFFFF6350  RAM
+;   pool 0x04BE26: .word 0x6350
+;   pool 0x04BE28: .long 0xFFFF6364  RAM
+;   pool 0x04BE2A: .word 0x6364
+;   pool 0x04BE2C: .long 0xFFFF65FC  RAM
+;   pool 0x04BE2E: .word 0x65FC
+;   pool 0x04BE30: .long 0xFFFF67EE  RAM
+;   pool 0x04BE32: .word 0x67EE
+;   pool 0x04BE34: .long 0xFFFF8E98  RAM
+;   pool 0x04BE36: .word 0x8E98
+;   pool 0x04BE38: .long 0xFFFF65C4  RAM
+;   pool 0x04BE3A: .word 0x65C4
+;   pool 0x04BE3C: .long 0xFFFF85D7  RAM
+;   pool 0x04BE3E: .word 0x85D7
+;   pool 0x04BE40: .long 0xFFFF836C  RAM
+;   pool 0x04BE42: .word 0x836C
+;   pool 0x04BE44: .long 0x000D6044  CAL
+;   pool 0x04BE46: .word 0x6044
+;   pool 0x04BE48: .long 0x000D6030  CAL
+;   pool 0x04BE4A: .word 0x6030
+;   pool 0x04BE4C: .long 0x000D601C  CAL
+;   pool 0x04BE4E: .word 0x601C
+;   pool 0x04BE50: .long 0x000D6034  CAL
+;   pool 0x04BE52: .word 0x6034
+;   pool 0x04BE54: .long 0x000D603C  CAL
+;   pool 0x04BE56: .word 0x603C
+;   pool 0x04BE58: .long 0x000D601E  CAL
+;   pool 0x04BE5A: .word 0x601E
+;   pool 0x04BE5C: .long 0xFFFF8370  RAM
+;   pool 0x04BE5E: .word 0x8370
+;   pool 0x04BE60: .long 0xFFFF8358  RAM
+;   pool 0x04BE62: .word 0x8358
+;   pool 0x04BE64: .long 0xFFFF7A14  RAM
+;   pool 0x04BE66: .word 0x7A14
+;   pool 0x04BE68: .long 0xFFFF7D94  RAM
+;   pool 0x04BE6A: .word 0x7D94
+;   pool 0x04BE6C: .long 0xFFFF7328  RAM
+;   pool 0x04BE6E: .word 0x7328
+;   pool 0x04BE70: .long 0xFFFF6624  RAM
+;   pool 0x04BE72: .word 0x6624
+;   pool 0x04BE74: .long 0xFFFF4130  RAM
+;   pool 0x04BE76: .word 0x4130
+;   pool 0x04BE78: .long 0xFFFF6210  RAM
+;   pool 0x04BE7A: .word 0x6210
+;   pool 0x04BE7C: .long 0x000BE608  ROM
+;   pool 0x04BE7E: .word 0xE608
+;   pool 0x04BE80: .long 0x3A800000  const f32 0.0009765625
+;   pool 0x04BE82: .word 0x0000
+;   pool 0x04BE84: .long 0xFFFF8374  RAM
+;   pool 0x04BE86: .word 0x8374
+04BE88: D233  mov.l @(0x04BF58),r2          ; = 0x000D6024 CAL
+04BE8A: F828  fmov.s @r2,fr8
+04BE8C: D533  mov.l @(0x04BF5C),r5          ; = 0xFFFF8374 RAM
+04BE8E: E0E4  mov #-28,r0
+04BE90: F587  fmov.s fr8,@(r0,r5)
+04BE92: D233  mov.l @(0x04BF60),r2          ; = 0x000D6028 CAL
+04BE94: F828  fmov.s @r2,fr8
+04BE96: FF82  fmul fr8,fr15
+04BE98: FFE2  fmul fr14,fr15
+04BE9A: C732  mova @(0x04BF64),r0           ; -> 0x04BF64: long 0x3400D958 f32 1.2e-07
+04BE9C: F808  fmov.s @r0,fr8
+04BE9E: FF82  fmul fr8,fr15
+04BEA0: E0E8  mov #-24,r0
+04BEA2: F5F7  fmov.s fr15,@(r0,r5)
+04BEA4: D230  mov.l @(0x04BF68),r2          ; = 0x000BEA40 ROM
+04BEA6: F456  fmov.s @(r0,r5),fr4
+04BEA8: C730  mova @(0x04BF6C),r0           ; -> 0x04BF6C: long 0x3C23D70A f32 0.01
+04BEAA: F708  fmov.s @r0,fr7
+04BEAC: D630  mov.l @(0x04BF70),r6          ; = 0x000D602C CAL
+04BEAE: F668  fmov.s @r6,fr6
+04BEB0: E0EC  mov #-20,r0
+04BEB2: 420B  jsr @r2                       ; -> 0x0BEA40
+04BEB4: F556  fmov.s @(r0,r5),fr5
+04BEB6: D529  mov.l @(0x04BF5C),r5          ; = 0xFFFF8374 RAM
+04BEB8: E0E4  mov #-28,r0
+04BEBA: F856  fmov.s @(r0,r5),fr8
+04BEBC: F080  fadd fr8,fr0
+04BEBE: E0EC  mov #-20,r0
+04BEC0: F507  fmov.s fr0,@(r0,r5)
+04BEC2: FE56  fmov.s @(r0,r5),fr14
+04BEC4: D42B  mov.l @(0x04BF74),r4          ; = 0x000AE774 DESC
+04BEC6: D22C  mov.l @(0x04BF78),r2          ; = 0x000BE8E4 ROM
+04BEC8: F4DC  fmov fr13,fr4
+04BECA: 420B  jsr @r2                       ; -> 0x0BE8E4
+04BECC: F5CC  fmov fr12,fr5
+04BECE: F0E5  fcmp/gt fr14,fr0
+04BED0: 8902  bt 0x04BED8
+04BED2: E001  mov #1,r0
+04BED4: A007  bra 0x04BEE6
+04BED6: C01C  mov.b r0,@(28,gbr)            ; gbr+28 = 0xFFFF8374
+04BED8: D228  mov.l @(0x04BF7C),r2          ; = 0x000D6020 CAL
+04BEDA: F828  fmov.s @r2,fr8
+04BEDC: F081  fsub fr8,fr0
+04BEDE: F0E5  fcmp/gt fr14,fr0
+04BEE0: 8B01  bf 0x04BEE6
+04BEE2: E000  mov #0,r0
+04BEE4: C01C  mov.b r0,@(28,gbr)            ; gbr+28 = 0xFFFF8374
+04BEE6: D426  mov.l @(0x04BF80),r4          ; = 0x000AE788 DESC
+04BEE8: F4DC  fmov fr13,fr4
+04BEEA: D223  mov.l @(0x04BF78),r2          ; = 0x000BE8E4 ROM
+04BEEC: 420B  jsr @r2                       ; -> 0x0BE8E4
+04BEEE: F5CC  fmov fr12,fr5
+04BEF0: F0E5  fcmp/gt fr14,fr0
+04BEF2: 8902  bt 0x04BEFA
+04BEF4: E001  mov #1,r0
+04BEF6: A007  bra 0x04BF08
+04BEF8: C01D  mov.b r0,@(29,gbr)            ; gbr+29 = 0xFFFF8375
+04BEFA: D220  mov.l @(0x04BF7C),r2          ; = 0x000D6020 CAL
+04BEFC: F828  fmov.s @r2,fr8
+04BEFE: F081  fsub fr8,fr0
+04BF00: F0E5  fcmp/gt fr14,fr0
+04BF02: 8B01  bf 0x04BF08
+04BF04: E000  mov #0,r0
+04BF06: C01D  mov.b r0,@(29,gbr)            ; gbr+29 = 0xFFFF8375
+04BF08: D51E  mov.l @(0x04BF84),r5          ; = 0x000D6010 CAL
+04BF0A: 6050  mov.b @r5,r0
+04BF0C: 8801  cmp/eq #1,r0
+04BF0E: 8915  bt 0x04BF3C
+04BF10: 6050  mov.b @r5,r0
+04BF12: 8802  cmp/eq #2,r0
+04BF14: 8910  bt 0x04BF38
+04BF16: 6050  mov.b @r5,r0
+04BF18: 8803  cmp/eq #3,r0
+04BF1A: 8909  bt 0x04BF30
+04BF1C: C41C  mov.b @(28,gbr),r0            ; gbr+28 = 0xFFFF8374
+04BF1E: 2F02  mov.l r0,@r15
+04BF20: 600C  extu.b r0,r0
+04BF22: 8801  cmp/eq #1,r0
+04BF24: 890A  bt 0x04BF3C
+04BF26: C41D  mov.b @(29,gbr),r0            ; gbr+29 = 0xFFFF8375
+04BF28: 1F01  mov.l r0,@(4,r15)
+04BF2A: 600C  extu.b r0,r0
+04BF2C: 8801  cmp/eq #1,r0
+04BF2E: 8903  bt 0x04BF38
+04BF30: E001  mov #1,r0
+04BF32: C010  mov.b r0,@(16,gbr)            ; gbr+16 = 0xFFFF8368
+04BF34: A005  bra 0x04BF42
+04BF36: E000  mov #0,r0
+04BF38: A001  bra 0x04BF3E
+04BF3A: E000  mov #0,r0
+04BF3C: E001  mov #1,r0
+04BF3E: C010  mov.b r0,@(16,gbr)            ; gbr+16 = 0xFFFF8368
+04BF40: E001  mov #1,r0
+04BF42: C011  mov.b r0,@(17,gbr)            ; gbr+17 = 0xFFFF8369
+04BF44: 7F08  add #8,r15
+04BF46: 4F17  ldc.l @r15+,gbr
+04BF48: FFF9  fmov.s @r15+,fr15
+04BF4A: FEF9  fmov.s @r15+,fr14
+04BF4C: FDF9  fmov.s @r15+,fr13
+04BF4E: FCF9  fmov.s @r15+,fr12
+04BF50: 4F26  lds.l @r15+,pr
+04BF52: 000B  rts
+04BF54: 0009  nop
+;   pool 0x04BF58: .long 0x000D6024  CAL
+;   pool 0x04BF5C: .long 0xFFFF8374  RAM
+;   pool 0x04BF60: .long 0x000D6028  CAL
+;   pool 0x04BF68: .long 0x000BEA40  ROM
+;   pool 0x04BF70: .long 0x000D602C  CAL
+;   pool 0x04BF74: .long 0x000AE774  DESC
+;   pool 0x04BF78: .long 0x000BE8E4  ROM
+;   pool 0x04BF7C: .long 0x000D6020  CAL
+;   pool 0x04BF80: .long 0x000AE788  DESC
+;   pool 0x04BF84: .long 0x000D6010  CAL
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AE774 2D float32 2x2 data -21..40
+;   DESC 0x0AE788 2D float32 2x2 data -58.5403..21.4629

@@ -1,0 +1,53 @@
+====================================================================================================================
+WHICH TABLES WITHOUT A DEFINITION DESERVE ONE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 63 row 456, corrections item 651)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/emu_tables_worth_a_definition.py (2 checks, all PASS)
+Builds on      : items 224, 414, 433, 464, 636, 644 to 650
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 456): 947 tables have no definition. Which few would be worth adding in ECUFlash?
+
+SHORT ANSWER: six: the small pulse factor, the fuel for a pressure change and its cold factor, the tip-in timing pull, the cam factor by coolant, and the air needed to end the cold start retard.
+The new page docs/tables-worth-a-definition.md gives addresses, type, scale, axes and values, ready to copy. None of them is needed for more power.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The lists of items 636 and 644 to 650 were cut to tables that act in driving, are numbers an owner can read, and do not risk a stall or a code. The page is written from the bytes.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+      0x0AC760 Small Pulse Factor                           8 points, largest difference 0.00000
+      0x0AD810 Cold Factor of the Transient Fuel           48 points, largest difference 0.00000
+      0x0ACCA8 Transient Fuel by Pressure Change           13 points, largest difference 0.00000
+      0x0ADEA8 Tip-in Timing Pull                           8 points, largest difference 0.00000
+      0x0AF764 Cam Target Factor by Coolant                16 points, largest difference 0.00000
+      0x0AAF5C Cold Start Retard, Air Needed               16 points, largest difference 0.00000
+    T1 PASS the program reads every printed value
+    T2 PASS the page on disk is the one made from the bytes
+    ALL PASS 2
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: the program's own lookup, run at all 109 points, gives the printed values (T1). The page on disk is the one made from the bytes (T2).
+- OBSERVED: all six are as in stock in 20.19e.
+- OBSERVED: the second axis of 0x0AD810 is [73B0] = manifold pressure in mmHg x 0.01 (0x0312BC), so its rows are 500, 700 and 1000 mmHg; at 20 C the factor is 7.0 at 356 mmHg, 4.6 at 740 and 1.7 at 1636.
+- OBSERVED: byte 0x0CBBD4 at 1 puts load into [73B0] in place of that pressure. At full load the value falls from 16.4 to 2.4, which looks like a closing throttle. INFERRED: that is why item 646 saw the fuel go.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- None was edited on the car.
+- The page gives what a definition needs; the definition files were not touched. ECUFlash writes them itself.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

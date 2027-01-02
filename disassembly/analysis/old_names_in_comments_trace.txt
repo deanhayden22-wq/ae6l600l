@@ -1,0 +1,227 @@
+====================================================================================================================
+Item 887 (plan row 687). Label comments that quoted a name no label carries any more.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 80 row 687, corrections item 887)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : retired names looked up by address;
+                 scripts/trace/emu_old_names_in_comments.py (all PASS); fn_dump listings.
+Builds on      : items 444 to 449 and 800 to 884
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+208 label comments quoted the name of a routine or a cell that had been renamed since. The list of retired names (RetireStaleLabels.java) pairs each old name with its address, and the address gives today's name. All 208 comments are rewritten. scripts/mapping/old_name.py does this and also answers what a name is called today.
+
+====================================================================================================================
+THE 208 COMMENTS: LABEL, OLD NAME -> NAME TODAY
+====================================================================================================================
+  0x00E4FA os_call_hook_empty_place: os_call_hook_3F28 -> os_hook_call
+  0x01774A network_climate_inputs_step: const_2_to_5EDA -> option_number_load, option_5F02_always_1 -> body_option_check
+  0x01912A to_cruise_output_stage_runner: hold_ctl_output_stage_runner -> cruise_output_stage_runner
+  0x01FD8C enable_gate_question_always_0: enable_gate_7912 -> rear_trim_enable_check
+  0x01FE34 airflow_lag_and_totals_step: airflow_smooth_63CC_63D8 -> airflow_lags
+  0x021F34 outside_pressure_step: pressure_agree_flag_6587 -> key_on_pressures_agree_check
+  0x021F66 outside_pressure_stopped_step: atm_kept_2208_while_running -> atm_kept_while_running
+  0x023278 pedal_lag_and_history_step: pedal_cell_lag_and_abs_deviation_678C -> pedal_steadiness_lag, shift_histories_6654_668C -> rpm_histories_shift
+  0x0263DC unused_requests_step: copyb_65F6_69D1 -> engine_stopped_last_pass_purge_copy
+  0x026634 warm_engine_latches_start: gate_69E6 -> cold_start_retard_allowed
+  0x026642 warm_engine_latches_step: warm_mass_flags_69E4 -> cold_engine_flags_clear, clear_69E6_69E7 -> cold_start_latches_clear
+  0x029A14 fault_question_always_no_b: msg_5DE3_zero -> frame_600_bit_7_zero
+  0x02B28C is_misfire_counting_on: per_cyl_counter_gate_37604 -> cylinder_balance_gate
+  0x02BE2C is_rear_o2_bit_4_set: cl_target_addend_781C_const -> cl_target_zero_addend_store
+  0x02EF4C injection_angle_and_floor_step: injection_angle_sum_7280 -> injection_angles_calc
+  0x02FF7C fuel_product_step: scan_tool_fuel_factor_7340 -> scan_tool_fuel_factor
+  0x0333E6 closed_loop_target_cold_and_test_step: cl_target_cold_part_77D4 -> cl_target_cold_part, cl_target_test_part_77F8 -> cl_target_test_part
+  0x034596 fuel_correction_wait_counters_step: afl_wait_countdown_787C -> afl_wait_countdown
+  0x036062 exhaust_temp_and_rich_factor_step: ol_target_multiplier_79A0 -> ol_target_multiplier_lookup
+  0x037570 cylinder_fuel_terms_reset_step: count_7AB0 -> cylinder_balance_stable_count
+  0x038928 idle_balance_fuel_gate_step: idle_balance_fuel_gate_7B62 -> idle_balance_fuel_gate
+  0x0399E0 rear_trim_target_limit_step: write_7BE0_enable -> plate_window_by_air_update, rpm_step_flag_7BE1 -> rpm_step_check, cl_target_max_by_rear_trim_7BDC -> cl_target_upper_limit_choose
+  0x039E0C air_pump_fuel_reset_and_count: count_7C02_while_7C04 -> air_pump_fuel_passes_count
+  0x039E16 air_pump_fuel_step: air_pump_fuel_7BE4 -> air_pump_fuel_calc
+  0x03C396 torque_cut_step: torque_cut_ratio_7D04 -> torque_cap_percent_calc, torque_cut_index_7D10 -> torque_cut_choose
+  0x0530B8 idle_air_sum_and_follow_step: sum5_to_8A4C -> idle_load_air_sum, air_term_8A50_follow -> idle_load_air_follow
+  0x053228 idle_air_steering_step: idle_air_term_8A64 -> wheel_far_idle_air_zero, idle_air_steering_edge_8A6C -> steering_edge_air_zero
+  0x0535A0 idle_air_automatic_gearbox_step: idle_in_gear_term_8A98 -> at_gear_step_air_calc, idle_rpm_low_in_gear_8A88 -> at_lowest_slip_keep, at_gear_load_flag_8A9C -> at_gear_air_permit
+  0x0539B0 idle_air_electric_and_fans_step: idle_air_8E46 -> idle_air_for_air_pump
+  0x055568 idle_air_subtract_gate_step: torque_cap_flag_8C44 -> torque_cap_air_active
+  0x055572 idle_air_subtract_step: subtracted_air_term_8C20 -> idle_air_subtracted_ramp
+  0x0559C4 torque_cap_copies_step: copyf_8C58_8C50 -> outside_cap_in_use_copy
+  0x05E18A scan_tool_get_cruise_setpoint_A_rec: hold_ctl_setpoint_A_rec -> cruise_setpoint_A_rec
+  0x05E994 tester_keepalive_step: keepalive_8F24_from_8F12 -> scan_tool_key_keepalive
+  0x05EA7E is_scan_tool_test_drive_data_line_toggle: drive_data_frame_6A54 -> tank_vent_output_drive
+  0x05EAAE is_scan_tool_test_air_valve_1_toggle: output_sequencer_8E7E -> air_pump_valve_sequencer
+  0x05EAD2 is_scan_tool_test_air_valve_2_toggle: output_sequencer_8E7E -> air_pump_valve_sequencer
+  0x06290C cam_control_step: cam_gate_9259 -> cam_target_zero_standing_check
+  0x080538 rear_sensor_volts_codes_step: rear_o2_enable_A3AE -> rear_o2_test_permit
+  0xFFFF68DC air_pump_rise_ratio: ram_coolant_alt -> air_pump_rise_ratio
+  0x07CDCE injector_status_latch: coil_code_counts_start -> injector_status_latch
+  0x0CBC66 drive_off_enrich_run_passes: drive_off_enrich_trigger_7A0C -> drive_off_enrich_trigger_check
+  0x0CBC68 drive_off_enrich_hold_passes: drive_off_enrich_trigger_7A0C -> drive_off_enrich_trigger_check
+  0x0CBC6A post_start_enrich_passes: post_start_7A14_count_and_limit -> post_start_count_and_limit
+  0x0CBC6E post_start_enrich_run_passes: post_start_7A14_count_and_limit -> post_start_count_and_limit
+  0x0CC020 afl_learn_airflow_max: afl_enable_conjunctions_78A3_7883 -> learned_fuel_steady_check
+  0x0CC110 learn_7904_limit_7958_A: ctl7904_learn_allowed_7950 -> rear_trim_learn_permit
+  0x0CC114 learn_7904_limit_7958_B: ctl7904_learn_allowed_7950 -> rear_trim_learn_permit
+  0x0CC118 learn_7904_limit_7954: ctl7904_learn_allowed_7950 -> rear_trim_learn_permit
+  0x0CC11C learn_7904_limit_change: ctl7904_learn_allowed_7950 -> rear_trim_learn_permit
+  0x0CC120 learn_7904_limit_7960: ctl7904_learn_allowed_7950 -> rear_trim_learn_permit
+  0x0CC124 learn_7904_rpm_low: ctl7904_learn_allowed_7950 -> rear_trim_learn_permit
+  0x0CC128 learn_7904_rpm_high: ctl7904_learn_allowed_7950 -> rear_trim_learn_permit
+  0x0CC12C learn_7904_rpm_change: ctl7904_learn_allowed_7950 -> rear_trim_learn_permit
+  0x0CC228 drive_off_enrich_rpm_max: drive_off_enrich_trigger_7A0C -> drive_off_enrich_trigger_check
+  0x0CC22C drive_off_enrich_speed_max: drive_off_enrich_trigger_7A0C -> drive_off_enrich_trigger_check
+  0x0CC230 drive_off_enrich_step_down: drive_off_enrich_7A08 -> drive_off_enrich_calc
+  0x0CC234 post_start_coolant_limit_A: post_start_7A14_start_value -> post_start_start_value
+  0x0CC238 post_start_intake_limit_A: post_start_7A14_start_value -> post_start_start_value
+  0x0CC23C post_start_coolant_limit_B: post_start_7A14_start_value -> post_start_start_value
+  0x0CC240 post_start_intake_limit_B: post_start_7A14_start_value -> post_start_start_value
+  0x0CC244 post_start_enrich_A: post_start_7A14_start_value -> post_start_start_value
+  0x0CC248 post_start_enrich_B: post_start_7A14_start_value -> post_start_start_value
+  0x0CC254 post_start_enrich_step_A: post_start_7A14_step_down -> post_start_step_down
+  0x0CC258 post_start_enrich_max: post_start_7A14_count_and_limit -> post_start_count_and_limit
+  0x0CC32C injector_factor_7AC0_step_up: injector_factor_part_7AC0 -> injector_factor_part_b_step
+  0x0CC330 injector_factor_7AC0_step_down: injector_factor_part_7AC0 -> injector_factor_part_b_step
+  0x0CC3C4 block_7B7C_limit_3600: edge_seeded_hold_decay_block_7B7C -> tumble_valve_fuel_hold
+  0x0CC570 speedo_check_load_min: speed_signal_suspect_7CD3 -> speed_signal_check
+  0x0CC574 speedo_check_rpm_A: speed_signal_suspect_7CD3 -> speed_signal_check
+  0x0CC578 speedo_check_rpm_B: speed_signal_suspect_7CD3 -> speed_signal_check
+  0x0D2980 cut_exit_retard_calls: cut_exit_retard_8028 -> cut_exit_retard_calc
+  0x0D2982 cut_exit_gearbox_byte_limit: cut_exit_retard_8028 -> cut_exit_retard_calc
+  0x0D2ADC base_timing_idle_min_speed: closed_throttle_base_timing_7F18 -> closed_throttle_timing_calc
+  0x0D2AE0 closed_throttle_timing_step: closed_throttle_base_timing_7F18 -> closed_throttle_timing_calc
+  0x0D2AE4 closed_throttle_blend_step: closed_throttle_base_timing_7F18 -> closed_throttle_timing_calc
+  0x0D2AF0 closed_throttle_rpm_limit_600: closed_throttle_base_timing_7F18 -> closed_throttle_timing_calc
+  0x0D2AF4 closed_throttle_value_7F34_A: closed_throttle_base_timing_7F18 -> closed_throttle_timing_calc
+  0x0D2BF0 ramp_8000_speed_min: ramp_state_machine_8000 -> ol_timing_retard_ramp_step
+  0x0D2BF4 ramp_8000_step_up: ramp_state_machine_8000 -> ol_timing_retard_ramp_step
+  0x0D2BF8 ramp_8000_step_down: ramp_state_machine_8000 -> ol_timing_retard_ramp_step
+  0x0D2C08 cut_exit_retard_rpm_rate_limit: cut_exit_retard_8028 -> cut_exit_retard_calc
+  0x0D2C0C cut_exit_retard_rpm_gate_zero: cut_exit_retard_8028 -> cut_exit_retard_calc
+  0x0D2C28 mode_8024_value_zero: mode_machine_8024 -> cut_exit_retard_mode
+  0x0D2CC8 idle_balance_timing_min: write_8088_idle_trims -> idle_balance_timing_update
+  0x0D2CCC idle_balance_timing_max: write_8088_idle_trims -> idle_balance_timing_update
+  0x0D2CD4 term_80B4_step_up: term_80B4_42ED8 -> settling_timing_term
+  0x0D2CD8 timing_comp_iat_add_max: write_80B8_learned_advance -> timing_learned_advance_term_update
+  0x0D2CE0 learned_advance_80B8_step: write_80B8_learned_advance -> timing_learned_advance_term_update
+  0x0D2CE4 learned_advance_80B8_step_B: write_80B8_learned_advance -> timing_learned_advance_term_update
+  0x0D2D20 low_pulse_timing_62F8_max: low_pulse_timing_count_80EC -> low_pulse_timing_count_step
+  0x0D2D28 low_pulse_timing_rpm_A: low_pulse_timing_count_80EC -> low_pulse_timing_count_step
+  0x0D2D2C low_pulse_timing_rpm_B: low_pulse_timing_count_80EC -> low_pulse_timing_count_step
+  0x0D2D48 per_gear_timing_multiplier: write_80F0_per_gear_term -> timing_per_gear_term_update
+  0x0D2D98 per_cylinder_timing_rpm_max: write_81DC_per_cylinder_terms -> per_cylinder_timing_terms_update
+  0x02FD5A test_pulse_cycles_count: run_02FD5A_02FDE0_if_65F1_0 -> crank_test_every_half_turn
+  0x02FD8C test_mode_key_presses_count: thunk_to_02FD8C -> to_test_mode_key_presses_count
+  0x021DAE post_start_7A14_count_and_limit_question_always_0: post_start_7A14_count_and_limit -> post_start_count_and_limit, post_start_7A14_step_down -> post_start_step_down
+  0x029804 fault_question_always_no_l: afl_gate_7884 -> learned_fuel_gate, ctl7904_learn_allowed_7950 -> rear_trim_learn_permit
+  0x029818 fault_question_always_no_m: post_start_7A14_step_down -> post_start_step_down
+  0x029824 fault_question_always_no_n: afl_gate_7884 -> learned_fuel_gate
+  0x029898 fault_question_always_no_o: enable_gate_7912 -> rear_trim_enable_check
+  0x0299EC fault_question_always_no_r: frame_600_byte_5D26_zero -> frame_600_byte_7_zero
+  0x029BA4 fault_question_always_no_v: afl_enable_conjunctions_78A3_7883 -> learned_fuel_steady_check
+  0x02B25C is_coil_1_off_by_test: coil_cut_mask_82B8 -> coil_cut_mask
+  0x02B268 is_coil_2_off_by_test: coil_cut_mask_82B8 -> coil_cut_mask
+  0x02B274 is_coil_3_off_by_test: coil_cut_mask_82B8 -> coil_cut_mask
+  0x02B280 is_coil_4_off_by_test: coil_cut_mask_82B8 -> coil_cut_mask
+  0x02BE38 fault_question_always_no_w: cl_target_addend_781C_const -> cl_target_zero_addend_store
+  0x0F9770 axis_gear_of_torque_request_limit_a_per_gear_engine_speed: gear_5FC0 -> gear_for_cruise
+  0x0F9888 axis_gear_of_torque_request_limit_b_per_gear_engine_speed: gear_5FC0 -> gear_for_cruise
+  0x00E60C lit_addr_of_empty_fn_00CBEE: empty_fn_00CBEE -> os_task_9_8ms_empty_place
+  0x00E65C lit_addr_of_jump_00C374: jump_00C374 -> step_knock_line_state
+  0x00E668 lit_addr_of_jump_00C3DA: jump_00C3DA -> step_blocked_pwm_channels
+  0x00E684 lit_addr_of_coolant_temp_from_adc_4144: coolant_temp_from_adc_4144 -> coolant_temp_convert
+  0x00E6A4 lit_addr_of_gate_8EDC_load_only: gate_8EDC_load_only -> timer_gate_load_only
+  0x0CBBD0 crank_test_addend_kept_test_mode_key_presses_limit_1: kept_test_mode_key_presses_3168 -> kept_test_mode_key_presses
+  0x0CBBD1 crank_test_addend_kept_test_mode_key_presses_limit_2: kept_test_mode_key_presses_3168 -> kept_test_mode_key_presses
+  0x0CBFF0 cl_target_test_part_cl_target_term_zero_value: cl_target_term_77F8_zero -> cl_target_term_zero
+  0x0D29A1 knock_probe_weight_knock_probe_ramp_count_limit: knock_probe_ramp_count_8231 -> knock_probe_ramp_count
+  0x0D29C2 cold_retard_window_passes_since_neutral_came_in_limit: passes_since_neutral_came_in_7FE8 -> passes_since_neutral_came_in
+  0x0D29D6 enable_bit_owner_tipin_pull_passes_limit: tipin_pull_passes_8076 -> tipin_pull_passes
+  0x0D29F0 flkc_alternate_step_flag_flkc_steps_in_large_step_limit: flkc_steps_in_large_step_mode_8296 -> flkc_steps_in_large_step_mode
+  0x0D2E68 knock_probe_weight_knock_advance_max_degrees_limit: knock_advance_max_degrees_825C -> knock_advance_max_degrees
+  0x0CC2F0 injector_pair_factor_rpm_copy_limit: rpm_copy_7AD4 -> rpm_copy
+  0x0CC338 trip_learning_reset_kept_never_changed_value: kept_31B4_never_changed -> kept_never_changed
+  0x0CC3F8 rear_o2_rich_hold_rear_o2_volts_copy_limit: rear_o2_volts_copy_7BB4 -> rear_o2_volts_copy
+  0x0D297A logged_timing_bounds_passes_since_fuel_cut_began_limit: passes_since_fuel_cut_began_7EE9 -> passes_since_fuel_cut_began
+  0x0D6224 idle_target_state_table_floors_radiator_fan_passes_limit: radiator_fan_passes_898E -> radiator_fan_passes
+  0x0D622A idle_target_by_cams_cam_off_rest_passes_limit: cam_off_rest_passes_898C -> cam_off_rest_passes
+  0x0D6234 idle_feedback_term_limiter_in_gear_passes_limit: in_gear_passes_8A08 -> in_gear_passes
+  0x0D8ABA knock_cal_copy_throttle_sensor_1_high_limit_value: throttle_sensor_1_high_limit_copy_8DB8 -> throttle_sensor_1_high_limit_copy
+  0x0D8ABC knock_cal_copy_throttle_sensor_1_low_limit_value: throttle_sensor_1_low_limit_copy_8DBC -> throttle_sensor_1_low_limit_copy
+  0x0D8ABE knock_cal_copy_throttle_sensor_2_high_limit_value: throttle_sensor_2_high_limit_copy_8DBA -> throttle_sensor_2_high_limit_copy
+  0x0D8AC0 knock_cal_copy_throttle_sensor_2_low_limit_value: throttle_sensor_2_low_limit_copy_8DBE -> throttle_sensor_2_low_limit_copy
+  0x0D8AC6 knock_cal_copy_pedal_sensor_2_high_limit_value: pedal_sensor_2_high_limit_copy_8DAA -> pedal_sensor_2_high_limit_copy
+  0x0D8AC8 knock_cal_copy_pedal_sensor_2_low_limit_value: pedal_sensor_2_low_limit_copy_8DAE -> pedal_sensor_2_low_limit_copy
+  0x0D8AE0 knock_cal_copy_tumble_valve_1_scale_copy_value: tumble_valve_1_scale_copy_8DD0 -> tumble_valve_1_scale_copy
+  0x0D8AE4 knock_cal_copy_tumble_valve_1_offset_copy_value: tumble_valve_1_offset_copy_8DD8 -> tumble_valve_1_offset_copy
+  0x0D8AE8 knock_cal_copy_pedal_sensor_1_scale_copy_value: pedal_sensor_1_scale_copy_8DA0 -> pedal_sensor_1_scale_copy
+  0x0D8AEC knock_cal_copy_pedal_sensor_2_scale_copy_value: pedal_sensor_2_scale_copy_8DA4 -> pedal_sensor_2_scale_copy
+  0x0D93B8 air_pump_start_block_fuel_cut_passes_limit: fuel_cut_passes_8E74 -> fuel_cut_passes
+  0x0C020E ac_brake_press_timers_ac_brake_presses_b_limit: ac_brake_presses_b_5BE0 -> ac_brake_presses_b
+  0x0C035A front_o2_heater_mode_front_sensor_heater_ready_limit: front_sensor_heater_ready_passes_5C40 -> front_sensor_heater_ready_passes
+  0x0C14A6 can_bus_fault_watch_ignition_on_passes_limit_low: ignition_on_passes_5E46 -> ignition_on_passes
+  0x0C14AC shift_hint_state_shift_hint_steady_passes_limit: shift_hint_steady_passes_5DC2 -> shift_hint_steady_passes
+  0x0C21AE cruise_init_records_and_window_limit: hold_ctl_init_records_and_window -> cruise_init_records_and_window
+  0x0C21B2 cruise_speed_rise_cruise_rise_counter_limit: hold_ctl_rise_counter -> cruise_rise_counter
+  0x0C21DA cruise_flags_and_16pass_scheduler_cruise_half_a_passes_left_value: hold_ctl_flags_and_16pass_scheduler -> cruise_flags_and_16pass_scheduler
+  0x0C21DE cruise_flags_and_16pass_scheduler_cruise_half_b_passes_left_value: hold_ctl_flags_and_16pass_scheduler -> cruise_flags_and_16pass_scheduler
+  0x0C21E2 cruise_flags_and_16pass_scheduler_cruise_no_vacuum_passes_limit: hold_ctl_flags_and_16pass_scheduler -> cruise_flags_and_16pass_scheduler
+  0x0C21E4 cruise_flags_and_16pass_scheduler_cruise_target_steady_passes_limit: hold_ctl_flags_and_16pass_scheduler -> cruise_flags_and_16pass_scheduler
+  0x0C21E8 cruise_output_stage_runner_cruise_output_countdown_value: hold_ctl_output_stage_runner -> cruise_output_stage_runner, hold_ctl_output_countdown -> cruise_output_countdown
+  0x0C21F4 cruise_speed_off_target_cruise_deviation_counter_limit: hold_ctl_deviation_counter -> cruise_deviation_counter
+  0x0C2228 can_bus_fault_watch_ignition_on_passes_limit_high: ignition_on_passes_5E46 -> ignition_on_passes
+  0x0C226C cruise_flags_and_16pass_scheduler_cruise_target_speed_limit_1: hold_ctl_flags_and_16pass_scheduler -> cruise_flags_and_16pass_scheduler
+  0x0C228C cruise_proportional_term_cruise_prop_term_floor: hold_ctl_prop_term -> cruise_prop_term
+  0x0C2290 cruise_proportional_term_cruise_prop_term_ceiling: hold_ctl_prop_term -> cruise_prop_term
+  0x0C22A0 cruise_target_step_power_cruise_road_load_limit_low: hold_ctl_integrator_U_rec -> cruise_integrator_U_rec
+  0x0C22B4 cruise_flags_and_16pass_scheduler_cruise_target_speed_limit_2: hold_ctl_flags_and_16pass_scheduler -> cruise_flags_and_16pass_scheduler
+  0x0C22C8 cruise_gain_and_integrator_cruise_gain_G_rec_smoothing_1: hold_ctl_gain_G_rec -> cruise_gain_G_rec
+  0x0C22CC cruise_gain_and_integrator_cruise_gain_G_rec_smoothing_2: hold_ctl_gain_G_rec -> cruise_gain_G_rec
+  0x0C22D0 cruise_flags_and_16pass_scheduler_cruise_target_speed_limit_3: hold_ctl_flags_and_16pass_scheduler -> cruise_flags_and_16pass_scheduler
+  0x0C22EC cruise_gain_and_integrator_cruise_setpoint_A_rec_limit: hold_ctl_setpoint_A_rec -> cruise_setpoint_A_rec
+  0x0C22F0 cruise_flags_and_16pass_scheduler_cruise_integrator_U_rec_limit: hold_ctl_flags_and_16pass_scheduler -> cruise_flags_and_16pass_scheduler, hold_ctl_integrator_U_rec -> cruise_integrator_U_rec
+  0x0C22F4 cruise_gain_and_integrator_cruise_integrator_U_rec_floor: hold_ctl_integrator_U_rec -> cruise_integrator_U_rec
+  0x0C22F8 cruise_gain_and_integrator_cruise_integrator_U_rec_ceiling: hold_ctl_integrator_U_rec -> cruise_integrator_U_rec
+  0x0C22FC hold_power_rate_limit_hold_power_demand_limit_1: hold_ctl_demand -> cruise_demand
+  0x0C2300 hold_power_rate_limit_hold_power_demand_limit_2: hold_ctl_demand -> cruise_demand
+  0x0C2304 hold_power_rate_limit_hold_power_demand_limit_3: hold_ctl_demand -> cruise_demand
+  0x0C2308 hold_power_rate_limit_hold_power_demand_limit_4: hold_ctl_demand -> cruise_demand
+  0x0C230C hold_power_rate_limit_hold_power_demand_limit_5: hold_ctl_demand -> cruise_demand
+  0x0C2310 hold_power_rate_limit_hold_power_demand_limit_6: hold_ctl_demand -> cruise_demand
+  0x0C2314 hold_power_rate_limit_hold_power_demand_limit_7: hold_ctl_demand -> cruise_demand
+  0x0C2328 hold_power_rate_limit_hold_power_demand_step_up_3: hold_ctl_demand -> cruise_demand
+  0x0C2334 cruise_torque_floor_ceiling: hold_ctl_torque_floor -> cruise_torque_floor
+  0x0C234C cruise_speed_rise_limit: hold_ctl_S_prev_body -> cruise_S_prev_body
+  0x0C238C cruise_hold_buttons_cruise_setpoint_A_rec_limit: hold_ctl_setpoint_A_rec -> cruise_setpoint_A_rec
+  0x0C2390 cruise_set_speeds_cruise_target_B_rec_ceiling: hold_ctl_target_B_rec -> cruise_target_B_rec
+  0x0C2398 cruise_set_speeds_cruise_target_B_rec_margin: hold_ctl_target_B_rec -> cruise_target_B_rec
+  0x0C23A4 cruise_setpoint_records_reseed_cruise_target_B_rec_ceiling: hold_ctl_setpoint_records_reseed -> cruise_setpoint_records_reseed, hold_ctl_target_B_rec -> cruise_target_B_rec
+  0x0C23AC cruise_target_speed_follow_cruise_target_B_rec_limit_1: hold_ctl_target_B_rec -> cruise_target_B_rec
+  0x0C23B0 cruise_target_speed_follow_limit_high: hold_ctl_target_B_rec -> cruise_target_B_rec
+  0x0C23B4 cruise_target_speed_follow_cruise_target_B_rec_limit_2: hold_ctl_target_B_rec -> cruise_target_B_rec
+  0x0C23B8 cruise_target_speed_follow_cruise_target_B_rec_limit_3: hold_ctl_target_B_rec -> cruise_target_B_rec
+  0x0C3038 equipment_bits_unpack_equipment_code_value: equipment_code_61E5 -> equipment_code
+  0x0C30C4 outside_pressure_stopped_engine_stopped_passes_limit: engine_stopped_passes_68BC -> engine_stopped_passes
+  0x0C30C8 outside_pressure_flag_overrun_cut_passes_limit: overrun_cut_passes_68BE -> overrun_cut_passes
+  0x0D8AA4 tumble_motor_line_sample_tumble_motor_on_time_plus_3_step_up: tumble_motor_on_time_in_use_5C88 -> tumble_motor_on_time_in_use
+  0x0C474D catalyst_test_measuring_flag_catalyst_start_mark_limit: catalyst_start_mark_98E6 -> catalyst_start_mark
+  0x0C4BC4 pedal_percent_pedal1_travel_no_play_number_1: pedal1_travel_no_play_64B8 -> pedal1_travel_no_play
+  0x0C4BC8 pedal_percent_pedal1_travel_no_play_number_2: pedal1_travel_no_play_64B8 -> pedal1_travel_no_play
+  0x0C4C04 request_with_cruise_and_cap_requested_torque_held_number_1: hold_ctl_torque_floor -> cruise_torque_floor
+  0x0C4C08 request_with_cruise_and_cap_requested_torque_held_number_2: hold_ctl_torque_floor -> cruise_torque_floor
+  0x0C4C28 request_follow_target_pedal_request_change_number_1: pedal_request_change_85BC -> pedal_request_change
+  0x0C4C2C request_follow_target_pedal_request_change_number_2: pedal_request_change_85BC -> pedal_request_change
+  0x0C4C4C requested_torque_from_pedal_rpm_for_pedal_request_value_1: rpm_for_pedal_request_85A0 -> rpm_for_pedal_request
+  0x0C4C50 requested_torque_from_pedal_rpm_for_pedal_request_value_2: rpm_for_pedal_request_85A0 -> rpm_for_pedal_request
+  0x0C4C54 requested_torque_from_pedal_rpm_for_pedal_request_value_3: rpm_for_pedal_request_85A0 -> rpm_for_pedal_request
+  0x0C4DB4 request_as_pedal_sport_map_rpm_for_pedal_request_argument_1: rpm_for_pedal_request_85A0 -> rpm_for_pedal_request
+  0x0C4DB8 request_as_pedal_sport_map_rpm_for_pedal_request_argument_2: rpm_for_pedal_request_85A0 -> rpm_for_pedal_request
+  0x0AC2A4 desc_start_table_by_worked_out_value_flat: start_table_72A4 -> start_table
+  0x0AA7D8 desc_front_sensor_heater_mode_by_start_coolant: front_sensor_heater_mode_5C6B -> front_sensor_heater_mode
+  0x0AAB2C desc_cruise_direct_part_speed_by_cruise_speed: hold_ctl_prop_term -> cruise_prop_term
+  0x0AAB40 desc_cruise_flags_and_16pass_scheduler_by_rpm_flat: hold_ctl_flags_and_16pass_scheduler -> cruise_flags_and_16pass_scheduler
+  0x0AAC34 desc_resume_held_by_cruise_speed_flat: hold_ctl_target_B_rec -> cruise_target_B_rec
+  0x0AACEC desc_cruise_rec_AACEC_value_by_manifold_pressure_and_rpm: hold_ctl_rec_AACEC_value -> cruise_rec_AACEC_value, hold_ctl_prop_term -> cruise_prop_term
+  0x0AAD78 desc_cruise_sum_gain_by_change_by_cruise_speed_change_and_cruise_speed_error: hold_ctl_gain_G_rec -> cruise_gain_G_rec

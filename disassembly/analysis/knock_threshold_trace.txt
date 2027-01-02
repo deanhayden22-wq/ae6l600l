@@ -313,7 +313,8 @@ BLOCK G -- THRESHOLD B  (same, with lookup 3 multiplied in)
 Because lookup 3 is 1000.0 in every cell, tB >= tA always, and tB saturates at
 its 1000.0 ceiling for any deviation above roughly 0.27. tB is therefore only
 reachable when the tracked spread is very small -- a spike against a quiet
-baseline.
+baseline.  [CORRECTED by names_knock_timing_trace K1 and item 1133: the spread is never under 8, so tB is
+always 1000 and is never reached.]
 
 BLOCK H -- the decision; writes KNOCK_FLAG and KNOCK_BANK_FLAG
 --------------------------------------------------------------------------------

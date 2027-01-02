@@ -1,0 +1,110 @@
+====================================================================================================================
+AT WHICH LOAD DOES THE ECU NOT ANSWER KNOCK AT ALL?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 94 row 1206, corrections item 1206)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The borders of FBKC and FLKC read out of stock, 20.19c, e and g; two knocks put into the whole program at nine points, stock and 20.19e; then the time in each place and the knock flags there in all logs since 20.18a.
+Builds on      : items 346, 665, 1200, 1205
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1206): a map of rpm and load: FBKC, FLKC, both or none, and the time the car spends in none
+
+UNDER LOAD 1.0 NOTHING ANSWERS IN THE TUNE. STOCK ANSWERS FROM 0.8.
+  1. LOAD: FBKC works from load 1.0 (off again under 0.95); stock from 0.8 (off under 0.75). FLKC starts at 1.3 in both.
+  2. RPM: FBKC works from 1200 to 6000 rpm in the tune (off over 6100), in stock from 1300 to 6300. FLKC from 1600 to 6300. Between 6400 and the cut at 6700 nothing answers, in both.
+  3. RUN IN THE PROGRAM: two knocks at 2600 rpm and load 0.9 take 2.8 degrees out in stock and nothing in 20.19e. At load 1.1 both answer.
+  4. TIME THERE SINCE 20.18a: 238 minutes at load 0.8 to 1.0, more than the 164 minutes over load 1.0. 110 logged flags in the first, 62 in the second, 0.46 and 0.38 a minute. Over 6100 rpm the logs hold no time.
+  5. THE NEW THROTTLE OF 20.19g acts where FBKC works: only 1 % of the time at 40 to 65 % pedal, 2800 to 4800 rpm is under load 1.0.
+
+WHAT IT MEANS: the change is in the tune and was made on purpose or taken over; the repo does not say why. Knock at highway cruise load 0.8 to 1.0 would not be seen in FBKC; "FBKC 0" there says nothing. The flag cannot stand in for it, because most flags are noise (items 609, 1200).
+A CHECK THAT COSTS NOTHING IN THE ROM: log the counters 0xFFFF81AD to 0xFFFF81B0 on the highway; they count every flag, at any load.
+OBSERVED: bins, emulation, logs. No edit is proposed: with the borders of stock the noise flags at this load would take timing out, about one step every two minutes by the logged flags, which are only part of them.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/where_no_knock_answer.py)
+====================================================================================================================
+         stock {'Feedback Correction Range (RPM)': [1200.0, 1300.0, 6300.0, 6400.0], 'Feedback Correction Minimum Load': [0.75, 0.8], 'Fine Correction Range (RPM)': [1500.0, 1600.0, 6300.0, 6400.0], 'Fine Correction Range (Load)': [1.25, 1.3, 2.95, 3.0]}
+         20.19c {'Feedback Correction Range (RPM)': [1100.0, 1200.0, 6000.0, 6100.0], 'Feedback Correction Minimum Load': [0.95, 1.0], 'Fine Correction Range (RPM)': [1500.0, 1600.0, 6300.0, 6400.0], 'Fine Correction Range (Load)': [1.25, 1.3, 3.45, 3.5]}
+         20.19e {'Feedback Correction Range (RPM)': [1100.0, 1200.0, 6000.0, 6100.0], 'Feedback Correction Minimum Load': [0.95, 1.0], 'Fine Correction Range (RPM)': [1500.0, 1600.0, 6300.0, 6400.0], 'Fine Correction Range (Load)': [1.25, 1.3, 3.45, 3.5]}
+         20.19g {'Feedback Correction Range (RPM)': [1100.0, 1200.0, 6000.0, 6100.0], 'Feedback Correction Minimum Load': [0.95, 1.0], 'Fine Correction Range (RPM)': [1500.0, 1600.0, 6300.0, 6400.0], 'Fine Correction Range (Load)': [1.25, 1.3, 3.45, 3.5]}
+    N1 PASS the same in 20.19c, e and g; stock differs
+         20.19e 1150 rpm load 0.7: [0.0, 0.0], 1150 rpm load 0.9: [0.0, 0.0], 1150 rpm load 1.1: [0.0, 0.0], 2600 rpm load 0.7: [0.0, 0.0], 2600 rpm load 0.9: [0.0, 0.0], 2600 rpm load 1.1: [-2.8, 0.0], 6250 rpm load 0.7: [0.0, 0.0], 6250 rpm load 0.9: [0.0, 0.0], 6250 rpm load 1.1: [0.0, 0.0]
+         stock 1150 rpm load 0.7: [0.0, 0.0], 1150 rpm load 0.9: [0.0, 0.0], 1150 rpm load 1.1: [0.0, 0.0], 2600 rpm load 0.7: [0.0, 0.0], 2600 rpm load 0.9: [-2.8, 0.0], 2600 rpm load 1.1: [-2.8, 0.0], 6250 rpm load 0.7: [0.0, 0.0], 6250 rpm load 0.9: [-2.8, 0.0], 6250 rpm load 1.1: [-2.8, 0.0]
+    N2 PASS at 2600 rpm and load 0.9 stock answers a knock and 20.19e does not
+    N3 PASS logs since 20.18a: over 6100 rpm 0.0 min, 0 flags; load 1.0 and more 164.3 min, 62 flags; load 0.8 to 1.0 237.9 min, 110 flags; load 0.6 to 0.8 222.8 min, 218 flags; load under 0.6 836.2 min, 1024 flags; under 1200 rpm, load 0.6 and more 2.6 min, 5 flags
+    N4 PASS pedal 40 to 65 %, 2800 to 4800 rpm: 230 s, 1% of it under load 1.0
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+
+0x0456E0  FBKC load gate: [824A] = 1 under "Feedback Correction Minimum Load", 0 from its second value
+; function 0x0456E0..0x045702  17 instructions  rom AE5L600L 20g rev 20.19c.bin
+0456E0: D227  mov.l @(0x045780),r2          ; = 0x000D2DA4 CAL
+0456E2: F828  fmov.s @r2,fr8
+0456E4: F845  fcmp/gt fr4,fr8
+0456E6: 8B03  bf 0x0456F0
+0456E8: E201  mov #1,r2
+0456EA: D626  mov.l @(0x045784),r6          ; = 0xFFFF824A RAM
+0456EC: 000B  rts
+0456EE: 2620  mov.b r2,@r6
+0456F0: D225  mov.l @(0x045788),r2          ; = 0x000D2DA8 CAL
+0456F2: F828  fmov.s @r2,fr8
+0456F4: F845  fcmp/gt fr4,fr8
+0456F6: 8902  bt 0x0456FE
+0456F8: E200  mov #0,r2
+0456FA: D622  mov.l @(0x045784),r6          ; = 0xFFFF824A RAM
+0456FC: 2620  mov.b r2,@r6
+0456FE: 000B  rts
+045700: 0009  nop
+;   pool 0x045780: .long 0x000D2DA4  CAL
+;   pool 0x045784: .long 0xFFFF824A  RAM
+;   pool 0x045788: .long 0x000D2DA8  CAL
+
+0x04578C  FBKC rpm gates [824B] and [824C]
+; function 0x04578C..0x0457D2  35 instructions  rom AE5L600L 20g rev 20.19c.bin
+04578C: 4F22  sts.l pr,@-r15
+04578E: FFEB  fmov.s fr14,@-r15
+045790: FE4C  fmov fr4,fr14
+045792: D529  mov.l @(0x045838),r5          ; = 0x000D2DB0 CAL
+045794: F658  fmov.s @r5,fr6
+045796: D229  mov.l @(0x04583C),r2          ; = 0x000D2DAC CAL
+045798: F828  fmov.s @r2,fr8
+04579A: F681  fsub fr8,fr6
+04579C: D128  mov.l @(0x045840),r1          ; = 0xFFFF824B RAM
+04579E: 6210  mov.b @r1,r2
+0457A0: 642C  extu.b r2,r4
+0457A2: D228  mov.l @(0x045844),r2          ; = 0x000BE800 ROM
+0457A4: 420B  jsr @r2                       ; -> 0x0BE800
+0457A6: F558  fmov.s @r5,fr5
+0457A8: 8801  cmp/eq #1,r0
+0457AA: 0229  movt r2
+0457AC: D124  mov.l @(0x045840),r1          ; = 0xFFFF824B RAM
+0457AE: 2120  mov.b r2,@r1
+0457B0: D225  mov.l @(0x045848),r2          ; = 0x000D2DB4 CAL
+0457B2: F828  fmov.s @r2,fr8
+0457B4: F8E5  fcmp/gt fr14,fr8
+0457B6: 8B02  bf 0x0457BE
+0457B8: E001  mov #1,r0
+0457BA: A006  bra 0x0457CA
+0457BC: 8011  mov.b r0,@(1,r1)
+0457BE: D223  mov.l @(0x04584C),r2          ; = 0x000D2DB8 CAL
+0457C0: F828  fmov.s @r2,fr8
+0457C2: F8E5  fcmp/gt fr14,fr8
+0457C4: 8901  bt 0x0457CA
+0457C6: E000  mov #0,r0
+0457C8: 8011  mov.b r0,@(1,r1)
+0457CA: FEF9  fmov.s @r15+,fr14
+0457CC: 4F26  lds.l @r15+,pr
+0457CE: 000B  rts
+0457D0: 0009  nop
+;   pool 0x045838: .long 0x000D2DB0  CAL
+;   pool 0x04583C: .long 0x000D2DAC  CAL
+;   pool 0x045840: .long 0xFFFF824B  RAM
+;   pool 0x045844: .long 0x000BE800  ROM
+;   pool 0x045848: .long 0x000D2DB4  CAL
+;   pool 0x04584C: .long 0x000D2DB8  CAL

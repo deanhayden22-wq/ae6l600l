@@ -1,0 +1,32 @@
+====================================================================================================================
+DOES A FASTER PEDAL KNOCK MORE, AND HOW MUCH FASTER WILL 20.19G BE?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 97 row 1232, corrections item 1232)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Rows at 37 to 66 % pedal, 2600 to 5000 rpm, load 1.0 and more since 20.18a: knocks a minute by the rise of load, then added up again with every rise 5, 10 and 20 % larger. Item 998 expects about 5 % from the new mid pedal.
+Builds on      : items 987, 998, 1224, 1228
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1232): forecast: more knock an hour with 20.19g, or no change that can be seen
+
+NO CHANGE THAT CAN BE SEEN.
+  1. NOW: 11 knocks in 5.1 minutes of such driving, in 29 hours of logs.
+  2. FASTER RISE, MORE KNOCK also there: 1.2 a minute with load not rising, 4.0 when it rises by over 0.2 in 0.28 s. From 11 knocks, so rough.
+  3. FORECAST: with rises 5 % larger 2 % more knock, with 10 % 4 %, with 20 % 7 %. To see that in logs would take thousands of hours.
+  4. SO: if 20.19g knocks clearly more at mid pedal, this is not why. Then the edit does something the forecast does not know, and the limits of docs/first-drives-20.19g.md apply as they are.
+LIMIT: it assumes the same share of rises and only a larger size; higher load itself is not counted (item 998 puts that at about one eighth).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/knock_forecast_19g.py)
+====================================================================================================================
+         knocks a minute by rise since 20.18a: 1 in 0.9 min = 1.16, 1 in 0.7 min = 1.49, 2 in 1.1 min = 1.90, 2 in 1.3 min = 1.59, 5 in 1.3 min = 3.97
+    F1 PASS 5.1 min of such rows in 29.1 h, 11 knocks seen, 11.0 by the rates; with the rise larger by 5, 10, 20 %: x 1.022, x 1.038, x 1.072
+    F2 PASS 0.38 an hour now; hours of driving with each tune to see the change: 44875, 14707, 4175
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

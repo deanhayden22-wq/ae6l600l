@@ -21,7 +21,7 @@ THE QUESTION (row 47): [7D18] must be 0 for fuel learning (item 116) and is unid
   2. [7D2C] = FIRINGS OF EIGHT THAT KEEP FUEL, asked for by an automatic gearbox (0x03C82E, 0x03C8FE).  [5E64] is a torque reduction in percent
      from a received message.  From 20 % on it cuts [A1]:      25 % -> 6 of 8 keep fuel      50 % -> 4      75 % -> 2      100 % -> 0
      and only above a speed set by coolant (table 0x0AD420, 1300 rpm hot).  Table 0x0AD434 spreads the cut over the cylinders; half cut always
-     hits the same two [A2].
+     hits the same two [A2].  A second way in cuts all eight without the 20 % and rpm tests: [5E96] = 3, [5D85] = 1, [5D86] = 0 and [5E68] over 1 either way (item 1149).
 
   3. ON THIS CAR IT NEVER ACTS.  The receive function 0x0167F0 and the permission byte [5DD8] (0x014EB6) both do nothing when 0x022CF4 = 1, that is
      [65C5] = 1, and that is always so here (item 120).  With random message bytes: 400 states, no cut [M1].

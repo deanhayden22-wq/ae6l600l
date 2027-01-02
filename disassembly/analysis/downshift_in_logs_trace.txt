@@ -1,0 +1,58 @@
+====================================================================================================================
+BOOST AFTER A REAL DOWNSHIFT
+====================================================================================================================
+Date           : 2027-01-02 (Batch 73 row 534, corrections item 729)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/downshift_in_logs.py (raw logs, not in the repo; a list, no pass/fail checks)
+Builds on      : items 711, 723
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 534): how soon does boost come after a real downshift?
+
+SHORT ANSWER: the logs cannot say for full pedal: no downshift in them is followed by a full press. With about 30 % pedal zero boost comes after about 1.1 s, with or without a downshift. The model of item 723 is much quicker there, so its times are the shortest possible.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Gear from speed and rpm. A press counts when the pedal stays over 20 % from 0.4 to 1.5 s after it. Time runs from the pedal to 0, 5 and 10 psi.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    43 presses held over 20 %: 7 within 3 s of a downshift; blips: 281
+    rpm 0.5 s into the press | presses | mean pedal | pressure before, psi | seconds from the press to 0, 5, 10 psi: median (count) | old gear left to press
+    no shift 1500-2500 | 11 | 31 | -8.7 | 1.16 (9), - (1), - (0) | 0.00
+    no shift 2500-3000 | 16 | 30 | -9.3 | 1.12 (11), 2.88 (3), - (1) | 0.00
+    no shift 3000-3500 | 9 | 34 | -8.3 | 0.72 (8), 1.86 (4), - (1) | 0.00
+    downshift 1500-2500 | 5 | 32 | -8.9 | 1.18 (4), - (0), - (0) | 0.60
+    downshift 2500-3000 | 1 | 32 | -7.7 | - (1), - (1), - (1) | 0.40
+    downshift 3500-4200 | 1 | 37 | -9.3 | - (1), - (0), - (0) | 1.12
+    each downshift: km/h per 1000 rpm before > after, mph, rpm, pedal, seconds to 0, 5, 10 psi, old gear left to press
+      39.7 > 26.0 | 38 mph 2380 rpm pedal 25 | - - - | 0.68 | 12-31 20.19f
+      46.9 > 19.4 | 27 mph 2264 rpm pedal 23 | 3.04 - - | 1.32 | 12-9 20.19e
+      74.5 > 19.3 | 42 mph 3633 rpm pedal 37 | 0.60 - - | 1.12 | 8-14 weekend 20.19c
+      66.2 > 26.0 | 39 mph 2418 rpm pedal 32 | 1.28 - - | 0.32 | 8-14 weekend 20.19c
+      26.3 > 19.4 | 24 mph 1978 rpm pedal 46 | 1.08 - - | 0.60 | 8-2 20.19c
+      19.8 > 15.7 | 27 mph 2746 rpm pedal 32 | 1.08 2.32 3.00 | 0.40 | 8-22 20.19c
+      32.8 > 15.8 | 24 mph 2432 rpm pedal 40 | 0.96 - - | 0.28 | 8-4 20.19c
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 43 such presses, 7 of them within 3 s of a downshift. Only 2 in all logs stay over 40 %, before the limit was lowered to 20 %.
+- OBSERVED, time to zero boost: 1.16 s under 2500 rpm, 1.12 s at 2500 to 3000, 0.72 s at 3000 to 3500 without a shift. After a downshift 1.18 s under 2500 rpm (4 presses).
+- OBSERVED: 281 blips, so downshifts are usually done with a blip.
+- OBSERVED: only 2 presses reach 10 psi without a shift and 1 after a downshift.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- About 30 % pedal opens the plate less than full pedal, so these times do not correct the model, they only show its limit.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

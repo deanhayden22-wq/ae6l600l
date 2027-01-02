@@ -1,0 +1,220 @@
+====================================================================================================================
+LOGGED BOOST TARGET: WHAT THE MISSES ARE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 80 row 708, corrections item 908)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 0x0139F0 decoded again and run in the emulator at 240 points, then the same law on every 20.19c and 20.19e log: rows with the pedal down and a target over 5 psi. Each row is compared with its own torque and rpm, then with those of neighbouring rows.
+Builds on      : items 126, 245, 905
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 708): why did the logged boost target match its table on only 72 to 84 % of the rows over 5 psi?
+
+NOTHING IS MISSING IN THE LAW.  Target = table(requested torque, rpm) x coolant x intake air x outside pressure factor x 1st gear factor, an ABSOLUTE pressure;
+the outside pressure [6898] is taken off last. The misses come from the log:
+  1. THE TABLE IS STEEP AND THE LOG IS READ ONE CHANNEL AFTER ANOTHER. Between 240 and 280 torque at 2800 rpm one unit of torque is worth about 0.17 psi.
+     Torque and rpm are read at other moments than the target. With each taken from any of four neighbouring rows, 99.1 % fit within 0.3 psi, 91.6 % within 0.05.
+  2. WITH 14.7 TAKEN OFF IN PLACE OF THE LOGGED OUTSIDE PRESSURE only 34 % fit: on a day of 14.36 psi the logged target stands 0.34 psi higher.
+
+MEANING: the ECU aims at a fixed absolute pressure. On a low-pressure day, or higher up, the same table shows a higher number on a boost gauge.
+
+OUTSIDE PRESSURE, TWO CELLS: the log reads [689C], the boost code [6898]. In steady rows the middle difference is under 0.06 psi from 13.9 to 14.8 psi
+outside, so the logged channel may be used for the other (open point N8 of boost_control_trace.txt, answered for driving).
+
+LEFT OVER: 426 rows of 47,971, most in the 12-9 20.19e logs. Not explained row by row.
+
+OBSERVED: emulation, log search. INFERRED: reading order of the logger as the cause, from the fit with neighbouring rows.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/boost_target_misses.py)
+====================================================================================================================
+    T1 PASS 240 points in the emulator, worst difference 0.0002 mmHg: the target is an absolute pressure, outside pressure is taken off last
+    L1 PASS 47971 rows over 5 psi within 0.3 psi of the table: 33.8% when 14.7 is taken off, 68.8% when the logged outside pressure is
+    L2 PASS rpm and torque standing still over four log rows (40 rpm, 1 unit of torque): 7855 rows, 92.3%
+    L3 PASS all rows, torque and rpm each taken from any of four neighbouring log rows: 99.1% within 0.3 psi, 91.6% within 0.05
+    L4 PASS middle difference by logged outside pressure: 13.9 psi -0.04, 14.1 psi -0.02, 14.2 psi +0.01, 14.4 psi +0.01, 14.5 psi -0.01, 14.7 psi -0.01, 14.8 psi +0.05
+    left over: 426 rows, most in [('12-9 20.19e/log0005.csv', 171), ('12-9 20.19e/log0001.csv', 68), ('12-9 20.19e/log0004.csv', 32)]
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+
+0x0139F0  target [5CA8], less outside pressure [5CA4]
+; function 0x0139F0..0x013A74  66 instructions  rom AE5L600L 20g rev 20.19c.bin
+0139F0: 2FE6  mov.l r14,@-r15
+0139F2: 4F22  sts.l pr,@-r15
+0139F4: FFCB  fmov.s fr12,@-r15
+0139F6: FFEB  fmov.s fr14,@-r15
+0139F8: FFFB  fmov.s fr15,@-r15
+0139FA: D235  mov.l @(0x013AD0),r2          ; = 0xFFFF6898 RAM
+0139FC: FC28  fmov.s @r2,fr12
+0139FE: D235  mov.l @(0x013AD4),r2          ; = 0xFFFF8558 RAM
+013A00: F428  fmov.s @r2,fr4
+013A02: D235  mov.l @(0x013AD8),r2          ; = 0xFFFF6624 RAM
+013A04: F528  fmov.s @r2,fr5
+013A06: D235  mov.l @(0x013ADC),r2          ; = 0xFFFF6350 RAM
+013A08: FE28  fmov.s @r2,fr14
+013A0A: D235  mov.l @(0x013AE0),r2          ; = 0xFFFF6364 RAM
+013A0C: FF28  fmov.s @r2,fr15
+013A0E: DE35  mov.l @(0x013AE4),r14         ; = 0xFFFF5D00 RAM
+013A10: 84E3  mov.b @(3,r14),r0
+013A12: 885A  cmp/eq #90,r0
+013A14: 8B02  bf 0x013A1C
+013A16: D234  mov.l @(0x013AE8),r2          ; = 0x000C0C04 CAL
+013A18: A020  bra 0x013A5C
+013A1A: F828  fmov.s @r2,fr8
+013A1C: D433  mov.l @(0x013AEC),r4          ; = 0x000AA9F0 DESC
+013A1E: D234  mov.l @(0x013AF0),r2          ; = 0x000BE8E4 ROM
+013A20: 420B  jsr @r2                       ; -> 0x0BE8E4
+013A22: 0009  nop
+013A24: E0E8  mov #-24,r0
+013A26: FE07  fmov.s fr0,@(r0,r14)
+013A28: D432  mov.l @(0x013AF4),r4          ; = 0x000AA900 DESC
+013A2A: D233  mov.l @(0x013AF8),r2          ; = 0x000BE830 ROM
+013A2C: 420B  jsr @r2                       ; -> 0x0BE830
+013A2E: F4EC  fmov fr14,fr4
+013A30: E0EC  mov #-20,r0
+013A32: FE07  fmov.s fr0,@(r0,r14)
+013A34: D431  mov.l @(0x013AFC),r4          ; = 0x000AA974 DESC
+013A36: D230  mov.l @(0x013AF8),r2          ; = 0x000BE830 ROM
+013A38: 420B  jsr @r2                       ; -> 0x0BE830
+013A3A: F4FC  fmov fr15,fr4
+013A3C: E0F8  mov #-8,r0
+013A3E: FE07  fmov.s fr0,@(r0,r14)
+013A40: E0E8  mov #-24,r0
+013A42: F8E6  fmov.s @(r0,r14),fr8
+013A44: E0F0  mov #-16,r0
+013A46: F9E6  fmov.s @(r0,r14),fr9
+013A48: F892  fmul fr9,fr8
+013A4A: E0EC  mov #-20,r0
+013A4C: F9E6  fmov.s @(r0,r14),fr9
+013A4E: F892  fmul fr9,fr8
+013A50: E0F4  mov #-12,r0
+013A52: F9E6  fmov.s @(r0,r14),fr9
+013A54: F892  fmul fr9,fr8
+013A56: E0F8  mov #-8,r0
+013A58: F9E6  fmov.s @(r0,r14),fr9
+013A5A: F892  fmul fr9,fr8
+013A5C: E0A8  mov #-88,r0
+013A5E: FE87  fmov.s fr8,@(r0,r14)
+013A60: F9E6  fmov.s @(r0,r14),fr9
+013A62: F9C1  fsub fr12,fr9
+013A64: E0A4  mov #-92,r0
+013A66: FE97  fmov.s fr9,@(r0,r14)
+013A68: FFF9  fmov.s @r15+,fr15
+013A6A: FEF9  fmov.s @r15+,fr14
+013A6C: FCF9  fmov.s @r15+,fr12
+013A6E: 4F26  lds.l @r15+,pr
+013A70: 000B  rts
+013A72: 6EF6  mov.l @r15+,r14
+;   pool 0x013AD0: .long 0xFFFF6898  RAM
+;   pool 0x013AD4: .long 0xFFFF8558  RAM
+;   pool 0x013AD8: .long 0xFFFF6624  RAM
+;   pool 0x013ADC: .long 0xFFFF6350  RAM
+;   pool 0x013AE0: .long 0xFFFF6364  RAM
+;   pool 0x013AE4: .long 0xFFFF5D00  RAM
+;   pool 0x013AE8: .long 0x000C0C04  CAL
+;   pool 0x013AEC: .long 0x000AA9F0  DESC
+;   pool 0x013AF0: .long 0x000BE8E4  ROM
+;   pool 0x013AF4: .long 0x000AA900  DESC
+;   pool 0x013AF8: .long 0x000BE830  ROM
+;   pool 0x013AFC: .long 0x000AA974  DESC
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AA900 1D uint8 x16 data 1..1
+;   DESC 0x0AA974 1D float32 x6 data 0.849481..1
+;   DESC 0x0AA9F0 2D uint16 11x15 data 243..1898
+
+0x013B00  outside pressure factor [5CF0]
+; function 0x013B00..0x013B1A  13 instructions  rom AE5L600L 20g rev 20.19c.bin
+013B00: 4F22  sts.l pr,@-r15
+013B02: D272  mov.l @(0x013CCC),r2          ; = 0xFFFF6898 RAM
+013B04: F428  fmov.s @r2,fr4
+013B06: D272  mov.l @(0x013CD0),r2          ; = 0xFFFF6624 RAM
+013B08: F528  fmov.s @r2,fr5
+013B0A: D472  mov.l @(0x013CD4),r4          ; = 0x000AA99C DESC
+013B0C: D272  mov.l @(0x013CD8),r2          ; = 0x000BE8E4 ROM
+013B0E: 420B  jsr @r2                       ; -> 0x0BE8E4
+013B10: 0009  nop
+013B12: D272  mov.l @(0x013CDC),r2          ; = 0xFFFF5CF0 RAM
+013B14: 4F26  lds.l @r15+,pr
+013B16: 000B  rts
+013B18: F20A  fmov.s fr0,@r2
+;   pool 0x013CCC: .long 0xFFFF6898  RAM
+;   pool 0x013CD0: .long 0xFFFF6624  RAM
+;   pool 0x013CD4: .long 0x000AA99C  DESC
+;   pool 0x013CD8: .long 0x000BE8E4  ROM
+;   pool 0x013CDC: .long 0xFFFF5CF0  RAM
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AA99C 2D uint8 6x6 data 0.601562..1
+
+0x013B1A  1st gear factor [5CF4], 1.0
+; function 0x013B1A..0x013B88  55 instructions  rom AE5L600L 20g rev 20.19c.bin
+013B1A: 4F22  sts.l pr,@-r15
+013B1C: FFEB  fmov.s fr14,@-r15
+013B1E: FFFB  fmov.s fr15,@-r15
+013B20: 7FFC  add #-4,r15
+013B22: D56F  mov.l @(0x013CE0),r5          ; = 0xFFFF5CFC RAM
+013B24: FE58  fmov.s @r5,fr14
+013B26: D26F  mov.l @(0x013CE4),r2          ; = 0xFFFF65FC RAM
+013B28: FF28  fmov.s @r2,fr15
+013B2A: D26F  mov.l @(0x013CE8),r2          ; = 0x0001CF16 ROM
+013B2C: 420B  jsr @r2                       ; -> 0x01CF16
+013B2E: 0009  nop
+013B30: 2F00  mov.b r0,@r15
+013B32: D26E  mov.l @(0x013CEC),r2          ; = 0xFFFF6810 RAM
+013B34: 6020  mov.b @r2,r0
+013B36: 8801  cmp/eq #1,r0
+013B38: 8B0D  bf 0x013B56
+013B3A: D26D  mov.l @(0x013CF0),r2          ; = 0x000C0C08 CAL
+013B3C: F828  fmov.s @r2,fr8
+013B3E: FF85  fcmp/gt fr8,fr15
+013B40: 8909  bt 0x013B56
+013B42: D26C  mov.l @(0x013CF4),r2          ; = 0x000C0C10 CAL
+013B44: F828  fmov.s @r2,fr8
+013B46: FE81  fsub fr8,fr14
+013B48: D26B  mov.l @(0x013CF8),r2          ; = 0x000BE960 ROM
+013B4A: F4EC  fmov fr14,fr4
+013B4C: D66B  mov.l @(0x013CFC),r6          ; = 0x000C0C0C CAL
+013B4E: 420B  jsr @r2                       ; -> 0x0BE960
+013B50: F568  fmov.s @r6,fr5
+013B52: A007  bra 0x013B64
+013B54: 0009  nop
+013B56: D267  mov.l @(0x013CF4),r2          ; = 0x000C0C10 CAL
+013B58: F828  fmov.s @r2,fr8
+013B5A: FE80  fadd fr8,fr14
+013B5C: D268  mov.l @(0x013D00),r2          ; = 0x000BE970 ROM
+013B5E: F4EC  fmov fr14,fr4
+013B60: 420B  jsr @r2                       ; -> 0x0BE970
+013B62: F59D  fldi1 fr5
+013B64: D55E  mov.l @(0x013CE0),r5          ; = 0xFFFF5CFC RAM
+013B66: F50A  fmov.s fr0,@r5
+013B68: 60F0  mov.b @r15,r0
+013B6A: 8801  cmp/eq #1,r0
+013B6C: 8B03  bf 0x013B76
+013B6E: F59D  fldi1 fr5
+013B70: E0F8  mov #-8,r0
+013B72: A003  bra 0x013B7C
+013B74: F557  fmov.s fr5,@(r0,r5)
+013B76: F858  fmov.s @r5,fr8
+013B78: E0F8  mov #-8,r0
+013B7A: F587  fmov.s fr8,@(r0,r5)
+013B7C: 7F04  add #4,r15
+013B7E: FFF9  fmov.s @r15+,fr15
+013B80: FEF9  fmov.s @r15+,fr14
+013B82: 4F26  lds.l @r15+,pr
+013B84: 000B  rts
+013B86: 0009  nop
+;   pool 0x013CE0: .long 0xFFFF5CFC  RAM
+;   pool 0x013CE4: .long 0xFFFF65FC  RAM
+;   pool 0x013CE8: .long 0x0001CF16  ROM
+;   pool 0x013CEC: .long 0xFFFF6810  RAM
+;   pool 0x013CF0: .long 0x000C0C08  CAL
+;   pool 0x013CF4: .long 0x000C0C10  CAL
+;   pool 0x013CF8: .long 0x000BE960  ROM
+;   pool 0x013CFC: .long 0x000C0C0C  CAL
+;   pool 0x013D00: .long 0x000BE970  ROM

@@ -1,0 +1,589 @@
+====================================================================================================================
+Item 894 (plan row 694). RAM labels that did not say how the cell is stored.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 81 row 694, corrections item 894)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the forms of item 889 put in front of each comment without a type;
+                 scripts/trace/emu_ram_labels_without_type.py (all PASS); fn_dump listings.
+Builds on      : item 889
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+570 RAM labels had no type word. Each now opens with the form measured in item 889: byte, 16 bit, float, or a value with its inverse.
+
+====================================================================================================================
+THE TYPES
+====================================================================================================================
+  0xFFFF2060: u8 pair (seen)  trap_log_count
+  0xFFFF20C4: f32 (seen)  cruise_target_B_rec
+  0xFFFF20CC: f32 (seen)  cruise_setpoint_A_rec
+  0xFFFF2138: f32 (seen)  motor_target_upper_limit_record
+  0xFFFF2160: f32 (seen)  keyon_sample_rec_b
+  0xFFFF2170: u8 pair (seen)  keyon_sample_over_pair
+  0xFFFF2172: u8 pair (seen)  keyon_sample_valid_pair
+  0xFFFF3154: u8 pair (seen)  eeprom_outcome_pair_word
+  0xFFFF318C: f32 (seen)  ctl7904_centre_rec
+  0xFFFF345C: f32 (seen)  learned_idle_air_record
+  0xFFFF366C: u8 pair (seen)  keyoff_completed_pair
+  0xFFFF3836: u8 pair (seen)  kept_index_bit_words
+  0xFFFF40E0: f32 (seen)  front_o2_sensor_ma
+  0xFFFF415C: u8 (seen)  pos_irq_absent_flag
+  0xFFFF4172: u8 (seen)  pos_irq_gate
+  0xFFFF5D27: u8 (seen)  buffer8_of_record_0636C0
+  0xFFFF5E50: u8 pair (seen)  start_delay_count_pair
+  0xFFFF6078: f32 (seen)  cruise_gain_G_rec
+  0xFFFF6080: f32 (seen)  cruise_integrator_U_rec
+  0xFFFF6118: u16 (seen)  cruise_output_countdown
+  0xFFFF614A: u16 (seen)  cruise_deviation_counter
+  0xFFFF6153: u8 (seen)  cruise_rise_counter
+  0xFFFF6154: u8 (seen)  cruise_override_flag
+  0xFFFF6165: u8 (seen)  cruise_permit_byte
+  0xFFFF616A: u8 (seen)  cruise_rise_flag
+  0xFFFF616F: u8 (seen)  cruise_override_time_flag
+  0xFFFF6170: u8 (seen)  cruise_deviation_flag
+  0xFFFF61E0: u8 (seen)  reinit_gate_C
+  0xFFFF62A8: u8 (seen)  keyon_sample_stored_this_run
+  0xFFFF62A9: u8 (seen)  keyon_sample_abort
+  0xFFFF62C8: u16 (seen)  count_8C98_copy
+  0xFFFF62E4: f32 (seen)  plate_change_2calls
+  0xFFFF63B8: f32 (seen)  maf_window_max_snap
+  0xFFFF63BC: f32 (seen)  maf_window_min_snap
+  0xFFFF63C0: f32 (seen)  maf_window_mid_gps
+  0xFFFF63C4: f32 (seen)  mass_airflow_gps
+  0xFFFF63F4: f32 (seen)  load_comp_blend
+  0xFFFF63FC: f32 (seen)  load_cell_delta
+  0xFFFF641A: u8 (seen)  latch_set_this_call
+  0xFFFF641B: u8 (seen)  latch_hold_enable
+  0xFFFF6420: f32 (seen)  maf_window_max
+  0xFFFF6424: f32 (seen)  maf_window_min
+  0xFFFF6430: f32 (seen)  factor_AAE3C
+  0xFFFF653C: f32 (seen)  front_o2_lambda_atm_comp
+  0xFFFF6540: f32 (seen)  front_o2_lambda_lag
+  0xFFFF65A9: u8 (seen)  ignition_switch_gated_copy
+  0xFFFF65BC: u8 (seen)  ignition_switch_raw
+  0xFFFF664C: f32 (seen)  delta_6624_per_049CF0_pass
+  0xFFFF6794: f32 (seen)  rec8_rpm_lag_k_0AAFAC
+  0xFFFF679C: f32 (seen)  rec8_rpm_map_speed_mode_filtered
+  0xFFFF67E0: u8 (seen)  flags_67E0_67E4_mode_hysteresis
+  0xFFFF6898: f32 (seen)  atm_pressure_current
+  0xFFFF6A00: f32 (seen)  one_plus_afl_x_tbl0AB140
+  0xFFFF6A04: f32 (seen)  cap_69FC_from_afl
+  0xFFFF6C48: u8 (bytes)  eeprom_owner_token_in_02EB02
+  0xFFFF7268: u8 (seen)  eeprom_writeback_outcome
+  0xFFFF72DC: f32 (seen)  mode0_duration_clamp_copy
+  0xFFFF72E0: f32 (seen)  mode0_factor_a
+  0xFFFF7474: f32 (seen)  afc_model_T
+  0xFFFF7478: f32 (seen)  afc_model_L
+  0xFFFF7484: f32 (seen)  afc_model_W
+  0xFFFF7570: f32 (seen)  r0_recip_653C_032204
+  0xFFFF7574: f32 (seen)  r1_recip_77C8_032204
+  0xFFFF7630: f32 (seen)  r7_v_history_032204
+  0xFFFF76E0: u8 (seen)  r13_flag_032204
+  0xFFFF76E4: f32 (seen)  exp_approx_last_arg
+  0xFFFF76FC: f32 (seen)  r12_prev_r8_032204
+  0xFFFF7701: u8 (seen)  r14_prev_sel_032204
+  0xFFFF7702: u8 (seen)  r15_prev_flag_032204
+  0xFFFF7704: f32 (seen)  afc_lag_1_64_a
+  0xFFFF7708: f32 (seen)  afc_lag_1_128
+  0xFFFF770C: f32 (seen)  afc_lag_1_64_b
+  0xFFFF7710: f32 (seen)  afc_hi_bound
+  0xFFFF7714: f32 (seen)  afc_lo_bound
+  0xFFFF771C: f32 (seen)  afc_7348_history_ratio
+  0xFFFF7724: f32 (seen)  afc_hi_track_target
+  0xFFFF7728: f32 (seen)  afc_lo_track_target
+  0xFFFF7730: f32 (seen)  afc_bound_cap
+  0xFFFF77BC: f32 (seen)  cl_lambda_target
+  0xFFFF77C8: f32 (seen)  cl_lambda_target_out
+  0xFFFF7804: f32 (seen)  special_blend_term_a
+  0xFFFF7808: f32 (seen)  special_blend_term_b
+  0xFFFF780C: f32 (seen)  special_blend_factor
+  0xFFFF7810: f32 (seen)  special_exit_blend
+  0xFFFF7820: f32 (seen)  ol_delay_window_term
+  0xFFFF787E: u8 (seen)  afc_lag_window_countdown
+  0xFFFF7881: u8 (seen)  afl_window_samples
+  0xFFFF7882: u8 (seen)  afl_window_votes
+  0xFFFF7884: u8 (seen)  afl_gate_g1
+  0xFFFF7885: u8 (seen)  afl_7878_lagging_flag
+  0xFFFF798C: f32 (seen)  ol_enrichment
+  0xFFFF7990: f32 (seen)  ol_enrichment_target
+  0xFFFF7C68: u8 (seen)  any_cut_byte
+  0xFFFF7CB8: u8 (seen)  revlim_latch_b0
+  0xFFFF7CB9: u8 (seen)  revlim_hyst_b1
+  0xFFFF7CBA: u8 (seen)  revlim_hyst_b2
+  0xFFFF7D80: u16 (seen)  channel_suppress_mask
+  0xFFFF7D84: f32 (seen)  injection_time_with_dead_time
+  0xFFFF7D94: f32 (seen)  injection_time
+  0xFFFF7DA8: u8 (seen)  sched_records_4x40
+  0xFFFF7E48: u16 (seen)  sched_event_count_u16
+  0xFFFF7E50: u8 (seen)  sched_fired_flag
+  0xFFFF7E51: u8 (seen)  sched_saved_mode_index
+  0xFFFF7E52: u16 (seen)  sched_saved_mask
+  0xFFFF7E54: u8 (seen)  sched_last_step_byte
+  0xFFFF7E55: u8 (seen)  sched_init_request
+  0xFFFF7EC0: f32 (seen)  timing_cap_A
+  0xFFFF7ECC: f32 (seen)  timing_cap_A_load
+  0xFFFF7EE4: f32 (seen)  timing_floor
+  0xFFFF7F09: u8 (seen)  cap_A_latch
+  0xFFFF7F10: f32 (seen)  blend_weight_k
+  0xFFFF8020: f32 (seen)  cut_exit_retard_state
+  0xFFFF8028: f32 (seen)  cut_exit_retard_term
+  0xFFFF81F4: f32 (seen)  load_lag
+  0xFFFF81F8: f32 (seen)  load_minus_lag
+  0xFFFF81FC: f32 (seen)  fbkc_81F0_saved
+  0xFFFF8234: u8 (seen)  fbkc_step_enable
+  0xFFFF8235: u8 (seen)  fbkc_rpm_hi_ok_copy
+  0xFFFF8240: u16 (seen)  cnt_5BE2_set
+  0xFFFF8249: u8 (seen)  cnt_798C_pos
+  0xFFFF824A: u8 (seen)  fbkc_load_below_min
+  0xFFFF824B: u8 (seen)  fbkc_rpm_above_lo
+  0xFFFF824C: u8 (seen)  fbkc_rpm_below_hi
+  0xFFFF824D: u8 (seen)  rpm_below_fine_lo_hyst
+  0xFFFF8253: u8 (seen)  v79A8_ge_10000
+  0xFFFF826C: f32 (seen)  kc_gain_0AE664
+  0xFFFF8277: u8 (seen)  rough_corr_window_ok
+  0xFFFF829E: u8 (seen)  fine_corr_window_ok
+  0xFFFF8320: u8 (bytes)  task_8ms_pass_counter
+  0xFFFF8478: f32 (seen)  plate_delay_line
+  0xFFFF8A00: u16 (seen)  idle_feedback_pass_counters
+  0xFFFF8C98: u16 (seen)  passes_with_65A9_on
+  0xFFFF8C9A: u16 (seen)  passes_with_65A9_off
+  0xFFFF8E30: u8 (seen)  reinit_gate_B
+  0xFFFF8E66: u8 (seen)  latch_8E66_set_only
+  0xFFFF8E67: u8 (seen)  latch_8E67_set_only
+  0xFFFF8EED: u8 (seen)  gate_8EDC_shadow
+  0xFFFF97B0: f32 (seen)  max0_653C_m_77C8_p_76D4_p_afl
+  0xFFFF9FA4: u16 (seen)  misfire_mon_pass_count_400
+  0xFFFF9FA8: u16 (seen)  misfire_mon_event_count_400
+  0xFFFFA59C: u8 (seen)  reinit_gate_A
+  0xFFFF8D22: u16 (seen)  servo_p_gain_hold
+  0xFFFF8D2A: u16 (seen)  servo_integrator_error_input
+  0xFFFFAD44: u8 (seen)  engine_lamp_on
+  0xFFFFAD52: u8 (seen)  dtc_status_bits_base
+  0xFFFF4452: u8 (seen)  drv_status_mailbox
+  0xFFFF65AD: u8 (seen)  test_mode_connector_raw
+  0xFFFF3428: f32 (seen)  idle_air_cell_base
+  0xFFFF3430: f32 (seen)  idle_air_cell_5BE3_a
+  0xFFFF3438: f32 (seen)  idle_air_cell_5BE3_b
+  0xFFFF25CC: u16 pair (seen)  misfire_cyl_corr_table
+  0xFFFF991C: f32 (seen)  misfire_corr_cyl_ch1
+  0xFFFF2E00: u16 pair (seen)  cold_start_iumpr_num
+  0xFFFF2E04: u16 pair (seen)  cold_start_iumpr_den
+  0xFFFF6088: f32 (seen)  hold_power_demand
+  0xFFFF5FC1: u8 (seen)  cruise_main_raw
+  0xFFFF5FC2: u8 (seen)  cruise_set_raw
+  0xFFFF5FC3: u8 (seen)  cruise_resume_raw
+  0xFFFF5FC9: u8 (seen)  cruise_main_debounced
+  0xFFFF5FD0: u8 (seen)  cruise_buttons_released
+  0xFFFF5FF5: u8 (seen)  cruise_rearm_latch
+  0xFFFF5FF6: u8 (seen)  cruise_rearm_resume
+  0xFFFF8BBC: f32 (seen)  anti_stall_air_raw
+  0xFFFF8B8C: f32 (seen)  idle_target_ramped
+  0xFFFF8BA1: u8 (seen)  anti_stall_enable
+  0xFFFF8BD3: u8 (seen)  rpm_sag_latch
+  0xFFFF4309: u8 (seen)  knock_range_byte_hw
+  0xFFFF430D: u8 (seen)  knock_gain_code_hw
+  0xFFFF818C: f32 (seen)  knock_headroom_level
+  0xFFFF81B2: u8 (seen)  knock_range_byte
+  0xFFFF81B6: u8 (seen)  knock_range_offset
+  0xFFFF81D0: u8 (seen)  knock_gain_index
+  0xFFFF8DB0: u8 (seen)  knock_range_lo
+  0xFFFF8DB4: u8 (seen)  knock_range_hi
+  0xFFFF65C0: u8 (seen)  neutral_switch
+  0xFFFF65AC: u8 (seen)  neutral_switch_raw
+  0xFFFF65D0: u8 (seen)  clutch_switch
+  0xFFFF65B4: u8 (seen)  clutch_switch_raw
+  0xFFFF65BE: u8 (seen)  stop_light_switch
+  0xFFFF65AA: u8 (seen)  stop_light_switch_raw
+  0xFFFF5FC4: u8 (seen)  brake_switch_raw
+  0xFFFF65C1: u8 (seen)  test_mode_connector
+  0xFFFF65C2: u8 (seen)  crank_request_not_running
+  0xFFFF65AE: u8 (seen)  crank_request
+  0xFFFF65C3: u8 (seen)  ac_mid_pressure_switch
+  0xFFFF65C4: u8 (seen)  ac_switch
+  0xFFFF65C6: u8 (seen)  lights_on_rx
+  0xFFFF65C7: u8 (seen)  blower_on_rx
+  0xFFFF65C8: u8 (seen)  rear_defogger_rx
+  0xFFFF65C9: u8 (seen)  wiper_rx
+  0xFFFF65CA: u8 (seen)  handle_strap_latched
+  0xFFFF65B3: u8 (seen)  handle_strap_raw
+  0xFFFF65CF: u8 (seen)  starter_switch
+  0xFFFF65AB: u8 (seen)  power_steering_switch
+  0xFFFF65BF: u8 (seen)  power_steering_switch_running
+  0xFFFF65BD: u8 (seen)  ignition_switch
+  0xFFFF5EE4: u8 (seen)  rx514_b6_wiper
+  0xFFFF5EE5: u8 (seen)  rx514_b2_lights
+  0xFFFF5EE6: u8 (seen)  rx514_b1_lights
+  0xFFFF5EE7: u8 (seen)  rx514_b0_defogger
+  0xFFFF5EF9: u8 (seen)  rx620_blower_on
+  0xFFFF6764: f32 (seen)  cyl_speed_loss_avg
+  0xFFFF6774: f32 (seen)  cyl_speed_loss_scatter
+  0xFFFF320C: f32 (seen)  idle_balance_timing_kept
+  0xFFFF31BC: f32 (seen)  idle_balance_fuel_kept
+  0xFFFF41F0: f32 (seen)  coil_requests
+  0xFFFF3464: f32 (seen)  idle_air_average
+  0xFFFF2270: f32 (seen)  outside_air_estimate_cell
+  0xFFFF2260: f32 (seen)  intake_heat_soak_cell
+  0xFFFF2050: f32 (seen)  front_afr_zero
+  0xFFFF212C: u8 pair (seen)  throttle_stop_learned
+  0xFFFF227C: u8 pair (seen)  hard_stop_record_rpm
+  0xFFFF22F4: u8 pair (seen)  hard_stop_record_speed
+  0xFFFF683C: u16 (seen)  packed_snapshot_block
+  0xFFFF5E40: u8 pair (seen)  can_bus_fault
+  0xFFFF5EBC: u8 pair (seen)  body_unit_lost
+  0xFFFF5EBE: u8 pair (seen)  body_unit_counter_stuck
+  0xFFFF5F4A: u8 pair (seen)  cruise_unit_lost
+  0xFFFF7204: u16 (seen)  permanent_codes_copy1
+  0xFFFF7210: u16 (seen)  permanent_codes_copy2
+  0xFFFF3800: u16 pair (seen)  kept_code_list
+  0xFFFF8322: u8 (bytes)  task_crank_180deg_divider
+  0xFFFF8323: u8 (seen)  startup_list_running
+  0xFFFF6812: u8 (seen)  gear_steady
+  0xFFFF65F7: u8 (seen)  cold_crank_flag
+  0xFFFF2560: u8 pair (seen)  p2101_kept
+  0xFFFF6AB5: u8 (seen)  p2101_good
+  0xFFFF8224: u16 (seen)  calls_since_knock
+  0xFFFF8210: f32 (seen)  lowest_iat
+  0xFFFF8336: u8 (bytes)  second_chip_pair_no
+  0xFFFF8349: u8 (seen)  second_chip_round_inverted
+  0xFFFF8CFC: u8 (seen)  second_chip_restart_sent
+  0xFFFFA5B9: u8 (seen)  rom_sum_answer
+  0xFFFF2F44: u8 pair (seen)  p0605_whole_rom
+  0xFFFF2F46: u8 pair (seen)  p0605_region
+  0xFFFF2E24: u8 pair (seen)  p0606_torque_self_test
+  0xFFFFA340: u8 (seen)  p0606_torque_self_test_copy
+  0xFFFFA2A0: u16 (seen)  torque_self_test_good_count
+  0xFFFFA2A2: u16 (seen)  torque_self_test_bad_count
+  0xFFFFA2A6: u8 (bytes)  torque_self_test_passed
+  0xFFFF2508: u8 pair (seen)  p2119_fault
+  0xFFFF9768: u8 (seen)  p2119_test_allowed
+  0xFFFF9769: u8 (seen)  p2119_test_passed
+  0xFFFF2F1C: u8 pair (seen)  p0604_ram_test
+  0xFFFF2F1E: u8 pair (seen)  p0604_double_values
+  0xFFFFA591: u8 (bytes)  double_values_test_passed
+  0xFFFFA595: u8 (seen)  double_values_sum
+  0xFFFFA596: u8 (seen)  double_values_copy_sum
+  0xFFFFA598: u16 (seen)  double_values_good_count
+  0xFFFFA59A: u16 (seen)  double_values_bad_count
+  0xFFFF4165: u8 (seen)  crank_slot
+  0xFFFF418D: u8 (seen)  crank_decoder_state
+  0xFFFF418F: u8 (seen)  crank_gap_agree_count
+  0xFFFF418E: u8 (seen)  crank_teeth_since
+  0xFFFF9540: u8 (seen)  p0030_allowed
+  0xFFFF9544: u8 (seen)  passes_without_fuel_cut_p0030
+  0xFFFF96B9: u8 (seen)  p1449_allowed
+  0xFFFF95D8: u8 (seen)  network_codes_set_allowed
+  0xFFFF95D9: u8 (seen)  network_codes_clear_allowed
+  0xFFFF3680: u8 pair (seen)  wake_timer_run_flag_kept
+  0xFFFF8E9B: u8 (seen)  awake_release_count_b
+  0xFFFF2E28: u8 pair (seen)  cpu_self_test_failed
+  0xFFFF2E2A: u8 pair (seen)  cpu_self_test_fail_count
+  0xFFFF5C4B: u8 (seen)  front_o2_full_heat
+  0xFFFF5C46: u8 (seen)  front_o2_heater_stop_asked
+  0xFFFF5C47: u8 (seen)  front_o2_heater_stop_used
+  0xFFFF89A0: f32 (seen)  idle_map_steady
+  0xFFFF89B8: f32 (seen)  idle_wanted_map
+  0xFFFF89C4: f32 (seen)  idle_map_correction
+  0xFFFF89CC: f32 (seen)  idle_air_fill_term
+  0xFFFF89D0: f32 (seen)  idle_air_engine_term
+  0xFFFF89E8: u16 (seen)  idle_steady_passes
+  0xFFFF8CA5: u8 (seen)  plate_from_pedal_fault
+  0xFFFF8CF0: f32 (seen)  pedal_fault_plate
+  0xFFFF8CAA: u8 (seen)  throttle_test_allowed_a
+  0xFFFF8CAB: u8 (seen)  throttle_test_allowed_b
+  0xFFFF8CAC: u8 (seen)  throttle_test_allowed_c
+  0xFFFF8C8E: u8 (seen)  rundown_slow_enough
+  0xFFFF8CAF: u8 (seen)  rundown_motor_pushing
+  0xFFFF8F32: u8 (seen)  kline_bytes_collected
+  0xFFFF8F33: u8 (seen)  kline_running_sum
+  0xFFFF904E: u8 (seen)  kline_tester_address
+  0xFFFF932C: u8 (seen)  front_stuck_test_on
+  0xFFFF932D: u8 (seen)  front_stuck_low_ok
+  0xFFFF932E: u8 (seen)  front_stuck_high_ok
+  0xFFFF9320: u8 (seen)  front_stuck_passes
+  0xFFFF9324: f32 (seen)  front_signal_max
+  0xFFFF9328: f32 (seen)  front_signal_min
+  0xFFFF249C: u8 pair (seen)  pedal1_high_kept
+  0xFFFF249E: u8 pair (seen)  pedal1_low_kept
+  0xFFFF24A0: u8 pair (seen)  pedal2_high_kept
+  0xFFFF24A2: u8 pair (seen)  pedal2_low_kept
+  0xFFFF9550: u8 (seen)  maf_high_passes
+  0xFFFF9551: u8 (seen)  maf_low_passes
+  0xFFFF97F2: u8 (seen)  valve_line_status
+  0xFFFF97F8: u8 (seen)  purge_line_status
+  0xFFFF41D0: u8 (seen)  crank_pulse_count_state
+  0xFFFF41D2: u8 (seen)  crank_pulse_count
+  0xFFFF41D3: u8 (seen)  crank_pulse_seen
+  0xFFFF96A4: u8 (seen)  crank_count_test_on
+  0xFFFF96A8: u8 (seen)  scan_test_engine_off
+  0xFFFF96A9: u8 (seen)  scan_test_engine_on
+  0xFFFF96AC: u8 (seen)  air_valve_1_low_passes
+  0xFFFF96AE: u8 (bytes)  air_valve_2_low_passes
+  0xFFFF8F17: u8 (seen)  scan_tool_status_bits
+  0xFFFF36C8: f32 (seen)  tgv_move_count_kept
+  0xFFFF36D0: f32 (seen)  tgv_km_kept
+  0xFFFF90A0: f32 (seen)  tgv_cycles_per_km
+  0xFFFF9100: f32 (seen)  tgv_km_remainder
+  0xFFFF905D: u8 (seen)  starter_no_pulse
+  0xFFFF907C: u8 (seen)  port_74E_bit13_state
+  0xFFFF36C4: u8 pair (seen)  starter_command_kept
+  0xFFFF36C6: u8 pair (seen)  starter_tries_left
+  0xFFFF8EAC: f32 (seen)  engine_off_seconds_keyon
+  0xFFFF8EBC: f32 (seen)  engine_off_seconds_sum
+  0xFFFF3692: u8 pair (seen)  keyoff_finished_pair
+  0xFFFF36B4: u8 pair (seen)  ignition_was_on_pair
+  0xFFFF5C10: f32 (seen)  front_heater_duty_wanted
+  0xFFFF5C14: f32 (seen)  front_heater_duty_smoothed
+  0xFFFF85D0: f32 (seen)  request_as_pedal_mode_map
+  0xFFFF3474: u8 pair (seen)  throttle_proven_pair
+  0xFFFF4170: u8 (seen)  cam_ignore_flag
+  0xFFFF4194: u8 (seen)  cam0_pulse_seen
+  0xFFFF4195: u8 (seen)  cam1_pulse_seen
+  0xFFFF4196: u8 (seen)  cam_seen_teeth_left
+  0xFFFF4197: u8 (seen)  engine_turn
+  0xFFFF4199: u8 (seen)  turn_known_from_cams
+  0xFFFF4188: f32 (seen)  degrees_since_search
+  0xFFFF977C: u8 (seen)  throttle_or_self_test_fault
+  0xFFFF250C: u8 pair (seen)  fault_map_kept
+  0xFFFF6C4C: u8 (seen)  first_self_test_fault
+  0xFFFF6C4D: u8 (seen)  second_self_test_fault
+  0xFFFF9FD2: u8 (bytes)  misfire_count_cyl2_200
+  0xFFFF9FD3: u8 (bytes)  misfire_count_cyl3_200
+  0xFFFF9FD4: u8 (seen)  misfire_count_cyl4_200
+  0xFFFF9FC9: u8 (bytes)  misfire_rough_passes_200
+  0xFFFF9FCE: u8 (bytes)  misfire_limit_200
+  0xFFFF9FE1: u8 (bytes)  misfire_failed_windows
+  0xFFFFA16C: u8 (seen)  misfire_severe
+  0xFFFFA175: u8 (seen)  misfire_conditions_ok
+  0xFFFFA176: u8 (seen)  misfire_counting_on
+  0xFFFFA161: u8 (seen)  misfire_load_is_steady
+  0xFFFFA162: u8 (seen)  misfire_throttle_is_steady
+  0xFFFF9FC7: u8 (seen)  misfire_delay_firings
+  0xFFFFA01B: u8 (seen)  misfire_learn_cell
+  0xFFFFA168: u8 (seen)  misfire_learning_on
+  0xFFFFA16A: u8 (seen)  misfire_learning_spoiled
+  0xFFFF8368: u8 (seen)  fuel_pump_step_a
+  0xFFFF8369: u8 (seen)  fuel_pump_step_b
+  0xFFFF836A: u8 (seen)  fuel_pump_short_stop
+  0xFFFF836C: u8 (seen)  fuel_pump_hot_idle
+  0xFFFF8373: u8 (seen)  fuel_pump_no_crank_time
+  0xFFFF8367: u8 (seen)  fuel_pump_retry_count
+  0xFFFF65D2: u8 (seen)  fuel_pump_unit_fault_in
+  0xFFFFA157: u8 (seen)  misfire_test_coil_cylinders
+  0xFFFFA158: u8 (seen)  misfire_test_injector_single
+  0xFFFFA159: u8 (seen)  misfire_test_injector_pairs
+  0xFFFFA15A: u8 (seen)  misfire_test_injector_pairs_b
+  0xFFFFA17D: u8 (seen)  misfire_test_injector_armed
+  0xFFFF2BFA: u8 (bytes)  misfire_test_coil_every
+  0xFFFF2544: f32 (seen)  lean_rich_fail_rpm
+  0xFFFF254C: f32 (seen)  lean_rich_fail_load_pct
+  0xFFFF2554: f32 (seen)  lean_rich_fail_coolant
+  0xFFFF255C: u8 pair (seen)  lean_good_in_similar
+  0xFFFF255E: u8 pair (seen)  rich_good_in_similar
+  0xFFFF2EBC: u16 pair (seen)  rear_fall_kept
+  0xFFFF2EC8: u16 pair (seen)  rear_rise_kept
+  0xFFFF2ED4: u16 pair (seen)  rear_stuck_rich_kept
+  0xFFFF2EE0: u16 pair (seen)  rear_stuck_lean_kept
+  0xFFFF9FDF: u8 (bytes)  misfire_tally_B
+  0xFFFF9FE0: u8 (bytes)  misfire_tally_C
+  0xFFFF9FCC: u8 (seen)  misfire_same_pattern_repeats
+  0xFFFFA16F: u8 (seen)  misfire_candidates_A
+  0xFFFFA186: u8 (seen)  misfire_candidates_B
+  0xFFFFA170: u8 (seen)  misfire_candidates_C
+  0xFFFF9FC8: u8 (seen)  misfire_passes_since_throttle_jump
+  0xFFFF6060: f32 (seen)  cruise_speed_error
+  0xFFFF6094: f32 (seen)  cruise_road_load
+  0xFFFF6070: f32 (seen)  cruise_climb_factor
+  0xFFFF61B8: u8 (seen)  cruise_set_lamp
+  0xFFFF61B9: u8 (seen)  cruise_main_lamp
+  0xFFFF615A: u8 (seen)  cruise_tap_down_event
+  0xFFFF615C: u8 (seen)  cruise_tap_up_event
+  0xFFFF6161: u8 (seen)  cruise_hold_up_active
+  0xFFFF615F: u8 (seen)  cruise_hold_down_active
+  0xFFFF6159: u8 (seen)  cruise_buttons_armed
+  0xFFFF44C4: f32 (seen)  cam_angle_raw_0
+  0xFFFF44D4: f32 (seen)  cam_angle_0
+  0xFFFF44E4: u8 (seen)  cam_count_result_0
+  0xFFFF4518: u8 (bytes)  cam_pulse_count_0
+  0xFFFF450C: u8 (seen)  cam_edge_new_0
+  0xFFFF4514: u8 (seen)  cam_edge_seen_0
+  0xFFFF43B2: u8 (seen)  crank_window_set
+  0xFFFF43B0: u8 (seen)  crank_window_to_high
+  0xFFFF43B1: u8 (seen)  crank_window_to_low
+  0xFFFF624F: u8 (seen)  throttle_fine_past_end
+  0xFFFF2168: f32 (seen)  throttle_spring_rest_keyoff_second
+  0xFFFF2174: u8 pair (seen)  keyoff_rest_taken
+  0xFFFF2176: u8 pair (seen)  keyoff_rest_valid
+  0xFFFF2178: u8 pair (seen)  keyoff_rest_done
+  0xFFFF218C: f32 (seen)  coolant_at_engine_stop_2
+  0xFFFF2194: f32 (seen)  coolant_at_engine_stop_unused
+  0xFFFF62AE: u8 (seen)  keyoff_rest_abort
+  0xFFFF62AD: u8 (seen)  keyoff_rest_outside
+  0xFFFFA164: u8 (seen)  misfire_test1_ok
+  0xFFFFA165: u8 (seen)  misfire_test1_ok_before
+  0xFFFFA16B: u8 (seen)  misfire_lean
+  0xFFFFA17B: u8 (seen)  misfire_snapshot_is_easy
+  0xFFFFA17A: u8 (seen)  misfire200_similar_now
+  0xFFFFA16E: u8 (seen)  misfire1000_similar_now
+  0xFFFF3716: u8 pair (seen)  dtc_warm_up_count_kept
+  0xFFFF3758: u16 pair (seen)  snapshot_code_number
+  0xFFFF375C: u16 pair (seen)  snapshot_rpm_x4
+  0xFFFF371E: u8 pair (seen)  snapshot_coolant_p40
+  0xFFFF3728: u8 pair (seen)  snapshot_manifold_kpa
+  0xFFFF3760: u16 pair (seen)  snapshot_maf_x100
+  0xFFFF372C: u8 pair (seen)  snapshot_timing
+  0xFFFF3834: u8 pair (seen)  key_off_snapshot_ready
+  0xFFFF30A0: f32 (seen)  p0128_outside_temp
+  0xFFFF36FE: u8 pair (seen)  p219a_other_good_count
+  0xFFFFB054: u16 (seen)  obd_service_01_reply
+  0xFFFFB064: u16 (seen)  obd_service_02_reply
+  0xFFFF40AA: u16 (seen)  adc_tick_kind
+  0xFFFF40E8: u8 (seen)  front_o2_heater_line_copy
+  0xFFFF800E: u8 (seen)  boot2_message
+  0xFFFF80AC: u16 (seen)  boot2_commands_open
+  0xFFFFB018: u8 (seen)  obd_session
+  0xFFFFB019: u8 (bytes)  obd_access_passed
+  0xFFFFB01B: u8 (seen)  obd_bus_silence
+  0xFFFFB01C: u8 (bytes)  obd_codes_held
+  0xFFFF3CF8: u16 pair (seen)  check_number_tables
+  0xFFFF3CFC: u16 pair (seen)  check_number_code
+  0xFFFF3D00: u8 pair (seen)  check_number_ready
+  0xFFFFB014: u8 (seen)  check_number_done
+  0xFFFFB016: u8 (seen)  check_number_asked
+  0xFFFFB004: u8 (seen)  scan_leak_test_asked
+  0xFFFFB005: u8 (bytes)  scan_leak_test_active
+  0xFFFFB006: u8 (seen)  scan_leak_test_warm_enough
+  0xFFFFB007: u8 (seen)  scan_leak_test_too_warm
+  0xFFFFB2EA: u8 (seen)  obd_bus_silence_steps
+  0xFFFFB6B4: u16 (seen)  scan_frame_in
+  0xFFFFB6BC: u8 (seen)  scan_frame_out
+  0xFFFFB6C8: u16 (seen)  scan_answer_length
+  0xFFFFB6D2: u16 (seen)  scan_request_length
+  0xFFFFB6DD: u8 (seen)  scan_flow_block_size
+  0xFFFFB6DE: u8 (seen)  scan_flow_pause_ms
+  0xFFFFB6E8: u8 (seen)  scan_timers_on
+  0xFFFF5E4D: u8 (bytes)  can_restarted_after_keyoff
+  0xFFFF2F84: u16 pair (seen)  air_pump_results
+  0xFFFF2F4C: u16 pair (seen)  air_pump_counts
+  0xFFFF3080: u16 pair (seen)  p0111_tested_drives
+  0xFFFF3084: u16 pair (seen)  p0111_standard_drives
+  0xFFFFA860: u16 (seen)  p0111_drive_ratio
+  0xFFFF30A8: u16 pair (seen)  p0128_tested_drives
+  0xFFFF30AC: u16 pair (seen)  p0128_standard_drives
+  0xFFFFA8CA: u16 (seen)  p0128_drive_ratio
+  0xFFFFA8C8: u16 (seen)  p0128_extra_start_time_steps
+  0xFFFF5DFD: u8 (seen)  factory_frame_flag
+  0xFFFF97F5: u8 (seen)  output_status_chip1_line10
+  0xFFFF6A45: u8 (seen)  vapour_valve_mode
+  0xFFFF5FB7: u8 (seen)  overrun_stop_request
+  0xFFFF5FB8: u8 (seen)  gear_set_select
+  0xFFFF61C0: u8 (seen)  cruise_refused_for_code
+  0xFFFF639C: f32 (seen)  rear_o2_at_state_start
+  0xFFFF5F07: u8 (seen)  starter_request_can
+  0xFFFF5E45: u8 (seen)  battery_low_9V
+  0xFFFF9742: u8 (seen)  throttle_fault_level_flag
+  0xFFFF5BAE: u8 (seen)  lost_passes_by_task
+  0xFFFF205C: u16 pair (seen)  shutdown_wait_count_kept
+  0xFFFF8E9A: u8 (seen)  awake_request_count
+  0xFFFF41D9: u8 (seen)  event27_call_count
+  0xFFFF6574: f32 (seen)  air_pump_rise_mmhg
+  0xFFFF8E49: u8 (bytes)  cooled_25c_since_stop_b
+  0xFFFF3194: f32 (seen)  vapour_drawn_since_long_stop
+  0xFFFF319C: f32 (seen)  vapour_drawn_keyoff_copy
+  0xFFFF822E: u8 (bytes)  knock_probe_up_count
+  0xFFFF822F: u8 (bytes)  knock_probe_down_count
+  0xFFFF8230: u8 (bytes)  knock_probe_reset_count
+  0xFFFF5BBE: u8 (bytes)  clock_1ms_count
+  0xFFFF5BBF: u8 (seen)  slow_list_count
+  0xFFFF4024: u16 (seen)  adc_results_32
+  0xFFFF3B06: u8 pair (seen)  dtc_stored_words
+  0xFFFF7954: f32 (seen)  ctl7904_block_base
+  0xFFFF316C: f32 (seen)  afl_cell_0
+  0xFFFF7448: u8 (seen)  closed_loop_active
+  0xFFFF7449: u8 (seen)  closed_loop_front_state_2
+  0xFFFF744A: u8 (seen)  closed_loop_front_state_1
+  0xFFFF7454: u16 (seen)  cl_start_delay_passes
+  0xFFFF7456: u16 (seen)  cl_start_delay_passes_b
+  0xFFFF7458: u8 (seen)  cl_vacuum_too_deep
+  0xFFFF7459: u8 (seen)  cl_test_a56b_prev
+  0xFFFF745A: u8 (seen)  cl_test_acf0_prev
+  0xFFFF745B: u8 (seen)  cl_passes_since_test_a
+  0xFFFF745C: u8 (seen)  cl_passes_since_test_b
+  0xFFFF7829: u8 (seen)  cl_target_special_was_used
+  0xFFFF782C: u8 (seen)  cl_warmup_limit_active
+  0xFFFF7865: u8 (seen)  closed_loop_active_prev
+  0xFFFF7870: u8 (bytes)  cl_target_special_block
+  0xFFFF7950: u8 (seen)  ctl7904_learn_allowed
+  0xFFFF79C7: u8 (seen)  ol_delay_zero_by_throttle
+  0xFFFF79F2: u8 (seen)  ol_enrich_active
+  0xFFFF79FC: u8 (seen)  exhaust_temp_over_930
+  0xFFFF7A00: u8 (seen)  ol_delay_zero_rpm
+  0xFFFF7A01: u8 (seen)  ol_delay_zero_plate_a
+  0xFFFF7A02: u8 (seen)  ol_delay_zero_plate_b
+  0xFFFF7A04: u8 (seen)  ol_delay_zero_speed
+  0xFFFF7A0C: u8 (seen)  drive_off_enrich_trigger
+  0xFFFF7A24: f32 (seen)  hot_enrich_load_gate_block
+  0xFFFF7ADC: u8 (seen)  injector_factor_gate
+  0xFFFF7BB0: u8 (seen)  rear_o2_rich_hold
+  0xFFFF7BB8: u8 (seen)  copy_rear_o2_code
+  0xFFFF7BB9: u8 (seen)  copy_rear_o2_state
+  0xFFFF7BBA: u8 (seen)  copy_closed_loop_on
+  0xFFFF7BBB: u8 (seen)  copy_front_o2_state
+  0xFFFF7BBC: u8 (seen)  copy_cl_ready
+  0xFFFF7BE2: u8 (seen)  cl_target_max_low
+  0xFFFF7C9D: u8 (seen)  overrun_cut_on
+  0xFFFF7CBC: u8 (seen)  cut_ignition_off
+  0xFFFF7D11: u8 (seen)  torque_cut_by_message
+  0xFFFF7E8C: u8 (seen)  coils_off_after_key_off
+  0xFFFF8036: u8 (seen)  cut_exit_condition_prev
+  0xFFFF81BA: u8 (seen)  knock_flag
+  0xFFFF81BB: u8 (seen)  knock_strong_flag
+  0xFFFF829C: u8 (seen)  flkc_no_knock_yet
+  0xFFFF829D: u8 (seen)  flkc_stepped
+  0xFFFF82A0: u8 (seen)  flkc_new_step
+  0xFFFF82A1: u8 (seen)  flkc_alternate_step
+  0xFFFF82AD: u8 (seen)  flkc_window_rpm_low
+  0xFFFF82AE: u8 (seen)  flkc_window_rpm_high
+  0xFFFF82AF: u8 (seen)  flkc_window_load_low
+  0xFFFF82B0: u8 (seen)  flkc_window_load_high
+  0xFFFF8A24: u8 pair (seen)  idle_air_learn_long_done
+  0xFFFF8A74: u8 (seen)  steering_air_wanted
+  0xFFFF8BD0: u8 (seen)  pullaway_standing
+  0xFFFF8D04: u8 (seen)  throttle_driver_off
+  0xFFFF9124: u8 (seen)  cam_base_learn_request
+  0xFFFF922C: u8 (seen)  cam_warm_enough
+  0xFFFF71EA: u8 (seen)  misfire_save_changes
+  0xFFFF721C: u8 (seen)  permanent_codes_write_state
+  0xFFFF7244: u8 (seen)  eeprom_writeback_state
+  0xFFFF726F: u8 (seen)  after_start_floor_on_0
+  0xFFFF7270: u8 (seen)  after_start_floor_on_1
+  0xFFFF7271: u8 (seen)  after_start_floor_on_2
+  0xFFFF7272: u8 (seen)  after_start_floor_on_3
+  0xFFFF8E44: u8 (seen)  sai_pump_wanted
+  0xFFFF8E48: u8 (bytes)  sai_cooled_down
+  0xFFFF8E64: u8 (seen)  sai_valve_request
+  0xFFFF8E7E: u8 (seen)  sai_valve_state
+  0xFFFF8EF8: u8 (bytes)  wake_timer_send_state
+  0xFFFF8F2C: u8 (bytes)  kline_receive_cell
+  0xFFFF8F34: u8 (seen)  kline_state
+  0xFFFF903C: u8 (seen)  kline_reply_bytes
+  0xFFFF9058: u8 (seen)  starter_state
+  0xFFFF9070: u8 (seen)  starter_second_output_state
+  0xFFFF20AC: u16 pair (seen)  ac_factory_run_passes
+  0xFFFF5F58: u8 pair (seen)  rx_501_lost
+  0xFFFF2064: u16 pair (seen)  trap_log_entries
+  0xFFFF2398: u16 pair (seen)  front_o2_kept_results
+  0xFFFF24A8: u16 pair (seen)  air_test_kept_results
+  0xFFFF2AB4: u8 (seen)  misfire_cells_learned
+  0xFFFF7294: f32 (seen)  injector_time_cyl_slot_1
+  0xFFFF7298: f32 (seen)  injector_time_cyl_slot_2
+  0xFFFF729C: f32 (seen)  injector_time_cyl_slot_3
+  0xFFFF732C: f32 (seen)  pulse_cyl_slot_1
+  0xFFFF7330: f32 (seen)  pulse_cyl_slot_2
+  0xFFFF7334: f32 (seen)  pulse_cyl_slot_3
+  0xFFFF7EA8: f32 (seen)  timing_reference_slot_2
+  0xFFFF7EAC: f32 (seen)  timing_reference_slot_3
+  0xFFFF7EB8: f32 (seen)  timing_no_idle_slot_2
+  0xFFFF7EBC: f32 (seen)  timing_no_idle_slot_3

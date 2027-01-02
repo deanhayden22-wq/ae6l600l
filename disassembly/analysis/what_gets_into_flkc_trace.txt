@@ -1,0 +1,38 @@
+====================================================================================================================
+DOES A FALSE KNOCK FLAG EVER COST TIMING?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 94 row 1207, corrections item 1207)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Every step down of FLKC in the 20.1x logs that have a knock flag, with load, rpm and seconds after the press; every flag at light load; every press that reached load 1.3; and the driving after each step. Answers rows 1207 and 1208 together.
+Builds on      : items 609, 677 (other line), 995, 1200, 1205, 1206
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1207): do false flags at light load, or knock after a press, stay behind in the learned table?
+
+NEITHER DOES.
+  1. LIGHT LOAD FLAGS: 2,530 flags at load under 1.25, none with a step of FLKC within 0.3 s. All 25 steps in the logs came at more load. The load border of item 1206 keeps them out.
+  2. KNOCK AFTER A PRESS: of 2,497 presses that reached load 1.3, 71 had an FBKC step in the first 2.5 s and 5 an FLKC step; since 20.18a 30 and 1 of 1,315. It costs FBKC for a moment and is not learned.
+  3. HOW LONG A LEARNED STEP IS SEEN: 1.2 s of driving at load 1.3 and more in the middle, at most 3 s, then the log shows 0 again. Part of that is the car moving to another cell, so it is no measure of how fast the ECU forgets.
+  4. OF THE TIME at load 1.3 and more FLKC is under 0 in 3 % (20.19e) to 6 % (20.19c, 20.19f); the mean is 0.02 to 0.04 degrees.
+
+SO: false flags cost no learned timing at light load, and nothing that matters in boost. FLKC needs no clean-up before the first drive of 20.19g.
+OBSERVED: logs. NOT COVERED: whether some of the 25 steps were themselves false (item 609).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/what_gets_into_flkc.py)
+====================================================================================================================
+    F1 PASS 25 steps of FLKC; load under 1.25 now and in the 0.2 s before: 0; within 2.5 s of a press 6, of these since 20.18a 1; since 20.18a in all 10
+         under 1.25:  []
+    F2 PASS 2530 flags at load under 1.25, 0 with a step of FLKC within 0.3 s
+    F3 PASS all: 2497 presses to load 1.3 and more; FBKC step in 71, FLKC step in 5
+    F3 PASS since 20.18a: 1315 presses to load 1.3 and more; FBKC step in 30, FLKC step in 1
+    F4 PASS 25 of 25 steps seen back at 0; until then 1.2 s at load 1.3 and more in the middle, longest 3 s; degrees lost times seconds 1.1 in the middle
+    F5 PASS share of the time at load 1.3 and more with FLKC under 0, and mean: 20.19c 6% -0.04, 20.19e 3% -0.02, 20.19f 6% -0.04, 20.11 14% -0.12, 20.12 3% -0.05, 20.13 0% +0.00, 20.14 9% -0.07, 20.15 3% -0.03, 20.16 0% +0.00, 20.17 0% +0.00, 20.18 12% -0.13, 20.18a 0% +0.00, 20.19 4% -0.02, 20.19b 0% +0.00
+    ALL PASS 6
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

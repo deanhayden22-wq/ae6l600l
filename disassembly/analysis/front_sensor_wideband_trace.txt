@@ -1,0 +1,57 @@
+====================================================================================================================
+FRONT SENSOR AGAINST THE OUTSIDE WIDEBAND
+====================================================================================================================
+Date           : 2027-01-01 (Batch 84 row 735, corrections item 935)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 118 logs, May to December. Level: 3393 spells of 1.2 s in which both readings stand still. Delay: 4 s windows with a changing mixture, the shift of whole log rows (40 ms) that makes the two curves match best, used only when they match well (over 0.8).
+The wideband's own warm-up (24 for about 23 s after every start, item 925) is left out; in the first run it was not and gave false differences of 12. Check L4 was added after that run.
+Builds on      : cold_idle_mixture_trace.txt, second_read_full_pedal_fuel_trace.txt, items 906, 925
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 735): how far apart at 14.7 and when rich, how much later one is than the other, and did it drift?
+
+THEY AGREE: WITHIN 0.1 TO 0.2 AFR FROM 12 TO 15, AND NO DRIFT FROM MAY TO DECEMBER. UNDER ABOUT 11.6 ONLY THE WIDEBAND CAN BE USED.
+  1. LEVEL: near 14.7 the wideband reads 0.12 higher in the middle, at 13 to 14.4 the same, at 12 to 13 about 0.1 to 0.2 higher. 8 in 10 spells lie between -0.1 and +0.7.
+  2. DRIFT: by month +0.08, +0.07, +0.16, +0.14, +0.07, -0.04 near 14.7. That is no trend, so neither sensor is ageing in a way that shows. Rich: too few spells for a trend.
+  3. FLOOR: the front sensor column never goes under 11.14. In 77,805 such rows the wideband reads 11.4 in the middle, 10.8 to 12.0 in 8 of 10. So a full-pedal 11.14 only says "rich, about 11.4 or less". It also shows 11.14 for some
+     seconds after a start, before the sensor is warm.
+  4. DELAY: the wideband comes 160 ms later at 2 to 6 g/s, 80 at 6 to 12, 40 at 12 to 20 and less than one log row above.
+  5. AIR LEAKS: an exhaust leak before the wideband would make it read leaner at low flow. It is +0.14 at 4 to 8 g/s and 0.0 at 15 to 40. That is small, and no sign of a leak that matters.
+
+Agreement of two sensors does not prove both right. It is the best check that the logs allow.
+
+OBSERVED: all numbers. Nothing here needs a log.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/front_sensor_wideband.py)
+====================================================================================================================
+       3393 steady spells in 98 logs; wideband minus front sensor, by front sensor reading:
+         11 to 11.2: +0.32 (8 in 10 from -0.13 to +0.89), 32
+         12 to 12.5: +0.16 (8 in 10 from +0.01 to +0.76), 28
+         12.5 to 13: +0.09 (8 in 10 from +0.01 to +0.62), 81
+         13 to 13.5: +0.07 (8 in 10 from -0.07 to +0.57), 83
+         13.5 to 14: -0.01 (8 in 10 from -0.15 to +0.53), 171
+         14 to 14.4: -0.01 (8 in 10 from -0.07 to +0.55), 1783
+         14.4 to 15: +0.12 (8 in 10 from -0.06 to +0.67), 1191
+    L1 PASS near 14.7 they agree within 0.12 in the middle
+       by month: near 14.7 / 12 to 13
+          5: +0.08 (238) / +0.13 (52)
+          6: +0.07 (39) / too few (0)
+          7: +0.16 (427) / +0.37 (20)
+          8: +0.14 (380) / too few (14)
+         11: +0.07 (28) / too few (3)
+         12: -0.04 (79) / +0.08 (20)
+    L2 PASS near 14.7 the months lie within 0.20 of each other
+       wideband later by, middle: 2 to 6 g/s 160 ms (314), 6 to 12 g/s 80 ms (329), 12 to 20 g/s 40 ms (148), 20 to 30 g/s 0 ms (159), 30 to 50 g/s 0 ms (1448), 50 to 120 g/s 0 ms (1052)
+    L3 PASS 120 ms under 12 g/s, 0 ms over 20
+    L4 PASS front sensor at its floor (11.14), 77805 rows: the wideband reads 11.4 in the middle, 8 in 10 from 10.8 to 12.0
+       lowest readings: front sensor 11.14, wideband 10.17
+       near 14.7 by airflow: 2 to 4 g/s +0.11 (18), 4 to 8 g/s +0.14 (701), 8 to 15 g/s +0.04 (74), 15 to 25 g/s +0.01 (195), 25 to 40 g/s -0.01 (171), 40 to 80 g/s -0.05 (32)
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

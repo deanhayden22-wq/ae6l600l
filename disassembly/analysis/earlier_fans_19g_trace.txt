@@ -1,0 +1,50 @@
+====================================================================================================================
+RADIATOR FANS EARLIER IN THE NEWEST 20.19G
+====================================================================================================================
+Date           : 2027-01-02 (Batch 92 row 910, corrections item 1111)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19f and the newest 20.19g (fb8cf11)
+Method         : The four fan routines of item 236 were run over a coolant sweep up and down. The whole program was run at a warm idle and at 80 km/h. The logged coolant of 20.18 to 20.19f was then put through both sets of fan temperatures.
+Builds on      : items 235, 236, 487
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 910): how often do the fans run with the new temperatures, and what else reads the fan state?
+
+THE TEMPERATURES (run on both files, air conditioning off)
+  20.19f        first fan step on at 95 C (203 F), second at 97 (207), back to one under 94 (201), off under 91 (196).  In calm cruise all 5 C higher.
+  newest 20.19g on at 92 (198) and 94 (201), back to one under 91 (196), off under 88 (190).  The same in calm cruise.
+
+WHAT ELSE MOVES.  Only the load air at a standstill with the pedal up: +0.06 units with one step, +0.3 with two (item 235).  That is the same answer as before, it just comes at a lower temperature.  Idle target, timing and mixture at the same coolant are equal in both files.
+
+HOW OFTEN.  With the logged coolant of 20.18 to 20.19f: standing warm (2.9 h) some fan 23 % of the time instead of 10, both steps 10 % instead of 0.  Driving (18.9 h) 3.4 % instead of 0.6.  Real numbers will be lower standing, since an earlier fan keeps the coolant from getting that warm.
+
+CAN THEY GET STUCK ON?  Off needs coolant under 88 C (190 F).  On the move this car sits near 81 C (178 F, tune-state.md), so they go off while driving.  At a long hot idle it depends on the radiator; that needs the car.
+
+LIMITS.  Which relay each step drives is inferred (item 236).  The air conditioning on forces the fans on from the start, in both files.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/earlier_fans_19g.py)
+====================================================================================================================
+       20.19f 0.0 km/h (coolant C, new level): [(95.0, 1), (97.0, 2), (93.75, 1), (90.75, 0)]
+       20.19f 80.0 km/h (coolant C, new level): [(100.0, 1), (102.0, 2), (98.75, 1), (95.75, 0)]
+       20.19g newest 0.0 km/h (coolant C, new level): [(92.0, 1), (94.0, 2), (90.75, 1), (87.75, 0)]
+       20.19g newest 80.0 km/h (coolant C, new level): [(92.0, 1), (94.0, 2), (90.75, 1), (87.75, 0)]
+    F1 PASS 20.19f standing: two steps up, two down
+    F1b PASS the newest 20.19g: the same temperatures standing and in calm cruise
+       file, coolant C, km/h | fan level | idle target | load air | fan air | timing | mixture factor | rpm seen
+       20.19f 86.0 0.0 | 0 800.0 0.0 0.0 11.992 1.216 800.0
+       20.19f 93.0 0.0 | 0 800.0 0.0 0.0 11.359 1.216 800.0
+       20.19f 95.5 0.0 | 1 800.0 0.06 0.06 10.832 1.216 800.0
+       20.19f 93.0 80.0 | 0 800.0 0.0 0.0 27.369 1.162 2400.0
+       20.19f 95.5 80.0 | 1 800.0 0.0 0.0 26.841 1.162 2400.0
+       20.19g newest 86.0 0.0 | 0 800.0 0.0 0.0 11.992 1.216 800.0
+       20.19g newest 93.0 0.0 | 1 800.0 0.06 0.06 11.359 1.216 800.0
+       20.19g newest 95.5 0.0 | 2 800.0 0.3 0.3 10.832 1.216 800.0
+       20.19g newest 93.0 80.0 | 1 800.0 0.0 0.0 27.369 1.162 2400.0
+       20.19g newest 95.5 80.0 | 2 800.0 0.0 0.0 26.841 1.162 2400.0
+    F2 PASS every function ran
+       standing: 2.9 h warm | 20.19f: some fan 10.2 %, both 0.0 % | 20.19g newest: some fan 22.8 %, both 10.2 %
+       driving: 18.9 h warm | 20.19f: some fan 0.6 %, both 0.0 % | 20.19g newest: some fan 3.4 %, both 1.0 %
+    ALL PASS 3

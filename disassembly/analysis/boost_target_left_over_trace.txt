@@ -1,0 +1,42 @@
+====================================================================================================================
+THE 426 BOOST TARGET ROWS THAT DID NOT FIT
+====================================================================================================================
+Date           : 2027-01-01 (Batch 86 row 749, corrections item 949)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The rows that item 908 could not place were looked at one by one in 12-9 log0005: the pedal flickers between two neighbouring steps of its sensor, logged torque stands still and the target jumps by 0.6 psi for one or two rows. That was then tested on all of them by allowing one pedal step more or less, with targets moved by 2 psi as a control.
+Builds on      : items 120, 908
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 749): what do those rows have in common?
+
+A PEDAL STEP THAT COMES AND GOES BETWEEN TWO LOG ROWS. Nothing is missing in the target law.
+  1. The pedal reading moves in steps of 0.39 %. One step is 3.3 units of torque (middle of 11,845 steps).
+  2. 420 of the 426 rows (99 %) fit with one step more or less, 424 with two. With the target moved by 2 psi only 20 to 24 % would.
+  3. ALSO SEEN: how steep the tuned "Target Boost_" is. The most one pedal step can change is 0.43 psi in stock, 0.85 in 20.11 and 2.4 psi from 20.18a to 20.19g, at 4000 rpm and 21 % pedal. There the table goes from 1 to 15 psi between torque 170 and 200: six pedal steps, 2.4 % of the pedal. At 3500 rpm it is 1.4 psi a step between 200 and 240.
+  4. WHAT THAT MEANS: from 4000 rpm up light boost is close to a switch at a fifth of the pedal. The throttle plate and the turbo's own delay soften it. If the car feels jumpy there, this is the place: the cells at torque 170 to 240, 3600 to 5600 rpm. No edit is proposed; whether it is felt is for Dean to say.
+
+OBSERVED: logs, tables. INFERRED: the flicker in single rows (it is faster than the log).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/boost_target_left_over.py)
+====================================================================================================================
+    P1 PASS one pedal step is 3.3 units of torque (middle of 11845 steps)
+    P2 PASS 426 left-over rows: 420 fit with one pedal step more or less (99%), 424 with two (100%)
+    P3 PASS control, target moved by 2 psi: 20% and 24% would fit
+       largest boost target change for one pedal step (0.39 %), psi, at 1500..5500 rpm; pedal where
+         stock  0.14@24 0.27@20 0.43@24 0.40@24 0.38@24 0.33@24 0.34@24 0.34@24 0.33@25
+         20.11  0.05@28 0.25@99 0.36@23 0.50@24 0.84@25 0.85@29 0.71@19 0.81@24 0.70@24
+         20.18a 0.14@24 0.25@99 0.31@20 0.69@24 1.37@22 2.37@21 1.37@22 0.95@21 1.18@19
+         20.19c 0.14@24 0.25@99 0.31@20 0.69@24 1.37@22 2.37@21 1.37@22 0.95@21 1.18@19
+         20.19e 0.14@24 0.25@99 0.31@20 0.69@24 1.37@22 2.37@21 1.37@22 0.95@21 1.18@19
+         20.19f 0.14@24 0.25@99 0.31@20 0.69@24 1.37@22 2.37@21 1.37@22 0.95@21 1.18@19
+         20.19g 0.14@24 0.25@99 0.31@20 0.69@24 1.37@22 2.37@21 1.37@22 0.95@21 1.18@19
+    P4 PASS largest: stock 0.43 psi, 20.11 0.85 psi, 20.18a 2.37 psi, 20.19c 2.37 psi, 20.19e 2.37 psi, 20.19f 2.37 psi, 20.19g 2.37 psi
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

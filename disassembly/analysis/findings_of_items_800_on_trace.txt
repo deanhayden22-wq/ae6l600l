@@ -1,0 +1,25 @@
+====================================================================================================================
+Item 891 (plan row 691). What items 800 to 888 mean for the tune.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 81 row 691, corrections item 891)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : each line compared with the item it quotes, torque limit read again in three files;
+                 scripts/trace/emu_findings_of_items_800_on.py (all PASS); fn_dump listings.
+Builds on      : items 800 to 888
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+docs/findings-for-the-tune.md has a new section with the eleven points of items 800 to 888 that bear on the tune or on reading a log. None of them asks for an edit.
+
+====================================================================================================================
+RESULT OF THE CHECK
+====================================================================================================================
+PASS  P1  13 statements, 0 not backed by their item []
+PASS  P2  Requested Torque Limit A holds {'stock': [500.0], '19c': [350.0, 500.0], '19e': [350.0, 500.0]}
+PASS  P3  the three pages exist
+
+13 statements. ALL PASS
+

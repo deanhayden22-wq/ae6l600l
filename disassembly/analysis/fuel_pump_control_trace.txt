@@ -1,3 +1,4 @@
+LATER: item 395 completes this (docs/corrections.md): An OBD app still shows a leaking air valve or a stuck air pump, although the tune has those codes off; three other groups of small results do nothing
 ====================================================================================================================
 THE FUEL PUMP RUNS AT 100 % UNDER ANY REAL LOAD; ITS FLOW ESTIMATE USES A FIXED 565 CC INJECTOR
 ====================================================================================================================

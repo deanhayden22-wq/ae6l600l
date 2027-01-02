@@ -1,0 +1,87 @@
+====================================================================================================================
+ONE DEAD CYLINDER AT IDLE, AND ITS CODES
+====================================================================================================================
+Date           : 2027-01-02 (Batch 73 row 536, corrections item 731)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/dead_cylinder_idle_codes.py (a list, no pass/fail checks)
+Builds on      : items 322, 328, 725
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 536): does the engine keep idling on three cylinders, and when do the codes come?
+
+SHORT ANSWER: it keeps idling: a dip to about 585 rpm, then 834 rpm with nearly twice the throttle. P0171 comes after 51 s of steady driving, seen in the running program. The misfire code comes within about 3 to 50 s by its limits.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Idle: engine model of item 288 with a quarter of the torque taken away. Mixture code: engine model of item 287, with the codes that this setup itself sets switched off in the copy in memory. Misfire: the limit table against 100 misfires in 400 firings.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    IDLE (before; lowest rpm; then s, rpm, timing, plate %, airflow g/s)
+      all four ((796, 12.1, 2.02, 3.66), 796, [(1, 796, 12.0, 2.02, 3.67), (3, 798, 12.0, 2.03, 3.68), (10, 801, 12.0, 2.05, 3.69), (30, 803, 12.0, 2.06, 3.71)])
+      three ((796, 12.1, 2.02, 3.66), 585, [(1, 609, 16.6, 2.85, 4.4), (3, 781, 8.1, 3.71, 5.25), (10, 834, 12.4, 3.58, 5.14), (30, 834, 12.0, 3.65, 5.2)])
+    LEAN CODE: s, AFC, AFL, total correction [97B4], first P0171 (s), learning on
+      idle air, 850 rpm 
+         (30, 25.0, 5.0, 1.336, [], 1) 
+         (60, 24.4, 10.5, 1.347, [], 1) 
+         (90, 18.9, 16.1, 1.348, [], 1) 
+         (120, 13.3, 21.6, 1.347, [], 1) 
+         (150, 9.7, 25.0, 1.347, [], 1) 
+         (170, 9.7, 25.0, 1.347, [], 1) 
+         (180, 9.7, 25.0, 1.347, [], 1) 
+         (190, 9.7, 25.0, 1.347, [], 1) 
+         (200, 9.7, 25.0, 1.347, [], 1) 
+          all codes ['P0032', 'P0038', 'P0138', 'P0230', 'P0340', 'P0345', 'P2089', 'P2093', 'U0122', 'U0140']
+      cruise 10 g/s, 2000 rpm 
+         (30, 24.3, 5.3, 1.295, [], 1) 
+         (60, 18.8, 10.8, 1.295, [(51, 'P0171')], 1) 
+          all codes ['P0032', 'P0038', 'P0138', 'P0171', 'P0340', 'P0345', 'P2089', 'P2093', 'U0122', 'U0140']
+      cruise 28 g/s, 2800 rpm 
+         (30, 22.9, 5.4, 1.283, [], 1) 
+         (60, 17.4, 10.9, 1.283, [(51, 'P0171')], 1) 
+          all codes ['P0032', 'P0038', 'P0138', 'P0171', 'P0340', 'P0345', 'P2089', 'P2093', 'U0122', 'U0140']
+      cruise 43 g/s, 4000 rpm 
+         (30, 25.0, 5.4, 1.328, [], 1) 
+         (60, 22.8, 10.9, 1.337, [(51, 'P0171')], 1) 
+          all codes ['P0032', 'P0138', 'P0171', 'P0340', 'P0345', 'P2089', 'P2093', 'U0122', 'U0140']
+    MISFIRE LIMIT per 400 firings (200 turns); load across 0.20 0.40 0.60 0.80 1.00 1.20 1.40 1.60 1.80 2.00
+        700 rpm, 200 turns = 17.1 s | 100 100 100 100 100 90 90 90 90 90
+       1000 rpm, 200 turns = 12.0 s | 100 100 100 100 92 85 85 85 85 85
+       1500 rpm, 200 turns =  8.0 s | 100 100 100 90 85 85 85 72 72 72
+       2000 rpm, 200 turns =  6.0 s | 100 90 90 73 58 43 40 36 32 20
+       2500 rpm, 200 turns =  4.8 s | 100 87 57 45 39 36 34 32 30 20
+       3000 rpm, 200 turns =  4.0 s | 100 87 58 39 36 36 32 30 28 20
+       3500 rpm, 200 turns =  3.4 s | 98 74 43 27 23 22 20 20 20 20
+       4000 rpm, 200 turns =  3.0 s | 69 61 40 27 22 20 20 20 20 20
+       4500 rpm, 200 turns =  2.7 s | 60 55 34 25 20 20 20 20 20 20
+       5000 rpm, 200 turns =  2.4 s | 55 55 34 23 20 20 20 20 20 20
+       5500 rpm, 200 turns =  2.2 s | 54 54 33 22 20 20 20 20 20 20
+       6000 rpm, 200 turns =  2.0 s | 52 52 32 21 20 20 20 20 20 20
+       6500 rpm, 200 turns =  1.8 s | 50 50 30 20 20 20 20 20 20 20
+       6700 rpm, 200 turns =  1.8 s | 50 50 30 20 20 20 20 20 20 20
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, idle: 796 rpm before, lowest 585, 781 after 3 s, 834 after 10 s. Plate 2.0 to 3.65 %, airflow 3.7 to 5.2 g/s, timing 12 as before.
+- OBSERVED: P0171 at 51 s at 10, 28 and 43 g/s. Total correction then 1.28 to 1.34.
+- OBSERVED, misfire limit 0x0ABC1C: 100 per 400 firings at idle, 90 to 100 at light load at 2000 rpm, 20 to 27 at load 0.8 and more from 4000 rpm. One dead cylinder gives 100, so it is at or over the limit everywhere.
+- FROM ITEM 322: one bad window is enough above 1000 mmHg or 3600 rpm, otherwise three. That makes about 45 s at idle, 18 s at 2000 rpm and 3 s at 4000 rpm.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- At idle P0171 did not come in 200 s although the correction was 1.35. The setup's own codes P0230 and U0140 were there; whether they block it was not traced.
+- The count also has to be at least as high as the number of rough turns without a misfire (item 322). On a shaking engine that may take longer.
+- The crank signal of a real misfire was not fed in.
+- The model has no shaking and no oil or coolant drag.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

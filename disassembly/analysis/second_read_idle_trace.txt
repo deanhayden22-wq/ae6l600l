@@ -1,0 +1,235 @@
+====================================================================================================================
+SECOND READING: IDLE SPEED, IDLE AIR AND IDLE TIMING
+====================================================================================================================
+Date           : 2027-01-01 (Batch 80 row 719, corrections item 919)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : All 20.19 to 20.19f logs. Idle = standing, pedal released, 5 s after coming to rest. Target = "Idle Speed Target A" at the logged coolant. Idle air itself was settled in item 910 and is not repeated.
+Builds on      : idle_speed_trace.txt, items 120, 154, 225, 910
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 719): how close is the idle to its target, warm and cold, and what does it do when it is not?
+
+WITHIN 50 RPM IN 97 % OF WARM IDLE, AND ON TABLE A ALL THE WAY FROM COLD.
+  1. WARM: 804 rpm in the middle, 782 to 829 for nine rows in ten, over 146 minutes. Target 800.
+  2. WARMING UP: 1553 rpm at 40 to 60 F down to 928 at 140 to 160 F, never more than 14 rpm from "Idle Speed Target A" in the middle. So A is the table in use, as items 120 and 664 say.
+  3. COMING TO A STOP: 132 warm stops. The lowest speed is 750 or more in 98 of 126, and under 600 in 5 (440 to 575 rpm); those five recover. In 6 stops the engine is off within 3 s; the log does
+     not tell a key from a stall.
+  4. TIMING at warm idle 12 degrees (10 to 14), mixture on the command within 0.12. Cold, at 40 to 80 F, the wideband reads 0.8 leaner than the command and timing is 3 to 6, which is the
+     cold-start retard of item 464.
+
+FOR THE TUNE: nothing to change in the idle tables. Five dips in 126 stops are too few to work on.
+
+OBSERVED: logs. INFERRED: nothing. NOT ESTABLISHED: why the cold mixture is 0.8 leaner than commanded (open loop: injector, airflow or fuel left on the cold walls).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/second_read_idle.py)
+====================================================================================================================
+    L1 PASS 146 minutes of warm idle: 782 / 804 / 829 rpm (one in twenty, middle, nineteen in twenty); 97% within 50 of 800
+       40 to 60 F: 1553 rpm, +2 against table A, timing 3, wideband less FFB +0.8 (6 min)
+       60 to 80 F: 1518 rpm, +14 against table A, timing 6, wideband less FFB +0.8 (11 min)
+       80 to 100 F: 1507 rpm, +7 against table A, timing 20, wideband less FFB +0.5 (15 min)
+       100 to 120 F: 1444 rpm, +4 against table A, timing 18, wideband less FFB +0.0 (21 min)
+       120 to 140 F: 1262 rpm, +5 against table A, timing 17, wideband less FFB +0.0 (25 min)
+       140 to 160 F: 928 rpm, +5 against table A, timing 16, wideband less FFB +0.0 (48 min)
+       160 to 180 F: 804 rpm, +4 against table A, timing 12, wideband less FFB -0.0 (53 min)
+    L2 PASS while warming up the idle follows table A
+       132 warm stops from rolling: 6 end with the engine switched off or dead within 3 s; lowest speed of the others, per 50 rpm: 400 1, 500 3, 550 1, 600 6, 650 3, 700 14, 750 61, 800 37
+       deepest that recover: [(440, '7-19 20.19/log0012.csv', 5206.4), (513, '7-26 20.19b/log0003.csv', 2504.3), (517, '12-9 20.19e/log0009.csv', 199350.2), (541, '8-4 20.19c/log0003.csv', 18868.2), (575, '8-2 20.19c/log0007.csv', 111272.1), (603, '12-9 20.19e/log0008.csv', 162772.5)]  not: [(501, '11-28 20.19e/log0001.csv', 980.7), (324, '12-9 20.19e/log0010.csv', 249057.5), (668, '8-14 weekend 20.19
+    L3 PASS 5 of 126 dip under 600 rpm and recover
+    L4 PASS warm idle: timing 10.0 / 12.0 / 14.0, wideband less FFB -0.12 / -0.03 / +0.12
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+
+0x0517A0  idle target [895C]
+; function 0x0517A0..0x0518BE  143 instructions  rom AE5L600L 20g rev 20.19c.bin
+0517A0: 2F86  mov.l r8,@-r15
+0517A2: 2F96  mov.l r9,@-r15
+0517A4: 2FA6  mov.l r10,@-r15
+0517A6: 2FB6  mov.l r11,@-r15
+0517A8: 2FC6  mov.l r12,@-r15
+0517AA: 2FD6  mov.l r13,@-r15
+0517AC: 2FE6  mov.l r14,@-r15
+0517AE: 4F22  sts.l pr,@-r15
+0517B0: FFCB  fmov.s fr12,@-r15
+0517B2: FFDB  fmov.s fr13,@-r15
+0517B4: FFEB  fmov.s fr14,@-r15
+0517B6: FFFB  fmov.s fr15,@-r15
+0517B8: 7FF4  add #-12,r15
+0517BA: D27D  mov.l @(0x0519B0),r2          ; = 0xFFFF6350 RAM
+0517BC: F828  fmov.s @r2,fr8
+0517BE: FF8A  fmov.s fr8,@r15
+0517C0: D27C  mov.l @(0x0519B4),r2          ; = 0xFFFF5E70 RAM
+0517C2: F928  fmov.s @r2,fr9
+0517C4: E004  mov #4,r0
+0517C6: FF97  fmov.s fr9,@(r0,r15)
+0517C8: D67B  mov.l @(0x0519B8),r6          ; = 0xFFFF36BA RAM
+0517CA: 6E60  mov.b @r6,r14
+0517CC: D67B  mov.l @(0x0519BC),r6          ; = 0xFFFF36BC RAM
+0517CE: 6C60  mov.b @r6,r12
+0517D0: D67B  mov.l @(0x0519C0),r6          ; = 0xFFFF8F13 RAM
+0517D2: 6960  mov.b @r6,r9
+0517D4: D67B  mov.l @(0x0519C4),r6          ; = 0xFFFF5BE3 RAM
+0517D6: 6D60  mov.b @r6,r13
+0517D8: D67B  mov.l @(0x0519C8),r6          ; = 0xFFFF8F24 RAM
+0517DA: 6B60  mov.b @r6,r11
+0517DC: D67B  mov.l @(0x0519CC),r6          ; = 0xFFFF8C44 RAM
+0517DE: D27C  mov.l @(0x0519D0),r2          ; = 0x0005EB3E ROM
+0517E0: 420B  jsr @r2                       ; -> 0x05EB3E
+0517E2: 6A60  mov.b @r6,r10
+0517E4: 80F8  mov.b r0,@(8,r15)
+0517E6: D87B  mov.l @(0x0519D4),r8          ; = 0x000BE588 ROM
+0517E8: 64EC  extu.b r14,r4
+0517EA: C77B  mova @(0x0519D8),r0           ; -> 0x0519D8: long 0xC5480000 f32 -3200
+0517EC: FD08  fmov.s @r0,fr13
+0517EE: F5DC  fmov fr13,fr5
+0517F0: C77A  mova @(0x0519DC),r0           ; -> 0x0519DC: long 0x41C80000 f32 25
+0517F2: F708  fmov.s @r0,fr7
+0517F4: 480B  jsr @r8                       ; -> 0x0BE588
+0517F6: F47C  fmov fr7,fr4
+0517F8: F40C  fmov fr0,fr4
+0517FA: D679  mov.l @(0x0519E0),r6          ; = 0x000BE56C ROM
+0517FC: C779  mova @(0x0519E4),r0           ; -> 0x0519E4: long 0x43960000 f32 300
+0517FE: FC08  fmov.s @r0,fr12
+051800: F6CC  fmov fr12,fr6
+051802: C779  mova @(0x0519E8),r0           ; -> 0x0519E8: long 0xC2C80000 f32 -100
+051804: FF08  fmov.s @r0,fr15
+051806: 460B  jsr @r6                       ; -> 0x0BE56C
+051808: F5FC  fmov fr15,fr5
+05180A: FE0C  fmov fr0,fr14
+05180C: 64CC  extu.b r12,r4
+05180E: F5DC  fmov fr13,fr5
+051810: C772  mova @(0x0519DC),r0           ; -> 0x0519DC: long 0x41C80000 f32 25
+051812: F708  fmov.s @r0,fr7
+051814: 480B  jsr @r8                       ; -> 0x0BE588
+051816: F47C  fmov fr7,fr4
+051818: F40C  fmov fr0,fr4
+05181A: D671  mov.l @(0x0519E0),r6          ; = 0x000BE56C ROM
+05181C: F6CC  fmov fr12,fr6
+05181E: 460B  jsr @r6                       ; -> 0x0BE56C
+051820: F5FC  fmov fr15,fr5
+051822: 2DD8  tst r13,r13
+051824: DE71  mov.l @(0x0519EC),r14         ; = 0xFFFF8964 RAM
+051826: 8F02  bf/s 0x05182E
+051828: E0FC  mov #-4,r0
+05182A: A001  bra 0x051830
+05182C: FEE7  fmov.s fr14,@(r0,r14)
+05182E: FE07  fmov.s fr0,@(r0,r14)
+051830: 60BC  extu.b r11,r0
+051832: 8801  cmp/eq #1,r0
+051834: 8B09  bf 0x05184A
+051836: 84F8  mov.b @(8,r15),r0
+051838: 8801  cmp/eq #1,r0
+05183A: 8B06  bf 0x05184A
+05183C: 649C  extu.b r9,r4
+05183E: C767  mova @(0x0519DC),r0           ; -> 0x0519DC: long 0x41C80000 f32 25
+051840: F408  fmov.s @r0,fr4
+051842: 480B  jsr @r8                       ; -> 0x0BE588
+051844: F58D  fldi0 fr5
+051846: A028  bra 0x05189A
+051848: 0009  nop
+05184A: 60AC  extu.b r10,r0
+05184C: 8801  cmp/eq #1,r0
+05184E: 8B05  bf 0x05185C
+051850: D467  mov.l @(0x0519F0),r4          ; = 0x000AEC38 DESC
+051852: D268  mov.l @(0x0519F4),r2          ; = 0x000BE830 ROM
+051854: 420B  jsr @r2                       ; -> 0x0BE830
+051856: F4F8  fmov.s @r15,fr4
+051858: A01F  bra 0x05189A
+05185A: 0009  nop
+05185C: D666  mov.l @(0x0519F8),r6          ; = 0x000BE960 ROM
+05185E: E0D8  mov #-40,r0
+051860: F5E6  fmov.s @(r0,r14),fr5
+051862: E0BC  mov #-68,r0
+051864: 460B  jsr @r6                       ; -> 0x0BE960
+051866: F4E6  fmov.s @(r0,r14),fr4
+051868: F40C  fmov fr0,fr4
+05186A: D264  mov.l @(0x0519FC),r2          ; = 0x000BE970 ROM
+05186C: E0F4  mov #-12,r0
+05186E: 420B  jsr @r2                       ; -> 0x0BE970
+051870: F5E6  fmov.s @(r0,r14),fr5
+051872: E0FC  mov #-4,r0
+051874: F8E6  fmov.s @(r0,r14),fr8
+051876: F080  fadd fr8,fr0
+051878: E0D0  mov #-48,r0
+05187A: F8E6  fmov.s @(r0,r14),fr8
+05187C: F081  fsub fr8,fr0
+05187E: E0E4  mov #-28,r0
+051880: F8E6  fmov.s @(r0,r14),fr8
+051882: F081  fsub fr8,fr0
+051884: FE0C  fmov fr0,fr14
+051886: E004  mov #4,r0
+051888: F4F6  fmov.s @(r0,r15),fr4
+05188A: D25C  mov.l @(0x0519FC),r2          ; = 0x000BE970 ROM
+05188C: D65C  mov.l @(0x051A00),r6          ; = 0x000D6280 CAL
+05188E: 420B  jsr @r2                       ; -> 0x0BE970
+051890: F568  fmov.s @r6,fr5
+051892: F50C  fmov fr0,fr5
+051894: D658  mov.l @(0x0519F8),r6          ; = 0x000BE960 ROM
+051896: 460B  jsr @r6                       ; -> 0x0BE960
+051898: F4EC  fmov fr14,fr4
+05189A: E0F8  mov #-8,r0
+05189C: FE07  fmov.s fr0,@(r0,r14)
+05189E: F8E6  fmov.s @(r0,r14),fr8
+0518A0: FE8A  fmov.s fr8,@r14
+0518A2: 7F0C  add #12,r15
+0518A4: FFF9  fmov.s @r15+,fr15
+0518A6: FEF9  fmov.s @r15+,fr14
+0518A8: FDF9  fmov.s @r15+,fr13
+0518AA: FCF9  fmov.s @r15+,fr12
+0518AC: 4F26  lds.l @r15+,pr
+0518AE: 6EF6  mov.l @r15+,r14
+0518B0: 6DF6  mov.l @r15+,r13
+0518B2: 6CF6  mov.l @r15+,r12
+0518B4: 6BF6  mov.l @r15+,r11
+0518B6: 6AF6  mov.l @r15+,r10
+0518B8: 69F6  mov.l @r15+,r9
+0518BA: 000B  rts
+0518BC: 68F6  mov.l @r15+,r8
+;   pool 0x0519B0: .long 0xFFFF6350  RAM
+;   pool 0x0519B4: .long 0xFFFF5E70  RAM
+;   pool 0x0519B8: .long 0xFFFF36BA  RAM
+;   pool 0x0519BC: .long 0xFFFF36BC  RAM
+;   pool 0x0519C0: .long 0xFFFF8F13  RAM
+;   pool 0x0519C4: .long 0xFFFF5BE3  RAM
+;   pool 0x0519C8: .long 0xFFFF8F24  RAM
+;   pool 0x0519CC: .long 0xFFFF8C44  RAM
+;   pool 0x0519D0: .long 0x0005EB3E  ROM
+;   pool 0x0519D4: .long 0x000BE588  ROM
+;   pool 0x0519E0: .long 0x000BE56C  ROM
+;   pool 0x0519EC: .long 0xFFFF8964  RAM
+;   pool 0x0519F0: .long 0x000AEC38  DESC
+;   pool 0x0519F4: .long 0x000BE830  ROM
+;   pool 0x0519F8: .long 0x000BE960  ROM
+;   pool 0x0519FC: .long 0x000BE970  ROM
+;   pool 0x051A00: .long 0x000D6280  CAL
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AEC38 1D uint16 x16 data 1000..1000
+
+0x050DE2  idle speed block
+; function 0x050DE2..0x050E08  19 instructions  rom AE5L600L 20g rev 20.19c.bin
+050DE2: 4F22  sts.l pr,@-r15
+050DE4: B56B  bsr 0x0518BE
+050DE6: 0009  nop
+050DE8: B010  bsr 0x050E0C
+050DEA: 0009  nop
+050DEC: B308  bsr 0x051400
+050DEE: 0009  nop
+050DF0: B353  bsr 0x05149A
+050DF2: 0009  nop
+050DF4: B3B0  bsr 0x051558
+050DF6: 0009  nop
+050DF8: B580  bsr 0x0518FC
+050DFA: 0009  nop
+050DFC: B2DD  bsr 0x0513BA
+050DFE: 0009  nop
+050E00: B456  bsr 0x0516B0
+050E02: 0009  nop
+050E04: A4CC  bra 0x0517A0
+050E06: 4F26  lds.l @r15+,pr

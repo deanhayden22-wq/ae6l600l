@@ -1,0 +1,43 @@
+====================================================================================================================
+DOES MORE PLATE AT HALF PEDAL BRING MORE AIR?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 93 row 799, corrections item 998)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 5,213 presses. Pairs of moments from different presses at the same rpm (100) and the same quarter second after the press, air within 15 F, with the plate 4 to 12 points apart. What the load does between the two, for 5 points of plate. Uncertainty by drawing presses.
+Builds on      : items 628, 987, 995
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 799): load per 5 points of plate; if none, the mid pedal edit does little
+
+YES, BUT THE PLATE COUNTS FOR LESS THE FURTHER IT IS OPEN.
+  1. FIVE POINTS MORE PLATE GO WITH: +23 % load at 18 to 30 % plate, +14 % at 30 to 40, +4.4 % (3.6 to 5.4) at 40 to 50. Over 50 there are only 27 presses: +11 % (6 to 15), not to be relied on.
+  2. THE EDIT OF 20.19g works at 41 to 60 % plate and adds 5 to 6.5 points from 2800 to 3600 rpm: about 5 % more load and 0.8 psi, one to three seconds after the press.
+  3. WHY THERE IS ROOM: in that time the pressure is still 12 psi under the target in the middle; only 6 % of the rows are within 1 psi of it. The turbo has not caught up, and the plate is part of what the air has to pass.
+  4. HELD LONGER it is less: 10 points for 5 % (item 628, steady driving near 3000 rpm).
+  5. KNOCK: with the rates by load of item 995, 5 % more load is worth about one eighth more knock at a press. So a large rise after the flash would not come from the load alone.
+
+OBSERVED: logs. WORKED OUT: points 2 and 5.
+LIMIT: a press with more plate also has more pedal and often more intent before it; the pairs cannot take that apart. The true effect of the plate alone may be smaller.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/plate_and_air.py)
+====================================================================================================================
+    72410 rows, 5213 presses
+         plate 18 to 30: 5 points more go with +23.1 % load (+22.8 to +23.5), +2.26 psi (34047 pairs, 3940 presses)
+         plate 30 to 40: 5 points more go with +13.9 % load (+13.2 to +14.5), +1.56 psi (6700 pairs, 1875 presses)
+         plate 40 to 50: 5 points more go with +4.4 % load (+3.6 to +5.4), +0.76 psi (480 pairs, 247 presses)
+         plate 50 to 60: 5 points more go with +11.3 % load (+6.1 to +14.6), +2.06 psi (53 pairs, 27 presses)
+    A2 PASS the plate counts for less the further it is open: +23.1 % at 18 to 30, +4.4 % at 40 to 50
+    A3 PASS 1 to 3 s after the press with 41 to 56 % plate the pressure is -12.1 psi against the target, 6% of the rows within 1 psi of it
+         plate 18 to 30, 1 to 3 s after the press: load 0.94, -4.0 psi against the target, duty 75, rpm 3087 (41878)
+         plate 30 to 40, 1 to 3 s after the press: load 1.27, -10.9 psi against the target, duty 75, rpm 3046 (7624)
+         plate 40 to 50, 1 to 3 s after the press: load 1.54, -11.5 psi against the target, duty 75, rpm 3022 (1971)
+         plate 50 to 60, 1 to 3 s after the press: load 2.11, -10.7 psi against the target, duty 73, rpm 3565 (263)
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

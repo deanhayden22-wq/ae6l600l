@@ -1,0 +1,34 @@
+====================================================================================================================
+DO THE CHECKS OF BATCH 99 PASS TOGETHER, AND DO THE PAGES AGREE?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 99 row 1251, corrections item 1251)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The scripts of items 1244 to 1250 and the page checks run together; docs/knock.md and docs/findings-for-the-tune.md brought up to item 1250.
+Builds on      : items 1244 to 1250
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1251): one line that says what was run and passed
+
+YES, WITH ONE RESERVE. 9 scripts pass (list under OBSERVED). The control of item 1250 failed; its script prints that and its result is given as "cannot be told".
+The pages now say what all knock costs together (0.022 degrees), that the knock after gear changes was mostly the cam map of 20.18, and that the edit 0x0D29C4 is seen in the logs.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/run_checks.py)
+====================================================================================================================
+    PASS  shift_knock_no_rise.py: 42 s, ALL PASS 2
+    PASS  knock_by_rpm_and_cost.py: 27 s, ALL PASS 3
+    PASS  knock_by_place.py: 17 s, ALL PASS 2
+    PASS  old_points_rest.py: 1 s, ALL PASS 2
+    PASS  lean_rise_by_tune.py: 41 s, ALL PASS 1
+    PASS  results_page_2.py: 0 s, ALL PASS 3
+    PASS  year_in_the_logs.py: 0 s, ALL PASS 4
+    PASS  pages_found.py: 0 s, ALL PASS 3
+    PASS  window_b_in_logs.py: 165 s, ALL PASS 2
+    ALL PASS 9
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

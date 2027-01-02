@@ -1,0 +1,36 @@
+====================================================================================================================
+DO THE CAM AND TUNE RESULTS HOLD AT EQUAL SECONDS AFTER THE PRESS?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 95 row 1213, corrections item 1213)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Knock events of each tune compared inside boxes of seconds after the pedal press, rpm and load (load 1.0 to 3.5, 1800 to 5000 rpm). The same once more without the seconds, to see what they change.
+Builds on      : items 931, 968, 974, 981, 1205, 1212
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1213): whether the cam edit of 20.18a is still shown to have cut knock
+
+YES. THE TIME AFTER THE PRESS CHANGES NO RESULT BETWEEN TUNES.
+  1. 20.18 knocks 3.2 times as often as 20.18a to 20.19b (range 2.0 to 4.9, 38 against 45 events). Without the seconds it was 3.0. 20.18 and 20.18a differ only in the cam maps (item 968).
+  2. It holds both in the first 2.5 s after a press (2.9) and later (3.6).
+  3. 20.19c against 20.18a to b: 0.9 (0.3 to 1.5). 20.19e and f: 0.8 (0.4 to 1.3). Neither can be told from equal.
+The reason: every tune was driven with about the same share of presses, so leaving the seconds out did no harm.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/equal_seconds.py)
+====================================================================================================================
+         20.18 against 20.18a to b: x 3.23 (1.98 to 4.86), 38 against 45 events; without the seconds x 3.03
+            first 2.5 s: x 2.88 (1.37 to 7.82), 16 against 11 events; without the seconds x 3.03
+            later: x 3.55 (1.16 to 6.35), 22 against 34 events; without the seconds x 3.50
+         20.19c against 20.18a to b: x 0.90 (0.32 to 1.45), 17 against 48 events; without the seconds x 0.92
+         20.19e, f against 20.18a to b: x 0.76 (0.41 to 1.34), 20 against 46 events; without the seconds x 0.69
+         20.19e, f against 20.19c: x 0.87 (0.38 to 2.39), 17 against 16 events; without the seconds x 0.81
+         20.17 against 20.18: x 0.97 (0.42 to 2.66), 9 against 36 events; without the seconds x 0.97
+    Q1 PASS 20.18 knocks x 3.2 as often (2.0 to 4.9)
+    ALL PASS 1
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

@@ -1,0 +1,37 @@
+====================================================================================================================
+HAS THE WIDEBAND DRIFTED?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 91 row 783, corrections item 983)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : In a fuel cut of over 2 s the exhaust is plain air, the same gas every time. About 3,000 such cuts from May to December show what the sensor reads in it. The other end is its reading where the front sensor says 14.7 in closed loop.
+Builds on      : items 571, 935, 959
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 783): how far can a mixture of December be compared with one of May?
+
+FULLY. THE WIDEBAND READS THE SAME ALL YEAR.
+  1. IN AIR: 19.86 in May, 19.90 from June to August, 19.94 in November, 19.90 in December. Road speed and air temperature do not move it either.
+  2. AS FAST AS BEFORE: half way to air 0.32 to 0.36 s after the cut in every month (the way through the exhaust is in it).
+  3. AT 14.7 OF THE FRONT SENSOR: 14.64 in May, 14.72 to 14.80 after. 0.16 AFR at most, and two sensors share it.
+  4. SO a change of over about 0.15 AFR (1 %) between months is real and not the sensor. The change of the trims over the year (item 959) is not a sensor drift.
+
+LIMIT: the reading in air may be a stop of the gauge, as real air would read higher than 20. A small drift of the lean end could hide behind such a stop. The reading at 14.7 has no stop, and it stays too. The rich end at 11 AFR has no fixed point in the logs; it was not tested.
+ALSO: the front sensor reads exactly 20.33 in air, which is the end of its table and says nothing.
+OBSERVED: logs.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/wideband_drift.py)
+====================================================================================================================
+    D1 PASS in air, wideband (front sensor) by month: 5 19.86 [19.78 to 20.20] (20.33; 1122), 6 19.90 [19.82 to 20.20] (20.33; 67), 7 19.90 [19.82 to 20.28] (20.33; 882), 8 19.90 [19.82 to 20.32] (20.33; 490), 11 19.94 [19.82 to 20.34] (20.33; 160), 12 19.90 [19.82 to 20.24] (20.33; 310)
+    D2 PASS mph 23: 19.90, 41: 19.90, 70: 19.86; air F 68: 19.88, 82: 19.86, 95: 19.90
+    D3 PASS half way after, s: 5 0.32, 6 0.36, 7 0.32, 8 0.32, 11 0.36, 12 0.32
+    D4 PASS wideband where the front sensor reads 14.7: 5 14.64 (1937), 6 14.72 (260), 7 14.72 (2113), 8 14.80 (1846), 11 14.76 (540), 12 14.72 (1194)
+    D5 PASS change since the first month, in air and at 14.7: 5 +0.00 +0.00, 6 +0.04 +0.08, 7 +0.04 +0.08, 8 +0.04 +0.16, 11 +0.08 +0.12, 12 +0.04 +0.08
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

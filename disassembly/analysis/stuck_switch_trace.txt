@@ -1,0 +1,93 @@
+====================================================================================================================
+A NEUTRAL, CLUTCH OR BRAKE SWITCH THAT STICKS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 72 row 529, corrections item 724)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/stuck_switch.py (40 runs; a list, no pass/fail checks)
+Builds on      : items 216, 217, 224, 226, 330
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 529): what would the driver notice, and what would a log show?
+
+SHORT ANSWER: almost nothing in normal driving, and nothing at full pedal. A neutral switch stuck at "neutral" closes the plate by 4 to 6 points at part pedal and after a lift. A clutch switch stuck at "pressed" takes 1 point of plate after a lift. Brake and stop light change nothing.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Each switch byte held at the wrong value in 20.19e: steady cruise, full pedal, press, lift with rpm falling, lift with rpm jumping up, pedal back, and idle with the engine model.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+    cruise 2600 rpm, all right: timing 27.599, fuel factor 1.013, plate 20.856, duty 75, boost target mm 189.176, torque request 227.253, pulse us 2968.5, idle target rpm 800, load 0.483, channels cut 0
+       neutral wrong: plate -3.77
+       clutch wrong: no difference
+       brake wrong: no difference
+       stop light wrong: no difference
+
+    full pedal 4000 rpm, all right: timing 13.289, fuel factor 1.279, plate 86, duty 67.503, boost target mm 946, torque request 350, pulse us 15855.8, idle target rpm 800, load 2.625, channels cut 0
+       neutral wrong: no difference
+       clutch wrong: no difference
+       brake wrong: no difference
+       stop light wrong: no difference
+
+    press, all right: timing 13.318, fuel factor 1.347, plate 86, duty 63.968, boost target mm 946, torque request 350, pulse us 16696.8, idle target rpm 800, load 2.625, channels cut 0
+       neutral wrong: no difference
+       clutch wrong: no difference
+       brake wrong: no difference
+       stop light wrong: no difference
+
+    lift, rpm jumps up 400 as with the clutch down, all right: timing 20.778, fuel factor 1.011, plate 7.656, duty 0, boost target mm -440.275, torque request 14.5, pulse us 0, idle target rpm 800, load 0.143, channels cut 0
+       neutral wrong: plate -5.89, boost target mm -36.23, torque request -14.5
+       clutch wrong: timing -7.38, plate -1, boost target mm -36.23, torque request -14.5
+       brake wrong: no difference
+       stop light wrong: no difference
+
+    lift in gear, rpm falling, all right: timing 20.881, fuel factor 1.005, plate 6.473, duty 0, boost target mm -464.028, torque request 15.684, pulse us 1063.75, idle target rpm 800, load 0.181, channels cut 0
+       neutral wrong: plate -4.68, boost target mm -37.97, torque request -15.68, pulse us -1063.75
+       clutch wrong: plate -1.07, boost target mm -37.97, torque request -15.68
+       brake wrong: no difference
+       stop light wrong: no difference
+
+    lift, 3 s later, all right: timing 20.078, fuel factor 1.011, plate 6.66, duty 0, boost target mm -476.5, torque request 0, pulse us 0, idle target rpm 800, load 0.14, channels cut 0
+       neutral wrong: plate -4.97
+       clutch wrong: no difference
+       brake wrong: no difference
+       stop light wrong: no difference
+
+    pedal back after a lift, all right: timing 25.68, fuel factor 1.013, plate 20.856, duty 75, boost target mm 189.176, torque request 227.253, pulse us 2327.5, idle target rpm 800, load 0.469, channels cut 0
+       neutral wrong: plate -3.77
+       clutch wrong: no difference
+       brake wrong: no difference
+       stop light wrong: no difference
+
+    idle, all right: timing 11.992, fuel factor 1.03, plate 1.73, duty 0, boost target mm -469.89, torque request 0, pulse us 1343.25, idle target rpm 800, load 0.277, channels cut 0, rpm 802 (796 to 802)
+       neutral wrong: no difference
+       clutch wrong: no difference
+       brake wrong: no difference
+       stop light wrong: no difference
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, neutral: plate 17.1 in place of 20.9 at a light cruise pedal, 1.8 in place of 6.5 half a second after a lift in gear. The fuel is already off then, with the right value not yet.
+- OBSERVED, clutch, lift in gear with falling rpm: plate 1.1 points less, timing the same. Only when rpm goes up with the pedal closed are 7.4 degrees taken out, which is the normal pull of item 226.
+- OBSERVED, full pedal and press: no difference from any switch.
+- OBSERVED, idle: no difference within 20 s, 802 rpm with every switch.
+- FROM EARLIER ITEMS: a stuck neutral switch sets P0851 or P0852 after three trips (item 330). Cruise control needs brake and clutch right (items 145, 217).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Codes of a stuck clutch or brake switch were not looked for.
+- Starting was not run.
+- A slow drive, as in traffic, was not run.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

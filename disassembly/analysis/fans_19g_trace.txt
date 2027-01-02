@@ -1,0 +1,39 @@
+====================================================================================================================
+WILL THE RADIATOR FANS OF 20.19G EVER SHUT OFF AT A WARM IDLE?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 92 row 790, corrections item 988)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 20.19g starts the first fan at 197.6 F and stops it at 190.4 (20.19c to f: 203.0 and 195.8). No fan is logged, but standing still the coolant turns down when the fan starts. The fall by temperature in the logs of 20.19 to 20.19f says whether it gets to 190.4.
+Builds on      : items 236, 487, 946, 980
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 790): does the coolant come down to 190 F, or do they run until the key is off?
+
+YES, THEY SHUT OFF, AFTER ABOUT HALF A MINUTE.
+  1. HOW FAST IT FALLS WITH THE FAN ON: 21.6 F a minute at 203, 12 at 196, 10.8 at 190, 4.9 at 187.
+  2. WHERE THE FALL WOULD STOP: 181 F, which is where the thermostat holds the coolant on the move (180). The new limit of 190.4 lies 9 degrees above that.
+  3. SEEN, NOT ONLY WORKED OUT: 25 falls below 192 F were logged while standing.
+  4. ONE ROUND: now 0.4 minutes on and 0.6 off; with 20.19g 0.6 on and 0.6 off. The fans run about half of a warm standstill in place of two fifths, and start more often there as the limit is reached sooner.
+  5. HOT INTAKE AIR (100 F and more) takes little off: 13.5 against 15.4 F a minute at 196 (5 falls only in cool air).
+
+OBSERVED: logs. WORKED OUT: the rounds with the new limits.
+NOT KNOWN: whether the falls below 192 F had the A/C on, which starts the fans by itself (item 236); the A/C is not logged. Very hot days over about 105 F of outside air are not in the logs.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/fans_19g.py)
+====================================================================================================================
+    Q4 PASS standing over 3 min: coolant 163 to 203 F (middle 180), lowest 162; over 40 mph 176 to 187 (middle 180)
+         standing, F a minute, falling: 205: 13.5 (23), 203: 21.6 (27), 201: 21.6 (28), 199: 18.0 (26), 198: 13.5 (25), 196: 12.0 (22), 190: 10.8 (7), 189: 8.4 (6), 187: 4.9 (5)
+         rising: 183: 9.0 (5), 185: 7.8 (8), 187: 8.4 (12), 189: 8.3 (15), 190: 6.7 (9), 192: 10.8 (11), 194: 9.8 (32), 196: 15.4 (32), 198: 12.0 (30), 199: 13.5 (31), 201: 10.8 (29), 203: 10.3 (24)
+    Q3 PASS the fall gets slower by 0.97 F a minute for each degree and would stop at 181 F; 25 falls below 192 F were seen standing
+    Q2 PASS fall at 199 to 194 F: intake air under 100 F 15.4 F a minute (5), 100 and more 13.5 (42)
+    Q5 PASS one round: now on 0.4 min, off 0.6 min; with 20.19g on 0.6 min, off 0.6 min; share of the time on 40% and 49%
+    Q1 PASS standing and warm the coolant is over 197.6 F in 14% of the time after 3 min, over 203 in 1.1%
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

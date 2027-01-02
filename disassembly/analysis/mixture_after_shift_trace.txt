@@ -1,0 +1,50 @@
+====================================================================================================================
+HOW GOOD IS THE MIXTURE IN THE FIRST SECOND AFTER A GEAR CHANGE?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 88 row 767, corrections item 967)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 1252 warm gear changes, timed from the moment the pedal is pressed again. The wideband, read 0.16 s later, was set against what was asked for (FFB in open loop, 14.7 in closed loop).
+Builds on      : items 220, 571, 917, 918, 927
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 767): is the engine lean when the load comes back after a shift?
+
+NOT SINCE JULY, in the middle. SOME SHIFTS STILL ARE.
+  1. NEARLY EVERY SHIFT CUTS THE FUEL (1250 of 1252), so the pipe is full of air when the pedal goes down. The wideband reads 24 % lean at once and 10 % at 0.2 s: old air, not the engine. Nothing can be said about the first 0.35 s.
+  2. FROM 0.4 S ON the mixture is within 3 % of what was asked, at any pressure.
+  3. BY TUNE, 0.4 to 1 s, over 14 psi: May and June 3.5 % lean; July 1.3 % rich; 8-4 to 8-22 0.8 % rich; since November 0.7 % rich.
+  4. SHIFTS THAT GO 5 % LEAN for 0.1 s or more under load: May and June 67 of 104, July 41 of 178, 8-4 to 8-22 8 of 61, since November 10 of 43. The leanest tenth is 4 to 6 % lean. In steady driving the leanest tenth is 4.4 % lean as well, so most of that is the usual scatter.
+  5. So mixture does not explain the knock after shifts of 20.18 (item 968 does).
+
+WHAT FOLLOWS: no case for more fuel after shifts.
+OBSERVED: logs. NOT SETTLED: the first 0.35 s; a wideband in the exhaust cannot see it.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/mixture_after_shift.py)
+====================================================================================================================
+       wideband against asked, % lean (+), middle and in brackets the leanest tenth, by time after the press
+         all (1252 shifts): 0.0 s +24 (+57), 0.2 s +10 (+31), 0.4 s +1 (+13), 0.6 s -2 (+7), 0.8 s -2 (+5), 1.0 s -3 (+4), 1.2 s -2 (+4)
+         all, rows over 14 psi (1252 shifts): 0.0 s +24 (+66), 0.2 s +4 (+19), 0.4 s +1 (+9), 0.6 s +0 (+7), 0.8 s -0 (+7), 1.0 s -0 (+6), 1.2 s -1 (+6)
+    X1 PASS 1252 shifts
+         with a fuel cut (1250 shifts): 0.0 s +24 (+57), 0.2 s +10 (+31), 0.4 s +1 (+13), 0.6 s -2 (+7), 0.8 s -2 (+5), 1.0 s -3 (+4), 1.2 s -2 (+4)
+         no fuel cut (2 shifts):
+    X2 PASS 1250 shifts with a fuel cut
+         peak 10 to 14 psi (497 shifts): 0.0 s +39 (+67), 0.2 s +13 (+30), 0.4 s +1 (+13), 0.6 s -3 (+6), 0.8 s -3 (+4), 1.0 s -3 (+3), 1.2 s -2 (+4)
+         14 to 20 (439 shifts): 0.0 s +27 (+66), 0.2 s +5 (+22), 0.4 s +1 (+9), 0.6 s +0 (+7), 0.8 s -0 (+7), 1.0 s -1 (+6), 1.2 s -1 (+6)
+         over 20 (91 shifts): 0.2 s -0 (+7), 0.4 s -0 (+7), 0.6 s -0 (+6), 0.8 s -0 (+5), 1.0 s -0 (+6), 1.2 s -1 (+5)
+    X3 PASS from 0.4 s on the middle is within 4 % of what was asked
+         May, June (354 shifts): 0.0 s +37 (+73), 0.2 s +10 (+26), 0.4 s +5 (+11), 0.6 s +3 (+9), 0.8 s +2 (+9), 1.0 s +2 (+8), 1.2 s +1 (+8)
+         July to 8-2 (512 shifts): 0.0 s +22 (+60), 0.2 s +2 (+17), 0.4 s -1 (+7), 0.6 s -1 (+6), 0.8 s -1 (+6), 1.0 s -2 (+5), 1.2 s -2 (+5)
+         8-4 to 8-22 (180 shifts): 0.0 s +19 (+60), 0.2 s +1 (+10), 0.4 s -1 (+5), 0.6 s -1 (+4), 0.8 s -1 (+5), 1.0 s -2 (+4), 1.2 s -1 (+3)
+         November on (183 shifts): 0.0 s +20 (+69), 0.2 s +2 (+12), 0.4 s -0 (+6), 0.6 s -1 (+5), 0.8 s -1 (+4), 1.0 s -1 (+5), 1.2 s -1 (+4)
+    X4 PASS from 0.4 to 1 s over 14 psi: May, June +3.5 %, July to 8-2 -1.3 %, 8-4 to 8-22 -0.8 %, November on -0.7 %
+    X5 PASS shifts that go 5 % lean under load: May, June 67 of 104, July to 8-2 41 of 178, 8-4 to 8-22 8 of 61, November on 10 of 43
+    X6 PASS control, steady driving: -0.5 (+4.4) %, 41164 rows
+    ALL PASS 6
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

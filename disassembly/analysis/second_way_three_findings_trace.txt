@@ -1,0 +1,64 @@
+====================================================================================================================
+THREE FINDINGS WORKED OUT A SECOND WAY
+====================================================================================================================
+Date           : 2027-01-02 (Batch 93 row 921, corrections item 1122)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.18 to 20.19f as logged; the newest file named 20.19g (fb8cf11) for the changed cells
+Method         : The same car logs (98 raw logger files, 33.6 hours, 20.18 to 20.19f) read with new code and rules of my own. The results of items 981, 986 and 987 were known to me, their scripts were not read before my first count. After that count I read the script of item 981 and added the 1.5 s window and the length of the runs; say so when quoting those two.
+Builds on      : items 981, 986, 987 and 968 (lane3 line), 1109
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 921): does other code on the same logs give the same numbers?
+
+CAM CELLS OF 20.18a (item 981: 10 of 83 against 1 of 101, chance 0.03 %)
+   Mine: 7 of 60 (11.7 %) against 4 of 97 (4.1 %).  Chance alone gives that in 7 %, so the count by itself proves little.
+   The size says more: with 20.18 five of the seven were runs of 3 to 6 steps (4 to 8 degrees), with 20.18a all four were one single step.  Chance gives that in 0.7 %.
+   The difference to item 981: I look 3 s after the press, item 981 1.5 s after the pedal closed.  In 1.5 s after the press it is 5 of 54 against 2 of 93.
+   Since then: 20.19 to 20.19c 0 of 166, 20.19e 1 of 55, 20.19f 0 of 6.
+   So: less cam there ended the long knocks.  Single small steps still happen now and then.
+
+ADDED TIMING OF 20.19g (item 986: 3.3 minutes, no knock; 24 s at the new timing)
+   Mine: 2.3 minutes where the new map is at least 0.2 deg higher, no knock.  9 s at the new timing or more (3 s without allowing for the coolant and air terms).
+   My zone is only the changed cells, item 986 took a wider block.  Same answer: too little data to call it safe; the test drive is needed.
+
+MID PEDAL OF 20.19g (item 987: 14 s an hour, 148 knocks an hour against 32)
+   Mine: 22 s an hour, 17 events in 650 s = 94 an hour, against 15 an hour in other driving under load.  Six times as many, item 987 had five times.
+   The rates depend on where the zone ends; the ratio does not.  This stays the first place to look after the flash.
+
+LIMITS.  The same logs, so a fault in the logs would be in both.  A knock step is what the ECU took for knock, not proof of knock.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/second_way_three_findings.py)
+====================================================================================================================
+    98 logger files, 33.6 hours: 20.18 8, 20.18a 23, 20.19 3, 20.19b 3, 20.19c 34, 20.19e 23, 20.19f 4
+    one row is 0.040 s (median of the first file)
+    
+    S1 gear changes through the cells
+       20.18     60 changes,   7 knocked (11.7 %), in 3 of 7 files
+       20.18a    97 changes,   4 knocked (4.1 %), in 3 of 22 files
+       20.19     17 changes,   0 knocked (0.0 %), in 0 of 2 files
+       20.19b    11 changes,   0 knocked (0.0 %), in 0 of 3 files
+       20.19c   138 changes,   0 knocked (0.0 %), in 0 of 30 files
+       20.19e    55 changes,   1 knocked (1.8 %), in 1 of 17 files
+       20.19f     6 changes,   0 knocked (0.0 %), in 0 of 2 files
+       chance of 7 or more of the 11 knocks falling on 20.18 if both tunes were alike: 0.0717
+       longest run of steps in one knocked change: 20.18 [6, 4, 4, 3, 3, 1, 1], 20.18a [1, 1, 1, 1], 20.19e [2]
+       within 1.5 s of the press: 20.18 5 of 54, two steps or more 5, 20.18a 2 of 93, two steps or more 0
+       within 3.0 s of the press: 20.18 7 of 60, two steps or more 5, 20.18a 4 of 97, two steps or more 0
+       chance of all 5 with two steps or more falling on 20.18: 0.0073
+    
+    base timing: 10 cells raised or lowered, rpm 4000 to 5200, x 1.44 to 1.90, by 0.35 to 1.05
+    
+    pedal: 31 cells raised or lowered, rpm 2800 to 4800, x 37.00 to 71.40, by 0.70 to 10.20
+    
+    throttle: 16 cells raised or lowered, rpm 2400 to 4000, x 0.78 to 0.99, by 0.64 to 7.61
+       20.19e against 20.19f in these cells: largest difference 0.00
+    
+    S2 rows where the new base timing is at least 0.2 deg higher
+       2.3 minutes in 33.6 hours (20.18 15 s, 20.18a 32 s, 20.19 9 s, 20.19b 2 s, 20.19c 48 s, 20.19e 24 s, 20.19f 8 s); knock events in them: 0; seconds at the new timing or more: 3
+       the coolant and air terms take a middle -0.58 deg there (20.19e and f against their own map); with that allowed for, seconds at the new timing or more: 9
+    
+    S3 rows where the new file asks for more torque or plate at mid pedal (2 points of plate or more), tunes from 20.18a on
+       in them: 650 s in 29.1 hours = 22 s an hour; 17 events in 14 of 90 files = 94 an hour; other driving under load: 22379 s, 91 events = 15 an hour

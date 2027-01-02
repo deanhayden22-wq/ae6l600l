@@ -1,0 +1,85 @@
+====================================================================================================================
+DOES THE THERMOSTAT HOLD?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 85 row 746, corrections item 946)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Coolant is read from the logs (ECT). For 25 starts under 72 F the ROM's own thermostat test (0x08E4F4, code P0128, item 352) was run on the logged coolant, rpm, speed and load, at most 20 minutes of each drive. Four starts were run again with the coolant held at 158 F at most, as with a thermostat stuck open. Takes about six minutes on a busy computer.
+Builds on      : items 352, 390
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 746): how fast does it warm up, which temperature does it hold in summer and winter, and how close is that to the limits of the warm-up code?
+
+IT HOLDS, and code P0128 is far away.
+  1. ON THE HIGHWAY (over 60 mph): 178 to 185 F in the middle in every month, 176 at the low end in winter with 25 F air. May 181, July 178, December 178.
+  2. HIGHEST: 208 F driving, 205 standing. No overheating.
+  3. WARM-UP to 160 F: 2.2 to 8.7 minutes of driving, 4.6 in the middle. One start took 19.6 (12-31 log0002, 45 F).
+  4. THE CODE: it comes when the coolant averages more than 11.1 C (20 F) under the ECU's estimate. In the real drives it was at most 3.9 C under at any moment. All 22 starts that reached a verdict passed; 3 were not judged in the time looked at.
+  5. THE TEST WORKS: with the coolant held at 158 F the code is set in 3 of 4 starts; the fourth log ends too early.
+
+MEANING: nothing to do. A colder thermostat (160 F) would sit near the limit of 75 C from item 352: do not fit one with this code active.
+OBSERVED: logs, and the ROM code run on them. INFERRED: the ECU's load from airflow, the start values of the test (outside air = lowest intake air).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/thermostat_in_logs.py)
+====================================================================================================================
+       month: coolant F on the highway, 5 %, middle, 95 %; coldest intake air; highest coolant in any 30 s
+          5: 178 181 185   54   207   (664)
+          6: 181 185 185   86   198   (41)
+          7: 178 181 189   70   208   (1284)
+          8: 178 181 192   81   205   (79)
+         11: 176 178 180   46   203   (83)
+         12: 176 178 180   25   205   (960)
+    T1 PASS middle 178 to 185 F in all months
+    T2 PASS highest 208 F, standing 205 F
+       starts: log, coolant F, intake air F, min to 160 F, verdict, after s, closest: model over coolant C
+         12-31 20.19f/log0001.csv             27   30    0.0  not judged   142   3.2
+         12-9 20.19e/log0008.csv              36   34    8.7  ok           731   3.1
+         12-9 20.19e/log0010.csv              37   36    7.2  ok           515   3.4
+         11-28 20.19e/log0004.csv             41   41    5.5  ok           444   3.0
+         11-24 20.19e/log0001.csv             43   39    7.1  ok           596   3.0
+         11-28 20.19e/log0001.csv             43   41    7.3  ok           812   2.6
+         12-9 20.19e/log0009.csv              43   41    4.4  ok           343   2.2
+         12-31 20.19f/log0002.csv             45   34   19.6  not judged  1200   3.9
+         12-9 20.19e/log0011.csv              45   43    4.3  ok           334   2.3
+         12-9 20.19e/log0004.csv              59   63    6.4  ok           935   1.5
+         6-3 20.17/log0001.csv                59   57    3.1  ok           749   2.7
+         7-17 20.18a/log0001.csv              63   61    6.2  ok           634   1.4
+         7-26 20.19b/log0001.csv              63   66    6.1  ok           892   2.0
+         12-31 20.19f/log0004.csv             64   41    3.5  ok           271   3.4
+         7-12 20.18/log0008.csv               64   68    3.2  ok           294   1.2
+         8-22 20.19c/log0001.csv              64   70    4.2  ok           333   1.3
+         8-4 20.19c/log0005.csv               64   63    6.0  ok           733   1.8
+         6-5 20.17a/log0001.csv               66   64    6.1  ok           656   2.3
+         8-2 20.19c/log0001.csv               66   64    4.9  ok           392   1.6
+         7-29 20.19c/log0001.csv              68   72    5.9  ok           926   1.6
+         8-14 weekend 20.19c/log0003.csv      68   68    5.4  ok           438   2.3
+         8-2 20.19c/log0005.csv               68   68    5.8  not judged  1200   2.2
+         7-12 20.18/log0005.csv               70  106    3.2  ok           256   1.9
+         7-16 20.18a/log0001.csv              72   68    5.4  ok           426   1.9
+         8-2 20.19c/log0008.csv               72  138    4.7  ok           335   1.7
+         8-4 20.19c/log0001.csv               73   73    3.5  not run        0 -99.0
+         12-9 20.19e/log0006.csv              79   59    3.1  not run        0 -99.0
+         7-15 20.18a/log0001.csv              79   79    4.9  not run        0 -99.0
+         7-19 20.19/log0012.csv               79   77    5.0  not run        0 -99.0
+         7-16 20.18a/log0002.csv              84   81    3.1  not run        0 -99.0
+         7-15 20.18a/log0003.csv              88   88    2.6  not run        0 -99.0
+         12-9 20.19e/log0002.csv              93   70    3.0  not run        0 -99.0
+         8-4 20.19c/log0002.csv               93   84    0.0  not run        0 -99.0
+         7-17 20.18a/log0002.csv              95   86    2.6  not run        0 -99.0
+         8-4 2 20.19c/log0001.csv             95  104    3.6  not run        0 -99.0
+         12-9 20.19e/log0007.csv              97   66    2.6  not run        0 -99.0
+         8-4 20.19c/log0006.csv               97   90    2.5  not run        0 -99.0
+         8-14 weekend 20.19c/log0009.csv     100   88    3.1  not run        0 -99.0
+         8-4 20.19c/log0004.csv              100   90    2.3  not run        0 -99.0
+         7-19 20.19/log0014.csv              102   91    2.2  not run        0 -99.0
+    T3 PASS 38 starts: 2.2 to 19.6 min to 160 F, middle 4.6
+    T4 PASS 22 of 40 starts judged: Counter({'ok': 22, 'not run': 15, 'not judged': 3})
+    T5 PASS coolant held at 158 F: Counter({'SET': 3, 'not judged': 1})
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

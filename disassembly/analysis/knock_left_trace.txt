@@ -1,0 +1,52 @@
+====================================================================================================================
+WHAT KNOCK IS LEFT SINCE 20.18A?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 89 row 774, corrections item 974)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Every knock event (FBKC leaves 0 by a step) of 20.18a to 20.19f was given one place: after a gear change, full load, highway, pull-away, other. Time at each place was counted the same way. Under load 0.95 to 1.0 the ECU takes no FBKC step ("Feedback Correction Minimum Load"), so light load says nothing.
+Builds on      : items 533, 588, 589, 593, 962, 968
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 774): where do the remaining knocks come from?
+
+FROM THE HIGHWAY, ONE STEP AT A TIME, SPREAD LIKE CHANCE.
+  1. 124 EVENTS in 5.7 hours where FBKC can act. 110 are one step of 1.4 degrees; the deepest is 4.2.
+  2. BY PLACE (events, an hour there): highway in 5th over 55 mph 69 (17.5); after a gear change 26 (60); pull-away under 30 mph 19 (48); full load 3 (58, in 3 minutes only); other 7 (8).
+  3. HIGHWAY: one event about every 3.4 minutes at load 0.85 and more. More with load: 9 an hour from 0.85 to 1.0 (partly because the ECU acts only from 0.95 on), 23 from 1.0, 36 from 1.25. The same at 2400 to 3600 rpm.
+  4. NO PATTERN IN TIME: 13 full pieces of ten minutes have 0 to 5 events, spread as chance would do it (0.92; chance 0.42 to 1.51). No bad road, tank or hour stands out.
+  5. AIR: 9 an hour under 60 F, 17 from 60 to 80, 25 over 80 F. But the warm days were 20.18a and 20.19 (27 and 19 an hour), the cold ones 20.19e (10). Heat and tune cannot be told apart here.
+
+WHAT FOLLOWS: what is left is single steps at highway load, which cost 1.4 degrees for 2 to 4 seconds. To lower it the cells are 2400 to 3600 rpm, load 1.0 to 1.5 (items 588 and 593 look at them). Single steps may also be noise of the sensor (item 609).
+OBSERVED: logs. NOT SETTLED: real knock or noise. 20.19f has no events, but only minutes at these loads.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/knock_left.py)
+====================================================================================================================
+       place: events, hours, events an hour
+         after a gear change   26   0.43 h   60.5
+         full load              3   0.05 h   58.3
+         highway               69   3.94 h   17.5
+         pull-away             19   0.40 h   47.9
+         no FBKC there          0  11.70 h    0.0
+         other                  7   0.84 h    8.3
+    K1 PASS 124 events in 5.7 hours where FBKC can act; 69 on the highway
+         20.18a  after a gear change 9 (76.0 an hour), full load 0 (0.0 an hour), highway 31 (27.1 an hour), pull-away 5 (54.8 an hour), no FBKC there 0 (0.0 an hour), other 1 (4.9 an hour)
+         20.19   after a gear change 2 (58.4 an hour), highway 17 (19.3 an hour), pull-away 3 (178.7 an hour), no FBKC there 0 (0.0 an hour), other 1 (32.3 an hour)
+         20.19b  highway 0 (0.0 an hour), no FBKC there 0 (0.0 an hour)
+         20.19c  after a gear change 7 (40.3 an hour), highway 8 (17.0 an hour), pull-away 5 (27.9 an hour), no FBKC there 0 (0.0 an hour), other 3 (8.1 an hour)
+         20.19e  after a gear change 7 (89.3 an hour), highway 13 (10.4 an hour), pull-away 5 (54.8 an hour), no FBKC there 0 (0.0 an hour), other 2 (11.3 an hour)
+         20.19f  highway 0 (0.0 an hour), no FBKC there 0 (0.0 an hour), other 0 (0.0 an hour)
+    K2 PASS by tune, above
+    K3 PASS 110 of 124 are one step of 1.4, 14 go deeper (deepest -4.2)
+    K4 PASS 13 full pieces of 10 minutes, 2.92 events each: 2 have none, the most is 5; spread 0.92 of chance (chance itself gives 0.42 to 1.51)
+    K5 PASS events an hour on the highway by load from: 0.75 9.2 (20), 1 22.9 (28), 1.25 36.0 (15);  rpm from: 2100 10.0 (3), 2400 18.5 (5), 2700 20.0 (12), 3000 18.7 (24), 3300 18.5 (22), 3600 10.3 (3)
+    K6 PASS intake air from, F: 20 9.0 (3), 40 8.7 (8), 60 16.8 (17), 80 24.9 (41)
+    K7 PASS control, dealt by time alone: after a gear change 2, full load 1, highway 29, pull-away 4, no FBKC there 78, other 10
+    ALL PASS 7
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

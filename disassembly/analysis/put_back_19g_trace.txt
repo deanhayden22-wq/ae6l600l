@@ -1,0 +1,121 @@
+====================================================================================================================
+ONE PAGE FOR THE FIRST DRIVES WITH 20.19G
+====================================================================================================================
+Date           : 2027-01-02 (Batch 93 row 797, corrections item 996)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The newest 20.19g (commit fb8cf11) against 20.19f, cell by cell, sorted into its eight edits; then the findings of items 980 to 998 put in the order of use.
+Builds on      : items 980 to 998
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 797): what to drive, what to read, and which cells to put back for each result?
+
+THE PAGE IS docs/first-drives-20.19g.md.
+  1. EACH EDIT CAN GO BACK ALONE: the eight edits (the two throttle sets count as one) share no byte, and all of them put back give 20.19f byte for byte but for the checksum table.
+  2. THE ORDER IF KNOCK RISES AFTER A PRESS: throttle first, then the tip-in pull (items 987, 990). Time in the log cannot tell them apart (item 994).
+  3. FOR THE ADDED TIMING: two falls of FLKC by 1.0 in its zone (items 632, 643).
+  4. TWO EDITS HAVE NO TABLE IN ECUFLASH: the tip-in pull (0x0D2C9C, 0x0D2CA4) and the fuel after a cut (0x0CC410 to 0x0CC41C). They need a raw edit.
+
+OBSERVED: bins. The limits for putting something back are forecasts from older logs.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/put_back_19g.py)
+====================================================================================================================
+    B1 PASS 374 bytes differ, 358 in the edits listed, 16 left, all in the checksum table at 0x0FFB80 and after
+    B2 PASS no byte belongs to two edits
+    added timing: Base Timing Primary Cruise (and 3 more with the same values), 10 cells
+           4000 x 1.67: 16.21 -> 15.51
+           4000 x 1.9: 14.10 -> 13.75
+           4400 x 1.44: 16.91 -> 16.56
+           4400 x 1.67: 16.91 -> 15.86
+           4400 x 1.9: 15.16 -> 14.45
+           4800 x 1.44: 17.62 -> 17.27
+           4800 x 1.67: 17.62 -> 16.56
+           4800 x 1.9: 15.86 -> 15.16
+           5200 x 1.67: 17.62 -> 17.27
+           5200 x 1.9: 16.21 -> 15.86
+    more throttle, torque asked for: Requested Torque (Accelerator Pedal) SI-DRIVE Sport (and 2 more with the same values), 31 cells
+           2800 x 37: 301.80 -> 298.00
+           2800 x 44: 313.00 -> 308.00
+           2800 x 52: 317.20 -> 312.50
+           2800 x 58: 318.80 -> 315.00
+           2800 x 64.3: 320.40 -> 317.70
+           3200 x 37: 302.90 -> 297.00
+           3200 x 44: 316.40 -> 307.00
+           3200 x 52: 319.20 -> 311.50
+           3200 x 58: 321.70 -> 316.00
+           3200 x 64.3: 323.40 -> 319.00
+           3600 x 37: 303.40 -> 296.00
+           3600 x 44: 316.50 -> 306.50
+           3600 x 52: 320.70 -> 310.60
+           3600 x 58: 323.50 -> 315.00
+           3600 x 64.3: 324.80 -> 319.00
+           3600 x 71.4: 325.70 -> 325.00
+           4000 x 37: 302.50 -> 295.00
+           4000 x 44: 315.50 -> 306.00
+           4000 x 52: 319.30 -> 309.80
+           4000 x 58: 321.90 -> 314.00
+           4000 x 64.3: 323.90 -> 319.00
+           4400 x 37: 299.30 -> 290.70
+           4400 x 44: 314.60 -> 304.60
+           4400 x 52: 318.60 -> 308.40
+           4400 x 58: 321.00 -> 313.50
+           4400 x 64.3: 323.30 -> 318.70
+           4800 x 37: 291.60 -> 287.00
+           4800 x 44: 308.20 -> 303.00
+           4800 x 52: 311.90 -> 306.70
+           4800 x 58: 316.30 -> 312.00
+           4800 x 64.3: 319.80 -> 318.00
+    more throttle, plate: Target Throttle Plate Position Cruise (Requested Torque Ratio) (and 1 more with the same values), 16 cells
+           2400 x 0.91: 32.00 -> 29.83
+           2400 x 0.96: 41.00 -> 37.35
+           2400 x 0.98: 48.00 -> 42.40
+           2400 x 0.99: 55.00 -> 47.48
+           2800 x 0.91: 34.00 -> 31.55
+           2800 x 0.96: 45.00 -> 40.19
+           2800 x 0.98: 52.00 -> 45.79
+           2800 x 0.99: 59.00 -> 51.39
+           3200 x 0.91: 33.00 -> 31.98
+           3200 x 0.96: 43.00 -> 40.97
+           3200 x 0.98: 50.00 -> 46.87
+           3200 x 0.99: 57.00 -> 52.76
+           3600 x 0.78: 21.50 -> 20.47
+           3600 x 0.86: 25.40 -> 24.43
+           4000 x 0.78: 22.10 -> 21.10
+           4000 x 0.86: 25.50 -> 24.86
+    less cam: Intake Cam Advance Angle Cruise (AVCS) (and 1 more with the same values), 11 cells
+           1600 x 1.1: 11.92 -> 13.89
+           1600 x 1.2: 12.29 -> 13.89
+           1600 x 1.3: 12.79 -> 14.23
+           1900 x 1: 12.73 -> 13.97
+           1900 x 1.1: 10.00 -> 13.95
+           1900 x 1.2: 10.75 -> 13.95
+           1900 x 1.3: 11.75 -> 14.61
+           2200 x 1: 12.50 -> 15.00
+           2200 x 1.1: 10.00 -> 14.00
+           2200 x 1.2: 10.75 -> 14.00
+           2200 x 1.3: 11.75 -> 15.00
+    airflow curve: MAF Sensor Scaling, 4 cells
+           2.83: 69.40 -> 71.11
+           3.15: 104.60 -> 106.72
+           3.26: 120.20 -> 122.41
+           3.52: 158.50 -> 163.45
+    earlier fans: Radiator Fan Modes A (ECT), 4 cells
+           M0 max(-): 190.40 -> 195.80
+           M1 min: 197.60 -> 203.00
+           M0 max(+): 195.80 -> 201.20
+           M1 max|M2 min: 201.20 -> 206.60
+    earlier fans: Radiator Fan Modes B (ECT), 4 cells
+           M0 max(-): 190.40 -> 204.80
+           M1 min: 197.60 -> 212.00
+           M0 max(+): 195.80 -> 210.20
+           M1 max|M2 min: 201.20 -> 215.60
+    tip-in timing pull halved: 0x0D2C9C 0.5 -> 1, 0x0D2CA4 0.5 -> 1
+    less fuel after a cut: 0x0CC410 0.07 -> 0.15, 0x0CC414 0.07 -> 0.15, 0x0CC418 0.07 -> 0.15, 0x0CC41C 0.07 -> 0.15
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

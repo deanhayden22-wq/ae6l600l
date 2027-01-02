@@ -1,0 +1,87 @@
+====================================================================================================================
+TABLES AND NUMBERS WITHOUT A DEFINITION IN A FULL PULL
+====================================================================================================================
+Date           : 2027-01-01 (Batch 63 row 451, corrections item 649)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : 5857 changes one at a time in a full pull with a turbo model, scripts/trace/emu_undefined_levers_more.py pull (a list, no pass/fail checks; under 3 minutes)
+Builds on      : items 126, 478, 551, 636, 637, 644
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 451): boost control and the load terms answer over seconds. Does a full pull show a lever that half a second at one point missed?
+
+SHORT ANSWER: no. In a pull from 2600 to 6100 rpm no undefined table moves boost target or wastegate duty at all. What acts is fuel for the rising load (up to 0.1 in the mixture factor), the cam, and the
+self-test tables of item 644. Every lever on a full pull has a definition.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e, 3rd gear, full pedal from 2600 rpm, 3.2 s, boost from the turbo model of item 551 with the duty of the program. One change at a time as in item 644; the largest and smallest value of nine outputs over
+the whole pull are compared.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    5857 changes tried, 40 move an output
+      0x0AB6C4 table pull: pulse us -10462.8 | 
+      0x0AB6D0 table pull: pulse us -10462.8 | 
+      0x0AB6DC table pull: pulse us -10462.8 | 
+      0x0AB70C table pull: pulse us -10462.8 | 
+      0x0AB718 table pull: pulse us -10462.8 | 
+      0x0AB724 table pull: pulse us -10462.8 | 
+      0x0AB730 table pull: pulse us -10462.8 | 
+      0x0AB73C table pull: pulse us -10462.8 | 
+      0x0AB748 table pull: pulse us -10462.8 | 
+      0x0ABBC8 table pull: pulse us -10462.8 | 
+      0x0ABBE4 table pull: pulse us -10462.8 | 
+      0x0ABC00 table pull: pulse us -10462.8 | 
+      0x0ABC84 table pull: pulse us -10462.8 | 
+      0x0ABCA0 table pull: pulse us -10462.8 | 
+      0x0ABCBC table pull: pulse us -10462.8 | 
+      0x0ABCD8 table pull: pulse us -10462.8 | 
+      0x0ABCF4 table pull: pulse us -10462.8 | 
+      0x0ABD10 table pull: pulse us -10462.8 | 
+      0x0ACB54 table pull: mixture factor +0.01 | 
+      0x0ACBF4 table pull: pulse us +90 | 
+      0x0ACCA8 table pull: mixture factor +0.02, pulse us +264.25 | 
+      0x0ACCE4 table pull: pulse us +90 | 
+      0x0AD440 table pull: pulse us -19140.8 | 
+      0x0AD810 table pull: mixture factor +0.1, pulse us +1151.5 | 
+      0x0AF764 table pull: cam target +2.79 | 
+      0x0C3124 down  pull: pulse us -44.75 | ('f32', ['0.09', '0.09', [('smooth([63E8], [63F8], 0.09 or **it**)', 130630)]])
+      0x0CBBD4 down  pull: mixture factor -0.45, pulse us -692.25 | ('u8', ['0', '0', [('**it** = 1', 201404), ('returns **it**', 201404)]])
+      0x0CBBD4 up    pull: mixture factor -0.45, pulse us -692.25 | ('u8', ['0', '0', [('**it** = 1', 201404), ('returns **it**', 201404)]])
+      0x0CBE20 down  pull: pulse us -90 | ('f32', ['0.02', '0.02', [('[73F4] = ((([73D8] * **it**) * [742C]) * [73E8])', 200450)]])
+      0x0CBE20 up    pull: pulse us +89.75 | ('f32', ['0.02', '0.02', [('[73F4] = ((([73D8] * **it**) * [742C]) * [73E8])', 200450)]])
+      0x0CBE28 down  pull: mixture factor -0.27, pulse us -1139.25 | ('f32', ['0', '0', [('[73F8] = ((table 0ACD0C * ([73DC] * **it**)) * [73E8])', 200450), ('returns ((table 0ACD0C * ([73DC] * **it**)) * [73E8])', 2004
+      0x0CBE28 up    pull: mixture factor +0.4, pulse us +5037.5 | ('f32', ['0', '0', [('[73F8] = ((table 0ACD0C * ([73DC] * **it**)) * [73E8])', 200450), ('returns ((table 0ACD0C * ([73DC] * **it**)) * [73E8])', 2004
+      0x0CBE38 down  pull: pulse us +101.25 | ('f32', ['0.014', '0.014', [('[73D0] = [740C] or smooth([73B0], [73D0], **it**)', 201438)]])
+      0x0CBE38 up    pull: pulse us -87.25 | ('f32', ['0.014', '0.014', [('[73D0] = [740C] or smooth([73B0], [73D0], **it**)', 201438)]])
+      0x0D2D10 down  pull: timing -31.35 | ('f32', ['0', '0', [('[80C4] = min(([80C4] + **it**), 0)', 274864), ('returns min(([80C4] + **it**), 0) or table 0AE530', 274864)]])
+      0x0D2D30 down  pull: timing -31.35 | ('f32', ['0', '0', [('[80E8] = max(([80E8] - **it**), 0)', 275698), ('returns max(([80E8] - **it**), 0)', 275698)]])
+      0x0D8AC2 down  pull: load +0.2, pulse us -11445.8, plate -65.26, torque request -223.67, duty -5, boost target mm -880 | ('u16', ['62692', '62692', [('[8DA8] = **it**', 362496)]])
+      0x0D8AC6 down  pull: load +0.2, pulse us -11397, torque request -6.12, duty +4.48, boost target mm -80.74 | ('u16', ['62692', '62692', [('[8DAA] = **it**', 362496)]])
+      0x0D9E5E down  pull: cam target -10.88 | ('u8', ['0', '0', [('**it** = 1', 403742), ('**it** = 2', 403742)]])
+      0x0D9E5E up    pull: cam target -10.88 | ('u8', ['0', '0', [('**it** = 1', 403742), ('**it** = 2', 403742)]])
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: fuel: 0x0AD810 (by coolant; +0.1 in the mixture factor when its warm value of 1.0 was more than doubled, to 2.2), 0x0ACCA8, 0x0ACCE4, 0x0ACBF4, 0x0ACB54 and the number 0x0CBE20: the transient fuel of item 556.
+- OBSERVED: cam: 0x0AF764, 2.8 degrees.
+- OBSERVED: 0x0D2D10 and 0x0D2D30, 0.0: a step below 0 is added up pass after pass and had taken 31 degrees out at the end. Leave them at 0.
+- OBSERVED: 0x0D8AC2 and 0x0D8AC6, upper limits of the pedal sensor (4.78 V): a tenth lower, and full pedal in the model (4.4 V) counts as a fault.
+- OBSERVED: duty and boost target moved only with the pedal faults.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Only the largest and smallest value over the pull are compared: a change that stays inside that range does not show.
+- The turbo is a model. One gear, 80 F.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

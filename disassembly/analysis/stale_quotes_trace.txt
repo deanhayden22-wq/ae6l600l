@@ -1,0 +1,43 @@
+====================================================================================================================
+OLD FINDINGS STILL QUOTED AFTER A CORRECTION
+====================================================================================================================
+Date           : 2027-01-02 (Batch 92 row 911, corrections item 1112)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : CLAUDE.md, docs/, decoded_labels.json against corrections.md
+Method         : A script finds every item that a later item corrects, and every page line or label that cites the old one without the later one. All such lines were read by hand against the later item.
+Builds on      : items 138, 270, 317, 932, 938, 1104, 1107, 1108
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 911): which pages still say something that a later item corrected?
+
+FEW.  81 of 679 items were corrected later.  154 lines cite one of them without the later one.  Nearly all quote a part that still holds, for example the fuel formula of item 115.
+
+COMPLETED ON THE PAGES
+  CLAUDE.md and cruise-tables.md: the Cruise maps have one more gate, valve moves per km under 6.25 (317).  Far from ordinary driving.
+  channel-index.md: the second cold start retard of 5 degrees is there only with the air conditioning compressor off (938).
+  open-holes.md: the P-numbers in the flag-reader names are wrong (138).
+  findings-for-the-tune.md: the tip-in timing drop is half as deep in 20.19g (629).
+
+LABELS
+  [7D10], [7D18]: the cylinder cut by another control unit never happens on this car (270).
+  0x083F48: it sets [A4DD], the long richer aim (932).
+  [6BD0] and [6BD8] WERE SWAPPED by item 1107: [6BD0] counts the passes with good idle speed, [6BD8] those with low idle speed.  Run in the emulator: [6BD8] passes 5000 when P050A fails, [6BD0] when it passes.  Item 421 had the same mistake in the name of [6BD0].  Another lane of this night had [6BD8] right (item 823).
+  The result of item 1107 does not change: limits and times were read from the verdict, not from these names.
+
+LIMITS.  A line that repeats a wrong number without citing its item is not found this way.  Items 1101 to 1106 looked for those.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/stale_quotes.py)
+====================================================================================================================
+    679 items, 81 of them corrected by a later one
+    151 lines on the pages cite such an item without the later one: {'open-holes.md': 33, 'CLAUDE.md': 24, 'channel-index.md': 13, 'staged-20.19f.md': 12, 'findings-for-the-tune.md': 9, 'knock.md': 7, 'open-issues.md': 7, 'next-steps-with-the-car.md': 6}
+    2 labels rest on such an item, where the later one names the same address:
+       0x03C440 torque_cut_index_7D10 (item 270, corrected by 1104)
+       0xFFFF5DE0 cylinder_cut_not_able (item 270, corrected by 1104)
+    I1 PASS P050A: the verdict comes after 157 passes of 32 ms in a row (5.0 s) on one side
+    I2 PASS P050A: smallest step under the idle target that fails once the cold start retard has been there, by coolant C: {0.0: 151, 15.0: 226, 25.0: 301, 50.0: 301}
+    I3 PASS P050A: with no retard at all so far, more than 100 rpm under the target fails
+    I4 PASS P050A: [6BD0] counts the good passes, [6BD8] the bad ones (item 1112)
+    ALL PASS 0

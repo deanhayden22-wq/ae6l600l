@@ -73,7 +73,7 @@ THE QUESTION (analysis-plan Batch 7 row 5): what the monitor's counts do outside
      steady speed to settle the unit.
   4. THE LEARNED CORRECTION.  c is read, never written, from the kept table [25CC] (0xFFFF25CC, kept across a reset,
      item 117, cited): 312 bytes per value of the index [9FC6], 78 cells of 4 bytes, cell value = u16 x
-     0.0152587890625 - 500 (-500 .. +500).  0xFFFF25CC..2AAB (5 x 312 bytes) is what a start-up routine reloads from a
+     0.0152587890625 - 500 (-500 .. +500).  0xFFFF25CC..2AAB (4 x 312 bytes) is what a start-up routine reloads from a
      stored image (flags_415C_36BE_trace.txt, cited).  The 78 cells are 6 groups of 13, one per point of the rpm axis 0x0C6F1C (700 .. 6500); the cell byte
      [A01B] picks the group and the nearest point.  Channel 1: linear interpolation between that cell and its
      neighbour on the side of the engine speed [A198], over 0x0C6F1C, using the mid-point axis 0x0C5960 to tell the

@@ -13,7 +13,7 @@ numbers, and holding the decision at one or the other leaves timing, mixture, ca
 
 ## When the program is in cruise
 
-Byte `0xFFFF90BE` = 1. All of these, for 2.0 s, and 3.0 s after the last time it ended (items 151, 219):
+Byte `0xFFFF90BE` = 1. All of these, for 2.0 s, and 3.0 s after the last time it ended (items 151, 219). One more gate, far from ordinary driving: under 6.25 intake-valve moves per km (item 317).
 
 * **torque request** (RQTQ in the log) under the "enter" line; it ends at the "leave" line:
 
@@ -34,7 +34,8 @@ Share of driving time in cruise, 20.19e logs (7.7 h, replayed with `scripts/anal
 |---|---|---|---|---|---|---|---|
 | in cruise | 89 % | 68 % | 62 % | 38 % | 33 % | 12 % | 0.1 % |
 
-So "Cruise" means light pedal at low rpm, not the highway.
+So "Cruise" means light pedal at low rpm, not the highway. Over 33.6 h of 20.18 and 20.19 logs the shares are about the same, a stay lasts 7 s in the middle and always
+ends by torque. At the switch the air per turn does not change by the 1 % that could be seen, so the tumble valves, which the same flag shuts, probably do not move (item 914).
 
 ## The pairs
 

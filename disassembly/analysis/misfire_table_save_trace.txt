@@ -19,7 +19,7 @@ THE QUESTION (row 72): what is saved at key-off, and is it lost when the battery
   HOW.  0x02C270 runs in the background loop and does this only in the key-off sequence ([8E98] not 0):
     1. 0x02C47C compares the chip with the tables and marks what differs in [2C00] and [2C9C], one bit per table;
     2. 0x02C7C0 writes the marked cells one at a time [A1] and reads each one back; when nothing is marked it is finished [B1];
-    3. 0x02CDCA compares again; 0x02CFAC writes a closing mark; 0x02D128 stores the result in kept [313C] (0 = saved, 1 = not saved).
+    3. 0x02CDCA works out the closing word and reads only chip word 482 back (item 294); 0x02CFAC writes a closing mark; 0x02D128 stores the result in kept [313C] (0 = saved, 1 = not saved).
     Below 6 V it does not write [C1].
 
   IF THE BATTERY IS CUT EARLY.  The cells not yet written keep their older value in the chip.  The tables themselves are in kept memory, which a battery cut

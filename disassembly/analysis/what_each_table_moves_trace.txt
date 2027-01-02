@@ -1,0 +1,47 @@
+====================================================================================================================
+WHAT EACH TABLE OF ECUFLASH MOVES, AND HOW MUCH
+====================================================================================================================
+Date           : 2027-01-01 (Batch 65 row 466, corrections item 662)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/emu_what_each_table_moves.py (eight situations; a list, no pass/fail checks)
+Builds on      : items 412 to 417, 437, 661
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 466): the definitions say what a table is for. What does a tenth more or less do on the running engine?
+
+SHORT ANSWER: 85 of 316 tables and numbers move something in the eight situations; 231 do not. The result is a page to look things up in:
+docs/what-each-table-moves.md.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e in the whole running program. Every table or number with a definition, trouble code switches left out (316), is raised and lowered by a tenth of its largest value, one at a time. The highest and lowest value of the watched outputs is compared with an untouched copy. Stored ROM sums are corrected. Situations: pedal press, full pull with a turbo model, lift with fuel cut, cranking, start at 20 C, cruise, hot at high load, hot idle.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: the airflow curve ("MAF Sensor Scaling") moves the most things: load, timing, mixture, fuel, and cam.
+- OBSERVED: a tenth on a boost target compensation (pressure, coolant, intake air) does as much as a tenth on "Target Boost_" itself.
+- OBSERVED: raising only "Base Timing Primary" or only its "Reference" twin does nothing; lowering one of them takes 5.3 degrees out (item 127).
+- OBSERVED: cranking fuel: table A and its four factors; B and C do nothing at 20 C.
+- The numbers are in disassembly/maps/table_effects.json.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- A tenth of the largest value is a lot for small cells of the same table.
+- Cylinder 1 is watched. Dead time and the tables of cylinders 2 to 4 therefore do not show; see item 668.
+- The full pull uses a simple turbo model: read the direction, not the last digit.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

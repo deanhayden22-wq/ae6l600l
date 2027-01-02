@@ -1,0 +1,97 @@
+LATER: item 652 completes this (docs/corrections.md): No single undefined number is worth an edit for the start
+====================================================================================================================
+TABLES WITHOUT A DEFINITION IN THE FIRST SECONDS OF A START
+====================================================================================================================
+Date           : 2027-01-01 (Batch 63 row 452, corrections item 650)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : 823 tables changed one at a time during a start at 20 C, scripts/trace/emu_undefined_levers_more.py start, and starts at -5 to 10 C, scripts/trace/emu_start_at_freezing.py (lists, no pass/fail checks)
+Builds on      : items 414, 464, 636, 644
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 452): the scans began with a running engine. Which undefined tables steer the first 12 seconds?
+
+SHORT ANSWER: the transient fuel tables, the idle air tables and the self-test tables. One odd factory entry turned up: 0x0ACD90 is 0 at every temperature but 2.75 at 0 C. A start at freezing gets
+17 % more fuel in the first three seconds because of that one cell. Same in stock: normal, not a fault.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e, a start from standstill at 20 C coolant, 12 s, each table raised by a tenth of its largest value, largest and smallest value of nine outputs compared. Then starts at -5, 0, 5 and 10 C
+with the 0 C cell of 0x0ACD90 as it is and at 0, and the mean pulse of each three seconds.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    823 changes tried, 35 move an output
+      0x0AB134 table start 20 C: load +0.16, timing +3.51, mixture factor +0.66, pulse us +3677, plate +6.27, torque request +106.23, duty +75, boost target mm +161.82, cam target +18.53 | 
+      0x0AB6C4 table start 20 C: load +0.08, timing -1.84, plate +0.81 | 
+      0x0AB6D0 table start 20 C: load +0.08, timing -1.84, plate +0.81 | 
+      0x0AB6DC table start 20 C: load +0.08, timing -1.84, plate +0.81 | 
+      0x0AB70C table start 20 C: load +0.08, timing -1.84, plate +0.81 | 
+      0x0AB718 table start 20 C: load +0.08, timing -1.84, plate +0.81 | 
+      0x0AB724 table start 20 C: load +0.08, timing -1.84, plate +0.81 | 
+      0x0AB730 table start 20 C: load +0.08, timing -1.84, plate +0.81 | 
+      0x0AB73C table start 20 C: load +0.08, timing -1.84, plate +0.81 | 
+      0x0AB748 table start 20 C: load +0.08, timing -1.84, plate +0.81 | 
+      0x0ABBC8 table start 20 C: load +0.08, timing -1.84, plate +0.81 | 
+      0x0ABBE4 table start 20 C: load +0.08, timing -1.84, plate +0.81 | 
+      0x0ABC00 table start 20 C: load +0.08, timing -1.84, plate +0.81 | 
+      0x0ABC84 table start 20 C: load +0.08, timing -1.84, plate +0.81 | 
+      0x0ABCA0 table start 20 C: load +0.08, timing -1.84, plate +0.81 | 
+      0x0ABCBC table start 20 C: load +0.08, timing -1.84, plate +0.81 | 
+      0x0ABCD8 table start 20 C: load +0.08, timing -1.84, plate +0.81 | 
+      0x0ABCF4 table start 20 C: load +0.08, timing -1.84, plate +0.81 | 
+      0x0ABD10 table start 20 C: load +0.08, timing -1.84, plate +0.81 | 
+      0x0ACB54 table start 20 C: mixture factor +0.07, pulse us +168.5 | 
+      0x0ACBA4 table start 20 C: mixture factor +0.04, pulse us +94.25 | 
+      0x0ACBF4 table start 20 C: mixture factor +0.09, pulse us +225.75 | 
+      0x0ACCA8 table start 20 C: mixture factor +0.53, pulse us +1311 | 
+      0x0ACCBC table start 20 C: mixture factor +0.05, pulse us +119.25 | 
+      0x0ACCE4 table start 20 C: mixture factor +0.09, pulse us +225.75 | 
+      0x0ACD7C table start 20 C: mixture factor +0.16, pulse us +402.5 | 
+      0x0ACD90 table start 20 C: mixture factor +0.2, pulse us +502.5 | 
+      0x0AD440 table start 20 C: pulse us -2986.25 | 
+      0x0AD810 table start 20 C: mixture factor +0.16, pulse us +390.25 | 
+      0x0ADBB0 table start 20 C: timing +0.7 | 
+      0x0AEC74 table start 20 C: mixture factor +0.01, pulse us +49.25 | 
+      0x0AF03C table start 20 C: mixture factor +0.09, pulse us +328.25 | 
+      0x0AF194 table start 20 C: load +0.02, mixture factor +0.21, pulse us +762.75, plate +0.82 | 
+      0x0AF1CC table start 20 C: load +0.06, mixture factor +0.24, pulse us +1493, plate +2.34 | 
+      0x0AF398 table start 20 C: mixture factor +0.08, pulse us +293.75 | 
+    0x0ACD90 [0.0, 0.0, 0.0, 0.0, 2.75, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | stock the same: True
+    start C | changed | mean pulse us in seconds 0-3, 3-6, 6-9, 9-12 | largest [7400] | codes
+         -5 | False | [3111, 2163, 2271, 2477] | 3.48 | ['P0032', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']
+         -5 | True  | [2835, 2149, 2271, 2477] | 3.48 | ['P0032', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']
+          0 | False | [3381, 2346, 2465, 2644] | 4.95 | ['P0032', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']
+          0 | True  | [2885, 2285, 2424, 2612] | 4.95 | ['P0032', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']
+          5 | False | [2842, 2135, 2242, 2401] | 3.39 | ['P0032', 'P0038', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']
+          5 | True  | [2621, 2114, 2237, 2401] | 3.39 | ['P0032', 'P0038', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']
+         10 | False | [2366, 1926, 2050, 2207] | 1.83 | ['P0032', 'P0038', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']
+         10 | True  | [2366, 1926, 2050, 2207] | 1.83 | ['P0032', 'P0038', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']
+         20 | False | [2265, 1910, 2026, 2169] | 1.75 | ['P0032', 'P0038', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']
+         20 | True  | [679, 0, 0, 0] | 1.75 | ['P0032', 'P0038', 'P0340', 'P0345', 'P0462', 'P0606', 'P2089', 'P2093', 'U0122']
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 35 tables act. 18 are the self-test tables of item 644: with 0x0AB6C4 changed P0606 comes at once in a start and the pulse is 0 from the fourth second: the engine would not keep running.
+- OBSERVED: fuel: 0x0ACCA8, 0x0ACD7C, 0x0ACD90, 0x0AD810, 0x0ACBF4, 0x0ACCE4, 0x0ACB54, 0x0ACBA4, 0x0ACCBC: the transient fuel again, by coolant.
+- OBSERVED: idle: 0x0AF1CC, 0x0AF194, 0x0AF398 (air to throttle plate), 0x0AF03C (air for the cold start retard), 0x0AEC74, 0x0ADBB0 (timing with the throttle closed).
+- OBSERVED: mean pulse in the first 3 s at 0 C: 3381 us with the cell, 2885 without; 3 % in the next 3 s. At -5 and 5 C half the cell counts: 10 and 8 %. At 10 C nothing.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Numbers were not tried in a start, only tables.
+- Why the factory put 2.75 at 0 C only is not known. Ice near the intake valves would fit, but that is a guess.
+- The model starts with every sensor already awake. Real cranking time is not in it.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.
+
+CORRECTION 2027-01-01 (item 661): these starts ran with the cranking flag pinned at 0; the 17 % at 0 C is wrong.

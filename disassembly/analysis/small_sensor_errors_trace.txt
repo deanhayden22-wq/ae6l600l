@@ -1,0 +1,113 @@
+====================================================================================================================
+WHAT A SMALL SENSOR ERROR DOES
+====================================================================================================================
+Date           : 2027-01-01 (Batch 68 row 495, corrections item 690)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/small_sensor_errors.py (4 points, 14 errors; a list, no pass/fail checks)
+Builds on      : items 136, 540, 646
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 495): a sensor is a few per cent off, not lost: what does it move?
+
+SHORT ANSWER: the airflow sensor is the one that matters. 5 % on it moves load by 5 %, injector time by about 4 to 5 % and timing by 0.2 to 0.9 degrees. At 3000 rpm and load 0.9 it also tips the ECU from closed into open
+loop. Pressure, outside pressure and battery hardly matter.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Each run is warmed up for 45 s by itself. The true air is the same, only the sensor lies. The front oxygen sensor is held, so closed loop does not take the error back here; on the car it does.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+    light cruise, 2600, load 0.5: load 0.48, timing 27.64, fuel factor 1.01, injector us 3188.00, plate 21.41, boost target psi -7.37, duty 75.00
+      airflow reads 5 % high               load +0.024, timing -0.2, injector us +115
+      airflow reads 5 % low                load -0.024, timing +0.2, injector us -116
+      pressure reads 0.3 psi high          nothing
+      pressure reads 0.3 psi low           nothing
+      intake air reads 5 C high            timing -0.1
+      intake air reads 5 C low             timing +0.1
+      coolant reads 5 C high               nothing
+      coolant reads 5 C low                nothing
+      outside pressure reads 0.2 psi high  boost target psi -0.2
+      outside pressure reads 0.2 psi low   boost target psi +0.2
+      pedal 1 % more                       plate +0.6, boost target psi +0.4
+      pedal 1 % less                       plate -0.5, boost target psi -0.3
+      battery reads 0.5 V high             injector us -27
+      battery reads 0.5 V low              injector us +64
+
+    highway, 3000, load 0.9: load 0.92, timing 19.38, fuel factor 1.01, injector us 5649.25, plate 28.53, boost target psi 0.08, duty 74.98
+      airflow reads 5 % high               load +0.046, timing -0.4, fuel factor +0.060, injector us +531
+      airflow reads 5 % low                load -0.046, timing +0.9, injector us -242
+      pressure reads 0.3 psi high          injector us +5
+      pressure reads 0.3 psi low           nothing
+      intake air reads 5 C high            timing -0.4
+      intake air reads 5 C low             timing +0.4
+      coolant reads 5 C high               nothing
+      coolant reads 5 C low                nothing
+      outside pressure reads 0.2 psi high  boost target psi -0.2
+      outside pressure reads 0.2 psi low   boost target psi +0.2
+      pedal 1 % more                       plate +0.7, boost target psi +1.0
+      pedal 1 % less                       plate -0.7, boost target psi -1.1
+      battery reads 0.5 V high             injector us -27
+      battery reads 0.5 V low              injector us +64
+
+    roll-on, 3300, load 1.5: load 1.49, timing 17.81, fuel factor 1.19, injector us 9464.25, plate 44.63, boost target psi 18.30, duty 74.99
+      airflow reads 5 % high               load +0.074, timing -0.2, fuel factor +0.005, injector us +508
+      airflow reads 5 % low                load -0.074, timing +0.2, fuel factor -0.008, injector us -549
+      pressure reads 0.3 psi high          injector us -18
+      pressure reads 0.3 psi low           injector us +18
+      intake air reads 5 C high            timing -0.4
+      intake air reads 5 C low             timing +0.4
+      coolant reads 5 C high               timing -1.1
+      coolant reads 5 C low                nothing
+      outside pressure reads 0.2 psi high  boost target psi -0.2
+      outside pressure reads 0.2 psi low   boost target psi +0.2
+      pedal 1 % more                       plate +0.7
+      pedal 1 % less                       plate -0.6, boost target psi -0.1
+      battery reads 0.5 V high             injector us -27
+      battery reads 0.5 V low              injector us +64
+
+    full pedal, 4400, load 2.4: load 2.40, timing 14.66, fuel factor 1.27, injector us 15104.50, plate 96.38, boost target psi 18.30, duty 65.00
+      airflow reads 5 % high               load +0.120, timing -0.5, fuel factor +0.006, injector us +784
+      airflow reads 5 % low                load -0.120, timing +0.5, fuel factor -0.006, injector us -778
+      pressure reads 0.3 psi high          duty -0.6
+      pressure reads 0.3 psi low           nothing
+      intake air reads 5 C high            timing -0.4
+      intake air reads 5 C low             timing +0.4
+      coolant reads 5 C high               timing -1.1
+      coolant reads 5 C low                nothing
+      outside pressure reads 0.2 psi high  boost target psi -0.2
+      outside pressure reads 0.2 psi low   boost target psi +0.2
+      pedal 1 % more                       nothing
+      pedal 1 % less                       nothing
+      battery reads 0.5 V high             injector us -27
+      battery reads 0.5 V low              injector us +64
+
+    real	15m14.493s
+    user	0m0.716s
+    sys	0m0.078s
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED at 3000 rpm, load 0.92: airflow 5 % high: fuel factor 1.01 to 1.07, injector time +531 us (9 %). 5 % low: -242 us.
+- OBSERVED: coolant reading 95 C instead of 90 takes 1.1 degrees of timing out from load 1.5 up. From 82 or 81 C the same 5 C do nothing.
+- OBSERVED: intake air 5 C off is 0.4 degrees at load 0.9 and up, 0.1 at light cruise.
+- OBSERVED: 1 % of pedal is 0.5 to 0.7 points of plate (nothing at full pedal) and up to 1.1 psi of boost target.
+- OBSERVED: battery half a volt low gives 64 us more injector time, half a volt high 27 us less (dead time table).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Steady points. A wrong sensor during a quick change was not run.
+- What an airflow error does to power or knock is not in the program.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

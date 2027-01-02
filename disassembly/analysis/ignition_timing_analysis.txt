@@ -248,7 +248,7 @@ SECTION 2: PHASE 1 -- BASE TIMING
     8. Applies startup corrections using 1D table lookup
 
   Key calibrations:
-    0xD2ADC = 4.0     minimum RPM multiplier
+    0xD2ADC = 4.0     minimum RPM multiplier (STOCK value; 8.05 in the tunes, and it is a speed limit in km/h)
     0xD2AE0 = 20.0    advance limit
     0xD2AE4 = 0.07    deadband threshold
     0xD2AE8 = 10.0    startup correction
@@ -461,7 +461,7 @@ SECTION 3: PHASE 2 -- CORRECTIONS
 
   Key calibrations:
     0xD2CD4 = 0.01    minimum increment
-    0xD2CD8 = 3.0     maximum compensation (degrees)
+    0xD2CD8 = 3.0     maximum compensation (degrees) (STOCK value; 1.0 in the tunes)
     0xD2CDC = 1.0     unity scaling
     0xD2CE0 = 0.1     step size up
     0xD2CE4 = 0.1     step size down
@@ -484,7 +484,7 @@ SECTION 3: PHASE 2 -- CORRECTIONS
   task47: Map switch and low-PW handler. Checks rpm_current, engine_load_current,
           ect. Multiple calibration thresholds for transitions between
           timing maps. Significant: cal 0xD2D20=100, 0xD2D28=10000,
-          0xD2D38=11000 suggest RPM or load boundaries.
+          0xD2D38=11000 (STOCK and up to 20.16; 1000 from 20.17) suggest RPM or load boundaries.
 
 
 ================================================================================

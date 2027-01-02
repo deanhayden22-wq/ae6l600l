@@ -1,0 +1,57 @@
+LATER: item 657 completes this (docs/corrections.md): `check_tune.py` now warns about the 18 self-test tables and no longer raises a false alarm on 20.19g
+====================================================================================================================
+NUMBERS WITHOUT A DEFINITION THAT THE TUNES CHANGED
+====================================================================================================================
+Date           : 2027-01-01 (Batch 61 row 440, corrections item 634)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : file comparison of all 23 files, scripts/trace/undefined_edits_by_rev.py (a list, no pass/fail checks)
+Builds on      : items 84, 101, 224, 547, 625
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 440): which bytes without a definition differ between revs, and does each have a known meaning?
+
+SHORT ANSWER: eleven places in all, and each has a known meaning. Since 20.8 only three edits of this kind were made: the knock window number in 20.18
+and the two tip-in steps in the rebuilt 20.19g.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Every file in rom/ against the one before it, and the first against stock, with check_tune.changed(). Meanings from docs/allocation.json and check_tune.NAMED.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    bytes | first changed in (each file against the one before) | known as | value stock > 20.19e > 20.19g
+       0x357C8..357CC | 20.8 | afc_clamp_zeroed | 3f000000bf > 0000000000 > 0000000000
+       0x3B6AE..3B6B1 | 20.8 | launch_hook | d23bf828 > d03b402b > d03b402b
+       0x3B6B8..3B6BD | 20.8 | launch_hook | d23af828d23a > d03b402bd239 > d03b402bd239
+       0x3B79D..3B79E | 20.8 | launch_redirect_a | 0cc5 > 0f10 > 0f10
+       0x3B7A9..3B7AB | 20.8 | launch_redirect_b | 0cc50c > 0f1000 > 0f1000
+       0x9A3C2..9A473 | 20.8 | ssm_read_patch | 178 bytes > 178 bytes > 178 bytes
+       0xC009E..C009F | 20.8 | wgdc_freq | 3ff7 > 2710 > 2710
+       0xD29C4..D29C5 | 20.18 | knock_window_b_length | 0000 > 01b6 > 01b6
+       0xD2C9D..D2C9D | 20.19g | ? | 80 > 80 > 00
+       0xD2CA5..D2CA5 | 20.19g | ? | 80 > 80 > 00
+       0xF1000..F104B | 20.8 | launch_body | 76 bytes > 76 bytes > 76 bytes
+    without a known meaning: [('0xd2c9d', ['20.19g']), ('0xd2ca5', ['20.19g'])]
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: nine of the eleven places are in docs/allocation.json on this branch. The two tip-in steps are registered there on main
+  ("tipin_pull_scale_a" and "_b"); this branch started before that, so the list shows "?" for them.
+- OBSERVED: check_tune.py knows neither the two steps nor the knock window number, so it prints the trap "unnamed" for a file that changes them.
+- The code patches (launch limiter, logger) have been the same since 20.8.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- check_tune.py was not changed here. Adding 0x0D2C9C, 0x0D2CA4 and 0x0D29C4 to its NAMED list would stop the false alarm.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

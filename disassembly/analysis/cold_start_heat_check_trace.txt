@@ -1,0 +1,68 @@
+====================================================================================================================
+THE LAST COLD-START PIECES: P050E AND [5DBC]
+====================================================================================================================
+Date           : 2027-01-02 (Batch 70 row 512, corrections item 707)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : the ROM's own 0x02B68E, 0x02B7C0 and 0x014D20, scripts/trace/p050e_cold_start_heat.py (5 checks, all PASS)
+Builds on      : items 144, 380, 656
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 512): what do 0x02B68E, 0x02B7C0 and [5DBC] do?
+
+SHORT ANSWER: the first two judge once, 14 s after a cold start, whether the engine has made enough exhaust heat: intake pressure, real timing retard and air pump are added up and compared with a limit by coolant. [5DBC] tells the other
+units on the network that a scan tool has stopped the storing of codes.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Both routines called every 32 ms as in the car, with a start fed in; 0x014D20 for all 20 combinations of its inputs.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    coolant C, intake pressure mmHg, retard wanted, retard on the timing, air pump s | judged at s, value, limit, P050E fault
+       20 350 15 15 0 | 14.0  148.7  81.0  0
+       20 350 15 0 0 | 14.0  98.7  81.0  0
+       20 350 15 1.0 0 | 14.0  98.7  81.0  0
+       20 350 15 6 0 | 14.0  148.7  81.0  0
+       0 350 15 15 0 | 14.0  148.7  80.0  0
+       -10 350 15 15 0 | 14.0  148.7  200.0  1
+       -10 350 15 15 23 | 14.0  298.7  350.0  1
+       20 250 15 15 0 | 14.0  120.5  81.0  0
+       20 150 15 15 0 | 14.0  92.3  81.0  0
+       20 350 4 4 0 | not judged
+       20 350 15 -3 0 | not judged
+       20 250 15 0 0 | 14.0  70.5  81.0  1
+       20 200 15 0 0 | 14.0  56.4  81.0  1
+       40 350 15 0 0 | 14.0  98.7  74.0  0
+       40 250 15 0 0 | 14.0  70.5  74.0  1
+    H1 PASS judged once, 14 s after the start
+    H2 PASS fault exactly when the value is under the limit; retard that reaches the timing is worth 50, missing retard alone is no fault at 350 mmHg
+    H3 PASS no judgement when under 5 degrees are asked for
+    H4 PASS at -10 C the limit is 200; the pump adds 150 to value and limit
+    H5 PASS [5DBC] = 1 only with service session 2 or 3, code storing stopped (service 0x85) and [B01A] = 0: [(2, 1, 0), (3, 1, 0)]
+    ALL PASS 5
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: value [6BC4] = slow mean of intake pressure since 0.5 s after the start (mmHg) + 50 when the timing really stands 5 degrees or more under its base term (0 under 2) + 150 while the air pump runs.
+- OBSERVED: limit [6BCC] = table 0x0AB688 by start coolant: 80 at 0 C, 81 at 20 C, 74 at 40 C; + 150 with the pump.
+- OBSERVED: judged only when 5 degrees or more of cold-start retard were asked for over 4 s or longer.
+- OBSERVED: at 350 mmHg intake pressure it passes even without any retard. At 250 mmHg and no retard it fails.
+- OBSERVED: [5DBC] = 1 only in scan tool session 2 or 3 with code storing stopped (service 0x85) and [B01A] = 0. It goes out in network frame 0x411.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The factor for outside pressure (0x0AB444) is 1 everywhere, and the part for rpm over the idle target has the factor 0. Both are switched off.
+- Constants are the same in stock and 20.19e.
+- That the value stands for exhaust heat is inferred from the code's name and its inputs.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

@@ -1,0 +1,34 @@
+====================================================================================================================
+CAN OLD LOGS TELL WHEN THE AIR CONDITIONING WAS ON?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 100 row 1258, corrections item 1258)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Warm idle standing still at 770 to 840 rpm in all logs of 20.18 to 20.19f: airflow and throttle plate, means over 2 s.
+Builds on      : items 910, 938, 1252
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1258): a rule to read it from a log, or that it needs 0xFFFF5BE3
+
+YES, AT A WARM IDLE: AIRFLOW UNDER 4.35 g/s = OFF, OVER 4.75 = ON.
+  1. TWO GROUPS WITH A GAP: 91 minutes under 4.35, 28 over 4.75, half a minute between.
+  2. SWITCHES: 15 times a log goes straight from one group to the other: 1.2 g/s and 1.4 points of plate at once.
+  3. WHEN: 45 % of the idle time in July, 32 % in August, under 1 % in November and December.
+  4. WHILE DRIVING it cannot be told this way. Use the idle before and after, or log byte 0xFFFF5BE3.
+INFERRED: that the upper group is the air conditioning. The size fits what the ECU adds for it (item 910), the months fit, no switch is logged. Radiator fans run with it and are part of the 1.2 g/s.
+USE: compare idle figures (timing, trims, plate) only within one group.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/ac_from_old_logs.py)
+====================================================================================================================
+         airflow g/s: minutes: 3.4: 0.2, 3.6: 15.8, 3.8: 45.5, 4.0: 25.5, 4.2: 3.0, 4.4: 1.0, 4.6: 0.0, 4.8: 0.6, 5.0: 1.3, 5.2: 4.3, 5.4: 5.1, 5.6: 6.0, 5.8: 6.7, 6.0: 2.7, 6.2: 0.8, 6.4: 0.1, 6.6: 0.1
+    R1 PASS 91 minutes under 4.35, 28 over 4.75, 0.5 between (0.4 %)
+    R2 PASS 15 changes from one group straight to the other, at most 12 s between the two means; airflow by 1.2 g/s, plate by 1.4 points, always the same way
+    R3 PASS share of idle in the upper group by month: 7: 44.9 % of 37 min, 8: 32.0 % of 34 min, 11: 0.0 % of 21 min, 12: 0.4 % of 27 min; intake air 91 F below, 138 F above
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

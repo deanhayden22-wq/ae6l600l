@@ -1,0 +1,44 @@
+====================================================================================================================
+WHY INJECTOR TIME RISES MORE THAN THE AIRFLOW
+====================================================================================================================
+Date           : 2027-01-01 (Batch 86 row 748, corrections item 948)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The whole program of 20.19e was run with the airflow signal right and 6 % high, and every factor of the injector pulse was read. Then steady closed loop rows of 17 days (20.18 to 20.19g) were compared at the same airflow sensor voltage and different engine speed: the airflow curve is then the same, and only the tables below differ. Uncertainty by leaving out one day at a time.
+Builds on      : items 115, 602, 902
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 748): which term adds the extra, and does it matter for a curve edit?
+
+IT IS "Per Injector Pulse Width Compensation A" TO "D", AND THESE TABLES ARE RIGHT FOR THE CAR.
+  1. THE EXTRA: load rises by 6.0 %, as the signal does. The factor of each cylinder rises by another 0.1 to 1.5 %, because the tables run uphill: at 2000 rpm they take off 9 % at 1.0 ms and 1 to 4 % at 1.5 ms. Both together give the 6.1 to 7.6 % of item 602 exactly.
+  2. THE AXIS "Last Calculated Base Pulse Width" is f32 [7344]: load x flow scaling x closed-loop correction, before the cylinder tables. With that, table and cell agree to 0.0 points.
+  3. ARE THEY RIGHT? If the injectors did not need the cut, the closed loop would have to add it back (slope -1). It does not: slope -0.07, uncertainty 0.20, 32,434 rows. Single days scatter from -0.8 to +1.5.
+  4. All 24 files carry the stock tables.
+
+FOR A CURVE EDIT: a change of 1 % in "MAF Sensor Scaling" moves fuel by 1.0 to 1.25 % below about 2 ms, by exactly 1 % where the tables are flat. Nothing to allow for by hand; closed loop takes the rest.
+FOR OTHER INJECTORS: these four tables belong to the injectors in the car. New ones need their own, or zeros to start from. After a swap this script shows from one drive whether they fit.
+OBSERVED: emulation, logs. NOT SEEN: pulses over about 4 ms in closed loop, so the top half of the tables (5 % off at full pedal) is not proven.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/injector_trim_tables.py)
+====================================================================================================================
+       true g/s, rpm: change of load, base pulse, per-cylinder factor (mean of four), injector time %; base pulse ms
+         8.3 1500: +5.99 +5.99 +0.50 +6.53   1.89 > 2.01
+         8.3 2000: +5.99 +5.99 +1.49 +7.59   1.42 > 1.50
+         8.3 2500: +5.99 +5.99 +0.70 +6.74   1.13 > 1.20
+         10.0 1500: +6.01 +6.01 +0.11 +6.12   2.28 > 2.42
+         10.0 2500: +6.01 +6.01 +0.83 +6.88   1.36 > 1.44
+    I1 PASS load and the per-cylinder factor together give the whole change of injector time
+    I2 PASS cell against table: largest difference 0.0 points
+    I3 PASS the four tables are stock in all 24 files
+    C1 PASS 32434 steady rows, 17 days: slope -0.07, uncertainty 0.20 (leaving out one day at a time)
+    C2 PASS by day: 11-20 20.19c -0.35, 11-24 20.19e -0.82, 11-28 20.19e -0.08, 12-31 20.19f -0.67, 12-9 20.19e -0.66, 7-12 20.18 +0.27, 7-16 20.18a +1.22, 7-17 2 20.18a +0.92, 7-17 20.18a -0.09, 7-18 20.18a -0.15, 7-19 20.19 +0.48, 7-26 20.19b -0.16, 7-29 20.19c +1.52, 8-14 weekend 20.19c +0.02, 8-2 20.19c +0.19, 8-4 2 20.19c -0.06, 8-4 20.19c -0.22; middle -0.08
+    C3 PASS table that is wrong altogether, planted: -1.07
+    ALL PASS 6
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
