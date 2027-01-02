@@ -877,6 +877,14 @@ the journal on another model. About 3 hours.
 | 729 | ✓ **Plate opening and boost at a quarter pedal** — done 2027-01-01 (batch 83) | plate tables, `0xFFFF8558`, "Target Boost_" | item 929: from torque 205 the target asks 9 to 15 psi with the plate at 27 to 32 %, which gives 0 to 3; over 10 psi needs 42 % |
 | 730 | ✓ **Stops that dip under 600 rpm** — done 2027-01-01 (batch 83) | `0xFFFF89C8`, `0xFFFF8B60`, `0xFFFF7C78` | item 930: little learned idle air on a hot day, as after a flash: 44 % of returns dip, otherwise 5 %; all recover |
 | 731 | ✓ **Knock by tune, like for like** — done 2027-01-01 (batch 83) | FBKC and FLKC steps, load, rpm, intake air | item 931: 20.18 knocked 2.1 to 2.5 times as often as the others in the same conditions, 20.19c less than half; the rest cannot be told apart |
+| 732 | **The lean step that outlasts its counter** (batch 84) | byte `0xFFFF6554`, `0xFFFF6540`, `0xFFFF7824`, limits 1.18 and 1.10 | item 928: 39 of 522 steps last longer than the cuts before them allow. Does a lean spell without a cut start the step too, and how often? |
+| 733 | **How fast idle air is learned after a flash** (batch 84) | `0xFFFF3428`, `0xFFFF345C`, `0xFFFF8A14`, `0x052BCE` | item 930: dips come while it is low. How many minutes of warm standing did it take in the logs, and what does the routine give? |
+| 734 | **The airflow curve without the lean step** (batch 84) | "MAF Sensor Scaling", AFC + AFL by airflow, `0xFFFF77D8` | item 928: the step is on in 18 % of warm closed-loop driving. How far does it bend the correction that is used to shape the curve? |
+| 735 | **Front sensor against the outside wideband** (batch 84) | columns AFR and wbo2, June to December | how far apart at 14.7 and when rich, how much later one is than the other, and did it drift? |
+| 736 | **Where the fuel goes** (batch 84) | pulse width x rpm, by steady speed, idle, lean step, after-cut fuel and open loop | how much fuel per mile at each steady speed and tune, and what share each special state takes |
+| 737 | **Exhaust temperature in the logs** (batch 84) | column EGT, timing, mixture, load, rpm | is the column usable, what raises it most, and how hot did it get? |
+| 738 | **Is it the air conditioning that hides the second cold retard?** (batch 84) | `0xFFFF8000`, byte `0xFFFF5BE3`, plate levels of item 910 | item 926: only 11 of 23 cold starts show it and the code drops it with the compressor on. The plate shows the compressor; do the two agree? |
+| 739 | **What fine knock learning held over the year** (batch 84) | FLKC by load and rpm cell, all logs with a tune number | which cells held negative values, for how long, and did they come back to 0 by driving or only by a flash? |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
