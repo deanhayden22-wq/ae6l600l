@@ -21645,4 +21645,6 @@ Trace: `disassembly/analysis/slow_cam_trace.txt`. Script: `scripts/trace/slow_ca
 * **How to see it:** the fastest rise of the logged cam angle. This car reaches 48° per second or more in every one of 46 logs. Under about 20 in a whole drive means a slow cam (inferred).
 * **This car's cam is healthy** in all logs of 20.19c, e and f.
 
-Not established: the second cam, which is not in the log; a cam that is slow only with cold or hot oil.
+* **The cam that is not logged:** its drop-out takes the logged one to 0 as well (item 1723), so it shows from about 2° per second down. Between that and normal speed it stays unseen.
+
+Not established: a cam that is slow only with cold or hot oil.

@@ -87,4 +87,5 @@ LIMITS
 ====================================================================================================================
   * The cam is a model: one top speed, no delay, no dependence on oil temperature or engine speed.
   * In the drives the drop-out is put at 11.5 s short, as the whole program does it on boost; its own start value differs with the learned duty.
-  * The log holds one of the two cams (item 204).  The other one being slow would not be seen in it.
+  * The log holds one of the two cams (item 204).  The other one being slow shows only through the drop-out, which takes both to 0
+    (item 1723); a speed between about 2 and 40 degrees per second would not be seen for that one.
