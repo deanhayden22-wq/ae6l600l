@@ -1,0 +1,55 @@
+{
+  "id": "live_timing",
+  "doc": "docs/plans/live-timing.md",
+  "status": "DRAFT -- built on 20.19g 2027-01-02, emulated, not on the car; parked use only until Dean says otherwise",
+  "base": "rom/AE5L600L 20g rev 20.19g.bin",
+  "claims": [
+    {
+      "id": "live_timing_redirect",
+      "start": "0x04035C",
+      "end": "0x04035F",
+      "kind": "literal-redirect",
+      "note": "0x000BE8E4 -> 0x000F1400.  Only reader: 0x040170 in 0x04004A, which calls it four times per pass, record 0x0AE31C first."
+    },
+    {
+      "id": "live_timing_body",
+      "start": "0x0F1400",
+      "end": "0x0F14B3",
+      "kind": "injected-code",
+      "note": "Code 0x0F1400..0x0F1497, then the record of the change table: the axes of the base timing maps, int8 cells at 0xFFFFBA00."
+    }
+  ],
+  "ram": [
+    {
+      "id": "live_timing_control",
+      "start": "0xFFFFB9F0",
+      "end": "0xFFFFB9FB",
+      "evidence": "Inside 0xFFFFB720..BEFF, free by two proofs (item 472), zeroed at every start; every byte written and read back on the car with the engine running, 2027-01-02 (scripts/liveview/ram_test.py parked)."
+    },
+    {
+      "id": "live_timing_table",
+      "start": "0xFFFFBA00",
+      "end": "0xFFFFBB31",
+      "evidence": "As live_timing_control.  Placed above 0xFFFFB8DE, the highest byte the scan-tool message layer could reach with a wrong buffer number (docs/plans/live-timing.md)."
+    }
+  ],
+  "code": [
+    {
+      "entry": "0x0F1400",
+      "kind": "call",
+      "region": [
+        "0x0F1400",
+        "0x0F1497"
+      ],
+      "note": "LIVE, in place of the lookup 0x0BE8E4.  LIMIT (0x0F145C) is its own subroutine."
+    },
+    {
+      "entry": "0x0F145C",
+      "kind": "call",
+      "region": [
+        "0x0F145C",
+        "0x0F1497"
+      ]
+    }
+  ]
+}

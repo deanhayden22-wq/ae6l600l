@@ -238,7 +238,72 @@ def valet_entry(mode):
                 sequences=lambda rom: valet_sequences(rom, mode))
 
 
+# ------------------------------------------------------------------ live timing
+# Written from docs/plans/live-timing.md ("The rule"), not from the patch source.
+#   change = 0 unless the switch word is exactly LT_ON; else the change table at (load, rpm), held between -10 and +2.
+#   Every one of the four base timing maps gives its own value + change.  [B9F4] = change, [B9F8] = version word.
+# Grid: whole routine 0x04004A, tables with one number in every cell, so that the change is exact.
+LT_ON, LT_VER, LT_CTRL, LT_TABLE = 0x4C54A55A, 0x4C5402F6, 0xFFFFB9F0, 0xFFFFBA00
+LT_GRID = {'load': [0.1, 0.27, 1.05, 2.5, 4.0, 5.0], 'rpm': [0.0, 800.0, 2950.0, 6900.0, 7600.0], 'cruise': [0.0, 0.4, 1.0],
+           'switch': [0, LT_ON, LT_ON ^ 1, 0x4C540000, 0xFFFFFFFF], 'step': [0, -1, -4, 5, 6, -28, -29, -128, 127]}
+
+
+def live_timing_inputs(emu, load, rpm, cruise):
+    for a in (0xFFFF8075, 0xFFFF65C5, 0xFFFF7F62, 0xFFFF7F63):
+        emu.ram_u8(a, 0)
+    for a in (0xFFFF7F60, 0xFFFF7BE2):
+        emu.ram_u16(a, 0)
+    for a, v in ((0xFFFF7F10, 0.0), (0xFFFF7F18, 0.0), (0xFFFF7F3C, 0.0), (0xFFFF90A8, cruise), (0xFFFF679C, rpm), (0xFFFF6624, rpm), (0xFFFF63F8, load)):
+        emu.ram_f32(a, v)
+
+
+def live_timing_setup(emu, p):
+    live_timing_inputs(emu, p['load'], p['rpm'], p['cruise'])
+    emu.ram_u32(LT_CTRL, p['switch'])
+    for i in range(306):
+        emu.ram_u8(LT_TABLE + i, p['step'] & 255)
+
+
+def live_timing_oracle(rom, p):
+    x = min(2.0, max(-10.0, p['step'] * 0.3515625)) if p['switch'] == LT_ON else 0.0
+    d = struct.pack('>fI', x, LT_VER)
+    return {LT_CTRL + 4 + i: d[i] for i in range(8)}
+
+
+def live_timing_sequences(rom):
+    """Each map at random points of a random change table, against an interpolation in Python."""
+    import random
+    rnd, out = random.Random(1), []
+    rec = [struct.unpack_from('>HHIII', rom, r) for r in (0x0AE31C, 0x0AE354, 0x0AE338, 0x0AE370)]
+    ax = lambda a, n: [f32(rom, a + 4 * i) for i in range(n)]                     # noqa: E731
+
+    def at(xs, ys, cell, x, y):
+        def w(v, t):
+            i = next((i for i in range(len(v) - 2, -1, -1) if t >= v[i]), 0)
+            return i, min(1.0, max(0.0, (t - v[i]) / (v[i + 1] - v[i])))
+        (i, a), (j, b) = w(xs, x), w(ys, y)
+        row = lambda q: cell(q * len(xs) + i) * (1 - a) + cell(q * len(xs) + i + 1) * a      # noqa: E731
+        return row(j) * (1 - b) + row(j + 1) * b
+    for _ in range(150):
+        emu = E.Emu(rom)
+        t = [rnd.randint(-40, 8) for _ in range(306)]
+        emu.ram_u32(LT_CTRL, LT_ON)
+        for i, v in enumerate(t):
+            emu.ram_u8(LT_TABLE + i, v & 255)
+        load, rpm = rnd.uniform(0.2, 4.2), rnd.uniform(600, 7300)
+        for (nx, ny, px, py, data), r in zip(rec, (0x0AE31C, 0x0AE354, 0x0AE338, 0x0AE370)):
+            xs, ys = ax(px, nx), ax(py, ny)
+            ch = min(2.0, max(-10.0, at(xs, ys, lambda i: t[i] * 0.3515625, load, rpm)))
+            want = at(xs, ys, lambda i: rom[data + i] * 0.3515625 - 20, load, rpm) + ch
+            emu.call(0x0F1400, regs={4: r}, fregs={4: load, 5: rpm})
+            if abs(emu.fr(0) - want) > 2e-3:
+                out.append(f'map {r:#x} load {load:.3f} rpm {rpm:.0f}: {emu.fr(0):.4f}, expected {want:.4f}')
+    return out
+
+
 ORACLES = {
+    'live_timing': dict(entry=0x04004A, stop_at=(), grid=LT_GRID, setup=live_timing_setup, oracle=live_timing_oracle, sequences=live_timing_sequences,
+                        outputs=set(range(0xFFFF7F0C, 0xFFFF7F60)) | {0xFFFF7F62} | set(range(LT_CTRL + 4, LT_CTRL + 12))),
     'launch_control': dict(entry=0x03B668, stop_at={0x03D2FC}, grid=LAUNCH_GRID,
                            setup=launch_setup, oracle=launch_oracle,
                            outputs={0xFFFF7CB8, 0xFFFF7CB9, 0xFFFF7CBA}),

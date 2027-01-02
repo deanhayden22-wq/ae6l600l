@@ -228,7 +228,7 @@ Fifteen minutes, warm. 12 bytes.
 | With a misfire code, before clearing | `0xFFFF259C` | float | Where did it misfire? | rpm; load % at `0xFFFF25A4`, coolant at `0xFFFF25AC` | 342 |
 | When logged speed stands at 6.2 mph | `0xFFFF5E40` | byte | Is it the network fault? | 1 = yes; needs a restart | 388 |
 | When the CRUISE lamp blinks | `0xFFFF20DA` | byte | Why is cruise refused? | reason number, see item 287 | 333 |
-| Once, before the first RAM patch: `scripts/liveview/ram_test.py` parked, then one normal drive, then `ram_test.py drive` before switching off | `0xFFFFB740` | 1,984 bytes, and 736 from `0xFFFF3D20` | Is the free RAM really unused, and does writing it work? | every line PASS. It reads every byte, so it replaces `logs/logcfg_ram_check.txt`, which watches 9 spots. Key-off survival is `keep_test.py` | 472 |
+| Once, before the first RAM patch: `scripts/liveview/ram_test.py` parked, then one normal drive, then `ram_test.py drive` before switching off | `0xFFFFB740` | 1,984 bytes, and 736 from `0xFFFF3D20` | Is the free RAM really unused, and does writing it work? | every line PASS. It reads every byte, so it replaces `logs/logcfg_ram_check.txt`, which watches 9 spots. Key-off survival is `keep_test.py`. `parked` passed 2027-01-02, `drive` is open | 472 |
 | Warm, engine off | `0xFFFF2150` | float | Does the throttle rest position move? | compare on two days with `0xFFFF2158`, `0xFFFF625C` | 338 |
 
 ## Not on this list
