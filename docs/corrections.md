@@ -16228,3 +16228,21 @@ Trace: `disassembly/analysis/open_loop_cut_number_names_trace.txt`. Emulation: `
   - and 3 more routines; their labels say so
 - **Ranges used for that:** engine speed 0 to 8000, coolant -40 to 130 C, intake air -40 to 120 C, speed 0 to 270 km/h, load 0 to 4.5, battery 5 to 17 V, throttle and pedal 0 to 100 %, airflow 0 to 450 g/s, outside pressure 400 to 800 mmHg, manifold 50 to 2300 mmHg.
 - **Lever:** none found. No number here has been tried on the car.
+
+---
+
+## 868. 422 single numbers of throttle, idle speed and torque have a name; 8 of them are limits no real reading reaches (row 668)
+
+Trace: `disassembly/analysis/throttle_idle_torque_number_names_trace.txt`. Emulation: `scripts/trace/emu_throttle_idle_torque_number_names.py` (3 checks, all PASS).
+
+- **Where:** the code at 0x050000 to 0x057FFF. The page `docs/constants/throttle-idle-torque.md` now shows the name beside each number.
+- **How sure:** each label ends with how it was checked. "Read from the bytes only" means the use is certain and the effect was not seen.
+- **Limits no real reading reaches** (longest lists shortened):
+  - `throttle_phase_wait_stop`: `0x0D636C` (8100 rpm, always under) for rpm
+  - `idle_target_state_table_floors`: `0x0D64D8` (510 km/h, always under) for speed
+  - `idle_feedback_term_limiter`: `0x0D6588` (300 km/h, always under) for speed
+  - `steering_air_request`: `0x0D6658` (300 km/h, always under) for speed
+  - `steering_air_request`: `0x0D6660` (0 rpm, never under), `0x0D6664` (0 rpm, never under), `0x0D6670` (0 rpm, never under) for rpm
+  - `idle_air_in_gear_at`: `0x0D66B0` (300 km/h, always under) for speed
+- **Ranges used for that:** engine speed 0 to 8000, coolant -40 to 130 C, intake air -40 to 120 C, speed 0 to 270 km/h, load 0 to 4.5, battery 5 to 17 V, throttle and pedal 0 to 100 %, airflow 0 to 450 g/s, outside pressure 400 to 800 mmHg, manifold 50 to 2300 mmHg.
+- **Lever:** none found. No number here has been tried on the car.

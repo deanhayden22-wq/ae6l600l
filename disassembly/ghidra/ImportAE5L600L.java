@@ -2166,7 +2166,6 @@ public class ImportAE5L600L extends GhidraScript {
         // -- item 79: the tier ladder is decel-fuelcut dwell; 8024 is inert ---
 
         // -- item 80: five open-hole-1 adjudications --------------------------
-        count += label(0x000D6280L, "cal_clamp_ceiling_1000");
 
         // -- item 81: 0xFFFF3234 is the IAM, proven from the definition XML ---
 
@@ -2225,6 +2224,8 @@ public class ImportAE5L600L extends GhidraScript {
         count += new DecodedLabels46().apply();
         count += new DecodedLabels47().apply();
         count += new DecodedLabels48().apply();
+        count += new DecodedLabels49().apply();
+        count += new DecodedLabels50().apply();
         // <<< END decoded labels <<<
         printf("ImportAE5L600L: Applied %d labels/comments.\n", count);
         printf("Done! ROM is labeled for AE5L600L analysis.\n");
@@ -20588,6 +20589,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000C303AL, "option_byte_61F4_rom",
             "[TRACED] u8 0: option bits copied to [61F4], all off. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
+        count += labelComment(0x000C303BL, "throttle_steady_on_stop_limit",
+            "[TRACED] u8: 4 (stock the same). Use: this > 5 in 0x05668E throttle_steady_on_stop. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
         count += labelComment(0x000C30C0L, "quiet_pressure_store_tank_pressure_test_wait_limit",
             "[TRACED] u16: 78 (stock the same). Use: [7E70] >= this in 0x03E6E0 quiet_pressure_store. [7E70] "
             + "= tank_pressure_test_wait. Read from the bytes only. (item 867) Trace: "
@@ -20596,6 +20601,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: 16 (stock the same). Use: [68A0] >= this in 0x03E77E atm_estimate_slow_copy. "
             + "[68A0] = atm_kept_passes. Seen in a comparison in the emulator. (item 867) Trace: "
             + "open_loop_cut_number_names_trace.txt (corrections item 867).");
+        count += labelComment(0x000C32FCL, "throttle_steady_on_stop_plate_position_now_stop_limit_low",
+            "[TRACED] f32: 0.2441 (stock the same). Use: this > |[8CB0] - ?| in 0x05668E "
+            + "throttle_steady_on_stop. [8CB0] = plate_position_now_stop_check. Changing it changes the result "
+            + "in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
         count += labelComment(0x000C3474L, "cal_Gear_Determination_Thresholds_A",
             "[TRACED] table: Numbers of the definition table \"Gear Determination Thresholds A\". (item 851) "
             + "Trace: table_scale_labels_trace.txt (corrections item 851).");
@@ -20977,6 +20987,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: 65535 (stock the same). Use: [3164] >= this in 0x02FDE0 crank_test_addend_update. "
             + "[3164] = fuel_pump_command_count. Seen in a comparison in the emulator. (item 865) Trace: "
             + "fuel_number_names_trace.txt (corrections item 865).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels19 {
+        int apply() {
+        int count = 0;
         count += labelComment(0x000CBC22L, "crank_test_addend_test_pulse_cycle_count_limit_1",
             "[TRACED] u16: 65535 (stock the same). Use: [7304] >= this in 0x02FDE0 crank_test_addend_update. "
             + "[7304] = test_pulse_cycle_count. Read from the bytes only. (item 865) Trace: "
@@ -20985,13 +21002,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: 65535 (stock the same). Use: [7304] >= this in 0x02FDE0 crank_test_addend_update. "
             + "[7304] = test_pulse_cycle_count. Read from the bytes only. (item 865) Trace: "
             + "fuel_number_names_trace.txt (corrections item 865).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels19 {
-        int apply() {
-        int count = 0;
         count += labelComment(0x000CBC26L, "transient_residual_run_passes_limit",
             "[TRACED] u16: 875 (stock the same). Use: [67EC] >= this in 0x030C38 transient_residual_writer. "
             + "[67EC] = passes_since_cranking. Seen in a comparison in the emulator. (item 865) Trace: "
@@ -22221,6 +22231,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: 0 (stock the same). Use: ([797C] + this) > [7944] in 0x0359A4 "
             + "rear_trim_filter_and_vote. [797C] = rear_learn_band_low, [7944] = rear_trim_kept_copy. Read from "
             + "the bytes only. (item 865) Trace: fuel_number_names_trace.txt (corrections item 865).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels20 {
+        int apply() {
+        int count = 0;
         count += labelComment(0x000CC14CL, "rear_trim_filter_and_vote_rear_learn_band_high_margin",
             "[TRACED] f32: 0 (stock the same). Use: ([7980] + this) > [7944] in 0x0359A4 "
             + "rear_trim_filter_and_vote. [7980] = rear_learn_band_high, [7944] = rear_trim_kept_copy. Changing "
@@ -22231,13 +22248,6 @@ public class ImportAE5L600L extends GhidraScript {
             + "rear_trim_filter_and_vote; min(([318C] + this), 0.05) in 0x0359A4 rear_trim_filter_and_vote. "
             + "[318C] = ctl7904_centre_rec. Read from the bytes only. (item 865) Trace: "
             + "fuel_number_names_trace.txt (corrections item 865).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels20 {
-        int apply() {
-        int count = 0;
         count += labelComment(0x000CC154L, "rear_trim_filter_and_vote_ctl7904_centre_rec_number_2",
             "[TRACED] f32: -0.05 (stock the same). Use: max(([318C] - 0.0005), this) in 0x0359A4 "
             + "rear_trim_filter_and_vote; limit(([318C] + 0.0005), this to 0) in 0x0359A4 "
@@ -23490,13 +23500,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000CCDA0L, "cal_Minimum_Primary_Open_Loop_Enrichment_Throttle",
             "[TRACED] table or number: \"Minimum Primary Open Loop Enrichment (Throttle)\". [62DC] throttle "
             + "plate. (item 852) Trace: old_calibration_labels_trace.txt (corrections item 852).");
-        count += labelComment(0x000CCDA8L, "axis_pedal_of_minimum_primary_open_loop_enrichment_accelerator",
-            "[TRACED] scale: Scale for Accelerator Pedal Angle (6 points) of \"Minimum Primary Open Loop "
-            + "Enrichment (Accelerator)\". Input: accel_pedal [64D8]. (item 851) Trace: "
-            + "table_scale_labels_trace.txt (corrections item 851).");
-        count += labelComment(0x000CCDC0L, "cal_Minimum_Primary_Open_Loop_Enrichment_Accelerator",
-            "[TRACED] table or number: \"Minimum Primary Open Loop Enrichment (Accelerator)\". [64D8] pedal. "
-            + "(item 852) Trace: old_calibration_labels_trace.txt (corrections item 852).");
         return count;
         }
     }
@@ -23504,6 +23507,13 @@ public class ImportAE5L600L extends GhidraScript {
     private class DecodedLabels21 {
         int apply() {
         int count = 0;
+        count += labelComment(0x000CCDA8L, "axis_pedal_of_minimum_primary_open_loop_enrichment_accelerator",
+            "[TRACED] scale: Scale for Accelerator Pedal Angle (6 points) of \"Minimum Primary Open Loop "
+            + "Enrichment (Accelerator)\". Input: accel_pedal [64D8]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000CCDC0L, "cal_Minimum_Primary_Open_Loop_Enrichment_Accelerator",
+            "[TRACED] table or number: \"Minimum Primary Open Loop Enrichment (Accelerator)\". [64D8] pedal. "
+            + "(item 852) Trace: old_calibration_labels_trace.txt (corrections item 852).");
         count += labelComment(0x000CCDCCL, "numbers_0CCDCC_not_a_scale",
             "[TRACED] number: The definition lists this as the load scale of \"Tau Input A Rising Load "
             + "Activation\". No record points here and that table is read by coolant, so the pairing is wrong. "
@@ -24676,6 +24686,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: 0 (stock the same). Use: [805C] = this in 0x042506 tip_in_pull_run. [805C] = "
             + "tip_in_timing_pull. Changing it changes the result in the emulator. (item 866) Trace: "
             + "timing_knock_number_names_trace.txt (corrections item 866).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels22 {
+        int apply() {
+        int count = 0;
         count += labelComment(0x000D2C94L, "tip_in_pull_run_rpm_limit",
             "[TRACED] f32: 3000 (stock the same). Use: this > [6624] in 0x042506 tip_in_pull_run. [6624] = "
             + "rpm. Seen in a comparison in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt "
@@ -24684,13 +24701,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: 1 (stock the same). Use: [8068] = this or 1 in 0x04248C tip_in_timing_factor_calc. "
             + "[8068] = tip_in_pull_factor_one. Changing it changes the result in the emulator. (item 866) "
             + "Trace: timing_knock_number_names_trace.txt (corrections item 866).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels22 {
-        int apply() {
-        int count = 0;
         count += labelComment(0x000D2C9CL, "tip_in_timing_factor_tip_in_pull_factor_one_value_2",
             "[TRACED] f32: 1 (stock the same). Use: [8068] = 1 or this in 0x04248C tip_in_timing_factor_calc. "
             + "[8068] = tip_in_pull_factor_one. Changing it changes the result in the emulator. (item 866) "
@@ -25478,25 +25488,1868 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D5AC4L, "cal_Knock_Correction_Advance_Max_Non_Cruise",
             "[TRACED] table or number: \"Knock Correction Advance Max Non-Cruise\". [63F8] load x [7F4C] map "
             + "engine speed. (item 852) Trace: old_calibration_labels_trace.txt (corrections item 852).");
+        count += labelComment(0x000D614CL, "idle_plate_floor_limit",
+            "[TRACED] u8: 90 (stock the same). Use: this = 90 in 0x0554EC idle_plate_floor_calc. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D614DL, "throttle_phase_wait_stop_limit",
+            "[TRACED] u8: 0 (stock the same). Use: this = 0 in 0x0567F6 throttle_phase_wait_stop. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D614EL, "throttle_phase_learn_stop_limit_low",
+            "[TRACED] u8: 0 (stock the same). Use: this = 0 in 0x0568D8 throttle_phase_learn_stop. Read from "
+            + "the bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D614FL, "throttle_phase_learn_stop_limit_high",
+            "[TRACED] u8: 255 (stock the same). Use: this = 0 in 0x0568D8 throttle_phase_learn_stop. Read "
+            + "from the bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections "
+            + "item 868).");
+        count += labelComment(0x000D6150L, "throttle_phase_test_run_limit",
+            "[TRACED] u8: 0 (stock the same). Use: this = 0 in 0x05698A throttle_phase_test_run. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6151L, "ecu_test_step_count_limit_1",
+            "[TRACED] u8: 90 (stock the same). Use: this = 0 in 0x056220 ecu_test_step_count. Read from the "
+            + "bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6152L, "throttle_test_windows_limit",
+            "[TRACED] u8: 90 (stock the same). Use: this = 90 in 0x056430 throttle_test_windows. Read from "
+            + "the bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6153L, "throttle_tests_allowed_limit_1",
+            "[TRACED] u8: 255 (stock the same). Use: this = 0 in 0x056502 throttle_tests_allowed. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6154L, "throttle_tests_allowed_limit_2",
+            "[TRACED] u8: 0 (stock the same). Use: this = 0 in 0x056502 throttle_tests_allowed. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6155L, "throttle_tests_allowed_limit_3",
+            "[TRACED] u8: 0 (stock the same). Use: this = 0 in 0x056502 throttle_tests_allowed. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6177L, "second_chip_restart_key_on_limit",
+            "[TRACED] u8: 1 (stock the same). Use: this = 1 in 0x056CB4 second_chip_restart_key_on; returns "
+            + "this in 0x056CB4 second_chip_restart_key_on. Changing it changes the result in the emulator. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6178L, "second_chip_restart_limit",
+            "[TRACED] u8: 0 (stock the same). Use: this = 1 in 0x056CDE second_chip_restart_update. Read from "
+            + "the bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6179L, "throttle_servo_pass_throttle_passes_on_target_limit",
+            "[TRACED] u8: 11 (stock the same). Use: [8D62] > this in 0x056FB0 throttle_servo_pass. [8D62] = "
+            + "throttle_passes_on_target. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D617AL, "throttle_i_limit",
+            "[TRACED] u8: 0 (stock the same). Use: this = 0 in 0x05755A throttle_i_update. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D617DL, "idle_feedback_term_limiter_limit_1",
+            "[TRACED] u8: 1 (stock the same). Use: this = 0 in 0x052084 idle_feedback_term_limiter. Changing "
+            + "it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D617EL, "min_idle_air_target_and_slew_limit",
+            "[TRACED] u8: 90 (stock the same). Use: this = 90 in 0x050720 min_idle_air_target_and_slew. "
+            + "Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D617FL, "idle_feedback_enable_limit_1",
+            "[TRACED] u8: 0 (stock the same). Use: this = 0 in 0x050A5A idle_feedback_enable. Read from the "
+            + "bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6180L, "idle_feedback_enable_limit_2",
+            "[TRACED] u8: 0 (stock the same). Use: this = 0 in 0x050A5A idle_feedback_enable. Read from the "
+            + "bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6181L, "idle_wanted_manifold_pressure_limit",
+            "[TRACED] u8: 0 (stock the same). Use: this = 0 in 0x051D70 idle_wanted_manifold_pressure. "
+            + "Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6182L, "idle_feedback_candidate_and_tracking_limit",
+            "[TRACED] u8: 0 (stock the same). Use: this = 0 in 0x051EF4 idle_feedback_candidate_and_tracking. "
+            + "Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6183L, "idle_feedback_term_limiter_limit_2",
+            "[TRACED] u8: 1 (stock the same). Use: this = 0 in 0x052084 idle_feedback_term_limiter. Read from "
+            + "the bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6184L, "idle_air_timing_term_limit",
+            "[TRACED] u8: 90 (stock the same). Use: this = 90 in 0x053ED8 idle_air_timing_term. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6185L, "idle_air_speed_sag_term_pullaway_steps_limit",
+            "[TRACED] u8: 8 (stock the same). Use: [8BCC] >= this in 0x054852 idle_air_speed_sag_term. [8BCC] "
+            + "= pullaway_steps. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6186L, "anti_stall_limit",
+            "[TRACED] u8: 1 (stock the same). Use: this = 1 in 0x054B18 anti_stall_permit. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6187L, "idle_target_ramp_anti_stall_key_on_mark_limit",
+            "[TRACED] u8: 125 (stock the same). Use: [8BA0] > this in 0x054BF2 idle_target_ramp_step. [8BA0] "
+            + "= anti_stall_key_on_mark. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6188L, "throttle_rundown_target_limit",
+            "[TRACED] u8: 1 (stock the same). Use: this = 1 in 0x055D10 throttle_rundown_target. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6189L, "idle_air_rpm_falls_term_limit",
+            "[TRACED] u8: 0 (stock the same). Use: this = 0 in 0x05408C idle_air_rpm_falls_term. Read from "
+            + "the bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D618AL, "throttle_speed_estimate_factor",
+            "[TRACED] u16: 2883 (stock the same). Use: ([8D18] * this) >= 0 in 0x05703C "
+            + "throttle_speed_estimate; argument r4 of 0x0BDD5A: ([624A] * this) in 0x056ED4 "
+            + "throttle_observer_start. [8D18] = throttle_speed_estimate. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D618CL, "throttle_observer_start_argument",
+            "[TRACED] u16: 61288 (stock the same). Use: argument r5 of 0x0BE654: ? in 0x056ED4 "
+            + "throttle_observer_start; shll16 of this in 0x056ED4 throttle_observer_start. Changing it changes "
+            + "the result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D618EL, "throttle_control_reset_throttle_integrator_value",
+            "[TRACED] u16: 0 (stock the same). Use: [8D48] = this in 0x056E78 throttle_control_reset; [8D32] "
+            + "= this in 0x056ED4 throttle_observer_start. [8D48] = throttle_integrator. Changing it changes "
+            + "the result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D6190L, "throttle_speed_estimate_plate_speed_last_pass_factor_high",
+            "[TRACED] u16: 63317 (stock the same). Use: ([8D1A] * this) >= 0 in 0x05703C "
+            + "throttle_speed_estimate. [8D1A] = plate_speed_last_pass. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6192L, "throttle_speed_estimate_plate_speed_last_pass_factor_low",
+            "[TRACED] u16: 62850 (stock the same). Use: ([8D1A] * this) >= 0 in 0x05703C "
+            + "throttle_speed_estimate. [8D1A] = plate_speed_last_pass. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6194L, "throttle_gains_settled_argument_1",
+            "[TRACED] u16: 768 (stock the same). Use: argument r4 of 0x0BDD1C: (this + 32768) in 0x0571A4 "
+            + "throttle_gains_settled; (this + 32768) in 0x0571A4 throttle_gains_settled. Changing it changes "
+            + "the result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D6196L, "throttle_gains_settled_argument_2",
+            "[TRACED] u16: 1280 (stock the same). Use: argument r4 of 0x0BDD1C: (this + 32768) in 0x0571A4 "
+            + "throttle_gains_settled; (this + 32768) in 0x0571A4 throttle_gains_settled. Changing it changes "
+            + "the result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D6198L, "throttle_control_reset_servo_p_gain_hold_value",
+            "[TRACED] u16: 768 (stock the same). Use: [8D22] = this in 0x056E78 throttle_control_reset; "
+            + "[8D26] = this in 0x056E78 throttle_control_reset. [8D22] = servo_p_gain_hold. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D619AL, "throttle_control_reset_throttle_gain_i_held_value",
+            "[TRACED] u16: 1280 (stock the same). Use: [8D24] = this in 0x056E78 throttle_control_reset; "
+            + "[8D44] = this in 0x056E78 throttle_control_reset. [8D24] = throttle_gain_i_held. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D619CL, "throttle_gains_scaled_servo_p_gain_hold_factor",
+            "[TRACED] u16: 230 (stock the same). Use: (this * [8D22]) >= 0 in 0x05721E throttle_gains_scaled; "
+            + "? >= 32767 in 0x05721E throttle_gains_scaled. [8D22] = servo_p_gain_hold. Changing it changes "
+            + "the result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D619EL, "throttle_gains_scaled_throttle_gain_i_held_factor",
+            "[TRACED] u16: 282 (stock the same). Use: (this * [8D24]) >= 0 in 0x05721E throttle_gains_scaled; "
+            + "? > ? in 0x05721E throttle_gains_scaled. [8D24] = throttle_gain_i_held. Changing it changes the "
+            + "result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D61A0L, "throttle_p_and_i_input_servo_output_limit_low",
+            "[TRACED] u16: 2048 (stock the same). Use: [8D3A] >= this in 0x0572FE throttle_p_and_i_input. "
+            + "[8D3A] = servo_output. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61A2L, "throttle_p_and_i_input_servo_output_limit_high",
+            "[TRACED] u16: 63488 (stock the same). Use: [8D3A] > this in 0x0572FE throttle_p_and_i_input. "
+            + "[8D3A] = servo_output. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61A4L, "throttle_i_step_help_throttle_integrator_value_1",
+            "[TRACED] u16: 0 (stock the same). Use: [8D48] = this or 0 in 0x057492 throttle_i_step_help; "
+            + "returns this or [8D60] or 0 or 0 or [8D48] in 0x057492 throttle_i_step_help. [8D48] = "
+            + "throttle_integrator. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61A6L, "throttle_i_step_help_throttle_integrator_value_2",
+            "[TRACED] u16: 0 (stock the same). Use: [8D48] = 0 or this in 0x057492 throttle_i_step_help; "
+            + "returns 0 or [8D60] or 0 or this or [8D48] in 0x057492 throttle_i_step_help. [8D48] = "
+            + "throttle_integrator. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61A8L, "throttle_i_throttle_motor_i_plus_kick_value",
+            "[TRACED] u16: 0 (stock the same). Use: [8D32] = this in 0x05755A throttle_i_update. [8D32] = "
+            + "throttle_motor_i_plus_kick. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61AAL, "throttle_i_base_filter_limit_1",
+            "[TRACED] u16: 240 (stock the same). Use: this = ? in 0x05763E throttle_i_base_filter; (([8D48] * "
+            + "this) + ([8D32] * 240)) >= 0 in 0x05763E throttle_i_base_filter. Changing it changes the result "
+            + "in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D61ACL, "throttle_i_base_filter_limit_2",
+            "[TRACED] u16: 240 (stock the same). Use: this = ? in 0x05763E throttle_i_base_filter; (([8D48] * "
+            + "240) + ([8D32] * this)) >= 0 in 0x05763E throttle_i_base_filter. Changing it changes the result "
+            + "in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D61AEL, "throttle_friction_reset_throttle_motor_friction_value_1",
+            "[TRACED] u16: 0 (stock the same). Use: [8D36] = this in 0x057738 throttle_friction_reset; "
+            + "returns this in 0x057738 throttle_friction_reset. [8D36] = throttle_motor_friction_offset. "
+            + "Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61B0L, "throttle_friction_reset_throttle_motor_friction_value_2",
+            "[TRACED] u16: 0 (stock the same). Use: [8D36] = this in 0x057738 throttle_friction_reset; "
+            + "returns this in 0x057738 throttle_friction_reset. [8D36] = throttle_motor_friction_offset. "
+            + "Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61B2L, "idle_target_low_battery_passes_since_low_battery_limit",
+            "[TRACED] u16: 37500 (stock the same). Use: [8986] > this in 0x051558 "
+            + "idle_target_low_battery_calc. [8986] = passes_since_low_battery. Seen in a comparison in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61B4L, "idle_target_low_battery_run_passes_limit",
+            "[TRACED] u16: 1250 (stock the same). Use: [67EC] >= this in 0x051558 "
+            + "idle_target_low_battery_calc. [67EC] = passes_since_cranking. Seen in a comparison in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61B6L, "idle_target_low_battery_under_12v_passes_limit",
+            "[TRACED] u16: 1250 (stock the same). Use: [8982] >= this in 0x051558 "
+            + "idle_target_low_battery_calc. [8982] = battery_under_12v_passes. Seen in a comparison in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61B8L, "idle_target_low_battery_under_11v5_passes_limit",
+            "[TRACED] u16: 1250 (stock the same). Use: [8984] >= this in 0x051558 "
+            + "idle_target_low_battery_calc. [8984] = battery_under_11v5_passes. Seen in a comparison in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61BAL, "idle_air_drift_sample_drift_steady_idle_passes_limit",
+            "[TRACED] u16: 60 (stock the same). Use: [8B4C] >= this in 0x054640 idle_air_drift_sample. [8B4C] "
+            + "= drift_steady_idle_passes. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61BCL, "idle_air_drift_sample_run_passes_limit",
+            "[TRACED] u16: 937 (stock the same). Use: [67EC] >= this in 0x054640 idle_air_drift_sample. "
+            + "[67EC] = passes_since_cranking. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61BEL, "idle_air_learn_idle_load_switches_still_limit",
+            "[TRACED] u16: 125 (stock the same). Use: [8A2C] >= this in 0x052644 idle_air_learn_permit; "
+            + "[8B4A] >= this in 0x054260 idle_air_drift_correction. [8A2C] = idle_load_switches_still_passes. "
+            + "Read from the bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D61C0L, "learned_idle_air_record_idle_air_average_count_limit",
+            "[TRACED] u16: 100 (stock the same). Use: [346C] > this in 0x055062 "
+            + "learned_idle_air_record_update. [346C] = idle_air_average_count. Seen in a comparison in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61C2L, "idle_air_average_learn_run_passes_limit",
+            "[TRACED] u16: 7500 (stock the same). Use: [67EC] >= this in 0x0550EE idle_air_average_learn. "
+            + "[67EC] = passes_since_cranking. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61C4L, "throttle_press_shut_target_press_shut_far_passes_limit",
+            "[TRACED] u16: 1 (stock the same). Use: [8C80] >= this in 0x055BD8 throttle_press_shut_target. "
+            + "[8C80] = press_shut_far_passes. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61C6L, "throttle_press_shut_target_press_shut_near_passes_limit",
+            "[TRACED] u16: 1 (stock the same). Use: [8C82] >= this in 0x055BD8 throttle_press_shut_target. "
+            + "[8C82] = press_shut_near_passes. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61C8L, "key_off_passes_count_passes_with_off_limit",
+            "[TRACED] u16: 6 (stock the same). Use: [8C9A] >= this in 0x055F62 key_off_passes_count. [8C9A] = "
+            + "passes_with_65A9_off. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61CAL, "second_reader_three_bytes_passes_with_off_limit",
+            "[TRACED] u16: 1875 (stock the same). Use: [8C9A] > this in 0x0567A6 second_reader_three_bytes. "
+            + "[8C9A] = passes_with_65A9_off. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61CCL, "throttle_phase_wait_stop_passes_with_off_limit",
+            "[TRACED] u16: 375 (stock the same). Use: [8C9A] >= this in 0x0567F6 throttle_phase_wait_stop. "
+            + "[8C9A] = passes_with_65A9_off. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61CEL, "throttle_phase_learn_stop_passes_with_off_limit",
+            "[TRACED] u16: 625 (stock the same). Use: [8C9A] >= this in 0x0568D8 throttle_phase_learn_stop; "
+            + "[8C98] >= this in 0x0568D8 throttle_phase_learn_stop. [8C9A] = passes_with_65A9_off. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61D0L, "ecu_test_step_count_spring_test_still_at_40_limit",
+            "[TRACED] u16: 4 (stock the same). Use: [8CD2] > this in 0x056220 ecu_test_step_count. [8CD2] = "
+            + "spring_test_still_at_40_passes. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61D2L, "ecu_test_step_count_spring_test_good_passes_limit",
+            "[TRACED] u16: 4 (stock the same). Use: [8CD4] > this in 0x056220 ecu_test_step_count. [8CD4] = "
+            + "spring_test_good_passes. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61D4L, "throttle_test_windows_ecu_test_limit_1",
+            "[TRACED] u16: 38 (stock the same). Use: [8C9C] >= this in 0x056430 throttle_test_windows. [8C9C] "
+            + "= ecu_test_step. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61D6L, "throttle_test_windows_ecu_test_limit_2",
+            "[TRACED] u16: 50 (stock the same). Use: [8C9C] >= this in 0x056430 throttle_test_windows; [8C9C] "
+            + "= this in 0x056BB8 throttle_spring_test_target. [8C9C] = ecu_test_step. Seen in a comparison in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D61D8L, "ecu_test_step_count_limit_2",
+            "[TRACED] u16: 225 (stock the same). Use: this >= 2 in 0x056220 ecu_test_step_count; [8C9C] >= "
+            + "(this + -2) or 0 in 0x056220 ecu_test_step_count. Seen in a comparison in the emulator. (item "
+            + "868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61DAL, "ecu_test_step_count_limit_3",
+            "[TRACED] u16: 425 (stock the same). Use: this >= 2 in 0x056220 ecu_test_step_count; [8C9C] >= "
+            + "(this + -2) or 0 in 0x056220 ecu_test_step_count. Seen in a comparison in the emulator. (item "
+            + "868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61DCL, "throttle_test_windows_ecu_test_limit_3",
+            "[TRACED] u16: 425 (stock the same). Use: [8C9C] >= this in 0x056430 throttle_test_windows. "
+            + "[8C9C] = ecu_test_step. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61DEL, "throttle_spring_test_target_ecu_test_limit",
+            "[TRACED] u16: 425 (stock the same). Use: [8C9C] >= this in 0x056BB8 throttle_spring_test_target; "
+            + "[8C9C] = this in 0x056CDE second_chip_restart_update. [8C9C] = ecu_test_step. Seen in a "
+            + "comparison in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D61E0L, "throttle_driver_off_set_ecu_test_limit",
+            "[TRACED] u16: 427 (stock the same). Use: [8C9C] >= this in 0x056DB8 throttle_driver_off_set. "
+            + "[8C9C] = ecu_test_step. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61E2L, "throttle_test_windows_ecu_test_limit_4",
+            "[TRACED] u16: 446 (stock the same). Use: [8C9C] >= this in 0x056430 throttle_test_windows. "
+            + "[8C9C] = ecu_test_step. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61E4L, "throttle_motor_supply_drive_ecu_test_limit",
+            "[TRACED] u16: 446 (stock the same). Use: [8C9C] >= this in 0x0563D8 throttle_motor_supply_drive. "
+            + "[8C9C] = ecu_test_step. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61E6L, "ecu_test_step_count_limit_4",
+            "[TRACED] u16: 1211 (stock the same). Use: this >= 2 in 0x056220 ecu_test_step_count; [8C9C] >= "
+            + "(this + -2) or 0 in 0x056220 ecu_test_step_count. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61E8L, "key_off_work_open_flag_ecu_test_limit",
+            "[TRACED] u16: 1225 (stock the same). Use: [8C9C] >= this in 0x0565A2 key_off_work_open_flag; "
+            + "[8C98] > (625 + this) in 0x05698A throttle_phase_test_run. [8C9C] = ecu_test_step. Seen in a "
+            + "comparison in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D61EAL, "throttle_tests_allowed_passes_with_on_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [8C98] >= this in 0x056502 throttle_tests_allowed. [8C98] "
+            + "= passes_with_65A9_on. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61ECL, "key_off_work_open_flag_passes_with_off_limit",
+            "[TRACED] u16: 2000 (stock the same). Use: [8C9A] >= this in 0x0565A2 key_off_work_open_flag. "
+            + "[8C9A] = passes_with_65A9_off. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61EEL, "throttle_steady_on_stop_found_passes_limit",
+            "[TRACED] u16: 10 (stock the same). Use: [8CC8] >= this in 0x05668E throttle_steady_on_stop. "
+            + "[8CC8] = stop_found_passes. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61F0L, "throttle_rundown_motor_pushing_run_down_motor_full_passes_limit",
+            "[TRACED] u16: 5 (stock the same). Use: [8C9E] >= this in 0x056762 "
+            + "throttle_rundown_motor_pushing; [8CAF] = ? in 0x056762 throttle_rundown_motor_pushing. [8C9E] = "
+            + "run_down_motor_full_passes. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61F2L, "pedal_fault_plate_target_passes_since_pedal_fault_limit",
+            "[TRACED] u16: 63 (stock the same). Use: [8CF4] > this in 0x056B02 pedal_fault_plate_target. "
+            + "[8CF4] = passes_since_pedal_fault. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61FAL, "throttle_target_quantize_limit",
+            "[TRACED] u16: 16 (stock the same). Use: 0x0BDD88() > this in 0x056F40 throttle_target_quantize; "
+            + "argument r6 of 0x0571A4: this in 0x05776A throttle_control_step. Changing it changes the result "
+            + "in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D61FCL, "throttle_control_throttle_time_since_kick_step_up",
+            "[TRACED] u16: 1311 (stock the same). Use: [8D3E] = 0 or ([8D3E] + this) in 0x05776A "
+            + "throttle_control_step. [8D3E] = throttle_time_since_kick. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D61FEL, "throttle_i_step_help_throttle_target_step_size_limit",
+            "[TRACED] u16: 10 (stock the same). Use: [8D5C] > this in 0x057492 throttle_i_step_help. [8D5C] = "
+            + "throttle_target_step_size. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6200L, "throttle_i_step_help_throttle_target_ticks_margin_1",
+            "[TRACED] u16: 5 (stock the same). Use: [8D3C] > ([8D60] + this) in 0x057492 "
+            + "throttle_i_step_help. [8D3C] = throttle_target_ticks, [8D60] = throttle_spring_rest_count. Read "
+            + "from the bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections "
+            + "item 868).");
+        count += labelComment(0x000D6202L, "throttle_i_step_help_throttle_target_ticks_margin_2",
+            "[TRACED] u16: 5 (stock the same). Use: [8D3C] >= ([8D60] - this) in 0x057492 "
+            + "throttle_i_step_help. [8D3C] = throttle_target_ticks, [8D60] = throttle_spring_rest_count. Read "
+            + "from the bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections "
+            + "item 868).");
+        count += labelComment(0x000D6204L, "throttle_command_by_voltage_argument",
+            "[TRACED] u16: 2048 (stock the same). Use: argument r6 of 0x0BDD5A: ? in 0x0577E6 "
+            + "throttle_command_by_voltage; neg of this in 0x0577E6 throttle_command_by_voltage. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6206L, "throttle_command_limit_high",
+            "[TRACED] u16: 1828 (stock the same). Use: 0x0BDD88() > this in 0x05783C throttle_command_limit. "
+            + "Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6208L, "throttle_command_limit_low",
+            "[TRACED] u16: 20 (stock the same). Use: 0x0BDD88() >= this in 0x05783C throttle_command_limit. "
+            + "Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D620AL, "throttle_command_limit_throttle_command_limited_value_high",
+            "[TRACED] u16: 2048 (stock the same). Use: [8D40] = this or 0 or 0x0BDD88() in 0x05783C "
+            + "throttle_command_limit. [8D40] = throttle_command_limited. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D620CL, "throttle_command_limit_throttle_command_limited_value_low",
+            "[TRACED] u16: 0 (stock the same). Use: [8D40] = 2048 or this or 0x0BDD88() in 0x05783C "
+            + "throttle_command_limit. [8D40] = throttle_command_limited. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels23 {
+        int apply() {
+        int count = 0;
         count += labelComment(0x000D6214L, "cal_Idle_Airflow_Min_Target_Decel_Initial_Idle_Activation_Ma",
             "[TRACED] table or number: \"Idle Airflow Min Target Decel Initial Idle Activation Max Mode "
             + "Counter\". Also the pass count that starts idle speed feedback. (item 852) Trace: "
             + "old_calibration_labels_trace.txt (corrections item 852).");
+        count += labelComment(0x000D6216L, "idle_feedback_enable_passes_since_overrun_cut_value",
+            "[TRACED] u16: 8 (stock the same). Use: [891A] = this in 0x050A5A idle_feedback_enable. [891A] = "
+            + "passes_since_overrun_cut. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6218L, "min_idle_air_target_and_slew_idle_work_countdown_value",
+            "[TRACED] u16: 8 (stock the same). Use: [8912] = this in 0x050720 min_idle_air_target_and_slew; "
+            + "[8912] = ([8912] + -1) or this in 0x050A5A idle_feedback_enable. [8912] = idle_work_countdown. "
+            + "Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D621AL, "idle_feedback_enable_run_passes_limit",
+            "[TRACED] u16: 256 (stock the same). Use: [67EC] > this in 0x050A5A idle_feedback_enable. [67EC] "
+            + "= passes_since_cranking. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D621CL, "idle_target_state_table_floors_run_passes_limit",
+            "[TRACED] u16: 625 (stock the same). Use: [67EC] >= this in 0x050E0C "
+            + "idle_target_state_table_floors. [67EC] = passes_since_cranking. Seen in a comparison in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D621EL, "idle_target_state_table_floors_ac_pressure_switch_passes_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [8980] >= this in 0x050E0C "
+            + "idle_target_state_table_floors. [8980] = ac_pressure_switch_passes. Seen in a comparison in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6220L, "idle_target_state_table_floors_calls_since_limit",
+            "[TRACED] u16: 3516 (stock the same). Use: [897E] > this in 0x050E0C "
+            + "idle_target_state_table_floors. [897E] = calls_since_8991_step. Seen in a comparison in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6222L, "idle_floor1_window_counter_battery_weak_with_ac_passes_limit",
+            "[TRACED] u16: 5 (stock the same). Use: [898A] >= this in 0x051A50 idle_floor1_window_counter. "
+            + "[898A] = battery_weak_with_ac_passes. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6224L, "idle_target_state_table_floors_radiator_fan_passes_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [898E] >= this in 0x050E0C "
+            + "idle_target_state_table_floors. [898E] = radiator_fan_passes_898E. Seen in a comparison in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6226L, "idle_target_state_table_floors_passes_since_steering_air_limit_1",
+            "[TRACED] u16: 24 (stock the same). Use: [897C] > this in 0x050E0C "
+            + "idle_target_state_table_floors. [897C] = passes_since_steering_air. Seen in a comparison in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6228L, "idle_target_state_table_floors_passes_since_steering_air_limit_2",
+            "[TRACED] u16: 24 (stock the same). Use: [897C] > this in 0x050E0C "
+            + "idle_target_state_table_floors. [897C] = passes_since_steering_air. Seen in a comparison in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D622AL, "idle_target_by_cams_cam_off_rest_passes_limit",
+            "[TRACED] u16: 375 (stock the same). Use: [898C] >= this in 0x051400 idle_target_by_cams_calc. "
+            + "[898C] = cam_off_rest_passes_898C. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D622CL, "idle_target_low_battery_passes_since_start_speed_limit",
+            "[TRACED] u16: 94 (stock the same). Use: [8988] >= this in 0x051558 idle_target_low_battery_calc. "
+            + "[8988] = passes_since_start_speed. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D622EL, "idle_feedback_term_limiter_idle_feedback_pass_counters_limit",
+            "[TRACED] u16: 25 (stock the same). Use: [8A00] > this in 0x052084 idle_feedback_term_limiter. "
+            + "[8A00] = idle_feedback_pass_counters. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6230L, "idle_feedback_term_limiter_steering_switch_on_passes_limit",
+            "[TRACED] u16: 25 (stock the same). Use: [8A02] > this in 0x052084 idle_feedback_term_limiter. "
+            + "[8A02] = steering_switch_on_passes. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6232L, "idle_feedback_term_limiter_passes_since_overrun_cut_limit",
+            "[TRACED] u16: 124 (stock the same). Use: [8A0C] > this in 0x052084 idle_feedback_term_limiter. "
+            + "[8A0C] = passes_since_overrun_cut_8A0C. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6234L, "idle_feedback_term_limiter_in_gear_passes_limit",
+            "[TRACED] u16: 128 (stock the same). Use: [8A08] > this in 0x052084 idle_feedback_term_limiter. "
+            + "[8A08] = in_gear_passes_8A08. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6236L, "idle_feedback_term_limiter_limit_3",
+            "[TRACED] u16: 0 (stock the same). Use: this = 0 in 0x052084 idle_feedback_term_limiter; [8A0A] > "
+            + "this in 0x052084 idle_feedback_term_limiter. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6238L, "idle_feedback_term_limiter_limit_4",
+            "[TRACED] u16: 0 (stock the same). Use: this = 0 in 0x052084 idle_feedback_term_limiter; [8A06] > "
+            + "this in 0x052084 idle_feedback_term_limiter. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D623AL, "idle_feedback_term_limiter_limit_5",
+            "[TRACED] u16: 0 (stock the same). Use: this = 0 in 0x052084 idle_feedback_term_limiter; [8A04] > "
+            + "this in 0x052084 idle_feedback_term_limiter. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D623CL, "idle_feedback_term_limiter_run_passes_limit",
+            "[TRACED] u16: 125 (stock the same). Use: [67EC] >= this in 0x052084 idle_feedback_term_limiter. "
+            + "[67EC] = passes_since_cranking. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D623EL, "idle_air_learn_idle_learn_condition_passes_limit",
+            "[TRACED] u16: 125 (stock the same). Use: [8A26] >= this in 0x052644 idle_air_learn_permit. "
+            + "[8A26] = idle_learn_condition_passes. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6240L, "idle_air_learn_passes_since_wheel_turned_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [8A2E] >= this in 0x052644 idle_air_learn_permit. [8A2E] "
+            + "= passes_since_wheel_turned. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6242L, "idle_air_learn_neutral_switch_still_passes_limit_1",
+            "[TRACED] u16: 0 (stock the same). Use: [8A30] >= this in 0x052644 idle_air_learn_permit. [8A30] "
+            + "= neutral_switch_still_passes. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6244L, "idle_air_learn_neutral_switch_still_passes_limit_2",
+            "[TRACED] u16: 0 (stock the same). Use: [8A30] >= this in 0x052644 idle_air_learn_permit. [8A30] "
+            + "= neutral_switch_still_passes. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6246L, "idle_air_learn_idle_learn_condition_2_limit",
+            "[TRACED] u16: 8192 (stock the same). Use: [8A32] >= this in 0x052644 idle_air_learn_permit. "
+            + "[8A32] = idle_learn_condition_2_passes. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6248L, "idle_air_learn_cells_idle_learn_up_passes_limit",
+            "[TRACED] u16: 250 (stock the same). Use: [8A28] >= this in 0x052BCE idle_air_learn_cells; [8A2A] "
+            + ">= this in 0x052BCE idle_air_learn_cells. [8A28] = idle_learn_up_passes. Seen in a comparison in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D624AL, "steering_air_run_passes_limit",
+            "[TRACED] u16: 250 (stock the same). Use: [67EC] >= this in 0x052F80 steering_air_step. [67EC] = "
+            + "passes_since_cranking. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D624CL, "steering_air_passes_since_steering_on_limit",
+            "[TRACED] u16: 125 (stock the same). Use: [8A46] >= this in 0x052F80 steering_air_step. [8A46] = "
+            + "passes_since_steering_on. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D624EL, "steering_air_steering_pump_on_passes_limit",
+            "[TRACED] u16: 38 (stock the same). Use: [8A44] >= this in 0x052F80 steering_air_step. [8A44] = "
+            + "steering_pump_on_passes. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6250L, "steering_air_request_steering_rpm_drop_passes_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [8A76] >= this in 0x053248 steering_air_request. [8A76] = "
+            + "steering_rpm_drop_passes. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6252L, "steering_air_request_passes_since_wheel_far_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [8A78] >= this in 0x053248 steering_air_request. [8A78] = "
+            + "passes_since_wheel_far. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6254L, "idle_air_steering_passes_under_500_rpm_limit",
+            "[TRACED] u16: 6 (stock the same). Use: [8A7A] >= this in 0x05336A idle_air_steering. [8A7A] = "
+            + "passes_under_500_rpm. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6256L, "steering_edge_air_zero_steering_on_passes_left_value",
+            "[TRACED] u16: 4 (stock the same). Use: [8A7C] = this in 0x053498 steering_edge_air_zero. [8A7C] "
+            + "= steering_on_passes_left. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6258L, "at_gear_air_passes_since_neutral_left_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [8A9E] > this in 0x05363A at_gear_air_permit. [8A9E] = "
+            + "passes_since_neutral_left. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D625AL, "idle_air_in_gear_at_run_passes_limit",
+            "[TRACED] u16: 250 (stock the same). Use: [67EC] > this in 0x0536BC idle_air_in_gear_at. [67EC] = "
+            + "passes_since_cranking. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D625CL, "after_start_air_warm_fade_after_start_fade_passes_warm_limit_1",
+            "[TRACED] u16: 4 (stock the same). Use: [8AF4] >= this or 4 in 0x053C7E "
+            + "after_start_air_warm_fade; [8AF6] >= this or 4 in 0x053D78 after_start_air_fade. [8AF4] = "
+            + "after_start_fade_passes_warm. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D625EL, "after_start_air_warm_fade_after_start_fade_passes_warm_limit_2",
+            "[TRACED] u16: 4 (stock the same). Use: [8AF4] >= 4 or this in 0x053C7E "
+            + "after_start_air_warm_fade; [8AF6] >= 4 or this in 0x053D78 after_start_air_fade. [8AF4] = "
+            + "after_start_fade_passes_warm. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6260L, "anti_stall_air_run_passes_limit",
+            "[TRACED] u16: 625 (stock the same). Use: [67EC] >= this in 0x054CA2 anti_stall_air_calc. [67EC] "
+            + "= passes_since_cranking. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6262L, "anti_stall_air_accel_released_count_limit",
+            "[TRACED] u16: 250 (stock the same). Use: [8BCE] >= this in 0x054CA2 anti_stall_air_calc. [8BCE] "
+            + "= accel_released_count. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6264L, "throttle_rundown_target_run_down_step_passes_1_limit",
+            "[TRACED] u16: 1 (stock the same). Use: [8C90] >= this in 0x055D10 throttle_rundown_target. "
+            + "[8C90] = run_down_step_passes_1. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6266L, "throttle_rundown_target_run_down_step_passes_2_limit",
+            "[TRACED] u16: 1 (stock the same). Use: [8C92] >= this in 0x055D10 throttle_rundown_target. "
+            + "[8C92] = run_down_step_passes_2. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6268L, "idle_air_rpm_falls_term_run_passes_limit",
+            "[TRACED] u16: 625 (stock the same). Use: [67EC] >= this in 0x05408C idle_air_rpm_falls_term. "
+            + "[67EC] = passes_since_cranking. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6270L, "idle_target_low_battery_value",
+            "[TRACED] f32: 800 (stock the same). Use: [8944] = this in 0x051558 idle_target_low_battery_calc. "
+            + "[8944] = idle_target_low_battery. Changing it changes the result in the emulator. (item 868) "
+            + "Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6274L, "idle_target_low_battery_idle_low_battery_line_value",
+            "[TRACED] f32: 12 (stock the same). Use: [894C] = this in 0x051558 idle_target_low_battery_calc. "
+            + "[894C] = idle_low_battery_line. Changing it changes the result in the emulator. (item 868) "
+            + "Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D627CL, "idle_target_low_battery_limit",
+            "[TRACED] f32: 11.5 (stock the same). Use: this > [4130] in 0x051558 "
+            + "idle_target_low_battery_calc. [4130] = battery_voltage. Seen in a comparison in the emulator. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6280L, "idle_target_final_gearbox_value_zero_number",
+            "[TRACED] f32: 1000 (stock the same). Use: min([5E70], this) in 0x0517A0 idle_target_final; "
+            + "max((((min(max([8920], [893C]), [8958]) + [8960]) - [8934]) - [8948]), min([5E70], this)) in "
+            + "0x0517A0 idle_target_final. [5E70] = gearbox_value_5E70_zero. Changing it changes the result in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6284L, "idle_air_drift_sample_airflow_limit_high",
+            "[TRACED] f32: 10 (stock the same). Use: [63C4] > this in 0x054640 idle_air_drift_sample. [63C4] "
+            + "= mass_airflow_gps. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6288L, "idle_air_drift_sample_airflow_limit_low",
+            "[TRACED] f32: 1.8 (stock the same). Use: this > [63C4] in 0x054640 idle_air_drift_sample. [63C4] "
+            + "= mass_airflow_gps. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D628CL, "idle_air_drift_sample_coolant_limit",
+            "[TRACED] f32: -30 (stock the same). Use: this > [6350] in 0x054640 idle_air_drift_sample. [6350] "
+            + "= coolant_temp. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6290L, "idle_air_drift_sample_rpm_limit",
+            "[TRACED] f32: 3000 (stock the same). Use: [6624] > this in 0x054640 idle_air_drift_sample. "
+            + "[6624] = rpm. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6294L, "idle_air_drift_sample_plate_target_pedal_copy_limit",
+            "[TRACED] f32: 0.001 (stock the same). Use: this > [8434] in 0x054640 idle_air_drift_sample. "
+            + "[8434] = plate_target_pedal_copy. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6298L, "idle_air_drift_sample_idle_air_wanted_change_limit",
+            "[TRACED] f32: 0.1 (stock the same). Use: this > |[87A4] - 0| in 0x054640 idle_air_drift_sample. "
+            + "[87A4] = idle_air_wanted_change. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D629CL, "idle_air_drift_sample_drift_air_meter_steady_smoothing",
+            "[TRACED] f32: 0.25 (stock the same). Use: [8B20] = smooth([63C4], [8B20], this) in 0x054640 "
+            + "idle_air_drift_sample. [8B20] = drift_air_meter_steady, [63C4] = mass_airflow_gps. Read from the "
+            + "bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D62A0L, "idle_air_drift_sample_drift_air_asked_steady_factor",
+            "[TRACED] f32: 1 (stock the same). Use: [8B24] = max(smooth(([87A0] + -[8A1C] * this), [8B24], "
+            + "0.25), 0) in 0x054640 idle_air_drift_sample; returns max(smooth(([87A0] + -[8A1C] * this), "
+            + "[8B24], 0.25), 0) in 0x054640 idle_air_drift_sample. [8B24] = drift_air_asked_steady, [87A0] = "
+            + "idle_air_demand_clamped, [8A1C] = idle_air_learn_cold. Read from the bytes only. (item 868) "
+            + "Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62A4L, "idle_air_drift_sample_drift_air_asked_steady_smoothing",
+            "[TRACED] f32: 0.25 (stock the same). Use: [8B24] = max(smooth(([87A0] + -[8A1C] * 1), [8B24], "
+            + "this), 0) in 0x054640 idle_air_drift_sample; returns max(smooth(([87A0] + -[8A1C] * 1), [8B24], "
+            + "this), 0) in 0x054640 idle_air_drift_sample. [8B24] = drift_air_asked_steady, [87A0] = "
+            + "idle_air_demand_clamped, [8A1C] = idle_air_learn_cold. Read from the bytes only. (item 868) "
+            + "Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62A8L, "idle_air_drift_reference_idle_feedback_air_term_limit",
+            "[TRACED] f32: 0.1 (stock the same). Use: this > [8998] in 0x05456E idle_air_drift_reference. "
+            + "[8998] = idle_feedback_air_term. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62ACL, "idle_air_drift_correction_drift_error_limit_1",
+            "[TRACED] f32: -0.5 (stock the same). Use: [8B38] > this in 0x054260 idle_air_drift_correction. "
+            + "[8B38] = drift_error. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62B0L, "idle_air_drift_correction_drift_error_limit_2",
+            "[TRACED] f32: 0.3 (stock the same). Use: this > [8B38] in 0x054260 idle_air_drift_correction. "
+            + "[8B38] = drift_error. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62B4L, "idle_air_drift_correction_idle_air_drift_added_limit_low",
+            "[TRACED] f32: -1.25 (stock the same). Use: [8B30] > this in 0x054260 idle_air_drift_correction. "
+            + "[8B30] = idle_air_drift_added. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62B8L, "idle_air_drift_correction_idle_air_drift_added_limit_high",
+            "[TRACED] f32: 0.7 (stock the same). Use: this > [8B30] in 0x054260 idle_air_drift_correction. "
+            + "[8B30] = idle_air_drift_added. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62BCL, "idle_air_drift_correction_drift_slow_part_step_up_1",
+            "[TRACED] f32: 0.0008 (stock the same). Use: [8B2C] = limit(([8B2C] + this), [8B3C] to 1.8) in "
+            + "0x054260 idle_air_drift_correction. [8B2C] = drift_slow_part, [8B3C] = "
+            + "drift_slow_part_low_limit. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62C0L, "idle_air_drift_correction_drift_slow_part_step_up_2",
+            "[TRACED] f32: 0.0002 (stock the same). Use: ([8B2C] + this) in 0x054260 "
+            + "idle_air_drift_correction; min(([8B2C] + this), 0) in 0x054260 idle_air_drift_correction. [8B2C] "
+            + "= drift_slow_part. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62C4L, "idle_air_drift_correction_drift_slow_part_step_down_1",
+            "[TRACED] f32: 0.0008 (stock the same). Use: ([8B2C] - this) in 0x054260 "
+            + "idle_air_drift_correction; limit(([8B2C] + 0.0008) or ([8B2C] - this), [8B3C] to 1.8) in "
+            + "0x054260 idle_air_drift_correction. [8B2C] = drift_slow_part. Read from the bytes only. (item "
+            + "868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62C8L, "idle_air_drift_correction_drift_slow_part_step_down_2",
+            "[TRACED] f32: 0.0002 (stock the same). Use: ([8B2C] - this) in 0x054260 "
+            + "idle_air_drift_correction; max(([8B2C] - this), 0) in 0x054260 idle_air_drift_correction. [8B2C] "
+            + "= drift_slow_part. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62CCL, "idle_air_drift_correction_drift_slow_part_ceiling",
+            "[TRACED] f32: 1.8 (stock the same). Use: [8B2C] = limit(([8B2C] + 0.0008), [8B3C] to this) in "
+            + "0x054260 idle_air_drift_correction. [8B2C] = drift_slow_part, [8B3C] = "
+            + "drift_slow_part_low_limit. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62D0L, "idle_air_drift_correction_drift_slow_part_low_limit_value_high",
+            "[TRACED] f32: 0 (stock the same). Use: [8B3C] = this in 0x054260 idle_air_drift_correction. "
+            + "[8B3C] = drift_slow_part_low_limit. Changing it changes the result in the emulator. (item 868) "
+            + "Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62D4L, "idle_air_drift_correction_drift_slow_part_low_limit_value_low",
+            "[TRACED] f32: -1.8 (stock the same). Use: [8B3C] = this in 0x054260 idle_air_drift_correction. "
+            + "[8B3C] = drift_slow_part_low_limit. Changing it changes the result in the emulator. (item 868) "
+            + "Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62D8L, "idle_air_drift_correction_drift_error_limit_3",
+            "[TRACED] f32: -0.5 (stock the same). Use: [8B38] > this in 0x054260 idle_air_drift_correction. "
+            + "[8B38] = drift_error. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62DCL, "idle_air_drift_correction_drift_error_limit_4",
+            "[TRACED] f32: 0.5 (stock the same). Use: this > [8B38] in 0x054260 idle_air_drift_correction; "
+            + "[8B34] = limit(max((([8B38] - this) * 1), [8B34]), [8B40] to 0.5) in 0x054260 "
+            + "idle_air_drift_correction. [8B38] = drift_error. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62E0L, "idle_air_drift_correction_drift_quick_part_factor",
+            "[TRACED] f32: 1 (stock the same). Use: [8B34] = limit(max((([8B38] - 0.5) * this), [8B34]), "
+            + "[8B40] to 0.5) in 0x054260 idle_air_drift_correction. [8B34] = drift_quick_part, [8B38] = "
+            + "drift_error, [8B40] = idle_drift_fast_low. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62E4L, "idle_air_drift_correction_drift_quick_part_step_up",
+            "[TRACED] f32: 0.0002 (stock the same). Use: min(([8B34] + this), 0) in 0x054260 "
+            + "idle_air_drift_correction; ([8B34] + this) in 0x054260 idle_air_drift_correction. [8B34] = "
+            + "drift_quick_part. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62E8L, "idle_air_drift_correction_drift_quick_part_step_down",
+            "[TRACED] f32: 0.0002 (stock the same). Use: max(([8B34] - this), 0) in 0x054260 "
+            + "idle_air_drift_correction; ([8B34] - this) in 0x054260 idle_air_drift_correction. [8B34] = "
+            + "drift_quick_part. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62ECL, "idle_air_drift_correction_idle_drift_fast_low_value_1",
+            "[TRACED] f32: 0 (stock the same). Use: [8B40] = this or 0 in 0x054260 idle_air_drift_correction. "
+            + "[8B40] = idle_drift_fast_low. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62F0L, "idle_air_drift_correction_idle_drift_fast_low_value_2",
+            "[TRACED] f32: 0 (stock the same). Use: [8B40] = 0 or this in 0x054260 idle_air_drift_correction. "
+            + "[8B40] = idle_drift_fast_low. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62F4L, "idle_air_drift_correction_drift_quick_part_ceiling",
+            "[TRACED] f32: 0.5 (stock the same). Use: [8B34] = limit(max((([8B38] - 0.5) * 1), [8B34]), "
+            + "[8B40] to this) in 0x054260 idle_air_drift_correction. [8B34] = drift_quick_part, [8B38] = "
+            + "drift_error, [8B40] = idle_drift_fast_low. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62F8L, "learned_idle_air_record_idle_air_average_limit_high",
+            "[TRACED] f32: 0.1 (stock the same). Use: this > [3464] in 0x055062 "
+            + "learned_idle_air_record_update. [3464] = idle_air_average. Seen in a comparison in the emulator. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D62FCL, "learned_idle_air_record_idle_air_average_limit_low",
+            "[TRACED] f32: -0.1 (stock the same). Use: [3464] > this in 0x055062 "
+            + "learned_idle_air_record_update. [3464] = idle_air_average. Seen in a comparison in the emulator. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6300L, "learned_idle_air_record_step_up",
+            "[TRACED] f32: 0.07 (stock the same). Use: ([345C] + this) in 0x055062 "
+            + "learned_idle_air_record_update; limit([3464] or ([345C] + this) or ([345C] - 0.04), 0 to 6) in "
+            + "0x055062 learned_idle_air_record_update. [345C] = learned_idle_air_record. Changing it changes "
+            + "the result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D6304L, "learned_idle_air_record_step_down",
+            "[TRACED] f32: 0.04 (stock the same). Use: ([345C] - this) in 0x055062 "
+            + "learned_idle_air_record_update; limit([3464] or ([345C] + 0.07) or ([345C] - this), 0 to 6) in "
+            + "0x055062 learned_idle_air_record_update. [345C] = learned_idle_air_record. Changing it changes "
+            + "the result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D6308L, "learned_idle_air_record_floor",
+            "[TRACED] f32: 0 (stock the same). Use: [345C] = limit([3464], this to 6) in 0x055062 "
+            + "learned_idle_air_record_update. [345C] = learned_idle_air_record, [3464] = idle_air_average. "
+            + "Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D630CL, "learned_idle_air_record_ceiling",
+            "[TRACED] f32: 6 (stock the same). Use: [345C] = limit([3464], 0 to this) in 0x055062 "
+            + "learned_idle_air_record_update. [345C] = learned_idle_air_record, [3464] = idle_air_average. "
+            + "Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6310L, "idle_air_average_learn_start_coolant_limit",
+            "[TRACED] f32: -40 (stock the same). Use: this > [6354] in 0x0550EE idle_air_average_learn. "
+            + "[6354] = coolant_at_start. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6314L, "idle_air_average_learn_coolant_limit",
+            "[TRACED] f32: 80 (stock the same). Use: this > [6350] in 0x0550EE idle_air_average_learn. [6350] "
+            + "= coolant_temp. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6318L, "idle_air_average_learn_idle_air_average_gear_part_value_1",
+            "[TRACED] f32: 0.2 (stock the same). Use: [8BE4] = this or 0 or 0 in 0x0550EE "
+            + "idle_air_average_learn. [8BE4] = idle_air_average_gear_part. Changing it changes the result in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D631CL, "idle_air_average_learn_idle_air_average_gear_part_value_2",
+            "[TRACED] f32: 0 (stock the same). Use: [8BE4] = 0.2 or this or 0 in 0x0550EE "
+            + "idle_air_average_learn. [8BE4] = idle_air_average_gear_part. Changing it changes the result in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6320L, "idle_air_average_learn_idle_air_average_gear_part_value_3",
+            "[TRACED] f32: 0 (stock the same). Use: [8BE4] = 0.2 or 0 or this in 0x0550EE "
+            + "idle_air_average_learn. [8BE4] = idle_air_average_gear_part. Changing it changes the result in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6324L, "speed_warmth_term_limit",
+            "[TRACED] f32: 50 (stock the same). Use: this > [65FC] in 0x0552CE speed_warmth_term. [65FC] = "
+            + "vehicle_speed_kmh. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6328L, "learned_idle_air_start_idle_speed_history_value",
+            "[TRACED] f32: 100 (stock the same). Use: [8BDC] = this in 0x054FC4 learned_idle_air_start; "
+            + "[8BDC] = limit(this, 0 to 170) in 0x0552CE speed_warmth_term. [8BDC] = idle_speed_history. "
+            + "Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D632CL, "speed_warmth_term_idle_speed_history_ceiling",
+            "[TRACED] f32: 170 (stock the same). Use: [8BDC] = limit(100, 0 to this) in 0x0552CE "
+            + "speed_warmth_term. [8BDC] = idle_speed_history. Changing it changes the result in the emulator. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6330L, "idle_plate_floor_idle_air_plate_floor_ceiling",
+            "[TRACED] f32: 6.5 (stock the same). Use: [8C14] = min([8C1C], this) in 0x0554EC "
+            + "idle_plate_floor_calc; returns min([8C1C], this) in 0x0554EC idle_plate_floor_calc. [8C14] = "
+            + "idle_air_plate_floor, [8C1C] = outside_torque_floor_plate. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6334L, "torque_cap_feedback_outside_cap_minus_torque_limit_low",
+            "[TRACED] f32: 0 (stock the same). Use: this > [8C6C] in 0x055A74 torque_cap_feedback. [8C6C] = "
+            + "outside_cap_minus_torque. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6338L, "torque_cap_feedback_outside_cap_minus_torque_limit_high",
+            "[TRACED] f32: 3 (stock the same). Use: this > [8C6C] in 0x055A74 torque_cap_feedback. [8C6C] = "
+            + "outside_cap_minus_torque. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D633CL, "torque_cap_feedback_torque_cap_feedback_i_floor",
+            "[TRACED] f32: -150 (stock the same). Use: [8C64] = limit((-0.6 + [8C64]), this to 150) in "
+            + "0x055A74 torque_cap_feedback; returns limit((-0.6 + [8C64]), this to 150) in 0x055A74 "
+            + "torque_cap_feedback. [8C64] = torque_cap_feedback_i. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6340L, "torque_cap_feedback_torque_cap_feedback_i_ceiling",
+            "[TRACED] f32: 150 (stock the same). Use: [8C64] = limit((-0.6 + [8C64]), -150 to this) in "
+            + "0x055A74 torque_cap_feedback; returns limit((-0.6 + [8C64]), -150 to this) in 0x055A74 "
+            + "torque_cap_feedback. [8C64] = torque_cap_feedback_i. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6344L, "torque_cap_feedback_torque_cap_feedback_i_value",
+            "[TRACED] f32: -0.6 (stock the same). Use: [8C64] = limit((this + [8C64]), -150 to 150) in "
+            + "0x055A74 torque_cap_feedback; returns limit((this + [8C64]), -150 to 150) in 0x055A74 "
+            + "torque_cap_feedback. [8C64] = torque_cap_feedback_i. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6348L, "torque_cap_feedback_torque_cap_feedback_i_step_up",
+            "[TRACED] f32: 0.6 (stock the same). Use: ([8C64] + this) in 0x055A74 torque_cap_feedback; "
+            + "limit((-0.6 + [8C64]) or ([8C64] + this), -150 to 150) in 0x055A74 torque_cap_feedback. [8C64] = "
+            + "torque_cap_feedback_i. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D634CL, "torque_cap_falling_fast_torque_cap_fall_per_pass_limit",
+            "[TRACED] f32: 10.4 (stock the same). Use: [8C70] > this in 0x055B24 "
+            + "torque_cap_falling_fast_check. [8C70] = torque_cap_fall_per_pass. Seen in a comparison in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6350L, "throttle_press_shut_target_throttle_sensor_offset_kept_margin_1",
+            "[TRACED] f32: 8.776 (stock the same). Use: ([20F4] + this) > [6228] in 0x055BD8 "
+            + "throttle_press_shut_target; [8C7C] = ([20F4] + this) in 0x055BD8 throttle_press_shut_target. "
+            + "[20F4] = throttle_sensor_offset_kept, [6228] = throttle_pos_main_unit. Changing it changes the "
+            + "result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D6354L, "throttle_press_shut_target_throttle_sensor_offset_kept_margin_2",
+            "[TRACED] f32: 10.776 (stock the same). Use: ([20F4] + this) > [6228] in 0x055BD8 "
+            + "throttle_press_shut_target; (([20F4] + this) - 0.1221) > [6228] in 0x055BD8 "
+            + "throttle_press_shut_target. [20F4] = throttle_sensor_offset_kept, [6228] = "
+            + "throttle_pos_main_unit. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6358L, "throttle_press_shut_target_throttle_sensor_offset_kept_margin_3",
+            "[TRACED] f32: 0.1221 (stock the same). Use: (([20F4] + 10.776) - this) > [6228] in 0x055BD8 "
+            + "throttle_press_shut_target; [8C7C] = min((([20F4] + 10.776) - this), ([842C] + [20F4])) in "
+            + "0x055BD8 throttle_press_shut_target. [20F4] = throttle_sensor_offset_kept, [6228] = "
+            + "throttle_pos_main_unit. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D635CL, "throttle_press_shut_target_throttle_press_shut_position_floor",
+            "[TRACED] f32: 0 (stock the same). Use: [8C7C] = max(([8C7C] - 0), this) in 0x055BD8 "
+            + "throttle_press_shut_target. [8C7C] = throttle_press_shut_position. Changing it changes the "
+            + "result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D6360L, "throttle_press_shut_target_throttle_press_shut_position_step_down_1",
+            "[TRACED] f32: 0 (stock the same). Use: [8C7C] = max(([8C7C] - this), 0) in 0x055BD8 "
+            + "throttle_press_shut_target. [8C7C] = throttle_press_shut_position. Changing it changes the "
+            + "result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D6364L, "throttle_press_shut_target_throttle_press_shut_position_step_down_2",
+            "[TRACED] f32: 0.4 (stock the same). Use: ([8C7C] - this) in 0x055BD8 throttle_press_shut_target; "
+            + "max(([8C7C] - 0) or [8C7C] or ([8C7C] - this), 0) in 0x055BD8 throttle_press_shut_target. [8C7C] "
+            + "= throttle_press_shut_position. Changing it changes the result in the emulator. (item 868) "
+            + "Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6368L, "throttle_phase_wait_stop_rpm_limit_low",
+            "[TRACED] f32: 100 (stock the same). Use: this > [6624] in 0x0567F6 throttle_phase_wait_stop. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D636CL, "throttle_phase_wait_stop_rpm_limit_high",
+            "[TRACED] f32: 8100 (stock the same). Use: this > [6624] in 0x0567F6 throttle_phase_wait_stop. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is "
+            + "always \"under\". (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6370L, "throttle_keyoff_phases_rpm_limit",
+            "[TRACED] f32: 300 (stock the same). Use: this > [6624] in 0x05604E throttle_keyoff_phases; (this "
+            + "- 100) > [6624] in 0x05604E throttle_keyoff_phases. [6624] = rpm. Seen in a comparison in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6374L, "throttle_keyoff_phases_rpm_margin",
+            "[TRACED] f32: 100 (stock the same). Use: (300 - this) > [6624] in 0x05604E "
+            + "throttle_keyoff_phases. [6624] = rpm. Changing it changes the result in the emulator. (item 868) "
+            + "Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6378L, "throttle_keyoff_phases_battery_voltage_lag_limit_1",
+            "[TRACED] f32: 6.2 (stock the same). Use: this > [63B0] in 0x05604E throttle_keyoff_phases; (this "
+            + "- 0.2) > [63B0] in 0x05604E throttle_keyoff_phases. [63B0] = battery_voltage_lag. Seen in a "
+            + "comparison in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D637CL, "throttle_keyoff_phases_battery_voltage_lag_margin",
+            "[TRACED] f32: 0.2 (stock the same). Use: (6.2 - this) > [63B0] in 0x05604E "
+            + "throttle_keyoff_phases. [63B0] = battery_voltage_lag. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6380L, "throttle_keyoff_phases_battery_voltage_lag_limit_2",
+            "[TRACED] f32: 6 (stock the same). Use: this > [63B0] in 0x05604E throttle_keyoff_phases; this > "
+            + "[6598] in 0x056430 throttle_test_windows. [63B0] = battery_voltage_lag. Seen in a comparison in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6384L, "throttle_keyoff_phases_battery_voltage_lag_limit_3",
+            "[TRACED] f32: 6.2 (stock the same). Use: this > [63B0] in 0x05604E throttle_keyoff_phases; this "
+            + "> [6598] in 0x056430 throttle_test_windows. [63B0] = battery_voltage_lag. Seen in a comparison "
+            + "in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6388L, "ecu_test_step_count_throttle_pos_main_unit_limit",
+            "[TRACED] f32: 0.1221 (stock the same). Use: |[6228] - [8CB0]| > this in 0x056220 "
+            + "ecu_test_step_count. [6228] = throttle_pos_main_unit, [8CB0] = plate_position_now_stop_check. "
+            + "Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D638CL, "throttle_tests_allowed_battery_voltage_lag_limit",
+            "[TRACED] f32: 6 (stock the same). Use: this > [63B0] in 0x056502 throttle_tests_allowed. [63B0] "
+            + "= battery_voltage_lag. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6390L, "throttle_steady_on_stop_servo_duty_percent_limit",
+            "[TRACED] f32: 95 (stock the same). Use: this > |[8D4C] - 0| in 0x05668E throttle_steady_on_stop. "
+            + "[8D4C] = servo_duty_percent. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6394L, "throttle_steady_on_stop_plate_position_now_stop_limit_high",
+            "[TRACED] f32: 0.8 (stock the same). Use: this > |[8CB0] - ?| in 0x05668E "
+            + "throttle_steady_on_stop. [8CB0] = plate_position_now_stop_check. Changing it changes the result "
+            + "in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6398L, "pedal_fault_plate_target_start_step_down",
+            "[TRACED] f32: 0 (stock the same). Use: [8CF0] = ([2150] - this) in 0x056AEC "
+            + "pedal_fault_plate_target_start; [8CF0] = min(([2150] - this), ([8798] + [20F4])) in 0x056B02 "
+            + "pedal_fault_plate_target. [8CF0] = pedal_fault_plate, [2150] = throttle_spring_rest. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D639CL, "pedal_fault_plate_target_step_up",
+            "[TRACED] f32: 0.009 (stock the same). Use: ([8CF0] + this) in 0x056B02 pedal_fault_plate_target; "
+            + "min(([2150] - 0), ([8798] + [20F4]) or ([8CF0] + this)) in 0x056B02 pedal_fault_plate_target. "
+            + "[8CF0] = pedal_fault_plate. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D63A0L, "throttle_spring_test_target_throttle_spring_test_plate_value_1",
+            "[TRACED] f32: 7 (stock the same). Use: [8CF8] = this in 0x056BB8 throttle_spring_test_target. "
+            + "[8CF8] = throttle_spring_test_plate_target. Changing it changes the result in the emulator. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D63A4L, "ecu_test_step_count_throttle_spring_test_plate_limit",
+            "[TRACED] f32: 40 (stock the same). Use: near([8CF8], this, +-0.00190735) = 0 in 0x056220 "
+            + "ecu_test_step_count; [8CF8] = min(([8CF8] + 0.25), this) in 0x056BB8 "
+            + "throttle_spring_test_target. [8CF8] = throttle_spring_test_plate_target. Changing it changes the "
+            + "result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D63A8L, "throttle_spring_test_target_throttle_spring_test_plate_step_up",
+            "[TRACED] f32: 0.25 (stock the same). Use: [8CF8] = min(([8CF8] + this), 40) in 0x056BB8 "
+            + "throttle_spring_test_target. [8CF8] = throttle_spring_test_plate_target. Read from the bytes "
+            + "only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D63ACL, "throttle_spring_test_target_throttle_spring_test_plate_number",
+            "[TRACED] f32: 1 (stock the same). Use: ([8CF8] + 0.25 or this) in 0x056BB8 "
+            + "throttle_spring_test_target; min(([8CF8] + 0.25) or ([8CF8] + 0.25 or this), 40) in 0x056BB8 "
+            + "throttle_spring_test_target. [8CF8] = throttle_spring_test_plate_target. Changing it changes the "
+            + "result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D63B0L, "throttle_spring_test_target_throttle_spring_test_plate_limit",
+            "[TRACED] f32: 18.111 (stock the same). Use: [8CF8] > this in 0x056BB8 "
+            + "throttle_spring_test_target. [8CF8] = throttle_spring_test_plate_target. Seen in a comparison in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D63B4L, "throttle_spring_test_target_throttle_spring_test_plate_value_2",
+            "[TRACED] f32: 10 (stock the same). Use: [8CF8] = this in 0x056BB8 throttle_spring_test_target. "
+            + "[8CF8] = throttle_spring_test_plate_target. Changing it changes the result in the emulator. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D63B8L, "throttle_spring_test_target_throttle_spring_test_plate_step_down",
+            "[TRACED] f32: 0.6 (stock the same). Use: [8CF8] = max(([8CF8] - this), ([2150] - [20F4])) in "
+            + "0x056BB8 throttle_spring_test_target. [8CF8] = throttle_spring_test_plate_target, [2150] = "
+            + "throttle_spring_rest, [20F4] = throttle_sensor_offset_kept. Changing it changes the result in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D63BCL, "throttle_spring_test_target_throttle_spring_test_plate_value_3",
+            "[TRACED] f32: 45 (stock the same). Use: [8CF8] = this in 0x056BB8 throttle_spring_test_target. "
+            + "[8CF8] = throttle_spring_test_plate_target. Changing it changes the result in the emulator. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D646CL, "base_idle_air_choose_value_1",
+            "[TRACED] f32: 100 (stock the same). Use: [87F4] = [87F0] or this or 0.01 or 0.01 in 0x050222 "
+            + "base_idle_air_choose. [87F4] = base_idle_air_step, [87F0] = base_idle_air_even_step. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6470L, "base_idle_air_choose_value_2",
+            "[TRACED] f32: 0.01 (stock the same). Use: [87F4] = [87F0] or 100 or this or 0.01 in 0x050222 "
+            + "base_idle_air_choose. [87F4] = base_idle_air_step, [87F0] = base_idle_air_even_step. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6474L, "base_idle_air_choose_value_3",
+            "[TRACED] f32: 0.01 (stock the same). Use: [87F4] = [87F0] or 100 or 0.01 or this in 0x050222 "
+            + "base_idle_air_choose. [87F4] = base_idle_air_step, [87F0] = base_idle_air_even_step. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6478L, "base_idle_air_choose_speed_limit",
+            "[TRACED] f32: 4 (stock the same). Use: this > [65FC] in 0x050222 base_idle_air_choose. [65FC] = "
+            + "vehicle_speed_kmh. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D647CL, "base_idle_air_choose_margin",
+            "[TRACED] f32: 0.5 (stock the same). Use: ([87FC] + this) or (? + this) > ? in 0x050222 "
+            + "base_idle_air_choose; ([8824] + this) or (? + this) > ? in 0x050222 base_idle_air_choose. "
+            + "Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
         count += labelComment(0x000D6480L, "cal_Idle_Airflow_Min_Target_Decel_Adder_Active_Veh_Speed_A",
             "[TRACED] table or number: \"Idle Airflow Min Target Decel Adder Active Veh Speed A\".  (item 852) "
             + "Trace: old_calibration_labels_trace.txt (corrections item 852).");
         count += labelComment(0x000D6484L, "cal_Idle_Airflow_Min_Target_Decel_Initial_Idle_Min_Airflow_A",
             "[TRACED] table or number: \"Idle Airflow Min Target Decel Initial Idle Min Airflow A\".  (item "
             + "852) Trace: old_calibration_labels_trace.txt (corrections item 852).");
+        count += labelComment(0x000D6488L, "min_idle_air_target_and_slew_min_idle_air_slewed_limit_1",
+            "[TRACED] f32: 1 (stock the same). Use: [88F4] > ... in 0x050720 min_idle_air_target_and_slew; "
+            + "... > [88F4] in 0x050720 min_idle_air_target_and_slew. [88F4] = min_idle_air_slewed. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D648CL, "min_idle_air_target_and_slew_min_idle_air_slewed_limit_2",
+            "[TRACED] f32: 1 (stock the same). Use: [88F4] > ... in 0x050720 min_idle_air_target_and_slew; "
+            + "... > [88F4] in 0x050720 min_idle_air_target_and_slew. [88F4] = min_idle_air_slewed. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6490L, "min_idle_air_target_and_slew_min_idle_air_slewed_limit_3",
+            "[TRACED] f32: 1 (stock the same). Use: [88F4] > ... in 0x050720 min_idle_air_target_and_slew; "
+            + "... > [88F4] in 0x050720 min_idle_air_target_and_slew. [88F4] = min_idle_air_slewed. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6494L, "min_idle_air_target_and_slew_min_idle_air_slewed_limit_4",
+            "[TRACED] f32: 1 (stock the same). Use: [88F4] > ... in 0x050720 min_idle_air_target_and_slew; "
+            + "... > [88F4] in 0x050720 min_idle_air_target_and_slew. [88F4] = min_idle_air_slewed. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6498L, "min_idle_air_target_and_slew_min_idle_air_learned_share_value",
+            "[TRACED] f32: 0.5 (stock the same). Use: [8900] = this or 1 in 0x050720 "
+            + "min_idle_air_target_and_slew. [8900] = min_idle_air_learned_share. Changing it changes the "
+            + "result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D649CL, "min_idle_air_target_and_slew_coolant_limit",
+            "[TRACED] f32: -40 (stock the same). Use: [6350] > this in 0x050720 min_idle_air_target_and_slew. "
+            + "[6350] = coolant_temp. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D64A0L, "min_idle_air_target_and_slew_min_idle_air_slewed_limit_5",
+            "[TRACED] f32: 1.2 (stock the same). Use: [88F4] > ... in 0x050720 min_idle_air_target_and_slew; "
+            + "... > [88F4] in 0x050720 min_idle_air_target_and_slew. [88F4] = min_idle_air_slewed. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
         count += labelComment(0x000D64A4L, "cal_Idle_Airflow_Min_Target_Decel_Ramping_Adder_Decreasing",
             "[TRACED] table or number: \"Idle Airflow Min Target Decel Ramping Adder Decreasing\".  (item 852) "
             + "Trace: old_calibration_labels_trace.txt (corrections item 852).");
         count += labelComment(0x000D64A8L, "cal_Idle_Airflow_Min_Target_Decel_Ramping_Adder_Increasing",
             "[TRACED] table or number: \"Idle Airflow Min Target Decel Ramping Adder Increasing\".  (item 852) "
             + "Trace: old_calibration_labels_trace.txt (corrections item 852).");
+        count += labelComment(0x000D64ACL, "min_idle_air_floor_speed_limit_low",
+            "[TRACED] f32: 10 (stock the same). Use: this > [65FC] in 0x0508AA min_idle_air_floor_calc. "
+            + "[65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D64B0L, "min_idle_air_floor_coolant_limit",
+            "[TRACED] f32: 60 (stock the same). Use: this > [6350] in 0x0508AA min_idle_air_floor_calc. "
+            + "[6350] = coolant_temp. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D64B4L, "min_idle_air_floor_speed_limit_high",
+            "[TRACED] f32: 15 (stock the same). Use: this > [65FC] in 0x0508AA min_idle_air_floor_calc. "
+            + "[65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D64B8L, "idle_feedback_enable_idle_speed_target_final_margin",
+            "[TRACED] f32: 700 (stock the same). Use: ([895C] + this) > [890C] in 0x050A5A "
+            + "idle_feedback_enable; ([895C] + this) > [6624] in 0x050A5A idle_feedback_enable. [895C] = "
+            + "idle_speed_target_final, [890C] = idle_target_plus_margin. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D64BCL, "idle_feedback_enable_idle_air_after_start_limit",
+            "[TRACED] f32: 0.25 (stock the same). Use: this > [8AE4] in 0x050A5A idle_feedback_enable. [8AE4] "
+            + "= idle_air_after_start. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D64C0L, "idle_feedback_enable_limit_3",
+            "[TRACED] f32: 1 (stock the same). Use: 0 > this in 0x050A5A idle_feedback_enable; ([895C] + "
+            + "this) > [6624] in 0x050A5A idle_feedback_enable. Changing it changes the result in the emulator. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D64C4L, "idle_feedback_enable_limit_4",
+            "[TRACED] f32: 0 (stock the same). Use: this > 1 in 0x050A5A idle_feedback_enable; ([895C] + "
+            + "this) > [6624] in 0x050A5A idle_feedback_enable. Changing it changes the result in the emulator. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D64C8L, "idle_feedback_enable_idle_air_anti_stall_limit",
+            "[TRACED] f32: 100 (stock the same). Use: [8B60] > this in 0x050A5A idle_feedback_enable. [8B60] "
+            + "= idle_air_anti_stall. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
         count += labelComment(0x000D64CCL, "idle_target_b_coolant_min",
             "[TRACED] f32 119.0: coolant from which a start uses Idle Speed Target B. (item 417) Trace: "
             + "tables_without_effect_trace.txt (corrections item 417).");
+        count += labelComment(0x000D64D0L, "idle_target_state_table_floors_coolant_limit",
+            "[TRACED] f32: 70 (stock the same). Use: this > [6350] in 0x050E0C "
+            + "idle_target_state_table_floors. [6350] = coolant_temp. Seen in a comparison in the emulator. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D64D4L, "idle_target_state_table_floors_speed_limit_low",
+            "[TRACED] f32: 4 (stock the same). Use: this > [65FC] in 0x050E0C idle_target_state_table_floors. "
+            + "[65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D64D8L, "idle_target_state_table_floors_speed_limit_high",
+            "[TRACED] f32: 510 (stock the same). Use: this > [65FC] in 0x050E0C "
+            + "idle_target_state_table_floors. [65FC] = vehicle_speed_kmh. Seen in a comparison in the "
+            + "emulator. No real reading gets there, so the answer is always \"under\". (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D64E4L, "idle_floor1_window_counter_battery_margin",
+            "[TRACED] f32: 0.292 (stock the same). Use: (12.8 - this) > [4130] in 0x051A50 "
+            + "idle_floor1_window_counter. [4130] = battery_voltage. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D64E8L, "idle_target_state_table_floors_idle_floor_battery_or_ac_value_1",
+            "[TRACED] f32: 800 (stock the same). Use: [8940] = this or 750 or 800 or 0 in 0x050E0C "
+            + "idle_target_state_table_floors. [8940] = idle_floor_battery_or_ac. Changing it changes the "
+            + "result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D64ECL, "idle_target_state_table_floors_idle_floor_battery_or_ac_value_2",
+            "[TRACED] f32: 750 (stock the same). Use: [8940] = 800 or this or 800 or 0 in 0x050E0C "
+            + "idle_target_state_table_floors. [8940] = idle_floor_battery_or_ac. Changing it changes the "
+            + "result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D64F0L, "idle_target_state_table_floors_idle_floor_battery_or_ac_value_3",
+            "[TRACED] f32: 800 (stock the same). Use: [8940] = 800 or 750 or this or 0 in 0x050E0C "
+            + "idle_target_state_table_floors. [8940] = idle_floor_battery_or_ac. Changing it changes the "
+            + "result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D64F4L, "idle_target_state_table_floors_idle_floor_electrical_value",
+            "[TRACED] f32: 750 (stock the same). Use: [8930] = this in 0x050E0C "
+            + "idle_target_state_table_floors. [8930] = idle_floor_electrical. Changing it changes the result "
+            + "in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D64F8L, "idle_target_state_table_floors_idle_floor_steering_value",
+            "[TRACED] f32: 750 (stock the same). Use: [8938] = this in 0x050E0C "
+            + "idle_target_state_table_floors. [8938] = idle_floor_steering. Changing it changes the result in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D64FCL, "idle_air_learn_limit_high",
+            "[TRACED] f32: 750 (stock the same). Use: 10000 > this in 0x052644 idle_air_learn_permit; [8938] "
+            + "= max(([8938] - this), 0) in 0x050E0C idle_target_state_table_floors. Changing it changes the "
+            + "result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D6500L, "idle_target_low_battery_rpm_limit",
+            "[TRACED] f32: 650 (stock the same). Use: this > [6624] in 0x051558 idle_target_low_battery_calc. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6504L, "idle_air_learn_limit_low",
+            "[TRACED] f32: 0 (stock the same). Use: near(this, 0, +-0.195312) = 0 in 0x052644 "
+            + "idle_air_learn_permit; [8954] = this in 0x05149A idle_floor_cams_timer. Changing it changes the "
+            + "result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D6508L, "idle_floor_cams_timer_idle_floor_in_gear_step_down",
+            "[TRACED] f32: 800 (stock the same). Use: [8954] = max(([8954] - this), 0) in 0x05149A "
+            + "idle_floor_cams_timer; returns 0x0299AC() or max(([8954] - this), 0) in 0x05149A "
+            + "idle_floor_cams_timer. [8954] = idle_floor_in_gear. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D650CL, "idle_target_ceiling_reset_value_1",
+            "[TRACED] f32: 12800 (stock the same). Use: [8958] = this in 0x0516B0 idle_target_ceiling_reset. "
+            + "[8958] = idle_target_ceiling. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6510L, "idle_target_ceiling_reset_value_2",
+            "[TRACED] f32: 12800 (stock the same). Use: [8958] = this in 0x0516B0 idle_target_ceiling_reset. "
+            + "[8958] = idle_target_ceiling. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6514L, "idle_target_ceiling_reset_value_3",
+            "[TRACED] f32: 12800 (stock the same). Use: [8958] = this in 0x0516B0 idle_target_ceiling_reset. "
+            + "[8958] = idle_target_ceiling. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6518L, "idle_offset_for_aircon_idle_target_aircon_offset_value_1",
+            "[TRACED] f32: 0 (stock the same). Use: [8934] = 0 or this or 0 in 0x0518BE "
+            + "idle_offset_for_aircon. [8934] = idle_target_aircon_offset. Changing it changes the result in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D651CL, "idle_offset_for_aircon_idle_target_aircon_offset_value_2",
+            "[TRACED] f32: 0 (stock the same). Use: [8934] = 0 or 0 or this in 0x0518BE "
+            + "idle_offset_for_aircon. [8934] = idle_target_aircon_offset. Read from the bytes only. (item 868) "
+            + "Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6520L, "idle_target_offset_choose_value_1",
+            "[TRACED] f32: 100 (stock the same). Use: [8948] = this or 100 or 100 or 100 in 0x0518FC "
+            + "idle_target_offset_choose. [8948] = idle_target_offset. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6524L, "idle_target_offset_choose_value_2",
+            "[TRACED] f32: 100 (stock the same). Use: [8948] = 100 or this or 100 or 100 in 0x0518FC "
+            + "idle_target_offset_choose. [8948] = idle_target_offset. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6528L, "idle_target_offset_choose_value_3",
+            "[TRACED] f32: 100 (stock the same). Use: [8948] = 100 or 100 or this or 100 in 0x0518FC "
+            + "idle_target_offset_choose. [8948] = idle_target_offset. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D652CL, "idle_target_offset_choose_value_4",
+            "[TRACED] f32: 100 (stock the same). Use: [8948] = 100 or 100 or 100 or this in 0x0518FC "
+            + "idle_target_offset_choose. [8948] = idle_target_offset. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6538L, "idle_pressure_and_speed_steady_idle_manifold_pressure_floor",
+            "[TRACED] f32: 0 (stock the same). Use: [89A4] = limit([42FC], this to 760) in 0x051B06 "
+            + "idle_pressure_and_speed_steady. [89A4] = idle_manifold_pressure, [42FC] = manifold_pressure_4ms. "
+            + "Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D653CL, "idle_pressure_and_speed_steady_idle_manifold_pressure_ceiling",
+            "[TRACED] f32: 760 (stock the same). Use: [89A4] = limit([42FC], 0 to this) in 0x051B06 "
+            + "idle_pressure_and_speed_steady. [89A4] = idle_manifold_pressure, [42FC] = manifold_pressure_4ms. "
+            + "Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6540L, "idle_pressure_and_speed_steady_idle_map_steady_limit",
+            "[TRACED] f32: 20 (stock the same). Use: this > |[89A0] - [89A4]| in 0x051B06 "
+            + "idle_pressure_and_speed_steady. [89A0] = idle_map_steady, [89A4] = idle_manifold_pressure. "
+            + "Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6544L, "idle_pressure_and_speed_steady_idle_pressure_filter_weight_value_low",
+            "[TRACED] f32: 0.125 (stock the same). Use: [89A8] = 1 or this in 0x051B06 "
+            + "idle_pressure_and_speed_steady. [89A8] = idle_pressure_filter_weight. Changing it changes the "
+            + "result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D6548L, "idle_pressure_and_speed_steady_idle_pressure_filter_weight_value_high",
+            "[TRACED] f32: 1 (stock the same). Use: [89A8] = this or 0.125 in 0x051B06 "
+            + "idle_pressure_and_speed_steady. [89A8] = idle_pressure_filter_weight. Changing it changes the "
+            + "result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D654CL, "idle_pressure_and_speed_steady_idle_feedback_rpm_smoothing",
+            "[TRACED] f32: 0.25 (stock the same). Use: [89AC] = smooth([6624], [89AC], this) in 0x051B06 "
+            + "idle_pressure_and_speed_steady; returns |[89A0] - [89A4]| or smooth([6624], [89AC], this) in "
+            + "0x051B06 idle_pressure_and_speed_steady. [89AC] = idle_feedback_rpm, [6624] = rpm. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6550L, "idle_speed_aim_path_step_down",
+            "[TRACED] f32: 40 (stock the same). Use: [89B0] = max(([89AC] - this), 0) in 0x051BCE "
+            + "idle_speed_aim_path; returns max(([89AC] - this), 0) in 0x051BCE idle_speed_aim_path. [89B0] = "
+            + "idle_speed_aim, [89AC] = idle_feedback_rpm. Changing it changes the result in the emulator. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6554L, "idle_speed_aim_path_idle_rpm_error_wanted_limit",
+            "[TRACED] f32: -30 (stock the same). Use: this > [89F0] in 0x051BCE idle_speed_aim_path. [89F0] = "
+            + "idle_rpm_error_wanted. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6558L, "idle_speed_aim_path_idle_wanted_rpm_error_share_value_high",
+            "[TRACED] f32: 0.984 (stock the same). Use: [89B4] = this in 0x051BCE idle_speed_aim_path. [89B4] "
+            + "= idle_wanted_rpm_error_share. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D655CL, "idle_speed_aim_path_idle_wanted_rpm_error_share_value_low",
+            "[TRACED] f32: 0.875 (stock the same). Use: [89B4] = this in 0x051BCE idle_speed_aim_path. [89B4] "
+            + "= idle_wanted_rpm_error_share. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6560L, "idle_wanted_manifold_pressure_idle_wanted_map_floor",
+            "[TRACED] f32: 0 (stock the same). Use: [89B8] = limit(([89C4] + [89A0]), this to 760) in "
+            + "0x051D70 idle_wanted_manifold_pressure; returns limit(([89C4] + [89A0]), this to 760) in "
+            + "0x051D70 idle_wanted_manifold_pressure. [89B8] = idle_wanted_map, [89C4] = idle_map_correction, "
+            + "[89A0] = idle_map_steady. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6564L, "idle_wanted_manifold_pressure_idle_wanted_map_ceiling",
+            "[TRACED] f32: 760 (stock the same). Use: [89B8] = limit(([89C4] + [89A0]), 0 to this) in "
+            + "0x051D70 idle_wanted_manifold_pressure; returns limit(([89C4] + [89A0]), 0 to this) in 0x051D70 "
+            + "idle_wanted_manifold_pressure. [89B8] = idle_wanted_map, [89C4] = idle_map_correction, [89A0] = "
+            + "idle_map_steady. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6568L, "idle_feedback_candidate_and_tracking_divisor",
+            "[TRACED] f32: 1 (stock the same). Use: [89F8] = ((([89B8] - [61FC]) * 1) + (([89B8] - [61FC]) / "
+            + "this) * ([6624] / 60)) in 0x051EF4 idle_feedback_candidate_and_tracking; (0 + [89C0] * this) in "
+            + "0x051D70 idle_wanted_manifold_pressure. [89F8] = idle_feedback_candidate, [89B8] = "
+            + "idle_wanted_map, [61FC] = manifold_pressure_mean. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D656CL, "idle_wanted_manifold_pressure_idle_air_per_turn_number",
+            "[TRACED] f32: 0 (stock the same). Use: (this + [89C0] * 1) in 0x051D70 "
+            + "idle_wanted_manifold_pressure; limit(([89C4] + [89A0]) or (this + [89C0] * 1), 0 to 760) in "
+            + "0x051D70 idle_wanted_manifold_pressure. [89C0] = idle_air_per_turn. Read from the bytes only. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6570L, "idle_air_terms_from_pressure_idle_air_fill_term_factor",
+            "[TRACED] f32: 8.84635 (stock the same). Use: [89CC] = limit(((((([89B8] - [89A0]) - ([89A0] - "
+            + "[89FC])) * this) / 1000) * [89D4]), -150 to 150) in 0x051E34 idle_air_terms_from_pressure. "
+            + "[89CC] = idle_air_fill_term, [89B8] = idle_wanted_map, [89A0] = idle_map_steady. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6574L, "idle_air_terms_from_pressure_idle_air_fill_term_divisor",
+            "[TRACED] f32: 1000 (stock the same). Use: [89CC] = limit(((((([89B8] - [89A0]) - ([89A0] - "
+            + "[89FC])) * 8.84635) / this) * [89D4]), -150 to 150) in 0x051E34 idle_air_terms_from_pressure. "
+            + "[89CC] = idle_air_fill_term, [89B8] = idle_wanted_map, [89A0] = idle_map_steady. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6578L, "idle_air_terms_from_pressure_idle_air_engine_term_factor",
+            "[TRACED] f32: 0.1 (stock the same). Use: [89D0] = limit(((((([89B0] * [89B8]) + -[89AC] * "
+            + "[89A0]) * this) / 32768) * [89D4]), -150 to 150) in 0x051E34 idle_air_terms_from_pressure; "
+            + "returns limit(((((([89B0] * [89B8]) + -[89AC] * [89A0]) * this) / 32768) * [89D4]), -150 to 150) "
+            + "in 0x051E34 idle_air_terms_from_pressure. [89D0] = idle_air_engine_term, [89B0] = "
+            + "idle_speed_aim, [89B8] = idle_wanted_map. Changing it changes the result in the emulator. (item "
+            + "868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D657CL, "idle_air_terms_from_pressure_idle_air_engine_term_divisor",
+            "[TRACED] f32: 32768 (stock the same). Use: [89D0] = limit(((((([89B0] * [89B8]) + -[89AC] * "
+            + "[89A0]) * 0.1) / this) * [89D4]), -150 to 150) in 0x051E34 idle_air_terms_from_pressure; returns "
+            + "limit(((((([89B0] * [89B8]) + -[89AC] * [89A0]) * 0.1) / this) * [89D4]), -150 to 150) in "
+            + "0x051E34 idle_air_terms_from_pressure. [89D0] = idle_air_engine_term, [89B0] = idle_speed_aim, "
+            + "[89B8] = idle_wanted_map. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6580L, "idle_feedback_candidate_and_tracking_factor",
+            "[TRACED] f32: 1 (stock the same). Use: [89F8] = ((([89B8] - [61FC]) * this) + (([89B8] - [61FC]) "
+            + "/ 1) * ([6624] / 60)) in 0x051EF4 idle_feedback_candidate_and_tracking. [89F8] = "
+            + "idle_feedback_candidate, [89B8] = idle_wanted_map, [61FC] = manifold_pressure_mean. Read from "
+            + "the bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6584L, "idle_feedback_candidate_and_tracking_idle_feedback_minus_slow_ceiling",
+            "[TRACED] f32: 0.05 (stock the same). Use: [89DC] = limit(([8998] - [899C]), -this to this) in "
+            + "0x051EF4 idle_feedback_candidate_and_tracking. [89DC] = idle_feedback_minus_slow_part, [8998] = "
+            + "idle_feedback_air_term, [899C] = idle_feedback_tracking_state. Changing it changes the result in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6588L, "idle_feedback_term_limiter_speed_limit_1",
+            "[TRACED] f32: 300 (stock the same). Use: this > [65FC] in 0x052084 idle_feedback_term_limiter. "
+            + "[65FC] = vehicle_speed_kmh. Read from the bytes only. No real reading gets there, so the answer "
+            + "is always \"under\". (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections "
+            + "item 868).");
+        count += labelComment(0x000D658CL, "idle_feedback_term_limiter_rpm_lag_k03125_capped_margin",
+            "[TRACED] f32: 10 (stock the same). Use: ([6628] + this) > [6624] in 0x052084 "
+            + "idle_feedback_term_limiter. [6628] = rpm_lag_k03125_capped, [6624] = rpm. Changing it changes "
+            + "the result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D6590L, "idle_feedback_term_limiter_idle_feedback_candidate_limit",
+            "[TRACED] f32: 10 (stock the same). Use: this > [89F8] in 0x052084 idle_feedback_term_limiter; "
+            + "max(this, 0) or max(this, -[8AE4]) > [89E0] in 0x052084 idle_feedback_term_limiter. [89F8] = "
+            + "idle_feedback_candidate. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6594L, "idle_feedback_term_limiter_speed_limit_2",
+            "[TRACED] f32: 2 (stock the same). Use: this > [65FC] in 0x052084 idle_feedback_term_limiter. "
+            + "[65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6598L, "idle_feedback_term_limiter_speed_limit_3",
+            "[TRACED] f32: 4 (stock the same). Use: this > [65FC] in 0x052084 idle_feedback_term_limiter. "
+            + "[65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D659CL, "idle_feedback_term_limiter_rpm_change_limit_1",
+            "[TRACED] f32: -50 (stock the same). Use: -50 or this > [6634] in 0x052084 "
+            + "idle_feedback_term_limiter. [6634] = rpm_change. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65A0L, "idle_feedback_term_limiter_rpm_change_limit_2",
+            "[TRACED] f32: -50 (stock the same). Use: this or -50 > [6634] in 0x052084 "
+            + "idle_feedback_term_limiter. [6634] = rpm_change. Changing it changes the result in the emulator. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65A4L, "idle_air_learn_coolant_limit",
+            "[TRACED] f32: 70 (stock the same). Use: this > [6350] in 0x052644 idle_air_learn_permit. [6350] "
+            + "= coolant_temp. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65A8L, "idle_air_learn_rpm_limit_low",
+            "[TRACED] f32: -35.2 (stock the same). Use: this > ([6624] - [895C]) in 0x052644 "
+            + "idle_air_learn_permit. [6624] = rpm, [895C] = idle_speed_target_final. Read from the bytes only. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65ACL, "idle_air_learn_rpm_limit_high",
+            "[TRACED] f32: 35.2 (stock the same). Use: this > ([6624] - [895C]) in 0x052644 "
+            + "idle_air_learn_permit. [6624] = rpm, [895C] = idle_speed_target_final. Read from the bytes only. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65B0L, "idle_air_learn_load_change_fast_limit_low",
+            "[TRACED] f32: -0.05 (stock the same). Use: this > [73D8] in 0x052644 idle_air_learn_permit. "
+            + "[73D8] = load_change_fast. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65B4L, "idle_air_learn_load_change_fast_limit_high",
+            "[TRACED] f32: 0.05 (stock the same). Use: this > [73D8] in 0x052644 idle_air_learn_permit. "
+            + "[73D8] = load_change_fast. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65B8L, "idle_air_learn_plate_target_pedal_copy_limit",
+            "[TRACED] f32: 0.001 (stock the same). Use: this > [8434] in 0x052644 idle_air_learn_permit. "
+            + "[8434] = plate_target_pedal_copy. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65BCL, "idle_air_learn_idle_air_wanted_change_limit",
+            "[TRACED] f32: 0.1 (stock the same). Use: this > |[87A4] - 0| in 0x052644 idle_air_learn_permit. "
+            + "[87A4] = idle_air_wanted_change. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65C0L, "idle_air_learn_cells_start_coolant_limit",
+            "[TRACED] f32: -40 (stock the same). Use: this > [6354] in 0x052BCE idle_air_learn_cells. [6354] "
+            + "= coolant_at_start. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65C4L, "idle_air_learn_idle_air_demand_clamped_limit",
+            "[TRACED] f32: 0 (stock the same). Use: [87A0] > this in 0x052644 idle_air_learn_permit. [87A0] = "
+            + "idle_air_demand_clamped. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65C8L, "idle_air_learn_cells_idle_feedback_air_term_limit_high",
+            "[TRACED] f32: 0.1 (stock the same). Use: this > [8998] in 0x052BCE idle_air_learn_cells. [8998] "
+            + "= idle_feedback_air_term. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65CCL, "idle_air_learn_cells_idle_feedback_air_term_limit_low",
+            "[TRACED] f32: -0.1 (stock the same). Use: this > [8998] in 0x052BCE idle_air_learn_cells. [8998] "
+            + "= idle_feedback_air_term. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65D0L, "idle_air_learn_cells_idle_air_learn_cold_margin_1",
+            "[TRACED] f32: 0.08 (stock the same). Use: ([8A1C] + this) or [8A1C] or ([8A1C] - 0.08) or (? + "
+            + "this) > -1 or -0.6 in 0x052BCE idle_air_learn_cells; 1 > ([8A1C] + this) or [8A1C] or ([8A1C] - "
+            + "0.08) in 0x052BCE idle_air_learn_cells. [8A1C] = idle_air_learn_cold. Read from the bytes only. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65D4L, "idle_air_learn_cells_idle_air_learn_cold_margin_2",
+            "[TRACED] f32: 0.08 (stock the same). Use: ([8A1C] + 0.08) or [8A1C] or ([8A1C] - this) or (? + "
+            + "0.08) > -1 or -0.6 in 0x052BCE idle_air_learn_cells; 1 > ([8A1C] + 0.08) or [8A1C] or ([8A1C] - "
+            + "this) in 0x052BCE idle_air_learn_cells. [8A1C] = idle_air_learn_cold. Read from the bytes only. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65D8L, "idle_air_learn_cells_limit_1",
+            "[TRACED] f32: -0.6 (stock the same). Use: ? > -1 or this or -0.6 or -1 in 0x052BCE "
+            + "idle_air_learn_cells. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65DCL, "idle_air_learn_cells_limit_2",
+            "[TRACED] f32: 0.6 (stock the same). Use: 1 or this or 6 or 1 > ? in 0x052BCE "
+            + "idle_air_learn_cells. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65E8L, "idle_air_learn_cells_limit_3",
+            "[TRACED] f32: -0.6 (stock the same). Use: ? > -1 or -0.6 or this or -1 in 0x052BCE "
+            + "idle_air_learn_cells. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65ECL, "idle_air_learn_cells_limit_4",
+            "[TRACED] f32: 6 (stock the same). Use: 1 or 0.6 or this or 1 > ? in 0x052BCE "
+            + "idle_air_learn_cells. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D65F8L, "idle_air_learn_cells_limit_5",
+            "[TRACED] f32: -1 (stock the same). Use: ? > -1 or -0.6 or -0.6 or this in 0x052BCE "
+            + "idle_air_learn_cells. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6600L, "idle_air_learn_cells_limit_6",
+            "[TRACED] f32: -1 (stock the same). Use: ? > this or -0.6 or -0.6 or -1 in 0x052BCE "
+            + "idle_air_learn_cells; [8A1C] = this or 1 or ([8A1C] + 0.08) in 0x052BCE idle_air_learn_cells. "
+            + "Read from the bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D6604L, "idle_air_learn_cells_limit_7",
+            "[TRACED] f32: 1 (stock the same). Use: 1 or 0.6 or 6 or this > ? in 0x052BCE "
+            + "idle_air_learn_cells. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D660CL, "idle_air_learn_cells_limit_8",
+            "[TRACED] f32: 1 (stock the same). Use: this or 0.6 or 6 or 1 > ? in 0x052BCE "
+            + "idle_air_learn_cells; [8A1C] = -1 or this or ([8A1C] + 0.08) in 0x052BCE idle_air_learn_cells. "
+            + "Read from the bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D6620L, "steering_air_rpm_limit",
+            "[TRACED] f32: 2000 (stock the same). Use: this > [6624] in 0x052F80 steering_air_step. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6624L, "steering_air_coolant_limit",
+            "[TRACED] f32: 70 (stock the same). Use: this > [6350] in 0x052F80 steering_air_step. [6350] = "
+            + "coolant_temp. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6628L, "steering_air_idle_air_steering_on_value_high",
+            "[TRACED] f32: 1.5 (stock the same). Use: [8A40] = this or 0 in 0x052F80 steering_air_step. "
+            + "[8A40] = idle_air_steering_on. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D662CL, "steering_air_idle_air_steering_on_value_low",
+            "[TRACED] f32: 0 (stock the same). Use: [8A40] = 1.5 or this in 0x052F80 steering_air_step. "
+            + "[8A40] = idle_air_steering_on. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6630L, "steering_air_speed_limit",
+            "[TRACED] f32: 6 (stock the same). Use: this > [65FC] in 0x052F80 steering_air_step. [65FC] = "
+            + "vehicle_speed_kmh. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6634L, "steering_air_idle_air_steering_on_step_down",
+            "[TRACED] f32: 0.012 (stock the same). Use: [8A40] = max(([8A40] - this), 0) in 0x052F80 "
+            + "steering_air_step. [8A40] = idle_air_steering_on. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6638L, "idle_load_air_follow_step_down",
+            "[TRACED] f32: 100 (stock the same). Use: [8A50] = max(([8A50] - this), [8A4C]) in 0x0530E4 "
+            + "idle_load_air_follow; returns max(([8A50] - this), [8A4C]) in 0x0530E4 idle_load_air_follow. "
+            + "[8A50] = idle_load_air, [8A4C] = idle_load_air_wanted. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D663CL, "idle_air_target_offset_speed_limit_1",
+            "[TRACED] f32: 300 (stock the same). Use: 300 or this > [65FC] in 0x053124 "
+            + "idle_air_target_offset. [65FC] = vehicle_speed_kmh. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6640L, "idle_air_target_offset_speed_limit_2",
+            "[TRACED] f32: 300 (stock the same). Use: this or 300 > [65FC] in 0x053124 "
+            + "idle_air_target_offset. [65FC] = vehicle_speed_kmh. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6644L, "idle_air_learn_idle_target_second_copy_limit",
+            "[TRACED] f32: 10000 (stock the same). Use: this > ([8964] - [8924]) in 0x052644 "
+            + "idle_air_learn_permit. [8964] = idle_target_second_copy, [8924] = idle_target_after_ramp. Read "
+            + "from the bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections "
+            + "item 868).");
+        count += labelComment(0x000D6648L, "steering_air_request_coolant_limit",
+            "[TRACED] f32: 40 (stock the same). Use: this > [6350] in 0x053248 steering_air_request. [6350] = "
+            + "coolant_temp. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D664CL, "steering_air_request_rpm_limit_1",
+            "[TRACED] f32: 1500 (stock the same). Use: this > [6624] in 0x053248 steering_air_request; (this "
+            + "+ 50) > [6624] in 0x053248 steering_air_request. [6624] = rpm. Seen in a comparison in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6650L, "steering_air_request_rpm_limit_2",
+            "[TRACED] f32: 0 (stock the same). Use: this or 0 > [6624] in 0x053248 steering_air_request. "
+            + "[6624] = rpm. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6654L, "steering_air_request_rpm_limit_3",
+            "[TRACED] f32: 0 (stock the same). Use: 0 or this > [6624] in 0x053248 steering_air_request. "
+            + "[6624] = rpm. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6658L, "steering_air_request_speed_limit_high",
+            "[TRACED] f32: 300 (stock the same). Use: this > [65FC] in 0x053248 steering_air_request. [65FC] "
+            + "= vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so the "
+            + "answer is always \"under\". (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D665CL, "steering_air_request_rpm_change_limit_low",
+            "[TRACED] f32: -100 (stock the same). Use: this > [6634] in 0x053248 steering_air_request. [6634] "
+            + "= rpm_change. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6660L, "steering_air_request_rpm_limit_4",
+            "[TRACED] f32: 0 (stock the same). Use: this > [6624] in 0x053248 steering_air_request. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is never "
+            + "\"under\". (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6664L, "steering_air_request_rpm_limit_5",
+            "[TRACED] f32: 0 (stock the same). Use: this > [6624] in 0x053248 steering_air_request. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is never "
+            + "\"under\". (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6668L, "steering_air_request_speed_limit_low",
+            "[TRACED] f32: 100 (stock the same). Use: this > [65FC] in 0x053248 steering_air_request. [65FC] "
+            + "= vehicle_speed_kmh. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D666CL, "steering_air_request_rpm_change_limit_high",
+            "[TRACED] f32: 100 (stock the same). Use: this > [6634] in 0x053248 steering_air_request. [6634] "
+            + "= rpm_change. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6670L, "steering_air_request_rpm_limit_6",
+            "[TRACED] f32: 0 (stock the same). Use: this > [6624] in 0x053248 steering_air_request. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is never "
+            + "\"under\". (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6674L, "idle_air_steering_rpm_limit",
+            "[TRACED] f32: 500 (stock the same). Use: this > [6624] in 0x05336A idle_air_steering. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6678L, "idle_air_steering_idle_air_steering_pump_step_up",
+            "[TRACED] f32: 1 (stock the same). Use: [8A60] = ([8A70] + this) or [8A70] or 0 in 0x05336A "
+            + "idle_air_steering. [8A60] = idle_air_steering_pump, [8A70] = steering_pump_idle_air. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D667CL, "idle_air_steering_pump_idle_air_value_1",
+            "[TRACED] f32: 0.8 (stock the same). Use: [8A70] = 0.8 or this in 0x05336A idle_air_steering. "
+            + "[8A70] = steering_pump_idle_air. Changing it changes the result in the emulator. (item 868) "
+            + "Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6680L, "idle_air_steering_pump_idle_air_value_2",
+            "[TRACED] f32: 0.8 (stock the same). Use: [8A70] = this or 0.8 in 0x05336A idle_air_steering. "
+            + "[8A70] = steering_pump_idle_air. Changing it changes the result in the emulator. (item 868) "
+            + "Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6684L, "idle_air_steering_outside_pressure_limit",
+            "[TRACED] f32: 400 (stock the same). Use: this > [6898] in 0x05336A idle_air_steering. [6898] = "
+            + "atm_pressure_current. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6688L, "wheel_far_idle_air_zero_idle_air_wheel_far_value",
+            "[TRACED] f32: 0 (stock the same). Use: [8A64] = this in 0x0533DE wheel_far_idle_air_zero. [8A64] "
+            + "= idle_air_wheel_far. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D668CL, "wheel_far_idle_air_zero_idle_air_wheel_far_step_down",
+            "[TRACED] f32: 0 (stock the same). Use: [8A64] = max(([8A64] - this), 0) in 0x0533DE "
+            + "wheel_far_idle_air_zero. [8A64] = idle_air_wheel_far. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6690L, "steering_edge_air_zero_speed_limit",
+            "[TRACED] f32: 0 (stock the same). Use: [65FC] > this in 0x053498 steering_edge_air_zero. [65FC] "
+            + "= vehicle_speed_kmh. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6694L, "steering_edge_air_zero_coolant_limit_high",
+            "[TRACED] f32: 119 (stock the same). Use: this > [6350] in 0x053498 steering_edge_air_zero. "
+            + "[6350] = coolant_temp. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6698L, "steering_edge_air_zero_coolant_limit_low",
+            "[TRACED] f32: 118 (stock the same). Use: this > [6350] in 0x053498 steering_edge_air_zero. "
+            + "[6350] = coolant_temp. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D669CL, "steering_edge_air_zero_idle_speed_target_final_limit",
+            "[TRACED] f32: 10000 (stock the same). Use: |[895C] - [6624]| > this in 0x053498 "
+            + "steering_edge_air_zero. [895C] = idle_speed_target_final, [6624] = rpm. Read from the bytes "
+            + "only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66A0L, "steering_edge_air_zero_idle_air_steering_edge_value",
+            "[TRACED] f32: 0 (stock the same). Use: [8A6C] = this or 0 in 0x053498 steering_edge_air_zero. "
+            + "[8A6C] = idle_air_steering_edge. Changing it changes the result in the emulator. (item 868) "
+            + "Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66A4L, "at_gear_air_at_rpm_slip_cell_limit_high",
+            "[TRACED] f32: 12800 (stock the same). Use: this > ([8A84] - [8A88]) in 0x05363A "
+            + "at_gear_air_permit. [8A84] = at_rpm_slip_cell, [8A88] = at_lowest_slip_in_gear. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66A8L, "at_gear_air_at_rpm_slip_cell_limit_low",
+            "[TRACED] f32: 12700 (stock the same). Use: this > ([8A84] - [8A88]) in 0x05363A "
+            + "at_gear_air_permit. [8A84] = at_rpm_slip_cell, [8A88] = at_lowest_slip_in_gear. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66ACL, "at_gear_air_gearbox_value_zero_limit",
+            "[TRACED] f32: 500 (stock the same). Use: this > [5E5C] in 0x05363A at_gear_air_permit. [5E5C] = "
+            + "gearbox_value_5E5C_zero. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66B0L, "idle_air_in_gear_at_speed_limit",
+            "[TRACED] f32: 300 (stock the same). Use: this > [65FC] in 0x0536BC idle_air_in_gear_at. [65FC] = "
+            + "vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so the "
+            + "answer is always \"under\". (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D66B4L, "idle_air_in_gear_at_rpm_slip_cell_margin",
+            "[TRACED] f32: 0 (stock the same). Use: [8A84] > ([8AB0] - this) in 0x0536BC idle_air_in_gear_at. "
+            + "[8A84] = at_rpm_slip_cell, [8AB0] = at_slip_high_1. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66B8L, "idle_air_in_gear_at_slip_high_2_margin",
+            "[TRACED] f32: 0 (stock the same). Use: ([8AB4] - this) > [8A84] in 0x0536BC idle_air_in_gear_at. "
+            + "[8AB4] = at_slip_high_2, [8A84] = at_rpm_slip_cell. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66BCL, "at_gear_step_air_ceiling",
+            "[TRACED] f32: 0 (stock the same). Use: [8A98] = min(([8A98] + 0), this) in 0x05390A "
+            + "at_gear_step_air_calc; returns min(([8A98] + 0), this) in 0x05390A at_gear_step_air_calc. [8A98] "
+            + "= at_gear_step_air. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66C0L, "at_gear_step_air_step_up",
+            "[TRACED] f32: 0 (stock the same). Use: [8A98] = min(([8A98] + this), 0) in 0x05390A "
+            + "at_gear_step_air_calc; returns min(([8A98] + this), 0) in 0x05390A at_gear_step_air_calc. [8A98] "
+            + "= at_gear_step_air. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66C4L, "at_gear_step_air_step_down",
+            "[TRACED] f32: 0 (stock the same). Use: [8A98] = max(([8A98] - this), 0) in 0x05390A "
+            + "at_gear_step_air_calc. [8A98] = at_gear_step_air. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66C8L, "idle_air_electric_load_rpm_limit",
+            "[TRACED] f32: 10000 (stock the same). Use: this > [6624] in 0x0539C8 idle_air_electric_load; "
+            + "(this + 50) > [6624] in 0x0539C8 idle_air_electric_load. [6624] = rpm. Seen in a comparison in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D66CCL, "idle_air_electric_load_idle_air_electrical_value",
+            "[TRACED] f32: 0.6 (stock the same). Use: [8AC4] = (min(((([8AC8] + [8ACC]) + [8AD0]) + [8AC0]), "
+            + "this) + [8ADC]) in 0x0539C8 idle_air_electric_load; returns (min(((([8AC8] + [8ACC]) + [8AD0]) + "
+            + "[8AC0]), this) + [8ADC]) in 0x0539C8 idle_air_electric_load. [8AC4] = idle_air_electrical, "
+            + "[8AC8] = lights_idle_air, [8ACC] = blower_idle_air. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66D0L, "idle_air_electric_load_lights_idle_air_value",
+            "[TRACED] f32: 0.17 (stock the same). Use: [8AC8] = this or 0 in 0x0539C8 idle_air_electric_load. "
+            + "[8AC8] = lights_idle_air. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66D4L, "idle_air_electric_load_blower_idle_air_value",
+            "[TRACED] f32: 0.18 (stock the same). Use: [8ACC] = this or 0 in 0x0539C8 idle_air_electric_load. "
+            + "[8ACC] = blower_idle_air. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66D8L, "idle_air_electric_load_defogger_idle_air_value",
+            "[TRACED] f32: 0.25 (stock the same). Use: [8AD0] = this or 0 in 0x0539C8 idle_air_electric_load. "
+            + "[8AD0] = defogger_idle_air. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66DCL, "idle_air_for_air_pump_air_pump_start_idle_air_step_down",
+            "[TRACED] f32: 100 (stock the same). Use: [8AD8] = max(([8AD8] - this), 0) in 0x053A76 "
+            + "idle_air_for_air_pump. [8AD8] = air_pump_start_idle_air. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66E0L, "idle_air_fans_speed_limit_1",
+            "[TRACED] f32: 4 (stock the same). Use: this or 4 > [65FC] in 0x053AF8 idle_air_fans. [65FC] = "
+            + "vehicle_speed_kmh. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66E4L, "idle_air_fans_speed_limit_2",
+            "[TRACED] f32: 4 (stock the same). Use: 4 or this > [65FC] in 0x053AF8 idle_air_fans. [65FC] = "
+            + "vehicle_speed_kmh. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66E8L, "idle_air_fans_idle_air_fan_part_value_low",
+            "[TRACED] f32: 0.06 (stock the same). Use: [8AC0] = this in 0x053AF8 idle_air_fans. [8AC0] = "
+            + "idle_air_fan_part. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66ECL, "idle_air_fans_idle_air_fan_part_value_high",
+            "[TRACED] f32: 0.3 (stock the same). Use: [8AC0] = this in 0x053AF8 idle_air_fans. [8AC0] = "
+            + "idle_air_fan_part. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66F0L, "idle_air_timing_term_idle_air_for_retarded_timing_smoothing_1",
+            "[TRACED] f32: 0.5 (stock the same). Use: [8AFC] = smooth([8B00], [8AFC], this) in 0x053ED8 "
+            + "idle_air_timing_term; returns table 0AF058 or smooth([8B00], [8AFC], this) in 0x053ED8 "
+            + "idle_air_timing_term. [8AFC] = idle_air_for_retarded_timing, [8B00] = cold_retard_air_wanted. "
+            + "Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66F4L, "idle_air_timing_term_idle_air_for_retarded_timing_smoothing_2",
+            "[TRACED] f32: 0.0625 (stock the same). Use: [8AFC] = smooth([8B00], [8AFC], this) in 0x053ED8 "
+            + "idle_air_timing_term. [8AFC] = idle_air_for_retarded_timing, [8B00] = cold_retard_air_wanted. "
+            + "Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D66F8L, "idle_air_timing_term_cold_retard_air_state_factor_value_1",
+            "[TRACED] f32: 1 (stock the same). Use: [8B0C] = this or 1 or 1 or 1 or 1 in 0x053ED8 "
+            + "idle_air_timing_term. [8B0C] = cold_retard_air_state_factor. Changing it changes the result in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D66FCL, "idle_air_timing_term_cold_retard_air_state_factor_value_2",
+            "[TRACED] f32: 1 (stock the same). Use: [8B0C] = 1 or 1 or this or 1 or 1 in 0x053ED8 "
+            + "idle_air_timing_term. [8B0C] = cold_retard_air_state_factor. Changing it changes the result in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6700L, "idle_air_timing_term_cold_retard_air_state_factor_value_3",
+            "[TRACED] f32: 1 (stock the same). Use: [8B0C] = 1 or 1 or 1 or this or 1 in 0x053ED8 "
+            + "idle_air_timing_term. [8B0C] = cold_retard_air_state_factor. Changing it changes the result in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6704L, "idle_air_timing_term_cold_retard_air_state_factor_value_4",
+            "[TRACED] f32: 1 (stock the same). Use: [8B0C] = 1 or 1 or 1 or 1 or this in 0x053ED8 "
+            + "idle_air_timing_term. [8B0C] = cold_retard_air_state_factor. Changing it changes the result in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D670CL, "idle_air_speed_sag_term_idle_air_pull_away_step_down_1",
+            "[TRACED] f32: 0.005 (stock the same). Use: [8B5C] = max(([8B5C] - this), [8BB4]) in 0x054852 "
+            + "idle_air_speed_sag_term. [8B5C] = idle_air_pull_away, [8BB4] = pullaway_air_raw. Read from the "
+            + "bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6710L, "idle_air_speed_sag_term_idle_air_pull_away_step_down_2",
+            "[TRACED] f32: 0.01 (stock the same). Use: [8B5C] = max(([8B5C] - this), 0) in 0x054852 "
+            + "idle_air_speed_sag_term. [8B5C] = idle_air_pull_away. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6714L, "idle_air_speed_sag_term_idle_air_pull_away_step_down_3",
+            "[TRACED] f32: 1 (stock the same). Use: [8B5C] = max(([8B5C] - this), 0) in 0x054852 "
+            + "idle_air_speed_sag_term. [8B5C] = idle_air_pull_away. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6718L, "idle_air_speed_sag_term_pullaway_rpm_line_factor",
+            "[TRACED] f32: 0.7 (stock the same). Use: [8B50] = max((([8BA4] - [8BB0]) + [8BA8] * this), "
+            + "[8B54]) in 0x054852 idle_air_speed_sag_term. [8B50] = pullaway_rpm_line, [8BA4] = "
+            + "rpm_one_turn_last_pass, [8BB0] = pullaway_line_margin. Read from the bytes only. (item 868) "
+            + "Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D671CL, "idle_air_speed_sag_term_rpm_one_turn_last_pass_number",
+            "[TRACED] f32: 2 (stock the same). Use: (([8BA4] - [8BB0]) + [8BA8] * 0.7 or this) in 0x054852 "
+            + "idle_air_speed_sag_term. [8BA4] = rpm_one_turn_last_pass, [8BB0] = pullaway_line_margin, [8BA8] "
+            + "= rpm_slow_last_pass. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6720L, "idle_air_speed_sag_term_limit_low",
+            "[TRACED] f32: 4 (stock the same). Use: [65FC] > this in 0x054852 idle_air_speed_sag_term. [65FC] "
+            + "= vehicle_speed_kmh. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6724L, "idle_air_speed_sag_term_limit_high",
+            "[TRACED] f32: 5 (stock the same). Use: [65FC] > this in 0x054852 idle_air_speed_sag_term. [65FC] "
+            + "= vehicle_speed_kmh. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6728L, "anti_stall_coolant_limit_high",
+            "[TRACED] f32: 60 (stock the same). Use: this > [6350] in 0x054B18 anti_stall_permit. [6350] = "
+            + "coolant_temp. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D672CL, "anti_stall_coolant_limit_low",
+            "[TRACED] f32: 55 (stock the same). Use: this > [6350] in 0x054B18 anti_stall_permit. [6350] = "
+            + "coolant_temp. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6730L, "anti_stall_air_anti_stall_air_raw_step_down",
+            "[TRACED] f32: 1 (stock the same). Use: [8BBC] = max(([8B60] - this), 0) in 0x054CA2 "
+            + "anti_stall_air_calc; returns max(([8B60] - this), 0) in 0x054CA2 anti_stall_air_calc. [8BBC] = "
+            + "anti_stall_air_raw, [8B60] = idle_air_anti_stall. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6734L, "anti_stall_air_idle_air_anti_stall_number",
+            "[TRACED] f32: 0.4 (stock the same). Use: ([8B60] - 1 or this) in 0x054CA2 anti_stall_air_calc; "
+            + "max(([8B60] - 1) or ([8B60] - 1 or this), 0) in 0x054CA2 anti_stall_air_calc. [8B60] = "
+            + "idle_air_anti_stall. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6738L, "anti_stall_air_rpm_margin_low",
+            "[TRACED] f32: -100 (stock the same). Use: [6624] > ([8B8C] + this) in 0x054CA2 "
+            + "anti_stall_air_calc. [6624] = rpm, [8B8C] = idle_target_ramped. Changing it changes the result "
+            + "in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D673CL, "anti_stall_air_rpm_margin_high",
+            "[TRACED] f32: 100 (stock the same). Use: [6624] > ([8B8C] + this) in 0x054CA2 "
+            + "anti_stall_air_calc. [6624] = rpm, [8B8C] = idle_target_ramped. Changing it changes the result "
+            + "in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6740L, "anti_stall_air_anti_stall_air_slow_smoothing",
+            "[TRACED] f32: 0.003 (stock the same). Use: [8B6C] = smooth([8B68], [8B6C], this) in 0x054CA2 "
+            + "anti_stall_air_calc. [8B6C] = anti_stall_air_slow, [8B68] = anti_stall_air_table. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6744L, "idle_sag_rpm_lag_smoothing",
+            "[TRACED] f32: 0.25 (stock the same). Use: [8B7C] = smooth([6624], [8B7C], this) in 0x054BB8 "
+            + "idle_sag_rpm_lag_step. [8B7C] = idle_sag_rpm_lag, [6624] = rpm. Changing it changes the result "
+            + "in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6748L, "anti_stall_rpm_change_anti_stall_rpm_lag_smoothing",
+            "[TRACED] f32: 0.5 (stock the same). Use: [8B80] = smooth([6624], [8B80], this) in 0x0549FA "
+            + "anti_stall_rpm_change_calc; returns smooth([6624], [8B80], this) in 0x0549FA "
+            + "anti_stall_rpm_change_calc. [8B80] = anti_stall_rpm_lag, [6624] = rpm. Changing it changes the "
+            + "result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D674CL, "idle_target_ramp_idle_target_ramped_step_up",
+            "[TRACED] f32: 1 (stock the same). Use: [8B8C] = min(([8B8C] + this), [895C]) in 0x054BF2 "
+            + "idle_target_ramp_step; returns min([8B8C], [8BC8]) or min(([8B8C] + this), [895C]) in 0x054BF2 "
+            + "idle_target_ramp_step. [8B8C] = idle_target_ramped, [895C] = idle_speed_target_final. Read from "
+            + "the bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6750L, "anti_stall_air_store_idle_battery_max_of_2_limit",
+            "[TRACED] f32: 100 (stock the same). Use: this > ([8B9C] - [8B90]) in 0x054F36 "
+            + "anti_stall_air_store. [8B9C] = idle_battery_max_of_2, [8B90] = idle_battery_lag. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6754L, "anti_stall_air_store_anti_stall_air_raw_limit",
+            "[TRACED] f32: 2 (stock the same). Use: [8BBC] > this in 0x054F36 anti_stall_air_store. [8BBC] = "
+            + "anti_stall_air_raw. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6758L, "anti_stall_air_store_idle_air_anti_stall_factor",
+            "[TRACED] f32: 0 (stock the same). Use: [8B60] = ([8BBC] * this) or [8BBC] in 0x054F36 "
+            + "anti_stall_air_store. [8B60] = idle_air_anti_stall, [8BBC] = anti_stall_air_raw. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D675CL, "idle_battery_lag_smoothing",
+            "[TRACED] f32: 0.5 (stock the same). Use: [8B90] = smooth([4130], [8B90], this) in 0x054F18 "
+            + "idle_battery_lag_step; returns smooth([4130], [8B90], this) in 0x054F18 idle_battery_lag_step. "
+            + "[8B90] = idle_battery_lag, [4130] = battery_voltage. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels24 {
+        int apply() {
+        int count = 0;
+        count += labelComment(0x000D6760L, "idle_feedback_carry_over_floor",
+            "[TRACED] f32: -1 (stock the same). Use: [8BF4] = limit(([8BF4] + [8C0C]), this to 5) in 0x0553C4 "
+            + "idle_feedback_carry_over_calc; returns limit(([8BF4] + [8C0C]), this to 5) in 0x0553C4 "
+            + "idle_feedback_carry_over_calc. [8BF4] = idle_feedback_carry_over, [8C0C] = "
+            + "idle_feedback_value_last_pass. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6764L, "idle_feedback_carry_over_ceiling",
+            "[TRACED] f32: 5 (stock the same). Use: [8BF4] = limit(([8BF4] + [8C0C]), -1 to this) in 0x0553C4 "
+            + "idle_feedback_carry_over_calc; returns limit(([8BF4] + [8C0C]), -1 to this) in 0x0553C4 "
+            + "idle_feedback_carry_over_calc. [8BF4] = idle_feedback_carry_over, [8C0C] = "
+            + "idle_feedback_value_last_pass. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6768L, "idle_air_subtracted_step_up",
+            "[TRACED] f32: 0.036 (stock the same). Use: [8C20] = min(([8C20] + this), [8C24]) in 0x0556A0 "
+            + "idle_air_subtracted_ramp; returns min(([8C20] + this), [8C24]) in 0x0556A0 "
+            + "idle_air_subtracted_ramp. [8C20] = idle_air_subtracted, [8C24] = idle_air_less_sum. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D676CL, "idle_air_subtracted_step_down",
+            "[TRACED] f32: 0.008 (stock the same). Use: [8C20] = max(([8C20] - this), 0) in 0x0556A0 "
+            + "idle_air_subtracted_ramp. [8C20] = idle_air_subtracted. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6770L, "idle_air_subtract_conditions_speed_limit_1",
+            "[TRACED] f32: 4 (stock the same). Use: this > [65FC] in 0x0555A0 idle_air_subtract_conditions. "
+            + "[65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6774L, "idle_air_subtract_conditions_speed_limit_2",
+            "[TRACED] f32: 2 (stock the same). Use: this > [65FC] in 0x0555A0 idle_air_subtract_conditions. "
+            + "[65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6778L, "idle_air_subtract_conditions_speed_limit_3",
+            "[TRACED] f32: 15 (stock the same). Use: this > [65FC] in 0x0555A0 idle_air_subtract_conditions. "
+            + "[65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D677CL, "idle_air_subtract_conditions_coolant_limit_low",
+            "[TRACED] f32: 55 (stock the same). Use: this > [6350] in 0x0555A0 idle_air_subtract_conditions. "
+            + "[6350] = coolant_temp. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6780L, "idle_air_subtract_conditions_coolant_limit_high",
+            "[TRACED] f32: 60 (stock the same). Use: this > [6350] in 0x0555A0 idle_air_subtract_conditions. "
+            + "[6350] = coolant_temp. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6788L, "idle_air_subtract_parts_at_air_takeoff_integral_step_up",
+            "[TRACED] f32: 0.002 (stock the same). Use: [8C30] = ([8C30] + this) in 0x0558AC "
+            + "idle_air_subtract_parts. [8C30] = at_air_takeoff_integral. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D678CL, "idle_air_subtract_parts_at_air_takeoff_integral_step_down",
+            "[TRACED] f32: 0.002 (stock the same). Use: [8C30] = ([8C30] - this) in 0x0558AC "
+            + "idle_air_subtract_parts. [8C30] = at_air_takeoff_integral. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6790L, "idle_air_subtract_parts_idle_air_subtracted_limit",
+            "[TRACED] f32: 1 (stock the same). Use: this > |[8C20] - [8C24]| in 0x0558AC "
+            + "idle_air_subtract_parts. [8C20] = idle_air_subtracted, [8C24] = idle_air_less_sum. Changing it "
+            + "changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D6794L, "throttle_rundown_target_throttle_pos_main_unit_margin",
+            "[TRACED] f32: 4.4 (stock the same). Use: hysteresis([6228], (this + [20F4]), 0.122) = 1 in "
+            + "0x055D10 throttle_rundown_target; [8C94] = ? in 0x055D10 throttle_rundown_target. [6228] = "
+            + "throttle_pos_main_unit, [20F4] = throttle_sensor_offset_kept. Changing it changes the result in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D6798L, "throttle_rundown_target_throttle_pos_main_unit_limit",
+            "[TRACED] f32: 0.122 (stock the same). Use: hysteresis([6228], (4.4 + [20F4]), this) = 1 in "
+            + "0x055D10 throttle_rundown_target; [8C94] = ? in 0x055D10 throttle_rundown_target. [6228] = "
+            + "throttle_pos_main_unit, [20F4] = throttle_sensor_offset_kept. Changing it changes the result in "
+            + "the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D679CL, "throttle_rundown_target_coolant_limit",
+            "[TRACED] f32: 20 (stock the same). Use: this > [6350] in 0x055D10 throttle_rundown_target. "
+            + "[6350] = coolant_temp. Read from the bytes only. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D67A0L, "throttle_rundown_target_throttle_rundown_opening_value",
+            "[TRACED] f32: 2 (stock the same). Use: [8C88] = this in 0x055D10 throttle_rundown_target. [8C88] "
+            + "= throttle_rundown_opening. Changing it changes the result in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D67A4L, "throttle_rundown_target_throttle_rundown_opening_step_down_1",
+            "[TRACED] f32: 0 (stock the same). Use: [8C88] = max(([8C88] - this), table 0AEEE4) in 0x055D10 "
+            + "throttle_rundown_target; returns max(table 0AEEE4, 2) or max(([8C88] - this), table 0AEEE4) in "
+            + "0x055D10 throttle_rundown_target. [8C88] = throttle_rundown_opening. Read from the bytes only. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D67A8L, "throttle_rundown_target_throttle_rundown_opening_step_down_2",
+            "[TRACED] f32: 0.47 (stock the same). Use: [8C88] = max(([8C88] - this), table 0AEEE4) in "
+            + "0x055D10 throttle_rundown_target. [8C88] = throttle_rundown_opening. Read from the bytes only. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D67ACL, "throttle_rundown_target_throttle_rundown_opening_floor",
+            "[TRACED] f32: 2 (stock the same). Use: [8C88] = max(table 0AEEE4, this) in 0x055D10 "
+            + "throttle_rundown_target; returns max(table 0AEEE4, this) or max(([8C88] - 0), table 0AEEE4) in "
+            + "0x055D10 throttle_rundown_target. [8C88] = throttle_rundown_opening. Read from the bytes only. "
+            + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D67B0L, "throttle_rundown_slow_enough_rpm_limit",
+            "[TRACED] f32: 550 (stock the same). Use: [6624] > this in 0x055E5E throttle_rundown_slow_enough. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D67B4L, "idle_air_rpm_falls_term_idle_speed_target_final_margin",
+            "[TRACED] f32: 600 (stock the same). Use: ([895C] + this) > [6624] in 0x05408C "
+            + "idle_air_rpm_falls_term. [895C] = idle_speed_target_final, [6624] = rpm. Changing it changes the "
+            + "result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D67B8L, "idle_air_rpm_falls_term_coolant_limit",
+            "[TRACED] f32: 40 (stock the same). Use: this > [6350] in 0x05408C idle_air_rpm_falls_term. "
+            + "[6350] = coolant_temp. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D67BCL, "idle_air_rpm_falls_term_pedal_limit",
+            "[TRACED] f32: 4.8 (stock the same). Use: this > [64D8] in 0x05408C idle_air_rpm_falls_term. "
+            + "[64D8] = accel_pedal. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D67C0L, "idle_air_rpm_falls_term_speed_limit",
+            "[TRACED] f32: 10 (stock the same). Use: this > [65FC] in 0x05408C idle_air_rpm_falls_term. "
+            + "[65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D67C4L, "idle_air_rpm_falls_term_step_down",
+            "[TRACED] f32: 0 (stock the same). Use: [8B14] = table 0AEF04 or max(([8B14] - this), 0) in "
+            + "0x05408C idle_air_rpm_falls_term; returns table 0AEF04 or max(([8B14] - this), 0) in 0x05408C "
+            + "idle_air_rpm_falls_term. [8B14] = idle_air_rpm_falls. Changing it changes the result in the "
+            + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
         count += labelComment(0x000D67C8L, "axis_coolant_of_4_tables_idle_speed_target_a",
             "[TRACED] scale: Scale for Coolant Temperature (16 points) of \"Idle Speed Target A\"; Idle Speed "
             + "Target B; Idle Speed Target C; Idle Speed Target D. Input: coolant_temp [6350]. (item 851) "
@@ -25544,6 +27397,56 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D8084L, "cal_Idle_Speed_Stability_B",
             "[TRACED] table or number: \"Idle Speed Stability B\". [895C] idle target x [6634] rpm change. "
             + "(item 852) Trace: old_calibration_labels_trace.txt (corrections item 852).");
+        count += labelComment(0x000D86FCL, "rear_o2_heater_duty_seconds_since_start_1024ms_margin_1",
+            "[TRACED] u16: 15 (stock the same). Use: [67EA] >= (this + [8D9C]) in 0x057FCC "
+            + "rear_o2_heater_duty. [67EA] = seconds_since_start_1024ms, [8D9C] = rear_heater_wait_seconds. "
+            + "Read from the bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D86FEL, "rear_o2_heater_duty_seconds_since_start_1024ms_margin_2",
+            "[TRACED] u16: 61 (stock the same). Use: [67EA] >= (this + [8D9C]) in 0x057FCC "
+            + "rear_o2_heater_duty. [67EA] = seconds_since_start_1024ms, [8D9C] = rear_heater_wait_seconds. "
+            + "Read from the bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D8700L, "rear_o2_heater_duty_seconds_since_start_1024ms_margin_3",
+            "[TRACED] u16: 63999 (stock the same). Use: [67EA] >= (this + [8D9C]) in 0x057FCC "
+            + "rear_o2_heater_duty. [67EA] = seconds_since_start_1024ms, [8D9C] = rear_heater_wait_seconds. "
+            + "Read from the bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D8704L, "rear_o2_heater_duty_battery_limit_low",
+            "[TRACED] f32: 11 (stock the same). Use: this > [4130] in 0x057FCC rear_o2_heater_duty. [4130] = "
+            + "battery_voltage. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D8708L, "rear_o2_heater_duty_battery_limit_high",
+            "[TRACED] f32: 15.9 (stock the same). Use: this > [4130] in 0x057FCC rear_o2_heater_duty. [4130] "
+            + "= battery_voltage. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D870CL, "rear_o2_heater_duty_rpm_limit",
+            "[TRACED] f32: 8000 (stock the same). Use: this > [6624] in 0x057FCC rear_o2_heater_duty. [6624] "
+            + "= rpm. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D8710L, "rear_o2_heater_duty_coolant_limit",
+            "[TRACED] f32: -15 (stock the same). Use: this > [6350] in 0x057FCC rear_o2_heater_duty. [6350] = "
+            + "coolant_temp. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D8714L, "rear_o2_heater_duty_load_margin",
+            "[TRACED] f32: 0.03 (stock the same). Use: [63F8] > ([8D84] + this) in 0x057FCC "
+            + "rear_o2_heater_duty. [63F8] = engine_load, [8D84] = rear_heater_load_limit. Changing it changes "
+            + "the result in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt "
+            + "(corrections item 868).");
+        count += labelComment(0x000D8718L, "rear_o2_heater_duty_start_coolant_limit",
+            "[TRACED] f32: 0 (stock the same). Use: [6354] > this in 0x057FCC rear_o2_heater_duty. [6354] = "
+            + "coolant_at_start. Seen in a comparison in the emulator. (item 868) Trace: "
+            + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D871CL, "rear_o2_heater_duty_coolant_at_engine_stop_2_limit_1",
+            "[TRACED] f32: 5 (stock the same). Use: this or 5 > ([218C] - [6354]) in 0x057FCC "
+            + "rear_o2_heater_duty. [218C] = coolant_at_engine_stop_2, [6354] = coolant_at_start. Read from the "
+            + "bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
+        count += labelComment(0x000D8720L, "rear_o2_heater_duty_coolant_at_engine_stop_2_limit_2",
+            "[TRACED] f32: 5 (stock the same). Use: 5 or this > ([218C] - [6354]) in 0x057FCC "
+            + "rear_o2_heater_duty. [218C] = coolant_at_engine_stop_2, [6354] = coolant_at_start. Read from the "
+            + "bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
+            + "868).");
         count += labelComment(0x000D8A39L, "cal_Manifold_Pressure_Sensor_CEL_Delays",
             "[TRACED] table: Numbers of the definition table \"Manifold Pressure Sensor CEL Delays\". (item "
             + "851) Trace: table_scale_labels_trace.txt (corrections item 851).");
@@ -25781,13 +27684,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] scale: Scale for Engine Speed (17 points) of \"Requested Torque (Accelerator Pedal) "
             + "SI-DRIVE Sport\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851) Trace: "
             + "table_scale_labels_trace.txt (corrections item 851).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels23 {
-        int apply() {
-        int count = 0;
         count += labelComment(0x000F99E0L, "cal_Requested_Torque_Accelerator_Pedal_SI_DRIVE_Sport",
             "[TRACED] table: Numbers of the definition table \"Requested Torque (Accelerator Pedal) SI-DRIVE "
             + "Sport\". (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
@@ -26373,6 +28269,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF23ACL, "front_test_offset_copy",
             "[TRACED] u32 pair: Copy of [23A8], used to repair it. Written by 0x0678D6, 0x06B258. (item 810) "
             + "Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels25 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF23B0L, "front_test_offset_limit",
             "[TRACED] u32 pair: Kept: largest good value for [23A8]: 25. Written by 0x0677B8, 0x06B258. (item "
             + "810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
@@ -26776,13 +28679,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2544L, "lean_rich_fail_rpm",
             "[TRACED] KEPT f32: rpm at the first lean / rich fail. (item 328) Trace: "
             + "lean_rich_codes_trace.txt (corrections item 328).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels24 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF254CL, "lean_rich_fail_load_pct",
             "[TRACED] KEPT f32: load % at the first lean / rich fail. (item 328) Trace: "
             + "lean_rich_codes_trace.txt (corrections item 328).");
@@ -27367,6 +29263,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2F16L, "p0441_passive_not_done_copy",
             "[TRACED] u8 pair: Copy of [2F14]. Written by 0x08523E, 0x085252, 0x08536E and 1 more. (item 814) "
             + "Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels26 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF2F18L, "p0441_active_not_done",
             "[TRACED] u8 pair: Kept: 0 = [2F04] is filled in, 1 = not done since the last clear. Written by "
             + "0x08523E, 0x085252, 0x085326 and 1 more. (item 814) Trace: drive_air_pump_cells_trace.txt "
@@ -27769,13 +29672,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF30D8L, "p0116_readings",
             "[TRACED] kept u8: readings so far, 10 at most. (item 346) Trace: "
             + "coolant_cam_supply_checks_trace.txt (corrections item 346).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels25 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF30DCL, "cam_1_test_drives_done",
             "[TRACED] u16 pair: Kept: drives with the cam 1 test finished (P0011). Written by 0x090574. (item "
             + "815) Trace: air_valve_range_cells_trace.txt (corrections item 815).");
@@ -28367,6 +30263,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF35A0L, "leak_test_c2_not_done",
             "[TRACED] u8 pair: Kept: 0 = test C2 ran in the last parked run, 1 = it did not. Written by "
             + "0x0953B4, 0x0957DC. (item 816) Trace: leak_scan_cells_trace.txt (corrections item 816).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels27 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF35A2L, "leak_test_c2_not_done_copy",
             "[TRACED] u8 pair: Copy of [35A0]. Written by 0x0953B4, 0x0958F2. (item 816) Trace: "
             + "leak_scan_cells_trace.txt (corrections item 816).");
@@ -28767,13 +30670,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF36B0L, "wake_timer_retry_set_failures",
             "[TRACED] u8 pair: Kept: failures in a row of that wait. Written by 0x05B158, 0x05B21A, 0x05B510 "
             + "and 1 more. (item 803) Trace: throttle_cells_trace.txt (corrections item 803).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels26 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF36B2L, "wake_timer_retry_set_failures_saved",
             "[TRACED] u8 pair: Saved copy of [36B0]. Written by 0x05B158, 0x05B21A, 0x05B574. (item 803) "
             + "Trace: throttle_cells_trace.txt (corrections item 803).");
@@ -29380,6 +31276,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: Newest converter count of input 21 (cam valve 4 current). The 1 ms task copies it "
             + "to [404E]. Written by 0x0043EE. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
             + "(corrections item 830).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels28 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF4090L, "adc_newest_ch22",
             "[TRACED] u16: Newest converter count of input 22. The 1 ms task copies it to [4050]. Written by "
             + "0x0043EE. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
@@ -29780,13 +31683,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Fuel temperature, C, table 0x0AF48C, before any fault check. Written by 0x0081C0, "
             + "0x0081C8. (item 831) Trace: crank_injector_network_driver_cells_trace.txt (corrections item "
             + "831).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels27 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF41ECL, "fuel_temp_count_smoothed",
             "[TRACED] u16: Smoothed converter count of the fuel temperature. Written by 0x0081C0, 0x0081C8. "
             + "(item 831) Trace: crank_injector_network_driver_cells_trace.txt (corrections item 831).");
@@ -30355,6 +32251,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5B6CL, "last_reset_call_argument",
             "[TRACED] u8: 0x00FBBA's argument, 0 at reset (0x00FA8A). From item 114. (item 856) Trace: "
             + "old_address_names_trace.txt (corrections item 856).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels29 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF5B88L, "key_on_zero_5B88",
             "[TRACED] u8: 0 at key-on. Written by 0x0100E4, 0x010124. (item 821) Trace: "
             + "boost_network_cells_trace.txt (corrections item 821).");
@@ -30747,13 +32650,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5CB0L, "td_integral",
             "[CITED] f32 I term (0x013B98 at 013C62 / 013CAC / 013CB8; zeroed by 0x013D58 at 01403E). Bounds "
             + "[0x0C0BF0]..[0x0C0BF4]. Trace: boost_control_trace.txt (corrections item 125).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels28 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF5CB4L, "wg_duty_before_cap",
             "[UNVERIFIED] f32 duty before the cap tail (0x013D58 at 014022 / 014084 / 0140F0). Trace: "
             + "boost_control_trace.txt (corrections item 125).");
@@ -31320,6 +33216,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5DF7L, "frame_411_torque_flags_build",
             "[UNVERIFIED] u8: Frame 0x411 byte 0 while it is built. Written by 0x01469A. (item 821) Trace: "
             + "boost_network_cells_trace.txt (corrections item 821).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels30 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF5DF8L, "frame_411_cruise_flags_build",
             "[UNVERIFIED] u8: Cruise control flag byte of 0x411: 80 set lamp, 40 main lamp, 2 [6155], 1 [5FCA]. "
             + "Written by 0x01469A. (item 835) Trace: boost_network_helper_cells_trace.txt (corrections item "
@@ -31697,13 +33600,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Byte 0 of received frame 0x620 (body unit): bits 0 to 3: blower and three switches, "
             + "[5EF3], [5EEC] to [5EEE]. (item 844) Trace: network_frame_byte_cells_trace.txt (corrections item "
             + "844).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels29 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF5ED9L, "sidrive_switch_zero",
             "[TRACED] u8: Always 0: no SI-DRIVE switch is read. Written by 0x016FAA, 0x017758, 0x017798. "
             + "(item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
@@ -32265,6 +34161,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: With [5FD9]: distance setting. Each press steps 0,0 - 1,0 - 0,1 - 0,0; 0,0 with the "
             + "main switch off. Sent in 0x411. Written by 0x018C5E. (item 807) Trace: "
             + "torque_cruise_cells_trace.txt (corrections item 807).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels31 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF5FD9L, "distance_setting_bit_b",
             "[TRACED] u8: See [5FD8]. Written by 0x018C5E. (item 807) Trace: torque_cruise_cells_trace.txt "
             + "(corrections item 807).");
@@ -32645,13 +34548,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF616BL, "cruise_resume_ended_by_hold",
             "[TRACED] u8: 1 = a button held for 38 passes ended the resume. Written by 0x01AB1A. (item 807) "
             + "Trace: torque_cruise_cells_trace.txt (corrections item 807).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels30 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF616CL, "cruise_unit_braking",
             "[TRACED] u8: 1 = the other unit is braking, brake lamp switch does not cancel cruise. (item 292) "
             + "Trace: cruise_unit_messages_trace.txt (corrections item 292).");
@@ -33227,6 +35123,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF62E4L, "plate_change_2calls",
             "[TRACED] 0x01F588: [62DC] minus [62DC] from two calls earlier Trace: fn_01FE46_trace.txt "
             + "(corrections item 114).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels32 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF62E8L, "plate_change_4_passes",
             "[UNVERIFIED] f32: Plate change over 4 passes. Written by 0x01F588. (item 822) Trace: "
             + "cruise_sensor_cells_trace.txt (corrections item 822).");
@@ -33612,13 +35515,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF648DL, "tumble_valves_held_shut_last",
             "[TRACED] u8: Held-shut state of the last pass. Written by 0x0209DC. (item 837) Trace: "
             + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels31 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF6490L, "pedal_sensor_1_smooth",
             "[TRACED] f32 smoothed pedal sensor 1; [6494] sensor 2. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
@@ -34198,6 +36094,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6634L, "rpm_change",
             "[TRACED] f32 rpm change per half turn, halving mean. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels33 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF6638L, "rpm_slow_change",
             "[TRACED] f32: Change per pass of the slowly filtered rpm [662C], halving mean. Written by "
             + "0x023270, 0x023274, 0x0232A6 and 1 more. (item 806) Trace: sensor_cells_trace.txt (corrections "
@@ -34620,13 +36523,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF688CL, "cam_target_lagged_ch1_plus40_u8",
             "[TRACED] u8 = clamp(trunc([9234] + 40 + 0.5), 0, 255). Written by 0x0243B6 at 024804. Trace: "
             + "avcs_target_trace.txt (corrections item 125).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels32 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF688DL, "log_purge_valve",
             "[TRACED] u8: Log block: [69F0] packed, value = raw x 0.00392157. Fresh every 64 ms; cleared by a "
             + "reset. Written by 0x0243B6. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item "
@@ -35208,6 +37104,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = throttle motor drive and servo on for 3 passes, and not in key-off steps 425 to "
             + "445 (P2101). Written by 0x029C5A. (item 808) Trace: fault_memory_cells_trace.txt (corrections "
             + "item 808).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels34 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF6AB5L, "p2101_good",
             "[TRACED] 1 after 125 good passes: P2101 is reported good. (item 297) Trace: "
             + "sensor_leftovers_trace.txt (corrections item 297).");
@@ -35587,13 +37490,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6C14L, "cold_idle_low_passes",
             "[UNVERIFIED] u16: Passes of the cold idle check with no cold-start retard and low rpm. Written by "
             + "0x02B940. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels33 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF6C18L, "p050a_idle_low_passes",
             "[UNVERIFIED] f32: Passes the cold idle was too far under its target. Over 156 fail the check. "
             + "Written by 0x02B940. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -36145,6 +38041,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = a test pulse was on. It picks the other set of floor tables. Written by "
             + "0x02EF4C, 0x02EFD2, 0x02F83E. (item 817) Trace: fuel_inner_cells_trace.txt (corrections item "
             + "817).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels35 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF72D2L, "start_marks_cleared",
             "[UNVERIFIED] u8: 1 = the kept start marks were cleared after key-off. Written by 0x02EF26, 0x02F768. "
             + "(item 817) Trace: fuel_inner_cells_trace.txt (corrections item 817).");
@@ -36516,13 +38419,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7453L, "cl_ready_learned_and_rear_trim",
             "[TRACED] u8: Readiness byte used by the learned fuel correction and the rear trim. From item "
             + "408. (item 856) Trace: old_address_names_trace.txt (corrections item 856).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels34 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF7454L, "cl_start_delay_passes",
             "[TRACED] Start delay from tables 0x0ACDF4 / 0x0ACE00, in 8 ms passes. Not a speed. (item 408) "
             + "Trace: names_closed_loop_trace.txt (corrections item 408).");
@@ -37080,6 +38976,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7952L, "rear_trim_far_off_flag_7952",
             "[TRACED] u8: As [7951], but cleared when [6A28] = 1. Cannot happen on this ROM. Written by "
             + "0x035E2C. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels36 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF7954L, "ctl7904_block_base",
             "[TRACED] Start of the RAM block of the 7904 controller; f32 copy of the filtered airflow, read "
             + "by 0x0358A0. (item 406) Trace: two_names_trace.txt (corrections item 406).");
@@ -37446,13 +39349,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7AB1L, "stable_895C_flag",
             "[TRACED] u8 (|[895C]-[7AAC]| < 100), written by 0x037604; zeroed by 0x03757E. Trace: "
             + "ffb_cl_side_trace.txt (corrections item 114).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels35 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF7AB4L, "injector_pair_factor_one",
             "[TRACED] f32: Factor on injector time; 1.0 in every bin. Not the learned correction. From item "
             + "409. (item 856) Trace: old_address_names_trace.txt (corrections item 856).");
@@ -38004,6 +39900,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7CA5L, "overrun_cut_channel_2",
             "[TRACED] u8: 1 = overrun cut of injector channel 2, from stage 3. [7CA6] is channel 3, stage 4. "
             + "Written by 0x03AE6C. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels37 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF7CA6L, "overrun_exit_flag",
             "[TRACED] u8, one output of 0x03AE6C. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
@@ -38380,13 +40283,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7D84L, "injection_time_with_dead_time",
             "[TRACED] 4 x f32 injector time with dead time, us. (item 416) Trace: "
             + "injector_swap_sweep_trace.txt (corrections item 416).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels36 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF7D88L, "injection_time_with_dead_time_slot_1",
             "[TRACED] f32: Injector time with dead time, us, slot 1. The standard logger sends this one (id "
             + "0x021). (item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
@@ -38945,6 +40841,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8014L, "timing_801x_rpm_limit",
             "[TRACED] f32 table 0x0AE0D8. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections "
             + "item 439).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels38 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8018L, "timing_801x_map",
             "[TRACED] f32 table 0x0AE46C or 0x0AE450. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
@@ -39321,13 +41224,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF81D9L, "knock_gain_passes",
             "[TRACED] u8: Counter of the gain setter 0x043D68. From item 411. (item 856) Trace: "
             + "old_address_names_trace.txt (corrections item 856).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels37 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF81DCL, "per_cylinder_timing_term_0",
             "[TRACED] f32: Per-cylinder timing term, first slot. Its table 0x0AE5D8 holds only 0.0. Written "
             + "by 0x044188, 0x04421E. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
@@ -39875,6 +41771,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8389L, "anti_theft_area_8389",
             "[UNVERIFIED] -: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, "
             + "injection or sensor data. (item 849) Trace: old_ram_labels_trace.txt (corrections item 849).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels39 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8391L, "anti_theft_area_8391",
             "[UNVERIFIED] -: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, "
             + "injection or sensor data. (item 849) Trace: old_ram_labels_trace.txt (corrections item 849).");
@@ -40295,13 +42198,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF86B4L, "check_word_of_8584",
             "[TRACED] u32: Check word of the request as Sport pedal [8584]: every bit turned over. Written by "
             + "0x04F574, 0x0BD68C. (item 819) Trace: throttle_inner_cells_trace.txt (corrections item 819).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels38 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF86B8L, "check_word_of_85C0",
             "[TRACED] u32: Check word of the request cap [85C0]: every bit turned over. Written by 0x04F574, "
             + "0x0BCBBA. (item 819) Trace: throttle_inner_cells_trace.txt (corrections item 819).");
@@ -40884,6 +42780,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8992L, "battery_weak_with_ac_last",
             "[TRACED] u8: Last value of [8991]. Written by 0x050E08, 0x051A50. (item 819) Trace: "
             + "throttle_inner_cells_trace.txt (corrections item 819).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels40 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8993L, "cam_off_rest_pedal_released",
             "[TRACED] u8: 1 = a cam is off its rest, the pedal is released and the rest angles are known. "
             + "Written by 0x051400. (item 819) Trace: throttle_inner_cells_trace.txt (corrections item 819).");
@@ -41270,13 +43173,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8AD8L, "air_pump_start_idle_air",
             "[UNVERIFIED] f32: Extra at the start of that pump, 0 in every cell. Written by 0x053A76. (item 819) "
             + "Trace: throttle_inner_cells_trace.txt (corrections item 819).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels39 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF8ADCL, "idle_air_sai_pump",
             "[UNVERIFIED] f32: Air for the electrical load of the secondary air pump, by coolant, 0 to 0.5. "
             + "Written by 0x053A76. (item 804) Trace: idle_cells_trace.txt (corrections item 804).");
@@ -41834,6 +43730,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8CD6L, "spring_test_still_at_40",
             "[TRACED] u16: 1 = the plate stands still at the 40 opening. Written by 0x056220. (item 819) "
             + "Trace: throttle_inner_cells_trace.txt (corrections item 819).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels41 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8CD8L, "spring_test_good_now",
             "[TRACED] u16: 1 = it stands still and the spring was found good. Written by 0x056220. (item 819) "
             + "Trace: throttle_inner_cells_trace.txt (corrections item 819).");
@@ -42214,13 +44117,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8E02L, "fan_passes_since_coasting_ended",
             "[TRACED] u16: Passes since the last coasting ended. Goes on counting while coasting. (item 803) "
             + "Trace: throttle_cells_trace.txt (corrections item 803).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels40 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF8E04L, "fan_passes_since_coasting_began",
             "[TRACED] u16: Passes since the last coasting began. Written by 0x058CA4. (item 803) Trace: "
             + "throttle_cells_trace.txt (corrections item 803).");
@@ -42781,6 +44677,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Setting 0x089: which outputs the stopped-engine test may drive (fuel pump, fan, "
             + "A/C); starts at 0xFE. Written by 0x05E7AE, 0x05E96C. (item 805) Trace: "
             + "cam_cruise_cells_trace.txt (corrections item 805).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels42 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8F1EL, "stopped_test_enable_08A",
             "[TRACED] u8: Setting 0x08A: same, with the wastegate duty test on bit 2; starts at 0xFF. Written "
             + "by 0x05E7B4, 0x05E96C. (item 805) Trace: cam_cruise_cells_trace.txt (corrections item 805).");
@@ -43167,13 +45070,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9124L, "cam_base_learn_request",
             "[TRACED] 1 = cam parked for the base angle learning. (item 413) Trace: names_cam_trace.txt "
             + "(corrections item 413).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels41 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF9125L, "cams_off",
             "[TRACED] u8: 1 = cams kept parked: no cam signal, or a limit [9136]..[9139], or the first second "
             + "after the start. Written by 0x061522. (item 805) Trace: cam_cruise_cells_trace.txt (corrections "
@@ -43731,6 +45627,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF93A8L, "front_rich_turn_stand_sum",
             "[UNVERIFIED] f32: Sum of the ms the sensor stood still at rich turns. Written by 0x067136. (item "
             + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels43 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF93ACL, "front_lean_turn_stand_sum",
             "[UNVERIFIED] f32: The same for lean turns. Written by 0x067136. (item 839) Trace: "
             + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
@@ -44111,13 +46014,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9585L, "pedal_sensors_agreed",
             "[TRACED] u8: 1 = the two pedal sensors agreed for 15 passes of 8 ms since the start. Written by "
             + "0x06C414, 0x06C4A2. (item 811) Trace: small_check_cells_trace.txt (corrections item 811).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels42 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF9588L, "pedal_sensors_may_differ",
             "[UNVERIFIED] f32: Most the two pedal sensors may differ at this opening (P2138). Written by "
             + "0x06C414, 0x06C4A2. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
@@ -44722,6 +46618,13 @@ public class ImportAE5L600L extends GhidraScript {
             + "status bit of one of these DTC records is set (array A: 95 P2006, 97 P2007), only while byte "
             + "[AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + "
             + "2*slot. From item 138. (item 856) Trace: old_address_names_trace.txt (corrections item 856).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels44 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF9717L, "code_set_tumble_valve_stuck_open",
             "[TRACED] u8: Tumble-valve stuck-open DTC flag, rewritten by 0x028210 every call: 1 while a "
             + "status bit of one of these DTC records is set (array A: 94 P2004, 96 P2005), only while byte "
@@ -45141,13 +47044,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF97E9L, "cam_valve1_right_passes_97E9",
             "[UNVERIFIED] u8: Passes its current matched what was asked, in the same check. Written by 0x07267E. "
             + "(item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels43 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF97EAL, "cam_valve2_no_current_passes",
             "[CITED] u8: Passes cam valve 2 took almost no current at full duty. Written by 0x07267E. (item "
             + "824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
@@ -45702,6 +47598,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF99ECL, "misfire_limit_lower_1_2_before",
             "[UNVERIFIED] f32: Lower limit of set 1 two firings ago. Test A uses it. (item 841) Trace: "
             + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels45 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF99F0L, "misfire_limit_lower_2_2_before",
             "[TRACED] f32: Lower limit of set 2 two firings ago. Test A uses it. (item 841) Trace: "
             + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
@@ -46092,13 +47995,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA012L, "misfire_scan_throttle_from_rest",
             "[TRACED] u8: Throttle from its learned rest, 255 = 100 %; for the stored values of the misfire "
             + "codes. Written by 0x0797BE. (item 813) Trace: misfire_cells_trace.txt (corrections item 813).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels44 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFA013L, "misfire_scan_outside_air",
             "[TRACED] u8: Outside air + 40, degrees C; for the stored values of the misfire codes. Written by "
             + "0x074A82, 0x0797BE. (item 813) Trace: misfire_cells_trace.txt (corrections item 813).");
@@ -46677,6 +48573,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] f32: Least peak that counts in test 2 of the cylinder mixture check, by load and rpm. "
             + "Written by 0x07D4B0, 0x07D506, 0x07D554 and 1 more. (item 825) Trace: "
             + "cylinder_throttle_inner_cells_trace.txt (corrections item 825).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels46 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFA264L, "p219a_swing_limit_1_ago",
             "[UNVERIFIED] f32: The same, one firing ago. Written by 0x07D4B0, 0x07D506, 0x07D554 and 1 more. "
             + "(item 825) Trace: cylinder_throttle_inner_cells_trace.txt (corrections item 825).");
@@ -47087,13 +48990,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA3A5L, "neutral_trip_idle_seen_second",
             "[UNVERIFIED] u8: 1 = the idle half of a trip was seen, for the second count. Written by 0x07FF6E, "
             + "0x080232. (item 825) Trace: cylinder_throttle_inner_cells_trace.txt (corrections item 825).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels45 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFA3A8L, "p0137_time_outside_cut_ms",
             "[UNVERIFIED] f32: Time outside fuel cuts in ms: [A3AC] x 64. Written by 0x080538, 0x08070E, "
             + "0x0808C2. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
@@ -47664,6 +49560,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA56CL, "p0441_vent_line_request",
             "[TRACED] byte: request for the vent valve line at 0xFFFFF74E bit 15. (item 357) Trace: "
             + "vapour_flow_test_trace.txt (corrections item 357).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels47 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFA56EL, "p0441_no_purge_passes",
             "[TRACED] u16: Passes in a row without purge and with 100 mmHg or more of vacuum. Readings count "
             + "from 31 on. Written by 0x0853B6, 0x085500. (item 827) Trace: "
@@ -48053,13 +49956,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] f32: Working input of table 0x0ABF00: line pressure with both valves shut, mmHg, "
             + "brought to the battery volts of the step. Written by 0x08ADF6. (item 827) Trace: "
             + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels46 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFA6CCL, "air_flow_valve_1_shut",
             "[UNVERIFIED] f32: Air flow with valve 1 shut, from the line pressures and battery volts. Held at 4 "
             + "or more. Written by 0x08ADF6. (item 815) Trace: air_valve_range_cells_trace.txt (corrections "
@@ -48623,6 +50519,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA835L, "p2097_good_passes_failed_before",
             "[TRACED] u8: Good passes for P2097 when it failed in an earlier drive. Written by 0x08C326. "
             + "(item 828) Trace: starter_thermostat_sensor_cells_trace.txt (corrections item 828).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels48 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFA836L, "p2096_good_passes_failed_before",
             "[TRACED] u8: Good passes for P2096 when it failed in an earlier drive. Written by 0x08C326. "
             + "(item 828) Trace: starter_thermostat_sensor_cells_trace.txt (corrections item 828).");
@@ -49015,13 +50918,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFABA0L, "p0223_fault_repair",
             "[TRACED] u8: Copy of the kept fault [30B8], used to repair it. Written by 0x08F5B0. (item 828) "
             + "Trace: starter_thermostat_sensor_cells_trace.txt (corrections item 828).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels47 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFABA1L, "p0222_fault_repair",
             "[UNVERIFIED] u8: Copy of the kept fault [30BA], used to repair it. Written by 0x08F6C2. (item 828) "
             + "Trace: starter_thermostat_sensor_cells_trace.txt (corrections item 828).");
@@ -49597,6 +51493,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAD2EL, "leak_drive_counted",
             "[TRACED] u8: 1 = this drive is in [35DC]. Written by 0x0965C0. (item 829) Trace: "
             + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels49 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFAD2FL, "leak_test_counted",
             "[UNVERIFIED] u8: 1 = its test is in [35E0]. Written by 0x0965C0. (item 829) Trace: "
             + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
@@ -49997,13 +51900,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAF9EL, "scan_id_45_throttle_from_rest",
             "[TRACED] u8: Scan-tool id 45: 255 = 100 %. Written by 0x0A6B90, 0x0A930E. (item 816) Trace: "
             + "leak_scan_cells_trace.txt (corrections item 816).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels48 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFAF9FL, "scan_id_46_outside_air",
             "[TRACED] u8: Scan-tool id 46: C + 40; really the coldest of coolant and intake air since the "
             + "start. Written by 0x0A6B90, 0x0A9364. (item 816) Trace: leak_scan_cells_trace.txt (corrections "
@@ -50556,6 +52452,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFBFA4L, "boot_loader_jump_message",
             "[TRACED] u32: where the A0 message lies, for the started program. (item 378) Trace: "
             + "boot_loader_commands_trace.txt (corrections item 378).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels50 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFBFA8L, "boot_message_window_flag",
             "[TRACED] u8: (BFEC == 0x55), written only when the boot window runs. From item 114. (item 856) "
             + "Trace: old_address_names_trace.txt (corrections item 856).");
