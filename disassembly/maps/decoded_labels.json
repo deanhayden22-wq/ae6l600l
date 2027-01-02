@@ -91861,52 +91861,52 @@
   {
    "address": "0xFFFF831A",
    "kind": "ram",
-   "name": "spark_driver_step_work_831A",
-   "comment": "u16: worked out in the writer. Written by 0x047018, 0x0471E8, 0x047468; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "spark_driver_step_work_831A"
+   "name": "spark_coils_in_use",
+   "comment": "u16: Coil mask in use. Written by 0x047018, 0x0471E8, 0x047468. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "spark_coils_in_use"
   },
   {
    "address": "0xFFFF831C",
    "kind": "ram",
-   "name": "spark_driver_step_out_831C",
-   "comment": "u8: worked out in the writer. Written by 0x0471E8; read by 0x04760A, 0x047650. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "spark_driver_step_out_831C"
+   "name": "spark_last_crank_step",
+   "comment": "u8: Last crank step, 0 to 23. Written by 0x0471E8. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "spark_last_crank_step"
   },
   {
    "address": "0xFFFF831D",
    "kind": "ram",
-   "name": "set_831D_1_work_831D",
-   "comment": "u8: worked out in the writer. Written by 0x047018, 0x0471E8, 0x0475A8; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "set_831D_1_work_831D"
+   "name": "spark_first_step_due",
+   "comment": "u8: 1 = no crank step since the start of the spark driver. Written by 0x047018, 0x0471E8, 0x0475A8. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "spark_first_step_due"
   },
   {
    "address": "0xFFFF8321",
    "kind": "ram",
-   "name": "task_8ms_list_work_8321",
-   "comment": "u8: the store was not reached in the runs. Written by 0x04907C; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "task_8ms_list_work_8321"
+   "name": "task_8ms_second_counter",
+   "comment": "u8: Passes of the 8 ms list. At every 32nd the 256 ms checks run. Written by 0x04907C. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "task_8ms_second_counter"
   },
   {
    "address": "0xFFFF8324",
    "kind": "ram",
-   "name": "startup_init_list_work_8324",
-   "comment": "u8: the store was not reached in the runs. Written by 0x047C40; used only there. Trace start_list_trace.txt: \"CONTRACT   Key-on: 267 calls in fixed order; short lists when [8EDC] is not 0; 0x048732 first when [36BE] = 0x4055; to 0x00FACA when the ignition is off again. [8323], [8324] = 1 while it runs.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "startup_init_list_work_8324"
+   "name": "startup_list_running_twin",
+   "comment": "u8: 1 while the key-on list runs, then 0, like [8323]. Written by 0x047C40. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "startup_list_running_twin"
   },
   {
    "address": "0xFFFF844D",
@@ -98801,12 +98801,12 @@
   {
    "address": "0xFFFF9073",
    "kind": "ram",
-   "name": "switch_65D1_debounce_work_9073",
-   "comment": "u8: worked out in the writer. Written by 0x0601C2; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "switch_65D1_debounce_work_9073"
+   "name": "starter_switch_passes",
+   "comment": "u8: Passes with the starter switch [65D1] on. Written by 0x0601C2. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "starter_switch_passes"
   },
   {
    "address": "0xFFFF9074",
@@ -98821,12 +98821,12 @@
   {
    "address": "0xFFFF9076",
    "kind": "ram",
-   "name": "starter_second_output_work_9076",
-   "comment": "u16: worked out in the writer. Written by 0x060044; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "starter_second_output_work_9076"
+   "name": "starter_second_output_passes",
+   "comment": "u16: Passes the second starter output is on while the starter itself is off. Written by 0x060044. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "starter_second_output_passes"
   },
   {
    "address": "0xFFFF9078",
@@ -98841,12 +98841,12 @@
   {
    "address": "0xFFFF9084",
    "kind": "ram",
-   "name": "rev_output_rpm_work_9084",
-   "comment": "32 bit: worked out in the writer. Written by 0x060308, 0x06035A; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "rev_output_rpm_work_9084"
+   "name": "rev_counter_shown_rpm",
+   "comment": "f32: Rpm the rev counter signal stands for, from its own period. 0 with the engine stopped. Written by 0x060308, 0x06035A. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "rev_counter_shown_rpm"
   },
   {
    "address": "0xFFFF9088",
@@ -98901,12 +98901,12 @@
   {
    "address": "0xFFFF909C",
    "kind": "ram",
-   "name": "tgv_moves_per_km_work_909C",
-   "comment": "32 bit: worked out in the writer. Written by 0x060608; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_moves_per_km_work_909C"
+   "name": "tgv_km_not_kept_yet",
+   "comment": "f32: Km driven and not yet added to [36D0], 0 to 0.2. Written by 0x060608. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "tgv_km_not_kept_yet"
   },
   {
    "address": "0xFFFF90A4",
@@ -98951,12 +98951,12 @@
   {
    "address": "0xFFFF90B8",
    "kind": "ram",
-   "name": "tgv_slow_timers_work_90B8",
-   "comment": "u16: worked out in the writer. Written by 0x0606A6; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_slow_timers_work_90B8"
+   "name": "tgv_relief_pulse_time",
+   "comment": "u16: Steps of 24 passes the relief pulse has lasted. At 1 the hold time [90B6] goes back to 0. Written by 0x0606A6. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "tgv_relief_pulse_time"
   },
   {
    "address": "0xFFFF90BA",
@@ -98991,22 +98991,22 @@
   {
    "address": "0xFFFF90BF",
    "kind": "ram",
-   "name": "tgv_key_off_sequence_work_90BF",
-   "comment": "u8: worked out in the writer. Written by 0x061294; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_key_off_sequence_work_90BF"
+   "name": "tgv_key_off_move_done",
+   "comment": "u8: 1 = the move after key-off is done. Written by 0x061294. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "tgv_key_off_move_done"
   },
   {
    "address": "0xFFFF90C0",
    "kind": "ram",
-   "name": "tgv_key_off_sequence_work_90C0",
-   "comment": "u8: worked out in the writer. Written by 0x061294; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_key_off_sequence_work_90C0"
+   "name": "tgv_key_off_move_running",
+   "comment": "u8: 1 = the move after key-off is running. It begins 51 passes after the key. Written by 0x061294. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "tgv_key_off_move_running"
   },
   {
    "address": "0xFFFF90C2",
@@ -99071,22 +99071,22 @@
   {
    "address": "0xFFFF90D4",
    "kind": "ram",
-   "name": "tgv_command_from_cruise_work_90D4",
-   "comment": "32 bit: worked out in the writer. Written by 0x060C04; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_command_from_cruise_work_90D4"
+   "name": "tgv_less_open_percent",
+   "comment": "f32: Position of the less open valve, %. Written by 0x060C04. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "tgv_less_open_percent"
   },
   {
    "address": "0xFFFF90D8",
    "kind": "ram",
-   "name": "tgv_command_from_cruise_work_90D8",
-   "comment": "32 bit: worked out in the writer. Written by 0x060C04; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_command_from_cruise_work_90D8"
+   "name": "tgv_more_open_percent",
+   "comment": "f32: Position of the more open valve, %. Written by 0x060C04. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "tgv_more_open_percent"
   },
   {
    "address": "0xFFFF90E4",
@@ -99241,32 +99241,32 @@
   {
    "address": "0xFFFF910F",
    "kind": "ram",
-   "name": "tgv_first_position_work_910F",
-   "comment": "u8: worked out in the writer. Written by 0x06081C, 0x060AC4; used only there. Trace cruise_map_switch_gates_trace.txt: \"Sets dwell [90B2] = lockout [90B4] = 0xFFFF, arm [90C4] = [90C3] = [910F] = 1, [9108] = 0xFFFF.  ANSWER 5.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_first_position_work_910F"
+   "name": "engine_stopped_last_910F",
+   "comment": "u8: Engine stopped, one pass ago. Written by 0x06081C, 0x060AC4. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "engine_stopped_last_910F"
   },
   {
    "address": "0xFFFF9110",
    "kind": "ram",
-   "name": "tgv_key_off_sequence_work_9110",
-   "comment": "u8: worked out in the writer. Written by 0x061294; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_key_off_sequence_work_9110"
+   "name": "tgv_key_off_move_last",
+   "comment": "u8: Last value of [90C0]. Written by 0x061294. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "tgv_key_off_move_last"
   },
   {
    "address": "0xFFFF9111",
    "kind": "ram",
-   "name": "tgv_command_from_cruise_work_9111",
-   "comment": "u8: worked out in the writer. Written by 0x060C04; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_command_from_cruise_work_9111"
+   "name": "tgv_rpm_over_3000",
+   "comment": "u8: 1 = 3000 rpm or more, 0 under 2900. Written by 0x060C04. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "tgv_rpm_over_3000"
   },
   {
    "address": "0xFFFF9112",
@@ -99301,22 +99301,22 @@
   {
    "address": "0xFFFF9115",
    "kind": "ram",
-   "name": "cruise_condition_dwell_work_9115",
-   "comment": "u8: worked out in the writer. Written by 0x060ECC; used only there. Trace cruise_map_switch_gates_trace.txt: \"[9115] = 1 ([9115] := 1 once the start flag [726C] and the pedal-released flag [85D7] are both 0,\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cruise_condition_dwell_work_9115"
+   "name": "pedal_pressed_since_start_9115",
+   "comment": "u8: 1 = the pedal was pressed since the start. Written by 0x060ECC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "pedal_pressed_since_start_9115"
   },
   {
    "address": "0xFFFF9118",
    "kind": "ram",
-   "name": "cruise_condition_dwell_work_9118",
-   "comment": "u8: worked out in the writer. Written by 0x060ECC; used only there. Trace cruise_map_switch_gates_trace.txt: \"hold r6 is 1 when [9118] = 1, or when a fault byte [910D] / [910E] = 2 (0x0297A0: [9704] != 0) while\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cruise_condition_dwell_work_9118"
+   "name": "intake_air_under_minus_40",
+   "comment": "u8: 1 = intake air under -40 C, 0 from -39. Written by 0x060ECC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "intake_air_under_minus_40"
   },
   {
    "address": "0xFFFF9119",
@@ -99341,62 +99341,62 @@
   {
    "address": "0xFFFF911B",
    "kind": "ram",
-   "name": "tgv_at_stop_flags_work_911B",
-   "comment": "u8: worked out in the writer. Written by 0x060912; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_at_stop_flags_work_911B"
+   "name": "tgv_1_at_open_end",
+   "comment": "u8: 1 = valve 1 is within 35 of its learned open end. Written by 0x060912. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "tgv_1_at_open_end"
   },
   {
    "address": "0xFFFF911C",
    "kind": "ram",
-   "name": "tgv_at_stop_flags_work_911C",
-   "comment": "u8: worked out in the writer. Written by 0x060912; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_at_stop_flags_work_911C"
+   "name": "tgv_2_at_open_end",
+   "comment": "u8: 1 = valve 2 is within 35 of its learned open end. Written by 0x060912. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "tgv_2_at_open_end"
   },
   {
    "address": "0xFFFF911D",
    "kind": "ram",
-   "name": "tgv_at_stop_flags_work_911D",
-   "comment": "u8: worked out in the writer. Written by 0x060912; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_at_stop_flags_work_911D"
+   "name": "tgv_1_below_closed_end",
+   "comment": "u8: 1 = valve 1 is more than 10 BELOW its learned closed end, 0 within 5. Written by 0x060912. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "tgv_1_below_closed_end"
   },
   {
    "address": "0xFFFF911E",
    "kind": "ram",
-   "name": "tgv_at_stop_flags_work_911E",
-   "comment": "u8: worked out in the writer. Written by 0x060912; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_at_stop_flags_work_911E"
+   "name": "tgv_2_below_closed_end",
+   "comment": "u8: 1 = valve 2 is more than 10 BELOW its learned closed end, 0 within 5. Written by 0x060912. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "tgv_2_below_closed_end"
   },
   {
    "address": "0xFFFF911F",
    "kind": "ram",
-   "name": "tgv_near_closed_flag_work_911F",
-   "comment": "u8: worked out in the writer. Written by 0x0609DA; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_near_closed_flag_work_911F"
+   "name": "tgv_1_at_closed_end",
+   "comment": "u8: 1 = valve 1 is within 1 of its learned closed end. Written by 0x0609DA. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "tgv_1_at_closed_end"
   },
   {
    "address": "0xFFFF9120",
    "kind": "ram",
-   "name": "tgv_near_closed_flag_work_9120",
-   "comment": "u8: worked out in the writer. Written by 0x0609DA; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_near_closed_flag_work_9120"
+   "name": "tgv_2_at_closed_end",
+   "comment": "u8: 1 = valve 2 is within 1 of its learned closed end. Written by 0x0609DA. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "tgv_2_at_closed_end"
   },
   {
    "address": "0xFFFF9121",
@@ -99531,12 +99531,12 @@
   {
    "address": "0xFFFF913A",
    "kind": "ram",
-   "name": "cam_warm_pass_count_work_913A",
-   "comment": "u8: worked out in the writer. Written by 0x061626; used only there. Trace avcs_target_trace.txt: \"word [9130] += 1 (saturating) on every call with [913A] == 1.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_warm_pass_count_work_913A"
+   "name": "coolant_reached_50",
+   "comment": "u8: 1 = coolant has reached 50 C. Written by 0x061626. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "coolant_reached_50"
   },
   {
    "address": "0xFFFF91B4",
@@ -99571,22 +99571,22 @@
   {
    "address": "0xFFFF91B8",
    "kind": "ram",
-   "name": "cam_zero_steady_count_work_91B8",
-   "comment": "u16: worked out in the writer. Written by 0x061C04, 0x061DA0; used only there. Trace avcs_target_trace.txt: \"values of the previous pass ([91BC]..[91BF]); else [91B8] = 0 and byte [91B5] = 0.  [91B5] = 1 once\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_zero_steady_count_work_91B8"
+   "name": "cams_still_passes",
+   "comment": "u16: Passes with both cams within 1 degree of rest and no switch of fan, air conditioning, steering or neutral. 64 are needed. Written by 0x061C04, 0x061DA0. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cams_still_passes"
   },
   {
    "address": "0xFFFF91BA",
    "kind": "ram",
-   "name": "cam_zero_done_count_work_91BA",
-   "comment": "u16: worked out in the writer. Written by 0x061C04, 0x061E70; used only there. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [91B8] [91BA] := 0 while the engine is stopped.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_zero_done_count_work_91BA"
+   "name": "cam_rest_agree_passes",
+   "comment": "u16: Passes with both rest angles within 0.5 degrees of the learned ones. 64 are needed. Written by 0x061C04, 0x061E70. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cam_rest_agree_passes"
   },
   {
    "address": "0xFFFF91BC",
@@ -99681,32 +99681,32 @@
   {
    "address": "0xFFFF91D9",
    "kind": "ram",
-   "name": "cam_clean_strokes_work_91D9",
-   "comment": "u8: worked out in the writer. Written by 0x061FEA, 0x0622A0, 0x0622F0 and 1 more; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_clean_strokes_work_91D9"
+   "name": "cam_clean_half_passes",
+   "comment": "u8: Passes in this half of a cleaning stroke, 3 each. Written by 0x061FEA, 0x0622A0, 0x0622F0 and 1 more. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cam_clean_half_passes"
   },
   {
    "address": "0xFFFF91DA",
    "kind": "ram",
-   "name": "cam_clean_strokes_work_91DA",
-   "comment": "u8: worked out in the writer. Written by 0x061FEA, 0x0622A0, 0x0622F0 and 1 more; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_clean_strokes_work_91DA"
+   "name": "cam_clean_low_half",
+   "comment": "u8: 0 = the half at 95 % duty, 1 = the half at 9.36 %. Written by 0x061FEA, 0x0622A0, 0x0622F0 and 1 more. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cam_clean_low_half"
   },
   {
    "address": "0xFFFF91DB",
    "kind": "ram",
-   "name": "cam_clean_strokes_work_91DB",
-   "comment": "u8: worked out in the writer. Written by 0x061FEA, 0x0622A0, 0x0622F0 and 1 more; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_clean_strokes_work_91DB"
+   "name": "cam_clean_strokes_done",
+   "comment": "u8: Cleaning strokes done, 5 in all. Written by 0x061FEA, 0x0622A0, 0x0622F0 and 1 more. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cam_clean_strokes_done"
   },
   {
    "address": "0xFFFF91DC",
@@ -100041,12 +100041,12 @@
   {
    "address": "0xFFFF9278",
    "kind": "ram",
-   "name": "at_062A8E_work_9278",
-   "comment": "u16: worked out in the writer. Written by 0x06291A, 0x062A8E; used only there. Trace avcs_target_trace.txt: \"0x062A8E  word [9278] = table 0x0AF7C0 at [8E38];  f32 [9274] = table 0x0AF7CC at [8E38];\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_062A8E_work_9278"
+   "name": "cam_hot_stop_hold_passes",
+   "comment": "u16: Passes the cams stay at 0 after a hot stop: 0 in every cell. Written by 0x06291A, 0x062A8E. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cam_hot_stop_hold_passes"
   },
   {
    "address": "0xFFFF927A",
@@ -100061,42 +100061,42 @@
   {
    "address": "0xFFFF927B",
    "kind": "ram",
-   "name": "cam_gate_9258_work_927B",
-   "comment": "u8: worked out in the writer. Written by 0x06297E; used only there. Trace avcs_target_trace.txt: \"CONTRACT   0x06297E  counter byte [927B] = saturating +1 while ([0D9F10] > speed and NOT [0D9F14] > [64D8] and\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_gate_9258_work_927B"
+   "name": "cam_gate_speed_passes",
+   "comment": "u8: Passes with the speed under 0: stays 0. Written by 0x06297E. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cam_gate_speed_passes"
   },
   {
    "address": "0xFFFF927C",
    "kind": "ram",
-   "name": "cam_target_from_maps_work_927C",
-   "comment": "u8: worked out in the writer. Written by 0x06290C, 0x06291E, 0x062C42; used only there. Trace avcs_target_trace.txt: \"byte [927C]: := 1 when NOT ([0D9EF8] > rpm);  := 0 when [0D9EF4] > rpm;  else kept\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_target_from_maps_work_927C"
+   "name": "cam_rpm_over_8200",
+   "comment": "u8: 1 = 8200 rpm or more, 0 under 8000: over the rev limit. Written by 0x06290C, 0x06291E, 0x062C42. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cam_rpm_over_8200"
   },
   {
    "address": "0xFFFF9284",
    "kind": "ram",
-   "name": "cam_hold_duty_learn_work_9284",
-   "comment": "32 bit: worked out in the writer. Written by 0x062EEC, 0x062F08; used only there. Trace avcs_target_trace.txt: \"CONTRACT   0x062EEC (init, caller 0x047C40): [9280] = [9284] = [9288] = [928C] = [0D9F40] (40.0).\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_hold_duty_learn_work_9284"
+   "name": "cam_2_hold_duty_work",
+   "comment": "f32: Learned hold duty of cam 2, %, before it is copied to [928C]. Written by 0x062EEC, 0x062F08. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cam_2_hold_duty_work"
   },
   {
    "address": "0xFFFF9290",
    "kind": "ram",
-   "name": "cam_hold_duty_learn_work_9290",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x062F08; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_hold_duty_learn_work_9290"
+   "name": "cam_hold_learn_target",
+   "comment": "f32: Target of cam 2 when a hold duty was last learned. Written by 0x062F08. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cam_hold_learn_target"
   },
   {
    "address": "0xFFFF9294",
@@ -100131,32 +100131,32 @@
   {
    "address": "0xFFFF92A0",
    "kind": "ram",
-   "name": "cam_hold_duty_learn_work_92A0",
-   "comment": "32 bit: worked out in the writer. Written by 0x062F08; used only there. Trace avcs_target_trace.txt: \"always: [9298] = [9238]; [929C] = [923C]; [92A0] = [916C]; [92A4] = [9170]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_hold_duty_learn_work_92A0"
+   "name": "cam_1_angle_last_pass",
+   "comment": "f32: Angle of cam 1 one pass ago. Written by 0x062F08. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cam_1_angle_last_pass"
   },
   {
    "address": "0xFFFF92A4",
    "kind": "ram",
-   "name": "cam_hold_duty_learn_work_92A4",
-   "comment": "32 bit: worked out in the writer. Written by 0x062F08; used only there. Trace avcs_target_trace.txt: \"always: [9298] = [9238]; [929C] = [923C]; [92A0] = [916C]; [92A4] = [9170]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_hold_duty_learn_work_92A4"
+   "name": "cam_2_angle_last_pass",
+   "comment": "f32: Angle of cam 2 one pass ago. Written by 0x062F08. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cam_2_angle_last_pass"
   },
   {
    "address": "0xFFFF92A8",
    "kind": "ram",
-   "name": "cam_hold_duty_learn_work_92A8",
-   "comment": "u16: worked out in the writer. Written by 0x062F08; used only there. Trace avcs_target_trace.txt: \"STEADY: word [92A8] += 1 (not past 0xFFFF);   else word [92A8] = 0\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_hold_duty_learn_work_92A8"
+   "name": "cam_steady_target_passes",
+   "comment": "u16: Passes with a steady cam target over 3 degrees. Over 63 the hold duty is learned. Written by 0x062F08. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cam_steady_target_passes"
   },
   {
    "address": "0xFFFF92AC",
@@ -100181,22 +100181,22 @@
   {
    "address": "0xFFFF92B4",
    "kind": "ram",
-   "name": "cam_p_term_ch0_work_92B4",
-   "comment": "32 bit: worked out in the writer. Written by 0x063150; used only there. Trace avcs_target_trace.txt: \"OFF:  byte [92CC] = 0;  [92AC] = [92B4] = +0.0\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_p_term_ch0_work_92B4"
+   "name": "cam_1_quick_part_raw",
+   "comment": "f32: Quick duty part of cam 1 before rpm and oil temperature. Written by 0x063150. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cam_1_quick_part_raw"
   },
   {
    "address": "0xFFFF92B8",
    "kind": "ram",
-   "name": "cam_p_term_ch1_work_92B8",
-   "comment": "32 bit: worked out in the writer. Written by 0x0631FC; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_p_term_ch1_work_92B8"
+   "name": "cam_2_quick_part_raw",
+   "comment": "f32: Quick duty part of cam 2 before rpm and oil temperature. Written by 0x0631FC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cam_2_quick_part_raw"
   },
   {
    "address": "0xFFFF92C0",
@@ -100221,22 +100221,22 @@
   {
    "address": "0xFFFF92CC",
    "kind": "ram",
-   "name": "cam_p_term_ch0_work_92CC",
-   "comment": "u8: worked out in the writer. Written by 0x063150; used only there. Trace avcs_target_trace.txt: \"OFF:  byte [92CC] = 0;  [92AC] = [92B4] = +0.0\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_p_term_ch0_work_92CC"
+   "name": "cam_1_quick_part_on",
+   "comment": "u8: 1 = cam 1 and its fast part are both more than 5 degrees off target. Written by 0x063150. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cam_1_quick_part_on"
   },
   {
    "address": "0xFFFF92CD",
    "kind": "ram",
-   "name": "cam_p_term_ch1_work_92CD",
-   "comment": "u8: worked out in the writer. Written by 0x0631FC; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_p_term_ch1_work_92CD"
+   "name": "cam_2_quick_part_on",
+   "comment": "u8: 1 = cam 2 and its fast part are both more than 5 degrees off target. Written by 0x0631FC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cam_2_quick_part_on"
   },
   {
    "address": "0xFFFF92D0",
@@ -100261,22 +100261,22 @@
   {
    "address": "0xFFFF92D8",
    "kind": "ram",
-   "name": "cam_error_split_ch0_work_92D8",
-   "comment": "32 bit: worked out in the writer. Written by 0x0632A8; used only there. Trace avcs_target_trace.txt: \"or 0 > p and NOT 0 > e) 0x0632A8 leaves through 0632C8: [92C4] := 0 and [92D8] := e, and the stores\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_error_split_ch0_work_92D8"
+   "name": "cam_1_error_last_pass",
+   "comment": "f32: Cam 1 error one pass ago. Written by 0x0632A8. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cam_1_error_last_pass"
   },
   {
    "address": "0xFFFF92DC",
    "kind": "ram",
-   "name": "cam_error_split_ch1_work_92DC",
-   "comment": "32 bit: worked out in the writer. Written by 0x063312; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_error_split_ch1_work_92DC"
+   "name": "cam_2_error_last_pass",
+   "comment": "f32: Cam 2 error one pass ago. Written by 0x063312. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cam_2_error_last_pass"
   },
   {
    "address": "0xFFFF92E0",
@@ -124911,12 +124911,12 @@
   {
    "address": "0xFFFF7D40",
    "kind": "ram",
-   "name": "gearbox_cut_pattern_work_7D40",
-   "comment": "u8: worked out in the writer. Written by 0x03C972; used by 0x03C972. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "gearbox_cut_pattern_work_7D40"
+   "name": "gearbox_cut_first_cylinder",
+   "comment": "u8: Cylinder the gearbox cut starts with. Written by 0x03C972. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "gearbox_cut_first_cylinder"
   },
   {
    "address": "0xFFFF7D42",
@@ -124981,32 +124981,32 @@
   {
    "address": "0xFFFF7E5A",
    "kind": "ram",
-   "name": "at_03E352_work_7E5A",
-   "comment": "u8: worked out in the writer. Written by 0x03E2B8, 0x03E352; used by 0x03E2B8, 0x03E352. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "at_03E352_work_7E5A"
+   "name": "leak_output_1_scan_passes",
+   "comment": "u8: Passes of the single pulse from a scan tool: on for 16, 55 in all. Written by 0x03E2B8, 0x03E352. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "leak_output_1_scan_passes"
   },
   {
    "address": "0xFFFF7E5B",
    "kind": "ram",
-   "name": "at_03E352_work_7E5B",
-   "comment": "u8: worked out in the writer. Written by 0x03E2B8, 0x03E352; used by 0x03E2B8, 0x03E352. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "at_03E352_work_7E5B"
+   "name": "leak_output_1_blink_passes",
+   "comment": "u8: Passes of the blinking test: 23 on, 23 off. Written by 0x03E2B8, 0x03E352. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "leak_output_1_blink_passes"
   },
   {
    "address": "0xFFFF7E5C",
    "kind": "ram",
-   "name": "at_03E2BC_work_7E5C",
-   "comment": "u8: worked out in the writer. Written by 0x03E2B4, 0x03E2B8, 0x03E2BC and 1 more; used by 0x03E2B4, 0x03E2B8, 0x03E2BC and 1 more. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "at_03E2BC_work_7E5C"
+   "name": "leak_output_1_low_pressure",
+   "comment": "u8: 1 = tank pressure -38.3 mmHg or lower, 0 over -37: output 1 held off. Written by 0x03E2B4, 0x03E2B8, 0x03E2BC and 1 more. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "leak_output_1_low_pressure"
   },
   {
    "address": "0xFFFF7EE0",
@@ -125031,12 +125031,12 @@
   {
    "address": "0xFFFF801C",
    "kind": "ram",
-   "name": "ramp_state_machine_8000_work_801C",
-   "comment": "u16: worked out in the writer. Written by 0x0415B8; used by 0x0415B8. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "ramp_state_machine_8000_work_801C"
+   "name": "warm_up_retard_seconds",
+   "comment": "u16: Time after the start the second cold start retard [8000] may run, by start coolant: 176 to 0, in steps of 1.024 s. Written by 0x0415B8. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "warm_up_retard_seconds"
   },
   {
    "address": "0xFFFF802C",
@@ -125071,42 +125071,42 @@
   {
    "address": "0xFFFF80BC",
    "kind": "ram",
-   "name": "write_80B8_learned_advance_work_80BC",
-   "comment": "32 bit: worked out in the writer. Written by 0x042F48; used by 0x042F48. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "write_80B8_learned_advance_work_80BC"
+   "name": "learned_advance_air_part",
+   "comment": "f32: Part of [80B8] by intake air, 0 in every cell. Written by 0x042F48. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "learned_advance_air_part"
   },
   {
    "address": "0xFFFF80D8",
    "kind": "ram",
-   "name": "timing_80C4_request_reset_work_80D8",
-   "comment": "u16: worked out in the writer. Written by 0x04322A; used by 0x04322A. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "timing_80C4_request_reset_work_80D8"
+   "name": "one_call_timing_passes_since",
+   "comment": "u16: Passes since that term ended. Written by 0x04322A. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "one_call_timing_passes_since"
   },
   {
    "address": "0xFFFF81B1",
    "kind": "ram",
-   "name": "knock_step_by_crank_work_81B1",
-   "comment": "u8: worked out in the writer. Written by 0x043750, 0x043B7C, 0x043FE0; used by 0x043750, 0x043B7C. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "knock_step_by_crank_work_81B1"
+   "name": "knock_gain_step_new",
+   "comment": "u8: Microphone gain step picked for the cylinder just done: 0 2 4 5 6 7, higher for a quieter cylinder. Written by 0x043750, 0x043B7C, 0x043FE0. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "knock_gain_step_new"
   },
   {
    "address": "0xFFFF81D8",
    "kind": "ram",
-   "name": "knock_step_by_crank_work_81D8",
-   "comment": "u8: worked out in the writer. Written by 0x043750, 0x043B7C, 0x043FE0; used by 0x043750, 0x043B7C. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "knock_step_by_crank_work_81D8"
+   "name": "knock_rpm_over_12800",
+   "comment": "u8: 1 = 12,800 rpm or more: never. Written by 0x043750, 0x043B7C, 0x043FE0. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "knock_rpm_over_12800"
   },
   {
    "address": "0xFFFF81E0",
@@ -125131,22 +125131,22 @@
   {
    "address": "0xFFFF8244",
    "kind": "ram",
-   "name": "knock_probe_ramp_8214_work_8244",
-   "comment": "u16: worked out in the writer. Written by 0x0450AE; used by 0x0450AE. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "knock_probe_ramp_8214_work_8244"
+   "name": "knock_probe_passes_8244",
+   "comment": "u16: Count of the switched-off knock probe: 0. Written by 0x0450AE. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "knock_probe_passes_8244"
   },
   {
    "address": "0xFFFF8246",
    "kind": "ram",
-   "name": "knock_probe_ramp_8208_work_8246",
-   "comment": "u16: worked out in the writer. Written by 0x045354; used by 0x045354. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "knock_probe_ramp_8208_work_8246"
+   "name": "knock_probe_passes_8246",
+   "comment": "u16: Count of the switched-off knock probe: 0. Written by 0x045354. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "knock_probe_passes_8246"
   },
   {
    "address": "0xFFFF825C",
@@ -125161,22 +125161,22 @@
   {
    "address": "0xFFFF8270",
    "kind": "ram",
-   "name": "iam_step_work_8270",
-   "comment": "32 bit: worked out in the writer. Written by 0x045BFE; used by 0x045BFE. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "iam_step_work_8270"
+   "name": "iam_fine_step_amount",
+   "comment": "f32: IAM change from one fine knock step: 0. Written by 0x045BFE. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "iam_fine_step_amount"
   },
   {
    "address": "0xFFFF8274",
    "kind": "ram",
-   "name": "iam_state_save_at_stop_work_8274",
-   "comment": "u16: worked out in the writer. Written by 0x04592E, 0x045B44, 0x045BFE and 1 more; used by 0x045BFE. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "iam_state_save_at_stop_work_8274"
+   "name": "iam_firings_without_knock",
+   "comment": "u16: Passes without knock since the last IAM step. Written by 0x04592E, 0x045B44, 0x045BFE and 1 more. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "iam_firings_without_knock"
   },
   {
    "address": "0xFFFF827C",
@@ -125201,32 +125201,32 @@
   {
    "address": "0xFFFF827E",
    "kind": "ram",
-   "name": "knock_probe_iam_trigger_work_827E",
-   "comment": "u8: worked out in the writer. Written by 0x045BBC; used by 0x045BBC. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "knock_probe_iam_trigger_work_827E"
+   "name": "knock_probe_trigger_mark",
+   "comment": "u8: Mark of the switched-off knock probe. Written by 0x045BBC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "knock_probe_trigger_mark"
   },
   {
    "address": "0xFFFF8280",
    "kind": "ram",
-   "name": "iam_step_work_8280",
-   "comment": "32 bit: worked out in the writer. Written by 0x045BFE; used by 0x045BFE. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "iam_step_work_8280"
+   "name": "iam_fine_step_share",
+   "comment": "f32: Share of a fine knock step given to IAM, 0 in every cell. Written by 0x045BFE. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "iam_fine_step_share"
   },
   {
    "address": "0xFFFF8284",
    "kind": "ram",
-   "name": "iam_step_work_8284",
-   "comment": "u16: worked out in the writer. Written by 0x045BFE; used by 0x045BFE. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "iam_step_work_8284"
+   "name": "iam_step_up_wait",
+   "comment": "u16: Passes without knock an IAM step up needs, 16 to 40 by rpm. Written by 0x045BFE. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "iam_step_up_wait"
   },
   {
    "address": "0xFFFF828A",
@@ -125831,142 +125831,142 @@
   {
    "address": "0xFFFF33B8",
    "kind": "ram",
-   "name": "throttle_event_list_work_33B8",
-   "comment": "32 bit: worked out in the writer. Written by 0x04B358; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_event_list_work_33B8"
+   "name": "kept_throttle_event_throttle_1",
+   "comment": "f32: Kept: sensor 1 at the last throttle motor event. One list of ten causes since memory was lost. Written by 0x04B358. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "kept_throttle_event_throttle_1"
   },
   {
    "address": "0xFFFF33BC",
    "kind": "ram",
-   "name": "throttle_event_list_work_33BC",
-   "comment": "32 bit: worked out in the writer. Written by 0x04B358; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_event_list_work_33BC"
+   "name": "kept_p2119_throttle_1",
+   "comment": "f32: Kept: sensor 1 in the pass P2119 first set. Written by 0x04B358. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "kept_p2119_throttle_1"
   },
   {
    "address": "0xFFFF33C0",
    "kind": "ram",
-   "name": "throttle_event_list_work_33C0",
-   "comment": "32 bit: worked out in the writer. Written by 0x04B358; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_event_list_work_33C0"
+   "name": "kept_throttle_event_zero_1",
+   "comment": "f32: Kept: sensor 1 zero [20F4] at the last throttle motor event. One list of ten causes since memory was lost. Written by 0x04B358. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "kept_throttle_event_zero_1"
   },
   {
    "address": "0xFFFF33C4",
    "kind": "ram",
-   "name": "throttle_event_list_work_33C4",
-   "comment": "32 bit: worked out in the writer. Written by 0x04B358; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_event_list_work_33C4"
+   "name": "kept_p2119_zero_1",
+   "comment": "f32: Kept: sensor 1 zero [20F4] in the pass P2119 first set. Written by 0x04B358. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "kept_p2119_zero_1"
   },
   {
    "address": "0xFFFF33C8",
    "kind": "ram",
-   "name": "throttle_event_list_work_33C8",
-   "comment": "32 bit: worked out in the writer. Written by 0x04B358; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_event_list_work_33C8"
+   "name": "kept_throttle_event_throttle_2",
+   "comment": "f32: Kept: sensor 2 at the last throttle motor event. One list of ten causes since memory was lost. Written by 0x04B358. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "kept_throttle_event_throttle_2"
   },
   {
    "address": "0xFFFF33CC",
    "kind": "ram",
-   "name": "throttle_event_list_work_33CC",
-   "comment": "32 bit: worked out in the writer. Written by 0x04B358; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_event_list_work_33CC"
+   "name": "kept_p2119_throttle_2",
+   "comment": "f32: Kept: sensor 2 in the pass P2119 first set. Written by 0x04B358. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "kept_p2119_throttle_2"
   },
   {
    "address": "0xFFFF33D0",
    "kind": "ram",
-   "name": "throttle_event_list_work_33D0",
-   "comment": "32 bit: worked out in the writer. Written by 0x04B358; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_event_list_work_33D0"
+   "name": "kept_throttle_event_zero_2",
+   "comment": "f32: Kept: sensor 2 zero [20FC] at the last throttle motor event. One list of ten causes since memory was lost. Written by 0x04B358. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "kept_throttle_event_zero_2"
   },
   {
    "address": "0xFFFF33D4",
    "kind": "ram",
-   "name": "throttle_event_list_work_33D4",
-   "comment": "32 bit: worked out in the writer. Written by 0x04B358; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_event_list_work_33D4"
+   "name": "kept_p2119_zero_2",
+   "comment": "f32: Kept: sensor 2 zero [20FC] in the pass P2119 first set. Written by 0x04B358. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "kept_p2119_zero_2"
   },
   {
    "address": "0xFFFF33D8",
    "kind": "ram",
-   "name": "throttle_event_list_work_33D8",
-   "comment": "32 bit: worked out in the writer. Written by 0x04B358; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_event_list_work_33D8"
+   "name": "kept_throttle_event_target",
+   "comment": "f32: Kept: motor target [8CE0] at the last throttle motor event. One list of ten causes since memory was lost. Written by 0x04B358. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "kept_throttle_event_target"
   },
   {
    "address": "0xFFFF33DC",
    "kind": "ram",
-   "name": "throttle_event_list_work_33DC",
-   "comment": "32 bit: worked out in the writer. Written by 0x04B358; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_event_list_work_33DC"
+   "name": "kept_p2119_target",
+   "comment": "f32: Kept: motor target [8CE0] in the pass P2119 first set. Written by 0x04B358. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "kept_p2119_target"
   },
   {
    "address": "0xFFFF33E0",
    "kind": "ram",
-   "name": "throttle_event_list_work_33E0",
-   "comment": "32 bit: worked out in the writer. Written by 0x04B358; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_event_list_work_33E0"
+   "name": "kept_throttle_event_spring_rest",
+   "comment": "f32: Kept: spring rest [2150] at the last throttle motor event. One list of ten causes since memory was lost. Written by 0x04B358. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "kept_throttle_event_spring_rest"
   },
   {
    "address": "0xFFFF33E4",
    "kind": "ram",
-   "name": "throttle_event_list_work_33E4",
-   "comment": "32 bit: worked out in the writer. Written by 0x04B358; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_event_list_work_33E4"
+   "name": "kept_p2119_spring_rest",
+   "comment": "f32: Kept: spring rest [2150] in the pass P2119 first set. Written by 0x04B358. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "kept_p2119_spring_rest"
   },
   {
    "address": "0xFFFF33E8",
    "kind": "ram",
-   "name": "throttle_event_list_work_33E8",
-   "comment": "32 bit: worked out in the writer. Written by 0x04B358; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_event_list_work_33E8"
+   "name": "kept_throttle_event_duty",
+   "comment": "f32: Kept: motor duty, % at the last throttle motor event. One list of ten causes since memory was lost. Written by 0x04B358. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "kept_throttle_event_duty"
   },
   {
    "address": "0xFFFF33EC",
    "kind": "ram",
-   "name": "throttle_event_list_work_33EC",
-   "comment": "32 bit: worked out in the writer. Written by 0x04B358; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_event_list_work_33EC"
+   "name": "kept_p2119_duty",
+   "comment": "f32: Kept: motor duty, % in the pass P2119 first set. Written by 0x04B358. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "kept_p2119_duty"
   },
   {
    "address": "0xFFFF4026",
@@ -127301,12 +127301,12 @@
   {
    "address": "0xFFFF7D0A",
    "kind": "ram",
-   "name": "at_03C3A4_work_7D0A",
-   "comment": "u16: worked out in the writer. Written by 0x03C374, 0x03C392, 0x03C3A4 and 1 more; used by 0x03C392, 0x03C516. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_03C3A4_work_7D0A"
+   "name": "torque_cut_pattern_turned",
+   "comment": "u16: Cut pattern [7D08] turned to the present crank step. 255 = none. Written by 0x03C374, 0x03C392, 0x03C3A4 and 1 more. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "torque_cut_pattern_turned"
   },
   {
    "address": "0xFFFF7D12",
@@ -127361,42 +127361,42 @@
   {
    "address": "0xFFFF7D19",
    "kind": "ram",
-   "name": "at_03C3A4_work_7D19",
-   "comment": "u8: worked out in the writer. Written by 0x03C374, 0x03C3A4, 0x03C440; used by 0x03C440. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_03C3A4_work_7D19"
+   "name": "torque_cut_keep_6_of_8",
+   "comment": "u8: 1 = allowed torque 0 % or less, 0 over 5 %: 6 firings of eight stay. Needs [5DE0] not 1: never. Written by 0x03C374, 0x03C3A4, 0x03C440. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "torque_cut_keep_6_of_8"
   },
   {
    "address": "0xFFFF7D1A",
    "kind": "ram",
-   "name": "at_03C3A4_work_7D1A",
-   "comment": "u8: worked out in the writer. Written by 0x03C374, 0x03C3A4, 0x03C440; used by 0x03C440. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_03C3A4_work_7D1A"
+   "name": "torque_cut_keep_4_of_8",
+   "comment": "u8: 1 = allowed torque 0 % or less, 0 over 5 %: 4 firings of eight stay. Needs [5DE0] not 1: never. Written by 0x03C374, 0x03C3A4, 0x03C440. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "torque_cut_keep_4_of_8"
   },
   {
    "address": "0xFFFF7D1B",
    "kind": "ram",
-   "name": "at_03C3A4_work_7D1B",
-   "comment": "u8: worked out in the writer. Written by 0x03C374, 0x03C3A4, 0x03C440; used by 0x03C440. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_03C3A4_work_7D1B"
+   "name": "torque_cut_keep_2_of_8",
+   "comment": "u8: 1 = allowed torque 0 % or less, 0 over 5 %: 2 firings of eight stay. Needs [5DE0] not 1: never. Written by 0x03C374, 0x03C3A4, 0x03C440. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "torque_cut_keep_2_of_8"
   },
   {
    "address": "0xFFFF7D1F",
    "kind": "ram",
-   "name": "at_03C516_work_7D1F",
-   "comment": "u8: worked out in the writer. Written by 0x03C392, 0x03C516; used by 0x03C392, 0x03C516. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_03C516_work_7D1F"
+   "name": "torque_cut_pattern_turn",
+   "comment": "u8: Places the pattern is turned, 0 2 4 6, by the crank step where the cut began. Written by 0x03C392, 0x03C516. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "torque_cut_pattern_turn"
   },
   {
    "address": "0xFFFF7D2D",
@@ -127451,22 +127451,22 @@
   {
    "address": "0xFFFF7D3E",
    "kind": "ram",
-   "name": "gearbox_cut_pattern_work_7D3E",
-   "comment": "u16: worked out in the writer. Written by 0x03C972; used by 0x03C972. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "gearbox_cut_pattern_work_7D3E"
+   "name": "gearbox_cut_mask_new",
+   "comment": "u16: Firings to cut, the pattern [7D2A] turned over. Copied to [7D42]. 0 on a manual car. Written by 0x03C972. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "gearbox_cut_mask_new"
   },
   {
    "address": "0xFFFF7D45",
    "kind": "ram",
-   "name": "gearbox_cut_pattern_work_7D45",
-   "comment": "u8: worked out in the writer. Written by 0x03C972, 0x03CABE, 0x03CB46; used by 0x03CABE. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "gearbox_cut_pattern_work_7D45"
+   "name": "gearbox_cut_second_turn",
+   "comment": "u8: 0 = first four firings of the pattern next, 1 = second four. Written by 0x03C972, 0x03CABE, 0x03CB46. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "gearbox_cut_second_turn"
   },
   {
    "address": "0xFFFF7D4E",
@@ -127501,22 +127501,22 @@
   {
    "address": "0xFFFF7D7C",
    "kind": "ram",
-   "name": "step_7D68_and_store_work_7D7C",
-   "comment": "u8: worked out in the writer. Written by 0x03CD4A; used by 0x03CD4A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "step_7D68_and_store_work_7D7C"
+   "name": "engine_has_run_last_7D7C",
+   "comment": "u8: Last value of [AF3B]. Written by 0x03CD4A. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "engine_has_run_last_7D7C"
   },
   {
    "address": "0xFFFF7D7D",
    "kind": "ram",
-   "name": "init_7D58_block_work_7D7D",
-   "comment": "u8: worked out in the writer. Written by 0x03CD00, 0x03CF96; used by 0x03CF96. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "init_7D58_block_work_7D7D"
+   "name": "engine_stopped_at_key_on_7D7D",
+   "comment": "u8: 1 = engine stopped at key-on. Written by 0x03CD00, 0x03CF96. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "engine_stopped_at_key_on_7D7D"
   },
   {
    "address": "0xFFFF7E58",
@@ -127531,32 +127531,32 @@
   {
    "address": "0xFFFF7E61",
    "kind": "ram",
-   "name": "at_03E54C_work_7E61",
-   "comment": "u8: worked out in the writer. Written by 0x03E4C0, 0x03E54C; used by 0x03E4C0, 0x03E54C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_03E54C_work_7E61"
+   "name": "leak_output_2_blink_passes",
+   "comment": "u8: Passes of the blinking test of output 2: 23 on, 23 off. Written by 0x03E4C0, 0x03E54C. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "leak_output_2_blink_passes"
   },
   {
    "address": "0xFFFF7E62",
    "kind": "ram",
-   "name": "at_03E4C4_work_7E62",
-   "comment": "u8: worked out in the writer. Written by 0x03E4BC, 0x03E4C0, 0x03E4C4 and 1 more; used by 0x03E4BC, 0x03E4C0, 0x03E4C4 and 1 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_03E4C4_work_7E62"
+   "name": "leak_output_2_low_pressure",
+   "comment": "u8: 1 = tank pressure -38.3 mmHg or lower, 0 over -37: output 2 held off. Written by 0x03E4BC, 0x03E4C0, 0x03E4C4 and 1 more. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "leak_output_2_low_pressure"
   },
   {
    "address": "0xFFFF7E78",
    "kind": "ram",
-   "name": "spark_mode_7E88_work_7E78",
-   "comment": "32 bit: worked out in the writer. Written by 0x03E8DC; used by 0x03E8DC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "spark_mode_7E88_work_7E78"
+   "name": "spark_mode_low_rpm",
+   "comment": "f32: Lower rpm line of the start spark mode, by cranking injections [72A0]. Written by 0x03E8DC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "spark_mode_low_rpm"
   },
   {
    "address": "0xFFFF7EE9",
@@ -127591,132 +127591,132 @@
   {
    "address": "0xFFFF7F02",
    "kind": "ram",
-   "name": "ignition_timing_sum_and_clamp_work_7F02",
-   "comment": "u8: worked out in the writer. Written by 0x03F368, 0x03FACE; used by 0x03F368. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "ignition_timing_sum_and_clamp_work_7F02"
+   "name": "steering_timing_passes_left",
+   "comment": "u8: Passes left after the power steering switch goes off. Set to 0: never runs. Written by 0x03F368, 0x03FACE. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "steering_timing_passes_left"
   },
   {
    "address": "0xFFFF7F04",
    "kind": "ram",
-   "name": "ignition_timing_sum_and_clamp_work_7F04",
-   "comment": "u8: worked out in the writer. Written by 0x03F368, 0x03FACE; used by 0x03F368. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "ignition_timing_sum_and_clamp_work_7F04"
+   "name": "power_steering_switch_last_7F04",
+   "comment": "u8: Last value of [65BF]. Written by 0x03F368, 0x03FACE. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "power_steering_switch_last_7F04"
   },
   {
    "address": "0xFFFF7F05",
    "kind": "ram",
-   "name": "logged_timing_bounds_work_7F05",
-   "comment": "u8: worked out in the writer. Written by 0x03F00C, 0x03FACE; used by 0x03F00C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "logged_timing_bounds_work_7F05"
+   "name": "pedal_released_last_7F05",
+   "comment": "u8: Last value of [85D7]. Written by 0x03F00C, 0x03FACE. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "pedal_released_last_7F05"
   },
   {
    "address": "0xFFFF7F06",
    "kind": "ram",
-   "name": "logged_timing_bounds_work_7F06",
-   "comment": "u8: worked out in the writer. Written by 0x03F00C, 0x03FACE; used by 0x03F00C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "logged_timing_bounds_work_7F06"
+   "name": "fuel_cut_last_7F06",
+   "comment": "u8: 1 = some cut was on, one pass ago. Written by 0x03F00C, 0x03FACE. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "fuel_cut_last_7F06"
   },
   {
    "address": "0xFFFF7F0A",
    "kind": "ram",
-   "name": "press_timing_cap_trigger_dead_work_7F0A",
-   "comment": "u8: worked out in the writer. Written by 0x03EBD8; used by 0x03EBD8. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "press_timing_cap_trigger_dead_work_7F0A"
+   "name": "press_cap_trigger_last",
+   "comment": "u8: Last value of [7EEA]. Always 0: it needs coolant of 200 C. Written by 0x03EBD8. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "press_cap_trigger_last"
   },
   {
    "address": "0xFFFF7F0B",
    "kind": "ram",
-   "name": "logged_timing_bounds_work_7F0B",
-   "comment": "u8: worked out in the writer. Written by 0x03F00C, 0x03FACE; used by 0x03F00C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "logged_timing_bounds_work_7F0B"
+   "name": "clutch_lift_window_last",
+   "comment": "u8: Last value of [7EED]. On the rise the clutch-lift pull [7EC8] is read from its table. Written by 0x03F00C, 0x03FACE. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "clutch_lift_window_last"
   },
   {
    "address": "0xFFFF7F62",
    "kind": "ram",
-   "name": "base_timing_map_blend_work_7F62",
-   "comment": "u8: worked out in the writer. Written by 0x04004A, 0x0402D6, 0x0402E4; used by 0x04004A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "base_timing_map_blend_work_7F62"
+   "name": "base_timing_has_first_value",
+   "comment": "u8: 1 = base timing was looked up once, so its filter may run. Written by 0x04004A, 0x0402D6, 0x0402E4. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "base_timing_has_first_value"
   },
   {
    "address": "0xFFFF7F63",
    "kind": "ram",
-   "name": "count_calls_since_8075_bit1_work_7F63",
-   "comment": "u8: worked out in the writer. Written by 0x04029A; used by 0x04029A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "count_calls_since_8075_bit1_work_7F63"
+   "name": "idle_bit_1_last_7F63",
+   "comment": "u8: Last value of bit 1 of [8075]. Written by 0x04029A. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "idle_bit_1_last_7F63"
   },
   {
    "address": "0xFFFF7F65",
    "kind": "ram",
-   "name": "closed_throttle_base_timing_7F18_work_7F65",
-   "comment": "u8: worked out in the writer. Written by 0x03FCA2, 0x0402D6, 0x0402E4; used by 0x03FCA2. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "closed_throttle_base_timing_7F18_work_7F65"
+   "name": "idle_control_has_run",
+   "comment": "u8: 1 = idle control [8910] has been on since the start. Written by 0x03FCA2, 0x0402D6, 0x0402E4. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "idle_control_has_run"
   },
   {
    "address": "0xFFFF7FA8",
    "kind": "ram",
-   "name": "seed_7F8C_block_prev_state_work_7FA8",
-   "comment": "u8: worked out in the writer. Written by 0x040478, 0x0404BA, 0x040516 and 1 more; used by 0x040516, 0x040528. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "seed_7F8C_block_prev_state_work_7FA8"
+   "name": "fan_level_last_7FA8",
+   "comment": "u8: Last value of [8E09]. Written by 0x040478, 0x0404BA, 0x040516 and 1 more. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "fan_level_last_7FA8"
   },
   {
    "address": "0xFFFF7FA9",
    "kind": "ram",
-   "name": "seed_7F8C_block_prev_state_work_7FA9",
-   "comment": "u8: worked out in the writer. Written by 0x040478, 0x0404BA, 0x040516 and 1 more; used by 0x040516, 0x040528. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "seed_7F8C_block_prev_state_work_7FA9"
+   "name": "neutral_switch_last_7FA9",
+   "comment": "u8: Last value of [65C0]. Written by 0x040478, 0x0404BA, 0x040516 and 1 more. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "neutral_switch_last_7FA9"
   },
   {
    "address": "0xFFFF7FAA",
    "kind": "ram",
-   "name": "seed_7F8C_block_prev_state_work_7FAA",
-   "comment": "u8: worked out in the writer. Written by 0x040478, 0x0404BA, 0x040516 and 1 more; used by 0x040516, 0x040528. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "seed_7F8C_block_prev_state_work_7FAA"
+   "name": "ac_output_last_7FAA",
+   "comment": "u8: Last value of [5BE2]. Written by 0x040478, 0x0404BA, 0x040516 and 1 more. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "ac_output_last_7FAA"
   },
   {
    "address": "0xFFFF7FDA",
    "kind": "ram",
-   "name": "timing_integrator_chain_work_7FDA",
-   "comment": "u16: worked out in the writer. Written by 0x040918, 0x0410D4; used by 0x040918, 0x0410D4. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "timing_integrator_chain_work_7FDA"
+   "name": "cold_retard_state_1_passes",
+   "comment": "u16: Passes needed in start state 1, 63750 in every cell. Written by 0x040918, 0x0410D4. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cold_retard_state_1_passes"
   },
   {
    "address": "0xFFFF7FE8",
@@ -127731,92 +127731,92 @@
   {
    "address": "0xFFFF7FEC",
    "kind": "ram",
-   "name": "timing_integrator_reset_at_stop_work_7FEC",
-   "comment": "u8: worked out in the writer. Written by 0x040970, 0x040AF6; used by 0x040AF6. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "timing_integrator_reset_at_stop_work_7FEC"
+   "name": "cold_retard_long_run",
+   "comment": "u8: 1 = 65,535 passes since the start, about 9 minutes. Written by 0x040970, 0x040AF6. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cold_retard_long_run"
   },
   {
    "address": "0xFFFF7FED",
    "kind": "ram",
-   "name": "edge_counters_7FE6_7FEA_work_7FED",
-   "comment": "u8: worked out in the writer. Written by 0x0409C0, 0x040AF6; used by 0x040AF6. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "edge_counters_7FE6_7FEA_work_7FED"
+   "name": "cold_retard_idle_state_new",
+   "comment": "u8: Set to 1 when the idle target state [8970] changes to 4, 7 or 8. Written by 0x0409C0, 0x040AF6. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cold_retard_idle_state_new"
   },
   {
    "address": "0xFFFF7FF1",
    "kind": "ram",
-   "name": "timing_integrator_chain_work_7FF1",
-   "comment": "u8: worked out in the writer. Written by 0x040918, 0x040970, 0x0410D4; used by 0x040918, 0x0410D4. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "timing_integrator_chain_work_7FF1"
+   "name": "pedal_pressed_since_start_7FF1",
+   "comment": "u8: 1 = the pedal was pressed since the engine started. Written by 0x040918, 0x040970, 0x0410D4. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "pedal_pressed_since_start_7FF1"
   },
   {
    "address": "0xFFFF7FF2",
    "kind": "ram",
-   "name": "init_7FD4_state_work_7FF2",
-   "comment": "u8: worked out in the writer. Written by 0x04092A, 0x0409C0; used by 0x0409C0. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "init_7FD4_state_work_7FF2"
+   "name": "neutral_switch_last_7FF2",
+   "comment": "u8: Last value of [65C0]. Written by 0x04092A, 0x0409C0. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "neutral_switch_last_7FF2"
   },
   {
    "address": "0xFFFF7FF3",
    "kind": "ram",
-   "name": "init_7FD4_state_work_7FF3",
-   "comment": "u8: worked out in the writer. Written by 0x04092A, 0x0409C0; used by 0x0409C0. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "init_7FD4_state_work_7FF3"
+   "name": "pedal_released_last_7FF3",
+   "comment": "u8: Last value of [85D7]. Written by 0x04092A, 0x0409C0. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "pedal_released_last_7FF3"
   },
   {
    "address": "0xFFFF7FF5",
    "kind": "ram",
-   "name": "timing_integrator_chain_work_7FF5",
-   "comment": "u8: worked out in the writer. Written by 0x040918, 0x0410D4; used by 0x040918, 0x0410D4. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "timing_integrator_chain_work_7FF5"
+   "name": "cold_retard_at_floor",
+   "comment": "u8: 1 = a cylinder is at the timing floor [7EE4], -20: the cold start retard stops growing. Written by 0x040918, 0x0410D4. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cold_retard_at_floor"
   },
   {
    "address": "0xFFFF7FF6",
    "kind": "ram",
-   "name": "timing_integrator_reset_at_stop_work_7FF6",
-   "comment": "u8: worked out in the writer. Written by 0x040970, 0x040AF6; used by 0x040AF6. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "timing_integrator_reset_at_stop_work_7FF6"
+   "name": "cold_retard_speed_over",
+   "comment": "u8: 1 = 1000 km/h or more: never. Written by 0x040970, 0x040AF6. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "cold_retard_speed_over"
   },
   {
    "address": "0xFFFF8035",
    "kind": "ram",
-   "name": "reset_8020_block_work_8035",
-   "comment": "u8: worked out in the writer. Written by 0x041954, 0x041A7E; used by 0x041A7E. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "reset_8020_block_work_8035"
+   "name": "zero_at_stop_8035",
+   "comment": "u8: 0 with the engine stopped. Written by 0x041954, 0x041A7E. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "zero_at_stop_8035"
   },
   {
    "address": "0xFFFF8037",
    "kind": "ram",
-   "name": "reset_8020_block_work_8037",
-   "comment": "u8: worked out in the writer. Written by 0x041954, 0x041A48; used by 0x041A48. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "reset_8020_block_work_8037"
+   "name": "overrun_cut_last_8037",
+   "comment": "u8: Last value of [7C9D]. Written by 0x041954, 0x041A48. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "overrun_cut_last_8037"
   },
   {
    "address": "0xFFFF8076",
@@ -127831,52 +127831,52 @@
   {
    "address": "0xFFFF8078",
    "kind": "ram",
-   "name": "enable_bit_owner_work_8078",
-   "comment": "u16: worked out in the writer. Written by 0x042368; used by 0x042368. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "enable_bit_owner_work_8078"
+   "name": "idle_bit_1_passes_8078",
+   "comment": "u16: Passes with bit 1 of [8075] on. Written by 0x042368. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "idle_bit_1_passes_8078"
   },
   {
    "address": "0xFFFF807E",
    "kind": "ram",
-   "name": "tip_in_timing_factor_8068_work_807E",
-   "comment": "u8: worked out in the writer. Written by 0x04248C; used by 0x04248C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "tip_in_timing_factor_8068_work_807E"
+   "name": "tip_in_allowed_passes",
+   "comment": "u8: Passes since tip-in fuel was let go ([6254] = 0). Written by 0x04248C. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "tip_in_allowed_passes"
   },
   {
    "address": "0xFFFF80CA",
    "kind": "ram",
-   "name": "write_80C4_one_call_term_work_80CA",
-   "comment": "u8: worked out in the writer. Written by 0x0431B0, 0x04322A, 0x0432B8; used by 0x04322A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "write_80C4_one_call_term_work_80CA"
+   "name": "one_call_timing_given",
+   "comment": "u8: 1 = the one-call timing term [80C4] was given. Written by 0x0431B0, 0x04322A, 0x0432B8. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "one_call_timing_given"
   },
   {
    "address": "0xFFFF80CC",
    "kind": "ram",
-   "name": "timing_80C4_request_reset_work_80CC",
-   "comment": "32 bit: worked out in the writer. Written by 0x04322A; used by 0x04322A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "timing_80C4_request_reset_work_80CC"
+   "name": "one_call_timing_load_limit",
+   "comment": "f32: Load limit by rpm, 0 in every cell. Written by 0x04322A. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "one_call_timing_load_limit"
   },
   {
    "address": "0xFFFF80ED",
    "kind": "ram",
-   "name": "low_pulse_timing_clear_if_stopped_work_80ED",
-   "comment": "u8: worked out in the writer. Written by 0x04343C, 0x04346E; used by 0x04346E. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "low_pulse_timing_clear_if_stopped_work_80ED"
+   "name": "ac_request_last_80ED",
+   "comment": "u8: Last value of [5BE3], kept while the engine is stopped. Written by 0x04343C, 0x04346E. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "ac_request_last_80ED"
   },
   {
    "address": "0xFFFF80F9",
@@ -127891,12 +127891,12 @@
   {
    "address": "0xFFFF81BC",
    "kind": "ram",
-   "name": "knock_detector_work_81BC",
-   "comment": "u8: worked out in the writer. Written by 0x043782; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "knock_detector_work_81BC"
+   "name": "knock_spread_restart",
+   "comment": "u8: 1 = start the spread again after a change of range. Switched off: 0. Written by 0x043782. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "knock_spread_restart"
   },
   {
    "address": "0xFFFF81DC",
@@ -127911,12 +127911,12 @@
   {
    "address": "0xFFFF8228",
    "kind": "ram",
-   "name": "knock_probe_ramp_8208_work_8228",
-   "comment": "u16: worked out in the writer. Written by 0x045354; used by 0x045354. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "knock_probe_ramp_8208_work_8228"
+   "name": "knock_probe_passes_8228",
+   "comment": "u16: Count of the switched-off knock probe: 0. Written by 0x045354. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "knock_probe_passes_8228"
   },
   {
    "address": "0xFFFF8231",
@@ -127941,12 +127941,12 @@
   {
    "address": "0xFFFF8242",
    "kind": "ram",
-   "name": "knock_probe_ramp_8214_work_8242",
-   "comment": "u16: worked out in the writer. Written by 0x0450AE; used by 0x0450AE. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "knock_probe_ramp_8214_work_8242"
+   "name": "knock_probe_passes_8242",
+   "comment": "u16: Count of the switched-off knock probe: 0. Written by 0x0450AE. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "knock_probe_passes_8242"
   },
   {
    "address": "0xFFFF8279",
@@ -128021,32 +128021,32 @@
   {
    "address": "0xFFFF8299",
    "kind": "ram",
-   "name": "flkc_raised_cell_count_work_8299",
-   "comment": "u8: worked out in the writer. Written by 0x04687A; used by 0x04687A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "flkc_raised_cell_count_work_8299"
+   "name": "flkc_cells_raised",
+   "comment": "u8: Knock grid cells over the limit [82A4] in the last full round of 35. Written by 0x04687A. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "flkc_cells_raised"
   },
   {
    "address": "0xFFFF829A",
    "kind": "ram",
-   "name": "flkc_raised_cell_count_work_829A",
-   "comment": "u8: worked out in the writer. Written by 0x04687A; used by 0x04687A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "flkc_raised_cell_count_work_829A"
+   "name": "flkc_cells_raised_so_far",
+   "comment": "u8: The same count in the round now running. Written by 0x04687A. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "flkc_cells_raised_so_far"
   },
   {
    "address": "0xFFFF829B",
    "kind": "ram",
-   "name": "flkc_raised_cell_count_work_829B",
-   "comment": "u8: worked out in the writer. Written by 0x04687A; used by 0x04687A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "flkc_raised_cell_count_work_829B"
+   "name": "flkc_round_cell",
+   "comment": "u8: Knock grid cell looked at in this pass, 0 to 35. Written by 0x04687A. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "flkc_round_cell"
   },
   {
    "address": "0xFFFF829F",
@@ -128061,12 +128061,12 @@
   {
    "address": "0xFFFF82A4",
    "kind": "ram",
-   "name": "flkc_raised_cell_count_work_82A4",
-   "comment": "32 bit: worked out in the writer. Written by 0x04687A; used by 0x04687A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "flkc_raised_cell_count_work_82A4"
+   "name": "flkc_raised_limit",
+   "comment": "f32: Degrees a cell must hold to count: 3.75 at IAM 0 to 0.25 at IAM 1. Written by 0x04687A. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "flkc_raised_limit"
   },
   {
    "address": "0xFFFF82AC",
@@ -128081,302 +128081,302 @@
   {
    "address": "0xFFFF8326",
    "kind": "ram",
-   "name": "throttle_servo_task_body_work_8326",
-   "comment": "u16: worked out in the writer. Written by 0x04AFC4, 0x04B1C4; used by 0x04AFC4, 0x04B1C4. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_servo_task_body_work_8326"
+   "name": "timer_check_tick",
+   "comment": "u16: Tick timer read by the timer check at key-off. Written by 0x04AFC4, 0x04B1C4. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "timer_check_tick"
   },
   {
    "address": "0xFFFF8328",
    "kind": "ram",
-   "name": "throttle_servo_task_body_work_8328",
-   "comment": "u16: worked out in the writer. Written by 0x04AFC4, 0x04B1C4; used by 0x04AFC4, 0x04B1C4. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_servo_task_body_work_8328"
+   "name": "timer_check_counter_a",
+   "comment": "u16: First pulse counter it is compared with. Written by 0x04AFC4, 0x04B1C4. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "timer_check_counter_a"
   },
   {
    "address": "0xFFFF832A",
    "kind": "ram",
-   "name": "throttle_servo_task_body_work_832A",
-   "comment": "u16: worked out in the writer. Written by 0x04AFC4, 0x04B1C4; used by 0x04AFC4, 0x04B1C4. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_servo_task_body_work_832A"
+   "name": "timer_check_counter_b",
+   "comment": "u16: Second pulse counter. Written by 0x04AFC4, 0x04B1C4. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "timer_check_counter_b"
   },
   {
    "address": "0xFFFF832C",
    "kind": "ram",
-   "name": "throttle_servo_task_body_work_832C",
-   "comment": "u8: worked out in the writer. Written by 0x04AFC4, 0x04B1C4; used by 0x04AFC4, 0x04B1C4. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_servo_task_body_work_832C"
+   "name": "timer_check_running",
+   "comment": "u8: 1 = the timer check runs. Written by 0x04AFC4, 0x04B1C4. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "timer_check_running"
   },
   {
    "address": "0xFFFF8330",
    "kind": "ram",
-   "name": "second_chip_next_pair_out_8330",
-   "comment": "u8: worked out in the writer. Written by 0x04B6BC, 0x04B880; used by 0x02A46C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_next_pair_out_8330"
+   "name": "second_chip_sent_1",
+   "comment": "u8: First byte of the pair just sent. Written by 0x04B6BC, 0x04B880. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_sent_1"
   },
   {
    "address": "0xFFFF8331",
    "kind": "ram",
-   "name": "second_chip_next_pair_out_8331",
-   "comment": "u8: worked out in the writer. Written by 0x04B6BC, 0x04B880; used by 0x02A46C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_next_pair_out_8331"
+   "name": "second_chip_sent_2",
+   "comment": "u8: Second byte of the pair just sent. Written by 0x04B6BC, 0x04B880. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_sent_2"
   },
   {
    "address": "0xFFFF8333",
    "kind": "ram",
-   "name": "second_chip_read_back_out_8333",
-   "comment": "u8: worked out in the writer. Written by 0x04B5EC; used by 0x02A46C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_read_back_out_8333"
+   "name": "second_chip_raw_1",
+   "comment": "u8: First byte read back, as it came. Written by 0x04B5EC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_raw_1"
   },
   {
    "address": "0xFFFF8334",
    "kind": "ram",
-   "name": "second_chip_read_back_out_8334",
-   "comment": "u8: worked out in the writer. Written by 0x04B5EC; used by 0x02A46C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_read_back_out_8334"
+   "name": "second_chip_raw_2",
+   "comment": "u8: Second byte read back, as it came. Written by 0x04B5EC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_raw_2"
   },
   {
    "address": "0xFFFF8335",
    "kind": "ram",
-   "name": "second_chip_read_back_out_8335",
-   "comment": "u8: worked out in the writer. Written by 0x04B5EC; used by 0x02A46C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_read_back_out_8335"
+   "name": "second_chip_register_13",
+   "comment": "u8: Register 13 of the second chip. Written by 0x04B5EC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_register_13"
   },
   {
    "address": "0xFFFF8337",
    "kind": "ram",
-   "name": "second_chip_read_back_work_8337",
-   "comment": "u8: worked out in the writer. Written by 0x04B5EC; used by 0x04B5EC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_read_back_work_8337"
+   "name": "second_chip_register_13_copy",
+   "comment": "u8: Copy of [8335]. Written by 0x04B5EC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_register_13_copy"
   },
   {
    "address": "0xFFFF8338",
    "kind": "ram",
-   "name": "second_chip_read_back_work_8338",
-   "comment": "u8: worked out in the writer. Written by 0x04B5EC; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_read_back_work_8338"
+   "name": "second_chip_answer_1a",
+   "comment": "u8: Answer to pair 1, byte 1. Turned back when it was sent inverted. Written by 0x04B5EC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_answer_1a"
   },
   {
    "address": "0xFFFF8339",
    "kind": "ram",
-   "name": "second_chip_read_back_work_8339",
-   "comment": "u8: worked out in the writer. Written by 0x04B5EC; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_read_back_work_8339"
+   "name": "second_chip_answer_1b",
+   "comment": "u8: Answer to pair 1, byte 2. Turned back when it was sent inverted. Written by 0x04B5EC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_answer_1b"
   },
   {
    "address": "0xFFFF833A",
    "kind": "ram",
-   "name": "second_chip_read_back_work_833A",
-   "comment": "u8: worked out in the writer. Written by 0x04B5EC; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_read_back_work_833A"
+   "name": "second_chip_answer_2a",
+   "comment": "u8: Answer to pair 2, byte 1. Turned back when it was sent inverted. Written by 0x04B5EC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_answer_2a"
   },
   {
    "address": "0xFFFF833B",
    "kind": "ram",
-   "name": "second_chip_read_back_work_833B",
-   "comment": "u8: worked out in the writer. Written by 0x04B5EC; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_read_back_work_833B"
+   "name": "second_chip_answer_2b",
+   "comment": "u8: Answer to pair 2, byte 2. Turned back when it was sent inverted. Written by 0x04B5EC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_answer_2b"
   },
   {
    "address": "0xFFFF833C",
    "kind": "ram",
-   "name": "second_chip_read_back_work_833C",
-   "comment": "u8: worked out in the writer. Written by 0x04B5EC; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_read_back_work_833C"
+   "name": "second_chip_answer_3a",
+   "comment": "u8: Answer to pair 3, byte 1. Turned back when it was sent inverted. Written by 0x04B5EC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_answer_3a"
   },
   {
    "address": "0xFFFF833D",
    "kind": "ram",
-   "name": "second_chip_read_back_work_833D",
-   "comment": "u8: worked out in the writer. Written by 0x04B5EC; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_read_back_work_833D"
+   "name": "second_chip_answer_3b",
+   "comment": "u8: Answer to pair 3, byte 2. Turned back when it was sent inverted. Written by 0x04B5EC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_answer_3b"
   },
   {
    "address": "0xFFFF833E",
    "kind": "ram",
-   "name": "second_chip_read_back_work_833E",
-   "comment": "u8: worked out in the writer. Written by 0x04B5EC; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_read_back_work_833E"
+   "name": "second_chip_answer_4a",
+   "comment": "u8: Answer to pair 4, byte 1. Turned back when it was sent inverted. Written by 0x04B5EC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_answer_4a"
   },
   {
    "address": "0xFFFF833F",
    "kind": "ram",
-   "name": "second_chip_read_back_work_833F",
-   "comment": "u8: worked out in the writer. Written by 0x04B5EC; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_read_back_work_833F"
+   "name": "second_chip_answer_4b",
+   "comment": "u8: Answer to pair 4, byte 2. Turned back when it was sent inverted. Written by 0x04B5EC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_answer_4b"
   },
   {
    "address": "0xFFFF8340",
    "kind": "ram",
-   "name": "second_chip_read_back_work_8340",
-   "comment": "u8: worked out in the writer. Written by 0x04B5EC; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_read_back_work_8340"
+   "name": "second_chip_answer_5a",
+   "comment": "u8: Answer to pair 5, byte 1. Turned back when it was sent inverted. Written by 0x04B5EC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_answer_5a"
   },
   {
    "address": "0xFFFF8341",
    "kind": "ram",
-   "name": "second_chip_read_back_work_8341",
-   "comment": "u8: worked out in the writer. Written by 0x04B5EC; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_read_back_work_8341"
+   "name": "second_chip_answer_5b",
+   "comment": "u8: Answer to pair 5, byte 2. Turned back when it was sent inverted. Written by 0x04B5EC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_answer_5b"
   },
   {
    "address": "0xFFFF8342",
    "kind": "ram",
-   "name": "second_chip_read_back_out_8342",
-   "comment": "u8: worked out in the writer. Written by 0x04B5EC; used by 0x029EFE. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_read_back_out_8342"
+   "name": "second_chip_register_14",
+   "comment": "u8: Register 14 of the second chip. Written by 0x04B5EC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_register_14"
   },
   {
    "address": "0xFFFF8343",
    "kind": "ram",
-   "name": "second_chip_report_out_8343",
-   "comment": "u8: worked out in the writer. Written by 0x04B50C, 0x04B6BC; used by 0x02A46C, 0x04B5EC, 0x04B6BC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_report_out_8343"
+   "name": "second_chip_pair_1_sent",
+   "comment": "u8: 1 = pair 1 was sent in this pass. Written by 0x04B50C, 0x04B6BC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_pair_1_sent"
   },
   {
    "address": "0xFFFF8344",
    "kind": "ram",
-   "name": "second_chip_report_out_8344",
-   "comment": "u8: worked out in the writer. Written by 0x04B50C, 0x04B6BC; used by 0x02A46C, 0x04B5EC, 0x04B6BC and 1 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_report_out_8344"
+   "name": "second_chip_pair_2_sent",
+   "comment": "u8: 1 = pair 2 was sent in this pass. Written by 0x04B50C, 0x04B6BC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_pair_2_sent"
   },
   {
    "address": "0xFFFF8345",
    "kind": "ram",
-   "name": "second_chip_report_out_8345",
-   "comment": "u8: worked out in the writer. Written by 0x04B50C, 0x04B6BC; used by 0x02A46C, 0x04B5EC, 0x04B6BC and 1 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_report_out_8345"
+   "name": "second_chip_pair_3_sent",
+   "comment": "u8: 1 = pair 3 was sent in this pass. Written by 0x04B50C, 0x04B6BC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_pair_3_sent"
   },
   {
    "address": "0xFFFF8346",
    "kind": "ram",
-   "name": "second_chip_report_out_8346",
-   "comment": "u8: worked out in the writer. Written by 0x04B50C, 0x04B6BC; used by 0x02A46C, 0x04B5EC, 0x04B6BC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_report_out_8346"
+   "name": "second_chip_pair_4_sent",
+   "comment": "u8: 1 = pair 4 was sent in this pass. Written by 0x04B50C, 0x04B6BC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_pair_4_sent"
   },
   {
    "address": "0xFFFF8347",
    "kind": "ram",
-   "name": "second_chip_report_out_8347",
-   "comment": "u8: worked out in the writer. Written by 0x04B50C, 0x04B6BC; used by 0x02A46C, 0x04B5EC, 0x04B6BC and 1 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_report_out_8347"
+   "name": "second_chip_pair_5_sent",
+   "comment": "u8: 1 = pair 5 was sent in this pass. Written by 0x04B50C, 0x04B6BC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_pair_5_sent"
   },
   {
    "address": "0xFFFF8348",
    "kind": "ram",
-   "name": "second_chip_report_out_8348",
-   "comment": "u8: worked out in the writer. Written by 0x04B50C, 0x04B880; used by 0x02A46C, 0x04B5EC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_report_out_8348"
+   "name": "second_chip_wrong_pair_sent",
+   "comment": "u8: 1 = a wrong pair was sent on purpose, in the key-off test. Written by 0x04B50C, 0x04B880. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_wrong_pair_sent"
   },
   {
    "address": "0xFFFF834A",
    "kind": "ram",
-   "name": "second_chip_report_work_834A",
-   "comment": "u8: worked out in the writer. Written by 0x04B50C, 0x04B6BC; used by 0x04B50C, 0x04B6BC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_report_work_834A"
+   "name": "second_chip_pair_number",
+   "comment": "u8: Pair in turn, 1 to 5. Written by 0x04B50C, 0x04B6BC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_pair_number"
   },
   {
    "address": "0xFFFF834B",
    "kind": "ram",
-   "name": "second_chip_wrong_pair_out_834B",
-   "comment": "u8: worked out in the writer. Written by 0x04B880; used by 0x04B50C, 0x04B880. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_wrong_pair_out_834B"
+   "name": "second_chip_wrong_pair_number",
+   "comment": "u8: Wrong pair in turn, 1 to 5, in the key-off test. Written by 0x04B880. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_wrong_pair_number"
   },
   {
    "address": "0xFFFF834D",
    "kind": "ram",
-   "name": "second_chip_wrong_pair_work_834D",
-   "comment": "u8: worked out in the writer. Written by 0x04B880; used by 0x04B880. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_wrong_pair_work_834D"
+   "name": "second_chip_wrong_pair_try",
+   "comment": "u8: Try number [6ACB] the wrong pairs began with. Written by 0x04B880. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_wrong_pair_try"
   },
   {
    "address": "0xFFFF834F",
@@ -128391,162 +128391,162 @@
   {
    "address": "0xFFFF8350",
    "kind": "ram",
-   "name": "second_chip_report_work_8350",
-   "comment": "u8: worked out in the writer. Written by 0x04B50C; used by 0x04B50C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_report_work_8350"
+   "name": "second_chip_first_pass_done",
+   "comment": "u8: 255 after the first pass. Written by 0x04B50C. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "second_chip_first_pass_done"
   },
   {
    "address": "0xFFFF8351",
    "kind": "ram",
-   "name": "second_chip_report_work_8351",
-   "comment": "u8: worked out in the writer. Written by 0x04B50C; used by 0x04B50C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_report_work_8351"
+   "name": "key_off_window_1_last",
+   "comment": "u8: Last value of [6ACC]. Written by 0x04B50C. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "key_off_window_1_last"
   },
   {
    "address": "0xFFFF8352",
    "kind": "ram",
-   "name": "second_chip_report_work_8352",
-   "comment": "u8: worked out in the writer. Written by 0x04B50C; used by 0x04B50C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_report_work_8352"
+   "name": "key_off_window_2_last",
+   "comment": "u8: Last value of [6AD4]. Written by 0x04B50C. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "key_off_window_2_last"
   },
   {
    "address": "0xFFFF8353",
    "kind": "ram",
-   "name": "second_chip_report_work_8353",
-   "comment": "u8: worked out in the writer. Written by 0x04B50C; used by 0x04B50C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_report_work_8353"
+   "name": "always_zero_8353",
+   "comment": "u8: 0 on every pass. Written by 0x04B50C. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "always_zero_8353"
   },
   {
    "address": "0xFFFF8358",
    "kind": "ram",
-   "name": "fuel_pump_step_by_flow_work_8358",
-   "comment": "32 bit: worked out in the writer. Written by 0x04BDAA; used by 0x04BDAA. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "fuel_pump_step_by_flow_work_8358"
+   "name": "fuel_pump_flow_start_part",
+   "comment": "f32: 90 l/h added while after-start fuel runs, else 0. Written by 0x04BDAA. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "fuel_pump_flow_start_part"
   },
   {
    "address": "0xFFFF835C",
    "kind": "ram",
-   "name": "fuel_pump_step_by_flow_work_835C",
-   "comment": "32 bit: worked out in the writer. Written by 0x04BDAA; used by 0x04BDAA. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "fuel_pump_step_by_flow_work_835C"
+   "name": "fuel_pump_flow_now",
+   "comment": "f32: Fuel flow from injector time and rpm, l/h, before the filter [8360]. Written by 0x04BDAA. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "fuel_pump_flow_now"
   },
   {
    "address": "0xFFFF8364",
    "kind": "ram",
-   "name": "fuel_pump_start_value_work_8364",
-   "comment": "u16: worked out in the writer. Written by 0x04B970, 0x04BC28; used by 0x04BC28. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "fuel_pump_start_value_work_8364"
+   "name": "fuel_pump_passes_since_try",
+   "comment": "u16: Passes since the last retry; 10 are needed. Written by 0x04B970, 0x04BC28. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "fuel_pump_passes_since_try"
   },
   {
    "address": "0xFFFF8366",
    "kind": "ram",
-   "name": "fuel_pump_step_select_work_8366",
-   "comment": "u8: worked out in the writer. Written by 0x04BA1A; used by 0x04BA1A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "fuel_pump_step_select_work_8366"
+   "name": "passes_since_power_on_8366",
+   "comment": "u8: 32 ms passes since power-on, up to 255. Written by 0x04BA1A. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "passes_since_power_on_8366"
   },
   {
    "address": "0xFFFF836B",
    "kind": "ram",
-   "name": "fuel_pump_unit_retry_work_836B",
-   "comment": "u8: worked out in the writer. Written by 0x04BC28; used by 0x04BC28. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "fuel_pump_unit_retry_work_836B"
+   "name": "fuel_pump_retry_now",
+   "comment": "u8: 1 = the pump is being tried again after a fault: input [65D2] on, engine running, under 5 tries. Written by 0x04BC28. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "fuel_pump_retry_now"
   },
   {
    "address": "0xFFFF836E",
    "kind": "ram",
-   "name": "fuel_pump_start_value_work_836E",
-   "comment": "u16: worked out in the writer. Written by 0x04B970, 0x04BC28; used by 0x04BC28. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "fuel_pump_start_value_work_836E"
+   "name": "fuel_pump_passes_since_first_try",
+   "comment": "u16: Passes since a retry began. Written by 0x04B970, 0x04BC28. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "fuel_pump_passes_since_first_try"
   },
   {
    "address": "0xFFFF8370",
    "kind": "ram",
-   "name": "fuel_pump_standing_time_out_8370",
-   "comment": "u16: worked out in the writer. Written by 0x04BD7A; used by 0x04BCEC, 0x04BD7A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "fuel_pump_standing_time_out_8370"
+   "name": "fuel_pump_standing_count",
+   "comment": "u16: Time standing after a drive, in steps of 1.024 s. Written by 0x04BD7A. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "fuel_pump_standing_count"
   },
   {
    "address": "0xFFFF8372",
    "kind": "ram",
-   "name": "fuel_pump_step_select_work_8372",
-   "comment": "u8: worked out in the writer. Written by 0x04BA1A; used by 0x04BA1A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "fuel_pump_step_select_work_8372"
+   "name": "fuel_pump_test_passes",
+   "comment": "u8: Passes of the scan-tool pump test: off, 33 %, 100 %, 1.5 s each. Written by 0x04BA1A. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "fuel_pump_test_passes"
   },
   {
    "address": "0xFFFF8374",
    "kind": "ram",
-   "name": "fuel_pump_step_by_flow_work_8374",
-   "comment": "u8: worked out in the writer. Written by 0x04BDAA; used by 0x04BDAA. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "fuel_pump_step_by_flow_work_8374"
+   "name": "fuel_pump_over_line_100",
+   "comment": "u8: 1 = flow over the line for 100 %. Written by 0x04BDAA. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "fuel_pump_over_line_100"
   },
   {
    "address": "0xFFFF8375",
    "kind": "ram",
-   "name": "fuel_pump_step_by_flow_work_8375",
-   "comment": "u8: worked out in the writer. Written by 0x04BDAA; used by 0x04BDAA. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "fuel_pump_step_by_flow_work_8375"
+   "name": "fuel_pump_over_line_67",
+   "comment": "u8: 1 = flow over the line for 67 %. Written by 0x04BDAA. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "fuel_pump_over_line_67"
   },
   {
    "address": "0xFFFF8376",
    "kind": "ram",
-   "name": "fuel_pump_unit_retry_work_8376",
-   "comment": "u8: worked out in the writer. Written by 0x04BC28; used by 0x04BC28. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "fuel_pump_unit_retry_work_8376"
+   "name": "fuel_pump_retry_last",
+   "comment": "u8: Last value of [836B]. Written by 0x04BC28. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "fuel_pump_retry_last"
   },
   {
    "address": "0xFFFF8377",
    "kind": "ram",
-   "name": "fuel_pump_hot_idle_full_out_8377",
-   "comment": "u8: worked out in the writer. Written by 0x04BCEC; used by 0x04BCEC, 0x04BD7A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "fuel_pump_hot_idle_full_out_8377"
+   "name": "car_moved_since_key_on_8377",
+   "comment": "u8: 1 = the car has done 4 km/h since key-on. Written by 0x04BCEC. (item 818)",
+   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
+   "item": 818,
+   "cluster": "timing_inner_cells",
+   "decoded_name": "car_moved_since_key_on_8377"
   },
   {
    "address": "0xFFFF8438",

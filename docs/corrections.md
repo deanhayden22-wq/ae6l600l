@@ -15519,3 +15519,17 @@ Trace: `disassembly/analysis/fuel_inner_cells_trace.txt`. Emulation: `scripts/tr
 * **Corrected (item 232):** `[7C20]` needs load 4.9 to 5.0 **and** 300 to 301 km/h. It is a narrow window, not "over".
 
 No lever. Many of these cells belong to parts that are switched off in every bin. If learned fuel does not move on a hot day, log `0xFFFF78A3`.
+
+---
+
+## 818. 167 more cells of the timing, knock, pump, valve and cam code have a meaning now; only a handful can explain a timing value, all of them in the start and the clutch lift — **ANSWERS plan row 618; ADDS to items 222, 226, 242, 246, 299, 301, 317, 410, 412, 413, 439, 464, 800, 805; REPLACES names of items 445 to 449; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/timing_inner_cells_trace.txt`. Emulation: `scripts/trace/emu_timing_inner_cells.py` (86 checks, all PASS).
+
+* **Timing the maps do not give:** of these cells only the start and the clutch lift can do it. `[801C]` = how long the second cold start retard may run (up to 180 s, by start coolant), `[7FF5]` = a cylinder is at the -20 floor, `[7F0B]` = the clutch-lift window.
+* **FLKC:** `[8299]` counts grid cells over `[82A4]` degrees, 3.75 at IAM 0 and 0.25 at IAM 1. An IAM step up needs 16 to 40 passes without knock, by rpm (`[8274]`, `[8284]`).
+* **If P2119 ever sets:** the kept floats `0xFFFF33BC`, `33C4`, `33CC`, `33D4`, `33DC`, `33E4`, `33EC` hold sensor 1, its zero, sensor 2, its zero, target, spring rest and motor duty of that moment.
+* **Tumble valves after key-off:** the move begins 51 passes after the key, not at once.
+* **Fuel pump:** `[835C]` is the fuel flow now in l/h; `[8374]` and `[8375]` say it is over the lines for 100 % and 67 %.
+
+No lever. The rest are last values of a switch, messages to the second chip, or parts that are switched off.
