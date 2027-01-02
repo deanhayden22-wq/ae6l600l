@@ -16521,3 +16521,15 @@ Trace: `disassembly/analysis/every_flag_byte_trace.txt`. Checks: `scripts/trace/
 * **At idle** lights, blower, rear window heater, fans and air conditioning each move timing by 0.36°. When the compressor switches off, timing drops 7.9° for a short time (standing, warm); that is not knock.
 * **Not covered:** slower effects, starts, and the meaning of the two start bits (theft protection code is left unread).
 * **Log to confirm:** `0xFFFF7D48` should read 0 in every running log.
+
+---
+
+## 1119. The newest 20.19g changes nothing but what its edits are for: idle, all starts, full pull, lift and rev limit are untouched — **CHECK OF AN EDIT; EMULATION; ANSWERS plan row 917; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/newest_19g_every_situation_trace.txt`. Checks: `scripts/trace/tipin_newest_19g.py`.
+
+* **Untouched:** idle, cranking, starts at 0, 20 and 50 °C, light cruise, highway at 3000 to 3300 rpm, full pull, lift, rev limit.
+* **Throttle:** +1 to +6.5 points at 2200 to 5000 rpm and load 0.5 to 0.9. **Cam:** −1.4 to −4° at 1600 to 2200 rpm, load 1.1 to 1.3. **Timing:** +0.3 to +1.1° at 3800 to 5000 rpm, load 1.5 to 1.9.
+* **Fuel:** injector time about 1 to 3 % shorter at high airflow, from the airflow curve. The mixture asked for does not move, so the wideband at full pedal is the thing to watch on the first drive.
+* **Tip-in fuel** is the same in a real press, or slightly more. The "−1739" in the list comes from swapping tables on a running engine.
+* **Not shown here:** fans (item 1111), fuel after a cut (item 1110) and knock.

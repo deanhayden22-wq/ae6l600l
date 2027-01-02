@@ -1,0 +1,178 @@
+====================================================================================================================
+THE NEWEST 20.19G AGAINST 20.19F IN EVERY SITUATION
+====================================================================================================================
+Date           : 2027-01-02 (Batch 93 row 917, corrections item 1119)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19f and the newest file named 20.19g (fb8cf11, check number 739D B4AC)
+Method         : scripts/compare_on_engine.py of the first line (item 674; it is not in this branch) with both files: the whole program at 132 steady points and in 16 situations, all edits together and each changed table alone. Then one check of my own: pedal presses from a steady 3000 rpm in both files, with the tip-in pulse.
+Builds on      : items 674, 693, 1108, 1109, 1110, 1111 and item 629
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 917): does anything move that the edits were not meant to move?
+
+NO.  Untouched: coasting, light cruise, highway 3000 and 3300 rpm, full pull, lift and fuel cut, cranking, starts at 0, 20 and 50 C, idle, hot high load, light cruise with the valves shut, rev limit.
+
+WHAT MOVES, AT STEADY POINTS (74 of 132)
+   Throttle plate   +1 to +6.5 points, 2200 to 5000 rpm, load 0.5 to 0.9: the pedal and throttle maps.
+   Cam target       -1.4 to -4 deg, 1600 to 2200 rpm, load 1.1 to 1.3.
+   Timing           +0.3 to +1.1 deg, 3800 to 5000 rpm, load 1.5 to 1.9 (+0.34 at 3800 and load 2.6, because the load reads lower there).
+   Injector time    -0.04 to -0.44 ms, about 1 to 3 %, with the load 0.02 to 0.07 lower: the airflow curve.  The mixture asked for moves nowhere, so the real mixture becomes leaner by that much
+                    if the old curve was right, and right if the old curve read too high.
+   In a pedal press the timing pull is halved (+7.6 deg for a moment), as meant (item 629).
+
+ONE LINE LOOKED WRONG AND IS NOT: "tip-in pulse -1739" at cruise.  There the tables change under a running engine and the plate jumps, which no driver can do.
+   With a real press the extra fuel is the same in both files, or 350 larger (30 to 61 % pedal), because the plate moves further [last block below].
+
+NOT SHOWN.  The fans (item 1111) and the fuel after a cut (item 1110) are not in the list of watched values or come later than the time looked at.  The engine in the model does not knock.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/tipin_newest_19g.py)
+====================================================================================================================
+    20.19f -> newest.bin: 358 changed bytes outside the checksum table, in 16 places
+    
+    132 steady points, 1600 to 6200 rpm, load 0.3 to 2.6, all edits together: something moves at 74
+        1600 rpm, load 1.1   cam target -1.97
+        1600 rpm, load 1.3   cam target -1.43
+        1600 rpm, load 2.6   load -0.05
+        1900 rpm, load 1.1   cam target -3.91
+        1900 rpm, load 1.3   cam target -2.86
+        1900 rpm, load 2.2   load -0.05
+        2200 rpm, load 0.5   plate +1.37
+        2200 rpm, load 0.7   plate +1.61
+        2200 rpm, load 0.9   plate +2.22
+        2200 rpm, load 1.1   cam target -3.98
+        2200 rpm, load 1.3   cam target -3.20
+        2200 rpm, load 1.7   pulse us -77.50
+        2200 rpm, load 1.9   load -0.04, pulse us -239
+        2200 rpm, load 2.6   pulse us -116
+        2600 rpm, load 0.5   plate +4.01
+        2600 rpm, load 0.7   plate +4.38
+        2600 rpm, load 0.9   plate +5.31
+        2600 rpm, load 1.5   pulse us -110
+        2600 rpm, load 1.7   pulse us -110, cam target -0.60
+        2600 rpm, load 2.2   pulse us -97.75
+        2600 rpm, load 2.6   load -0.05, pulse us -321
+        3000 rpm, load 0.5   plate +5.78, torque request +7.04
+        3000 rpm, load 0.7   plate +6.48, torque request +5.01
+        3000 rpm, load 0.9   plate +5.08
+        3000 rpm, load 1.3   pulse us -119
+        3000 rpm, load 1.9   pulse us -107
+        3000 rpm, load 2.2   load -0.04, pulse us -286
+        3000 rpm, load 2.6   load -0.02, pulse us -176
+        3400 rpm, load 0.5   plate +5.27, torque request +9.49
+        3400 rpm, load 0.7   plate +6.31, torque request +7.43
+        3400 rpm, load 0.9   plate +3.22
+        3400 rpm, load 1.1   pulse us -40.50
+        3400 rpm, load 1.3   pulse us -93.00
+        3400 rpm, load 1.7   pulse us -91.25
+        3400 rpm, load 1.9   load -0.04, pulse us -217
+        3400 rpm, load 2.2   load -0.03, pulse us -218
+        3400 rpm, load 2.6   load -0.03, pulse us -221
+        3800 rpm, load 0.3   plate +0.70
+        3800 rpm, load 0.5   plate +4.72, torque request +9.59
+        3800 rpm, load 0.7   plate +5.88, torque request +8.49
+        3800 rpm, load 0.9   plate +1.80
+        3800 rpm, load 1.1   load -0.02, pulse us -124
+        3800 rpm, load 1.5   pulse us -71.75
+        3800 rpm, load 1.7   load -0.03, timing +0.48, pulse us -204, cam target -1.01
+        3800 rpm, load 1.9   load -0.03, timing +0.40, pulse us -186
+        3800 rpm, load 2.6   load -0.07, timing +0.34, pulse us -442
+        4200 rpm, load 0.5   plate +4.74, torque request +9.63
+        4200 rpm, load 0.7   plate +5.46, torque request +8.09
+        4200 rpm, load 0.9   pulse us -41.25, plate +1.23
+        4200 rpm, load 1.5   load -0.03, timing +0.37, pulse us -162
+        4200 rpm, load 1.7   load -0.03, timing +1.09, pulse us -199
+        4200 rpm, load 1.9   timing +0.62, pulse us -72.50
+        4200 rpm, load 2.2   load -0.04, pulse us -280
+        4600 rpm, load 0.5   plate +3.54, torque request +7.53
+        4600 rpm, load 0.7   plate +3.43, torque request +6.22
+        4600 rpm, load 0.9   pulse us -131, plate +0.86
+        4600 rpm, load 1.3   pulse us -82.75
+        4600 rpm, load 1.5   load -0.03, timing +0.55, pulse us -176
+        4600 rpm, load 1.7   timing +1.12, pulse us -94.25
+        4600 rpm, load 1.9   timing +0.85, pulse us -129
+        4600 rpm, load 2.2   load -0.03, pulse us -173
+        5000 rpm, load 0.5   plate +1.17
+        5000 rpm, load 0.7   plate +1.01
+        5000 rpm, load 1.3   load -0.03, pulse us -133
+        5000 rpm, load 1.5   load -0.02, timing +0.34, pulse us -135
+        5000 rpm, load 1.7   timing +0.73, pulse us -49.00
+        5000 rpm, load 1.9   load -0.05, timing +0.85, pulse us -331
+        5600 rpm, load 0.7   pulse us -67.00
+        5600 rpm, load 1.1   pulse us -92.25
+        5600 rpm, load 1.3   load -0.02, pulse us -134
+        5600 rpm, load 1.7   load -0.04, pulse us -291
+        6200 rpm, load 0.7   pulse us -89.25
+        6200 rpm, load 1.1   load -0.02, pulse us -119
+        6200 rpm, load 1.5   load -0.03, pulse us -242
+    
+    points used most on the road (coasting 2200): nothing moves
+    
+    points used most on the road (light cruise 2200): nothing moves
+    
+    points used most on the road (light cruise 2600): nothing moves
+    
+    points used most on the road (light cruise 3000): nothing moves
+    
+    points used most on the road (highway 3000): nothing moves
+    
+    points used most on the road (highway 3300): nothing moves
+    
+    points used most on the road (highway climb 3300): pulse us -54.50
+          MAF Sensor Scaling                                           pulse us -54.50
+    
+    pedal press (press): load +0.02, timing +7.64, pulse us +184, plate +6.67, torque request +3.73, cam target +0.78
+          no definition, 0xD2C00..                                     timing +7.64
+          Target Throttle Plate Position Cruise (Requested Torque Rati pulse us +65.75, plate +1.10
+          Requested Torque (Accelerator Pedal) SI-DRIVE Sport          pulse us +70.50, plate +2.61, torque request +3.73
+          MAF Sensor Scaling                                           pulse us -98.00
+          Target Throttle Plate Position Non-Cruise (Requested Torque  pulse us +92.50, plate +3.17
+    
+    full pull (pull): nothing moves
+    
+    pedal lift (lift): nothing moves
+    
+    cranking 20 C (crank): nothing moves
+    
+    start at 20 C (start 20 C): nothing moves
+    
+    cruise (cruise): plate +6.03, torque request +6.43, tip-in pulse -1739
+          Requested Torque (Accelerator Pedal) SI-DRIVE Sport          plate +3.06, torque request +6.43, tip-in pulse -1491
+          Target Throttle Plate Position Non-Cruise (Requested Torque  plate +2.37, tip-in pulse -1575
+    
+    hot, high load (4400/2.4 hot): nothing moves
+    
+    idle (idle): nothing moves
+    
+    light cruise, valves shut (cruise maps): nothing moves
+    
+    start at 0 C (start 0 C): nothing moves
+    
+    start at 50 C (start 50 C): nothing moves
+    
+    driving, coolant 40 C (2400/0.6 at 40 C): plate +2.86, tip-in pulse -223
+          Target Throttle Plate Position Non-Cruise (Requested Torque  plate +2.86, tip-in pulse -223
+    
+    driving, coolant 40 C (3600/1.6 at 40 C): pulse us -50.75
+          MAF Sensor Scaling                                           pulse us -50.75
+    
+    after knock (knock 4400/1.8): timing +0.95, pulse us -79.50
+          MAF Sensor Scaling                                           pulse us -79.50
+    
+    after knock (knock 3500/1.2): load -0.03, pulse us -176
+          MAF Sensor Scaling                                           load -0.03, pulse us -176
+    
+    rev limit (rev limit): nothing moves
+    
+    215 to 245 km/h (top speed): pulse us -135
+          MAF Sensor Scaling                                           pulse us -135
+    20.19f         pedal  14.9 ->  61.6  plate  16.4 ->  41.0  largest step 14.67  amount   1217
+    20.19g newest  pedal  14.9 ->  61.6  plate  16.4 ->  47.5  largest step 20.35  amount   1217
+    20.19f         pedal  30.6 ->  61.6  plate  27.7 ->  41.0  largest step 12.17  amount   1818
+    20.19g newest  pedal  30.6 ->  61.6  plate  27.9 ->  47.5  largest step 17.65  amount   2171
+    20.19f         pedal  46.1 ->  82.2  plate  37.1 ->  86.0  largest step 32.00  amount   2787
+    20.19g newest  pedal  46.1 ->  82.2  plate  43.0 ->  86.0  largest step 32.00  amount   2787
+    20.19f         pedal  61.6 -> 100.0  plate  41.0 ->  86.0  largest step 32.00  amount   2787
+    20.19g newest  pedal  61.6 -> 100.0  plate  47.5 ->  86.0  largest step 31.69  amount   2787
