@@ -16670,3 +16670,14 @@ Trace: `disassembly/analysis/tip_in_pull_19g_trace.txt`. Checks: `scripts/trace/
 * **Under load 1.0** none in 380 presses.
 * **If knock rises at presses with 20.19g,** suspect the added throttle first (item 987), not this edit.
 * **Limit:** 142 presses; a rate up to 1.7 times as high would not show.
+
+---
+
+## 991. Usual driving gives only 4 s an hour in the added timing zone of 20.19g, so it needs its own drive: 3rd gear, steady 20 to 24 % pedal, 52 to 60 mph; cam cells take 5 hours, the airflow curve one drive — **CAR LOGS; ANSWERS plan row 793; ADDS to item 643; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/drives_for_19g_trace.txt`. Checks: `scripts/trace/drives_for_19g.py` (4, all PASS).
+
+* **Added timing:** 4 s an hour; 150 s would take 36 hours of usual driving.
+* **On purpose:** 3rd gear, steady 20 to 24 % pedal, 52 to 60 mph, best on a climb. 2 to 4 s each time. More pedal leaves the zone.
+* **Mid pedal:** 14 s an hour. More knock than before means 6 events in 60 s, 10 in 120 s or 16 in 240 s.
+* **Cam cells:** 98 gear changes take about 5 hours. **Airflow curve:** one drive.
