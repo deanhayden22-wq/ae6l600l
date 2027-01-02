@@ -16725,7 +16725,7 @@ Trace: `disassembly/analysis/press_knock_trace.txt`. Checks: `scripts/trace/pres
 * **By load, knocks a minute:** 0.6 (1.0 to 1.25), 1.1, 1.7 (1.5 to 2.0), 3.2 over 2.0.
 * **At the same rpm, load and tune nothing else differs:** cam +0.1°, timing +0.05°, air −0.4 °F, all within chance.
 * **Cam between tunes:** x 3.5 for 16° and more, but x 1.3 without 20.18, whose cam map is already put right.
-* **So** less load or less timing are the ways left; no single table is the cause.
+* **So** less load or less timing are the ways left; no single table is the cause. *(Corrected by item 1212: at equal seconds after the press load is not shown to matter; the time after the press is.)*
 * **Limit:** 50 knocks.
 
 ---
@@ -16882,3 +16882,15 @@ Trace: `disassembly/analysis/batch_94_checks_trace.txt`. Checks: `scripts/trace/
 * **16** pass as pushed.
 * **`emu_baseline_in_a_cut.py`** was too slow beside other work; it runs a quarter of its cases by default now, `--full` gives the numbers of item 1204.
 * **Again:** `python3 scripts/trace/run_checks.py`, about five minutes.
+
+---
+
+## 1212. In the first second after a pedal press knock steps are 7 times as frequent at the same load, rpm and tune; load itself is not shown to matter, and 24 of 28 early steps come too late for a threshold that sank in the fuel cut — **CAR LOGS; ANSWERS plan rows 1212, 1214, 1215 and 1216; CORRECTS item 995; ADDS to items 1204 and 1205; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/steps_after_press_trace.txt`. Checks: `scripts/trace/steps_after_press.py` (7, all PASS).
+
+* **Seconds:** x 7.3 from 0.52 to 1 s against 2.5 s and later (range 4.1 to 10.4).
+* **Load:** x 1.5 for 1.5 and more at equal seconds, range 0.7 to 3.8: can be chance. Item 995 called it the main cause.
+* **Firings:** a sunk threshold was back after 45 at most in the emulator (item 1204); 24 of 28 early steps come after 48 to 126. That speaks against noise from the cut alone, but the emulator used a made-up level signal.
+* **Shaking and timing:** no more uneven rpm than in quiet presses; too few events to judge timing.
+* **Knock or noise stays open** until a log with KnkSig and KnkThr (item 1209).

@@ -138,7 +138,7 @@ Read which byte goes up when FBKC or FLKC steps down. The totals say nothing: se
 
 * **Every knock that matters lowers FBKC or FLKC,** and that stays for half a second or more. Counting those steps misses nothing.
 * **KNOCK_FLAG just after a pedal press at light load is noise by all signs (item 1200):** rarer with more load, no less when timing is pulled, twice as frequent after a fuel cut. Under load 0.8 no flag ever came with an FBKC step.
-* **FBKC is blind for 0.52 s after the pedal leaves closed, then steps ten times as often as later (item 1205),** at load 1.0 and more, mostly after a fuel cut. Real knock or noise is open; `scripts/knock_or_noise.py` tells from a log made with `logs/logcfg.txt` (item 1209). So compare FBKC only at the same time after the press; from 1 s on it is nearly as in steady driving.
+* **FBKC is blind for 0.52 s after the pedal leaves closed, then steps ten times as often as later (item 1205),** at load 1.0 and more, mostly after a fuel cut. Real knock or noise is open; `scripts/knock_or_noise.py` tells from a log made with `logs/logcfg.txt` (item 1209). Most of these steps come too late for a threshold that sank in the fuel cut (item 1212). So compare FBKC only at the same time after the press; from 1 s on it is nearly as in steady driving.
 * **KNOCK_FLAG shows one knock in four.** It is 1 for a single firing, about 10 ms at 3000 rpm; the log has a row every 40 ms.
 * **Most flagged rows mean nothing.** 1,188 rows in 17.5 hours have the flag, 1,169 of them without a step: at light load and idle the detector flags
   about every 20 s. Nothing answers under load 0.95, rising 1.0 ("Feedback Correction Minimum Load"); stock answers from 0.8. The car is at load 0.8 to 1.0

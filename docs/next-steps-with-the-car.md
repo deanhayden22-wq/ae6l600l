@@ -74,7 +74,7 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 * **Never edit 18 small undefined tables (644)**, `0x0AB6C4` to `0x0ABD10` as listed there: they are the torque self-test's own questions, and a change gives P0606 and a fuel cut.
 * **Airflow sensor code or plug off (646):** drive gently, no boost. The load worked out from pressure is 10 to 16 % too low in boost on this car.
 * **How to drive the test (991):** 3rd gear from 50 mph, steady 20 to 24 % pedal to about 60, lift, again. 2 to 4 s in the added timing zone each time; usual driving gives only 4 s an hour. More pedal leaves the zone.
-* **Look here first (987):** 37 to 66 % pedal at 2600 to 5000 rpm, 0.5 to 2 s after a press. It already takes 148 knock steps an hour there against 32 elsewhere under load, and 20.19g adds plate and timing at that moment. Most of that is the time after the press, not the pedal: steps bunch from 0.5 to 1 s after every press (1205), and whether that is knock or noise is open.
+* **Look here first (987):** 37 to 66 % pedal at 2600 to 5000 rpm, 0.5 to 2 s after a press. It already takes 148 knock steps an hour there against 32 elsewhere under load, and 20.19g adds plate and timing at that moment. Most of that is the time after the press, not the pedal: steps bunch from 0.5 to 1 s after every press (1205), and whether that is knock or noise is open; treat it as knock until a log says otherwise (1212).
 * **First log of 20.19g (980):** `python3 scripts/check_19g.py "logs/<day>"` says which file is in the car, whether each edit shows and whether the car answers as forecast.
 * **Scoring 20.19g (648):** `python scripts/score_log.py "logs/<day>"` now has a line for the added timing: minutes in the zone, minutes missing, knock.
 
