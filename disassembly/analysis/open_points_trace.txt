@@ -20,8 +20,8 @@ ALMOST NOTHING IN THE PROGRAM.  451 sentences name 484 addresses.
    10 are left: 6 functions and 1 cell of the lock code (left unread on purpose) and 3 chip registers.
 
 WHAT THE PROGRAM CAN STILL SETTLE
-  1. Edits with a SLOW effect.  Items 635 to 645 held cells, tables and numbers for 0.3 to 0.4 s.  What acts through delays, counts or learning was not seen.
-  2. The same during a start, at a pedal press and with a fault present.
+  1. Effects that need minutes (items 635 to 642 held values for 0.3 to 0.4 s, item 659 for 5 s).
+  2. Edits with a fault present.  A press, a start and a hot engine were done in items 644, 645 and 650.  (Corrected by item 1115.)
   3. Single flag bytes that choose a mode (item 904 left them out).
 
 WHAT ONLY THE CAR CAN SETTLE  (list of item 594, still valid)

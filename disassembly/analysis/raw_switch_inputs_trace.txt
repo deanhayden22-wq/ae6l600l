@@ -37,9 +37,9 @@ they read from the chip or from a received frame?
 
   3. THE CRUISE STALK IS A RESISTOR LADDER ON ONE WIRE.  0x00D0C0 turns the A/D word into one button bit [emulated L1]:
        level (share of full scale)   word [4484]   hold-controller byte    role there (item 153)
-       below 10 %                    1 + 16        [5FD6]                  its own input -> [5FCF]
+       below 10 %                    1 + 16        [5FD6]                  its own input -> [5FCF] = cancel (item 1115)
        10 .. 30 %                    2 + 16        [5FC2]                  SET
-       30 .. 50 %                    4 + 16        [5FD5]                  cancel ([5FD7])
+       30 .. 50 %                    4 + 16        [5FD5]                  not cancel: [5FD7], distance button (inferred; item 1115)
        50 .. 70 %                    8 + 16        [5FC3]                  RESUME
        70 .. 90 %                    16            only [5FD3]             no button, stalk connected (inferred)
        90 % and up                   0             none                    open wire (inferred): [5FD3] = 0 blocks the main switch

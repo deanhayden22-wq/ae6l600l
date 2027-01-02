@@ -9066,7 +9066,7 @@ three bins identical).
 * **Port D pins 0 to 4** are starter, brake, cruise main, clutch and neutral (names from item 216). The brake switch and the
   stop light switch therefore arrive by two separate routes: a chip pin and the external device.
 * **The stalk is a resistor ladder on A/D channel 27** (`[405A]`, register `0xFFFFF846`). `0x00D0C0`: 10 to 30 % of full scale = set,
-  30 to 50 % = cancel, 50 to 70 % = resume, below 10 % = its own input `[5FD6]`, 70 to 90 % = no button, 90 % and up = the
+  30 to 50 % = ~~cancel~~ another button (distance, inferred), 50 to 70 % = resume, below 10 % = **cancel** `[5FD6]` (corrected by item 1115), 70 to 90 % = no button, 90 % and up = the
   connected flag `[5FD3]` drops, which blocks the main switch.
 * **Filter:** a bit changes after two equal reads, so 4 to 8 ticks for a switch; the stalk is sampled every 16 ticks and takes
   up to 34.
@@ -9077,7 +9077,7 @@ three bins identical).
 Named 15 functions and 5 RAM cells (cluster `raw_switch_inputs`).
 
 Not established: the connector pins and the stalk voltages on this car — log `0xFFFF447C`, `0xFFFF4482`, `0xFFFF4484` and `0xFFFF405A`
-while pressing each button and pedal; port F pin 8; which button is the "below 10 %" one.
+while pressing each button and pedal; port F pin 8; which button is the "below 10 %" one (cancel, item 1115).
 
 ---
 
@@ -16468,6 +16468,19 @@ Trace: `disassembly/analysis/open_points_trace.txt`. Checks: `scripts/trace/open
 * **46 more** had only "written by ..." as label although a trace said what they are. Named now, among them `[3470]` (idle air learned once), `[5E96]` (gearbox message, 0 on this car), `[8584]` (torque request as pedal), `[9954]` (crank slowing for the misfire test).
 * **One text for the merge:** cells that the tandem line named tonight too (items 801 to 832) carry its name here.
 * **Left:** six functions and one cell of the lock code (unread on purpose) and three chip registers.
-* **The program can still settle:** edits with a slow effect, edits during a start, a pedal press or a fault, and single flag bytes that choose a mode (items 635 to 645 and 904 did not cover those).
+* **The program can still settle:** effects that need minutes, edits with a fault present, and single flag bytes that choose a mode. (A press, a start, a hot engine and 5 s of waiting were done in items 644, 645, 650 and 659; corrected the same night.)
 * **Only the car can settle:** the list in item 594 still holds.
 * **Limits:** sentences are found by their wording.
+
+---
+
+## 1115. The four lines of this night agree except in two places: boost does NOT get what ordinary cruise has learned (697 left out its condition), and the lowest step of the cruise stalk is cancel, not the one of 30 to 50 % — **CHECK OF THE NOTES; CORRECTS items 217 and 697; LABELS made the same in the lanes; ANSWERS plan row 914; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/lanes_compare_trace.txt`. Checks: `scripts/trace/lanes_compare.py`.
+
+* **Boost does not get what ordinary cruise learned.** Item 697 had driven its model 90 s at 43 g/s too. Without that, with a fuel that needs 6 % more: learned 4.5 % at 28 g/s, boost gets 0.0 and runs at 12.9 instead of 12.3.
+* **After a fill with another fuel:** about a minute of calm driving over 40 g/s (75 to 80 mph) before the first pull; AFL there must have moved. `docs/after-a-flash.md` says so now.
+* **The car is there** 2 minutes an hour with 20.19c, 6 with 20.19e, 9 with 20.19f, at most 31 s in one piece.
+* **Cruise stalk:** the lowest step (below 10 %) is cancel; 30 to 50 % is another button (distance, inferred). Item 217 had them the other way.
+* **All else agrees,** among it six findings on the newest 20.19g that two lines worked out separately.
+* **Labels:** 74 addresses had two texts; lane4 now has the tandem names. What to take in the merge is in the trace.
