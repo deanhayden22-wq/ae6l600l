@@ -16010,3 +16010,15 @@ Trace: `disassembly/analysis/airflow_curve_lean_step_trace.txt`. Checks: `script
 * **In the average** that bends the correction by 0.2 % under 6 g/s, 1.2 % at 6 to 8 g/s, and 0.5 to 0.7 % above.
 * **Filter for airflow curve work:** keep closed-loop rows whose front sensor (middle of 0.8 s) is over 14.2. Within 0.1 % of leaving the step out, and 70 to 92 % of the rows stay.
 * **No earlier edit has to be undone** for this.
+
+---
+
+## 935. The front oxygen sensor and the outside wideband agree within 0.1 to 0.2 AFR from 12 to 15 with no drift from May to December; the front sensor cannot read under 11.14 — **CAR LOGS; ANSWERS plan row 735; ADDS to items 906 and 925; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/front_sensor_wideband_trace.txt`. Checks: `scripts/trace/front_sensor_wideband.py` (4, all PASS).
+
+* **Level:** wideband +0.12 near 14.7, equal at 13 to 14.4, +0.1 to +0.2 at 12 to 13.
+* **Drift:** none; the months lie within 0.2 of each other.
+* **Floor:** the AFR column stops at 11.14. The wideband then reads 11.4 in the middle (10.8 to 12.0). At full pedal use `wbo2`.
+* **Delay:** the wideband is 160 ms later at 2 to 6 g/s, 80 at 6 to 12, 40 at 12 to 20, under one row above.
+* **No sign of an exhaust leak:** +0.14 at low flow.
