@@ -16827,7 +16827,7 @@ Trace: `disassembly/analysis/blind_time_after_press_trace.txt`. Checks: `scripts
 * **Right after it,** at load 1.0 and more: 15 steps a minute from 0.5 to 0.7 s, 6.8 to 1 s, 2.4 to 2 s, 1.6 later.
 * **More after a fuel cut:** 17 a minute, 27 after a cut of 1 s and more, 3 (two steps) without one.
 * **Item 987:** 11 events seen at 37 to 66 % pedal, 9.6 expected at the same seconds after the press and load. The pedal range is not special.
-* **Real knock or noise is open.** Log `0xFFFF8138`, `0xFFFF8148`, `0xFFFF8154` through some 20 lifts and presses.
+* **Real knock or noise is open.** One hour of mixed driving with `logs/logcfg.txt` as it is settles it (item 1209).
 
 ---
 
@@ -16850,3 +16850,15 @@ Trace: `disassembly/analysis/what_gets_into_flkc_trace.txt`. Checks: `scripts/tr
 * **After a press** to load 1.3 and more: FBKC steps in 71 of 2,497, FLKC in 5; since 20.18a 30 and 1 of 1,315.
 * **A step is seen** for 1.2 s at load 1.3 and more in the middle, 3 s at most; partly because the car moves to another cell.
 * **Cost:** FLKC under 0 in 3 to 6 % of the time in 20.19c to f, 0.02 to 0.04° on average.
+
+---
+
+## 1209. The standard logcfg.txt already logs what tells knock from noise after a pedal press; `scripts/knock_or_noise.py` reads the answer out of one hour of mixed driving — **TOOL, TRIED ON MADE-UP SIGNALS ONLY; ANSWERS plan row 1209; FOLLOWS item 1205; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/knock_or_noise_trace.txt`. Checks: `scripts/knock_or_noise.py` (5, all PASS with --test).
+
+* **No new channels:** KnkSig, KnkThr and KnkCnt1 to 4 are in `logs/logcfg.txt` since 2027-01-01; no log with them exists yet. Leave the SWAP block in.
+* **Run** `python3 scripts/knock_or_noise.py "logs/<folder>"`: threshold sunk = noise, signal louder = treat as knock.
+* **Needs** about an hour of mixed driving (100 presses at load 1.0 and more).
+* **Tried** on four made-up signals and one short drive, all told right; never on a real one.
+* **`check_19g.py` and `check_car.py`** read the new column order.

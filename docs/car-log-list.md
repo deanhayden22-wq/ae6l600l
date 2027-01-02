@@ -216,6 +216,7 @@ Fifteen minutes, warm. 14 bytes.
 | One full-pedal pull with both wastegate duty tables at 0 | What pressure does the wastegate spring hold? No map goes below it | 530 |
 | A full pull in air under 45 F | Does the smaller duty limit cost spool? | 511 |
 | A normal summer drive with the car as it is | Is the light load tilt the season or a change to the car? | 528 |
+| An hour of mixed driving with lifts and presses, `logcfg.txt` as it is | Is the knock in the first second after a pedal press real? `python3 scripts/knock_or_noise.py "logs/<folder>"` says it | 1209 |
 
 ## Parked reads
 

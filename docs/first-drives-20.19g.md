@@ -25,6 +25,12 @@ python3 scripts/check_19g.py "logs/<folder>"
 
 It says which file is in the car, whether each edit shows, and how often it knocks where the new throttle acts.
 
+```bash
+python3 scripts/knock_or_noise.py "logs/<folder>"
+```
+
+It says whether knock in the first second after a press is real or a threshold that sank in the fuel cut (item 1209). It needs about an hour of mixed driving with `logs/logcfg.txt` as it is.
+
 ## What to put back, and when
 
 Put back **one** edit at a time, as a new rev with a new name. They share no byte (checked), so each can go alone.
