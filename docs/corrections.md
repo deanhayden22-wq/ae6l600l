@@ -15647,3 +15647,13 @@ Trace: `disassembly/analysis/tables_of_the_knock_control_trace.txt`. Script: `sc
 * **Untouched 20.19e, one knock and then five:** at 4400 rpm and load 1.8 FLKC −4.05 and IAM 0.75; at 3500 rpm and load 1.2 FBKC −7.0.
 * **Careful with "Fine Correction Range (Load)":** lowered a little, a knock at load 1.2 goes to FLKC (kept) instead of FBKC (gone after a while).
 * **Not tried:** recovery over minutes, and the knock signal itself.
+
+---
+
+## 666. 1st and 5th gear use the same tables; only "Speed Limiting B (Throttle)" and the rev limit act at the limits — **ANSWERS plan row 470; CONFIRMS item 240; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/tables_by_gear_and_limit_trace.txt`. Script: `scripts/trace/emu_what_tables_move_more.py gear1`, `gear5`, `revlimit`, `topspeed`.
+
+* **Top speed:** between 141.6 and 142.8 mph the throttle plate goes from 96 to 34 %. The table is "Speed Limiting **B** (Throttle)" `0x0F8960`; "A" does nothing.
+* **Rev limit:** "Rev Limit (Fuel Cut)" and "Rev Limit On" are one number with two names.
+* **Gears:** no table acts in 1st only or in 5th only at high load.

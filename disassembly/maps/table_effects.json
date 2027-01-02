@@ -1103,6 +1103,506 @@
 },
 "tried": 621
 },
+"gear1": {
+"moved": {
+"Base Timing Primary Non-Cruise": {
+"-10%": {
+"timing": -5.27
+}
+},
+"Base Timing Reference Non-Cruise (AVCS related)": {
+"-10%": {
+"timing": -5.27
+}
+},
+"Engine Load Compensation Non-Cruise (MP)": {
+"+10%": {
+"load": 0.12,
+"pulse us": 825.5,
+"timing": -0.88
+},
+"-10%": {
+"load": -0.12,
+"pulse us": -847.0,
+"timing": 0.86
+}
+},
+"Initial Wastegate Duty_": {
+"-10%": {
+"duty": -8.0
+}
+},
+"Initial/Max Wastegate Duty Compensation (Atm. Pressure)": {
+"+10%": {
+"duty": 7.5
+},
+"-10%": {
+"duty": -8.7
+}
+},
+"Initial/Max Wastegate Duty Compensation (ECT)": {
+"+10%": {
+"duty": 6.09
+},
+"-10%": {
+"duty": -6.99
+}
+},
+"Initial/Max Wastegate Duty Compensation (IAT)": {
+"+10%": {
+"duty": 6.09
+},
+"-10%": {
+"duty": -6.99
+}
+},
+"Injector Flow Scaling": {
+"+10%": {
+"pulse us": 1317.75
+},
+"-10%": {
+"pulse us": -1318.0
+}
+},
+"Intake Cam Advance Angle Non-Cruise (AVCS)": {
+"+10%": {
+"cam target": 3.0
+},
+"-10%": {
+"cam target": -3.0
+}
+},
+"Intake Temp Sensor Scaling": {
+"+10%": {
+"timing": -0.84
+},
+"-10%": {
+"timing": 1.07
+}
+},
+"Knock Correction Advance Max Non-Cruise": {
+"+10%": {
+"timing": 1.05
+},
+"-10%": {
+"timing": -1.05
+}
+},
+"MAF Compensation (IAT)": {
+"+10%": {
+"load": 0.1,
+"pulse us": 715.0,
+"timing": -0.77
+},
+"-10%": {
+"load": -0.1,
+"pulse us": -731.75,
+"timing": 0.76
+}
+},
+"MAF Sensor Scaling": {
+"+10%": {
+"load": 0.57,
+"mixture factor": 0.03,
+"pulse us": 4120.25,
+"timing": -3.01
+},
+"-10%": {
+"cam target": -0.91,
+"load": -0.57,
+"mixture factor": -0.05,
+"pulse us": -4149.0,
+"timing": 2.87
+}
+},
+"Manifold Pressure Sensor Scaling_": {
+"+10%": {
+"duty": -7.54,
+"mixture factor": 0.23,
+"pulse us": 2184.75
+},
+"-10%": {
+"mixture factor": -0.23,
+"pulse us": -2179.0
+}
+},
+"Max Wastegate Duty_": {
+"-10%": {
+"duty": -8.58
+}
+},
+"Per Injector Pulse Width Compensation A": {
+"+10%": {
+"pulse us": 1512.25
+},
+"-10%": {
+"pulse us": -1512.25
+}
+},
+"Primary Open Loop Fueling (KCA Alternate Mode)": {
+"+10%": {
+"mixture factor": 0.04,
+"pulse us": 366.0
+},
+"-10%": {
+"mixture factor": -0.04,
+"pulse us": -366.25
+}
+},
+"Primary Open Loop Fueling Compensation (ECT)": {
+"+10%": {
+"mixture factor": 0.03,
+"pulse us": 240.0
+},
+"-10%": {
+"mixture factor": -0.03,
+"pulse us": -240.25
+}
+},
+"Primary Open Loop Fueling Compensation (Timing Compensation)_": {
+"+10%": {
+"mixture factor": 0.02,
+"pulse us": 146.25
+}
+},
+"Requested Torque (Accelerator Pedal) SI-DRIVE Sport": {
+"+10%": {
+"torque request": 38.28
+},
+"-10%": {
+"duty": -7.5,
+"torque request": -38.28
+}
+},
+"TD Integral Cumulative Range (WGDC Correction)": {
+"-10%": {
+"duty": -4.0
+}
+},
+"TD Proportional Compensation (IAT)": {
+"-10%": {
+"duty": -1.35
+}
+},
+"Target Boost Compensation (Atm. Pressure)_": {
+"+10%": {
+"boost target mm": 171.74
+},
+"-10%": {
+"boost target mm": -171.74,
+"duty": -4.79
+}
+},
+"Target Boost Compensation (ECT)": {
+"+10%": {
+"boost target mm": 171.74
+},
+"-10%": {
+"boost target mm": -171.74,
+"duty": -4.79
+}
+},
+"Target Boost Compensation (IAT)_": {
+"+10%": {
+"boost target mm": 169.1
+},
+"-10%": {
+"boost target mm": -169.1,
+"duty": -4.68
+}
+},
+"Target Boost_": {
+"+10%": {
+"boost target mm": 170.0
+},
+"-10%": {
+"boost target mm": -170.0,
+"duty": -4.72
+}
+},
+"Timing Compensation A (IAT)": {
+"+10%": {
+"timing": 4.57
+},
+"-10%": {
+"timing": -4.57
+}
+},
+"Timing Compensation Imm. Non-Cruise B (ECT)": {
+"+10%": {
+"timing": 5.62
+},
+"-10%": {
+"timing": -5.62
+}
+},
+"Timing Compensation Per Cylinder A": {
+"+10%": {
+"timing": 4.57
+},
+"-10%": {
+"timing": -4.57
+}
+},
+"Turbo Dynamics Integral Positive": {
+"-10%": {
+"duty": -46.63
+}
+},
+"Turbo Dynamics Proportional": {
+"-10%": {
+"duty": -6.61
+}
+}
+},
+"tried": 621
+},
+"gear5": {
+"moved": {
+"Base Timing Primary Non-Cruise": {
+"-10%": {
+"timing": -5.27
+}
+},
+"Base Timing Reference Non-Cruise (AVCS related)": {
+"-10%": {
+"timing": -5.27
+}
+},
+"Engine Load Compensation Non-Cruise (MP)": {
+"+10%": {
+"load": 0.12,
+"mixture factor": 0.01,
+"pulse us": 933.75,
+"timing": -0.88
+},
+"-10%": {
+"load": -0.12,
+"pulse us": -830.0,
+"timing": 0.88
+}
+},
+"Initial/Max Wastegate Duty Compensation (Atm. Pressure)": {
+"-10%": {
+"duty": -8.65
+}
+},
+"Initial/Max Wastegate Duty Compensation (ECT)": {
+"+10%": {
+"duty": 7.03
+},
+"-10%": {
+"duty": -7.03
+}
+},
+"Initial/Max Wastegate Duty Compensation (IAT)": {
+"+10%": {
+"duty": 7.03
+},
+"-10%": {
+"duty": -7.03
+}
+},
+"Injector Flow Scaling": {
+"+10%": {
+"pulse us": 1419.0
+},
+"-10%": {
+"pulse us": -1301.5
+}
+},
+"Intake Cam Advance Angle Non-Cruise (AVCS)": {
+"+10%": {
+"cam target": 3.0
+},
+"-10%": {
+"cam target": -3.0
+}
+},
+"Intake Temp Sensor Scaling": {
+"+10%": {
+"timing": -0.84
+},
+"-10%": {
+"timing": 1.07
+}
+},
+"Knock Correction Advance Max Non-Cruise": {
+"+10%": {
+"timing": 1.05
+},
+"-10%": {
+"timing": -1.05
+}
+},
+"MAF Compensation (IAT)": {
+"+10%": {
+"load": 0.1,
+"pulse us": 803.25,
+"timing": -0.77
+},
+"-10%": {
+"load": -0.1,
+"pulse us": -723.0,
+"timing": 0.77
+}
+},
+"MAF Sensor Scaling": {
+"+10%": {
+"load": 0.66,
+"mixture factor": 0.05,
+"pulse us": 5032.75,
+"timing": -3.66
+},
+"-10%": {
+"cam target": -8.05,
+"load": -0.66,
+"mixture factor": -0.05,
+"pulse us": -4604.5,
+"timing": 3.34
+}
+},
+"Manifold Pressure Sensor Scaling_": {
+"+10%": {
+"duty": -4.65,
+"mixture factor": 0.23,
+"pulse us": 2303.25
+},
+"-10%": {
+"mixture factor": -0.23,
+"pulse us": -2178.75
+}
+},
+"Max Wastegate Duty_": {
+"+10%": {
+"duty": 3.17
+},
+"-10%": {
+"duty": -9.0
+}
+},
+"Per Injector Pulse Width Compensation A": {
+"+10%": {
+"pulse us": 1493.75
+},
+"-10%": {
+"pulse us": -1493.75
+}
+},
+"Primary Open Loop Fueling (KCA Alternate Mode)": {
+"+10%": {
+"mixture factor": 0.04,
+"pulse us": 370.5
+},
+"-10%": {
+"mixture factor": -0.04,
+"pulse us": -366.0
+}
+},
+"Primary Open Loop Fueling Compensation (ECT)": {
+"+10%": {
+"mixture factor": 0.02,
+"pulse us": 224.0
+},
+"-10%": {
+"mixture factor": -0.02,
+"pulse us": -224.0
+}
+},
+"Primary Open Loop Fueling Compensation (Timing Compensation)_": {
+"+10%": {
+"mixture factor": 0.02,
+"pulse us": 146.5
+}
+},
+"Requested Torque (Accelerator Pedal) SI-DRIVE Sport": {
+"-10%": {
+"torque request": -12.48
+}
+},
+"Requested Torque Base (RPM)": {
+"+10%": {
+"plate": -40.85
+}
+},
+"Requested Torque Limit A (Per Gear/Engine Speed)": {
+"+10%": {
+"duty": 3.26,
+"torque request": 25.8
+},
+"-10%": {
+"plate": -50.42,
+"torque request": -50.0
+}
+},
+"Target Boost Compensation (Atm. Pressure)_": {
+"+10%": {
+"boost target mm": 171.74
+},
+"-10%": {
+"boost target mm": -171.74,
+"duty": -2.19
+}
+},
+"Target Boost Compensation (ECT)": {
+"+10%": {
+"boost target mm": 171.74
+},
+"-10%": {
+"boost target mm": -171.74,
+"duty": -2.19
+}
+},
+"Target Boost Compensation (IAT)_": {
+"+10%": {
+"boost target mm": 169.1
+},
+"-10%": {
+"boost target mm": -169.1,
+"duty": -2.09
+}
+},
+"Target Boost_": {
+"+10%": {
+"boost target mm": 170.0
+},
+"-10%": {
+"boost target mm": -170.0,
+"duty": -2.13
+}
+},
+"Timing Compensation A (IAT)": {
+"+10%": {
+"timing": 4.57
+},
+"-10%": {
+"timing": -4.57
+}
+},
+"Timing Compensation Imm. Non-Cruise B (ECT)": {
+"+10%": {
+"timing": 5.62
+},
+"-10%": {
+"timing": -5.62
+}
+},
+"Timing Compensation Per Cylinder A": {
+"+10%": {
+"timing": 4.57
+},
+"-10%": {
+"timing": -4.57
+}
+},
+"Turbo Dynamics Proportional": {
+"-10%": {
+"duty": -3.44
+}
+}
+},
+"tried": 621
+},
 "hot": {
 "moved": {
 "Base Timing Primary Non-Cruise": {
@@ -3336,6 +3836,331 @@
 },
 "tried": 621
 },
+"revlimit": {
+"moved": {
+"Base Timing Primary Non-Cruise": {
+"-10%": {
+"timing": -5.27
+}
+},
+"Base Timing Reference Non-Cruise (AVCS related)": {
+"-10%": {
+"timing": -5.27
+}
+},
+"Engine Load Compensation Non-Cruise (MP)": {
+"+10%": {
+"load": 0.09,
+"pulse us": 695.5
+},
+"-10%": {
+"load": -0.09
+}
+},
+"Idle Airflow Min Target Decel Adder (RPM x ECT)": {
+"+10%": {
+"plate": 0.67
+},
+"-10%": {
+"plate": -0.67
+}
+},
+"Initial Wastegate Duty_": {
+"+10%": {
+"duty": 8.0
+},
+"-10%": {
+"duty": -8.0
+}
+},
+"Initial/Max Wastegate Duty Compensation (Atm. Pressure)": {
+"+10%": {
+"duty": 4.02
+},
+"-10%": {
+"duty": -3.75
+}
+},
+"Initial/Max Wastegate Duty Compensation (ECT)": {
+"+10%": {
+"duty": 3.31
+},
+"-10%": {
+"duty": -3.05
+}
+},
+"Initial/Max Wastegate Duty Compensation (IAT)": {
+"+10%": {
+"duty": 3.31
+},
+"-10%": {
+"duty": -3.05
+}
+},
+"Injector Flow Scaling": {
+"+10%": {
+"pulse us": 1148.75
+}
+},
+"Intake Cam Advance Angle Non-Cruise (AVCS)": {
+"+10%": {
+"cam target": 3.0
+},
+"-10%": {
+"cam target": -3.0
+}
+},
+"Intake Temp Sensor Scaling": {
+"+10%": {
+"timing": -0.84
+},
+"-10%": {
+"timing": 1.07
+}
+},
+"Knock Correction Advance Max Non-Cruise": {
+"+10%": {
+"timing": 1.05
+},
+"-10%": {
+"timing": -1.05
+}
+},
+"MAF Compensation (IAT)": {
+"+10%": {
+"load": 0.08,
+"pulse us": 607.5
+},
+"-10%": {
+"load": -0.08
+}
+},
+"MAF Sensor Scaling": {
+"+10%": {
+"load": 0.4,
+"pulse us": 2745.25,
+"timing": -1.22
+},
+"-10%": {
+"load": -0.4,
+"mixture factor": -0.03,
+"timing": 1.17
+}
+},
+"Manifold Pressure Sensor Scaling_": {
+"+10%": {
+"duty": -1.62,
+"mixture factor": 0.22,
+"pulse us": 1739.5,
+"tip-in pulse": -100.34
+},
+"-10%": {
+"mixture factor": -0.22
+}
+},
+"Max Wastegate Duty_": {
+"-10%": {
+"duty": -1.62
+}
+},
+"Minimum Tip-in Enrichment Activation (Throttle)": {
+"+10%": {
+"tip-in pulse": 5.75
+}
+},
+"Per Injector Pulse Width Compensation A": {
+"+10%": {
+"pulse us": 1246.5
+}
+},
+"Primary Open Loop Fueling (KCA Alternate Mode)": {
+"+10%": {
+"mixture factor": 0.04,
+"pulse us": 322.0
+},
+"-10%": {
+"mixture factor": -0.04
+}
+},
+"Primary Open Loop Fueling Compensation (ECT)": {
+"+10%": {
+"mixture factor": 0.03,
+"pulse us": 245.75
+},
+"-10%": {
+"mixture factor": -0.03
+}
+},
+"Primary Open Loop Fueling Compensation (Timing Compensation)_": {
+"+10%": {
+"mixture factor": 0.02,
+"pulse us": 128.5
+}
+},
+"Requested Torque (Accelerator Pedal) SI-DRIVE Sport": {
+"+10%": {
+"boost target mm": 85.77,
+"plate": 6.91,
+"tip-in pulse": 467.69,
+"torque request": 38.28
+},
+"-10%": {
+"boost target mm": -69.05,
+"duty": -1.62,
+"plate": -4.8,
+"tip-in pulse": -844.69,
+"torque request": -38.28
+}
+},
+"Requested Torque Base (RPM)": {
+"+10%": {
+"plate": -2.77
+},
+"-10%": {
+"plate": 4.41,
+"tip-in pulse": 212.57
+}
+},
+"Rev Limit (Fuel Cut)": {
+"+10%": {
+"pulse us": 10874.5
+}
+},
+"Rev Limit On": {
+"+10%": {
+"pulse us": 10874.5
+}
+},
+"TD Integral Cumulative Range (WGDC Correction)": {
+"-10%": {
+"duty": -1.62
+}
+},
+"TD Proportional Compensation (IAT)": {
+"-10%": {
+"duty": -1.38
+}
+},
+"Target Boost Compensation (Atm. Pressure)_": {
+"+10%": {
+"boost target mm": 156.0
+},
+"-10%": {
+"boost target mm": -82.37,
+"duty": -1.62,
+"tip-in pulse": -48.38
+}
+},
+"Target Boost Compensation (ECT)": {
+"+10%": {
+"boost target mm": 156.0
+},
+"-10%": {
+"boost target mm": -82.37,
+"duty": -1.62,
+"tip-in pulse": -48.38
+}
+},
+"Target Boost Compensation (IAT)_": {
+"+10%": {
+"boost target mm": 153.6
+},
+"-10%": {
+"boost target mm": -81.1,
+"duty": -1.62,
+"tip-in pulse": -46.73
+}
+},
+"Target Boost_": {
+"+10%": {
+"boost target mm": 170.0
+},
+"-10%": {
+"boost target mm": -170.0,
+"duty": -1.62,
+"tip-in pulse": -57.98
+}
+},
+"Target Throttle Plate Position Non-Cruise (Requested Torque Ratio)": {
+"+10%": {
+"plate": 8.6,
+"tip-in pulse": 859.03
+},
+"-10%": {
+"plate": -8.6
+}
+},
+"Throttle Tip-in Enrichment B": {
+"+10%": {
+"tip-in pulse": 318.75
+},
+"-10%": {
+"tip-in pulse": -318.75
+}
+},
+"Timing Compensation A (IAT)": {
+"+10%": {
+"timing": 4.57
+},
+"-10%": {
+"timing": -4.57
+}
+},
+"Timing Compensation Imm. Non-Cruise B (ECT)": {
+"+10%": {
+"timing": 5.62
+},
+"-10%": {
+"timing": -5.62
+}
+},
+"Timing Compensation Per Cylinder A": {
+"+10%": {
+"timing": 4.57
+},
+"-10%": {
+"timing": -4.57
+}
+},
+"Tip-in Enrichment Compensation (Boost Error)": {
+"+10%": {
+"tip-in pulse": 85.79
+},
+"-10%": {
+"tip-in pulse": -85.79
+}
+},
+"Tip-in Enrichment Compensation (RPM)": {
+"-10%": {
+"tip-in pulse": -86.12
+}
+},
+"Tip-in Enrichment Compensation C (ECT)": {
+"+10%": {
+"tip-in pulse": 295.72
+},
+"-10%": {
+"tip-in pulse": -295.72
+}
+},
+"Tip-in Enrichment Disable Applied Counter Threshold B (ECT)": {
+"+10%": {
+"tip-in pulse": 1.84
+}
+},
+"Turbo Dynamics Integral Positive": {
+"-10%": {
+"duty": -1.62
+}
+},
+"Turbo Dynamics Proportional": {
+"-10%": {
+"duty": -1.62
+}
+}
+},
+"tried": 621
+},
 "start": {
 "moved": {
 "Base Timing Idle A (Neutral)": {
@@ -3496,6 +4321,304 @@
 },
 "-10%": {
 "timing": -5.62
+}
+}
+},
+"tried": 621
+},
+"topspeed": {
+"moved": {
+"Base Timing Primary Non-Cruise": {
+"-10%": {
+"timing": -5.27
+}
+},
+"Base Timing Reference Non-Cruise (AVCS related)": {
+"-10%": {
+"timing": -5.27
+}
+},
+"Engine Load Compensation Non-Cruise (MP)": {
+"+10%": {
+"load": 0.11,
+"pulse us": 668.0,
+"timing": -0.44
+},
+"-10%": {
+"load": -0.11,
+"pulse us": -708.75,
+"timing": 0.32
+}
+},
+"Idle Airflow Min Target Decel Adder (RPM x ECT)": {
+"+10%": {
+"plate": 0.67
+},
+"-10%": {
+"plate": -0.67
+}
+},
+"Initial Wastegate Duty_": {
+"+10%": {
+"duty": 8.0
+},
+"-10%": {
+"duty": -8.0
+}
+},
+"Initial/Max Wastegate Duty Compensation (Atm. Pressure)": {
+"+10%": {
+"duty": 8.75
+},
+"-10%": {
+"duty": -5.02
+}
+},
+"Initial/Max Wastegate Duty Compensation (ECT)": {
+"+10%": {
+"duty": 7.11
+},
+"-10%": {
+"duty": -5.02
+}
+},
+"Initial/Max Wastegate Duty Compensation (IAT)": {
+"+10%": {
+"duty": 7.11
+},
+"-10%": {
+"duty": -5.02
+}
+},
+"Injector Flow Scaling": {
+"+10%": {
+"pulse us": 1120.0
+},
+"-10%": {
+"pulse us": -1198.0
+}
+},
+"Intake Cam Advance Angle Non-Cruise (AVCS)": {
+"+10%": {
+"cam target": 3.0
+},
+"-10%": {
+"cam target": -3.0
+}
+},
+"Intake Temp Sensor Scaling": {
+"+10%": {
+"timing": -0.84
+},
+"-10%": {
+"timing": 1.07
+}
+},
+"Knock Correction Advance Max Non-Cruise": {
+"+10%": {
+"timing": 1.05
+},
+"-10%": {
+"timing": -1.05
+}
+},
+"MAF Compensation (IAT)": {
+"+10%": {
+"load": 0.09,
+"pulse us": 582.25,
+"timing": -0.37
+},
+"-10%": {
+"load": -0.09,
+"pulse us": -610.75
+}
+},
+"MAF Sensor Scaling": {
+"+10%": {
+"load": 0.46,
+"pulse us": 2905.0,
+"timing": -1.72
+},
+"-10%": {
+"load": -0.46,
+"mixture factor": -0.03,
+"pulse us": -3363.75,
+"timing": 1.48
+}
+},
+"Manifold Pressure Sensor Scaling_": {
+"+10%": {
+"duty": -3.5,
+"mixture factor": 0.2,
+"pulse us": 1622.0
+},
+"-10%": {
+"mixture factor": -0.22,
+"pulse us": -1865.5
+}
+},
+"Max Wastegate Duty_": {
+"+10%": {
+"duty": 1.77
+},
+"-10%": {
+"duty": -5.02
+}
+},
+"Per Injector Pulse Width Compensation A": {
+"+10%": {
+"pulse us": 1400.0
+},
+"-10%": {
+"pulse us": -1374.75
+}
+},
+"Primary Open Loop Fueling (KCA Alternate Mode)": {
+"+10%": {
+"mixture factor": 0.04,
+"pulse us": 316.75
+},
+"-10%": {
+"mixture factor": -0.04,
+"pulse us": -329.25
+}
+},
+"Primary Open Loop Fueling Compensation (ECT)": {
+"+10%": {
+"mixture factor": 0.03,
+"pulse us": 245.75
+},
+"-10%": {
+"mixture factor": -0.03,
+"pulse us": -252.75
+}
+},
+"Primary Open Loop Fueling Compensation (Timing Compensation)_": {
+"+10%": {
+"mixture factor": 0.02,
+"pulse us": 132.75
+}
+},
+"Requested Torque (Accelerator Pedal) SI-DRIVE Sport": {
+"+10%": {
+"boost target mm": 396.48,
+"plate": 2.31,
+"torque request": 38.28
+},
+"-10%": {
+"boost target mm": -33.85,
+"plate": -2.19,
+"torque request": -38.28
+}
+},
+"Requested Torque Base (RPM)": {
+"+10%": {
+"plate": -0.58
+},
+"-10%": {
+"plate": 0.81
+}
+},
+"Requested Torque Limit A (Per Gear/Engine Speed)": {
+"+10%": {
+"torque request": 10.0
+}
+},
+"Rev Limit (Fuel Cut)": {
+"-10%": {
+"pulse us": -11979.75
+}
+},
+"Rev Limit On": {
+"-10%": {
+"pulse us": -11979.75
+}
+},
+"Speed Limiting B (Throttle) SI-DRIVE Sport/Sport Sharp": {
+"+10%": {
+"boost target mm": 707.88,
+"duty": 11.42,
+"plate": 62.65,
+"torque request": 247.26
+},
+"-10%": {
+"duty": 1.3
+}
+},
+"TD Integral Cumulative Range (WGDC Correction)": {
+"-10%": {
+"duty": -1.61
+}
+},
+"Target Boost Compensation (Atm. Pressure)_": {
+"+10%": {
+"boost target mm": 169.59
+}
+},
+"Target Boost Compensation (ECT)": {
+"-10%": {
+"boost target mm": -85.81,
+"duty": -2.18
+}
+},
+"Target Boost Compensation (IAT)_": {
+"+10%": {
+"boost target mm": 166.95
+},
+"-10%": {
+"boost target mm": -84.49,
+"duty": -2.07
+}
+},
+"Target Boost_": {
+"+10%": {
+"boost target mm": 170.0
+},
+"-10%": {
+"boost target mm": -170.0,
+"duty": -2.84
+}
+},
+"Target Throttle Plate Position Non-Cruise (Requested Torque Ratio)": {
+"+10%": {
+"plate": 8.6
+},
+"-10%": {
+"plate": -8.6
+}
+},
+"Timing Compensation A (IAT)": {
+"+10%": {
+"timing": 4.57
+},
+"-10%": {
+"timing": -4.57
+}
+},
+"Timing Compensation Imm. Non-Cruise B (ECT)": {
+"+10%": {
+"timing": 5.62
+},
+"-10%": {
+"timing": -5.61
+}
+},
+"Timing Compensation Per Cylinder A": {
+"+10%": {
+"timing": 4.57
+},
+"-10%": {
+"timing": -4.57
+}
+},
+"Turbo Dynamics Integral Positive": {
+"-10%": {
+"duty": -1.61
+}
+},
+"Turbo Dynamics Proportional": {
+"-10%": {
+"duty": -4.84
 }
 }
 },
