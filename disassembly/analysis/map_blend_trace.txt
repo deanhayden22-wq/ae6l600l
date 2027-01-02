@@ -18,7 +18,7 @@ cannot be felt through them. In stock timing moves by up to 17 degrees, in steps
 ====================================================================================================================
 METHOD
 ====================================================================================================================
-40 steady points per file (1400 to 5400 rpm, load 0.3 to 1.6 and 2.2), weight [90A8] held at 0, 0.1 .. 1, every weight from the same moment of the run.
+48 steady points per file (8 speeds from 1400 to 5400 rpm, 6 loads from 0.3 to 2.2), weight [90A8] held at 0, 0.1 .. 1, every weight from the same moment of the run.
 Then a real change-over in 5th gear with a little more pedal.
 
 ====================================================================================================================

@@ -179,8 +179,10 @@ OBSERVED
 ====================================================================================================================
 READING IT
 ====================================================================================================================
-- OBSERVED, 20.19e to 20.19g: timing up to +1.1 degrees near 4200 to 4600 rpm and load 1.7, as item 621 found another way.
-- OBSERVED: the airflow curve makes injector time 1 to 4 % shorter in part load and boost. Nothing moves at idle, in a start, or at the rev limit.
+- OBSERVED, 20.19e to 20.19g: timing up to +1.2 degrees near 4200 to 4600 rpm and load 1.7, as item 621 found another way.
+- OBSERVED: the airflow curve makes injector time shorter at most points in part load and boost, by up to 0.74 ms. It is up to 0.2 ms longer at some points under 2600 rpm and at load 0.7.
+- OBSERVED: the fuel edit leans 3400 to 4600 rpm at load 0.9 to 1.3: mixture factor down by 0.02 to 0.10.
+- OBSERVED: nothing moves at idle, in a start, or at the rev limit.
 - OBSERVED: the timing edit never shows table by table, because Primary and Reference must change together (item 127). Read the line for all edits.
 
 ====================================================================================================================

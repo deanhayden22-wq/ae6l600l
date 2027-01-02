@@ -15695,12 +15695,12 @@ Trace: `disassembly/analysis/which_table_for_which_effect_trace.txt`. Script: `s
 
 ---
 
-## 670. The emulation holds 24 cells still; apart from the cranking flag of item 661 none was found to hide anything — **ANSWERS plan row 475; FOLLOWS item 661; 2027-01-01; SINGLE READER; EMULATION**
+## 670. The emulation holds 25 cells still; apart from the cranking flag of item 661 none was found to hide anything — **ANSWERS plan row 475; FOLLOWS item 661; 2027-01-01; SINGLE READER; EMULATION**
 
 Trace: `disassembly/analysis/held_cells_trace.txt`. Script: `scripts/trace/emu_held_cells.py`.
 
 * **No effect when let go:** 13 cells, among them gear, coolant and the cranking flag outside a start.
-* **Needed:** ignition, anti-theft, test connector, clutch, neutral, steering pump, outside pressure and pin `[65A2]`. They are wires and sensors the emulation does not have; each is held at the value of a healthy car.
+* **Needed:** ignition, anti-theft, test connector, clutch, neutral, steering pump, outside pressure and pin `[65A2]`; in a few situations also the learned cam position, intake air and the network fault flag. They are wires and sensors the emulation does not have; each is held at the value of a healthy car.
 * **Limit:** tested after the warm-up only.
 
 ---
@@ -15758,6 +15758,6 @@ python3 scripts/compare_on_engine.py 20.19e 20.19g
 python3 scripts/compare_on_engine.py 20.19e path/to/new.bin steady press
 ```
 
-* **Tried on 20.19e to 20.19g:** timing up to +1.1° at 4200 to 4600 rpm and load 1.7; injector time 1 to 4 % shorter in part load and boost; nothing at idle or in a start.
+* **Tried on 20.19e to 20.19g:** timing up to +1.2° at 4200 to 4600 rpm and load 1.7; leaner (mixture factor −0.02 to −0.10) at 3400 to 4600 rpm and load 0.9 to 1.3; injector time up to 0.74 ms shorter in boost; nothing at idle or in a start.
 * **Read the line for all edits first.** Base timing shows nothing table by table, because its two maps must change together (item 127).
 * **Not a safety check.** `check_tune.py` and the checksum check stay as they are.

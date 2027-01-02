@@ -62,6 +62,7 @@ READING IT
 - OBSERVED, harmless: [415C] [5FC0] [6350] [6354] [4144] [65AD] [65B4] [65F6] [6810] [689C] [726C] [8E98] [9704].
 - OBSERVED, needed: ignition on [65A9] [65BD], anti-theft cut [7CF4] = 0, test connector [65C1] = 0, clutch [65D0], neutral [65C0], steering pump [65BF]. Let go, they take the value of an unconnected wire.
 - OBSERVED, needed: pin [65A2] = 0. With 1 the fuel stops.
+- OBSERVED: three more move something when let go, in few situations: learned cam rest position [36E8], intake air [6364] (held at 65 C on purpose), network fault flag [971C].
 - OBSERVED: outside pressure [6898] let go falls to 400 mmHg, because its sensor (the air pump's, item 245) is not fed.
 - OBSERVED: of the unfed converter channels only two matter: 0x4050 near 0 in the lift, and the knock sensor 0x4062 in the full pull.
 

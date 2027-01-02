@@ -39,7 +39,7 @@ READING IT
 - OBSERVED: all ten open loop fuel cells 20.19g changes against 20.19e were used for 14 seconds to 41 minutes.
 - OBSERVED: the 14 points of the airflow curve it changes: 14 seconds (3.52 V) to 55 minutes (2.55 V).
 - OBSERVED: nothing was ever read above 4.3 V on the airflow curve.
-- The 74 seconds in the changed timing cells agree with item 622, which counted every row the edit reaches: 93 seconds.
+- The changed timing cells add up to about 70 seconds. That agrees with item 622, which counted every row the edit reaches: 93 seconds.
 
 ====================================================================================================================
 LIMITS
