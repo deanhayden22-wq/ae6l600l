@@ -1007,8 +1007,7 @@ LISTING
 ;   pool 0x015268: .long 0x000C14BC  CAL
 
 ==== 0x015672 ====
-CONTRACT   [5DD9]: engine speed under the fuel-cut resume speed plus a band (sent in 0x411; "above" here before was wrong, item 807).
-CONTRACT   [5DD9]: engine speed BELOW the fuel-cut resume range (sent in 0x411; item 1166).
+CONTRACT   [5DD9]: engine speed BELOW the fuel-cut resume range (sent in 0x411; items 807 and 1166).
 LISTING
 ; function 0x015672..0x0156CE  46 instructions  rom AE5L600L 20g rev 20.19c.bin
 015672: 2FE6  mov.l r14,@-r15

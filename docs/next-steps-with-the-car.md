@@ -1,7 +1,6 @@
 # The next steps with the car, one page
 
-> **20.19g (2027-01-01) is not in this page.** It is 20.19f plus the airflow curve, the cam half of the plan and up to 1.05 degrees MORE base timing at 4000 to 5200 rpm, load 1.44 to 1.9, half the tip-in timing pull, 2 to 6 points more throttle plate at 2400 to 3200 rpm from 40 to 75 % pedal, radiator fans about 5 °F earlier, 7 % instead of 15 % extra fuel after a fuel cut, and 2 to 7 points more throttle at 37 to 64 % pedal from 2800 to 4800 rpm.
-> **20.19g (built 2027-01-01, not flashed) has its own section below,** "What the program says about 20.19g". Sections 1 to 4 were written for 20.19f. 20.19g is 20.19f plus the airflow curve, the cam half of the plan and up to 1.05 degrees MORE base timing at 4000 to 5200 rpm, load 1.44 to 1.9.
+> **20.19g (built 2027-01-01, flashed and driven) has its own section below,** "What the program says about 20.19g". Sections 1 to 4 were written for 20.19f. It is 20.19f plus the airflow curve, the cam half of the plan and up to 1.05 degrees MORE base timing at 4000 to 5200 rpm, load 1.44 to 1.9, half the tip-in timing pull, 2 to 6 points more throttle plate at 2400 to 3200 rpm from 40 to 75 % pedal, radiator fans about 5 °F earlier, 7 % instead of 15 % extra fuel after a fuel cut, and 2 to 7 points more throttle at 37 to 64 % pedal from 2800 to 4800 rpm.
 > Once it is flashed, score against 20.19f drives and read section 1 as "the tune on the car". Anything further from section 2 goes on top of 20.19g, not 20.19f.
 
 From items 545 and 580 to 595. **Corrected 2027-01-01 (item 607): the car runs the real 20.19f (MAF curve, load compensation, open loop fuel) since 2026-12-31.** The timing and cam edits below are
@@ -33,8 +32,7 @@ The knock cells were not logged. `logs/logcfg.txt` has them all now (item 610). 
 
 | Drive | Group | Stop or look when |
 |---|---|---|
-| One pull in 3rd, full pedal from 2500 rpm, **off at 5200**, warm, 40 s or more after a start, on a road where that is allowed (it ends near 63 mph) | H | boost over 20 psi for half a second; FBKC under −2.8; wideband leaner than the command by 0.5. The December plan does not change the pull (587); the real 20.19f changes the airflow curve only up to 3.26 V, and 20.19g the same up to 3.52 V; in emulation the pull is the same with 20.19e, f and g, within 0.4° and 0.1 AFR (616) |
-| One pull in 3rd, full pedal from 2500 rpm, **off at 5200**, warm, 40 s or more after a start, on a road where that is allowed (it ends near 63 mph) | H | boost over 20 psi for half a second; FBKC under −2.8; wideband leaner than the command by 0.5. The December plan does not change the pull (587); the real 20.19f changes the airflow curve only up to 3.26 V, and in the program its pull is that of 20.19e from 4000 rpm up (item 620) |
+| One pull in 3rd, full pedal from 2500 rpm, **off at 5200**, warm, 40 s or more after a start, on a road where that is allowed (it ends near 63 mph) | H | boost over 20 psi for half a second; FBKC under −2.8; wideband leaner than the command by 0.5. The December plan does not change the pull (587); the real 20.19f changes the airflow curve only up to 3.26 V, and 20.19g the same up to 3.52 V; in emulation the pull is the same with 20.19e, f and g, within 0.4° and 0.1 AFR (616, 620) |
 | Normal driving with pull-aways, a few weeks | none | FBKC, FLKC. About 3 minutes in the pull-away zone are needed |
 | Highway as it comes | none | one to two hours of cruise say something only if the gain is large |
 
@@ -61,8 +59,7 @@ After each drive: `python3 scripts/after_a_drive.py "logs/<day>"` gives the shor
 * **The added timing (622)** acts at part pedal, 3900 to 5300 rpm and load 1.4 to 2.1: 93 seconds in 16 logged hours. It needs a drive of its own: 3rd gear, part pedal, load 1.5 to 1.9 (about 1 to 6 psi), FBKC and FLKC in view.
 * **Mixture (623):** learned fuel starts at 0 after the flash. At 3.1 to 3.5 V the wideband should read 0.1 to 0.4 AFR richer than FFB. Leaner than FFB there: the airflow curve went too far.
 * **The timing half of the December plan (624)** does the same on 20.19g as before and shares no cell with its added timing.
-* **Which 20.19g is in the car (625):** an OBD app shows the calibration number (CVN): `739D B4AC` is the one on `main` (1225), `42AA B4AC` and `214E B4AC` are older files of that name, `EEB9 B4AC` is 20.19f.
-* **Which 20.19g is in the car (625):** an OBD app shows the calibration number (CVN): **`739D B4AC` is the newest file (2027-01-02), the one to flash** (item 1108), `EBA9 B4AC` the third, `42AA B4AC` the second, `214E B4AC` the first one, `EEB9 B4AC` is 20.19f.
+* **Which 20.19g is in the car (625):** an OBD app shows the calibration number (CVN): **`739D B4AC` is the newest file (2027-01-02), the one on `main`** (items 1108, 1225), `EBA9 B4AC` the third, `42AA B4AC` the second, `214E B4AC` the first one, `EEB9 B4AC` is 20.19f.
 * **Scoring (626):** in the highway zone compare with 17 incidents in 58.5 minutes, not in 52; the other zones stay as they are.
 * **Load compensation (627):** no new steps. One cold drive asked for 1 to 6 % less at 2850 to 3450 rpm; check it on a warm log before touching the map.
 * **More throttle in the rebuilt file (628):** up to 5.9 points more plate at 31 to 72 % pedal, 2100 to 3400 rpm; boost target and duty unchanged.

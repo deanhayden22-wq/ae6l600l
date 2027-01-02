@@ -9683,8 +9683,7 @@ Named 3 functions and 3 cells (cluster `logged_afr_1470`). Nothing here needs a 
 
 * `0x02ACD4` turns manifold pressure `[61FC]` into `[6B30]`: 30 with the engine stopped, 480 at 400 mmHg, 764 at 760, 800 under boost. It rises in
   tens of seconds and falls over minutes. That it is the catalyst temperature in °C is **inferred**.
-* `[6B62]` = hot for a while, no long fuel cut (25 s in one piece, item 808), pedal not released for over two minutes.
-* `[6B62]` = hot, no single fuel cut over 25 s, pedal not released for over two minutes; after either it needs 90 s of heat (item 1154).
+* `[6B62]` = hot, no single fuel cut over 25 s, pedal not released for over two minutes; after either it needs 90 s of heat (items 808 and 1154).
 * Readers found: four monitor functions, one of them the enable of P0420, which is off in the tune. No fuel, spark, boost or throttle code.
 * **So it is not an exhaust-temperature protection.** `[61FC]` is manifold pressure (mean of crank samples), not a spare A/D input.
 
@@ -14911,8 +14910,7 @@ Warm, steady, true airflow 8.3 to 10 g/s, 1500 to 2500 rpm:
 * **Learned fuel is one cell for 6 to 23 g/s** (item 116). What is learned at 9 g/s is used at 20 as well: −3 % learned takes 2.9 to 3.3 % of fuel off at every airflow from 7 to 20 g/s. So a local error of +6 % can make the neighbours lean until the closed loop has put it right.
 * **Full pedal is not touched:** it uses another cell.
 * **Nothing to edit.** Cleaning or changing the sensor is the thing to try; a curve edit would be wrong again in summer.
-* **Why injector time goes up by more than 6 %:** the stock table "Per Injector Pulse Width Compensation" (item 614).
-* ~~Not explained: why injector time goes up by more than 6 %.~~ **Explained (item 948):** the "Per Injector Pulse Width Compensation" tables run uphill there.
+* ~~Not explained: why injector time goes up by more than 6 %.~~ **Explained (items 614 and 948):** the "Per Injector Pulse Width Compensation" tables run uphill there.
 
 ---
 

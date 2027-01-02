@@ -243,9 +243,7 @@ How to use it:
 | `0x0AB4F4` | x9 | 0.85 to 1 | worked out in the code | `0x02ACD4` catalyst_heat_estimate | `[6B90]`, `[6B30]` catalyst_heat_est |
 | `0x0AB674` | x8 | 0 to 50 | worked out in the code | `0x02B68E` p050e_input_filters | `[6BC4]` |
 | `0x0AB688` | x10 | 71 to 200 | `[6354]` coolant_temp_70_on_fault | `0x02B7C0` p050e_heat_check | `[6BCC]` |
-| `0x0ABF54` | 2x11 | -300 to -150 | `[6350]` coolant_temp x worked out in the code | `0x02B940` p050a_idle_check | `[6BD0]` p050a_low_rpm_sum, `[6C10]` |
-| `0x0AB688` | x10 | 71 to 200 | `[6354]` coolant_temp_70_on_fault | `0x02B7C0` p050e_counter | `[6BCC]` |
-| `0x0ABF54` | 2x11 | -300 to -150 | `[6350]` coolant_temp x worked out in the code | `0x02B940` p050a_counter | `[6BD0]` p050a_idle_good_ms, `[6C10]` |
+| `0x0ABF54` | 2x11 | -300 to -150 | `[6350]` coolant_temp x worked out in the code | `0x02B940` p050a_idle_check | `[6BD0]` p050a_idle_good_ms, `[6C10]` |
 | `0x0AF450` | x16 | 0 to 65 | `[5EC0]` fuel_sender_ohms and `[638C]` | `0x01FA9C` fuel_level_litres | `[6374]` fuel_level_now |
 <!-- end sensors, cruise, vapour, catalyst model -->
 
