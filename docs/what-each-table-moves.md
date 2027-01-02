@@ -335,6 +335,47 @@ Found by comparing the whole memory of the running program, each table halved an
 | Rev Limit Off (3) (`0x0CC514`) | `[7CB8]` revlim_latch_b0 | at the rev limit |
 | Rev Limit On (3) (`0x0CC510`) | `[7CB8]` revlim_latch_b0 | full pull, lift and fuel cut, start at 20 °C, hot, high load, idle, driving, coolant 40 °C, start at 0 °C, start at 50 °C, 1st gear, high load, 5th gear, high load, at the rev limit, 215 to 245 km/h, after knock |
 
+## Acts only in a rare state, or when changed very far
+
+Changed to 0, halved, raised by half and times four; also with low IAM, a lost sensor, launch control, neutral, clutch lift, rolling to a stop, a load step at idle, hot coolant and hot air (`scripts/trace/emu_tables_rare_states.py`, item 675).
+
+| Table | Where and what |
+|---|---|
+| Idle Airflow Min Target Decel Adder Active Veh Speed A (`0x0D6480`) | roll to a stop, times four: plate -0.92; coolant 101, 10 km/h, times four: plate -3.77 |
+| Idle Airflow Min Target Decel Initial Idle Min Airflow A (`0x0D6484`) | load and blip at idle, halved: mixture factor -0.02; load and blip at idle, raised by half: pulse us +58.00 |
+| Idle Airflow Min Target Decel Ramping Adder Decreasing (`0x0D64A4`) | fast fall, halved: plate +3.42; fast fall, raised by half: plate -0.74 |
+| Overrun Enrich RPM Delta Activation (`0x0CC498`) | fast fall: inner cells only, `[7C28]` tipin_early_pulse, `[7C2C]` tipin_early_pulse_total |
+| Overrun initial injector enrichment (pulsewidth) (`0x0CC49C`) | fast fall: inner cells only, `[7C28]` tipin_early_pulse, `[7C2C]` tipin_early_pulse_total |
+| Tau Input A Falling Load Activation A (`0x0CD766`) | load and blip at idle, halved: mixture factor +0.09; lift, valves shut, halved: mixture factor +0.20 |
+| Tau Input A Falling Load Activation C (`0x0CD868`) | lift, valves shut, halved: mixture factor +0.01; lift, valves shut, raised by half: mixture factor -0.01 |
+| Boost Control Disable (Fine Correction) (`0x0C0BF8`) | knock 4400/1.8: inner cells only, `[5D00]` wastegate_bench_switch |
+| Boost Control Disable (IAM) (`0x0C0BFC`) | cells -3, learning mode 5, halved: duty +74.51; cells -3, learning mode 5, set to 0: duty +74.51 |
+| Boost Control Disable Delay (Fine Correction) (`0x0C0BAD`) | 4400/2.4 hot: inner cells only, `[5D00]` wastegate_bench_switch, `[5D04]` wg_cap_latch |
+| TD Integral Negative Activation (Wastegate Duty) (`0x0C0BE4`) | intake air lost, times four: duty +1.27 |
+| CL Fueling Target Compensation (ECT) Disable (`0x0CBF9C`) | crank: inner cells only, `[6858]` snapshot_pack_numbers_work_6858, `[7574]` r1_recip_77C8_032204 |
+| Primary Open Loop Fuel Map Switch (IAM) (`0x0CC16C`) | air 65 C, IAM 0.7, raised by half: mixture factor +0.26, pulse us +2662.50; cells -3, learning mode 5, halved: mixture factor -0.22, pulse us -2098.75 |
+| Primary Open Loop Fueling (Failsafe)(KCA Alternate Mode) (`0x0CFEF0`) | cells -3, learning mode 5, halved: mixture factor -0.22, pulse us -2128.75; cells -3, learning mode 5, raised by half: mixture factor +0.07, pulse us +688.25 |
+| Base Timing Idle Minimum Vehicle Speed Enable (`0x0D2ADC`) | start 0 C, set to 0: timing +1.42; neutral, set to 0: timing +8.09 |
+| Timing Comp Minimum Load (Per Cylinder) (`0x0D2D9C`) | press: inner cells only, `[6BBC]` p050e_filters, `[6C04]` p050e_counter_work_6C04 |
+| Timing Compensation B (IAT) IAM Activation (`0x0D2CF4`) | pull: inner cells only, `[3230]`  |
+| Fine Correction Retard Limit (`0x0D2F4C`) | knock 4400/1.8, set to 0: timing +4.05, FLKC +4.05, IAM +0.25 |
+| Manifold Pressure Sensor CEL Delays (`0x0D8A39`) | pressure over limit, raised by half: mixture factor -0.03, pulse us -306.50; pressure over limit, times four: duty +17.01 |
+| Map Switching Cruise Switch Counter B (`0x0D29B0`) | clutch, rpm rising, halved: timing +1.77; clutch, rpm rising, set to 0: timing +6.37 |
+| Map Switching Engine Speed Hysteresis Low (`0x0D2AA8`) | start 0 C: inner cells only, `[7F04]` ignition_timing_sum_and_clamp_work_7F04 |
+| Map Switching Percentage Ceiling (`0x0D2ABC`) | clutch, rpm rising: inner cells only, `[6860]` snapshot_pack_numbers_work_6860, `[6878]` snapshot_pack_numbers_work_6878 |
+| Map Switching Ratio Maximum Bound (`0x0D2AB4`) | clutch, rpm rising, times four: timing +7.38 |
+| Map Switching Ratio Minimum Bound (`0x0D2AB0`) | clutch, rpm rising, +100: timing +7.38 |
+| Map Switching Ratio Modifier Min (`0x0D2A58`) | load and blip at idle: inner cells only, `[7F08]` press_cap_word_7F08 |
+| Map Switching Speed/Load Check Value (`0x0D2AA4`) | clutch, rpm rising, set to 0: timing -0.64; clutch, rpm rising, times four: timing +7.38 |
+| Timing Blend Correction Offset (`0x0D2AFC`) | start -10 C: inner cells only, `[364C]` sai_valve_time_left_kept_364C, `[3650]`  |
+| Timing Blend Correction Threshold (`0x0D2B08`) | clutch, rpm rising: inner cells only, `[79B4]` timing_held_back_for_temp, `[7F48]` base_timing_filtered |
+| Timing Blend RPM Activation Threshold (`0x0D2AEC`) | start 0 C: inner cells only, `[7F64]` closed_throttle_timing_7F64 |
+| Timing Blend RPM Max for Blending (`0x0D2B00`) | crank, set to 0: timing -8.12; crank 50 C, 0, set to 0: timing -8.12 |
+| Engine Load Limit A (Maximum) (`0x020384`) | start 0 C, set to 0: load -0.28; start 50 C, set to 0: load -0.22 |
+| LC RPM delta (`0x0F1050`) | neutral, raised by half: pulse us -145.50; launch, halved: timing +1.89, mixture factor +0.04, plate -48.83, torque request -71.59 |
+| LC disable speed(KMH)threshold (`0x0F104C`) | launch, set to 0: timing +3.69, mixture factor +0.09, pulse us +280.25, plate -75.93 |
+| LC disable speed(MPH)threshold (`0x0F104C`) | launch, set to 0: timing +3.69, mixture factor +0.09, pulse us +280.25, plate -75.93 |
+
 ## Changed nothing at all
 
 What each of them is for, and the condition it needs: `definition-names-checked.md`.
@@ -343,33 +384,26 @@ What each of them is for, and the condition it needs: `definition-names-checked.
 |---|---|
 | Alpha Fuel Pump | Fuel Pump Duty |
 | Alpha Fueling - Injectors | Cluster Display Fuel Consumption Correction |
-| Alpha Idle Control | Idle Airflow Min Target Decel Adder Active Veh Speed A; Idle Airflow Min Target Decel Initial Idle Min Airflow A; Idle Airflow Min Target Decel Ramping Adder Decreasing |
 | Alpha Ignition Dwell | Ignition Dwell |
 | Alpha Low PW Injector Comp | Low Pulse Width Fuel Injector Compensation (never acts); Low pulse width fuel injector compensation maximum IPW (never acts); Low pulse width fuel injector compensation maximum RPM (never acts) |
-| Alpha OverRun Fueling | Overrun Enrich RPM Delta Activation; Overrun initial injector enrichment (pulsewidth) |
 | Alpha Per Gear Requested Torque | Requested Torque Limit B (Per Gear/Engine Speed) (never acts) |
-| Alpha Transient Fueling (Tau) | Tau Input A Falling Load Activation A; Tau Input A Falling Load Activation C |
-| Boost Control - Limits | Boost Control Disable (Fine Correction); Boost Control Disable (IAM); Boost Control Disable Delay (Fine Correction) |
 | Boost Control - Target | Target Boost Compensation (1st Gear) (never acts); Target Boost Compensation (1st Gear) Speed Disable |
-| Boost Control - Turbo Dynamics | TD Integral Negative Activation (Boost Error); TD Integral Negative Activation (Wastegate Duty); TD Integral Positive Activation (Boost Error) |
+| Boost Control - Turbo Dynamics | TD Integral Negative Activation (Boost Error); TD Integral Positive Activation (Boost Error) |
 | Drive-by-Wire Throttle (DBW) | Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent (never acts); Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp (never acts) |
 | Fueling - AF Correction / Learning | A/F Learning #1 Limits |
 | Fueling - CL/OL Transition | CL Delay Engine Load Counter Threshold (never acts); CL Delay Maximum (Engine Load) (never acts); CL Delay Maximum (Throttle) (never acts); CL Delay Maximum (Vehicle Speed) (never acts); CL Delay Maximum Engine Speed (Neutral) (never acts); CL Delay Maximum Engine Speed (Per Gear) (never acts); CL Delay Minimum (ECT) (never acts); CL to OL Delay/Switch SI-DRIVE Intelligent (never acts); CL to OL Transition Counter Step Value (MAF) (never acts); CL to OL Transition with Delay (Base Pulse Width) (never acts); CL to OL Transition with Delay (Throttle) (never acts); CL to OL Transition with Delay BPW Hysteresis (never acts); CL to OL Transition with Delay Throttle Hysteresis (never acts) |
-| Fueling - Closed Loop | CL Fueling Target Compensation (ECT) Disable; CL Fueling Target Compensation B (Load) (never acts) |
+| Fueling - Closed Loop | CL Fueling Target Compensation B (Load) (never acts) |
 | Fueling - Cranking | Cranking Fuel IPW Compensation Imm. Non-Cruise (RPM); Cranking Fuel Injector Pulse Width B (ECT); Cranking Fuel Injector Pulse Width C (ECT); Cranking Fuel Injector Pulse Width D (ECT) (never acts); Cranking Fuel Injector Pulse Width E (ECT) (never acts); Cranking Fuel Injector Pulse Width F (ECT) (never acts) |
-| Fueling - Primary Open Loop | Primary Open Loop Fuel Map Switch (IAM); Primary Open Loop Fueling (Failsafe) (never acts); Primary Open Loop Fueling (Failsafe)(KCA Alternate Mode); Primary Open Loop Fueling (KCA Additive B High) (never acts); Primary Open Loop Fueling (KCA Additive B Low) (never acts) |
+| Fueling - Primary Open Loop | Primary Open Loop Fueling (Failsafe) (never acts); Primary Open Loop Fueling (KCA Additive B High) (never acts); Primary Open Loop Fueling (KCA Additive B Low) (never acts) |
 | Fueling - Tip-in Enrichment | Throttle Tip-in Enrichment A (never acts); Tip-in Enrichment Compensation A (ECT); Tip-in Enrichment Compensation B (ECT) (never acts); Tip-in Enrichment Compensation D (ECT); Tip-in Enrichment Compensation D (ECT) Activation; Tip-in Enrichment Disable Applied Counter Threshold A (ECT) (never acts); Tip-in Enrichment Disable Throttle Cumulative Threshold A (ECT) (never acts) |
 | Fueling - Warm-Up Enrichment | Min Primary Base Enrichment 1 (Non-Primary OL)_ (never acts) |
 | Idle Control | Idle Speed Target B (never acts) |
 | Idle control | Idle Speed Stability A (never acts) |
-| Ignition Timing - Advance | Base Timing Idle Minimum Vehicle Speed Enable |
-| Ignition Timing - Compensation | Timing Comp Minimum Load (Per Cylinder); Timing Compensation B (IAT) IAM Activation; Timing Compensation B (IAT) Max Additive; Timing Compensation Per Gear (1st) (never acts); Timing Compensation Per Gear (2nd) (never acts); Timing Compensation Per Gear (3rd) (never acts); Timing Compensation Per Gear (4th) (never acts); Timing Compensation Per Gear (5th) (never acts); Timing Compensation Per Gear Activation (Load) (never acts); Timing Compensation Per Gear Activation (RPM) (never acts) |
-| Ignition Timing - Knock Control | Extended Feedback Correction High RPM Compensation; Fine Correction Advance Limit; Fine Correction Retard Limit |
-| Manifold Pressure Sensor | Manifold Pressure Sensor CEL Delays |
-| Map Switching - Cruise/Non-Cruise | Map Switch Ramping Adder A; Map Switch Ramping Adder B; Map Switching Base RPM Threshold; Map Switching Cruise Switch Counter A; Map Switching Cruise Switch Counter B; Map Switching Cruise Switch Min Delay A; Map Switching ECT Cold Threshold High; Map Switching ECT Cold Threshold Low; Map Switching ECT/IAT Hot Threshold A; Map Switching ECT/IAT Hot Threshold B; Map Switching Engine Speed Hysteresis High; Map Switching Engine Speed Hysteresis Low; Map Switching Engine Speed Threshold; Map Switching IAT Threshold; Map Switching Idle Mode Threshold; Map Switching Load Override Threshold; Map Switching MAF/Load Threshold; Map Switching Percentage Ceiling; Map Switching RPM Override Threshold; Map Switching Ratio Maximum Bound; Map Switching Ratio Minimum Bound; Map Switching Ratio Modifier Min; Map Switching Ratio Modifier Scale; Map Switching Requested Torque Ratio Threshold; Map Switching SI-Drive Mode Threshold; Map Switching Speed/Load Check Value; Map Switching Vehicle Speed High Threshold; Map Switching Vehicle Speed Low Threshold |
-| Map Switching - Timing Blend | Timing Blend Correction Offset; Timing Blend Correction Threshold; Timing Blend Half Ratio (Map Ratio E42); Timing Blend IAT Threshold B; Timing Blend Minimum Ratio; Timing Blend RPM Activation Threshold; Timing Blend RPM Limit (never acts); Timing Blend RPM Max for Blending; Timing Blend Ratio Ceiling; Timing Blend Ratio Floor |
-| Mass Airflow / Engine Load | Engine Load Limit A (Maximum) |
+| Ignition Timing - Compensation | Timing Compensation B (IAT) Max Additive; Timing Compensation Per Gear (1st) (never acts); Timing Compensation Per Gear (2nd) (never acts); Timing Compensation Per Gear (3rd) (never acts); Timing Compensation Per Gear (4th) (never acts); Timing Compensation Per Gear (5th) (never acts); Timing Compensation Per Gear Activation (Load) (never acts); Timing Compensation Per Gear Activation (RPM) (never acts) |
+| Ignition Timing - Knock Control | Extended Feedback Correction High RPM Compensation; Fine Correction Advance Limit |
+| Map Switching - Cruise/Non-Cruise | Map Switch Ramping Adder A; Map Switch Ramping Adder B; Map Switching Base RPM Threshold; Map Switching Cruise Switch Counter A; Map Switching Cruise Switch Min Delay A; Map Switching ECT Cold Threshold High; Map Switching ECT Cold Threshold Low; Map Switching ECT/IAT Hot Threshold A; Map Switching ECT/IAT Hot Threshold B; Map Switching Engine Speed Hysteresis High; Map Switching Engine Speed Threshold; Map Switching IAT Threshold; Map Switching Idle Mode Threshold; Map Switching Load Override Threshold; Map Switching MAF/Load Threshold; Map Switching RPM Override Threshold; Map Switching Ratio Modifier Scale; Map Switching Requested Torque Ratio Threshold; Map Switching SI-Drive Mode Threshold; Map Switching Vehicle Speed High Threshold; Map Switching Vehicle Speed Low Threshold |
+| Map Switching - Timing Blend | Timing Blend Half Ratio (Map Ratio E42); Timing Blend IAT Threshold B; Timing Blend Minimum Ratio; Timing Blend RPM Limit (never acts); Timing Blend Ratio Ceiling; Timing Blend Ratio Floor |
 | Miscellaneous - Limits | Speed Limiting (Throttle) SI-DRIVE Intelligent (never acts); Speed Limiting A (Throttle) SI-DRIVE Sport/Sport Sharp; Speed Limiting Disable (Fuel Cut) (never acts); Speed Limiting Enable (Fuel Cut) (never acts) |
 | Miscellaneous - Thresholds | Gear Determination Thresholds A; Gear Determination Thresholds C; Radiator Fan Modes B (ECT) |
 | Post Start Enrichment | Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_1B; Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_2B; Table_Post_Start_Enrich_Low_Speed_Decay_Delay_Multiplier; Table_Post_Start_Enrich_Low_Speed_Decay_Initial_1A; Table_Post_Start_Enrich_Low_Speed_Decay_Initial_1B; Table_Post_Start_Enrich_Low_Speed_Decay_Initial_2B |
-| tinywrex patches | Boost disable during fuel cut-Boost(bar) threshold; Boost disable during fuel cut-Boost(psi) threshold; Boost disable during fuel cut-Load threshold; Boost disable during fuel cut-RPM threshold; FFS RPM delta; LC RPM delta; LC disable speed(KMH)threshold; LC disable speed(MPH)threshold; Rev Limit Off (2); Rev Limit On (2) |
+| tinywrex patches | Boost disable during fuel cut-Boost(bar) threshold; Boost disable during fuel cut-Boost(psi) threshold; Boost disable during fuel cut-Load threshold; Boost disable during fuel cut-RPM threshold; FFS RPM delta; Rev Limit Off (2); Rev Limit On (2) |

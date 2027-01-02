@@ -15761,3 +15761,15 @@ python3 scripts/compare_on_engine.py 20.19e path/to/new.bin steady press
 * **Tried on 20.19e to 20.19g:** timing up to +1.2° at 4200 to 4600 rpm and load 1.7; leaner (mixture factor −0.02 to −0.10) at 3400 to 4600 rpm and load 0.9 to 1.3; injector time up to 0.74 ms shorter in boost; nothing at idle or in a start.
 * **Read the line for all edits first.** Base timing shows nothing table by table, because its two maps must change together (item 127).
 * **Not a safety check.** `check_tune.py` and the checksum check stay as they are.
+
+---
+
+## 675. 34 of the 93 silent tables act once their rare state is reached; 59 still change nothing — **ANSWERS plan row 476; COMPLETES item 668; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/tables_rare_states_trace.txt`. Script: `scripts/trace/emu_tables_rare_states.py`. List: "Acts only in a rare state" in `docs/what-each-table-moves.md`.
+
+* **IAM under 0.5:** mixture factor +0.22 to +0.26 (richer) from "Primary Open Loop Fuel Map Switch (IAM)".
+* **Boost cut by knock:** confirmed as items 456 and 492 describe it; needs IAM under 0.5, two learned cells under −2 and learning mode 5.
+* **Clutch lift:** four "Map Switching" numbers are its conditions, not map switching.
+* **Revved standing:** with "Base Timing Idle Minimum Vehicle Speed Enable" at 0 timing is 8° higher.
+* **Still nothing is not dead.** `docs/tables-without-effect.md` is the list of those.
