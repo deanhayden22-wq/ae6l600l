@@ -16990,3 +16990,13 @@ Trace: `disassembly/analysis/blind_medium_sensors_trace.txt`. Checks: `scripts/t
 * **Wrong, corrected:** the pedal block at a start takes the live readings (`0x02121C`); `[6557]` means the front sensor reading has left the target (`0x021B64`); the tumble valve ends move only after new learning (`0x020E6A`); "catalyst hot" `[6B62]` is blocked by one cut over 25 s and needs 90 s of heat to return (`0x02B0D0`).
 * **Thin, completed:** `0x021338`, `0x024EE8`, `0x0250FC`, `0x028210`, `0x0224DA`.
 * **For the tune:** nothing moves.
+
+---
+
+## 1146. 974 of 1,249 "over / under" statements in the pages of single numbers hold when run on both sides of the number, none is wrong, 275 could not be reached — **CONFIRMS items 424 to 429; EMULATION; ANSWERS plan row 945; 2027-01-02; CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/constants_sides_trace.txt`. Checks: `scripts/trace/constants_sides.py`.
+
+* **974 of 1,249** statements "cell over / under its number" in `docs/constants/` hold just under, on and just over the number. None is wrong. 275 were not reached.
+* **11 of 11** hand-written notes hold in a full up and down movement.
+* `python3 scripts/trace/constants_sides.py` repeats it all in about 10 minutes; with `20` it takes every 20th statement.

@@ -1,0 +1,49 @@
+====================================================================================================================
+THE PAGES OF SINGLE NUMBERS: OVER AND UNDER, RUN ON BOTH SIDES
+====================================================================================================================
+Date           : 2027-01-02 (Batch 99 row 945, corrections item 1146)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : Each statement "cell over / under its number" of docs/constants/ was run in the functions it names, with the cell just under, on and just over the number.  The number got a value of its own first, so that no other compare could be mistaken for it
+Builds on      : items 424 to 429
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 945): are the directions right in docs/constants/ ("the cell over this number", "this number over the cell")?
+
+YES, WHERE IT COULD BE RUN.  Full run on 2027-01-02, all 1,249 statements:
+  hold on all three values (just under, on, just over)   974
+  compare not reached in the emulator                    275
+  wrong                                                    0
+The output below is the short form that the gate runs (every 20th statement).  The full run takes about 10 minutes: call the script without a number.
+
+THE HAND-WRITTEN NOTES at the top of the pages: 11 of them were run through a whole up and down movement of the cell.  All 11 hold: air conditioning off at 112 C and at
+5800 rpm, pedal released, learned fuel cells and range, anti-stall air, the cold-start pump, and the four reasons to park the cams.
+
+A TRAP FOR THE NEXT READER.  Many numbers are 0 or equal to their neighbour.  A first run found 17 "different" statements: most
+watched a compare with the same value next door, and three were rows with two functions, one for each direction.  With a value of its own for each number none is left.
+
+NOT CHECKED.  The 275: mostly compares behind a sum, a counter step or a helper.  What the cells mean is not part of this test.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/constants_sides.py)
+====================================================================================================================
+    note PASS air conditioning off from 112 C, on again under 111 C | values (110.9, 111.5, 112.1, 111.5, 110.9) -> [5C06] [0, 0, 1, 1, 0]
+    note PASS air conditioning off from 5800 rpm, on again under 5500 | values (5400, 5700, 5810, 5600, 5490) -> [5BE6] [0, 0, 1, 1, 0]
+    note PASS pedal released under 0.001 %, ends at 0.252 % | values (1.0, 0.1, 0.0005, 0.1, 0.26) -> [653B] [0, 0, 1, 1, 0]
+    note PASS learned fuel: cell by air flow 6 / 23 / 40 g/s | values (5.0, 7.0, 24.0, 41.0, 90.0) -> [787F] [0, 1, 2, 3, 3]
+    note PASS learned fuel: updated from 1.6 to under 80 g/s | values (1.5, 1.7, 79.0, 80.5) -> [78A5] [0, 1, 1, 0]
+    note PASS anti-stall air: on from 60 C, off under 55 C | values (54.0, 57.0, 61.0, 57.0, 54.0) -> [8BD2] [0, 0, 1, 1, 0]
+    note PASS cold-start air pump: starts from 10.9 V, stops under 8.9 V | values (10.8, 11.0, 9.0, 8.8) -> [8E58] [0, 1, 1, 0]
+    note PASS cams parked under 0 C until 5 C | values (-1.0, 3.0, 6.0, 3.0, -1.0) -> [9136] [1, 1, 0, 0, 1]
+    note PASS cams parked from 115 C until under 110 C | values (109.0, 112.0, 116.0, 112.0, 109.0) -> [9137] [0, 0, 1, 1, 0]
+    note PASS cams parked under 200 rpm until 300 rpm | values (150.0, 250.0, 310.0, 250.0, 190.0) -> [9138] [1, 1, 0, 0, 1]
+    note PASS cams parked from 8600 rpm until under 8500 rpm | values (8400.0, 8550.0, 8610.0, 8550.0, 8490.0) -> [9139] [0, 0, 1, 1, 0]
+    63 statements of the form "cell over / under its number": {'same': 48, 'not reached': 15}
+       boost-cams-pump.md {'same': 6, 'not reached': 3}
+       fuel.md {'same': 6, 'not reached': 1}
+       open-loop-and-cuts.md {'same': 10, 'not reached': 1}
+       sensors-and-network.md {'same': 16, 'not reached': 4}
+       throttle-idle-torque.md {'same': 5, 'not reached': 4}
+       timing-and-knock.md {'not reached': 2, 'same': 5}
