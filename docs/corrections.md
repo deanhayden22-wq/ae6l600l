@@ -16391,6 +16391,6 @@ Trace: `disassembly/analysis/front_page_revs_trace.txt`. Checks: `scripts/trace/
 * **Different in the third file:** extra fuel after a fuel cut 7 % instead of 15 % (`0x0CC410`..`0x0CC41C`); tip-in timing pull half; fans 5 to 14 °F earlier.
 * **Different since 20.19e:** the two Knock Correction Advance Max tables have the same rpm axis, so switching between Cruise and Non-Cruise no longer moves timing (0.79° in 20.19c).
 * **Load compensation** runs from 0.973 to 1.078 in 20.19f and g.
-* **Still true in 20.19g:** SI-DRIVE maps the same, Torque Limit A = B, Cruise maps = Non-Cruise maps, base timing = reference twin, top airflow 440.6 g/s, boost target 18.0 psi, duty cap 80. 123 of 127 addresses on the front pages hold the same value.
+* **Still true in 20.19g:** SI-DRIVE maps the same, Torque Limit A = B, Cruise maps = Non-Cruise maps, base timing = reference twin, top airflow 440.6 g/s, boost target 18.0 psi, duty cap 80. Of 127 places with a ROM address on the front pages, 3 point at changed values.
 * **Also corrected in CLAUDE.md:** the richer step `[77D8]` can last 140 s after a long fuel cut (item 932), not 15.
 * **Not done:** whole-program results were not run again for the third file.

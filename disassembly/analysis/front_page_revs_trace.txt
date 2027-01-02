@@ -28,7 +28,8 @@ WHAT CHANGED ON THE FRONT PAGES
 
 WHAT STILL HOLDS IN 20.19g
   the three SI-DRIVE maps are the same; Torque Limit A = B; all Cruise maps = Non-Cruise maps; base timing = its reference twin;
-  the last airflow cell is 440.6 g/s; the highest boost target is 18.0 psi as in 20.19e; the duty cap is 80; the other 123 addresses hold the same values.
+  the last airflow cell is 440.6 g/s; the highest boost target is 18.0 psi as in 20.19e; the duty cap is 80; of 127 places with an address only 3 point at changed values (0x0CC410, 0x0CC41C, record 0x0AB004);
+  the script also lists 0x0D9E26 and 0x0BE860, which are not table records: false alarms.
 
 ALSO CORRECTED: CLAUDE.md said the richer step [77D8] lasts up to 15 s.  After a fuel cut of over 5 s it can last 140 s (item 932).
 
