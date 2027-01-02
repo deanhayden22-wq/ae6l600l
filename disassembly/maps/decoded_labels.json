@@ -129517,6 +129517,86 @@
    "item": 532,
    "cluster": "knock_counters",
    "decoded_name": "knock_count_pointers"
+  },
+  {
+   "address": "0xFFFF78A7",
+   "kind": "ram",
+   "name": "afl_gate_7448_passes",
+   "comment": "u8: passes in a row with [7448] == 1, 255 at most; A/F learning needs 128. Counted by 0x034DD6. (item 1256)",
+   "trace": "disassembly/analysis/last_eight_cells_trace.txt",
+   "item": 1256,
+   "cluster": "last_eight_cells",
+   "decoded_name": "afl_gate_7448_passes"
+  },
+  {
+   "address": "0xFFFF78A8",
+   "kind": "ram",
+   "name": "afl_gate_7453_passes",
+   "comment": "u8: passes in a row with [7453] == 1, 255 at most; A/F learning needs 128. Counted by 0x034DD6. (item 1256)",
+   "trace": "disassembly/analysis/last_eight_cells_trace.txt",
+   "item": 1256,
+   "cluster": "last_eight_cells",
+   "decoded_name": "afl_gate_7453_passes"
+  },
+  {
+   "address": "0xFFFF94AD",
+   "kind": "ram",
+   "name": "front_o2_test_collect",
+   "comment": "u8: 1 = the front-sensor sharpness test adds this pass to its sums. Written by 0x06847E; read by 0x0685C0. (item 1256)",
+   "trace": "disassembly/analysis/last_eight_cells_trace.txt",
+   "item": 1256,
+   "cluster": "last_eight_cells",
+   "decoded_name": "front_o2_test_collect"
+  },
+  {
+   "address": "0xFFFF9680",
+   "kind": "ram",
+   "name": "cam_corr_at_reference_0",
+   "comment": "u8: 1 = cam 0 stands at its reference angle; the cam correlation learner 0x06EDC6 needs both. (item 1256)",
+   "trace": "disassembly/analysis/last_eight_cells_trace.txt",
+   "item": 1256,
+   "cluster": "last_eight_cells",
+   "decoded_name": "cam_corr_at_reference_0"
+  },
+  {
+   "address": "0xFFFF9685",
+   "kind": "ram",
+   "name": "cam_corr_at_reference_1",
+   "comment": "u8: 1 = cam 1 stands at its reference angle; the cam correlation learner 0x06EDC6 needs both. (item 1256)",
+   "trace": "disassembly/analysis/last_eight_cells_trace.txt",
+   "item": 1256,
+   "cluster": "last_eight_cells",
+   "decoded_name": "cam_corr_at_reference_1"
+  },
+  {
+   "address": "0xFFFF1289",
+   "kind": "ram",
+   "name": "kernel_start_mode",
+   "comment": "u8: start mode given to 0x0036C4; index into the start table at 0x004080. (item 1256)",
+   "trace": "disassembly/analysis/last_eight_cells_trace.txt",
+   "item": 1256,
+   "cluster": "last_eight_cells",
+   "decoded_name": "kernel_start_mode"
+  },
+  {
+   "address": "0xFFFF1290",
+   "kind": "ram",
+   "name": "kernel_interrupt_depth",
+   "comment": "u32: how many interrupts are open, plus mode bits 8, 12 and 14. (item 1256)",
+   "trace": "disassembly/analysis/last_eight_cells_trace.txt",
+   "item": 1256,
+   "cluster": "last_eight_cells",
+   "decoded_name": "kernel_interrupt_depth"
+  },
+  {
+   "address": "0xFFFF1298",
+   "kind": "ram",
+   "name": "kernel_lock_sr",
+   "comment": "u32: status register value the kernel loads for its short locked pieces. (item 1256)",
+   "trace": "disassembly/analysis/last_eight_cells_trace.txt",
+   "item": 1256,
+   "cluster": "last_eight_cells",
+   "decoded_name": "kernel_lock_sr"
   }
  ]
 }

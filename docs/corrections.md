@@ -17259,3 +17259,14 @@ Trace: `disassembly/analysis/why_the_control_failed_trace.txt`. Checks: `scripts
 * **At most 300 rows a log:** every second log differs by 0.4 points, random halves as much in 18 %.
 * **Tunes:** 20.18 1.2 points less lean (5 %, four looked at); the others within 0.5. None stands out.
 * **Limit:** the cap was chosen after the first control had failed.
+
+---
+
+## 1256. The last eight RAM cells named in old open points have a record: two A/F learning counters, one front-sensor test flag, two cam test flags, three of the kernel — **EMULATION AND EARLIER TRACES; ANSWERS plan row 1256; 8 LABELS; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/last_eight_cells_trace.txt`. Checks: `scripts/trace/emu_last_eight_cells.py` (3, all PASS).
+
+* **A/F learning:** `0xFFFF78A7` and `0xFFFF78A8` count passes with their gate open; 128 of each are needed.
+* **Front-sensor test:** `0xFFFF94AD` = 1 adds the pass to the sums of `0x0685C0`.
+* **Cam test:** `0xFFFF9680` / `0xFFFF9685` = at the reference angle.
+* **Kernel:** `0xFFFF1289` start mode, `0xFFFF1290` open interrupts, `0xFFFF1298` interrupt mask of locked pieces.
