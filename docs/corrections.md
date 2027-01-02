@@ -15436,3 +15436,16 @@ Trace: `disassembly/analysis/small_check_cells_trace.txt`. Emulation: `scripts/t
 * **Crank:** `[96A0]` = 1 when a crank pulse came since the last look.
 
 No lever. Only if cruise control will not switch on: read bytes `0xFFFF24A4` (brake contacts) and `0xFFFF24E4` (stuck button) once.
+
+---
+
+## 812. 60 cells of the output line status, the catalyst test and the rear sensor test have a meaning now; `[97FA]`..`[97FD]` are the injectors, not the coils — **ANSWERS plan row 612; CORRECTS names of items 396 and 422; REPLACES names of item 446; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/output_line_cells_trace.txt`. Emulation: `scripts/trace/emu_output_line_cells.py` (28 checks, all PASS).
+
+* **Output lines:** one status byte per line, 0 = good, 1 to 3 = fault, 255 = nothing new. `[97FA]`..`[97FD]` = injectors 1 to 4, `[97FE]`..`[9801]` = coils 1 to 4, `[97F3]` / `[97F4]` air valves, `[97F6]` leak pump, `[97F7]` leak valve.
+* **Corrected:** `0x07CDCE` keeps injector status, not coil status (item 396). `[9854]` is the fuel control state, not coolant; `[9888]` is a limit (item 422).
+* **Catalyst test:** kept `[257C]` = last number x 256, `[2584]` = its limit; `[2590]` of `[2594]` drives tested.
+* **Rear sensor test:** kept `[2E48]` highest, `[2E50]` lowest, `[2E58]` swing, in mV; `[2E40]` of `[2E44]` drives tested.
+
+No lever. If a cylinder ever drops out: log bytes `0xFFFFA22D`..`0xFFFFA230` (injectors 1 to 4) and `0xFFFFA239`..`0xFFFFA23C` (coils 1 to 4). A value of 1, 2 or 3 points to the wiring or driver of that injector or coil.

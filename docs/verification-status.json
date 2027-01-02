@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-01 19:07",
+ "generated": "2027-01-01 19:13",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 610
+  "disassembly_corpus_files": 611
  },
  "taxonomy": [
   {
@@ -9141,7 +9141,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "199 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "200 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -30052,7 +30052,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "21 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/closed_loop_gate_bytes_trace.txt ..."
+     "detail": "22 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/closed_loop_gate_bytes_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30910,7 +30910,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "18 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt ..."
+     "detail": "19 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31094,7 +31094,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "122 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "123 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31142,7 +31142,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "103 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
+     "detail": "104 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31352,7 +31352,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "30 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
+     "detail": "31 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31510,7 +31510,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "27 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/afl_learning_trace.txt ..."
+     "detail": "28 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/afl_learning_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33174,7 +33174,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/maps/gbr_registry.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/output_line_cells_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33482,7 +33482,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "17 file(s): disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
+     "detail": "18 file(s): disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33760,7 +33760,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "33 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt ..."
+     "detail": "34 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33804,7 +33804,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "14 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "15 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -54339,7 +54339,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -54356,7 +54356,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -54373,7 +54373,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -54390,7 +54390,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/calibration_check_number_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/calibration_check_number_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -54424,7 +54424,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -54849,7 +54849,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/heater_check_kept_trace.txt, disassembly/analysis/inspection_drive_counts_trace.txt, disassembly/analysis/rear_sensor_response_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/heater_check_kept_trace.txt, disassembly/analysis/inspection_drive_counts_trace.txt, disassembly/analysis/output_line_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -67994,7 +67994,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/rear_sensor_response_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/output_line_cells_trace.txt, disassembly/analysis/rear_sensor_response_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -68011,7 +68011,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/output_line_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -69094,7 +69094,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -73665,7 +73665,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/injector_path_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/injector_path_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -74302,7 +74302,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "18 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt ..."
+     "detail": "19 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -74629,7 +74629,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "14 file(s): disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/closed_loop_permission_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
+     "detail": "15 file(s): disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/closed_loop_permission_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -74816,7 +74816,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/front_sensor_limits_trace.txt, disassembly/analysis/hole9_afl_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/front_sensor_limits_trace.txt, disassembly/analysis/hole9_afl_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -75296,7 +75296,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "14 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
+     "detail": "15 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -75313,7 +75313,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/hole9_afl_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/hole9_afl_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -77916,7 +77916,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/fns_03D856_02EB02_trace.txt ..."
+     "detail": "10 file(s): disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/fns_03D856_02EB02_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -88948,7 +88948,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/knock_flkc_report.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/knock_flkc_report.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -88999,7 +88999,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/front_sensor_stuck_test_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/front_sensor_stuck_test_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92110,7 +92110,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/driver_chip_codes_trace.txt, disassembly/analysis/driver_status_bytes_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/driver_chip_codes_trace.txt, disassembly/analysis/driver_status_bytes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -92127,7 +92127,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/air_pump_kept_results_trace.txt, disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/driver_chip_codes_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/air_pump_kept_results_trace.txt, disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/driver_chip_codes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -92263,7 +92263,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/key_on_checks_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/key_on_checks_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92280,7 +92280,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/key_on_checks_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/key_on_checks_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92297,7 +92297,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/key_on_checks_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/key_on_checks_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92314,7 +92314,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/key_on_checks_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/key_on_checks_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92331,7 +92331,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/knock_coil_codes_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/knock_coil_codes_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92348,7 +92348,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/knock_coil_codes_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/knock_coil_codes_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92365,7 +92365,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/knock_coil_codes_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/knock_coil_codes_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92382,7 +92382,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/knock_coil_codes_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/knock_coil_codes_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92399,7 +92399,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/output_line_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -92416,7 +92416,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/front_sensor_test_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/front_sensor_test_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -92433,7 +92433,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/output_line_cells_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92450,7 +92450,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/misfire_signal_writer_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/misfire_signal_writer_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -92467,7 +92467,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "11 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
+     "detail": "12 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -92484,7 +92484,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/maps/gbr_registry.txt ..."
+     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -92501,7 +92501,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -92518,7 +92518,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -92535,7 +92535,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -92552,7 +92552,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -92569,7 +92569,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -92586,7 +92586,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -92603,7 +92603,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -92620,7 +92620,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92637,7 +92637,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92654,7 +92654,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92671,7 +92671,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92688,7 +92688,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92705,7 +92705,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92722,7 +92722,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92739,7 +92739,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92756,7 +92756,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92773,7 +92773,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92790,7 +92790,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92807,7 +92807,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92824,7 +92824,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92841,7 +92841,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92858,7 +92858,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92875,7 +92875,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92892,7 +92892,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92909,7 +92909,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92926,7 +92926,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92943,7 +92943,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92960,7 +92960,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92977,7 +92977,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92994,7 +92994,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -93011,7 +93011,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -93028,7 +93028,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -93045,7 +93045,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -93062,7 +93062,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -93079,7 +93079,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -93096,7 +93096,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -93113,7 +93113,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -93130,7 +93130,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/catalyst_test_start_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -93147,7 +93147,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_trace.txt, disassembly/maps/gbr_registry.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/output_line_cells_trace.txt, disassembly/maps/gbr_registry.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -93164,7 +93164,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/output_line_cells_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -93198,7 +93198,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/catalyst_test_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -93249,7 +93249,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -93266,7 +93266,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/output_line_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -95548,7 +95548,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/injector_swap_sweep_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/injector_swap_sweep_trace.txt, disassembly/analysis/output_line_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -95565,7 +95565,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/kept_test_results_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/kept_test_results_trace.txt, disassembly/analysis/output_line_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -95582,7 +95582,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/key_on_checks_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/key_on_checks_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -95599,7 +95599,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/output_line_cells_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -95650,7 +95650,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/knock_coil_codes_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/knock_coil_codes_trace.txt, disassembly/analysis/output_line_cells_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -96551,7 +96551,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/cl_target_to_fuel_trace.txt, disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/misfire_signal_writer_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/cl_target_to_fuel_trace.txt, disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/misfire_signal_writer_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -96602,7 +96602,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/rear_sensor_response_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/output_line_cells_trace.txt, disassembly/analysis/rear_sensor_response_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -96636,7 +96636,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/rear_sensor_response_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/output_line_cells_trace.txt, disassembly/analysis/rear_sensor_response_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -96772,7 +96772,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/misfire_signal_writer_trace.txt, disassembly/analysis/rear_sensor_response_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/misfire_signal_writer_trace.txt, disassembly/analysis/output_line_cells_trace.txt, disassembly/analysis/rear_sensor_response_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -96789,7 +96789,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/rear_sensor_response_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/output_line_cells_trace.txt, disassembly/analysis/rear_sensor_response_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -96806,7 +96806,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/rear_sensor_response_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/output_line_cells_trace.txt, disassembly/analysis/rear_sensor_response_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -96823,7 +96823,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/cl_target_to_fuel_trace.txt, disassembly/analysis/misfire_signal_writer_trace.txt, disassembly/analysis/rear_sensor_response_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/cl_target_to_fuel_trace.txt, disassembly/analysis/misfire_signal_writer_trace.txt, disassembly/analysis/output_line_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -97112,7 +97112,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/percyl_injection_output_analysis.txt, disassembly/analysis/rear_sensor_response_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/catalyst_test_trace.txt, disassembly/analysis/output_line_cells_trace.txt, disassembly/analysis/percyl_injection_output_analysis.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -97146,7 +97146,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/rear_sensor_response_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/output_line_cells_trace.txt, disassembly/analysis/rear_sensor_response_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -98183,7 +98183,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "17 file(s): disassembly/analysis/air_pump_tests_trace.txt, disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt ..."
+     "detail": "18 file(s): disassembly/analysis/air_pump_tests_trace.txt, disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -98251,7 +98251,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "14 file(s): disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
+     "detail": "15 file(s): disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102046,7 +102046,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102063,7 +102063,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102080,7 +102080,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102097,7 +102097,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102114,7 +102114,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102131,7 +102131,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102148,7 +102148,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102165,7 +102165,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102182,7 +102182,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102199,7 +102199,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102216,7 +102216,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102233,7 +102233,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102250,7 +102250,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102267,7 +102267,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102284,7 +102284,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102301,7 +102301,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102369,7 +102369,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102386,7 +102386,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102420,7 +102420,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102505,7 +102505,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102522,7 +102522,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102539,7 +102539,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102556,7 +102556,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102573,7 +102573,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102590,7 +102590,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102607,7 +102607,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102624,7 +102624,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102641,7 +102641,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102743,7 +102743,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/code_snapshots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102760,7 +102760,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/misfire_counting_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/misfire_counting_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

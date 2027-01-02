@@ -55921,12 +55921,12 @@
   {
    "address": "0x07CDCE",
    "kind": "function",
-   "name": "coil_code_counts_start",
-   "comment": "Fills [A22D]..[A230] from [97FA]..[97FD] where they are 0 or -1. (item 396)",
-   "trace": "disassembly/analysis/key_on_checks_trace.txt",
-   "item": 396,
-   "cluster": "key_on_checks",
-   "decoded_name": "coil_code_counts_start"
+   "name": "injector_status_latch",
+   "comment": "Keeps the first fault status [97FA + j] of injector j + 1 in [A22D + j] for P0201 to P0204. Was named coil_code_counts_start. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "injector_status_latch"
   },
   {
    "address": "0x07D15C",
@@ -64481,22 +64481,22 @@
   {
    "address": "0xFFFF9854",
    "kind": "ram",
-   "name": "catalyst_scan_coolant",
-   "comment": "u8 copy of [AF71], coolant for the P0420 stored values. (item 422)",
-   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
-   "item": 422,
-   "cluster": "check_and_code_cells",
-   "decoded_name": "catalyst_scan_coolant"
+   "name": "catalyst_scan_fuel_state",
+   "comment": "u8: Fuel control state for the stored values of P0420: 2 closed loop, 4 open loop, 1 open and cold, 8 fault. Not coolant. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "catalyst_scan_fuel_state"
   },
   {
    "address": "0xFFFF9888",
    "kind": "ram",
-   "name": "catalyst_front_swing",
-   "comment": "f32 working value of the catalyst test, front side. (item 422)",
-   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
-   "item": 422,
-   "cluster": "check_and_code_cells",
-   "decoded_name": "catalyst_front_swing"
+   "name": "catalyst_front_swing_min",
+   "comment": "f32: Front sensor swing needed after [9894] passes; less = the test starts over. 0.325. A limit, not a working value. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "catalyst_front_swing_min"
   },
   {
    "address": "0xFFFF98A0",
@@ -103511,82 +103511,82 @@
   {
    "address": "0xFFFF257C",
    "kind": "ram",
-   "name": "catalyst_kept_restore_out_257C",
-   "comment": "32 bit: worked out in the writer. Written by 0x0731C4, 0x07326C, 0x073386; read by 0x0733B2. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_kept_restore_out_257C"
+   "name": "p0420_result",
+   "comment": "u32 pair: Kept: test number of the last P0420 judgement x 256. Scan tool test result. Written by 0x0731C4, 0x07326C, 0x073386. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0420_result"
   },
   {
    "address": "0xFFFF2580",
    "kind": "ram",
-   "name": "catalyst_kept_save_out_2580",
-   "comment": "32 bit: worked out in the writer. Written by 0x0731C4, 0x07326C, 0x0733B2; read by 0x073386. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_kept_save_out_2580"
+   "name": "p0420_result_copy",
+   "comment": "u32 pair: Copy of [257C], used to repair it. Written by 0x0731C4, 0x07326C, 0x0733B2. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0420_result_copy"
   },
   {
    "address": "0xFFFF2584",
    "kind": "ram",
-   "name": "catalyst_kept_restore_out_2584",
-   "comment": "32 bit: worked out in the writer. Written by 0x0731C4, 0x07326C, 0x073386; read by 0x0733B2. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_kept_restore_out_2584"
+   "name": "p0420_result_limit",
+   "comment": "u32 pair: Kept: limit for [257C], 7.94 x 256. Above = code. Written by 0x0731C4, 0x07326C, 0x073386. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0420_result_limit"
   },
   {
    "address": "0xFFFF2588",
    "kind": "ram",
-   "name": "catalyst_kept_save_out_2588",
-   "comment": "32 bit: worked out in the writer. Written by 0x0731C4, 0x07326C, 0x0733B2; read by 0x073386. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_kept_save_out_2588"
+   "name": "p0420_result_limit_copy",
+   "comment": "u32 pair: Copy of [2584]. Written by 0x0731C4, 0x07326C, 0x0733B2. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0420_result_limit_copy"
   },
   {
    "address": "0xFFFF258C",
    "kind": "ram",
-   "name": "catalyst_kept_restore_out_258C",
-   "comment": "u16: worked out in the writer. Written by 0x0731C4, 0x07326C, 0x073386; read by 0x0733B2. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_kept_restore_out_258C"
+   "name": "p0420_result_not_done",
+   "comment": "u8 pair: Kept: 0 = [257C] is filled in, 1 = not done since the last clear. Written by 0x0731C4, 0x07326C, 0x073386. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0420_result_not_done"
   },
   {
    "address": "0xFFFF258E",
    "kind": "ram",
-   "name": "catalyst_kept_save_out_258E",
-   "comment": "u16: worked out in the writer. Written by 0x0731C4, 0x07326C, 0x0733B2; read by 0x073386. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_kept_save_out_258E"
+   "name": "p0420_result_not_done_copy",
+   "comment": "u8 pair: Copy of [258C]. Written by 0x0731C4, 0x07326C, 0x0733B2. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0420_result_not_done_copy"
   },
   {
    "address": "0xFFFF2590",
    "kind": "ram",
-   "name": "catalyst_drive_counts_out_2590",
-   "comment": "32 bit: worked out in the writer. Written by 0x07326C, 0x074850, 0x07494E; read by 0x074900, 0x0A9BA0. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_drive_counts_out_2590"
+   "name": "catalyst_drives_tested",
+   "comment": "u32 pair: Kept: drives on which the catalyst test finished. Halved with [2594] when one is full. Written by 0x07326C, 0x074850, 0x07494E. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "catalyst_drives_tested"
   },
   {
    "address": "0xFFFF2594",
    "kind": "ram",
-   "name": "catalyst_drive_counts_out_2594",
-   "comment": "32 bit: worked out in the writer. Written by 0x07326C, 0x074850, 0x07494E; read by 0x074900, 0x0A9BA0. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_drive_counts_out_2594"
+   "name": "catalyst_drives_possible",
+   "comment": "u32 pair: Kept: drives on which the catalyst test could have run. Written by 0x07326C, 0x074850, 0x07494E. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "catalyst_drives_possible"
   },
   {
    "address": "0xFFFF2598",
@@ -104071,172 +104071,172 @@
   {
    "address": "0xFFFF2E40",
    "kind": "ram",
-   "name": "p0140_kept_defaults_out_2E40",
-   "comment": "32 bit: worked out in the writer. Written by 0x080AFA; read by 0x0875E4, 0x087AD0. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p0140_kept_defaults_out_2E40"
+   "name": "p0140_drives_tested",
+   "comment": "u32 pair: Kept: drives on which the rear sensor test finished. Written by 0x080AFA. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0140_drives_tested"
   },
   {
    "address": "0xFFFF2E44",
    "kind": "ram",
-   "name": "p0140_kept_defaults_out_2E44",
-   "comment": "32 bit: worked out in the writer. Written by 0x080AFA; read by 0x0875E4, 0x087AD0. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p0140_kept_defaults_out_2E44"
+   "name": "p0140_drives_possible",
+   "comment": "u32 pair: Kept: drives on which the rear sensor test could have run. Written by 0x080AFA. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0140_drives_possible"
   },
   {
    "address": "0xFFFF2E4C",
    "kind": "ram",
-   "name": "p0140_kept_save_out_2E4C",
-   "comment": "32 bit: worked out in the writer. Written by 0x080AEC, 0x080AFA, 0x080BFA and 1 more; read by 0x080BA4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p0140_kept_save_out_2E4C"
+   "name": "p0140_highest_mv_copy",
+   "comment": "u32 pair: Copy of [2E48], the highest rear sensor voltage in mV. Written by 0x080AEC, 0x080AFA, 0x080BFA and 1 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0140_highest_mv_copy"
   },
   {
    "address": "0xFFFF2E50",
    "kind": "ram",
-   "name": "p0140_kept_restore_out_2E50",
-   "comment": "32 bit: worked out in the writer. Written by 0x080AEC, 0x080AFA, 0x080BA4 and 1 more; read by 0x080BFA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p0140_kept_restore_out_2E50"
+   "name": "p0140_lowest_mv",
+   "comment": "u32 pair: Kept: lowest rear sensor voltage of the last P0140 test, mV. Must fall to 150. Written by 0x080AEC, 0x080AFA, 0x080BA4 and 1 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0140_lowest_mv"
   },
   {
    "address": "0xFFFF2E54",
    "kind": "ram",
-   "name": "p0140_kept_save_out_2E54",
-   "comment": "32 bit: worked out in the writer. Written by 0x080AEC, 0x080AFA, 0x080BFA and 1 more; read by 0x080BA4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p0140_kept_save_out_2E54"
+   "name": "p0140_lowest_mv_copy",
+   "comment": "u32 pair: Copy of [2E50]. Written by 0x080AEC, 0x080AFA, 0x080BFA and 1 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0140_lowest_mv_copy"
   },
   {
    "address": "0xFFFF2E58",
    "kind": "ram",
-   "name": "p0140_kept_restore_out_2E58",
-   "comment": "32 bit: worked out in the writer. Written by 0x080AEC, 0x080AFA, 0x080BA4 and 1 more; read by 0x080BFA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p0140_kept_restore_out_2E58"
+   "name": "p0140_swing_mv",
+   "comment": "u32 pair: Kept: highest - lowest in the service mode test, mV. Must be 100. Written by 0x080AEC, 0x080AFA, 0x080BA4 and 1 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0140_swing_mv"
   },
   {
    "address": "0xFFFF2E5C",
    "kind": "ram",
-   "name": "p0140_kept_save_out_2E5C",
-   "comment": "32 bit: worked out in the writer. Written by 0x080AEC, 0x080AFA, 0x080BFA and 1 more; read by 0x080BA4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p0140_kept_save_out_2E5C"
+   "name": "p0140_swing_mv_copy",
+   "comment": "u32 pair: Copy of [2E58]. Written by 0x080AEC, 0x080AFA, 0x080BFA and 1 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0140_swing_mv_copy"
   },
   {
    "address": "0xFFFF2E60",
    "kind": "ram",
-   "name": "p0140_kept_restore_out_2E60",
-   "comment": "u16: worked out in the writer. Written by 0x080AEC, 0x080AFA, 0x080BA4 and 1 more; read by 0x080BFA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p0140_kept_restore_out_2E60"
+   "name": "p0140_lowest_not_done",
+   "comment": "u8 pair: Kept: 0 = [2E50] filled in by the normal test. Written by 0x080AEC, 0x080AFA, 0x080BA4 and 1 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0140_lowest_not_done"
   },
   {
    "address": "0xFFFF2E62",
    "kind": "ram",
-   "name": "p0140_kept_save_out_2E62",
-   "comment": "u16: worked out in the writer. Written by 0x080AEC, 0x080AFA, 0x080BFA and 1 more; read by 0x080BA4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p0140_kept_save_out_2E62"
+   "name": "p0140_lowest_not_done_copy",
+   "comment": "u8 pair: Copy of [2E60]. Written by 0x080AEC, 0x080AFA, 0x080BFA and 1 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0140_lowest_not_done_copy"
   },
   {
    "address": "0xFFFF2E64",
    "kind": "ram",
-   "name": "p0140_kept_restore_out_2E64",
-   "comment": "u16: worked out in the writer. Written by 0x080AEC, 0x080AFA, 0x080BA4 and 1 more; read by 0x080BFA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p0140_kept_restore_out_2E64"
+   "name": "p0140_highest_not_done",
+   "comment": "u8 pair: Kept: 0 = [2E48] filled in by the normal test. Written by 0x080AEC, 0x080AFA, 0x080BA4 and 1 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0140_highest_not_done"
   },
   {
    "address": "0xFFFF2E66",
    "kind": "ram",
-   "name": "p0140_kept_save_out_2E66",
-   "comment": "u16: worked out in the writer. Written by 0x080AEC, 0x080AFA, 0x080BFA and 1 more; read by 0x080BA4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p0140_kept_save_out_2E66"
+   "name": "p0140_highest_not_done_copy",
+   "comment": "u8 pair: Copy of [2E64]. Written by 0x080AEC, 0x080AFA, 0x080BFA and 1 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0140_highest_not_done_copy"
   },
   {
    "address": "0xFFFF2E68",
    "kind": "ram",
-   "name": "p0140_kept_restore_out_2E68",
-   "comment": "u16: worked out in the writer. Written by 0x080AEC, 0x080AFA, 0x080BA4 and 1 more; read by 0x080BFA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p0140_kept_restore_out_2E68"
+   "name": "p0140_service_lowest_not_done",
+   "comment": "u8 pair: Kept: 0 = [2E50] filled in by the service mode test. Written by 0x080AEC, 0x080AFA, 0x080BA4 and 1 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0140_service_lowest_not_done"
   },
   {
    "address": "0xFFFF2E6A",
    "kind": "ram",
-   "name": "p0140_kept_save_out_2E6A",
-   "comment": "u16: worked out in the writer. Written by 0x080AEC, 0x080AFA, 0x080BFA and 1 more; read by 0x080BA4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p0140_kept_save_out_2E6A"
+   "name": "p0140_service_lowest_not_done_copy",
+   "comment": "u8 pair: Copy of [2E68]. Written by 0x080AEC, 0x080AFA, 0x080BFA and 1 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0140_service_lowest_not_done_copy"
   },
   {
    "address": "0xFFFF2E6C",
    "kind": "ram",
-   "name": "p0140_kept_restore_out_2E6C",
-   "comment": "u16: worked out in the writer. Written by 0x080AEC, 0x080AFA, 0x080BA4 and 1 more; read by 0x080BFA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p0140_kept_restore_out_2E6C"
+   "name": "p0140_service_highest_not_done",
+   "comment": "u8 pair: Kept: 0 = [2E48] filled in by the service mode test. Written by 0x080AEC, 0x080AFA, 0x080BA4 and 1 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0140_service_highest_not_done"
   },
   {
    "address": "0xFFFF2E6E",
    "kind": "ram",
-   "name": "p0140_kept_save_out_2E6E",
-   "comment": "u16: worked out in the writer. Written by 0x080AEC, 0x080AFA, 0x080BFA and 1 more; read by 0x080BA4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p0140_kept_save_out_2E6E"
+   "name": "p0140_service_highest_not_done_copy",
+   "comment": "u8 pair: Copy of [2E6C]. Written by 0x080AEC, 0x080AFA, 0x080BFA and 1 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0140_service_highest_not_done_copy"
   },
   {
    "address": "0xFFFF2E70",
    "kind": "ram",
-   "name": "p0140_kept_restore_out_2E70",
-   "comment": "u16: worked out in the writer. Written by 0x080AEC, 0x080AFA, 0x080BA4 and 1 more; read by 0x080BFA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p0140_kept_restore_out_2E70"
+   "name": "p0140_swing_not_done",
+   "comment": "u8 pair: Kept: 0 = [2E58] filled in by the service mode test. Written by 0x080AEC, 0x080AFA, 0x080BA4 and 1 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0140_swing_not_done"
   },
   {
    "address": "0xFFFF2E72",
    "kind": "ram",
-   "name": "p0140_kept_save_out_2E72",
-   "comment": "u16: worked out in the writer. Written by 0x080AEC, 0x080AFA, 0x080BFA and 1 more; read by 0x080BA4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "p0140_kept_save_out_2E72"
+   "name": "p0140_swing_not_done_copy",
+   "comment": "u8 pair: Copy of [2E70]. Written by 0x080AEC, 0x080AFA, 0x080BFA and 1 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0140_swing_not_done_copy"
   },
   {
    "address": "0xFFFF2E74",
@@ -105031,112 +105031,112 @@
   {
    "address": "0xFFFF97F3",
    "kind": "ram",
-   "name": "output_line_status_copy_out_97F3",
-   "comment": "u8: worked out in the writer. Written by 0x072F5E; read by 0x06F260, 0x06F26A, 0x06F322. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "output_line_status_copy_out_97F3"
+   "name": "air_valve_line_1_status",
+   "comment": "u8: Status of the first secondary air valve line (P0413, P0414). Driver chip status: 0 good, 1 to 3 fault, 255 no new status. Written by 0x072F5E. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "air_valve_line_1_status"
   },
   {
    "address": "0xFFFF97F4",
    "kind": "ram",
-   "name": "output_line_status_copy_out_97F4",
-   "comment": "u8: worked out in the writer. Written by 0x072F5E; read by 0x06F260, 0x06F26A, 0x06F322. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "output_line_status_copy_out_97F4"
+   "name": "air_valve_line_2_status",
+   "comment": "u8: Status of the second secondary air valve line (P0416, P0417). Same coding. Written by 0x072F5E. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "air_valve_line_2_status"
   },
   {
    "address": "0xFFFF97F6",
    "kind": "ram",
-   "name": "output_line_status_copy_out_97F6",
-   "comment": "u8: worked out in the writer. Written by 0x072F5E; read by 0x095E58, 0x095E62, 0x095E6C and 3 more. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "output_line_status_copy_out_97F6"
+   "name": "leak_pump_line_status",
+   "comment": "u8: Status of the tank leak pump line (P2401). Same coding. Written by 0x072F5E. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "leak_pump_line_status"
   },
   {
    "address": "0xFFFF97F7",
    "kind": "ram",
-   "name": "output_line_status_copy_out_97F7",
-   "comment": "u8: worked out in the writer. Written by 0x072F5E; read by 0x095A90, 0x095A9A, 0x095AA4 and 3 more. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "output_line_status_copy_out_97F7"
+   "name": "leak_valve_line_status",
+   "comment": "u8: Status of the tank leak changeover valve line (P2419). Same coding. Written by 0x072F5E. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "leak_valve_line_status"
   },
   {
    "address": "0xFFFF97FA",
    "kind": "ram",
-   "name": "output_line_status_copy_out_97FA",
-   "comment": "u8: worked out in the writer. Written by 0x072F5E; read by 0x07CB16, 0x07CDCE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "output_line_status_copy_out_97FA"
+   "name": "injector_1_driver_status",
+   "comment": "u8: Status of the injector driver for cylinder 1 (P0201). Same coding. Written by 0x072F5E. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "injector_1_driver_status"
   },
   {
    "address": "0xFFFF97FB",
    "kind": "ram",
-   "name": "output_line_status_copy_out_97FB",
-   "comment": "u8: worked out in the writer. Written by 0x072F5E; read by 0x07CB16, 0x07CDCE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "output_line_status_copy_out_97FB"
+   "name": "injector_2_driver_status",
+   "comment": "u8: The same for cylinder 2 (P0202). Written by 0x072F5E. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "injector_2_driver_status"
   },
   {
    "address": "0xFFFF97FC",
    "kind": "ram",
-   "name": "output_line_status_copy_out_97FC",
-   "comment": "u8: worked out in the writer. Written by 0x072F5E; read by 0x07CB16, 0x07CDCE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "output_line_status_copy_out_97FC"
+   "name": "injector_3_driver_status",
+   "comment": "u8: The same for cylinder 3 (P0203). Written by 0x072F5E. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "injector_3_driver_status"
   },
   {
    "address": "0xFFFF97FD",
    "kind": "ram",
-   "name": "output_line_status_copy_out_97FD",
-   "comment": "u8: worked out in the writer. Written by 0x072F5E; read by 0x07CB16, 0x07CDCE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "output_line_status_copy_out_97FD"
+   "name": "injector_4_driver_status",
+   "comment": "u8: The same for cylinder 4 (P0204). Written by 0x072F5E. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "injector_4_driver_status"
   },
   {
    "address": "0xFFFF97FF",
    "kind": "ram",
-   "name": "output_line_status_copy_out_97FF",
-   "comment": "u8: worked out in the writer. Written by 0x072F5E; read by 0x07CE6E, 0x07D070. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "output_line_status_copy_out_97FF"
+   "name": "coil_2_driver_status",
+   "comment": "u8: Status of the coil driver for cylinder 2 (P0352). Written by 0x072F5E. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "coil_2_driver_status"
   },
   {
    "address": "0xFFFF9800",
    "kind": "ram",
-   "name": "output_line_status_copy_out_9800",
-   "comment": "u8: worked out in the writer. Written by 0x072F5E; read by 0x07CE6E, 0x07D070. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "output_line_status_copy_out_9800"
+   "name": "coil_3_driver_status",
+   "comment": "u8: The same for cylinder 3 (P0353). Written by 0x072F5E. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "coil_3_driver_status"
   },
   {
    "address": "0xFFFF9801",
    "kind": "ram",
-   "name": "output_line_status_copy_out_9801",
-   "comment": "u8: worked out in the writer. Written by 0x072F5E; read by 0x07CE6E, 0x07D070. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "output_line_status_copy_out_9801"
+   "name": "coil_4_driver_status",
+   "comment": "u8: The same for cylinder 4 (P0354). Written by 0x072F5E. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "coil_4_driver_status"
   },
   {
    "address": "0xFFFF9802",
@@ -105291,52 +105291,52 @@
   {
    "address": "0xFFFF9857",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9857",
-   "comment": "u8: worked out in the writer. Written by 0x073164, 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9857"
+   "name": "catalyst_scan_coolant_temp",
+   "comment": "u8: Coolant + 40, degrees C, for the stored values of P0420. Written by 0x073164, 0x074770. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "catalyst_scan_coolant_temp"
   },
   {
    "address": "0xFFFF9858",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9858",
-   "comment": "u8: worked out in the writer. Written by 0x073164, 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9858"
+   "name": "catalyst_scan_short_trim",
+   "comment": "u8: Short fuel trim for the stored values of P0420, 128 = 0 %. Written by 0x073164, 0x074770. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "catalyst_scan_short_trim"
   },
   {
    "address": "0xFFFF9859",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9859",
-   "comment": "u8: worked out in the writer. Written by 0x073164, 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9859"
+   "name": "catalyst_scan_long_trim",
+   "comment": "u8: Long fuel trim for the stored values of P0420, 128 = 0 %. Written by 0x073164, 0x074770. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "catalyst_scan_long_trim"
   },
   {
    "address": "0xFFFF985A",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_985A",
-   "comment": "u8: worked out in the writer. Written by 0x073164, 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_985A"
+   "name": "catalyst_scan_short_trim_bank2",
+   "comment": "u8: Always 128 (0 %): no second bank. Written by 0x073164, 0x074770. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "catalyst_scan_short_trim_bank2"
   },
   {
    "address": "0xFFFF985B",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_985B",
-   "comment": "u8: worked out in the writer. Written by 0x073164, 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_985B"
+   "name": "catalyst_scan_long_trim_bank2",
+   "comment": "u8: Always 128 (0 %): no second bank. Written by 0x073164, 0x074770. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "catalyst_scan_long_trim_bank2"
   },
   {
    "address": "0xFFFF985C",
@@ -105371,22 +105371,22 @@
   {
    "address": "0xFFFF9861",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9861",
-   "comment": "u8: worked out in the writer. Written by 0x073164, 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9861"
+   "name": "catalyst_scan_timing",
+   "comment": "u8: Timing x 2 + 128 for the stored values of P0420. Written by 0x073164, 0x074770. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "catalyst_scan_timing"
   },
   {
    "address": "0xFFFF9862",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9862",
-   "comment": "u8: worked out in the writer. Written by 0x073164, 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9862"
+   "name": "catalyst_scan_intake_air",
+   "comment": "u8: Intake air + 40, degrees C, for the stored values of P0420. Written by 0x073164, 0x074770. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "catalyst_scan_intake_air"
   },
   {
    "address": "0xFFFF9864",
@@ -105441,22 +105441,22 @@
   {
    "address": "0xFFFF986A",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_986A",
-   "comment": "u8: worked out in the writer. Written by 0x073164, 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_986A"
+   "name": "catalyst_scan_rear_trim",
+   "comment": "u8: Rear sensor fuel trim for the stored values of P0420, 128 = 0 %. Written by 0x073164, 0x074770. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "catalyst_scan_rear_trim"
   },
   {
    "address": "0xFFFF986B",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_986B",
-   "comment": "u8: worked out in the writer. Written by 0x073164, 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_986B"
+   "name": "catalyst_scan_rear_trim_bank2",
+   "comment": "u8: Always 128: no second bank. Written by 0x073164, 0x074770. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "catalyst_scan_rear_trim_bank2"
   },
   {
    "address": "0xFFFF986C",
@@ -105481,12 +105481,12 @@
   {
    "address": "0xFFFF986F",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_986F",
-   "comment": "u8: worked out in the writer. Written by 0x073164, 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_986F"
+   "name": "catalyst_scan_unused_trim",
+   "comment": "u8: Always 128. Which scan value it stands for was not worked out. Written by 0x073164, 0x074770. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "catalyst_scan_unused_trim"
   },
   {
    "address": "0xFFFF9870",
@@ -105571,12 +105571,12 @@
   {
    "address": "0xFFFF987D",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_987D",
-   "comment": "u8: worked out in the writer. Written by 0x073164, 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_987D"
+   "name": "catalyst_scan_outside_air",
+   "comment": "u8: Outside air + 40, degrees C, for the stored values of P0420. Written by 0x073164, 0x074770. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "catalyst_scan_outside_air"
   },
   {
    "address": "0xFFFF987E",
@@ -105671,12 +105671,12 @@
   {
    "address": "0xFFFF988C",
    "kind": "ram",
-   "name": "catalyst_test_normal_out_988C",
-   "comment": "32 bit: worked out in the writer. Written by 0x0734E6, 0x0737F4; read by 0x074208. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_test_normal_out_988C"
+   "name": "catalyst_front_swing_needed",
+   "comment": "f32: Front sensor swing that ends the test: 0.879, or 0.350 in the service mode. Written by 0x0734E6, 0x0737F4. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "catalyst_front_swing_needed"
   },
   {
    "address": "0xFFFF9890",
@@ -105691,12 +105691,12 @@
   {
    "address": "0xFFFF9894",
    "kind": "ram",
-   "name": "catalyst_test_normal_out_9894",
-   "comment": "u16: worked out in the writer. Written by 0x0734E6, 0x0737F4; read by 0x074208. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_test_normal_out_9894"
+   "name": "catalyst_test_passes_needed",
+   "comment": "u16: Measuring passes after which the front swing must be over [9888]: 313, or 156 in the service mode. Written by 0x0734E6, 0x0737F4. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "catalyst_test_passes_needed"
   },
   {
    "address": "0xFFFF9898",
@@ -105731,12 +105731,12 @@
   {
    "address": "0xFFFF989C",
    "kind": "ram",
-   "name": "catalyst_test_normal_out_989C",
-   "comment": "u8: worked out in the writer. Written by 0x0734E6; read by 0x073BF0. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_test_normal_out_989C"
+   "name": "catalyst_test_speed_ok",
+   "comment": "u8: 1 = 60 km/h or more, one of the conditions for measuring. Written by 0x0734E6. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "catalyst_test_speed_ok"
   },
   {
    "address": "0xFFFF989D",
@@ -108061,42 +108061,42 @@
   {
    "address": "0xFFFFA22D",
    "kind": "ram",
-   "name": "output_line_status_copy_out_copy_A22D",
-   "comment": "u8: copy of [97FA] (follows it in 68% of the runs of 0x07CDCE). Written by 0x07CAF0, 0x07CAFE, 0x07CB16 and 2 more; used only there. Trace names_for_traced_functions_trace.txt: \"CONTRACT   four bytes from [A22D] := 0xFF.\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "output_line_status_copy_out_copy_A22D"
+   "name": "injector_1_status_latched",
+   "comment": "u8: First fault status of injector 1 since the last judging. Written by 0x07CAF0, 0x07CAFE, 0x07CB16 and 2 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "injector_1_status_latched"
   },
   {
    "address": "0xFFFFA22E",
    "kind": "ram",
-   "name": "output_line_status_copy_out_copy_A22E",
-   "comment": "u8: copy of [97FB] (follows it in 60% of the runs of 0x07CDCE). Written by 0x07CAF0, 0x07CAFE, 0x07CB16 and 2 more; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "output_line_status_copy_out_copy_A22E"
+   "name": "injector_2_status_latched",
+   "comment": "u8: The same for injector 2. Written by 0x07CAF0, 0x07CAFE, 0x07CB16 and 2 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "injector_2_status_latched"
   },
   {
    "address": "0xFFFFA22F",
    "kind": "ram",
-   "name": "injector_fault_counts_work_A22F",
-   "comment": "u8: worked out in the writer. Written by 0x07CAF0, 0x07CAFE, 0x07CB16 and 2 more; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "injector_fault_counts_work_A22F"
+   "name": "injector_3_status_latched",
+   "comment": "u8: The same for injector 3. Written by 0x07CAF0, 0x07CAFE, 0x07CB16 and 2 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "injector_3_status_latched"
   },
   {
    "address": "0xFFFFA230",
    "kind": "ram",
-   "name": "injector_fault_counts_work_A230",
-   "comment": "u8: worked out in the writer. Written by 0x07CAF0, 0x07CAFE, 0x07CB16 and 2 more; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "injector_fault_counts_work_A230"
+   "name": "injector_4_status_latched",
+   "comment": "u8: The same for injector 4. Written by 0x07CAF0, 0x07CAFE, 0x07CB16 and 2 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "injector_4_status_latched"
   },
   {
    "address": "0xFFFFA231",
@@ -108151,32 +108151,32 @@
   {
    "address": "0xFFFFA23A",
    "kind": "ram",
-   "name": "output_line_status_copy_out_copy_A23A",
-   "comment": "u8: copy of [97FF] (follows it in 60% of the runs of 0x07D070). Written by 0x07CE48, 0x07CE56, 0x07CE6E and 2 more; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "output_line_status_copy_out_copy_A23A"
+   "name": "coil_2_status_latched",
+   "comment": "u8: First fault status of coil 2 since the last judging. Written by 0x07CE48, 0x07CE56, 0x07CE6E and 2 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "coil_2_status_latched"
   },
   {
    "address": "0xFFFFA23B",
    "kind": "ram",
-   "name": "coil_code_count_work_A23B",
-   "comment": "u8: worked out in the writer. Written by 0x07CE48, 0x07CE56, 0x07CE6E and 2 more; used only there. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "coil_code_count_work_A23B"
+   "name": "coil_3_status_latched",
+   "comment": "u8: The same for coil 3. Written by 0x07CE48, 0x07CE56, 0x07CE6E and 2 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "coil_3_status_latched"
   },
   {
    "address": "0xFFFFA23C",
    "kind": "ram",
-   "name": "output_line_status_copy_out_copy_A23C",
-   "comment": "u8: copy of [9801] (follows it in 80% of the runs of 0x07D070). Written by 0x07CE48, 0x07CE56, 0x07CE6E and 2 more; used only there. Trace knock_coil_codes_trace.txt: \"CONTRACT   Start-up: [A239]..[A23C] := 0xFF (no reading yet).\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "output_line_status_copy_out_copy_A23C"
+   "name": "coil_4_status_latched",
+   "comment": "u8: The same for coil 4. Written by 0x07CE48, 0x07CE56, 0x07CE6E and 2 more. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "coil_4_status_latched"
   },
   {
    "address": "0xFFFFA23D",
@@ -109201,12 +109201,12 @@
   {
    "address": "0xFFFFA3B6",
    "kind": "ram",
-   "name": "at_08054A_08070E_out_A3B6",
-   "comment": "u8: worked out in the writer. Written by 0x080538, 0x08070E; read by 0x0807F0, 0x08081C, 0x080852. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "at_08054A_08070E_out_A3B6"
+   "name": "p0137_fuel_cut_on",
+   "comment": "u8: 1 = fuel cut on, as the rear sensor low test (P0137) sees it. Written by 0x080538, 0x08070E. (item 812)",
+   "trace": "disassembly/analysis/output_line_cells_trace.txt",
+   "item": 812,
+   "cluster": "output_line_cells",
+   "decoded_name": "p0137_fuel_cut_on"
   },
   {
    "address": "0xFFFFA3B7",
