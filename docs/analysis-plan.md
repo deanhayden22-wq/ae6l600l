@@ -1375,6 +1375,14 @@ the journal on another model. About 3 hours.
 | 1825 | ✓ **Highest boost of the newest 20.19g in the whole program** — done 2027-01-02 (batch 110) | item 1108, `scripts/trace/whole_car.py`, boost model of the earlier pulls | item 1745: full pedal the same, 19.0 to 19.5 psi; at half pedal boost comes earlier and peaks up to 0.9 psi higher, under the full-pedal peak; no boost table differs, no code |
 | 1826 | **Two-byte counters that take longer than 0.4 s, or act only in a start** (batch 110) | item 1125, `scripts/trace/every_flag_byte.py` | the search stopped at 0.4 s: is there a slow counter that moves fuel, timing or air |
 | 1827 | **Do the checks of batch 110 pass together?** (batch 110) | `scripts/trace/run_checks.py` | one line that says what was run and passed |
+| 1900 | **Steady weak knock with the timing answer fed back** (batch 111) | item 1735; detector `0x043782`, FBKC / FLKC steps and way back (item 473), learned cells | item 1735 left the answer out: does the ECU end at a timing where the cylinder is quiet, or does timing come back, and does learning even add some, while it knocks on? |
+| 1901 | **A check of the next log for a cylinder that is loud all the time** (batch 111) | `scripts/knock_or_noise.py`, channels KnkSig, KnkThr, KnkCyl of `logs/logcfg.txt` (item 1735) | the flag count cannot show steady knock; the tool should be ready before the first log of 20.19g comes |
+| 1902 | **How fast does this car's cam rise, by coolant and engine speed, and is it getting slower?** (batch 111) | items 912, 1730; column avcs in the logs of a year | no code comes for a slow cam, so only a known normal value can show one |
+| 1903 | **The front oxygen sensor test in the whole program** (batch 111) | item 1706; `0x069856`, `[94B4]`, `[76D8]`, `[76DC]` | its routines were run one by one. How often and how long does it run in a real drive, and what do AFC and AFL do in it? |
+| 1904 | **Byte `[A188]` as one bit per cylinder, run** (batch 111) | item 1158 order of the bits, `0xFFFFA170`, `0xFFFFA186`, `0xFFFFA188` | the only one of the three misfire bytes that was read and not run |
+| 1905 | **Does a coil stay on when the engine is switched off or stalls, and how often?** (batch 111) | item 1755; `0x008696`, `0x0088F8`, key-off path | item 1755 saw it once by chance; a share of stalls says whether it matters |
+| 1906 | **The findings of items 1730, 1735 and 1755 read by someone who did not write them** (batch 111) | `0x061652`, `0x043782`, `0x008696`, `0x0084D8` | all three are by a single reader |
+| 1907 | **Do the checks of batch 111 pass together?** (batch 111) | `scripts/trace/run_checks.py` | one line that says what was run and passed |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
