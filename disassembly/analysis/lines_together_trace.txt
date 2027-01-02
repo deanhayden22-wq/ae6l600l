@@ -1,0 +1,43 @@
+====================================================================================================================
+DO THE THREE OVERNIGHT LINES FIT TOGETHER?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 88 row 771, corrections item 971)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : There are four lines by now: the first run (no prefix), tandem-, lane3- and lane4- (made from lane3). Their newest branches at 23:30 on 2027-01-01 were joined in memory. Nothing was merged.
+Builds on      : the rows of all lines
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 771): which files clash, in which order to merge, and what has to be made again after?
+
+THEY FIT. NO NUMBER IS USED TWICE.
+  1. NUMBERS: 177 new items and 194 new rows, none with two meanings. With both sides kept nothing is lost: 746 items, 619 rows.
+  2. ONE CLASH WAS FOUND AND REMOVED: two lines had a file hot_restart_trace.txt about different things. The one of item 960 is now hot_restart_fuel_trace.txt.
+  3. ORDER: first run, tandem, lane3, lane4.
+  4. CONFLICTS GIT WILL SHOW, and what to do:
+       docs/corrections.md, docs/analysis-plan.md       keep both sides; a few rows of the plan are then there twice: keep the ticked one
+       disassembly/maps/decoded_labels.json             keep both sides; for the cells named twice (L6 below) keep either, they say the same
+       ImportAE5L600L.java, RetireStaleLabels.java       do not join by hand: python3 scripts/mapping/sync_decoded_labels.py --apply
+       function_census.json, docs/verification-status.*  do not join by hand: function_census.py and coverage_map.py make them
+       hot_restart_trace.txt                             keep the one of the first run
+     Then scripts/check.sh.
+  5. THE LINES ARE STILL GROWING. Run the script again right before the merge; it takes five seconds.
+
+OBSERVED: git. NOT DONE: no merge, and check.sh has not been run on the joined state.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/check_lines.py)
+====================================================================================================================
+    lines, in this order: origin/batch-69-rows-2027-01-01, origin/tandem-leak-steps-scan-answer-cells-2027-01-01, this branch, origin/lane4-blind-sample-2027-01-01
+    L1 PASS 177 new in docs/corrections.md, same number for different things: none
+    L2 PASS 194 new in docs/analysis-plan.md, same number for different things: none
+    L3 PASS made in two lines with different contents: none
+    L4 PASS docs/corrections.md, both sides kept: 746 numbers, missing: none; to tidy by hand, there twice: none
+    L4 PASS docs/analysis-plan.md, both sides kept: 619 numbers, missing: none; to tidy by hand, there twice: [442, 443, 444, 445, 446, 447, 448, 449, 761, 762, 763]
+    L5 PASS 3 files git joins by itself; make again after the merge: disassembly/maps/function_census.json, docs/verification-status.json, docs/verification-status.md; needs a look: disassembly/analysis/hot_restart_trace.txt, disassembly/ghidra/ImportAE5L600L.java, disassembly/ghidra/RetireStaleLabels.java, disassembly/maps/decoded_labels.json, docs/analysis-plan.md, docs/corrections.md
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

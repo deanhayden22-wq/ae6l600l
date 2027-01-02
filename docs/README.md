@@ -35,6 +35,7 @@ before making a decision.
   its trace, how well it rebuilds, what is missing. **Start here when a logged
   value does not match its table.**
 - `scripts/check_car.py "logs/<folder>"` — is the car in order? Nine parts checked from a new log against 2026 (item 963)
+- `scripts/check_lines.py` — do several branches fit together before a merge? (item 971)
 - `scripts/check_tune.py NEW.bin` — looks a new tune file over for the traps in findings-for-the-tune.md (item 547)
 - [next-steps-with-the-car.md](next-steps-with-the-car.md) — what to build, log and drive next, in order, and what each result decides (item 595)
 - `scripts/score_log.py "logs/<day>"` — knock of new logs against before: minutes, incidents, verdict per zone (item 592)

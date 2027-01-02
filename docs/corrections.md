@@ -16290,7 +16290,7 @@ Trace: `disassembly/analysis/duty_for_boost_trace.txt`. Checks: `scripts/trace/d
 
 ## 960. After a hot restart the mixture is 6 % rich for 30 s while closed loop takes up to 17 % out, and right within 1 % from 60 s on; hot intake air makes no difference — **CAR LOGS; ANSWERS plan row 760; ADDS to item 564; 2027-01-01; SECOND READER; EMULATION**
 
-Trace: `disassembly/analysis/hot_restart_trace.txt`. Checks: `scripts/trace/hot_restart.py` (6, all PASS).
+Trace: `disassembly/analysis/hot_restart_fuel_trace.txt`. Checks: `scripts/trace/hot_restart.py` (6, all PASS).
 
 * **15 to 30 s after a hot start:** 6 % richer than told; closed loop takes 14 to 17 % out.
 * **From 60 s on** it is right within 1 %.
@@ -16431,3 +16431,16 @@ Trace: `disassembly/analysis/cold_start_fuel_trace.txt`. Checks: `scripts/trace/
 * **It goes to the fast idle while standing;** driving cold costs no more at the same speed and pedal.
 * **In all** 1.3 % of the fuel of these logs.
 * **Not checked:** the mixture of the first half minute (the wideband is still cold) and mornings under 30 °F.
+
+---
+
+## 971. The overnight lines fit together: no item or row number has two meanings; merge in the order first run, tandem, lane3, lane4; `scripts/check_lines.py` checks it again in five seconds — **TOOL; REPO; ANSWERS plan row 771; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/lines_together_trace.txt`. Checks: `scripts/check_lines.py` (7, all PASS, with this branch in place of the lane3 branch before it).
+
+* **Use before the merge:** `python3 scripts/check_lines.py` (after `git fetch`). It merges nothing.
+* **Numbers:** 177 new items and 194 new rows, none used twice.
+* **One clash removed:** `hot_restart_trace.txt` was made in two lines; the one of item 960 is now `hot_restart_fuel_trace.txt`.
+* **Keep both sides** in corrections, plan and `decoded_labels.json`.
+* **Make again, do not join:** the two Ghidra scripts (`sync_decoded_labels.py --apply`), census, verification status.
+* **Not done:** no merge, and no `check.sh` on the joined state.

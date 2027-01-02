@@ -916,7 +916,7 @@ the journal on another model. About 3 hours.
 | 768 | ✓ **Which cam and timing cells does a gear change pass?** — done 2027-01-01 (batch 88) | cam, timing, load and rpm in the 1.5 s after a shift; "Intake Cam Advance" and base timing maps | item 968: 1800 to 3200 rpm, load 0.85 to 1.35; 20.18a lowered only the cam there and knocks after shifts fell from 29 to 1; 20.19e gives part of it back |
 | 769 | ✓ **How much fuel do lifts burn before the cut starts?** — done 2027-01-01 (batch 88) | IPW with the pedal closed and speed over 10 mph; overrun cut tables of item 916 | item 969: 1.13 % of all fuel; half the wait would save 0.56 %, so choose the delay by feel |
 | 770 | ✓ **What does a cold start cost in fuel?** — done 2027-01-01 (batch 88) | fuel from IPW over the first 10 minutes, cold against warm starts at the same driving; items 925, 936 | item 970: about 58 g (0.02 gallons), half of it in the first minute, none after the fifth; it goes to the fast idle |
-| 771 | **Do the three overnight lines fit together?** (batch 88) | git merge-tree on the last branch of each line; no merge is made | which files clash, in which order to merge, and what has to be made again after |
+| 771 | ✓ **Do the three overnight lines fit together?** — done 2027-01-01 (batch 88) | git merge-tree on the last branch of each line; no merge is made | item 971: yes: no number has two meanings; order first run, tandem, lane3, lane4; `python3 scripts/check_lines.py` checks it again |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
