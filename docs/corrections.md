@@ -16033,3 +16033,14 @@ Trace: `disassembly/analysis/where_fuel_goes_trace.txt`. Checks: `scripts/trace/
 * **Extra fuel over 14.7:** open loop 5.9 % of all fuel, half of it at a load under 1.2; richer aim after cuts 0.9 %; warm-up 0.2 %; the second after a cut nothing.
 * **By tune:** 23.1 to 23.8 mpg at steady 65 to 75 mph from 20.16 to 20.19e, 25.6 in May. Roads, weather and the airflow curve differ, so this does not rank the tunes.
 * **Limits:** fuel = airflow over mixture; with 10 % ethanol all numbers are about 4 % lower; hills and wind not taken out.
+
+---
+
+## 937. The EGT column cannot tell how hot the exhaust got: it is the front sensor resistance, held at 31 ohm; a hard pull lowers it by 2 and a longer pull no further — **CAR LOGS; ANSWERS plan row 737; CONFIRMS item 610 over the whole year; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/exhaust_temperature_column_trace.txt`. Checks: `scripts/trace/exhaust_temperature_column.py` (4, all PASS).
+
+* **Year:** 95 % of warm rows at 30 to 32 ohm, lowest 24.
+* **Pulls:** 28 in the 8 s after one, 30 half a minute before. 200 g and 1200 g of air give the same 28, so it cannot rank pulls or tunes.
+* **Sensor heater:** under 40 ohm 12 to 16 s after a warm start, 17 to 21 s after a cold one, no change from May to December.
+* **To know the real temperature** an exhaust probe is needed; the ROM only estimates it.
