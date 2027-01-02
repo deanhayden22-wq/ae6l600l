@@ -15822,3 +15822,17 @@ Trace: `disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt`. Emulat
 * The other cells are last-pass copies, pass counts, vapour valve limits, self-test results and save flags.
 
 Lever: none. Optional log: float `0xFFFF6414` beside coolant `0xFFFF6350` in a cold start, to see how long the start factor lasts.
+
+---
+
+## 838. After key-off the ECU stays awake until every "stay awake" message has its "done" (bytes 0xFFFF8E9A and 0xFFFF8E9B equal), the key-off save is finished and the engine stands, or 10 minutes have passed; 72 cells of 0x056000 to 0x0601FF have a meaning now — **ANSWERS plan row 638; ADDS to items 401, 423, 803, 808, 819, 820, 834; REPLACES names of item 445; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/fan_key_off_helper_cells_trace.txt`. Emulation: `scripts/trace/emu_fan_key_off_helper_cells.py` (38 checks, all PASS).
+
+* **Why the ECU stays awake after key-off:** six passes with the key off start the shutdown. It ends when every "stay awake" message has its "done" (bytes `0xFFFF8E9A` and `0xFFFF8E9B` equal), the key-off save is finished (`0xFFFF6C4E` = 1) and the engine stands.
+* **The longest it can take is 18,750 passes** (`[8E9E]`), 10 minutes at 32 ms. Then it switches off whatever is still open (known since item 401; new here: the other conditions).
+* So a stuck job costs ten minutes of battery, not a flat one. A wake-up by the timer is limited to 112,500 passes (`0x0C4B04`), one hour.
+* The rear sensor heater runs at 29.7 % in its normal state at every rpm and load (`[8D94]`).
+* The extra motor duty for a new throttle target (`[8D30]`) lasts one step.
+
+Lever: none. Optional log: bytes `0xFFFF8E9A`, `0xFFFF8E9B` and `0xFFFF6C4E` after key-off, if the ECU stays on for minutes.

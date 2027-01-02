@@ -91551,12 +91551,12 @@
   {
    "address": "0xFFFF414E",
    "kind": "ram",
-   "name": "at_058964_0588FA_count_414E",
-   "comment": "u8: steps up by 1. Written by 0x0588FA, 0x0588FE, 0x058964 and 1 more; used only there. Trace last_leftovers_047000_trace.txt: \"CONTRACT   Bit 0 of [414E] := 1, sent to the driver chip.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_058964_0588FA_count_414E"
+   "name": "driver_chip_register_1",
+   "comment": "u8: Byte sent to register 1 of the driver chip. Written by 0x0588FA, 0x0588FE, 0x058964 and 1 more. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "driver_chip_register_1"
   },
   {
    "address": "0xFFFF5DF0",
@@ -96091,62 +96091,62 @@
   {
    "address": "0xFFFF8CB0",
    "kind": "ram",
-   "name": "throttle_pos_main_unit_copy_8CB0",
-   "comment": "32 bit: copy of [6228] (follows it in 100% of the runs of 0x05668E). Written by 0x05668E; read by 0x056220. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_pos_main_unit_copy_8CB0"
+   "name": "plate_position_now_stop_check",
+   "comment": "f32: Plate position [6228] of this pass, for the test whether the plate stands still. Written by 0x05668E. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "plate_position_now_stop_check"
   },
   {
    "address": "0xFFFF8CB4",
    "kind": "ram",
-   "name": "throttle_pos_main_unit_copy_8CB4",
-   "comment": "32 bit: copy of [8CB0] (follows it in 100% of the runs of 0x05668E). Written by 0x05668E; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_pos_main_unit_copy_8CB4"
+   "name": "plate_position_1_ago",
+   "comment": "f32: Plate position 1 pass ago. Written by 0x05668E. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "plate_position_1_ago"
   },
   {
    "address": "0xFFFF8CB8",
    "kind": "ram",
-   "name": "throttle_pos_main_unit_copy_8CB8",
-   "comment": "32 bit: copy of [8CB4] (follows it in 100% of the runs of 0x05668E). Written by 0x05668E; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_pos_main_unit_copy_8CB8"
+   "name": "plate_position_2_ago",
+   "comment": "f32: Plate position 2 passes ago. Written by 0x05668E. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "plate_position_2_ago"
   },
   {
    "address": "0xFFFF8CBC",
    "kind": "ram",
-   "name": "throttle_pos_main_unit_copy_8CBC",
-   "comment": "32 bit: copy of [8CB8] (follows it in 100% of the runs of 0x05668E). Written by 0x05668E; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_pos_main_unit_copy_8CBC"
+   "name": "plate_position_3_ago",
+   "comment": "f32: Plate position 3 passes ago. Written by 0x05668E. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "plate_position_3_ago"
   },
   {
    "address": "0xFFFF8CC0",
    "kind": "ram",
-   "name": "throttle_pos_main_unit_copy_8CC0",
-   "comment": "32 bit: copy of [8CBC] (follows it in 100% of the runs of 0x05668E). Written by 0x05668E; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_pos_main_unit_copy_8CC0"
+   "name": "plate_position_4_ago",
+   "comment": "f32: Plate position 4 passes ago. Written by 0x05668E. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "plate_position_4_ago"
   },
   {
    "address": "0xFFFF8CC4",
    "kind": "ram",
-   "name": "throttle_pos_main_unit_copy_8CC4",
-   "comment": "32 bit: copy of [8CC0] (follows it in 100% of the runs of 0x05668E). Written by 0x05668E; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_pos_main_unit_copy_8CC4"
+   "name": "plate_position_5_ago",
+   "comment": "f32: Plate position 5 passes ago. Written by 0x05668E. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "plate_position_5_ago"
   },
   {
    "address": "0xFFFF8CC8",
@@ -96221,12 +96221,12 @@
   {
    "address": "0xFFFF8CD0",
    "kind": "ram",
-   "name": "ignition_switch_gated_copy_8CD0",
-   "comment": "u8: copy of [65A9] (follows it in 60% of the runs of 0x0565A2). Written by 0x055F58, 0x0565A2; used only there. Trace tipin_gate_trace.txt: \"byte [8CD0] = byte [65A9];  byte [8CCF] = byte [8CAD]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "ignition_switch_gated_copy_8CD0"
+   "name": "ignition_last_pass_motor_power",
+   "comment": "u8: [65A9] of the last pass. Written by 0x055F58, 0x0565A2. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "ignition_last_pass_motor_power"
   },
   {
    "address": "0xFFFF8CD2",
@@ -96301,12 +96301,12 @@
   {
    "address": "0xFFFF8CF4",
    "kind": "ram",
-   "name": "pedal_fault_plate_target_count_8CF4",
-   "comment": "u16: steps up by 1. Written by 0x056AEC, 0x056B02; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_fault_plate_target_count_8CF4"
+   "name": "passes_since_pedal_fault",
+   "comment": "u16: Passes since a pedal fault came. Up to 63 the plate keeps to the last target. Written by 0x056AEC, 0x056B02. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "passes_since_pedal_fault"
   },
   {
    "address": "0xFFFF8CF6",
@@ -96331,12 +96331,12 @@
   {
    "address": "0xFFFF8CFD",
    "kind": "ram",
-   "name": "second_chip_restart_update_clear_8CFD",
-   "comment": "u8: only 0 was stored in the runs. Written by 0x056CDE; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "second_chip_restart_update_clear_8CFD"
+   "name": "second_chip_restart_first_pass",
+   "comment": "u8: 1 only before the first pass; the routine writes 0. Written by 0x056CDE. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "second_chip_restart_first_pass"
   },
   {
    "address": "0xFFFF8CFE",
@@ -96421,12 +96421,12 @@
   {
    "address": "0xFFFF8D1A",
    "kind": "ram",
-   "name": "throttle_speed_estimate_copy_8D1A",
-   "comment": "u16: copy of [8D18] (follows it in 100% of the runs of 0x057194). Written by 0x05703C; used only there. Trace throttle_servo_second_read_trace.txt: \"CONTRACT   0x05703C: word [8D1A] = word [8D18]                                   x(k-1)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_speed_estimate_copy_8D1A"
+   "name": "plate_speed_last_pass",
+   "comment": "u16: Plate speed estimate [8D18] of the last pass. Written by 0x05703C. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "plate_speed_last_pass"
   },
   {
    "address": "0xFFFF8D1C",
@@ -96491,12 +96491,12 @@
   {
    "address": "0xFFFF8D30",
    "kind": "ram",
-   "name": "servo_ff_size_and_reversal_out_copy_8D30",
-   "comment": "u16: copy of [8D2E] (follows it in 60% of the runs of 0x0573A2). Written by 0x0573A2, 0x057430, 0x05776A; read by 0x05755A. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [8D30] := plus or minus [8D2E].\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "servo_ff_size_and_reversal_out_copy_8D30"
+   "name": "servo_help_for_new_target",
+   "comment": "u16: Extra motor duty for a target that moves. Only on the first step after a new target, else 0. Written by 0x0573A2, 0x057430, 0x05776A. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "servo_help_for_new_target"
   },
   {
    "address": "0xFFFF8D32",
@@ -96621,32 +96621,32 @@
   {
    "address": "0xFFFF8D56",
    "kind": "ram",
-   "name": "motor_target_count_delta_copy_8D56",
-   "comment": "u16: copy of [8D2C] (follows it in 100% of the runs of 0x0579B4). Written by 0x0579B4; read by 0x05735A. Trace throttle_plate_trace.txt: \"byte [8D65] = [8CAF];  word [8D56] = old [8D2C];\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "motor_target_count_delta_copy_8D56"
+   "name": "plate_target_change_last_pass",
+   "comment": "u16: [8D2C] of the last pass. Written by 0x0579B4. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "plate_target_change_last_pass"
   },
   {
    "address": "0xFFFF8D58",
    "kind": "ram",
-   "name": "motor_target_count_copy_8D58",
-   "comment": "u16: copy of [8D5E] (follows it in 100% of the runs of 0x0579B4). Written by 0x0579B4; used only there. Trace throttle_plate_trace.txt: \"word [8D58] = old [8D5E];  byte [8D66] = [8D65];  word [8D5E] = N([8CE0]);  word [8D60] = N([2150]);\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "motor_target_count_copy_8D58"
+   "name": "plate_target_count_last_pass",
+   "comment": "u16: [8D5E] of the last pass. Written by 0x0579B4. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "plate_target_count_last_pass"
   },
   {
    "address": "0xFFFF8D5A",
    "kind": "ram",
-   "name": "servo_raw_error_copy_8D5A",
-   "comment": "u16: copy of [8D14] (follows it in 100% of the runs of 0x05776A). Written by 0x05721E; used only there. Trace throttle_servo_second_read_trace.txt: \"0x05721E: word [8D5A] = |s16 [8D14]|\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "servo_raw_error_copy_8D5A"
+   "name": "plate_error_size",
+   "comment": "u16: Size of the plate error [8D14], for the gain tables. Written by 0x05721E. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "plate_error_size"
   },
   {
    "address": "0xFFFF8D5C",
@@ -96701,92 +96701,92 @@
   {
    "address": "0xFFFF8D65",
    "kind": "ram",
-   "name": "rundown_motor_pushing_copy_8D65",
-   "comment": "u8: copy of [8CAF] (follows it in 60% of the runs of 0x0579B4). Written by 0x0579B4; read by 0x05755A, 0x05783C. Trace throttle_servo_second_read_trace.txt: \"CONTRACT   0x05755A: if byte [8D63] == 0 and cal byte 0x0D617A == 0 and byte [8D66] == 1 and byte [8D65] == 0:\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "rundown_motor_pushing_copy_8D65"
+   "name": "rundown_push_now",
+   "comment": "u8: [8CAF], motor pushing in the key-off run-down, as the motor control uses it. Written by 0x0579B4. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "rundown_push_now"
   },
   {
    "address": "0xFFFF8D66",
    "kind": "ram",
-   "name": "rundown_motor_pushing_copy_8D66",
-   "comment": "u8: copy of [8D65] (follows it in 60% of the runs of 0x0579B4). Written by 0x0579B4; read by 0x05755A. Trace throttle_servo_second_read_trace.txt: \"CONTRACT   0x05755A: if byte [8D63] == 0 and cal byte 0x0D617A == 0 and byte [8D66] == 1 and byte [8D65] == 0:\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "rundown_motor_pushing_copy_8D66"
+   "name": "rundown_push_last_pass",
+   "comment": "u8: [8D65] of the last pass. Written by 0x0579B4. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "rundown_push_last_pass"
   },
   {
    "address": "0xFFFF8D80",
    "kind": "ram",
-   "name": "rear_o2_heater_duty_limit_8D80",
-   "comment": "32 bit: result of min(). Written by 0x057FCC; read by 0x01FC90. Trace lean_step_7912_trace.txt: \"[8D80] is from 0x057FCC (282 instructions, not decoded here).\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "rear_o2_heater_duty_limit_8D80"
+   "name": "rear_heater_duty_sum",
+   "comment": "f32: Rear sensor heater duty added up since power-on, one addend each 256 ms, at most 25600. Written by 0x057FCC. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "rear_heater_duty_sum"
   },
   {
    "address": "0xFFFF8D84",
    "kind": "ram",
-   "name": "rear_o2_heater_duty_table_8D84",
-   "comment": "32 bit: result of table 0x0AF3C0. Written by 0x057FCC; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "rear_o2_heater_duty_table_8D84"
+   "name": "rear_heater_load_limit",
+   "comment": "f32: Load under which the rear sensor heater may run, by rpm. Written by 0x057FCC. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "rear_heater_load_limit"
   },
   {
    "address": "0xFFFF8D88",
    "kind": "ram",
-   "name": "rear_o2_heater_duty_table_8D88",
-   "comment": "32 bit: result of table 0x0AF3E0. Written by 0x057FCC; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "rear_o2_heater_duty_table_8D88"
+   "name": "rear_heater_duty_first_time",
+   "comment": "f32: Duty in the first time after the start, by start coolant. Written by 0x057FCC. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "rear_heater_duty_first_time"
   },
   {
    "address": "0xFFFF8D8C",
    "kind": "ram",
-   "name": "rear_o2_heater_duty_table_8D8C",
-   "comment": "32 bit: result of table 0x0AF3F4. Written by 0x057FCC; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "rear_o2_heater_duty_table_8D8C"
+   "name": "rear_heater_duty_second_time",
+   "comment": "f32: Duty in the second time. Written by 0x057FCC. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "rear_heater_duty_second_time"
   },
   {
    "address": "0xFFFF8D90",
    "kind": "ram",
-   "name": "rear_o2_heater_duty_table_8D90",
-   "comment": "32 bit: result of table 0x0AF408. Written by 0x057FCC; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "rear_o2_heater_duty_table_8D90"
+   "name": "rear_heater_duty_third_time",
+   "comment": "f32: Duty in the third time: 29.7. Written by 0x057FCC. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "rear_heater_duty_third_time"
   },
   {
    "address": "0xFFFF8D94",
    "kind": "ram",
-   "name": "rear_o2_heater_duty_table_8D94",
-   "comment": "32 bit: result of table 0x0AF41C. Written by 0x057FCC; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "rear_o2_heater_duty_table_8D94"
+   "name": "rear_heater_duty_normal",
+   "comment": "f32: Duty after that, by rpm and load: 29.7. Written by 0x057FCC. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "rear_heater_duty_normal"
   },
   {
    "address": "0xFFFF8D98",
    "kind": "ram",
-   "name": "rear_o2_heater_duty_table_8D98",
-   "comment": "32 bit: result of table 0x0AF3AC. Written by 0x057FCC; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "rear_o2_heater_duty_table_8D98"
+   "name": "rear_heater_battery_factor",
+   "comment": "f32: Factor by battery voltage: 1.0. Written by 0x057FCC. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "rear_heater_battery_factor"
   },
   {
    "address": "0xFFFF8D9C",
@@ -97131,22 +97131,22 @@
   {
    "address": "0xFFFF8DE0",
    "kind": "ram",
-   "name": "at_05892A_then_058944_table_8DE0",
-   "comment": "32 bit: result of table 0x0AF4C4. Written by 0x058920, 0x058944; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_05892A_then_058944_table_8DE0"
+   "name": "front_current_follow_rate",
+   "comment": "f32: How fast the front sensor current is followed, by airflow and load. Copied to [40E4]. Written by 0x058920, 0x058944. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "front_current_follow_rate"
   },
   {
    "address": "0xFFFF8DEC",
    "kind": "ram",
-   "name": "cam_edge_seen_0_copy_8DEC",
-   "comment": "u8: copy of [4514] (follows it in 60% of the runs of 0x05892A). Written by 0x05892A; read by 0x05D16E, 0x05F87A, 0x05FE08. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_edge_seen_0_copy_8DEC"
+   "name": "cam_edge_seen_0_taken",
+   "comment": "u8: 1 = an edge of cam signal 0 was seen since the last pass. Written by 0x05892A. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "cam_edge_seen_0_taken"
   },
   {
    "address": "0xFFFF8DED",
@@ -97321,22 +97321,22 @@
   {
    "address": "0xFFFF8E15",
    "kind": "ram",
-   "name": "fan_coasting_level_flag_8E15",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x058CA4; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_coasting_level_flag_8E15"
+   "name": "coasting_rpm_ok",
+   "comment": "u8: 1 = rpm high enough for the coasting fan level: on at 1100, off under 800. Written by 0x058CA4. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "coasting_rpm_ok"
   },
   {
    "address": "0xFFFF8E16",
    "kind": "ram",
-   "name": "fan_coasting_level_flag_8E16",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x058CA4; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_coasting_level_flag_8E16"
+   "name": "coasting_coolant_ok",
+   "comment": "u8: 1 = coolant hot enough for it: on at 90 C, off under 89. Written by 0x058CA4. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "coasting_coolant_ok"
   },
   {
    "address": "0xFFFF8E17",
@@ -97431,62 +97431,62 @@
   {
    "address": "0xFFFF8E22",
    "kind": "ram",
-   "name": "fan_calm_cruise_count_8E22",
-   "comment": "u16: steps up by 1. Written by 0x059080; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_calm_cruise_count_8E22"
+   "name": "fan_calm_slow_passes",
+   "comment": "u16: Passes too slow for the calm cruise of the fans. Written by 0x059080. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "fan_calm_slow_passes"
   },
   {
    "address": "0xFFFF8E24",
    "kind": "ram",
-   "name": "fan_calm_cruise_timer_8E24",
-   "comment": "u16: steps down by 1. Written by 0x059080; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_calm_cruise_timer_8E24"
+   "name": "fan_calm_wait_after_ac",
+   "comment": "u16: Passes left to wait after the A/C went off, 156. Written by 0x059080. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "fan_calm_wait_after_ac"
   },
   {
    "address": "0xFFFF8E26",
    "kind": "ram",
-   "name": "fan_calm_cruise_timer_8E26",
-   "comment": "u16: steps down by 1. Written by 0x059080; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_calm_cruise_timer_8E26"
+   "name": "fan_calm_wait_after_load",
+   "comment": "u16: Passes left to wait after high load. 0 in the tune. Written by 0x059080. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "fan_calm_wait_after_load"
   },
   {
    "address": "0xFFFF8E28",
    "kind": "ram",
-   "name": "fan_calm_cruise_timer_8E28",
-   "comment": "u16: steps down by 1. Written by 0x059080; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_calm_cruise_timer_8E28"
+   "name": "fan_calm_wait_after_long_load",
+   "comment": "u16: Passes left to wait after long load. 0 in the tune. Written by 0x059080. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "fan_calm_wait_after_long_load"
   },
   {
    "address": "0xFFFF8E2A",
    "kind": "ram",
-   "name": "fan_calm_cruise_count_8E2A",
-   "comment": "u16: steps up by 1. Written by 0x059080; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_calm_cruise_count_8E2A"
+   "name": "fan_calm_load_passes",
+   "comment": "u16: Passes with load 1.0 or more. 219 make long load. Written by 0x059080. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "fan_calm_load_passes"
   },
   {
    "address": "0xFFFF8E2C",
    "kind": "ram",
-   "name": "ac_compressor_on_copy_8E2C",
-   "comment": "u8: copy of [5BE3] (follows it in 60% of the runs of 0x059080). Written by 0x059080; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "ac_compressor_on_copy_8E2C"
+   "name": "ac_compressor_last_pass_fans",
+   "comment": "u8: [5BE3] of the last pass. Written by 0x059080. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "ac_compressor_last_pass_fans"
   },
   {
    "address": "0xFFFF8E2D",
@@ -97571,22 +97571,22 @@
   {
    "address": "0xFFFF8E4C",
    "kind": "ram",
-   "name": "sai_valve_time_left_table_8E4C",
-   "comment": "32 bit: result of table 0x0AF550. Written by 0x0599FE; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "sai_valve_time_left_table_8E4C"
+   "name": "air_limit_of_secondary_air",
+   "comment": "f32: Engine air after which the secondary air of a start ends, by start coolant. Written by 0x0599FE. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "air_limit_of_secondary_air"
   },
   {
    "address": "0xFFFF8E50",
    "kind": "ram",
-   "name": "sai_valve_window_clear_8E50",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x059AE2; used only there. Trace special_exit_gate_trace.txt: \"[8E50] := 0x0BE830(0x0AF4F0, [6350]) = 0.0 for every input (all 16 cells are 0x00, bias 0.0)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "sai_valve_window_clear_8E50"
+   "name": "retard_needed_for_secondary_air",
+   "comment": "f32: Cold-start retard [7FBC] needed for secondary air with the pedal up. 0 in every cell. Written by 0x059AE2. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "retard_needed_for_secondary_air"
   },
   {
    "address": "0xFFFF8E54",
@@ -97621,12 +97621,12 @@
   {
    "address": "0xFFFF8E59",
    "kind": "ram",
-   "name": "sai_pump_on_copy_8E59",
-   "comment": "u8: copy of [8E46] (follows it in 60% of the runs of 0x059564). Written by 0x059564; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "sai_pump_on_copy_8E59"
+   "name": "air_pump_on_last_pass",
+   "comment": "u8: [8E46] of the last pass. Written by 0x059564. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "air_pump_on_last_pass"
   },
   {
    "address": "0xFFFF8E5A",
@@ -97641,22 +97641,22 @@
   {
    "address": "0xFFFF8E5B",
    "kind": "ram",
-   "name": "crank_request_not_running_copy_8E5B",
-   "comment": "u8: copy of [65C2] (follows it in 60% of the runs of 0x05951C). Written by 0x05951C; read by 0x05979C, 0x0597D4, 0x059862. Trace special_exit_gate_trace.txt: \"CONTRACT  if byte [8E5B] == 1 and byte [8E5C] == 0:\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "crank_request_not_running_copy_8E5B"
+   "name": "start_request_now_air_pump",
+   "comment": "u8: [65C2] of this pass, for the secondary air. Written by 0x05951C. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "start_request_now_air_pump"
   },
   {
    "address": "0xFFFF8E5C",
    "kind": "ram",
-   "name": "crank_request_not_running_copy_8E5C",
-   "comment": "u8: copy of [65C2] (follows it in 60% of the runs of 0x05951C). Written by 0x05951C; read by 0x05979C, 0x0597D4. Trace special_exit_gate_trace.txt: \"CONTRACT  if byte [8E5B] == 1 and byte [8E5C] == 0:\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "crank_request_not_running_copy_8E5C"
+   "name": "start_request_last_pass_air_pump",
+   "comment": "u8: [65C2] of the last pass. Written by 0x05951C. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "start_request_last_pass_air_pump"
   },
   {
    "address": "0xFFFF8E5D",
@@ -97721,22 +97721,22 @@
   {
    "address": "0xFFFF8E6C",
    "kind": "ram",
-   "name": "request_byte_8E65_table_8E6C",
-   "comment": "32 bit: result of table 0x0AF51C. Written by 0x05A066; used only there. Trace special_exit_gate_trace.txt: \"[8E6C] := T1D 0x0AF51C(f32 [6624])  -- uint16 x10, every cell raw 6554 * 0.00457763671875 = 30.0018 (stock = 20.19c)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_byte_8E65_table_8E6C"
+   "name": "air_pump_airflow_limit",
+   "comment": "f32: Airflow from which the air pump is stopped, by rpm: 30. Written by 0x05A066. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "air_pump_airflow_limit"
   },
   {
    "address": "0xFFFF8E70",
    "kind": "ram",
-   "name": "request_byte_8E65_table_8E70",
-   "comment": "32 bit: result of table 0x0AF530. Written by 0x05A066; used only there. Trace special_exit_gate_trace.txt: \"[8E70] := T1D 0x0AF530(f32 [6624])  -- float32 x10, -19 -69 -219 -269 -319 -369 -369 -369 -369 -369\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_byte_8E65_table_8E70"
+   "name": "air_pump_vacuum_limit",
+   "comment": "f32: Pressure drop over the plate under which the air pump is stopped, by rpm. Written by 0x05A066. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "air_pump_vacuum_limit"
   },
   {
    "address": "0xFFFF8E74",
@@ -97761,12 +97761,12 @@
   {
    "address": "0xFFFF8E77",
    "kind": "ram",
-   "name": "sai_valve_state_copy_8E77",
-   "comment": "u8: copy of [8E7E] (follows it in 60% of the runs of 0x05A498). Written by 0x059F94, 0x05A498; used only there. Trace special_exit_gate_trace.txt: \"[8E90] = [8E7F]; [8E91] = [8E80]; [8E77] = [8E7E]                                  (previous values)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "sai_valve_state_copy_8E77"
+   "name": "air_valve_state_last_pass",
+   "comment": "u8: [8E7E] of the last pass. Written by 0x059F94, 0x05A498. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "air_valve_state_last_pass"
   },
   {
    "address": "0xFFFF8E78",
@@ -97781,12 +97781,12 @@
   {
    "address": "0xFFFF8E7B",
    "kind": "ram",
-   "name": "request_inhibit_copy_8E7B",
-   "comment": "u8: copy of [8E65] (follows it in 60% of the runs of 0x059F94). Written by 0x059F94; read by 0x05A26E. Trace special_exit_gate_trace.txt: \"CONTRACT  [8E7B] := [8E65]; then 0x05A3F6, 0x059FB4, 0x05A218, 0x05A066, 0x05A26E by bsr, and 0x05A498 by tail\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_inhibit_copy_8E7B"
+   "name": "air_pump_block_last_pass",
+   "comment": "u8: [8E65] of the last pass. Written by 0x059F94. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "air_pump_block_last_pass"
   },
   {
    "address": "0xFFFF8E7D",
@@ -97821,32 +97821,32 @@
   {
    "address": "0xFFFF8E82",
    "kind": "ram",
-   "name": "request_term_dispatcher_count_8E82",
-   "comment": "u16: steps up by 1. Written by 0x059F94, 0x05A498; used only there. Trace special_exit_gate_trace.txt: \"if [8E90]==0 && [8E7F]==1: edge = 1; [8E82] = 0   else [8E82] = sat([8E82]+1)     (0x05A4FE..0x05A51E)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_term_dispatcher_count_8E82"
+   "name": "passes_since_air_valve_1_opened",
+   "comment": "u16: Passes since air valve 1 was last opened. Written by 0x059F94, 0x05A498. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "passes_since_air_valve_1_opened"
   },
   {
    "address": "0xFFFF8E84",
    "kind": "ram",
-   "name": "request_term_dispatcher_count_8E84",
-   "comment": "u16: steps up by 1. Written by 0x059F94, 0x05A498; used only there. Trace special_exit_gate_trace.txt: \"if [8E91]==0 && [8E80]==1: edge = 1; [8E84] = 0   else [8E84] = sat([8E84]+1)     (0x05A520..0x05A53C)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_term_dispatcher_count_8E84"
+   "name": "passes_since_air_valve_2_opened",
+   "comment": "u16: The same for valve 2. Written by 0x059F94, 0x05A498. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "passes_since_air_valve_2_opened"
   },
   {
    "address": "0xFFFF8E86",
    "kind": "ram",
-   "name": "request_term_dispatcher_count_8E86",
-   "comment": "u16: steps up by 1. Written by 0x059F94, 0x05A498; used only there. Trace special_exit_gate_trace.txt: \"[8E86] = edge ? 0 : sat([8E86]+1)                                                  (0x05A53E..0x05A550)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_term_dispatcher_count_8E86"
+   "name": "passes_since_air_valve_opened",
+   "comment": "u16: Passes since either valve was opened. Written by 0x059F94, 0x05A498. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "passes_since_air_valve_opened"
   },
   {
    "address": "0xFFFF8E88",
@@ -97911,42 +97911,42 @@
   {
    "address": "0xFFFF8E90",
    "kind": "ram",
-   "name": "request_term_dispatcher_out_copy_8E90",
-   "comment": "u8: copy of [8E7F] (follows it in 60% of the runs of 0x05A498). Written by 0x059F94, 0x05A498; used only there. Trace special_exit_gate_trace.txt: \"0x05A502 tst r0,r0 / 0x05A504 bf/s: T = ([8E90]==0); bf branches (count) when [8E90] != 0.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_term_dispatcher_out_copy_8E90"
+   "name": "air_valve_1_last_pass",
+   "comment": "u8: [8E7F] of the last pass. Written by 0x059F94, 0x05A498. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "air_valve_1_last_pass"
   },
   {
    "address": "0xFFFF8E91",
    "kind": "ram",
-   "name": "request_term_dispatcher_out_copy_8E91",
-   "comment": "u8: copy of [8E80] (follows it in 60% of the runs of 0x05A498). Written by 0x059F94, 0x05A498; used only there. Trace special_exit_gate_trace.txt: \"[8E90] = [8E7F]; [8E91] = [8E80]; [8E77] = [8E7E]                                  (previous values)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_term_dispatcher_out_copy_8E91"
+   "name": "air_valve_2_last_pass",
+   "comment": "u8: [8E80] of the last pass. Written by 0x059F94, 0x05A498. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "air_valve_2_last_pass"
   },
   {
    "address": "0xFFFF8E92",
    "kind": "ram",
-   "name": "output_sequencer_8E7E_flag_8E92",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x059F94, 0x05A498; used only there. Trace special_exit_gate_trace.txt: \"r8  = [8E92]==1 && [8E82] >= cal                 (output 0x20 on long enough)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "output_sequencer_8E7E_flag_8E92"
+   "name": "air_valve_1_has_been_open",
+   "comment": "u8: 1 = air valve 1 has been open since power-on. Written by 0x059F94, 0x05A498. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "air_valve_1_has_been_open"
   },
   {
    "address": "0xFFFF8E93",
    "kind": "ram",
-   "name": "output_sequencer_8E7E_flag_8E93",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x059F94, 0x05A498; used only there. Trace special_exit_gate_trace.txt: \"r12 = [8E93]==1 && [8E84] >= cal                 (output 0x40 on long enough)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "output_sequencer_8E7E_flag_8E93"
+   "name": "air_valve_2_has_been_open",
+   "comment": "u8: The same for valve 2. Written by 0x059F94, 0x05A498. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "air_valve_2_has_been_open"
   },
   {
    "address": "0xFFFF8E94",
@@ -97991,22 +97991,22 @@
   {
    "address": "0xFFFF8E9C",
    "kind": "ram",
-   "name": "device_bit_off_sequence_count_8E9C",
-   "comment": "u16: steps up by 1. Written by 0x05AB44; used only there. Trace tipin_gate_trace.txt: \"4. if byte [65A9] == 1:   word [8E9C] = 0; bytes [8E9A] = [8E9B] = 0; word [366C] = 0x00FF;\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "device_bit_off_sequence_count_8E9C"
+   "name": "key_off_passes_shutdown",
+   "comment": "u16: Passes with the key off. 6 start the shutdown. Written by 0x05AB44. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "key_off_passes_shutdown"
   },
   {
    "address": "0xFFFF8E9E",
    "kind": "ram",
-   "name": "device_bit_off_sequence_count_8E9E",
-   "comment": "u16: steps up by 1. Written by 0x05AB44; read by 0x05AE18. Trace tipin_gate_trace.txt: \"word [8E9E] = 0; 0x04AE6A(); byte [8E99] = 0\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "device_bit_off_sequence_count_8E9E"
+   "name": "shutdown_passes",
+   "comment": "u16: Passes of the shutdown. 18750 switch the ECU off whatever is still open. Written by 0x05AB44. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "shutdown_passes"
   },
   {
    "address": "0xFFFF8EA0",
@@ -98021,32 +98021,32 @@
   {
    "address": "0xFFFF8EA4",
    "kind": "ram",
-   "name": "bit_off_6_passes_copy_8EA4",
-   "comment": "u8: copy of [8CA0] (follows it in 64% of the runs of 0x05AB44). Written by 0x05AA9A, 0x05AB44; used only there. Trace tipin_gate_trace.txt: \"byte [8EA4] = [8CA0]; byte [8EA5] = [8CAD]; byte [8EA6] = [65BC]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "bit_off_6_passes_copy_8EA4"
+   "name": "key_state_last_pass_shutdown",
+   "comment": "u8: [8CA0] of the last pass. Written by 0x05AA9A, 0x05AB44. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "key_state_last_pass_shutdown"
   },
   {
    "address": "0xFFFF8EA5",
    "kind": "ram",
-   "name": "bit_65A9_delayed_fall_copy_8EA5",
-   "comment": "u8: copy of [8CAD] (follows it in 64% of the runs of 0x05AB44). Written by 0x05AA9A, 0x05AB44; used only there. Trace tipin_gate_trace.txt: \"byte [8EA4] = [8CA0]; byte [8EA5] = [8CAD]; byte [8EA6] = [65BC]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "bit_65A9_delayed_fall_copy_8EA5"
+   "name": "motor_power_hold_last_shutdown",
+   "comment": "u8: [8CAD] of the last pass. Written by 0x05AA9A, 0x05AB44. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "motor_power_hold_last_shutdown"
   },
   {
    "address": "0xFFFF8EA6",
    "kind": "ram",
-   "name": "ignition_switch_raw_copy_8EA6",
-   "comment": "u8: copy of [65BC] (follows it in 64% of the runs of 0x05AB44). Written by 0x05AA9A, 0x05AB44; used only there. Trace tipin_gate_trace.txt: \"byte [8EA4] = [8CA0]; byte [8EA5] = [8CAD]; byte [8EA6] = [65BC]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "ignition_switch_raw_copy_8EA6"
+   "name": "ignition_raw_last_pass_shutdown",
+   "comment": "u8: [65BC] of the last pass. Written by 0x05AA9A, 0x05AB44. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "ignition_raw_last_pass_shutdown"
   },
   {
    "address": "0xFFFF8EB8",
@@ -98311,12 +98311,12 @@
   {
    "address": "0xFFFF8EEF",
    "kind": "ram",
-   "name": "wake_timer_awake_events_a_flag_8EEF",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x05C788; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_awake_events_a_flag_8EEF"
+   "name": "timer_wake_asked_to_stay",
+   "comment": "u8: 1 = this timer wake-up has asked to stay powered. Written by 0x05C788. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "timer_wake_asked_to_stay"
   },
   {
    "address": "0xFFFF8EF0",
@@ -98341,12 +98341,12 @@
   {
    "address": "0xFFFF8EF2",
    "kind": "ram",
-   "name": "engine_has_run_copy_8EF2",
-   "comment": "u8: copy of [AF3B] (follows it in 60% of the runs of 0x05CAFE). Written by 0x05B1F6, 0x05CAFE; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "engine_has_run_copy_8EF2"
+   "name": "engine_has_run_last_pass_wake",
+   "comment": "u8: [AF3B] of the last pass. Written by 0x05B1F6, 0x05CAFE. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "engine_has_run_last_pass_wake"
   },
   {
    "address": "0xFFFF8EF3",
@@ -98361,32 +98361,32 @@
   {
    "address": "0xFFFF8EF4",
    "kind": "ram",
-   "name": "bit_off_sequence_state_copy_8EF4",
-   "comment": "u8: copy of [8E98] (follows it in 60% of the runs of 0x05C788). Written by 0x05B1F6, 0x05C788; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "bit_off_sequence_state_copy_8EF4"
+   "name": "key_state_last_pass_wake_timer",
+   "comment": "u8: [8E98] of the last pass. Written by 0x05B1F6, 0x05C788. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "key_state_last_pass_wake_timer"
   },
   {
    "address": "0xFFFF8EF5",
    "kind": "ram",
-   "name": "V_word_copy_8EF5",
-   "comment": "u8: copy of [8ECC] (follows it in 60% of the runs of 0x05C874). Written by 0x05C874; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "V_word_copy_8EF5"
+   "name": "woken_by_timer_last_pass",
+   "comment": "u8: \"Woken by the timer\" of the last pass. Written by 0x05C874. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "woken_by_timer_last_pass"
   },
   {
    "address": "0xFFFF8EF6",
    "kind": "ram",
-   "name": "V_word_copy_8EF6",
-   "comment": "u8: copy of [8ECC] (follows it in 60% of the runs of 0x05CC9A). Written by 0x05B690, 0x05CC9A; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "V_word_copy_8EF6"
+   "name": "woken_by_timer_last_good",
+   "comment": "u8: \"Woken by the timer\": last value that read back right. Written by 0x05B690, 0x05CC9A. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "woken_by_timer_last_good"
   },
   {
    "address": "0xFFFF8EFC",
@@ -98411,12 +98411,12 @@
   {
    "address": "0xFFFF8F00",
    "kind": "ram",
-   "name": "ignition_switch_gated_copy_8F00",
-   "comment": "u8: copy of [65A9] (follows it in 60% of the runs of 0x05CE9C). Written by 0x05CE6C, 0x05CE9C; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "ignition_switch_gated_copy_8F00"
+   "name": "ignition_last_pass_32ms",
+   "comment": "u8: [65A9] of the last pass. Written by 0x05CE6C, 0x05CE9C. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "ignition_last_pass_32ms"
   },
   {
    "address": "0xFFFF8F01",
@@ -98511,22 +98511,22 @@
   {
    "address": "0xFFFF8F18",
    "kind": "ram",
-   "name": "status_bit_crank_pulses_count_8F18",
-   "comment": "u8: steps up by 1. Written by 0x05D12C; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "status_bit_crank_pulses_count_8F18"
+   "name": "no_crank_pulse_passes",
+   "comment": "u8: Passes without crank pulses. 6 clear bit 7 of [8F17]. Written by 0x05D12C. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "no_crank_pulse_passes"
   },
   {
    "address": "0xFFFF8F1A",
    "kind": "ram",
-   "name": "status_bit_two_inputs_count_8F1A",
-   "comment": "u8: steps up by 1. Written by 0x05D16E; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "status_bit_two_inputs_count_8F1A"
+   "name": "cam_signal_0_silent_passes",
+   "comment": "u8: Passes without an edge of cam signal 0. Written by 0x05D16E. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "cam_signal_0_silent_passes"
   },
   {
    "address": "0xFFFF8F1B",
@@ -98681,12 +98681,12 @@
   {
    "address": "0xFFFF905E",
    "kind": "ram",
-   "name": "starter_pass_8ms_count_905E",
-   "comment": "u8: steps up by 1. Written by 0x05F860, 0x05F954; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "starter_pass_8ms_count_905E"
+   "name": "gearbox_range_5_passes",
+   "comment": "u8: Passes with the automatic in range 5. Written by 0x05F860, 0x05F954. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "gearbox_range_5_passes"
   },
   {
    "address": "0xFFFF905F",
@@ -98711,12 +98711,12 @@
   {
    "address": "0xFFFF9062",
    "kind": "ram",
-   "name": "starter_pass_8ms_count_9062",
-   "comment": "u16: steps up by 1. Written by 0x05F860, 0x05F954; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "starter_pass_8ms_count_9062"
+   "name": "starter_on_passes",
+   "comment": "u16: Passes the starter output is on. 1250 end it. Written by 0x05F860, 0x05F954. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "starter_on_passes"
   },
   {
    "address": "0xFFFF9064",
@@ -98731,32 +98731,32 @@
   {
    "address": "0xFFFF9066",
    "kind": "ram",
-   "name": "starter_engine_runs_count_9066",
-   "comment": "u16: steps up by 1. Written by 0x05FE7C; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "starter_engine_runs_count_9066"
+   "name": "passes_over_650_rpm_a",
+   "comment": "u16: Passes at 650 rpm or more. 6 mean the engine runs. Written by 0x05FE7C. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "passes_over_650_rpm_a"
   },
   {
    "address": "0xFFFF9068",
    "kind": "ram",
-   "name": "starter_engine_runs_count_9068",
-   "comment": "u16: steps up by 1. Written by 0x05FE7C; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "starter_engine_runs_count_9068"
+   "name": "passes_over_650_rpm_b",
+   "comment": "u16: The same with the starter switch held. Written by 0x05FE7C. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "passes_over_650_rpm_b"
   },
   {
    "address": "0xFFFF906A",
    "kind": "ram",
-   "name": "starter_engine_runs_count_906A",
-   "comment": "u16: steps up by 1. Written by 0x05FE7C; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "starter_engine_runs_count_906A"
+   "name": "passes_over_1000_rpm_starter",
+   "comment": "u16: Passes at 1000 rpm or more. Written by 0x05FE7C. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "passes_over_1000_rpm_starter"
   },
   {
    "address": "0xFFFF906C",
@@ -98771,12 +98771,12 @@
   {
    "address": "0xFFFF906E",
    "kind": "ram",
-   "name": "starter_pass_8ms_count_906E",
-   "comment": "u16: steps up by 1. Written by 0x05F860, 0x05F954; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "starter_pass_8ms_count_906E"
+   "name": "passes_since_second_starter_output",
+   "comment": "u16: Passes since the second starter output went off. Written by 0x05F860, 0x05F954. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "passes_since_second_starter_output"
   },
   {
    "address": "0xFFFF9071",
@@ -98791,12 +98791,12 @@
   {
    "address": "0xFFFF9072",
    "kind": "ram",
-   "name": "starter_output_copy_9072",
-   "comment": "u8: copy of [905A] (follows it in 76% of the runs of 0x060044). Written by 0x060044; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "starter_output_copy_9072"
+   "name": "starter_output_last_pass",
+   "comment": "u8: [905A] of the last pass. Written by 0x060044. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "starter_output_last_pass"
   },
   {
    "address": "0xFFFF9073",
@@ -98811,12 +98811,12 @@
   {
    "address": "0xFFFF9074",
    "kind": "ram",
-   "name": "starter_second_output_count_9074",
-   "comment": "u16: steps up by 1. Written by 0x060044, 0x0601F8; used only there. Trace starter_key_on_leftovers_trace.txt: \"CONTRACT   [9074] := FFFF.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "starter_second_output_count_9074"
+   "name": "passes_since_starter_off",
+   "comment": "u16: Passes since the starter output went off. 65535 at the start. Written by 0x060044, 0x0601F8. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "passes_since_starter_off"
   },
   {
    "address": "0xFFFF9076",
@@ -98831,12 +98831,12 @@
   {
    "address": "0xFFFF9078",
    "kind": "ram",
-   "name": "starter_second_output_count_9078",
-   "comment": "u16: steps up by 1. Written by 0x060044; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "starter_second_output_count_9078"
+   "name": "engine_runs_passes_starter",
+   "comment": "u16: Passes the engine runs. Written by 0x060044. (item 838)",
+   "trace": "disassembly/analysis/fan_key_off_helper_cells_trace.txt",
+   "item": 838,
+   "cluster": "fan_key_off_helper_cells",
+   "decoded_name": "engine_runs_passes_starter"
   },
   {
    "address": "0xFFFF9084",
