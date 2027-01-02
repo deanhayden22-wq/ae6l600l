@@ -16542,3 +16542,17 @@ Trace: `disassembly/analysis/ram_label_types_trace.txt`. Emulation: `scripts/tra
 - **The words now mean:** "u8 pair" and "u16 pair" are a value with its inverse behind it. Read only the first half.
 - **Left as they are:** a few cells that are cleared as one word with a neighbour, or written byte by byte.
 - **Lever:** none. A log that used a wrong type would have shown nonsense, not a small error.
+
+---
+
+## 890. Every channel of the log lists and every cell named with a type on a page has the width the ECU stores (row 690)
+
+Trace: `disassembly/analysis/log_list_widths_trace.txt`. Emulation: `scripts/trace/emu_log_list_widths.py` (4 checks, all PASS).
+
+**Nothing to change.** The lists were compared with the store widths of item 889.
+
+- **`logs/logcfg*.txt`:** 94 RAM channels, none with a wrong width.
+- **Car log groups and parked reads:** 62 rows, none wrong.
+- **Pages and CLAUDE.md:** about 120 cells named with a type, none wrong. Older items in this file were not compared.
+- **Not covered:** six entries whose cell has no store the search knows, and the scaling of a channel. A right width with a wrong scaling still shows a wrong number.
+- **Lever:** none.
