@@ -926,6 +926,14 @@ the journal on another model. About 3 hours.
 | 694 | ✓ **What the RAM labels without a type word hold** — done 2027-01-02 (batch 81) | about 600 RAM labels that do not say byte, 16 bit or float | item 894: 570 labels now say byte, 16 bit, float or value with inverse |
 | 695 | **What the checks of batches 70 to 81 say together is** (batch 81) | every check script of items 800 to 893 | do they all still pass on the final labels? |
 | 696 | ✓ **What the "Written by" lists leave out is** — done 2027-01-02 (batch 81) | about 120 labels whose named writer no search confirms | item 896: 127 named writers confirmed, none wrong; 52 store through addresses read from the bytes |
+| 697 | **What the labels that two lines of this night name differently should be** (batch 82) | the label lists of the four lines of work | which name is right where they contradict each other? |
+| 698 | **What the cells without a writer really are** (batch 82) | 20 RAM labels that say no writer or never written | does a table of addresses in the ROM reach them (item 896)? |
+| 699 | **What the cells called "no direct reader found" are read by** (batch 82) | 157 RAM labels with that remark | is there a reader through a pointer or a table, or is the cell only for the scan tool? |
+| 1600 | **What the two halves of each on/off pair of numbers must keep is** (batch 82) | limit pairs named _high and _low in `docs/constants/` | which pairs break (flutter, or never switch back) when only one of the two is edited? |
+| 1601 | **What the limits that the logs come close to are** (batch 82) | the single numbers of items 865 to 871 against the logged readings | which checks sit within a few percent of what the car does in normal driving? |
+| 1602 | **What the scan tool can read without an address is** (batch 82) | the scan tool ids and the RAM cells behind them | which named cells have an id, so a plain logger can show them? |
+| 1603 | **What the signed cells are** (batch 82) | RAM labels of byte and 16-bit cells | which can go negative, so that the logger needs a signed type? |
+| 1604 | **What the two model values behind `0xFFFF94B4` stand for** (batch 82) | `0xFFFF76D8`, `0xFFFF76DC`, routine `0x032204` | which one is the fuel step and which the sensor, in the front sensor test? |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
