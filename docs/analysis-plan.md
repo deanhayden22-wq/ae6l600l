@@ -924,7 +924,7 @@ the journal on another model. About 3 hours.
 | 776 | ✓ **How long does rpm hang after a lift for a gear change?** — done 2027-01-01 (batch 89) | rpm fall with the clutch in, by tune; idle air for a released pedal (item 130), item 226 | item 976: fuel holds it up, not idle air; the longer "Overrun Fuel Cut Delay" of 20.19e costs 0.1 to 0.2 s a shift |
 | 777 | **Which gear passes best from 50 to 70 and 60 to 80 mph?** (batch 89) | all pulls in 3rd to 5th gear; speed, pressure, knock; items 910, 952 | seconds for each gear, and whether the lower gear costs knock |
 | 778 | **How much of a log is missing, frozen or late?** (batch 89) | all logs: gaps in time, channels that stand still, rows in the wrong order; items 689, 940 | how far a log can be trusted for short events, and a warning in `score_log.py` if needed |
-| 779 | **Power at the wheels by tune** (batch 89) | full pedal pulls in one gear, speed gain and weight, drag from coasting; items 943, 951 | which revision pulled best at equal air temperature, and by how much |
+| 779 | ✓ **Power at the wheels by tune** — done 2027-01-01 (batch 89) | full pedal pulls in one gear, speed gain and weight, drag from coasting; items 943, 951 | item 979: about 274 hp at the wheels at best (20.19c, good to 10 %); 20.19c and e do 3 to 5 % more for the same air than the average, 20.18 did 9 % less |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

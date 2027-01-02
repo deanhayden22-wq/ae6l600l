@@ -16505,3 +16505,15 @@ Trace: `disassembly/analysis/rpm_hang_trace.txt`. Checks: `scripts/trace/rpm_han
 * **20.19e:** the cut comes after 0.36 s in place of 0.20 s; 400 rpm lower after 0.68 s in place of 0.56 s.
 * **If rpm feels hung between gears:** the delays of 20.19c bring back 0.1 to 0.2 s, for a harder stop of the torque at each lift.
 * **A shift needs** 1.28 s for 1-2 from 3700 rpm, 0.74 s for 2-3, 0.84 s for 3-4, 1.12 s for 4-5.
+
+---
+
+## 979. The strongest logged pull is about 274 hp at the wheels (20.19c, 3rd gear, good to 10 %); for the same air 20.19c and 20.19e do 3 to 5 % more work than the average of all tunes and 20.18 did 9 % less — **CAR LOGS; ANSWERS plan row 779 roughly; MASS AND DRAG NOT MEASURED; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/wheel_power_trace.txt`. Checks: `scripts/trace/wheel_power.py` (4, all PASS).
+
+* **Strongest pull:** about 274 hp at the wheels at 5235 rpm and 35 psi absolute, 20.19c, 3rd gear. Good to about 10 %.
+* **Work for the same air, against all tunes:** 20.18 −9 %, 20.18a −3 %, 20.19c +3 %, 20.19e +5 %, 20.11 +9 %.
+* **Only steps over about 5 % count:** a passenger or a hill of 1 % does as much.
+* **Less cam (20.18a) did not make it weaker.**
+* **Only 2 full pedal pulls** exist in all logs. Better: three in 3rd gear, 3000 to 6000 rpm, the same flat road both ways, driver alone.
