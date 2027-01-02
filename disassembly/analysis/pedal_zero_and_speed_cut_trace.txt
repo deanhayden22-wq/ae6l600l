@@ -145,7 +145,7 @@ LISTING
 ;   pool 0x021310: .long 0xFFFF6539  RAM
 
 ==== 0x02121C ====
-CONTRACT   start-up: copies the kept zeros to work cells, dead travel to its limits
+CONTRACT   start-up: copies the live pedal readings to work cells, dead travel 0.84 (item 1154)
 LISTING
 ; function 0x02121C..0x0212CC  88 instructions  rom AE5L600L 20g rev 20.19c.bin
 ; GBR is set once in this function: 0xFFFF6490

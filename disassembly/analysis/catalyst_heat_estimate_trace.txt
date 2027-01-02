@@ -20,7 +20,7 @@ THE QUESTION (row 54): what are these "engine speed and firing statistics", and 
      [A1].  It takes 22 s to 90 % of a rise from idle to boost, longer for smaller steps, and minutes to fall back [A2].  It is reduced
      for the first 6 minutes or so after a start.  INFERRED: catalyst temperature in C.  The numbers, the speed and the reader fit; no byte says so.
 
-  3. [6B62] = 1 when [6B30] has been high enough (over 450) for a while, no fuel cut in the last 25 to 30 s, and the pedal not released for over 120 s [B1].
+  3. [6B62] = 1 when [6B30] is high enough (on over 460, off at 450), no single fuel cut over 25 s (item 1154), and the pedal not released for over 120 s [B1].
 
   4. WHO USES THEM.  Readers of [6B30]: 0x069158, 0x074568 (enable of the catalyst monitor, record 29 = P0420), 0x082CF4, 0x083ADC.  Reader of [6B62]:
      0x073BF0.  All of it is monitor code.  Nothing in fuel, spark, boost or throttle code has either address as a literal, and neither function

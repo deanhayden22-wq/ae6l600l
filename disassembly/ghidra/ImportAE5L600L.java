@@ -8465,8 +8465,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [6468] and [646C], raw readings. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
         count += labelComment(0x00020E6AL, "tumble_valve_ends_relax",
-            "[DECODED] Key-on: moves learned closed ends up 1.7 and open ends down 9.2 so they are learned "
-            + "again. (item 247) Trace: tumble_valve_position_trace.txt (corrections item 247).");
+            "[DECODED] Key-on: moves the learned closed ends up 1.7 and the open ends down 9.2, only if "
+            + "marked [21CE] / [21D0], and clears the mark: repeated key-ons do not add up. (items 247, 1154) "
+            + "(item 1154) Trace: blind_medium_sensors_trace.txt (corrections item 1154).");
         count += labelComment(0x00020F32L, "tumble_valve_ends_default",
             "[DECODED] Learned ends := 39.9 (closed), 88.6 (open). (item 247) Trace: "
             + "tumble_valve_position_trace.txt (corrections item 247).");
@@ -8495,11 +8496,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] r0 = 1 when one of the seven kept pedal zero cells [21D4]..[21FE] fails its check, "
             + "else 0. (item 297) Trace: sensor_leftovers_trace.txt (corrections item 297).");
         count += labelComment(0x0002121CL, "pedal_block_start",
-            "[DECODED] Copies the kept zeros into the work cells at a start. (item 240) Trace: "
-            + "pedal_zero_and_speed_cut_trace.txt (corrections item 240).");
+            "[DECODED] At a start: work cells := the live pedal readings [4118], [411C], not the kept zeros; "
+            + "dead travel 0.84 % (0.28 for [64C8]). (items 240, 1154) (item 1154) Trace: "
+            + "blind_medium_sensors_trace.txt (corrections item 1154).");
         count += labelComment(0x00021338L, "pedal_sensor_smoothing",
-            "[DECODED] Smooths [4118], [411C]; steady and moving-down flags [6536], [6537]. (item 240) Trace: "
-            + "pedal_zero_and_speed_cut_trace.txt (corrections item 240).");
+            "[DECODED] Smooths [4118], [411C]; steady flag [6536]. [6537] latches 1 at a fast fall of the "
+            + "pedal and clears only after 4 passes of fast rise: one zero lesson per press and release. (items "
+            + "240, 1154) (item 1154) Trace: blind_medium_sensors_trace.txt (corrections item 1154).");
         count += labelComment(0x00021416L, "pedal_zero_learn",
             "[DECODED] [21D4], [21DC]: down by up to 0.0645 per steady release at a standstill; up 0.0322 at "
             + "most once per start. (item 240) Trace: pedal_zero_and_speed_cut_trace.txt (corrections item "
@@ -8532,8 +8535,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Third instruction of 0x021A3C. (item 431) Trace: code_names_trace.txt (corrections item "
             + "431).");
         count += labelComment(0x00021B64L, "front_o2_hot_flags",
-            "[DECODED] [6558], [6552] := 1 when sensor resistance [40C8] is 35 ohms or less, 0 above 40. "
-            + "(item 248) Trace: logged_afr_1470_trace.txt (corrections item 248).");
+            "[DECODED] [6558] := 1 at 35 ohm of [40C8] or less, 0 above 40; [6552] the same with the fault "
+            + "byte clear. [6557] latches 1 once the reading is 0.0146 off target; with it and under 50 ohm "
+            + "[6553] := 1 (warming). (items 248, 1154) (item 1154) Trace: blind_medium_sensors_trace.txt "
+            + "(corrections item 1154).");
         count += labelComment(0x00021C68L, "front_lean_episode_6554",
             "[DECODED] Byte [6554] = 1 while lag front lambda [6540] > 1.18 (off < 1.10), [6552]==1 and "
             + "engine running; u16 [6550] counts its passes from each rising edge. Trace: "
@@ -8594,8 +8599,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "with the pump off. Not offsets. (item 1139) Trace: blind_sensors_trace.txt (corrections item "
             + "1139).");
         count += labelComment(0x000224DAL, "sai_pressure_offsets_stopped",
-            "[DECODED] The same offsets with the engine stopped. (item 239) Trace: front_afr_path_trace.txt "
-            + "(corrections item 239).");
+            "[DECODED] The same as 0x022210 with the engine stopped: slow pressure [2210], [2218]; also "
+            + "[6580] and the raw word [6584]. (items 239, 1139, 1154) (item 1154) Trace: "
+            + "blind_medium_sensors_trace.txt (corrections item 1154).");
         count += labelComment(0x0002259CL, "store_value_complement_pair",
             "[DECODED] Class 9 (40 members): word[K] = ((I&0xFF)<<8)|(~I&0xFF), built by 0x0BE9A0. On return "
             + "r0 = r4 = that word, r3 = (I&0xFF)<<8 and r2 = K. T, FPUL and fr0-fr15 are unchanged. Trace: "
@@ -8912,8 +8918,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "parameters: K=0xFFFF2248 I=1 stored word 0x01FE. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00024EE8L, "atm_estimate_wide_open",
-            "[DECODED] [68B5] := 1 after 1 s with the plate wide open, 1000..6500 rpm. (item 245) Trace: "
-            + "air_pressure_trace.txt (corrections item 245).");
+            "[DECODED] [68B5] := 1 after 1 s at 1000..6500 rpm with the plate over table 0x0AAF84 (25 % at "
+            + "2000, 42 at 4000, 57 at 6000) and the manifold at most 50 mmHg under the estimate [2240]. (items "
+            + "245, 1154) (item 1154) Trace: blind_medium_sensors_trace.txt (corrections item 1154).");
         count += labelComment(0x00024F9CL, "outside_pressure_wide_open_ok",
             "[DECODED] [68B6] = 1 when [68B0] is 200 or more and 0x029AA0 returns 0. (item 429) Trace: "
             + "undefined_numbers_sensors_trace.txt (corrections item 429).");
@@ -8924,8 +8931,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [68B7] = 1 when [7CB7] has been 1 for 625 calls and the estimate is not over 733 mmHg. "
             + "(item 429) Trace: undefined_numbers_sensors_trace.txt (corrections item 429).");
         count += labelComment(0x000250FCL, "atm_estimate_coasting",
-            "[DECODED] [68B8] := 1 after 3 s of coasting in gear. (item 245) Trace: air_pressure_trace.txt "
-            + "(corrections item 245).");
+            "[DECODED] [68B8] := 1 after 3 s of coasting in gear 2 to 5 at 5 to 80 km/h, only while the "
+            + "estimate [2240] is 733 mmHg or less: never near sea level. (items 245, 1154) (item 1154) Trace: "
+            + "blind_medium_sensors_trace.txt (corrections item 1154).");
         count += labelComment(0x00025210L, "kept_224C_block_damaged",
             "[DECODED] Kept-value check: 1 when a copy does not match. (item 307) Trace: "
             + "small_leftovers_020000_trace.txt (corrections item 307).");
@@ -9554,8 +9562,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "Catalyst temperature is inferred. (item 1139) Trace: blind_sensors_trace.txt (corrections item "
             + "1139).");
         count += labelComment(0x0002B0D0L, "catalyst_hot_steady_flag",
-            "[DECODED] [6B62] := 1 when [6B30] was over 450 a while, no fuel cut for ~29 s, pedal not "
-            + "released over 120 s. (item 249) Trace: catalyst_heat_estimate_trace.txt (corrections item 249).");
+            "[DECODED] [6B62] := 1 while the estimate [6B30] is hot (on over 460, off at 450) and not "
+            + "blocked. One fuel cut over 25 s or a pedal release over 120 s blocks it until [6B30] was hot for "
+            + "90 s, the cut included. (items 249, 1154) (item 1154) Trace: blind_medium_sensors_trace.txt "
+            + "(corrections item 1154).");
         count += labelComment(0x0002B1DCL, "catalyst_heat_task",
             "[DECODED] Calls 0x02ACD4 then 0x02B0D0. (item 249) Trace: catalyst_heat_estimate_trace.txt "
             + "(corrections item 249).");
@@ -40837,10 +40847,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: dtc_flag_bytes_trace.txt "
             + "(corrections item 138).");
         count += labelComment(0xFFFF9724L, "dtcflag_evap_4_9724",
-            "[TRACED] byte; EVAP (4 records) DTC flag, rewritten by 0x028210 every call: 1 while a status bit "
-            + "of one of these DTC records is set (array A: 145 P2419, 153 P1451, 154 P1449, 160 P2404), no "
-            + "gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: "
-            + "dtc_flag_bytes_trace.txt (corrections item 138).");
+            "[TRACED] Byte: 1 while one of its fault codes stands (map in item 138) or byte [24F6] = 1, which "
+            + "needs no code. (items 138, 1154) (item 1154) Trace: blind_medium_sensors_trace.txt (corrections "
+            + "item 1154).");
         count += labelComment(0xFFFF9728L, "self_test_4ms_list_count_9728",
             "[TRACED] u16: steps up by 1. Written by 0x06FC1E, 0x070006; used only there. (item 445) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");

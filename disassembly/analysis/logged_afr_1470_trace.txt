@@ -158,7 +158,7 @@ LISTING
 ;   pool 0x012B94: .long 0x000BE9A0  ROM
 
 ==== 0x021B64 ====
-CONTRACT   [6552], [6553], [6556]..[6558]: sensor hot, reading near target
+CONTRACT   [6552], [6553], [6556]..[6558]: sensor hot [6552], [6558]; [6557] = the reading has LEFT the target once (item 1154)
 LISTING
 ; function 0x021B64..0x021C68  130 instructions  rom AE5L600L 20g rev 20.19c.bin
 021B64: 4F22  sts.l pr,@-r15

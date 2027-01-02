@@ -9674,7 +9674,7 @@ Named 3 functions and 3 cells (cluster `logged_afr_1470`). Nothing here needs a 
 
 * `0x02ACD4` turns manifold pressure `[61FC]` into `[6B30]`: 30 with the engine stopped, 480 at 400 mmHg, 764 at 760, 800 under boost. It rises in
   tens of seconds and falls over minutes. That it is the catalyst temperature in °C is **inferred**.
-* `[6B62]` = hot for a while, no recent fuel cut, pedal not released for over two minutes.
+* `[6B62]` = hot, no single fuel cut over 25 s, pedal not released for over two minutes; after either it needs 90 s of heat (item 1154).
 * Readers found: four monitor functions, one of them the enable of P0420, which is off in the tune. No fuel, spark, boost or throttle code.
 * **So it is not an exhaust-temperature protection.** `[61FC]` is manifold pressure (mean of crank samples), not a spare A/D input.
 
@@ -11626,7 +11626,7 @@ Trace: `disassembly/analysis/factory_frame_and_open_points_trace.txt`. Emulation
 * **`[5DFD]` bit 0:** five sensor and switch states that never occur together (coolant -30 to -20 °C with intake air 100 to 120 °C, MAF at most 3.07 V, starter on, test mode connector in). Then network frame 0x410 carries fixed ROM bytes.
 * **`[97F5]`:** status of one output line (chip 1, line 10), used by P2257 / P2258. `0x072F5E` copies 17 such bytes every 8 ms.
 * **`[6167]`, `[6168]`:** answered in item 292. **`[5C4B]`, bit 5 of `[6A29]`:** answered in item 308.
-* **Vapour valve `[6A45]`:** a stored code of the vapour system or key-off closes it before any other rule.
+* **Vapour valve `[6A45]`:** a stored code of the vapour system or key-off closes it before the driving rules (two test modes, `[6A27]` = 90 and `[ACDF]` = 1, come first, item 1154).
 
 Named 12 functions and 3 cells (cluster `factory_frame_and_open_points`). No lever, no log needed.
 
@@ -16979,3 +16979,14 @@ Trace: `disassembly/analysis/copies_of_corrections_trace.txt`. Checks: `scripts/
 * **Five copies** of sentences corrected tonight still stood in older items and in `docs/definition-names-checked.md`. They point to the correction now.
 * `scripts/trace/copies_of_corrections.py` repeats the search; it fails when one of the 16 old statements comes back unmarked.
 * **For Dean:** one line in CLAUDE.md still says `0xFFFF20DA` tells why cruise dropped out. That is in `0xFFFF61CC`..`61CE`; `[20DA]` only says why the main switch was refused (item 1141).
+
+---
+
+## 1154. Of 48 sensor and housekeeping functions read blind, 39 agree, four had a wrong sentence and five were thin; no tune number moves — **CORRECTS items 240, 247, 248, 249; EMULATION; ANSWERS plan row 955; 2027-01-02; TWO BLIND READERS, DIFFERENCES RUN**
+
+Trace: `disassembly/analysis/blind_medium_sensors_trace.txt`. Checks: `scripts/trace/blind_medium_sensors.py`.
+
+* **Agree:** 39 of 48. One more is anti-theft code and was left alone.
+* **Wrong, corrected:** the pedal block at a start takes the live readings (`0x02121C`); `[6557]` means the front sensor reading has left the target (`0x021B64`); the tumble valve ends move only after new learning (`0x020E6A`); "catalyst hot" `[6B62]` is blocked by one cut over 25 s and needs 90 s of heat to return (`0x02B0D0`).
+* **Thin, completed:** `0x021338`, `0x024EE8`, `0x0250FC`, `0x028210`, `0x0224DA`.
+* **For the tune:** nothing moves.
