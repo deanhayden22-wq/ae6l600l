@@ -1,0 +1,77 @@
+====================================================================================================================
+IS THE THROTTLE PLATE GETTING DIRTY?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 87 row 758, corrections item 958)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : With the manifold under half of outside pressure the air through the plate depends on the opening only, not on the engine or the tune. That air was worked out at every plate step for 27 days, with one airflow curve for all logs and brought to one outside pressure and temperature.
+Builds on      : items 910, 919, 933, 951
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 758): does it need more opening for the same air as the year goes on?
+
+NO. THE OPPOSITE HAPPENED, IN ONE STEP.
+  1. MAY TO 22 AUGUST: the same air at the same opening on all 22 days, within 0.2 g/s. No dirt builds up.
+  2. FROM 20 NOVEMBER ON: 1.6 g/s MORE air at every opening, on all five days. Warm idle needs 2.0 % plate instead of 4.3 %, for the same 3.8 g/s and the same pressure.
+  3. WHAT KIND OF CHANGE: the gap is the same in air at small and large openings (1.6 and 1.6 g/s), not the same in angle (1.4 and 0.7 points). A moved sensor zero would be the other way round (control P6). So there is more open area: INFERRED to be a cleaned or other throttle body, OR a path around the plate such as a crankcase valve that stays open. The logs cannot tell these two apart. The air is measured air, so the mixture is not touched.
+  4. THE TUNE HAS NO PART IN IT: the 11-20 log is still 20.19c, as is 8-22.
+  5. ITEM 910 IS CORRECTED: it put the drop of the learned idle air from 2.0 to 0.3 down to the 20.19e flash. The car needs less since this change; the flash only made the ECU learn it at once.
+  6. FOR COMPARING TUNES: at 8 % plate the same pedal gives 18 % more air since then. The car feels keener at light pedal from November on for this reason, not because of 20.19e.
+
+QUESTION FOR DEAN: what was done to the intake between 22 August and 20 November? Throttle body cleaned or changed: all is well. Nothing done: look at the crankcase (PCV) valve and its hoses; one stuck open would feed oil mist to the engine.
+OBSERVED: logs.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/throttle_plate_air.py)
+====================================================================================================================
+       plate %: air May to August, November and December, g/s; gap in air; gap in plate for the same air
+           3.1    3.6    4.5  +0.9  +1.7
+           3.5    3.8    5.0  +1.1  +1.4
+           3.9    4.0    5.4  +1.5  +1.4
+           4.3    4.0    5.6  +1.6  +1.2
+           4.7    4.2    6.2  +1.9  +1.6
+           5.1    5.3    6.8  +1.5  +1.6
+           5.5    5.6    7.5  +2.0  +1.5
+           5.9    5.8    7.8  +2.0  +1.3
+           6.3    6.2    8.0  +1.8  +1.2
+           6.7    6.7    8.4  +1.6  +1.3
+           7.1    7.7    9.0  +1.3  +1.4
+           7.5    8.0    9.4  +1.4  +1.4
+           7.8    8.3    9.8  +1.5  +1.4
+           8.2    8.7   10.3  +1.6  +1.4
+           8.6    9.1   10.8  +1.7  +1.3
+           9.0    9.6   11.1  +1.6  +1.1
+           9.4   10.0   11.4  +1.3  +0.9
+           9.8   10.5   11.8  +1.2  +0.9
+          10.2   11.2   12.6  +1.3  +1.1
+          10.6   11.7   13.3  +1.6  +1.1
+          11.0   12.0   14.1  +2.1  +1.1
+          11.4   12.7   14.8  +2.2  +1.0
+          11.8   13.4   15.8  +2.4  +1.0
+          12.2   14.4   16.2  +1.8  +0.9
+          12.5   15.3   16.7  +1.4  +0.7
+          12.9   16.0   17.5  +1.5  +0.8
+          13.3   16.8   18.3  +1.5  +0.7
+          13.7   17.5   19.0  +1.5  +0.7
+          14.1   18.4   20.1  +1.7  +0.8
+          14.5   19.2   20.9  +1.6  +0.7
+          14.9   20.0   21.7  +1.7  +0.7
+          15.3   21.0   22.6  +1.6  +0.6
+          15.7   21.9   23.6  +1.7  +0.6
+          16.1   23.0   24.3  +1.3  +0.5
+          16.5   23.9   25.6  +1.7  +0.5
+          16.9   25.0   27.9  +2.9  +0.7
+    P1 PASS 110368 points: at every opening more air since November, +0.9 to +2.9 g/s, middle +1.6
+       day: air against the average of May to August, g/s: 5-11 -0.2, 5-17 -0.0, 5-22 -0.1, 5-23 -0.2, 5-26 -0.1, 5-28 -0.1, 5-30 -0.2, 6-3 -0.1, 6-5 -0.1, 7-12 +0.2, 7-15 +0.0, 7-16 +0.1, 7-17 +0.0, 7-18 +0.0, 7-19 +0.0, 7-26 -0.0, 7-29 +0.1, 8-2 +0.1, 8-4 +0.0, 8-8 +0.0, 8-14 -0.0, 8-22 -0.0, 11-20 +1.4, 11-24 +1.5, 11-28 +1.5, 12-9 +1.7, 12-31 +1.7
+    P2 PASS all days to 8-22 from -0.2 to +0.2, all from 11-20 on from +1.4 to +1.7: one step between the two dates
+    P3 PASS gap under 9 % plate and over 12 %: in air 1.6 and 1.6 g/s (the same), in plate 1.4 and 0.7 points (not the same)
+    P4 PASS change a month: May to August +0.06 g/s, November and December +0.18: no sign of dirt building up
+    P5 PASS warm idle at 770 to 840 rpm, plate, airflow, pressure: to August 4.3 %, 3.9 g/s, 5.1 psi (29476) and since November 2.0 %, 3.8 g/s, 4.9 psi (11826)
+    P6 PASS control, sensor zero moved by 2 points: gap in plate 2.0 and 2.0 (the same), in air 2.4 and 4.6 (not the same)
+    ALL PASS 6
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

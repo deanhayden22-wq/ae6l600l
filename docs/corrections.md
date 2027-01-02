@@ -15717,7 +15717,7 @@ Trace: `disassembly/analysis/second_read_plate_target_trace.txt`. Checks: `scrip
 
 * **What was missing:** learned idle air (`[345C]`, `[8A14]`) and load air (`[8A50]`) are added to the air floor while driving too. One air value per log brings steady rows within one point from 49 % to 99.7 %.
 * **Air conditioning:** ten August logs switch between two levels about 1.15 air units apart, which is 0.8 point of plate. No log from November on does.
-* **Learned part:** about 2.0 in August, 1.5 on 11-20, 0 to 0.9 after the 20.19e flash on 11-24. No floor table differs between the two revisions, so the flash most likely cleared it.
+* **Learned part:** about 2.0 in August, 1.5 on 11-20, 0 to 0.9 after the 20.19e flash on 11-24. No floor table differs between the two revisions, so the flash most likely cleared it. **Cause corrected by item 958:** the plate passes 1.6 g/s more air since some day between 8-22 and 11-20, so less has to be learned; the flash only made it happen at once.
 * **For comparing revisions:** after a flash the plate sits about 1.5 points lower at the same light pedal until idle air is learned again.
 * **Proof in a log:** f32 `0xFFFF345C` and `0xFFFF8A50`.
 
@@ -16320,3 +16320,16 @@ Trace: `disassembly/analysis/knock_and_heat_trace.txt`. Checks: `scripts/trace/k
 * **Warming up:** 150 to 170 °F 2.5 times and the first minute 2.0 times, both with ranges that include no effect.
 * **Intake air:** no effect from under 60 to over 110 °F.
 * **Not seen:** boost with coolant under 120 °F.
+
+---
+
+## 958. One step between 22 August and 20 November: since then 1.6 g/s more air passes at every plate opening, so warm idle needs 2.0 % plate instead of 4.3 %; no dirt builds up before or after — **CAR LOGS; ANSWERS plan row 758; CORRECTS item 910 (why the learned idle air dropped); 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/throttle_plate_air_trace.txt`. Checks: `scripts/trace/throttle_plate_air.py` (6, all PASS).
+
+* **No dirt:** the same air at the same opening from May to 22 August, within 0.2 g/s, and no growth since November.
+* **One step:** from 20 November on 1.6 g/s more at every opening. Warm idle 2.0 % plate instead of 4.3 %.
+* **More open area, not a moved sensor zero:** the gap is the same in air, not in angle. A cleaned or changed throttle body fits, and so does a crankcase valve that stays open.
+* **Not the tune:** 8-22 and 11-20 are both 20.19c.
+* **Ask Dean:** what was done to the intake in those weeks? If nothing, check the crankcase (PCV) valve and hoses.
+* **For comparing tunes:** at 8 % plate 18 % more air since then, so a keener light pedal since November is not from 20.19e.
