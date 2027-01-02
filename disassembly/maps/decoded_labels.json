@@ -134747,6 +134747,1586 @@
    "item": 853,
    "cluster": "table_record_labels",
    "decoded_name": "desc_intake_cam_advance_angle_non_cruise_avcs"
+  },
+  {
+   "address": "0x014004",
+   "kind": "rom",
+   "name": "cal_Max_Wastegate_Duty_Limit_Post_Compensation",
+   "comment": "table or number: \"Max Wastegate Duty Limit Post-Compensation\". a number in the code; caps every wastegate duty. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Max_Wastegate_Duty_Limit_Post_Compensation"
+  },
+  {
+   "address": "0x04BBA0",
+   "kind": "rom",
+   "name": "fuel_pump_duty_full",
+   "comment": "number: 100.0: full fuel pump duty, and the divisor that turns a duty into a share. A number in the code. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "fuel_pump_duty_full"
+  },
+  {
+   "address": "0x04BBAC",
+   "kind": "rom",
+   "name": "cal_FuelPump_DutyHigh_66pct",
+   "comment": "table or number: \"Fuel Pump Duty\". numbers in the code; the 100 % step is not in this list. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_FuelPump_DutyHigh_66pct"
+  },
+  {
+   "address": "0x04BBB0",
+   "kind": "rom",
+   "name": "fuel_pump_duty_low",
+   "comment": "number: 33.3 % step of the fuel pump duty, a number in the code. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "fuel_pump_duty_low"
+  },
+  {
+   "address": "0x04BBF0",
+   "kind": "rom",
+   "name": "fuel_pump_battery_min",
+   "comment": "number: 8.0: at or under this battery voltage the pump stays at full duty. A number in the code. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "fuel_pump_battery_min"
+  },
+  {
+   "address": "0x0C0BAD",
+   "kind": "rom",
+   "name": "cal_Boost_Control_Disable_Delay_Fine_Correction",
+   "comment": "table or number: \"Boost Control Disable Delay (Fine Correction)\". [5D02] passes. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Boost_Control_Disable_Delay_Fine_Correction"
+  },
+  {
+   "address": "0x0C0BC8",
+   "kind": "rom",
+   "name": "cal_Boost_disable_during_fuel_cut_Boost_bar_threshold",
+   "comment": "table or number: \"Boost disable during fuel cut-Boost(psi) threshold\". Reaches the engine, but the RPM threshold of 12800 keeps it from ever acting. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Boost_disable_during_fuel_cut_Boost_bar_threshold"
+  },
+  {
+   "address": "0x0C0BCC",
+   "kind": "rom",
+   "name": "cal_Boost_disable_during_fuel_cut_Load_threshold",
+   "comment": "table or number: \"Boost disable during fuel cut-Load threshold\". Reaches the engine, but the RPM threshold of 12800 keeps it from ever acting. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Boost_disable_during_fuel_cut_Load_threshold"
+  },
+  {
+   "address": "0x0C0BD0",
+   "kind": "rom",
+   "name": "cal_Boost_disable_during_fuel_cut_RPM_threshold",
+   "comment": "table or number: \"Boost disable during fuel cut-RPM threshold\". Reaches the engine, but the RPM threshold of 12800 keeps it from ever acting. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Boost_disable_during_fuel_cut_RPM_threshold"
+  },
+  {
+   "address": "0x0C0BD4",
+   "kind": "rom",
+   "name": "cal_TD_Activation_Thresholds_Target_Boost",
+   "comment": "table or number: \"TD Activation Thresholds (Target Boost)_\". [5CA4] target boost; target minus outside pressure. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_TD_Activation_Thresholds_Target_Boost"
+  },
+  {
+   "address": "0x0C0BDC",
+   "kind": "rom",
+   "name": "cal_TD_Integral_Negative_Activation_Boost_Error",
+   "comment": "table or number: \"TD Integral Negative Activation (Boost Error)\". [5CA0] boost error. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_TD_Integral_Negative_Activation_Boost_Error"
+  },
+  {
+   "address": "0x0C0BE0",
+   "kind": "rom",
+   "name": "cal_TD_Integral_Positive_Activation_Boost_Error",
+   "comment": "table or number: \"TD Integral Positive Activation (Boost Error)\". [5CA0] boost error. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_TD_Integral_Positive_Activation_Boost_Error"
+  },
+  {
+   "address": "0x0C0BE4",
+   "kind": "rom",
+   "name": "cal_TD_Integral_Negative_Activation_Wastegate_Duty",
+   "comment": "table or number: \"TD Integral Negative Activation (Wastegate Duty)\". [5C98] wastegate duty. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_TD_Integral_Negative_Activation_Wastegate_Duty"
+  },
+  {
+   "address": "0x0C0BE8",
+   "kind": "rom",
+   "name": "cal_TD_Activation_Thresholds_RPM",
+   "comment": "table or number: \"TD Activation Thresholds (RPM)\". [6624] engine speed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_TD_Activation_Thresholds_RPM"
+  },
+  {
+   "address": "0x0C0BF0",
+   "kind": "rom",
+   "name": "cal_TD_Integral_Cumulative_Range_WGDC_Correction",
+   "comment": "table or number: \"TD Integral Cumulative Range (WGDC Correction)\". limits [5CB0] integral. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_TD_Integral_Cumulative_Range_WGDC_Correction"
+  },
+  {
+   "address": "0x0C0BF8",
+   "kind": "rom",
+   "name": "cal_Boost_Control_Disable_Fine_Correction",
+   "comment": "table or number: \"Boost Control Disable (Fine Correction)\". learned knock correction. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Boost_Control_Disable_Fine_Correction"
+  },
+  {
+   "address": "0x0C0BFC",
+   "kind": "rom",
+   "name": "cal_Boost_Control_Disable_IAM",
+   "comment": "table or number: \"Boost Control Disable (IAM)\". [3234] IAM. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Boost_Control_Disable_IAM"
+  },
+  {
+   "address": "0x0C0C94",
+   "kind": "rom",
+   "name": "cal_Initial_Max_Wastegate_Duty_Compensation_IAT",
+   "comment": "table or number: \"Initial/Max Wastegate Duty Compensation (IAT)\". [6364] intake air temp. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Initial_Max_Wastegate_Duty_Compensation_IAT"
+  },
+  {
+   "address": "0x0C0CB4",
+   "kind": "rom",
+   "name": "cal_Initial_Max_Wastegate_Duty_Compensation_ECT",
+   "comment": "table or number: \"Initial/Max Wastegate Duty Compensation (ECT)\". [6350] coolant. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Initial_Max_Wastegate_Duty_Compensation_ECT"
+  },
+  {
+   "address": "0x0C0CC4",
+   "kind": "rom",
+   "name": "cal_TD_Proportional_Compensation_IAT",
+   "comment": "table or number: \"TD Proportional Compensation (IAT)\". [6364] intake air temp. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_TD_Proportional_Compensation_IAT"
+  },
+  {
+   "address": "0x0C0CD4",
+   "kind": "rom",
+   "name": "cal_TD_Integral_Negative_Compensation_IAT",
+   "comment": "table or number: \"TD Integral Negative Compensation (IAT)\". [6364] intake air temp. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_TD_Integral_Negative_Compensation_IAT"
+  },
+  {
+   "address": "0x0C0CE4",
+   "kind": "rom",
+   "name": "cal_TD_Integral_Positive_Compensation_IAT",
+   "comment": "table or number: \"TD Integral Positive Compensation (IAT)\". [6364] intake air temp. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_TD_Integral_Positive_Compensation_IAT"
+  },
+  {
+   "address": "0x0C0D28",
+   "kind": "rom",
+   "name": "cal_Turbo_Dynamics_Proportional",
+   "comment": "table or number: \"Turbo Dynamics Proportional\". [5CA0] boost error. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Turbo_Dynamics_Proportional"
+  },
+  {
+   "address": "0x0C0D60",
+   "kind": "rom",
+   "name": "cal_Turbo_Dynamics_Integral_Negative",
+   "comment": "table or number: \"Turbo Dynamics Integral Negative\". [5CA0] boost error. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Turbo_Dynamics_Integral_Negative"
+  },
+  {
+   "address": "0x0C0D98",
+   "kind": "rom",
+   "name": "cal_Turbo_Dynamics_Integral_Positive",
+   "comment": "table or number: \"Turbo Dynamics Integral Positive\". [5CA0] boost error. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Turbo_Dynamics_Integral_Positive"
+  },
+  {
+   "address": "0x0C0E54",
+   "kind": "rom",
+   "name": "axis_outside_pressure_of_initial_max_wastegate_duty_comp_atm_pressure",
+   "comment": "scale: Scale for Atmospheric Pressure (6 points) of \"Initial/Max Wastegate Duty Compensation (Atm. Pressure)\". Input: atm_pressure_current [6898]. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "axis_outside_pressure_of_initial_max_wastegate_duty_comp_atm_pressure"
+  },
+  {
+   "address": "0x0C0E7C",
+   "kind": "rom",
+   "name": "cal_Initial_Max_Wastegate_Duty_Compensation_Atm_Pressure",
+   "comment": "table or number: \"Initial/Max Wastegate Duty Compensation (Atm. Pressure)\". [6898] outside pressure x [6624] engine speed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Initial_Max_Wastegate_Duty_Compensation_Atm_Pressure"
+  },
+  {
+   "address": "0x0C0E94",
+   "kind": "rom",
+   "name": "axis_outside_pressure_of_target_boost_comp_atm_pressure",
+   "comment": "scale: Scale for Atmospheric Pressure (6 points) of \"Target Boost Compensation (Atm. Pressure)_\". Input: atm_pressure_current [6898]. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "axis_outside_pressure_of_target_boost_comp_atm_pressure"
+  },
+  {
+   "address": "0x0C0EE8",
+   "kind": "rom",
+   "name": "axis_requested_torque_of_max_wastegate_duty",
+   "comment": "scale: Scale for Requested Torque (15 points) of \"Max Wastegate Duty_\". Input: request_after_rpm_cap [8558]. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "axis_requested_torque_of_max_wastegate_duty"
+  },
+  {
+   "address": "0x0C10E0",
+   "kind": "rom",
+   "name": "axis_requested_torque_of_initial_wastegate_duty",
+   "comment": "scale: Scale for Requested Torque (15 points) of \"Initial Wastegate Duty_\". Input: request_after_rpm_cap [8558]. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "axis_requested_torque_of_initial_wastegate_duty"
+  },
+  {
+   "address": "0x0C12D8",
+   "kind": "rom",
+   "name": "axis_requested_torque_of_target_boost",
+   "comment": "scale: Scale for Requested Torque (11 points) of \"Target Boost_\". Input: request_after_rpm_cap [8558]. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "axis_requested_torque_of_target_boost"
+  },
+  {
+   "address": "0x0C1598",
+   "kind": "rom",
+   "name": "cal_Cluster_Display_Fuel_Consumption_Correction",
+   "comment": "table or number: \"Cluster Display Fuel Consumption Correction\". multiplies [5F64] fuel use; display only. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Cluster_Display_Fuel_Consumption_Correction"
+  },
+  {
+   "address": "0x0C36F8",
+   "kind": "rom",
+   "name": "axis_outside_pressure_of_front_oxygen_sensor_comp_atm_pressure",
+   "comment": "scale: Scale for Atmospheric Pressure (4 points) of \"Front Oxygen Sensor Compensation (Atm. Pressure)\". Input: atm_pressure_current [6898]. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "axis_outside_pressure_of_front_oxygen_sensor_comp_atm_pressure"
+  },
+  {
+   "address": "0x0CBC09",
+   "kind": "rom",
+   "name": "cal_Tip_in_Throttle_Cumulative_Reset",
+   "comment": "table or number: \"Tip-in Throttle Cumulative Reset\". [7C64] passes. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Tip_in_Throttle_Cumulative_Reset"
+  },
+  {
+   "address": "0x0CC4A8",
+   "kind": "rom",
+   "name": "cal_Tip_in_Enrichment_Compensation_D_ECT_Activation",
+   "comment": "table or number: \"Tip-in Enrichment Compensation D (ECT) Activation\". [62E4] plate change. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Tip_in_Enrichment_Compensation_D_ECT_Activation"
+  },
+  {
+   "address": "0x0CC508",
+   "kind": "rom",
+   "name": "cal_Rev_Limit_On_2",
+   "comment": "table or number: \"Rev Limit On (2)\". no effect since the launch patch. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Rev_Limit_On_2"
+  },
+  {
+   "address": "0x0CC50C",
+   "kind": "rom",
+   "name": "cal_Rev_Limit_Off_2",
+   "comment": "table or number: \"Rev Limit Off (2)\". no effect since the launch patch. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Rev_Limit_Off_2"
+  },
+  {
+   "address": "0x0CC510",
+   "kind": "rom",
+   "name": "cal_Rev_Limit_On_3",
+   "comment": "table or number: \"Rev Limit On (3)\". Second stage; keep equal to the first. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Rev_Limit_On_3"
+  },
+  {
+   "address": "0x0CC514",
+   "kind": "rom",
+   "name": "cal_Rev_Limit_Off_3",
+   "comment": "table or number: \"Rev Limit Off (3)\". Second stage; keep equal to the first. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Rev_Limit_Off_3"
+  },
+  {
+   "address": "0x0CC518",
+   "kind": "rom",
+   "name": "cal_Rev_Limit_Fuel_Resume_Boost",
+   "comment": "table or number: \"Rev Limit Fuel Resume (Boost)\". [620C] manifold pressure; fuel returns after a rev cut only under this pressure, 9.67 psi boost. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Rev_Limit_Fuel_Resume_Boost"
+  },
+  {
+   "address": "0x0CC528",
+   "kind": "rom",
+   "name": "cal_Speed_Limiting_Disable_Fuel_Cut",
+   "comment": "table or number: \"Speed Limiting Disable (Fuel Cut)\". [65FC] speed; no effect today. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Speed_Limiting_Disable_Fuel_Cut"
+  },
+  {
+   "address": "0x0CC830",
+   "kind": "rom",
+   "name": "test_connector_after_start_fuel_factor",
+   "comment": "number: Factor on the after-start fuel while the test-mode connector is joined; ECUFlash shows half the real number; no effect today. Definition name \"Min Primary Base Enrichment 1 (Non-Primary OL)_\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "test_connector_after_start_fuel_factor"
+  },
+  {
+   "address": "0x0CC868",
+   "kind": "rom",
+   "name": "cal_Cranking_Fuel_IPW_Compensation_MAP",
+   "comment": "table or number: \"Cranking Fuel IPW Compensation (MAP)\". [620C] manifold pressure. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Cranking_Fuel_IPW_Compensation_MAP"
+  },
+  {
+   "address": "0x0CC89C",
+   "kind": "rom",
+   "name": "cal_Cranking_Fuel_IPW_Compensation_Accelerator",
+   "comment": "table or number: \"Cranking Fuel IPW Compensation (Accelerator)\". [64D8] pedal. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Cranking_Fuel_IPW_Compensation_Accelerator"
+  },
+  {
+   "address": "0x0CC8BC",
+   "kind": "rom",
+   "name": "cal_Cranking_Fuel_IPW_Compensation_IAT",
+   "comment": "table or number: \"Cranking Fuel IPW Compensation (IAT)\". [6364] intake air temp. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Cranking_Fuel_IPW_Compensation_IAT"
+  },
+  {
+   "address": "0x0CCD18",
+   "kind": "rom",
+   "name": "axis_intake_air_timing_term_of_primary_open_loop_fueling_comp_timing_comp",
+   "comment": "scale: Scale for Timing Compensation (MRP) (6 points) of \"Primary Open Loop Fueling Compensation (Timing Compensation)_\". Input: timing_intake_air_term [7F6C]. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "axis_intake_air_timing_term_of_primary_open_loop_fueling_comp_timing_comp"
+  },
+  {
+   "address": "0x0CCD30",
+   "kind": "rom",
+   "name": "ol_enrichment_by_intake_air_timing_zero",
+   "comment": "number: Only the intake air part of timing is looked up; all cells are 0. Definition name \"Primary Open Loop Fueling Compensation (Timing Compensation)_\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "ol_enrichment_by_intake_air_timing_zero"
+  },
+  {
+   "address": "0x0CCDA0",
+   "kind": "rom",
+   "name": "cal_Minimum_Primary_Open_Loop_Enrichment_Throttle",
+   "comment": "table or number: \"Minimum Primary Open Loop Enrichment (Throttle)\". [62DC] throttle plate. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Minimum_Primary_Open_Loop_Enrichment_Throttle"
+  },
+  {
+   "address": "0x0CCDC0",
+   "kind": "rom",
+   "name": "cal_Minimum_Primary_Open_Loop_Enrichment_Accelerator",
+   "comment": "table or number: \"Minimum Primary Open Loop Enrichment (Accelerator)\". [64D8] pedal. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Minimum_Primary_Open_Loop_Enrichment_Accelerator"
+  },
+  {
+   "address": "0x0CE6CC",
+   "kind": "rom",
+   "name": "cal_Primary_Open_Loop_Fueling_Compensation_ECT",
+   "comment": "table or number: \"Primary Open Loop Fueling Compensation (ECT)\". [6350] coolant. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Primary_Open_Loop_Fueling_Compensation_ECT"
+  },
+  {
+   "address": "0x0CF6B0",
+   "kind": "rom",
+   "name": "cal_Cranking_Fuel_IPW_Compensation_Imm_Non_Cruise_RPM",
+   "comment": "table or number: \"Cranking Fuel IPW Compensation Imm. Non-Cruise (RPM)\". [6624] engine speed x [6350] coolant. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Cranking_Fuel_IPW_Compensation_Imm_Non_Cruise_RPM"
+  },
+  {
+   "address": "0x0CF704",
+   "kind": "rom",
+   "name": "cal_Cranking_Fuel_IPW_Compensation_Imm_Cruise_RPM",
+   "comment": "table or number: \"Cranking Fuel IPW Compensation Imm. Cruise (RPM)\". [6624] engine speed x [6350] coolant. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Cranking_Fuel_IPW_Compensation_Imm_Cruise_RPM"
+  },
+  {
+   "address": "0x0CF8B8",
+   "kind": "rom",
+   "name": "cal_Min_Primary_Base_Enrichment_1_Non_Cruise",
+   "comment": "table or number: \"Min Primary Base Enrichment 1 Non-Cruise\". [6350] coolant x [63F8] load. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Min_Primary_Base_Enrichment_1_Non_Cruise"
+  },
+  {
+   "address": "0x0CF95C",
+   "kind": "rom",
+   "name": "cal_Min_Primary_Base_Enrichment_1_Cruise",
+   "comment": "table or number: \"Min Primary Base Enrichment 1 Cruise\". [6350] coolant x [63F8] load. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Min_Primary_Base_Enrichment_1_Cruise"
+  },
+  {
+   "address": "0x0CFEF0",
+   "kind": "rom",
+   "name": "cal_Primary_Open_Loop_Fueling_Failsafe_KCA_Alternate_Mode",
+   "comment": "table or number: \"Primary Open Loop Fueling (Failsafe)(KCA Alternate Mode)\". [63F8] load x [6624] engine speed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Primary_Open_Loop_Fueling_Failsafe_KCA_Alternate_Mode"
+  },
+  {
+   "address": "0x0D0740",
+   "kind": "rom",
+   "name": "injector_pair_trim_data_zero",
+   "comment": "number: Numbers of record 0x0AD71C: 32 cells, 0.0 in every one, so the injector factor [7AB4] stays 1.0. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "injector_pair_trim_data_zero"
+  },
+  {
+   "address": "0x0D0760",
+   "kind": "rom",
+   "name": "axis_base_pulse_of_per_injector_pulse_width_comp_a",
+   "comment": "scale: Scale for Last Calculated Base Pulse Width (17 points) of \"Per Injector Pulse Width Compensation A\". Input: base_pulse_with_trims [7324]. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "axis_base_pulse_of_per_injector_pulse_width_comp_a"
+  },
+  {
+   "address": "0x0D07E8",
+   "kind": "rom",
+   "name": "cal_Per_Injector_Pulse_Width_Compensation_A",
+   "comment": "table or number: \"Per Injector Pulse Width Compensation A\". [7324] base pulse x [6624] engine speed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Per_Injector_Pulse_Width_Compensation_A"
+  },
+  {
+   "address": "0x0D090C",
+   "kind": "rom",
+   "name": "axis_base_pulse_of_per_injector_pulse_width_comp_b",
+   "comment": "scale: Scale for Last Calculated Base Pulse Width (17 points) of \"Per Injector Pulse Width Compensation B\". Input: base_pulse_with_trims [7324]. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "axis_base_pulse_of_per_injector_pulse_width_comp_b"
+  },
+  {
+   "address": "0x0D0994",
+   "kind": "rom",
+   "name": "cal_Per_Injector_Pulse_Width_Compensation_B",
+   "comment": "table or number: \"Per Injector Pulse Width Compensation B\". [7324] base pulse x [6624] engine speed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Per_Injector_Pulse_Width_Compensation_B"
+  },
+  {
+   "address": "0x0D0AB8",
+   "kind": "rom",
+   "name": "axis_base_pulse_of_per_injector_pulse_width_comp_c",
+   "comment": "scale: Scale for Last Calculated Base Pulse Width (17 points) of \"Per Injector Pulse Width Compensation C\". Input: base_pulse_with_trims [7324]. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "axis_base_pulse_of_per_injector_pulse_width_comp_c"
+  },
+  {
+   "address": "0x0D0B40",
+   "kind": "rom",
+   "name": "cal_Per_Injector_Pulse_Width_Compensation_C",
+   "comment": "table or number: \"Per Injector Pulse Width Compensation C\". [7324] base pulse x [6624] engine speed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Per_Injector_Pulse_Width_Compensation_C"
+  },
+  {
+   "address": "0x0D0C64",
+   "kind": "rom",
+   "name": "axis_base_pulse_of_per_injector_pulse_width_comp_d",
+   "comment": "scale: Scale for Last Calculated Base Pulse Width (17 points) of \"Per Injector Pulse Width Compensation D\". Input: base_pulse_with_trims [7324]. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "axis_base_pulse_of_per_injector_pulse_width_comp_d"
+  },
+  {
+   "address": "0x0D0CEC",
+   "kind": "rom",
+   "name": "cal_Per_Injector_Pulse_Width_Compensation_D",
+   "comment": "table or number: \"Per Injector Pulse Width Compensation D\". [7324] base pulse x [6624] engine speed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Per_Injector_Pulse_Width_Compensation_D"
+  },
+  {
+   "address": "0x0D2530",
+   "kind": "rom",
+   "name": "axis_outside_pressure_of_boost_limit_fuel_cut",
+   "comment": "scale: Scale for Atmospheric Pressure (6 points) of \"Boost Limit (Fuel Cut)_\". Input: atm_pressure_current [6898]. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "axis_outside_pressure_of_boost_limit_fuel_cut"
+  },
+  {
+   "address": "0x0D29AE",
+   "kind": "rom",
+   "name": "timing_cap_automatic_count_unused",
+   "comment": "number: [5E74] kept at 0 on this manual; count for automatics in the timing cap. Value 38. No effect as shipped. Definition name \"Map Switching Cruise Switch Min Delay A\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_automatic_count_unused"
+  },
+  {
+   "address": "0x0D29B0",
+   "kind": "rom",
+   "name": "clutch_lift_retard_passes_100",
+   "comment": "number: [7EFE] 100 passes with the throttle closed end the clutch-lift retard. Value 100. Definition name \"Map Switching Cruise Switch Counter B\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "clutch_lift_retard_passes_100"
+  },
+  {
+   "address": "0x0D29B2",
+   "kind": "rom",
+   "name": "after_start_timing_fade_passes_38",
+   "comment": "number: [67EC] 38 passes of 8 ms (0.3 s) after cranking: the after-start extra timing starts to fade. Value 38. Definition name \"Map Switching Cruise Switch Min Delay B\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "after_start_timing_fade_passes_38"
+  },
+  {
+   "address": "0x0D29DE",
+   "kind": "rom",
+   "name": "cal_Feedback_Correction_Negative_Advance_Delay",
+   "comment": "table or number: \"Feedback Correction Negative Advance Delay\". [8224] passes. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Feedback_Correction_Negative_Advance_Delay"
+  },
+  {
+   "address": "0x0D29EE",
+   "kind": "rom",
+   "name": "cal_Fine_Correction_Advance_Delay",
+   "comment": "table or number: \"Fine Correction Advance Delay\". [8294] passes. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Fine_Correction_Advance_Delay"
+  },
+  {
+   "address": "0x0D2A34",
+   "kind": "rom",
+   "name": "test_mode_3_timing_off",
+   "comment": "number: Degrees taken off the timing in test mode 3; value 0. Value 0. No effect as shipped. Definition name \"Map Switching Idle Mode Threshold\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "test_mode_3_timing_off"
+  },
+  {
+   "address": "0x0D2A40",
+   "kind": "rom",
+   "name": "timing_floor_coolant_under_39",
+   "comment": "number: [6354] coolant under -39 C ends a timing floor; not reached. Value -39. No effect as shipped. Definition name \"Map Switching ECT Cold Threshold Low\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_floor_coolant_under_39"
+  },
+  {
+   "address": "0x0D2A44",
+   "kind": "rom",
+   "name": "timing_lowest_allowed",
+   "comment": "number: Lowest timing the ECU may use, -20 degrees. Value -20. Definition name \"Map Switching ECT Cold Threshold High\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_lowest_allowed"
+  },
+  {
+   "address": "0x0D2A50",
+   "kind": "rom",
+   "name": "timing_cap_limit_62FC_unused",
+   "comment": "number: [62FC] limit 120 of the pressure timing cap; never reached and the cap never starts. Value 120. No effect as shipped. Definition name \"Map Switching ECT/IAT Hot Threshold A\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_limit_62FC_unused"
+  },
+  {
+   "address": "0x0D2A54",
+   "kind": "rom",
+   "name": "timing_cap_plate_limit_unused",
+   "comment": "number: [62F8] plate opening limit 60 of the same cap. Value 60. No effect as shipped. Definition name \"Map Switching ECT/IAT Hot Threshold B\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_plate_limit_unused"
+  },
+  {
+   "address": "0x0D2A58",
+   "kind": "rom",
+   "name": "timing_cap_fuel_value_limit_unused",
+   "comment": "number: [73E8] limit of a fuel value that ends the same cap. Value 0. No effect as shipped. Definition name \"Map Switching Ratio Modifier Min\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_fuel_value_limit_unused"
+  },
+  {
+   "address": "0x0D2A5C",
+   "kind": "rom",
+   "name": "timing_cap_speed_choice_unused",
+   "comment": "number: [65FC] 13 km/h: chooses which of the next two steps is used; both are 0.7. Value 13. No effect as shipped. Definition name \"Map Switching Ratio Modifier Scale\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_speed_choice_unused"
+  },
+  {
+   "address": "0x0D2A68",
+   "kind": "rom",
+   "name": "timing_cap_intake_air_choice_unused",
+   "comment": "number: [6364] intake air 60 C: chooses between the next two pressures of the cap. Value 60. No effect as shipped. Definition name \"Map Switching MAF Sensor Threshold A\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_intake_air_choice_unused"
+  },
+  {
+   "address": "0x0D2A6C",
+   "kind": "rom",
+   "name": "timing_cap_pressure_warm_unused",
+   "comment": "number: Pressure of the cap in warm air, 0. Value 0. No effect as shipped. Definition name \"Map Switching MAF Sensor Threshold B\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_pressure_warm_unused"
+  },
+  {
+   "address": "0x0D2A70",
+   "kind": "rom",
+   "name": "timing_cap_pressure_cool_unused",
+   "comment": "number: Pressure of the cap in cool air, 5. Value 5. No effect as shipped. Definition name \"Map Switching Requested Torque Min\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_pressure_cool_unused"
+  },
+  {
+   "address": "0x0D2A78",
+   "kind": "rom",
+   "name": "timing_cap_rpm_2nd_unused",
+   "comment": "number: Rpm limit of the cap in 2nd gear. Value 4000. No effect as shipped. Definition name \"Map Switching Per-Gear RPM Threshold 2\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_rpm_2nd_unused"
+  },
+  {
+   "address": "0x0D2A7C",
+   "kind": "rom",
+   "name": "timing_cap_rpm_3rd_unused",
+   "comment": "number: Rpm limit of the cap in 3rd gear. Value 4000. No effect as shipped. Definition name \"Map Switching Per-Gear RPM Threshold 3\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_rpm_3rd_unused"
+  },
+  {
+   "address": "0x0D2A80",
+   "kind": "rom",
+   "name": "timing_cap_rpm_4th_unused",
+   "comment": "number: Rpm limit of the cap in 4th gear. Value 4000. No effect as shipped. Definition name \"Map Switching Per-Gear RPM Threshold 4\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_rpm_4th_unused"
+  },
+  {
+   "address": "0x0D2A84",
+   "kind": "rom",
+   "name": "timing_cap_rpm_5th_unused",
+   "comment": "number: Rpm limit of the cap in 5th gear. Value 4000. No effect as shipped. Definition name \"Map Switching Per-Gear RPM Threshold 5\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_rpm_5th_unused"
+  },
+  {
+   "address": "0x0D2A88",
+   "kind": "rom",
+   "name": "timing_cap_rpm_6th_unused",
+   "comment": "number: Rpm limit of the cap in 6th gear or none. Value 4000. No effect as shipped. Definition name \"Map Switching Per-Gear RPM Threshold 6\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_rpm_6th_unused"
+  },
+  {
+   "address": "0x0D2A8C",
+   "kind": "rom",
+   "name": "timing_cap_rpm_automatic_unused",
+   "comment": "number: Rpm limit of the cap for an automatic. Value 2800. No effect as shipped. Definition name \"Map Switching Base RPM Threshold\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_rpm_automatic_unused"
+  },
+  {
+   "address": "0x0D2A90",
+   "kind": "rom",
+   "name": "timing_cap_degrees_4th_unused",
+   "comment": "number: Timing of the cap in 4th gear, 10 degrees. Value 10. No effect as shipped. Definition name \"Map Switching ECT Compensation A\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_degrees_4th_unused"
+  },
+  {
+   "address": "0x0D2A94",
+   "kind": "rom",
+   "name": "timing_cap_degrees_5th_unused",
+   "comment": "number: Timing of the cap in 5th gear, 10 degrees. Value 10. No effect as shipped. Definition name \"Map Switching ECT Compensation B\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_degrees_5th_unused"
+  },
+  {
+   "address": "0x0D2A98",
+   "kind": "rom",
+   "name": "timing_cap_degrees_other_gears_unused",
+   "comment": "number: Timing of the cap in other gears, 69.7 degrees = no cap. Value 69.7. No effect as shipped. Definition name \"Map Switching ECT Threshold\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_degrees_other_gears_unused"
+  },
+  {
+   "address": "0x0D2A9C",
+   "kind": "rom",
+   "name": "timing_cap_rpm_limit_unused",
+   "comment": "number: [6624] engine speed limit of the same cap logic, 12000 rpm. Value 12000. No effect as shipped. Definition name \"Map Switching RPM Override Threshold\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_rpm_limit_unused"
+  },
+  {
+   "address": "0x0D2AA0",
+   "kind": "rom",
+   "name": "timing_cap_load_limit_unused",
+   "comment": "number: [63F8] load limit of the same cap logic, 5 g/rev. Value 5. No effect as shipped. Definition name \"Map Switching Load Override Threshold\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "timing_cap_load_limit_unused"
+  },
+  {
+   "address": "0x0D2AA4",
+   "kind": "rom",
+   "name": "clutch_lift_retard_rpm_rise_10",
+   "comment": "number: [6634] rpm must rise by 10 or more per half turn for the clutch-lift retard. Value 10. Definition name \"Map Switching Speed/Load Check Value\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "clutch_lift_retard_rpm_rise_10"
+  },
+  {
+   "address": "0x0D2AA8",
+   "kind": "rom",
+   "name": "clutch_lift_retard_rpm_allowed_again",
+   "comment": "number: [6624] 7900 rpm: clutch-lift retard allowed again at or under this. Value 7900. Definition name \"Map Switching Engine Speed Hysteresis Low\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "clutch_lift_retard_rpm_allowed_again"
+  },
+  {
+   "address": "0x0D2AAC",
+   "kind": "rom",
+   "name": "clutch_lift_retard_rpm_off",
+   "comment": "number: [6624] 8000 rpm: clutch-lift retard off above this. Value 8000. Definition name \"Map Switching Engine Speed Hysteresis High\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "clutch_lift_retard_rpm_off"
+  },
+  {
+   "address": "0x0D2AB0",
+   "kind": "rom",
+   "name": "clutch_lift_retard_coolant_min",
+   "comment": "number: [6350] coolant from 0 C for the clutch-lift retard. Value 0. Definition name \"Map Switching Ratio Minimum Bound\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "clutch_lift_retard_coolant_min"
+  },
+  {
+   "address": "0x0D2AB4",
+   "kind": "rom",
+   "name": "clutch_lift_retard_speed_min",
+   "comment": "number: [65FC] speed from 20 km/h for the clutch-lift retard. Value 20. Definition name \"Map Switching Ratio Maximum Bound\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "clutch_lift_retard_speed_min"
+  },
+  {
+   "address": "0x0D2ABC",
+   "kind": "rom",
+   "name": "clutch_lift_retard_end_step",
+   "comment": "number: The clutch-lift retard ends in one pass: 100 degrees per pass. Value 100. Definition name \"Map Switching Percentage Ceiling\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "clutch_lift_retard_end_step"
+  },
+  {
+   "address": "0x0D2AEC",
+   "kind": "rom",
+   "name": "low_idle_timing_map_rpm_off_unused",
+   "comment": "number: [6624] over 700 rpm: low-idle timing map 0x0AE300 off; used only with [8BA1] = 1. Value 700. No effect as shipped. Definition name \"Timing Blend RPM Activation Threshold\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "low_idle_timing_map_rpm_off_unused"
+  },
+  {
+   "address": "0x0D2AF8",
+   "kind": "rom",
+   "name": "coast_timing_upper_limit_unused",
+   "comment": "number: Upper limit of the coasting and idle timing, 69.65 degrees = no limit. Value 69.65. No effect as shipped. Definition name \"Timing Blend IAT Threshold B\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "coast_timing_upper_limit_unused"
+  },
+  {
+   "address": "0x0D2B00",
+   "kind": "rom",
+   "name": "after_start_timing_rpm_limit_unused",
+   "comment": "number: [6624] after-start extra timing only under 10000 rpm, so always. Value 10000. No effect as shipped. Definition name \"Timing Blend RPM Max for Blending\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "after_start_timing_rpm_limit_unused"
+  },
+  {
+   "address": "0x0D2B04",
+   "kind": "rom",
+   "name": "after_start_timing_fade_step",
+   "comment": "number: The after-start extra timing fades by 0.35 degrees per pass. Value 0.35. Definition name \"Timing Blend Ramping Rate\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "after_start_timing_fade_step"
+  },
+  {
+   "address": "0x0D2B10",
+   "kind": "rom",
+   "name": "delayed_map_rpm_limit_zero",
+   "comment": "number: [6624] engine speed limit for reading the maps with a delayed engine speed; 0 = never, for a manual. Value 0. Definition name \"Timing Blend Minimum Ratio\" does not fit. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "delayed_map_rpm_limit_zero"
+  },
+  {
+   "address": "0x0D2D9C",
+   "kind": "rom",
+   "name": "cal_Timing_Comp_Minimum_Load_Per_Cylinder",
+   "comment": "table or number: \"Timing Comp Minimum Load (Per Cylinder)\". [63F8] load. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Timing_Comp_Minimum_Load_Per_Cylinder"
+  },
+  {
+   "address": "0x0D2DA0",
+   "kind": "rom",
+   "name": "cal_Timing_Comp_Minimum_Coolant_Temp_Per_Cylinder",
+   "comment": "table or number: \"Timing Comp Minimum Coolant Temp (Per Cylinder)\". [6350] coolant. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Timing_Comp_Minimum_Coolant_Temp_Per_Cylinder"
+  },
+  {
+   "address": "0x0D2DAC",
+   "kind": "rom",
+   "name": "cal_Feedback_Correction_Range_RPM",
+   "comment": "table or number: \"Feedback Correction Range (RPM)\". [6624] engine speed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Feedback_Correction_Range_RPM"
+  },
+  {
+   "address": "0x0D2DD8",
+   "kind": "rom",
+   "name": "cal_Extended_Feedback_Correction_High_RPM_Compensation",
+   "comment": "table or number: \"Extended Feedback Correction High RPM Compensation\". multiplies [81FC]; 1.0 in stock and tune. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Extended_Feedback_Correction_High_RPM_Compensation"
+  },
+  {
+   "address": "0x0D2EBC",
+   "kind": "rom",
+   "name": "cal_Rough_Correction_Range_RPM",
+   "comment": "table or number: \"Rough Correction Range (RPM)\". [6624] engine speed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Rough_Correction_Range_RPM"
+  },
+  {
+   "address": "0x0D2ECC",
+   "kind": "rom",
+   "name": "cal_Rough_Correction_Range_Load",
+   "comment": "table or number: \"Rough Correction Range (Load)\". [63F8] load. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Rough_Correction_Range_Load"
+  },
+  {
+   "address": "0x0D2F6C",
+   "kind": "rom",
+   "name": "cal_Fine_Correction_Range_RPM",
+   "comment": "table or number: \"Fine Correction Range (RPM)\". [6624] engine speed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Fine_Correction_Range_RPM"
+  },
+  {
+   "address": "0x0D2F7C",
+   "kind": "rom",
+   "name": "cal_Fine_Correction_Range_Load",
+   "comment": "table or number: \"Fine Correction Range (Load)\". [63F8] load. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Fine_Correction_Range_Load"
+  },
+  {
+   "address": "0x0D31B6",
+   "kind": "rom",
+   "name": "cal_Base_Timing_Idle_B_In_Gear",
+   "comment": "table or number: \"Base Timing Idle B (In-Gear)\". [6350] coolant; tumble valves open, normal driving. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Base_Timing_Idle_B_In_Gear"
+  },
+  {
+   "address": "0x0D31D6",
+   "kind": "rom",
+   "name": "cal_Base_Timing_Idle_B_Neutral",
+   "comment": "table or number: \"Base Timing Idle B (Neutral)\". [6350] coolant; tumble valves open, normal driving. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Base_Timing_Idle_B_Neutral"
+  },
+  {
+   "address": "0x0D3206",
+   "kind": "rom",
+   "name": "cal_Timing_Compensation_Imm_Non_Cruise_A_ECT",
+   "comment": "table or number: \"Timing Compensation Imm. Non-Cruise A (ECT)\". [6350] coolant; throttle closed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Timing_Compensation_Imm_Non_Cruise_A_ECT"
+  },
+  {
+   "address": "0x0D3216",
+   "kind": "rom",
+   "name": "cal_Timing_Compensation_Imm_Non_Cruise_B_ECT",
+   "comment": "table or number: \"Timing Compensation Imm. Non-Cruise B (ECT)\". [6350] coolant; throttle open. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Timing_Compensation_Imm_Non_Cruise_B_ECT"
+  },
+  {
+   "address": "0x0D3226",
+   "kind": "rom",
+   "name": "cal_Timing_Compensation_Imm_Cruise_A_ECT",
+   "comment": "table or number: \"Timing Compensation Imm. Cruise A (ECT)\". [6350] coolant; throttle closed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Timing_Compensation_Imm_Cruise_A_ECT"
+  },
+  {
+   "address": "0x0D3236",
+   "kind": "rom",
+   "name": "cal_Timing_Compensation_Imm_Cruise_B_ECT",
+   "comment": "table or number: \"Timing Compensation Imm. Cruise B (ECT)\". [6350] coolant; throttle open. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Timing_Compensation_Imm_Cruise_B_ECT"
+  },
+  {
+   "address": "0x0D3288",
+   "kind": "rom",
+   "name": "cal_Timing_Compensation_A_IAT",
+   "comment": "table or number: \"Timing Compensation A (IAT)\". [6364] intake air temp. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Timing_Compensation_A_IAT"
+  },
+  {
+   "address": "0x0D38A0",
+   "kind": "rom",
+   "name": "cal_Timing_Compensation_B_IAT",
+   "comment": "table or number: \"Timing Compensation B (IAT)\". [6364] intake air temp. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Timing_Compensation_B_IAT"
+  },
+  {
+   "address": "0x0D3C2C",
+   "kind": "rom",
+   "name": "cal_Rough_Correction_Learning_Delay_Increasing",
+   "comment": "table or number: \"Rough Correction Learning Delay (Increasing)_\". [6624] engine speed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Rough_Correction_Learning_Delay_Increasing"
+  },
+  {
+   "address": "0x0D4A94",
+   "kind": "rom",
+   "name": "cal_Base_Timing_Reference_Cruise_AVCS_related",
+   "comment": "table or number: \"Base Timing Reference Cruise (AVCS related)\". [63F8] load x [679C] map engine speed; keep equal to Primary. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Base_Timing_Reference_Cruise_AVCS_related"
+  },
+  {
+   "address": "0x0D4C54",
+   "kind": "rom",
+   "name": "cal_Base_Timing_Reference_Non_Cruise_AVCS_related",
+   "comment": "table or number: \"Base Timing Reference Non-Cruise (AVCS related)\". [63F8] load x [679C] map engine speed; keep equal to Primary. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Base_Timing_Reference_Non_Cruise_AVCS_related"
+  },
+  {
+   "address": "0x0D4DC8",
+   "kind": "rom",
+   "name": "cal_Timing_Compensation_A_IAT_Activation",
+   "comment": "table or number: \"Timing Compensation A (IAT) Activation\". [6624] engine speed x [63F8] load. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Timing_Compensation_A_IAT_Activation"
+  },
+  {
+   "address": "0x0D5904",
+   "kind": "rom",
+   "name": "cal_Knock_Correction_Advance_Max_Cruise",
+   "comment": "table or number: \"Knock Correction Advance Max Cruise\". [63F8] load x [7F4C] map engine speed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Knock_Correction_Advance_Max_Cruise"
+  },
+  {
+   "address": "0x0D5AC4",
+   "kind": "rom",
+   "name": "cal_Knock_Correction_Advance_Max_Non_Cruise",
+   "comment": "table or number: \"Knock Correction Advance Max Non-Cruise\". [63F8] load x [7F4C] map engine speed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Knock_Correction_Advance_Max_Non_Cruise"
+  },
+  {
+   "address": "0x0D6214",
+   "kind": "rom",
+   "name": "cal_Idle_Airflow_Min_Target_Decel_Initial_Idle_Activation_Ma",
+   "comment": "table or number: \"Idle Airflow Min Target Decel Initial Idle Activation Max Mode Counter\". Also the pass count that starts idle speed feedback. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Idle_Airflow_Min_Target_Decel_Initial_Idle_Activation_Ma"
+  },
+  {
+   "address": "0x0D6480",
+   "kind": "rom",
+   "name": "cal_Idle_Airflow_Min_Target_Decel_Adder_Active_Veh_Speed_A",
+   "comment": "table or number: \"Idle Airflow Min Target Decel Adder Active Veh Speed A\".  (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Idle_Airflow_Min_Target_Decel_Adder_Active_Veh_Speed_A"
+  },
+  {
+   "address": "0x0D6484",
+   "kind": "rom",
+   "name": "cal_Idle_Airflow_Min_Target_Decel_Initial_Idle_Min_Airflow_A",
+   "comment": "table or number: \"Idle Airflow Min Target Decel Initial Idle Min Airflow A\".  (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Idle_Airflow_Min_Target_Decel_Initial_Idle_Min_Airflow_A"
+  },
+  {
+   "address": "0x0D64A4",
+   "kind": "rom",
+   "name": "cal_Idle_Airflow_Min_Target_Decel_Ramping_Adder_Decreasing",
+   "comment": "table or number: \"Idle Airflow Min Target Decel Ramping Adder Decreasing\".  (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Idle_Airflow_Min_Target_Decel_Ramping_Adder_Decreasing"
+  },
+  {
+   "address": "0x0D64A8",
+   "kind": "rom",
+   "name": "cal_Idle_Airflow_Min_Target_Decel_Ramping_Adder_Increasing",
+   "comment": "table or number: \"Idle Airflow Min Target Decel Ramping Adder Increasing\".  (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Idle_Airflow_Min_Target_Decel_Ramping_Adder_Increasing"
+  },
+  {
+   "address": "0x0D6F34",
+   "kind": "rom",
+   "name": "cal_Idle_Speed_Target_A",
+   "comment": "table or number: \"Idle Speed Target A\". [6350] coolant; just started, engine warming up or stopped. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Idle_Speed_Target_A"
+  },
+  {
+   "address": "0x0D6F74",
+   "kind": "rom",
+   "name": "cal_Idle_Speed_Target_B",
+   "comment": "table or number: \"Idle Speed Target B\". [6350] coolant; no effect today. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Idle_Speed_Target_B"
+  },
+  {
+   "address": "0x0D6FB4",
+   "kind": "rom",
+   "name": "cal_Idle_Speed_Target_C",
+   "comment": "table or number: \"Idle Speed Target C\". [6350] coolant; driven, warm. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Idle_Speed_Target_C"
+  },
+  {
+   "address": "0x0D7054",
+   "kind": "rom",
+   "name": "cal_Idle_Speed_Target_D",
+   "comment": "table or number: \"Idle Speed Target D\". [6350] coolant; driven, not yet warm. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Idle_Speed_Target_D"
+  },
+  {
+   "address": "0x0D7E38",
+   "kind": "rom",
+   "name": "axis_coolant_of_idle_airflow_min_target_decel_adder_rpm_x_ect",
+   "comment": "scale: Scale for Coolant Temp (2 points) of \"Idle Airflow Min Target Decel Adder (RPM x ECT)\". Input: coolant_temp [6350]. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "axis_coolant_of_idle_airflow_min_target_decel_adder_rpm_x_ect"
+  },
+  {
+   "address": "0x0D7E40",
+   "kind": "rom",
+   "name": "cal_Idle_Airflow_Min_Target_Decel_Adder_RPM_x_ECT",
+   "comment": "table or number: \"Idle Airflow Min Target Decel Adder (RPM x ECT)\". [6624] engine speed x [6350] coolant. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Idle_Airflow_Min_Target_Decel_Adder_RPM_x_ECT"
+  },
+  {
+   "address": "0x0D7E80",
+   "kind": "rom",
+   "name": "axis_idle_speed_error_of_idle_speed_stability_a",
+   "comment": "scale: Scale for Idle Speed Error (17 points) of \"Idle Speed Stability A\". Input: idle speed error, worked out from [895C]. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "axis_idle_speed_error_of_idle_speed_stability_a"
+  },
+  {
+   "address": "0x0D7EE8",
+   "kind": "rom",
+   "name": "cal_Idle_Speed_Stability_A",
+   "comment": "table or number: \"Idle Speed Stability A\". [895C] idle target x [6634] rpm change; no effect today. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Idle_Speed_Stability_A"
+  },
+  {
+   "address": "0x0D801C",
+   "kind": "rom",
+   "name": "axis_idle_speed_error_of_idle_speed_stability_b",
+   "comment": "scale: Scale for Idle Speed Error (17 points) of \"Idle Speed Stability B\". Input: idle speed error, worked out from [895C]. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "axis_idle_speed_error_of_idle_speed_stability_b"
+  },
+  {
+   "address": "0x0D8084",
+   "kind": "rom",
+   "name": "cal_Idle_Speed_Stability_B",
+   "comment": "table or number: \"Idle Speed Stability B\". [895C] idle target x [6634] rpm change. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Idle_Speed_Stability_B"
+  },
+  {
+   "address": "0x0D8DDC",
+   "kind": "rom",
+   "name": "axis_coolant_sensor_volts_of_coolant_temp_sensor_scaling",
+   "comment": "scale: Scale for Coolant Temp Sensor (28 points) of \"Coolant Temp Sensor Scaling\". Input: sensor volts of the A/D converter. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "axis_coolant_sensor_volts_of_coolant_temp_sensor_scaling"
+  },
+  {
+   "address": "0x0D8E4C",
+   "kind": "rom",
+   "name": "cal_Coolant_Temp_Sensor_Scaling",
+   "comment": "table or number: \"Coolant Temp Sensor Scaling\". worked out. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Coolant_Temp_Sensor_Scaling"
+  },
+  {
+   "address": "0x0D8EBC",
+   "kind": "rom",
+   "name": "axis_intake_air_sensor_volts_of_intake_temp_sensor_scaling",
+   "comment": "scale: Scale for Intake Temp Sensor (30 points) of \"Intake Temp Sensor Scaling\". Input: sensor volts of the A/D converter. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "axis_intake_air_sensor_volts_of_intake_temp_sensor_scaling"
+  },
+  {
+   "address": "0x0D8F34",
+   "kind": "rom",
+   "name": "cal_Intake_Temp_Sensor_Scaling",
+   "comment": "table or number: \"Intake Temp Sensor Scaling\". worked out. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Intake_Temp_Sensor_Scaling"
+  },
+  {
+   "address": "0x0D8FAC",
+   "kind": "rom",
+   "name": "axis_fuel_temp_sensor_volts_of_fuel_temp_sensor_scaling",
+   "comment": "scale: Scale for Fuel Temp Sensor (30 points) of \"Fuel Temp Sensor Scaling\". Input: sensor volts of the A/D converter. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "axis_fuel_temp_sensor_volts_of_fuel_temp_sensor_scaling"
+  },
+  {
+   "address": "0x0D9024",
+   "kind": "rom",
+   "name": "cal_Fuel_Temp_Sensor_Scaling",
+   "comment": "table or number: \"Fuel Temp Sensor Scaling\". worked out. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Fuel_Temp_Sensor_Scaling"
+  },
+  {
+   "address": "0x0D91E0",
+   "kind": "rom",
+   "name": "cal_Ignition_Dwell",
+   "comment": "table or number: \"Ignition Dwell\". [4150] engine speed x [4130] battery. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Ignition_Dwell"
+  },
+  {
+   "address": "0x0D932C",
+   "kind": "rom",
+   "name": "cal_Radiator_Fan_Modes_A_ECT",
+   "comment": "table or number: \"Radiator Fan Modes A (ECT)\". sets [8DF0]. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Radiator_Fan_Modes_A_ECT"
+  },
+  {
+   "address": "0x0D933C",
+   "kind": "rom",
+   "name": "cal_Radiator_Fan_Modes_B_ECT",
+   "comment": "table or number: \"Radiator Fan Modes B (ECT)\". sets [8DF0]; steady cruising: fans start later. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Radiator_Fan_Modes_B_ECT"
+  },
+  {
+   "address": "0x0D934C",
+   "kind": "rom",
+   "name": "cal_Radiator_Fan_Modes_Veh_Speed",
+   "comment": "table or number: \"Radiator Fan Modes (Veh. Speed)\". [65FC] speed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Radiator_Fan_Modes_Veh_Speed"
+  },
+  {
+   "address": "0x0F104C",
+   "kind": "rom",
+   "name": "cal_LC_disable_speed_KMH_threshold",
+   "comment": "table or number: \"LC disable speed(MPH)threshold\". the launch patch; see rev-limit-patch.md. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_LC_disable_speed_KMH_threshold"
+  },
+  {
+   "address": "0x0F1050",
+   "kind": "rom",
+   "name": "cal_LC_RPM_delta",
+   "comment": "table or number: \"LC RPM delta\". the launch patch; see rev-limit-patch.md. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_LC_RPM_delta"
+  },
+  {
+   "address": "0x0F1054",
+   "kind": "rom",
+   "name": "cal_FFS_RPM_delta",
+   "comment": "table or number: \"FFS RPM delta\". the launch patch; see rev-limit-patch.md. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_FFS_RPM_delta"
+  },
+  {
+   "address": "0x0F8948",
+   "kind": "rom",
+   "name": "cal_Speed_Limiting_A_Throttle_SI_DRIVE_Sport_Sport_Sharp",
+   "comment": "table or number: \"Speed Limiting A (Throttle) SI-DRIVE Sport/Sport Sharp\". vehicle speed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Speed_Limiting_A_Throttle_SI_DRIVE_Sport_Sport_Sharp"
+  },
+  {
+   "address": "0x0F8954",
+   "kind": "rom",
+   "name": "cal_Speed_Limiting_Throttle_SI_DRIVE_Intelligent",
+   "comment": "table or number: \"Speed Limiting (Throttle) SI-DRIVE Intelligent\". vehicle speed; no effect today. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Speed_Limiting_Throttle_SI_DRIVE_Intelligent"
+  },
+  {
+   "address": "0x0F8960",
+   "kind": "rom",
+   "name": "cal_Speed_Limiting_B_Throttle_SI_DRIVE_Sport_Sport_Sharp",
+   "comment": "table or number: \"Speed Limiting B (Throttle) SI-DRIVE Sport/Sport Sharp\". vehicle speed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Speed_Limiting_B_Throttle_SI_DRIVE_Sport_Sport_Sharp"
+  },
+  {
+   "address": "0x0F8B54",
+   "kind": "rom",
+   "name": "cal_Requested_Torque_Base_RPM",
+   "comment": "table or number: \"Requested Torque Base (RPM)\". [679C] map engine speed. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Requested_Torque_Base_RPM"
+  },
+  {
+   "address": "0x0F9788",
+   "kind": "rom",
+   "name": "cal_Requested_Torque_Limit_A_Per_Gear_Engine_Speed",
+   "comment": "table or number: \"Requested Torque Limit A (Per Gear/Engine Speed)\". [679C] map engine speed x worked out. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Requested_Torque_Limit_A_Per_Gear_Engine_Speed"
+  },
+  {
+   "address": "0x0F98A0",
+   "kind": "rom",
+   "name": "cal_Requested_Torque_Limit_B_Per_Gear_Engine_Speed",
+   "comment": "table or number: \"Requested Torque Limit B (Per Gear/Engine Speed)\". [679C] map engine speed x worked out; no effect today. (item 852)",
+   "trace": "disassembly/analysis/old_calibration_labels_trace.txt",
+   "item": 852,
+   "cluster": "old_calibration_labels",
+   "decoded_name": "cal_Requested_Torque_Limit_B_Per_Gear_Engine_Speed"
   }
  ]
 }

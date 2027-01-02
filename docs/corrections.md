@@ -16020,3 +16020,16 @@ Trace: `disassembly/analysis/table_record_labels_trace.txt`. Emulation: `scripts
 - **Not records:** eight labels such as `desc_TargetThrottle_Cruise` sit on the data pointer 12 bytes into a record. They are now called `ptr_data_of_...`.
 - **Not measured here:** gear, idle speed error, MAF volts and the intake air sensor volts arrive by another route or are worked out.
 - **Lever:** none new. The tables behind these names are the ones in the definition.
+
+---
+
+## 852. 158 old calibration labels checked: 37 do not do what their name says, and no "Map Switching" or "Timing Blend" number switches maps (row 652)
+
+Trace: `disassembly/analysis/old_calibration_labels_trace.txt`. Emulation: `scripts/trace/emu_old_calibration_labels.py` (6 checks, all PASS).
+
+- **Do something in this car:** the clutch-lift retard numbers (`0x0D29B0`, `0x0D2AA4` to `0x0D2AB4`, `0x0D2ABC`), the lowest timing allowed `0x0D2A44` (-20 degrees), and the after-start timing fade (`0x0D29B2`, `0x0D2B04`).
+- **Do nothing as shipped:** all `timing_cap_..._unused` numbers. The cap needs a start condition that never comes.
+- **Not learned fuel:** `0x0D0740`, once called the neutral 2-D AFL correction, is an injector table with 0.0 in every cell.
+- **Fuel pump:** besides the defined 66.7 % step the code holds 33.3 %, 100 % and a battery limit of 8 V. They are numbers in the code, not in the calibration area.
+- **How measured:** 34 numbers were marked and the routine was run on random states. The cell each number is compared with is the one in the label. For the others this item only checks address and value; what they do comes from items 432 to 435.
+- **Lever:** the clutch-lift retard numbers, if the timing dip on a clutch lift is ever unwanted. Nothing here recommends a change.
