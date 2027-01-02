@@ -78021,22 +78021,22 @@
   {
    "address": "0xFFFF2350",
    "kind": "ram",
-   "name": "adc_reference_mean_copy_2350",
-   "comment": "32 bit: copy of [6A74] (follows it in 100% of the runs). Written by 0x027C20, 0x027D66, 0x0280CC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "adc_reference_mean_copy_2350"
+   "name": "p060b_saved_reference",
+   "comment": "f32: Kept: converter reference when P060B was first set. Written by 0x027C20, 0x027D66, 0x0280CC. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "p060b_saved_reference"
   },
   {
    "address": "0xFFFF2354",
    "kind": "ram",
-   "name": "battery_voltage_lag_copy_2354",
-   "comment": "32 bit: copy of [63B0] (follows it in 100% of the runs). Written by 0x027C20, 0x027D66, 0x0280CC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "battery_voltage_lag_copy_2354"
+   "name": "p060b_saved_battery",
+   "comment": "f32: Kept: battery voltage at that moment. Written by 0x027C20, 0x027D66, 0x0280CC. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "p060b_saved_battery"
   },
   {
    "address": "0xFFFF2564",
@@ -84651,22 +84651,22 @@
   {
    "address": "0xFFFF63E4",
    "kind": "ram",
-   "name": "airflow_cap_load_and_lift_latch_table_63E4",
-   "comment": "32 bit: result of table 0x0AAE50. Written by 0x01FE46, 0x020678, 0x020726; used only there. Trace fn_01FE46_trace.txt: \"[63E4] = [63EC], and NaN [63F8] / [63FC] / [6400] on the latched path (P6).\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "airflow_cap_load_and_lift_latch_table_63E4"
+   "name": "load_from_maf_limited",
+   "comment": "f32: Load from the air meter [63DC], held under the load limit [63EC]. First step to engine load [63F8]. Written by 0x01FE46, 0x020678, 0x020726. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "load_from_maf_limited"
   },
   {
    "address": "0xFFFF63E8",
    "kind": "ram",
-   "name": "airflow_cap_load_and_lift_latch_table_63E8",
-   "comment": "32 bit: result of table 0x0AAE50. Written by 0x01FE46, 0x020678, 0x020726; read by 0x0129E6, 0x057FCC. Trace fn_01FE46_trace.txt: \"[63E8] = [63E4] * [63F4] * [6414]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "airflow_cap_load_and_lift_latch_table_63E8"
+   "name": "load_before_last_smoothing",
+   "comment": "f32: [6408] x start factor [6414]. Smoothed into engine load [63F8], the load the fuel uses. Written by 0x01FE46, 0x020678, 0x020726. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "load_before_last_smoothing"
   },
   {
    "address": "0xFFFF63EC",
@@ -84691,22 +84691,22 @@
   {
    "address": "0xFFFF6408",
    "kind": "ram",
-   "name": "airflow_cap_load_and_lift_latch_table_6408",
-   "comment": "32 bit: result of table 0x0AAE50. Written by 0x01FE46, 0x020678, 0x020726; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "airflow_cap_load_and_lift_latch_table_6408"
+   "name": "load_from_maf_corrected",
+   "comment": "f32: [63E4] x correction [63F4]. Second step to engine load. Written by 0x01FE46, 0x020678, 0x020726. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "load_from_maf_corrected"
   },
   {
    "address": "0xFFFF640C",
    "kind": "ram",
-   "name": "airflow_cap_load_and_lift_latch_table_640C",
-   "comment": "32 bit: result of table 0x0AAE50. Written by 0x01FE46, 0x020678, 0x020726; used only there. Trace fn_01FE46_trace.txt: \"[640C] = [620C]*0x0C3110 - 0x0C3114;  [6410] = [6414] = clamp(fdiv0([640C], [6408]), 1.0, 0x0C3118)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "airflow_cap_load_and_lift_latch_table_640C"
+   "name": "load_from_pressure_at_start",
+   "comment": "f32: Load worked out from manifold pressure: pressure x 0.0017 - 0.1013. Only in the first passes of a start, for the start factor. Written by 0x01FE46, 0x020678, 0x020726. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "load_from_pressure_at_start"
   },
   {
    "address": "0xFFFF6410",
@@ -84751,52 +84751,52 @@
   {
    "address": "0xFFFF6434",
    "kind": "ram",
-   "name": "mass_airflow_gps_copy_6434",
-   "comment": "32 bit: copy of [63C4] (follows it in 100% of the runs). Written by 0x020426, 0x020678; used only there. Trace fn_01FE46_trace.txt: \"[6434] = [63C4], [6438] = 0. So [63C8] is the change of [63C4] over 8 calls of this function.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "mass_airflow_gps_copy_6434"
+   "name": "airflow_at_last_change_look",
+   "comment": "f32: Airflow [63C4] when the airflow change [63C8] was last taken. Written by 0x020426, 0x020678. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "airflow_at_last_change_look"
   },
   {
    "address": "0xFFFF6438",
    "kind": "ram",
-   "name": "airflow_8call_delta_count_6438",
-   "comment": "u8: steps up by 1. Written by 0x020426, 0x020678; used only there. Trace fn_01FE46_trace.txt: \"CONTRACT   byte [6438] = sat([6438] + 1); when it reaches >= 8 (0x0C302D): [63C8] = [63C4] - [6434],\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "airflow_8call_delta_count_6438"
+   "name": "airflow_change_call_divider",
+   "comment": "u8: Calls since the airflow change [63C8] was last taken. 255 at the start, so the first look runs. Written by 0x020426, 0x020678. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "airflow_change_call_divider"
   },
   {
    "address": "0xFFFF6439",
    "kind": "ram",
-   "name": "pos_irq_absent_copy_6439",
-   "comment": "u8: copy of [65F6] (follows it in 60% of the runs). Written by 0x01FE34, 0x02053E, 0x020678; used only there. Trace fn_01FE46_trace.txt: \"bytes [641C] = [641A] = [641B] = 0;  [6419] = 0xFF;  [6439] = byte [65F6];  [6438] = 0xFF\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pos_irq_absent_copy_6439"
+   "name": "engine_stopped_last_pass_airflow",
+   "comment": "u8: [65F6] for the airflow start values. Written by 0x01FE34, 0x02053E, 0x020678. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "engine_stopped_last_pass_airflow"
   },
   {
    "address": "0xFFFF6440",
    "kind": "ram",
-   "name": "at_0207FA_limit_6440",
-   "comment": "32 bit: result of clamp(). Written by 0x0207D0, 0x0207FA; used only there. Trace avcs_target_trace.txt: \"[6440] = clamp(v0, 0.05, 0.55);  [644C] = clamp(v1, 0.05, 0.55)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0207FA_limit_6440"
+   "name": "cam_valve_1_current_zero_reading",
+   "comment": "f32: Newest zero-current reading of cam valve 1. Written by 0x0207D0, 0x0207FA. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "cam_valve_1_current_zero_reading"
   },
   {
    "address": "0xFFFF6444",
    "kind": "ram",
-   "name": "at_0207FA_limit_6444",
-   "comment": "32 bit: result of clamp(). Written by 0x0207D0, 0x0207FA; used only there. Trace avcs_target_trace.txt: \"if byte [6457] == 0:  [6444] = [6440];  [6450] = [644C];  byte [6457] = 1\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0207FA_limit_6444"
+   "name": "cam_valve_1_current_zero_mean",
+   "comment": "f32: Mean of those readings of valve 1, its zero point. Written by 0x0207D0, 0x0207FA. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "cam_valve_1_current_zero_mean"
   },
   {
    "address": "0xFFFF6448",
@@ -84811,52 +84811,52 @@
   {
    "address": "0xFFFF644C",
    "kind": "ram",
-   "name": "at_0207FA_limit_644C",
-   "comment": "32 bit: result of clamp(). Written by 0x0207D0, 0x0207FA; used only there. Trace avcs_target_trace.txt: \"[6440] = clamp(v0, 0.05, 0.55);  [644C] = clamp(v1, 0.05, 0.55)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0207FA_limit_644C"
+   "name": "cam_valve_2_current_zero_reading",
+   "comment": "f32: The same for cam valve 2. Written by 0x0207D0, 0x0207FA. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "cam_valve_2_current_zero_reading"
   },
   {
    "address": "0xFFFF6450",
    "kind": "ram",
-   "name": "at_0207FA_limit_6450",
-   "comment": "32 bit: result of clamp(). Written by 0x0207D0, 0x0207FA; used only there. Trace avcs_target_trace.txt: \"if byte [6457] == 0:  [6444] = [6440];  [6450] = [644C];  byte [6457] = 1\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0207FA_limit_6450"
+   "name": "cam_valve_2_current_zero_mean",
+   "comment": "f32: The same for valve 2. Written by 0x0207D0, 0x0207FA. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "cam_valve_2_current_zero_mean"
   },
   {
    "address": "0xFFFF6454",
    "kind": "ram",
-   "name": "at_0207FA_count_6454",
-   "comment": "u8: steps up by 1. Written by 0x0207D0, 0x0207FA; used only there. Trace avcs_target_trace.txt: \"3. byte [6454] := 0 when [6456] == 0, else saturating [6454] + 1\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0207FA_count_6454"
+   "name": "cam_valve_zero_passes",
+   "comment": "u8: Passes with battery enough to learn the zero of the cam valve currents. 10 learn it. Written by 0x0207D0, 0x0207FA. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "cam_valve_zero_passes"
   },
   {
    "address": "0xFFFF6455",
    "kind": "ram",
-   "name": "at_0207FA_flag_6455",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x0207D0, 0x0207FA; read by 0x061522, 0x062116. Trace avcs_target_trace.txt: \"while [6455] == 0 (020864..020904).\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0207FA_flag_6455"
+   "name": "cam_valve_zero_learned",
+   "comment": "u8: 1 = the zero of the cam valve currents is learned. The cam drive waits for it. Written by 0x0207D0, 0x0207FA. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "cam_valve_zero_learned"
   },
   {
    "address": "0xFFFF6457",
    "kind": "ram",
-   "name": "at_0207FA_flag_6457",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x0207D0, 0x0207FA; used only there. Trace avcs_target_trace.txt: \"if byte [6457] == 0:  [6444] = [6440];  [6450] = [644C];  byte [6457] = 1\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0207FA_flag_6457"
+   "name": "cam_valve_zero_first_taken",
+   "comment": "u8: 1 = the first zero reading is taken. Written by 0x0207D0, 0x0207FA. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "cam_valve_zero_first_taken"
   },
   {
    "address": "0xFFFF6460",
@@ -84911,22 +84911,22 @@
   {
    "address": "0xFFFF6472",
    "kind": "ram",
-   "name": "tumble_valve_positions_clear_6472",
-   "comment": "u16: only 0 was stored in the runs. Written by 0x0209DC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_valve_positions_clear_6472"
+   "name": "tumble_valve_1_shut_passes",
+   "comment": "u16: Passes tumble valve 1 is held shut since its learned shut end was last eased. Written by 0x0209DC. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "tumble_valve_1_shut_passes"
   },
   {
    "address": "0xFFFF6474",
    "kind": "ram",
-   "name": "tumble_valve_positions_clear_6474",
-   "comment": "u16: only 0 was stored in the runs. Written by 0x0209DC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_valve_positions_clear_6474"
+   "name": "tumble_valve_2_shut_passes",
+   "comment": "u16: The same for valve 2. Written by 0x0209DC. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "tumble_valve_2_shut_passes"
   },
   {
    "address": "0xFFFF6476",
@@ -84941,12 +84941,12 @@
   {
    "address": "0xFFFF6478",
    "kind": "ram",
-   "name": "tumble_valve_positions_clear_6478",
-   "comment": "u16: only 0 was stored in the runs. Written by 0x0209DC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_valve_positions_clear_6478"
+   "name": "tumble_valves_open_passes",
+   "comment": "u16: Passes the tumble valves are held open since the learned open end was last eased. Written by 0x0209DC. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "tumble_valves_open_passes"
   },
   {
    "address": "0xFFFF647A",
@@ -85021,32 +85021,32 @@
   {
    "address": "0xFFFF648C",
    "kind": "ram",
-   "name": "tumble_valves_open_copy_648C",
-   "comment": "u8: copy of [647D] (follows it in 60% of the runs). Written by 0x0209DC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_valves_open_copy_648C"
+   "name": "tumble_valves_held_open_last",
+   "comment": "u8: Held-open state of the last pass. Written by 0x0209DC. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "tumble_valves_held_open_last"
   },
   {
    "address": "0xFFFF648D",
    "kind": "ram",
-   "name": "tumble_valves_closed_copy_648D",
-   "comment": "u8: copy of [647C] (follows it in 60% of the runs). Written by 0x0209DC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_valves_closed_copy_648D"
+   "name": "tumble_valves_held_shut_last",
+   "comment": "u8: Held-shut state of the last pass. Written by 0x0209DC. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "tumble_valves_held_shut_last"
   },
   {
    "address": "0xFFFF6494",
    "kind": "ram",
-   "name": "pedal2_scaled_copy_6494",
-   "comment": "32 bit: copy of [411C] (follows it in 100% of the runs). Written by 0x02121C, 0x021338; read by 0x021416. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal2_scaled_copy_6494"
+   "name": "pedal_sensor_2_smoothed",
+   "comment": "f32: Pedal sensor 2, smoothed. Written by 0x02121C, 0x021338. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "pedal_sensor_2_smoothed"
   },
   {
    "address": "0xFFFF6498",
@@ -85071,32 +85071,32 @@
   {
    "address": "0xFFFF64C0",
    "kind": "ram",
-   "name": "pedal1_scaled_copy_64C0",
-   "comment": "32 bit: copy of [4118] (follows it in 100% of the runs). Written by 0x02121C, 0x021338; read by 0x021416, 0x06C414, 0x06C4A2 and 3 more. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal1_scaled_copy_64C0"
+   "name": "pedal_sensor_1_as_read",
+   "comment": "f32: Pedal sensor 1 volts [4118]. Written by 0x02121C, 0x021338. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "pedal_sensor_1_as_read"
   },
   {
    "address": "0xFFFF64C4",
    "kind": "ram",
-   "name": "pedal2_scaled_copy_64C4",
-   "comment": "32 bit: copy of [411C] (follows it in 100% of the runs). Written by 0x02121C, 0x021338; read by 0x06C414, 0x06C488, 0x06C4A2 and 1 more. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal2_scaled_copy_64C4"
+   "name": "pedal_sensor_2_as_read",
+   "comment": "f32: Pedal sensor 2 volts [411C]. Written by 0x02121C, 0x021338. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "pedal_sensor_2_as_read"
   },
   {
    "address": "0xFFFF64C8",
    "kind": "ram",
-   "name": "pedal_dead_travel_lag_64C8",
-   "comment": "32 bit: result of lag(). Written by 0x02121C, 0x0217E6; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal_dead_travel_lag_64C8"
+   "name": "pedal_travel_smoothed",
+   "comment": "f32: Pedal travel after the learned zero, smoothed. Written by 0x02121C, 0x0217E6. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "pedal_travel_smoothed"
   },
   {
    "address": "0xFFFF64CC",
@@ -85121,12 +85121,12 @@
   {
    "address": "0xFFFF64D4",
    "kind": "ram",
-   "name": "pedal_dead_travel_limit_64D4",
-   "comment": "32 bit: result of clamp(). Written by 0x02121C, 0x0217E6; read by 0x0BB5C8. Trace pedal_zero_and_speed_cut_trace.txt: \"4. DEAD TRAVEL [64D4] is 0.56 once settled and creeps up by 0.0000014 per 8 ms, so holding the pedal does not eat into it [D1].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal_dead_travel_limit_64D4"
+   "name": "pedal_dead_travel_last",
+   "comment": "f32: Dead travel of the pedal in use. May grow only by a tiny step each pass. Written by 0x02121C, 0x0217E6. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "pedal_dead_travel_last"
   },
   {
    "address": "0xFFFF64E0",
@@ -85171,12 +85171,12 @@
   {
    "address": "0xFFFF64F2",
    "kind": "ram",
-   "name": "pedal_sensor_smoothing_count_64F2",
-   "comment": "u8: steps up by 1. Written by 0x021338; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal_sensor_smoothing_count_64F2"
+   "name": "pedal_not_let_go_fast_passes",
+   "comment": "u8: Passes the pedal is not being let go quickly. Written by 0x021338. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "pedal_not_let_go_fast_passes"
   },
   {
    "address": "0xFFFF64F3",
@@ -85271,22 +85271,22 @@
   {
    "address": "0xFFFF652C",
    "kind": "ram",
-   "name": "accel_pedal_copy_652C",
-   "comment": "32 bit: copy of [64D8] (follows it in 100% of the runs). Written by 0x0218C4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "accel_pedal_copy_652C"
+   "name": "pedal_percent_last_pass",
+   "comment": "f32: Pedal [64D8] of the last pass. Written by 0x0218C4. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "pedal_percent_last_pass"
   },
   {
    "address": "0xFFFF6530",
    "kind": "ram",
-   "name": "pedal1_scaled_copy_6530",
-   "comment": "32 bit: copy of [64C0] (follows it in 100% of the runs). Written by 0x021416; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal1_scaled_copy_6530"
+   "name": "pedal_sensor_1_last_zero_pass",
+   "comment": "f32: Pedal sensor 1 as the last zero learning pass used it. Written by 0x021416. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "pedal_sensor_1_last_zero_pass"
   },
   {
    "address": "0xFFFF6534",
@@ -85401,32 +85401,32 @@
   {
    "address": "0xFFFF655A",
    "kind": "ram",
-   "name": "front_lean_episode_copy_655A",
-   "comment": "u8: copy of [6554] (follows it in 60% of the runs). Written by 0x021C68, 0x021D7C; used only there. Trace hole9_identity_trace.txt: \"CONTRACT   [653C] = [6540] = [6544] = [6548] = [654C] = 1.0; byte [655A] = byte [6554].  Writes nothing else.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "front_lean_episode_copy_655A"
+   "name": "lean_episode_last_pass",
+   "comment": "u8: [6554] of the last pass. Written by 0x021C68, 0x021D7C. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "lean_episode_last_pass"
   },
   {
    "address": "0xFFFF6560",
    "kind": "ram",
-   "name": "pressure_mmhg_copy_6560",
-   "comment": "32 bit: copy of [4108] (follows it in 100% of the runs). Written by 0x021E96, 0x021FE0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pressure_mmhg_copy_6560"
+   "name": "air_pump_pressure_slow_a_last",
+   "comment": "f32: [658C] of the last pass. Written by 0x021E96, 0x021FE0. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "air_pump_pressure_slow_a_last"
   },
   {
    "address": "0xFFFF6564",
    "kind": "ram",
-   "name": "pressure_mmhg_copy_6564",
-   "comment": "32 bit: copy of [4108] (follows it in 100% of the runs). Written by 0x021E96, 0x021FE0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pressure_mmhg_copy_6564"
+   "name": "air_pump_pressure_slow_b_last",
+   "comment": "f32: [6590] of the last pass. Written by 0x021E96, 0x021FE0. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "air_pump_pressure_slow_b_last"
   },
   {
    "address": "0xFFFF656C",
@@ -85441,12 +85441,12 @@
   {
    "address": "0xFFFF657C",
    "kind": "ram",
-   "name": "manifold_pressure_4ms_copy_657C",
-   "comment": "32 bit: copy of [42FC] (follows it in 100% of the runs). Written by 0x021E96, 0x021F90; read by 0x022230. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "manifold_pressure_4ms_copy_657C"
+   "name": "pressure_mean_at_key_on",
+   "comment": "f32: Mean manifold pressure, one sample when the key comes back. Written by 0x021E96, 0x021F90. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "pressure_mean_at_key_on"
   },
   {
    "address": "0xFFFF6580",
@@ -85491,32 +85491,32 @@
   {
    "address": "0xFFFF6588",
    "kind": "ram",
-   "name": "pressure_agree_flag_6587_count_6588",
-   "comment": "u8: steps up by 1. Written by 0x022230; read by 0x021F34, 0x022292. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pressure_agree_flag_6587_count_6588"
+   "name": "key_on_pressures_compared",
+   "comment": "u8: 1 = manifold and air pump pressure were compared at this key-on. Written by 0x022230. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "key_on_pressures_compared"
   },
   {
    "address": "0xFFFF658C",
    "kind": "ram",
-   "name": "sai_pressure_slow_copy_658C",
-   "comment": "32 bit: copy of [655C] (follows it in 100% of the runs). Written by 0x021E96, 0x021EF6, 0x021FE0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "sai_pressure_slow_copy_658C"
+   "name": "air_pump_pressure_slow_a",
+   "comment": "f32: Air pump pressure, slowly followed, for the pressure rise. Written by 0x021E96, 0x021EF6, 0x021FE0. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "air_pump_pressure_slow_a"
   },
   {
    "address": "0xFFFF6590",
    "kind": "ram",
-   "name": "sai_pressure_slow_copy_6590",
-   "comment": "32 bit: copy of [655C] (follows it in 100% of the runs). Written by 0x021E96, 0x021EF6, 0x021FE0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "sai_pressure_slow_copy_6590"
+   "name": "air_pump_pressure_slow_b",
+   "comment": "f32: The second slow air pump pressure. Written by 0x021E96, 0x021EF6, 0x021FE0. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "air_pump_pressure_slow_b"
   },
   {
    "address": "0xFFFF6594",
@@ -85531,32 +85531,32 @@
   {
    "address": "0xFFFF6595",
    "kind": "ram",
-   "name": "atm_average_at_keyoff_count_6595",
-   "comment": "u8: steps up by 1. Written by 0x021F90; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "atm_average_at_keyoff_count_6595"
+   "name": "pressure_at_key_on_taken",
+   "comment": "u8: 1 = the sample [657C] is taken. Written by 0x021F90. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "pressure_at_key_on_taken"
   },
   {
    "address": "0xFFFF6596",
    "kind": "ram",
-   "name": "pressure_agree_flag_6587_count_copy_6596",
-   "comment": "u8: copy of [6588] (follows it in 60% of the runs). Written by 0x021F34, 0x022292; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pressure_agree_flag_6587_count_copy_6596"
+   "name": "key_on_pressures_compared_last",
+   "comment": "u8: [6588] of the last pass. Written by 0x021F34, 0x022292. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "key_on_pressures_compared_last"
   },
   {
    "address": "0xFFFF6597",
    "kind": "ram",
-   "name": "bit_off_sequence_state_copy_6597",
-   "comment": "u8: copy of [8E98] (follows it in 60% of the runs). Written by 0x021E96, 0x021F90; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "bit_off_sequence_state_copy_6597"
+   "name": "key_state_last_pass_pressure",
+   "comment": "u8: [8E98] of the last pass. Written by 0x021E96, 0x021F90. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "key_state_last_pass_pressure"
   },
   {
    "address": "0xFFFF659C",
@@ -85831,52 +85831,52 @@
   {
    "address": "0xFFFF65DA",
    "kind": "ram",
-   "name": "at_022760_count_65DA",
-   "comment": "u16: steps up by 1. Written by 0x02273A, 0x022746, 0x022760; used only there. Trace switch_status_block_trace.txt: \"CONTRACT   [65DA] := 0xFFFF; byte [3670] == 1 -> [65DC] := 0xFFFF, else [65E5] := 1.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_022760_count_65DA"
+   "name": "no_crank_request_passes_b",
+   "comment": "u16: Passes without a crank request, second count. Written by 0x02273A, 0x022746, 0x022760. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "no_crank_request_passes_b"
   },
   {
    "address": "0xFFFF65DC",
    "kind": "ram",
-   "name": "at_022760_count_65DC",
-   "comment": "u16: steps up by 1. Written by 0x02273A, 0x022746, 0x022760; used only there. Trace switch_status_block_trace.txt: \"CONTRACT   [65DA] := 0xFFFF; byte [3670] == 1 -> [65DC] := 0xFFFF, else [65E5] := 1.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_022760_count_65DC"
+   "name": "switch_block_passes",
+   "comment": "u16: Passes of the switch routine. Written by 0x02273A, 0x022746, 0x022760. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "switch_block_passes"
   },
   {
    "address": "0xFFFF65DE",
    "kind": "ram",
-   "name": "at_022C84_timer_65DE",
-   "comment": "u16: steps down by 1. Written by 0x022742, 0x022C84; used only there. Trace switch_status_block_trace.txt: \"CONTRACT   [65C9] == 1: [65D7] := 1, [65DE] := 2500; else count down, [65D7] := 0 at 0 [T3].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_022C84_timer_65DE"
+   "name": "wiper_hold_passes_left",
+   "comment": "u16: Passes left of the wiper hold. 2500. Written by 0x022742, 0x022C84. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "wiper_hold_passes_left"
   },
   {
    "address": "0xFFFF65E0",
    "kind": "ram",
-   "name": "at_022760_count_65E0",
-   "comment": "u8: steps up by 1. Written by 0x02273A, 0x022760; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_022760_count_65E0"
+   "name": "no_crank_request_passes_a",
+   "comment": "u8: Passes without a crank request. Written by 0x02273A, 0x022760. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "no_crank_request_passes_a"
   },
   {
    "address": "0xFFFF65E2",
    "kind": "ram",
-   "name": "at_022760_count_65E2",
-   "comment": "u16: steps up by 1. Written by 0x02273A, 0x022760; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_022760_count_65E2"
+   "name": "ac_pressure_pin_steady_passes",
+   "comment": "u16: Passes the A/C pressure pin stays the same. 750 accept it. Written by 0x02273A, 0x022760. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "ac_pressure_pin_steady_passes"
   },
   {
    "address": "0xFFFF65E4",
@@ -85901,12 +85901,12 @@
   {
    "address": "0xFFFF65E8",
    "kind": "ram",
-   "name": "starter_request_hold_timer_65E8",
-   "comment": "u8: steps down by 1. Written by 0x022D2C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "starter_request_hold_timer_65E8"
+   "name": "starter_hold_passes_left",
+   "comment": "u8: Passes left of the starter hold; 13 from a new crank request. Written by 0x022D2C. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "starter_hold_passes_left"
   },
   {
    "address": "0xFFFF65E9",
@@ -85921,12 +85921,12 @@
   {
    "address": "0xFFFF65EB",
    "kind": "ram",
-   "name": "crank_request_copy_65EB",
-   "comment": "u8: copy of [65AE] (follows it in 60% of the runs). Written by 0x022D2C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "crank_request_copy_65EB"
+   "name": "crank_request_last_pass",
+   "comment": "u8: [65AE] of the last pass. Written by 0x022D2C. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "crank_request_last_pass"
   },
   {
    "address": "0xFFFF65EC",
@@ -85971,12 +85971,12 @@
   {
    "address": "0xFFFF65F4",
    "kind": "ram",
-   "name": "crank_step_accept_out_copy_65F4",
-   "comment": "u8: copy of [65F0] (follows it in 60% of the runs). Written by 0x022F8A; used only there. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [65F4] := [65F0].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "crank_step_accept_out_copy_65F4"
+   "name": "crank_step_two_turns_taken",
+   "comment": "u8: Crank step over two turns [65F0] as last taken. Written by 0x022F8A. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "crank_step_two_turns_taken"
   },
   {
    "address": "0xFFFF65F5",
@@ -85991,22 +85991,22 @@
   {
    "address": "0xFFFF65FA",
    "kind": "ram",
-   "name": "cold_crank_flag_update_count_65FA",
-   "comment": "u16: steps up by 1. Written by 0x022EB4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cold_crank_flag_update_count_65FA"
+   "name": "passes_over_1000_rpm",
+   "comment": "u16: Passes at 1000 rpm or more. Written by 0x022EB4. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "passes_over_1000_rpm"
   },
   {
    "address": "0xFFFF6600",
    "kind": "ram",
-   "name": "rx_501_512_513_decode_clear_copy_6600",
-   "comment": "32 bit: copy of [5FA0] (follows it in 100% of the runs). Written by 0x023008; read by 0x02303E, 0x05D36A, 0x099B3C and 1 more. Trace small_leftovers_020000_trace.txt: \"CONTRACT   [6600] := [5FA0].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx_501_512_513_decode_clear_copy_6600"
+   "name": "road_speed_message_with_rpm",
+   "comment": "f32: Road speed message [5FA0], taken together with the rpm. Written by 0x023008. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "road_speed_message_with_rpm"
   },
   {
    "address": "0xFFFF660C",
@@ -86031,22 +86031,22 @@
   {
    "address": "0xFFFF6614",
    "kind": "ram",
-   "name": "rpm_copy_6614",
-   "comment": "32 bit: copy of [6624] (follows it in 100% of the runs). Written by 0x023016; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rpm_copy_6614"
+   "name": "rpm_history_newest_a",
+   "comment": "f32: Rpm of the newest step; moves on to [660C]. Written by 0x023016. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "rpm_history_newest_a"
   },
   {
    "address": "0xFFFF6618",
    "kind": "ram",
-   "name": "rpm_copy_6618",
-   "comment": "32 bit: copy of [6624] (follows it in 100% of the runs). Written by 0x023016; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rpm_copy_6618"
+   "name": "rpm_history_newest_b",
+   "comment": "f32: Second rpm of the newest step; moves on to [6610]. Written by 0x023016. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "rpm_history_newest_b"
   },
   {
    "address": "0xFFFF661C",
@@ -86111,32 +86111,32 @@
   {
    "address": "0xFFFF67BC",
    "kind": "ram",
-   "name": "rpm_last_180deg_copy_67BC",
-   "comment": "32 bit: copy of [4150] (follows it in 100% of the runs). Written by 0x023270, 0x023274, 0x0232A6 and 1 more; used only there. Trace rpm_679C_trace.txt: \"[67BC] = [6624];  [67D4] = [662C];  [67D8] = [6630];  [67DC] = [6640]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rpm_last_180deg_copy_67BC"
+   "name": "rpm_of_last_half_turn",
+   "comment": "f32: Rpm of the last half turn. Written by 0x023270, 0x023274, 0x0232A6 and 1 more. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "rpm_of_last_half_turn"
   },
   {
    "address": "0xFFFF67C0",
    "kind": "ram",
-   "name": "rpm_copy_67C0",
-   "comment": "32 bit: copy of [6624] (follows it in 100% of the runs). Written by 0x023282, 0x023434; used only there. Trace ol_enrichment_trace.txt: \"CONTRACT  [664C] = [6624] - [67C0];  [6650] = [6794] - [67C4];  then [67C0] = [6624] and [67C4] = [6794].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rpm_copy_67C0"
+   "name": "rpm_last_pass_change",
+   "comment": "f32: Rpm [6624] of the last pass. Written by 0x023282, 0x023434. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "rpm_last_pass_change"
   },
   {
    "address": "0xFFFF67C4",
    "kind": "ram",
-   "name": "rec8_rpm_lag_k_0AAFAC_copy_67C4",
-   "comment": "32 bit: copy of [6794] (follows it in 100% of the runs). Written by 0x023282, 0x023434; used only there. Trace ol_enrichment_trace.txt: \"CONTRACT  [664C] = [6624] - [67C0];  [6650] = [6794] - [67C4];  then [67C0] = [6624] and [67C4] = [6794].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rec8_rpm_lag_k_0AAFAC_copy_67C4"
+   "name": "map_rpm_last_pass_change",
+   "comment": "f32: Smoothed rpm [6794] of the last pass. Written by 0x023282, 0x023434. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "map_rpm_last_pass_change"
   },
   {
    "address": "0xFFFF67CC",
@@ -86151,32 +86151,32 @@
   {
    "address": "0xFFFF67D4",
    "kind": "ram",
-   "name": "copy_speed_4150_to_6624_and_lags_lag_67D4",
-   "comment": "32 bit: result of lag(). Written by 0x023270, 0x023274, 0x0232A6 and 1 more; used only there. Trace rpm_679C_trace.txt: \"[67BC] = [6624];  [67D4] = [662C];  [67D8] = [6630];  [67DC] = [6640]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "copy_speed_4150_to_6624_and_lags_lag_67D4"
+   "name": "rpm_smoothed_a_last",
+   "comment": "f32: First smoothed rpm of the last pass. Written by 0x023270, 0x023274, 0x0232A6 and 1 more. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "rpm_smoothed_a_last"
   },
   {
    "address": "0xFFFF67D8",
    "kind": "ram",
-   "name": "copy_speed_4150_to_6624_and_lags_lag_67D8",
-   "comment": "32 bit: result of lag(). Written by 0x023270, 0x023274, 0x0232A6 and 1 more; used only there. Trace rpm_679C_trace.txt: \"[67BC] = [6624];  [67D4] = [662C];  [67D8] = [6630];  [67DC] = [6640]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "copy_speed_4150_to_6624_and_lags_lag_67D8"
+   "name": "rpm_smoothed_b_last",
+   "comment": "f32: Second smoothed rpm of the last pass. Written by 0x023270, 0x023274, 0x0232A6 and 1 more. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "rpm_smoothed_b_last"
   },
   {
    "address": "0xFFFF67DC",
    "kind": "ram",
-   "name": "copy_speed_4150_to_6624_and_lags_limit_67DC",
-   "comment": "32 bit: result of min(). Written by 0x023270, 0x023274, 0x0232A6 and 1 more; used only there. Trace rpm_679C_trace.txt: \"[67BC] = [6624];  [67D4] = [662C];  [67D8] = [6630];  [67DC] = [6640]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "copy_speed_4150_to_6624_and_lags_limit_67DC"
+   "name": "rpm_from_pulses_last",
+   "comment": "f32: Rpm from the last pulse times, one pass old. Written by 0x023270, 0x023274, 0x0232A6 and 1 more. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "rpm_from_pulses_last"
   },
   {
    "address": "0xFFFF67E1",
@@ -86221,52 +86221,52 @@
   {
    "address": "0xFFFF67E8",
    "kind": "ram",
-   "name": "count_67EC_since_726C_count_67E8",
-   "comment": "u16: steps up by 1. Written by 0x023A94; read by 0x067B38. Trace ffb_cl_side_trace.txt: \"(0x02F8EA): word [67EC] = 0 and nothing else; else [67EC] = sat16([67EC] + 1) and word [67E8] =\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "count_67EC_since_726C_count_67E8"
+   "name": "task9_passes_since_start",
+   "comment": "u16: Passes of task 9 since power-on, without cranking. Written by 0x023A94. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "task9_passes_since_start"
   },
   {
    "address": "0xFFFF67EA",
    "kind": "ram",
-   "name": "seconds_counters_67EA_count_67EA",
-   "comment": "u16: steps up by 1. Written by 0x023ACE; read by 0x0268AE, 0x026CF4, 0x057FCC and 3 more. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "seconds_counters_67EA_count_67EA"
+   "name": "seconds_since_start_1024ms",
+   "comment": "u16: Steps of 1.024 s since power-on, without cranking. Written by 0x023ACE. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "seconds_since_start_1024ms"
   },
   {
    "address": "0xFFFF67F2",
    "kind": "ram",
-   "name": "start_rpm_sum_detect_off_count_67F2",
-   "comment": "u16: steps up by 1. Written by 0x023D60, 0x023E26; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "start_rpm_sum_detect_off_count_67F2"
+   "name": "start_stumble_check_passes",
+   "comment": "u16: Passes of the start stumble check. 0 with the engine stopped. Written by 0x023D60, 0x023E26. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "start_stumble_check_passes"
   },
   {
    "address": "0xFFFF67F4",
    "kind": "ram",
-   "name": "start_rpm_sum_detect_off_limit_67F4",
-   "comment": "32 bit: result of min(). Written by 0x023D60, 0x023E26; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "start_rpm_sum_detect_off_limit_67F4"
+   "name": "start_stumble_rpm_sum",
+   "comment": "f32: Rpm sum of that check. Written by 0x023D60, 0x023E26. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "start_stumble_rpm_sum"
   },
   {
    "address": "0xFFFF67F8",
    "kind": "ram",
-   "name": "idle_speed_target_final_copy_67F8",
-   "comment": "32 bit: copy of [895C] (follows it in 100% of the runs). Written by 0x023BA4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "idle_speed_target_final_copy_67F8"
+   "name": "idle_target_at_start",
+   "comment": "f32: Idle target taken while the pedal is up after a start, for the stumble check. Written by 0x023BA4. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "idle_target_at_start"
   },
   {
    "address": "0xFFFF67FE",
@@ -86371,62 +86371,62 @@
   {
    "address": "0xFFFF682A",
    "kind": "ram",
-   "name": "gear_estimate_raw_copy_682A",
-   "comment": "u8: copy of [6811] (follows it in 60% of the runs). Written by 0x024024, 0x0240C8; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gear_estimate_raw_copy_682A"
+   "name": "gear_estimate_last_pass",
+   "comment": "u8: [6811] of the last pass. Written by 0x024024, 0x0240C8. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "gear_estimate_last_pass"
   },
   {
    "address": "0xFFFF6830",
    "kind": "ram",
-   "name": "coldest_temp_since_start_limit_6830",
-   "comment": "32 bit: result of min(). Written by 0x024150, 0x0242C2; used only there. Trace outside_air_estimate_trace.txt: \"[6830] is the same with its own kept copy.  Kept copies: [2224], [222C]; [2234] is stored after 60 s over 50 km/h.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "coldest_temp_since_start_limit_6830"
+   "name": "coldest_temperature_running",
+   "comment": "f32: Coldest temperature of this drive. Starts at 120 C. Written by 0x024150, 0x0242C2. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "coldest_temperature_running"
   },
   {
    "address": "0xFFFF6834",
    "kind": "ram",
-   "name": "coldest_temp_keep_count_6834",
-   "comment": "u16: steps up by 1. Written by 0x02423E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "coldest_temp_keep_count_6834"
+   "name": "passes_over_50_kmh_cold",
+   "comment": "u16: Passes at 50 km/h or more. 938 (30 s) let the coldest temperature be kept at the next stop. Written by 0x02423E. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "passes_over_50_kmh_cold"
   },
   {
    "address": "0xFFFF6836",
    "kind": "ram",
-   "name": "ignition_switch_copy_6836",
-   "comment": "u8: copy of [65BD] (follows it in 60% of the runs). Written by 0x024150, 0x0242C2; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ignition_switch_copy_6836"
+   "name": "ignition_last_pass_cold",
+   "comment": "u8: [65BD] of the last pass. Written by 0x024150, 0x0242C2. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "ignition_last_pass_cold"
   },
   {
    "address": "0xFFFF6837",
    "kind": "ram",
-   "name": "pos_irq_absent_copy_6837",
-   "comment": "u8: copy of [65F6] (follows it in 60% of the runs). Written by 0x02423E, 0x0242C2; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pos_irq_absent_copy_6837"
+   "name": "engine_stopped_last_pass_cold",
+   "comment": "u8: [65F6] of the last pass. Written by 0x02423E, 0x0242C2. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "engine_stopped_last_pass_cold"
   },
   {
    "address": "0xFFFF6838",
    "kind": "ram",
-   "name": "coldest_temp_keep_timer_6838",
-   "comment": "u8: steps down by 1. Written by 0x02423E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "coldest_temp_keep_timer_6838"
+   "name": "keep_coldest_at_stop",
+   "comment": "u8: 1 = the coldest temperature is to be kept at the next stop. Written by 0x02423E. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "keep_coldest_at_stop"
   },
   {
    "address": "0xFFFF683E",
@@ -87031,22 +87031,22 @@
   {
    "address": "0xFFFF68A8",
    "kind": "ram",
-   "name": "atm_estimate_update_table_68A8",
-   "comment": "32 bit: result of table 0x0AAF98. Written by 0x024DC6, 0x024DE8; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "atm_estimate_update_table_68A8"
+   "name": "outside_air_follow_rate",
+   "comment": "f32: How far the outside pressure estimate follows at wide open plate, by pressure drop over the plate. Written by 0x024DC6, 0x024DE8. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "outside_air_follow_rate"
   },
   {
    "address": "0xFFFF68AC",
    "kind": "ram",
-   "name": "atm_estimate_wide_open_table_68AC",
-   "comment": "32 bit: result of table 0x0AAF84. Written by 0x024EE8; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "atm_estimate_wide_open_table_68AC"
+   "name": "plate_wide_open_limit",
+   "comment": "f32: Plate opening that counts as wide open for the outside pressure estimate, by rpm. Written by 0x024EE8. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "plate_wide_open_limit"
   },
   {
    "address": "0xFFFF68B0",
@@ -87161,12 +87161,12 @@
   {
    "address": "0xFFFF68C4",
    "kind": "ram",
-   "name": "atm_estimate_coasting_clear_68C4",
-   "comment": "u8: only 0 was stored in the runs. Written by 0x0250FC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "atm_estimate_coasting_clear_68C4"
+   "name": "coasting_without_slowing",
+   "comment": "u8: 1 = coasting in gear 2 to 5 without losing speed. Written by 0x0250FC. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "coasting_without_slowing"
   },
   {
    "address": "0xFFFF68E0",
@@ -87261,22 +87261,22 @@
   {
    "address": "0xFFFF6906",
    "kind": "ram",
-   "name": "sai_cut_recent_flag_timer_6906",
-   "comment": "u16: steps down by 1. Written by 0x0252D4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "sai_cut_recent_flag_timer_6906"
+   "name": "air_pump_after_cut_passes_left",
+   "comment": "u16: Passes left after a fuel cut, 32. Written by 0x0252D4. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "air_pump_after_cut_passes_left"
   },
   {
    "address": "0xFFFF6908",
    "kind": "ram",
-   "name": "cooled_25c_since_stop_b_copy_6908",
-   "comment": "u8: copy of [8E49] (follows it in 60% of the runs). Written by 0x025660; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cooled_25c_since_stop_b_copy_6908"
+   "name": "cooled_down_last_pass_air_pump",
+   "comment": "u8: [8E49] of the last pass. Written by 0x025660. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "cooled_down_last_pass_air_pump"
   },
   {
    "address": "0xFFFF6909",
@@ -87301,12 +87301,12 @@
   {
    "address": "0xFFFF690C",
    "kind": "ram",
-   "name": "intake_air_temp_copy_690C",
-   "comment": "32 bit: copy of [6364] (follows it in 100% of the runs). Written by 0x025848, 0x0259E0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "intake_air_temp_copy_690C"
+   "name": "intake_air_smoothed_soak",
+   "comment": "f32: Intake air temperature, smoothed, for the heat soak. Written by 0x025848, 0x0259E0. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "intake_air_smoothed_soak"
   },
   {
    "address": "0xFFFF6910",
@@ -87391,92 +87391,92 @@
   {
    "address": "0xFFFF6927",
    "kind": "ram",
-   "name": "ignition_switch_copy_6927",
-   "comment": "u8: copy of [65BD] (follows it in 60% of the runs). Written by 0x025848, 0x025BA8; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ignition_switch_copy_6927"
+   "name": "ignition_last_pass_intake_air",
+   "comment": "u8: [65BD] of the last pass. Written by 0x025848, 0x025BA8. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "ignition_last_pass_intake_air"
   },
   {
    "address": "0xFFFF6928",
    "kind": "ram",
-   "name": "wheel_speed_2_copy_6928",
-   "comment": "32 bit: copy of [5FA8] (follows it in 100% of the runs). Written by 0x025F76; read by 0x025FEC. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "wheel_speed_2_copy_6928"
+   "name": "wheel_speed_1_smoothed",
+   "comment": "f32: Wheel speed [5FA8]. The smoothing factor is 1.0, so it is a copy. Written by 0x025F76. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "wheel_speed_1_smoothed"
   },
   {
    "address": "0xFFFF692C",
    "kind": "ram",
-   "name": "wheel_speed_1_copy_692C",
-   "comment": "32 bit: copy of [5FA4] (follows it in 100% of the runs). Written by 0x025F76; read by 0x025FEC. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "wheel_speed_1_copy_692C"
+   "name": "wheel_speed_2_smoothed",
+   "comment": "f32: Wheel speed [5FA4]. The smoothing factor is 1.0, so it is a copy. Written by 0x025F76. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "wheel_speed_2_smoothed"
   },
   {
    "address": "0xFFFF6930",
    "kind": "ram",
-   "name": "rx_501_512_513_decode_clear_copy_6930",
-   "comment": "32 bit: copy of [5FB0] (follows it in 100% of the runs). Written by 0x025F76; read by 0x025FEC. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx_501_512_513_decode_clear_copy_6930"
+   "name": "wheel_speed_3_smoothed",
+   "comment": "f32: Wheel speed [5FB0]. The smoothing factor is 1.0, so it is a copy. Written by 0x025F76. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "wheel_speed_3_smoothed"
   },
   {
    "address": "0xFFFF6934",
    "kind": "ram",
-   "name": "rx_501_512_513_decode_clear_copy_6934",
-   "comment": "32 bit: copy of [5FAC] (follows it in 100% of the runs). Written by 0x025F76; read by 0x025FEC. Trace hard_stop_recorder_trace.txt: \"CONTRACT   [6928]..[6934]: wheel speeds, copied every 8 ms\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx_501_512_513_decode_clear_copy_6934"
+   "name": "wheel_speed_4_smoothed",
+   "comment": "f32: Wheel speed [5FAC]. The smoothing factor is 1.0, so it is a copy. Written by 0x025F76. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "wheel_speed_4_smoothed"
   },
   {
    "address": "0xFFFF6938",
    "kind": "ram",
-   "name": "wheel_speed_2_copy_6938",
-   "comment": "32 bit: copy of [6928] (follows it in 100% of the runs). Written by 0x025FEC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "wheel_speed_2_copy_6938"
+   "name": "wheel_speed_1_256ms_ago",
+   "comment": "f32: The same at the last 256 ms look. Written by 0x025FEC. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "wheel_speed_1_256ms_ago"
   },
   {
    "address": "0xFFFF693C",
    "kind": "ram",
-   "name": "wheel_speed_1_copy_693C",
-   "comment": "32 bit: copy of [692C] (follows it in 100% of the runs). Written by 0x025FEC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "wheel_speed_1_copy_693C"
+   "name": "wheel_speed_2_256ms_ago",
+   "comment": "f32: The same at the last 256 ms look. Written by 0x025FEC. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "wheel_speed_2_256ms_ago"
   },
   {
    "address": "0xFFFF6940",
    "kind": "ram",
-   "name": "rx_501_512_513_decode_clear_copy_6940",
-   "comment": "32 bit: copy of [6930] (follows it in 100% of the runs). Written by 0x025FEC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx_501_512_513_decode_clear_copy_6940"
+   "name": "wheel_speed_3_256ms_ago",
+   "comment": "f32: The same at the last 256 ms look. Written by 0x025FEC. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "wheel_speed_3_256ms_ago"
   },
   {
    "address": "0xFFFF6944",
    "kind": "ram",
-   "name": "rx_501_512_513_decode_clear_copy_6944",
-   "comment": "32 bit: copy of [6934] (follows it in 100% of the runs). Written by 0x025FEC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx_501_512_513_decode_clear_copy_6944"
+   "name": "wheel_speed_4_256ms_ago",
+   "comment": "f32: The same at the last 256 ms look. Written by 0x025FEC. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "wheel_speed_4_256ms_ago"
   },
   {
    "address": "0xFFFF6957",
@@ -87491,12 +87491,12 @@
   {
    "address": "0xFFFF6966",
    "kind": "ram",
-   "name": "cruise_cancel_copy_6966",
-   "comment": "u8: copy of [5FCE] (follows it in 60% of the runs). Written by 0x025D4A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_cancel_copy_6966"
+   "name": "hard_stop_newest_brake",
+   "comment": "u8: Newest brake sample of the hard stop record. Written by 0x025D4A. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "hard_stop_newest_brake"
   },
   {
    "address": "0xFFFF6975",
@@ -87521,12 +87521,12 @@
   {
    "address": "0xFFFF6993",
    "kind": "ram",
-   "name": "gear_estimate_copy_6993",
-   "comment": "u8: copy of [6810] (follows it in 60% of the runs). Written by 0x025D4A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gear_estimate_copy_6993"
+   "name": "hard_stop_newest_gear",
+   "comment": "u8: Newest gear sample of the hard stop record. Written by 0x025D4A. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "hard_stop_newest_gear"
   },
   {
    "address": "0xFFFF69A2",
@@ -87541,12 +87541,12 @@
   {
    "address": "0xFFFF69A3",
    "kind": "ram",
-   "name": "hard_stop_flag_copy_69A3",
-   "comment": "u8: copy of [2330] (follows it in 60% of the runs). Written by 0x025D4A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hard_stop_flag_copy_69A3"
+   "name": "hard_stop_flag_last_pass",
+   "comment": "u8: [2330] of the last pass. Written by 0x025D4A. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "hard_stop_flag_last_pass"
   },
   {
    "address": "0xFFFF69A4",
@@ -87571,12 +87571,12 @@
   {
    "address": "0xFFFF69D1",
    "kind": "ram",
-   "name": "pos_irq_absent_copy_69D1",
-   "comment": "u8: copy of [65F6] (follows it in 60% of the runs). Written by 0x0263FA, 0x026406; read by 0x0263DC, 0x0263F6, 0x026470 and 3 more. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pos_irq_absent_copy_69D1"
+   "name": "engine_stopped_last_pass_purge",
+   "comment": "u8: [65F6] of the last pass. Written by 0x0263FA, 0x026406. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "engine_stopped_last_pass_purge"
   },
   {
    "address": "0xFFFF69D3",
@@ -87631,22 +87631,22 @@
   {
    "address": "0xFFFF69D8",
    "kind": "ram",
-   "name": "at_026512_clear_69D8",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x0263F2, 0x026512; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_026512_clear_69D8"
+   "name": "unused_airflow_step_a",
+   "comment": "f32: Step of an unused airflow sum. Its table is 0. Written by 0x0263F2, 0x026512. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "unused_airflow_step_a"
   },
   {
    "address": "0xFFFF69DC",
    "kind": "ram",
-   "name": "at_026512_clear_69DC",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x0263F2, 0x026512; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_026512_clear_69DC"
+   "name": "unused_airflow_step_b",
+   "comment": "f32: Second step of that sum. Its table is 0. Written by 0x0263F2, 0x026512. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "unused_airflow_step_b"
   },
   {
    "address": "0xFFFF69E4",
@@ -87681,12 +87681,12 @@
   {
    "address": "0xFFFF69EC",
    "kind": "ram",
-   "name": "kept_count_2334_count_69EC",
-   "comment": "u16: steps up by 1. Written by 0x026780; read by 0x06F8C4. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "kept_count_2334_count_69EC"
+   "name": "key_on_passes_task9",
+   "comment": "u16: Passes of task 9 with the key on. Written by 0x026780. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "key_on_passes_task9"
   },
   {
    "address": "0xFFFF6A08",
@@ -87701,32 +87701,32 @@
   {
    "address": "0xFFFF6A0C",
    "kind": "ram",
-   "name": "purge_fuel_share_6A08_table_6A0C",
-   "comment": "32 bit: result of table 0x0AB21C. Written by 0x027032; read by 0x027538. Trace afl_other_readers_trace.txt: \"[6A0C] = T(0x0AB21C, [6A18])\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "purge_fuel_share_6A08_table_6A0C"
+   "name": "vapour_valve_open_flow",
+   "comment": "f32: Flow the vapour valve would give fully open, by vacuum. Written by 0x027032. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "vapour_valve_open_flow"
   },
   {
    "address": "0xFFFF6A10",
    "kind": "ram",
-   "name": "purge_fuel_share_6A08_table_6A10",
-   "comment": "32 bit: result of table 0x0AB258. Written by 0x027032; used only there. Trace afl_other_readers_trace.txt: \"[6A10] = [6A2C]   times T(0x0AB168, [6624]) * T(0x0AB17C, [62F8]) when bit 7 of [6A53] AND bit 5 of [6A52]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "purge_fuel_share_6A08_table_6A10"
+   "name": "vapour_share_highest_used",
+   "comment": "f32: [6A2C] after two factors that are 1.0. Written by 0x027032. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "vapour_share_highest_used"
   },
   {
    "address": "0xFFFF6A22",
    "kind": "ram",
-   "name": "purge_open_count_count_6A22",
-   "comment": "u16: steps up by 1. Written by 0x0276C0; read by 0x026E4C, 0x03452A, 0x03580C and 11 more. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "purge_open_count_count_6A22"
+   "name": "vapour_valve_open_passes",
+   "comment": "u16: Passes the vapour valve has been open in this drive. Written by 0x0276C0. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "vapour_valve_open_passes"
   },
   {
    "address": "0xFFFF6A24",
@@ -87751,52 +87751,52 @@
   {
    "address": "0xFFFF6A2C",
    "kind": "ram",
-   "name": "purge_fuel_share_6A08_table_6A2C",
-   "comment": "32 bit: result of table 0x0AB258. Written by 0x027032; used only there. Trace afl_other_readers_trace.txt: \"[6A2C] = T(D, [6898]),  D = byte [6254] == 1 ? (byte [5BE2] == 1 ? 0x0AB230 : 0x0AB244) : 0x0AB258\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "purge_fuel_share_6A08_table_6A2C"
+   "name": "vapour_share_highest",
+   "comment": "f32: Highest vapour share, by outside pressure. Written by 0x027032. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "vapour_share_highest"
   },
   {
    "address": "0xFFFF6A30",
    "kind": "ram",
-   "name": "afl_limit_inputs_6A30_table_6A30",
-   "comment": "32 bit: result of table 0x0AB140. Written by 0x026FA8; read by 0x02782C. Trace afl_other_readers_trace.txt: \"out  [6A30] = T(0x0AB140, [620C]);  [6A34] = T(0x0AB154, [6364])\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "afl_limit_inputs_6A30_table_6A30"
+   "name": "vapour_share_by_pressure",
+   "comment": "f32: Vapour share allowed, by manifold pressure. Written by 0x026FA8. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "vapour_share_by_pressure"
   },
   {
    "address": "0xFFFF6A34",
    "kind": "ram",
-   "name": "afl_limit_inputs_6A30_table_6A34",
-   "comment": "32 bit: result of table 0x0AB154. Written by 0x026FA8; read by 0x02782C. Trace afl_other_readers_trace.txt: \"out  [6A30] = T(0x0AB140, [620C]);  [6A34] = T(0x0AB154, [6364])\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "afl_limit_inputs_6A30_table_6A34"
+   "name": "vapour_share_intake_factor",
+   "comment": "f32: Its factor by intake air temperature. Written by 0x026FA8. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "vapour_share_intake_factor"
   },
   {
    "address": "0xFFFF6A38",
    "kind": "ram",
-   "name": "purge_airflow_lagged_69F8_table_6A38",
-   "comment": "32 bit: result of table 0x0AB190. Written by 0x026FFC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "purge_airflow_lagged_69F8_table_6A38"
+   "name": "vapour_airflow_smoothing",
+   "comment": "f32: Smoothing factor of the vapour airflow by load change. 1.0: no smoothing. Written by 0x026FFC. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "vapour_airflow_smoothing"
   },
   {
    "address": "0xFFFF6A3C",
    "kind": "ram",
-   "name": "atm_pressure_current_copy_6A3C",
-   "comment": "32 bit: copy of [6898] (follows it in 100% of the runs). Written by 0x027538; used only there. Trace afl_other_readers_trace.txt: \"[6A3C] = max([6898], 0x0C41FC = 0.0)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "atm_pressure_current_copy_6A3C"
+   "name": "outside_pressure_vapour_valve",
+   "comment": "f32: Outside pressure as the vapour valve uses it. Written by 0x027538. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "outside_pressure_vapour_valve"
   },
   {
    "address": "0xFFFF6A40",
@@ -87831,62 +87831,62 @@
   {
    "address": "0xFFFF6A46",
    "kind": "ram",
-   "name": "purge_plate_closed_count_count_6A46",
-   "comment": "u8: steps up by 1. Written by 0x0275E4, 0x027778; read by 0x0268AE. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "purge_plate_closed_count_count_6A46"
+   "name": "plate_closed_passes_purge",
+   "comment": "u8: Passes with the throttle plate closed. 255 at the start. Written by 0x0275E4, 0x027778. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "plate_closed_passes_purge"
   },
   {
    "address": "0xFFFF6A47",
    "kind": "ram",
-   "name": "purge_closed_loop_bit_count_6A47",
-   "comment": "u8: steps up by 1. Written by 0x02760C, 0x027778; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "purge_closed_loop_bit_count_6A47"
+   "name": "passes_since_closed_loop_purge",
+   "comment": "u8: Passes since closed loop was last active. 255 at the start. Written by 0x02760C, 0x027778. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "passes_since_closed_loop_purge"
   },
   {
    "address": "0xFFFF6A48",
    "kind": "ram",
-   "name": "step_69FC_capped_count_6A48",
-   "comment": "u8: steps up by 1. Written by 0x027132; used only there. Trace afl_other_readers_trace.txt: \"byte [6A48] = min([6A48] + 1, 255);  if [6A48] < byte [6A26]: return                      (period counter)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "step_69FC_capped_count_6A48"
+   "name": "vapour_share_step_calls",
+   "comment": "u8: Calls since the vapour share was last stepped. Written by 0x027132. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "vapour_share_step_calls"
   },
   {
    "address": "0xFFFF6A49",
    "kind": "ram",
-   "name": "purge_valve_test_count_6A49",
-   "comment": "u8: steps up by 1. Written by 0x027408; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "purge_valve_test_count_6A49"
+   "name": "vapour_valve_click_passes",
+   "comment": "u8: Passes of the vapour valve click test. Written by 0x027408. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "vapour_valve_click_passes"
   },
   {
    "address": "0xFFFF6A4A",
    "kind": "ram",
-   "name": "purge_step5_slow_open_count_6A4A",
-   "comment": "u8: steps up by 1. Written by 0x027586; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "purge_step5_slow_open_count_6A4A"
+   "name": "vapour_valve_slow_open_passes",
+   "comment": "u8: Passes to the next slow opening step of the vapour valve. Written by 0x027586. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "vapour_valve_slow_open_passes"
   },
   {
    "address": "0xFFFF6A4B",
    "kind": "ram",
-   "name": "p0441_valve_by_test_copy_6A4B",
-   "comment": "u8: copy of [A56B] (follows it in 60% of the runs). Written by 0x0268AE; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p0441_valve_by_test_copy_6A4B"
+   "name": "vapour_test_flag_last_pass",
+   "comment": "u8: [A56B] of the last pass. Written by 0x0268AE. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "vapour_test_flag_last_pass"
   },
   {
    "address": "0xFFFF6A4C",
@@ -88041,22 +88041,22 @@
   {
    "address": "0xFFFF6A5F",
    "kind": "ram",
-   "name": "boost_side_valve_output_count_6A5F",
-   "comment": "u8: steps up by 1. Written by 0x027AB8; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "boost_side_valve_output_count_6A5F"
+   "name": "test_output_blink_passes",
+   "comment": "u8: Passes since the blinking test output last changed. 12. Written by 0x027AB8. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "test_output_blink_passes"
   },
   {
    "address": "0xFFFF6A60",
    "kind": "ram",
-   "name": "boost_side_valve_output_count_6A60",
-   "comment": "u8: steps up by 1. Written by 0x027AB8; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "boost_side_valve_output_count_6A60"
+   "name": "test_output_pulse_passes",
+   "comment": "u8: Passes of the single test pulse. 23. Written by 0x027AB8. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "test_output_pulse_passes"
   },
   {
    "address": "0xFFFF6A61",
@@ -88071,22 +88071,22 @@
   {
    "address": "0xFFFF6A7C",
    "kind": "ram",
-   "name": "adc_reference_steady_test_limit_6A7C",
-   "comment": "32 bit: result of max(). Written by 0x027E34; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "adc_reference_steady_test_limit_6A7C"
+   "name": "adc_reference_highest_of_4",
+   "comment": "f32: Highest of the newest four readings of the converter reference. Written by 0x027E34. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "adc_reference_highest_of_4"
   },
   {
    "address": "0xFFFF6A80",
    "kind": "ram",
-   "name": "adc_reference_steady_test_limit_6A80",
-   "comment": "32 bit: result of min(). Written by 0x027E34; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "adc_reference_steady_test_limit_6A80"
+   "name": "adc_reference_lowest_of_4",
+   "comment": "f32: Lowest of those four. Written by 0x027E34. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "adc_reference_lowest_of_4"
   },
   {
    "address": "0xFFFF6A85",
@@ -88121,12 +88121,12 @@
   {
    "address": "0xFFFF6A88",
    "kind": "ram",
-   "name": "adc_reference_mean_copy_6A88",
-   "comment": "32 bit: copy of [6A74] (follows it in 100% of the runs). Written by 0x027C20, 0x027E34; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "adc_reference_mean_copy_6A88"
+   "name": "adc_reference_mean_used",
+   "comment": "f32: Mean of the converter reference as it is judged. Written by 0x027C20, 0x027E34. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "adc_reference_mean_used"
   },
   {
    "address": "0xFFFF6A8C",
@@ -88221,12 +88221,12 @@
   {
    "address": "0xFFFF6AB6",
    "kind": "ram",
-   "name": "p2101_count_count_6AB6",
-   "comment": "u16: steps up by 1. Written by 0x029C2A, 0x029CBA; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p2101_count_count_6AB6"
+   "name": "throttle_motor_pin_fault_passes",
+   "comment": "u16: Passes the throttle motor driver pin shows a fault. 32 set P2101. Written by 0x029C2A, 0x029CBA. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "throttle_motor_pin_fault_passes"
   },
   {
    "address": "0xFFFF6AB8",
@@ -88251,12 +88251,12 @@
   {
    "address": "0xFFFF6ABC",
    "kind": "ram",
-   "name": "p2101_kept_copy_6ABC",
-   "comment": "u8: copy of [2560] (follows it in 60% of the runs). Written by 0x029BB4, 0x029C2A, 0x029CBA; used only there. Trace sensor_leftovers_trace.txt: \"CONTRACT   Key-on: [2560] := 0 after a complete key-off; [6ABC] := [2560].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p2101_kept_copy_6ABC"
+   "name": "p2101_working_copy",
+   "comment": "u8: P2101 in working memory. Written by 0x029BB4, 0x029C2A, 0x029CBA. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "p2101_working_copy"
   },
   {
    "address": "0xFFFF6AC6",
@@ -88391,22 +88391,22 @@
   {
    "address": "0xFFFF6B0A",
    "kind": "ram",
-   "name": "second_chip_wrong_answers_count_count_6B0A",
-   "comment": "u8: steps up by 1. Written by 0x02A46C, 0x02A63A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "second_chip_wrong_answers_count_count_6B0A"
+   "name": "second_chip_questions_failed",
+   "comment": "u8: Questions answered wrong too often. Written by 0x02A46C, 0x02A63A. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "second_chip_questions_failed"
   },
   {
    "address": "0xFFFF6B0B",
    "kind": "ram",
-   "name": "second_chip_wrong_answers_count_count_6B0B",
-   "comment": "u8: steps up by 1. Written by 0x02A46C, 0x02A63A; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "second_chip_wrong_answers_count_count_6B0B"
+   "name": "second_chip_questions_passed",
+   "comment": "u8: Questions answered right often enough. 19 pass. Written by 0x02A46C, 0x02A63A. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "second_chip_questions_passed"
   },
   {
    "address": "0xFFFF6B0C",
@@ -88421,82 +88421,82 @@
   {
    "address": "0xFFFF6B17",
    "kind": "ram",
-   "name": "p060a_causes_restore_out_copy_6B17",
-   "comment": "u8: copy of [2564] (follows it in 60% of the runs). Written by 0x029D68, 0x029EFE; read by 0x029DD6. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p060a_causes_restore_out_copy_6B17"
+   "name": "second_chip_counter_fault",
+   "comment": "u8: 1 = the counter of the second chip stands still. Written by 0x029D68, 0x029EFE. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "second_chip_counter_fault"
   },
   {
    "address": "0xFFFF6B18",
    "kind": "ram",
-   "name": "p060a_causes_restore_out_copy_6B18",
-   "comment": "u8: copy of [2566] (follows it in 60% of the runs). Written by 0x029D68, 0x02A0C0; read by 0x029DD6. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p060a_causes_restore_out_copy_6B18"
+   "name": "throttle_cutoff_fault",
+   "comment": "u8: 1 = the plate still moves with the throttle motor cut off. Written by 0x029D68, 0x02A0C0. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "throttle_cutoff_fault"
   },
   {
    "address": "0xFFFF6B19",
    "kind": "ram",
-   "name": "p060a_causes_restore_out_copy_6B19",
-   "comment": "u8: copy of [2568] (follows it in 60% of the runs). Written by 0x029D68, 0x02A1BC; read by 0x029DD6. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p060a_causes_restore_out_copy_6B19"
+   "name": "ten_step_test_fault",
+   "comment": "u8: 1 = a step of the ten-step test failed. Written by 0x029D68, 0x02A1BC. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "ten_step_test_fault"
   },
   {
    "address": "0xFFFF6B1A",
    "kind": "ram",
-   "name": "p060a_causes_restore_out_copy_6B1A",
-   "comment": "u8: copy of [256A] (follows it in 60% of the runs). Written by 0x029D68, 0x02A3D2, 0x02A428; read by 0x029DD6. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p060a_causes_restore_out_copy_6B1A"
+   "name": "reset_kind_1_fault",
+   "comment": "u8: 1 = the last reset was of kind 1. Written by 0x029D68, 0x02A3D2, 0x02A428. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "reset_kind_1_fault"
   },
   {
    "address": "0xFFFF6B1B",
    "kind": "ram",
-   "name": "p060a_causes_restore_out_copy_6B1B",
-   "comment": "u8: copy of [256C] (follows it in 60% of the runs). Written by 0x029D68, 0x02A3D2, 0x02A428; read by 0x029DD6. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p060a_causes_restore_out_copy_6B1B"
+   "name": "reset_kind_2_fault",
+   "comment": "u8: 1 = the last reset was of kind 2. Written by 0x029D68, 0x02A3D2, 0x02A428. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "reset_kind_2_fault"
   },
   {
    "address": "0xFFFF6B1C",
    "kind": "ram",
-   "name": "p060a_causes_restore_out_copy_6B1C",
-   "comment": "u8: copy of [256E] (follows it in 60% of the runs). Written by 0x029D68, 0x02A46C; read by 0x029DD6. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p060a_causes_restore_out_copy_6B1C"
+   "name": "second_chip_answer_fault",
+   "comment": "u8: 1 = a wrong answer of the second chip. Written by 0x029D68, 0x02A46C. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "second_chip_answer_fault"
   },
   {
    "address": "0xFFFF6B1D",
    "kind": "ram",
-   "name": "p060a_fault_copy_6B1D",
-   "comment": "u8: copy of [2570] (follows it in 60% of the runs). Written by 0x029D68, 0x029EC6, 0x02A6A0; read by 0x029DD6. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p060a_fault_copy_6B1D"
+   "name": "p060a_working_copy",
+   "comment": "u8: P060A in working memory: 1 = one of the five tests failed. Written by 0x029D68, 0x029EC6, 0x02A6A0. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "p060a_working_copy"
   },
   {
    "address": "0xFFFF6B1E",
    "kind": "ram",
-   "name": "second_chip_pin_copy_6B1E",
-   "comment": "u8: copy of [65A2] (follows it in 60% of the runs). Written by 0x02A1BC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "second_chip_pin_copy_6B1E"
+   "name": "cut_off_pin_last_pass",
+   "comment": "u8: [65A2] of the last pass. Written by 0x02A1BC. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "cut_off_pin_last_pass"
   },
   {
    "address": "0xFFFF6B24",
@@ -88541,12 +88541,12 @@
   {
    "address": "0xFFFF6B38",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_table_6B38",
-   "comment": "32 bit: result of table 0x0AB4E0. Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_table_6B38"
+   "name": "catalyst_heat_addition",
+   "comment": "f32: What the catalyst estimate adds to [6B4C]: a fixed number at low flow, else a table. Written by 0x02ACD4. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "catalyst_heat_addition"
   },
   {
    "address": "0xFFFF6B3C",
@@ -88761,12 +88761,12 @@
   {
    "address": "0xFFFF6B88",
    "kind": "ram",
-   "name": "catalyst_heat_estimate_work_copy_6B88",
-   "comment": "32 bit: copy of [6B64] (follows it in 100% of the runs). Written by 0x02ACD4; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "catalyst_heat_estimate_work_copy_6B88"
+   "name": "catalyst_pressure_7_passes_ago",
+   "comment": "f32: [6B4C], the slow average of manifold pressure, seven passes ago. Written by 0x02ACD4. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "catalyst_pressure_7_passes_ago"
   },
   {
    "address": "0xFFFF6B8C",
@@ -88951,12 +88951,12 @@
   {
    "address": "0xFFFF6BD4",
    "kind": "ram",
-   "name": "p050a_counter_clear_6BD4",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x02B940; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050a_counter_clear_6BD4"
+   "name": "cold_idle_low_ms",
+   "comment": "f32: The same in ms. Written by 0x02B940. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "cold_idle_low_ms"
   },
   {
    "address": "0xFFFF6BD8",
@@ -89171,12 +89171,12 @@
   {
    "address": "0xFFFF6C14",
    "kind": "ram",
-   "name": "p050a_counter_clear_6C14",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x02B940; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050a_counter_clear_6C14"
+   "name": "cold_idle_low_passes",
+   "comment": "u16: Passes of the cold idle check with no cold-start retard and low rpm. Written by 0x02B940. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "cold_idle_low_passes"
   },
   {
    "address": "0xFFFF6C18",
@@ -89201,22 +89201,22 @@
   {
    "address": "0xFFFF6C25",
    "kind": "ram",
-   "name": "neutral_switch_copy_6C25",
-   "comment": "u8: copy of [65C0] (follows it in 60% of the runs). Written by 0x02B334; used only there. Trace timing_monitor_group_trace.txt: \"[62F8] < 0.36999997 (0x0C5634); [6BFC] while byte [65C0] == [6C25] (then [6C25] = [65C0]).\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "neutral_switch_copy_6C25"
+   "name": "neutral_last_pass_cold_checks",
+   "comment": "u8: [65C0] of the last pass. Written by 0x02B334. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "neutral_last_pass_cold_checks"
   },
   {
    "address": "0xFFFF6C26",
    "kind": "ram",
-   "name": "p050e_counter_flag_6C26",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x02B7C0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050e_counter_flag_6C26"
+   "name": "p050e_done_last_pass",
+   "comment": "u8: [6BE8] of the last pass. Written by 0x02B7C0. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "p050e_done_last_pass"
   },
   {
    "address": "0xFFFF6C27",
@@ -89261,12 +89261,12 @@
   {
    "address": "0xFFFF6C2B",
    "kind": "ram",
-   "name": "p050a_counter_flag_6C2B",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x02B940; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p050a_counter_flag_6C2B"
+   "name": "p050a_failed_last_pass",
+   "comment": "u8: [6BEB] of the last pass. Written by 0x02B940. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "p050a_failed_last_pass"
   },
   {
    "address": "0xFFFF6C2C",
@@ -89281,12 +89281,12 @@
   {
    "address": "0xFFFF6C2D",
    "kind": "ram",
-   "name": "timing_vs_reference_monitor_flag_6C2D",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x02BB10; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "timing_vs_reference_monitor_flag_6C2D"
+   "name": "p050b_failed_last_pass",
+   "comment": "u8: [6BEC] of the last pass. Written by 0x02BB10. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "p050b_failed_last_pass"
   },
   {
    "address": "0xFFFF6C2E",
@@ -89341,12 +89341,12 @@
   {
    "address": "0xFFFF6C44",
    "kind": "ram",
-   "name": "p0606_count_enable_timer_6C44",
-   "comment": "u8: steps down by 1. Written by 0x02BE78, 0x02BF00; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "p0606_count_enable_timer_6C44"
+   "name": "second_chip_restart_calls_left",
+   "comment": "u8: Calls left after a restart command of the second chip. Written by 0x02BE78, 0x02BF00. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "second_chip_restart_calls_left"
   },
   {
    "address": "0xFFFF6C45",
@@ -89371,12 +89371,12 @@
   {
    "address": "0xFFFF6C47",
    "kind": "ram",
-   "name": "second_chip_fault_store_out_copy_6C47",
-   "comment": "u8: copy of [307C] (follows it in 60% of the runs). Written by 0x02BE78, 0x02BEF6, 0x02BF54; read by 0x02BE9C. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "second_chip_fault_store_out_copy_6C47"
+   "name": "p0606_working_copy",
+   "comment": "u8: P0606 in working memory. Written by 0x02BE78, 0x02BEF6, 0x02BF54. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "p0606_working_copy"
   },
   {
    "address": "0xFFFF6C4E",
@@ -89431,12 +89431,12 @@
   {
    "address": "0xFFFF6C54",
    "kind": "ram",
-   "name": "bit_off_sequence_state_copy_6C54",
-   "comment": "u8: copy of [8E98] (follows it in 60% of the runs). Written by 0x02C0BC; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "bit_off_sequence_state_copy_6C54"
+   "name": "key_state_last_pass_memory",
+   "comment": "u8: [8E98] of the last pass. Written by 0x02C0BC. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "key_state_last_pass_memory"
   },
   {
    "address": "0xFFFF6C55",
@@ -89591,22 +89591,22 @@
   {
    "address": "0xFFFF71EC",
    "kind": "ram",
-   "name": "misfire_neutral_once_b_flag_71EC",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x02D33C; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "misfire_neutral_once_b_flag_71EC"
+   "name": "misfire_learning_checked",
+   "comment": "u8: 1 = the saved misfire learning was checked since power-on. Written by 0x02D33C. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "misfire_learning_checked"
   },
   {
    "address": "0xFFFF71ED",
    "kind": "ram",
-   "name": "misfire_neutral_once_a_flag_71ED",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x02D31E; read by 0x02D33C. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "misfire_neutral_once_a_flag_71ED"
+   "name": "misfire_learning_reset_new_vin",
+   "comment": "u8: 1 = the misfire learning was set back because a new VIN came. Written by 0x02D31E. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "misfire_learning_reset_new_vin"
   },
   {
    "address": "0xFFFF71EE",
@@ -89701,12 +89701,12 @@
   {
    "address": "0xFFFF71F7",
    "kind": "ram",
-   "name": "misfire_save_failed_copy_71F7",
-   "comment": "u8: copy of [313C] (follows it in 60% of the runs). Written by 0x02C210, 0x02C270, 0x02D128; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "misfire_save_failed_copy_71F7"
+   "name": "misfire_save_failed_last",
+   "comment": "u8: 1 = the last save of the misfire learning failed. Written by 0x02C210, 0x02C270, 0x02D128. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "misfire_save_failed_last"
   },
   {
    "address": "0xFFFF71F8",
@@ -89731,12 +89731,12 @@
   {
    "address": "0xFFFF71FC",
    "kind": "ram",
-   "name": "bit_off_sequence_state_copy_71FC",
-   "comment": "u8: copy of [8E98] (follows it in 60% of the runs). Written by 0x02D554; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "bit_off_sequence_state_copy_71FC"
+   "name": "key_state_last_pass_distance",
+   "comment": "u8: [8E98] of the last pass. Written by 0x02D554. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "key_state_last_pass_distance"
   },
   {
    "address": "0xFFFF71FD",
@@ -89771,12 +89771,12 @@
   {
    "address": "0xFFFF7200",
    "kind": "ram",
-   "name": "odometer_save_at_key_off_flag_7200",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x02D554; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "odometer_save_at_key_off_flag_7200"
+   "name": "distance_save_done_told",
+   "comment": "u8: 1 = key-off was told that the distance save is over. Written by 0x02D554. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "distance_save_done_told"
   },
   {
    "address": "0xFFFF7201",
@@ -89791,12 +89791,12 @@
   {
    "address": "0xFFFF7202",
    "kind": "ram",
-   "name": "odometer_save_at_key_off_count_7202",
-   "comment": "u8: steps up by 1. Written by 0x02D554; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "odometer_save_at_key_off_count_7202"
+   "name": "distance_save_looks",
+   "comment": "u8: Looks at the memory chip during the distance save. Written by 0x02D554. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "distance_save_looks"
   },
   {
    "address": "0xFFFF720C",
@@ -90001,22 +90001,22 @@
   {
    "address": "0xFFFF7231",
    "kind": "ram",
-   "name": "setpair_3150_0_out_copy_7231",
-   "comment": "u8: copy of [3150] (follows it in 60% of the runs). Written by 0x02D77A, 0x02D7BC, 0x02DF98; used only there. Trace permanent_codes_trace.txt: \"CONTRACT   [3150] := 0 (guarded), [7231] := 0.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "setpair_3150_0_out_copy_7231"
+   "name": "permanent_codes_save_failed_last",
+   "comment": "u8: 1 = the last save of the permanent codes failed. Written by 0x02D77A, 0x02D7BC, 0x02DF98. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "permanent_codes_save_failed_last"
   },
   {
    "address": "0xFFFF7232",
    "kind": "ram",
-   "name": "bit_off_sequence_state_copy_7232",
-   "comment": "u8: copy of [8E98] (follows it in 60% of the runs). Written by 0x02D7BC, 0x02D9B8; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "bit_off_sequence_state_copy_7232"
+   "name": "key_state_last_pass_permanent",
+   "comment": "u8: [8E98] of the last pass. Written by 0x02D7BC, 0x02D9B8. (item 837)",
+   "trace": "disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt",
+   "item": 837,
+   "cluster": "sensor_air_snapshot_helper_cells",
+   "decoded_name": "key_state_last_pass_permanent"
   },
   {
    "address": "0xFFFF7233",

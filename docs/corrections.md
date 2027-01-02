@@ -15808,3 +15808,17 @@ Trace: `disassembly/analysis/cruise_sensor_helper_cells_trace.txt`. Emulation: `
 * Not known: what is wired to converter channel 30 (`[6370]`).
 
 Lever: none. Optional log: floats `0xFFFF6300` and `0xFFFF6304` at steady throttle, for the health of the throttle body.
+
+---
+
+## 837. Only four of these cells lie between the air meter and the fuel: 0xFFFF63E4, 0xFFFF6408, 0xFFFF63E8 and, in a start only, 0xFFFF640C; 140 cells of 0x020000 to 0x02DFFF have a meaning now — **ANSWERS plan row 637; ADDS to items 114, 155, 806, 822, 823, 824, 836; REPLACES names of item 444; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt`. Emulation: `scripts/trace/emu_sensor_air_snapshot_helper_cells.py` (88 checks, all PASS).
+
+* **Only four of these cells lie between the air meter and the fuel.** Load from the air meter, held under the limit (`[63E4]`), × `[63F4]` = `[6408]`, × the start factor `[6414]` = `[63E8]`, smoothed = engine load `[63F8]`.
+* **Manifold pressure helps only during a start.** `[640C]` = pressure × 0.0017 − 0.1013 is a load from pressure; the start factor is `[640C]` over `[6408]`, 1.0 to 2.3, and then runs down to 1.0. After that the fuel rests on the air meter alone.
+* With the engine stopped all four start from table `0x0AAE50` by coolant.
+* The load limit is 8.0, so it cuts nothing (item 836). The wheel speed smoothing is 1.0, so those cells are copies.
+* The other cells are last-pass copies, pass counts, vapour valve limits, self-test results and save flags.
+
+Lever: none. Optional log: float `0xFFFF6414` beside coolant `0xFFFF6350` in a cold start, to see how long the start factor lasts.

@@ -21741,14 +21741,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF233EL, "adc_averages_valid",
             "[TRACED] u8: Kept: 255 = the averages from [2340] on are valid. Anything else clears them. "
             + "Written by 0x027C20. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF2350L, "adc_reference_mean_copy_2350",
-            "[UNVERIFIED] 32 bit: copy of [6A74] (follows it in 100% of the runs). Written by 0x027C20, 0x027D66, "
-            + "0x0280CC; used only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item "
-            + "444).");
-        count += labelComment(0xFFFF2354L, "battery_voltage_lag_copy_2354",
-            "[TRACED] 32 bit: copy of [63B0] (follows it in 100% of the runs). Written by 0x027C20, 0x027D66, "
-            + "0x0280CC; used only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item "
-            + "444).");
+        count += labelComment(0xFFFF2350L, "p060b_saved_reference",
+            "[UNVERIFIED] f32: Kept: converter reference when P060B was first set. Written by 0x027C20, 0x027D66, "
+            + "0x0280CC. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF2354L, "p060b_saved_battery",
+            "[TRACED] f32: Kept: battery voltage at that moment. Written by 0x027C20, 0x027D66, 0x0280CC. "
+            + "(item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF2358L, "p2196_test_runs",
             "[TRACED] u32 pair: Kept: drives in which the P2196 test was finished. Ratio in [931C]. Written "
             + "by 0x0662D4. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
@@ -28927,14 +28925,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF63E0L, "grev_airflow_over_6624",
             "[TRACED] f32 = min([63C4]*60/[6624], 8.0), stored at 02015C only when [6624] > 0.1953125; read "
             + "by the mode decision 02363A. Trace: rpm_679C_trace.txt (corrections item 125).");
-        count += labelComment(0xFFFF63E4L, "airflow_cap_load_and_lift_latch_table_63E4",
-            "[UNVERIFIED] 32 bit: result of table 0x0AAE50. Written by 0x01FE46, 0x020678, 0x020726; used only "
-            + "there. Trace fn_01FE46_trace.txt: \"[63E4] = [63EC], and NaN [63F8] / [63FC] / [6400] on the "
-            + "latched path (P6).\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF63E8L, "airflow_cap_load_and_lift_latch_table_63E8",
-            "[TRACED] 32 bit: result of table 0x0AAE50. Written by 0x01FE46, 0x020678, 0x020726; read by "
-            + "0x0129E6, 0x057FCC. Trace fn_01FE46_trace.txt: \"[63E8] = [63E4] * [63F4] * [6414]\" (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF63E4L, "load_from_maf_limited",
+            "[CITED] f32: Load from the air meter [63DC], held under the load limit [63EC]. First step to "
+            + "engine load [63F8]. Written by 0x01FE46, 0x020678, 0x020726. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF63E8L, "load_before_last_smoothing",
+            "[TRACED] f32: [6408] x start factor [6414]. Smoothed into engine load [63F8], the load the fuel "
+            + "uses. Written by 0x01FE46, 0x020678, 0x020726. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF63ECL, "load_limit_in_use",
             "[UNVERIFIED] f32: Highest engine load allowed: [6428] x [642C] x [6430]. 8.0 in the tune. Written by "
             + "0x01FE46. (item 836) Trace: cruise_sensor_helper_cells_trace.txt (corrections item 836).");
@@ -28956,19 +28954,19 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6404L, "ffb_641C_threshold",
             "[TRACED] f32 written by 0x01FE46 at 01FF8C: 0x0AAE64(RPM) when [65FC] >= 50 else 0x0AAE78(RPM) = "
             + "32.0 Trace: ffb_residual_trace.txt (corrections item 111).");
-        count += labelComment(0xFFFF6408L, "airflow_cap_load_and_lift_latch_table_6408",
-            "[UNVERIFIED] 32 bit: result of table 0x0AAE50. Written by 0x01FE46, 0x020678, 0x020726; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF640CL, "airflow_cap_load_and_lift_latch_table_640C",
-            "[UNVERIFIED] 32 bit: result of table 0x0AAE50. Written by 0x01FE46, 0x020678, 0x020726; used only "
-            + "there. Trace fn_01FE46_trace.txt: \"[640C] = [620C]*0x0C3110 - 0x0C3114;  [6410] = [6414] = "
-            + "clamp(fdiv0([640C], [6408]), 1.0, 0x0C3118)\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
+        count += labelComment(0xFFFF6408L, "load_from_maf_corrected",
+            "[CITED] f32: [63E4] x correction [63F4]. Second step to engine load. Written by 0x01FE46, "
+            + "0x020678, 0x020726. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections "
+            + "item 837).");
+        count += labelComment(0xFFFF640CL, "load_from_pressure_at_start",
+            "[CITED] f32: Load worked out from manifold pressure: pressure x 0.0017 - 0.1013. Only in the "
+            + "first passes of a start, for the start factor. Written by 0x01FE46, 0x020678, 0x020726. (item "
+            + "837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6410L, "start_load_over_maf_load",
             "[UNVERIFIED] f32: At the start: load from pressure over load from the air meter. Written by "
             + "0x01FE46. (item 836) Trace: cruise_sensor_helper_cells_trace.txt (corrections item 836).");
         count += labelComment(0xFFFF6414L, "start_load_factor",
-            "[UNVERIFIED] f32: Factor on load at the start: [6410], then running down to 1. Written by 0x01FE46. "
+            "[TRACED] f32: Factor on load at the start: [6410], then running down to 1. Written by 0x01FE46. "
             + "(item 836) Trace: cruise_sensor_helper_cells_trace.txt (corrections item 836).");
         count += labelComment(0xFFFF6418L, "latch_hold_counter_6418",
             "[TRACED] 0x020580: 0 if [641A]==1 else sat+1 Trace: fn_01FE46_trace.txt (corrections item 114).");
@@ -28999,59 +28997,49 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6430L, "factor_AAE3C",
             "[TRACED] 0x0AAE3C([6898]), 1.0 flat; also the literal base used in 0x01FE46 Trace: "
             + "fn_01FE46_trace.txt (corrections item 114).");
-        count += labelComment(0xFFFF6434L, "mass_airflow_gps_copy_6434",
-            "[TRACED] 32 bit: copy of [63C4] (follows it in 100% of the runs). Written by 0x020426, 0x020678; "
-            + "used only there. Trace fn_01FE46_trace.txt: \"[6434] = [63C4], [6438] = 0. So [63C8] is the "
-            + "change of [63C4] over 8 calls of this function.\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6438L, "airflow_8call_delta_count_6438",
-            "[TRACED] u8: steps up by 1. Written by 0x020426, 0x020678; used only there. Trace "
-            + "fn_01FE46_trace.txt: \"CONTRACT   byte [6438] = sat([6438] + 1); when it reaches >= 8 (0x0C302D): "
-            + "[63C8] = [63C4] - [6434],\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item "
-            + "444).");
-        count += labelComment(0xFFFF6439L, "pos_irq_absent_copy_6439",
-            "[TRACED] u8: copy of [65F6] (follows it in 60% of the runs). Written by 0x01FE34, 0x02053E, "
-            + "0x020678; used only there. Trace fn_01FE46_trace.txt: \"bytes [641C] = [641A] = [641B] = 0;  "
-            + "[6419] = 0xFF;  [6439] = byte [65F6];  [6438] = 0xFF\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6434L, "airflow_at_last_change_look",
+            "[TRACED] f32: Airflow [63C4] when the airflow change [63C8] was last taken. Written by 0x020426, "
+            + "0x020678. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6438L, "airflow_change_call_divider",
+            "[TRACED] u8: Calls since the airflow change [63C8] was last taken. 255 at the start, so the "
+            + "first look runs. Written by 0x020426, 0x020678. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6439L, "engine_stopped_last_pass_airflow",
+            "[TRACED] u8: [65F6] for the airflow start values. Written by 0x01FE34, 0x02053E, 0x020678. (item "
+            + "837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF643CL, "avcs_valve_1_current",
             "[TRACED] f32 current of cam valve 1, A; [6448] valve 2. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
-        count += labelComment(0xFFFF6440L, "at_0207FA_limit_6440",
-            "[TRACED] 32 bit: result of clamp(). Written by 0x0207D0, 0x0207FA; used only there. Trace "
-            + "avcs_target_trace.txt: \"[6440] = clamp(v0, 0.05, 0.55);  [644C] = clamp(v1, 0.05, 0.55)\" (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6444L, "at_0207FA_limit_6444",
-            "[TRACED] 32 bit: result of clamp(). Written by 0x0207D0, 0x0207FA; used only there. Trace "
-            + "avcs_target_trace.txt: \"if byte [6457] == 0:  [6444] = [6440];  [6450] = [644C];  byte [6457] = "
-            + "1\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6440L, "cam_valve_1_current_zero_reading",
+            "[TRACED] f32: Newest zero-current reading of cam valve 1. Written by 0x0207D0, 0x0207FA. (item "
+            + "837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6444L, "cam_valve_1_current_zero_mean",
+            "[TRACED] f32: Mean of those readings of valve 1, its zero point. Written by 0x0207D0, 0x0207FA. "
+            + "(item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6448L, "cam_valve_2_current",
             "[TRACED] f32: Measured current of the second cam oil valve. 0 until its zero voltage is known. "
             + "[643C] is the first valve. Written by 0x0207D0, 0x0207FA. (item 806) Trace: "
             + "sensor_cells_trace.txt (corrections item 806).");
-        count += labelComment(0xFFFF644CL, "at_0207FA_limit_644C",
-            "[UNVERIFIED] 32 bit: result of clamp(). Written by 0x0207D0, 0x0207FA; used only there. Trace "
-            + "avcs_target_trace.txt: \"[6440] = clamp(v0, 0.05, 0.55);  [644C] = clamp(v1, 0.05, 0.55)\" (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6450L, "at_0207FA_limit_6450",
-            "[UNVERIFIED] 32 bit: result of clamp(). Written by 0x0207D0, 0x0207FA; used only there. Trace "
-            + "avcs_target_trace.txt: \"if byte [6457] == 0:  [6444] = [6440];  [6450] = [644C];  byte [6457] = "
-            + "1\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6454L, "at_0207FA_count_6454",
-            "[TRACED] u8: steps up by 1. Written by 0x0207D0, 0x0207FA; used only there. Trace "
-            + "avcs_target_trace.txt: \"3. byte [6454] := 0 when [6456] == 0, else saturating [6454] + 1\" (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6455L, "at_0207FA_flag_6455",
-            "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x0207D0, 0x0207FA; read by 0x061522, "
-            + "0x062116. Trace avcs_target_trace.txt: \"while [6455] == 0 (020864..020904).\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF644CL, "cam_valve_2_current_zero_reading",
+            "[UNVERIFIED] f32: The same for cam valve 2. Written by 0x0207D0, 0x0207FA. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6450L, "cam_valve_2_current_zero_mean",
+            "[UNVERIFIED] f32: The same for valve 2. Written by 0x0207D0, 0x0207FA. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6454L, "cam_valve_zero_passes",
+            "[TRACED] u8: Passes with battery enough to learn the zero of the cam valve currents. 10 learn "
+            + "it. Written by 0x0207D0, 0x0207FA. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt "
+            + "(corrections item 837).");
+        count += labelComment(0xFFFF6455L, "cam_valve_zero_learned",
+            "[TRACED] u8: 1 = the zero of the cam valve currents is learned. The cam drive waits for it. "
+            + "Written by 0x0207D0, 0x0207FA. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt "
+            + "(corrections item 837).");
         count += labelComment(0xFFFF6456L, "valve_current_battery_ok",
             "[TRACED] u8 1 from 9.0 V, 0 under 8.5 V. (item 429) Trace: undefined_numbers_sensors_trace.txt "
             + "(corrections item 429).");
-        count += labelComment(0xFFFF6457L, "at_0207FA_flag_6457",
-            "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x0207D0, 0x0207FA; used only there. "
-            + "Trace avcs_target_trace.txt: \"if byte [6457] == 0:  [6444] = [6440];  [6450] = [644C];  byte "
-            + "[6457] = 1\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6457L, "cam_valve_zero_first_taken",
+            "[TRACED] u8: 1 = the first zero reading is taken. Written by 0x0207D0, 0x0207FA. (item 837) "
+            + "Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6458L, "u0_ratio_6458",
             "[TRACED] float written by 0x0209DC: 020D7E = max(([0xFFFF44A8]-fr15)/(fr13-fr15)*100, 0) or the "
             + "old value; 020CFC = U1 on the r11 == 2 branch. Read by 0x039316. Identity not established. "
@@ -29075,18 +29063,20 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6470L, "tgv_shut_passes",
             "[TRACED] u16: Passes the tumble valves are held shut. 11 set [21CE], 172 set [21CC]. Written by "
             + "0x0209DC. (item 822) Trace: cruise_sensor_cells_trace.txt (corrections item 822).");
-        count += labelComment(0xFFFF6472L, "tumble_valve_positions_clear_6472",
-            "[TRACED] u16: only 0 was stored in the runs. Written by 0x0209DC; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6474L, "tumble_valve_positions_clear_6474",
-            "[TRACED] u16: only 0 was stored in the runs. Written by 0x0209DC; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6472L, "tumble_valve_1_shut_passes",
+            "[TRACED] u16: Passes tumble valve 1 is held shut since its learned shut end was last eased. "
+            + "Written by 0x0209DC. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections "
+            + "item 837).");
+        count += labelComment(0xFFFF6474L, "tumble_valve_2_shut_passes",
+            "[TRACED] u16: The same for valve 2. Written by 0x0209DC. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6476L, "tgv_not_shut_passes",
             "[TRACED] u16: Passes they are not held shut. 88 set [21D0]. Written by 0x0209DC. (item 822) "
             + "Trace: cruise_sensor_cells_trace.txt (corrections item 822).");
-        count += labelComment(0xFFFF6478L, "tumble_valve_positions_clear_6478",
-            "[TRACED] u16: only 0 was stored in the runs. Written by 0x0209DC; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6478L, "tumble_valves_open_passes",
+            "[TRACED] u16: Passes the tumble valves are held open since the learned open end was last eased. "
+            + "Written by 0x0209DC. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections "
+            + "item 837).");
         count += labelComment(0xFFFF647AL, "tgv_2_open_end_passes",
             "[TRACED] u16: Passes since the learned open end of valve 2 last moved. Written by 0x0209DC. "
             + "(item 822) Trace: cruise_sensor_cells_trace.txt (corrections item 822).");
@@ -29114,18 +29104,18 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6488L, "tgv_open_end_step",
             "[UNVERIFIED] f32: Largest step up of a learned open end, by rpm, V: table 0x0AAFC4. Written by "
             + "0x0209DC. (item 822) Trace: cruise_sensor_cells_trace.txt (corrections item 822).");
-        count += labelComment(0xFFFF648CL, "tumble_valves_open_copy_648C",
-            "[TRACED] u8: copy of [647D] (follows it in 60% of the runs). Written by 0x0209DC; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF648DL, "tumble_valves_closed_copy_648D",
-            "[TRACED] u8: copy of [647C] (follows it in 60% of the runs). Written by 0x0209DC; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF648CL, "tumble_valves_held_open_last",
+            "[TRACED] u8: Held-open state of the last pass. Written by 0x0209DC. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF648DL, "tumble_valves_held_shut_last",
+            "[TRACED] u8: Held-shut state of the last pass. Written by 0x0209DC. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6490L, "pedal_sensor_1_smooth",
             "[TRACED] f32 smoothed pedal sensor 1; [6494] sensor 2. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
-        count += labelComment(0xFFFF6494L, "pedal2_scaled_copy_6494",
-            "[UNVERIFIED] 32 bit: copy of [411C] (follows it in 100% of the runs). Written by 0x02121C, 0x021338; "
-            + "read by 0x021416. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6494L, "pedal_sensor_2_smoothed",
+            "[UNVERIFIED] f32: Pedal sensor 2, smoothed. Written by 0x02121C, 0x021338. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6498L, "pedal1_smooth_less_now",
             "[UNVERIFIED] f32: Smoothed pedal sensor 1 less its present reading: 0 when the pedal is still. "
             + "Written by 0x021338. (item 806) Trace: sensor_cells_trace.txt (corrections item 806).");
@@ -29160,28 +29150,25 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF64BCL, "pedal2_travel_no_play_64BC",
             "[UNVERIFIED] f32: The same for sensor 2, equal to [64A4]. Written by 0x0BB5C8. (item 802) Trace: "
             + "torque_test_copies_trace.txt (corrections item 802).");
-        count += labelComment(0xFFFF64C0L, "pedal1_scaled_copy_64C0",
-            "[TRACED] 32 bit: copy of [4118] (follows it in 100% of the runs). Written by 0x02121C, 0x021338; "
-            + "read by 0x021416, 0x06C414, 0x06C4A2 and 3 more. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF64C4L, "pedal2_scaled_copy_64C4",
-            "[TRACED] 32 bit: copy of [411C] (follows it in 100% of the runs). Written by 0x02121C, 0x021338; "
-            + "read by 0x06C414, 0x06C488, 0x06C4A2 and 1 more. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF64C8L, "pedal_dead_travel_lag_64C8",
-            "[UNVERIFIED] 32 bit: result of lag(). Written by 0x02121C, 0x0217E6; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF64C0L, "pedal_sensor_1_as_read",
+            "[TRACED] f32: Pedal sensor 1 volts [4118]. Written by 0x02121C, 0x021338. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF64C4L, "pedal_sensor_2_as_read",
+            "[TRACED] f32: Pedal sensor 2 volts [411C]. Written by 0x02121C, 0x021338. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF64C8L, "pedal_travel_smoothed",
+            "[UNVERIFIED] f32: Pedal travel after the learned zero, smoothed. Written by 0x02121C, 0x0217E6. "
+            + "(item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF64CCL, "pedal_dead_travel_start_a",
             "[UNVERIFIED] f32: 0.84 at start-up: dead travel of the pedal. Written by 0x02121C, 0x0217E6. (item "
             + "822) Trace: cruise_sensor_cells_trace.txt (corrections item 822).");
         count += labelComment(0xFFFF64D0L, "pedal_dead_travel_start_b",
             "[UNVERIFIED] f32: The same value a second time. Written by 0x02121C, 0x0217E6. (item 822) Trace: "
             + "cruise_sensor_cells_trace.txt (corrections item 822).");
-        count += labelComment(0xFFFF64D4L, "pedal_dead_travel_limit_64D4",
-            "[TRACED] 32 bit: result of clamp(). Written by 0x02121C, 0x0217E6; read by 0x0BB5C8. Trace "
-            + "pedal_zero_and_speed_cut_trace.txt: \"4. DEAD TRAVEL [64D4] is 0.56 once settled and creeps up by "
-            + "0.0000014 per 8 ms, so holding the pedal does not eat into it [D1].\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF64D4L, "pedal_dead_travel_last",
+            "[TRACED] f32: Dead travel of the pedal in use. May grow only by a tiny step each pass. Written "
+            + "by 0x02121C, 0x0217E6. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections "
+            + "item 837).");
         count += labelComment(0xFFFF64D8L, "accel_pedal",
             "[TRACED] f32 pedal, percent, as used. (item 421) Trace: sensor_area_cells_trace.txt (corrections "
             + "item 421).");
@@ -29203,9 +29190,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF64F0L, "pedal_released_passes",
             "[TRACED] u16 passes the pedal has been released. (item 421) Trace: sensor_area_cells_trace.txt "
             + "(corrections item 421).");
-        count += labelComment(0xFFFF64F2L, "pedal_sensor_smoothing_count_64F2",
-            "[TRACED] u8: steps up by 1. Written by 0x021338; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF64F2L, "pedal_not_let_go_fast_passes",
+            "[TRACED] u8: Passes the pedal is not being let go quickly. Written by 0x021338. (item 837) "
+            + "Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF64F3L, "pedal_not_yet_floored",
             "[TRACED] u8: 1 from the start, 0 once the pedal has reached 90 %. Scan-tool id 0x120 sends it. "
             + "Written by 0x02121C, 0x0219B2. (item 806) Trace: sensor_cells_trace.txt (corrections item 806).");
@@ -29266,12 +29253,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6528L, "pedal_factor_inverted",
             "[TRACED] u32: Same for the speed limit factor [64DC]. Written by 0x02121C, 0x0BB9EA. (item 806) "
             + "Trace: sensor_cells_trace.txt (corrections item 806).");
-        count += labelComment(0xFFFF652CL, "accel_pedal_copy_652C",
-            "[TRACED] 32 bit: copy of [64D8] (follows it in 100% of the runs). Written by 0x0218C4; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6530L, "pedal1_scaled_copy_6530",
-            "[UNVERIFIED] 32 bit: copy of [64C0] (follows it in 100% of the runs). Written by 0x021416; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF652CL, "pedal_percent_last_pass",
+            "[TRACED] f32: Pedal [64D8] of the last pass. Written by 0x0218C4. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6530L, "pedal_sensor_1_last_zero_pass",
+            "[UNVERIFIED] f32: Pedal sensor 1 as the last zero learning pass used it. Written by 0x021416. (item "
+            + "837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6534L, "pedal_steady_passes",
             "[TRACED] u16: Passes the pedal reading is steady. 13 allow learning. Written by 0x021416. (item "
             + "822) Trace: cruise_sensor_cells_trace.txt (corrections item 822).");
@@ -29332,20 +29319,18 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6559L, "front_lambda_lean_118",
             "[TRACED] u8: 1 = smoothed front lambda 1.18 or more, 0 under 1.10. Written by 0x021C68. (item "
             + "822) Trace: cruise_sensor_cells_trace.txt (corrections item 822).");
-        count += labelComment(0xFFFF655AL, "front_lean_episode_copy_655A",
-            "[TRACED] u8: copy of [6554] (follows it in 60% of the runs). Written by 0x021C68, 0x021D7C; used "
-            + "only there. Trace hole9_identity_trace.txt: \"CONTRACT   [653C] = [6540] = [6544] = [6548] = "
-            + "[654C] = 1.0; byte [655A] = byte [6554].  Writes nothing else.\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF655AL, "lean_episode_last_pass",
+            "[TRACED] u8: [6554] of the last pass. Written by 0x021C68, 0x021D7C. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF655CL, "sai_pressure_slow",
             "[TRACED] f32 slow value of the air pump pressure. (item 421) Trace: sensor_area_cells_trace.txt "
             + "(corrections item 421).");
-        count += labelComment(0xFFFF6560L, "pressure_mmhg_copy_6560",
-            "[UNVERIFIED] 32 bit: copy of [4108] (follows it in 100% of the runs). Written by 0x021E96, 0x021FE0; "
-            + "used only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6564L, "pressure_mmhg_copy_6564",
-            "[UNVERIFIED] 32 bit: copy of [4108] (follows it in 100% of the runs). Written by 0x021E96, 0x021FE0; "
-            + "used only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6560L, "air_pump_pressure_slow_a_last",
+            "[UNVERIFIED] f32: [658C] of the last pass. Written by 0x021E96, 0x021FE0. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6564L, "air_pump_pressure_slow_b_last",
+            "[UNVERIFIED] f32: [6590] of the last pass. Written by 0x021E96, 0x021FE0. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6568L, "pressure_copy_6568",
             "[TRACED] Copy of [4108] (0x021E96), mmHg; minuend of the secondary-air pressure rise (item 155). "
             + "Trace: iat_factor_68f4_trace.txt (corrections item 155).");
@@ -29361,9 +29346,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6578L, "sai_pressure_keyed_mean",
             "[TRACED] f32 halving mean of the air pump pressure, start value from [4108]. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
-        count += labelComment(0xFFFF657CL, "manifold_pressure_4ms_copy_657C",
-            "[UNVERIFIED] 32 bit: copy of [42FC] (follows it in 100% of the runs). Written by 0x021E96, 0x021F90; "
-            + "read by 0x022230. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF657CL, "pressure_mean_at_key_on",
+            "[UNVERIFIED] f32: Mean manifold pressure, one sample when the key comes back. Written by 0x021E96, "
+            + "0x021F90. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6580L, "keyoff_pump_pressure",
             "[TRACED] f32: Air pump pressure kept from the last key-off, mmHg. Written by 0x021E22, 0x021E96, "
             + "0x021F34 and 4 more. (item 822) Trace: cruise_sensor_cells_trace.txt (corrections item 822).");
@@ -29378,29 +29363,28 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = at this key-on the manifold and air pump sensors agree within 58 mmHg, so the "
             + "outside pressure may be taken. Written by 0x022230. (item 806) Trace: sensor_cells_trace.txt "
             + "(corrections item 806).");
-        count += labelComment(0xFFFF6588L, "pressure_agree_flag_6587_count_6588",
-            "[TRACED] u8: steps up by 1. Written by 0x022230; read by 0x021F34, 0x022292. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF658CL, "sai_pressure_slow_copy_658C",
-            "[UNVERIFIED] 32 bit: copy of [655C] (follows it in 100% of the runs). Written by 0x021E96, 0x021EF6, "
-            + "0x021FE0; used only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item "
-            + "444).");
-        count += labelComment(0xFFFF6590L, "sai_pressure_slow_copy_6590",
-            "[TRACED] 32 bit: copy of [655C] (follows it in 100% of the runs). Written by 0x021E96, 0x021EF6, "
-            + "0x021FE0; used only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item "
-            + "444).");
+        count += labelComment(0xFFFF6588L, "key_on_pressures_compared",
+            "[TRACED] u8: 1 = manifold and air pump pressure were compared at this key-on. Written by "
+            + "0x022230. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF658CL, "air_pump_pressure_slow_a",
+            "[UNVERIFIED] f32: Air pump pressure, slowly followed, for the pressure rise. Written by 0x021E96, "
+            + "0x021EF6, 0x021FE0. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections "
+            + "item 837).");
+        count += labelComment(0xFFFF6590L, "air_pump_pressure_slow_b",
+            "[TRACED] f32: The second slow air pump pressure. Written by 0x021E96, 0x021EF6, 0x021FE0. (item "
+            + "837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6594L, "pump_pressure_rpm_range",
             "[TRACED] u8: 1 up to 10000 rpm. Picks the change limit of the pump pressure. Written by "
             + "0x021E96, 0x021FE0. (item 822) Trace: cruise_sensor_cells_trace.txt (corrections item 822).");
-        count += labelComment(0xFFFF6595L, "atm_average_at_keyoff_count_6595",
-            "[TRACED] u8: steps up by 1. Written by 0x021F90; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6596L, "pressure_agree_flag_6587_count_copy_6596",
-            "[TRACED] u8: copy of [6588] (follows it in 60% of the runs). Written by 0x021F34, 0x022292; used "
-            + "only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6597L, "bit_off_sequence_state_copy_6597",
-            "[TRACED] u8: copy of [8E98] (follows it in 60% of the runs). Written by 0x021E96, 0x021F90; used "
-            + "only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6595L, "pressure_at_key_on_taken",
+            "[TRACED] u8: 1 = the sample [657C] is taken. Written by 0x021F90. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6596L, "key_on_pressures_compared_last",
+            "[TRACED] u8: [6588] of the last pass. Written by 0x021F34, 0x022292. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6597L, "key_state_last_pass_pressure",
+            "[TRACED] u8: [8E98] of the last pass. Written by 0x021E96, 0x021F90. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6598L, "supply_volts_4034",
             "[TRACED] Float volts = lagged converter word [4034] * 20 / 65536. SSM getter index 0xFB reads it "
             + "/ 0.08, which the RomRaider logger definition names Throttle Motor Voltage. The servo scales its "
@@ -29599,46 +29583,40 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 pair: Vote on pin [65B3]: 128 at the start, 133 sets [65CA] = 1, 123 sets 0. Then it "
             + "stays. Written by 0x02272C, 0x02273E, 0x022B9E and 1 more. (item 822) Trace: "
             + "cruise_sensor_cells_trace.txt (corrections item 822).");
-        count += labelComment(0xFFFF65DAL, "at_022760_count_65DA",
-            "[TRACED] u16: steps up by 1. Written by 0x02273A, 0x022746, 0x022760; used only there. Trace "
-            + "switch_status_block_trace.txt: \"CONTRACT   [65DA] := 0xFFFF; byte [3670] == 1 -> [65DC] := "
-            + "0xFFFF, else [65E5] := 1.\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item "
-            + "444).");
-        count += labelComment(0xFFFF65DCL, "at_022760_count_65DC",
-            "[TRACED] u16: steps up by 1. Written by 0x02273A, 0x022746, 0x022760; used only there. Trace "
-            + "switch_status_block_trace.txt: \"CONTRACT   [65DA] := 0xFFFF; byte [3670] == 1 -> [65DC] := "
-            + "0xFFFF, else [65E5] := 1.\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item "
-            + "444).");
-        count += labelComment(0xFFFF65DEL, "at_022C84_timer_65DE",
-            "[UNVERIFIED] u16: steps down by 1. Written by 0x022742, 0x022C84; used only there. Trace "
-            + "switch_status_block_trace.txt: \"CONTRACT   [65C9] == 1: [65D7] := 1, [65DE] := 2500; else count "
-            + "down, [65D7] := 0 at 0 [T3].\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections "
-            + "item 444).");
-        count += labelComment(0xFFFF65E0L, "at_022760_count_65E0",
-            "[TRACED] u8: steps up by 1. Written by 0x02273A, 0x022760; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF65DAL, "no_crank_request_passes_b",
+            "[TRACED] u16: Passes without a crank request, second count. Written by 0x02273A, 0x022746, "
+            + "0x022760. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF65DCL, "switch_block_passes",
+            "[TRACED] u16: Passes of the switch routine. Written by 0x02273A, 0x022746, 0x022760. (item 837) "
+            + "Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF65DEL, "wiper_hold_passes_left",
+            "[UNVERIFIED] u16: Passes left of the wiper hold. 2500. Written by 0x022742, 0x022C84. (item 837) "
+            + "Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF65E0L, "no_crank_request_passes_a",
+            "[TRACED] u8: Passes without a crank request. Written by 0x02273A, 0x022760. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF65E1L, "clutch_release_count",
             "[TRACED] u8 passes since [65B4] dropped; [65D0] clears at 7. Trace: "
             + "switch_status_block_trace.txt (corrections item 216).");
-        count += labelComment(0xFFFF65E2L, "at_022760_count_65E2",
-            "[TRACED] u16: steps up by 1. Written by 0x02273A, 0x022760; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF65E2L, "ac_pressure_pin_steady_passes",
+            "[TRACED] u16: Passes the A/C pressure pin stays the same. 750 accept it. Written by 0x02273A, "
+            + "0x022760. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF65E4L, "ac_pressure_pin_last",
             "[TRACED] u8: Last value of [65AF]. Written by 0x02273A, 0x022760. (item 822) Trace: "
             + "cruise_sensor_cells_trace.txt (corrections item 822).");
         count += labelComment(0xFFFF65E5L, "restarted_with_key_on",
             "[TRACED] u8: 1 = the unit restarted without having seen the key off. Written by 0x022746. (item "
             + "806) Trace: sensor_cells_trace.txt (corrections item 806).");
-        count += labelComment(0xFFFF65E8L, "starter_request_hold_timer_65E8",
-            "[TRACED] u8: steps down by 1. Written by 0x022D2C; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF65E8L, "starter_hold_passes_left",
+            "[TRACED] u8: Passes left of the starter hold; 13 from a new crank request. Written by 0x022D2C. "
+            + "(item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF65E9L, "crank_signal_hold_starter",
             "[TRACED] u8: 1 for 13 passes after the crank request comes, below 1000 rpm: the crank signal is "
             + "not used while the starter engages. Written by 0x022D2C. (item 806) Trace: "
             + "sensor_cells_trace.txt (corrections item 806).");
-        count += labelComment(0xFFFF65EBL, "crank_request_copy_65EB",
-            "[UNVERIFIED] u8: copy of [65AE] (follows it in 60% of the runs). Written by 0x022D2C; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF65EBL, "crank_request_last_pass",
+            "[UNVERIFIED] u8: [65AE] of the last pass. Written by 0x022D2C. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF65ECL, "crank_step_time",
             "[UNVERIFIED] f32: Time of the last 30-degree crank step, timer counts / 4. Written by 0x022DB0. "
             + "(item 822) Trace: cruise_sensor_cells_trace.txt (corrections item 822).");
@@ -29654,10 +29632,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF65F3L, "cylinder_now",
             "[TRACED] u8: Cylinder number in firing order: 1, 3, 2, 4. Written by 0x022E36. (item 806) Trace: "
             + "sensor_cells_trace.txt (corrections item 806).");
-        count += labelComment(0xFFFF65F4L, "crank_step_accept_out_copy_65F4",
-            "[UNVERIFIED] u8: copy of [65F0] (follows it in 60% of the runs). Written by 0x022F8A; used only "
-            + "there. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [65F4] := [65F0].\" (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF65F4L, "crank_step_two_turns_taken",
+            "[UNVERIFIED] u8: Crank step over two turns [65F0] as last taken. Written by 0x022F8A. (item 837) "
+            + "Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF65F5L, "start_hold_on",
             "[TRACED] u8: 1 = a start hold is on: the engine still counts as stopped. Written by 0x022E8A. "
             + "(item 822) Trace: cruise_sensor_cells_trace.txt (corrections item 822).");
@@ -29670,16 +29647,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF65F8L, "cam_fault_paired_spark",
             "[TRACED] byte: 1 with a camshaft position trouble code; coils then fire in pairs. (item 233) "
             + "Trace: spark_output_trace.txt (corrections item 233).");
-        count += labelComment(0xFFFF65FAL, "cold_crank_flag_update_count_65FA",
-            "[TRACED] u16: steps up by 1. Written by 0x022EB4; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF65FAL, "passes_over_1000_rpm",
+            "[TRACED] u16: Passes at 1000 rpm or more. Written by 0x022EB4. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF65FCL, "vehicle_speed_kmh",
             "[TRACED] f32 vehicle speed, km/h. (item 421) Trace: sensor_area_cells_trace.txt (corrections "
             + "item 421).");
-        count += labelComment(0xFFFF6600L, "rx_501_512_513_decode_clear_copy_6600",
-            "[TRACED] 32 bit: copy of [5FA0] (follows it in 100% of the runs). Written by 0x023008; read by "
-            + "0x02303E, 0x05D36A, 0x099B3C and 1 more. Trace small_leftovers_020000_trace.txt: \"CONTRACT   "
-            + "[6600] := [5FA0].\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6600L, "road_speed_message_with_rpm",
+            "[TRACED] f32: Road speed message [5FA0], taken together with the rpm. Written by 0x023008. (item "
+            + "837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6604L, "speed_history_shift_in_6604",
             "[UNVERIFIED] 32 bit: no store was found; used by 0x023016. (item 448) Trace: "
             + "cells_without_store_trace.txt (corrections item 448).");
@@ -29689,12 +29665,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6610L, "rpm_older_b",
             "[UNVERIFIED] f32: Older rpm value, moved from [6618]. Written by 0x023016. (item 822) Trace: "
             + "cruise_sensor_cells_trace.txt (corrections item 822).");
-        count += labelComment(0xFFFF6614L, "rpm_copy_6614",
-            "[UNVERIFIED] 32 bit: copy of [6624] (follows it in 100% of the runs). Written by 0x023016; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6618L, "rpm_copy_6618",
-            "[UNVERIFIED] 32 bit: copy of [6624] (follows it in 100% of the runs). Written by 0x023016; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6614L, "rpm_history_newest_a",
+            "[UNVERIFIED] f32: Rpm of the newest step; moves on to [660C]. Written by 0x023016. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6618L, "rpm_history_newest_b",
+            "[UNVERIFIED] f32: Second rpm of the newest step; moves on to [6610]. Written by 0x023016. (item 837) "
+            + "Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF661CL, "rpm_older_c",
             "[TRACED] f32: Older rpm value, moved from [6604]. Written by 0x023016. (item 822) Trace: "
             + "cruise_sensor_cells_trace.txt (corrections item 822).");
@@ -29783,39 +29759,31 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF67B8L, "rpm_map_offset_inverted",
             "[TRACED] u32: [67A4] with every bit turned over. Written by 0x023270, 0x023274, 0x023286 and 2 "
             + "more. (item 806) Trace: sensor_cells_trace.txt (corrections item 806).");
-        count += labelComment(0xFFFF67BCL, "rpm_last_180deg_copy_67BC",
-            "[CITED] 32 bit: copy of [4150] (follows it in 100% of the runs). Written by 0x023270, 0x023274, "
-            + "0x0232A6 and 1 more; used only there. Trace rpm_679C_trace.txt: \"[67BC] = [6624];  [67D4] = "
-            + "[662C];  [67D8] = [6630];  [67DC] = [6640]\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
-        count += labelComment(0xFFFF67C0L, "rpm_copy_67C0",
-            "[UNVERIFIED] 32 bit: copy of [6624] (follows it in 100% of the runs). Written by 0x023282, 0x023434; "
-            + "used only there. Trace ol_enrichment_trace.txt: \"CONTRACT  [664C] = [6624] - [67C0];  [6650] = "
-            + "[6794] - [67C4];  then [67C0] = [6624] and [67C4] = [6794].\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF67C4L, "rec8_rpm_lag_k_0AAFAC_copy_67C4",
-            "[TRACED] 32 bit: copy of [6794] (follows it in 100% of the runs). Written by 0x023282, 0x023434; "
-            + "used only there. Trace ol_enrichment_trace.txt: \"CONTRACT  [664C] = [6624] - [67C0];  [6650] = "
-            + "[6794] - [67C4];  then [67C0] = [6624] and [67C4] = [6794].\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF67BCL, "rpm_of_last_half_turn",
+            "[CITED] f32: Rpm of the last half turn. Written by 0x023270, 0x023274, 0x0232A6 and 1 more. "
+            + "(item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF67C0L, "rpm_last_pass_change",
+            "[UNVERIFIED] f32: Rpm [6624] of the last pass. Written by 0x023282, 0x023434. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF67C4L, "map_rpm_last_pass_change",
+            "[TRACED] f32: Smoothed rpm [6794] of the last pass. Written by 0x023282, 0x023434. (item 837) "
+            + "Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF67C8L, "k_copy_of_0AAFAC_lookup",
             "[TRACED] f32, the k returned by record 0x0AAFAC([6624]) at 023328. Trace: rpm_679C_trace.txt "
             + "(corrections item 125).");
         count += labelComment(0xFFFF67CCL, "half_turn_time_us",
             "[TRACED] f32: Time of the last half turn, microseconds. Written by 0x0232A6. (item 822) Trace: "
             + "cruise_sensor_cells_trace.txt (corrections item 822).");
-        count += labelComment(0xFFFF67D4L, "copy_speed_4150_to_6624_and_lags_lag_67D4",
-            "[UNVERIFIED] 32 bit: result of lag(). Written by 0x023270, 0x023274, 0x0232A6 and 1 more; used only "
-            + "there. Trace rpm_679C_trace.txt: \"[67BC] = [6624];  [67D4] = [662C];  [67D8] = [6630];  [67DC] = "
-            + "[6640]\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF67D8L, "copy_speed_4150_to_6624_and_lags_lag_67D8",
-            "[UNVERIFIED] 32 bit: result of lag(). Written by 0x023270, 0x023274, 0x0232A6 and 1 more; used only "
-            + "there. Trace rpm_679C_trace.txt: \"[67BC] = [6624];  [67D4] = [662C];  [67D8] = [6630];  [67DC] = "
-            + "[6640]\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF67DCL, "copy_speed_4150_to_6624_and_lags_limit_67DC",
-            "[TRACED] 32 bit: result of min(). Written by 0x023270, 0x023274, 0x0232A6 and 1 more; used only "
-            + "there. Trace rpm_679C_trace.txt: \"[67BC] = [6624];  [67D4] = [662C];  [67D8] = [6630];  [67DC] = "
-            + "[6640]\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF67D4L, "rpm_smoothed_a_last",
+            "[UNVERIFIED] f32: First smoothed rpm of the last pass. Written by 0x023270, 0x023274, 0x0232A6 and 1 "
+            + "more. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF67D8L, "rpm_smoothed_b_last",
+            "[UNVERIFIED] f32: Second smoothed rpm of the last pass. Written by 0x023270, 0x023274, 0x0232A6 and "
+            + "1 more. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF67DCL, "rpm_from_pulses_last",
+            "[TRACED] f32: Rpm from the last pulse times, one pass old. Written by 0x023270, 0x023274, "
+            + "0x0232A6 and 1 more. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections "
+            + "item 837).");
         count += labelComment(0xFFFF67E0L, "flags_67E0_67E4_mode_hysteresis",
             "[TRACED] five bytes [67E0..67E4]: hysteresis flags for [6624] 1450/1550 and 4400/4500, [63E0] "
             + "0.95/1.0 and 2.95/3.0, [678C] 17.8/32.3 (0x02362C). Trace: rpm_679C_trace.txt (corrections item "
@@ -29832,13 +29800,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF67E4L, "steady_rpm_change_small",
             "[TRACED] u8: 1 = rpm change value [678C] under 17.8, 0 from 32.3. Written by 0x02362C. (item "
             + "822) Trace: cruise_sensor_cells_trace.txt (corrections item 822).");
-        count += labelComment(0xFFFF67E8L, "count_67EC_since_726C_count_67E8",
-            "[TRACED] u16: steps up by 1. Written by 0x023A94; read by 0x067B38. Trace ffb_cl_side_trace.txt: "
-            + "\"(0x02F8EA): word [67EC] = 0 and nothing else; else [67EC] = sat16([67EC] + 1) and word [67E8] "
-            + "=\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF67EAL, "seconds_counters_67EA_count_67EA",
-            "[TRACED] u16: steps up by 1. Written by 0x023ACE; read by 0x0268AE, 0x026CF4, 0x057FCC and 3 "
-            + "more. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF67E8L, "task9_passes_since_start",
+            "[TRACED] u16: Passes of task 9 since power-on, without cranking. Written by 0x023A94. (item 837) "
+            + "Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF67EAL, "seconds_since_start_1024ms",
+            "[TRACED] u16: Steps of 1.024 s since power-on, without cranking. Written by 0x023ACE. (item 837) "
+            + "Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF67ECL, "passes_since_crank_67EC",
             "[TRACED] u16. 0x023A94 holds it at 0 while byte [726C]==1, else increments it once per 0x04907C "
             + "main-list pass (saturating). It is the decay gate of [7354] (>38) and [7374] (>0). Trace: "
@@ -29849,15 +29816,16 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF67F0L, "start_stumble_passes",
             "[TRACED] u16 passes with a stumble after the start. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
-        count += labelComment(0xFFFF67F2L, "start_rpm_sum_detect_off_count_67F2",
-            "[TRACED] u16: steps up by 1. Written by 0x023D60, 0x023E26; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF67F4L, "start_rpm_sum_detect_off_limit_67F4",
-            "[UNVERIFIED] 32 bit: result of min(). Written by 0x023D60, 0x023E26; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF67F8L, "idle_speed_target_final_copy_67F8",
-            "[UNVERIFIED] 32 bit: copy of [895C] (follows it in 100% of the runs). Written by 0x023BA4; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF67F2L, "start_stumble_check_passes",
+            "[TRACED] u16: Passes of the start stumble check. 0 with the engine stopped. Written by 0x023D60, "
+            + "0x023E26. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF67F4L, "start_stumble_rpm_sum",
+            "[UNVERIFIED] f32: Rpm sum of that check. Written by 0x023D60, 0x023E26. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF67F8L, "idle_target_at_start",
+            "[UNVERIFIED] f32: Idle target taken while the pedal is up after a start, for the stumble check. "
+            + "Written by 0x023BA4. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections "
+            + "item 837).");
         count += labelComment(0xFFFF67FCL, "start_stumbled",
             "[TRACED] byte: 1 after a stumble in the first 10 s; holds until the engine stops. (item 234) "
             + "Trace: purge_permission_trace.txt (corrections item 234).");
@@ -29912,29 +29880,28 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: Passes the gear estimate [6811] has not changed. 31 in gear make it the steady "
             + "gear. Written by 0x024024, 0x0240C8. (item 823) Trace: snapshot_saves_cells_trace.txt "
             + "(corrections item 823).");
-        count += labelComment(0xFFFF682AL, "gear_estimate_raw_copy_682A",
-            "[TRACED] u8: copy of [6811] (follows it in 60% of the runs). Written by 0x024024, 0x0240C8; used "
-            + "only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF682AL, "gear_estimate_last_pass",
+            "[TRACED] u8: [6811] of the last pass. Written by 0x024024, 0x0240C8. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF682CL, "coldest_temp_since_start_cell",
             "[TRACED] f32 C: coldest of coolant and intake air since the start. Not a fuel level. (item 237) "
             + "Trace: outside_air_estimate_trace.txt (corrections item 237).");
-        count += labelComment(0xFFFF6830L, "coldest_temp_since_start_limit_6830",
-            "[UNVERIFIED] 32 bit: result of min(). Written by 0x024150, 0x0242C2; used only there. Trace "
-            + "outside_air_estimate_trace.txt: \"[6830] is the same with its own kept copy.  Kept copies: "
-            + "[2224], [222C]; [2234] is stored after 60 s over 50 km/h.\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6834L, "coldest_temp_keep_count_6834",
-            "[TRACED] u16: steps up by 1. Written by 0x02423E; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6836L, "ignition_switch_copy_6836",
-            "[UNVERIFIED] u8: copy of [65BD] (follows it in 60% of the runs). Written by 0x024150, 0x0242C2; used "
-            + "only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6837L, "pos_irq_absent_copy_6837",
-            "[UNVERIFIED] u8: copy of [65F6] (follows it in 60% of the runs). Written by 0x02423E, 0x0242C2; used "
-            + "only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6838L, "coldest_temp_keep_timer_6838",
-            "[UNVERIFIED] u8: steps down by 1. Written by 0x02423E; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6830L, "coldest_temperature_running",
+            "[UNVERIFIED] f32: Coldest temperature of this drive. Starts at 120 C. Written by 0x024150, 0x0242C2. "
+            + "(item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6834L, "passes_over_50_kmh_cold",
+            "[TRACED] u16: Passes at 50 km/h or more. 938 (30 s) let the coldest temperature be kept at the "
+            + "next stop. Written by 0x02423E. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt "
+            + "(corrections item 837).");
+        count += labelComment(0xFFFF6836L, "ignition_last_pass_cold",
+            "[UNVERIFIED] u8: [65BD] of the last pass. Written by 0x024150, 0x0242C2. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6837L, "engine_stopped_last_pass_cold",
+            "[UNVERIFIED] u8: [65F6] of the last pass. Written by 0x02423E, 0x0242C2. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6838L, "keep_coldest_at_stop",
+            "[UNVERIFIED] u8: 1 = the coldest temperature is to be kept at the next stop. Written by 0x02423E. "
+            + "(item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF683CL, "packed_snapshot_block",
             "[TRACED] 90 bytes: 58 running values and 41 flags, refreshed every 64 ms; no reader found in the "
             + "ROM. (item 263) Trace: value_snapshot_trace.txt (corrections item 263).");
@@ -30195,12 +30162,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF68A4L, "plate_pressure_drop",
             "[TRACED] f32 pressure drop over the plate from rpm and plate, for the outside air estimate. "
             + "(item 421) Trace: sensor_area_cells_trace.txt (corrections item 421).");
-        count += labelComment(0xFFFF68A8L, "atm_estimate_update_table_68A8",
-            "[UNVERIFIED] 32 bit: result of table 0x0AAF98. Written by 0x024DC6, 0x024DE8; used only there. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF68ACL, "atm_estimate_wide_open_table_68AC",
-            "[TRACED] 32 bit: result of table 0x0AAF84. Written by 0x024EE8; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF68A8L, "outside_air_follow_rate",
+            "[UNVERIFIED] f32: How far the outside pressure estimate follows at wide open plate, by pressure drop "
+            + "over the plate. Written by 0x024DC6, 0x024DE8. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF68ACL, "plate_wide_open_limit",
+            "[TRACED] f32: Plate opening that counts as wide open for the outside pressure estimate, by rpm. "
+            + "Written by 0x024EE8. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections "
+            + "item 837).");
         count += labelComment(0xFFFF68B0L, "atm_est_downhill_metres",
             "[TRACED] f32: Metres driven while [68B7] or [68B8] is 1. Starts again at 200, with the engine "
             + "stopped or after [68B5]. Written by 0x02505C. (item 808) Trace: fault_memory_cells_trace.txt "
@@ -30239,9 +30208,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF68C2L, "wide_open_passes",
             "[TRACED] u16: Passes with the plate wide open and all else right. 63 (1 s) set [68B5]. Written "
             + "by 0x024EE8. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF68C4L, "atm_estimate_coasting_clear_68C4",
-            "[UNVERIFIED] u8: only 0 was stored in the runs. Written by 0x0250FC; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF68C4L, "coasting_without_slowing",
+            "[UNVERIFIED] u8: 1 = coasting in gear 2 to 5 without losing speed. Written by 0x0250FC. (item 837) "
+            + "Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF68C8L, "sai_rise_sample_68C8",
             "[TRACED] One normalised sample ([6568] - [2200]) / ([68F0] [68F4] [68F8]) (item 155). Trace: "
             + "iat_factor_68f4_trace.txt (corrections item 155).");
@@ -30310,21 +30279,21 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6904L, "air_pump_test_wait_8E69",
             "[TRACED] u16: Passes before the samples, start with [8E69] = 1. 15. Written by 0x02538C. (item "
             + "823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF6906L, "sai_cut_recent_flag_timer_6906",
-            "[TRACED] u16: steps down by 1. Written by 0x0252D4; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6908L, "cooled_25c_since_stop_b_copy_6908",
-            "[TRACED] u8: copy of [8E49] (follows it in 60% of the runs). Written by 0x025660; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6906L, "air_pump_after_cut_passes_left",
+            "[TRACED] u16: Passes left after a fuel cut, 32. Written by 0x0252D4. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6908L, "cooled_down_last_pass_air_pump",
+            "[TRACED] u8: [8E49] of the last pass. Written by 0x025660. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6909L, "air_pump_rpm_over_11000",
             "[TRACED] u8: 1 = rpm was over 11000, until under 10000. Never in practice. Written by 0x0252D4. "
             + "(item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
         count += labelComment(0xFFFF690AL, "air_pump_maf_negative",
             "[TRACED] u8: 1 = air flow under 0. Never in practice. Written by 0x0252D4. (item 823) Trace: "
             + "snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF690CL, "intake_air_temp_copy_690C",
-            "[UNVERIFIED] 32 bit: copy of [6364] (follows it in 100% of the runs). Written by 0x025848, 0x0259E0; "
-            + "used only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF690CL, "intake_air_smoothed_soak",
+            "[UNVERIFIED] f32: Intake air temperature, smoothed, for the heat soak. Written by 0x025848, "
+            + "0x0259E0. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6910L, "intake_temp_smooth_change",
             "[UNVERIFIED] f32: Change of the smoothed intake temperature in this pass, C. Written by 0x0259E0. "
             + "(item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -30353,59 +30322,58 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6926L, "cranking_last_926",
             "[TRACED] u8: 1 = cranking in the last pass. Its end starts the intake heat. Written by 0x025848, "
             + "0x0258C6, 0x025978. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF6927L, "ignition_switch_copy_6927",
-            "[TRACED] u8: copy of [65BD] (follows it in 60% of the runs). Written by 0x025848, 0x025BA8; used "
-            + "only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6928L, "wheel_speed_2_copy_6928",
-            "[UNVERIFIED] 32 bit: copy of [5FA8] (follows it in 100% of the runs). Written by 0x025F76; read by "
-            + "0x025FEC. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF692CL, "wheel_speed_1_copy_692C",
-            "[UNVERIFIED] 32 bit: copy of [5FA4] (follows it in 100% of the runs). Written by 0x025F76; read by "
-            + "0x025FEC. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6930L, "rx_501_512_513_decode_clear_copy_6930",
-            "[UNVERIFIED] 32 bit: copy of [5FB0] (follows it in 100% of the runs). Written by 0x025F76; read by "
-            + "0x025FEC. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6934L, "rx_501_512_513_decode_clear_copy_6934",
-            "[TRACED] 32 bit: copy of [5FAC] (follows it in 100% of the runs). Written by 0x025F76; read by "
-            + "0x025FEC. Trace hard_stop_recorder_trace.txt: \"CONTRACT   [6928]..[6934]: wheel speeds, copied "
-            + "every 8 ms\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6938L, "wheel_speed_2_copy_6938",
-            "[UNVERIFIED] 32 bit: copy of [6928] (follows it in 100% of the runs). Written by 0x025FEC; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF693CL, "wheel_speed_1_copy_693C",
-            "[TRACED] 32 bit: copy of [692C] (follows it in 100% of the runs). Written by 0x025FEC; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6940L, "rx_501_512_513_decode_clear_copy_6940",
-            "[UNVERIFIED] 32 bit: copy of [6930] (follows it in 100% of the runs). Written by 0x025FEC; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6944L, "rx_501_512_513_decode_clear_copy_6944",
-            "[TRACED] 32 bit: copy of [6934] (follows it in 100% of the runs). Written by 0x025FEC; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6927L, "ignition_last_pass_intake_air",
+            "[TRACED] u8: [65BD] of the last pass. Written by 0x025848, 0x025BA8. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6928L, "wheel_speed_1_smoothed",
+            "[UNVERIFIED] f32: Wheel speed [5FA8]. The smoothing factor is 1.0, so it is a copy. Written by "
+            + "0x025F76. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF692CL, "wheel_speed_2_smoothed",
+            "[UNVERIFIED] f32: Wheel speed [5FA4]. The smoothing factor is 1.0, so it is a copy. Written by "
+            + "0x025F76. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6930L, "wheel_speed_3_smoothed",
+            "[UNVERIFIED] f32: Wheel speed [5FB0]. The smoothing factor is 1.0, so it is a copy. Written by "
+            + "0x025F76. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6934L, "wheel_speed_4_smoothed",
+            "[TRACED] f32: Wheel speed [5FAC]. The smoothing factor is 1.0, so it is a copy. Written by "
+            + "0x025F76. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6938L, "wheel_speed_1_256ms_ago",
+            "[UNVERIFIED] f32: The same at the last 256 ms look. Written by 0x025FEC. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF693CL, "wheel_speed_2_256ms_ago",
+            "[TRACED] f32: The same at the last 256 ms look. Written by 0x025FEC. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6940L, "wheel_speed_3_256ms_ago",
+            "[UNVERIFIED] f32: The same at the last 256 ms look. Written by 0x025FEC. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6944L, "wheel_speed_4_256ms_ago",
+            "[TRACED] f32: The same at the last 256 ms look. Written by 0x025FEC. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6948L, "hard_stop_samples",
             "[TRACED] u8 list of 15 samples of six values, one every 512 ms. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
         count += labelComment(0xFFFF6957L, "hard_stop_pedal_list",
             "[TRACED] u8: Pedal, %, newest of 15 readings 0.5 s apart ([6957] to [6965]). Written by "
             + "0x025D4A. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF6966L, "cruise_cancel_copy_6966",
-            "[TRACED] u8: copy of [5FCE] (follows it in 60% of the runs). Written by 0x025D4A; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6966L, "hard_stop_newest_brake",
+            "[TRACED] u8: Newest brake sample of the hard stop record. Written by 0x025D4A. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6975L, "hard_stop_plate_list",
             "[TRACED] u8: Throttle plate, newest of 15 readings ([6975] to [6983]). Written by 0x025D4A. "
             + "(item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
         count += labelComment(0xFFFF6984L, "hard_stop_speed_list",
             "[TRACED] u8: Speed, km/h, newest of 15 readings ([6984] to [6992]). Written by 0x025D4A. (item "
             + "823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF6993L, "gear_estimate_copy_6993",
-            "[TRACED] u8: copy of [6810] (follows it in 60% of the runs). Written by 0x025D4A; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6993L, "hard_stop_newest_gear",
+            "[TRACED] u8: Newest gear sample of the hard stop record. Written by 0x025D4A. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF69A2L, "hard_stop_passes_since",
             "[TRACED] u8: Passes since the hard stop. At 4 the 15 readings are kept. 255 at the start. "
             + "Written by 0x025C24, 0x025D4A. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections "
             + "item 823).");
-        count += labelComment(0xFFFF69A3L, "hard_stop_flag_copy_69A3",
-            "[TRACED] u8: copy of [2330] (follows it in 60% of the runs). Written by 0x025D4A; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF69A3L, "hard_stop_flag_last_pass",
+            "[TRACED] u8: [2330] of the last pass. Written by 0x025D4A. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF69A4L, "hard_stop_seen",
             "[TRACED] u8: 1 = a hard stop happened in this drive, the readings are to be kept. Written by "
             + "0x025D4A. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -30415,10 +30383,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF69D0L, "unused_step_count_69D0",
             "[TRACED] Crank steps while [69D2] = 1; stays 0. (item 304) Trace: unused_block_69ac_trace.txt "
             + "(corrections item 304).");
-        count += labelComment(0xFFFF69D1L, "pos_irq_absent_copy_69D1",
-            "[TRACED] u8: copy of [65F6] (follows it in 60% of the runs). Written by 0x0263FA, 0x026406; read "
-            + "by 0x0263DC, 0x0263F6, 0x026470 and 3 more. (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
+        count += labelComment(0xFFFF69D1L, "engine_stopped_last_pass_purge",
+            "[TRACED] u8: [65F6] of the last pass. Written by 0x0263FA, 0x026406. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF69D2L, "unused_request_69D2",
             "[TRACED] Only ever written 0; copied to [7D54]. (item 304) Trace: unused_block_69ac_trace.txt "
             + "(corrections item 304).");
@@ -30437,12 +30404,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF69D7L, "unused_airflow_up",
             "[UNVERIFIED] u8: 1 = air flow 0 or more: the unused sum [69CC] would count up. Written by 0x0263F2, "
             + "0x026512. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF69D8L, "at_026512_clear_69D8",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x0263F2, 0x026512; used only there. "
-            + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF69DCL, "at_026512_clear_69DC",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x0263F2, 0x026512; used only there. "
-            + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF69D8L, "unused_airflow_step_a",
+            "[UNVERIFIED] f32: Step of an unused airflow sum. Its table is 0. Written by 0x0263F2, 0x026512. "
+            + "(item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF69DCL, "unused_airflow_step_b",
+            "[UNVERIFIED] f32: Second step of that sum. Its table is 0. Written by 0x0263F2, 0x026512. (item 837) "
+            + "Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF69E0L, "unused_hold_69E0",
             "[UNVERIFIED] Hold time, 250 passes; stays 0. (item 304) Trace: unused_block_69ac_trace.txt "
             + "(corrections item 304).");
@@ -30463,9 +30430,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF69E8L, "purge_warmup_done",
             "[TRACED] byte: enough air since the start. (item 234) Trace: purge_permission_trace.txt "
             + "(corrections item 234).");
-        count += labelComment(0xFFFF69ECL, "kept_count_2334_count_69EC",
-            "[TRACED] u16: steps up by 1. Written by 0x026780; read by 0x06F8C4. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF69ECL, "key_on_passes_task9",
+            "[TRACED] u16: Passes of task 9 with the key on. Written by 0x026780. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF69F0L, "vapour_valve_share",
             "[TRACED] f32 0 to 1: fuel tank vapour valve opening. Not a temperature. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
@@ -30488,15 +30455,12 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] f32: Vapour share of the air the valve aims at: table 0x0AB21C divided by [69F8], from "
             + "0 to [6A10]. Written by 0x027032. (item 808) Trace: fault_memory_cells_trace.txt (corrections "
             + "item 808).");
-        count += labelComment(0xFFFF6A0CL, "purge_fuel_share_6A08_table_6A0C",
-            "[UNVERIFIED] 32 bit: result of table 0x0AB21C. Written by 0x027032; read by 0x027538. Trace "
-            + "afl_other_readers_trace.txt: \"[6A0C] = T(0x0AB21C, [6A18])\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6A10L, "purge_fuel_share_6A08_table_6A10",
-            "[UNVERIFIED] 32 bit: result of table 0x0AB258. Written by 0x027032; used only there. Trace "
-            + "afl_other_readers_trace.txt: \"[6A10] = [6A2C]   times T(0x0AB168, [6624]) * T(0x0AB17C, [62F8]) "
-            + "when bit 7 of [6A53] AND bit 5 of [6A52]\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
+        count += labelComment(0xFFFF6A0CL, "vapour_valve_open_flow",
+            "[UNVERIFIED] f32: Flow the vapour valve would give fully open, by vacuum. Written by 0x027032. (item "
+            + "837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6A10L, "vapour_share_highest_used",
+            "[UNVERIFIED] f32: [6A2C] after two factors that are 1.0. Written by 0x027032. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6A14L, "purge_step",
             "[TRACED] f32 0.01. (item 429) Trace: undefined_numbers_sensors_trace.txt (corrections item 429).");
         count += labelComment(0xFFFF6A18L, "intake_vacuum",
@@ -30508,9 +30472,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6A20L, "purge_wait_count",
             "[TRACED] u16 start value 49. (item 429) Trace: undefined_numbers_sensors_trace.txt (corrections "
             + "item 429).");
-        count += labelComment(0xFFFF6A22L, "purge_open_count_count_6A22",
-            "[TRACED] u16: steps up by 1. Written by 0x0276C0; read by 0x026E4C, 0x03452A, 0x03580C and 11 "
-            + "more. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6A22L, "vapour_valve_open_passes",
+            "[TRACED] u16: Passes the vapour valve has been open in this drive. Written by 0x0276C0. (item "
+            + "837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6A24L, "purge_lean_trim_passes",
             "[TRACED] u16: Passes with the vapour valve open and [7952] = 1. [7952] cannot be 1 on this ROM, "
             + "so always 0. Written by 0x0276FC. (item 808) Trace: fault_memory_cells_trace.txt (corrections "
@@ -30527,26 +30491,22 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6A29L, "purge_permission_bits",
             "[TRACED] byte: bit 7 vapour valve may open, bit 5 the same in open-loop enrichment, bit 6 never "
             + "set. (item 234) Trace: purge_permission_trace.txt (corrections item 234).");
-        count += labelComment(0xFFFF6A2CL, "purge_fuel_share_6A08_table_6A2C",
-            "[UNVERIFIED] 32 bit: result of table 0x0AB258. Written by 0x027032; used only there. Trace "
-            + "afl_other_readers_trace.txt: \"[6A2C] = T(D, [6898]),  D = byte [6254] == 1 ? (byte [5BE2] == 1 ? "
-            + "0x0AB230 : 0x0AB244) : 0x0AB258\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections "
-            + "item 444).");
-        count += labelComment(0xFFFF6A30L, "afl_limit_inputs_6A30_table_6A30",
-            "[UNVERIFIED] 32 bit: result of table 0x0AB140. Written by 0x026FA8; read by 0x02782C. Trace "
-            + "afl_other_readers_trace.txt: \"out  [6A30] = T(0x0AB140, [620C]);  [6A34] = T(0x0AB154, [6364])\" "
-            + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6A34L, "afl_limit_inputs_6A30_table_6A34",
-            "[UNVERIFIED] 32 bit: result of table 0x0AB154. Written by 0x026FA8; read by 0x02782C. Trace "
-            + "afl_other_readers_trace.txt: \"out  [6A30] = T(0x0AB140, [620C]);  [6A34] = T(0x0AB154, [6364])\" "
-            + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6A38L, "purge_airflow_lagged_69F8_table_6A38",
-            "[TRACED] 32 bit: result of table 0x0AB190. Written by 0x026FFC; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6A3CL, "atm_pressure_current_copy_6A3C",
-            "[TRACED] 32 bit: copy of [6898] (follows it in 100% of the runs). Written by 0x027538; used only "
-            + "there. Trace afl_other_readers_trace.txt: \"[6A3C] = max([6898], 0x0C41FC = 0.0)\" (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6A2CL, "vapour_share_highest",
+            "[UNVERIFIED] f32: Highest vapour share, by outside pressure. Written by 0x027032. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6A30L, "vapour_share_by_pressure",
+            "[UNVERIFIED] f32: Vapour share allowed, by manifold pressure. Written by 0x026FA8. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6A34L, "vapour_share_intake_factor",
+            "[UNVERIFIED] f32: Its factor by intake air temperature. Written by 0x026FA8. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6A38L, "vapour_airflow_smoothing",
+            "[TRACED] f32: Smoothing factor of the vapour airflow by load change. 1.0: no smoothing. Written "
+            + "by 0x026FFC. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item "
+            + "837).");
+        count += labelComment(0xFFFF6A3CL, "outside_pressure_vapour_valve",
+            "[TRACED] f32: Outside pressure as the vapour valve uses it. Written by 0x027538. (item 837) "
+            + "Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6A40L, "passes_since_vapour_flow_test",
             "[TRACED] u16: Passes since the vapour flow test [A56A] ran. Written by 0x02767E, 0x027778. (item "
             + "808) Trace: fault_memory_cells_trace.txt (corrections item 808).");
@@ -30567,26 +30527,24 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6A45L, "vapour_valve_mode",
             "[TRACED] 0 key off, 4 closed loop, 5 open loop, 7 closed, 9 stored code; others are tests. (item "
             + "391) Trace: factory_frame_and_open_points_trace.txt (corrections item 391).");
-        count += labelComment(0xFFFF6A46L, "purge_plate_closed_count_count_6A46",
-            "[TRACED] u8: steps up by 1. Written by 0x0275E4, 0x027778; read by 0x0268AE. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6A47L, "purge_closed_loop_bit_count_6A47",
-            "[TRACED] u8: steps up by 1. Written by 0x02760C, 0x027778; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6A48L, "step_69FC_capped_count_6A48",
-            "[TRACED] u8: steps up by 1. Written by 0x027132; used only there. Trace "
-            + "afl_other_readers_trace.txt: \"byte [6A48] = min([6A48] + 1, 255);  if [6A48] < byte [6A26]: "
-            + "return                      (period counter)\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
-        count += labelComment(0xFFFF6A49L, "purge_valve_test_count_6A49",
-            "[TRACED] u8: steps up by 1. Written by 0x027408; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6A4AL, "purge_step5_slow_open_count_6A4A",
-            "[TRACED] u8: steps up by 1. Written by 0x027586; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6A4BL, "p0441_valve_by_test_copy_6A4B",
-            "[TRACED] u8: copy of [A56B] (follows it in 60% of the runs). Written by 0x0268AE; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6A46L, "plate_closed_passes_purge",
+            "[TRACED] u8: Passes with the throttle plate closed. 255 at the start. Written by 0x0275E4, "
+            + "0x027778. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6A47L, "passes_since_closed_loop_purge",
+            "[TRACED] u8: Passes since closed loop was last active. 255 at the start. Written by 0x02760C, "
+            + "0x027778. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6A48L, "vapour_share_step_calls",
+            "[TRACED] u8: Calls since the vapour share was last stepped. Written by 0x027132. (item 837) "
+            + "Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6A49L, "vapour_valve_click_passes",
+            "[TRACED] u8: Passes of the vapour valve click test. Written by 0x027408. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6A4AL, "vapour_valve_slow_open_passes",
+            "[TRACED] u8: Passes to the next slow opening step of the vapour valve. Written by 0x027586. "
+            + "(item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6A4BL, "vapour_test_flag_last_pass",
+            "[TRACED] u8: [A56B] of the last pass. Written by 0x0268AE. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6A4CL, "purge_ACF0_last",
             "[TRACED] u8: Last value of [ACF0]. Written by 0x0268AE. (item 823) Trace: "
             + "snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -30639,12 +30597,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6A5EL, "boost_output_reason",
             "[UNVERIFIED] u8: Why it is driven: 1 blinking scan test, 2 single pulse, 3 normal use, 0 off. "
             + "Written by 0x027AB8. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF6A5FL, "boost_side_valve_output_count_6A5F",
-            "[UNVERIFIED] u8: steps up by 1. Written by 0x027AB8; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6A60L, "boost_side_valve_output_count_6A60",
-            "[UNVERIFIED] u8: steps up by 1. Written by 0x027AB8; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6A5FL, "test_output_blink_passes",
+            "[UNVERIFIED] u8: Passes since the blinking test output last changed. 12. Written by 0x027AB8. (item "
+            + "837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6A60L, "test_output_pulse_passes",
+            "[UNVERIFIED] u8: Passes of the single test pulse. 23. Written by 0x027AB8. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6A61L, "boost_50mmhg",
             "[UNVERIFIED] u8: 1 = manifold pressure 50 mmHg or more over outside pressure. Written by 0x027AB8. "
             + "(item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -30654,12 +30612,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6A74L, "adc_reference_mean",
             "[TRACED] f32 running mean in the analogue input test. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
-        count += labelComment(0xFFFF6A7CL, "adc_reference_steady_test_limit_6A7C",
-            "[UNVERIFIED] 32 bit: result of max(). Written by 0x027E34; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6A80L, "adc_reference_steady_test_limit_6A80",
-            "[UNVERIFIED] 32 bit: result of min(). Written by 0x027E34; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6A7CL, "adc_reference_highest_of_4",
+            "[UNVERIFIED] f32: Highest of the newest four readings of the converter reference. Written by "
+            + "0x027E34. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6A80L, "adc_reference_lowest_of_4",
+            "[UNVERIFIED] f32: Lowest of those four. Written by 0x027E34. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6A84L, "flag_8CAA_eq1_gbr_base",
             "[TRACED] u8 = (u8[0xFFFF8CAA] == 1), written by 0x027D78 (class 100); GBR base of 0x027D86, "
             + "which reads it at @(0,gbr) and runs 0x027DB8.. only when it is 1. Meaning not established. "
@@ -30673,9 +30631,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6A87L, "adc_test_passed",
             "[TRACED] u8: 1 = both parts of the A/D test passed in this drive. Written by 0x027D66, 0x0280CC. "
             + "(item 808) Trace: fault_memory_cells_trace.txt (corrections item 808).");
-        count += labelComment(0xFFFF6A88L, "adc_reference_mean_copy_6A88",
-            "[UNVERIFIED] 32 bit: copy of [6A74] (follows it in 100% of the runs). Written by 0x027C20, 0x027E34; "
-            + "used only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6A88L, "adc_reference_mean_used",
+            "[UNVERIFIED] f32: Mean of the converter reference as it is judged. Written by 0x027C20, 0x027E34. "
+            + "(item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6A8CL, "adc_reference_off_looks",
             "[TRACED] u16: Looks the reference voltage was off by over 0.078 V. The 26th is a fault. Written "
             + "by 0x027D86. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -30740,20 +30698,19 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6AB5L, "p2101_good",
             "[TRACED] 1 after 125 good passes: P2101 is reported good. (item 297) Trace: "
             + "sensor_leftovers_trace.txt (corrections item 297).");
-        count += labelComment(0xFFFF6AB6L, "p2101_count_count_6AB6",
-            "[UNVERIFIED] u16: steps up by 1. Written by 0x029C2A, 0x029CBA; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6AB6L, "throttle_motor_pin_fault_passes",
+            "[UNVERIFIED] u16: Passes the throttle motor driver pin shows a fault. 32 set P2101. Written by "
+            + "0x029C2A, 0x029CBA. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections "
+            + "item 837).");
         count += labelComment(0xFFFF6AB8L, "throttle_motor_ok_passes",
             "[UNVERIFIED] u16: Passes the throttle motor answered right. 125 pass the test P2101. Written by "
             + "0x029C2A, 0x029CBA. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
         count += labelComment(0xFFFF6ABAL, "servo_on_passes_p2101",
             "[UNVERIFIED] u16: Passes the throttle servo is on. 3 allow the motor test P2101. Written by "
             + "0x029C5A. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF6ABCL, "p2101_kept_copy_6ABC",
-            "[TRACED] u8: copy of [2560] (follows it in 60% of the runs). Written by 0x029BB4, 0x029C2A, "
-            + "0x029CBA; used only there. Trace sensor_leftovers_trace.txt: \"CONTRACT   Key-on: [2560] := 0 "
-            + "after a complete key-off; [6ABC] := [2560].\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
+        count += labelComment(0xFFFF6ABCL, "p2101_working_copy",
+            "[TRACED] u8: P2101 in working memory. Written by 0x029BB4, 0x029C2A, 0x029CBA. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6AC0L, "plate_at_cutoff_test",
             "[TRACED] f32 plate at the start of the throttle cut-off test. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
@@ -30830,42 +30787,40 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6AE3L, "ten_step_tries_last",
             "[TRACED] u8: Failed tries at the last look. Written by 0x02A1BC. (item 823) Trace: "
             + "snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF6B0AL, "second_chip_wrong_answers_count_count_6B0A",
-            "[TRACED] u8: steps up by 1. Written by 0x02A46C, 0x02A63A; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6B0BL, "second_chip_wrong_answers_count_count_6B0B",
-            "[TRACED] u8: steps up by 1. Written by 0x02A46C, 0x02A63A; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6B0AL, "second_chip_questions_failed",
+            "[TRACED] u8: Questions answered wrong too often. Written by 0x02A46C, 0x02A63A. (item 837) "
+            + "Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6B0BL, "second_chip_questions_passed",
+            "[TRACED] u8: Questions answered right often enough. 19 pass. Written by 0x02A46C, 0x02A63A. "
+            + "(item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6B0CL, "second_chip_count_last",
             "[TRACED] u8: Last count read from the second chip. Written by 0x029EFE. (item 823) Trace: "
             + "snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF6B17L, "p060a_causes_restore_out_copy_6B17",
-            "[TRACED] u8: copy of [2564] (follows it in 60% of the runs). Written by 0x029D68, 0x029EFE; read "
-            + "by 0x029DD6. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6B18L, "p060a_causes_restore_out_copy_6B18",
-            "[TRACED] u8: copy of [2566] (follows it in 60% of the runs). Written by 0x029D68, 0x02A0C0; read "
-            + "by 0x029DD6. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6B19L, "p060a_causes_restore_out_copy_6B19",
-            "[TRACED] u8: copy of [2568] (follows it in 60% of the runs). Written by 0x029D68, 0x02A1BC; read "
-            + "by 0x029DD6. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6B1AL, "p060a_causes_restore_out_copy_6B1A",
-            "[TRACED] u8: copy of [256A] (follows it in 60% of the runs). Written by 0x029D68, 0x02A3D2, "
-            + "0x02A428; read by 0x029DD6. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item "
-            + "444).");
-        count += labelComment(0xFFFF6B1BL, "p060a_causes_restore_out_copy_6B1B",
-            "[TRACED] u8: copy of [256C] (follows it in 60% of the runs). Written by 0x029D68, 0x02A3D2, "
-            + "0x02A428; read by 0x029DD6. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item "
-            + "444).");
-        count += labelComment(0xFFFF6B1CL, "p060a_causes_restore_out_copy_6B1C",
-            "[TRACED] u8: copy of [256E] (follows it in 60% of the runs). Written by 0x029D68, 0x02A46C; read "
-            + "by 0x029DD6. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6B1DL, "p060a_fault_copy_6B1D",
-            "[TRACED] u8: copy of [2570] (follows it in 60% of the runs). Written by 0x029D68, 0x029EC6, "
-            + "0x02A6A0; read by 0x029DD6. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item "
-            + "444).");
-        count += labelComment(0xFFFF6B1EL, "second_chip_pin_copy_6B1E",
-            "[TRACED] u8: copy of [65A2] (follows it in 60% of the runs). Written by 0x02A1BC; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6B17L, "second_chip_counter_fault",
+            "[TRACED] u8: 1 = the counter of the second chip stands still. Written by 0x029D68, 0x029EFE. "
+            + "(item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6B18L, "throttle_cutoff_fault",
+            "[TRACED] u8: 1 = the plate still moves with the throttle motor cut off. Written by 0x029D68, "
+            + "0x02A0C0. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6B19L, "ten_step_test_fault",
+            "[TRACED] u8: 1 = a step of the ten-step test failed. Written by 0x029D68, 0x02A1BC. (item 837) "
+            + "Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6B1AL, "reset_kind_1_fault",
+            "[TRACED] u8: 1 = the last reset was of kind 1. Written by 0x029D68, 0x02A3D2, 0x02A428. (item "
+            + "837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6B1BL, "reset_kind_2_fault",
+            "[TRACED] u8: 1 = the last reset was of kind 2. Written by 0x029D68, 0x02A3D2, 0x02A428. (item "
+            + "837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6B1CL, "second_chip_answer_fault",
+            "[TRACED] u8: 1 = a wrong answer of the second chip. Written by 0x029D68, 0x02A46C. (item 837) "
+            + "Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6B1DL, "p060a_working_copy",
+            "[TRACED] u8: P060A in working memory: 1 = one of the five tests failed. Written by 0x029D68, "
+            + "0x029EC6, 0x02A6A0. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections "
+            + "item 837).");
+        count += labelComment(0xFFFF6B1EL, "cut_off_pin_last_pass",
+            "[TRACED] u8: [65A2] of the last pass. Written by 0x02A1BC. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6B20L, "catalyst_heat_cells",
             "[TRACED] f32 slow catalyst heat estimate (item 249). (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
@@ -30884,9 +30839,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6B34L, "cat_heat_pressure_in",
             "[UNVERIFIED] f32: Manifold pressure while the engine turns over 460 rpm, else 0. Written by "
             + "0x02ACD4. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF6B38L, "catalyst_heat_estimate_table_6B38",
-            "[UNVERIFIED] 32 bit: result of table 0x0AB4E0. Written by 0x02ACD4; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6B38L, "catalyst_heat_addition",
+            "[UNVERIFIED] f32: What the catalyst estimate adds to [6B4C]: a fixed number at low flow, else a "
+            + "table. Written by 0x02ACD4. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt "
+            + "(corrections item 837).");
         count += labelComment(0xFFFF6B3CL, "cat_heat_rise_5s",
             "[UNVERIFIED] f32: Change of [6B4C] over ten passes (5 s). Written by 0x02ACD4. (item 823) Trace: "
             + "snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -30954,9 +30910,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6B84L, "cat_heat_pressure_8_ago",
             "[UNVERIFIED] f32: [6B4C] 8 passes ago (4.1 s). Written by 0x02ACD4. (item 823) Trace: "
             + "snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF6B88L, "catalyst_heat_estimate_work_copy_6B88",
-            "[UNVERIFIED] 32 bit: copy of [6B64] (follows it in 100% of the runs). Written by 0x02ACD4; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6B88L, "catalyst_pressure_7_passes_ago",
+            "[UNVERIFIED] f32: [6B4C], the slow average of manifold pressure, seven passes ago. Written by "
+            + "0x02ACD4. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6B8CL, "cat_heat_pressure_1_ago",
             "[UNVERIFIED] f32: [6B4C] 1 pass ago (0.5 s). Written by 0x02ACD4. (item 823) Trace: "
             + "snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -31023,9 +30979,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6BD0L, "p050a_low_rpm_sum",
             "[TRACED] f32 sum of rpm under the idle target in the cold start idle check. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
-        count += labelComment(0xFFFF6BD4L, "p050a_counter_clear_6BD4",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x02B940; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6BD4L, "cold_idle_low_ms",
+            "[UNVERIFIED] f32: The same in ms. Written by 0x02B940. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6BD8L, "p050a_idle_low_ms",
             "[UNVERIFIED] f32: The same in ms. Written by 0x02B940. (item 823) Trace: "
             + "snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -31115,9 +31071,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6C10L, "p050a_idle_right_passes",
             "[UNVERIFIED] f32: Passes the cold idle was right. Written by 0x02B940. (item 823) Trace: "
             + "snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF6C14L, "p050a_counter_clear_6C14",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x02B940; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6C14L, "cold_idle_low_passes",
+            "[UNVERIFIED] u16: Passes of the cold idle check with no cold-start retard and low rpm. Written by "
+            + "0x02B940. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6C18L, "p050a_idle_low_passes",
             "[UNVERIFIED] f32: Passes the cold idle was too far under its target. Over 156 fail the check. "
             + "Written by 0x02B940. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -31130,14 +31086,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6C24L, "cold_start_condition_last",
             "[TRACED] u8: Last cold start answer [6BE4]. Held from 30 s after the start on. Written by "
             + "0x02B2D0. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF6C25L, "neutral_switch_copy_6C25",
-            "[TRACED] u8: copy of [65C0] (follows it in 60% of the runs). Written by 0x02B334; used only "
-            + "there. Trace timing_monitor_group_trace.txt: \"[62F8] < 0.36999997 (0x0C5634); [6BFC] while byte "
-            + "[65C0] == [6C25] (then [6C25] = [65C0]).\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
-        count += labelComment(0xFFFF6C26L, "p050e_counter_flag_6C26",
-            "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x02B7C0; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6C25L, "neutral_last_pass_cold_checks",
+            "[TRACED] u8: [65C0] of the last pass. Written by 0x02B334. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF6C26L, "p050e_done_last_pass",
+            "[TRACED] u8: [6BE8] of the last pass. Written by 0x02B7C0. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6C27L, "p050e_too_little_heat_last",
             "[TRACED] u8: Last [6BE9]: 1 = failed; stays for the drive. Written by 0x02B7C0. (item 823) "
             + "Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -31151,15 +31105,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6C2AL, "p050a_check_done_last",
             "[TRACED] u8: Last [6BEA]. Written by 0x02B940. (item 823) Trace: snapshot_saves_cells_trace.txt "
             + "(corrections item 823).");
-        count += labelComment(0xFFFF6C2BL, "p050a_counter_flag_6C2B",
-            "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x02B940; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6C2BL, "p050a_failed_last_pass",
+            "[TRACED] u8: [6BEB] of the last pass. Written by 0x02B940. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6C2CL, "p050b_check_done_last",
             "[TRACED] u8: Last [6BED]. Written by 0x02BB10. (item 823) Trace: snapshot_saves_cells_trace.txt "
             + "(corrections item 823).");
-        count += labelComment(0xFFFF6C2DL, "timing_vs_reference_monitor_flag_6C2D",
-            "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x02BB10; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6C2DL, "p050b_failed_last_pass",
+            "[TRACED] u8: [6BEC] of the last pass. Written by 0x02BB10. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6C2EL, "p050b_state_last",
             "[TRACED] u8: Last answer for P050B. Written by 0x02BC6E. (item 823) Trace: "
             + "snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -31185,9 +31139,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6C42L, "second_chip_quiet_looks",
             "[UNVERIFIED] u16: Looks that line was quiet. The 251st passes the test. Written by 0x02BEF6, "
             + "0x02BF54. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF6C44L, "p0606_count_enable_timer_6C44",
-            "[TRACED] u8: steps down by 1. Written by 0x02BE78, 0x02BF00; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6C44L, "second_chip_restart_calls_left",
+            "[TRACED] u8: Calls left after a restart command of the second chip. Written by 0x02BE78, "
+            + "0x02BF00. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6C45L, "p0606_counting_on",
             "[UNVERIFIED] u8: 1 = P0606 may be counted: motor on, 3 calls after the last restart command, not in "
             + "key-off steps 425 to 445. Written by 0x02BF00. (item 808) Trace: fault_memory_cells_trace.txt "
@@ -31195,10 +31149,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6C46L, "second_chip_pin_passed",
             "[TRACED] u8: 1 = the pin was quiet for 251 looks. Written by 0x02BEF6, 0x02BF54. (item 808) "
             + "Trace: fault_memory_cells_trace.txt (corrections item 808).");
-        count += labelComment(0xFFFF6C47L, "second_chip_fault_store_out_copy_6C47",
-            "[TRACED] u8: copy of [307C] (follows it in 60% of the runs). Written by 0x02BE78, 0x02BEF6, "
-            + "0x02BF54; read by 0x02BE9C. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item "
-            + "444).");
+        count += labelComment(0xFFFF6C47L, "p0606_working_copy",
+            "[TRACED] u8: P0606 in working memory. Written by 0x02BE78, 0x02BEF6, 0x02BF54. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6C48L, "eeprom_owner_token_in_02EB02",
             "[TRACED] In 0x02EB02 / 0x02E968: 0 = free, 0xEE written by 0x02EB02 on ready non-aborting "
             + "passes, 0 at finish. Other sentinels belong to other clients (not established). Trace: "
@@ -31227,9 +31180,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6C52L, "self_test_word_written",
             "[UNVERIFIED] u16: Word written to chip word 127: the two fault numbers, or 0 to clear them. Written "
             + "by 0x02C116. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF6C54L, "bit_off_sequence_state_copy_6C54",
-            "[UNVERIFIED] u8: copy of [8E98] (follows it in 60% of the runs). Written by 0x02C0BC; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6C54L, "key_state_last_pass_memory",
+            "[UNVERIFIED] u8: [8E98] of the last pass. Written by 0x02C0BC. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF6C55L, "self_test_word_clear",
             "[UNVERIFIED] u8: 0xA5 = write 0 instead of the fault numbers. Written by 0x02C078, 0x02C0BC, "
             + "0x02C116. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -31291,12 +31244,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF71EBL, "chip_words_since_kick",
             "[TRACED] u8: Words read from the chip at the start since 0x0118AC last ran. Every 100 it runs. "
             + "Written by 0x02C37C. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF71ECL, "misfire_neutral_once_b_flag_71EC",
-            "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x02D33C; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF71EDL, "misfire_neutral_once_a_flag_71ED",
-            "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x02D31E; read by 0x02D33C. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF71ECL, "misfire_learning_checked",
+            "[TRACED] u8: 1 = the saved misfire learning was checked since power-on. Written by 0x02D33C. "
+            + "(item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF71EDL, "misfire_learning_reset_new_vin",
+            "[TRACED] u8: 1 = the misfire learning was set back because a new VIN came. Written by 0x02D31E. "
+            + "(item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF71EEL, "misfire_tables_restart",
             "[TRACED] u8: 1 = at key-off [36F4] is 0xFF and [36BE] is not 0xAA55: the misfire tables are "
             + "built new before they are saved. Written by 0x02C270. (item 808) Trace: "
@@ -31326,10 +31279,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF71F6L, "misfire_save_stopped_low_volts",
             "[TRACED] u8: 1 = given up with the battery under 6 V. Written by 0x02C47C, 0x02C7C0, 0x02CDCA "
             + "and 2 more. (item 808) Trace: fault_memory_cells_trace.txt (corrections item 808).");
-        count += labelComment(0xFFFF71F7L, "misfire_save_failed_copy_71F7",
-            "[TRACED] u8: copy of [313C] (follows it in 60% of the runs). Written by 0x02C210, 0x02C270, "
-            + "0x02D128; used only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item "
-            + "444).");
+        count += labelComment(0xFFFF71F7L, "misfire_save_failed_last",
+            "[TRACED] u8: 1 = the last save of the misfire learning failed. Written by 0x02C210, 0x02C270, "
+            + "0x02D128. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF71F8L, "misfire_save_step1_done",
             "[TRACED] u8: 1 = the chip is compared with the tables, or given up. Written by 0x02C47C. (item "
             + "808) Trace: fault_memory_cells_trace.txt (corrections item 808).");
@@ -31337,9 +31289,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = the memory chip was still writing at this look. 7 such looks end the step. "
             + "Written by 0x02C47C, 0x02C7C0, 0x02CDCA and 1 more. (item 808) Trace: "
             + "fault_memory_cells_trace.txt (corrections item 808).");
-        count += labelComment(0xFFFF71FCL, "bit_off_sequence_state_copy_71FC",
-            "[TRACED] u8: copy of [8E98] (follows it in 60% of the runs). Written by 0x02D554; used only "
-            + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF71FCL, "key_state_last_pass_distance",
+            "[TRACED] u8: [8E98] of the last pass. Written by 0x02D554. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF71FDL, "odometer_save_begun",
             "[UNVERIFIED] u8: 1 = saving the distance count at key-off has begun. Written by 0x02D554. (item 823) "
             + "Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -31349,15 +31301,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF71FFL, "odometer_save_done",
             "[UNVERIFIED] u8: 1 = all copies are written, or given up. Written by 0x02D554. (item 823) Trace: "
             + "snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF7200L, "odometer_save_at_key_off_flag_7200",
-            "[UNVERIFIED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x02D554; used only there. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF7200L, "distance_save_done_told",
+            "[UNVERIFIED] u8: 1 = key-off was told that the distance save is over. Written by 0x02D554. (item "
+            + "837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF7201L, "odometer_save_busy_looks",
             "[UNVERIFIED] u8: Looks the chip was busy. 254 give up. Written by 0x02D554. (item 823) Trace: "
             + "snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF7202L, "odometer_save_at_key_off_count_7202",
-            "[UNVERIFIED] u8: steps up by 1. Written by 0x02D554; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF7202L, "distance_save_looks",
+            "[UNVERIFIED] u8: Looks at the memory chip during the distance save. Written by 0x02D554. (item 837) "
+            + "Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF7204L, "permanent_codes_copy1",
             "[TRACED] 4 x u16 fault code, sum, inverted sum; mirror of chip words 54..59. (item 293) Trace: "
             + "permanent_codes_trace.txt (corrections item 293).");
@@ -31428,13 +31380,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7230L, "permanent_save_check_due",
             "[TRACED] u8: 1 = the last write is still to be read back. Written by 0x02DC7E. (item 823) Trace: "
             + "snapshot_saves_cells_trace.txt (corrections item 823).");
-        count += labelComment(0xFFFF7231L, "setpair_3150_0_out_copy_7231",
-            "[TRACED] u8: copy of [3150] (follows it in 60% of the runs). Written by 0x02D77A, 0x02D7BC, "
-            + "0x02DF98; used only there. Trace permanent_codes_trace.txt: \"CONTRACT   [3150] := 0 (guarded), "
-            + "[7231] := 0.\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF7232L, "bit_off_sequence_state_copy_7232",
-            "[UNVERIFIED] u8: copy of [8E98] (follows it in 60% of the runs). Written by 0x02D7BC, 0x02D9B8; used "
-            + "only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF7231L, "permanent_codes_save_failed_last",
+            "[TRACED] u8: 1 = the last save of the permanent codes failed. Written by 0x02D77A, 0x02D7BC, "
+            + "0x02DF98. (item 837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
+        count += labelComment(0xFFFF7232L, "key_state_last_pass_permanent",
+            "[UNVERIFIED] u8: [8E98] of the last pass. Written by 0x02D7BC, 0x02D9B8. (item 837) Trace: "
+            + "sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
         count += labelComment(0xFFFF7233L, "permanent_save_chip_busy",
             "[TRACED] u8: 1 = the memory chip was still writing at this look. Written by 0x02DAF4, 0x02DC7E. "
             + "(item 808) Trace: fault_memory_cells_trace.txt (corrections item 808).");
