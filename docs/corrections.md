@@ -17508,3 +17508,15 @@ Trace: `disassembly/analysis/deep_knock_steps_trace.txt`. Checks: `scripts/trace
 * **Coolant under 165 °F:** 4 of 13 against 3 of 112. Few events.
 * **No table is named.** Load, load rise and cam do not differ from single steps.
 * **Open:** knock or noise. KnkSig, KnkThr and KnkCnt1..4 of `logs/logcfg.txt` tell them apart (item 1209).
+
+---
+
+## 1302. The lower idle trim with the air conditioning on comes mostly from the tune's airflow curve: idle moves from 1.26 to 1.39 V, where the curve stands 5.4 % over stock in place of 1.2 % — **CAR LOGS AND BINS; SETTLES most of the open point of items 1263 and 1268; ANSWERS plan row 1302; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/idle_airflow_bump_trace.txt`. Checks: `scripts/trace/idle_airflow_bump.py`.
+
+* **Size:** 7 logs with both states show −6.8 %, the curve asks for −5.7 %. About 1 point is left.
+* **Checked away from idle:** in 342 stretches of slow driving the trim dips where the curve stands high (slope −0.62, 21 % explained; 3 % or nothing with the curve moved by 0.08 V).
+* **The humps of "MAF Sensor Scaling":** +8 % over stock at 1.36 V, +16 % at 1.48 V, +11 % at 1.59 V. The same in 20.18a to 20.19g.
+* **Rests on** the stock curve having the right shape here. A cubic through the tune's own curve finds the humps while driving but not the idle step (−0.8 %).
+* **For the tune:** smoothing 1.2 to 1.8 V is a candidate edit, not worked out.
