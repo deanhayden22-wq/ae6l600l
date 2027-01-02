@@ -21063,7 +21063,7 @@ Trace: `disassembly/analysis/every_two_byte_cell_trace.txt`. Checks: `scripts/tr
 * **22 of 892 act:** seven sensor counts, seven cells of the fuel cuts, six timers, two boost fault counters. All were known.
 * **Worth a log when an injector seems to be missing:** u16 `0xFFFF7D80` (0 = all four run) and `0xFFFF7D08` (255 = no torque cut).
 * **Six labels completed** that said only who writes the cell.
-* **Not covered:** counters that need more than 0.4 s, or act only in a start.
+* **Not covered:** counters that need more than 0.4 s, or act only in a start. **Done since: none was missed (item 1775).**
 
 ---
 
@@ -21659,5 +21659,17 @@ Trace: `disassembly/analysis/second_read_knock_cam_coil_trace.txt`. Checks: `scr
 * **What to look for:** compare KnkThr for each KnkCyl at like rpm. **40 counts or more** over its own usual value means loud all the time. 15 is too close to ordinary movement (inferred).
 * **Holds:** lasting knock is flagged for half a second at most; the slow-cam watch; the coil that stays on for up to 100 ms.
 * The three items stand on other branches. Keep this correction when they are joined.
+* Another reader found a different point at the same time, on the slow cam (item 1786, branch `three-findings-read-again-2027-01-02`). The two do not clash.
 
 Needs the next log: `KnkThr`, `KnkSig`, `KnkCyl` (`logs/logcfg.txt` has them).
+
+---
+
+## 1775. No slow two-byte counter was missed: 14 more cells act after more than 0.4 s or only in a start, all already traced — **CLOSES the open part of item 1125; EMULATION; ANSWERS plan row 1826; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/slow_counters_trace.txt`. Checks: `scripts/trace/slow_counters.py`.
+
+* **All 892 two-byte cells** were held for 5 s, run out and standing still, in six states and after a fuel cut.
+* **While driving or at idle** only four more act: the tumble valve fault time `[90B6]`, two cells of the throttle safety, and the small after-start fuel term `[7A1C]`.
+* **In a start** the known ones: stumble score, after-start fuel and air, a timing wait.
+* Nothing in the tune moves, and nothing needs a log.
