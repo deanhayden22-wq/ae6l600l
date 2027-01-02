@@ -16556,3 +16556,18 @@ Trace: `disassembly/analysis/log_list_widths_trace.txt`. Emulation: `scripts/tra
 - **Pages and CLAUDE.md:** about 120 cells named with a type, none wrong. Older items in this file were not compared.
 - **Not covered:** six entries whose cell has no store the search knows, and the scaling of a channel. A right width with a wrong scaling still shows a wrong number.
 - **Lever:** none.
+
+---
+
+## 891. The one-page result has a section for items 800 to 888: eleven lines, no edit proposed (row 691)
+
+Trace: `disassembly/analysis/findings_of_items_800_on_trace.txt`. Emulation: `scripts/trace/emu_findings_of_items_800_on.py` (3 checks, all PASS).
+
+**New section in `docs/findings-for-the-tune.md`.** Eleven lines. None proposes an edit.
+
+- **For boost:** late boost at full pedal sits at the duty limit (835).
+- **For torque:** 350 in 4th and 5th gear is the only limit that holds (833).
+- **For the throttle:** at a steady warm pedal only one table moves it (834).
+- **For checks:** one parked read, one free cylinder check, and the three new pages.
+- **Each line was compared** with the item it quotes, and Limit A was read again in stock, 20.19c and 20.19e.
+- **Lever:** the ones named there were known before.

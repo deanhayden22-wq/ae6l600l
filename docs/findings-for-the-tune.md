@@ -79,6 +79,22 @@ is 14 % at idle and 1.3 % at full pedal: trims that are off only at idle mean de
 
 What to log next, with ready channel groups: `car-log-list.md` (443).
 
+## From the label work (items 800 to 888)
+
+Nothing here asks for an edit. It says where to look, and what not to look at.
+
+* **Late boost at full pedal is the duty limit, not the target.** In 100 of 117 rows more than 2 psi under target, duty sat at "Max Wastegate Duty" (835). Whether more duty would help, the logs cannot say.
+* **350 in 4th and 5th is the only torque limit that holds** ("Requested Torque Limit A"); in 1st to 3rd the Sport map itself is the limit (833).
+* **At a steady warm pedal only "Idle Airflow Min Target Decel Adder" moves the throttle**, and only when rpm changes (834).
+* **A stab from a closed pedal opens about a tenth of a second slower** than one from part throttle. Gear numbers `0x0D63C4` on; little to win (819).
+* **Another unit can take power away only with network frame 0x501**: log byte `0xFFFF5FB5` (844).
+* **The A/C compressor is off from 5800 rpm** until 5500, so it does not disturb the top of a pull (801).
+* **One bad pedal sensor limits the pedal to 15 percent** (802).
+* **Read once, parked:** float `0xFFFF3204` must be 0. Anything else takes that many degrees off at every open pedal (842).
+* **Free cylinder check in any log:** u16 `0xFFFF9FBE`, `0xFFFF9FC0`, `0xFFFF9FC2`, `0xFFFF9FC4` count misfires of cylinders 1 to 4. One well above the others points to its plug, coil or injector (813).
+* **34 trouble codes that stock has on are off in the tune.** They only hide the code; they change no fuel, timing or boost (850).
+* **New pages:** by symptom, `which-byte-says-why.md` (885); tables with one value, `flat-tables.md` (886); conditions that can never change, `checks-switched-off.md` (888).
+
 ## If something goes wrong on the car
 
 | Sign | First thing to know |
