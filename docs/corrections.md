@@ -16528,3 +16528,17 @@ Trace: `disassembly/analysis/checks_switched_off_trace.txt`. Emulation: `scripts
 - **For the tune:** these conditions cannot be the reason for something in a log. Examples: the speed limits of the cold-start timing (510 km/h), the load and speed limits of the high-load check (4.9 and 300), the coolant limit of the throttle zero correction (200 C).
 - **Assumed:** the widest range a reading can have, such as rpm to 8000, load to 4 and speed to 255 km/h.
 - **Lever:** none proposed. Each could be switched on by its number, but what would follow was not studied.
+
+---
+
+## 889. 159 RAM labels gave the wrong type, most of them from item 810 to 813; they are corrected, and one label was about another thing (row 689)
+
+Trace: `disassembly/analysis/ram_label_types_trace.txt`. Emulation: `scripts/trace/emu_ram_label_types.py` (3 checks, all PASS).
+
+**New map: `disassembly/maps/ram_cell_forms.json`**, made by `scripts/trace/ram_forms.py`: the form of 10,919 RAM cells, 10,359 of them from stores seen while the routines ran.
+
+- **Corrects items 810 to 813 and 824:** 103 kept cells were called "u32 pair". They are a 16-bit value with its inverse behind it: log them as 16 bit. The values and limits in those items stand.
+- **Corrects item 856:** `0xFFFF7F64` was "closed-throttle base timing, f32". It is a byte: 1 from under 600 rpm until over 700 rpm, and it switches the low-idle timing map on. New name `low_idle_timing_map_on`. `0xFFFF446A` and `0xFFFF78A9` are bytes too, not floats.
+- **The words now mean:** "u8 pair" and "u16 pair" are a value with its inverse behind it. Read only the first half.
+- **Left as they are:** a few cells that are cleared as one word with a neighbour, or written byte by byte.
+- **Lever:** none. A log that used a wrong type would have shown nonsense, not a small error.

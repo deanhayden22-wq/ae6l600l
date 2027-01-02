@@ -1,0 +1,178 @@
+====================================================================================================================
+Item 889 (plan row 689). Does the type word of a RAM label fit the stores?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 81 row 689, corrections item 889)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : every routine run on random states, every store looked at;
+                 scripts/trace/emu_ram_label_types.py (all PASS); fn_dump listings.
+Builds on      : items 810 to 813, 816, 856 and 881
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+Every routine was run and every store looked at, which gives the form of 10,919 RAM cells: byte, 16 bit, float, or a value kept with its inverse. 159 labels said something else and are corrected. Most said "u32 pair" for a 16-bit value with its inverse. One label was wrong in substance: 0xFFFF7F64 is not a timing value but a byte that switches the low-idle timing map on.
+
+====================================================================================================================
+THE 159 CORRECTED LABELS: OLD TYPE -> TYPE OF THE STORES
+====================================================================================================================
+  0xFFFF2000: u16 -> u8 pair
+  0xFFFF223C: u32 -> u16 pair
+  0xFFFF36BA: u16 -> u8 pair
+  0xFFFF36BC: u16 -> u8 pair
+  0xFFFF78A9: f32 -> u8
+  0xFFFF8EDC: u8 -> u8 pair
+  0xFFFF446A: f32 -> u8
+  0xFFFF36F4: u8 -> u8 pair
+  0xFFFF225C: u8 -> u8 pair
+  0xFFFF3158: u16 pair, value byte -> u8 pair
+  0xFFFF3200: u16 pair, value byte -> u8 pair
+  0xFFFF3202: u16 pair, value byte -> u8 pair
+  0xFFFF2504: u16 pair, value byte -> u8 pair
+  0xFFFF2330: Byte -> u8 pair
+  0xFFFF233C: Byte -> u8 pair
+  0xFFFF35D8: u16 pair -> u8 pair
+  0xFFFF35D4: u16 pair -> u8 pair
+  0xFFFF3CA0: u8 -> u8 pair
+  0xFFFF7D08: u16 -> u8 pair
+  0xFFFF7F64: f32, closed_throttle_base_timing -> u8, low_idle_timing_map_on
+  0xFFFF399E: u16 -> u8 pair
+  0xFFFF7248: f32 -> u16
+  0xFFFF20B8: u16 -> u8 pair
+  0xFFFF5DBE: u16 -> u8 pair
+  0xFFFF5F4C: u16 -> u8 pair
+  0xFFFF6C14: u16 -> f32
+  0xFFFF2358: u32 pair -> u16 pair
+  0xFFFF235C: u32 pair -> u16 pair
+  0xFFFF2360: u32 pair -> u16 pair
+  0xFFFF2364: u32 pair -> u16 pair
+  0xFFFF2370: u32 pair -> u16 pair
+  0xFFFF2374: u32 pair -> u16 pair
+  0xFFFF2378: u32 pair -> u16 pair
+  0xFFFF237C: u32 pair -> u16 pair
+  0xFFFF238C: u32 pair -> u16 pair
+  0xFFFF2390: u32 pair -> u16 pair
+  0xFFFF2394: u32 pair -> u16 pair
+  0xFFFF239C: u32 pair -> u16 pair
+  0xFFFF23A0: u32 pair -> u16 pair
+  0xFFFF23A4: u32 pair -> u16 pair
+  0xFFFF23A8: u32 pair -> u16 pair
+  0xFFFF23AC: u32 pair -> u16 pair
+  0xFFFF23B0: u32 pair -> u16 pair
+  0xFFFF23B4: u32 pair -> u16 pair
+  0xFFFF23B8: u32 pair -> u16 pair
+  0xFFFF23BC: u32 pair -> u16 pair
+  0xFFFF23C0: u32 pair -> u16 pair
+  0xFFFF23C4: u32 pair -> u16 pair
+  0xFFFF23C8: u32 pair -> u16 pair
+  0xFFFF23CC: u32 pair -> u16 pair
+  0xFFFF23D0: u32 pair -> u16 pair
+  0xFFFF23D4: u32 pair -> u16 pair
+  0xFFFF23D8: u32 pair -> u16 pair
+  0xFFFF23DC: u32 pair -> u16 pair
+  0xFFFF23E0: u32 pair -> u16 pair
+  0xFFFF23E4: u32 pair -> u16 pair
+  0xFFFF23E8: u32 pair -> u16 pair
+  0xFFFF23EC: u32 pair -> u16 pair
+  0xFFFF23F0: u32 pair -> u16 pair
+  0xFFFF23F4: u32 pair -> u16 pair
+  0xFFFF23F8: u32 pair -> u16 pair
+  0xFFFF23FC: u32 pair -> u16 pair
+  0xFFFF2400: u32 pair -> u16 pair
+  0xFFFF2404: u32 pair -> u16 pair
+  0xFFFF2408: u32 pair -> u16 pair
+  0xFFFF240C: u32 pair -> u16 pair
+  0xFFFF2410: u32 pair -> u16 pair
+  0xFFFF2414: u32 pair -> u16 pair
+  0xFFFF2418: u32 pair -> u16 pair
+  0xFFFF241C: u32 pair -> u16 pair
+  0xFFFF2420: u32 pair -> u16 pair
+  0xFFFF2424: u32 pair -> u16 pair
+  0xFFFF2428: u32 pair -> u16 pair
+  0xFFFF242C: u32 pair -> u16 pair
+  0xFFFF2430: u32 pair -> u16 pair
+  0xFFFF2434: u32 pair -> u16 pair
+  0xFFFF2438: u32 pair -> u16 pair
+  0xFFFF243C: u32 pair -> u16 pair
+  0xFFFF2440: u32 pair -> u16 pair
+  0xFFFF2444: u32 pair -> u16 pair
+  0xFFFF2474: u32 pair -> u16 pair
+  0xFFFF2478: u32 pair -> u16 pair
+  0xFFFF2480: u32 pair -> u16 pair
+  0xFFFF2484: u32 pair -> u16 pair
+  0xFFFF2488: u32 pair -> u16 pair
+  0xFFFF248C: u32 pair -> u16 pair
+  0xFFFF24AC: u32 pair -> u16 pair
+  0xFFFF24B0: u32 pair -> u16 pair
+  0xFFFF24B4: u32 pair -> u16 pair
+  0xFFFF24B8: u32 pair -> u16 pair
+  0xFFFF24BC: u32 pair -> u16 pair
+  0xFFFF24C0: u32 pair -> u16 pair
+  0xFFFF24C4: u32 pair -> u16 pair
+  0xFFFF24C8: u32 pair -> u16 pair
+  0xFFFF24CC: u32 pair -> u16 pair
+  0xFFFF24D0: u32 pair -> u16 pair
+  0xFFFF24D4: u32 pair -> u16 pair
+  0xFFFF24F4: u16 pair -> u8 pair
+  0xFFFF2500: u16 pair -> u8 pair
+  0xFFFF3440: u16 -> u8 pair
+  0xFFFF346C: u32 -> u16 pair
+  0xFFFF8D44: u32 -> u16 pair
+  0xFFFF8D48: u32 -> u16 pair
+  0xFFFF2512: u16 pair -> u8 pair
+  0xFFFF2514: u16 pair -> u8 pair
+  0xFFFF2516: u16 pair -> u8 pair
+  0xFFFF2518: u16 pair -> u8 pair
+  0xFFFF251A: u16 pair -> u8 pair
+  0xFFFF257C: u32 pair -> u16 pair
+  0xFFFF2580: u32 pair -> u16 pair
+  0xFFFF2584: u32 pair -> u16 pair
+  0xFFFF2588: u32 pair -> u16 pair
+  0xFFFF2590: u32 pair -> u16 pair
+  0xFFFF2594: u32 pair -> u16 pair
+  0xFFFF2D8C: u32 pair -> u16 pair
+  0xFFFF2D90: u32 pair -> u16 pair
+  0xFFFF2D94: u32 pair -> u16 pair
+  0xFFFF2D98: u32 pair -> u16 pair
+  0xFFFF2D9C: u32 pair -> u16 pair
+  0xFFFF2DA0: u32 pair -> u16 pair
+  0xFFFF2DA4: u32 pair -> u16 pair
+  0xFFFF2DA8: u32 pair -> u16 pair
+  0xFFFF2DAC: u32 pair -> u16 pair
+  0xFFFF2DB0: u32 pair -> u16 pair
+  0xFFFF2DB4: u32 pair -> u16 pair
+  0xFFFF2DB8: u32 pair -> u16 pair
+  0xFFFF2DBC: u32 pair -> u16 pair
+  0xFFFF2DC0: u32 pair -> u16 pair
+  0xFFFF2DC4: u32 pair -> u16 pair
+  0xFFFF2DC8: u32 pair -> u16 pair
+  0xFFFF2DCC: u32 pair -> u16 pair
+  0xFFFF2DD0: u32 pair -> u16 pair
+  0xFFFF2DD4: u32 pair -> u16 pair
+  0xFFFF2E40: u32 pair -> u16 pair
+  0xFFFF2E44: u32 pair -> u16 pair
+  0xFFFF2E4C: u32 pair -> u16 pair
+  0xFFFF2E50: u32 pair -> u16 pair
+  0xFFFF2E54: u32 pair -> u16 pair
+  0xFFFF2E58: u32 pair -> u16 pair
+  0xFFFF2E5C: u32 pair -> u16 pair
+  0xFFFF406A: u16 -> u8 pair
+  0xFFFF4090: u16 -> u8 pair
+  0xFFFF4092: u16 -> u8 pair
+  0xFFFF40A4: u8 -> u8 pair
+  0xFFFF40A6: u8 -> u8 pair
+  0xFFFFA5BC: u32 -> u16 pair
+  0xFFFF315E: u16 -> u8 pair
+  0xFFFF3160: u16 -> u8 pair
+  0xFFFF3168: u16 -> u8 pair
+  0xFFFF31DC: u16 -> u8 pair
+  0xFFFF402C: u16 -> u8 pair
+  0xFFFF404A: u16 -> u8 pair
+  0xFFFF404E: u16 -> u8 pair
+  0xFFFF7D42: u16 -> u8 pair
+  0xFFFF7D0A: u16 -> u8 pair
+  0xFFFF7D3E: u16 -> u8 pair
+  0xFFFF7FDA: u16 -> u8 pair
+  0xFFFF2C00: u16 -> u8 pair
+  0xFFFF2C9C: u16 -> u8 pair
