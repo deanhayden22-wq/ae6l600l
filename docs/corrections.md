@@ -15491,3 +15491,17 @@ Trace: `disassembly/analysis/air_valve_range_cells_trace.txt`. Emulation: `scrip
 * **Corrected names:** `[A698]` battery volts, `[A660]` a limit, `[A739]` = 1 good.
 
 No lever. No fuel, boost or timing table reads these cells. If a throttle fault came and went, the five kept bytes name the sensor.
+
+---
+
+## 816. 173 cells of the leak test, wake timer test and scan-tool values have a meaning now; the scan-tool id of each value is proven from the ROM table — **ANSWERS plan row 616; ADDS to items 306, 355, 366, 371; CORRECTS a name of item 423; REPLACES names of item 447; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/leak_scan_cells_trace.txt`. Emulation: `scripts/trace/emu_leak_scan_cells.py` (73 checks, all PASS).
+
+* **Scan-tool values:** the table at `0x09B99C` names the cell for each scan-tool id, so cells `[AF71]`..`[AFA3]` are now named from the ROM's own table. Two differ from what an app calls them: "outside air" (id 46) is the coldest of coolant and intake air since the start, and manifold pressure (id 0B) stops at 255 kPa.
+* **Tank leak test:** the last parked run is kept as ten values with limits. An OBD app with "Mode 06" shows them as tests C1 to CA.
+* **Shop-tool leak test:** its large leak check cannot fail in this ROM, because its limit is 1500 mmHg.
+* **Wake timer P2610:** four checks with failure counts `[3604]` `[3608]` `[360C]` `[3610]`.
+* **Corrected name:** `[34EC]` is a result, not a copy.
+
+No lever. No fuel, boost or timing table reads these cells. If a leak code comes up, Mode 06 tests C4, C8 and CA show how close the pump and tank pressures are to their limits.
