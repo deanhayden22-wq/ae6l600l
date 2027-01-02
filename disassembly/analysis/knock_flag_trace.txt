@@ -1,0 +1,65 @@
+====================================================================================================================
+WHAT DOES THE KNOCK FLAG SHOW THAT FBKC DOES NOT?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 93 row 1200, corrections item 1200)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The logged KNOCK_FLAG in 45 hours over 1000 rpm, against the FBKC steps, and in the first half second of 6,467 pedal presses, where FBKC takes no step (items 122, 994). If the flag there were knock it should grow with load and shrink where the ECU pulls timing.
+Builds on      : items 148, 224, 609, 990, 994
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1200): is there knock in the blind half second after a press, or is it noise?
+
+THE FLAG IS THERE OFTEN, BUT IT DOES NOT BEHAVE LIKE KNOCK.
+  1. HOW OFTEN: 10 % of presses have a flag in the first half second, some 30 times the rate of steady driving at the same rpm and load. Most come 0.2 to 0.4 s after the press.
+  2. NOT LIKE KNOCK: with more load it gets rarer (13 % at load 0.4 to 0.6, 5 % over 1.1). The middle load at a flag is 0.37. Where the ECU pulled 8 degrees and more of timing it is as frequent (12 %) as where it pulled none (10 %). Over 3500 rpm it is nearly gone (0.8 %).
+  3. WHAT GOES WITH IT: the injectors were off just before: 14 to 15 % against 7 to 8 % at the same load (0.4 to 1.1). The baseline the flag is measured against follows the signal down while nothing burns (item 148), so the first firings stand out. This cause is inferred.
+  4. IN ALL DRIVING: under load 0.8 none of 1,728 flags came with an FBKC step, at 1.0 to 1.25 61 of 107 did. The flag without a step at light load means nothing.
+  5. OF 426 FBKC steps 145 had the flag in the log within 0.2 s before. The flag lasts one firing and the log sees only part of them.
+
+SO: no sign of knock in the blind half second, and half the tip-in timing pull (item 990) has nothing against it from this side either. A count of flags at presses is no measure for 20.19g; FBKC steps after 0.5 s are.
+OBSERVED: logs. NOT EXCLUDED: a few real knocks hidden among the noise. Logging 0xFFFF8138 (signal) and 0xFFFF8154 (threshold) through some presses would show which.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/knock_flag.py)
+====================================================================================================================
+    G1 PASS 45 hours over 1000 rpm; flag events a minute by load: 0 to 0.4 0.95 (932), 0.4 to 0.6 0.96 (500), 0.6 to 0.8 0.69 (296), 0.8 to 1 0.42 (189), 1 to 1.25 0.44 (107), 1.25 to 1.5 0.34 (22), 1.5 to 2 0.29 (7), 2 to 4 0.24 (3)
+    G2 PASS 426 FBKC steps, 145 with the flag on in the 0.2 s before; flag events with a step within 0.2 s by load: 0 to 0.4 0 of 932, 0.4 to 0.6 0 of 500, 0.6 to 0.8 0 of 296, 0.8 to 1 15 of 189, 1 to 1.25 61 of 107, 1.25 to 1.5 7 of 22, 1.5 to 2 3 of 7, 2 to 4 2 of 3
+    G3   load under 0.6: blind half second 747 events, 23.6 at the rate of steady driving (4172 s); 0.5 to 1.5 s after the press 129, 36.9 (5140 s)
+    G3   load 0.6 to 1.0: blind half second 139 events, 2.9 at the rate of steady driving (567 s); 0.5 to 1.5 s after the press 84, 14.7 (2867 s)
+    G3   load 1.0 and more: blind half second 51 events, 1.6 at the rate of steady driving (434 s); 0.5 to 1.5 s after the press 28, 4.0 (1330 s)
+    G4 PASS load at the 955 flags of the blind half second: middle 0.37, over 1.0 58
+    G5   rows with the flag on per event: 1.4
+    G6 PASS 6467 presses held half a second, with a flag in it: 672 of 6467 (10.4%); by time 0.00 s 11, 0.08 s 30, 0.16 s 113, 0.24 s 178, 0.32 s 161, 0.40 s 110, 0.48 s 69
+           standing or under 3 mph: 12 of 365 (3.3%)
+           moving, injectors were off just before: 572 of 4722 (12.1%)
+           moving, injectors were on: 82 of 1172 (7.0%)
+           moving, timing pulled by 8 and more: 378 of 3115 (12.1%)
+           moving, pulled by 3 to 8: 36 of 463 (7.8%)
+           moving, not pulled: 240 of 2316 (10.4%)
+           by load reached 0 to 0.4: 105 of 997 (10.5%)
+           by load reached 0.4 to 0.6: 262 of 1984 (13.2%)
+           by load reached 0.6 to 0.8: 135 of 1121 (12.0%)
+           by load reached 0.8 to 1.1: 98 of 780 (12.6%)
+           by load reached 1.1 to 3: 54 of 1006 (5.4%)
+           by rpm 1000: 15 of 194 (7.7%)
+           by rpm 1500: 82 of 632 (13.0%)
+           by rpm 2000: 202 of 1410 (14.3%)
+           by rpm 2500: 268 of 2050 (13.1%)
+           by rpm 3000: 85 of 1256 (6.8%)
+           by rpm 3500: 2 of 258 (0.8%)
+           by gear, rpm per mph 37 to 42: 351 of 2480 (14.2%)
+           by gear, rpm per mph 58 to 66: 141 of 1387 (10.2%)
+           by gear, rpm per mph 79 to 87: 67 of 830 (8.1%)
+           by gear, rpm per mph 97 to 106: 47 of 711 (6.6%)
+           load 0.4 to 0.6: cut before 223 of 1511 (14.8%), none 39 of 473 (8.2%); pulled 137 of 894 (15.3%), not 122 of 1052 (11.6%)
+           load 0.6 to 0.8: cut before 117 of 850 (13.8%), none 18 of 271 (6.6%); pulled 88 of 645 (13.6%), not 41 of 401 (10.2%)
+           load 0.8 to 1.1: cut before 89 of 641 (13.9%), none 9 of 139 (6.5%); pulled 67 of 543 (12.3%), not 13 of 107 (12.1%)
+           load 1.1 to 3: cut before 44 of 930 (4.7%), none 10 of 76 (13.2%); pulled 46 of 770 (6.0%), not 0 of 27 (0.0%)
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

@@ -16758,3 +16758,15 @@ Trace: `disassembly/analysis/put_back_19g_trace.txt`. Checks: `scripts/trace/put
 * **Eight edits, no shared byte:** each can go back alone; all of them back give 20.19f but for the checksums.
 * **If knock rises after a press:** throttle first, then the tip-in pull.
 * **Two edits have no table in ECUFlash:** `0x0D2C9C` / `0x0D2CA4` (0.5 back to 1.0) and `0x0CC410` to `0x0CC41C` (0.07 back to 0.15).
+
+---
+
+## 1200. The knock flag in the first half second after a press (10 % of presses) is not knock-like: rarer with more load, the same with and without the timing pull, twice as frequent after a fuel cut — **CAR LOGS; ANSWERS plan row 1200; ADDS to items 148, 609 and 990; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/knock_flag_trace.txt`. Checks: `scripts/trace/knock_flag.py` (4, all PASS).
+
+* **How often:** 672 of 6,467 presses, about 30 times the steady rate.
+* **Not like knock:** 13 % at load 0.4 to 0.6 but 5 % over 1.1; 12 % with 8° of timing pulled, 10 % with none; 0.8 % over 3500 rpm.
+* **After a fuel cut** 14 to 15 %, without one 7 to 8 %: the baseline sinks while nothing burns (inferred).
+* **Under load 0.8** none of 1,728 flags came with an FBKC step.
+* **To settle the rest:** log `0xFFFF8138` and `0xFFFF8154` through some presses.

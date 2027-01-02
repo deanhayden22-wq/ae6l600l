@@ -137,6 +137,7 @@ Read which byte goes up when FBKC or FLKC steps down. The totals say nothing: se
 ## Knock in a log: count the steps, not the flag (item 533, 2026-12-31)
 
 * **Every knock that matters lowers FBKC or FLKC,** and that stays for half a second or more. Counting those steps misses nothing.
+* **KNOCK_FLAG just after a pedal press is noise by all signs (item 1200):** in 10 % of presses, rarer with more load, no less when timing is pulled, twice as frequent after a fuel cut. Under load 0.8 no flag ever came with an FBKC step.
 * **KNOCK_FLAG shows one knock in four.** It is 1 for a single firing, about 10 ms at 3000 rpm; the log has a row every 40 ms.
 * **Most flagged rows mean nothing.** 1,188 rows in 17.5 hours have the flag, 1,169 of them without a step: at light load and idle the detector flags
   about every 20 s. Nothing answers under load 0.95, rising 1.0 ("Feedback Correction Minimum Load").
