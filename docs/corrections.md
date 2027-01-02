@@ -21581,7 +21581,7 @@ Row 1717; answers what item 365 left open. `disassembly/analysis/chip_registers_
 * **Settings:** one round of the idle loop `0x00E1B0` puts back every bit of 78 of 95 registers. The other 17 hold flags or current work; no bit the start-up sets in them stays wrong.
 * **How often:** no fixed rate. About 1 ms at idle and 4 ms at 7000 rpm, estimated from item 457.
 * **Outputs are written again even when nothing changed:** throttle motor duty every 2 ms, intake cam valves and fuel pump every 16 ms, other switched outputs every 4 to 128 ms.
-* **A disturbed edge:** up to 0.29 s for the wastegate, one injection for an injector (item 1742); one spark for a coil (inferred).
+* **A disturbed edge:** up to 0.29 s for the wastegate, one injection for an injector (item 1742); for a coil mostly one spark, at worst two coils for about 0.13 s (item 1771).
 * **For the tune:** nothing. An output that is wrong for seconds has another cause.
 
 ---
@@ -21620,7 +21620,7 @@ Row 1815; settles the inferred points of item 1722. `disassembly/analysis/one_di
 * **Wrong next-action bits:** one missing edge, over within 70 ms.
 * **Injector:** every arming writes start moment and open time anew, so only one injection is wrong.
 * **For the car:** a boost dip or spike of more than about 0.3 s has another cause.
-* **Not run:** the coil (item 1106 has it). The timer itself is a model, not the chip.
+* **Coil:** mostly one spark, at worst two coils silent for about 0.13 s (item 1771). The timer itself is a model, not the chip.
 
 ---
 
@@ -21649,7 +21649,18 @@ Row 1816; closes the open point of item 1708. `disassembly/analysis/kept_checked
 * **Order:** from the kernel start to the check `0x04793C` there is no write to kept memory (three bins, six memory fillings).
 * **It catches them:** 160 values damaged one at a time gave 160 cold starts; with all good the start is warm.
 * **1588 values are compared**, 17 more than item 244 found. The request word `[36BE]` is tested as well.
-* **Not caught:** a value damaged while the engine runs and then written anew.
+* **Not caught:** a value damaged while the engine runs and then written anew, and byte `0xFFFF3440` (item 1771).
 * **For the car:** if AFL, FLKC and IAM are still there after a start, the kept memory was whole.
+
+---
+
+## 1771. The nine check scripts of batch 109 pass together; a second run of two rows adds a coil pair silent for 0.13 s and one unchecked idle byte (2027-01-02)
+
+Row 1817. `disassembly/analysis/batch_109_checks_trace.txt`. Rows 1811, 1815 and 1816 were also done on other branches at the same hour; the results agree, with three additions:
+
+* **Coil, CORRECTS item 1742:** a switch-on time that is already past silences two coils for about 0.13 s, not one spark.
+* **Injector:** a wrong open time holds it open until that cylinder's next injection, 40 ms at 3000 rpm.
+* **Idle air, ADDS to item 1753:** byte `0xFFFF3440` is not tested at key-on. Damaged, it sets the learned idle air to 0 and the ECU learns it again.
+* **Two items carry the number 1742:** this one's and the one on `one-disturbed-output-edge-2027-01-02`. Row 1811 is item 1752 on `self-tests-on-one-page-2027-01-02`.
 
 ---

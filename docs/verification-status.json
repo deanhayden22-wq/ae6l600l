@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 13:48",
+ "generated": "2027-01-02 13:57",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 1072
+  "disassembly_corpus_files": 1073
  },
  "taxonomy": [
   {
@@ -53963,7 +53963,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/deep_idle_dips_trace.txt, disassembly/analysis/idle_air_learned_term_trace.txt, disassembly/analysis/idle_air_sum_terms_trace.txt ..."
+     "detail": "10 file(s): disassembly/analysis/batch_109_checks_trace.txt, disassembly/analysis/deep_idle_dips_trace.txt, disassembly/analysis/idle_air_learned_term_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

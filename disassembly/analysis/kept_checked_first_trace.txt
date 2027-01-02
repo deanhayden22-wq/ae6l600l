@@ -21,6 +21,7 @@ WHAT STAYS OPEN BY DESIGN: a value that is damaged while the engine runs, and th
 
 WHAT THE CHECK DOES NOT COMPARE (read from the labels, not run): second copies, the VIN, the crash log, stored snapshots of codes, the code memory (it has its own, item 368),
   the starter's count and the anti-theft cells.  By their labels none of them feeds fuel, timing, boost or the throttle.
+  One more: byte 0xFFFF3440 is not compared; damaged from 1 to 0 it sets the learned idle air back to 0 (item 1771).
 
 FOR THE CAR: if AFL, FLKC and IAM are still there after a start, the kept memory was whole.
 

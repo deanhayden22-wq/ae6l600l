@@ -19,7 +19,8 @@ YES FOR THE WASTEGATE, AS THE WORST CASE.  Every bit was turned over at six mome
   After that the duty is exact again: the routine counts on from whatever moment it finds.
 
 INJECTOR  each arming writes the start moment and the open time anew, whatever stood there [W4].  So one injection is wrong, not the next.
-COIL      not run: one spark at a wrong moment or none (item 1106).
+          It can stay open until that cylinder's next injection (item 1771).
+COIL      not run here.  Mostly one spark; a switch-on time that is already past silences two coils for about 0.13 s (item 1771).
 
 FOR THE CAR: a boost dip or spike that lasts longer than about 0.3 s is not a disturbed timer.
 
