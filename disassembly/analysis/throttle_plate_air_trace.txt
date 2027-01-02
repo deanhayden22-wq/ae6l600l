@@ -18,7 +18,7 @@ NO. THE OPPOSITE HAPPENED, IN ONE STEP.
   3. WHAT KIND OF CHANGE: the gap is the same in air at small and large openings (1.6 and 1.6 g/s), not the same in angle (1.4 and 0.7 points). A moved sensor zero would be the other way round (control P6). So there is more open area: INFERRED to be a cleaned or other throttle body, OR a path around the plate such as a crankcase valve that stays open. The logs cannot tell these two apart. The air is measured air, so the mixture is not touched.
   4. THE TUNE HAS NO PART IN IT: the 11-20 log is still 20.19c, as is 8-22.
   5. ITEM 910 IS CORRECTED: it put the drop of the learned idle air from 2.0 to 0.3 down to the 20.19e flash. The car needs less since this change; the flash only made the ECU learn it at once.
-  6. FOR COMPARING TUNES: at 8 % plate the same pedal gives 18 % more air since then. The car feels keener at light pedal from November on for this reason, not because of 20.19e.
+  6. AT THE SAME LIGHT PEDAL nothing much changed: +3 % air on 11-20 and -5 % in 20.19e, because less learned idle air closes the plate by 0.8 and 1.6 points (light_pedal_air.py, 2 PASS). A first version of this text said 18 % more; that was wrong.
 
 QUESTION FOR DEAN: what was done to the intake between 22 August and 20 November? Throttle body cleaned or changed: all is well. Nothing done: look at the crankcase (PCV) valve and its hoses; one stuck open would feed oil mist to the engine.
 OBSERVED: logs.

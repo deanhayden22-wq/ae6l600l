@@ -16332,4 +16332,4 @@ Trace: `disassembly/analysis/throttle_plate_air_trace.txt`. Checks: `scripts/tra
 * **More open area, not a moved sensor zero:** the gap is the same in air, not in angle. A cleaned or changed throttle body fits, and so does a crankcase valve that stays open.
 * **Not the tune:** 8-22 and 11-20 are both 20.19c.
 * **Ask Dean:** what was done to the intake in those weeks? If nothing, check the crankcase (PCV) valve and hoses.
-* **For comparing tunes:** at 8 % plate 18 % more air since then, so a keener light pedal since November is not from 20.19e.
+* **At the same light pedal nothing much changed:** +3 % air on 11-20, −5 % in 20.19e, because the ECU closes the plate by 0.8 and 1.6 points (`scripts/trace/light_pedal_air.py`, 2, all PASS). **"18 % more air, a keener light pedal since November" stood here; that was wrong:** it left out the learned idle air.
