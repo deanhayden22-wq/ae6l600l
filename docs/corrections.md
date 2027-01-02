@@ -16541,3 +16541,15 @@ Trace: `disassembly/analysis/log_quality_trace.txt`. Checks: `scripts/trace/log_
 * **Two files hold two recordings:** 5-23 `log0003.csv` (time restarts after 2919.68 s) and 6-3 `log0001.csv` (after 87.76 s).
 * **Standing still is real** while coasting with the fuel off, up to 71 s.
 * **Knock steps** stay at least one row, so none is missed.
+
+---
+
+## 980. `scripts/check_19g.py` holds the first 20.19g log against its forecasts: which file is in the car, whether each of the seven edits shows, and whether mixture and knock answer as expected — **TOOL; CAR LOGS; ANSWERS plan row 780; NOT YET RUN ON A REAL 20.19g LOG; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/check_19g_trace.txt`. Checks: `scripts/check_19g.py` (`--test`: 2, all PASS).
+
+* **Use:** `python3 scripts/check_19g.py "logs/<folder>"`, about 15 seconds.
+* **Is it 20.19g:** airflow at the same sensor voltage is 2.3 % lower. Line 1 says so.
+* **Stop sign:** line 2 "LEANER than forecast" at 2.8 to 3.55 V, or two FLKC steps in the added timing zone.
+* **Three files carry the name 20.19g;** cam, airflow and timing are the same in all three.
+* **Tested** with the edits written into real rows. No real log of 20.19g exists yet.
