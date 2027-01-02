@@ -1013,6 +1013,14 @@ the journal on another model. About 3 hours.
 | 1265 | ✓ **Does the first-drive page need anything from items 1239 to 1262?** — done 2027-01-02 (batch 101) | `docs/first-drives-20.19g.md`, `docs/next-steps-with-the-car.md` | item 1267: a warm idle to compare with and the air conditioning rule added |
 | 1266 | ✓ **Do idle timing and idle airflow after the 20.19g flash have a fair "before"?** — done 2027-01-02 (batch 101) | item 1258: warm idle of 20.19c, e, f with the air conditioning off | item 1263: 20.19e, air conditioning off: timing 11.9, airflow 3.77 g/s, plate 1.98 %, AFL +1.6 % |
 | 1267 | ✓ **Do the checks of batch 101 pass together, and do the pages agree?** — done 2027-01-02 (batch 101) | `scripts/trace/run_checks.py`, `docs/findings-for-the-tune.md` | item 1267: 8 scripts pass; two pages up to date |
+| 1276 | **Can one command read a new log and give the short answer first?** (batch 102) | `check_19g.py`, `check_car.py`, `score_log.py`, `knock_or_noise.py`, `which_cylinder.py`, item 1263 | `scripts/after_a_drive.py`, checked on three old days |
+| 1277 | **Which channels can still go into every log at no cost in time?** (batch 102) | item 610: 71 of 84 bytes, 75 take the same time; items 901, 938, 1252, 1258 | `logs/logcfg.txt` with them, widths checked |
+| 1278 | **Why does the check of the car log list fail since groups K to N?** (batch 102) | `scripts/trace/emu_car_log_list.py` L3 | repaired at the source |
+| 1279 | **Do the first-drive pages name the one command?** (batch 102) | `docs/first-drives-20.19g.md`, `docs/next-steps-with-the-car.md` | one command in each |
+| 1280 | **Does the one command read the new channels right?** (batch 102) | a copy of an old log with the columns added from rules | percent right, and a turned-round control |
+| 1281 | **Does the ECU routine accept the longer request?** (batch 102) | `scripts/trace/emu_log_request_limit.py`, `logcfg_types.py`, `log_request_time.py` | bytes, width and time |
+| 1282 | **Do the four lines still fit together?** (batch 102) | `scripts/check_lines.py` | clashes, or none |
+| 1283 | **Do the checks of batch 102 pass together?** (batch 102) | `scripts/trace/run_checks.py` | one line that says what was run and passed |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
