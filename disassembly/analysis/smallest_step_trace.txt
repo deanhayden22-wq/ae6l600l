@@ -1,0 +1,206 @@
+====================================================================================================================
+THE SMALLEST CHANGE EACH TABLE CAN STORE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 68 row 493, corrections item 688)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/smallest_step.py (a list from the files, no pass/fail checks)
+Builds on      : docs/ecuflash definitions through scripts/defs.py
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 493): which tables are so coarse that a small edit is lost?
+
+SHORT ANSWER: timing tables move in steps of 0.35 degrees, the open loop map in about 0.11 AFR at 14.7, the load compensation in 0.39 %. Boost target, duty, cam and pedal are fine enough for any edit.
+156 tables hold the number as it is.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+One raw count was added to cells of each table and the shown value read again.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    156 tables hold fractions as they are (float), 160 in steps
+    0.781      Target Boost (psia) Co largest value 0          Target Boost Compensation (ECT) 
+    0.00781    'Primary Open Loop Fue largest value 0          Primary Open Loop Fueling Compensation (Timing Compensation)_ 
+    1          counter threshold      largest value 0          CL to OL Delay_ 
+    1          counter threshold      largest value 0          CL to OL Delay/Switch SI-DRIVE Intelligent 
+    0.781      Cranking Fuel Injector largest value 0          Cranking Fuel IPW Compensation (IAT) 
+    0.781      Throttle Tip-in Enrich largest value 0          Tip-in Enrichment Compensation A (ECT) 
+    0.0488     Throttle Tip-in Enrich largest value 0          Tip-in Enrichment Compensation D (ECT) 
+    0.391      Mass Airflow Compensat largest value 0          MAF Compensation (IAT) 
+    0.352      Ignition Timing Correc largest value 0          Timing Compensation B (IAT) 
+    0.352      Ignition Timing Correc largest value 0          Timing Compensation Per Cylinder A 
+    0.352      Ignition Timing Correc largest value 0          Timing Compensation Per Cylinder B 
+    0.352      Ignition Timing Correc largest value 0          Timing Compensation Per Cylinder C 
+    1          units                  largest value 0          Table_Post_Start_Enrich_Low_Speed_Decay_Delay_2 
+    0.12       Timing Compensation (d largest value 0          Timing Compensation Per Gear (1st) 
+    0.12       Timing Compensation (d largest value 0          Timing Compensation Per Gear (2nd) 
+    0.12       Timing Compensation (d largest value 0          Timing Compensation Per Gear (3rd) 
+    0.12       Timing Compensation (d largest value 0          Timing Compensation Per Gear (4th) 
+    1          CL to OL Counter Incre largest value 1          CL to OL Transition Counter Step Value (MAF)   <-- coarse: one step is 100 % of the largest value
+    1          counter threshold      largest value 2          Boost Control Disable Delay (Fine Correction)   <-- coarse: one step is 50 % of the largest value
+    0.352      Ignition Timing Correc largest value 1.055      Timing Compensation Per Cylinder D   <-- coarse: one step is 33 % of the largest value
+    1          tip-in enrichment appl largest value 5          Tip-in Enrichment Disable Applied Counter Threshold A (ECT)   <-- coarse: one step is 20 % of the largest value
+    1          tip-in enrichment appl largest value 5          Tip-in Enrichment Disable Applied Counter Threshold B (ECT)   <-- coarse: one step is 20 % of the largest value
+    1          counter threshold      largest value 8          Manifold Pressure Sensor CEL Delays   <-- coarse: one step is 12 % of the largest value
+    0.781      Injector Pulse Width C largest value 9.375      Per Injector Pulse Width Compensation A   <-- coarse: one step is 8 % of the largest value
+    0.781      Injector Pulse Width C largest value 9.375      Per Injector Pulse Width Compensation C   <-- coarse: one step is 8 % of the largest value
+    0.781      Injector Pulse Width C largest value 9.375      Per Injector Pulse Width Compensation D   <-- coarse: one step is 8 % of the largest value
+    0.781      Injector Pulse Width C largest value 10.16      Per Injector Pulse Width Compensation B   <-- coarse: one step is 8 % of the largest value
+    0.12       Timing Compensation (d largest value 1.56       Timing Compensation Per Gear (5th)   <-- coarse: one step is 8 % of the largest value
+    1          raw ecu value          largest value 18         Idle Airflow Min Target Decel Initial Idle Activation Max Mode Counter   <-- coarse: one step is 6 % of the largest value
+    0.391      Engine Load Compensati largest value 7.422      Engine Load Compensation Cruise (MP)   <-- coarse: one step is 5 % of the largest value
+    0.391      Engine Load Compensati largest value 7.422      Engine Load Compensation Non-Cruise (MP)   <-- coarse: one step is 5 % of the largest value
+    0.352      Ignition Timing Correc largest value 6.68       Timing Compensation A (IAT)   <-- coarse: one step is 5 % of the largest value
+    0.352      Maximum Knock Correcti largest value 7.383      Knock Correction Advance Max Cruise   <-- coarse: one step is 5 % of the largest value
+    0.352      Maximum Knock Correcti largest value 7.383      Knock Correction Advance Max Non-Cruise   <-- coarse: one step is 5 % of the largest value
+    1          tip-in last applied co largest value 22         Tip-in Enrichment Applied Counter Reset   <-- coarse: one step is 5 % of the largest value
+    1          tip-in last applied co largest value 22         Tip-in Throttle Cumulative Reset   <-- coarse: one step is 5 % of the largest value
+    0.352      Ignition Timing Correc largest value 8.086      Timing Compensation Imm. Cruise A (ECT)   <-- coarse: one step is 4 % of the largest value
+    0.352      Ignition Timing Correc largest value 8.086      Timing Compensation Imm. Cruise B (ECT)   <-- coarse: one step is 4 % of the largest value
+    0.352      Ignition Timing Correc largest value 8.086      Timing Compensation Imm. Non-Cruise A (ECT)   <-- coarse: one step is 4 % of the largest value
+    0.352      Ignition Timing Correc largest value 8.086      Timing Compensation Imm. Non-Cruise B (ECT)   <-- coarse: one step is 4 % of the largest value
+    1          counts                 largest value 38         Map Switching Cruise Switch Min Delay A   <-- coarse: one step is 3 % of the largest value
+    1          counts                 largest value 38         Map Switching Cruise Switch Min Delay B   <-- coarse: one step is 3 % of the largest value
+    0.781      Initial/Max Wastegate  largest value 29.69      Initial/Max Wastegate Duty Compensation (Atm. Pressure)   <-- coarse: one step is 3 % of the largest value
+    1          units                  largest value 38         Table_Post_Start_Enrich_Low_Speed_Decay_Delay_1   <-- coarse: one step is 3 % of the largest value
+    1          raw ecu value          largest value 38         Overrun Fuel Cut Delay (2nd Gear)   <-- coarse: one step is 3 % of the largest value
+    1          Rough Correction (IAM) largest value 40         Rough Correction Learning Delay (Increasing)_   <-- coarse: one step is 2 % of the largest value
+    1          raw ecu value          largest value 44         Overrun Fuel Cut Delay (1st Gear)   <-- coarse: one step is 2 % of the largest value
+    0.781      TD Proportional Map Ta largest value 35.16      TD Proportional Compensation (IAT)   <-- coarse: one step is 2 % of the largest value
+    0.781      TD Integral Positive M largest value 35.16      TD Integral Positive Compensation (IAT)   <-- coarse: one step is 2 % of the largest value
+    0.781      TD Integral Negative M largest value 35.16      TD Integral Negative Compensation (IAT)   <-- coarse: one step is 2 % of the largest value
+    0.352      Base Ignition Timing ( largest value 16.91      Base Timing Idle A (In-Gear)   <-- coarse: one step is 2 % of the largest value
+    0.352      Base Ignition Timing ( largest value 16.91      Base Timing Idle B (In-Gear)   <-- coarse: one step is 2 % of the largest value
+    0.352      Base Ignition Timing ( largest value 16.91      Base Timing Idle A (Neutral)   <-- coarse: one step is 2 % of the largest value
+    0.352      Base Ignition Timing ( largest value 16.91      Base Timing Idle B (Neutral)   <-- coarse: one step is 2 % of the largest value
+    1          counts                 largest value 50         Map Switching Cruise Switch Counter A 
+    1          raw ecu value          largest value 50         Overrun Fuel Cut Delay (3rd Gear) 
+    0.781      Target Boost (psia) Co largest value 39.84      Target Boost Compensation (Atm. Pressure)_ 
+    0.352      Base Ignition Timing ( largest value 20.08      Base Timing Idle Minimum 
+    0.781      Cranking Fuel Injector largest value 45.31      Cranking Fuel IPW Compensation Imm. Non-Cruise (RPM) 
+    0.781      Cranking Fuel Injector largest value 50         Cranking Fuel IPW Compensation Imm. Cruise (RPM) 
+    1          counter threshold      largest value 70         Feedback Correction Negative Advance Delay 
+    1          raw ecu value          largest value 88         Overrun Fuel Cut Delay (4th and 5th Gear) 
+    0.781      Initial/Max Wastegate  largest value 70.31      Initial/Max Wastegate Duty Compensation (IAT) 
+    1          counter threshold      largest value 90         Fine Correction Advance Delay 
+    0.352      Base Ignition Timing ( largest value 32.03      Base Timing Primary Cruise 
+    0.352      Base Ignition Timing ( largest value 32.03      Base Timing Reference Cruise (AVCS related) 
+    0.352      Base Ignition Timing ( largest value 32.03      Base Timing Primary Non-Cruise 
+    0.352      Base Ignition Timing ( largest value 32.03      Base Timing Reference Non-Cruise (AVCS related) 
+    0.781      Cranking Fuel Injector largest value 75.78      Cranking Fuel IPW Compensation (MAP) 
+    1          counts                 largest value 100        Map Switching Cruise Switch Counter B 
+    3.05e-05   Enrichment added per p largest value 0.003052   Primary Open Loop Enrichment Ramp Step (RPM) 
+    0.2        Dead time (combustion  largest value 22         AFC Model Dead Time (MAF x RPM) 
+    0.781      Throttle Tip-in Enrich largest value 88.28      Tip-in Enrichment Compensation (Boost Error) 
+    0.781      Throttle Tip-in Enrich largest value 99.22      Tip-in Enrichment Compensation (RPM) 
+    0.781      Initial/Max Wastegate  largest value 100        Initial/Max Wastegate Duty Compensation (ECT) 
+    0.781      Cranking Fuel Injector largest value 100        Cranking Fuel IPW Compensation (Accelerator) 
+    0.00391    Minimum Primary Enrich largest value 0.5        Min Primary Base Enrichment 1 (Non-Primary OL)_ 
+    0.781      Timing Compensation In largest value 100        Timing Compensation A (IAT) Activation 
+    0.781      Injector Pulse Width C largest value 100        Low Pulse Width Fuel Injector Compensation 
+    0.114      Estimated Air/Fuel Rat largest value 14.7       Primary Open Loop Fueling (KCA Additive B Low) 
+    0.114      Estimated Air/Fuel Rat largest value 14.7       Primary Open Loop Fueling (KCA Additive B High) 
+    0.114      Estimated Air/Fuel Rat largest value 14.7       Primary Open Loop Fueling (Failsafe) 
+    0.114      Estimated Air/Fuel Rat largest value 14.7       Primary Open Loop Fueling (KCA Alternate Mode) 
+    0.114      Estimated Air/Fuel Rat largest value 14.7       Primary Open Loop Fueling (Failsafe)(KCA Alternate Mode) 
+    0.581      Throttle Plate Opening largest value 86.03      CL to OL Transition with Delay (Throttle) 
+    0.00391    Minimum Primary Enrich largest value 0.6289     Min Primary Base Enrichment 1 Cruise 
+    0.00391    Minimum Primary Enrich largest value 0.6484     Min Primary Base Enrichment 1 Non-Cruise 
+    1          counter threshold      largest value 200        CL Delay Engine Load Counter Threshold 
+    0.00391    Wastegate Duty Correct largest value 1          Turbo Dynamics Integral Positive 
+    0.00391    Wastegate Duty Correct largest value 1          Turbo Dynamics Integral Negative 
+    0.00391    units                  largest value 1          Table_Post_Start_Enrich_Low_Speed_Decay_Initial_1B 
+    0.00391    units                  largest value 1          Table_Post_Start_Enrich_Low_Speed_Decay_Initial_2B 
+    0.00781    units                  largest value 2          Table_Post_Start_Enrich_Low_Speed_Decay_Delay_Multiplier 
+    0.0572     Estimated Primary Open largest value 14.7       Minimum Primary Open Loop Enrichment (Throttle) 
+    0.0572     Estimated Primary Open largest value 14.7       Minimum Primary Open Loop Enrichment (Accelerator) 
+    0.004      Additional Injector Pu largest value 1.568      Throttle Tip-in Enrichment A 
+    0.004      Additional Injector Pu largest value 1.568      Throttle Tip-in Enrichment B 
+    0.00391    units                  largest value 2.199      Table_Post_Start_Enrich_Low_Speed_Decay_Initial_2A 
+    0.00391    units                  largest value 2.5        Table_Post_Start_Enrich_Low_Speed_Decay_Initial_1A 
+    0.0193     Boost Target (psi rela largest value 18         Target Boost_ 
+    0.000488   Enrichment Adder Multi largest value 0.5        Tau Input A Falling Load Activation A 
+    9.54e-07   units                  largest value 0.001      Table_Post_Start_Enrich_High_Speed_Decay_Step_Value_1 
+    9.54e-07   units                  largest value 0.001      Table_Post_Start_Enrich_High_Speed_Decay_Step_Value_2 
+    0.000244   units                  largest value 0.3101     Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_2B 
+    0.000488   Enrichment Adder Multi largest value 0.7002     Tau Input A Falling Load Activation C 
+    0.004      Base Pulse Width (ms)  largest value 6.7        CL to OL Transition with Delay (Base Pulse Width) 
+    0.000488   Enrichment Adder Multi largest value 0.8999     Tau Input A Falling Load Activation B 
+    0.0193     psi absolute           largest value 40.01      Boost Limit (Fuel Cut)_ 
+    0.000244   units                  largest value 0.6001     Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_1B 
+    0.004      Ignition Dwell (ms)    largest value 10.94      Ignition Dwell 
+    0.000488   Enrichment Adder Multi largest value 1.425      Tau Input A Falling Load Activation 
+    0.000244   units                  largest value 0.8501     Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_1A 
+    0.000244   units                  largest value 0.8501     Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_2A 
+    0.00391    Wastegate Duty Correct largest value 15.08      Turbo Dynamics Proportional 
+    0.008      Injector Pulse Width ( largest value 33.55      Cranking Fuel Injector Pulse Width C (ECT) 
+    0.008      Injector Pulse Width ( largest value 33.55      Cranking Fuel Injector Pulse Width F (ECT) 
+    0.008      Injector Pulse Width ( largest value 39         Cranking Fuel Injector Pulse Width B (ECT) 
+    0.008      Injector Pulse Width ( largest value 39         Cranking Fuel Injector Pulse Width E (ECT) 
+    0.195      units                  largest value 1000       Overrun Fueling RPM Resume Threshold 
+    0.00549    Advance (degrees)      largest value 30         Intake Cam Advance Angle Cruise (AVCS) 
+    0.00549    Advance (degrees)      largest value 30         Intake Cam Advance Angle Non-Cruise (AVCS) 
+    6.1e-05    Time constant (seconds largest value 0.35       AFC Model Time Constant (MAF x RPM) 
+    0.000488   Enrichment Adder Multi largest value 3.4        Tau Input A Rising Load Activation 
+    0.195      Engine Speed (RPM)     largest value 1700       Idle Speed Target A 
+    0.195      Engine Speed (RPM)     largest value 1700       Idle Speed Target B 
+    0.195      Engine Speed (RPM)     largest value 1700       Idle Speed Target C 
+    0.195      Engine Speed (RPM)     largest value 1700       Idle Speed Target D 
+    0.00781    MAP related            largest value 70         Idle Speed Stability A 
+    0.00781    MAP related            largest value 70         Idle Speed Stability B 
+    0.000224   Estimated Air/Fuel Rat largest value 2.205      CL Fueling Target Compensation Imm. Cruise (ECT) 
+    0.000224   Estimated Air/Fuel Rat largest value 2.205      CL Fueling Target Compensation Imm. Non-Cruise (ECT) 
+    0.000224   Estimated Air/Fuel Rat largest value 2.205      CL Fueling Target Compensation A (Load) 
+    0.000224   Estimated Air/Fuel Rat largest value 2.205      CL Fueling Target Compensation B (Load) 
+    0.00153    Airflow Adder          largest value 16         Idle Airflow Min Target Decel Adder (RPM x ECT) 
+    0.00191    cumulative throttle an largest value 23         Tip-in Enrichment Disable Throttle Cumulative Threshold A (ECT) 
+    0.00191    cumulative throttle an largest value 23         Tip-in Enrichment Disable Throttle Cumulative Threshold B (ECT) 
+    0.00025    Latency (ms)           largest value 3.147      Injector Latency_ 
+    0.008      Injector Pulse Width ( largest value 140        Cranking Fuel Injector Pulse Width A (ECT) 
+    0.008      Injector Pulse Width ( largest value 150        Cranking Fuel Injector Pulse Width D (ECT) 
+    0.00391    Wastegate Duty Cycle ( largest value 80         Initial Wastegate Duty_ 
+    0.0122     Throttle Tip-in Enrich largest value 250        Tip-in Enrichment Compensation B (ECT) 
+    0.0122     Throttle Tip-in Enrich largest value 250        Tip-in Enrichment Compensation C (ECT) 
+    0.00391    Wastegate Duty Cycle ( largest value 90         Max Wastegate Duty_ 
+    0.00305    'Primary Open Loop Fue largest value 100        Primary Open Loop Fueling Compensation (ECT) 
+    0.00781    Requested Torque (raw  largest value 330        Requested Torque Base (RPM) 
+    0.00227    Target Throttle Plate  largest value 102.4      Target Throttle Plate Position Cruise (Requested Torque Ratio) 
+    0.00227    Target Throttle Plate  largest value 102.4      Target Throttle Plate Position Non-Cruise (Requested Torque Ratio) 
+    0.00227    Target Throttle Plate  largest value 102.4      Target Throttle Plate Position Maximum (Requested Torque Ratio) 
+    0.00781    Requested Torque (raw  largest value 360        Calculated Engine Torque A 
+    0.00781    Requested Torque (raw  largest value 360        Calculated Engine Torque B 
+    0.00781    Requested Torque (raw  largest value 360        Calculated Engine Torque C 
+    0.00781    Requested Torque (raw  largest value 360        Calculated Engine Torque D 
+    0.00781    Requested Torque (raw  largest value 382.8      Requested Torque (Accelerator Pedal) SI-DRIVE Sport 
+    0.00781    Requested Torque (raw  largest value 382.8      Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp 
+    0.00781    Requested Torque (raw  largest value 382.8      Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent 
+    7.63e-05   Volts                  largest value 4.474      Manifold Pressure Sensor Limits (CEL) 
+    0.00781    Requested Torque (raw  largest value 500        Requested Torque Limit A (Per Gear/Engine Speed) 
+    0.00781    Requested Torque (raw  largest value 500        Requested Torque Limit B (Per Gear/Engine Speed) 
+    3.05e-05   Front Oxygen Sensor Co largest value 2          Front Oxygen Sensor Compensation (Atm. Pressure) 
+    0.000122   units                  largest value 8          Engine Load Limit B Maximum (RPM)
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, 0.35 degrees: all base timing maps, "Knock Correction Advance Max", all coolant and intake air timing tables, the cylinder trims.
+- OBSERVED: open loop fuel 0.114 AFR near 14.7, less when richer. The closed loop target tables and the boost and duty compensations have steps of their own, see the list.
+- OBSERVED: boost target 0.019 psi, duty 0.004 %, cam 0.005 degrees.
+- OBSERVED: per-injector fuel trims 0.78 %, which is 8 % of the largest value in them.
+- INFERRED: the steps of 20.19g's timing (3 steps are 1.05 degrees) are why its added timing shows as 0.35, 0.70 or 1.05 and nothing between.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Between cells the ECU interpolates with fractions, so the finished timing is not in steps.
+- How ECUFlash rounds a typed value was not tried.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

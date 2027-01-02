@@ -15935,3 +15935,19 @@ Trace: `disassembly/analysis/odd_cells_trace.txt`. Script: `scripts/trace/odd_ce
 * **The one odd cell stock does not have:** "Turbo Dynamics Integral Positive" drops from 1.0 at 3.97 psi of error to 0 at 4.0. There since 20.8. It stops the integral while the turbo spools (inferred).
 * **If boost ever settles 4 psi or more under target,** the positive integral stands still there (inferred from the table). Only the proportional part and the duty tables can help.
 * **20.19g load compensation:** three cells are 1 to 2 % away from their neighbours (2000, 2400 and 3300 rpm near 0 psi). Small, but worth smoothing with the next refit.
+
+---
+
+## 688. Timing tables store steps of 0.35°, the open loop map about 0.11 AFR; the rest is fine enough — **ANSWERS plan row 493; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/smallest_step_trace.txt`. Script: `scripts/trace/smallest_step.py`.
+
+| Table | One step |
+|---|---|
+| base timing, knock advance, coolant and intake air timing, cylinder trims | 0.35° |
+| "Primary Open Loop Fueling (KCA Alternate Mode)" | 0.114 AFR at 14.7, less when richer |
+| "Engine Load Compensation" | 0.39 % |
+| per-injector fuel trims | 0.78 % |
+| "Target Boost", duty, cam | 0.019 psi, 0.004 %, 0.005° |
+
+* **For a proposal:** write timing edits in multiples of 0.35° (0.35, 0.70, 1.05, 1.41). "+0.5°" becomes 0.35 or 0.70.
