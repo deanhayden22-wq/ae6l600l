@@ -34167,9 +34167,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: 0 (stock the same). Use: [7820] = this or 0 in 0x0343CE "
             + "ol_delay_window_term_update. [7820] = ol_delay_window_term. Changing it changes the result in "
             + "the emulator. (item 865) Trace: fuel_number_names_trace.txt (corrections item 865).");
-        count += labelComment(0x000CC020L, "afl_learn_airflow_max",
-            "[TRACED] f32 70; it > [788C]; read by 0x0345A4 learned_fuel_steady_check. (item 430) Trace: "
-            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC020L, "afl_learn_intake_air_max",
+            "[TRACED] f32 70 C: learned fuel is only updated with intake air [788C] under this; also in "
+            + "0x0724C8 with [6364]. Not an airflow. (items 430, 1602) Trace: limits_near_driving_trace.txt "
+            + "(corrections item 1602).");
         count += labelComment(0x000CC024L, "afl_coolant_from",
             "[TRACED] f32 75, learned fuel is updated from this coolant temperature. (item 424) Trace: "
             + "undefined_numbers_fuel_trace.txt (corrections item 424).");
@@ -42810,10 +42811,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "after a good test. Written by 0x029DD6, 0x02A1BC. (item 808) Trace: fault_memory_cells_trace.txt "
             + "(corrections item 808).");
         count += labelComment(0xFFFF256AL, "reset_cause_1_kept",
-            "[TRACED] u16 checked: 1 after reset kind [414C] = 1, a cause of P060A; cleared after a complete "
+            "[TRACED] u8 pair: 1 after reset kind [414C] = 1, a cause of P060A; cleared after a complete "
             + "key-off. (item 1165) Trace: blind_small_sensor_area_trace.txt (corrections item 1165).");
         count += labelComment(0xFFFF256CL, "reset_cause_2_kept",
-            "[TRACED] u16 checked: 1 after reset kind [414C] = 2. (item 1165) Trace: "
+            "[TRACED] u8 pair: 1 after reset kind [414C] = 2. (item 1165) Trace: "
             + "blind_small_sensor_area_trace.txt (corrections item 1165).");
         count += labelComment(0xFFFF256EL, "fault_second_chip_answers",
             "[TRACED] u8 pair: Kept: 1 = an answer of the second chip was wrong too often (4 times for most). "
@@ -47625,8 +47626,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Byte 4 of received frame 0x420 (automatic gearbox): x 8 to [5E5C]. (item 844) "
             + "Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
         count += labelComment(0xFFFF5E7EL, "rx420_byte6",
-            "[TRACED] u8: Byte 6 of received frame 0x420 (automatic gearbox): signed, x 0.3 to [5E58]. (item "
-            + "844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
+            "[TRACED] s8: Byte 6 of received frame 0x420 (automatic gearbox), x 0.3 to [5E58]. (item 844) "
+            + "Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
         count += labelComment(0xFFFF5E80L, "rx421_byte0",
             "[TRACED] u8: Byte 0 of received frame 0x421 (automatic gearbox): torque limit, x 2 to [5E60]. "
             + "(item 844) Trace: network_frame_byte_cells_trace.txt (corrections item 844).");
@@ -58456,7 +58457,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "full drive. Written by 0x0572FE. (item 803) Trace: throttle_cells_trace.txt (corrections item "
             + "803).");
         count += labelComment(0xFFFF8D2AL, "servo_integrator_error_input",
-            "[TRACED] u16: Throttle servo: error fed to the integrator; 0 while the output is at its clamp "
+            "[TRACED] s16: Throttle servo: error fed to the integrator; 0 while the output is at its clamp "
             + "and the error pushes further the same way. Trace: throttle_servo_trace.txt (corrections item "
             + "139).");
         count += labelComment(0xFFFF8D2CL, "motor_target_count_delta",
@@ -58466,9 +58467,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: Size of the starting kick by target step: 0, 1638, 2294, 819 at 0, 16, 66, 197 "
             + "counts. Written by 0x05735A. (item 803) Trace: throttle_cells_trace.txt (corrections item 803).");
         count += labelComment(0xFFFF8D30L, "servo_help_for_new_target",
-            "[TRACED] u16: Extra motor duty for a target that moves. Only on the first step after a new "
-            + "target, else 0. Written by 0x0573A2, 0x057430, 0x05776A. (item 838) Trace: "
-            + "fan_key_off_helper_cells_trace.txt (corrections item 838).");
+            "[TRACED] s16: Extra motor duty for a target that moves, below 0 when it closes. Only on the "
+            + "first step after a new target, else 0. Written by 0x0573A2, 0x057430, 0x05776A. (item 838) "
+            + "Trace: fan_key_off_helper_cells_trace.txt (corrections item 838).");
         count += labelComment(0xFFFF8D32L, "throttle_motor_i_plus_kick",
             "[TRACED] s16: Integral plus the kick [8D30]; starts at 0 right after the stop learning. Written "
             + "by 0x056ED4, 0x05755A. (item 804) Trace: idle_cells_trace.txt (corrections item 804).");
@@ -58497,7 +58498,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16 pair: I gain in use, with its inverse. Written by 0x056E78, 0x0571A4, 0x05721E and "
             + "1 more. (item 819) Trace: throttle_inner_cells_trace.txt (corrections item 819).");
         count += labelComment(0xFFFF8D48L, "throttle_integrator",
-            "[TRACED] u16 pair: Integrator of the motor control, with its inverse. 0 at reset. Written by "
+            "[TRACED] s16 pair: Integrator of the motor control, with its inverse. 0 at reset. Written by "
             + "0x056E78, 0x056ED4, 0x057492 and 2 more. (item 819) Trace: throttle_inner_cells_trace.txt "
             + "(corrections item 819).");
         count += labelComment(0xFFFF8D4CL, "servo_duty_percent",
@@ -58523,7 +58524,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = the motor command is held at the voltage limit. Written by 0x05783C. (item 819) "
             + "Trace: throttle_inner_cells_trace.txt (corrections item 819).");
         count += labelComment(0xFFFF8D56L, "plate_target_change_last_pass",
-            "[TRACED] u16: [8D2C] of the last pass. Written by 0x0579B4. (item 838) Trace: "
+            "[TRACED] s16: [8D2C] of the last pass. Written by 0x0579B4. (item 838) Trace: "
             + "fan_key_off_helper_cells_trace.txt (corrections item 838).");
         count += labelComment(0xFFFF8D58L, "plate_target_count_last_pass",
             "[TRACED] u16: [8D5E] of the last pass. Written by 0x0579B4. (item 838) Trace: "

@@ -18819,6 +18819,53 @@ Trace: `disassembly/analysis/limit_pairs_trace.txt`. Emulation: `scripts/trace/e
 - **20 more pairs** have a third limit on the cell or a timer behind the flag; there a flag can stick. They are listed in the trace.
 - **Not run one by one:** pairs that go through the helper `0x0BE800` as limit and gap (the lower rpm end of Feedback Correction, the lower ends of Rough Correction, the lower load end of Fine Correction). For the helper itself the upper number decides.
 - **Lever:** none. Rule for an edit: move both numbers by the same amount.
+
+---
+
+## 1611. 18 RAM cells are read as signed, 16 of them in the throttle motor control; none is on a log list — **ANSWERS plan row 1603; CORRECTS the type of seven labels (items 838, 844, 1165 and the throttle integrator); 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/signed_cells_trace.txt`. Script: `scripts/trace/signed_cells.py` (5 checks, all PASS).
+
+* **Observed:** of 6748 cells of one or two bytes that are loaded somewhere, 3815 are used as unsigned. For 2902 the sign does not matter (flags, copies, counters). 33 have a signed use, and 18 of those can hold a number below 0.
+* **The 18:** the throttle motor control, `0xFFFF8D14`..`8D56` (error, parts of the command, integrator, command); byte `0xFFFF5E7E` from an automatic gearbox; byte `0xFFFF8F08`, extra fuel asked by a scan tool. Nine were seen below 0 in the runs, the other nine are inferred from their use.
+* **16 kept cam values** (`0xFFFF30E4`..`3100`, `3114`..`3130`, item 140) need the signed reading too: a logged 54936 is the limit -10600.
+* **No log is wrong:** none of the 100 RAM channels in `logs/logcfg*.txt` and the car-log list is a signed cell.
+* **If one is logged:** a 16-bit number over 32767 means that number less 65536; a byte over 127, less 256. `find_label.py --log` now says so. For the throttle motor take id `0x0FA`, which sends the duty with its sign.
+* **Labels:** `[8D2A]`, `[8D30]`, `[8D48]`, `[8D56]` are s16 and `[5E7E]` is s8. `[256A]` and `[256C]` (reset causes, item 1165) are one byte with its inverse, not 16 bit. No name changed.
+* **Not covered:** loads through an address the search did not find, and four-byte whole numbers.
+
+No lever. Nothing here needs a log.
+
+---
+
+## 1604. 171 RAM cells have a standard logger id; of the 67 channels on the car-log list 12 have one — **ANSWERS plan row 1602; EXTENDS item 400; 2027-01-02; SINGLE READER; EMULATION ONLY**
+
+List: `docs/ssm-ids.md`, new parts "Is there an id for this cell?" (RAM cell to id) and "Channels of the car-log list that have an id". Trace: last part of `disassembly/analysis/ssm_ids_trace.txt`. Script: `scripts/trace/emu_ssm_ids.py` (8 checks, all PASS).
+
+* **Observed:** the ids reach 171 RAM cells. 88 ids that send one cell were read back after the cell was set: all 88 follow it.
+* **A plain logger with no RAM addresses can show** pump duty, battery volts, final wastegate duty, pressure, rear oxygen sensor volts, both intake cams and their valve duty, misfires by cylinder, learned knock correction in use, and the switches.
+* **It cannot show** FBKC, the load and engine speed the maps read, requested torque, target boost, the cold-start retard, the tip-in terms or the cruise weight. 55 of the 67 car-log channels need the RAM address.
+* **Saves log space:** in group H `MAPabs` and `DutyOut` need 2 bytes as `0x00D` and `0x030`, not 8. `0x00D` is the MAP already logged and stops at 36.98 psi absolute (item 572), so for a pull near that limit keep the RAM address.
+* The page still carried older cell names (check I6 failed); it is written again from the ROM.
+
+No lever, no new label. None of the ids new to the log has been read on the car.
+
+---
+
+## 1602. Fixed limits close to what the car does: at load 3.5 FLKC stops learning, and the logs reach 3.48 — **CAR LOGS; ANSWERS plan row 1601; CORRECTS the name of `0x0CC020` (item 430); 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/limits_near_driving_trace.txt`. Script: `scripts/trace/limits_near_driving.py` (`--check`: 2 checks, all PASS). Page: `docs/limits-near-driving.md`.
+
+* **717 numbers** are compared with a logged reading. In 19 hours of 20.19c, e and f the reading crossed 177 of the 870 comparisons rarely (under 0.2 % of rows) and stayed just short of 65.
+* **Load 3.5** (`0x0D2F88`): FLKC learns nothing over it. Highest load logged: 3.48. With more boost the top of a pull is no longer learned; FBKC still works there.
+* **Also close:** 6100 rpm (no new knock correction, 6 times), fuel coming back at 6680 rpm (54 under), coolant 100 °C (cams do not learn their rest position, 1 under).
+* **Air conditioning off at 75 % pedal:** the reading went over it 113 times. It is the limit met most often in a hard pull.
+* **Wrong name:** `0x0CC020` = 70 is intake air in °C, not airflow. Fuel learning stops over it. Now `afl_learn_intake_air_max`.
+* **Lever:** none tried. If boost goes up, `0x0D2F84` and `0x0D2F88` are the pair to look at, moved by the same amount (item 1600).
+* **Not covered:** limits on cells that are not logged, and whether the action followed each time.
+
+---
+
 ## 900. The boost-limit fuel cut near sea level, read a second time: items 358 and 418 hold; P0108 lets go as soon as pressure is normal, so wastegate duty comes back — **ANSWERS plan row 700; CONFIRMS items 358, 418 and 459; ADDS to item 478; 2027-01-01; SECOND READER; EMULATION**
 
 Trace: `disassembly/analysis/second_read_boost_cut_trace.txt`. Checks: `scripts/trace/second_read_boost_cut.py` (18, all PASS).

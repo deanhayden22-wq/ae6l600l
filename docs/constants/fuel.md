@@ -239,7 +239,7 @@
 | `0x0CC014` | ol_delay_window_term_pedal_limit_high | f32 | 200 | same | **it** > [64D8] | `0x0343CE` ol_delay_window_term_update |
 | `0x0CC018` | ol_delay_window_term_pedal_limit_low | f32 | 190 | same | **it** > [64D8] | `0x0343CE` ol_delay_window_term_update |
 | `0x0CC01C` | ol_delay_window_term_value | f32 | 0 | same | [7820] = **it** or 0 | `0x0343CE` ol_delay_window_term_update |
-| `0x0CC020` | afl_learn_airflow_max | f32 | 70 | same | **it** > [788C] | `0x0345A4` learned_fuel_steady_check |
+| `0x0CC020` | afl_learn_intake_air_max | f32 | 70 | same | **it** > [788C] | `0x0345A4` learned_fuel_steady_check |
 | `0x0CC024` | afl_coolant_from | f32 | 75 | same | **it** > [7888] | `0x034778` learned_fuel_gate |
 | `0x0CC028` | afl_coolant_to | f32 | 95 | same | **it** > [7888] | `0x034778` learned_fuel_gate |
 | `0x0CC02C` | learned_fuel_gate_afl_gate_load_change_limit | f32 | 0.012 | same | **it** > \|[7890] - 0\| | `0x034778` learned_fuel_gate |

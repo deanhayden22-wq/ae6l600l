@@ -1165,7 +1165,7 @@
 | `0x0C6F4C` | misfire_signal_misfire_rpm_limit_26 | f32 | 6500 | same | **it** > [A198] | `0x0764EE` misfire_signal_writer |
 | `0x0CBBE6` | learned_fuel_gate_afl_vote_passes_limit | u8 | 78 | same | [97C8] >= **it** | `0x071B58` lean_rich_judge_allowed |
 | `0x0CBF28` | afc_lo_bound_value_low | f32 | 0.75 | same | [76D4] > max([A3B8], **it**)<br>[76D4] > max(table 0AC4D4, **it**) | `0x08054A` rear_o2_test_permit<br>`0x080E92` p0140_permit_a |
-| `0x0CC020` | afl_learn_airflow_max | f32 | 70 | same | **it** > [6364] | `0x0724C8` vapour_pause_on_trim |
+| `0x0CC020` | afl_learn_intake_air_max | f32 | 70 | same | **it** > [6364] | `0x0724C8` vapour_pause_on_trim |
 | `0x0D61D4` | throttle_test_windows_ecu_test_limit_1 | u16 | 38 | same | **it** > 1<br>[8C9C] >= (**it** + -1) or 0<br>[8C9C] = (**it** + -1) or 0 | `0x082882` throttle_open_spring_test_start |
 | `0x0D61D6` | throttle_test_windows_ecu_test_limit_2 | u16 | 50 | same | [8C9C] >= **it**<br>**it** > 1<br>[8C9C] = (**it** + -1) or 0 | `0x082882` throttle_open_spring_test_start<br>`0x082974` throttle_open_spring_test_result |
 | `0x0D61D8` | ecu_test_step_count_limit_2 | u16 | 225 | same | **it** > 1<br>[8C9C] >= (**it** + -1) or 0<br>[8C9C] = (**it** + -1) or 0 | `0x087F7A` throttle_return_spring_test_start |
