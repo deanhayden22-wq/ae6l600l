@@ -16468,3 +16468,16 @@ Trace: `disassembly/analysis/cam_edit_cost_trace.txt`. Checks: `scripts/trace/ca
 * **Highway, air a mile:** 3.5 % more in all later logs (0.9 to 5.5), but the earlier ones have the leaks found in June in them; 20.18 itself has three usable drives.
 * **To settle it:** the same road on the same day with both cam maps.
 * **History for item 958:** a PCV lean leak was already found and fixed between 6-16 and 6-21 (`logs/rom_rev_map.csv`).
+
+---
+
+## 974. The knock left since 20.18a is mostly single steps on the highway: 69 of 124 events, one every 3.4 minutes at load 0.85 and more, spread like chance; per hour it is most frequent after gear changes and when pulling away — **CAR LOGS; ANSWERS plan row 774; ADDS to items 588, 593 and 962; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/knock_left_trace.txt`. Checks: `scripts/trace/knock_left.py` (7, all PASS).
+
+* **By place, events (an hour there):** highway 69 (17.5), after a gear change 26 (60), pull-away 19 (48), full load 3, other 7 (8).
+* **How deep:** 110 of 124 are one step of 1.4°, the deepest 4.2°.
+* **Highway:** rises with load (23 an hour from 1.0, 36 from 1.25), the same from 2400 to 3600 rpm.
+* **Spread like chance** over ten minute pieces.
+* **Air:** 9 an hour under 60 °F, 25 over 80 °F; heat and tune cannot be told apart.
+* **Light load says nothing:** under 0.95 to 1.0 the ECU takes no FBKC step.
