@@ -16038,6 +16038,8 @@ python3 scripts/compare_on_engine.py 20.19e 20.19g road
 
 ## 694. 28 of 195 code records change something at the engine; a knock sensor code costs 10.3° in boost, twice what FBKC shows — **ANSWERS plan row 499; ADDS to items 300 and 646; 2027-01-01; SINGLE READER; EMULATION**
 
+> **When a stored code stops acting:** once its test passes, not when the lamp goes off (item 702). Cam codes: item 708.
+
 Trace: `disassembly/analysis/every_stored_code_trace.txt`. Script: `scripts/trace/every_stored_code.py`.
 
 | Codes | Effect |
@@ -16155,3 +16157,15 @@ Trace: `disassembly/analysis/front_sensor_error_trace.txt`. Script: `scripts/tra
 
 * **How to see it:** compare logged AFR with the wideband in steady closed loop. They should differ by the same amount everywhere.
 * **Rule from both items:** learned fuel keeps back about 1 %.
+
+---
+
+## 702. After a repair the engine is back to normal when the code's test passes once, not when the lamp goes off — **ANSWERS plan row 507; ADDS to items 138, 350 and 694; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/stored_not_failing_trace.txt`. Scripts: `scripts/trace/stored_not_failing.py`, `scripts/trace/code_bit_after_repair.py`.
+
+* **What acts** is the kept bit "last test failed" (`0xFFFF3836` + 2 × slot). It survives key-off. A passing test clears it.
+* **Clears at once:** knock sensor (P0327, P0328), coolant and intake air wire codes, pressure sensor, airflow sensor wire codes, P0244.
+* **Needs more than 100 s of warm driving:** P0116, P0125, P0111, P0068, P0101, P0245, P0246, P2257. Until then the limits of item 694 stay.
+* **Lamp and stored code** stay for 3 good drives and 40 warm-ups (item 350) and have no effect on the engine.
+* **So** it is not necessary to clear codes for the sake of power. Clearing also wipes learned fuel and knock values (item 124).
