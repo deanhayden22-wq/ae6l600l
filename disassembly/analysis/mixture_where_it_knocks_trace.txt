@@ -1,0 +1,34 @@
+====================================================================================================================
+DOES THE KNOCK AT LOAD 1.0 TO 1.2 COME AT 14.7, OR ALSO WHEN THE ECU ASKS FOR MORE FUEL?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 98 row 1236, corrections item 1236)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The rows of item 1228 (load 1.0 to 1.2) from 20.18a to 20.19f, sorted by FFB 0.12 s before: 43 knocks in 94 minutes, then compared at equal rise of load, rpm and tune.
+Builds on      : items 1224, 1228, 1229
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1236): says whether an earlier switch to open loop could help
+
+IT COULD NOT. THE ECU ALREADY ASKS FOR MORE FUEL IN 95 % OF THAT DRIVING.
+  1. Asked for 14.3 and leaner: 4.8 of 94 minutes, 1 knock. 13 to 14.3: 32 minutes, 18 knocks (0.56 a minute). Under 13: 57 minutes, 24 knocks (0.42 a minute).
+  2. At equal rise, rpm and tune 14.3 and leaner knocks 0.4 times as often as richer rows (0 to 2.1): one knock says nothing either way.
+  3. SO an earlier open loop has almost nothing to act on. Richer than 13 against 13 to 14.3 shows no clear gain either; the rows differ in rpm and load as well.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/mixture_where_it_knocks.py)
+====================================================================================================================
+         asked for 14.3 and more: 1 in 4.8 min = 0.21 a minute; by rise 0 in 2.9, 0 in 1.5, 1 in 0.4; middle rpm 2177, load 1.03, pedal 19, timing 17.5, wideband 14.7, MAP 12.5, FFB 14.5
+         asked for 13 to 14.3: 18 in 32.0 min = 0.56 a minute; by rise 8 in 19.3, 5 in 9.0, 5 in 3.6; middle rpm 2583, load 1.05, pedal 21, timing 17.5, wideband 13.5, MAP 12.9, FFB 13.4
+         asked for under 13: 24 in 56.9 min = 0.42 a minute; by rise 10 in 39.3, 9 in 14.3, 5 in 3.2; middle rpm 3199, load 1.09, pedal 22, timing 18.5, wideband 12.6, MAP 13.6, FFB 12.6
+    M1 PASS 43 events in 94 minutes, 83 logs
+         14.3 and more against under 14.3, equal rise, rpm, tune: x 0.43 (0.00 to 2.14), 1 against 40 events
+         14.3 and more against 13 to 14.3, equal rise, rpm, tune: x 0.44 (0.00 to 1.80), 1 against 18 events
+    M2 PASS table above
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

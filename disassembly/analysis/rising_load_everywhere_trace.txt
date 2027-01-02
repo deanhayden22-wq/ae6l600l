@@ -1,0 +1,45 @@
+====================================================================================================================
+IS RISING LOAD THE ONE REASON BEHIND KNOCK AFTER PRESSES, AFTER SHIFTS AND ON THE HIGHWAY?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 97 row 1228, corrections item 1228)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : First FBKC steps at load 1.0 to 1.2, 1800 to 5000 rpm, all tunes from 20.17 on, 79 steps in 110 minutes. In this band FBKC answers whether load moves or not. Knocks a minute by the rise of load in 0.28 s and by place: first 1.5 s after a press, first 1.5 s after a gear change, all other driving; then each against the other at equal rpm and tune.
+Builds on      : items 961, 968, 1212, 1224
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1228): one rule or three separate causes
+
+RISING LOAD COUNTS EVERYWHERE. WHETHER IT IS THE ONLY REASON AFTER A PRESS OR A SHIFT CANNOT BE SAID.
+  1. ALL DRIVING: 0.55 knocks a minute with load not rising, 2.4 when it rises by over 0.1 in 0.28 s. At equal place, rpm and tune rising load (over 0.05) knocks 2.5 times as often (1.2 to 5.2); since 20.18a alone 3.0 times (1.2 to 7.2).
+  2. AFTER A PRESS it knocks 3.9 times as often as other driving (1.4 to 7.9). Compared at equal rise 2.0 times is left (0.7 to 5.3), from 9 steps: rising load explains part of it; the rest may be chance.
+  3. AFTER A GEAR CHANGE nothing goes away: 2.3 times with and without the rise (0.95 to 3.6 at equal rise). Most of those steps, 10 of 14, came with load NOT rising. So that is a cause of its own; item 964 names more intake cam.
+  4. THE CAM EDIT OF 20.18a (row 1233): 20.18 knocks 4.4 times as often with load rising and 6.2 times with load not rising. Both ranges are so wide (0.8 to 25, 0 to 17) that this band alone proves nothing; the proof stays with items 968 and 1213.
+
+OBSERVED: the rates. INFERRED: that rising load is a cause and not only a companion.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/rising_load_everywhere.py)
+====================================================================================================================
+         first 1.5 s after a press: not rising 1 in 0.8 min = 1.18; rising 0.02 to 0.05 1 in 0.4 min = 2.66; rising 0.05 to 0.1 0 in 0.4 min = 0.00; rising over 0.1 7 in 1.2 min = 5.60
+         first 1.5 s after a gear change: not rising 10 in 5.9 min = 1.69; rising 0.02 to 0.05 1 in 1.0 min = 1.00; rising 0.05 to 0.1 1 in 0.7 min = 1.49; rising over 0.1 2 in 0.8 min = 2.65
+         other driving: not rising 29 in 66.0 min = 0.44; rising 0.02 to 0.05 9 in 15.8 min = 0.57; rising 0.05 to 0.1 7 in 10.5 min = 0.66; rising over 0.1 11 in 6.3 min = 1.76
+         all: not rising 40 in 72.8 min = 0.55; rising 0.02 to 0.05 11 in 17.1 min = 0.64; rising 0.05 to 0.1 8 in 11.6 min = 0.69; rising over 0.1 20 in 8.3 min = 2.42
+    R1 PASS 79 events in 110 minutes
+         rising over 0.05 against not rising, equal place, rpm, tune: x 2.45 (1.22 to 5.19), 28 against 40 events
+            the same in other driving alone: x 2.53 (1.09 to 5.35), 18 against 29 events
+            the same since 20.18a: x 3.01 (1.21 to 7.17), 18 against 18 events
+         after a press against other driving, equal rise, rpm, tune: x 1.99 (0.73 to 5.33), 9 against 56 events
+            without looking at the rise: x 3.86 (1.43 to 7.87), 9 against 56 events
+         after a gear change against other driving, equal rise, rpm, tune: x 2.33 (0.95 to 3.61), 14 against 56 events
+            without looking at the rise: x 2.28 (1.16 to 3.22), 14 against 56 events
+    R2 PASS rising load knocks more at equal place, rpm and tune
+         20.18 against 20.18a to c, load rising over 0.02: x 4.35 (0.79 to 25.38), 10 against 17 events
+            load not rising: x 6.17 (0.00 to 17.35), 19 against 13 events
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

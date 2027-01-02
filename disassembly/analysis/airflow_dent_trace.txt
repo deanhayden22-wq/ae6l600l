@@ -1,0 +1,65 @@
+====================================================================================================================
+THE DENT IN THE FUEL CORRECTION AT 6 TO 8 G/S
+====================================================================================================================
+Date           : 2027-01-01 (Batch 85 row 742, corrections item 942)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Steady warm closed-loop rows with the front sensor over 14.2 AFR, as item 934 advises, 20.19 to 20.19f. To part the curve from the state of the engine, the same airflow is compared at the same rpm (1400 to 2600) and, apart from that, standing (700 to 1000 rpm).
+Two first versions were wrong and are gone: tuned and stock were divided point by point, but their voltage axes differ; and a link over all nine points was expected (correlation under -0.4) but is only -0.36.
+Builds on      : airflow_curve_lean_step_trace.txt, airflow_curve_trace.txt, items 527, 548, 913, 934
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 742): -0.3 % at 4 to 6 g/s, -4.2 at 6 to 8, +2.0 at 8 to 10: is it the curve, the state the engine is in, or a few logs?
+
+BOTH, NOT A FEW LOGS. About 4 to 5 points are the curve: the point 7.58 g/s at 1.480 V stands 10 % over the line between its neighbours and the next one 5 % under it. The rest is the standing engine.
+  1. THE CURVE. At the same rpm the correction goes from -2 to -3 % at 6.4 and 7.6 g/s to +1 to +2.5 % at 8.1 to 10 g/s. On each of the seven days with enough rows it jumps the same way, by 2.6 to 7.2 points.
+  2. THE CURVE IS BUMPY ALL ALONG THE LOW END. From 1.28 V on it grows by 0.5 to 5.4 per volt (log) between neighbours, stock by 1.5 to 2.6. The same numbers are in 20.19c to 20.19g.
+  3. STANDING. At 6.4 g/s the correction is -6.2 % at 700 to 1000 rpm and -2.2 % at 1400 to 2600. An idle with that much air has extra load on it (compressor, fans, cold engine). Same sensor voltage, other correction: no curve can fix that part.
+  4. WHAT IT DOES TO THE CAR: closed loop has to move by about 4 % whenever the airflow passes 8 g/s, in light driving at 1400 to 2600 rpm. Nothing is unsafe; the mixture is off for a moment until the front sensor corrects it.
+  5. IF THE LOW END IS SMOOTHED: lower 6.44 by 2 % and 7.58 by 3 %, raise 8.11 by 1 % and 9.27, 9.96, 11.89 and 14.26 by 2 to 3 %. Factors taken from one half of the logs made the other half more even (spread 1.8 to 1.1 % and 2.2 to 1.1 %). This is an option, not a need. It goes with the points of item 527 if the curve is touched anyway.
+
+OBSERVED: logs and bins. INFERRED: that the jump at the same rpm is the curve. Over all nine points the height over the neighbours explains the correction only weakly (-0.36), so judge by the logged correction, not by the looks of the curve.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/airflow_dent.py)
+====================================================================================================================
+       point: volts, g/s, how far it stands over the line between its neighbours
+         11 1.302 V  4.33 g/s +0.3%
+         12 1.363 V  5.34 g/s +6.3%
+         13 1.395 V  5.43 g/s -5.0%
+         14 1.450 V  6.44 g/s -4.5%
+         15 1.480 V  7.58 g/s +9.6%
+         16 1.547 V  8.11 g/s -5.1%
+         17 1.593 V  9.27 g/s +3.4%
+         18 1.642 V  9.96 g/s -2.7%
+         19 1.680 V 11.08 g/s +4.1%
+         20 1.745 V 11.89 g/s -5.4%
+         21 1.810 V 14.26 g/s +1.5%
+         22 1.850 V 15.56 g/s +0.7%
+         23 1.910 V 17.43 g/s +0.9%
+    B1 PASS growth per volt (log) between neighbours from 1.28 V on: tuned 0.5 to 5.4, stock 1.5 to 2.6; the same numbers in 5 bins: ['20.19c', '20.19d', '20.19e', '20.19f', '20.19g']
+    L1 PASS jump by day, 1400 to 2600 rpm: 11-20 20.19c +5.8 (63, 350), 11-24 20.19e +3.0 (43, 39), 12-9 20.19e +2.6 (167, 152), 8-14 weekend 20.19c +4.6 (174, 367), 8-2 20.19c +7.2 (286, 1406), 8-4 2 20.19c +3.0 (47, 430), 8-4 20.19c +4.6 (75, 101)
+       point: correction at 1400 to 2600 rpm (rows), at 700 to 1000 rpm (rows)
+          4.33 g/s:    -      -0.1 (2453)
+          5.34 g/s:    -      -2.9 (3498)
+          5.43 g/s:    -      -2.2 (6637)
+          6.44 g/s:  -2.2 (292)    -6.2 (1889)
+          7.58 g/s:  -3.1 (831)    -7.3 (54)
+          8.11 g/s:  +1.0 (1915)      -
+          9.27 g/s:  +2.5 (875)      -
+          9.96 g/s:  +2.1 (688)      -
+         11.08 g/s:  +0.9 (463)      -
+         11.89 g/s:  +2.8 (1168)      -
+         14.26 g/s:  +2.4 (642)      -
+         15.56 g/s:  -0.0 (981)      -
+         17.43 g/s:  -1.0 (2165)      -
+    L2 PASS at 6.4 g/s the correction is -6.2 % standing and -2.2 % at 1400 to 2600 rpm: that part follows rpm, not the curve
+    L4 PASS the point that stands highest over its neighbours (+9.6%) has the lowest correction (-3.1 %); over all nine points the link is weak, correlation -0.36
+    L3 PASS spread between the points (standard deviation) before and after factors taken from the other half of the logs: 1.8 to 1.1 %, 2.2 to 1.1 %
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

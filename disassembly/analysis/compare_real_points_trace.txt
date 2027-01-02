@@ -1,0 +1,84 @@
+====================================================================================================================
+THE COMPARISON COMMAND AT THE POINTS THE CAR USES MOST
+====================================================================================================================
+Date           : 2027-01-01 (Batch 68 row 498, corrections item 693)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/compare_on_engine.py 20.19e 20.19g road (a list, no pass/fail checks)
+Builds on      : items 674, 679, 684
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 498): can the comparison command show an edit at light pedal too?
+
+SHORT ANSWER: yes, with the new situation "road": the seven places the car uses most, set as in the logs. From 20.19e to 20.19g nothing moves while coasting and at light cruise, and highway cruise at 3300 rpm
+asks for less fuel.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The points and their middle values come from item 679. Each runs 45 s before the comparison, so "road" alone takes about 10 minutes on a busy machine. It runs by default with the others.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    20.19e -> 20.19g: 381 changed bytes outside the checksum table, in 14 places
+         26 bytes  Engine Load Compensation Cruise (MP) (axis)
+         88 bytes  Engine Load Compensation Cruise (MP)
+         26 bytes  Engine Load Compensation Non-Cruise (MP) (axis)
+         88 bytes  Engine Load Compensation Non-Cruise (MP)
+         10 bytes  Primary Open Loop Fueling (KCA Alternate Mode)
+         10 bytes  Primary Open Loop Fueling (KCA Additive B Low)
+         10 bytes  Primary Open Loop Fueling (KCA Additive B High)
+         10 bytes  Base Timing Primary Cruise
+         10 bytes  Base Timing Primary Non-Cruise
+         10 bytes  Base Timing Reference Cruise (AVCS related)
+         10 bytes  Base Timing Reference Non-Cruise (AVCS related)
+         41 bytes  MAF Sensor Scaling
+         21 bytes  Intake Cam Advance Angle Cruise (AVCS)
+         21 bytes  Intake Cam Advance Angle Non-Cruise (AVCS)
+
+    points used most on the road (coasting 2200): nothing moves
+
+    points used most on the road (light cruise 2200): nothing moves
+
+    points used most on the road (light cruise 2600): nothing moves
+
+    points used most on the road (light cruise 3000): pulse us -54.75
+          Engine Load Compensation Cruise (MP)                         pulse us -41.00
+
+    points used most on the road (highway 3000): timing +0.32, pulse us -86.00
+
+    points used most on the road (highway 3300): mixture factor -0.10, pulse us -478
+          Engine Load Compensation Non-Cruise (MP)                     mixture factor +0.01, pulse us +125
+          MAF Sensor Scaling                                           pulse us +82.25
+          Engine Load Compensation Non-Cruise (MP) (axis)              load -0.03, timing +0.50, mixture factor -0.02, pulse us -204
+          Primary Open Loop Fueling (KCA Alternate Mode)               mixture factor -0.10, pulse us -472
+
+    points used most on the road (highway climb 3300): mixture factor -0.03, pulse us -232
+          Engine Load Compensation Non-Cruise (MP)                     pulse us -91.25
+          Primary Open Loop Fueling (KCA Alternate Mode)               mixture factor -0.03, pulse us -163
+
+    real	11m30.045s
+    user	0m0.374s
+    sys	0m0.055s
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: coasting and light cruise at 2200 and 2600 rpm: nothing moves. Light cruise at 3000: injector time -55 us.
+- OBSERVED: highway 3000, load 0.93: timing +0.3, injector time -86 us.
+- OBSERVED: highway 3300, load 0.94: fuel factor -0.10, injector time -478 us. Nearly all of it is the open loop map.
+- OBSERVED: climb at 3300, load 1.2: fuel factor -0.03, injector time -232 us.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Middle values of many rows, not one moment.
+- Between the seven points nothing is looked at.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

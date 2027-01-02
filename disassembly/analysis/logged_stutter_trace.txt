@@ -1,3 +1,4 @@
+LATER: item 509 corrects this (docs/corrections.md): The tip-in pulses while the car rocks come from start value and amount together; the start value alone does nothing
 ====================================================================================================================
 WHAT A LOGGED STUTTER IS
 ====================================================================================================================

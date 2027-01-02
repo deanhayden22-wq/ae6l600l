@@ -1,0 +1,32 @@
+====================================================================================================================
+WHICH OF THE 140 OPEN POINTS THAT NEED A LOG DOES THE NEW `LOGCFG.TXT` ANSWER?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 98 row 1241, corrections item 1241)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The RAM cells each of the 140 points names, looked up in logs/logcfg.txt and in the groups of docs/car-log-list.md; then the list read by eye.
+Builds on      : items 443, 1209, 1223
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1241): list: answered by the next drive, needs another group, needs the workshop
+
+NONE OF THEM. THE NEW logcfg.txt WAS MADE FOR KNOCK, NOT FOR THESE.
+  1. 7 name only cells that a group of docs/car-log-list.md holds. Of those three still matter on the car: the tumble valves (0xFFFF6458, 0xFFFF645C, 0xFFFF90BE), the cylinder trims at idle (0xFFFF320C and seven more) and the tip-in pull (0xFFFF805C).
+  2. 106 name at least one cell in neither. Read by eye: most are settled by later items or are questions about a monitor; none has to be logged before the next tune.
+  3. 27 name no cell.
+  SO: no change to logcfg.txt. If a second log is made, take the tumble valve group: it says whether the Cruise maps mean what the definition says.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/points_a_log_answers.py)
+====================================================================================================================
+         27 RAM cells in logcfg.txt, 82 named in car-log-list.md
+         next: 0, group: 7, none: 106, words: 27
+    P1 PASS 140 points
+    P2 PASS control
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

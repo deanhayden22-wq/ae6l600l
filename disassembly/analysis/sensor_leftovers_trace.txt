@@ -513,7 +513,7 @@ LISTING
 ;   pool 0x029D58: .long 0x000BE554  ROM
 
 ==== 0x029CBA ====
-CONTRACT   Input [65A1] = 1 for 32 passes: [2560] := 1. 0 for 125 passes: [6AB5] := 1.
+CONTRACT   Input [65A1] = 1 for 32 passes, not needed in a row (item 1165): [2560] := 1. 0 for 125 passes: [6AB5] := 1.
 LISTING
 ; function 0x029CBA..0x029D20  51 instructions  rom AE5L600L 20g rev 20.19c.bin
 029CBA: 4F22  sts.l pr,@-r15

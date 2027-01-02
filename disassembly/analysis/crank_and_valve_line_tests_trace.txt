@@ -28,6 +28,7 @@ OBSERVED: all of the above by running the ROM code, except the two event posts o
 INFERRED: "scan-tool test mode" from the mode byte [36F4] (class 1 of 0x0582AC).
 NEEDS A LOG: nothing.
 NOT CHECKED: the exact revolutions behind P0336 on the car: 0x04AE82 decides when [96A5] is set, and it was not run here.
+  Settled in item 809: [96A5] is the crank state given to 0x04AE82, 1 in step and 0 lost.
 
 ====================================================================================================================
 FUNCTIONS

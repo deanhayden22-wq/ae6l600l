@@ -1,0 +1,138 @@
+====================================================================================================================
+THE TABLES THAT CHANGED NOTHING, IN RARE STATES
+====================================================================================================================
+Date           : 2027-01-01 (Batch 66 row 476, corrections item 675)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/emu_tables_rare_states.py (32 situations; a list, no pass/fail checks)
+Builds on      : items 230, 432, 456, 492, 668
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 476): 93 tables changed no memory cell in item 668. Which of them act when their condition is reached?
+
+SHORT ANSWER: 34 act (13 of them only on inner cells), 59 still do nothing. The ones that matter for driving: the richer map under IAM 0.5, the boost cut with bad knock cells, the launch limiter, the wait before
+the pressure code, and the clutch-lift timing pull.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Each was set to 0, halved, raised by half and times four (a 0: to +-10 and +-100), in the 17 situations of item 668 and in 15 states made for them.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    NOTHING | Boost disable during fuel cut-RPM threshold
+    NOTHING | Boost disable during fuel cut-Load threshold
+    NOTHING | Boost disable during fuel cut-Boost(bar) threshold
+    NOTHING | Boost disable during fuel cut-Boost(psi) threshold
+    MOVES | LC disable speed(KMH)threshold | launch to 0: timing 3.69, mixture factor 0.09, pulse us 280.25, plate -75.93, torque request -355.58, duty -44.15, boost target mm -880.0, cam target -15.4
+    MOVES | LC disable speed(MPH)threshold | launch to 0: timing 3.69, mixture factor 0.09, pulse us 280.25, plate -75.93, torque request -355.58, duty -44.15, boost target mm -880.0, cam target -15.4
+    MOVES | LC RPM delta | roll to a stop x4: pulse us -1429.0 ; start 0 C x4: load 1.15, mixture factor 7.66, pulse us -7738.5, plate 42.81, boost target mm 32.0 ; idle x4: load 0.63, timing 4.37, mixture factor 0.42, pulse us -1335.75, plate 0.99 ; load and blip at idle x4: load 0.63, timing 4.43, mixture factor 0.37, pulse us -1137.5, plate 0.76, duty 
+    NOTHING | FFS RPM delta
+    NOTHING | Rev Limit On (2)
+    NOTHING | Rev Limit Off (2)
+    NOTHING | Map Switching Engine Speed Threshold
+    NOTHING | Map Switching Requested Torque Ratio Threshold
+    NOTHING | Map Switching MAF/Load Threshold
+    NOTHING | Map Switching Vehicle Speed Low Threshold
+    NOTHING | Map Switching Vehicle Speed High Threshold
+    NOTHING | Map Switching IAT Threshold
+    NOTHING | Map Switching Idle Mode Threshold
+    NOTHING | Map Switching SI-Drive Mode Threshold
+    NOTHING | Map Switching ECT Cold Threshold Low
+    NOTHING | Map Switching ECT Cold Threshold High
+    NOTHING | Map Switching ECT/IAT Hot Threshold A
+    NOTHING | Map Switching ECT/IAT Hot Threshold B
+    INSIDE | Map Switching Ratio Modifier Min | 4 situations, load and blip at idle: [7F08] press_cap_word_7F08
+    NOTHING | Map Switching Ratio Modifier Scale
+    NOTHING | Map Switch Ramping Adder A
+    NOTHING | Map Switch Ramping Adder B
+    NOTHING | Map Switching Base RPM Threshold
+    NOTHING | Map Switching RPM Override Threshold
+    NOTHING | Map Switching Load Override Threshold
+    MOVES | Map Switching Speed/Load Check Value | clutch, rpm rising to 0: timing -0.64 ; clutch, rpm rising x4: timing 7.38
+    INSIDE | Map Switching Engine Speed Hysteresis Low | 9 situations, start 0 C: [7F04] ignition_timing_sum_and_clamp_work_7F04
+    NOTHING | Map Switching Engine Speed Hysteresis High
+    MOVES | Map Switching Ratio Minimum Bound | clutch, rpm rising +100: timing 7.38
+    MOVES | Map Switching Ratio Maximum Bound | clutch, rpm rising x4: timing 7.38
+    INSIDE | Map Switching Percentage Ceiling | 1 situations, clutch, rpm rising: [6860] snapshot_pack_numbers_work_6860, [6878] snapshot_pack_numbers_work_6878, [6BBC] p050e_filters
+    NOTHING | Map Switching Cruise Switch Counter A
+    NOTHING | Map Switching Cruise Switch Min Delay A
+    MOVES | Map Switching Cruise Switch Counter B | clutch, rpm rising to 0: timing 6.37 ; clutch, rpm rising half: timing 1.77
+    INSIDE | Timing Blend RPM Activation Threshold | 5 situations, start 0 C: [7F64] closed_throttle_timing_7F64
+    NOTHING | Timing Blend IAT Threshold B
+    INSIDE | Timing Blend Correction Offset | 1 situations, start -10 C: [364C] sai_valve_time_left_kept_364C, [3650] , [4040] manifold_pressure_raw
+    MOVES | Timing Blend RPM Max for Blending | crank to 0: timing -8.12 ; crank 50 C, 0 to 0: timing -8.12 ; crank 50 C, 1 to 0: timing -8.12 ; start 50 C to 0: timing -7.13, mixture factor -0.03
+    INSIDE | Timing Blend Correction Threshold | 16 situations, clutch, rpm rising: [79B4] timing_held_back_for_temp, [7F48] base_timing_filtered
+    NOTHING | Timing Blend Half Ratio (Map Ratio E42)
+    NOTHING | Timing Blend Minimum Ratio
+    NOTHING | Timing Blend Ratio Floor
+    NOTHING | Timing Blend Ratio Ceiling
+    NOTHING | Target Boost Compensation (1st Gear) Speed Disable
+    MOVES | Boost Control Disable (IAM) | cells -3, learning mode 5 to 0: duty 74.51 ; cells -3, learning mode 5 half: duty 74.51
+    INSIDE | Boost Control Disable (Fine Correction) | 2 situations, knock 4400/1.8: [5D00] wastegate_bench_switch
+    INSIDE | Boost Control Disable Delay (Fine Correction) | 9 situations, 4400/2.4 hot: [5D00] wastegate_bench_switch, [5D04] wg_cap_latch
+    NOTHING | TD Integral Negative Activation (Boost Error)
+    NOTHING | TD Integral Positive Activation (Boost Error)
+    MOVES | TD Integral Negative Activation (Wastegate Duty) | intake air lost x4: duty 1.27
+    MOVES | Manifold Pressure Sensor CEL Delays | pressure over limit x1.5: mixture factor -0.03, pulse us -306.5 ; pressure over limit x4: duty 17.01
+    MOVES | Primary Open Loop Fueling (Failsafe)(KCA Alternate Mode) | cells -3, learning mode 5 to 0: mixture factor -0.34, pulse us -3220.75 ; cells -3, learning mode 5 half: mixture factor -0.22, pulse us -2128.75 ; cells -3, learning mode 5 x1.5: mixture factor 0.07, pulse us 688.25 ; cells -3, learning mode 5 x4: mixture factor 0.07, pulse us 688.25
+    MOVES | Primary Open Loop Fuel Map Switch (IAM) | 3600/1.6 at 40 C x4: mixture factor 0.12, pulse us 939.75 ; gear 1 x4: mixture factor 0.26, pulse us 2472.0 ; gear 5 x4: mixture factor 0.28, pulse us 2762.0 ; 4400/2.4 hot x4: mixture factor 0.25, pulse us 2794.5
+    INSIDE | CL Fueling Target Compensation (ECT) Disable | 4 situations, crank: [6858] snapshot_pack_numbers_work_6858, [7574] r1_recip_77C8_032204, [762C] 
+    NOTHING | Cranking Fuel Injector Pulse Width B (ECT)
+    NOTHING | Cranking Fuel Injector Pulse Width C (ECT)
+    NOTHING | Cranking Fuel IPW Compensation Imm. Non-Cruise (RPM)
+    NOTHING | Tip-in Enrichment Compensation A (ECT)
+    NOTHING | Tip-in Enrichment Compensation D (ECT)
+    NOTHING | Tip-in Enrichment Compensation D (ECT) Activation
+    NOTHING | A/F Learning #1 Limits
+    MOVES | Engine Load Limit A (Maximum) | clutch, rpm rising to 0: load -0.31, timing 2.7 ; roll to a stop to 0: load -0.25, pulse us -1129.0 ; 2400/0.6 at 40 C to 0: load -0.6, timing 3.79, mixture factor -0.02, pulse us -2687.5, cam target -5.34 ; 3600/1.6 at 40 C to 0: load -1.6, timing 9.94, mixture factor -0.08, pulse us -9008.25, cam target -13.84
+    MOVES | Base Timing Idle Minimum Vehicle Speed Enable | start 0 C to 0: timing 1.42 ; neutral to 0: timing 8.09 ; start -10 C to 0: timing 1.66
+    INSIDE | Timing Compensation B (IAT) IAM Activation | 1 situations, pull: [3230] 
+    NOTHING | Timing Compensation B (IAT) Max Additive
+    INSIDE | Timing Comp Minimum Load (Per Cylinder) | 5 situations, press: [6BBC] p050e_filters, [6C04] p050e_counter_work_6C04, [7E9C] timing_final_slot3
+    NOTHING | Extended Feedback Correction High RPM Compensation
+    MOVES | Fine Correction Retard Limit | knock 4400/1.8 to 0: timing 4.05, FLKC 4.05, IAM 0.25
+    NOTHING | Fine Correction Advance Limit
+    NOTHING | Speed Limiting A (Throttle) SI-DRIVE Sport/Sport Sharp
+    NOTHING | Radiator Fan Modes B (ECT)
+    NOTHING | Gear Determination Thresholds A
+    NOTHING | Gear Determination Thresholds C
+    NOTHING | Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_1B
+    NOTHING | Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_2B
+    NOTHING | Table_Post_Start_Enrich_Low_Speed_Decay_Initial_1A
+    NOTHING | Table_Post_Start_Enrich_Low_Speed_Decay_Initial_1B
+    NOTHING | Table_Post_Start_Enrich_Low_Speed_Decay_Initial_2B
+    NOTHING | Table_Post_Start_Enrich_Low_Speed_Decay_Delay_Multiplier
+    NOTHING | Cluster Display Fuel Consumption Correction
+    NOTHING | Ignition Dwell
+    NOTHING | Fuel Pump Duty
+    MOVES | Tau Input A Falling Load Activation A | load and blip at idle to 0: mixture factor 0.17 ; load and blip at idle half: mixture factor 0.09 ; load and blip at idle x1.5: mixture factor -0.09, pulse us -50.75 ; load and blip at idle x4: mixture factor -0.54, pulse us -598.75
+    MOVES | Tau Input A Falling Load Activation C | lift, valves shut to 0: mixture factor 0.02 ; lift, valves shut half: mixture factor 0.01 ; lift, valves shut x1.5: mixture factor -0.01 ; lift, valves shut x4: mixture factor -0.07
+    INSIDE | Overrun Enrich RPM Delta Activation | 4 situations, fast fall: [7C28] tipin_early_pulse, [7C2C] tipin_early_pulse_total
+    INSIDE | Overrun initial injector enrichment (pulsewidth) | 1 situations, fast fall: [7C28] tipin_early_pulse, [7C2C] tipin_early_pulse_total
+    MOVES | Idle Airflow Min Target Decel Adder Active Veh Speed A | roll to a stop x4: plate -0.92 ; coolant 101, 10 km/h x4: plate -3.77
+    MOVES | Idle Airflow Min Target Decel Initial Idle Min Airflow A | clutch, rpm rising x4: plate 1.76 ; 2400/0.6 at 40 C x4: plate 0.53 ; cruise x4: plate 1.62 ; cruise maps x4: plate 2.84
+    MOVES | Idle Airflow Min Target Decel Ramping Adder Decreasing | roll to a stop to 0: plate 1.53 ; fast fall to 0: plate 5.9 ; fast fall half: plate 3.42 ; fast fall x1.5: plate -0.74
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: "Boost Control Disable (IAM)" acts only with two learned knock cells under -2 and learning mode 5, as items 456 and 492 say. Halving it gave the duty back: 0 to 75 %.
+- OBSERVED: "Primary Open Loop Fuel Map Switch (IAM)" at 0.5: the map below it is 22 to 26 % richer in factor.
+- OBSERVED: four "Map Switching" numbers are the conditions of the clutch-lift timing pull (7.4 degrees here).
+- OBSERVED: "Base Timing Idle Minimum Vehicle Speed Enable" at 0: 8 degrees more when the engine is revved standing.
+- KNOWN for some of the rest: cranking B and C are for a restart (item 230); "Ignition Dwell" works in code left out here (item 233); gear thresholds A and C and most after-start "B" tables belong to other switch states; several tables hold only zeros.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- "Still nothing" is no proof that a table is dead; docs/tables-without-effect.md is the list for that.
+- Changes of four times are for finding an effect, not for its size.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

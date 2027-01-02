@@ -1,3 +1,4 @@
+LATER: item 310 completes this (docs/corrections.md): With a serious pedal-sensor fault the throttle plate goes to its spring position; the other idle and throttle leftovers do not move it
 ====================================================================================================================
 THE THROTTLE-SYSTEM FAULT BYTES [972A]..[9742]: WHAT SETS EACH ONE, WHICH TROUBLE CODE IT STORES, AND THE ONE FAULT THAT CAN ACT BEFORE ITS CODE
 ====================================================================================================================
@@ -14,7 +15,7 @@ ANSWER
 ====================================================================================================================
 THE QUESTION (row 33): what sets each byte, and can any set without a warning light?
 
-  They are ORs of kept fault bytes, one per monitor.  0x0707A8 reports a trouble code for every one of the 29 kept bytes [R1].  Two things act without
+  They are ORs of kept fault bytes, one per monitor.  0x0707A8 reports a trouble code for every one of the 30 kept bytes [R1] ([2EB0] was missing; item 1145).  Two things act without
   a code: a SHORT disagreement between the two throttle sensors, and a low throttle-motor supply [9740].
 
   1. THE SOURCES AND THEIR CODES [R1]

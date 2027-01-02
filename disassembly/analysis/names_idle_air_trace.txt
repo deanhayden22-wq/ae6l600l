@@ -351,7 +351,7 @@ LISTING
 ;   pool 0x051514: .long 0xFFFF8968  RAM
 
 ==== 0x0518FC ====
-CONTRACT   [8948] by neutral, A/C and state; 0.0 in every case.
+CONTRACT   [8948] by neutral, A/C and state; 0.0 in every case on a manual car (item 1150).
 LISTING
 ; function 0x0518FC..0x0519B0  90 instructions  rom AE5L600L 20g rev 20.19c.bin
 ; GBR is set once in this function: 0xFFFF8948

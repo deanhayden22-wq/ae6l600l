@@ -1,0 +1,54 @@
+====================================================================================================================
+IS THE WARM IDLE MIXTURE DIFFERENT WITH THE AIR CONDITIONING ON?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 101 row 1263, corrections item 1263)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Warm idle as in item 1258, air conditioning on less off inside the same log (4 logs hold both); warm idle with it off by tune; then closed loop trim (AFC + AFL + what the wideband lies over the command) by airflow, intake air, standing and moving.
+Builds on      : items 910, 958, 1258
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1263): compare idle trims only within one group, or not
+
+YES: WITH IT ON THE ECU TAKES OUT FUEL, WITH IT OFF IT ADDS SOME. TIMING IS THE SAME.
+  1. SAME LOG, ON LESS OFF, middle of four logs: AFC -2.4 %, AFL -4.7 %, airflow +1.5 g/s, plate +1.7 points, timing +0.1 degrees.
+  2. STANDING: trim +4.5 % at 3.5 to 4.35 g/s and about 0 at 4.75 to 6.5 (100 F and up).
+  3. PART OF IT GOES WITH AIRFLOW: moving, in the same log, trim is 1.6 % lower at 4.75 to 6.5 than at 3.5 to 4.35 (80 to 100 F; range 0 to 3.2). THE REST is standing still: at equal airflow standing is 1.2 to 2.4 % under moving.
+  4. NOT SETTLED: why standing differs from moving at equal airflow. Heat under the hood, or the airflow meter with the fans running, would both fit. Nothing logged tells them apart.
+  5. THE FAIR "BEFORE" FOR 20.19g (row 1266), warm idle, air conditioning off, 20.19e, 41 minutes: timing 11.9 (11.1 to 12.4), airflow 3.77 g/s (3.63 to 3.96), plate 1.98 % (1.92 to 2.52), AFC 0.0 (-0.8 to 0.8), AFL +1.6 % (-0.8 to 4.1), wideband 14.47. In brackets the middle 80 of 100.
+USE: judge idle trims only between idles of the same kind.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/idle_with_ac.py)
+====================================================================================================================
+         7-19 20.19/log0014, on less off: timing +0.49, airflow +1.39, plate +1.57, AFC -1.53, AFL -5.47, wideband +0.38, rpm -0.16
+         7-26 20.19b/log0003, on less off: timing +0.02, airflow +2.04, plate +2.35, AFC -0.36, AFL -7.03, wideband +0.51, rpm +0.27
+         8-14 weekend 20.19c/log0007, on less off: timing +0.02, airflow +1.54, plate +1.76, AFC -3.34, AFL -1.17, wideband +0.54, rpm -1.75
+         8-2 20.19c/log0005, on less off: timing +0.23, airflow +1.21, plate +1.21, AFC -3.55, AFL -3.91, wideband +0.45, rpm +4.02
+    U1 PASS 4 logs hold both; on less off, middle: timing +0.12, airflow +1.46, plate +1.66, AFC -2.43, AFL -4.69, wideband +0.48, rpm +0.05
+         off, 20.18 (1 min): timing 12.06 (11.64 to 12.43), airflow 3.74 (3.70 to 3.93), plate 3.53 (3.53 to 4.31), AFC 1.02 (0.44 to 3.30), AFL 4.12 (0.00 to 5.47), wideband 14.39 (14.30 to 14.58), rpm 805.97 (798.83 to 814.99)
+         off, 20.18a (3 min): timing 12.13 (11.70 to 12.53), airflow 3.70 (3.65 to 3.86), plate 3.92 (3.53 to 3.92), AFC 0.78 (0.00 to 5.22), AFL 3.12 (-0.78 to 4.69), wideband 14.41 (14.28 to 14.79), rpm 802.24 (795.91 to 809.26)
+         off, 20.19 (3 min): timing 11.54 (10.96 to 12.13), airflow 3.74 (3.71 to 3.78), plate 3.92 (3.92 to 3.92), AFC 0.78 (-0.53 to 2.52), AFL 2.34 (0.98 to 2.34), wideband 14.53 (14.43 to 14.69), rpm 803.62 (797.26 to 810.63)
+         off, 20.19b (7 min): timing 12.21 (11.29 to 12.79), airflow 3.91 (3.76 to 3.94), plate 3.93 (3.92 to 4.31), AFC -0.45 (-0.78 to 0.53), AFL 4.69 (3.91 to 5.47), wideband 14.45 (14.31 to 14.58), rpm 803.22 (798.25 to 808.35)
+         off, 20.19c (34 min): timing 11.77 (10.87 to 12.37), airflow 3.91 (3.69 to 4.04), plate 4.31 (2.35 to 4.31), AFC 0.00 (-0.78 to 0.92), AFL 3.12 (0.78 to 4.69), wideband 14.48 (14.34 to 14.62), rpm 803.14 (797.75 to 809.13)
+         off, 20.19e (41 min): timing 11.88 (11.08 to 12.37), airflow 3.77 (3.63 to 3.96), plate 1.98 (1.92 to 2.52), AFC 0.00 (-0.78 to 0.78), AFL 1.56 (-0.78 to 4.11), wideband 14.47 (14.35 to 14.61), rpm 802.87 (797.38 to 809.12)
+    U2 PASS table above
+    ALL PASS 2
+         standing, 3.5 to 4.35 g/s: 0-60 F +3.7 % (9 logs), 60-80 F +4.3 % (14 logs), 80-100 F +4.5 % (35 logs), 100-120 F +5.1 % (19 logs), 120-170 F +4.6 % (10 logs)
+         standing, 4.75 to 6.5 g/s: 60-80 F +4.1 % (3 logs), 80-100 F +1.4 % (18 logs), 100-120 F -0.4 % (16 logs), 120-170 F +0.1 % (12 logs)
+         standing, 6.5 to 9 g/s: 80-100 F -3.0 % (2 logs), 100-120 F +1.5 % (2 logs), 120-170 F -4.9 % (2 logs)
+         moving, 3.5 to 4.35 g/s: 0-60 F +3.7 % (9 logs), 60-80 F +3.4 % (6 logs), 80-100 F +3.6 % (23 logs), 100-120 F +5.6 % (7 logs), 120-170 F +1.8 % (3 logs)
+         moving, 4.75 to 6.5 g/s: 0-60 F +1.8 % (18 logs), 60-80 F +1.3 % (18 logs), 80-100 F +2.6 % (31 logs), 100-120 F +2.1 % (20 logs), 120-170 F +2.5 % (10 logs)
+         moving, 6.5 to 9 g/s: 0-60 F -2.6 % (16 logs), 60-80 F -0.9 % (17 logs), 80-100 F +1.6 % (44 logs), 100-120 F +1.5 % (21 logs), 120-170 F -0.8 % (12 logs)
+    V1 PASS table above
+         in the same log, moving, 4.75 to 6.5 less 3.5 to 4.35 g/s: 0-60 F +0.1 (-2.4 to +3.5), 6 logs; 60-80 F -2.6 (-5.5 to +1.2), 6 logs; 80-100 F -1.6 (-3.2 to +0.0), 18 logs; 100-120 F -4.1 (-6.8 to -1.4), 6 logs; 120-170 F -1.2 (-5.6 to +3.3), 3 logs
+         in the same log, 4.75 to 6.5 g/s, moving, warmer step less cooler: 0-60 to 60-80 F -3.4 (-6.6 to -0.1), 4 logs; 60-80 to 80-100 F +0.9 (-0.1 to +1.8), 5 logs; 80-100 to 100-120 F -1.5 (-3.1 to +0.0), 14 logs; 100-120 to 120-170 F +0.2 (-1.1 to +1.3), 8 logs
+         in the same log, 4.75 to 6.5 g/s, standing less moving: 0-60 F 1 logs, too few; 60-80 F 2 logs, too few; 80-100 F -1.2 (-2.7 to +0.2), 12 logs; 100-120 F -2.3 (-3.3 to -1.3), 8 logs; 120-170 F -2.4 (-3.3 to -1.4), 9 logs
+    V2 PASS above
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

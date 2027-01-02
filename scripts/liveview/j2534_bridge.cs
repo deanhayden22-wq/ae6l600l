@@ -13,6 +13,7 @@
 //   CANCLOSE             -> "OK"                       close only the CAN channel
 //   KOPEN                -> "OK"                       open a K-line (ISO9141, 4800 baud) channel
 //   KREQ <hex frame>     -> "KRSP <hex frame>"         one full SSM K-line frame (80 10 F0 ..), reply frame
+//   KCHECK <hex frame>   -> "OK" or "ERR <why>"        is this K-line frame allowed? sends nothing
 //   KCLOSE               -> "OK"
 //   CLOSE                -> "OK"                       close everything
 //   QUIT                 -> exits
@@ -25,7 +26,9 @@
 // liveview.py (KlineAllowed): a K-line frame must be well formed, addressed
 // to the ECU (0x10) from 0xF0, and be either 0xA8 (read) or 0xB8 (write one
 // address) to exactly 0x00006F (timing retard), 0x000070 or 0x000071 (idle
-// adjust). Anything else is refused before it reaches the cable. The K-line
+// adjust). keep_test.py (does kept memory survive key-off?) adds one block
+// write, 0xB0 to 0xFF3FE4 with A5 5A C3 3C or 00 00 00 00, and reads of the
+// few cells in KeepRead. Anything else is refused before it reaches the cable. The K-line
 // setup copies RomRaider's J2534ConnectionISO9141 (the path that worked on
 // this car): ISO9141_NO_CHECKSUM, 4800 baud, P1_MAX=1, P3_MIN=1, P4_MIN=0,
 // LOOPBACK=1, 8 data bits, no parity, pass-all filter.
@@ -253,6 +256,15 @@ static class Bridge
         return (byte)s;
     }
 
+    // Read-only cells of keep_test.py: the test bytes, the kept-memory marker,
+    // engine speed (float) and the four learned fuel trims (float).
+    static bool KeepRead(int a)
+    {
+        return (a >= 0xFF3FE4 && a <= 0xFF3FE7) || a == 0xFF2000 || a == 0xFF2001
+            || (a >= 0xFF6624 && a <= 0xFF6627)
+            || (a >= 0xFF316C && a <= 0xFF3187 && ((a - 0xFF316C) & 4) == 0);
+    }
+
     // The bridge's own allow-list for K-line frames (see header).
     static string KlineAllowed(byte[] f)
     {
@@ -266,7 +278,7 @@ static class Bridge
             for (int i = 6; i < f.Length - 1; i += 3)
             {
                 int a = f[i] << 16 | f[i + 1] << 8 | f[i + 2];
-                if (a != 0x6F && a != 0x70 && a != 0x71) return "K-line reads are limited to 0x6F/0x70/0x71";
+                if (a != 0x6F && a != 0x70 && a != 0x71 && !KeepRead(a)) return "K-line read of 0x" + a.ToString("X6") + " is not on the list";
             }
             return null;
         }
@@ -277,7 +289,13 @@ static class Bridge
             if (a != 0x6F && a != 0x70 && a != 0x71) return "write to 0x" + a.ToString("X6") + " refused: only 0x6F, 0x70, 0x71 are allowed";
             return null;
         }
-        return "only 0xA8 and 0xB8 are allowed on K-line";
+        if (cmd == 0xB0)
+        {
+            string body = BitConverter.ToString(f, 5, f.Length - 6);
+            if (body == "FF-3F-E4-A5-5A-C3-3C" || body == "FF-3F-E4-00-00-00-00") return null;
+            return "block write refused: only the kept-memory test bytes at 0xFF3FE4 are allowed";
+        }
+        return "only 0xA8, 0xB8 and the kept-memory test write are allowed on K-line";
     }
 
     static string KReq(byte[] frame)
@@ -360,6 +378,7 @@ static class Bridge
                     case "REQ": reply = Req(Hex(arg)); break;
                     case "CANCLOSE": reply = CanClose(); break;
                     case "KOPEN": reply = KOpen(); break;
+                    case "KCHECK": { string why = KlineAllowed(Hex(arg)); reply = why == null ? "OK" : "ERR " + why; break; }  // no cable needed
                     case "KREQ": reply = KReq(Hex(arg)); break;
                     case "KCLOSE": reply = KClose(); break;
                     case "CLOSE": reply = Close(); break;

@@ -1,0 +1,41 @@
+====================================================================================================================
+THE SAME WRONG SENTENCE IN OTHER PLACES
+====================================================================================================================
+Date           : 2027-01-02 (Batch 101 row 954, corrections item 1153)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : no ROM needed: this reads the pages
+Method         : 16 statements corrected tonight by items 1144 to 1151, searched by their old wording in every page, trace and label.  A new wording with the same mistake would not be found
+Builds on      : items 1144 to 1151
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 954): does a sentence corrected tonight still stand somewhere else?
+
+FIVE COPIES FOUND AND MARKED
+  docs/corrections.md, three older items: how long the last start is remembered, the closed loop target limit, and when the after-start fuel is gone.
+  docs/definition-names-checked.md, two rows: each of the two "Radiator Fan Modes" coolant tables holds off and on limits, [8DF0] and [8DF8].
+
+After that the search finds none of the 16 old statements without a pointer to its correction.
+CLAUDE.md is not searched: it is the owner's.  One line there still says that 0xFFFF20DA tells why cruise dropped out (item 1141).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/copies_of_corrections.py)
+====================================================================================================================
+    clean 0x02E968 writes the kept block (item 1147): 0 left, 0 marked as corrected
+    clean over 800 rpm ends the restart mark (item 1147): 0 left, 0 marked as corrected
+    clean the last start is remembered by coolant only (item 1147): 0 left, 3 marked as corrected
+    clean [7C20] over load 5.0 and 301 km/h (item 1148): 0 left, 0 marked as corrected
+    clean [7AC0] = 1.0 after a cut (item 1148): 0 left, 0 marked as corrected
+    clean [7BDC] is 0.95 or 1.05 (item 1148): 0 left, 1 marked as corrected
+    clean after-start fuel always gone in 33 to 40 s (item 1148): 0 left, 3 marked as corrected
+    clean retard request [803C]: log it (item 1149): 0 left, 1 marked as corrected
+    clean idle balance after 5 s of idling (item 1149): 0 left, 0 marked as corrected
+    clean idle regulator every 8 ms (item 1150): 0 left, 0 marked as corrected
+    clean wipe upward only with IAM 0.35 (item 1150): 0 left, 0 marked as corrected
+    clean closed stop from the plate down (item 1150): 0 left, 0 marked as corrected
+    clean [366E] = key-off unfinished (item 1151): 0 left, 0 marked as corrected
+    clean [8DF0] = fan on (item 1151): 0 left, 0 marked as corrected
+    clean P0137 / P0140 off in stock (item 1144): 0 left, 0 marked as corrected
+    clean front sensor delay table taken off (item 1145): 0 left, 0 marked as corrected
+    767 files searched; nothing left

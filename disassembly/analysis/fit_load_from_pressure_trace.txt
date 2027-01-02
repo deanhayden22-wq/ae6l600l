@@ -1,0 +1,58 @@
+====================================================================================================================
+THE LOAD FORMULA FOR A LOST AIRFLOW SENSOR, FITTED TO THIS CAR
+====================================================================================================================
+Date           : 2027-01-01 (Batch 64 row 459, corrections item 653)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/fit_load_from_pressure.py on the raw logs (no pass/fail checks)
+Builds on      : items 429, 646
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 459): item 646: load without the airflow sensor is 10 to 16 % too low in boost. Would other numbers make it safe to drive home hard?
+
+SHORT ANSWER: better, not safe. The best line for this car is load = pressure x 0.002007 - 0.206. It is right within 5 % below 4000 rpm in boost, but still 12 % too low from 4000 rpm at load 1.5 to 2, and 4 to 7 % off in normal driving.
+One straight line cannot follow an engine whose filling changes with rpm. Leave the numbers as they are and stay out of boost.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Same rows as item 646: 67 logs of 20.19 to 20.19f, warm, steady. Half of the logs give the line (each load step counts alike), the other half test it.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    67 logs, 462467 rows to fit, 533281 rows to test
+    best line: A = 0.002007, B = 0.2060   (in the ROM 0.001751, 0.0834)
+      stock numbers on the test half
+        load 0.0 to 0.5 | under 4000 rpm:  +7 % (-3..+19) 123019 | from 4000 rpm: -10 % (-12..-7) 112
+        load 0.5 to 1.0 | under 4000 rpm:  +4 % (-3..+11) 320619 | from 4000 rpm:  -8 % (-15..+2) 1078
+        load 1.0 to 1.5 | under 4000 rpm:  +2 % (-5..+10) 79453 | from 4000 rpm: -10 % (-15..-2) 1080
+        load 1.5 to 2.0 | under 4000 rpm:  -3 % (-9..+2) 5174 | from 4000 rpm: -18 % (-21..-11) 460
+        load 2.0 and up | under 4000 rpm: -11 % (-15..-7) 1530 | from 4000 rpm: -12 % (-19..-7) 756
+      best line on the test half
+        load 0.0 to 0.5 | under 4000 rpm:  -4 % (-17..+9) 123019 | from 4000 rpm: -19 % (-22..-16) 112
+        load 0.5 to 1.0 | under 4000 rpm:  +4 % (-5..+13) 320619 | from 4000 rpm: -10 % (-21..+3) 1078
+        load 1.0 to 1.5 | under 4000 rpm:  +7 % (-0..+15) 79453 | from 4000 rpm:  -6 % (-12..+4) 1080
+        load 1.5 to 2.0 | under 4000 rpm:  +5 % (-2..+10) 5174 | from 4000 rpm: -12 % (-16..-5) 460
+        load 2.0 and up | under 4000 rpm:  -2 % (-7..+3) 1530 | from 4000 rpm:  -3 % (-12..+3) 756
+      other half fitted: A = 0.002011, B = 0.2099
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: both halves give the same line: 0.002007 / 0.2060 and 0.002011 / 0.2099.
+- OBSERVED: on the test half, load 2.0 and up: stock numbers -11 and -12 %, best line -2 and -3 %. Load 1.5 to 2.0 from 4000 rpm: -18 % and -12 %.
+- OBSERVED: light load under 4000 rpm: +4 to +7 % with the stock numbers, -4 to +7 % with the best line.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- It trusts the logged airflow (items 581 to 584 on its error).
+- From 4000 rpm there are only 460 to 1080 rows per load step.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

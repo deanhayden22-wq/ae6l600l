@@ -1,0 +1,246 @@
+====================================================================================================================
+Item 878 (plan row 678). Lookup tables of boost, cams, fans and pumps.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 79 row 678, corrections item 878)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : inputs traced by address-tagged RAM values, effects by changing the looked-up value,
+                 scripts/trace/emu_boost_cam_fan_table_names.py (all PASS); fn_dump listings.
+Builds on      : items 369, 370 and 853
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+Each of the 46 table records now has a name for its job in place of its size and address. 0 belong to a table in the definition and take that name. The other 46 are named after the cell they move and the input they follow. 42 were reached in the emulator, and 40 of those moved a cell or an answer when the looked-up value was changed. 27 hold one value in every cell.
+
+====================================================================================================================
+THE 46 TABLES
+====================================================================================================================
+Evidence: a letter and number = the check of that name in the script (OBSERVED).  "bytes" = read from the instructions, not run (OBSERVED in the code).
+"inferred" = the value is observed, the purpose is a conclusion.
+
+  [0AF4C4]  record desc_front_afr_lag_share_cell_by_airflow_half_lag_32ms_and_load
+          Record without a definition (data 0x0D92A0). 16 cells, 0.05 to 0.9. Read by 0x058944 front_afr_lag_share. Measured: in [63CC] airflow_half_lag_32ms x [63F8] engine_load; moves [40E4] front_afr_lag_share_cell, [8DE0] front_current_follow_rate.  [A1 B1]
+  [0AF4F0]  record desc_retard_needed_for_secondary_by_coolant_flat
+          Record without a definition (data 0x0D9440). 16 cells, every cell 0. Read by 0x059AE2 sai_valve_window. Measured: in [6350] coolant_temp; moves [8E50] retard_needed_for_secondary_air, [8E45] air_valves_may_open. As shipped the input does not matter.  [A1 B1]
+  [0AF504]  record desc_sai_pump_time_limit_by_intake_air_temp
+          Record without a definition (data 0x0D9490). 16 cells, 0 to 719. Read by 0x0596F8 sai_pump_time_limits. Measured: in [6364] intake_air_temp; moves [8E3C] sai_pump_time_limit.  [A1 B1]
+  [0AF510]  record desc_air_pump_time_limit_with_by_intake_air_temp
+          Record without a definition (data 0x0D94F0). 16 cells, 0 to 313. Read by 0x0596F8 sai_pump_time_limits. Measured: in [6364] intake_air_temp; moves [8E3E] air_pump_time_limit_with_pressure.  [A1 B1]
+  [0AF51C]  record desc_air_pump_airflow_limit_by_rpm_flat
+          Record without a definition (data 0x0D9538). 10 cells, every cell 30. Read by 0x05A066 air_pump_start_block_check. Measured: in [6624] rpm; moves [8E6C] air_pump_airflow_limit, [8E79] air_pump_airflow_over_limit. As shipped the input does not matter.  [A1 B1]
+  [0AF530]  record desc_air_pump_vacuum_limit_by_rpm
+          Record without a definition (data 0x0D9574). 10 cells, -369 to -19. Read by 0x05A066 air_pump_start_block_check. Measured: in [6624] rpm; moves [8E70] air_pump_vacuum_limit.  [A1 B1]
+  [0AF53C]  record desc_air_valve_time_limit_by_sai_coolant_at_start_and_air_pump_air_total_kept
+          Record without a definition (data 0x0D95F0). 110 cells, 0 to 2500. Read by 0x0599FE sai_valve_time_left. Measured: in [8E38] sai_coolant_at_start x [2254] air_pump_air_total_kept; moves [8E54] air_valve_time_limit, [366A] air_valve_time_left.  [A1 B1]
+  [0AF550]  record desc_air_limit_of_secondary_air_by_sai_coolant_at_start_and_air_pump_air_total_kept
+          Record without a definition (data 0x0D971C). 99 cells, 5000 to 7.67e+04. Read by 0x0599FE sai_valve_time_left. Measured: in [8E38] sai_coolant_at_start x [2254] air_pump_air_total_kept; moves [8E4C] air_limit_of_secondary_air.  [A1 B1]
+  [0AF56C]  record desc_passes_over_650_rpm_a_by_coolant_flat
+          Record without a definition (data 0x0D98AC). 16 cells, every cell 650. Read by 0x05FE7C starter_engine_runs. Measured: in [6350] coolant_temp; moves [9066] passes_over_650_rpm_a. As shipped the input does not matter.  [A1 B1]
+  [0AF580]  record desc_starter_engine_runs_by_coolant_flat
+          Record without a definition (data 0x0D990C). 16 cells, every cell 6. Read by 0x05FE7C starter_engine_runs. Measured: in [6350] coolant_temp; moves nothing in these runs (a limit or a count). As shipped the input does not matter.  [A1]
+  [0AF58C]  record desc_starter_engine_running_by_coolant_flat_1
+          Record without a definition (data 0x0D996C). 16 cells, every cell 650. Read by 0x05FE7C starter_engine_runs. Measured: in [6350] coolant_temp; moves [905B] starter_engine_running, [9068] passes_over_650_rpm_b. As shipped the input does not matter.  [A1 B1]
+  [0AF5A0]  record desc_starter_engine_running_by_coolant_flat_2
+          Record without a definition (data 0x0D99CC). 16 cells, every cell 6. Read by 0x05FE7C starter_engine_runs. Measured: in [6350] coolant_temp; moves [905B] starter_engine_running. As shipped the input does not matter.  [A1 B1]
+  [0AF5AC]  record desc_starter_wait_count_by_coolant_flat
+          Record without a definition (data 0x0D99F4). 2 cells, every cell 0. Read by 0x05F954 starter_output_control. Measured: in [6350] coolant_temp; moves [36C0] starter_wait_count. As shipped the input does not matter.  [A1 B1]
+  [0AF5B8]  record desc_passes_over_rpm_starter_by_battery_flat
+          Record without a definition (data 0x0D9A24). 11 cells, every cell 1000. Read by 0x05FE7C starter_engine_runs. Measured: in [4130] battery_voltage; moves [906A] passes_over_1000_rpm_starter, [905B] starter_engine_running. As shipped the input does not matter.  [A1 B1]
+  [0AF5E0]  record desc_tgv_command_from_cruise_table
+          Record without a definition (data 0x0D9B68). 5 cells, 69.92 to 75. Read by 0x060C04 tgv_command_from_cruise. Not reached in the emulator runs: input and effect not measured.  [bytes]
+  [0AF5F4]  record desc_tgv_motor_duty_by_airflow_for_cruise_maps_flat
+          Record without a definition (data 0x0D9B84). 5 cells, every cell 39.84. Read by 0x060AC4 tgv_first_position. Measured: in [90F0] airflow_for_cruise_maps; moves [9094] tgv_motor_duty. As shipped the input does not matter.  [A1 B1]
+  [0AF608]  record desc_tumble_hold_duty_from_higher_by_tumble_valve_1_open_pct
+          Record without a definition (data 0x0D9B94). 2 cells, 0 to 12.5. Read by 0x060C04 tgv_command_from_cruise. Measured: in [6458] tumble_valve_1_open_pct; moves [90D0] tumble_hold_duty_from_higher_valve.  [A1 B1]
+  [0AF61C]  record desc_tumble_hold_duty_from_lower_by_tumble_valve_2_open_pct
+          Record without a definition (data 0x0D9BA0). 2 cells, 0 to 12.5. Read by 0x060C04 tgv_command_from_cruise. Measured: in [645C] tumble_valve_2_open_pct; moves [90CC] tumble_hold_duty_from_lower_valve.  [A1 B1]
+  [0AF630]  record desc_cruise_maps_torque_enter_by_rpm_for_cruise_maps_1
+          Record without a definition (data 0x0D9BE4). 16 cells, 0 to 340. Read by 0x060ECC cruise_condition_dwell. Measured: in [90E8] rpm_for_cruise_maps; moves [90F4] cruise_maps_torque_enter, [9116] cruise_maps_torque_ok.  [A1 B1]
+  [0AF644]  record desc_cruise_maps_torque_leave_by_rpm_for_cruise_maps_1
+          Record without a definition (data 0x0D9C44). 16 cells, 0 to 350. Read by 0x060ECC cruise_condition_dwell. Measured: in [90E8] rpm_for_cruise_maps; moves [90F8] cruise_maps_torque_leave.  [A1 B1]
+  [0AF658]  record desc_cruise_maps_torque_enter_by_rpm_for_cruise_maps_2
+          Record without a definition (data 0x0D9CA4). 16 cells, 0 to 340. Read by 0x060ECC cruise_condition_dwell. Measured: in [90E8] rpm_for_cruise_maps; moves [90F4] cruise_maps_torque_enter, [9116] cruise_maps_torque_ok.  [A1 B1]
+  [0AF66C]  record desc_cruise_maps_torque_leave_by_rpm_for_cruise_maps_2
+          Record without a definition (data 0x0D9D04). 16 cells, 0 to 350. Read by 0x060ECC cruise_condition_dwell. Measured: in [90E8] rpm_for_cruise_maps; moves [90F8] cruise_maps_torque_leave, [9116] cruise_maps_torque_ok.  [A1 B1]
+  [0AF680]  record desc_cruise_maps_torque_enter_by_rpm_for_cruise_maps_3
+          Record without a definition (data 0x0D9D64). 16 cells, 0 to 340. Read by 0x060ECC cruise_condition_dwell. Measured: in [90E8] rpm_for_cruise_maps; moves [90F4] cruise_maps_torque_enter, [9116] cruise_maps_torque_ok.  [A1 B1]
+  [0AF694]  record desc_cruise_maps_torque_leave_by_rpm_for_cruise_maps_3
+          Record without a definition (data 0x0D9DC4). 16 cells, 0 to 350. Read by 0x060ECC cruise_condition_dwell. Measured: in [90E8] rpm_for_cruise_maps; moves [90F8] cruise_maps_torque_leave, [9116] cruise_maps_torque_ok.  [A1 B1]
+  [0AF6A8]  record desc_cruise_maps_intake_air_limit_by_speed_for_cruise_maps_flat
+          Record without a definition (data 0x0D9E10). 11 cells, every cell -40. Read by 0x060ECC cruise_condition_dwell. Measured: in [90EC] speed_for_cruise_maps; moves [90FC] cruise_maps_intake_air_limit, [9118] intake_air_under_minus_40. As shipped the input does not matter.  [A1 B1]
+  [0AF6BC]  record desc_tumble_motor_duty_factor_by_cruise_decision_coolant_and_battery
+          Record without a definition (data 0x0D9E44). 12 cells, 0.809 to 1.99. Read by 0x06089C tgv_motor_duty_out. Measured: in [90E0] cruise_decision_coolant x [4130] battery_voltage; moves [9098] tumble_motor_duty_factor, [90A4] tgv_motor_duty_corrected.  [A1 B1]
+  [0AF6EC]  record desc_cam_feedback_terms_table_flat_1
+          Record without a definition (data 0x0DA128). 16 cells, every cell 1. Read by 0x0623FE cam_feedback_terms. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter.  [bytes]
+  [0AF700]  record desc_cam_feedback_terms_table_flat_2
+          Record without a definition (data 0x0DA178). 16 cells, every cell 1. Read by 0x0623FE cam_feedback_terms. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter.  [bytes]
+  [0AF714]  record desc_cam_feedback_terms_table_flat_3
+          Record without a definition (data 0x0DA1C8). 16 cells, every cell 1. Read by 0x0623FE cam_feedback_terms. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter.  [bytes]
+  [0AF728]  record desc_cam_second_factor_0_by_worked_out_value_flat
+          Record without a definition (data 0x0DA1E0). 2 cells, every cell 1. Read by 0x06280C cam_second_part_ch0. Measured: in a value worked out in the code; moves [9220] cam_second_factor_0. As shipped the input does not matter.  [A1 B1]
+  [0AF73C]  record desc_cam_second_factor_1_by_worked_out_value_flat
+          Record without a definition (data 0x0DA1EC). 2 cells, every cell 1. Read by 0x062874 cam_second_part_ch1. Measured: in a value worked out in the code; moves [9228] cam_second_factor_1. As shipped the input does not matter.  [A1 B1]
+  [0AF750]  record desc_cam_map_extra_factor_by_coolant_flat
+          Record without a definition (data 0x0DA1EE). 16 cells, every cell 0. Read by 0x062C42 cam_target_from_maps. Measured: in [6350] coolant_temp; moves [9270] cam_map_extra_factor. As shipped the input does not matter.  [A1 B1]
+  [0AF764]  record desc_cam_target_coolant_factor_by_coolant_for_cam_control_flat
+          Record without a definition (data 0x0DA240). 16 cells, every cell 1. Read by 0x062C42 cam_target_from_maps. Measured: in [912C] coolant_for_cam_control; moves [9260] cam_target_coolant_factor, [9230] cam_target_lagged_ch0_f32. As shipped the input does not matter.  [A1 B1]
+  [0AF778]  record desc_cam_1_quick_duty_by_coolant_for_cam_control_flat
+          Record without a definition (data 0x0DA290). 16 cells, every cell 1. Read by 0x063150 cam_p_term_ch0. Measured: in [912C] coolant_for_cam_control; moves [92AC] cam_1_quick_duty, [92D4] cam_2_quick_duty_coolant_factor. As shipped the input does not matter.  [A1 B1]
+  [0AF78C]  record desc_cam_angle_smooth_by_coolant_flat_1
+          Record without a definition (data 0x0DA2A0). 16 cells, every cell 0. Read by 0x0618A8 cam_angle_smooth. Measured: in [6350] coolant_temp; moves the answer of the routine. As shipped the input does not matter.  [A1 B1]
+  [0AF7A0]  record desc_cam_angle_smooth_by_coolant_flat_2
+          Record without a definition (data 0x0DA2C0). 16 cells, every cell 0. Read by 0x0618A8 cam_angle_smooth. Measured: in [6350] coolant_temp; moves the answer of the routine. As shipped the input does not matter.  [A1 B1]
+  [0AF7B4]  record desc_cam_feedback_terms_by_start_coolant_flat
+          Record without a definition (data 0x0DA2E0). 16 cells, every cell 1250. Read by 0x0623FE cam_feedback_terms. Measured: in [6354] coolant_at_start; moves nothing in these runs (a limit or a count). As shipped the input does not matter.  [A1]
+  [0AF7C0]  record desc_cam_hot_stop_hold_passes_by_sai_coolant_at_start_flat
+          Record without a definition (data 0x0DA340). 16 cells, every cell 0. Read by 0x062A8E cam_target_zero_hot_stop_check. Measured: in [8E38] sai_coolant_at_start; moves [9278] cam_hot_stop_hold_passes, [925A] cam_target_zero_hot_stop. As shipped the input does not matter.  [A1 B1]
+  [0AF7CC]  record desc_cam_hot_stop_air_limit_by_sai_coolant_at_start_flat
+          Record without a definition (data 0x0DA3A0). 16 cells, every cell 0. Read by 0x062A8E cam_target_zero_hot_stop_check. Measured: in [8E38] sai_coolant_at_start; moves [9274] cam_hot_stop_air_limit. As shipped the input does not matter.  [A1 B1]
+  [0AF7E0]  record desc_cam_1_quick_duty_by_rpm_flat
+          Record without a definition (data 0x0DA3FC). 15 cells, every cell 1. Read by 0x063150 cam_p_term_ch0. Measured: in [6624] rpm; moves [92AC] cam_1_quick_duty, [92D0] cam_2_quick_duty_rpm_factor. As shipped the input does not matter.  [A1 B1]
+  [0AF7F4]  record desc_cam_valve_2_gain_by_cam_2_valve_current_error
+          Record without a definition (data 0x0DA450). 13 cells, 0 to 0.001587. Read by 0x0633F8 cam_valve_gain_correct. Measured: in [92FC] cam_2_valve_current_error; moves [92EC] cam_valve_2_gain_step, [92E4] cam_valve_2_gain.  [A1 B1]
+  [0AF808]  record desc_cam_valve_1_gain_by_cam_1_valve_current_error
+          Record without a definition (data 0x0DA4A0). 13 cells, 0 to 0.001587. Read by 0x0633F8 cam_valve_gain_correct. Measured: in [92F8] cam_1_valve_current_error; moves [92E8] cam_valve_1_gain_step, [92E0] cam_valve_1_gain.  [A1 B1]
+  [0AF81C]  record desc_cam_valve_1_current_expected_by_cam_duty_ch0_f32
+          Record without a definition (data 0x0DA4EC). 12 cells, 0 to 1.193. Read by 0x063550 cam_valve_expected_current. Measured: in [91C4] cam_duty_ch0_f32; moves [9300] cam_valve_1_current_expected, [9304] cam_valve_2_current_expected.  [A1 B1]
+  [0AF8A0]  record desc_cam_1_error_speed_table_value_by_worked_out_value_flat
+          Record without a definition (data 0x0DA8C4). 4 cells, every cell 0. Read by 0x06280C cam_second_part_ch0. Measured: in a value worked out in the code x a value worked out in the code; moves [921C] cam_1_error_speed_table_value. As shipped the input does not matter.  [A1 B1]
+  [0AF8BC]  record desc_cam_2_error_speed_table_value_by_worked_out_value_flat
+          Record without a definition (data 0x0DA8DC). 4 cells, every cell 0. Read by 0x062874 cam_second_part_ch1. Measured: in a value worked out in the code x a value worked out in the code; moves [9224] cam_2_error_speed_table_value. As shipped the input does not matter.  [A1 B1]
+  [0AF910]  record desc_cam_map_extra_value_by_load_and_rpm_flat
+          Record without a definition (data 0x0DAE84). 4 cells, every cell 0. Read by 0x062C42 cam_target_from_maps. Measured: in [63F8] engine_load x [6624] rpm; moves [926C] cam_map_extra_value. As shipped the input does not matter.  [A1 B1]
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+; function 0x058944..0x058964  16 instructions  rom AE5L600L 20g rev 20.19c.bin
+058944: 4F22  sts.l pr,@-r15
+058946: D241  mov.l @(0x058A4C),r2          ; = 0xFFFF63CC RAM
+058948: F428  fmov.s @r2,fr4
+05894A: D241  mov.l @(0x058A50),r2          ; = 0xFFFF63F8 RAM
+05894C: F528  fmov.s @r2,fr5
+05894E: D441  mov.l @(0x058A54),r4          ; = 0x000AF4C4 DESC
+058950: D241  mov.l @(0x058A58),r2          ; = 0x000BE8E4 ROM
+058952: 420B  jsr @r2                       ; -> 0x0BE8E4
+058954: 0009  nop
+058956: D241  mov.l @(0x058A5C),r2          ; = 0xFFFF8DE0 RAM
+058958: F20A  fmov.s fr0,@r2
+05895A: F928  fmov.s @r2,fr9
+05895C: D240  mov.l @(0x058A60),r2          ; = 0xFFFF40E4 RAM
+05895E: 4F26  lds.l @r15+,pr
+058960: 000B  rts
+058962: F29A  fmov.s fr9,@r2
+;   pool 0x058A4C: .long 0xFFFF63CC  RAM
+;   pool 0x058A50: .long 0xFFFF63F8  RAM
+;   pool 0x058A54: .long 0x000AF4C4  DESC
+;   pool 0x058A58: .long 0x000BE8E4  ROM
+;   pool 0x058A5C: .long 0xFFFF8DE0  RAM
+;   pool 0x058A60: .long 0xFFFF40E4  RAM
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AF4C4 2D float32 4x4 data 0.05..0.9
+
+; function 0x0596F8..0x05979C  82 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF8E34
+0596F8: 2FE6  mov.l r14,@-r15
+0596FA: 4F22  sts.l pr,@-r15
+0596FC: FFEB  fmov.s fr14,@-r15
+0596FE: 4F13  stc.l gbr,@-r15
+059700: D078  mov.l @(0x0598E4),r0          ; = 0xFFFF8E34 RAM
+059702: 401E  ldc r0,gbr                    ; GBR = 0xFFFF8E34
+059704: D278  mov.l @(0x0598E8),r2          ; = 0xFFFF6350 RAM
+059706: F428  fmov.s @r2,fr4
+059708: D278  mov.l @(0x0598EC),r2          ; = 0xFFFF6364 RAM
+05970A: F528  fmov.s @r2,fr5
+05970C: D278  mov.l @(0x0598F0),r2          ; = 0xFFFF68D0 RAM
+05970E: FE28  fmov.s @r2,fr14
+059710: C412  mov.b @(18,gbr),r0            ; gbr+18 = 0xFFFF8E46
+059712: 6E0C  extu.b r0,r14
+059714: 2EE8  tst r14,r14
+059716: 8B0F  bf 0x059738
+059718: D276  mov.l @(0x0598F4),r2          ; = 0x000BE960 ROM
+05971A: 420B  jsr @r2                       ; -> 0x0BE960
+05971C: 0009  nop
+05971E: D571  mov.l @(0x0598E4),r5          ; = 0xFFFF8E34 RAM
+059720: F50A  fmov.s fr0,@r5
+059722: D475  mov.l @(0x0598F8),r4          ; = 0x000AF504 DESC
+059724: D675  mov.l @(0x0598FC),r6          ; = 0x000BE8AC ROM
+059726: 460B  jsr @r6                       ; -> 0x0BE8AC
+059728: F458  fmov.s @r5,fr4
+05972A: C104  mov.w r0,@(8,gbr)             ; gbr+8 = 0xFFFF8E3C
+05972C: D474  mov.l @(0x059900),r4          ; = 0x000AF510 DESC
+05972E: D56D  mov.l @(0x0598E4),r5          ; = 0xFFFF8E34 RAM
+059730: D672  mov.l @(0x0598FC),r6          ; = 0x000BE8AC ROM
+059732: 460B  jsr @r6                       ; -> 0x0BE8AC
+059734: F458  fmov.s @r5,fr4
+059736: C105  mov.w r0,@(10,gbr)            ; gbr+10 = 0xFFFF8E3E
+059738: C414  mov.b @(20,gbr),r0            ; gbr+20 = 0xFFFF8E48
+05973A: 8801  cmp/eq #1,r0
+05973C: 8B0D  bf 0x05975A
+05973E: C429  mov.b @(41,gbr),r0            ; gbr+41 = 0xFFFF8E5D
+059740: 2008  tst r0,r0
+059742: 8B0A  bf 0x05975A
+059744: D66F  mov.l @(0x059904),r6          ; = 0x000BE9B0 ROM
+059746: 460B  jsr @r6                       ; -> 0x0BE9B0
+059748: E400  mov #0,r4
+05974A: D76F  mov.l @(0x059908),r7          ; = 0xFFFF365C RAM
+05974C: 2702  mov.l r0,@r7
+05974E: D66D  mov.l @(0x059904),r6          ; = 0x000BE9B0 ROM
+059750: 460B  jsr @r6                       ; -> 0x0BE9B0
+059752: E400  mov #0,r4
+059754: D76C  mov.l @(0x059908),r7          ; = 0xFFFF365C RAM
+059756: A01C  bra 0x059792
+059758: 1701  mov.l r0,@(4,r7)
+05975A: 60E3  mov r14,r0
+05975C: 8801  cmp/eq #1,r0
+05975E: 8B18  bf 0x059792
+059760: D769  mov.l @(0x059908),r7          ; = 0xFFFF365C RAM
+059762: 6271  mov.w @r7,r2
+059764: D169  mov.l @(0x05990C),r1          ; = 0x000BE554 ROM
+059766: 642D  extu.w r2,r4
+059768: 410B  jsr @r1                       ; -> 0x0BE554
+05976A: E501  mov #1,r5
+05976C: D665  mov.l @(0x059904),r6          ; = 0x000BE9B0 ROM
+05976E: 460B  jsr @r6                       ; -> 0x0BE9B0
+059770: 640D  extu.w r0,r4
+059772: D765  mov.l @(0x059908),r7          ; = 0xFFFF365C RAM
+059774: 2702  mov.l r0,@r7
+059776: D266  mov.l @(0x059910),r2          ; = 0x000D93D4 CAL
+059778: F828  fmov.s @r2,fr8
+05977A: FE85  fcmp/gt fr8,fr14
+05977C: 8909  bt 0x059792
+05977E: 8572  mov.w @(4,r7),r0
+059780: D162  mov.l @(0x05990C),r1          ; = 0x000BE554 ROM
+059782: E501  mov #1,r5
+059784: 410B  jsr @r1                       ; -> 0x0BE554
+059786: 640D  extu.w r0,r4
+059788: D65E  mov.l @(0x059904),r6          ; = 0x000BE9B0 ROM
+05978A: 460B  jsr @r6                       ; -> 0x0BE9B0
+05978C: 640D  extu.w r0,r4
+05978E: D75E  mov.l @(0x059908),r7          ; = 0xFFFF365C RAM
+059790: 1701  mov.l r0,@(4,r7)
+059792: 4F17  ldc.l @r15+,gbr
+059794: FEF9  fmov.s @r15+,fr14
+059796: 4F26  lds.l @r15+,pr
+059798: 000B  rts
+05979A: 6EF6  mov.l @r15+,r14
+;   pool 0x0598E4: .long 0xFFFF8E34  RAM
+;   pool 0x0598E8: .long 0xFFFF6350  RAM
+;   pool 0x0598EC: .long 0xFFFF6364  RAM
+;   pool 0x0598F0: .long 0xFFFF68D0  RAM
+;   pool 0x0598F4: .long 0x000BE960  ROM
+;   pool 0x0598F8: .long 0x000AF504  DESC
+;   pool 0x0598FC: .long 0x000BE8AC  ROM
+;   pool 0x059900: .long 0x000AF510  DESC
+;   pool 0x059904: .long 0x000BE9B0  ROM
+;   pool 0x059908: .long 0xFFFF365C  RAM
+;   pool 0x05990C: .long 0x000BE554  ROM
+;   pool 0x059910: .long 0x000D93D4  CAL
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AF504 1D uint16 x16 data 0..719 (cell type set by wrapper 0x0BE8AC, typecode byte 0x00 not read; axis float32)
+;   DESC 0x0AF510 1D uint16 x16 data 0..313 (cell type set by wrapper 0x0BE8AC, typecode byte 0x00 not read; axis float32)

@@ -7,6 +7,9 @@ Method: literal-pool scan for FBKC/FLKC scalar addrs (0xD2DCC etc.) to locate
 Pairs with: knock_flkc_report.txt (FLKC-focused) + reference_knock_control_cascade.
 ================================================================================
 
+CORRECTED by items 473 and 903: both READ the same flag, but one knock moves only one of them. FLKC learns only while
+[8233] = 0, and the FBKC step sets [8233] = 1. Conclusion 1 below ("BOTH") is wrong in that respect.
+
 HEADLINE
 --------
 FBKC and FLKC BOTH engage off the SAME binary flag: knock_event_flag @0xFFFF81BA

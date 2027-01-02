@@ -1,0 +1,64 @@
+====================================================================================================================
+OLD COOLANT IN THE FIRST ROWS OF A LOG: THE LOGGER, NOT THE ECU
+====================================================================================================================
+Date           : 2027-01-01 (Batch 61 row 439, corrections item 633)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : one ROM routine run, and the raw logs, scripts/trace/old_first_rows_whose.py (1 check, PASS)
+Builds on      : items 117, 201, 569
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 439): item 569 left open whether the logger or the ECU supplies the old coolant.
+
+SHORT ANSWER: the logger. An ECU that has not read its sensor yet answers 32 F, because the cell is zeroed at every reset. In the logs the old values
+go away one column at a time, which is how a logger behaves that fills its columns as the answers come in.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Getter 0x05D204 run with [4144] = 0. Then the first row of each of the 14 logs against the last row of the log before it, and the first rows read by eye.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    the ECU before its first reading: [4144] = 0, getter 0x05D204 answers 40, shown as 0 C = 32 F
+    log | columns of its first row equal to the last row of the log before it | the values that differ
+       11-28 20.19e/log0002.csv                 6 of 12 | {'IAT': (71.6, 57.2), 'RPM': (176.0, 239.25), 'Timing': (26.5, 5.0), 'MAP': (14.355, 6.67), 'MAF(V)': (1.24, 1.26), 'Throttle': (8.23529, 2.35294)}
+       11-28 20.19e/log0004.csv                 3 of 12 | {'ECT': (183.2, 181.4), 'IAT': (41.0, 44.6), 'RPM': (161.0, 348.75), 'MPH': (0.0, 3.10686), 'Timing': (24.5, 17.0), 'MAP': (13.92, 6.235), 'MAF(V)': (1.26, 1.24), 'Throttle': (10.9804, 2.7451), 'AFL': (3.125, 0.78125)}
+       12-31 20.19f/log0004.csv                 6 of 12 | {'IAT': (41.0, 71.6), 'RPM': (179.0, 268.0), 'Timing': (29.0, 6.0), 'MAP': (14.065, 6.67), 'MAF(V)': (1.26, 1.22), 'Throttle': (9.41177, 2.7451)}
+       12-9 20.19e/log0002.csv                  5 of 12 | {'IAT': (69.8, 46.4), 'RPM': (189.5, 163.5), 'MPH': (0.0, 4.97097), 'Timing': (28.5, 12.5), 'MAP': (14.355, 7.975), 'MAF(V)': (1.24, 1.22), 'Throttle': (9.01961, 2.35294)}
+       12-9 20.19e/log0010.csv                  6 of 12 | {'IAT': (35.6, 48.2), 'RPM': (161.5, 311.5), 'Timing': (24.5, 9.5), 'MAP': (14.065, 6.525), 'MAF(V)': (1.28, 1.24), 'Throttle': (10.5882, 2.35294)}
+       12-9 20.19e/log0011.csv                  8 of 12 | {'RPM': (166.75, 323.75), 'Timing': (24.5, 9.5), 'MAP': (14.21, 6.38), 'Throttle': (10.5882, 2.35294)}
+       7-12 20.18/log0003.csv                   4 of 12 | {'ECT': (192.2, 190.4), 'IAT': (113.0, 114.8), 'RPM': (191.75, 335.5), 'MPH': (0.0, 1.86411), 'Timing': (13.0, 9.5), 'MAP': (13.775, 5.075), 'MAF(V)': (1.22, 1.18), 'Throttle': (7.05882, 2.35294)}
+       7-15 20.18a/log0005.csv                  6 of 12 | {'IAT': (125.6, 127.4), 'RPM': (190.25, 142.0), 'Timing': (26.0, 5.5), 'MAP': (13.775, 7.54), 'MAF(V)': (1.16, 1.14), 'Throttle': (7.05882, 2.7451)}
+       7-15 20.18a/log0006.csv                  6 of 12 | {'ECT': (181.4, 179.6), 'RPM': (187.25, 152.75), 'Timing': (27.0, 5.0), 'MAP': (13.92, 7.54), 'MAF(V)': (1.2, 1.14), 'Throttle': (9.01961, 2.35294)}
+       7-16 20.18a/log0002.csv                  6 of 12 | {'IAT': (80.6, 78.8), 'RPM': (185.0, 244.25), 'Timing': (28.5, 5.0), 'MAP': (13.92, 5.8), 'MAF(V)': (1.24, 1.16), 'Throttle': (9.41177, 2.7451)}
+       7-17 2 20.18a/log0003.csv                5 of 12 | {'IAT': (127.4, 125.6), 'RPM': (182.5, 364.5), 'MPH': (0.0, 2.48548), 'Timing': (13.0, 17.0), 'MAP': (13.775, 5.51), 'MAF(V)': (1.2, 1.16), 'Throttle': (6.27451, 2.35294)}
+       7-17 20.18a/log0003.csv                  6 of 12 | {'IAT': (125.6, 95.0), 'RPM': (186.75, 285.0), 'Timing': (13.0, 4.5), 'MAP': (13.775, 5.51), 'MAF(V)': (1.2, 1.18), 'Throttle': (6.66667, 2.7451)}
+       7-18 20.18a/log0005.csv                  no earlier log in the folder
+       8-2 20.19c/log0008.csv                   5 of 12 | {'IAT': (138.2, 140.0), 'RPM': (174.5, 187.0), 'MPH': (0.0, 1.24274), 'Timing': (28.5, 5.0), 'MAP': (14.065, 6.525), 'MAF(V)': (1.24, 1.14), 'Throttle': (10.5882, 2.7451)}
+    first row = last row of the log before, in at least 8 of 10 columns: 0 of 13
+    Y1 PASS an ECU without a reading answers 32 F, not a warm value
+    ALL PASS 1
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: with [4144] = 0 the getter answers 40, shown as 0 C or 32 F.
+- OBSERVED: engine speed (161 to 192 rpm), timing and pressure in the first row are fresh: the engine is cranking. The coolant beside them is old.
+- OBSERVED, 8-2 20.19c/log0008: command 13.3 changes after one row, intake air 138 to 75 F after six, coolant 187 to 72 F after seven.
+- OBSERVED, 12-31 20.19f/log0004: coolant 163 to 64 F after one row, command 13.2 to 7.4 after two.
+- INFERRED: the ECU has neither value after a reset, so each column shows the last value the logger had until its own first new answer.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The logger's own program was not looked at. The conclusion is by exclusion.
+- No log shows the 32 F answer, so the logger starts after the ECU's first sensor reading.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

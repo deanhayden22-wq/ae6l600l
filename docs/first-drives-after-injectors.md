@@ -7,7 +7,8 @@ The edits themselves are in `injector-rescale.md`.
 
 * `python3 scripts/check_tune.py NEW.bin OLD.bin` must show no swap warning. It finds a half-done worksheet and wrong dead time tables.
 * Keep the airflow curve, the cam maps and the throttle stab shape as they are in this rev. Otherwise the steps below cannot be told apart.
-* Write down AFC + AFL of the last drive at idle, 10 g/s and 28 g/s. **Everything below is the difference to that.**
+* Old values of AFC + AFL (item 984, logs since 11-20): **idle +2.7, 10 g/s −0.8, 28 g/s −1.2 %.** Everything below is the difference to that.
+* After the swap `python3 scripts/trace/injector_baseline.py "logs/<folder>"` prints the differences and the nearest mistake. One log shows the big mistakes; for 3 % take three logs.
 
 ## The steps
 

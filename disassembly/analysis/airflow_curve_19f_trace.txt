@@ -1,0 +1,82 @@
+====================================================================================================================
+DID THE NEW AIRFLOW CURVE OF 20.19F DO ITS JOB ON THE CAR?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 89 row 775, corrections item 975)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The correction each sensor voltage needs, warm and steady: in closed loop from the trims and the front sensor, in open loop from the wideband against FFB. 20.19f is the drive of 12-31; 20.19e the three nearest in air temperature (11-24, 11-28, 12-9). Times the curve of each tune this gives the true air, which was then held against the curve of 20.19g.
+Builds on      : items 607, 623, 934, 942, 959
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 775): is the curve right now, and where is it still off?
+
+NOT MEASURABLY BETTER. IT STILL READS 3 TO 4 % TOO MUCH AIR FROM 1.8 TO 2.8 V.
+  1. THE CHANGE in 20.19f is small: +1.4 % at 2.6 V, -2.2 % at 2.8 V, -2.6 % at 3.2 V. One drive tells a voltage step to about 2 % (item 959), so most of it is at the edge of what can be seen.
+  2. MEAN ERROR: closed loop 3.4 % in 20.19e and 2.5 % in 20.19f, but the curve was hardly changed there, so that is the drive. Open loop 2.6 and 2.8 %.
+  3. 2.6 AND 2.7 V went the wrong way: -0.4 and +0.5 % in 20.19e became -3.3 and -2.7 % (rich) after the curve was raised there by 1.9 and 1.2 %. 2.8 V is still 5.8 % rich.
+  4. BOTH TUNES GIVE THE SAME TRUE AIR (0.0 % in the middle, -2.9 to +2.4), so they can be joined.
+  5. FORECAST FOR 20.19g, whose curve is lower by 1 to 2.6 % from 2.75 to 3.6 V: 2.6 to 4.5 % rich from 1.8 to 2.8 V, 1.4 % at 2.9, 0.8 % at 3.0, 3.5 % at 3.3 V (3 logs). About 4 % lean at 1.6 V in open loop, which hardly occurs. Nothing is lean at load.
+
+WHAT FOLLOWS: learned fuel takes it out in closed loop, and in open loop the car runs 0.3 to 0.5 AFR richer than asked at 2.5 and 2.6 V. That is the safe side. As it is nearly the same share from 1.8 to 2.8 V, it may sit in the injector scaling as well as in the curve; with new injectors on the way it is better settled after they are in.
+OBSERVED: logs and curves. FORECAST: point 5. No logs of 20.19g exist yet.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/airflow_curve_19f.py)
+====================================================================================================================
+    C1 PASS 20.19g has another curve than 20.19f, % against it: 2.75 V -0.5, 2.80 V -1.8, 2.85 V -1.7, 2.90 V -0.3, 3.10 V -0.9, 3.15 V -2.0, 3.20 V -1.9, 3.25 V -1.8, 3.30 V -1.3, 3.35 V -0.7, 3.45 V -1.3, 3.50 V -2.6, 3.55 V -2.0, 3.60 V -0.4;  20.19f against 20.19e, % air: 2.4 V +0.4, 2.6 V +1.4, 2.8 V -2.2, 3.0 V -0.6, 3.2 V -2.6, 3.4 V -0.1
+       closed loop: volts from, need in 20.19e, in 20.19f (rows)
+         1.5 V   -3.9 (455)    -1.6 (48)   curve +0.0
+         1.6 V   -3.9 (828)    -2.3 (241)   curve +0.0
+         1.7 V   -1.6 (900)    +0.8 (323)   curve +0.0
+         1.8 V   -3.1 (1132)    -3.1 (547)   curve +0.0
+         1.9 V   -3.9 (2371)    -3.9 (985)   curve +0.0
+         2.0 V   -3.9 (2523)    -2.3 (921)   curve +0.0
+         2.1 V   -3.1 (1620)    -0.8 (1108)   curve +0.0
+         2.2 V   -3.1 (2389)    -2.3 (1353)   curve -0.1
+         2.3 V   -3.9 (3915)    -3.1 (1347)   curve +0.1
+         2.4 V   -3.9 (4488)    -3.9 (1395)   curve -0.8
+         2.5 V   -3.1 (1978)    -3.9 (1387)   curve +0.8
+    C2 PASS closed loop, mean error without its sign over 11 steps: 20.19e 3.4 %, 20.19f 2.5 %
+       open loop: volts from, need in 20.19e, in 20.19f (rows)
+         1.6 V   +5.0 (101)    +1.9 (42)   curve +0.0
+         2.4 V   -2.3 (711)    -1.0 (274)   curve -0.8
+         2.5 V   -1.8 (7407)    -3.0 (176)   curve +0.8
+         2.6 V   -0.4 (10403)    -3.3 (653)   curve +1.9
+         2.7 V   +0.5 (4707)    -2.7 (442)   curve +1.2
+         2.8 V   -6.3 (2438)    -5.8 (173)   curve -3.0
+         2.9 V   -2.1 (1079)    -1.9 (54)   curve -0.9
+    C3 PASS open loop, mean error without its sign over 7 steps: 20.19e 2.6 %, 20.19f 2.8 %
+    C4 PASS true air from 20.19f against 20.19e at the same volts: +0.0 % in the middle, -2.9 to +2.4
+       20.19g: what the true air of both tunes together says its curve will show, + lean, - rich (range over logs)
+         closed 1.2 V   +2.4 (+0.1 to +4.8)  4 logs
+         closed 1.3 V   -1.8 (-4.4 to +1.4)  5 logs
+         closed 1.4 V   -1.8 (-2.9 to -0.9)  8 logs
+         closed 1.5 V   -5.1 (-9.5 to -2.3)  8 logs
+         closed 1.6 V   -3.9 (-6.0 to -2.2)  13 logs
+         closed 1.7 V   -0.9 (-3.3 to +1.4)  12 logs
+         closed 1.8 V   -2.9 (-3.8 to -2.0)  14 logs
+         closed 1.9 V   -3.6 (-5.5 to -2.1)  20 logs
+         closed 2.0 V   -2.7 (-3.7 to -1.5)  18 logs
+         closed 2.1 V   -2.6 (-3.3 to -1.8)  18 logs
+         closed 2.2 V   -2.7 (-3.6 to -1.9)  17 logs
+         closed 2.3 V   -3.5 (-4.2 to -2.8)  16 logs
+         closed 2.4 V   -3.6 (-4.4 to -2.8)  12 logs
+         closed 2.5 V   -4.3 (-5.3 to -3.5)  7 logs
+         open   1.4 V   +2.5 (-3.1 to +5.4)  4 logs
+         open   1.6 V   +4.1 (+3.1 to +5.1)  4 logs
+         open   2.4 V   -2.5 (-3.4 to -1.7)  12 logs
+         open   2.5 V   -4.4 (-5.2 to -3.5)  14 logs
+         open   2.6 V   -4.5 (-6.1 to -3.1)  12 logs
+         open   2.7 V   -2.7 (-3.8 to -1.5)  7 logs
+         open   2.8 V   -2.8 (-3.8 to -1.8)  6 logs
+         open   2.9 V   -1.4 (-2.3 to -0.1)  5 logs
+         open   3.0 V   -0.8 (-1.7 to +0.1)  4 logs
+         open   3.3 V   -3.5 (-4.2 to -2.8)  3 logs
+    C5 PASS 20.19g, sure to be over 1 % off: closed 1.5 V -5.1, closed 1.6 V -3.9, closed 1.8 V -2.9, closed 1.9 V -3.6, closed 2.0 V -2.7, closed 2.1 V -2.6, closed 2.2 V -2.7, closed 2.3 V -3.5, closed 2.4 V -3.6, closed 2.5 V -4.3, open 1.6 V +4.1, open 2.4 V -2.5, open 2.5 V -4.4, open 2.6 V -4.5, open 2.7 V -2.7, open 2.8 V -2.8, open 3.3 V -3.5
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

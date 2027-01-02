@@ -16,7 +16,7 @@ THE QUESTION (row 170): which codes, at what mixture error, and can a new tune s
 ANSWER: P2097 and P2096, both off in 20.19c/e [R5], so no tune can set them there.
   They watch the slow centre of the trim controller, [318C], not the present mixture:
   P2097 at +0.028 lambda or more, P2096 at -0.024 or less [R1, R2], 2.3 s after the controller becomes ready [R3].
-  A code that already failed uses wider limits, +0.043 and -0.030 (read, not run).
+  A code that already failed uses wider limits, +0.043 and -0.030 (run: item 1134).
   Nothing is judged while [7950] is 0 or another code of list 6 is stored [R4].
 
 LIMITS: that [318C] is the rear sensor's trim is inferred from the two code numbers and the definition name, not decoded.

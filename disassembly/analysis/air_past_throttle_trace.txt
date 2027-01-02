@@ -1,0 +1,52 @@
+====================================================================================================================
+IDLE WITH AIR PAST THE THROTTLE
+====================================================================================================================
+Date           : 2027-01-02 (Batch 76 row 556, corrections item 751)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/air_past_throttle.py (9 runs, engine model of item 288; a list, no pass/fail checks)
+Builds on      : items 246, 288, 326, 744, 752
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 556): how much air may pass the throttle before the idle climbs and a code comes?
+
+SHORT ANSWER: 1.5 g/s more than the model already has. Up to there the throttle closes from 2.1 to 0.5 % and nothing else changes. With 2 g/s the throttle is at its stop and the idle climbs, by about 130 to 150 rpm per g/s. No code came in 90 s.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Warm idle in neutral. Measured air is added behind the throttle, 0 to 5 g/s, for 90 s.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    air past the throttle g/s | rpm, target | throttle % | airflow g/s | timing | feedback air, learned | at its lower limit | codes at s
+    0.0 | 804, 800 | 2.06 | 3.71 | 12.0 | 0.07, 0.0 | 0 | none
+    0.5 | 803, 800 | 1.53 | 3.71 | 12.0 | 0.04, -0.4 | 0 | none
+    1.0 | 803, 800 | 1.00 | 3.71 | 12.0 | -0.18, -0.6 | 0 | none
+    1.5 | 804, 800 | 0.47 | 3.71 | 12.0 | -0.57, -0.6 | 0 | none
+    2.0 | 855, 800 | 0.29 | 4.04 | 12.0 | -2.5, 0.0 | 1 | none
+    2.5 | 930, 800 | 0.29 | 4.54 | 12.0 | -2.5, 0.0 | 1 | none
+    3.0 | 1002, 800 | 0.29 | 5.04 | 12.0 | -2.5, 0.0 | 1 | none
+    4.0 | 1138, 800 | 0.29 | 6.04 | 12.0 | -2.5, 0.0 | 1 | none
+    5.0 | 1265, 800 | 0.29 | 7.04 | 12.0 | -2.5, 0.0 | 1 | none
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 0 / 0.5 / 1.0 / 1.5 g/s: throttle 2.06 / 1.53 / 1.00 / 0.47 %, idle 803 to 804 rpm, airflow 3.71 g/s.
+- OBSERVED: 2.0 g/s 855 rpm, 3.0 1002 rpm, 5.0 1265 rpm. Throttle 0.29 %, the feedback air at its lower limit.
+- COMPARED with the June logs: 0.4 % at normal idle speed. So June was at the edge.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The model was fitted to winter logs, which already have 1.2 to 1.8 g/s past the throttle (item 752). From a tight engine the room is about 3 g/s.
+- P0507 should come over 200 rpm too high (item 326). It did not in these runs, and the reason was not looked for.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

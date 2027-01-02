@@ -21,7 +21,7 @@ THE QUESTION (row 98): an old label calls 0x02D718 a fuel correction loader.  Is
   4. A CODE GOES OUT only when the eight kept counters are all at 3 or more, the same rule that turns [AD44] off (item 140): three good drives [the "drives" is inferred from OBD practice] [B3].  Clearing codes with a
      tool does not remove it: with [36BE] = 0x4055 the code stays in the block although the ordinary list is empty.
      Pulling the battery does not remove it either: it is loaded from the chip at start-up.
-     A kept byte [36B8] = 0xA5 (tool setting 0x0E8, item 134) empties all four at key-off; that is code read, not run.
+     A kept byte [36B8] = 0xA5 (tool setting 0x0E8, item 134) empties all four at key-off; run in item 1134: both copies and the list [3800] are emptied.
   5. SAVED AT KEY-OFF, 0x02D7BC, only when a word differs [D1].  Below 6 V it is not written.
   6. A code switched off by its enable byte cannot stay in the block [B1].  The tune switches off 34 codes that stock has on [I2] (item 207 counts the same number).
 

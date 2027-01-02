@@ -1,0 +1,31 @@
+====================================================================================================================
+ONE PAGE OF RESULTS OF ITEMS 956 TO 1219
+====================================================================================================================
+Date           : 2027-01-02 (Batch 96 row 1226, corrections item 1226)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The results of items 956 to 1225 that matter for the car or the tune, put into a new section of docs/findings-for-the-tune.md; a script looks up every number in the item its row names.
+Builds on      : items 955 to 1225
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1226): what matters for the car and the tune, in order, each with its item
+
+WRITTEN: docs/findings-for-the-tune.md, section "Knock and the rest, from items 956 to 1225".
+  1. KNOCK THAT IS LEFT is single steps of 1.4 degrees while load is rising, on the highway and right after a press. No table can be named as the cause and no edit follows.
+  2. THE CAM EDIT OF 20.18a is still the clearest gain.
+  3. WHAT A LOG MUST SETTLE: knock or noise, and which cylinder. The new logcfg.txt holds the channels for both.
+Every number stands in the item its row names (43 numbers, 18 items).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/results_page_2.py)
+====================================================================================================================
+    Z1 PASS 15 rows name 18 items
+    Z2 PASS 43 numbers, not in their item: none
+    Z3 PASS control: 25 of 43 not found
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

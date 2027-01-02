@@ -1,0 +1,35 @@
+====================================================================================================================
+THE OVER AND UNDER STATEMENTS THAT ITEM 1146 COULD NOT REACH
+====================================================================================================================
+Date           : 2027-01-02 (Batch 102 row 961, corrections item 1160)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : the same test as item 1146, with every branch on the way set to the side that leads to the number; the compare under test is the ROM's own
+Builds on      : item 1146
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 961): are the directions right in the statements of docs/constants/ that item 1146 could not reach?
+
+YES.  None is wrong.
+  hold, with the cell read from memory as in the car             222
+  hold, but only with the value put into a register by hand       41
+  not reached                                                     13
+(276 and not 275, because one statement stands in two rows.)
+
+WHAT THE 41 PROVE.  In these the function gets the cell from its caller.  The test shows that the compare has the written direction.  It does not show that the caller
+hands over that very cell; that rests on the earlier traces.
+
+WHAT HELPED.  Item 1146 flipped branches at random, so numbers deep inside a long function were seldom met.  Here the shortest way to the instruction that loads the
+number is worked out first.  The whole run takes under two minutes.
+
+NOT REACHED, 13 (list below).  Their cells are changed inside the function before the compare, or go through a helper (inferred, not checked one by one).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/constants_sides_steered.py)
+====================================================================================================================
+    276 statements left by item 1146, now with the branches steered: {'same': 222, 'same (only with the value in a register)': 41, 'not reached': 13}
+    not reached, by reason: {'number loaded, no compare with that cell seen': 13}
+    not reached: 0x0D9FB4 [6624], 0x0CBC36 [785A], 0x0CBF00 [76D4], 0x0CBF04 [771C], 0x0CBF08 [771C], 0x0CBF74 [77CC], 0x0CBF78 [77CC], 0x0CBFA0 [7834], 0x0CBFA4 [7834], 0x0CBBFD [7AF1], 0x0C0356 [5C64], 0x0C30A0 [6226], 0x0D6236 [8A0A]
+    ALL PASS

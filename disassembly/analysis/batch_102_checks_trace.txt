@@ -1,0 +1,32 @@
+====================================================================================================================
+DO THE CHECKS OF BATCH 102 PASS TOGETHER?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 102 row 1283, corrections item 1283)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : after_a_drive_check.py, the logger checks and the page checks run together; check_lines.py on the newest branches.
+Builds on      : items 1276 and 1277
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1283): one line that says what was run and passed
+
+YES. 8 scripts, all PASS (list under OBSERVED). The first-drive page and the next-steps page name the one command (row 1279). Numbers, rows and files of the four lines fit; only names clash, as in item 1264 (row 1282).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/run_checks.py)
+====================================================================================================================
+    PASS  emu_car_log_list.py: 4 s, ALL PASS 4
+    PASS  logcfg_types.py: 11 s, ALL PASS 3
+    PASS  emu_log_request_limit.py: 25 s, ALL PASS 5
+    PASS  points_a_log_answers.py: 1 s, ALL PASS 2
+    PASS  results_page_2.py: 0 s, ALL PASS 3
+    PASS  year_in_the_logs.py: 0 s, ALL PASS 4
+    PASS  pages_found.py: 0 s, ALL PASS 3
+    PASS  after_a_drive_check.py: 121 s, ALL PASS 3
+    ALL PASS 8
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

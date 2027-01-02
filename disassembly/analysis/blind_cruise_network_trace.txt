@@ -1,0 +1,45 @@
+====================================================================================================================
+AIR CONDITIONING, NETWORK, CRUISE AND PEDAL FUNCTIONS READ BLIND
+====================================================================================================================
+Date           : 2027-01-02 (Batch 102 row 959, corrections item 1158)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : rows 959 and 960 together: 71 functions of 0x010000 to 0x01FFFF over 60 instructions, read by three readers who had only the listing and the ROM numbers; then compared with label and trace.  Seven of the points that differed were run again here; those marked (read) were only read
+Builds on      : items 201, 236, 248, 287, 332, 333, 338, 420
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (rows 959 and 960): do the air conditioning, network, cruise and pedal functions that nobody had read a second time do what their labels say?
+
+47 OF 71 AGREE.  Five had a wrong sentence, nineteen were thin.  No number in the tune moves.
+
+WRONG
+  0x012928  LOGGED AFR OF 14.70.  Item 248 said this stand-in cannot come while driving.  It can: a front sensor code ([9708] = 1) clears [5C44] as well [L1].
+            So a 14.70 that stays long after the start means: read the codes first.  A healthy sensor after a start is as item 248 says.
+  0x01F6E0  Kept coolant [217C] is the value at the last key-off, not the first reading after waking up [L5].  Item 201 had it right, item 338 not.
+  0x01EACA  The kept upper stop of the throttle can be stored above 105.616 [L4].  That number limits it only when a fault byte comes.
+  0x012198  The air conditioning pedal byte [5BE4] stays 1 as long as the pedal is over its limit, it is not a pulse [L2].  The cut itself was described right.
+  0x01871E  The cruise main switch counts from the 4th pass, not the 3rd [L7].
+
+THIN, WORTH KNOWING
+  0x012432  AIR CONDITIONING OFF FOR 4 S: when rpm falls under 500 with the compressor running, it stays off for 62 passes of 64 ms [L3].  There is no such wait after the
+            switch is turned on.  A short loss of the compressor after a near-stall is this.
+  0x01200A  The compressor also waits 2 s after rpm last fell fast under 3000 (read).
+  0x01BAB0  Both cruise lamps are on for the first 3 s of cranking, a lamp test [L6].
+  0x01C2A0  Cruise switched off with the button leaves no reason bit in [61CC]..[61D0] (read).
+  0x01C13E  Only the first reason is stored, so a stuck button hides a brake contact fault (read).
+  0x010B2A  With five kept fault entries a new one is only in [20A0] / [20A4] (read).
+  The others miss side conditions only; see the labels (read).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_cruise_network.py)
+====================================================================================================================
+    L1 PASS [5C44], warm engine running, 14 V: {'no code': 1, 'front sensor code': 0, 'battery 8.5 V': 0} (0 = logged AFR is forced to 14.70)
+    L2 PASS [5BE4] at 100 km/h, pedal 20 20 80 80 80 80 72 72 72 69 69: [0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0]
+    L3 PASS [5BDE]: switch off 255, just switched on 255, rpm 400 with the compressor on 0, 61 passes of 64 ms later 61 (62 needed)
+    L4 PASS [2138] after the first call (damaged record) and after a learning step, by measured position: {90.0: (105.616, 97.923), 100.0: (105.616, 98.714), 110.0: (105.616, 108.714), 120.0: (105.616, 118.714)}
+    L5 PASS [217C]: 15 C before, coolant 90 C, running: 15.0; ignition switched off: 90.0
+    L6 PASS (SET lamp, CRUISE lamp) while cranking, by passes of 8 ms: {0: (1, 1), 374: (1, 1), 376: (0, 0)}
+    L7 PASS [5FD2] by pass with [5FD3] = 1: [0, 0, 0, 1, 1]
+    ALL PASS 7

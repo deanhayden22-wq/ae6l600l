@@ -1,0 +1,54 @@
+====================================================================================================================
+LETTING THE CLUTCH UP WITH THE NEUTRAL SWITCH STUCK
+====================================================================================================================
+Date           : 2027-01-02 (Batch 75 row 552, corrections item 747)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/clutch_up_neutral_stuck.py (12 runs, engine model of item 288 with clutch and car; a list, no pass/fail checks)
+Builds on      : items 288, 737
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 552): does the stuck switch make a stall likelier when moving off?
+
+SHORT ANSWER: no. The rpm drop is over in 0.3 to 1.2 s, and its depth is the same with the right and the stuck switch. The program's answer comes later. Afterwards the car rolls about 270 rpm slower with a little pedal.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+First gear, clutch taking hold over 0.7, 1.5 or 3 s up to 120 Nm, without pedal and with 4 % pedal.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    switch | clutch full after s | pedal % | rpm before | lowest rpm at s | under 400 rpm at s | rpm and km/h after 8 s
+    right | 0.7 | 0 | 798 | 215 at 0.4 | 0.324 | 943, 6.6
+    stuck | 0.7 | 0 | 798 | 215 at 0.4 | 0.324 | 972, 6.8
+    right | 1.5 | 0 | 798 | 222 at 0.6 | 0.496 | 941, 6.6
+    stuck | 1.5 | 0 | 798 | 222 at 0.6 | 0.496 | 975, 6.8
+    right | 3.0 | 0 | 798 | 249 at 0.9 | 0.764 | 940, 6.6
+    stuck | 3.0 | 0 | 798 | 249 at 0.9 | 0.764 | 984, 6.9
+    right | 0.7 | 4 | 1522 | 421 at 0.5 | never | 1621, 11.3
+    stuck | 0.7 | 4 | 1522 | 421 at 0.5 | never | 1352, 9.5
+    right | 1.5 | 4 | 1522 | 420 at 0.8 | never | 1621, 11.3
+    stuck | 1.5 | 4 | 1522 | 420 at 0.8 | never | 1352, 9.5
+    right | 3.0 | 4 | 1522 | 434 at 1.2 | never | 1620, 11.3
+    stuck | 3.0 | 4 | 1522 | 434 at 1.2 | never | 1352, 9.5
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, no pedal: lowest 215, 222 and 249 rpm, equal with both switches: a stall on a real car either way.
+- OBSERVED, 4 % pedal: lowest 421, 420 and 434 rpm, equal with both.
+- OBSERVED, after 8 s: 1621 rpm and 11.3 km/h with the right switch, 1352 and 9.5 with the stuck one. Without pedal 940 against 975 to 984.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The clutch in the model bites evenly and harder than a driver would let it. The comparison of the two switches holds, the depth of the drop does not.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

@@ -1,0 +1,32 @@
+====================================================================================================================
+EVERY NUMBER QUOTED FOR A ROM ADDRESS, AGAINST THE ROM
+====================================================================================================================
+Date           : 2027-01-01 (Batch 90 row 900, corrections item 1101)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : every bin in rom/
+Method         : 2,119 places where a number stands beside a ROM address were read out of docs/*.md, CLAUDE.md, the prose of the trace files and the label comments. Each was compared with the bytes at that address in every bin, with the cells of the table there, and with the usual unit changes. Every line that did not match was read by hand.
+Builds on      : item 98, scripts/doc_value_check.py
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 900): which quoted numbers are wrong, or right only for another revision?
+
+ONE IS WRONG.
+  0x0C21B8   the note said 1, every bin holds 10 (0x0A).  It is the number of equal readings before byte 7 of received frame 0x514 is believed
+             (0x0179C8: the count is compared with this byte).  No tune use.  Label and trace corrected.
+
+TWO OLD NOTES QUOTE STOCK VALUES WITHOUT SAYING SO.  Both now say it.
+  accel_enrichment_analysis.txt   the rev limit resume values 6650 (0x0CC504, 50C, 514); the tunes have 6680.
+  ignition_timing_analysis.txt    0x0D2ADC 4.0 (tunes 8.05), 0x0D2CD8 3.0 (tunes 1.0), 0x0D2D38 11000 (1000 from 20.17).
+
+THE OTHER LINES THAT DID NOT MATCH ARE NOT ERRORS.  They count something (cells, users), name a revision or an item, give the size of an effect, or describe a copy with a changed byte.
+
+HOW GOOD THE CHECK IS.  With every address moved by 4 bytes it flags 70 % of the numbers.  Neighbouring cells are often alike, so 30 % would pass.  It reads only numbers written right beside an address.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/quoted_numbers.py)
+====================================================================================================================
+    2118 quoted numbers: {'ok': 1868, 'NONE': 218, 'OTHER': 32}
+    
+    2118 quoted numbers: {'NONE': 1470, 'ok': 644, 'OTHER': 4}

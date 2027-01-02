@@ -1,0 +1,49 @@
+====================================================================================================================
+TABLES THAT MOVED NOTHING ANYWHERE: WHY
+====================================================================================================================
+Date           : 2027-01-01 (Batch 65 row 472, corrections item 668)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/emu_tables_that_seem_idle.py (17 situations; a list, no pass/fail checks)
+Builds on      : items 417, 432, 658, 662 to 667
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 472): 220 of 316 tables moved none of the watched outputs in 18 situations. Why?
+
+SHORT ANSWER: 45 are on the list of tables that can never act. Of the other 175, 82 do work, on something the page did not watch, and 93 changed no
+memory cell at all: their condition was not reached or the whole program does not run their code.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Each of the 175 tables is halved and raised by half (larger than the tenth of item 662). The whole RAM and all chip registers are compared
+with an untouched copy at ten moments of every situation. Cells that also change when never-read tables are changed (the sums over the ROM) are left out.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: dead time, the tables of cylinders 2 to 4, the fuel model of AFC, the gear thresholds, the fan, the overrun fuel cut counts and the knock borders all work.
+- OBSERVED: "MAF Limit (Maximum)" halved acts in a full pull; "Boost Limit (Fuel Cut)" sets [7CEC].
+- OBSERVED: "Rev Limit Fuel Resume (Boost)" and "Rev Limit Off" act only at the rev limit.
+- OBSERVED: "Minimum Active Primary Open Loop Enrichment" changes fuel during a pedal press when changed by half; a tenth does nothing.
+- KNOWN from item 233: "Ignition Dwell" works, in the coil interrupt, which the whole program does not run.
+- INFERRED for the rest: a limit that was not reached or a state that was not run (fault, launch control, other tumble valve state, low IAM). Each one's condition is in docs/definition-names-checked.md.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- "Changed nothing" is not proof that a table is dead. Only docs/tables-without-effect.md says that.
+- Launch control, faults and low IAM were not run here.
+- Only cell names are given for where a change shows; most RAM names say who writes the cell.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

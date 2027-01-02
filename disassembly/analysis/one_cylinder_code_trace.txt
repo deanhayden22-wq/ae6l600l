@@ -1,0 +1,56 @@
+====================================================================================================================
+P219A, THE CODE FOR ONE BAD CYLINDER
+====================================================================================================================
+Date           : 2027-01-02 (Batch 75 row 547, corrections item 742)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/one_cylinder_code.py (verdict routine 0x07DC88; 1 check, PASS)
+Builds on      : items 98, 136, 343, 513, 736
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 547): how weak must one cylinder be before P219A comes?
+
+SHORT ANSWER: it cannot come at all in the tune. Besides learned fuel over +7.5 % or under -16 % and enough peaks, the code wants the slow rear-sensor trim [318C] below zero. The tune holds that trim at exactly 0.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The verdict routine is run at the end of its driving window and its standing window, with chosen learned fuel, peak counts and trim. Limits are read from the ROM.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    20.19e limits: learned fuel under -0.160 or over 0.075; rear trim centre under -0.0124 or under 0.0000 | clamp of the centre: 0 .. 0
+      driving, one lean cylinder: centre 0: pass; -0.001: set; -0.013: set
+      driving, one rich cylinder: centre 0: pass; -0.001: pass; -0.013: set
+      standing, one lean cylinder: centre 0: pass; -0.001: set; -0.013: set
+      standing, one rich cylinder: centre 0: pass; -0.001: pass; -0.013: set
+    stock limits: learned fuel under -0.160 or over 0.075; rear trim centre under -0.0124 or under 0.0000 | clamp of the centre: -0.5 .. 0.5
+      driving, one lean cylinder: centre 0: pass; -0.001: set; -0.013: set
+      driving, one rich cylinder: centre 0: pass; -0.001: pass; -0.013: set
+      standing, one lean cylinder: centre 0: pass; -0.001: set; -0.013: set
+      standing, one rich cylinder: centre 0: pass; -0.001: pass; -0.013: set
+    lean cylinder, driving, centre -0.013: learned +7 %: pass, +8 %: set; peaks 127: pass, 128: set
+    PASS 20.19e: with the centre at 0 no combination of learned fuel and peaks sets the code
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, limits: 0x0C5088 -0.16, 0x0C508C +0.075, 0x0C5090 -0.0124, 0x0C5094 0.0, in stock and 20.19e.
+- OBSERVED: trim 0: the test passes. Trim -0.001: a lean cylinder sets the code. Trim -0.013: a rich one does too.
+- OBSERVED: with the trim at 0 no combination of four learned values, three lean counts, three rich counts and both windows sets it.
+- OBSERVED: driving needs 128 peaks in 2000 passes and more than +7.5 % learned.
+- OBSERVED: the clamp of [318C], 0x036000 and 0x035FFC, is 0 and 0 in the tune and -0.5 and 0.5 in stock.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The peak counts themselves were given, not made from crank speed.
+- One of two reasons only: item 736 shows that one injector 20 % down moves learned fuel by 4.4 %, under the 7.5 % needed.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

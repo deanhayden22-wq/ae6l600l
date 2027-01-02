@@ -67,7 +67,7 @@ diverge from this snapshot.
 > treat anything below as history unless it is repeated here.** Rev-by-rev detail
 > is in `tune-state.md` ("20.18 → 20.19d — reconstructed 2026-08-19").
 
-**On car:** 20.19f since 2026-12-31 (first log reviewed, no urgent issue: `logs/REVIEW_LOG.md` 2026-12-31; was 20.19e from 2026-11-24). **Built 2027-01-01, not yet flashed or driven:** 20.19g (MAF, low-rpm cam, mid-boost timing, tip-in timing pull halved, more throttle at 40 to 75 % pedal; rebuilt the same day, check cell in `tune-state.md`). **Built but never driven:** 20.19d (13 bytes of FLKC
+**On car:** 20.19f since 2026-12-31 (first log reviewed, no urgent issue: `logs/REVIEW_LOG.md` 2026-12-31; was 20.19e from 2026-11-24). **Built 2027-01-01, not yet flashed or driven:** 20.19g (MAF, low-rpm cam, mid-boost timing, tip-in timing pull halved, more throttle at 40 to 75 % pedal, earlier radiator fans, 7 % instead of 15 % extra fuel after a cut, more throttle at 37 to 64 % pedal from 2800 to 4800 rpm; rebuilt three times, check cell in `tune-state.md`). **Built but never driven:** 20.19d (13 bytes of FLKC
 calibration at `0xD2F29`–`0xD2F36`; re-check its intent against
 `project_flkc_grid_is_bucketed` before flashing — the question it was built to
 answer has since been settled).
@@ -191,7 +191,7 @@ step that is off at a range switch, or real noise in that window. Add `0xFFFF81D
 shipped -- the probe mode `[822D]` is 0 on every call -- so the knock byte, FBKC and FLKC are the only knock paths left to log.)*
 *(2026-12-31, corrections item 522: this event is three knocks 0.1 s long at one cylinder's rhythm and was NOT learned. The learned -0.25 to -1.0
 is one single knock in a later drive, `log0006`, 3287 rpm x load 1.57, read back afterwards.)*
-**Better first (item 532):** the knock counters, bytes `0xFFFF81AD`..`81B0` = cylinder 1 to 4. They count every knock.
+**Better first (item 532):** the knock counters, bytes `0xFFFF81AD`..`81B0` = cylinder 1 to 4. They count every knock except one on the very next firing.
 
 **3. A(IAT) rollback hot-side cost — two confirmed instances, both trivial so far.**
 The 20.19 global +1.41 rollback shows up as low-rpm light-load knock when hot:
@@ -572,6 +572,9 @@ worked.**
   smooth either. Cruise zone is in good shape — leave it.
 
 ### Cruise pedal hunting at 12–22% APP / 2700–3300 RPM
+
+- **2027-01-01 (item 680):** the cliff described below is gone in 20.19e. The plate moves 0.6 to 0.9 points per 1 % pedal from 0 to 25 % pedal
+  (stock up to 1.7). Whether the hunting is gone from the logs was not counted.
 
 - **Symptom:** `4-24/log0004.csv` (50.9k samples) shows constant pedal
   correction in cruise zone. Heatmap of APP-direction-reversal events

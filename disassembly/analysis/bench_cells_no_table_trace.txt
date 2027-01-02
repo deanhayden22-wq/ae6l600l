@@ -1,0 +1,33 @@
+====================================================================================================================
+Item 899 (plan row 698). The cells labelled "no writer", searched again for a pointer or a table.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 82 row 698, corrections item 899)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : every routine run on random states, and the ROM searched for the address of each cell;
+                 scripts/trace/emu_bench_cells_no_table.py (all PASS); fn_dump listings.
+Builds on      : items 402, 437, 845 and 896
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+14 RAM cells are labelled "no writer", mostly factory bench switches and their fixed values. Item 896 showed that stores can go through a table of addresses in the ROM. No such table holds these cells, and no routine wrote them in any run.
+
+====================================================================================================================
+THE CELLS
+====================================================================================================================
+  0xFFFF5C9C wastegate_bench_duty
+  0xFFFF5D00 wastegate_bench_switch
+  0xFFFF5D03 target_boost_bench_switch
+  0xFFFF6A1C vapour_valve_bench_share
+  0xFFFF6A27 vapour_valve_bench_switch
+  0xFFFF727C injection_angle_bench_value
+  0xFFFF72A3 injection_angle_bench_switch
+  0xFFFF79B8 ol_enrich_bench_value
+  0xFFFF79BC ol_enrich_bench_offset
+  0xFFFF79C6 ol_enrich_mode
+  0xFFFF7EE0 timing_add_scan_tool_mode_2
+  0xFFFF8430 plate_target_bench_value
+  0xFFFF843C plate_target_bench_offset
+  0xFFFF844C plate_target_bench_mode

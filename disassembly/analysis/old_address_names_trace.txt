@@ -1,0 +1,950 @@
+====================================================================================================================
+Item 856 (plan row 656). 328 RAM cells whose names still ended in their address.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 76 row 656, corrections item 856)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : each meaning written as a rule and compared with the ROM routine on random inputs,
+                 scripts/trace/emu_old_address_names.py (all PASS); fn_dump listings.
+Builds on      : items 106 to 443, 464
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+Nearly all of them have a plain meaning by now, and later items had settled it: the old names were placeholders. None of the 328 names now ends in its address. The meaning of 11 cells was checked again here; for the rest the store was checked and the meaning is that of the older item, which each entry names.
+
+====================================================================================================================
+THE 328 CELLS
+====================================================================================================================
+Evidence: a letter and number = the check of that name in the script (OBSERVED).  "bytes" = read from the instructions, not run (OBSERVED in the code).
+"inferred" = the value is observed, the purpose is a conclusion.
+
+  [2000]  u16  kept_memory_start_marker
+          0xAA55 = warm marker (set by 0x010198 at the end of a cold start); 0x55AA during the cold path (0x01018A). From item 111.  [A1, item 111]
+  [204C]  u8   boot_path_byte
+          Kept byte of the boot code: 0x77 at 0x00128A, 0x88 at 0x001324. From item 114.  [A1, item 114]
+  [20F4]  f32  throttle_sensor_offset_kept
+          Guarded float record (kept RAM): subtracted from sensor cell [44B4], added to the plate target; default 10.384, stored within 9.355..20.645 (0x01DC28 01DC30, 0x01DC9E 01DDEC). 'Learned stop' is an inference. From item 125.  [item 125]
+  [2200]  f32  outside_pressure_kept_mmhg
+          Kept pressure in mmHg: axis of 0x0AAEF4 and of the air-density table 0x0AB088; subtracted from [620C] in 0x05A066. Inferred atmospheric reference of the secondary-air system. From item 155.  [item 155]
+  [223C]  u32  low_rpm_passes_kept
+          Kept count of passes under 2000 rpm with the crank position known; the short restart test 0x02F57E compares it with a limit by coolant. From item 108.  [B1]
+  [224C]  f32  air_pump_pressure_rise_learned
+          Kept: learned secondary-air pressure rise at 13.5 V / 20 C / 760 mmHg, 0..240. From item 155.  [item 155]
+  [2254]  f32  air_pump_air_total_kept
+          Kept: running total of [68D8] in a secondary-air run, 0..76800, zeroed on a rising edge of [8E49]. From item 155.  [item 155]
+  [225C]  u8   air_pump_learned_flag_kept
+          Kept byte-pair (value, complement): 0 = no learn yet, 1 = learned. From item 155.  [A1, item 155]
+  [31A4]  f32  iat_soak_kept_unused
+          Kept-RAM IAT captured at a re-seed ([7AE2]==1); filter share 0 so it never follows IAT. Only reader 0x037F00 (weight 0). From item 149.  [item 149]
+  [31AC]  f32  coolant_soak_kept_unused
+          Kept-RAM coolant captured at a re-seed; filter share 0. Only reader 0x037F00 (weight 0). From item 149.  [item 149]
+  [322C]  f32  learned_advance_kept
+          Record, learned advance term written by 0x042F48, reset value ROM 0x0D2CF0. Not a knock cell. From item 423.  [item 423]
+  [36BA]  u16  idle_offset_ac_off_kept
+          Kept: idle speed offset set with a scan tool for A/C off ([5BE3] = 0), 25 rpm per count, 128 = none. From item 120.  [A1, item 120]
+  [36BC]  u16  idle_offset_ac_on_kept
+          Kept: idle speed offset set with a scan tool for A/C on ([5BE3] = 1), 25 rpm per count, 128 = none. From item 120.  [A1, item 120]
+  [36F4]  u8   code_storing_mode_kept
+          Kept word v:~v: 0 normal; 0xA5 while SSM setting 0x0E8 is 0xA5; 0xFF if byte [65AD]==1 when the engine first ran. 0xFF/0xA5 stop 0x08DBC0 and the DTC set/clear 0x09ED90/0x09EDEC. From item 141.  [A1, item 141]
+  [3CA0]  u8   drives_without_leak_test_chance_kept
+          KEPT u8 pair: drives in a row that never were. From item 371.  [A1, item 371]
+  [4108]  f32  air_pump_pressure_mmhg
+          Pressure in mmHg (scan-tool id 0x108 = [4108] / 7.5006, kPa); not throttle position (item 155; adc_pipeline_trace.txt line 20 is contradicted). From item 155.  [A1, item 155]
+  [446A]  f32  wastegate_driver_status_raw
+          Mailbox slot 24 (chip 1, register 0x4C, bits 1..0) -> [97F9]. From item 141.  [item 141]
+  [447C]  u16  switch_word_port_d
+          Debounced port word: bit 0 starter, 1 brake, 2 cruise main, 3 clutch (0 = pressed), 4 neutral (0 = neutral). From item 216.  [A1, item 216]
+  [447E]  u16  switch_word_second
+          Debounced port word: 0 = active for bit 0 power steering, 5 test mode, 8 unknown, 9 blow-by leak, 10 handle strap. From item 216.  [A1, item 216]
+  [4480]  u16  switch_word_port_h
+          Debounced port H word; pin 13 feeds [65D5]. From item 217.  [A1, item 217]
+  [4482]  u8   switch_byte_chip_register_25
+          Debounced external-device byte: bit 0 stop light, 3 A/C mid pressure (0 = active), 4 A/C. From item 216.  [A1, item 216]
+  [4483]  u8   switch_byte_chip_register_17
+          Debounced external device register 17; bit 1 = ignition. From item 217.  [A1, item 217]
+  [5B6C]  u8   last_reset_call_argument
+          0x00FBBA's argument, 0 at reset (0x00FA8A). From item 114.  [A1, item 114]
+  [5B8D]  u8   kept_memory_check_result
+          Zeroed by 0x0100E4. 0x010124 sets 1 when marker 0xFFFF2000 != 0xAA55; 0x01001C stores 0x04793C's result (0 pass / 1 fail). From item 111.  [A1, item 111]
+  [5B90]  u8   task_request_counts
+          X 13: requests per task not yet started. From item 372.  [item 372]
+  [5B9D]  u8   task_wait_ms_counts
+          X 13: 1 ms passes a request has waited. From item 372.  [item 372]
+  [5CF0]  f32  target_boost_outside_pressure_factor
+          (0x013B00 at 013B18). From item 125.  [A1, item 125]
+  [5CF4]  f32  target_boost_by_gear_factor
+          (0x013B1A at 013B74 / 013B7A); 1.0 on the shipped images. From item 125.  [A1, item 125]
+  [5D8C]  f32  frame_410_torque_asked_source
+          Torque for CAN frame 0x410: 0 if [64F5] = 1, else the larger of requested torque and [8558] + [5D94], plus the addend [5D90]. From item 120.  [B2]
+  [5DB5]  u8   si_drive_selector_second
+          SI-DRIVE selector byte; only ever written 0. From item 406.  [A1, item 406]
+  [5FC0]  u8   gear_for_cruise
+          Gear 1..5 from km/h per 1000 rpm [680C]; 6 above the fifth threshold (0x018CB6). From item 153.  [A1, item 153]
+  [5FCD]  u8   cruise_cancel_brake
+          Cancel byte: [5FC4] (u16 [447C] bit 1 clear) held 2 passes. From item 153.  [A1, item 153]
+  [5FCE]  u8   cruise_cancel_stop_light
+          Cancel byte: byte [4482] bit 0 held 2 passes. From item 153.  [A1, item 153]
+  [5FD1]  u8   cruise_cancel_clutch
+          Cancel byte: [5FC6] (u16 [447C] bit 3 clear, with [65B1] = 1) held 2 passes. From item 153.  [A1, item 153]
+  [60B0]  f32  cruise_hold_gain_factor_lag
+          Lag toward f32[0xC264C + 4(k-1)], written by 0x019566 (01962A); 1.0 as shipped once settled. From item 125.  [A1, item 125]
+  [60B8]  u8   cruise_hold_integrator_frozen
+          Written by 0x01991A (019BCA); holds U when 1. From item 125.  [A1, item 125]
+  [60BC]  f32  cruise_hold_start_power
+          = [85DC] * [6064] / 716.2 / 9.8, written by 0x01912E; seeds U on engagement. From item 125.  [A1, item 125]
+  [6126]  u8   cruise_manifold_near_outside_pressure
+          1 after 375 passes with outside pressure minus manifold pressure under 50: the engine is near full air. Read by the cruise integrator 0x01991A. From item 125.  [A1, item 125]
+  [6127]  u8   cruise_target_steady
+          1 after 375 passes with the cruise value changing by less than 0.5 per pass. From item 125.  [A1, item 125]
+  [6128]  u8   cruise_hold_large_and_steady
+          1 when the integrator is over 320 and the power demand [6088] is at or under [60C0]. From item 125.  [A1, item 125]
+  [61AC]  u8   stuck_button_byte_last
+          Previous-pass copy of byte [61AB], written by 0x01A32E (01A3A6); also used as a base literal by 0x01AF24. From item 125.  [A1, item 125]
+  [61F4]  u8   option_byte_zero
+          Copy of ROM byte 0x0C303A, 0 here. Not an engine mode. From item 421.  [A1, item 421]
+  [62FC]  f32  plate_change_airflow_step
+          Plate change, used by 0x03F00C. From item 439.  [A1, item 439]
+  [63CC]  f32  airflow_half_lag_32ms
+          Airflow, half way each 32 ms. From item 307.  [A1, item 307]
+  [63D8]  f32  airflow_plain_copy
+          Airflow; smoothing factor 1.0, so a plain copy. From item 307.  [A1, item 307]
+  [63DC]  f32  load_raw_by_map_rpm
+          = min([63C4]*60/[679C], 8.0), stored at 020182 only when [679C] > 0.1953125; input of the engine-load chain. From item 125.  [A1, item 125]
+  [63E0]  f32  load_raw_by_rpm
+          = min([63C4]*60/[6624], 8.0), stored at 02015C only when [6624] > 0.1953125; read by the mode decision 02363A. From item 125.  [A1, item 125]
+  [6418]  u8   throttle_lift_latch_passes
+          0x020580: 0 if [641A]==1 else sat+1. From item 114.  [A1, item 114]
+  [641C]  u8   throttle_lift_latch
+          Set by the 0x01FE46 set gate; held/cleared per hold gate; cleared by 0x020678/0x020726; freezes [63F8] against rising. From item 114.  [A1, item 114]
+  [6458]  f32  tumble_valve_1_open_pct
+          Tumble valve 1 position in percent of its learned travel (0 = shut). From item 108.  [A1, item 108]
+  [645C]  f32  tumble_valve_2_open_pct
+          Tumble valve 2 position in percent of its learned travel (0 = shut). From item 108.  [A1, item 108]
+  [64F4]  u8   pedal_released_compare
+          Pedal released, compared in 0x021416 and 0x041EEE. From item 439.  [A1, item 439]
+  [6550]  u16  front_lean_episode_passes
+          Passes of the current [6554] episode. From item 152.  [A1, item 152]
+  [6554]  u8   front_lean_episode_on
+          1 while lag front lambda [6540] > 1.18 (0x021C68). From item 152.  [A1, item 152]
+  [6568]  f32  air_pump_pressure_mmhg_copy
+          Copy of [4108] (0x021E96), mmHg; minuend of the secondary-air pressure rise. From item 155.  [A1, item 155]
+  [6598]  f32  throttle_motor_supply_volts
+          Volts = lagged converter word [4034] * 20 / 65536. SSM getter index 0xFB reads it / 0.08, which the RomRaider logger definition names Throttle Motor Voltage. The servo scales its output by 14 / this. From item 139.  [A1, item 139]
+  [65C5]  u8   manual_gearbox_flag
+          (ROM byte 0x0C303F == 0xAA) ? 0 : 1; 0x55 in all 20 bins, so always 1. SSM 0x61 bit 6 is its inverse, AT vehicle. Name of the switch from the scan-tool answer bit (public FreeSSM table), not from ROM text. From item 216.  [A1, item 216]
+  [65F6]  u8   engine_stopped_copy
+          Copied from [415C] by 0x022F1C (task 8 / start-up); zeroed by 0x022DB0 on each task-5 step. From item 120.  [A1, item 120]
+  [6630]  f32  rpm_lag_slow
+          0x0BEA40 lag of [6624] with k = f32 0x0C31F4 (0.0313 per call), written 0x02335E in 0x0232A6. NOT a MAF voltage. From item 120.  [A1, item 120]
+  [663C]  f32  rpm_lag_slow_change
+          0.5 * (([6630] - [67D8]) + [663C]), written 0x0233A0 in 0x0232A6. NOT a MAF voltage. From item 120.  [A1, item 120]
+  [6654]  f32  rpm_history_14
+          14 floats, newest first, shifted by 0x0238B2 every 8 ticks. From item 125.  [A1, item 125]
+  [668C]  f32  map_rpm_history_14
+          14 floats, newest first, shifted by 0x0238B2 every 8 ticks. From item 125.  [A1, item 125]
+  [67A4]  f32  map_rpm_offset
+          REC8 float, writer 023886: mode 1 = previous [679C] - [6624]; mode 0 = x0.95 per call, 0 below 0.001. Sign-blind. From item 125.  [item 125]
+  [67EC]  u16  passes_since_cranking
+          0x023A94 holds it at 0 while byte [726C]==1, else increments it once per 0x04907C main-list pass (saturating). It is the decay gate of [7354] (>38) and [7374] (>0). From item 114.  [A1, item 114]
+  [680C]  f32  speed_per_1000_rpm
+          Vehicle speed / (rpm / 1000), written by 0x023EB8 while rpm > 0.195. From item 153.  [A1, item 153]
+  [68C8]  f32  air_pump_rise_sample
+          One normalised sample ([6568] - [2200]) / ([68F0] [68F4] [68F8]). From item 155.  [A1, item 155]
+  [68CC]  f32  air_pump_rise_sum
+          Sum of the normalised samples of 0x02538C. From item 155.  [A1, item 155]
+  [68D0]  f32  air_pump_rise_expected_running
+          [224C] x [68F0] [68F4] [68F8] - [6574] while the sequencer is on, else 0.0. From item 155.  [A1, item 155]
+  [68D4]  f32  air_pump_volume_flow
+          Half-step lag of 0x0AAF08([68D0]); 0.0 when the sequencer is off. From item 155.  [A1, item 155]
+  [68D8]  f32  air_pump_mass_flow
+          [68D4] x air density [68FC] / 60; added to MAF in the closed-loop target (0x033186, 0x033460); 0.0 when the sequencer is off. Scan-tool ids 0x182/0x183, steps of 0.01. From item 155.  [A1, item 155]
+  [68DC]  f32  air_pump_rise_ratio
+          [224C] / 188.16, written only while the sequencer is on; axis of 0x0ACEB4 / 0x0ACEDC in 0x0340A0 Was "ram_coolant_alt". From item 155.  [A1, item 155]
+  [68E4]  f32  air_pump_rise_expected
+          Expected rise [224C] x factors - [6574] when [225C] = 1 and no code, else 412; read by 0x059FB4. From item 155.  [A1, item 155]
+  [68EF]  u8   air_pump_fuel_cut_seen
+          Sticky byte from 0x0252D4: a fuel cut seen with [8E68] = 1; blocks re-learn of [224C]. From item 155.  [A1, item 155]
+  [68F0]  f32  air_pump_battery_factor
+          Secondary-air pump model: 0x0AAECC(battery), 1.0 at 13.5 V. From item 155.  [A1, item 155]
+  [68F4]  f32  air_pump_intake_air_factor
+          Secondary-air pump model: 0x0AAEE0(IAT), 1.114 at -40 C .. 0.829 at 110 C. Read only by 0x02538C / 0x025660; reaches fuel only through [68D8] while the pump runs. From item 155.  [A1, item 155]
+  [68F8]  f32  air_pump_pressure_factor
+          Secondary-air pump model: 0x0AAEF4([2200]) = [2200] / 760. From item 155.  [A1, item 155]
+  [68FC]  f32  outside_air_density
+          0x0AB088([2200], IAT): air density, 1.2048 at 760 mmHg / 20 C. From item 155.  [A1, item 155]
+  [69D0]  u8   unused_crank_step_counter
+          Crank steps while [69D2] = 1; stays 0. From item 304.  [A1, item 304]
+  [69D2]  u8   unused_request_for_7D54_cell
+          Only ever written 0; copied to [7D54]. From item 304.  [A1, item 304]
+  [69E0]  u16  unused_hold_time
+          Hold time, 250 passes; stays 0. From item 304.  [A1, item 304]
+  [69E6]  u8   cold_retard_start_allowed
+          1 from the start until coolant passes 70 C or the air since the start [63D4] passes table 0x0AAF5C at the start coolant: the cold start timing retard may act. From item 111.  [B7]
+  [71E0]  u16  misfire_save_write_step
+          State cell of the misfire count save 0x02C7C0. No fuel. From item 414.  [A1, item 414]
+  [71E6]  u8   misfire_save_step
+          State cell of the misfire count save 0x02C270. No fuel. From item 414.  [A1, item 414]
+  [7258]  u8   eeprom_write_phase_flag_1
+          Phase flag of the chip write session. From item 439.  [A1, item 439]
+  [725C]  u8   eeprom_write_phase_flag_2
+          Phase flag of the chip write session. From item 439.  [A1, item 439]
+  [726D]  u8   crank_flag_second
+          Second start flag, written next to [726C]. From item 414.  [A1, item 414]
+  [7278]  f32  injection_angle_by_valves_180
+          Blended angle term (180 as shipped; both tables 180) added into [7280] by 0x02F22A. From item 150.  [A1, item 150]
+  [7280]  f32  injection_angle_sum
+          = [72B0]+[72AC]+[7278] = 180 shipped; 0x03D50E arms each injector channel at 180+[7280] crank degrees after start. From item 150.  [A1, item 150]
+  [7284]  f32  injection_angle_minus_170
+          [7280]-170 (=10 shipped); no reader found. From item 150.  [A1, item 150]
+  [72A0]  u8   cranking_injections
+          Cell of the cranking injection counter 0x02F494. From item 414.  [A1, item 414]
+  [72AC]  f32  injection_angle_coolant_term
+          0x0AC2BC(coolant) = 0.0, by 0x02F2C2 and 0x02F85E. From item 150.  [A1, item 150]
+  [72B0]  f32  injection_angle_map_rpm_term
+          0x0AD4D0(manifold pressure, rpm) = 0.0, by 0x02F22A. From item 150.  [A1, item 150]
+  [72B4]  f32  injection_angle_start_part
+          Injection angle part from 0x02F22A. From item 414.  [A1, item 414]
+  [72C9]  u8   injection_angle_pedal_ok
+          1 when pedal >= 0x0CBDC0 (0.0), 0 when below 0x0CBDBC (0.0); enables the [7278] table branch. From item 150.  [A1, item 150]
+  [72CA]  u8   injection_angle_plate_step_ok
+          1 when [62F8] >= 0x0CBDC8 (0.0), 0 below 0x0CBDC4 (0.0). From item 150.  [A1, item 150]
+  [72D0]  u8   start_fuel_group_done
+          Flag of the start fuel group 0x02F85E. From item 414.  [A1, item 414]
+  [7307]  u8   ignition_switch_last_pass
+          Last value of [65BD]. From item 439.  [A1, item 439]
+  [735C]  f32  after_start_fuel_a_work
+          Work cell of the after-start term A. From item 439.  [A1, item 439]
+  [7370]  u8   crank_flag_last_after_start_fuel
+          Last value of [726C]. From item 439.  [A1, item 439]
+  [744B]  u8   key_off_state_copy_cl
+          Copy of [8E98]. From item 408.  [A1, item 408]
+  [744C]  u8   test_request_8F08_copy_cl
+          Copy of [8F08] (test request). From item 408.  [A1, item 408]
+  [744D]  u8   test_request_8F24_copy_cl
+          Copy of [8F24]. From item 408.  [A1, item 408]
+  [744E]  u8   front_sensor_state_cl
+          0, 1 or 2 from 0x021D9A. From item 408.  [A1, item 408]
+  [7450]  u8   cl_ready_rear_tests
+          One of four readiness bytes of 0x03161E; read by the rear sensor tests. From item 408.  [A1, item 408]
+  [7451]  u8   cl_ready_purge_test
+          One of four readiness bytes of 0x03161E; read by the P0441 test. From item 408.  [A1, item 408]
+  [7453]  u8   cl_ready_learned_and_rear_trim
+          Readiness byte used by the learned fuel correction and the rear trim. From item 408.  [A1, item 408]
+  [745D]  u8   cl_hysteresis_a
+          Hysteresis flag of 0x03161E. From item 408.  [A1, item 408]
+  [745E]  u8   cl_hysteresis_b
+          Hysteresis flag of 0x03161E. From item 408.  [A1, item 408]
+  [745F]  u8   cl_hysteresis_coolant_a
+          Hysteresis flag of 0x03161E on coolant. From item 408.  [A1, item 408]
+  [7460]  u8   cl_hysteresis_coolant_b
+          Hysteresis flag of 0x03161E on coolant. From item 408.  [A1, item 408]
+  [76D4]  f32  afc_correction
+          Closed loop correction factor, 1.0 = none; served as scan tool item 0x009. This is logged AFC. From item 111.  [B8]
+  [76F0]  f32  afc_model_time_constant_table_part
+          Table factor of the closed-loop model time constant. From item 408.  [A1, item 408]
+  [76F4]  f32  afc_model_time_constant_coolant_part
+          Coolant factor of the closed-loop model time constant. From item 408.  [A1, item 408]
+  [77D8]  f32  post_lean_target_step_now
+          -0.06 after a lean episode while [43FC]<0.25, else decays to 0 (0x033A22); addend of the CL target sum and of the [7BAC] trim. From item 152.  [item 152]
+  [77DC]  f32  cl_target_part_033CC0
+          Part of the closed-loop target sum, written by 0x033CC0. From item 408.  [item 408]
+  [77E8]  f32  cl_target_constant_a
+          Constant 0x0CBFB8. From item 439.  [A1, item 439]
+  [77EC]  f32  cl_target_constant_b
+          Constant 0x0CBFC0 or table 0x0ACE6C. From item 439.  [A1, item 439]
+  [77F0]  f32  cl_target_constant_c
+          Constant 0x0CBFC8. From item 439.  [A1, item 439]
+  [781C]  f32  cl_target_addend_zero
+          Addend of the closed-loop target; always 0 (0x03439E). From item 406.  [item 406]
+  [7824]  u16  post_lean_passes_left
+          Passes left of the post-lean step (0x033AD4). From item 152.  [item 152]
+  [7828]  u8   cl_target_special_exit
+          1 on the SPECIAL and STEP exits of 0x033460, else 0. From item 406.  [A1, item 406]
+  [782A]  u8   cl_first_hand_over_done
+          1 = first hand-over done. From item 408.  [A1, item 408]
+  [782B]  u8   post_lean_step_on_flag
+          1 while 0x033A22 holds [77D8] at -0.06. From item 152.  [item 152]
+  [7830]  f32  coolant_copy_cl_target
+          Copy of ECT [6350] (0x033380); also the GBR base of the block. From item 152.  [A1, item 152]
+  [7856]  u16  post_lean_wait_zero
+          Stays 0 because its limit is 0. From item 439.  [A1, item 439]
+  [7868]  u8   engine_stopped_cl_target
+          ([65F6]==1), copied by 0x033380; holds the post-lean step off. From item 152.  [A1, item 152]
+  [7874]  f32  pulse_rule_7D68_copy
+          Copied from [7D68] by 0x03452A (034586) before bsr 0x034CC8. From item 114.  [A1, item 114]
+  [7878]  f32  afl_applied_factor
+          Learned fuel correction in use = logged AFL. From item 406.  [A1, item 406]
+  [787F]  u8   afl_cell_number
+          0..3 from [63C4] vs 0x0CC074/78/7C (0x034D52); 0 when [78A0]==1. From item 114.  [A1, item 114]
+  [7883]  u8   lean_rich_judge_pulse_ok
+          1 when nine conditions of the learned fuel block hold, among them base pulse [7324] over its limit [733C]. Read by the lean / rich code test 0x071B58, not by fuel. From item 114.  [A2]
+  [78A0]  u8   afl_block_state
+          State byte of the learning block (0x03452A). From item 408.  [A1, item 408]
+  [78A9]  f32  afl_steady_passes
+          Consecutive passes with [7884]==1, saturating (0x0348E2-0x0348F0). G2 needs >=63. From item 114.  [item 114]
+  [78AC]  f32  rear_target_offset_by_speed
+          From record 0x0AC544 by speed, or 0x0CC0DC. From item 408.  [A1, item 408]
+  [7904]  f32  rear_trim_to_cl_target
+          Output of the windowed PI controller 0x0355B8, added with weight +1 into the CL lambda target [77BC] by 0x033460: positive = higher target lambda (leaner by the definitions' AFR convention). Pinned at 0 in every flashed rev (0x0357C8/CC and 0x035FFC/6000 zeroed). Reaches [77C8] only while byte [8E7E] != 1 or byte [9720] != 0. Open-holes #9. From item 108.  [item 108]
+  [794C]  u16  rear_trim_start_word
+          0x0200 at start. From item 409.  [A1, item 409]
+  [795C]  f32  rear_trim_catalyst_value_copy
+          Copy of [69F0] taken by 0x03580C. No enrichment. From item 409.  [A1, item 409]
+  [79C8]  u8   cl_ol_delay_running
+          0x036322 036428: 1 iff 0 < [79C2] < [79C4]; only writer found. From item 114.  [A1, item 114]
+  [7A05]  u8   ol_thin_air_flag
+          Hysteresis: atmospheric pressure [6898]. No rpm change. From item 409.  [A1, item 409]
+  [7A11]  u8   neutral_last_pass
+          Last value of [65C0]. From item 439.  [A1, item 439]
+  [7A12]  u8   neutral_two_passes_ago
+          Last value of [7A11]. From item 439.  [A1, item 439]
+  [7A2C]  f32  hot_coolant_enrichment_cell
+          Cell of the hot-coolant enrichment 0x036E86. From item 409.  [A1, item 409]
+  [7A74]  u8   vapour_flow_state_byte
+          State byte of the vapour flow sum 0x03740C. No air-fuel ratio. From item 409.  [A1, item 409]
+  [7AA0]  u8   cylinder_fuel_balance_on
+          1 when eleven conditions hold: the idle fuel trims per cylinder may learn and act. Set by 0x037604, 0 by 0x03757E. From item 114.  [A1, item 114]
+  [7AAC]  f32  idle_target_last_fuel_balance
+          [895C] as saved by the previous 0x037604 run, or by 0x03757E. From item 114.  [A1, item 114]
+  [7AB4]  f32  injector_pair_factor_one
+          Factor on injector time; 1.0 in every bin. Not the learned correction. From item 409.  [A1, item 409]
+  [7AB8]  f32  soak_blend_zero
+          IAT/coolant soak blend; 0.0 as shipped (weights 0); axis of 0x0AD71C in 0x037D74 (table 0.0). From item 149.  [A1, item 149]
+  [7AD0]  u8   crank_flag_copy_fuel
+          Copy of [726C]. From item 409.  [A1, item 409]
+  [7AD1]  u8   crank_flag_copy_fuel_last
+          Last value of [7AD0]. From item 409.  [A1, item 409]
+  [7AD2]  u8   any_cut_copy_fuel
+          Copy of [7C68]. From item 409.  [A1, item 409]
+  [7AD3]  u8   any_cut_copy_fuel_last
+          Last value of [7AD2]. From item 409.  [A1, item 409]
+  [7AD8]  f32  coolant_copy_fuel
+          Coolant temperature copy taken by 0x037B74. From item 406.  [A1, item 406]
+  [7AE2]  u8   soak_start_request
+          ==1 makes 0x037ABA copy current IAT/coolant into [31A4]/[31AC] and clears it; written at 0x037A8E. From item 149.  [A1, item 149]
+  [7AF0]  u8   crank_flag_last_fuel_b
+          Last value of [726C]. From item 439.  [A1, item 439]
+  [7C19]  u8   rough_firing_check_over
+          1 from 1000 misfire passes [9FA6] on, never cleared while running: [7C18] can no longer be set. From item 125.  [B4]
+  [7C63]  u8   overrun_cut_last_pass
+          Last value of [7C9D]. From item 439.  [A1, item 439]
+  [7C6C]  f32  overrun_resume_band
+          [7C70] + [7C74]; writer 03AE3A; read by 0x015672 added to [7C78]. From item 108.  [A1, item 108]
+  [7C70]  f32  overrun_resume_band_latch
+          200.0 / 1000.0 latch; writers 03AD50, 03AD64, 03AD72, 03AE0C. From item 108.  [A1, item 108]
+  [7C74]  f32  overrun_resume_band_adders
+          100*([5BE3]==1) + 1000*([7CA2]==1); writer 03AE2C. From item 108.  [A1, item 108]
+  [7C78]  f32  overrun_resume_rpm
+          Lookup(0x0AD40C,[6350]) + [895C] + [7C7C], rpm units (compared with [6624]); only writer 03AD06. From item 108.  [A1, item 108]
+  [7C7C]  f32  overrun_resume_rpm_adders
+          Sum of gated adders 300/1100/1000/600/0; writer 03ACF2. From item 108.  [A1, item 108]
+  [7C80]  u16  overrun_delay_other_base
+          Alternate base 250 (03B332) or 0 (03B2F8), else kept; M = max([7C8C], [7C80]). From item 108.  [A1, item 108]
+  [7C82]  u16  overrun_passes_since_pedal_released
+          Passes since the pedal-released flag [85D7] came on; 0xFFFF when the pedal is down, 0 while [7C9E] = 1. From item 108.  [A1, item 108]
+  [7C84]  u16  overrun_delay_add_1
+          Add 625 or 0 (03B228 / 03B2DA); [7C86]/[7C88]/[7C8A] are adds 2-4, written together. From item 108.  [A1, item 108]
+  [7C8C]  u16  overrun_delay_base
+          Base count of 0x03AF88, state; only real writer 03B218 (section 1); read 03AFE0, 03B33A. From item 108.  [A1, item 108]
+  [7C8E]  u16  overrun_delay_ext_1
+          Ext1 of 0x03AF88 (section 1 stores, e.g. 03B0AC); feeds output 2. From item 108.  [A1, item 108]
+  [7C90]  u16  overrun_delay_ext_2
+          Ext2 of 0x03AF88; feeds outputs 3 and 4. From item 108.  [A1, item 108]
+  [7C98]  u16  overrun_delay_last_step
+          Output 4 written 03B3BE; equals [7C96] (03B3B2) whenever section 1 has run. From item 108.  [A1, item 108]
+  [7C9B]  u8   overrun_delay_625_on
+          1 when the 625 adds are loaded (03B240), 0 when cleared (03B2EC). From item 108.  [A1, item 108]
+  [7C9C]  u8   overrun_delay_other_base_on
+          Alternate flag: 1 at 03B336, 0 at 03B2FA / 03B30A. From item 108.  [A1, item 108]
+  [7CA1]  u8   overrun_neutral_edge_timer_done
+          0 while the 88-call [65C0]-edge timer runs, else 1; gates the 1000 adder. From item 108.  [A1, item 108]
+  [7CA2]  u8   overrun_first_188_passes
+          1 iff 0 < [7C82] < 188 (03AD42); gates the 1000 term of [7C74]. From item 108.  [A1, item 108]
+  [7CA8]  u16  overrun_neutral_edge_passes
+          Timer count 0..88 (03AC14, 03AC3C, 03AC46). From item 108.  [A1, item 108]
+  [7CAE]  u16  overrun_passes
+          +1 per pass. From item 439.  [A1, item 439]
+  [7CB0]  u16  overrun_65BF_edge_passes_left
+          Loaded 31 on a [65BF] falling edge, -1 per call to 0 (03AC6A, 03AC76). From item 108.  [A1, item 108]
+  [7CB4]  u8   overrun_neutral_edge_timer_on
+          Timer running flag (03AC10, 03AC50); also the literal base r12 of the 0x03AB94 float stores. From item 108.  [A1, item 108]
+  [7CB5]  u8   overrun_neutral_last
+          Previous-call copy of [65C0] (03AC58; initialised by 0x03AB60). From item 108.  [A1, item 108]
+  [7CB6]  u8   overrun_65BF_last
+          Previous-call copy of [65BF] (03AC7A; initialised by 0x03AB60). From item 108.  [A1, item 108]
+  [7D08]  u16  torque_cut_pattern_cell
+          Pattern cell of the torque cut 0x03C516. From item 410.  [A1, item 410]
+  [7D58]  f32  injector_ratio_start_cell
+          Written by 0x03D0B8 (clamp([7324]/[7338]-[7878]-[7AE4],0,2) / 2.0 / 1.0); initialised to 1.0 by 0x03CD00 together with [7D5C..7D64]. From item 114.  [A1, item 114]
+  [7D79]  u8   any_cut_last_tip_in
+          Last value of [7C68]. From item 439.  [A1, item 439]
+  [7D7B]  u8   pulse_rule_step_ran
+          1 on every pass reaching the 0x03D23A step code, clamped or not. From item 120.  [A1, item 120]
+  [7ED4]  f32  pressure_timing_cap_word_a_unused
+          Cell of the pressure timing cap 0x03EBD8. From item 411.  [A1, item 411]
+  [7EDC]  f32  timing_sum_constant_12
+          12.0, set once. From item 439.  [A1, item 439]
+  [7F03]  u8   ac_state_last_timing
+          0x03F368 stores this call's byte [5BE3] for the next call (03F3F6). From item 125.  [A1, item 125]
+  [7F08]  u8   pressure_timing_cap_word_b_unused
+          Cell of the pressure timing cap 0x03EBD8, reset by 0x03FACE. From item 411.  [A1, item 411]
+  [7F64]  f32  closed_throttle_base_timing
+          Closed-throttle base timing. From item 411.  [A1, item 411]
+  [7F74]  f32  idle_speed_timing_term
+          Deg. Output of 0x040528 (stores 0x040836 A, 0x04085E B, 0x040884 C, 0x04088C zero; 0x040508 zero in 0x0404BA). Added as the fourth term of the sixteen-term timing sum in 0x03F368 (0x03F62A). -8.59..+6.56 with shipped data; 0.0 unless six gates pass. From item 120.  [A1, item 120]
+  [7F78]  f32  rpm_lag_slow_minus_rpm
+          [6630] - [6624], written 0x0405CC; +4 axis input of the path-C records. From item 120.  [A1, item 120]
+  [7F7C]  f32  idle_target_minus_rpm_timing
+          [895C] - [6624], written 0x0405DA; +4 axis input of the path-A and path-B records. From item 120.  [A1, item 120]
+  [7F80]  u8   idle_speed_timing_latch
+          One-way latch (gate G5): set 0x0405C4 when byte [726C] != 1 and not ([895C] + f32 0x0D2B20 > [6624]); cleared only 0x040502 in 0x0404BA ([65F6] == 1) and by reset. From item 120.  [A1, item 120]
+  [7F81]  u8   idle_speed_timing_was_below_target
+          Written 0x040890: set when [895C] > [6624] with the gates open or when path B runs; cleared only 0x04050A. Non-zero sends gates-open calls to path C. From item 120.  [A1, item 120]
+  [7F84]  f32  rpm_minus_idle_target_timing
+          [6624] - [895C], written 0x040614; compared for the band flags [7FA6] / [7FA7]. From item 120.  [A1, item 120]
+  [7F88]  f32  idle_speed_timing_low_band
+          Lookup(0x0AE158, [663C]), written 0x040622 (flat -200.0 in the shipped ROM). From item 120.  [A1, item 120]
+  [7F8C]  f32  idle_target_last_timing
+          [895C] of the previous call, written 0x0408B6; seeded 0x0404A8 / 0x0404F8. From item 120.  [A1, item 120]
+  [7FA4]  u8   idle_speed_timing_slow_enough
+          Hysteresis on [65FC]: 1 below 14.0, 0 at/above 20.0 (0x0405E8 / 0x0405F4); seeded 1 at 0x0404B4. Gate G6. From item 120.  [A1, item 120]
+  [7FA5]  u8   idle_speed_timing_rpm_ok
+          Hysteresis on [6624]: 1 above 400.0, 0 at/below 300.0 (0x040602 / 0x04060E). Gate G1. From item 120.  [A1, item 120]
+  [7FA6]  u8   idle_speed_timing_band_low
+          1 when [6624]-[895C] < LOW, 0 when >= LOW + 195.0 (0x040634 / 0x04064A); seeded 1 at 0x0404B2. From item 120.  [A1, item 120]
+  [7FA7]  u8   idle_speed_timing_band_high
+          1 when [6624]-[895C] > -199.0, 0 when <= -200.0 (0x04065E / 0x0406F0). From item 120.  [A1, item 120]
+  [7FB0]  f32  cold_retard_cruise_factor_lag
+          Factor of H. Lag or copy of [7FB4]; equal to [7FB4] in both bins. From item 111.  [A1, item 111]
+  [7FB4]  f32  cold_retard_cruise_factor
+          One of 17 uint8 records at [6624]: 20.0390625 iff byte [3158]==1 or byte [90BE]==1, else 0. From item 111.  [A1, item 111]
+  [7FB8]  f32  cold_retard_start_coolant_factor
+          Factor of H. Table 0x0ADD90/0x0ADDA4 at [6354]: 100 at <=30, 75 at >=70. From item 111.  [A1, item 111]
+  [7FBC]  f32  cold_start_retard_degrees
+          Cold start timing retard in degrees, 0 or more, taken from the timing (item 464). Forced to 0 once the latch [7FF4] is set. From item 111.  [A1, item 111]
+  [7FD4]  f32  cold_retard_pressure_sensor_ok_factor
+          Factor of H. +0.0 iff byte [9707]!=0, else 1.0. 0x04092A seeds it to 1.0. From item 111.  [A1, item 111]
+  [7FDC]  u8   cold_retard_window_on
+          Written every pass by 0x040A9C (0x040AF4) from u16 window tests against [0D29C2]/[0D29C4]; cleared by 0x040970. Never 1 in stock. From item 108.  [A1, item 108]
+  [7FE6]  u16  cold_retard_idle_state_passes
+          Zeroed with [7FED]:=1 on the M entry edge (0x0409C0 and 0x040AF6); counted +1 (sat) by 0x0409C0. From item 111.  [A1, item 111]
+  [7FEA]  u16  cold_retard_window_b_passes
+          Set to 0 with [7FEF]:=1, counted +1 (sat) per 0x0409C0 call, set to 0xFFFF on [726C]==1. [7FDC]=1 while <[0x0D29C4] (438 in 20.19c, 0 stock). From item 111.  [A1, item 111]
+  [7FEF]  u8   cold_retard_window_b_started
+          Set to 1 by 0x0409C0 on a 0->1 edge of byte [85D7] (with [726C]!=1); cleared on [726C]==1. Read by 0x040A9C for [7FDC]. From item 111.  [A1, item 111]
+  [7FF0]  u8   cold_retard_idle_state_last
+          Set to byte [8970] by 0x0409C0 every call, and to 1 by 0x04092A. Read by 0x040AF6 and 0x0409C0 for the M in {4,7,8} entry edge. From item 111.  [A1, item 111]
+  [7FFB]  u8   cruise_request_last_ol_timing
+          Last value of [90BE]. From item 439.  [A1, item 439]
+  [8000]  f32  ol_timing_retard
+          Max(R' - max([8258]-[81EC],0), 0) written every call by 0x0415B8 (0x0417DA), zeroed by 0x0418FC; read by 0x03F368 only on its two sum paths. From item 108.  [A1, item 108]
+  [8004]  f32  ol_timing_retard_ramp
+          Ramp state R' of 0x0415B8 (0x0417CC), zeroed by 0x0418FC (0x04191E). From item 108.  [A1, item 108]
+  [8008]  f32  ol_timing_retard_gain
+          Multiplier of 0x0415B8 states 1/2; 1.0 from 0x0418AC (flat float32 table 0x0AE164) and 0x0418FC. From item 108.  [A1, item 108]
+  [8024]  f32  cut_exit_retard_upper_limit
+          Upper partner of [8020] in the cut-exit term; 0 in practice. From item 411.  [A1, item 411]
+  [805C]  f32  tip_in_timing_pull
+          Degrees taken off the timing as rpm jumps after the pedal leaves closed, by gear (item 224); 0 or negative, to about -30. From item 107.  [A1, item 107]
+  [8068]  f32  tip_in_pull_factor_one
+          Always 1.0. From item 411.  [A1, item 411]
+  [8098]  u8   idle_balance_timing_cell
+          Cell of the idle balance timing. From item 411.  [A1, item 411]
+  [80AE]  u8   idle_balance_passes
+          Counter of the idle balance timing. No dwell. From item 411.  [A1, item 411]
+  [80B4]  f32  timing_term_settles_at_zero
+          0x042ED8: converges to 0.0 from any start; sum term. From item 114.  [A1, item 114]
+  [80C4]  f32  timing_term_one_call_zero
+          Writer 0x0431B0; 0.0 with the engine running as calibrated. From item 125.  [A1, item 125]
+  [80C9]  u8   timing_term_one_call_arm
+          Writer 0x0430DC: set only with [6350]>=200.0 and x<=0.0 (three bins); its rising edge arms the one-call [80C4]. From item 125.  [A1, item 125]
+  [80E0]  f32  speed_change_timing_by_rpm_trend
+          = record 0x0AE260([6650]), 0.0711 per rev/min change of [6794] per 32 ticks, +-2.844 max; writer 0433A2. From item 125.  [A1, item 125]
+  [80E8]  f32  low_pulse_timing_zero
+          0 as shipped. From item 439.  [A1, item 439]
+  [80F8]  u8   low_pulse_rpm_over_1000_flag
+          0/1 byte: first input of 0x0436B6 at or above f32 0x0D2D38 (1000). Not a timing value. From item 406.  [A1, item 406]
+  [81D9]  u8   knock_gain_passes
+          Counter of the gain setter 0x043D68. From item 411.  [A1, item 411]
+  [8200]  f32  knock_probe_product_zero
+          [8208]*[8204]*[821C] by 0x045354; 0.0 every call as shipped. Read by 0x03606C PATH B and 0x0459F6, both only when 0x0D299B!=0. From item 147.  [A1, item 147]
+  [8204]  f32  knock_probe_table_zero
+          Lookup(0x0AE648, IAT [6364], atm [6898]) by 0x045354; table all 0, so 0.0. From item 147.  [A1, item 147]
+  [8208]  f32  knock_probe_ramp_zero
+          0..1 ramp of 0x045354 (mode [822D]==98 up, else down); 0.0 as shipped. From item 147.  [A1, item 147]
+  [822A]  u8   knock_probe_count_a
+          Counter of 0x044834 (window empty as shipped, so 0); read by 0x045BBC (gated off). From item 147.  [A1, item 147]
+  [822B]  u8   knock_probe_count_b
+          Counter of 0x044834 (window empty as shipped, so 0); no other reader found. From item 147.  [A1, item 147]
+  [822C]  u8   knock_passes_since_cl_ol_delay
+          0x044CEA: 0 when [79C8] == 1, else +1 (saturating 255). 0x044300 sets it to 255 at init. From item 114.  [A1, item 114]
+  [8258]  f32  knock_advance_max_blended
+          0x045970: (1-[90A8]) T(KC Advance Max Cruise) + [90A8] T(Non-Cruise). Overwritten every call. From item 114.  [A1, item 114]
+  [85D4]  u16  pedal_released_pass_count
+          Consecutive-pass count of [8731]==1, sat16; init 3 by 0x04F574. From item 120.  [A1, item 120]
+  [85D7]  u8   pedal_released_flag
+          1 from 3rd consecutive pass with [8731]==1 (0x04FBE0 04FC4A). From item 120.  [A1, item 120]
+  [85DC]  f32  requested_torque_held
+          Guarded torque request behind the cruise and cap steps, followed by 0x0BCD46; the cruise block takes its start power from it. From item 107.  [item 107]
+  [8731]  u8   pedal_released_hysteresis
+          Hysteresis latch of 0x04FBE0: 1 when [8584] < 0.001, 0 when >= 0.252, held between; the [85D4] count runs while it is 1. From item 120.  [A1, item 120]
+  [87A8]  f32  idle_air_pedal_part
+          Record 0x0AE8B4 by pedal. From item 412.  [A1, item 412]
+  [8910]  u8   idle_speed_feedback_on
+          0/1, writer 0x050A5A 050D8A/050D8E; gates 0x051BCE / 0x051B06. From item 120.  [A1, item 120]
+  [89AC]  f32  idle_feedback_rpm
+          [6624] directly when ([8A0E] == 0 and [8910] == 1) or [8914] == 1, else 0x0BEA40 lag with k = f32 0x0D654C (0.25); stores 0x051BA6 / 0x051BBC in 0x051B06. From item 120.  [A1, item 120]
+  [8A20]  u8   idle_air_learn_allowed
+          1 = idle-air learning allowed (0x052644 052B72). From item 142.  [A1, item 142]
+  [8AFC]  f32  idle_air_for_retarded_timing
+          SUM term from [7FBC]+[8000] (0x053ED8). The only one of item 142's four that can be non-zero while driving. From item 142.  [A1, item 142]
+  [8B30]  f32  idle_air_drift_added
+          Added to the clamped idle air demand ([87B0]=[87A0]+[8B30]); -1.25..1.20, held off idle (0x054260 05453A). From item 142.  [A1, item 142]
+  [8B5C]  f32  idle_air_pull_away
+          SUM term 0..10 from an engine-speed sag at <=4 km/h (0x054852); decays when faster. From item 142.  [A1, item 142]
+  [8B60]  f32  idle_air_anti_stall
+          Idle-air SUM term: anti-stall bump 0..3.0 (SUM units), 0 while moving above 5 km/h. From item 154.  [A1, item 154]
+  [8B7C]  f32  idle_sag_rpm_lag
+          0.25 lag of rpm (0x054BB8). From item 154.  [A1, item 154]
+  [8B80]  f32  anti_stall_rpm_lag
+          Lagged rpm. No boost correction. From item 412.  [A1, item 412]
+  [8B84]  f32  idle_sag_rpm_lag_change
+          Smoothed change of [8B7C] per crank step; > 0 picks the rising-rpm table. From item 154.  [A1, item 154]
+  [8B88]  f32  anti_stall_rpm_change
+          Smoothed rpm change per crank step (negative = falling), 0x0549FA. From item 154.  [A1, item 154]
+  [8B90]  f32  idle_battery_lag
+          0.5 lag of battery voltage. From item 154.  [A1, item 154]
+  [8B9C]  f32  idle_battery_max_of_2
+          Max of the last two battery readings. From item 154.  [A1, item 154]
+  [8BC0]  f32  anti_stall_rpm_change_last
+          Rpm change one step ago. From item 412.  [A1, item 412]
+  [8BC4]  f32  idle_sag_rpm_lag_last
+          Last value of the lagged rpm [8B7C]; 0x0549FA takes it from the new one and smooths the difference into [8B84]. From item 142.  [B3]
+  [8C38]  f32  idle_air_subtract_unread
+          Written only; no reader found. From item 412.  [A2]
+  [8CA1]  u8   throttle_power_on_request
+          1 = key-off phases want the throttle driver powered: forced state, or [65A9] = 0 for more than 1875 passes, or [973C] set. From item 125.  [A1, item 125]
+  [8E65]  u8   air_pump_start_blocked
+          1 = the conditions for the air pump do not hold (0x05A066); must be 0 for the pump to run. From item 111.  [A1, item 111]
+  [8E68]  u8   air_pump_stop_wanted
+          1 when a stop rule of 0x05A26E holds, or nothing has been learned ([225C] = 0); must be 0 for the pump to run. From item 111.  [A1, item 111]
+  [8E69]  u8   air_pump_stop_rule_10_or_11
+          Written only by 0x05A26E (0x05A3DE); 1 only on its rules 10/11; read by 0x039F42 and 0x02538C. From item 111.  [A1, item 111]
+  [8E79]  u8   air_pump_airflow_over_limit
+          0x05A066: 1 when [63C4] >= [8E6C] (30.0018) or NaN, 0 when [63C4] < [8E6C]-5.0. From item 111.  [A1, item 111]
+  [8E7A]  u8   air_pump_manifold_near_outside_pressure
+          0x05A066: 1 when [2200]-[620C] <= [8E70] or NaN, 0 when > [8E70]+100. From item 111.  [A1, item 111]
+  [8E7C]  u8   air_pump_blocked_after_a_run
+          0x05A26E: 0 when [8E46]==0; 1 on a rising edge of [8E65] with [365C]>=3125 or [3664]>=1. From item 111.  [A1, item 111]
+  [8ECC]  u8   woken_by_timer_word
+          Word value and complement: 1 = the ECU was woken by its own timer and not by the key (item 281). Copy in [8EF6]. From item 111.  [B6]
+  [8EDC]  u8   woken_by_timer_gate
+          0 in a drive; not 0 = the task lists skip most of their work because the timer woke the ECU (items 266, 281). From item 111.  [A1, item 111]
+  [90A8]  f32  cruise_map_blend_weight
+          0 = Cruise, 1 = Non-Cruise; -/+0.008 per 8 ms pass by 0x06114E (sole writer), 0 at reset. From item 151.  [A1, item 151]
+  [90B0]  u16  cruise_maps_neutral_edge_passes
+          Timer started by an edge of byte [65C0] while [65C5]==1 (375 / 250 passes). From item 151.  [A1, item 151]
+  [90B2]  u16  cruise_maps_wait_passes
+          Passes the cruise condition has held; arm at 250 (2.0 s). From item 151.  [A1, item 151]
+  [90B4]  u16  cruise_maps_passes_since_left
+          Passes since cruise was last left; re-entry at 375 (3.0 s). From item 151.  [A1, item 151]
+  [90BE]  u8   cruise_maps_request
+          1 = Cruise request (= [90C4] as shipped, 0 on fault bytes [972E]/[9705]); hard-selects Cruise tables in its readers. From item 151.  [A1, item 151]
+  [90C4]  u8   cruise_maps_condition_held
+          Written by 0x0610E6 (and 1 by the init 0x06081C). From item 151.  [A1, item 151]
+  [90C5]  u8   tumble_valve_at_end_stop
+          Flag of the tumble valve end stops 0x060912. From item 413.  [A1, item 413]
+  [9116]  u8   cruise_maps_torque_ok
+          Hysteresis: [85E4] < SET(rpm) sets, >= CLEAR(rpm) clears. From item 151.  [A1, item 151]
+  [9117]  u8   cruise_maps_airflow_ok
+          Hysteresis: MAF < 45 g/s sets, >= 50 clears. From item 151.  [A1, item 151]
+  [9258]  u8   cam_target_allowed
+          Condition byte of the cam target 0x06297E. From item 413.  [A1, item 413]
+  [9704]  u8   code_set_vehicle_speed
+          Vehicle-speed-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 5 P0500, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Also the GBR base of 0x028210 (flags are gbr+0..+32). From item 138.  [A1, item 138]
+  [9705]  u8   code_set_coolant_sensor
+          Coolant-temperature-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 10 P0117, 11 P0118, 12 P0125, 176 P0116), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9706]  u8   code_set_intake_air_sensor
+          Intake-air-temperature-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 45 P0112, 46 P0113, 47 P0111), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9707]  u8   code_set_manifold_pressure
+          Manifold-pressure-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 52 P0107, 53 P0108, 59 P0068), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9708]  u8   code_set_front_o2_five
+          Front-O2 (5 records) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 42 P0131, 43 P0132, 49 P0032, 51 P0031, 61 P0134), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9709]  u8   code_set_front_o2_a
+          Front-O2 (13 records, array A) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 42 P0131, 43 P0132, 49 P0032, 51 P0031, 61 P0134, 62 P0030, 149 P015B, 150 P015A, 151 P014D, 152 P014C, 173 P2195, 174 P2196, 194 code 0000), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [970A]  u8   code_set_front_o2_b
+          Front-O2 (13 records, array B) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 42 P0131, 43 P0132, 49 P0032, 51 P0031, 61 P0134, 62 P0030, 149 P015B, 150 P015A, 151 P014D, 152 P014C, 173 P2195, 174 P2196, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [970B]  u8   code_set_too_rich
+          System-too-rich DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 28 P0175, 32 P0172), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [970C]  u8   code_set_too_lean
+          System-too-lean DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 27 P0174, 31 P0171), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [970D]  u8   code_set_idle_control
+          Idle-control DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 18 P0506, 19 P0507), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [970E]  u8   code_set_knock_sensor
+          Knock-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 6 P0327, 7 P0328, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [970F]  u8   code_set_crank_sensor
+          Crankshaft-position-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 0 P0335, 1 P0336, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9710]  u8   code_set_records_39_40
+          Records 39 / 40 (code 0000) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 39 code 0000, 40 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9711]  u8   code_set_rear_o2_a
+          Rear-O2 (array A) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 26 P0141, 41 P0137, 44 P0138, 48 P0038, 50 P0037, 114 P0140, 162 P013F, 163 P013E, 164 P013B, 165 P013A), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9712]  u8   code_set_rear_o2_b
+          Rear-O2 (array B) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 26 P0141, 41 P0137, 44 P0138, 48 P0038, 50 P0037, 114 P0140, 162 P013F, 163 P013E, 164 P013B, 165 P013A), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9713]  u8   code_set_air_pump_five
+          Secondary-air (5 records) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 110 P2431, 111 P2433, 112 P2432; array B: 107 P2444, 191 P2257), only while byte [AD44] == 1; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9714]  u8   code_set_maf
+          Mass-airflow-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 3 P0102, 4 P0103, 60 P0101), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9715]  u8   code_set_tumble_valve_circuit
+          Tumble-valve circuit DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 103 P2009, 104 P2012, 105 P2008, 106 P2011), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9716]  u8   code_set_tumble_valve_stuck_shut
+          Tumble-valve stuck-closed DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 95 P2006, 97 P2007), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9717]  u8   code_set_tumble_valve_stuck_open
+          Tumble-valve stuck-open DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 94 P2004, 96 P2005), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9718]  u8   code_set_tumble_valve_any_gated
+          1 when [9715], [9716] or [9719] is 1 in this call of 0x028210 and (byte [647E] == 1 or byte [6480] == 1), else 0 (029006-029046). From item 138.  [A1, item 138]
+  [9719]  u8   code_set_tumble_valve_position
+          Tumble-valve position-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 99 P2016, 100 P2017, 101 P2021, 102 P2022), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [971A]  u8   code_set_wastegate
+          Wastegate-solenoid DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 55 P0245, 56 P0246, 57 P0244), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [971B]  u8   code_set_cam_or_avcs
+          Camshaft-position / AVCS DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 20 P0011, 21 P0021, 80 P0345, 81 P0340, 87 P2093, 88 P2092, 89 P2089, 90 P2088, 116 P0018, 117 P0016, 186 P0346, 187 P0341, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [971C]  u8   code_set_network
+          Network (U-code) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 134 U0422, 135 U0140, 136 U0402, 137 U0101, 138 U0416, 139 U0122, 140 U0073, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [971D]  u8   code_set_neutral_switch
+          Neutral-switch DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 16 P0851, 17 P0852), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [971E]  u8   code_set_starter
+          Starter (P0617) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 172 P0617), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [971F]  u8   code_set_cam_sensor
+          Camshaft-position-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 80 P0345, 81 P0340, 186 P0346, 187 P0341, 194 code 0000), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9720]  u8   code_set_air_pump_17
+          Secondary-air (17 records) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 108 P0411, 109 P0410, 110 P2431, 111 P2433, 112 P2432, 113 P0413, 115 P0414, 118 P1410, 119 P2443, 120 P2442, 121 P2441, 122 P2440, 123 P0417, 124 P0416, 192 P2258; array B: 107 P2444, 191 P2257), only while byte [AD44] == 1; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9721]  u8   code_set_air_pump_five_b
+          Secondary-air (the 5 of [9713]) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 110 P2431, 111 P2433, 112 P2432; array B: 107 P2444, 191 P2257), only while byte [AD44] == 1; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9722]  u8   code_set_neutral_switch_low
+          Neutral-switch-low (P0851) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 16 P0851), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9723]  u8   code_set_tank_pressure_sensor
+          EVAP-pressure-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 147 P0453, 148 P0452, 156 P0451), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9724]  u8   code_set_vapour_four
+          EVAP (4 records) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 145 P2419, 153 P1451, 154 P1449, 160 P2404), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. From item 138.  [A1, item 138]
+  [9741]  u8   throttle_fault_cuts_fuel
+          1 = throttle fault that also cuts fuel from 3000 rpm; refuses cruise. From item 393.  [A1, item 393]
+  [9A5C]  f32  misfire_a_neighbour_share
+          Written only by 0x077FA0 = 1-D(record by B0 and SW, N); read by 0x0789C0 (candidate dropped when x > ref * it). Siblings [9A60] [9A64] (reader 0x078AC2), [9A68] [9A6C] [9A70] [9A74] [9A78] [9A7C] (reader 0x078DEC). From item 125.  [A1, item 125]
+  [9A84]  f32  misfire_c_loss_now
+          Written and read only by 0x078DEC = reference float of the index - [9990]. From item 125.  [A1, item 125]
+  [9FA6]  u16  misfire_passes_this_1000_turns
+          0x077A54: zeroed at >= 2000, +1 per pass with bit 0 of [A176]; read by 0x03A230 (>= 1000 sets latch [7C19]). From item 125.  [A1, item 125]
+  [9FAA]  u16  misfires_in_1000_turns
+          +1 per counted event, zeroed at pass 2000 (0x079F8E); read by 0x03A230 (>= 18 can set byte [7C18]). From item 125.  [A1, item 125]
+  [9FCA]  u8   misfire_rough_passes_in_1000_turns
+          The same for 1000 turns. From item 322.  [A1, item 322]
+  [9FCF]  u8   misfire_limit_in_1000_turns
+          Count that fails the 1000-turn window (17). From item 322.  [A1, item 322]
+  [9FD1]  u8   misfire_count_cyl1_200
+          Per-index event count ([9FD1..9FD4]; 0x0792A2 index 1 / 3 / 2 / 0); zeroed at pass 400; exported by s8 getters 0x05DCEE, 0x05DCF4, 0x05DEA0, 0x05DEA6 (pointer table 0x064574..). From item 125.  [A1, item 125]
+  [9FDE]  u8   misfire_tally_A
+          Saturating tally of 0x0789C0 ([9FDF]: 0x078AC2, [9FE0]: 0x078DEC); zeroed at pass 400; no reader found. From item 125.  [A1, item 125]
+  [A166]  u8   misfire_rpm_over_8000_flags
+          Flags by engine speed under or over 8000 rpm. From item 422.  [A1, item 422]
+  [A174]  u8   misfire_idle_selector_bits
+          Bit 0 = selector B0, written by 0x077336 (byte [65C0] == 1, /[65FC]/ <= 1, [61FC] < [9A54] + 100). From item 125.  [A1, item 125]
+  [A178]  u8   misfire_200_turns_failed
+          Bit 0 set by 0x079AFA and cleared by 0x079A30 at pass 400 (count word [9FA8] against bytes [9FCE] / [9FC9]). From item 125.  [A1, item 125]
+  [A179]  u8   misfire_200_turns_failed_and_stored
+          Bit 0 = bit 0 of [A178] AND status bit of record 40 or 39 in 0xFFFF399E / 0xFFFF3B06 (0x079E8A); read by getter 0x02B220 (five callers). From item 125.  [A1, item 125]
+  [A198]  f32  misfire_rpm
+          Written by the two chain callers = float [6624] inside their SR bracket; x of every 700..6700 axis in 0x077FA0. From item 125.  [A1, item 125]
+  [A1B0]  f32  misfire_b_rpm_limit
+          Written by 0x078AC2 = 800.0 (cal 0x0C4FF0) when 0x022CEA() == 1 else 2000.0 (cal 0x0C4FEC). From item 125.  [A1, item 125]
+  [A224]  u8   unused_misfire_byte
+          No reader or writer found. From item 422.  [item 422]
+  [A248]  f32  p219a_roughness_newest
+          Newest of three stored values of the P219A test; moved on by 0x07DAE8. From item 406.  [B9]
+  [ACF6]  u8   leak_test_wake_count_blocked
+          1 = the wake-up count for the tank leak test is not raised. Set when the timer woke the ECU and [34D8] is neither 0 nor 20; only a restart clears it. From item 111.  [B5]
+  [ADAC]  u8   code_bit_bytes_by_index
+          Array, one byte per status index; 0x0A1CC0, 0x0A58D6 and 0x09EE48 clear the record's mask in it. From item 125.  [item 125]
+  [AE08]  u8   self_tests_allowed
+          Every 32 ticks: 1 when not in the key-off sequence ([8E98]==0), not in SSM test mode ([8F24]!=1) and 2 s past a code clear ([AE10]==0). From item 141.  [A1, item 141]
+  [AE09]  u8   self_tests_allowed_battery_ok
+          [AE08] and battery >= 10.9 V. Enable of the wastegate-duty monitor and the cam monitors. From item 141.  [A1, item 141]
+  [AFBE]  u8   leak_test_chance_this_drive
+          1 when this drive was warm and low enough for the leak tests. From item 371.  [A1, item 371]
+  [BFA8]  u8   boot_message_window_flag
+          (BFEC == 0x55), written only when the boot window runs. From item 114.  [item 114]
+  [BFFC]  u32  boot_finished_marker
+          0x5AA5A55A written by 0x000756 on every boot-block exit; gates only the message window. From item 114.  [item 114]
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+; function 0x024C6C..0x024CA0  26 instructions  rom AE5L600L 20g rev 20.19c.bin
+024C6C: 4F22  sts.l pr,@-r15
+024C6E: C71B  mova @(0x024CDC),r0           ; -> 0x024CDC: long 0x44FA0000 f32 2000
+024C70: F808  fmov.s @r0,fr8
+024C72: D21B  mov.l @(0x024CE0),r2          ; = 0xFFFF6624 RAM
+024C74: F928  fmov.s @r2,fr9
+024C76: F895  fcmp/gt fr9,fr8
+024C78: 8B0F  bf 0x024C9A
+024C7A: D11A  mov.l @(0x024CE4),r1          ; = 0xFFFF223C RAM
+024C7C: 6411  mov.w @r1,r4
+024C7E: D61A  mov.l @(0x024CE8),r6          ; = 0xFFFF4166 RAM
+024C80: 6060  mov.b @r6,r0
+024C82: 8801  cmp/eq #1,r0
+024C84: 8B04  bf 0x024C90
+024C86: D219  mov.l @(0x024CEC),r2          ; = 0x000BE554 ROM
+024C88: 644D  extu.w r4,r4
+024C8A: 420B  jsr @r2                       ; -> 0x0BE554
+024C8C: E501  mov #1,r5
+024C8E: 6403  mov r0,r4
+024C90: D217  mov.l @(0x024CF0),r2          ; = 0x000BE9B0 ROM
+024C92: 420B  jsr @r2                       ; -> 0x0BE9B0
+024C94: 644D  extu.w r4,r4
+024C96: D113  mov.l @(0x024CE4),r1          ; = 0xFFFF223C RAM
+024C98: 2102  mov.l r0,@r1
+024C9A: 4F26  lds.l @r15+,pr
+024C9C: 000B  rts
+024C9E: 0009  nop
+;   pool 0x024CE0: .long 0xFFFF6624  RAM
+;   pool 0x024CE4: .long 0xFFFF223C  RAM
+;   pool 0x024CE8: .long 0xFFFF4166  RAM
+;   pool 0x024CEC: .long 0x000BE554  ROM
+;   pool 0x024CF0: .long 0x000BE9B0  ROM
+
+; function 0x014DEE..0x014E58  53 instructions  rom AE5L600L 20g rev 20.19c.bin
+014DEE: 2FE6  mov.l r14,@-r15
+014DF0: 4F22  sts.l pr,@-r15
+014DF2: FFEB  fmov.s fr14,@-r15
+014DF4: FFFB  fmov.s fr15,@-r15
+014DF6: D28B  mov.l @(0x015024),r2          ; = 0xFFFF620C RAM
+014DF8: F428  fmov.s @r2,fr4
+014DFA: D28B  mov.l @(0x015028),r2          ; = 0xFFFF5CA8 RAM
+014DFC: F928  fmov.s @r2,fr9
+014DFE: D28B  mov.l @(0x01502C),r2          ; = 0xFFFF85E4 RAM
+014E00: FF28  fmov.s @r2,fr15
+014E02: D28B  mov.l @(0x015030),r2          ; = 0xFFFF8558 RAM
+014E04: FE28  fmov.s @r2,fr14
+014E06: D28B  mov.l @(0x015034),r2          ; = 0xFFFF6210 RAM
+014E08: F628  fmov.s @r2,fr6
+014E0A: D28B  mov.l @(0x015038),r2          ; = 0xFFFF6624 RAM
+014E0C: F628  fmov.s @r2,fr6
+014E0E: D28B  mov.l @(0x01503C),r2          ; = 0xFFFF8438 RAM
+014E10: F628  fmov.s @r2,fr6
+014E12: D68B  mov.l @(0x015040),r6          ; = 0xFFFF64F5 RAM
+014E14: 6E60  mov.b @r6,r14
+014E16: F491  fsub fr9,fr4
+014E18: D28A  mov.l @(0x015044),r2          ; = 0x000C14B4 CAL
+014E1A: F828  fmov.s @r2,fr8
+014E1C: F482  fmul fr8,fr4
+014E1E: D28A  mov.l @(0x015048),r2          ; = 0x000BE960 ROM
+014E20: 420B  jsr @r2                       ; -> 0x0BE960
+014E22: F58D  fldi0 fr5
+014E24: D689  mov.l @(0x01504C),r6          ; = 0xFFFF5D94 RAM
+014E26: 60E3  mov r14,r0
+014E28: 8801  cmp/eq #1,r0
+014E2A: 8F04  bf/s 0x014E36
+014E2C: F60A  fmov.s fr0,@r6
+014E2E: F58D  fldi0 fr5
+014E30: E0F8  mov #-8,r0
+014E32: A00C  bra 0x014E4E
+014E34: F657  fmov.s fr5,@(r0,r6)
+014E36: F868  fmov.s @r6,fr8
+014E38: FE80  fadd fr8,fr14
+014E3A: F4EC  fmov fr14,fr4
+014E3C: D282  mov.l @(0x015048),r2          ; = 0x000BE960 ROM
+014E3E: 420B  jsr @r2                       ; -> 0x0BE960
+014E40: F5FC  fmov fr15,fr5
+014E42: D682  mov.l @(0x01504C),r6          ; = 0xFFFF5D94 RAM
+014E44: E0FC  mov #-4,r0
+014E46: F866  fmov.s @(r0,r6),fr8
+014E48: F080  fadd fr8,fr0
+014E4A: E0F8  mov #-8,r0
+014E4C: F607  fmov.s fr0,@(r0,r6)
+014E4E: FFF9  fmov.s @r15+,fr15
+014E50: FEF9  fmov.s @r15+,fr14
+014E52: 4F26  lds.l @r15+,pr
+014E54: 000B  rts
+014E56: 6EF6  mov.l @r15+,r14
+;   pool 0x015024: .long 0xFFFF620C  RAM
+;   pool 0x015028: .long 0xFFFF5CA8  RAM
+;   pool 0x01502C: .long 0xFFFF85E4  RAM
+;   pool 0x015030: .long 0xFFFF8558  RAM
+;   pool 0x015034: .long 0xFFFF6210  RAM
+;   pool 0x015038: .long 0xFFFF6624  RAM
+;   pool 0x01503C: .long 0xFFFF8438  RAM
+;   pool 0x015040: .long 0xFFFF64F5  RAM
+;   pool 0x015044: .long 0x000C14B4  CAL
+;   pool 0x015048: .long 0x000BE960  ROM
+;   pool 0x01504C: .long 0xFFFF5D94  RAM
+
+; function 0x0549FA..0x054A5A  48 instructions  rom AE5L600L 20g rev 20.19c.bin
+0549FA: 4F22  sts.l pr,@-r15
+0549FC: FFEB  fmov.s fr14,@-r15
+0549FE: FFFB  fmov.s fr15,@-r15
+054A00: D22D  mov.l @(0x054AB8),r2          ; = 0xFFFF6624 RAM
+054A02: F428  fmov.s @r2,fr4
+054A04: D53E  mov.l @(0x054B00),r5          ; = 0xFFFF8BC4 RAM
+054A06: E0B8  mov #-72,r0
+054A08: FF56  fmov.s @(r0,r5),fr15
+054A0A: E0C4  mov #-60,r0
+054A0C: F856  fmov.s @(r0,r5),fr8
+054A0E: E0FC  mov #-4,r0
+054A10: F587  fmov.s fr8,@(r0,r5)
+054A12: E0BC  mov #-68,r0
+054A14: FE56  fmov.s @(r0,r5),fr14
+054A16: D23B  mov.l @(0x054B04),r2          ; = 0x000BEA40 ROM
+054A18: F556  fmov.s @(r0,r5),fr5
+054A1A: C73B  mova @(0x054B08),r0           ; -> 0x054B08: long 0x3E480000 f32 0.1953125
+054A1C: F708  fmov.s @r0,fr7
+054A1E: D63B  mov.l @(0x054B0C),r6          ; = 0x000D6748 CAL
+054A20: 420B  jsr @r2                       ; -> 0x0BEA40
+054A22: F668  fmov.s @r6,fr6
+054A24: D536  mov.l @(0x054B00),r5          ; = 0xFFFF8BC4 RAM
+054A26: E0BC  mov #-68,r0
+054A28: F507  fmov.s fr0,@(r0,r5)
+054A2A: F856  fmov.s @(r0,r5),fr8
+054A2C: F8E1  fsub fr14,fr8
+054A2E: E0C4  mov #-60,r0
+054A30: F956  fmov.s @(r0,r5),fr9
+054A32: F890  fadd fr9,fr8
+054A34: C736  mova @(0x054B10),r0           ; -> 0x054B10: long 0x3F000000 f32 0.5
+054A36: F908  fmov.s @r0,fr9
+054A38: F892  fmul fr9,fr8
+054A3A: E0C4  mov #-60,r0
+054A3C: F587  fmov.s fr8,@(r0,r5)
+054A3E: F8FC  fmov fr15,fr8
+054A40: F658  fmov.s @r5,fr6
+054A42: F861  fsub fr6,fr8
+054A44: E0C0  mov #-64,r0
+054A46: F656  fmov.s @(r0,r5),fr6
+054A48: F860  fadd fr6,fr8
+054A4A: F892  fmul fr9,fr8
+054A4C: F587  fmov.s fr8,@(r0,r5)
+054A4E: F5FA  fmov.s fr15,@r5
+054A50: FFF9  fmov.s @r15+,fr15
+054A52: FEF9  fmov.s @r15+,fr14
+054A54: 4F26  lds.l @r15+,pr
+054A56: 000B  rts
+054A58: 0009  nop
+;   pool 0x054AB8: .long 0xFFFF6624  RAM
+;   pool 0x054B00: .long 0xFFFF8BC4  RAM
+;   pool 0x054B04: .long 0x000BEA40  ROM
+;   pool 0x054B0C: .long 0x000D6748  CAL
+
+; function 0x09148E..0x0914B6  20 instructions  rom AE5L600L 20g rev 20.19c.bin
+09148E: 2FE6  mov.l r14,@-r15
+091490: 4F22  sts.l pr,@-r15
+091492: D652  mov.l @(0x0915DC),r6          ; = 0xFFFF34D8 RAM
+091494: D25C  mov.l @(0x091608),r2          ; = 0x0005CC9A ROM
+091496: 420B  jsr @r2                       ; -> 0x05CC9A
+091498: 6E60  mov.b @r6,r14
+09149A: 600C  extu.b r0,r0
+09149C: 8801  cmp/eq #1,r0
+09149E: 8B07  bf 0x0914B0
+0914A0: 60EC  extu.b r14,r0
+0914A2: 2008  tst r0,r0
+0914A4: 8904  bt 0x0914B0
+0914A6: 8814  cmp/eq #20,r0
+0914A8: 8902  bt 0x0914B0
+0914AA: E201  mov #1,r2
+0914AC: D657  mov.l @(0x09160C),r6          ; = 0xFFFFACF6 RAM
+0914AE: 2620  mov.b r2,@r6
+0914B0: 4F26  lds.l @r15+,pr
+0914B2: 000B  rts
+0914B4: 6EF6  mov.l @r15+,r14
+;   pool 0x0915DC: .long 0xFFFF34D8  RAM
+;   pool 0x091608: .long 0x0005CC9A  ROM
+;   pool 0x09160C: .long 0xFFFFACF6  RAM
+
+; function 0x05B690..0x05B6D6  35 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF8ECC
+05B690: 4F22  sts.l pr,@-r15
+05B692: 4F13  stc.l gbr,@-r15
+05B694: D027  mov.l @(0x05B734),r0          ; = 0xFFFF8ECC RAM
+05B696: 401E  ldc r0,gbr                    ; GBR = 0xFFFF8ECC
+05B698: D227  mov.l @(0x05B738),r2          ; = 0x00006BC4 ROM
+05B69A: 420B  jsr @r2                       ; -> 0x006BC4
+05B69C: E411  mov #17,r4
+05B69E: C802  tst #2,r0
+05B6A0: 0029  movt r0
+05B6A2: CA01  xor #1,r0
+05B6A4: 8801  cmp/eq #1,r0
+05B6A6: 8B01  bf 0x05B6AC
+05B6A8: A005  bra 0x05B6B6
+05B6AA: E001  mov #1,r0
+05B6AC: C40E  mov.b @(14,gbr),r0            ; gbr+14 = 0xFFFF8EDA
+05B6AE: 8801  cmp/eq #1,r0
+05B6B0: 8F01  bf/s 0x05B6B6
+05B6B2: E000  mov #0,r0
+05B6B4: E002  mov #2,r0
+05B6B6: C01C  mov.b r0,@(28,gbr)            ; gbr+28 = 0xFFFF8EE8
+05B6B8: C41C  mov.b @(28,gbr),r0            ; gbr+28 = 0xFFFF8EE8
+05B6BA: 8802  cmp/eq #2,r0
+05B6BC: D212  mov.l @(0x05B708),r2          ; = 0x000BE9A0 ROM
+05B6BE: 8F01  bf/s 0x05B6C4
+05B6C0: E400  mov #0,r4
+05B6C2: E401  mov #1,r4
+05B6C4: 420B  jsr @r2                       ; -> 0x0BE9A0
+05B6C6: 0009  nop
+05B6C8: C100  mov.w r0,@(0,gbr)             ; gbr+0 = 0xFFFF8ECC
+05B6CA: C400  mov.b @(0,gbr),r0             ; gbr+0 = 0xFFFF8ECC
+05B6CC: C02A  mov.b r0,@(42,gbr)            ; gbr+42 = 0xFFFF8EF6
+05B6CE: 4F17  ldc.l @r15+,gbr
+05B6D0: 4F26  lds.l @r15+,pr
+05B6D2: 000B  rts
+05B6D4: 0009  nop
+;   pool 0x05B708: .long 0x000BE9A0  ROM
+;   pool 0x05B734: .long 0xFFFF8ECC  RAM
+;   pool 0x05B738: .long 0x00006BC4  ROM
+
+; function 0x026698..0x0266E0  36 instructions  rom AE5L600L 20g rev 20.19c.bin
+026698: 4F22  sts.l pr,@-r15
+02669A: FFEB  fmov.s fr14,@-r15
+02669C: FFFB  fmov.s fr15,@-r15
+02669E: D21F  mov.l @(0x02671C),r2          ; = 0xFFFF6354 RAM
+0266A0: F428  fmov.s @r2,fr4
+0266A2: D21F  mov.l @(0x026720),r2          ; = 0xFFFF6350 RAM
+0266A4: FE28  fmov.s @r2,fr14
+0266A6: D21F  mov.l @(0x026724),r2          ; = 0xFFFF63D4 RAM
+0266A8: FF28  fmov.s @r2,fr15
+0266AA: D423  mov.l @(0x026738),r4          ; = 0x000AAF5C DESC
+0266AC: D21F  mov.l @(0x02672C),r2          ; = 0x000BE830 ROM
+0266AE: 420B  jsr @r2                       ; -> 0x0BE830
+0266B0: 0009  nop
+0266B2: D222  mov.l @(0x02673C),r2          ; = 0x000C34D0 CAL
+0266B4: F828  fmov.s @r2,fr8
+0266B6: FE85  fcmp/gt fr8,fr14
+0266B8: 8901  bt 0x0266BE
+0266BA: F0F5  fcmp/gt fr15,fr0
+0266BC: 8902  bt 0x0266C4
+0266BE: E200  mov #0,r2
+0266C0: D61F  mov.l @(0x026740),r6          ; = 0xFFFF69E6 RAM
+0266C2: 2620  mov.b r2,@r6
+0266C4: D21F  mov.l @(0x026744),r2          ; = 0x000C34D4 CAL
+0266C6: F828  fmov.s @r2,fr8
+0266C8: FE85  fcmp/gt fr8,fr14
+0266CA: 8901  bt 0x0266D0
+0266CC: F0F5  fcmp/gt fr15,fr0
+0266CE: 8902  bt 0x0266D6
+0266D0: E000  mov #0,r0
+0266D2: D61B  mov.l @(0x026740),r6          ; = 0xFFFF69E6 RAM
+0266D4: 8061  mov.b r0,@(1,r6)
+0266D6: FFF9  fmov.s @r15+,fr15
+0266D8: FEF9  fmov.s @r15+,fr14
+0266DA: 4F26  lds.l @r15+,pr
+0266DC: 000B  rts
+0266DE: 0009  nop
+;   pool 0x02671C: .long 0xFFFF6354  RAM
+;   pool 0x026720: .long 0xFFFF6350  RAM
+;   pool 0x026724: .long 0xFFFF63D4  RAM
+;   pool 0x02672C: .long 0x000BE830  ROM
+;   pool 0x026738: .long 0x000AAF5C  DESC
+;   pool 0x02673C: .long 0x000C34D0  CAL
+;   pool 0x026740: .long 0xFFFF69E6  RAM
+;   pool 0x026744: .long 0x000C34D4  CAL
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AAF5C 1D uint16 x16 data 210..1240

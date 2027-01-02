@@ -1,0 +1,125 @@
+====================================================================================================================
+STEEP PLACES IN THE FINISHED TIMING
+====================================================================================================================
+Date           : 2027-01-01 (Batch 67 row 487, corrections item 681)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/emu_timing_steepness.py (24 engine speeds, load 0.4 to 2.6, stock, 20.19e, 20.19g; a list, no pass/fail checks)
+Builds on      : items 137, 527, 671
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 487): where does the finished timing change fastest with load or rpm, and does the car drive there?
+
+SHORT ANSWER: at load 0.5 to 0.6, at every rpm: about 3 degrees per 0.1 load with intake air of 25 C. The car spends a lot of time there. Two things meet: the base map starts to fall,
+and the intake air correction comes in between load 0.4 and 0.6. Against rpm nothing is steep (0.7 degrees per 100 rpm at most). 20.19g adds no steep place.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Load swept slowly from 0.3 to 2.8 at each rpm, final timing read against the ECU's load. Log time is counted for the same places. Second table: steady points at other intake air temperatures.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    stock: steepest along load, degrees per 0.1 load
+       +10.6  2400 rpm, load 0.9 to 1.0, 500 s in the logs
+       -8.1  1600 rpm, load 0.6 to 0.7, 123 s in the logs
+       -6.8  1800 rpm, load 0.6 to 0.7, 244 s in the logs
+       -5.9  1600 rpm, load 0.5 to 0.6, 151 s in the logs
+       -5.5  2000 rpm, load 0.6 to 0.7, 526 s in the logs
+       -5.1  2200 rpm, load 0.6 to 0.7, 902 s in the logs
+       of the places with 20 s or more in the logs:
+       +10.6  2400 rpm, load 0.9 to 1.0, 500 s
+       -8.1  1600 rpm, load 0.6 to 0.7, 123 s
+       -6.8  1800 rpm, load 0.6 to 0.7, 244 s
+       -5.9  1600 rpm, load 0.5 to 0.6, 151 s
+       -5.5  2000 rpm, load 0.6 to 0.7, 526 s
+       -5.1  2200 rpm, load 0.6 to 0.7, 902 s
+       -5.0  1800 rpm, load 0.5 to 0.6, 270 s
+       -4.9  2400 rpm, load 0.6 to 0.7, 939 s
+    stock: steepest along rpm, degrees per 100 rpm
+       +10.9  2400 to 2600 rpm, load 0.7, 700 s
+       +9.6  2400 to 2600 rpm, load 0.8, 625 s
+       +8.5  2400 to 2600 rpm, load 0.6, 1025 s
+       +7.4  2400 to 2600 rpm, load 0.9, 492 s
+       +6.5  2400 to 2600 rpm, load 0.4, 1724 s
+       +6.5  2400 to 2600 rpm, load 0.5, 1614 s
+    20.19e: steepest along load, degrees per 0.1 load
+       -3.7  1600 rpm, load 0.5 to 0.6, 151 s in the logs
+       -3.2  1800 rpm, load 0.5 to 0.6, 270 s in the logs
+       -3.0  6000 rpm, load 0.5 to 0.6, 0 s in the logs
+       -3.0  6200 rpm, load 0.5 to 0.6, 0 s in the logs
+       -3.0  5800 rpm, load 0.5 to 0.6, 0 s in the logs
+       -3.0  2000 rpm, load 0.5 to 0.6, 601 s in the logs
+       of the places with 20 s or more in the logs:
+       -3.7  1600 rpm, load 0.5 to 0.6, 151 s
+       -3.2  1800 rpm, load 0.5 to 0.6, 270 s
+       -3.0  2000 rpm, load 0.5 to 0.6, 601 s
+       -2.8  2200 rpm, load 0.5 to 0.6, 1178 s
+       -2.7  1600 rpm, load 0.6 to 0.7, 123 s
+       -2.6  2400 rpm, load 0.5 to 0.6, 1373 s
+       -2.6  3800 rpm, load 0.5 to 0.6, 48 s
+       -2.6  4000 rpm, load 0.5 to 0.6, 27 s
+    20.19e: steepest along rpm, degrees per 100 rpm
+       +0.7  1600 to 1800 rpm, load 0.9, 102 s
+       +0.6  1600 to 1800 rpm, load 1.0, 86 s
+       +0.6  1600 to 1800 rpm, load 0.8, 147 s
+       +0.6  1600 to 1800 rpm, load 1.1, 49 s
+       +0.5  1800 to 2000 rpm, load 1.3, 30 s
+       +0.5  1600 to 1800 rpm, load 0.7, 169 s
+    20.19g: steepest along load, degrees per 0.1 load
+       -3.7  1600 rpm, load 0.5 to 0.6, 151 s in the logs
+       -3.2  1800 rpm, load 0.5 to 0.6, 270 s in the logs
+       -3.0  6000 rpm, load 0.5 to 0.6, 0 s in the logs
+       -3.0  6200 rpm, load 0.5 to 0.6, 0 s in the logs
+       -3.0  5800 rpm, load 0.5 to 0.6, 0 s in the logs
+       -3.0  2000 rpm, load 0.5 to 0.6, 601 s in the logs
+       of the places with 20 s or more in the logs:
+       -3.7  1600 rpm, load 0.5 to 0.6, 151 s
+       -3.2  1800 rpm, load 0.5 to 0.6, 270 s
+       -3.0  2000 rpm, load 0.5 to 0.6, 601 s
+       -2.8  2200 rpm, load 0.5 to 0.6, 1178 s
+       -2.7  1600 rpm, load 0.6 to 0.7, 123 s
+       -2.6  2400 rpm, load 0.5 to 0.6, 1373 s
+       -2.6  3800 rpm, load 0.5 to 0.6, 48 s
+       -2.6  4000 rpm, load 0.5 to 0.6, 27 s
+    20.19g: steepest along rpm, degrees per 100 rpm
+       +0.7  1600 to 1800 rpm, load 0.9, 102 s
+       +0.6  1600 to 1800 rpm, load 1.0, 86 s
+       +0.6  1600 to 1800 rpm, load 0.8, 147 s
+       +0.6  1600 to 1800 rpm, load 1.1, 49 s
+       +0.5  1800 to 2000 rpm, load 1.3, 30 s
+       +0.5  1600 to 1800 rpm, load 0.7, 169 s
+
+    real	7m43.652s
+    user	0m0.845s
+    sys	0m0.096s
+
+    Steady at 3000 rpm, (load, timing):
+    intake air 0 C: [(0.4, 28.7), (0.45, 28.6), (0.5, 28.5), (0.55, 27.8), (0.6, 26.9), (0.65, 26.1), (0.7, 25.1)]
+    intake air 10 C: [(0.4, 28.7), (0.45, 28.6), (0.5, 28.5), (0.55, 27.8), (0.6, 26.9), (0.65, 26.1), (0.7, 25.1)]
+    intake air 25 C: [(0.4, 28.7), (0.45, 28.3), (0.5, 27.8), (0.55, 26.7), (0.6, 25.5), (0.65, 24.7), (0.7, 23.7)]
+    intake air 40 C: [(0.4, 28.7), (0.45, 28.0), (0.5, 27.3), (0.55, 25.9), (0.6, 24.5), (0.65, 23.6), (0.7, 22.6)]
+    intake air 55 C: [(0.4, 28.7), (0.45, 27.8), (0.5, 26.8), (0.55, 25.2), (0.6, 23.4), (0.65, 22.5), (0.7, 21.6)]
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED at 3000 rpm from load 0.5 to 0.6: 1.6 degrees less with intake air at 0 to 10 C, 2.3 at 25, 2.8 at 40, 3.4 at 55.
+- OBSERVED: the sweep gives more (3.0) than the steady points (2.3), because load moves on while timing follows.
+- OBSERVED in the files: "Timing Compensation A (IAT) Activation" goes from nothing at load 0.4 to all at 0.6.
+- OBSERVED: in stock the largest steps are 10 degrees at 2400 to 2600 rpm. They are the change from Cruise to Non-Cruise maps in the sweep, not a cell.
+- OBSERVED: the car was at load 0.5 to 0.6 for 600 to 1400 s at each rpm from 2000 to 2400.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Steep is not wrong. Timing at light load must fall as load rises. At part load knock is rare.
+- No knock and IAM 1, coolant 90 C.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

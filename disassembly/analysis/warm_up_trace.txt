@@ -1,0 +1,57 @@
+====================================================================================================================
+HOW LONG DOES THE ENGINE TAKE TO WARM UP?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 104 row 1286, corrections item 1286)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Every logged start under 80 F coolant: minutes to 150 and 175 F, share of that time standing, fuel (airflow over wideband), miles.
+Builds on      : items 477, 963, 1238
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1286): minutes, fuel and miles to 175 F
+
+ABOUT 8 MINUTES IDLING, ABOUT 4 DRIVING.
+  1. TO 175 F, mostly standing: 15 starts, about 8 minutes, about 220 g of fuel, no miles. Mostly driving: 5 starts, 4.0 minutes, 317 g, 1.4 miles.
+  2. 12-31 TOOK 21 MINUTES (row 1287) because the car stood for 94 % of it in air of 36 F. Up to 4 minutes it warmed like the others; then it stuck near 160 F and reached 174 F within two minutes of driving.
+  3. NOT A STUCK THERMOSTAT, as far as the log shows: on the road that day the coolant held 180 F as always. 12-9 in the same cold air reached 175 F at idle in 11 minutes, so something took more heat on 12-31: the cabin heater on full is the likely one. INFERRED.
+  4. IDLE OR DRIVE OFF (row 1288): driving warms it twice as fast and the fuel moves the car. But the mixture is up to 12.5 % lean when load rises on a cold engine (item 1238), so drive gently until about 140 F.
+IF IT COMES AGAIN: coolant under 170 F on the highway would mean the thermostat. check_car.py looks at that.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/warm_up.py)
+====================================================================================================================
+         11-24 20.19e log0001: from 43 F, air 41 F: 150 F after 5.9 min, 175 F after 8.3 min, 90 % of it standing, 302 g of fuel, 0.2 miles
+         11-28 20.19e log0001: from 43 F, air 45 F: 150 F after 5.8 min, 175 F after 9.7 min, 100 % of it standing, 275 g of fuel, 0.0 miles
+         12-31 20.19f log0002: from 45 F, air 36 F: 150 F after 9.2 min, 175 F after 21.0 min, 94 % of it standing, 573 g of fuel, 0.4 miles
+         12-9 20.19e log0004: from 59 F, air 68 F: 150 F after 5.0 min, 175 F after 8.6 min, 100 % of it standing, 243 g of fuel, 0.0 miles
+         12-9 20.19e log0006: from 79 F, air 54 F: 150 F after 2.6 min, 175 F after 4.0 min, 8 % of it standing, 335 g of fuel, 2.6 miles
+         12-9 20.19e log0008: from 36 F, air 37 F: 150 F after 6.6 min, 175 F after 11.4 min, 97 % of it standing, 340 g of fuel, 0.1 miles
+         12-9 20.19e log0009: from 43 F, air 43 F: 150 F after 4.0 min, 175 F after 5.0 min, 16 % of it standing, 423 g of fuel, 2.3 miles
+         6-15 log0001: from 70 F, air 70 F: 150 F after 4.5 min, 175 F after 6.9 min, 92 % of it standing, 225 g of fuel, 0.2 miles
+         6-5 20.17a log0001: from 66 F, air 64 F: 150 F after 4.7 min, 175 F after 8.2 min, 100 % of it standing, 221 g of fuel, 0.0 miles
+         7-12 20.18 log0005: from 68 F, air 82 F: 150 F after 3.0 min, 175 F after 3.6 min, 48 % of it standing, 317 g of fuel, 1.0 miles
+         7-12 20.18 log0008: from 64 F, air 72 F: 150 F after 2.9 min, 175 F after 3.8 min, 34 % of it standing, 313 g of fuel, 1.4 miles
+         7-15 20.18a log0001: from 79 F, air 81 F: 150 F after 3.7 min, 175 F after 6.7 min, 100 % of it standing, 207 g of fuel, 0.0 miles
+         7-16 20.18a log0001: from 72 F, air 70 F: 150 F after 4.4 min, 175 F after 6.1 min, 85 % of it standing, 235 g of fuel, 0.3 miles
+         7-17 20.18a log0001: from 63 F, air 64 F: 150 F after 4.8 min, 175 F after 8.3 min, 100 % of it standing, 211 g of fuel, 0.0 miles
+         7-26 20.19b log0001: from 63 F, air 68 F: 150 F after 4.8 min, 175 F after 8.3 min, 100 % of it standing, 220 g of fuel, 0.0 miles
+         7-29 20.19c log0001: from 68 F, air 73 F: 150 F after 4.5 min, 175 F after 7.9 min, 100 % of it standing, 215 g of fuel, 0.0 miles
+         8-14 weekend 20.19c log0003: from 66 F, air 72 F: 150 F after 4.7 min, 175 F after 6.1 min, 81 % of it standing, 275 g of fuel, 0.4 miles
+         8-2 20.19c log0001: from 66 F, air 68 F: 150 F after 4.3 min, 175 F after 5.6 min, 69 % of it standing, 257 g of fuel, 0.6 miles
+         8-2 20.19c log0005: from 66 F, air 72 F: 150 F after 4.5 min, 175 F after 7.8 min, 100 % of it standing, 209 g of fuel, 0.0 miles
+         8-22 20.19c log0001: from 64 F, air 73 F: 150 F after 4.0 min, 175 F after 4.8 min, 59 % of it standing, 329 g of fuel, 1.2 miles
+         8-4 20.19c log0001: from 73 F, air 79 F: 150 F after 3.2 min, 175 F after 4.0 min, 47 % of it standing, 289 g of fuel, 1.3 miles
+         8-4 20.19c log0005: from 64 F, air 66 F: 150 F after 4.7 min, 175 F after 8.1 min, 100 % of it standing, 212 g of fuel, 0.0 miles
+    W1 PASS to 175 F, mostly standing: 15 starts, 8.2 min, 225 g of fuel, 0.0 miles; mostly driving: 5 starts, 4.0 min, 317 g of fuel, 1.4 miles
+         11-24 20.19e log0001, air 41 F, every 2 min: 43 93 127 151 171 176 181 180 187 187 190
+         11-28 20.19e log0001, air 45 F, every 2 min: 43 91 129 151 165 176 180 178 181
+         12-31 20.19f log0002, air 36 F, every 2 min: 45 91 126 142 147 151 154 156 158 160 162
+         12-9 20.19e log0008, air 37 F, every 2 min: 36 86 122 145 158 165 178 176 180
+    W2 PASS table above
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

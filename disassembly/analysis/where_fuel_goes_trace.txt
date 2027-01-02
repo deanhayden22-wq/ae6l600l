@@ -1,0 +1,71 @@
+====================================================================================================================
+WHERE THE FUEL GOES
+====================================================================================================================
+Date           : 2027-01-01 (Batch 84 row 736, corrections item 936)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 118 logs, 52 hours, 2347 miles. Fuel = logged airflow over logged mixture, not injector time, so the injector size does not enter. Steady speed = 5 s with speed within 1.9 mph. Hills, wind and traffic are not taken out, and the logs are test drives with many pulls.
+A gallon is taken as 2820 g and the mixture on the gasoline scale; with 10 % ethanol in the fuel every mpg number is about 4 % lower. An airflow error goes straight into it.
+Builds on      : lean_step_on_car_trace.txt, lean_step_without_cut_trace.txt, second_read_fuel_after_cut_trace.txt, items 463, 928, 932
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 736): how much fuel per mile at each steady speed and tune, and what share each special state takes
+
+19.4 MPG OVER ALL LOGS. SPEED DECIDES: ABOUT 24 TO 25 MPG FROM 30 TO 75 MPH, 22 AT 77, 18 AT 87. THE SPECIAL STATES COST LITTLE; OPEN LOOP COSTS 6 % OF ALL FUEL, HALF OF IT AT LOWER LOAD.
+  1. STEADY SPEED: 18.4 at 20 to 25 mph, 24.5 to 25.0 from 30 to 60, 24.0 at 60 to 70, 23.8 at 70 to 75, 22.3 at 75 to 80, 19.6 at 80 to 85, 18.2 at 85 to 90, 16.9 at 90 to 95.
+  2. EXTRA FUEL OVER 14.7, as a share of all fuel:
+        open loop at a load over 1.2        2.9 %   (4 % of the time, 15 % of the fuel)
+        open loop at lower load             3.0 %   (18 % of the time, 31 % of the fuel)
+        richer aim after cuts (932)         0.9 %
+        normal closed loop aim              1.0 %   (it aims a little under 14.7)
+        warm-up 0.2 %, standing 0.1 %, first second after a cut 0.0 %
+  3. STANDING takes 2 % of the fuel in 11 % of the time. The injectors are off for 10 % of the time.
+  4. BY TUNE at steady 65 to 75 mph: 25.6 for 20.12 to 20.15, then 23.1, 23.3, 23.5, 23.8 up to 20.19e. This is NOT proof that May was better: other roads, weather and airflow curves (the curve changed in between), 8 to 29 minutes each.
+  5. CHECK: fuel from airflow and from injector time agree within 2 % between tunes [L1].
+
+OBSERVED: all numbers, with the limits of METHOD. NOT SPLIT: hills, wind, tyres, the gearbox of December. Nothing here is a proposal.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/where_fuel_goes.py)
+====================================================================================================================
+    L1 PASS fuel from airflow over fuel from injector time, by tune against the middle: 20.15 -2.0%, 20.18a -0.2%, 20.19c +0.8%, 20.19e +0.2%
+       52 h, 2347 miles, 121 gallons = 19.4 mpg
+         injectors off                 10% of time,  0.0% of fuel, extra over 14.7 +0.00% of all fuel
+         warm-up                        8% of time,  3.7% of fuel, extra over 14.7 +0.21% of all fuel
+         standing                      11% of time,  2.1% of fuel, extra over 14.7 +0.07% of all fuel
+         open loop, load over 1.2       4% of time, 15.4% of fuel, extra over 14.7 +2.93% of all fuel
+         open loop, lower load         18% of time, 31.0% of fuel, extra over 14.7 +2.97% of all fuel
+         first second after a cut       1% of time,  1.0% of fuel, extra over 14.7 +0.00% of all fuel
+         richer aim                    12% of time, 12.6% of fuel, extra over 14.7 +0.91% of all fuel
+         rest of closed loop           36% of time, 34.2% of fuel, extra over 14.7 +0.95% of all fuel
+    L2 PASS richer aim costs 0.9% of all fuel, open loop 5.9%, warm-up 0.2%, the second after cuts 0.0%
+       steady speed, mph: mpg (hours)
+         20 to 25: 18.4 (0.41)
+         25 to 30: 20.2 (0.28)
+         30 to 35: 24.5 (0.64)
+         35 to 40: 24.7 (1.36)
+         40 to 45: 25.0 (1.64)
+         45 to 50: 24.7 (1.36)
+         50 to 55: 24.5 (1.39)
+         55 to 60: 25.0 (1.30)
+         60 to 65: 24.0 (0.74)
+         65 to 70: 24.4 (0.55)
+         70 to 75: 23.8 (1.02)
+         75 to 80: 22.3 (1.75)
+         80 to 85: 19.6 (2.31)
+         85 to 90: 18.2 (2.27)
+         90 to 95: 16.9 (1.15)
+    L3 PASS best 25.0 at 55 to 60 mph, 22.3 at 75 to 80
+         20.10 to 20.15     916 miles, 20.3 mpg; steady 65 to 75 mph 25.6 (29 min); richer aim 1.0% of fuel
+         20.16 to 20.18a    566 miles, 19.2 mpg; steady 65 to 75 mph 23.1 (26 min); richer aim 0.9% of fuel
+         20.19, 20.19b      180 miles, 17.8 mpg; steady 65 to 75 mph 23.3 (8 min); richer aim 0.6% of fuel
+         20.19c             299 miles, 18.6 mpg; steady 65 to 75 mph 23.5 (8 min); richer aim 0.8% of fuel
+         20.19e             331 miles, 18.9 mpg; steady 65 to 75 mph 23.8 (19 min); richer aim 1.0% of fuel
+         20.19f              55 miles, 19.3 mpg; richer aim 0.7% of fuel
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

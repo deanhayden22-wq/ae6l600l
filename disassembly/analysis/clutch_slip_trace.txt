@@ -1,0 +1,32 @@
+====================================================================================================================
+DOES THE CLUTCH SLIP UNDER LOAD?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 104 row 1284, corrections item 1284)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : rpm / mph in 3rd, 4th and 5th gear at load 2.0 and more against load 0.3 to 1.2 in the same gear and log, steady gear for 1 s.
+Builds on      : item 484
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1284): percent by month
+
+NO.
+  1. AT HIGH LOAD rpm per mph is 0.1 to 0.4 % higher, in every gear and every month from May to December. In 5th gear, 412 s of high load, 0.0 to 0.2 %.
+  2. NO TREND: December is not higher than May.
+  3. THE SMALL RISE is largest in 3rd gear, where the wheels push hardest: tyre creep, not clutch (inferred). A slipping clutch shows several percent, and 5th gear first.
+LIMIT: only 6 s at high load since November in 3rd, 7 s in 4th, 22 s in 5th.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/clutch_slip.py)
+====================================================================================================================
+         gear 3, rpm per mph at high load over low load, by month: 5: +0.4 % (5 logs, 16 s), 6: +0.4 % (2 logs, 7 s), 7: +0.3 % (6 logs, 17 s), 8: +0.4 % (2 logs, 6 s), 11: +0.1 % (1 logs, 2 s), 12: +0.4 % (2 logs, 4 s)
+         gear 4, rpm per mph at high load over low load, by month: 5: +0.2 % (8 logs, 57 s), 6: +0.3 % (2 logs, 5 s), 7: +0.3 % (7 logs, 37 s), 8: +0.2 % (4 logs, 11 s), 11: +0.2 % (2 logs, 5 s), 12: +0.1 % (1 logs, 2 s)
+         gear 5, rpm per mph at high load over low load, by month: 5: +0.1 % (6 logs, 220 s), 6: +0.2 % (1 logs, 4 s), 7: +0.1 % (7 logs, 160 s), 8: +0.1 % (2 logs, 6 s), 12: +0.0 % (3 logs, 22 s)
+    C1 PASS highest month 0.4 %; a slipping clutch would show several percent, and more with time
+    ALL PASS 1
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

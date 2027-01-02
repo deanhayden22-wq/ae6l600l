@@ -1,0 +1,84 @@
+====================================================================================================================
+Item 857 (plan row 657). 175 routines that only go on to another one.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 77 row 657, corrections item 857)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : each meaning written as a rule and compared with the ROM routine on random inputs,
+                 scripts/trace/emu_jump_routines.py (all PASS); fn_dump listings.
+Builds on      : items 111, 455 and 855 to 864
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+Each one only goes on to one other routine, and its name now says which. 171 of the 175 do nothing else. Two hand over a value of their own: `0x056AA4` gives 0, and `0x00E852`, an unexpected interrupt, gives the error number to store. The compiler made them where a list and the routine it needs are in different parts of the program. 4 do a small job of their own: two run their part only every half turn of the crank, one counts the calls since the last knock, and one leaves out its list when the timer and not the key woke the ECU. So a jump is never the place where a number or a rule sits: go to the routine it names.
+
+====================================================================================================================
+THE 0 CELLS
+====================================================================================================================
+Evidence: a letter and number = the check of that name in the script (OBSERVED).  "bytes" = read from the instructions, not run (OBSERVED in the code).
+"inferred" = the value is observed, the purpose is a conclusion.
+
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+; function 0x056AA4..0x056AAA  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+056AA4: D30E  mov.l @(0x056AE0),r3          ; = 0x000BD914 ROM
+056AA6: 432B  jmp @r3                       ; -> 0x0BD914
+056AA8: E400  mov #0,r4
+;   pool 0x056AE0: .long 0x000BD914  ROM
+
+; function 0x044DE0..0x044E04  18 instructions  rom AE5L600L 20g rev 20.19c.bin
+044DE0: D25E  mov.l @(0x044F5C),r2          ; = 0xFFFF81BA RAM
+044DE2: 6620  mov.b @r2,r6
+044DE4: 2668  tst r6,r6
+044DE6: 8B08  bf 0x044DFA
+044DE8: D55D  mov.l @(0x044F60),r5          ; = 0xFFFF8224 RAM
+044DEA: 6251  mov.w @r5,r2
+044DEC: E6FF  mov #-1,r6
+044DEE: 3262  cmp/hs r6,r2
+044DF0: 8906  bt 0x044E00
+044DF2: 6251  mov.w @r5,r2
+044DF4: 7201  add #1,r2
+044DF6: 000B  rts
+044DF8: 2521  mov.w r2,@r5
+044DFA: E200  mov #0,r2
+044DFC: D558  mov.l @(0x044F60),r5          ; = 0xFFFF8224 RAM
+044DFE: 2521  mov.w r2,@r5
+044E00: 000B  rts
+044E02: 0009  nop
+;   pool 0x044F5C: .long 0xFFFF81BA  RAM
+;   pool 0x044F60: .long 0xFFFF8224  RAM
+
+; function 0x04AE6A..0x04AE7C  9 instructions  rom AE5L600L 20g rev 20.19c.bin
+04AE6A: D27F  mov.l @(0x04B068),r2          ; = 0xFFFF8EDC RAM
+04AE6C: 6620  mov.b @r2,r6
+04AE6E: 2668  tst r6,r6
+04AE70: 8B02  bf 0x04AE78
+04AE72: D27E  mov.l @(0x04B06C),r2          ; = 0x000A8518 ROM
+04AE74: 422B  jmp @r2                       ; -> 0x0A8518
+04AE76: 0009  nop
+04AE78: 000B  rts
+04AE7A: 0009  nop
+;   pool 0x04B068: .long 0xFFFF8EDC  RAM
+;   pool 0x04B06C: .long 0x000A8518  ROM
+
+; function 0x02FA84..0x02FA94  8 instructions  rom AE5L600L 20g rev 20.19c.bin
+02FA84: D228  mov.l @(0x02FB28),r2          ; = 0xFFFF65F1 RAM
+02FA86: 6620  mov.b @r2,r6
+02FA88: 2668  tst r6,r6
+02FA8A: 8B01  bf 0x02FA90
+02FA8C: A00B  bra 0x02FAA6
+02FA8E: 0009  nop
+02FA90: 000B  rts
+02FA92: 0009  nop
+;   pool 0x02FB28: .long 0xFFFF65F1  RAM
+
+; function 0x00F61C..0x00F622  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+00F61C: D316  mov.l @(0x00F678),r3          ; = 0x00008CBC ROM
+00F61E: 432B  jmp @r3                       ; -> 0x008CBC
+00F620: 0009  nop
+;   pool 0x00F678: .long 0x00008CBC  ROM

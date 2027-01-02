@@ -52,7 +52,7 @@ bytes whatever these cells hold].
      f32 [820C] := rpm [6624].  Otherwise [8226] = 0xFFFF becomes 0, and below 0xFFFE it counts up by 1 per pass
      (0x0BE554, saturating) [emulated P1].  0x044326 (engine stopped) sets [8226] = 0xFFFE.  The four writers
      (0x04437A, 0x045320, 0x045336, 0x04534C) are these.  Readers: 0x0450AE at 0x04510A (mode-10 ramp-down, needs
-     [8226] >= 65535 = 0x0D29E4) and 0x045354 at 0x045412 -- both probe paths that run only for [822D] = 10.
+     [8226] >= 65535 = 0x0D29E4) and 0x045354 at 0x045412 -- probe paths that run only for [822D] = 10 and 98.
      [820C]'s one writer is 0x045326; it is read only inside the same probe functions.
 
   3. 0x045572 -- [8252], [8238] AND [8218] (task 0x04907C, GBR 0xFFFF8218).  Nothing while the engine is stopped

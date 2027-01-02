@@ -1,0 +1,97 @@
+====================================================================================================================
+WHAT EVERY BYTE OF THE ROM IS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 95 row 929, corrections item 1127)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c; the unread pieces against the stock file
+Method         : every function followed from its entry (register values by function_census.reg_states), each load put down to its address and size; then the records, their axes and cells, the definitions, the empty space. What was left over was looked for in the pointer lists and in the notes, and the rest scrambled in the running program.
+Builds on      : items 60, 105, 451, 1118
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 929): is there any part of the ROM left whose job is unknown?
+
+NO PART THAT ACTS ON THE ENGINE WAS FOUND.
+   The listing above gives every byte its class.  The old figure of this project, 79.7 % of the data claimed by nothing, counted only the definitions and the cells of the records, and took much code for data.
+   Loaded by a known address, listed in a pointer list or described in a note: all but 441 bytes.
+
+THE 441 BYTES, 48 pieces of 1 to 84 bytes:
+   spare entries of pointer lists (0x097594 to 0x09818F), a run of nop (0x006F7C), and single numbers that stand between numbers in use, such as 0x0CC1FC = 3552 and 910.
+   Inferred: numbers of functions that this version of the program does not have.  A reader through a computed address that the listing missed would look the same, so each piece was scrambled in the running program:
+   1.5 s at cruise, 1.5 s at full pedal and the first 5 s of a start at 20 C.  None moves timing, fuel, throttle, boost or cams.
+
+WHAT THIS IS NOT.  A class says who reads a byte, not what it means.  "in the notes" says that a note names the address, not that the note is right.
+   The states above do not reach the self-tests, so a limit of a self-test could still hide among the 441.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/what_every_byte_is.py)
+====================================================================================================================
+    1095 records, 0 of them not read; 5095 functions
+       code            572348 bytes  54.583 %
+       pool            105592 bytes  10.070 %
+       record           20940 bytes   1.997 %
+       table           101930 bytes   9.721 %
+       number           20534 bytes   1.958 %
+       defined            240 bytes   0.023 %
+       vectors             72 bytes   0.007 %
+       checksum          1144 bytes   0.109 %
+       empty           195324 bytes  18.628 %
+       filler            2065 bytes   0.197 %
+       block            19992 bytes   1.907 %
+       pointed           3917 bytes   0.374 %
+       in the notes      4037 bytes   0.385 %
+       unread             441 bytes   0.042 %
+    
+    48 unread pieces, 0 of them not as in the stock file
+      06F7C..06FA3   40  000900090009000900090009000900090009000900090009
+      97594..97597    4  ffff94ab
+      975D0..975DF   16  ffff9394ffff9398ffff939cffff93a0
+      97F4C..97F4F    4  ffffa3ce
+      97FBC..97FBF    4  ffff2e58
+      97FC8..97FD3   12  000c52c8000c52cc000c52d0
+      980C8..980D7   16  ffffa498ffffa499ffffa49affffa49b
+      980E4..980E7    4  000c47a0
+      98188..9818F    8  ffffa4d9ffffa4da
+      9A81B..9A82A   16  01010101010101010101010100000001
+      9A82C..9A833    8  0101010101010000
+      AF974..AF997   36  bf000000be800000c0000000c0800000c0490fdbc0c90fdb
+      C0106..C0107    2  0000
+      C148D..C148E    2  8080
+      C14A0..C14A1    2  1d4c
+      C14B0..C14B3    4  00800000
+      C14D4..C14E3   16  42a0000042a6000042a0000042a60000
+      C3168..C3183   28  00000000000000003e8000003a83126e3a83126e3e810624
+      C32C0..C32C7    8  434800003f800000
+      C3520..C3523    4  c2c80000
+      C41DD..C41DF    3  00005e
+      C4218..C421F    8  4120000041a00000
+      C424C..C4253    8  c2200000c1f00000
+      C4264..C426B    8  425c000042c80000
+      C4763..C4764    2  0464
+      C4766..C4767    2  ff3e
+      C47B0..C47B0    1  03
+      C47C2..C47C2    1  27
+      C50A0..C50A3    4  427a0000
+      C54A8..C54AF    8  c1f00000427c0000
+      C553C..C553F    4  00000000
+      C5558..C555F    8  4416000044610000
+      C5628..C562B    4  40a00000
+      C5654..C5657    4  42700000
+      C5660..C5663    4  00000000
+      C57C0..C5813   84  3e23d70a3e8f5c283ecccccc3f051eb83f23d70a3f428f5c
+      CBBD7..CBBD7    1  20
+      CBC7E..CBC83    6  000000000000
+      CBC86..CBC89    4  00000000
+      CBE9C..CBE9F    4  3f866666
+      CC1FC..CC203    8  445e800044638000
+      D6038..D603B    4  42aa0000
+      D6040..D6043    4  43480000
+      D6440..D6447    8  437f0000437f0000
+      D6784..D6787    4  3f800000
+      D8914..D8917    4  43480000
+      D8A43..D8A44    2  1414
+      FFAFB..FFAFF    5  ffced05e17
+    scrambled at cruise, 1.5 s each: 0 of 48 move an output 
+    scrambled at full pedal, 1.5 s each: 0 of 48 move an output 
+    scrambled at the start at 20 C, 5 s each: 0 of 48 move an output 

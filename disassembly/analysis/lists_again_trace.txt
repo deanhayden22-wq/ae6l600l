@@ -1,0 +1,63 @@
+====================================================================================================================
+THE LIST CELLS WITHOUT A FILLING ROUTINE, SEARCHED AGAIN
+====================================================================================================================
+Date           : 2027-01-02 (Batch 99 row 943, corrections item 1143)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : Every routine that touches one of the 62 cells, and its callers up to three levels up, was run alone 480 times with random memory; checks of the chip and of stored codes answered "fine", "not fine" and for real in turn.  The script run here repeats only the stores that were found; --search repeats the whole search
+Builds on      : items 1129, 1137
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 943): which routines fill the list cells that items 1129 and 1137 left open?
+
+FOUND, 33 cells (table below), among them:
+  0x072F5E  the status of each output driver: injectors 1 to 4, coils 2 to 4, air valves and leak pump, [97F3]..[9801]: 0, 1 or 2.
+  0x08C3F4  the two marks of the rear sensor trim check, [A828] [A839].    0x084438  the rear voltage at a cut [A51C].
+  0x098482 to 0x09A500  the scan tool answers.
+ONLY A 0 WAS SEEN, 8 cells: wake-up timer [8EC0] [8EC6]; work cells of the front sensor test [9492] [9494] [9496] [94A6] (item 1145 saw 0x06A2E0 fill the first two); [98F1]; [B450].
+NO STORE SEEN, 21 cells: "unit heard" marks of the network [5E9C] [5EF4] [5F48] [5F9F] [B01A], wake-up timer [8EB8] [8EC8] [8EE6] [AD30], and lengths or marks of scan tool answers [AFFC]..[B44C].
+  No store seen in this search does not prove that none exists.
+
+None of the 29 is a fuel, timing, boost or throttle cell by its name (inferred from names).  The search is not worth repeating for them.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/lists_again.py)
+====================================================================================================================
+    62 cells, 20 routines run 480 times each
+    cell name | instruction (function) values seen
+      2ED0 p013b_result_not_done                      083A90 (083A78) [255, 510, 765]
+      8ED2 wake_timer_long_reading_taken              05C516 (05C0C0) [0, 1, 2]
+      8ED3 wake_timer_short_reading_taken             05C51A (05C0C0) [0, 1, 2]
+      953F front_94B3_last                            067AF0 (067A00) [0, 1]
+      97F3 air_valve_line_1_status                    072F88 (072F5E) [0, 1, 2]
+      97F4 air_valve_line_2_status                    072F90 (072F5E) [0, 1, 2]
+      97F6 leak_pump_line_status                      072FA0 (072F5E) [0, 1, 2]
+      97F7 leak_valve_line_status                     072FA8 (072F5E) [0, 1, 2]
+      97FA injector_1_driver_status                   072FC0 (072F5E) [0, 1, 2]
+      97FB injector_2_driver_status                   072FC8 (072F5E) [0, 1, 2]
+      97FC injector_3_driver_status                   072FD0 (072F5E) [0, 1, 2]
+      97FD injector_4_driver_status                   072FD8 (072F5E) [0, 1, 2]
+      97FF coil_2_driver_status                       072FE8 (072F5E) [0, 1, 2]
+      9800 coil_3_driver_status                       072FF0 (072F5E) [0, 1, 2]
+      9801 coil_4_driver_status                       072FF8 (072F5E) [0, 1, 2]
+      A51C rear_cut_volts                             08445C (084438) [0, 1017249280, 1034026496]
+      A828 rear_trim_centre_checked                   08C404 (08C3F4) [0, 999304671, 1016645120]
+      A839 rear_trim_codes_learn_allowed              08C40C (08C3F4) [0, 1, 2]
+      AF53 permanent_codes_updated                    0A123A (0A1200) [1]
+      AFEC obd_frozen_code_1                          098E2C (098E24) [0, 1, 2]
+      B030 obd_answer_id                              09883C (098832) [2988, 3066, 3084]
+      B038 obd_answer_data                            098844 (098832) [3066, 3084, 589835]
+      B040 obd_refused_service                        098854 (09884E) [0, 1, 2]
+      B048 network_note_1_first                       098942 (098940) [0, 1, 2]
+      B04A network_note_2                             09894C (09894A) [0, 1, 2]
+      B04B obd_request_channel                        098960 (09895A) [0, 1, 2]
+      B04D network_note_3_first                       098952 (098950) [0, 1, 2]
+      B04F network_note_4_first                       098984 (098982) [0, 1, 2]
+      B20C obd_test_group_index                       099214 (0991C4) [1, 2, 3]
+      B290 obd_length_forced_test                     099718 (0996BA) [0, 1, 2]
+      B298 obd_length_vehicle_info                    09986C (09985A) [1], 09992A (0998AA) [7]
+      B2EC bus_silence_passes                         09A132 (09A106) [1, 2, 3]
+      B448 obd_length_fixed_bytes                     09A544 (09A500) [105]
+    filled: 33   only set to 0: 0   no store seen: 0   not shown: 29 cells for which --search found no store of a value

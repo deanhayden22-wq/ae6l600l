@@ -1,0 +1,53 @@
+====================================================================================================================
+STATEMENTS ABOUT CODES, NETWORK AND CRUISE THAT WERE READ BUT NEVER RUN
+====================================================================================================================
+Date           : 2027-01-02 (Batch 97 row 933, corrections item 1134)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : each statement marked "read, not run" in a trace was turned into a case and run on the ROM code, with the limit walked from below to above where there is one
+Builds on      : items 1131, 287, 290, 293, 363
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 933): do the statements about trouble codes, sensors and the network that were only read hold when the code runs?
+
+YES, all eight that were run:
+  R1  P2097 and P2096 use wider limits once they have failed before: +0.043 and -0.030 instead of +0.028 and -0.024.  Both codes are off in the tune.
+  R2  The network fault byte [5E40] is cleared at start-up and by "clear codes".  (That nothing else clears it is item 290's search, not tested here.)
+  R3  A missing message of an automatic gearbox counts as lost at the 63rd pass = 0.5 s.  This car never reads them.
+  R4  The SI-DRIVE count 0x015DB6 needs 120 % pedal, so it stays 0.
+  R5  At start-up the throttle motor supply output (bit 0x0200 of port F75E) is written 0 once.
+  R6  Setting 0xA5 in [36B8] empties the four permanent codes in both copies and in the list [3800].  Another value leaves them.
+  R7  Cruise control switched off by the ignition or by a message leaves one bit: see the list in cruise_off_reasons_trace.txt.
+  R8  The cruise permit wants 32 km/h (20 mph) to under 255.  After a network fault the used speed stands at 10 km/h (item 290), so cruise can not be set for the rest of the drive.
+
+WHAT IT MEANS FOR THE CAR.  Cruise refusing at road speed while the logged speed stands at 6 mph is one fault, the network, not two.
+
+NOT RUN, still read only: the cam codes' start-up clearing 0x06E760, the work-value reset 0x067136, the key-off timer's drive counts 0x09710C, the misfire short cut 0x079D7C, P0137 / P0140, and
+everything a service tool or the flash loader asks for.  None moves fuel, timing, boost or throttle (from their write lists in earlier items).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/unrun_codes.py)
+====================================================================================================================
+        counts from a trim centre of {('P2097', 0): 0.028, ('P2097', 1): 0.043, ('P2096', 0): -0.024, ('P2096', 1): -0.031}
+    R1 PASS P2097 / P2096 use +0.043 / -0.030 once the code has failed before
+    R2 PASS the network fault byte [5E40] is cleared by the start-up routine and by "clear codes"
+        cells that change late: {'5E60': [63], '5E61': [63], '5E95': [63], '5EA0': [63], '5EAE': [63], '5EAF': [63]}
+    R3 PASS a missing gearbox message counts as lost at the 63rd pass = 0.5 s (only on a car with the automatic)
+    R4 PASS the shift hint count needs a pedal of 120 % or more, so it stays 0: {0: 0, 60: 0, 100: 0, 119: 0, 120: 6, 121: 6}
+    R5 PASS start-up writes 0 to bit 0x0200 of port F75E: throttle motor supply off
+        after the request ([0, 0, 0, 0, 0, 65535, 0, 0, 0, 0, 0, 65535], [0, 65535, 0, 65535, 0, 65535, 0, 65535])
+    R6 PASS the setting 0xA5 in [36B8] empties the four permanent codes in both copies; any other value leaves them
+        ignition going off [8E98]    {'61CC': '04'}
+        frame 0x512 lost [5F95]      {'61CE': '20'}
+        [6068]                       {'61CE': '20'}
+        frames disagree [5F47]       {'61CE': '04'}
+        frame 0x520 bit [5F45]       {'61CE': '04'}
+        frame 0x514 [5EE2]           {'61CE': '08'}
+        frame 0x514 [5EE3]           {'61CE': '10'}
+        [5E97] = 2                   {'61D0': '02'}
+        nothing                      {}
+    R7 PASS switched off by ignition or a message: one bit each, in [61CC], [61CE] or [61D0]
+    R8 PASS cruise control can be set from 32 km/h (20 mph), so not while the speed stands at 10 km/h after a network fault: {10.0: 0, 31.9: 0, 32.0: 1, 90.0: 1, 254.0: 1, 255.0: 0}
+    ALL PASS 8

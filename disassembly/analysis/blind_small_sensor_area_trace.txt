@@ -1,0 +1,37 @@
+====================================================================================================================
+THE SENSOR AREA READ BLIND, FUNCTIONS OF 30 TO 60 INSTRUCTIONS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 103 row 966, corrections item 1165)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 77 functions, read by three readers who had only the listing and the ROM numbers; then compared with label and trace.  Points marked with a check were run here; the others were only read
+Builds on      : items 155, 158, 297, 307, 440, 464
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 966): do the small functions of the sensor area do what their labels say?
+
+65 OF 77 AGREE.  Three had a wrong sentence, nine were thin.  NO NUMBER IN THE TUNE MOVES.  One function without a label was left out.
+
+WORTH KNOWING
+  0x029CBA  CODE P2101 (throttle motor circuit).  The 32 bad passes need not come in one piece.  One bad pass in every 10 sets it after 311 passes (5 s), one in
+            101 after 3132 (50 s).  Only 2 s without a fault (125 good passes) clear the count [Q1].  So P2101 can come from a loose contact, not only from a lasting fault.
+  0x0204F8  GRAMS OF AIR SINCE THE START, f32 0xFFFF63D4.  It stands still while cranking and during every fuel cut [Q3].  It ends the cold-start timing retard (item 464),
+            so after a cold start with long coasting the retard lasts a little longer than the summed airflow says.
+
+WRONG
+  0x021F90  Averages two pressures once as the key-off state [8E98] goes back to 0, not at key-off [Q4].
+  0x02A428  Marks each kind of reset; the marks stay side by side [Q2].  The first one is a cause of P060A.
+  0x025F76  Copies the wheel speeds, it does not smooth them: its weight is 1.0 (read).
+
+THIN, COMPLETED (read): 0x0205A4, 0x02505C, 0x025978, 0x0276FC, 0x02A000, 0x02C0BC, 0x02D128: see the labels.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_small_sensor_area.py)
+====================================================================================================================
+    Q1 PASS pass of 16 ms at which [2560] is set: {'bad all the time': 32, '1 bad, 9 good': 311, '1 bad, 100 good': 3132, '1 bad, 130 good': None}
+    Q2 PASS [256A], [256C], [6B1A], [6B1B] after causes: {(1,): (510, 0, 1, 0), (2,): (0, 510, 0, 1), (1, 2): (510, 510, 1, 1), (2, 1): (510, 510, 1, 1)}
+    Q3 PASS [63D4] grams added in 100 passes of 32 ms at 20 g/s: {'running': 64.0, 'cranking': 0.0, 'cut [7C68] = 1': 0.0}
+    Q4 PASS ([6578] from 700 with [4108] = 760, done flag [6595]) by ([8E98] now, before): {(0, 0): (700.0, 0), (1, 0): (700.0, 0), (1, 1): (700.0, 0), (0, 1): (730.0, 1), (0, 2): (730.0, 1)}
+    ALL PASS 4

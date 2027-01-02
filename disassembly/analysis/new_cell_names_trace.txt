@@ -1,0 +1,415 @@
+====================================================================================================================
+ARE TONIGHT'S NEW CELL NAMES RIGHT
+====================================================================================================================
+Date           : 2027-01-02 (Batch 93 row 916, corrections item 1117)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the label file of origin/tandem-cruise-sensor-helper-cells-2027-01-02 (items 800 to 836); it is not in this branch
+Method         : 40 random cells: I read the code that writes each one, wrote down what it is, and only then looked at the name. Then all 4,361 writer lists were compared with the stores found in every function (cell_writers.py, item 1103).
+Builds on      : items 1103, 1104, 1113 and the tandem line, items 800 to 836
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 916): 4,400 cells got a name in two nights from one reader.  How many of 40 are wrong?
+
+NONE.  40 of 40 names agree with the code.  For two my own note was wrong and the label right ([62F0], [5CF8]).
+   One label names an incomplete writer ([A830]) and one comment does not stand alone ([ACF0]: "1 = it did").
+   With 0 of 40 wrong, about 7 % wrong in the whole set can still not be excluded.
+
+THE WRITERS, ALL 4,361 CELLS
+   No named writer is false [W1].
+   324 cells stand in a list of pointers in ROM (0x097000 to 0x09AFFF).  The function that fills them gets the list, not the address, so a search for the address finds only
+   the start-up routine that sets them to 0.  Their labels name that one [W2].  For 255 the run of every function saw other writers; those are listed as leads.
+   Nearly all are counters and results of the code checks and answers to a scan tool.  None is a fuel, timing, boost or throttle value.
+
+WHAT TO DO.  After the lines are joined: in these labels read "Written by" as "set to 0 by".  The list below gives the pointer's place; whoever needs the filling routine starts there.
+   The labels were not changed here, because they are not in this branch.
+
+LIMITS.  A writer seen only in a run with made-up arguments can be false.
+
+THE 40 CELLS: what I wrote down from the writer before seeing the name, then the name
+  [23F4] u32 safe copy of the pair [23F0]; 0 at a clear                                       | front_test_lean_side_time_limit_copy agrees
+  [2D98] u32 safe copy of the pair [2D9C]; 0 at a clear                                       | misfire_average_cyl1                 agrees
+  [303A] byte pair: safe copy of [3038]; 1 at a clear                                         | p2441_pulses_not_done_copy           agrees
+  [34C4] u32 pair in the leak-pump block; 0 at a clear; live writer 09155E                    | leak_step_15_highest                 agrees
+  [406E] raw word taken from peripheral F80A = converter 0 result 5                           | adc_newest_ch5                       agrees
+  [443A] copy of a timer word, start value [C00D2], in the 4434.. block                       | cam_valve_4_period                   agrees
+  [444E] word zeroed when a chip/serial link starts                                           | driver_chip_1_word_unused            agrees
+  [5BF6] pass counter (+1, stops at top), zeroed when [5BDF] reached [C020D] and [5BFF] has n | passes_since_brake_press_a           agrees
+  [5CF8] wastegate duty: one of the corrections of the initial duty table (IAT or ECT factor) | target_boost_intake_air_factor       RIGHT: target boost; my note said duty
+  [61D1] cruise: last-pass state byte block start 61D1                                        | cruise_off_reason_1_last             agrees
+  [62F0] change of [62F8] over three calls (now minus 3 calls ago)                            | throttle_opening_change              RIGHT: two passes; my note said three
+  [6806] table value AB074 (u16): pass limit used for the gear judgement                      | start_stumble_step                   agrees
+  [6B62] 1 when [6B60] is set or [6B61] not set.. (two conditions joined)                     | converter_hot_steady                 agrees
+  [6B6C] float in monitor P050x calculation 02ACD4                                            | cat_heat_pressure_4_ago              agrees
+  [6BF3] result byte next to [6BF1]                                                           | p050e_state                          agrees
+  [722F] 1 = step done after the pair [3150] is settled, permanent-code save                  | permanent_save_told                  agrees
+  [8076] passes with bit 14 of [8080] set; 0 else                                             | tipin_pull_passes_8076               agrees
+  [8658] processor test 1 of the limit by table AB730: min(table([C4DA0]),[C4D98])            | processor_test_rpm_cap_1             agrees
+  [8A50] idle air part: max([8A4C],[8A50]-step D6638): falls by a step                        | idle_load_air                        agrees
+  [8AA8] idle: part of the group 0536BC                                                       | at_air_in_gear_wanted                agrees
+  [8ABE] idle: 1 = value over its table by more than D66B8, hysteresis                        | automatic_slip_under_high_line       agrees
+  [8AF6] passes since the last step, 65535 at start; at [D625C]/[D625E] the idle retard/air f | after_start_fade_passes              agrees
+  [8B44] last value of [5BE3] (switch)                                                        | idle_drift_aircon_last_pass          agrees
+  [8D28] motor: product [8D1C]x[8D26]/65536 kept inside +-7FFF80                              | throttle_motor_p_part                agrees
+  [9542] coefficient C52AC packed to u16                                                      | front_heater_limit_scan              agrees
+  [9701] 1 = [96FE] reached [C4AFA] (pulse/pass limit)                                        | p0451_near_enough                    agrees
+  [9750] 1 above [D6384], 0 below [D6380] of [6598]                                           | throttle_motor_supply_present        agrees
+  [A238] last-pass/phase byte of a 4-byte counter block A235                                  | coil_4_bad_count                     agrees
+  [A2A4] sum byte of a processor test                                                         | torque_test_answer_check             agrees
+  [A3B6] result byte of 03AB20                                                                | p0137_fuel_cut_on                    agrees
+  [A81B] last pass of [8E48]                                                                  | air_pump_cold_start_last             agrees
+  [A830] result byte zeroed at a clear (air service test)                                     | p2096_good_passes                    NAME RIGHT, WRITER INCOMPLETE: filled through the pointer at 0x098220
+  [ACA0] first of [AC84]/[AC88] minus [C5728]                                                 | leak_limit_any                       agrees
+  [ACD4] range flag byte of the leak pump pressure                                            | leak_flag_early_vacuum               agrees
+  [ACF0] 1 = pressure at or under [C5760], so settled                                         | scan_leak_pulled                     RIGHT, but the comment "it did" says nothing on its own
+  [AE0D] 1 = [AF55]=1 and [7D18]=0                                                            | gate_no_outside_cut                  agrees
+  [AF75] scan byte: AFC percent x 1.28 + 128                                                  | scan_id_06_fuel_correction           agrees
+  [AFA2] high byte of a percent value (scan)                                                  | scan_id_4a_pedal_sensor_2            agrees
+  [AFBC] last pass of [36EC]                                                                  | lamp_on_last_pass_km                 agrees
+  [B223] byte copied from a 24-byte table row, row [B21C], column 0                           | obd_test_number                      agrees
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/new_cell_names.py)
+====================================================================================================================
+    4361 cell labels of items 800 to 836 name their writers
+    W1  named writer not seen in the code: 0
+    W2  reached through a list of pointers in ROM: 324 cells, other writers seen for 255
+          5E9C gearbox_frame_seen                           named 167F0                also -                                  pointer at 98444
+          5EF4 body_frame_seen                              named 16FAA                also -                                  pointer at 98448
+          5F48 cruise_unit_frame_seen                       named 17AB8                also -                                  pointer at 98450
+          5F9F brake_unit_frame_seen                        named 17F1C                also -                                  pointer at 9844C
+          2358 p2196_test_runs                              named 662D4                also 5ADF4 6659C 665BC 66D20 66F94      pointer at 97548
+          235C p2195_test_runs                              named 662D4                also 5ADF4 6659C 665BC 66DEC 66F94      pointer at 9754C
+          2360 p2196_test_chances                           named 662D4                also 5ADF4 6659C 665BC 66D20 66F94      pointer at 97550
+          2364 p2195_test_chances                           named 662D4                also 5ADF4 6659C 665BC 66DEC 66F94      pointer at 97554
+          238C front_slow_test_runs                         named 67460                also 5ADF4 67B12 67B32 6AFD4 6B1D8      pointer at 9757C
+          2390 front_slow_test_chances                      named 67460                also 5ADF4 67B12 67B32 6AFD4 6B1D8      pointer at 97580
+          2394 front_slow_test_ratio                        named 67460                also 67B12 6B17A                        pointer at 97584
+          23A0 front_test_response_limit                    named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 976C0
+          23A8 front_test_offset                            named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 976C4
+          23B0 front_test_offset_limit                      named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 976C8
+          23B8 front_test_balance_low                       named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 976CC
+          23C0 front_test_balance_low_limit                 named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 976D0
+          23C8 front_test_rich_side_time                    named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 976D4
+          23D0 front_test_rich_side_time_limit              named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 976D8
+          23D8 front_test_balance_high                      named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 976DC
+          23E0 front_test_balance_high_limit                named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 976E0
+          23E8 front_test_lean_side_time                    named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 976E4
+          23F0 front_test_lean_side_time_limit              named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 976E8
+          23F8 front_test_rich_turn_time                    named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 976EC
+          2400 front_test_rich_turn_time_limit              named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 976F0
+          2408 front_test_rich_side_time_slow               named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 976F4
+          2410 front_test_rich_side_time_slow_limit         named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 976F8
+          2418 front_test_lean_turn_time                    named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 976FC
+          2420 front_test_lean_turn_time_limit              named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 97700
+          2428 front_test_lean_side_time_slow               named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 97704
+          2430 front_test_lean_side_time_slow_limit         named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 97708
+          2438 front_test_delay_ms                          named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 9770C
+          2440 front_test_delay_ms_limit                    named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 97710
+          2448 front_test_response_not_done                 named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 97714
+          244C front_test_offset_not_done                   named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 97718
+          2450 front_test_balance_low_not_done              named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 9771C
+          2454 front_test_rich_side_time_not_done           named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 97720
+          2458 front_test_balance_high_not_done             named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 97724
+          245C front_test_lean_side_time_not_done           named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 97728
+          2460 front_test_rich_turn_time_not_done           named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 9772C
+          2464 front_test_rich_side_time_slow_not_done      named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 97730
+          2468 front_test_lean_turn_time_not_done           named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 97734
+          246C front_test_lean_side_time_slow_not_done      named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 97738
+          2470 front_test_delay_ms_not_done                 named 677B8 6B258          also 67136 67460 729DC 72CE0            pointer at 9773C
+          8EB8 wake_timer_short_test_seconds                named 5C0C0                also -                                  pointer at 974F4
+          8EC0 wake_timer_long_test_passes                  named 5C0C0                also -                                  pointer at 974E4
+          8EC6 wake_timer_short_test_passes                 named 5C0C0                also -                                  pointer at 974F0
+          8EC8 wake_timer_refused_tries                     named 5B82E 5BB38 5BE18    also -                                  pointer at 974FC
+          8ED2 wake_timer_long_reading_taken                named 5C0C0                also -                                  pointer at 974E0
+          8ED3 wake_timer_short_reading_taken               named 5C0C0                also -                                  pointer at 974EC
+          8EE6 wake_chip_busy_passes_test                   named 5C0C0 5C538          also -                                  pointer at 974F8
+          9380 front_sharp_airflow_sum                      named 67136                also 67A00 685C0 729DC                  pointer at 975BC
+          9388 front_sharp_airflow_change_sum               named 67136                also 67A00 685C0 729DC                  pointer at 975C4
+          93B0 front_rich_turn_extra_ms                     named 67136                also 67A00 68972 729DC                  pointer at 9761C
+          93B4 front_lean_turn_extra_ms                     named 67136                also 67A00 68972 729DC                  pointer at 97620
+          93B8 front_rich_turn_still_ms                     named 67136                also 67A00 68972 729DC                  pointer at 97624
+          93C0 front_swing_ms_one_side                      named 67136                also 68F62 729DC                        pointer at 9763C
+          93C4 front_swing_share                            named 67136                also 68F62 729DC                        pointer at 97640
+          93DC front_swing_ms_other_side                    named 67136                also 68F62 729DC                        pointer at 97670
+          93E4 front_test_centre_lambda                     named 67034 67136          also 0E59C 4A6FA 67B12 69856 729DC      pointer at 97748
+          93EC front_test_middle_lambda                     named 67034 67136          also 69856 729DC                        pointer at 97750
+          93F0 front_target_slow_mean                       named 67034 67136          also 0E59C 4A6FA 67B12 69856 729DC      pointer at 9775C
+          9414 front_half_swing_middle                      named 67034                also 67A00 69C80                        pointer at 97798
+          945E front_sharp_calls                            named 67136                also 67A00 685C0 729DC                  pointer at 975E0
+          9460 front_sharp_calls_used                       named 67136                also 6867A 687BE 729DC                  pointer at 975E4
+          9462 front_level                                  named 67034                also 67A00 688A6                        pointer at 975F4
+          9464 front_level_newest                           named 67034                also 67A00 688A6                        pointer at 975F8
+          946E front_rich_turns                             named 67136                also 729DC                              pointer at 9760C
+          9470 front_lean_turns                             named 67136                also 729DC                              pointer at 97614
+          9492 front_delay_a_table                          named 67136                also 729DC                              pointer at 97800
+          9494 front_delay_a_total                          named 67136                also 729DC                              pointer at 97804
+          9496 front_delay_a_sum                            named 67136                also 729DC                              pointer at 97808
+          949A front_delay_b_table                          named 67136                also 729DC                              pointer at 97814
+          949C front_delay_b_total                          named 67136                also 729DC                              pointer at 97818
+          949E front_delay_b_sum                            named 67136                also 729DC                              pointer at 9781C
+          94A2 front_mean_passes_restart                    named 67136                also 0E59C 4A6FA 67B12 69856 729DC      pointer at 97754
+          94A3 front_mean_passes_all                        named 67136                also 69856 729DC                        pointer at 97758
+          94A5 front_swing_waves                            named 67136                also 67A00 69A56 729DC                  pointer at 97768
+          94A6 front_delay_a_swings                         named 67136                also 729DC                              pointer at 9780C
+          94A7 front_delay_b_swings                         named 67136                also 729DC                              pointer at 97820
+          94B0 front_catalyst_factor_ready                  named 67136                also 6A61C 729DC                        pointer at 97680
+          94B2 front_test_waits                             named 67034 67136          also 67B04 69158 729DC                  pointer at 97744
+          94B5 front_lean_turn_found                        named 67136                also 67A00 69EDE 729DC                  pointer at 977C8
+          94B6 front_lean_turn_holds                        named 67136                also 67A00 69EDE 729DC                  pointer at 977CC
+          94B7 front_rich_turn_found                        named 67136                also 67A00 6A0B0 729DC                  pointer at 977F8
+          94B8 front_rich_turn_holds                        named 67136                also 67A00 6A0B0 729DC                  pointer at 977FC
+          9514 front_lean_end_last                          named 67034 67136          also 67A00 69EDE 729DC                  pointer at 97868
+          9528 front_level_last                             named 67034                also 67A00 68972                        pointer at 976A8
+          952C front_test_closed_loop_passes                named 67136                also 67B04 69158 729DC                  pointer at 97830
+          953C front_94AE_last                              named 67136                also 68F62 729DC                        pointer at 976B8
+          953F front_94B3_last                              named 67A00                also -                                  pointer at 97854
+          9568 front_pin_40D0_copy                          named 6C00A                also 6C000                              pointer at 978A4
+          9578 front_pin_1_raw                              named 6C00A                also 6C000                              pointer at 97898
+          957A front_pin_2_raw                              named 6C00A                also 6C000                              pointer at 9789C
+          95B6 brake_5FC5_off_alone_passes                  named 6CE2E 6CE8A          also -                                  pointer at 978E0
+          95B8 brake_5FC4_on_alone_passes                   named 6CE2E 6CE8A          also -                                  pointer at 978AC
+          95BA brake_5FC4_off_alone_passes                  named 6CE2E 6CE8A          also -                                  pointer at 978E4
+          95BC brake_both_on_passes                         named 6CE2E 6CE8A          also -                                  pointer at 978B0
+          95BE brake_both_off_passes                        named 6CE2E 6CE8A          also -                                  pointer at 978E8
+          95C0 brake_5FC5_on_alone_times                    named 6CE2E 6CE8A          also -                                  pointer at 978C0
+          95C1 brake_5FC5_off_alone_times                   named 6CE2E 6CE8A          also -                                  pointer at 978F8
+          95C2 brake_5FC4_on_alone_times                    named 6CE2E 6CE8A          also -                                  pointer at 978C4
+          95C3 brake_5FC4_off_alone_times                   named 6CE2E 6CE8A          also -                                  pointer at 978FC
+          95C7 brake_speed_was_40                           named 6CE2E 6CE8A          also -                                  pointer at 978D8
+          95C8 brake_speed_was_0                            named 6CE2E 6CE8A          also -                                  pointer at 97910
+          95CD brake_5FC4_steady_on                         named 6CDDC 6CE2E 6CE8A    also -                                  pointer at 978C8
+          95CE brake_5FC5_steady_on                         named 6CDDC 6CE2E 6CE8A    also -                                  pointer at 978CC
+          95D1 brake_5FC4_steady_off                        named 6CDDC 6CE2E 6CE8A    also -                                  pointer at 97900
+          95D2 brake_5FC5_steady_off                        named 6CDDC 6CE2E 6CE8A    also -                                  pointer at 97904
+          9654 cam_rest_rpm_min                             named 6E79C                also 6E7D8 6EDC6                        pointer at 979AC
+          9664 cam_rest_angle_min_1                         named 6E79C                also 6E7D8 6EDC6                        pointer at 97998
+          9674 cam_rest_angle_min_2                         named 6E79C                also 6E7D8 6EDC6                        pointer at 979A4
+          967E cam1_rest_far                                named 6E7C2                also 6E7D8 6ED56                        pointer at 97920
+          967F cam1_rest_good                               named 6E7C2                also 6E7D8 6EBAE 6ED56                  pointer at 97924
+          9681 cam1_outside_window                          named 6E7C2                also 6E7D8 6ED56                        pointer at 9792C
+          9682 cam1_inside_window                           named 6E7C2                also 6E7D8 6ED56                        pointer at 97930
+          9683 cam2_rest_far                                named 6E7C2                also 6E7D8 6ED56                        pointer at 9795C
+          9684 cam2_rest_good                               named 6E7C2                also 6E7D8 6EBAE 6ED56                  pointer at 97960
+          9686 cam2_outside_window                          named 6E7C2                also 6E7D8 6EC4E 6ED56                  pointer at 97968
+          9687 cam2_inside_window                           named 6E7C2                also 6E7D8 6ED56                        pointer at 9796C
+          2E20 p219a_passed_like_failure                    named 7D3EC 7D4DC          also -                                  pointer at 97EFC
+          2E40 p0140_drives_tested                          named 80AFA                also 5ADF4 72DD4 80C5C 80C78 80C7C      pointer at 97F58
+          2E44 p0140_drives_possible                        named 80AFA                also 5ADF4 72DD4 80C5C 80C78 80C7C      pointer at 97F5C
+          2E74 rear_volt_change_tests_done                  named 81A80 81C84          also 5ADF4 72DD4 81B26 81B46 81D86      pointer at 98018
+          2E78 rear_volt_change_tests_possible              named 81A80 81C84          also 5ADF4 72DD4 81B26 81B46 81D86      pointer at 9801C
+          2E7C rear_cut_tests_done                          named 81A80 81C84          also 5ADF4 72DD4 81B26 81B46 81D86      pointer at 9800C
+          2E80 rear_cut_tests_possible                      named 81A80 81C84          also 5ADF4 72DD4 81B26 81B46 81D86      pointer at 98010
+          2EC4 p013a_result_not_done                        named 82A68 82B00 8396E    also 729DC 72CE0 82AA4                  pointer at 98054
+          2ED0 p013b_result_not_done                        named 839C4 83A78 84326    also 729DC 72CE0 83A18                  pointer at 98148
+          97DC lean_passes                                  named 719E8                also 0E590 4A674 71ABA 71F48 729DC      pointer at 97B60
+          97DD rich_passes                                  named 719E8                also 0E590 4A674 71ABA 72108 729DC      pointer at 97B78
+          97E0 lean_back_passes                             named 719E8                also 0E590 4A674 71ABA 72066 729DC      pointer at 97B58
+          97E1 lean_back_passes_same                        named 719E8                also 0E590 4A674 71ABA 72066 729DC      pointer at 97B5C
+          97E2 rich_back_passes                             named 719E8                also 71ABA 72272 729DC                  pointer at 97B70
+          97E3 rich_back_passes_same                        named 719E8                also 71ABA 72272 729DC                  pointer at 97B74
+          97E5 p0171_reported_now                           named 719E8                also 0E590 4A674 71ABA 7200C 729DC      pointer at 97BA8
+          97E6 p0172_reported_now                           named 719E8                also 0E590 4A674 71ABA 72218 729DC      pointer at 97BAC
+          97F3 air_valve_line_1_status                      named 72F5E                also 72F54                              pointer at 97BC0
+          97F4 air_valve_line_2_status                      named 72F5E                also 72F54                              pointer at 97BC8
+          97F6 leak_pump_line_status                        named 72F5E                also 72F54                              pointer at 97C10
+          97F7 leak_valve_line_status                       named 72F5E                also 72F54                              pointer at 97C18
+          97FA injector_1_driver_status                     named 72F5E                also 72F54                              pointer at 97C30
+          97FB injector_2_driver_status                     named 72F5E                also 72F54                              pointer at 97C38
+          97FC injector_3_driver_status                     named 72F5E                also 72F54                              pointer at 97C40
+          97FD injector_4_driver_status                     named 72F5E                also 72F54                              pointer at 97C48
+          97FF coil_2_driver_status                         named 72F5E                also 72F54                              pointer at 97C68
+          9800 coil_3_driver_status                         named 72F5E                also 72F54                              pointer at 97C70
+          9801 coil_4_driver_status                         named 72F5E                also 72F54                              pointer at 97C78
+          983E catalyst_sum_count_2                         named 734E6 737F4 744B2    also 733DE                              pointer at 97D00
+          9840 catalyst_sum_count_3                         named 734E6 737F4 744B2    also 733DE                              pointer at 97D0C
+          9842 catalyst_sum_count_4                         named 734E6 737F4 744B2    also 733DE                              pointer at 97D20
+          98DC catalyst_measuring_run_passes                named 733DE                also 729DC 731C4                        pointer at 97CB0
+          98E7 rear_fall_end_band                           named 73244                also 729DC 73164 731C4 733DE 734E6      pointer at 97D74
+          98E8 rear_fall_band                               named 73244                also 729DC 73164 731C4 733DE 734E6      pointer at 97D78
+          98E9 rear_fall_end_band_last                      named 73244                also 729DC 73164 731C4 733DE 734E6      pointer at 97D7C
+          98EA rear_fall_band_last                          named 73244                also 729DC 73164 731C4 733DE 734E6      pointer at 97D80
+          98ED catalyst_trim_allowed                        named 733DE                also -                                  pointer at 97CB8
+          98EE catalyst_trim_allowed_last                   named 73164 733DE          also -                                  pointer at 97CBC
+          98F1 catalyst_measuring_last                      named 733DE                also 729DC 731C4                        pointer at 97D54
+          98FC misfire_sig_E_ch2                            named 76164                also 4AED4 4AF12 758DE 75C4A            pointer at 97DD4
+          9910 misfire_sig_D_ch2                            named 76164                also 4AED4 4AF12 758DE 75C4A            pointer at 97DCC
+          9950 misfire_sig_S1_ch2                           named 76164                also 4AED4 4AF12 758DE 75C4A            pointer at 97DE0
+          9954 misfire_sig_S1pos_ch1                        named 76164                also 4AED4 4AF12 758DE 75C4A            pointer at 97DA8
+          9958 misfire_sig_S1pos_ch2                        named 76164                also 4AED4 4AF12 758DE 75C4A            pointer at 97DE4
+          9970 misfire_sig_S2_ch2                           named 76164                also 4AED4 4AF12 758DE 75C4A            pointer at 97DF0
+          9974 misfire_sig_S2pos_ch1                        named 76164                also 4AED4 4AF12 758DE 75C4A            pointer at 97DB8
+          9978 misfire_sig_S2pos_ch2                        named 76164                also 4AED4 4AF12 758DE 75C4A            pointer at 97DF4
+          99BC misfire_limit_upper_1                        named 74A82 76164          also 758DE 75C4A                        pointer at 97DFC
+          99C0 misfire_limit_upper_2                        named 74A82 76164          also 4AF12 75C4A                        pointer at 97E74
+          99DC misfire_limit_lower_1                        named 74A82 76164          also 758DE 75C4A                        pointer at 97E0C
+          99E0 misfire_limit_lower_2                        named 74A82 76164          also 4AF12 75C4A                        pointer at 97E84
+          99FC misfire_limit_second_1                       named 74A82 76164          also 758DE 75C4A                        pointer at 97E1C
+          9A00 misfire_limit_second_2                       named 74A82 76164          also 4AF12 75C4A                        pointer at 97E94
+          9A14 misfire_limit_third_1                        named 74A82 76164          also 758DE 75C4A                        pointer at 97E28
+          9A18 misfire_limit_third_2                        named 74A82 76164          also 4AF12 75C4A                        pointer at 97EA0
+          A20A misfire_load_over_line_1                     named 74A82 76164          also 4AED4 4AF12 758DE 75C4A            pointer at 97DBC
+          A20B misfire_load_over_line_2                     named 74A82 76164          also 4AED4 4AF12 758DE 75C4A            pointer at 97DF8
+          A292 p219a_idle_window_passed                     named 7D400                also -                                  pointer at 97EF0
+          A293 p219a_driving_window_passed                  named 7D400                also -                                  pointer at 97EF4
+          A3C2 p0137_heater_on_passes                       named 80538 8070E          also -                                  pointer at 97F30
+          A3D0 rear_volt_test_front_ready                   named 8054A                also 80538                              pointer at 97F10
+          A3D1 rear_volt_test_trim_on                       named 8054A                also 80538                              pointer at 97F14
+          A3D2 p0137_lean_step_on                           named 80538 8070E          also -                                  pointer at 97F2C
+          A3D3 rear_volt_test_afc_in_window                 named 8054A                also 80538                              pointer at 97F18
+          A3D4 rear_volt_test_sensor_class                  named 806AC                also 80538                              pointer at 97F24
+          A3E8 p0140_lowest_volts_now                       named 80ACC                also 80C54 818B0                        pointer at 97FB0
+          A3EC p0140_high_half_passes                       named 80AEC                also 729DC                              pointer at 97F74
+          A3EE p0140_low_half_passes                        named 80AEC                also 729DC                              pointer at 97F78
+          A3F2 p0140_lean_cuts_a                            named 80AEC                also 729DC 80C58 80E44 81038            pointer at 97FA4
+          A3F3 p0140_lean_cuts_b                            named 80AEC                also 729DC 80C58 80E44 8138A            pointer at 97FA8
+          A410 p0140_rear_target                            named 80E92                also 80C58 80E44                        pointer at 97F7C
+          A414 p0140_still_to_test                          named 81120                also 80C58 80E44                        pointer at 97F70
+          A415 p0140_front_ready                            named 80E92                also 80C58 80E44                        pointer at 97F64
+          A416 p0140_trim_on                                named 80E92                also 80C58 80E44                        pointer at 97F68
+          A417 p0140_afc_in_window                          named 80E92                also 80C58 80E44                        pointer at 97F6C
+          A418 p0140_sensor_state                           named 81038                also 80C58 80E44                        pointer at 97FA0
+          A434 rear_heater_duty_for_line_test               named 8232E                also 822D0                              pointer at 9802C
+          A4A4 rear_fall_volts                              named 82B4A 833A4 83688    also 82B40                              pointer at 98080
+          A4A8 rear_fall_volts_at_cut                       named 8356C                also 82B4A                              pointer at 980B4
+          A4AC rear_fall_heater_duty                        named 82B4A                also -                                  pointer at 9807C
+          A4B4 rear_fall_running_passes                     named 82AA4                also 729DC 82B40 8340C                  pointer at 980A4
+          A4B8 rear_fall_passes_after_cut                   named 82AA4                also 729DC 82B4A 83688                  pointer at 9805C
+          A4B9 rear_fall_passes_still_high                  named 82AA4                also 729DC 82B4A 83688                  pointer at 98060
+          A4BA rear_fall_run_state                          named 82A9C 82AA4 82ABE    also 729DC 82B40 833A4                  pointer at 98084
+          A4BB rear_fall_volt_zone                          named 82A9C 82AA4 82ABE    also 729DC 82B40 833A4                  pointer at 98088
+          A4BC rear_fall_run_state_last                     named 82A9C 82AA4 82ABE    also 729DC 82B40 8340C                  pointer at 980A8
+          A4BD rear_fall_zone_last                          named 82A9C 82AA4 82ABE    also 729DC 82B40 8340C                  pointer at 980AC
+          A4BE rear_fall_still_to_test                      named 82B4A 83688          also -                                  pointer at 9804C
+          A4BF rear_fall_not_masked                         named 82CF4                also 82B4A                              pointer at 98050
+          A4C0 rear_fall_front_state                        named 82CF4                also 82B4A                              pointer at 98048
+          A4C8 rear_rise_largest_step                       named 839F8                also 83AB8 83DF0                        pointer at 9812C
+          A4CC rear_rise_smallest_step                      named 839F8                also 83AB8 83DF0                        pointer at 98130
+          A4E0 rear_rise_volts                              named 83AC6 83B6C 84028    also 83AB8                              pointer at 980F0
+          A4E4 rear_rise_volts_last                         named 839F8                also 83AB8 83DF0                        pointer at 98134
+          A4EC rear_rise_heater_warm_passes                 named 83ADC                also 83AC6                              pointer at 980E8
+          A4EE rear_rise_heater_on_passes                   named 83ADC                also 83AC6                              pointer at 980EC
+          A4F0 rear_rise_running_passes                     named 83A18                also 729DC 83AB8 83C70                  pointer at 98118
+          A4F4 rear_rise_passes_still_low                   named 83A18                also 729DC 83AC6 84028                  pointer at 98164
+          A4F6 rear_rise_passes_waiting                     named 83A18                also 729DC 83AC6 84028                  pointer at 98168
+          A4F8 rear_rise_passes_after_cut                   named 83A18                also 729DC 83AC6 84028                  pointer at 98160
+          A4F9 rear_rise_run_state                          named 839F8 83A18 83A34    also 729DC 83AB8 83B6C                  pointer at 980F4
+          A4FA rear_rise_volt_zone                          named 839F8 83A18 83A34    also 729DC 83AB8 83B6C                  pointer at 980F8
+          A4FB rear_rise_over_quarter_volt                  named 839F8 83A18 83A34    also 729DC 83AB8 83B6C                  pointer at 980FC
+          A4FC rear_rise_run_state_last                     named 839F8 83A18 83A34    also 729DC 83AB8 83C70                  pointer at 9811C
+          A4FD rear_rise_zone_last                          named 839F8 83A18 83A34    also 729DC 83AB8 83C70                  pointer at 98120
+          A4FE rear_rise_still_to_test                      named 83AC6 84028          also -                                  pointer at 980DC
+          A502 rear_rise_not_masked                         named 83ADC                also 83AC6                              pointer at 980E0
+          A503 rear_rise_front_state                        named 83ADC                also 83AC6                              pointer at 980D8
+          3078 p2097_passed_as_stored                       named 8C374 8C3BC          also -                                  pointer at 98238
+          307A p2096_passed_as_stored                       named 8C374 8C3A8          also -                                  pointer at 98218
+          3088 tumble_valve_1_tested_drives                 named 8DD8C                also 5ADF4 72DD4 8DE70 8DE90 8E020      pointer at 9827C
+          308C tumble_valve_1_standard_drives               named 8DD8C                also 5ADF4 72DD4 8DE70 8DE90 8E020      pointer at 98280
+          3090 tumble_valve_1_tested_share                  named 8DD8C                also 8DE70 8E13C                        pointer at 98284
+          3094 tumble_valve_2_tested_drives                 named 8DD8C                also 5ADF4 72DD4 8DE70 8DE90 8E020      pointer at 98288
+          3098 tumble_valve_2_standard_drives               named 8DD8C                also 5ADF4 72DD4 8DE70 8DE90 8E020      pointer at 9828C
+          309C tumble_valve_2_tested_share                  named 8DD8C                also 8DE70 8E13C                        pointer at 98290
+          30DC cam_1_test_drives_done                       named 90574                also 5ADF4 72DD4 90942 90962 90E8A      pointer at 98314
+          30E0 cam_1_test_drives                            named 90574                also 5ADF4 72DD4 90942 90962 90E8A      pointer at 98318
+          30F4 cam_1_follow_behind_limit                    named 90574 9083C 91156    also 72CE0 906B2 90AFC                  pointer at 9832C
+          30FC cam_1_follow_ahead_limit                     named 90574 9083C 91156    also 72CE0 906B2 90AFC                  pointer at 98330
+          3104 cam_1_follow_behind_not_done                 named 90574 9083C 91156    also 72CE0 906B2 90AFC                  pointer at 98334
+          3108 cam_1_follow_ahead_not_done                  named 90574 9083C 91156    also 72CE0 906B2 90AFC                  pointer at 98338
+          310C cam_2_test_drives_done                       named 90574                also 5ADF4 72DD4 90942 90962 90E8A      pointer at 98374
+          3110 cam_2_test_drives                            named 90574                also 5ADF4 72DD4 90942 90962 90E8A      pointer at 98378
+          3124 cam_2_follow_behind_limit                    named 90574 9083C 91156    also 72CE0 906B2 90AFC                  pointer at 9838C
+          312C cam_2_follow_ahead_limit                     named 90574 9083C 91156    also 72CE0 906B2 90AFC                  pointer at 98390
+          3134 cam_2_follow_behind_not_done                 named 90574 9083C 91156    also 72CE0 906B2 90AFC                  pointer at 98394
+          3138 cam_2_follow_ahead_not_done                  named 90574 9083C 91156    also 72CE0 906B2 90AFC                  pointer at 98398
+          A504 rear_cut_lowest_volts                        named 843AC                also 84438 8477C                        pointer at 981D4
+          A51C rear_cut_volts                               named 84438                also -                                  pointer at 981C0
+          A520 rear_cut_still_to_test                       named 8447A                also 84438                              pointer at 981AC
+          A521 rear_cut_not_masked                          named 8447A                also 84438                              pointer at 981B8
+          A522 rear_cut_front_state                         named 8447A                also 84438                              pointer at 981BC
+          A523 rear_cut_fell_low                            named 843BE                also 729DC 84438 846BE                  pointer at 981D0
+          A530 rear_lean_test_volts                         named 84AB2                also -                                  pointer at 981FC
+          A534 rear_lean_still_to_test                      named 84AC2                also 84AB2                              pointer at 981EC
+          A535 rear_lean_not_masked                         named 84AC2                also 84AB2                              pointer at 981F8
+          A536 rear_lean_front_state                        named 84AC2                also 84AB2                              pointer at 98200
+          A821 p2096_times_reached                          named 8C326                also 8C922                              pointer at 98214
+          A824 p2097_failed_earlier                         named 8C326                also 8C3F4 8C4B2                        pointer at 98274
+          A825 p2096_failed_earlier                         named 8C326                also 8C3F4                              pointer at 98278
+          A828 rear_trim_centre_checked                     named 8C3F4                also -                                  pointer at 98260
+          A82C rear_trim_codes_ready_passes                 named 8C326                also 8C3F4 8C442                        pointer at 98268
+          A82D p2097_passes                                 named 8C326                also 8C3F4 8C578                        pointer at 9823C
+          A82E p2096_passes                                 named 8C326                also 8C3F4 8C84C                        pointer at 9821C
+          A82F p2097_good_passes                            named 8C326                also 8C3F4 8C64E                        pointer at 98240
+          A830 p2096_good_passes                            named 8C326                also 8C3F4 8C922                        pointer at 98220
+          A831 p2097_good_same_state_passes                 named 8C326                also 8C3F4 8C64E                        pointer at 98244
+          A832 p2096_good_same_state_passes                 named 8C326                also 8C3F4 8C922                        pointer at 98224
+          A833 p2097_passes_failed_before                   named 8C326                also 8C3F4 8C578                        pointer at 98248
+          A834 p2096_passes_failed_before                   named 8C326                also 8C3F4 8C84C                        pointer at 98228
+          A835 p2097_good_passes_failed_before              named 8C326                also 8C3F4 8C64E                        pointer at 9824C
+          A836 p2096_good_passes_failed_before              named 8C326                also 8C3F4 8C922                        pointer at 9822C
+          A837 p2097_good_same_state_passes_failed_before   named 8C326                also 8C3F4 8C64E                        pointer at 98250
+          A838 p2096_good_same_state_passes_failed_before   named 8C326                also 8C3F4 8C922                        pointer at 98230
+          A839 rear_trim_codes_learn_allowed                named 8C3F4                also -                                  pointer at 98264
+          ABE9 cam0_missing_running                         named 900AA 90334          also -                                  pointer at 982B8
+          ABEA cam0_good_running                            named 900AA 90334          also -                                  pointer at 982BC
+          ABEB cam0_missing_cranking                        named 900AA 90334          also -                                  pointer at 982C0
+          ABEC cam0_good_cranking                           named 900AA 90334          also -                                  pointer at 982C4
+          ABF0 cam1_missing_running                         named 900AA 90334          also 900B4 900D2                        pointer at 982E0
+          ABF1 cam1_good_running                            named 900AA 90334          also 900B4 900D2                        pointer at 982E4
+          ABF2 cam1_missing_cranking                        named 900AA 90334          also -                                  pointer at 982E8
+          ABF3 cam1_good_cranking                           named 900AA 90334          also -                                  pointer at 982EC
+          ABF7 cam0_pulses_last_running                     named 90090                also 900B4 900D2                        pointer at 982A4
+          ABF8 cam1_pulses_last_running                     named 90090                also 900B4 900D2                        pointer at 982CC
+          ABF9 cam0_pulses_last_cranking                    named 90090                also 900AA 9021A 90272                  pointer at 982A8
+          ABFA cam1_pulses_last_cranking                    named 90090                also 900AA 9021A                        pointer at 982D0
+          AC10 cam_track_ch0_upper_limit                    named 90E2A                also 90930 90AFC                        pointer at 9830C
+          AC14 cam_track_ch0_lower_limit                    named 90E2A                also 90930 90AFC                        pointer at 98310
+          AC2C cam_track_ch1_upper_limit                    named 90E2A                also 90930 90AFC                        pointer at 9836C
+          AC30 cam_track_ch1_lower_limit                    named 90E2A                also 90930 90AFC                        pointer at 98370
+          AC48 cam_track_ch0_target_last                    named 9068A 906B2          also 90930 9111A                        pointer at 9831C
+          AC58 cam_track_ch1_target_last                    named 9068A 906B2          also 90930 9111A                        pointer at 9837C
+          AD30 wake_chip_step_seconds                       named 971A6                also -                                  pointer at 97504
+          AD38 p2610_long_test_again                        named 96B64                also -                                  pointer at 973A0
+          AF53 permanent_codes_updated                      named A1200                also -                                  pointer at 99B28
+          AFEC obd_frozen_code_1                            named 98E24                also 98C54                              pointer at 98E64
+          AFFC obd_cleared_while_977C                       named 98FE4                also -                                  pointer at 99120
+          B01A no_other_unit_heard                          named 983E4                also -                                  pointer at 98458
+          B020 obd_list_mask_byte                           named 9852A                also -                                  pointer at 986F0
+          B030 obd_answer_id                                named 98832                also 98B4E 98DA8 990B6 9922E 9973E      pointer at 9892C
+          B038 obd_answer_data                              named 98832                also 98B4E 98DA8 990B6 9922E 9973E      pointer at 98930
+          B040 obd_refused_service                          named 9884E                also 98B4E 98DA8 9922E 9973E 99984      pointer at 98938
+          B048 network_note_1_first                         named 98940                also 9CACC                              pointer at 9898C
+          B04A network_note_2                               named 9894A                also 9CAD2                              pointer at 98990
+          B04B obd_request_channel                          named 9895A                also 9CADE 9D984 9D9FA 9DAE8 9DB0A      pointer at 98998
+          B04D network_note_3_first                         named 98950                also 9CAD8 9D236 9D294 9D406 9DB2C      pointer at 98994
+          B04F network_note_4_first                         named 98982                also 9CAE4                              pointer at 989A0
+          B074 obd_length_stored_codes                      named 98E68                also -                                  pointer at 98F0C
+          B1FC obd_stored_codes_sent                        named 98E68                also -                                  pointer at 98F14
+          B20C obd_test_group_index                         named 991C4                also -                                  pointer at 99290
+          B230 obd_length_pending_codes                     named 994D8                also -                                  pointer at 99574
+          B290 obd_length_forced_test                       named 99630 996BA          also -                                  pointer at 997A8
+          B298 obd_length_vehicle_info                      named 997D0 9985A 998AA    also A9914                              pointer at 999D0
+          B2CC obd_length_permanent_codes                   named 999FC                also -                                  pointer at 99AA0
+          B2D8 obd_length_session                           named 99B3C                also -                                  pointer at 99E34
+          B2F0 obd_length_code_storing_off                  named 9A2E4                also -                                  pointer at 9A39C
+          B2F4 obd_length_logger                            named 9A3AC                also -                                  pointer at 9A4DC
+          B3F3 logger_answer_first_byte                     named 9A3AC                also -                                  pointer at 9A4F0
+          B448 obd_length_fixed_bytes                       named 9A500                also -                                  pointer at 9A594
+          B44C obd_length_write_by_number                   named 9A628                also -                                  pointer at 9A74C
+          B450 diag_mode_byte                               named 98482 9CA10          also -                                  pointer at 986E8
+          B2E8 obd_length_bus_silence                       named 9A004                also -                                  pointer at 9A15C
+          B2EC bus_silence_passes                           named 9A004 9A0E6 9A106    also 18302                              pointer at 9A184
+        other lists that leave out a store at a known address: 0
+    W3  comments that only make sense next to the cell before them ("The same for ...", "1 = it did"): 157
+          5BE8 ac_recent_brake_count_b_5BE8             u8: The same for [5BE0] and 156 passes. Here 1 only for the first 156 passes after power-on. Written by 0x0124
+          5BF8 passes_since_brake_press_b               u16: The same for count [5BE0]. Written by 0x011EAA, 0x012472. (item 835)
+          5C78 tumble_motor_2_input_a_5C78              u8: The same for valve motor 2, toward P2012. Written by 0x013330. (item 801)
+          5C7A tumble_motor_2_input_b_5C7A              u8: The same for valve motor 2, toward P2011. Written by 0x013330. (item 801)
+          5C8F tumble_motor_2_low_at_sample_5C8F        u8: The same for bit 5. Written by 0x0133CE, 0x013422. (item 801)
+          5CD4 wg_second_ceiling_air_factor             f32: The same for the second ceiling, which is switched off. Written by 0x013D58. (item 835)
+          5DC4 shift_hint_on_rpm                        f32: The same, falling at most 1 rpm a pass while the hint is on. Written by 0x015820. (item 835)
+          5E04 engine_torque_noncruise_iam_0            f32: The same for IAM 0. Written by 0x014EF0. (item 835)
+          5E0C engine_torque_blend_iam_0                f32: The same for IAM 0. Written by 0x014EF0. (item 835)
+          5F18 rx620_start_bit_count                    u8: The same in frame 0x620. 2 set [5F06]. Written by 0x016FAA, 0x017758, 0x017798. (item 821)
+          6116 cruise_half_b_passes_left                u16: The same for the second half. Written by 0x01912E. (item 836)
+          611C target_steady_passes_b                   u16: Same count as [611A]. Written by 0x01912E. (item 807)

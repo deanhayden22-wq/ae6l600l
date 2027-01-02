@@ -1,0 +1,87 @@
+; SPECIAL TEST FILE, for one parked log.  To use it, copy it to the card under the name logcfg.txt, and put the normal one
+; back afterwards.  It settles which button is CANCEL for valet mode (docs/plans/valet-limiter.md, item V2).
+;
+; Parked, handbrake on, neutral, engine idling.  Hold each of these for 3 seconds, in this order, with 3 seconds between:
+;   1. SET    2. RESUME    3. CANCEL    4. cruise main (then press it again to turn it off)    5. clutch    6. brake
+; Then hold CANCEL once more for 6 seconds.  Switch off.
+;
+; The flag names are what the code suggests, not proven.  CancelFlag should be 1 for presses 3 and 7 and at no other time.
+
+type = ssmcan
+
+paramname = RPM
+paramid = 0x00000E
+databits = 16
+scalingrpn = x,4,/
+
+paramname = MPH
+paramid = 0x000010
+scalingrpn = x,0.621371192,*
+
+paramname = Stalk
+paramid = 0xFF405A
+databits = 16
+scalingrpn = x
+
+paramname = StalkCode
+paramid = 0xFF4484
+databits = 16
+scalingrpn = x
+
+paramname = Port447C
+paramid = 0xFF447C
+databits = 16
+scalingrpn = x
+
+paramname = SetFlag
+paramid = 0xFF5FC2
+scalingrpn = x
+
+paramname = ResumeFlag
+paramid = 0xFF5FC3
+scalingrpn = x
+
+paramname = CancelFlag
+paramid = 0xFF5FD5
+scalingrpn = x
+
+paramname = OtherFlag
+paramid = 0xFF5FD6
+scalingrpn = x
+
+paramname = MainFlag
+paramid = 0xFF5FC1
+scalingrpn = x
+
+paramname = BrakeFlag
+paramid = 0xFF5FC4
+scalingrpn = x
+
+paramname = Clutch
+paramid = 0xFF65D0
+scalingrpn = x
+
+paramname = Neutral
+paramid = 0xFF65C0
+scalingrpn = x
+
+;-------------------------TRIGGER-------------------------;
+; Triggers allow us to start/stop and resume logging to   ;
+; a file.  A default configuration has been setup for     ;
+; you to start with.  This will start logging when the    ;
+; engine starts (RPM > 0).                                ;
+;                                                         ;
+; A second configuration is also available.  It will log  ;
+; when you press the defogger switch and will stop the    ;
+; log when you turn the defogger off.  In order to use    ;
+; that configuration, remove the ";" at the beginning of  ;
+; the "Defogger Switch" lines and add a ";" to the others ;
+;---------------------------------------------------------;
+
+; Start log when RPM > 0
+conditionrpn = RPM,0,>	
+action = start
+
+; Stop log when RPM = 0
+conditionrpn = RPM,0,==
+action = stop

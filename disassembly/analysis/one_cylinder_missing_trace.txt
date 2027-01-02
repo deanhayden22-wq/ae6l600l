@@ -1,0 +1,93 @@
+====================================================================================================================
+ONE CYLINDER WITHOUT FUEL OR SPARK
+====================================================================================================================
+Date           : 2027-01-02 (Batch 72 row 530, corrections item 725)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/one_cylinder_missing.py (8 runs, engine model of item 287; a list, no pass/fail checks)
+Builds on      : items 322, 325, 328, 538
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 530): how do sensor, trims and boost answer, and does the program cut that cylinder?
+
+SHORT ANSWER: the program makes the other three cylinders richer: AFC goes to its +25 % limit in 1 to 5 s and AFL learns up to +22 % in 2 minutes. At full pedal that learned fuel makes the three good cylinders very rich. Boost, timing and the dead cylinder's injector stay as they are.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+After 22 s of normal running the front sensor sees the air of four cylinders with the fuel of three. Two minutes at four airflows, then full pedal at 4500 rpm and load 2.4.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+    idle air, 850 rpm, all four: codes said ['P0032', 'P0038', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122'], learned [0.0, 0.0, 0.0, 0.0] %
+       then full pedal 4500 rpm load 2.4: AFC +0.0 AFL +0.0 %, lambda in the good cylinders 0.791, fuel factor 1.273, channels cut 0, timing 15.5, boost target 3.9 psi
+
+    idle air, 850 rpm, one cylinder missing: codes said ['P0032', 'P0038', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122'], learned [21.6, 0.0, 0.0, 0.0] %
+       after   1 s: AFC +20.1 AFL +0.0 %, sensor lambda 1.297, in the good cylinders 0.973, closed loop 1, channels cut 0
+       after   5 s: AFC +25.0 AFL +0.4 %, sensor lambda 1.046, in the good cylinders 0.785, closed loop 1, channels cut 0
+       after  15 s: AFC +25.0 AFL +2.3 %, sensor lambda 1.031, in the good cylinders 0.773, closed loop 1, channels cut 0
+       after  30 s: AFC +25.0 AFL +5.0 %, sensor lambda 1.009, in the good cylinders 0.757, closed loop 1, channels cut 0
+       after  60 s: AFC +24.4 AFL +10.5 %, sensor lambda 0.971, in the good cylinders 0.728, closed loop 1, channels cut 0
+       after 120 s: AFC +13.3 AFL +21.6 %, sensor lambda 0.971, in the good cylinders 0.728, closed loop 1, channels cut 0
+       then full pedal 4500 rpm load 2.4: AFC +0.0 AFL +4.9 %, lambda in the good cylinders 0.753, fuel factor 1.273, channels cut 0, timing 15.5, boost target 3.9 psi
+
+    cruise 10 g/s, 2000 rpm, all four: codes said ['P0032', 'P0038', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122'], learned [0.0, 0.0, 0.0, 0.0] %
+       then full pedal 4500 rpm load 2.4: AFC +0.0 AFL +0.0 %, lambda in the good cylinders 0.812, fuel factor 1.273, channels cut 0, timing 15.5, boost target 3.9 psi
+
+    cruise 10 g/s, 2000 rpm, one cylinder missing: codes said ['P0032', 'P0038', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122'], learned [0.0, 21.9, 0.0, 0.0] %
+       after   1 s: AFC +24.1 AFL +0.0 %, sensor lambda 1.072, in the good cylinders 0.798, closed loop 1, channels cut 0
+       after   5 s: AFC +25.0 AFL +0.7 %, sensor lambda 1.024, in the good cylinders 0.768, closed loop 1, channels cut 0
+       after  15 s: AFC +25.0 AFL +2.6 %, sensor lambda 1.008, in the good cylinders 0.756, closed loop 1, channels cut 0
+       after  30 s: AFC +24.3 AFL +5.3 %, sensor lambda 0.989, in the good cylinders 0.742, closed loop 1, channels cut 0
+       after  60 s: AFC +18.8 AFL +10.8 %, sensor lambda 0.989, in the good cylinders 0.742, closed loop 1, channels cut 0
+       after 120 s: AFC +7.8 AFL +21.9 %, sensor lambda 0.989, in the good cylinders 0.742, closed loop 1, channels cut 0
+       then full pedal 4500 rpm load 2.4: AFC +0.0 AFL +5.0 %, lambda in the good cylinders 0.773, fuel factor 1.273, channels cut 0, timing 15.5, boost target 3.9 psi
+
+    cruise 28 g/s, 2800 rpm, all four: codes said ['P0032', 'P0038', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122'], learned [0.0, 0.0, 0.0, 0.0] %
+       then full pedal 4500 rpm load 2.4: AFC +0.0 AFL +0.0 %, lambda in the good cylinders 0.810, fuel factor 1.273, channels cut 0, timing 15.5, boost target 3.9 psi
+
+    cruise 28 g/s, 2800 rpm, one cylinder missing: codes said ['P0032', 'P0038', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122'], learned [0.0, 0.0, 22.0, 0.0] %
+       after   1 s: AFC +25.0 AFL +0.1 %, sensor lambda 1.017, in the good cylinders 0.762, closed loop 1, channels cut 0
+       after   5 s: AFC +25.0 AFL +0.8 %, sensor lambda 1.010, in the good cylinders 0.757, closed loop 1, channels cut 0
+       after  15 s: AFC +25.0 AFL +2.7 %, sensor lambda 0.993, in the good cylinders 0.745, closed loop 1, channels cut 0
+       after  30 s: AFC +22.9 AFL +5.4 %, sensor lambda 0.986, in the good cylinders 0.740, closed loop 1, channels cut 0
+       after  60 s: AFC +17.4 AFL +10.9 %, sensor lambda 0.986, in the good cylinders 0.740, closed loop 1, channels cut 0
+       after 120 s: AFC +6.4 AFL +22.0 %, sensor lambda 0.986, in the good cylinders 0.740, closed loop 1, channels cut 0
+       then full pedal 4500 rpm load 2.4: AFC +0.0 AFL +5.0 %, lambda in the good cylinders 0.770, fuel factor 1.273, channels cut 0, timing 15.5, boost target 3.9 psi
+
+    cruise 43 g/s, 4000 rpm, all four: codes said ['P0032', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122'], learned [0.0, 0.0, 0.0, 0.0] %
+       then full pedal 4500 rpm load 2.4: AFC +0.0 AFL +0.0 %, lambda in the good cylinders 0.811, fuel factor 1.273, channels cut 0, timing 15.5, boost target 3.9 psi
+
+    cruise 43 g/s, 4000 rpm, one cylinder missing: codes said ['P0032', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122'], learned [0.0, 0.0, 0.0, 21.9] %
+       after   1 s: AFC +25.0 AFL +0.1 %, sensor lambda 1.051, in the good cylinders 0.788, closed loop 1, channels cut 0
+       after   5 s: AFC +25.0 AFL +0.8 %, sensor lambda 1.045, in the good cylinders 0.783, closed loop 1, channels cut 0
+       after  15 s: AFC +25.0 AFL +2.6 %, sensor lambda 1.030, in the good cylinders 0.773, closed loop 1, channels cut 0
+       after  30 s: AFC +25.0 AFL +5.4 %, sensor lambda 1.009, in the good cylinders 0.757, closed loop 1, channels cut 0
+       after  60 s: AFC +22.8 AFL +10.9 %, sensor lambda 0.984, in the good cylinders 0.738, closed loop 1, channels cut 0
+       after 120 s: AFC +11.8 AFL +21.9 %, sensor lambda 0.985, in the good cylinders 0.739, closed loop 1, channels cut 0
+       then full pedal 4500 rpm load 2.4: AFC +0.0 AFL +21.9 %, lambda in the good cylinders 0.665, fuel factor 1.273, channels cut 0, timing 15.5, boost target 3.9 psi
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, AFC: +20 to +25 % after 1 s, at the +25 % limit within 5 s. AFL: about +5 % after 30 s, +11 % after 60 s, +22 % after 120 s, in the cell of that airflow only.
+- OBSERVED: lambda in the good cylinders 0.73 to 0.74 after two minutes, at idle and in cruise.
+- OBSERVED, full pedal after learning at 43 g/s: AFL +21.9 %, lambda 0.665 in the good cylinders against 0.811 with all four. After learning at less airflow: 0.75 to 0.77 three seconds into the pull.
+- OBSERVED: no injector is cut, and timing and boost target are the same.
+- FROM ITEM 322: one dead cylinder is 25 % of all firings. That is at or above the highest limit, so the misfire code comes after one to three windows of 200 turns. From item 328: P0171 after about 50 s over its limit.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The codes were not seen in this run. The setup does not feed the cam signals and the crank times of each cylinder, and its own codes block other tests.
+- With a dead coil the sensor also meets unburnt fuel. What it reads then is not known.
+- Unburnt fuel or air in a hot exhaust harms the converter; the program does not act against it (item 325).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

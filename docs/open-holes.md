@@ -299,6 +299,9 @@ monitor, 8 already-identified knock tables, 3 CL-fuelling siblings, 1 artefact.
 in [`undefined-tables.md`](undefined-tables.md): 635 table and region pairs, 307 flat, 328 with content. Tool: `scripts/trace/table_probe.py`.
 Not listed: tables read only by the trouble code tests (`0x070000` up).
 
+**Update 2027-01-01 (items 636, 637, 644 to 659):** every undefined table (823 tried) and single number (2517) was changed in the whole running program, steady, cold, hot, in a press, a pull, a lift, a start and with a
+sensor lost. Those that act are known and described; none is a missing lever for power. What is left of this hole is names, not levers.
+
 ### Rules for this programme
 
 * **Do not name a table from its subsystem hint.** The hint comes from RAM
@@ -380,6 +383,7 @@ They are **not one family** — each needs its own evidence. Three rough groups:
    flag-reader names were accurate; the hand-written "helper" names
    (`float_load_from_desc`, `float_store_to_ram`, `sensor_scale_helper`,
    `dwell_calculator`, `fuel_desc_reader`) were wrong. All five retired.
+   *(Item 138 later: the P-numbers in those flag-reader names are wrong, 32 of 32; only "reads a flag" held.)*
    **Judge a label by whether the bytes support it, not by how it was produced.**
 
 ### Rules
@@ -514,7 +518,7 @@ transport ring header at `0xFFFFB454`.** Stock could not pass `0xFFFFB447`.
 **What happens after the overwrite (item 386, 2026-12-30):** from 24 four-byte or 47
 two-byte items the scan-tool services stop answering until the next key cycle; with 25
 four-byte items one stray byte goes to an address set by the logged value, which can be
-a chip register. Safe limits: 84 one-byte, 44 two-byte or 22 four-byte items.
+a chip register. Safe limits: 84 one-byte, 44 two-byte or 22 four-byte items. What that byte does is in item 1106: at worst one injector open for 0.24 s, or a restart.
 
 ---
 
@@ -700,7 +704,9 @@ A5 to A7, the never-read notes and the stale descriptions are still open.
 
 ---
 
-## 15. Is tip-in enrichment firing at all? (NEW 2026-11-29, corrections item 121)
+## 15. ~~Is tip-in enrichment firing at all?~~ — **CLOSED 2027-01-01: yes (corrections item 918)**
+
+Fast presses read 0.7 AFR richer than slow ones from the plate speed the rule gives; the May tunes with a higher start value do not show it. What follows is the history.
 
 No tip-in pulse is issued while byte `0xFFFF6254` != 0. Normally that byte is an "at idle
 position" flag that clears when the pedal is pressed. But while bytes `[62A8]`, `[62A9]` and the
@@ -737,8 +743,8 @@ lifts. So `[6254]` is 0 with the throttle open and this gate does not block tip-
 * **The FLKC grid is bucketed 7×5 = 35**, not an interpolated 6×4. Write and
   read each touch exactly one cell, so a mid-load event cannot smear into boost
   cells.
-* **8-14 FLKC movement was in-drive LEARNING**, not map traversal — 59 of 64
-  changes were in-cell.
+* **8-14 FLKC movement:** three learned knocks (falls of 1.00); the steps of −0.25 are the logged value
+  gliding to an old cell value (item 939, which corrects item 50).
 * **`0xFFFF6354` is coolant temperature**, `0xFFFF4130` is battery voltage,
   `0xFFFF3248` is the FLKC grid, `0xFFFF8298` is its cell index.
 * **`0xCC51C`/`0xCC530`** are a speed-limiter cut and an RPM guard, not tip-in

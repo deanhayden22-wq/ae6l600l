@@ -1,0 +1,58 @@
+====================================================================================================================
+EVERY TWO-BYTE CELL TRIED IN THE RUNNING PROGRAM
+====================================================================================================================
+Date           : 2027-01-02 (Batch 95 row 925, corrections item 1125)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : the 1,104 cells of working memory that some function loads or stores as 16 bits; each of the 892 that are loaded held at 0, 1, 200 more than now and 30000 for 0.4 s in four steady states (11,679 trials).
+Builds on      : items 1118, 1126, 115, 126, 223
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 925): item 1118 tried the one-byte cells.  Is there a counter or timer of two bytes that steers the engine and is not described?
+
+NO.  22 of the 892 act, in five groups:
+   SENSOR COUNTS  [4042] airflow, [4300] pressure, [412C] intake air (copy of input [4060]), [4148] coolant (copy of [405E]), [6242] throttle plate, [659C] [659E] sensor supply.
+      A supply count of 0 or a wrong plate count gives no injector pulse: the limp mode of a throttle fault.
+   FUEL CUT       [7C80] [7C92] [7CAA] the delay of the overrun cut, [7D08] [7D0A] the pattern of the torque cut, [7D80] and its copy [7E52] the four injector bits.
+      [7D08] and [7D0A] rest at 255 = no cut; any other value leaves out injectors.
+   TIMERS         [64F0] and [85D4] pedal released, [6250] first passes of a start, [67EC] passes since the start, [90B2] [90B4] entry to the Cruise maps.
+   BOOST FAULTS   [A87C] [A87E] the two counters of the duty monitor (items 126, 141).
+
+LABELS.  [412C], [4148], [6242], [659C], [659E] and [7D0A] said only who writes them; completed.
+
+NOT COVERED
+   A counter that needs longer than 0.4 s to act, one that acts only in a start, and the self-test counters, which end in a code.  Cells read through a computed address are missing from the list.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/every_flag_byte.py)
+====================================================================================================================
+    1104 cells are loaded or stored as 2 byte; 892 of them are loaded somewhere
+    cruise       2919 trials, 25 change something (13 cells)
+    full pedal   2920 trials, 30 change something (15 cells)
+    idle         2918 trials, 26 change something (12 cells)
+    closed pedal 2922 trials, 20 change something (12 cells)
+      4042      maf_sensor_counts                      cruise 22938>0/22938>1/22938>30000: load, pulse us ; full pedal 43254>30000/43254>0/43254>1: load, pulse us, timing ; idle 18350>0/18350>1/18350>30000: load, pulse us, timing ; closed pedal 17039>30000: load, pulse us
+      412C      intake_air_sensor_counts               full pedal 41984>0/41984>1/41984>30000: timing ; idle 41984>0/41984>1: timing
+      4148      coolant_sensor_counts                  cruise 12288>1/12288>0: cam target, timing ; full pedal 12288>0/12288>1: cam target, timing ; idle 12288>1/12288>30000/12288>0: mixture factor, timing ; closed pedal 12288>1/12288>0: timing
+      4300      manifold_pressure_count                cruise 25847>30000: mixture factor, pulse us ; full pedal 48789>30000: pulse us ; idle 16926>30000/16926>0/16926>1: mixture factor, plate, pulse us ; closed pedal 15651>30000: mixture factor, pulse us
+      6242 NEW  throttle_plate_counts                  cruise 2048>30000: pulse us ; full pedal 2048>30000: pulse us
+      6250      tipin_g3_gate_6254_work_6250           full pedal 0>200/0>30000: timing
+      64F0      pedal_released_passes                  closed pedal 753>0/753>1: pulse us
+      659C NEW  sensor_supply_counts                   cruise 32768>0/32768>1: pulse us ; full pedal 32768>0/32768>1: pulse us
+      659E NEW  sensor_supply_counts_raw               cruise 32768>0/32768>1: pulse us ; full pedal 32768>0/32768>1: pulse us
+      67EC      passes_since_crank_67EC                cruise 750>0/750>1: cam target, mixture factor, pulse us ; full pedal 750>0/750>1: cam target, mixture factor, pulse us ; idle 750>0/750>1: timing ; closed pedal 750>0/750>1: pulse us
+      7C80      ladder_alt_base_7C80                   closed pedal 0>200/0>30000: pulse us
+      7C8C NEW  ladder_base_count_7C8C                 closed pedal 44>244/44>30000: pulse us
+      7C92      overrun_dwell_threshold_1              closed pedal 44>244: pulse us
+      7CAA      overrun_cut_count                      closed pedal 1>0: pulse us
+      7D08 NEW  torque_cut_pattern_7D08                cruise 255>0/255>1/255>30000: pulse us ; full pedal 255>1/255>30000/255>0: pulse us ; idle 255>0/255>1/255>30000: pulse us
+      7D0A      torque_cut_pattern_next_7D0A           cruise 255>30000/255>0/255>1: pulse us ; full pedal 255>0/255>1/255>30000: pulse us ; idle 255>0/255>1/255>30000: pulse us
+      7D80      channel_suppress_mask                  cruise 0>1: pulse us ; full pedal 0>1: pulse us ; idle 0>1: pulse us ; closed pedal 0>200/0>30000: pulse us
+      7E52 NEW  sched_saved_mask                       cruise 0>1: pulse us ; full pedal 0>1: pulse us ; idle 0>1: pulse us ; closed pedal 0>200/0>30000: pulse us
+      85D4 NEW  accel_released_count_85D4              idle 753>0/753>1: mixture factor, pulse us, timing ; closed pedal 753>0/753>1: cam target, duty, mixture factor, timing
+      90B2 NEW  cruise_dwell_90B2                      idle 65535>0/65535>1: mixture factor
+      90B4 NEW  cruise_lockout_90B4                    idle 65535>0: mixture factor
+      A87C      wgmon_low_count                        cruise 0>200/0>30000: duty ; full pedal 0>200/0>30000: duty
+      A87E      wgmon_high_count                       cruise 0>200/0>30000: duty ; full pedal 0>200/0>30000: duty

@@ -1,0 +1,215 @@
+====================================================================================================================
+WHICH TUNE WAS IN THE CAR FOR EACH LOG
+====================================================================================================================
+Date           : 2027-01-01 (Batch 80 row 723, corrections item 923)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : For each log and each of 23 files in rom/ (22 tunes and "13 20g Base rev 25 e garn.hex") three numbers: middle difference between logged MAF and the airflow curve at the logged volts, between logged torque request and the pedal map, and the mean timing difference from the full timing sum of item 904. Only rows where the inputs stand still. A tune is possible when each number is within a fixed margin of the best tune (0.15 %, 0.6 torque, 0.15 degrees). The margins were set by hand on these logs.
+Builds on      : second_read_timing_trace.txt, second_read_torque_trace.txt, items 901, 904, 911
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 723): can the log itself say which tune was in the car, and are the folder names right?
+
+YES, TO WITHIN A SMALL GROUP OF TUNES, AND THE FOLDER NAMES FIT.
+  1. 109 logs in folders with a tune name have enough steady rows. The named tune is possible in 108.
+     The other, 5-11 20.11/log0003, fits no tune on all three: its airflow fits 20.8 best, pedal and timing 20.10 and 20.11. The curves of 20.8 and 20.11 are close, so this is a near miss.
+  2. GROUPS THAT CAN BE TOLD APART: 20.8 | 20.9 | 20.10, 20.11 | 20.12 | 20.13 to 20.15 | 20.16 to 20.17a | 20.18, 20.18a | 20.19 and later. Inside 20.19 to 20.19g mostly NOT: these differ
+     in cells that steady driving hardly uses. Which letter was flashed still rests on the folder name.
+  3. CONTROL: a tune from another group passes in 8 of 654 tries, all but one or two steps next to the right one.
+  4. 3-30 AND 4-1 ARE NOT STOCK. Airflow, pedal and timing are those of 20.8, and not those of stock or of the garn base file in rom/. 4-11 and 4-12 (20.7 by the list) fit 20.8 too. There is no 20.7
+     file in rom/, so 20.7 and 20.8 cannot be told apart. 3-21 fits no file: pedal and timing are those of 20.8, the airflow curve is another one (2.6 % off at best).
+
+WHAT TO CHANGE: logs/Older/rom_rev_map.csv says stock for 3-21, 3-30 and 4-1, the newer logs/rom_rev_map.csv says garn_base. Neither file fits. Not edited here: the logs folder is read only
+for this job. Suggested: "20.7 or 20.8 tables" for 3-30 and 4-1, "like 20.8, other airflow curve" for 3-21.
+
+OBSERVED: logs against the bins. INFERRED: the tune names, from three tables only.
+NOT CHECKED: tables outside these three.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/which_tune_per_log.py)
+====================================================================================================================
+       11-20 20.19c/log0001.csv             air 1.44 % pedal 1.10 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       11-20 20.19c/log0002.csv             air 1.11 % pedal 1.11 timing 0.16: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e
+       11-24 20.19e/log0001.csv             air 1.24 % pedal 0.84 timing 0.14: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       11-24 20.19e/log0002.csv             air 1.24 % pedal 0.84 timing 0.11: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       11-24 20.19e/log0003.csv             air 0.73 % pedal 0.88 timing 0.13: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e
+       11-24 20.19e/log0004.csv             air 0.94 % pedal 1.03 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       11-24 20.19e/log0005.csv             air 1.56 % pedal 0.93 timing 0.14: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e
+       11-28 20.19e/log0001.csv             air 0.86 % pedal 0.90 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       11-28 20.19e/log0002.csv             air 0.83 % pedal 0.97 timing 0.14: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       11-28 20.19e/log0003.csv             air 0.72 % pedal - timing -: 20.18 20.18a 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       11-28 20.19e/log0004.csv             air 0.89 % pedal 0.99 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       11-28 20.19e/log0005.csv             air 0.90 % pedal - timing -: 20.19c 20.19d 20.19e 20.19f 20.19g
+       11-28 20.19e/log0006.csv             air 1.52 % pedal 1.00 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e
+       11-28 20.19e/log0007.csv             air 0.72 % pedal - timing -: 20.18 20.18a 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       12-31 20.19f/log0001.csv             air 0.62 % pedal - timing -: 20.18 20.18a 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       12-31 20.19f/log0002.csv             air 1.19 % pedal 1.12 timing 0.16: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       12-31 20.19f/log0003.csv             air 1.73 % pedal - timing -: 20.18 20.18a 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       12-31 20.19f/log0004.csv             air 1.63 % pedal 1.11 timing 0.15: 20.19 20.19a 20.19f 20.19g
+       12-9 20.19e/log0001.csv              air 1.30 % pedal 1.16 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e
+       12-9 20.19e/log0002.csv              air 1.21 % pedal 1.24 timing 0.16: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       12-9 20.19e/log0004.csv              air 1.25 % pedal 1.09 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       12-9 20.19e/log0005.csv              air 1.01 % pedal 1.32 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e
+       12-9 20.19e/log0006.csv              air 0.72 % pedal 1.07 timing 0.14: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       12-9 20.19e/log0007.csv              air 0.64 % pedal 0.91 timing 0.17: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       12-9 20.19e/log0008.csv              air 0.91 % pedal 1.06 timing 0.17: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       12-9 20.19e/log0009.csv              air 0.73 % pedal 0.97 timing 0.19: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       12-9 20.19e/log0010.csv              air 0.70 % pedal 1.07 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       12-9 20.19e/log0011.csv              air 0.67 % pedal 0.98 timing 0.18: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       20.11_combined.csv                   air 0.90 % pedal 1.08 timing 0.15: 20.10 20.11
+       5-10 20.11/log0003.csv               air 0.63 % pedal 1.30 timing 0.14: 20.10 20.11
+       5-11 20.11/log0001.csv               air 0.95 % pedal 1.08 timing 0.18: 20.10 20.11
+       5-11 20.11/log0002.csv               air 0.93 % pedal 1.11 timing 0.15: 20.10 20.11
+       5-11 20.11/log0003.csv               air 1.04 % pedal 0.90 timing 0.15: no bin fits all three; best by each: air 20.8 tiny wrex, pedal 20.10 tiny wrex, timing 20.10 tiny wrex
+       5-12 20.11/5-12.csv                  air 1.38 % pedal 0.98 timing 0.15: 20.10 20.11
+       5-17 20.12/log0002.csv               air 1.21 % pedal 1.19 timing 0.21: 20.12
+       5-17 20.12/log0003.csv               air 2.98 % pedal 0.82 timing 0.15: 20.12 20.13 20.14 20.15
+       5-17 20.12/log0004.csv               air 1.42 % pedal 0.82 timing 0.15: 20.12
+       5-17 20.12/log0005.csv               air 1.14 % pedal 1.06 timing 0.15: 20.12
+       5-17 20.12/log0006.csv               air 2.61 % pedal 0.98 timing 0.16: 20.12
+       5-17 20.12/log0007.csv               air 1.05 % pedal 1.21 timing 0.19: 20.12
+       5-2/5-2.csv                          air 1.12 % pedal 1.00 timing 0.15: 20.10 20.11
+       5-22 20.13/log0001.csv               air 1.20 % pedal 1.36 timing 0.16: 20.13 20.14 20.15
+       5-23 20.14/log0001.csv               air 1.72 % pedal 0.84 timing 0.13: 20.13 20.14 20.15
+       5-23 20.14/log0002.csv               air 1.92 % pedal 0.92 timing 0.14: 20.12 20.13 20.14 20.15
+       5-23 20.14/log0003.csv               air 1.13 % pedal 1.23 timing 0.17: 20.13 20.14 20.15
+       5-25 20.15/log0001.csv               air 1.03 % pedal 1.15 timing 0.21: 20.14 20.15
+       5-26 20.15/log0001.csv               air 0.84 % pedal 1.00 timing 0.17: 20.14 20.15
+       5-28 20.15/log0001.csv               air 1.12 % pedal 1.32 timing 0.18: 20.13 20.14 20.15
+       5-30 20.16/log0001.csv               air 1.90 % pedal 1.05 timing 0.15: 20.16 20.17 20.17a
+       5-8 20.11/5-8.csv                    air 1.35 % pedal 1.06 timing 0.15: 20.10 20.11
+       6-13 17a leak fix/log0001.csv        air 1.15 % pedal 1.12 timing 0.16: 20.16 20.17 20.17a
+       6-13 17a leak fix/log0002.csv        air 0.90 % pedal 1.20 timing 0.16: 20.16 20.17 20.17a
+       6-13 17a leak fix/log0003.csv        air 0.90 % pedal 0.95 timing 0.16: 20.16 20.17 20.17a
+       6-13 17a leak fix/log0004.csv        air 1.14 % pedal 1.02 timing 0.23: 20.16 20.17 20.17a
+       6-15/log0001.csv                     air 0.78 % pedal 0.99 timing 0.18: 20.16 20.17 20.17a
+       6-3 20.17/log0001.csv                air 1.50 % pedal 1.01 timing 0.17: 20.16 20.17 20.17a
+       6-5 20.17a/log0001.csv               air 0.98 % pedal 0.95 timing 0.15: 20.16 20.17 20.17a
+       7-12 20.18/log0001.csv               air 1.32 % pedal 1.13 timing 0.18: 20.18 20.18a
+       7-12 20.18/log0002.csv               air 1.12 % pedal 1.16 timing 0.17: 20.18 20.18a
+       7-12 20.18/log0003.csv               air 1.33 % pedal 1.07 timing 0.16: 20.18 20.18a
+       7-12 20.18/log0004.csv               air 1.35 % pedal 0.94 timing 0.17: 20.18 20.18a
+       7-12 20.18/log0005.csv               air 0.81 % pedal 1.16 timing 0.15: 20.18 20.18a
+       7-12 20.18/log0006.csv               air 1.36 % pedal - timing -: 20.18 20.18a 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       7-12 20.18/log0007.csv               air 1.36 % pedal 0.98 timing 0.17: 20.18 20.18a
+       7-12 20.18/log0008.csv               air 1.78 % pedal 1.04 timing 0.17: 20.18 20.18a
+       7-15 20.18a/log0001.csv              air 0.79 % pedal 1.14 timing -: 20.18 20.18a 20.19 20.19a 20.19b
+       7-15 20.18a/log0002.csv              air 1.02 % pedal 1.14 timing 0.14: 20.18 20.18a
+       7-15 20.18a/log0003.csv              air 0.64 % pedal 1.02 timing -: 20.18 20.18a 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       7-15 20.18a/log0004.csv              air 0.67 % pedal 1.21 timing 0.19: 20.18 20.18a
+       7-15 20.18a/log0005.csv              air 1.35 % pedal 0.94 timing 0.17: 20.18 20.18a
+       7-15 20.18a/log0006.csv              air 0.73 % pedal 0.95 timing 0.21: 20.18 20.18a
+       7-16 20.18a/log0001.csv              air 0.83 % pedal 1.11 timing 0.16: 20.18 20.18a
+       7-16 20.18a/log0002.csv              air 0.90 % pedal 1.00 timing 0.20: 20.18 20.18a
+       7-17 2 20.18a/log0001.csv            air 1.56 % pedal 1.07 timing 0.15: 20.18 20.18a
+       7-17 2 20.18a/log0002.csv            air 1.16 % pedal 1.23 timing 0.17: 20.18 20.18a
+       7-17 2 20.18a/log0003.csv            air 1.16 % pedal 1.18 timing 0.16: 20.18 20.18a
+       7-17 2 20.18a/log0004.csv            air 1.43 % pedal 1.15 timing 0.18: 20.18 20.18a
+       7-17 20.18a/log0001.csv              air 0.90 % pedal 1.12 timing 0.19: 20.18 20.18a
+       7-17 20.18a/log0002.csv              air 1.18 % pedal 1.11 timing 0.16: 20.18 20.18a
+       7-17 20.18a/log0003.csv              air 1.34 % pedal 1.11 timing 0.17: 20.18 20.18a
+       7-17 20.18a/log0004.csv              air 1.03 % pedal 1.11 timing 0.18: 20.18 20.18a
+       7-18 20.18a/log0005.csv              air 2.10 % pedal 1.00 timing 0.15: 20.18 20.18a
+       7-18 20.18a/log0006.csv              air 1.63 % pedal 1.01 timing 0.16: 20.18 20.18a
+       7-18 20.18a/log0007.csv              air 1.07 % pedal 1.23 timing 0.20: 20.18 20.18a
+       7-18 20.18a/log0008.csv              air 1.36 % pedal - timing 0.15: 20.18 20.18a
+       7-18 20.18a/log0009.csv              air 1.54 % pedal 0.94 timing 0.18: 20.18 20.18a
+       7-18 20.18a/log0010.csv              air 1.06 % pedal 1.20 timing 0.18: 20.18 20.18a
+       7-18 20.18a/log0011.csv              air 0.76 % pedal 1.24 timing 0.18: 20.18 20.18a
+       7-19 20.19/log0012.csv               air 0.90 % pedal 1.16 timing 0.11: 20.19 20.19a 20.19b
+       7-19 20.19/log0013.csv               air 1.24 % pedal - timing -: 20.18 20.18a 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       7-19 20.19/log0014.csv               air 1.06 % pedal 1.30 timing 0.17: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e
+       7-26 20.19b/log0001.csv              air 1.56 % pedal 0.94 timing 0.14: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       7-26 20.19b/log0002.csv              air 1.29 % pedal 1.15 timing 0.17: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       7-26 20.19b/log0003.csv              air 1.58 % pedal 0.89 timing 0.15: 20.19 20.19a 20.19b
+       7-29 20.19c/log0001.csv              air 1.00 % pedal 1.02 timing 0.13: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       7-29 20.19c/log0002.csv              air 0.63 % pedal - timing -: 20.18 20.18a 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       7-29 20.19c/log0003.csv              air 1.36 % pedal 1.13 timing 0.16: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e
+       8-14 weekend 20.19c/log0003.csv      air 0.70 % pedal 0.94 timing 0.13: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-14 weekend 20.19c/log0005.csv      air 0.98 % pedal 1.08 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e
+       8-14 weekend 20.19c/log0006.csv      air 1.02 % pedal 1.07 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e
+       8-14 weekend 20.19c/log0007.csv      air 1.48 % pedal 0.92 timing 0.17: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-14 weekend 20.19c/log0009.csv      air 1.43 % pedal 1.10 timing 0.16: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-14 weekend 20.19c/log0010.csv      air 1.79 % pedal 0.97 timing 0.15: 20.19 20.19a 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-14 weekend 20.19c/log0011.csv      air 1.39 % pedal 1.05 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e
+       8-2 20.19c/log0001.csv               air 1.40 % pedal 0.94 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-2 20.19c/log0002.csv               air 0.61 % pedal 1.23 timing -: 20.18 20.18a 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-2 20.19c/log0003.csv               air 1.36 % pedal 0.92 timing 0.13: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-2 20.19c/log0004.csv               air 1.73 % pedal 0.81 timing 0.17: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-2 20.19c/log0005.csv               air 1.49 % pedal 0.99 timing 0.14: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-2 20.19c/log0006.csv               air 1.14 % pedal 1.01 timing 0.15: 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-2 20.19c/log0007.csv               air 0.98 % pedal 1.15 timing 0.17: 20.19c 20.19d 20.19e
+       8-2 20.19c/log0008.csv               air 0.98 % pedal 0.96 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-2 20.19c/log0009.csv               air 1.24 % pedal 0.99 timing 0.14: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e
+       8-2 20.19c/log0010.csv               air 0.70 % pedal 0.87 timing -: 20.18 20.18a 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-22 20.19c/log0001.csv              air 0.98 % pedal 0.92 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-22 20.19c/log0002.csv              air 1.36 % pedal 0.96 timing 0.14: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-4 2 20.19c/log0001.csv             air 1.32 % pedal 0.99 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-4 2 20.19c/log0002.csv             air 1.31 % pedal 1.06 timing 0.16: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-4 20.19c/log0001.csv               air 0.98 % pedal 1.05 timing 0.16: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-4 20.19c/log0002.csv               air 0.66 % pedal 0.92 timing -: 20.18 20.18a 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-4 20.19c/log0003.csv               air 0.68 % pedal 1.27 timing -: 20.18 20.18a 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-4 20.19c/log0004.csv               air 0.91 % pedal 1.06 timing 0.14: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-4 20.19c/log0005.csv               air 1.56 % pedal 1.00 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-4 20.19c/log0006.csv               air 0.87 % pedal 0.96 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-8 20.19c/log0001.csv               air 1.14 % pedal 0.98 timing 0.14: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       8-8 20.19c/log0002.csv               air 1.16 % pedal 0.84 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       April/4-23/log0001.csv               air 0.95 % pedal 1.44 timing 0.18: 20.8
+       April/4-23/log0002.csv               air 0.87 % pedal 1.07 timing 0.22: 20.8
+       April/4-24/4-24 full.csv             air 1.15 % pedal 1.44 timing 0.17: 20.8
+       April/4-24/log0003.csv               air 0.90 % pedal 1.99 timing 0.12: 20.8
+       April/4-24/log0004.csv               air 0.92 % pedal 1.66 timing 0.19: 20.8
+       April/4-24/log0005.csv               air 0.92 % pedal 1.15 timing -: 20.8
+       April/4-24/log0006.csv               air 1.45 % pedal 1.49 timing 0.15: 20.8
+       April/4-25/4-25 full.csv             air 1.35 % pedal 1.21 timing 0.16: 20.9
+       April/4-27 20.10/4-27.csv            air 1.18 % pedal 0.99 timing 0.17: 20.10 20.11
+       April/4-27 20.10/log0001.csv         air 1.35 % pedal 1.11 timing 0.15: 20.10 20.11
+       April/4-27 20.10/log0002.csv         air 0.75 % pedal 0.94 timing 0.18: 20.10 20.11 20.12
+       April/4-27 20.10/log0003.csv         air 0.66 % pedal 0.99 timing 0.23: 20.10
+       Older/3-21.csv                       air 2.63 % pedal 1.27 timing 0.14: no bin fits all three; best by each: air 20.12, pedal 20.8 tiny wrex, timing 20.8 tiny wrex
+       Older/3-30.csv                       air 0.73 % pedal 1.84 timing 0.14: 20.8
+       Older/4-1.csv                        air 1.09 % pedal 1.68 timing 0.16: 20.8
+       Older/4-11.csv                       air 1.58 % pedal 1.01 timing 0.13: 20.8
+       Older/4-12 big.csv                   air 1.18 % pedal 1.60 timing 0.28: 20.8
+       Older/log0004.csv                    air 1.58 % pedal 1.72 timing 0.19: 20.8
+       Older/log0005.csv                    air 1.24 % pedal 0.78 timing 0.08: 20.8
+       _stale_from_8-8/log0001.csv          air 1.14 % pedal 0.98 timing 0.14: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+       _stale_from_8-8/log0002.csv          air 1.16 % pedal 0.84 timing 0.15: 20.19 20.19a 20.19b 20.19c 20.19d 20.19e 20.19f 20.19g
+    L1 PASS 109 logs in a folder with a tune name and enough rows for all three: the named tune is possible in 108; not in ['5-11 20.11/log0003.csv']
+    C1 PASS control: a tune from a clearly other group passes 8 times in 654 tries: [('5-17 20.12/log0003.csv', '20.15'), ('5-22 20.13/log0001.csv', '20.15'), ('5-23 20.14/log0001.csv', '20.15'), ('5-23 20.14/log0002.csv', '20.12'), ('5-23 20.14/log0002.csv', '20.15'), ('5-23 20.14/log0003.csv', '20.15'), ('5-30 20.16/log0001.csv', '20.17'), ('April/4-27 20.10/log0002.csv', '20.12')]
+    L2 PASS the logs of 3-30 and 4-1 carry the three tables of 20.8, not those of stock or of the garn base file
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+
+0x0D8C9C  MAF Sensor Scaling
+; function 0x0D8C9C..0x0D8CBA  15 instructions  rom AE5L600L 20g rev 20.19c.bin
+0D8C9C: 3F92  cmp/hs r9,r15
+0D8C9E: E726  mov #38,r7
+0D8CA0: 3FA0  cmp/eq r10,r15
+0D8CA2: F240  fadd fr4,fr2
+0D8CA4: 3FB3  cmp/ge r11,r15
+0D8CA6: D062  mov.l @(0x0D8E30),r0          ; = 0x406EC083 const (f32 3.7305)
+0D8CA8: 3FC7  cmp/gt r12,r15
+0D8CAA: CC2C  tst.b #44,@(r0,gbr)
+0D8CAC: 3FD4  div1 r13,r15
+0D8CAE: FFAA  fmov.s fr10,@r15
+0D8CB0: 3FEE  addc r14,r15
+0D8CB2: 4F6F  mac.w @r6+,@r15+
+0D8CB4: 4012  sts.l macl,@-r0
+0D8CB6: D948  mov.l @(0x0D8DD8),r9          ; = 0x3FB08D3D const (f32 1.37931)
+0D8CB8: 401F  mac.w @r1+,@r0+
+;   pool 0x0D8DD8: .long 0x3FB08D3D  const f32 1.37931
+;   pool 0x0D8E30: .long 0x406EC083  const f32 3.7305
+
+0x0F99E0  Requested Torque (Accelerator Pedal) SI-DRIVE Sport
+  (table or constant, not code: no listing)
+
+0x0D4714  Base Timing Primary Cruise
+; function 0x0D4714..0x0D4718  2 instructions  rom AE5L600L 20g rev 20.19c.bin
+0D4714: 6B6E  exts.b r6,r11
+0D4716: 705A  add #90,r0

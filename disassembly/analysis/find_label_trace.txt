@@ -1,0 +1,26 @@
+====================================================================================================================
+Item 892 (plan row 692). Find an address by words.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 81 row 692, corrections item 892)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : every label looked up by address and by name;
+                 scripts/trace/emu_find_label.py (all PASS); fn_dump listings.
+Builds on      : items 800 to 890
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+scripts/find_label.py finds a label by words or by address. With --log it prints the lines for logs/logcfg.txt with the width the ECU stores.
+
+====================================================================================================================
+RESULT OF THE CHECK
+====================================================================================================================
+PASS  F1  18655 labels, 0 not read back from their address []
+PASS  F2  400 taken at random, 0 not found by the words of their name []
+PASS  F3  5 questions, 0 without the right cell []
+PASS  F4  7831 RAM cells, 0 with another width in the log lines []
+
+18655 labels. ALL PASS
+

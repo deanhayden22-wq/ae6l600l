@@ -1,0 +1,42 @@
+====================================================================================================================
+THE FRONT PAGES AGAINST ITEMS 620 TO 659
+====================================================================================================================
+Date           : 2027-01-01 (Batch 64 row 465, corrections item 660)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : compared by hand
+Builds on      : items 620 to 659
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 465): the pages people read first must carry what this night settled.
+
+SHORT ANSWER: four pages updated: the one-page result, the next steps with the car, the open holes and the channel index. CLAUDE.md is left to Dean: it steers every session, so he should decide what goes in.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Every statement about undefined tables, airflow sensor faults, cold starts and 20.19g in these pages was held against the items.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- Changed: docs/findings-for-the-tune.md (undefined tables, airflow code, start at freezing, where 20.19g stands), docs/next-steps-with-the-car.md (its first note said 20.19g was not in the page; it has a section),
+  docs/open-holes.md item 7 (no lever left in it), docs/channel-index.md (load without an airflow sensor).
+- Proposed for CLAUDE.md, one line: "Never edit the 18 self-test tables of item 644 (no definition): P0606 and a fuel cut. check_tune.py warns."
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Only these subjects were compared, not every line of the pages.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

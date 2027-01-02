@@ -20,7 +20,7 @@ THE QUESTION (row 61): is the slow block [8D7C]..[8D9C] a control or only a moni
        coolant  20 C   99 % to about 15 s, 60 % to about 61 s, then 30 %
        coolant -10 C   nothing for the first 20 s or so (wet exhaust), then 60 %, then 30 %
        coolant  80 C   50 %, 31 %, then 30 %
-     If the coolant is within 5 C of the kept value [218C] the warm-up steps are skipped [A2].
+     If the kept value [218C] is less than 5 C above the start coolant, or under it by any amount, the warm-up steps are skipped [A2] (item 1136).
   UNDER LOAD it is off [B1]: load above 0.80 up to 2000 rpm, 0.70 at 2800, 0.45 at 3600, always off from 4400 rpm.  Exhaust heat does the job there.
   Off also when cranking, at key-off, below 11.0 V and above 15.9 V [C1].
 

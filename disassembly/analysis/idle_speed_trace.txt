@@ -4100,7 +4100,7 @@ NOT ESTABLISHED  (and what would settle it)
   N3  What [8584] is (source of [85D7]): a 2 x 2 map output in 0x0BD68C.  Settle: trace 0x0BD68C's two inputs.
   N4  What byte [65F6] ([415C]) and byte [65C2] are; when [6354] is re-latched in practice.  Settle: the writers of
       [415C] (0079CA / 007A46 / 007A60 / 007A92) and 0x022760 at 0228F4-022960.
-  N5  What byte [8A9D] is (falling-step choice; table choice only for flag = 0).  Settle: 0x0536BC.
+  N5  What byte [8A9D] is (falling-step choice; table choice only for flag = 0).  SETTLED by item 1136: always 1 on a manual car.
   N6  What [63D4] counts (the second way [69E4] clears).  Settle: its writer.
   N7  The pass period in milliseconds (so 625 passes, 24, 375, 1250, 37500, 94, 18 and 8 in seconds), and the call
       period of 0x051A50 in its own task 0x04A6FA (so its 6 and 3516 calls in seconds).  Not in the ROM

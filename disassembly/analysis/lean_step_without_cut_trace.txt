@@ -1,0 +1,361 @@
+====================================================================================================================
+THE LEAN STEP THAT OUTLASTS ITS COUNTER
+====================================================================================================================
+Date           : 2027-01-01 (Batch 84 row 732, corrections item 932)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The rear sensor test (0x083AB8 and its neighbours) and the closed-loop target task 0x033380 run together in the emulator through a fuel cut and after it, in stock, 20.19c and 20.19e. In the whole run 118 s of steady driving are left out by moving
+both clocks on. The logs are all drives of 20.19 and later; a lean spell is the front sensor over lambda 1.18. The rear sensor is not in any log, so the counters played over the logs are upper limits. The first guess of the row, lean
+spells without a cut, was tested first and is nearly no part of it.
+Builds on      : closed_loop_gate_bytes_trace.txt, lean_step_7912_trace.txt, rear_sensor_response_trace.txt, items 152, 158, 220, 329, 928
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 732): item 928: 39 of 522 steps last longer than the cuts before them allow. Does a lean spell without a cut start the step too, and how often?
+
+THE LONG STEPS ARE THE ECU TESTING THE REAR OXYGEN SENSOR. AFTER A FUEL CUT OF MORE THAN ABOUT 5 SECONDS IT HOLDS THE RICHER AIM FOR UP TO 140 SECONDS, NOT 15.
+  1. HOW: a cut of over 156 passes (5 s) arms the rear sensor test. 0x083F48 then sets byte [A4DD] to 1 through the pointer table 0x09817C, slot 7. With that byte at 1 the counter [7824] is loaded from table 0x0ACE60 (2188 = 140 s) in
+     place of 0x0ACE54 (234 = 15 s). Cuts of 1.9, 4.2 and 5.1 s give 234, cuts of 5.3 and 7.4 s give 2188 [E1]. With the byte held at 0 the long cut gives 15 s again [E3]. The step ends as soon as the rear sensor reads 0.25 V [E2].
+  2. ITEM 158 WAS WRONG in calling this branch dead ("[A4DD] has no store anywhere"): the store goes through a pointer table. ITEM 329 WAS WRONG in saying the ECU only waits and does not change the fuel for this test.
+  3. ON THE CAR: 13 steps of over 42 s. 10 come straight after a lean spell of 5.2 s or more, 2 lie inside the 140 s of an earlier one, 1 is not explained. The longest is 141 s. Of the rows that 15 s a cut does not explain, the 140 s
+     counter explains 72 %.
+  4. LEAN SPELLS WITHOUT A CUT: 31 of 2978, 0.3 s long in the middle. They are not the reason.
+  5. WHAT IT COSTS: about 6 % more fuel while it runs. It is the car's normal behaviour, in stock too, and not a fault of the tune.
+  6. WORTH A LOOK: the step can only run on while the rear sensor stays under 0.25 V. In three drives it did so for 114 to 141 s at a steady 13.7 AFR. A rear sensor behind a working catalyst should come back within seconds to tens of
+     seconds (general knowledge, not from this ROM). In the emulator 2 minutes under 0.3 V set code P013F. So read the stored and pending codes once, and log the rear sensor.
+
+NEEDS A LOG: f32 0xFFFF43FC (rear sensor), byte 0xFFFFA4DD and u16 0xFFFF7824 over a lift of more than 6 seconds and the 2 minutes after it.
+
+OBSERVED: the chain and times in the emulator; the step lengths in the logs. INFERRED: that [43FC] was under 0.25 V in those drives (the code allows nothing else), and that the sensor or the catalyst is slow.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/lean_step_without_cut.py)
+====================================================================================================================
+    E1 PASS cuts of 1.9, 4.2 and 5.1 s load the counter with 234 (15 s), cuts of 5.3 and 7.4 s with 2188 (140 s), the same in stock, 20.19c, 20.19e
+    E2 PASS rear sensor lean throughout: the step lasts 140 s; rear sensor back 13 s after the cut: 13 s
+    E3 PASS control, [A4DD] held at 0: 234, 15 s
+       E4 second long cut after a judged test: counter 2188, step 6 s, verdicts [('clear', 162), ('clear', 164)]; rear sensor under 0.3 V for 2 minutes: [('set', 162)]
+    L1 PASS 2978 lean spells, 31 without a fuel cut, middle 0.3 s long; step seen after 5 of those
+    L2 PASS rows on the step: 15 s counter running 31% of 109754; only the 140 s counter running 14% of 30956; neither 2.1% of 79806
+       rows on the step that 15 s a cut does not explain: 5924, of them explained by the 140 s counter 4258 (72%)
+       spells of 0 to 2 s with the step and its end seen: 111; over 21 s 43, over 42 s 3, longest 60 s
+       spells of 2 to 4.2 s with the step and its end seen: 60; over 21 s 11, over 42 s 0, longest 42 s
+       spells of 4.2 to 5.2 s with the step and its end seen: 22; over 21 s 3, over 42 s 0, longest 42 s
+       spells of 5.2 to 99 s with the step and its end seen: 33; over 21 s 16, over 42 s 10, longest 141 s
+       12-9 20.19e/log0005.csv t=94181: lean 7.6 s, step 141 s
+       12-9 20.19e/log0001.csv t=2429: lean 6.3 s, step 129 s (end seen)
+       12-9 20.19e/log0001.csv t=1200: lean 6.0 s, step 114 s
+       7-19 20.19/log0014.csv t=31780: lean 5.8 s, step 72 s
+       7-29 20.19c/log0003.csv t=6603: lean 6.5 s, step 72 s
+       7-19 20.19/log0014.csv t=26963: lean 6.4 s, step 66 s
+       8-14 weekend 20.19c/log0010.csv t=33211: lean 6.8 s, step 66 s
+       12-9 20.19e/log0001.csv t=1741: lean 7.6 s, step 63 s
+       8-2 20.19c/log0006.csv t=104959: lean 0.8 s, step 60 s (end seen), last spell of 5 s or more 82 s earlier
+       7-19 20.19/log0014.csv t=30825: lean 0.3 s, step 51 s (end seen), last spell of 5 s or more 85 s earlier
+       12-31 20.19f/log0004.csv t=26312: lean 7.0 s, step 48 s
+       12-9 20.19e/log0005.csv t=93100: lean 11.1 s, step 45 s
+       7-19 20.19/log0014.csv t=28116: lean 1.0 s, step 45 s (end seen), last spell of 5 s or more 370 s earlier
+    L3 PASS 13 steps of over 42 s: 10 straight after a spell of 5 s or more, 2 inside the 140 s of an earlier one, 1 not explained; none over 141 s
+    ALL PASS 6
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+
+0x083F48  writes [A4DD] = 1 while the rear sensor test waits, through 0x09817C slot 7
+; function 0x083F48..0x083F8E  35 instructions  rom AE5L600L 20g rev 20.19c.bin
+083F48: D564  mov.l @(0x0840DC),r5          ; = 0x000981A0 ROM
+083F4A: D45D  mov.l @(0x0840C0),r4          ; = 0x0009817C ROM
+083F4C: 6642  mov.l @r4,r6
+083F4E: 6060  mov.b @r6,r0
+083F50: 8801  cmp/eq #1,r0
+083F52: 8B12  bf 0x083F7A
+083F54: 5648  mov.l @(32,r4),r6
+083F56: 6260  mov.b @r6,r2
+083F58: 2228  tst r2,r2
+083F5A: 8B0E  bf 0x083F7A
+083F5C: 5651  mov.l @(4,r5),r6
+083F5E: 6060  mov.b @r6,r0
+083F60: 8801  cmp/eq #1,r0
+083F62: 8907  bt 0x083F74
+083F64: 5642  mov.l @(8,r4),r6
+083F66: 6260  mov.b @r6,r2
+083F68: 2228  tst r2,r2
+083F6A: 8B06  bf 0x083F7A
+083F6C: 6652  mov.l @r5,r6
+083F6E: 6060  mov.b @r6,r0
+083F70: 8801  cmp/eq #1,r0
+083F72: 8B02  bf 0x083F7A
+083F74: 5247  mov.l @(28,r4),r2
+083F76: A002  bra 0x083F7E
+083F78: E601  mov #1,r6
+083F7A: 5247  mov.l @(28,r4),r2
+083F7C: E600  mov #0,r6
+083F7E: 2260  mov.b r6,@r2
+083F80: 5251  mov.l @(4,r5),r2
+083F82: 2260  mov.b r6,@r2
+083F84: 5242  mov.l @(8,r4),r2
+083F86: 6620  mov.b @r2,r6
+083F88: 6252  mov.l @r5,r2
+083F8A: 000B  rts
+083F8C: 2260  mov.b r6,@r2
+;   pool 0x0840C0: .long 0x0009817C  ROM
+;   pool 0x0840DC: .long 0x000981A0  ROM
+
+0x033AD4  counter [7824]: 2188 with [A4DD] = 1, else 234
+; function 0x033AD4..0x033CC0  187 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF7830
+033AD4: 2FE6  mov.l r14,@-r15
+033AD6: 4F22  sts.l pr,@-r15
+033AD8: 4F13  stc.l gbr,@-r15
+033ADA: D05B  mov.l @(0x033C48),r0          ; = 0xFFFF7830 RAM
+033ADC: 401E  ldc r0,gbr                    ; GBR = 0xFFFF7830
+033ADE: 7FE4  add #-28,r15
+033AE0: 655C  extu.b r5,r5
+033AE2: 2558  tst r5,r5
+033AE4: 8F07  bf/s 0x033AF6
+033AE6: 6E43  mov r4,r14
+033AE8: D658  mov.l @(0x033C4C),r6          ; = 0xFFFF7912 RAM
+033AEA: 6660  mov.b @r6,r6
+033AEC: D24A  mov.l @(0x033C18),r2          ; = 0xFFFFA4DD RAM
+033AEE: 6220  mov.b @r2,r2
+033AF0: D54A  mov.l @(0x033C1C),r5          ; = 0xFFFF7464 RAM
+033AF2: A003  bra 0x033AFC
+033AF4: 6550  mov.b @r5,r5
+033AF6: E600  mov #0,r6
+033AF8: 6263  mov r6,r2
+033AFA: 6563  mov r6,r5
+033AFC: 602C  extu.b r2,r0
+033AFE: 8801  cmp/eq #1,r0
+033B00: 0129  movt r1
+033B02: 606C  extu.b r6,r0
+033B04: 8801  cmp/eq #1,r0
+033B06: 8B02  bf 0x033B0E
+033B08: 52E3  mov.l @(12,r14),r2
+033B0A: E601  mov #1,r6
+033B0C: 2260  mov.b r6,@r2
+033B0E: C437  mov.b @(55,gbr),r0            ; gbr+55 = 0xFFFF7867
+033B10: 2008  tst r0,r0
+033B12: 8B04  bf 0x033B1E
+033B14: 655C  extu.b r5,r5
+033B16: 2558  tst r5,r5
+033B18: 8B01  bf 0x033B1E
+033B1A: A001  bra 0x033B20
+033B1C: E504  mov #4,r5
+033B1E: E503  mov #3,r5
+033B20: D24B  mov.l @(0x033C50),r2          ; = 0x000CBFB4 CAL
+033B22: F928  fmov.s @r2,fr9
+033B24: D248  mov.l @(0x033C48),r2          ; = 0xFFFF7830 RAM
+033B26: F828  fmov.s @r2,fr8
+033B28: F985  fcmp/gt fr8,fr9
+033B2A: 8912  bt 0x033B52
+033B2C: 56E3  mov.l @(12,r14),r6
+033B2E: 6060  mov.b @r6,r0
+033B30: 8801  cmp/eq #1,r0
+033B32: 8B0E  bf 0x033B52
+033B34: C436  mov.b @(54,gbr),r0            ; gbr+54 = 0xFFFF7866
+033B36: 2F02  mov.l r0,@r15
+033B38: 600C  extu.b r0,r0
+033B3A: 8801  cmp/eq #1,r0
+033B3C: 8B0A  bf 0x033B54
+033B3E: C437  mov.b @(55,gbr),r0            ; gbr+55 = 0xFFFF7867
+033B40: 2008  tst r0,r0
+033B42: 8F07  bf/s 0x033B54
+033B44: 1F01  mov.l r0,@(4,r15)
+033B46: 6013  mov r1,r0
+033B48: 8801  cmp/eq #1,r0
+033B4A: 0029  movt r0
+033B4C: CA01  xor #1,r0
+033B4E: A001  bra 0x033B54
+033B50: 6503  mov r0,r5
+033B52: E502  mov #2,r5
+033B54: C438  mov.b @(56,gbr),r0            ; gbr+56 = 0xFFFF7868
+033B56: 8801  cmp/eq #1,r0
+033B58: 8929  bt 0x033BAE
+033B5A: 6013  mov r1,r0
+033B5C: 8801  cmp/eq #1,r0
+033B5E: 8F12  bf/s 0x033B86
+033B60: 6413  mov r1,r4
+033B62: C437  mov.b @(55,gbr),r0            ; gbr+55 = 0xFFFF7867
+033B64: 2008  tst r0,r0
+033B66: 8F0E  bf/s 0x033B86
+033B68: 1F02  mov.l r0,@(8,r15)
+033B6A: C513  mov.w @(38,gbr),r0            ; gbr+38 = 0xFFFF7856
+033B6C: 1F03  mov.l r0,@(12,r15)
+033B6E: 660D  extu.w r0,r6
+033B70: D138  mov.l @(0x033C54),r1          ; = 0x000CBC38 CAL
+033B72: 6211  mov.w @r1,r2
+033B74: 612D  extu.w r2,r1
+033B76: 3613  cmp/ge r1,r6
+033B78: 8B05  bf 0x033B86
+033B7A: 52E2  mov.l @(8,r14),r2
+033B7C: F828  fmov.s @r2,fr8
+033B7E: D229  mov.l @(0x033C24),r2          ; = 0x000CBFA4 CAL
+033B80: F928  fmov.s @r2,fr9
+033B82: F985  fcmp/gt fr8,fr9
+033B84: 8B13  bf 0x033BAE
+033B86: 2448  tst r4,r4
+033B88: 8B12  bf 0x033BB0
+033B8A: C437  mov.b @(55,gbr),r0            ; gbr+55 = 0xFFFF7867
+033B8C: 2008  tst r0,r0
+033B8E: 8F0F  bf/s 0x033BB0
+033B90: 1F04  mov.l r0,@(16,r15)
+033B92: C513  mov.w @(38,gbr),r0            ; gbr+38 = 0xFFFF7856
+033B94: 1F05  mov.l r0,@(20,r15)
+033B96: 660D  extu.w r0,r6
+033B98: D12E  mov.l @(0x033C54),r1          ; = 0x000CBC38 CAL
+033B9A: 6211  mov.w @r1,r2
+033B9C: 642D  extu.w r2,r4
+033B9E: 3643  cmp/ge r4,r6
+033BA0: 8B06  bf 0x033BB0
+033BA2: 52E2  mov.l @(8,r14),r2
+033BA4: F828  fmov.s @r2,fr8
+033BA6: D224  mov.l @(0x033C38),r2          ; = 0x000CBFA0 CAL
+033BA8: F928  fmov.s @r2,fr9
+033BAA: F985  fcmp/gt fr8,fr9
+033BAC: 8900  bt 0x033BB0
+033BAE: E502  mov #2,r5
+033BB0: 605C  extu.b r5,r0
+033BB2: 2008  tst r0,r0
+033BB4: 8907  bt 0x033BC6
+033BB6: 8801  cmp/eq #1,r0
+033BB8: 8956  bt 0x033C68
+033BBA: 8802  cmp/eq #2,r0
+033BBC: 896D  bt 0x033C9A
+033BBE: 8804  cmp/eq #4,r0
+033BC0: 896F  bt 0x033CA2
+033BC2: A078  bra 0x033CB6
+033BC4: 0009  nop
+033BC6: C512  mov.w @(36,gbr),r0            ; gbr+36 = 0xFFFF7854
+033BC8: 620D  extu.w r0,r2
+033BCA: 425A  lds r2,fpul
+033BCC: F42D  float fpul,fr4
+033BCE: C722  mova @(0x033C58),r0           ; -> 0x033C58: long 0x42800000 f32 64
+033BD0: F808  fmov.s @r0,fr8
+033BD2: D422  mov.l @(0x033C5C),r4          ; = 0x000ACE60 DESC
+033BD4: D222  mov.l @(0x033C60),r2          ; = 0x000BE8AC ROM
+033BD6: 420B  jsr @r2                       ; -> 0x0BE8AC
+033BD8: F482  fmul fr8,fr4
+033BDA: 640D  extu.w r0,r4
+033BDC: 56E1  mov.l @(4,r14),r6
+033BDE: 6261  mov.w @r6,r2
+033BE0: 622D  extu.w r2,r2
+033BE2: 342C  add r2,r4
+033BE4: D51F  mov.l @(0x033C64),r5          ; = 0x000CBC3C CAL
+033BE6: 6251  mov.w @r5,r2
+033BE8: 662D  extu.w r2,r6
+033BEA: 3466  cmp/hi r6,r4
+033BEC: 8B52  bf 0x033C94
+033BEE: A051  bra 0x033C94
+033BF0: 6451  mov.w @r5,r4
+;   pool 0x033BF2: .word 0x0000
+;   pool 0x033BF4: .long 0xFFFF6354  RAM
+;   pool 0x033BF6: .word 0x6354
+;   pool 0x033BF8: .long 0xFFFF6350  RAM
+;   pool 0x033BFA: .word 0x6350
+;   pool 0x033BFC: .long 0xFFFF63F8  RAM
+;   pool 0x033BFE: .word 0x63F8
+;   pool 0x033C00: .long 0xFFFF90BE  RAM
+;   pool 0x033C02: .word 0x90BE
+;   pool 0x033C04: .long 0x000AD89C  DESC
+;   pool 0x033C06: .word 0xD89C
+;   pool 0x033C08: .long 0x000AD880  DESC
+;   pool 0x033C0A: .word 0xD880
+;   pool 0x033C0C: .long 0x000BE8E4  ROM
+;   pool 0x033C0E: .word 0xE8E4
+;   pool 0x033C10: .long 0xFFFF77D4  RAM
+;   pool 0x033C12: .word 0x77D4
+;   pool 0x033C14: .long 0x000CBF9C  CAL
+;   pool 0x033C16: .word 0xBF9C
+;   pool 0x033C18: .long 0xFFFFA4DD  RAM
+;   pool 0x033C1A: .word 0xA4DD
+;   pool 0x033C1C: .long 0xFFFF7464  RAM
+;   pool 0x033C1E: .word 0x7464
+;   pool 0x033C20: .long 0xFFFF7868  RAM
+;   pool 0x033C22: .word 0x7868
+;   pool 0x033C24: .long 0x000CBFA4  CAL
+;   pool 0x033C26: .word 0xBFA4
+;   pool 0x033C28: .long 0x000BE56C  ROM
+;   pool 0x033C2A: .word 0xE56C
+;   pool 0x033C2C: .long 0x3F000000  const f32 0.5
+;   pool 0x033C2E: .word 0x0000
+;   pool 0x033C30: .long 0xBF000000  const f32 -0.5
+;   pool 0x033C32: .word 0x0000
+;   pool 0x033C34: .long 0x000CBFB0  CAL
+;   pool 0x033C36: .word 0xBFB0
+;   pool 0x033C38: .long 0x000CBFA0  CAL
+;   pool 0x033C3A: .word 0xBFA0
+;   pool 0x033C3C: .long 0x000CBFA8  CAL
+;   pool 0x033C3E: .word 0xBFA8
+;   pool 0x033C40: .long 0x000CBFAC  CAL
+;   pool 0x033C42: .word 0xBFAC
+;   pool 0x033C44: .long 0x000BE970  ROM
+;   pool 0x033C46: .word 0xE970
+;   pool 0x033C48: .long 0xFFFF7830  RAM
+;   pool 0x033C4A: .word 0x7830
+;   pool 0x033C4C: .long 0xFFFF7912  RAM
+;   pool 0x033C4E: .word 0x7912
+;   pool 0x033C50: .long 0x000CBFB4  CAL
+;   pool 0x033C52: .word 0xBFB4
+;   pool 0x033C54: .long 0x000CBC38  CAL
+;   pool 0x033C56: .word 0xBC38
+;   pool 0x033C58: .long 0x42800000  const f32 64
+;   pool 0x033C5A: .word 0x0000
+;   pool 0x033C5C: .long 0x000ACE60  DESC
+;   pool 0x033C5E: .word 0xCE60
+;   pool 0x033C60: .long 0x000BE8AC  ROM
+;   pool 0x033C62: .word 0xE8AC
+;   pool 0x033C64: .long 0x000CBC3C  CAL
+;   pool 0x033C66: .word 0xBC3C
+033C68: C512  mov.w @(36,gbr),r0            ; gbr+36 = 0xFFFF7854
+033C6A: 1F06  mov.l r0,@(24,r15)
+033C6C: 620D  extu.w r0,r2
+033C6E: 425A  lds r2,fpul
+033C70: F42D  float fpul,fr4
+033C72: C781  mova @(0x033E78),r0           ; -> 0x033E78: long 0x42800000 f32 64
+033C74: F808  fmov.s @r0,fr8
+033C76: D481  mov.l @(0x033E7C),r4          ; = 0x000ACE54 DESC
+033C78: D281  mov.l @(0x033E80),r2          ; = 0x000BE8AC ROM
+033C7A: 420B  jsr @r2                       ; -> 0x0BE8AC
+033C7C: F482  fmul fr8,fr4
+033C7E: 640D  extu.w r0,r4
+033C80: 55E1  mov.l @(4,r14),r5
+033C82: 6651  mov.w @r5,r6
+033C84: 666D  extu.w r6,r6
+033C86: 346C  add r6,r4
+033C88: D57E  mov.l @(0x033E84),r5          ; = 0x000CBC3A CAL
+033C8A: 6251  mov.w @r5,r2
+033C8C: 662D  extu.w r2,r6
+033C8E: 3466  cmp/hi r6,r4
+033C90: 8B00  bf 0x033C94
+033C92: 6451  mov.w @r5,r4
+033C94: 52E1  mov.l @(4,r14),r2
+033C96: A00E  bra 0x033CB6
+033C98: 2241  mov.w r4,@r2
+033C9A: 52E1  mov.l @(4,r14),r2
+033C9C: E600  mov #0,r6
+033C9E: A00A  bra 0x033CB6
+033CA0: 2261  mov.w r6,@r2
+033CA2: 52E1  mov.l @(4,r14),r2
+033CA4: 6621  mov.w @r2,r6
+033CA6: 626D  extu.w r6,r2
+033CA8: 4215  cmp/pl r2
+033CAA: 8B04  bf 0x033CB6
+033CAC: 56E1  mov.l @(4,r14),r6
+033CAE: 6261  mov.w @r6,r2
+033CB0: 72FF  add #-1,r2
+033CB2: 56E1  mov.l @(4,r14),r6
+033CB4: 2621  mov.w r2,@r6
+033CB6: 7F1C  add #28,r15
+033CB8: 4F17  ldc.l @r15+,gbr
+033CBA: 4F26  lds.l @r15+,pr
+033CBC: 000B  rts
+033CBE: 6EF6  mov.l @r15+,r14
+;   pool 0x033E7C: .long 0x000ACE54  DESC
+;   pool 0x033E80: .long 0x000BE8AC  ROM
+;   pool 0x033E84: .long 0x000CBC3A  CAL
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0ACE54 1D uint16 x6 data 234..234 (cell type set by wrapper 0x0BE8AC, typecode byte 0x00 not read; axis float32)
+;   DESC 0x0ACE60 1D uint16 x6 data 32..2188 (cell type set by wrapper 0x0BE8AC, typecode byte 0x00 not read; axis float32)

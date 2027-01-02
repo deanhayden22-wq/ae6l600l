@@ -1,0 +1,29 @@
+====================================================================================================================
+DO THE RADIATOR FANS CHANGE THE AIRFLOW READING OR THE TRIM AT IDLE?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 103 row 1269, corrections item 1269)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Warm idle with the air conditioning off: fan on where the coolant falls by 1 F or more in 8 s, off where it rises by 1 F or more; difference inside the same log.
+Builds on      : items 988, 1258, 1268
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1269): size in airflow and trim, or none
+
+NO.
+  1. FAN ON LESS OFF, five logs, 7 and 8 minutes: airflow +0.02 g/s (0.00 to 0.05), trim 0.0 % (-0.4 to +0.5), plate +0.08.
+  2. SO the 5 to 7 % of item 1263 is not the fan blowing on the intake. With the air conditioning on a second fan step may run; that one is not tested.
+  3. AN AIRFLOW EDIT FOR IDLE IS NOT WORTH MAKING (row 1273): closed loop already holds the mixture at idle (wideband 14.47 in 41 minutes of 20.19e), the learned fuel takes the rest, and it is not known whether the curve or extra air is the cause. A wrong guess would move the light-load fuel too.
+LIMIT: I had asked for six logs before running it; only five qualify.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/fans_and_trim.py)
+====================================================================================================================
+    Z1 PASS 5 logs, 7 minutes fan on, 8 off; on less off: airflow g/s +0.024 (-0.003 to +0.048), sensor V +0.002 (+0.000 to +0.004), plate +0.083 (+0.030 to +0.148), trim % -0.010 (-0.412 to +0.469), rpm +2.831 (+0.054 to +5.566), coolant F -0.194 (-1.237 to +1.108)
+    ALL PASS 1
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

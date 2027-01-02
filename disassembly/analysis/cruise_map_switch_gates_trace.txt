@@ -30,7 +30,7 @@ THE QUESTION (analysis-plan Batch 7 row 13): exactly when the Cruise maps are us
                  Byte [9118] IAT: set when IAT < 0x0AF6A8(speed) = -40, cleared at -40 + 1.0 -- cannot set.  Dwell u16
                  [90B2] counts +1 per pass (saturating) while ECT >= -40 (0x0D9B30) and [9116] = [9117] = 1 and byte
                  [5E96] == 0 and the hold r6 is 0 and ([90C3] == 1 or the count is already running); otherwise 0.  The
-                 hold r6 is 1 when [9118] = 1, or when a fault byte [910D] / [910E] = 2 (0x0297A0: [9704] != 0) while
+                 hold r6 is 1 when [9118] = 1, or when a fault byte [910D] / [910E] = 2 ([9706] intake air, [9704] speed; item 805) while
                  [9115] = 1 ([9115] := 1 once the start flag [726C] and the pedal-released flag [85D7] are both 0,
                  := 0 when the engine-stopped byte [65F6] = 1).  Byte [90C8] = 1 when it is held or idle-reset with
                  conditions met (read by the misfire monitor at 0x077B9A, not followed).            [emulated C1]

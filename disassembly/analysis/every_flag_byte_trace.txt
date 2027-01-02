@@ -1,0 +1,203 @@
+====================================================================================================================
+EVERY ONE-BYTE SWITCH IN WORKING MEMORY
+====================================================================================================================
+Date           : 2027-01-02 (Batch 93 row 918, corrections item 1118)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : none (20.19c only)
+Method         : All 3,573 cells that some function loads or stores as a byte were found in the code. Each of the 3,128 that are loaded somewhere was held at 0, 1 and 2 for 0.4 s in the running whole program, in four states: cruise, full pedal, idle, closed pedal at 2800 rpm (25,900 trials). Timing, fuel, throttle, boost and cam were compared with an untouched copy.
+Builds on      : items 635, 904, 905 and the label line, items 800 to 837
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 918): which single bytes change timing, fuel, throttle or cam, and is there one nobody has described?
+
+164 BYTES CHANGE SOMETHING, AND NONE IS A HIDDEN SWITCH FOR TUNING.  By path:
+   Fuel cuts: overrun, rev limit, parked rev limit, speed limit, boost limit, throttle faults, self-test faults, scan tool.
+   Fault flags: pedal, plate, airflow, pressure, coolant, intake air, knock sensor, tumble valves, wastegate.
+   Pedal released: [85D7] and [8731] change timing, fuel, boost duty and cam together.
+   Cam permission: [6455], [9126], [9128], [9137] to [9139], [9258], [9259].
+   Boost duty: [5D07], [5D08], [5D19], [5D1A], [9718], [9721].
+   Mixture: [782C], [79C6], [7C18], [7448], [7449], [9708].
+   Idle only: lights, blower, rear window heater, fans, air conditioning, steering.  Each takes 0.36 deg of timing; when the air conditioning compressor switches off, 7.9 deg go for a short time (count [7F01], start value byte 0x0D2974 = 10; idle, standing, coolant 80 C or more).  Cruise or idle map choice [90BE], [90C4], [9116] to [9118] shows at idle only as 0.01 of mixture.
+
+ONE WAS NOT DESCRIBED: [7D48].  It is a copy of [5F07], and while it is 1 all injectors are off (0x03CB90 writes it, 0x03D2FC and 0x03AAA4 read it).
+   [5F07] needs the start bits of two network frames, 0x514 and 0x620, and an equipment bit that is always set.  The label line reads them as valid only soon after key-on (item 807);
+   I did not check that time limit.  So the sentence "another control unit can never cut cylinders" (item 1104) is true for the torque request, not for this path.
+   What the two bits are for belongs to the start and theft protection code, which is left unread on purpose.  In a running car it should stay 0.
+
+LIMITS.  An effect slower than 0.4 s, in a start, after a fault, or below the limits of the comparison (timing 0.3 deg, mixture 0.01, plate 0.5) is not seen.  Bytes held by the model itself (gear, speed
+   switches) were left out.  "NEW" in the list only means: no item of this line names the address; the label line (items 800 to 837) does.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/every_flag_byte.py)
+====================================================================================================================
+    3573 cells are loaded or stored as a byte; 3128 of them are loaded somewhere
+    cruise       6486 trials, 92 change something (76 cells)
+    full pedal   6497 trials, 120 change something (100 cells)
+    idle         6475 trials, 132 change something (91 cells)
+    closed pedal 6485 trials, 52 change something (39 cells)
+      5BE2      ac_compressor_output                   idle 0>1/0>2: timing
+      5BE3      ac_compressor_on                       cruise 0>1: plate ; idle 0>1: plate ; closed pedal 0>1: plate
+      5C87      tgv_motor_output_out_5C87              idle 0>1: mixture factor
+      5D07      boost_disable_iam                      cruise 0>1: duty ; full pedal 0>1: duty
+      5D08 NEW  boost_disable_on_cut                   cruise 0>1: duty ; full pedal 0>1: duty
+      5D19 NEW  td_gate_target                         cruise 1>0/1>2: duty ; full pedal 0>1: duty
+      5D1A NEW  td_gate_rpm                            full pedal 0>1: duty
+      5DB8      clear_two_bytes_out_5DB8               full pedal 0>1/0>2: duty, torque request
+      5E96      gearbox_byte_5E96_zero                 idle 0>1/0>2: mixture factor
+      5E98 NEW  gearbox_overrun_bit_out_5E98           closed pedal 0>1/0>2: pulse us
+      5EE5 NEW  rx514_b2_lights                        idle 0>2/0>1: timing
+      5EE6 NEW  rx514_b1_lights                        idle 0>1/0>2: timing
+      5EE7 NEW  rx514_b0_defogger                      idle 0>1/0>2: timing
+      5EF9 NEW  rx620_blower_on                        idle 0>1/0>2: timing
+      5EFA NEW  can514_620_fixed_values_out_5EFA       idle 0>1/0>2: timing
+      5F07 NEW  starter_request_can                    cruise 0>1: pulse us ; full pedal 0>1: pulse us ; idle 0>1: pulse us
+      5FB6 NEW  idle_air_plate_floor_enable            closed pedal 0>1: pulse us
+      5FB7      overrun_stop_request                   closed pedal 0>1: pulse us
+      6253      tipin_g3_gate_6254_work_6253           full pedal 0>1: timing
+      6254      throttle_closed_override               full pedal 0>1: timing
+      6255      tipin_g3_gate_6254_work_6255           full pedal 0>1: timing
+      627E      throttle_stop_learn_store_out_627E     cruise 0>1: pulse us ; full pedal 0>1: pulse us
+      6419 NEW  pressure_low_count                     closed pedal 255>0/255>1/255>2: load, pulse us
+      6455      at_0207FA_flag_6455                    cruise 1>0: cam target ; full pedal 1>0: cam target
+      64F5      pedal_released_debounced               cruise 0>1: pulse us ; full pedal 0>1: pulse us ; closed pedal 1>0/1>2: pulse us
+      653B      pedal_released_raw                     cruise 0>1: pulse us ; full pedal 0>1: pulse us ; closed pedal 1>2: pulse us
+      65B0      at_022760_work_65B0                    cruise 0>1: plate ; idle 0>1: plate, timing ; closed pedal 0>1: plate
+      65B2      switch_always_0_65B2                   idle 0>1/0>2: timing
+      65C4      ac_switch                              idle 0>1/0>2: plate, timing
+      65C5      manual_gearbox_65C5                    idle 1>0/1>2: timing
+      65C6      lights_on_rx                           idle 0>1/0>2: timing
+      65C7      blower_on_rx                           idle 0>1/0>2: timing
+      65C8      rear_defogger_rx                       idle 0>1/0>2: timing
+      726E      test_connector_joined_flag             cruise 0>1: duty ; full pedal 0>1: duty, mixture factor, pulse us, timing
+      7448      closed_loop_active                     full pedal 0>2/0>1: pulse us
+      7449 NEW  closed_loop_front_state_2              full pedal 0>1: pulse us
+      782C      cl_warmup_limit_active                 cruise 0>1/0>2: mixture factor ; closed pedal 0>1/0>2: mixture factor
+      79C6      ol_enrich_mode                         full pedal 0>1: mixture factor, pulse us
+      7C18      misfire_flag_jump                      cruise 0>1: mixture factor, pulse us ; full pedal 0>1: mixture factor, pulse us ; idle 0>1: mixture factor, pulse us ; closed pedal 0>1: mixture factor
+      7C9E      overrun_count_active                   closed pedal 1>0: pulse us
+      7CA3      overrun_tier_comparator_out_7CA3       cruise 0>1: pulse us ; full pedal 0>1: pulse us ; idle 0>1: pulse us
+      7CA7 NEW  overrun_rpm_window_flag                closed pedal 1>0/1>2: pulse us
+      7CB8      revlim_latch_b0                        cruise 0>1: pulse us ; full pedal 0>1: pulse us ; idle 0>1: pulse us
+      7CB9 NEW  revlim_hyst_b1                         cruise 0>1: pulse us ; full pedal 0>1: pulse us ; idle 0>1: pulse us
+      7CBC      cut_ignition_off                       cruise 0>1: pulse us ; full pedal 0>1: pulse us ; idle 0>1: pulse us
+      7CD4      cut_parked_rev_limit_7CD5_work_7CD4    cruise 0>1: pulse us ; full pedal 0>1: pulse us
+      7CD5      cut_parked_rev_limit                   cruise 0>1: pulse us ; full pedal 0>1: pulse us ; idle 0>1: pulse us
+      7CE0      speed_limit_passes                     full pedal 0>1: pulse us
+      7CE1 NEW  speed_limit_cut                        cruise 0>1: pulse us ; full pedal 0>1: pulse us ; idle 0>1: pulse us
+      7CE8 NEW  boost_limit_cut                        cruise 0>1: duty, pulse us ; full pedal 0>1: duty, pulse us ; idle 0>1: pulse us
+      7CFA NEW  throttle_cut_cyl                       cruise 0>1: pulse us ; full pedal 0>1: pulse us ; idle 0>1: pulse us
+      7D10      torque_cut_index                       cruise 8>1/8>2/8>0: pulse us ; full pedal 8>0/8>1/8>2: pulse us, timing ; idle 8>0/8>1/8>2: pulse us
+      7D11      torque_cut_by_message                  full pedal 0>1: timing
+      7D14      at_03C3A4_out_7D14                     cruise 0>1: pulse us ; full pedal 0>1: pulse us ; idle 0>1: pulse us
+      7D18      ext_cut_active_or_recent               full pedal 0>1: timing
+      7D22 NEW  torque_cut_message_ended               full pedal 0>1: timing
+      7D23 NEW  torque_cut_message_last                full pedal 0>1: timing
+      7D2F      gearbox_cut_cylinder_bytes_out_7D2F    cruise 0>1: pulse us ; full pedal 0>1: pulse us ; idle 0>1: pulse us
+      7D48      -                                      cruise 0>1: pulse us ; full pedal 0>1: pulse us ; idle 0>1: pulse us
+      7D4D NEW  scan_tool_injector_cut_cyl             cruise 0>1: pulse us ; full pedal 0>1: pulse us ; idle 0>1: pulse us
+      7E51 NEW  sched_saved_mode_index                 cruise 2>0/2>1: pulse us ; full pedal 2>0/2>1: pulse us
+      7E55 NEW  sched_init_request                     cruise 0>1: pulse us ; full pedal 0>1: pulse us ; idle 0>1: pulse us
+      7EEB NEW  timing_cap_high_input                  closed pedal 0>1: timing
+      7EEC NEW  clutch_lift_retard_request             cruise 0>1: timing ; full pedal 0>1: timing
+      7EED      trigger_7EED_out_7EED                  cruise 0>1: timing ; full pedal 0>1: timing ; idle 0>1: timing ; closed pedal 0>1: timing
+      7F01 NEW  chain2_window_counter                  idle 0>1/0>2: timing
+      7F03 NEW  prev_5BE3                              idle 0>1: timing
+      7F81 NEW  idle_ign_below_target_seen_7F81        idle 0>1/0>2: timing
+      7FA8 NEW  seed_7F8C_block_prev_state_work_7FA8   idle 0>1/0>2: timing
+      7FAA NEW  seed_7F8C_block_prev_state_work_7FAA   idle 0>1/0>2: timing
+      7FAB NEW  lights_on_last                         idle 0>1/0>2: timing
+      7FAD NEW  rear_defogger_last                     idle 0>1/0>2: timing
+      7FAE NEW  steering_air_last                      idle 0>1: timing
+      8033      cut_exit_count_b                       idle 0>2/0>1: timing ; closed pedal 0>1/0>2: timing
+      81BA      knock_flag                             full pedal 0>1: timing
+      844C      plate_target_bench_mode                cruise 0>1/0>2: plate ; full pedal 0>1/0>2: plate ; idle 0>1: plate ; closed pedal 0>1: plate
+      85D7      accel_released_flag_85D7               cruise 0>1/0>2: cam target, duty, mixture factor, pulse us, timing ; full pedal 0>1/0>2: cam target, duty, mixture factor, pulse us ; idle 1>0/1>2: mixture factor, pulse us, timing ; closed pedal 1>0/1>2: cam target, duty, mixture factor, timing
+      8731 NEW  accel_released_latch_8731              cruise 0>1: cam target, duty, mixture factor, pulse us, timing ; full pedal 0>1: cam target, duty, mixture factor, pulse us ; idle 1>2/1>0: mixture factor, pulse us, timing ; closed pedal 1>0/1>2: cam target, duty, mixture factor, timing
+      8A74      steering_air_wanted                    idle 0>1/0>2: plate, timing
+      8C41      idle_air_subtract_conditions_clear_8C4 idle 0>1: plate, timing ; closed pedal 0>1: plate
+      8C42 NEW  at_0558AC_055856_out_8C42              idle 1>0: plate, timing ; closed pedal 1>0: plate
+      8C44      at_0555A0_then_055896_out_8C44         idle 0>1: plate, timing ; closed pedal 0>1: plate
+      8CA2      throttle_keyoff_hold                   cruise 0>1: plate ; full pedal 0>1: plate ; closed pedal 0>1: plate
+      8CA3      throttle_stop_learning                 cruise 0>1: plate ; full pedal 0>1: plate ; idle 0>1: plate ; closed pedal 0>1: plate
+      8CA4      throttle_spring_test_phase             cruise 0>1: plate ; full pedal 0>1: plate ; idle 0>1: plate ; closed pedal 0>1: plate
+      8CA5      plate_from_pedal_fault                 cruise 0>1: plate ; full pedal 0>1: plate ; idle 0>1: plate ; closed pedal 0>1: plate
+      8CCC      throttle_keyoff_phases_out_8CCC        cruise 1>0: plate ; full pedal 1>0: plate ; idle 1>0: plate ; closed pedal 1>0: plate
+      8E06      fan_level                              idle 0>1/0>2: timing
+      8E07      fan_level_work_8E07                    idle 0>1/0>2: timing
+      8E08 NEW  fan_coasting_level_out_8E08            idle 0>1/0>2: timing
+      8E09 NEW  fan_level_out_out_8E09                 idle 0>2: timing
+      8E0D NEW  fan_coasting_level_out_8E0D            idle 0>1: timing
+      8E12      fan_temp_and_speed_steps_out_8E12      idle 0>1/0>2: timing
+      8F16      ssm_2B5_timing_mode_byte               cruise 0>1: timing ; full pedal 0>1: timing ; closed pedal 0>1: timing
+      90BE      cruise_request_90BE                    idle 1>0: mixture factor
+      90C4      cruise_arm_flag_90C4                   idle 1>0/1>2: mixture factor
+      910C NEW  cruise_decision_pass_out_910C          idle 0>2: mixture factor
+      9116 NEW  cruise_torque_ok_9116                  idle 1>0/1>2: mixture factor
+      9117 NEW  cruise_maf_ok_9117                     idle 1>0/1>2: mixture factor
+      9118      cruise_condition_dwell_work_9118       idle 0>1: mixture factor
+      9126      cam_enable_state_out_9126              cruise 1>0: cam target ; full pedal 1>0: cam target
+      9128      cam_duty_window_latched                cruise 0>1: cam target ; full pedal 0>1: cam target
+      9137 NEW  cam_enable_limits_out_9137             cruise 0>1: cam target ; full pedal 0>1: cam target
+      9138 NEW  cam_enable_limits_out_9138             cruise 0>1: cam target ; full pedal 0>1: cam target
+      9139      cam_enable_limits_out_9139             cruise 0>1: cam target ; full pedal 0>1: cam target
+      9258 NEW  cam_gate_9258                          cruise 0>1: cam target ; full pedal 0>1: cam target
+      9259      cam_gate_9259_out_9259                 cruise 0>1: cam target ; full pedal 0>1: cam target
+      9555      maf_check_p0101_timer_9555             cruise 0>1: cam target, load, mixture factor, pulse us, timing ; full pedal 0>1: load, mixture factor, pulse us, timing ; idle 0>1: load, mixture factor, pulse us ; closed pedal 0>1: load, pulse us
+      9557      maf_check_p0101_timer_9557             cruise 0>1: cam target, load, mixture factor, pulse us, timing ; full pedal 0>1: load, mixture factor, pulse us, timing ; idle 0>1: load, mixture factor, pulse us ; closed pedal 0>1: load, pulse us
+      96A8      scan_test_engine_off                   cruise 0>1: duty, pulse us ; full pedal 0>1: duty ; idle 0>1: load, pulse us, timing ; closed pedal 0>1: pulse us
+      96A9 NEW  scan_test_engine_on                    idle 0>1: timing
+      9704      dtcflag_vss_9704                       idle 0>1/0>2: timing
+      9705      dtcflag_ect_9705                       idle 0>1/0>2: mixture factor, timing
+      9706 NEW  dtcflag_iat_9706                       full pedal 0>1/0>2: timing
+      9707      dtcflag_map_9707                       cruise 0>1/0>2: duty ; full pedal 0>2/0>1: duty ; idle 0>1/0>2: mixture factor, pulse us
+      9708      dtcflag_front_o2_5_9708                cruise 1>0: pulse us ; idle 1>0: pulse us
+      970E      dtcflag_knock_sensor_970E              full pedal 0>2/0>1: timing
+      9714      dtcflag_maf_9714                       cruise 0>2/0>1: cam target, load, mixture factor, pulse us, timing ; full pedal 0>1/0>2: load, mixture factor, pulse us, timing ; idle 0>2/0>1: load, mixture factor, pulse us ; closed pedal 0>1/0>2: load, pulse us
+      9715      dtcflag_tgv_circuit_9715               cruise 0>1: duty
+      9716      dtcflag_tgv_stuck_closed_9716          cruise 0>1: duty
+      9717      dtcflag_tgv_stuck_open_9717            idle 0>1/0>2: mixture factor
+      9718      dtcflag_tgv_gated_9718                 cruise 0>1/0>2: duty ; full pedal 0>1/0>2: duty, timing
+      9719      dtcflag_tgv_pos_sensor_9719            cruise 0>1: duty
+      971A      dtcflag_wastegate_971A                 cruise 0>1/0>2: duty ; full pedal 0>2/0>1: duty
+      9721      dtcflag_sai_5b_9721                    cruise 0>1/0>2: duty ; full pedal 0>1/0>2: duty
+      972A      pedal_fault_level                      cruise 0>2: plate ; full pedal 0>2: plate ; idle 0>2: plate ; closed pedal 0>2: plate
+      972C      f1_plate_substitute_flag               idle 0>1: mixture factor ; closed pedal 0>1: pulse us
+      972D      f2_plate_substitute_flag               idle 0>1: mixture factor ; closed pedal 0>1: pulse us
+      972E      throttle_sensor_fault_any              idle 0>1/0>2: mixture factor ; closed pedal 0>1/0>2: pulse us
+      9730      throttle_sensor_fault_groups_work_9730 full pedal 0>1: pulse us
+      9731 NEW  throttle_sensor_fault_groups_work_9731 full pedal 0>1: pulse us
+      9732 NEW  throttle_sensor_fault_groups_work_9732 full pedal 0>1: pulse us
+      9733 NEW  throttle_sensor_fault_groups_out_9733  full pedal 0>1: pulse us
+      9735 NEW  pedal_sensor_1_fault_group             cruise 0>1/0>2: boost target mm, plate, torque request ; full pedal 0>1/0>2: boost target mm, duty, plate, torque request ; idle 0>1/0>2: boost target mm, duty, mixture factor, plate, pulse us, timing, torque request ; closed pedal 0>2/0>1: boost target mm, cam target, duty, mixture factor, plate, pulse us, timing, torque request
+      9736 NEW  pedal_sensor_fault_groups_out_9736     cruise 0>1: boost target mm, plate, torque request ; full pedal 0>1/0>2: boost target mm, duty, plate, torque request ; idle 0>1: boost target mm, duty, mixture factor, plate, pulse us, timing, torque request ; closed pedal 0>1: boost target mm, cam target, duty, mixture factor, plate, pulse us, timing, torque request
+      973B NEW  throttle_fault_actions_out_973B        cruise 0>1/0>2: pulse us
+      973C NEW  throttle_fault_actions_out_973C        full pedal 0>1/0>2: pulse us
+      973D NEW  pedal_fault_actions_out_973D           cruise 0>1/0>2: plate ; full pedal 0>1/0>2: plate ; idle 0>1/0>2: plate ; closed pedal 0>1/0>2: plate
+      9740      throttle_motor_supply_low              cruise 0>1: pulse us
+      9741      throttle_fault_cut_3000                full pedal 0>1/0>2: pulse us
+      9743 NEW  throttle_sensor_fault_groups_out_9743  full pedal 0>1: pulse us ; idle 0>1: mixture factor
+      9744 NEW  throttle_sensor_fault_groups_out_9744  cruise 0>1: pulse us ; full pedal 0>1: pulse us ; idle 0>1: mixture factor
+      9745      throttle_sensor_fault_groups_out_9745  full pedal 0>1: pulse us
+      9746 NEW  pedal_sensor_fault_groups_out_9746     cruise 0>1: boost target mm, cam target, duty, mixture factor, plate, pulse us, timing, torque request ; full pedal 0>1: boost target mm, duty, plate, pulse us, torque request
+      9747 NEW  pedal_sensor_fault_groups_out_9747     full pedal 0>1: boost target mm, duty, plate, pulse us, torque request
+      9748 NEW  pedal_sensor_fault_groups_out_9748     cruise 0>1: plate ; full pedal 0>1: plate, pulse us
+      9749 NEW  self_test_groups_ram_rom_cpu_out_9749  full pedal 0>1: pulse us
+      974A NEW  self_test_groups_ram_rom_cpu_out_974A  cruise 0>1: pulse us ; full pedal 0>1: pulse us
+      974B      self_test_groups_ram_rom_cpu_out_974B  full pedal 0>1: pulse us
+      9754 NEW  fault_table_walk_out_9754              cruise 0>2: plate ; full pedal 0>2: plate ; idle 0>2: plate ; closed pedal 0>2: plate
+      9756      self_test_effects_9756_out_9756        full pedal 0>1/0>2: pulse us
+      A17E      misfire_test_injector_pattern_out_A17E cruise 0>1: pulse us ; full pedal 0>1: pulse us ; idle 0>1: pulse us
+      A1F9 NEW  misfire_test_injector_pattern_work_A1F cruise 0>1: pulse us ; full pedal 0>1: pulse us ; idle 0>1: pulse us
+      A36F NEW  throttle_stop_check_work_A36F          cruise 0>2: pulse us ; full pedal 0>2: pulse us
+      A575 NEW  at_085D9A_085EE2_clear_A575            cruise 0>1: duty ; full pedal 0>1: duty ; idle 0>1: mixture factor, pulse us
+      A577 NEW  at_085D9A_085EE2_timer_A577            cruise 0>1: duty ; full pedal 0>1: duty ; idle 0>1: mixture factor, pulse us
+      A865 NEW  p0111_allowed_out_A865                 full pedal 0>1: timing
+      AB78      p2135_run_out_AB78                     full pedal 0>1: pulse us
+      AB8A NEW  throttle_sensor_main_high_P0123_out_AB full pedal 0>1: pulse us
+      AB8B NEW  main_sensor_low_check_out_AB8B         full pedal 0>1: pulse us
+      AB9E NEW  p0223_check_out_AB9E                   full pedal 0>1: pulse us
+      ABAB      throttle_reading_pair_check_out_ABAB   full pedal 0>1: pulse us
+      ABD2 NEW  p0116_bad                              idle 0>1: mixture factor, timing
+      AF54 NEW  dtc_mode_copy_AF54                     cruise 0>1/0>2: pulse us ; idle 0>1/0>2: pulse us

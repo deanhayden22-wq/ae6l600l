@@ -19,7 +19,7 @@ THE QUESTION (row 81): does any unread branch change fuel, idle, timing or knock
                table it adds (0x0CC921) is all zeros.
     0x03817C   permission for the idle correction 0x0382C2.  Its time window 0x0CBC7A / 7C is 0 / 0, so it is never given [B1].  Dead.
     0x03CBB4   one-injector cut by the scan tool: works only with the tool's order and a closed pedal, and only one cylinder at a time [C1].
-    0x045F9A   the rpm / load window for fine knock learning, with hysteresis ("Rough Correction Range") [E1].
+    0x045F9A   the rpm / load window for IAM learning (corrected by item 1155), with hysteresis ("Rough Correction Range") [E1].
     0x042DB8, 0x038CA6   clear the idle timing and fuel trims of item 225; called from 0x048732, the cold initialisation [D1].
     0x03C238 .. 0x03C314   pick the next zone when pedal and rpm both cross a line at once, for the throttle-fault cut of item 223.
 
@@ -32,7 +32,7 @@ TWO THINGS WORTH KNOWING
      Other cold terms add to it, so this is not the whole enrichment.
      The coldest believable coolant in the logs is 35.6 F (2 C), so no log covers it.  If the car ever stumbles in the first minute between about 0 and 25 F, look here
      first: raising the -10 C column toward 0.28 makes it smooth.
-  2. FINE KNOCK LEARNING works from 1800 rpm (1700 once on) to 6550, load 1.0 (0.95) to 3.95 in the tune; stock 1600 (1500) to 5500 and 1.0 (0.95) to 2.95.
+  2. IAM LEARNING (this page said "fine knock learning"; corrected by item 1155) works from 1800 rpm (1700 once on) to 6550, load 1.0 (0.95) to 3.95 in the tune; stock 1600 (1500) to 5500 and 1.0 (0.95) to 2.95.
      Knock above 6550 rpm or load 3.95 is answered by FBKC only; FLKC there cannot move.
 
 OPTIONAL LOG, only on a start below 25 F: f32 0xFFFF73A4 (this enrichment, 0.11 = 11 %), beside coolant and AFR, first two minutes.
@@ -640,7 +640,7 @@ LISTING
 ;   pool 0x042EC0: .long 0x000BDBCC  ROM
 
 ==== 0x045F9A ====
-CONTRACT   fine knock learning window
+CONTRACT   IAM learning window (item 1155)
 LISTING
 ; function 0x045F9A..0x04601C  65 instructions  rom AE5L600L 20g rev 20.19c.bin
 045F9A: 2FE6  mov.l r14,@-r15

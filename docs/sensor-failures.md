@@ -7,7 +7,7 @@ From the whole program run in the emulator with 20.19e, one sensor wire at 0 V o
 |---|---|---|---|
 | MAP | P0107 / P0108 | 0.6 s | wastegate duty 0; pressure is estimated |
 | MAF | P0102 / P0103 | 0.6 s | load comes from the MAP sensor; injector time 13.9 to 16.1 ms (richer), timing −1.5° |
-| Coolant | P0117 / P0118 | 1 / 2 s | the program uses 70 °C |
+| Coolant | P0117 / P0118 | 1 / 2 s | the program uses 70 °C and gives 10 % more fuel, at cruise too from about 2800 rpm (item 907) |
 | Intake air | P0112 / P0113 | 1.5 s | the program uses 20 °C |
 | Throttle plate, either one | P0122 / P0123, P0222 / P0223 | 0.02 s | throttle motor off, plate goes to its spring position, fuel cut |
 | Pedal, either one | P2122 / P2123, P2127 / P2128 | 0.03 to 0.1 s | pedal held at 15 % at most, throttle motor stays on, fuel cut at 3500 rpm |

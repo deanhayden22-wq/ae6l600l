@@ -1,0 +1,32 @@
+====================================================================================================================
+DOES THE PAGE FOR THE FIRST 20.19G DRIVES STILL HOLD AFTER ITEMS 1205 TO 1219?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 96 row 1225, corrections item 1225)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : docs/first-drives-20.19g.md, docs/next-steps-with-the-car.md and docs/knock.md read against the 20.19g on main (commit fb8cf11) and items 994 and 1205 to 1224; the check number worked out again from the file.
+Builds on      : items 625, 628, 994, 1108, 1205 to 1224
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1225): one page without old advice
+
+THE ADVICE HOLDS. TWO LINES ON THE NEXT-STEPS PAGE WERE OLD, AND ONE WOULD HAVE MISLED.
+  1. THE CHECK NUMBER: next-steps-with-the-car.md still told to expect 42AA B4AC. The file on main gives 739D B4AC. Anyone following the old line would have taken the right file for a wrong one. Corrected.
+  2. THE ADDED THROTTLE: the old line said 5.9 points at 31 to 72 % pedal and no change in boost. The file on main adds 5 to 6.5 points at 41 to 62 % and up to 0.2 psi of boost target (item 994). Corrected.
+  3. KNOCK AFTER A PRESS: the page called it possible noise. By items 1212, 1218 and 1224 most of it comes too late for that and goes with rising load; the page now says to treat it as knock until a log says otherwise.
+  4. UNCHANGED: what to drive, the limits at which to put an edit back, the order, and all old values.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/first_drive_page.py)
+====================================================================================================================
+    A1 PASS 1048576 bytes, check number 739D B4AC
+    A2 PASS 316.5 at 3600 rpm x 44 %
+    A3 PASS 7 scripts named, missing: []
+    A4 PASS newest knock findings are on the pages
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

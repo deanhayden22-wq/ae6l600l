@@ -1,0 +1,98 @@
+====================================================================================================================
+SEVERAL SMALL SENSOR ERRORS AT ONCE
+====================================================================================================================
+Date           : 2027-01-02 (Batch 73 row 537, corrections item 732)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/sensor_errors_together.py (51 runs; a list, no pass/fail checks)
+Builds on      : items 690, 701, 720
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 537): is it still harmless at full pedal when several small errors point the same way?
+
+SHORT ANSWER: yes. They only add up, and only airflow moves the fuel. The worst case is 3 % less fuel together with 0.7 degrees more timing.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Airflow 3 %, intake air and coolant 5 C, outside pressure 0.2 psi, pressure 0.3 psi, battery 0.3 V. Each alone and then all in the same bad direction, at 3000, 4400 and 6000 rpm and full load.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+    3000 rpm, load 2.2: injector 14355 us, timing 12.5, boost target 17.8 psi absolute, duty 80.0
+      airflow 3 % high           fuel +3.1 %, timing -0.2, boost target +0.00 psi, duty +0.0
+      airflow 3 % low            fuel -3.1 %, timing +0.2, boost target +0.00 psi, duty +0.0
+      intake air 5 C high        fuel +0.0 %, timing -0.4, boost target +0.00 psi, duty +0.0
+      intake air 5 C low         fuel +0.0 %, timing +0.4, boost target +0.00 psi, duty +0.0
+      coolant 5 C high           fuel +0.0 %, timing -1.1, boost target +0.00 psi, duty +0.0
+      coolant 5 C low            fuel +0.0 %, timing +0.0, boost target +0.00 psi, duty +0.0
+      outside pressure 0.2 psi high fuel +0.0 %, timing +0.0, boost target -0.20 psi, duty +0.0
+      outside pressure 0.2 psi low fuel +0.0 %, timing +0.0, boost target +0.20 psi, duty +0.0
+      pressure 0.3 psi high      fuel +0.0 %, timing +0.0, boost target +0.00 psi, duty +0.0
+      pressure 0.3 psi low       fuel +0.0 %, timing +0.0, boost target +0.00 psi, duty +0.0
+      battery 0.3 V high         fuel -0.1 %, timing +0.0, boost target +0.00 psi, duty +0.0
+      battery 0.3 V low          fuel +0.3 %, timing +0.0, boost target +0.00 psi, duty +0.0
+      all toward lean            fuel -3.2 %, timing +0.2, boost target +0.00 psi, duty +0.0 | air-, bat+
+      all toward rich            fuel +3.4 %, timing -0.2, boost target +0.00 psi, duty +0.0 | air+, bat-
+      all toward early timing    fuel -3.1 %, timing +0.6, boost target +0.00 psi, duty +0.0 | air-, iat-, ect-
+      all toward late timing     fuel +3.1 %, timing -1.6, boost target +0.00 psi, duty +0.0 | air+, iat+, ect+
+
+    4400 rpm, load 2.5: injector 15758 us, timing 14.2, boost target 18.3 psi absolute, duty 65.0
+      airflow 3 % high           fuel +3.1 %, timing -0.3, boost target +0.00 psi, duty +0.0
+      airflow 3 % low            fuel -3.1 %, timing +0.3, boost target +0.00 psi, duty +0.0
+      intake air 5 C high        fuel +0.0 %, timing -0.4, boost target +0.00 psi, duty +0.0
+      intake air 5 C low         fuel +0.0 %, timing +0.4, boost target +0.00 psi, duty +0.0
+      coolant 5 C high           fuel +0.0 %, timing -1.1, boost target +0.00 psi, duty +0.0
+      coolant 5 C low            fuel +0.0 %, timing +0.0, boost target +0.00 psi, duty +0.0
+      outside pressure 0.2 psi high fuel +0.0 %, timing +0.0, boost target -0.20 psi, duty +0.0
+      outside pressure 0.2 psi low fuel +0.0 %, timing +0.0, boost target +0.20 psi, duty +0.0
+      pressure 0.3 psi high      fuel +0.0 %, timing +0.0, boost target +0.00 psi, duty -0.6
+      pressure 0.3 psi low       fuel +0.0 %, timing +0.0, boost target +0.00 psi, duty +0.0
+      battery 0.3 V high         fuel -0.1 %, timing +0.0, boost target +0.00 psi, duty +0.0
+      battery 0.3 V low          fuel +0.2 %, timing +0.0, boost target +0.00 psi, duty +0.0
+      all toward lean            fuel -3.2 %, timing +0.3, boost target +0.00 psi, duty +0.0 | air-, bat+
+      all toward rich            fuel +3.4 %, timing -0.3, boost target +0.00 psi, duty +0.0 | air+, bat-
+      all toward early timing    fuel -3.1 %, timing +0.7, boost target +0.00 psi, duty +0.0 | air-, iat-, ect-
+      all toward late timing     fuel +3.1 %, timing -1.7, boost target +0.00 psi, duty +0.0 | air+, iat+, ect+
+
+    6000 rpm, load 2.3: injector 14793 us, timing 19.0, boost target 2.1 psi absolute, duty 60.0
+      airflow 3 % high           fuel +3.1 %, timing -0.2, boost target +0.00 psi, duty +0.0
+      airflow 3 % low            fuel -2.9 %, timing +0.2, boost target +0.00 psi, duty +0.0
+      intake air 5 C high        fuel +0.0 %, timing -0.4, boost target +0.00 psi, duty +0.0
+      intake air 5 C low         fuel +0.0 %, timing +0.4, boost target +0.00 psi, duty +0.0
+      coolant 5 C high           fuel +0.0 %, timing -1.1, boost target +0.00 psi, duty +0.0
+      coolant 5 C low            fuel +0.0 %, timing +0.0, boost target +0.00 psi, duty +0.0
+      outside pressure 0.2 psi high fuel +0.0 %, timing +0.0, boost target -0.20 psi, duty +0.0
+      outside pressure 0.2 psi low fuel +0.0 %, timing +0.0, boost target +0.20 psi, duty +0.0
+      pressure 0.3 psi high      fuel +0.0 %, timing +0.0, boost target +0.00 psi, duty +0.0
+      pressure 0.3 psi low       fuel +0.0 %, timing +0.0, boost target +0.00 psi, duty +0.0
+      battery 0.3 V high         fuel -0.1 %, timing +0.0, boost target +0.00 psi, duty +0.0
+      battery 0.3 V low          fuel +0.3 %, timing +0.0, boost target +0.00 psi, duty +0.0
+      all toward lean            fuel -3.0 %, timing +0.2, boost target +0.00 psi, duty +0.0 | air-, bat+
+      all toward rich            fuel +3.3 %, timing -0.2, boost target +0.00 psi, duty +0.0 | air+, bat-
+      all toward early timing    fuel -2.9 %, timing +0.6, boost target +0.00 psi, duty +0.0 | air-, iat-, ect-
+      all toward late timing     fuel +3.1 %, timing -1.6, boost target +0.00 psi, duty +0.0 | air+, iat+, ect+
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, all toward lean: fuel -3.0 to -3.2 %, timing +0.2 to +0.3 degrees.
+- OBSERVED, all toward early timing: +0.6 to +0.7 degrees, fuel -2.9 to -3.1 %.
+- OBSERVED, all toward late timing: -1.6 to -1.7 degrees, most of it from coolant read 5 C too hot (-1.1 from 90 to 95 C, item 487).
+- OBSERVED: no error makes another one larger.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Coolant 90 C and intake air 35 C were the starting points. From a hotter start the timing steps differ.
+- AFC and AFL were 0. What closed loop has learned before comes on top: about 1 % (item 701).
+- The network part of this setup is not healthy, so its boost target at 6000 rpm is not that of the car. Load was given, so fuel and timing do not depend on it.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

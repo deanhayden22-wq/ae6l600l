@@ -1,0 +1,66 @@
+====================================================================================================================
+WHAT DOES THE NEW MID PEDAL OF 20.19G ADD?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 92 row 789, corrections item 987)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The fourth file named 20.19g (main, 2027-01-02) asks for up to 10 more torque at 37 to 64 % pedal, 2800 to 4800 rpm, which opens the plate 2 to 7 points more. All logged rows with that pedal and rpm, and the knock in them; an event is the first FBKC step after 3 s without one.
+Builds on      : items 224, 931, 974, 980
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 789): how often will it act, and does it act where the car knocks?
+
+IT ACTS SELDOM, BUT EXACTLY WHERE THE CAR KNOCKS MOST OFTEN.
+  1. HOW OFTEN: 14 s in an hour of driving (12.5 minutes in 52 hours). 1177 stays of 0.4 s in the middle; only 78 over 2 s. The pedal mostly passes through on a press.
+  2. KNOCK THERE SINCE 20.18a: 15 events in 365 s, 148 an hour. At all other pedal (load 1 and more, over 1800 rpm) 32 an hour. 3.2 would be expected, 15 came, in 12 of 72 logs.
+  3. WHEN: none in the first 0.5 s after the press, 7 from 0.5 to 1 s, 4 from 1 to 2 s, 4 later. In the first half second FBKC takes no steps (item 122), so the 0 there proves nothing.
+  4. WHERE: 2800 to 4850 rpm, load 1.3 to 3.6, while the boost is rising. 12 of the 15 fall where the new map adds 6 or more.
+  5. HOW BAD: every one is a single step of 1.4 degrees. None grew.
+  6. THE ZONE NAMED IN docs/tune-state.md (3000 to 3800 rpm, load 2.0 to 3.3) with this pedal has 8 events in 136 s over all tunes, with less pedal 2 in 270 s at the same rpm and load. 5 % more load puts only 16 s more into it. So look at the whole pedal range, not at that zone alone.
+
+WHAT FOLLOWS FOR THE FLASH: 20.19g makes this moment harder in two ways at once, more plate (this edit) and half the tip-in timing pull. More knock there would be no surprise. It is the first thing to look at after the first drive: `scripts/check_19g.py` now prints the steps an hour in this range beside the 148 of before. If it rises clearly, put one of the two back, the 31 pedal cells first.
+OBSERVED: logs and bins. INFERRED: that more plate brings more knock there; no log of 20.19g exists.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/mid_pedal_19g.py)
+====================================================================================================================
+    M1 PASS 12.5 minutes in 52 hours (14 s an hour); 20.19c 11, 20.19e 5, 20.19f 1, 20.11 38, 20.12 17, 20.13 18, 20.14 18, 20.15 19, 20.16 28, 20.17 10, 20.17a 18, 20.18 11, 20.18a 23, 20.19 23, 20.19b 10
+    M2 PASS 1177 stays, 0.4 s in the middle, longest 7.3, over 2 s: 78
+    M3 PASS load in the edit: 0.0 0%, 0.5 1%, 1.0 32%, 1.5 37%, 2.0 13%, 2.5 9%, 3.0 8%, 3.5 0%; in the zone that has knocked 136 s (18%); the zone in all 420 s, 32% of it with this pedal
+    M4 PASS edit 38 steps, 30 events in 751 s; zone 11 steps, 10 events in 420 s
+         zone, cam map 15 and more: 11 steps, 10 events in 420 s
+         zone, cam map under 15: 0 steps, 0 events in 0 s
+         zone, this pedal: 8 steps, 8 events in 136 s
+         zone, more pedal: 0 steps, 0 events in 14 s
+         zone, less pedal: 3 steps, 2 events in 270 s
+         zone, 20.18a and later: 6 steps, 5 events in 204 s
+         zone, 20.19e and f: 3 steps, 2 events in 28 s
+         zone, air under 85 F: 6 steps, 5 events in 285 s
+         zone, air over 100 F: 0 steps, 0 events in 6 s
+    M4b PASS the edit since 20.18a: 15 steps, 15 events in 365 s; by load 1 to 1.5: 3 steps, 3 events in 107 s, 1.5 to 2: 4 steps, 4 events in 146 s, 2 to 3.3: 7 steps, 7 events in 102 s; by torque the new map adds -1 to 2: 0 steps, 0 events in 2 s, 2 to 6: 3 steps, 3 events in 139 s, 6 to 11: 12 steps, 12 events in 225 s
+    M5 PASS 5 % more load at the same moment puts 16 s more into the zone beside 136 s (+4% for the zone in all)
+    M6 PASS in zone and edit pressure less target: -2.2 psi in the middle, 38% of the rows at the target; plate 47 %
+    M7 PASS since 20.18a at load 1 and more over 1800 rpm: this pedal 148 events an hour, all other pedal 32 (82 in 2.6 h); expected here 3.2, seen 15, in 12 logs of 72
+    M8 PASS by seconds since the pedal was under 20 %: 0 to 0.5: 0 events in 69 s, 0.5 to 1: 7 events in 82 s, 1 to 2: 4 events in 106 s, 2 to 9999: 4 events in 108 s; pedal pressed 15 points or more in the last 2 s: 12 events in 285 s, less: 3 events in 80 s
+           11-20 20.19c/log0002.csv 14740.6 s: 2785 rpm, load 1.45, pedal 44, plate 46, 16 psi, timing 17.0, cam map 18, air 57 F, 0.6 s after the press
+           12-9 20.19e/log0001.csv 1352.9 s: 3219 rpm, load 2.35, pedal 47, plate 47, 22 psi, timing 13.5, cam map 29, air 41 F, 1.0 s after the press
+           7-17 2 20.18a/log0002.csv 3653.6 s: 2819 rpm, load 1.34, pedal 46, plate 47, 16 psi, timing 12.5, cam map 13, air 136 F, 0.6 s after the press
+           7-17 2 20.18a/log0003.csv 10157.1 s: 3192 rpm, load 1.83, pedal 52, plate 51, 20 psi, timing 13.0, cam map 28, air 88 F, 2.5 s after the press
+           7-17 2 20.18a/log0004.csv 13823.4 s: 4846 rpm, load 3.12, pedal 63, plate 62, 32 psi, timing 8.5, cam map 6, air 99 F, 0.8 s after the press
+           7-18 20.18a/log0006.csv 1412.9 s: 4201 rpm, load 3.58, pedal 44, plate 49, 33 psi, timing 7.5, cam map 19, air 70 F, 1.4 s after the press
+           7-18 20.18a/log0007.csv 1608.1 s: 3365 rpm, load 1.75, pedal 45, plate 46, 19 psi, timing 13.5, cam map 27, air 86 F, 1.2 s after the press
+           7-18 20.18a/log0011.csv 7596.2 s: 3160 rpm, load 1.54, pedal 43, plate 46, 17 psi, timing 15.0, cam map 21, air 86 F, 1.0 s after the press
+           7-19 20.19/log0014.csv 28182.3 s: 3620 rpm, load 2.93, pedal 38, plate 41, 32 psi, timing 10.0, cam map 27, air 88 F, 7.6 s after the press
+           7-19 20.19/log0014.csv 28468.7 s: 3610 rpm, load 2.94, pedal 40, plate 43, 32 psi, timing 10.0, cam map 27, air 86 F, 4.0 s after the press
+           7-19 20.19/log0014.csv 29866.2 s: 2998 rpm, load 1.49, pedal 47, plate 47, 16 psi, timing 16.0, cam map 19, air 84 F, 1.0 s after the press
+           8-14 weekend 20.19c/log0010.csv 33173.8 s: 4025 rpm, load 2.16, pedal 45, plate 51, 21 psi, timing 15.5, cam map 22, air 81 F, 0.6 s after the press
+           8-4 2 20.19c/log0001.csv 953.1 s: 4179 rpm, load 3.23, pedal 41, plate 48, 32 psi, timing 9.5, cam map 19, air 95 F, 4.6 s after the press
+           8-8 20.19c/log0002.csv 914.5 s: 3206 rpm, load 1.51, pedal 41, plate 46, 18 psi, timing 15.5, cam map 20, air 97 F, 0.9 s after the press
+           8-8 20.19c/log0002.csv 948.3 s: 3494 rpm, load 2.12, pedal 57, plate 53, 22 psi, timing 12.5, cam map 27, air 91 F, 0.8 s after the press
+    ALL PASS 9
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

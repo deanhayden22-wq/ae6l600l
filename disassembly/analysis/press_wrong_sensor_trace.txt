@@ -1,0 +1,141 @@
+====================================================================================================================
+A WRONG SENSOR IN A PEDAL PRESS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 72 row 525, corrections item 720)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/press_wrong_sensor.py sensor (7 runs, engine model of item 287; a list, no pass/fail checks)
+Builds on      : items 538, 690, 701
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 525): does a small sensor error that closed loop hides show in a press?
+
+SHORT ANSWER: a 5 % airflow error shows fully only 1 s into the press: 4 % rich or 6 % lean. In the first 0.3 s it is under 1.5 %. A pressure sensor 0.3 psi off does nothing. What makes a press lean is a late airflow signal.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+40 s of closed loop at 2800 rpm and load 0.6, then load 1.8 within 0.3 s. Each run is compared with the one without an error.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+    all right: trims before the press AFC +0.0 AFL +0.0 % | mean lambda 0-0.3 s 1.088, 0.3-1 s 0.854, 1-2.5 s 0.822; against "all right" +0.0 +0.0 +0.0 % (+ = leaner)
+         0 ms lambda 0.986 | fuel factor 1.014 AFC 1.000 timing  25.3 tip-in pull   0.0 load 0.60 after-cut term 0.00 | tip-in pulses 0 amount 1803
+        50 ms lambda 0.986 | fuel factor 1.094 AFC 1.000 timing  24.8 tip-in pull   0.0 load 0.63 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       100 ms lambda 1.038 | fuel factor 1.121 AFC 1.000 timing  22.8 tip-in pull   0.0 load 0.74 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       150 ms lambda 1.167 | fuel factor 1.145 AFC 1.000 timing  20.5 tip-in pull   0.0 load 0.85 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       200 ms lambda 1.177 | fuel factor 1.180 AFC 1.000 timing  18.7 tip-in pull   0.0 load 1.01 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       300 ms lambda 1.119 | fuel factor 1.246 AFC 1.000 timing  17.8 tip-in pull   0.0 load 1.37 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       400 ms lambda 1.013 | fuel factor 1.210 AFC 1.000 timing  16.8 tip-in pull   0.0 load 1.63 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       600 ms lambda 0.820 | fuel factor 1.247 AFC 1.000 timing  16.3 tip-in pull   0.0 load 1.77 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       800 ms lambda 0.774 | fuel factor 1.267 AFC 1.000 timing  17.0 tip-in pull   0.0 load 1.79 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      1000 ms lambda 0.786 | fuel factor 1.255 AFC 1.000 timing  17.4 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      1500 ms lambda 0.816 | fuel factor 1.237 AFC 1.000 timing  18.2 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      2500 ms lambda 0.840 | fuel factor 1.237 AFC 1.000 timing  19.3 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+
+    airflow 5 % high: trims before the press AFC -0.9 AFL -3.3 % | mean lambda 0-0.3 s 1.083, 0.3-1 s 0.840, 1-2.5 s 0.790; against "all right" -0.5 -1.7 -3.9 % (+ = leaner)
+         0 ms lambda 0.987 | fuel factor 1.014 AFC 0.991 timing  24.8 tip-in pull   0.0 load 0.63 after-cut term 0.00 | tip-in pulses 0 amount 1803
+        50 ms lambda 0.987 | fuel factor 1.094 AFC 0.991 timing  24.2 tip-in pull   0.0 load 0.66 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       100 ms lambda 1.038 | fuel factor 1.121 AFC 1.000 timing  22.1 tip-in pull   0.0 load 0.77 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       150 ms lambda 1.166 | fuel factor 1.145 AFC 1.000 timing  19.7 tip-in pull   0.0 load 0.89 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       200 ms lambda 1.166 | fuel factor 1.180 AFC 1.000 timing  18.6 tip-in pull   0.0 load 1.06 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       300 ms lambda 1.109 | fuel factor 1.246 AFC 1.000 timing  17.5 tip-in pull   0.0 load 1.44 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       400 ms lambda 1.003 | fuel factor 1.210 AFC 1.000 timing  16.3 tip-in pull   0.0 load 1.71 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       600 ms lambda 0.806 | fuel factor 1.247 AFC 1.000 timing  15.6 tip-in pull   0.0 load 1.86 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       800 ms lambda 0.756 | fuel factor 1.271 AFC 1.000 timing  16.4 tip-in pull   0.0 load 1.88 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      1000 ms lambda 0.768 | fuel factor 1.259 AFC 1.000 timing  16.7 tip-in pull   0.0 load 1.89 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      1500 ms lambda 0.788 | fuel factor 1.242 AFC 1.000 timing  17.5 tip-in pull   0.0 load 1.89 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      2500 ms lambda 0.798 | fuel factor 1.244 AFC 1.000 timing  18.7 tip-in pull   0.0 load 1.89 after-cut term 0.00 | tip-in pulses 0 amount 2714
+
+    airflow 5 % low: trims before the press AFC +2.3 AFL +3.4 % | mean lambda 0-0.3 s 1.101, 0.3-1 s 0.881, 1-2.5 s 0.871; against "all right" +1.1 +3.1 +6.0 % (+ = leaner)
+         0 ms lambda 0.986 | fuel factor 1.014 AFC 1.023 timing  26.0 tip-in pull   0.0 load 0.57 after-cut term 0.00 | tip-in pulses 0 amount 1803
+        50 ms lambda 0.986 | fuel factor 1.094 AFC 1.023 timing  25.4 tip-in pull   0.0 load 0.60 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       100 ms lambda 1.038 | fuel factor 1.121 AFC 1.000 timing  23.5 tip-in pull   0.0 load 0.70 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       150 ms lambda 1.166 | fuel factor 1.145 AFC 1.000 timing  21.4 tip-in pull   0.0 load 0.81 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       200 ms lambda 1.203 | fuel factor 1.180 AFC 1.000 timing  18.8 tip-in pull   0.0 load 0.96 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       300 ms lambda 1.144 | fuel factor 1.246 AFC 1.000 timing  18.1 tip-in pull   0.0 load 1.30 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       400 ms lambda 1.035 | fuel factor 1.210 AFC 1.000 timing  17.2 tip-in pull   0.0 load 1.55 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       600 ms lambda 0.844 | fuel factor 1.247 AFC 1.000 timing  17.0 tip-in pull   0.0 load 1.69 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       800 ms lambda 0.804 | fuel factor 1.258 AFC 1.000 timing  17.7 tip-in pull   0.0 load 1.70 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      1000 ms lambda 0.818 | fuel factor 1.246 AFC 1.000 timing  18.0 tip-in pull   0.0 load 1.71 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      1500 ms lambda 0.868 | fuel factor 1.229 AFC 1.000 timing  18.8 tip-in pull   0.0 load 1.71 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      2500 ms lambda 0.892 | fuel factor 1.230 AFC 1.000 timing  19.8 tip-in pull   0.0 load 1.71 after-cut term 0.00 | tip-in pulses 0 amount 2714
+
+    airflow 100 ms late: trims before the press AFC +0.0 AFL +0.0 % | mean lambda 0-0.3 s 1.267, 0.3-1 s 0.953, 1-2.5 s 0.822; against "all right" +16.4 +11.5 +0.0 % (+ = leaner)
+         0 ms lambda 0.986 | fuel factor 1.014 AFC 1.000 timing  25.3 tip-in pull   0.0 load 0.60 after-cut term 0.00 | tip-in pulses 0 amount 1803
+        50 ms lambda 0.986 | fuel factor 1.094 AFC 1.000 timing  25.3 tip-in pull   0.0 load 0.60 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       100 ms lambda 1.038 | fuel factor 1.121 AFC 1.000 timing  25.3 tip-in pull   0.0 load 0.60 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       150 ms lambda 1.265 | fuel factor 1.145 AFC 1.000 timing  24.8 tip-in pull   0.0 load 0.63 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       200 ms lambda 1.512 | fuel factor 1.180 AFC 1.000 timing  23.1 tip-in pull   0.0 load 0.72 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       300 ms lambda 1.531 | fuel factor 1.246 AFC 1.000 timing  18.8 tip-in pull   0.0 load 1.01 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       400 ms lambda 1.331 | fuel factor 1.210 AFC 1.000 timing  17.9 tip-in pull   0.0 load 1.37 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       600 ms lambda 0.859 | fuel factor 1.247 AFC 1.000 timing  16.6 tip-in pull   0.0 load 1.74 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       800 ms lambda 0.779 | fuel factor 1.266 AFC 1.000 timing  17.1 tip-in pull   0.0 load 1.79 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      1000 ms lambda 0.786 | fuel factor 1.255 AFC 1.000 timing  17.4 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      1500 ms lambda 0.816 | fuel factor 1.237 AFC 1.000 timing  18.2 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      2500 ms lambda 0.840 | fuel factor 1.237 AFC 1.000 timing  19.3 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+
+    pressure 0.3 psi high: trims before the press AFC +0.0 AFL +0.0 % | mean lambda 0-0.3 s 1.090, 0.3-1 s 0.855, 1-2.5 s 0.823; against "all right" +0.1 +0.1 +0.1 % (+ = leaner)
+         0 ms lambda 0.986 | fuel factor 1.014 AFC 1.000 timing  25.3 tip-in pull   0.0 load 0.60 after-cut term 0.00 | tip-in pulses 0 amount 1759
+        50 ms lambda 0.986 | fuel factor 1.093 AFC 1.000 timing  24.8 tip-in pull   0.0 load 0.63 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       100 ms lambda 1.038 | fuel factor 1.120 AFC 1.000 timing  22.8 tip-in pull   0.0 load 0.74 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       150 ms lambda 1.168 | fuel factor 1.145 AFC 1.000 timing  20.5 tip-in pull   0.0 load 0.85 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       200 ms lambda 1.178 | fuel factor 1.180 AFC 1.000 timing  18.7 tip-in pull   0.0 load 1.01 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       300 ms lambda 1.121 | fuel factor 1.246 AFC 1.000 timing  17.8 tip-in pull   0.0 load 1.37 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       400 ms lambda 1.014 | fuel factor 1.210 AFC 1.000 timing  16.8 tip-in pull   0.0 load 1.63 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       600 ms lambda 0.821 | fuel factor 1.247 AFC 1.000 timing  16.3 tip-in pull   0.0 load 1.77 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       800 ms lambda 0.774 | fuel factor 1.267 AFC 1.000 timing  17.0 tip-in pull   0.0 load 1.79 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      1000 ms lambda 0.787 | fuel factor 1.255 AFC 1.000 timing  17.4 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      1500 ms lambda 0.817 | fuel factor 1.237 AFC 1.000 timing  18.2 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      2500 ms lambda 0.841 | fuel factor 1.237 AFC 1.000 timing  19.3 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+
+    pressure 0.3 psi low: trims before the press AFC +0.0 AFL +0.0 % | mean lambda 0-0.3 s 1.087, 0.3-1 s 0.853, 1-2.5 s 0.821; against "all right" -0.1 -0.1 -0.1 % (+ = leaner)
+         0 ms lambda 0.987 | fuel factor 1.014 AFC 1.000 timing  25.3 tip-in pull   0.0 load 0.60 after-cut term 0.00 | tip-in pulses 0 amount 1834
+        50 ms lambda 0.987 | fuel factor 1.096 AFC 1.000 timing  24.8 tip-in pull   0.0 load 0.63 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       100 ms lambda 1.038 | fuel factor 1.123 AFC 1.000 timing  22.8 tip-in pull   0.0 load 0.73 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       150 ms lambda 1.166 | fuel factor 1.145 AFC 1.000 timing  20.5 tip-in pull   0.0 load 0.85 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       200 ms lambda 1.176 | fuel factor 1.180 AFC 1.000 timing  18.7 tip-in pull   0.0 load 1.01 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       300 ms lambda 1.118 | fuel factor 1.246 AFC 1.000 timing  17.8 tip-in pull   0.0 load 1.37 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       400 ms lambda 1.011 | fuel factor 1.210 AFC 1.000 timing  16.8 tip-in pull   0.0 load 1.63 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       600 ms lambda 0.819 | fuel factor 1.247 AFC 1.000 timing  16.3 tip-in pull   0.0 load 1.77 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       800 ms lambda 0.773 | fuel factor 1.267 AFC 1.000 timing  17.0 tip-in pull   0.0 load 1.79 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      1000 ms lambda 0.785 | fuel factor 1.255 AFC 1.000 timing  17.4 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      1500 ms lambda 0.815 | fuel factor 1.237 AFC 1.000 timing  18.2 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      2500 ms lambda 0.839 | fuel factor 1.237 AFC 1.000 timing  19.3 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+
+    pressure 100 ms late: trims before the press AFC +0.0 AFL +0.0 % | mean lambda 0-0.3 s 1.141, 0.3-1 s 0.847, 1-2.5 s 0.820; against "all right" +4.8 -0.9 -0.2 % (+ = leaner)
+         0 ms lambda 0.986 | fuel factor 1.014 AFC 1.000 timing  25.3 tip-in pull   0.0 load 0.60 after-cut term 0.00 | tip-in pulses 0 amount 1803
+        50 ms lambda 0.986 | fuel factor 1.003 AFC 1.000 timing  24.8 tip-in pull   0.0 load 0.63 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       100 ms lambda 1.038 | fuel factor 1.018 AFC 1.000 timing  23.0 tip-in pull   0.0 load 0.73 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       150 ms lambda 1.293 | fuel factor 1.121 AFC 1.000 timing  20.8 tip-in pull   0.0 load 0.84 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       200 ms lambda 1.331 | fuel factor 1.147 AFC 1.000 timing  18.7 tip-in pull   0.0 load 1.01 after-cut term 0.00 | tip-in pulses 3 amount 2714
+       300 ms lambda 1.145 | fuel factor 1.211 AFC 1.000 timing  17.8 tip-in pull   0.0 load 1.38 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       400 ms lambda 0.991 | fuel factor 1.271 AFC 1.000 timing  16.8 tip-in pull   0.0 load 1.63 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       600 ms lambda 0.810 | fuel factor 1.259 AFC 1.000 timing  16.3 tip-in pull   0.0 load 1.77 after-cut term 0.00 | tip-in pulses 0 amount 2714
+       800 ms lambda 0.767 | fuel factor 1.275 AFC 1.000 timing  17.0 tip-in pull   0.0 load 1.79 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      1000 ms lambda 0.782 | fuel factor 1.261 AFC 1.000 timing  17.4 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      1500 ms lambda 0.814 | fuel factor 1.240 AFC 1.000 timing  18.2 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+      2500 ms lambda 0.839 | fuel factor 1.237 AFC 1.000 timing  19.3 tip-in pull   0.0 load 1.80 after-cut term 0.00 | tip-in pulses 0 amount 2714
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, airflow reads 5 % high: 0.5 % richer in the first 0.3 s, 1.7 % to 1 s, 3.9 % after that. Reads 5 % low: 1.1, 3.1 and 6.0 % leaner.
+- OBSERVED: closed loop had taken out 4.2 and 5.7 % before the press. What was learned at 28 g/s fades out above 40 g/s, where nothing had been learned yet (item 538).
+- OBSERVED, pressure 0.3 psi off: 0.1 %.
+- OBSERVED, airflow 100 ms late: 16 % leaner for 0.3 s and 12 % to 1 s. Pressure 100 ms late: 5 % leaner for 0.3 s.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The engine model has no fuel film on the intake walls, so only differences between runs count.
+- 100 ms is an example. How late the sensor of this car is was not measured here.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

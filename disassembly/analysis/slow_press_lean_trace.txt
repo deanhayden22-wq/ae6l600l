@@ -1,0 +1,433 @@
+====================================================================================================================
+LEAN MOMENT OF A SLOW PEDAL PRESS
+====================================================================================================================
+Date           : 2027-01-01 (Batch 83 row 727, corrections item 927)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Warm presses in the 20.18 to 20.19g logs, plate faster than 0.35 but under 1.8 points a row (under the tip-in start), 1.8 s of engine running on both sides. Lean = front sensor / FFB x (1 + AFC + AFL),
+less the same before the press, so what the ECU had asked for and corrected is taken out. Then the average press of three rpm bands is driven through the whole program in the emulator with 20.19e and with
+three changed copies in memory. The first form of check E2 expected a smaller dead band to help too; it does not, so that is now check E3. Cold was not split: under 170 F there are too few such presses.
+Builds on      : ffb_residual_trace.txt, load_rise_fuel_trace.txt, second_read_tip_in_fuel_trace.txt, items 111, 560, 637, 644, 918
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 727): slow presses are 1 AFR lean for 0.3 s. Which fuel terms answer a slow press, how much do they add, and does the lean moment grow with cold, rpm or pressure?
+
+ONE TERM ANSWERS IT, LOAD-RISE FUEL [73B4], AND IT GIVES ABOUT 2 % WHERE 5 TO 6 % IS MISSING. THE LEAN MOMENT GROWS WITH THE PRESSURE RISE AND IS DEEPEST AT LOW RPM FROM A CLOSED THROTTLE.
+  1. HOW DEEP: 4.0 % for a rise under 1 psi, 4.5, 6.1, 8.1, and 12 % for 3 to 5 psi. Leanest 0.3 to 0.4 s after the press, over half of it for about 0.4 s.
+  2. WHERE: 14 % at 1300 to 1800 rpm, about 6 % at 1800 to 3500, 4.6 % above. 7.7 % from 3 to 6 psi absolute, 1.5 % from 12 psi up. With the engine hot only; cold has too few presses to say.
+  3. WHICH TERM: [73B4] peaks at 2.4 / 2.1 / 1.9 % for the average press of the three bands. [7B8C] and [7BCC] stay 0.
+  4. NOT THE TUNE: putting stock's "Tau Input A Rising Load Activation" rows back changes nothing for a press this slow. Those rows work on fast rises (item 560).
+  5. WHAT WOULD MOVE IT: the number 0x0CBE20 (0.02, stock, not in the definition), the gain on "pressure less its slow average". At 0.05 the term would peak at 5.9 / 5.3 / 4.8 %, about the size of the gap.
+     The dead band table 0x0ACD34 hardly matters.
+
+WHY IT IS THERE: fuel has to wet the port walls before it reaches the cylinder when pressure rises, more so at low rpm [INFERRED from the shape; the ROM only shows that the added fuel is small].
+NOT A PROPOSAL: the moment is short, at light load, and no knock or misfire is tied to it here. A higher gain also holds its extra fuel for about a second, longer than the gap, so it would end rich.
+The front sensor is slow, so the true moment is somewhat shorter and deeper than it reads.
+
+OBSERVED: logs; the program run with the logged presses. INFERRED: wall wetting.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/slow_press_lean.py)
+====================================================================================================================
+       rise 0.5 to 1 psi           1127 presses, rise 0.8 psi: leanest  +4.0 % after 0.36 s, more than half of that for 0.36 s
+       rise 1 to 1.5 psi           1196 presses, rise 1.2 psi: leanest  +4.5 % after 0.32 s, more than half of that for 0.36 s
+       rise 1.5 to 2 psi            331 presses, rise 1.7 psi: leanest  +6.1 % after 0.36 s, more than half of that for 0.40 s
+       rise 2 to 3 psi              278 presses, rise 2.4 psi: leanest  +8.1 % after 0.40 s, more than half of that for 0.44 s
+       rise 3 to 5 psi               74 presses, rise 3.5 psi: leanest +12.0 % after 0.36 s, more than half of that for 0.48 s
+    L1 PASS the lean moment grows with the pressure rise: 4.0 % / 4.5 % / 6.1 % / 8.1 % / 12.0 %
+       1300 to 1800 rpm              77 presses, rise 1.8 psi: leanest +14.4 % after 0.56 s, more than half of that for 0.52 s
+       1800 to 2300 rpm             360 presses, rise 1.4 psi: leanest  +6.1 % after 0.40 s, more than half of that for 0.36 s
+       2300 to 2800 rpm             441 presses, rise 1.5 psi: leanest  +5.7 % after 0.36 s, more than half of that for 0.40 s
+       2800 to 3500 rpm             795 presses, rise 1.5 psi: leanest  +5.4 % after 0.32 s, more than half of that for 0.32 s
+       3500 to 5000 rpm             132 presses, rise 1.4 psi: leanest  +4.6 % after 0.28 s, more than half of that for 0.28 s
+    L2 PASS it is deepest at low rpm
+       3 to 6 psi before            579 presses, rise 1.5 psi: leanest  +7.7 % after 0.40 s, more than half of that for 0.40 s
+       6 to 9 psi before            673 presses, rise 1.5 psi: leanest  +5.5 % after 0.32 s, more than half of that for 0.32 s
+       9 to 12 psi before           416 presses, rise 1.4 psi: leanest  +4.6 % after 0.28 s, more than half of that for 0.40 s
+       12 to 16 psi before          124 presses, rise 1.4 psi: leanest  +1.5 % after 0.24 s, more than half of that for 0.20 s
+    L3 PASS and deepest from a closed throttle
+       1800 to 2300 rpm, pressure 6.9 to 8.9 psi: load-rise fuel peaks at 2.4 % in 20.19e, 2.4 % with stock rows; [7B8C] 0.0 %, [7BCC] 0.0 %; lean moment in the log 6.1 %
+           20.19e                   every 0.12 s:  0.0  0.3  1.0  1.7  2.0  2.3  2.3  2.4  2.3
+           stock rows               every 0.12 s:  0.0  0.3  1.0  1.7  2.0  2.3  2.3  2.4  2.3
+           third of the dead band   every 0.12 s:  0.0  0.7  1.7  2.2  2.4  2.3  2.3  2.4  2.3
+           gain 0.05                every 0.12 s:  0.0  0.7  2.6  4.2  5.1  5.7  5.8  5.9  5.7
+       2300 to 2800 rpm, pressure 7.1 to 9.0 psi: load-rise fuel peaks at 2.1 % in 20.19e, 2.1 % with stock rows; [7B8C] 0.0 %, [7BCC] 0.0 %; lean moment in the log 5.7 %
+           20.19e                   every 0.12 s:  0.0  0.4  1.2  1.7  2.0  2.1  2.1  2.1  1.9
+           stock rows               every 0.12 s:  0.0  0.4  1.2  1.7  2.0  2.1  2.1  2.1  1.9
+           third of the dead band   every 0.12 s:  0.0  0.9  1.8  2.2  2.3  2.1  2.1  2.1  1.9
+           gain 0.05                every 0.12 s:  0.0  1.0  2.9  4.2  4.9  5.2  5.3  5.1  4.8
+       2800 to 3500 rpm, pressure 8.3 to 10.2 psi: load-rise fuel peaks at 1.9 % in 20.19e, 1.9 % with stock rows; [7B8C] 0.0 %, [7BCC] 0.0 %; lean moment in the log 5.4 %
+           20.19e                   every 0.12 s:  0.0  0.5  1.1  1.7  1.9  1.9  1.8  1.7  1.5
+           stock rows               every 0.12 s:  0.0  0.5  1.1  1.7  1.9  1.9  1.8  1.7  1.5
+           third of the dead band   every 0.12 s:  0.0  0.5  1.1  1.7  1.9  1.9  1.8  1.7  1.5
+           gain 0.05                every 0.12 s:  0.0  1.1  2.9  4.1  4.7  4.8  4.5  4.2  3.8
+    E1 PASS the three coolant rows the tune changed make no difference for a press this slow
+    E2 PASS the gain 0x0CBE20 at 0.05 in place of 0.02 does: peak 5.9 / 5.3 / 4.8 %
+    E3 PASS a third of the dead band moves the peak hardly: 2.5 / 2.4 / 1.9 %
+    ALL PASS 6
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+
+0x030C38  load-rise fuel [73B4]
+; function 0x030C38..0x030F02  279 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF73B0
+030C38: 2F86  mov.l r8,@-r15
+030C3A: 2F96  mov.l r9,@-r15
+030C3C: 2FA6  mov.l r10,@-r15
+030C3E: 2FB6  mov.l r11,@-r15
+030C40: 2FC6  mov.l r12,@-r15
+030C42: 2FD6  mov.l r13,@-r15
+030C44: 2FE6  mov.l r14,@-r15
+030C46: 4F22  sts.l pr,@-r15
+030C48: FFEB  fmov.s fr14,@-r15
+030C4A: FFFB  fmov.s fr15,@-r15
+030C4C: 4F13  stc.l gbr,@-r15
+030C4E: D05C  mov.l @(0x030DC0),r0          ; = 0xFFFF73B0 RAM
+030C50: 401E  ldc r0,gbr                    ; GBR = 0xFFFF73B0
+030C52: 7FF4  add #-12,r15
+030C54: DE5B  mov.l @(0x030DC4),r14         ; = 0xFFFF7414 RAM
+030C56: D65C  mov.l @(0x030DC8),r6          ; = 0xFFFF67EC RAM
+030C58: 6B61  mov.w @r6,r11
+030C5A: D25C  mov.l @(0x030DCC),r2          ; = 0xFFFF6350 RAM
+030C5C: FF28  fmov.s @r2,fr15
+030C5E: D25C  mov.l @(0x030DD0),r2          ; = 0xFFFF6624 RAM
+030C60: F828  fmov.s @r2,fr8
+030C62: 68E3  mov r14,r8
+030C64: D25B  mov.l @(0x030DD4),r2          ; = 0x00023E48 ROM
+030C66: 420B  jsr @r2                       ; -> 0x023E48
+030C68: FE8A  fmov.s fr8,@r14
+030C6A: D25B  mov.l @(0x030DD8),r2          ; = 0x0001CF5E ROM
+030C6C: 420B  jsr @r2                       ; -> 0x01CF5E
+030C6E: C094  mov.b r0,@(148,gbr)           ; gbr+148 = 0xFFFF7444
+030C70: 2F00  mov.b r0,@r15
+030C72: D65A  mov.l @(0x030DDC),r6          ; = 0xFFFF6254 RAM
+030C74: 6D60  mov.b @r6,r13
+030C76: D65A  mov.l @(0x030DE0),r6          ; = 0xFFFF65C0 RAM
+030C78: D25A  mov.l @(0x030DE4),r2          ; = 0x00021016 ROM
+030C7A: 420B  jsr @r2                       ; -> 0x021016
+030C7C: 6C60  mov.b @r6,r12
+030C7E: 80F4  mov.b r0,@(4,r15)
+030C80: D659  mov.l @(0x030DE8),r6          ; = 0xFFFF844F RAM
+030C82: 6A60  mov.b @r6,r10
+030C84: D659  mov.l @(0x030DEC),r6          ; = 0xFFFF726C RAM
+030C86: 6060  mov.b @r6,r0
+030C88: B318  bsr 0x0312BC
+030C8A: C095  mov.b r0,@(149,gbr)           ; gbr+149 = 0xFFFF7445
+030C8C: E602  mov #2,r6
+030C8E: A009  bra 0x030CA4
+030C90: E508  mov #8,r5
+030C92: 62E3  mov r14,r2
+030C94: 72F0  add #-16,r2
+030C96: 6053  mov r5,r0
+030C98: F826  fmov.s @(r0,r2),fr8
+030C9A: 62E3  mov r14,r2
+030C9C: 72F4  add #-12,r2
+030C9E: F287  fmov.s fr8,@(r0,r2)
+030CA0: 76FF  add #-1,r6
+030CA2: 75FC  add #-4,r5
+030CA4: 4615  cmp/pl r6
+030CA6: 89F4  bt 0x030C92
+030CA8: E09C  mov #-100,r0
+030CAA: F886  fmov.s @(r0,r8),fr8
+030CAC: E0F4  mov #-12,r0
+030CAE: B316  bsr 0x0312DE
+030CB0: FE87  fmov.s fr8,@(r0,r14)
+030CB2: B126  bsr 0x030F02
+030CB4: 0009  nop
+030CB6: B229  bsr 0x03110C
+030CB8: 0009  nop
+030CBA: D44D  mov.l @(0x030DF0),r4          ; = 0x000ACDCC DESC
+030CBC: D935  mov.l @(0x030D94),r9          ; = 0x000BE830 ROM
+030CBE: 490B  jsr @r9                       ; -> 0x0BE830
+030CC0: F4FC  fmov fr15,fr4
+030CC2: FE0C  fmov fr0,fr14
+030CC4: D44B  mov.l @(0x030DF4),r4          ; = 0x000ACDE0 DESC
+030CC6: 490B  jsr @r9                       ; -> 0x0BE830
+030CC8: F4FC  fmov fr15,fr4
+030CCA: C495  mov.b @(149,gbr),r0           ; gbr+149 = 0xFFFF7445
+030CCC: 8801  cmp/eq #1,r0
+030CCE: 8B02  bf 0x030CD6
+030CD0: E000  mov #0,r0
+030CD2: A00E  bra 0x030CF2
+030CD4: C096  mov.b r0,@(150,gbr)           ; gbr+150 = 0xFFFF7446
+030CD6: 2DD8  tst r13,r13
+030CD8: 8909  bt 0x030CEE
+030CDA: 2CC8  tst r12,r12
+030CDC: 8907  bt 0x030CEE
+030CDE: E0C4  mov #-60,r0
+030CE0: F886  fmov.s @(r0,r8),fr8
+030CE2: FE85  fcmp/gt fr8,fr14
+030CE4: 8B03  bf 0x030CEE
+030CE6: E0D8  mov #-40,r0
+030CE8: F886  fmov.s @(r0,r8),fr8
+030CEA: F085  fcmp/gt fr8,fr0
+030CEC: 8901  bt 0x030CF2
+030CEE: E001  mov #1,r0
+030CF0: C096  mov.b r0,@(150,gbr)           ; gbr+150 = 0xFFFF7446
+030CF2: C496  mov.b @(150,gbr),r0           ; gbr+150 = 0xFFFF7446
+030CF4: 2008  tst r0,r0
+030CF6: 8B02  bf 0x030CFE
+030CF8: D63F  mov.l @(0x030DF8),r6          ; = 0x000CBC2C CAL
+030CFA: A002  bra 0x030D02
+030CFC: 6061  mov.w @r6,r0
+030CFE: D63F  mov.l @(0x030DFC),r6          ; = 0x000CBC2A CAL
+030D00: 6061  mov.w @r6,r0
+030D02: C12A  mov.w r0,@(84,gbr)            ; gbr+84 = 0xFFFF7404
+030D04: C52A  mov.w @(84,gbr),r0            ; gbr+84 = 0xFFFF7404
+030D06: 660D  extu.w r0,r6
+030D08: 6EBD  extu.w r11,r14
+030D0A: 3E63  cmp/ge r6,r14
+030D0C: 8901  bt 0x030D12
+030D0E: A0E8  bra 0x030EE2
+030D10: 0009  nop
+030D12: 60F0  mov.b @r15,r0
+030D14: 8801  cmp/eq #1,r0
+030D16: 8B01  bf 0x030D1C
+030D18: A0E3  bra 0x030EE2
+030D1A: 0009  nop
+030D1C: 84F4  mov.b @(4,r15),r0
+030D1E: 620C  extu.b r0,r2
+030D20: 1F22  mov.l r2,@(8,r15)
+030D22: E0D8  mov #-40,r0
+030D24: F986  fmov.s @(r0,r8),fr9
+030D26: F88D  fldi0 fr8
+030D28: F895  fcmp/gt fr9,fr8
+030D2A: 8D10  bt/s 0x030D4E
+030D2C: 6023  mov r2,r0
+030D2E: 8802  cmp/eq #2,r0
+030D30: 8902  bt 0x030D38
+030D32: D433  mov.l @(0x030E00),r4          ; = 0x000ACB68 DESC
+030D34: A005  bra 0x030D42
+030D36: 0009  nop
+030D38: 60AC  extu.b r10,r0
+030D3A: 8801  cmp/eq #1,r0
+030D3C: D431  mov.l @(0x030E04),r4          ; = 0x000ACB54 DESC
+030D3E: 8B00  bf 0x030D42
+030D40: D431  mov.l @(0x030E08),r4          ; = 0x000ACB40 DESC
+030D42: 490B  jsr @r9                       ; -> 0x0BE830
+030D44: F4FC  fmov fr15,fr4
+030D46: E0A4  mov #-92,r0
+030D48: D430  mov.l @(0x030E0C),r4          ; = 0x000ACBA4 DESC
+030D4A: A009  bra 0x030D60
+030D4C: F807  fmov.s fr0,@(r0,r8)
+030D4E: 8802  cmp/eq #2,r0
+030D50: D42F  mov.l @(0x030E10),r4          ; = 0x000ACB90 DESC
+030D52: 8B00  bf 0x030D56
+030D54: D42F  mov.l @(0x030E14),r4          ; = 0x000ACB7C DESC
+030D56: 490B  jsr @r9                       ; -> 0x0BE830
+030D58: F4FC  fmov fr15,fr4
+030D5A: E0A4  mov #-92,r0
+030D5C: F807  fmov.s fr0,@(r0,r8)
+030D5E: D42E  mov.l @(0x030E18),r4          ; = 0x000ACBB8 DESC
+030D60: 490B  jsr @r9                       ; -> 0x0BE830
+030D62: F488  fmov.s @r8,fr4
+030D64: E0B0  mov #-80,r0
+030D66: F807  fmov.s fr0,@(r0,r8)
+030D68: E0C4  mov #-60,r0
+030D6A: F986  fmov.s @(r0,r8),fr9
+030D6C: F88D  fldi0 fr8
+030D6E: F895  fcmp/gt fr9,fr8
+030D70: 8D72  bt/s 0x030E58
+030D72: 50F2  mov.l @(8,r15),r0
+030D74: 8802  cmp/eq #2,r0
+030D76: 8957  bt 0x030E28
+030D78: D428  mov.l @(0x030E1C),r4          ; = 0x000AD82C DESC
+030D7A: D229  mov.l @(0x030E20),r2          ; = 0x000BE8E4 ROM
+030D7C: F4FC  fmov fr15,fr4
+030D7E: E09C  mov #-100,r0
+030D80: 420B  jsr @r2                       ; -> 0x0BE8E4
+030D82: F586  fmov.s @(r0,r8),fr5
+030D84: E0A8  mov #-88,r0
+030D86: D427  mov.l @(0x030E24),r4          ; = 0x000ACC30 DESC
+030D88: A05B  bra 0x030E42
+030D8A: F807  fmov.s fr0,@(r0,r8)
+;   pool 0x030D8C: .long 0xFFFF6354  RAM
+;   pool 0x030D90: .long 0x000ACD7C  DESC
+;   pool 0x030D94: .long 0x000BE830  ROM
+;   pool 0x030D98: .long 0xFFFF7400  RAM
+;   pool 0x030D9C: .long 0x000ACD90  DESC
+;   pool 0x030DA0: .long 0xFFFF7408  RAM
+;   pool 0x030DA4: .long 0x00022F92  ROM
+;   pool 0x030DA8: .long 0xFFFF73D4  RAM
+;   pool 0x030DAC: .long 0xFFFF7408  RAM
+;   pool 0x030DB0: .long 0xFFFF7446  RAM
+;   pool 0x030DB4: .long 0xFFFF7C9D  RAM
+;   pool 0x030DB8: .long 0x000BE554  ROM
+;   pool 0x030DBC: .long 0xFFFF7442  RAM
+;   pool 0x030DC0: .long 0xFFFF73B0  RAM
+;   pool 0x030DC4: .long 0xFFFF7414  RAM
+;   pool 0x030DC8: .long 0xFFFF67EC  RAM
+;   pool 0x030DCC: .long 0xFFFF6350  RAM
+;   pool 0x030DD0: .long 0xFFFF6624  RAM
+;   pool 0x030DD4: .long 0x00023E48  ROM
+;   pool 0x030DD8: .long 0x0001CF5E  ROM
+;   pool 0x030DDC: .long 0xFFFF6254  RAM
+;   pool 0x030DE0: .long 0xFFFF65C0  RAM
+;   pool 0x030DE4: .long 0x00021016  ROM
+;   pool 0x030DE8: .long 0xFFFF844F  RAM
+;   pool 0x030DEC: .long 0xFFFF726C  RAM
+;   pool 0x030DF0: .long 0x000ACDCC  DESC
+;   pool 0x030DF4: .long 0x000ACDE0  DESC
+;   pool 0x030DF8: .long 0x000CBC2C  CAL
+;   pool 0x030DFC: .long 0x000CBC2A  CAL
+;   pool 0x030E00: .long 0x000ACB68  DESC
+;   pool 0x030E04: .long 0x000ACB54  DESC
+;   pool 0x030E08: .long 0x000ACB40  DESC
+;   pool 0x030E0C: .long 0x000ACBA4  DESC
+;   pool 0x030E10: .long 0x000ACB90  DESC
+;   pool 0x030E14: .long 0x000ACB7C  DESC
+;   pool 0x030E18: .long 0x000ACBB8  DESC
+;   pool 0x030E1C: .long 0x000AD82C  DESC
+;   pool 0x030E20: .long 0x000BE8E4  ROM
+;   pool 0x030E24: .long 0x000ACC30  DESC
+030E28: 60AC  extu.b r10,r0
+030E2A: 8801  cmp/eq #1,r0
+030E2C: D494  mov.l @(0x031080),r4          ; = 0x000AD810 DESC
+030E2E: 8B00  bf 0x030E32
+030E30: D494  mov.l @(0x031084),r4          ; = 0x000AD7F4 DESC
+030E32: D295  mov.l @(0x031088),r2          ; = 0x000BE8E4 ROM
+030E34: F4FC  fmov fr15,fr4
+030E36: E09C  mov #-100,r0
+030E38: 420B  jsr @r2                       ; -> 0x0BE8E4
+030E3A: F586  fmov.s @(r0,r8),fr5
+030E3C: E0A8  mov #-88,r0
+030E3E: F807  fmov.s fr0,@(r0,r8)
+030E40: D492  mov.l @(0x03108C),r4          ; = 0x000ACC1C DESC
+030E42: 490B  jsr @r9                       ; -> 0x0BE830
+030E44: F4FC  fmov fr15,fr4
+030E46: E0AC  mov #-84,r0
+030E48: F807  fmov.s fr0,@(r0,r8)
+030E4A: D491  mov.l @(0x031090),r4          ; = 0x000ACBF4 DESC
+030E4C: 490B  jsr @r9                       ; -> 0x0BE830
+030E4E: F488  fmov.s @r8,fr4
+030E50: E0B4  mov #-76,r0
+030E52: D490  mov.l @(0x031094),r4          ; = 0x000ACC6C DESC
+030E54: A019  bra 0x030E8A
+030E56: F807  fmov.s fr0,@(r0,r8)
+030E58: 8802  cmp/eq #2,r0
+030E5A: 8906  bt 0x030E6A
+030E5C: D48E  mov.l @(0x031098),r4          ; = 0x000ACBE0 DESC
+030E5E: 490B  jsr @r9                       ; -> 0x0BE830
+030E60: F4FC  fmov fr15,fr4
+030E62: E0A8  mov #-88,r0
+030E64: D48D  mov.l @(0x03109C),r4          ; = 0x000ACC58 DESC
+030E66: A006  bra 0x030E76
+030E68: F807  fmov.s fr0,@(r0,r8)
+030E6A: D48D  mov.l @(0x0310A0),r4          ; = 0x000ACBCC DESC
+030E6C: 490B  jsr @r9                       ; -> 0x0BE830
+030E6E: F4FC  fmov fr15,fr4
+030E70: E0A8  mov #-88,r0
+030E72: F807  fmov.s fr0,@(r0,r8)
+030E74: D48B  mov.l @(0x0310A4),r4          ; = 0x000ACC44 DESC
+030E76: 490B  jsr @r9                       ; -> 0x0BE830
+030E78: F4FC  fmov fr15,fr4
+030E7A: E0AC  mov #-84,r0
+030E7C: F807  fmov.s fr0,@(r0,r8)
+030E7E: D48A  mov.l @(0x0310A8),r4          ; = 0x000ACC08 DESC
+030E80: 490B  jsr @r9                       ; -> 0x0BE830
+030E82: F488  fmov.s @r8,fr4
+030E84: E0B4  mov #-76,r0
+030E86: F807  fmov.s fr0,@(r0,r8)
+030E88: D488  mov.l @(0x0310AC),r4          ; = 0x000ACC80 DESC
+030E8A: 490B  jsr @r9                       ; -> 0x0BE830
+030E8C: F488  fmov.s @r8,fr4
+030E8E: E0B8  mov #-72,r0
+030E90: F807  fmov.s fr0,@(r0,r8)
+030E92: E0E0  mov #-32,r0
+030E94: F486  fmov.s @(r0,r8),fr4
+030E96: E0B4  mov #-76,r0
+030E98: F886  fmov.s @(r0,r8),fr8
+030E9A: F482  fmul fr8,fr4
+030E9C: E0A8  mov #-88,r0
+030E9E: F886  fmov.s @(r0,r8),fr8
+030EA0: F482  fmul fr8,fr4
+030EA2: E0DC  mov #-36,r0
+030EA4: F086  fmov.s @(r0,r8),fr0
+030EA6: E0B0  mov #-80,r0
+030EA8: F886  fmov.s @(r0,r8),fr8
+030EAA: F082  fmul fr8,fr0
+030EAC: E0A4  mov #-92,r0
+030EAE: F886  fmov.s @(r0,r8),fr8
+030EB0: F48E  fmac fr0,fr8,fr4
+030EB2: E0E4  mov #-28,r0
+030EB4: F086  fmov.s @(r0,r8),fr0
+030EB6: E0B8  mov #-72,r0
+030EB8: F886  fmov.s @(r0,r8),fr8
+030EBA: F082  fmul fr8,fr0
+030EBC: E0AC  mov #-84,r0
+030EBE: F886  fmov.s @(r0,r8),fr8
+030EC0: F48E  fmac fr0,fr8,fr4
+030EC2: E0EC  mov #-20,r0
+030EC4: F886  fmov.s @(r0,r8),fr8
+030EC6: F482  fmul fr8,fr4
+030EC8: D679  mov.l @(0x0310B0),r6          ; = 0x000CBC26 CAL
+030ECA: 6261  mov.w @r6,r2
+030ECC: 662D  extu.w r2,r6
+030ECE: 3E63  cmp/ge r6,r14
+030ED0: 8D04  bt/s 0x030EDC
+030ED2: F04C  fmov fr4,fr0
+030ED4: D277  mov.l @(0x0310B4),r2          ; = 0x000BE960 ROM
+030ED6: F58D  fldi0 fr5
+030ED8: 420B  jsr @r2                       ; -> 0x0BE960
+030EDA: F40C  fmov fr0,fr4
+030EDC: E0A0  mov #-96,r0
+030EDE: A003  bra 0x030EE8
+030EE0: F807  fmov.s fr0,@(r0,r8)
+030EE2: F88D  fldi0 fr8
+030EE4: E0A0  mov #-96,r0
+030EE6: F887  fmov.s fr8,@(r0,r8)
+030EE8: 7F0C  add #12,r15
+030EEA: 4F17  ldc.l @r15+,gbr
+030EEC: FFF9  fmov.s @r15+,fr15
+030EEE: FEF9  fmov.s @r15+,fr14
+030EF0: 4F26  lds.l @r15+,pr
+030EF2: 6EF6  mov.l @r15+,r14
+030EF4: 6DF6  mov.l @r15+,r13
+030EF6: 6CF6  mov.l @r15+,r12
+030EF8: 6BF6  mov.l @r15+,r11
+030EFA: 6AF6  mov.l @r15+,r10
+030EFC: 69F6  mov.l @r15+,r9
+030EFE: 000B  rts
+030F00: 68F6  mov.l @r15+,r8
+;   pool 0x031080: .long 0x000AD810  DESC
+;   pool 0x031084: .long 0x000AD7F4  DESC
+;   pool 0x031088: .long 0x000BE8E4  ROM
+;   pool 0x03108C: .long 0x000ACC1C  DESC
+;   pool 0x031090: .long 0x000ACBF4  DESC
+;   pool 0x031094: .long 0x000ACC6C  DESC
+;   pool 0x031098: .long 0x000ACBE0  DESC
+;   pool 0x03109C: .long 0x000ACC58  DESC
+;   pool 0x0310A0: .long 0x000ACBCC  DESC
+;   pool 0x0310A4: .long 0x000ACC44  DESC
+;   pool 0x0310A8: .long 0x000ACC08  DESC
+;   pool 0x0310AC: .long 0x000ACC80  DESC
+;   pool 0x0310B0: .long 0x000CBC26  CAL
+;   pool 0x0310B4: .long 0x000BE960  ROM
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0ACB40 1D uint16 x16 data 0.5..3.3999
+;   DESC 0x0ACB54 1D uint16 x16 data 0.299805..3.3999
+;   DESC 0x0ACB68 1D uint16 x16 data 0.25..3.3999
+;   DESC 0x0ACB7C 1D uint16 x16 data 0.299805..1.4248
+;   DESC 0x0ACB90 1D uint16 x16 data 0.5..0.5
+;   DESC 0x0ACBA4 1D uint16 x16 data 1..1
+;   DESC 0x0ACBB8 1D uint16 x16 data 1..1.1499
+;   DESC 0x0ACBCC 1D uint16 x16 data 0.299805..0.899902
+;   DESC 0x0ACBE0 1D uint16 x16 data 0..0.700195
+;   DESC 0x0ACBF4 1D uint16 x16 data 1..1
+;   DESC 0x0ACC08 1D uint16 x16 data 0.5..1
+;   DESC 0x0ACC1C 1D uint16 x16 data 1..1
+;   DESC 0x0ACC30 1D uint16 x16 data 1..1
+;   DESC 0x0ACC44 1D uint16 x16 data 1..1
+;   DESC 0x0ACC58 1D uint16 x16 data 1..1
+;   DESC 0x0ACC6C 1D uint16 x16 data 1..1
+;   DESC 0x0ACC80 1D uint16 x16 data 1..1
+;   DESC 0x0ACDCC 1D uint16 x16 data 0.60498..0.60498
+;   DESC 0x0ACDE0 1D uint16 x16 data 1.21002..1.21002
+;   DESC 0x0AD7F4 2D uint16 16x3 data 1..12.1094
+;   DESC 0x0AD810 2D uint16 16x3 data 1..12.1094
+;   DESC 0x0AD82C 2D uint16 16x3 data 1..12.1094

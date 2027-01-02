@@ -15,7 +15,7 @@ THE QUESTION (row 95): what arrives from other units, and when is a message coun
 
   1. 0x0167F0 reads three messages into [5E58].. , but only when [65C5] is not 1.  On this ROM [65C5] is always 1 (item 107), and then it reads none [B1].  With 0 it reads all
      three [B2]; they are the automatic gearbox's (inferred, item 270).
-  2. When it does read, 63 passes of 8 ms without a message = 0.5 s count as lost and default values are used (code read, not run).
+  2. When it does read, 63 passes of 8 ms without a message = 0.5 s count as lost and default values are used (run: item 1134).
   3. 0x016580 watches the CAN hardware itself.  With the ignition on and more than 10.9 V:
          after 1 s                  [5E42] = 1: messages may be judged
          after 5 s, or 1 s once the engine has run 6 s                                   [5E43] = 1

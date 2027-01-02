@@ -1,0 +1,60 @@
+====================================================================================================================
+WHAT IS DIFFERENT IN THE PRESSES THAT KNOCK, AT EQUAL SECONDS?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 96 row 1220, corrections item 1220)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 1,760 presses out of a closed pedal to load 1.0 in the logs of 20.17 to 20.19f, 30 with a knock step between 0.5 and 1.04 s. Each of those held against quiet presses of the same tune group at the same moment after the press, same rpm and load. 14 figures compared.
+Builds on      : items 995, 1205, 1212, 1218
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1220): one cause to look at, or the proof that the log shows none
+
+NOTHING IN THE LOG SETS THEM APART.
+  1. 20 presses have at least eight quiet ones to compare with. Timing, the return of timing after the tip-in pull, mixture, length of the fuel cut, pressure and its rise, plate, intake air, fuel correction and rpm rise are all as in quiet presses.
+  2. The cam stands 1 degree higher in 14 of 20, which chance gives one time in nine. With 14 figures tried that means nothing; it points the same way as items 966 and 968, no more.
+  3. A first version showed higher pressure in 19 of 22. That came from comparing with presses under load 1.0, where the ECU takes no knock step. With equal conditions it is gone.
+SO no table can be named as the cause. What is left is what the log does not hold: the knock signal itself (item 1209).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/presses_that_knock.py)
+====================================================================================================================
+    D1 PASS 30 presses with an early step of 1760; 20 with at least 8 like presses within 0.1 load
+         timing now, FBKC and FLKC taken out: -0.38 in the middle, higher in 8 of 20, chance 50.3%
+         timing gained in the last 0.2 s: +0.00 in the middle, higher in 11 of 20, chance 82.4%
+         lowest timing since the press: -2.00 in the middle, higher in 8 of 20, chance 50.3%
+         wideband AFR now: +0.23 in the middle, higher in 12 of 20, chance 50.3%
+         wideband AFR, leanest since 0.3 s: -0.17 in the middle, higher in 9 of 20, chance 82.4%
+         length of the fuel cut before: -0.00 in the middle, higher in 8 of 20, chance 50.3%
+         seconds since fuel came back: +0.00 in the middle, higher in 11 of 20, chance 82.4%
+         pressure now: +0.04 in the middle, higher in 11 of 20, chance 82.4%
+         pressure gained in the last 0.3 s: +0.00 in the middle, higher in 9 of 20, chance 82.4%
+         plate now: +0.00 in the middle, higher in 9 of 20, chance 82.4%
+         intake air: +0.90 in the middle, higher in 12 of 20, chance 50.3%
+         cam now: +1.00 in the middle, higher in 14 of 20, chance 11.5%
+         AFC now: +0.00 in the middle, higher in 5 of 20, chance 4.1%
+         rpm gained since the press: +24.25 in the middle, higher in 10 of 20, chance 100.0%
+         smallest chance 4.1%; under 0.4 % would count
+    D2 PASS 30 presses with an early step of 1760; 20 with at least 8 like presses within 0.3 load
+         timing now, FBKC and FLKC taken out: -0.50 in the middle, higher in 8 of 20, chance 50.3%
+         timing gained in the last 0.2 s: +0.00 in the middle, higher in 11 of 20, chance 82.4%
+         lowest timing since the press: -2.12 in the middle, higher in 8 of 20, chance 50.3%
+         wideband AFR now: +0.21 in the middle, higher in 12 of 20, chance 50.3%
+         wideband AFR, leanest since 0.3 s: -0.20 in the middle, higher in 9 of 20, chance 82.4%
+         length of the fuel cut before: +0.00 in the middle, higher in 9 of 20, chance 82.4%
+         seconds since fuel came back: +0.00 in the middle, higher in 8 of 20, chance 50.3%
+         pressure now: +0.00 in the middle, higher in 9 of 20, chance 82.4%
+         pressure gained in the last 0.3 s: -0.00 in the middle, higher in 9 of 20, chance 82.4%
+         plate now: +0.00 in the middle, higher in 10 of 20, chance 100.0%
+         intake air: +0.90 in the middle, higher in 10 of 20, chance 100.0%
+         cam now: +1.00 in the middle, higher in 15 of 20, chance 4.1%
+         AFC now: +0.00 in the middle, higher in 10 of 20, chance 100.0%
+         rpm gained since the press: +42.25 in the middle, higher in 11 of 20, chance 82.4%
+         smallest chance 4.1%; under 0.4 % would count
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

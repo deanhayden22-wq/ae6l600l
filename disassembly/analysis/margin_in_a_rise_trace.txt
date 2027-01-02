@@ -1,0 +1,42 @@
+====================================================================================================================
+CAN THE KNOCK SIGNAL BE EXPECTED TO RISE WITH LOAD RISE?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 97 row 1234, corrections item 1234)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The knock detector of 20.19e in the emulator, 3000 rpm: load held, or rising by 5, 10 and 20 % in 0.3 s, with a signal that goes as load, load squared or load to the fourth (which one is true is in no log). From the margin between threshold and signal: how many false flags noise would give, set to 0.3 a minute with load held.
+Builds on      : items 148, 1218, 1224
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1234): how many counts the margin shrinks: says whether false flags can explain item 1224
+
+ONLY IF THE SIGNAL GROWS MUCH FASTER THAN LOAD.
+  1. LOAD HELD: the margin swings by itself between 41 and 51 counts.
+  2. SIGNAL AS LOAD: a rise of up to 20 % makes no more false flags than load held. The threshold keeps up.
+  3. SIGNAL AS LOAD SQUARED: x 0.6 at 10 %, x 1.8 at 20 %.
+  4. SIGNAL AS LOAD TO THE FOURTH: x 2.0 at 10 %, x 30 at 20 %.
+  5. SEEN IN THE LOGS: x 6.3 for rises of over 10 % (item 1224). Noise reaches that only with the steepest of the three laws and a rise between 10 and 20 %.
+  So false flags are the less likely explanation, not a ruled out one. A log with the knock channels settles it (scripts/knock_or_noise.py, item 1209).
+INFERRED: noise spread like a bell curve that does not itself grow while load rises.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/emu_margin_in_a_rise.py)
+====================================================================================================================
+    V1 PASS load held: margin 41 to 51 counts, it swings by itself; 0.3 false flags a minute needs noise with a spread of 11.5 counts
+         signal as load to the power 1, load up 5% in 0.3 s: smallest margin 42; false flags 0.25 a minute, x 0.8
+         signal as load to the power 1, load up 10% in 0.3 s: smallest margin 43; false flags 0.21 a minute, x 0.7
+         signal as load to the power 1, load up 20% in 0.3 s: smallest margin 43; false flags 0.17 a minute, x 0.6
+         signal as load to the power 2, load up 5% in 0.3 s: smallest margin 43; false flags 0.21 a minute, x 0.7
+         signal as load to the power 2, load up 10% in 0.3 s: smallest margin 43; false flags 0.18 a minute, x 0.6
+         signal as load to the power 2, load up 20% in 0.3 s: smallest margin 39; false flags 0.55 a minute, x 1.8
+         signal as load to the power 4, load up 5% in 0.3 s: smallest margin 43; false flags 0.17 a minute, x 0.6
+         signal as load to the power 4, load up 10% in 0.3 s: smallest margin 39; false flags 0.61 a minute, x 2.0
+         signal as load to the power 4, load up 20% in 0.3 s: smallest margin 28; false flags 8.88 a minute, x 29.6
+    V2 PASS steeper rise and steeper law give more; seen x 6.3 at a rise of over 10 %
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

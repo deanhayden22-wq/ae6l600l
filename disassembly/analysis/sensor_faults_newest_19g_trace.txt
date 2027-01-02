@@ -1,0 +1,111 @@
+====================================================================================================================
+A SENSOR FAILS WITH THE NEWEST 20.19G
+====================================================================================================================
+Date           : 2027-01-02 (Batch 93 row 920, corrections item 1121)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19f and the newest file named 20.19g (fb8cf11, check number 739D B4AC)
+Method         : The whole program of both files, warm, 4th gear. Each of twelve sensor inputs goes to 0 V and to 5 V after 6.5 s, at half pedal 3000 and 3600 rpm (inside the pedal edit) and at full pedal: 72 faults per file. Codes, throttle plate, timing, duty, load and injector time are compared at the end of the run.
+Builds on      : items 300, 646, 907, 1109, 1116
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 920): the newest 20.19g opens the plate further at half pedal.  Does a sensor failure there end differently than with 20.19f?
+
+NO.  In all 72 faults both files report the same codes in the same order [N1], end in the same state apart from the edits themselves [N2], and switch the throttle motor off or cut fuel at the same time [N3].
+
+WHAT EACH FAULT DOES, IN BOTH FILES
+   Plate sensor       motor off, plate on its spring (7 %), all injectors off at these rpm.
+   Pedal sensor       plate held near 17 %, injectors off at these rpm.
+   Pressure sensor    wastegate duty 0, so spring boost only.
+   Airflow sensor     load worked out from pressure; duty stays on.  The advice of item 646 stands: no boost with an airflow code.
+   Knock sensor       10.3 deg less timing.
+   Tumble valve 0 V   2.9 deg less timing at the end of this run.  Coolant sensor: about 8 % more fuel.
+
+WHY.  The edits are in tables.  The limits that decide on a fault are single numbers, and none of them is among the 16 changed places (item 1119).
+
+LIMITS.  Pressure and airflow were given and equal for both files.  With the new file the engine takes in about 5 % more at half pedal (item 998), so an airflow fault there starts from a slightly higher load.
+   A sensor that is a little wrong instead of dead was not tried here.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/sensor_faults_newest_19g.py)
+====================================================================================================================
+    half 3000  no fault     plate target 51.4 / 57.9, plate 41.0 / 47.5, target psi 864.7 / 870.0, torque 317.1 / 321.2
+    half 3000  MAP               0 V  P0107                              plate  41.0 /  47.5  timing  16.4 /  16.4  duty    0 /    0  load 1.69 / 1.69  injector  10650 /  10650
+    half 3000  MAP               5 V  P0108                              plate  41.0 /  47.5  timing  16.4 /  16.4  duty    0 /    0  load 1.69 / 1.69  injector  10614 /  10614
+    half 3000  MAF               0 V  P0102                              plate  41.0 /  47.5  timing  13.5 /  13.5  duty   79 /   79  load 2.11 / 2.11  injector  13716 /  13716
+    half 3000  MAF               5 V  P0103                              plate  41.0 /  47.5  timing  13.5 /  13.5  duty   79 /   79  load 2.11 / 2.11  injector  13716 /  13716
+    half 3000  coolant           0 V  P0117 P2089 P2093                  plate  41.0 /  47.5  timing  16.4 /  16.4  duty   79 /   79  load 1.69 / 1.69  injector  11444 /  11444
+    half 3000  coolant           5 V  P0118 P2089 P2093                  plate  41.0 /  47.5  timing  16.4 /  16.4  duty   79 /   79  load 1.69 / 1.69  injector  11444 /  11444
+    half 3000  intake air        0 V  P0112                              plate  41.0 /  47.5  timing  16.8 /  16.8  duty   79 /   79  load 1.69 / 1.69  injector  10614 /  10614
+    half 3000  intake air        5 V  P0113                              plate  41.0 /  47.5  timing  16.8 /  16.8  duty   79 /   79  load 1.69 / 1.69  injector  10614 /  10614
+    half 3000  plate 1           0 V  P0122 P2089 P2093                  plate   7.0 /   7.0  timing  16.4 /  16.4  duty   79 /   79  load 1.69 / 1.69  injector      0 /      0
+    half 3000  plate 1           5 V  P0123 P2089 P2093                  plate   7.0 /   7.0  timing  16.4 /  16.4  duty   79 /   79  load 1.69 / 1.69  injector      0 /      0
+    half 3000  plate 2           0 V  P0222 P2089 P2093                  plate   7.0 /   7.0  timing  16.4 /  16.4  duty   79 /   79  load 1.69 / 1.69  injector      0 /      0
+    half 3000  plate 2           5 V  P0223 P2089 P2093                  plate   7.0 /   7.0  timing  16.4 /  16.4  duty   79 /   79  load 1.69 / 1.69  injector      0 /      0
+    half 3000  pedal 1           0 V  P2122                              plate  16.5 /  16.5  timing  16.4 /  16.4  duty   75 /   75  load 1.69 / 1.69  injector      0 /      0
+    half 3000  pedal 1           5 V  P2123                              plate  16.5 /  16.5  timing  16.4 /  16.4  duty   75 /   75  load 1.69 / 1.69  injector      0 /      0
+    half 3000  pedal 2           0 V  P2127                              plate  16.5 /  16.5  timing  16.4 /  16.4  duty   75 /   75  load 1.69 / 1.69  injector      0 /      0
+    half 3000  pedal 2           5 V  P2128                              plate  16.5 /  16.5  timing  16.4 /  16.4  duty   75 /   75  load 1.69 / 1.69  injector      0 /      0
+    half 3000  knock             0 V  P0327                              plate  41.0 /  47.5  timing   6.1 /   6.1  duty   79 /   79  load 1.69 / 1.69  injector  10614 /  10614
+    half 3000  knock             5 V  P0328                              plate  41.0 /  47.5  timing   6.1 /   6.1  duty   79 /   79  load 1.69 / 1.69  injector  10614 /  10614
+    half 3000  tumble R          0 V  P2016                              plate  41.0 /  47.5  timing  13.5 /  13.5  duty   79 /   79  load 1.69 / 1.69  injector  10614 /  10614
+    half 3000  tumble R          5 V  P2017                              plate  41.0 /  47.5  timing  16.4 /  16.4  duty   79 /   79  load 1.69 / 1.69  injector  10614 /  10614
+    half 3000  tumble L          0 V  P2021                              plate  41.0 /  47.5  timing  13.5 /  13.5  duty   79 /   79  load 1.69 / 1.69  injector  10614 /  10614
+    half 3000  tumble L          5 V  P2022                              plate  41.0 /  47.5  timing  16.4 /  16.4  duty   79 /   79  load 1.69 / 1.69  injector  10614 /  10614
+    half 3000  air pump pressure 0 V  P2432                              plate  41.0 /  47.5  timing  16.4 /  16.4  duty   79 /   79  load 1.69 / 1.69  injector  10614 /  10614
+    half 3000  air pump pressure 5 V  P2433                              plate  41.0 /  47.5  timing  16.4 /  16.4  duty   79 /   79  load 1.69 / 1.69  injector  10614 /  10614
+    half 3600  no fault     plate target 56.3 / 60.9, plate 45.9 / 50.5, MAF used 121.0 / 118.8, timing 15.8 / 16.1, torque 321.0 / 325.1, inj us 12432.2 / 12205.2
+    half 3600  MAP               0 V  P0107                              plate  45.9 /  50.5  timing  15.8 /  16.1  duty    0 /    0  load 2.02 / 1.98  injector  12432 /  12205
+    half 3600  MAP               5 V  P0108                              plate  45.9 /  50.5  timing  15.8 /  16.1  duty    0 /    0  load 2.02 / 1.98  injector  12432 /  12205
+    half 3600  MAF               0 V  P0102                              plate  45.9 /  50.5  timing  13.9 /  13.9  duty   72 /   72  load 2.37 / 2.37  injector  14702 /  14702
+    half 3600  MAF               5 V  P0103                              plate  45.9 /  50.5  timing  13.9 /  13.9  duty   72 /   72  load 2.37 / 2.37  injector  14702 /  14702
+    half 3600  coolant           0 V  P0117 P2089 P2093                  plate  45.9 /  50.5  timing  15.8 /  16.1  duty   72 /   72  load 2.02 / 1.98  injector  13377 /  13117
+    half 3600  coolant           5 V  P0118 P2089 P2093                  plate  45.9 /  50.5  timing  15.8 /  16.1  duty   72 /   72  load 2.02 / 1.98  injector  13377 /  13117
+    half 3600  intake air        0 V  P0112                              plate  45.9 /  50.5  timing  16.2 /  16.4  duty   72 /   72  load 2.02 / 1.98  injector  12432 /  12205
+    half 3600  intake air        5 V  P0113                              plate  45.9 /  50.5  timing  16.2 /  16.4  duty   72 /   72  load 2.02 / 1.98  injector  12432 /  12205
+    half 3600  plate 1           0 V  P0122 P2089 P2093                  plate   7.0 /   7.0  timing  15.8 /  16.1  duty   72 /   72  load 2.02 / 1.98  injector      0 /      0
+    half 3600  plate 1           5 V  P0123 P2089 P2093                  plate   7.0 /   7.0  timing  15.8 /  16.1  duty   72 /   72  load 2.02 / 1.98  injector      0 /      0
+    half 3600  plate 2           0 V  P0222 P2089 P2093                  plate   7.0 /   7.0  timing  15.8 /  16.1  duty   72 /   72  load 2.02 / 1.98  injector      0 /      0
+    half 3600  plate 2           5 V  P0223 P2089 P2093                  plate   7.0 /   7.0  timing  15.8 /  16.1  duty   72 /   72  load 2.02 / 1.98  injector      0 /      0
+    half 3600  pedal 1           0 V  P2122                              plate  17.5 /  17.5  timing  15.8 /  16.1  duty   72 /   72  load 2.02 / 1.98  injector      0 /      0
+    half 3600  pedal 1           5 V  P2123                              plate  17.5 /  17.5  timing  15.8 /  16.1  duty   72 /   72  load 2.02 / 1.98  injector      0 /      0
+    half 3600  pedal 2           0 V  P2127                              plate  17.5 /  17.5  timing  15.8 /  16.1  duty   72 /   72  load 2.02 / 1.98  injector      0 /      0
+    half 3600  pedal 2           5 V  P2128                              plate  17.5 /  17.5  timing  15.8 /  16.1  duty   72 /   72  load 2.02 / 1.98  injector      0 /      0
+    half 3600  knock             0 V  P0327                              plate  45.9 /  50.5  timing   5.5 /   5.8  duty   72 /   72  load 2.02 / 1.98  injector  12432 /  12205
+    half 3600  knock             5 V  P0328                              plate  45.9 /  50.5  timing   5.5 /   5.8  duty   72 /   72  load 2.02 / 1.98  injector  12432 /  12205
+    half 3600  tumble R          0 V  P2016                              plate  45.9 /  50.5  timing  12.9 /  13.2  duty   72 /   72  load 2.02 / 1.98  injector  12432 /  12205
+    half 3600  tumble R          5 V  P2017                              plate  45.9 /  50.5  timing  15.8 /  16.1  duty   72 /   72  load 2.02 / 1.98  injector  12432 /  12205
+    half 3600  tumble L          0 V  P2021                              plate  45.9 /  50.5  timing  12.9 /  13.2  duty   72 /   72  load 2.02 / 1.98  injector  12432 /  12205
+    half 3600  tumble L          5 V  P2022                              plate  45.9 /  50.5  timing  15.8 /  16.1  duty   72 /   72  load 2.02 / 1.98  injector  12432 /  12205
+    half 3600  air pump pressure 0 V  P2432                              plate  45.9 /  50.5  timing  15.8 /  16.1  duty   72 /   72  load 2.02 / 1.98  injector  12432 /  12205
+    half 3600  air pump pressure 5 V  P2433                              plate  45.9 /  50.5  timing  15.8 /  16.1  duty   72 /   72  load 2.02 / 1.98  injector  12432 /  12205
+    full pedal no fault     MAF used 126.8 / 125.2, timing 14.6 / 14.7, inj us 13648.2 / 13471.0
+    full pedal MAP               0 V  P0107                              plate  86.0 /  86.0  timing  14.6 /  14.7  duty    0 /    0  load 2.17 / 2.15  injector  13671 /  13494
+    full pedal MAP               5 V  P0108                              plate  86.0 /  86.0  timing  14.6 /  14.7  duty    0 /    0  load 2.17 / 2.15  injector  13648 /  13471
+    full pedal MAF               0 V  P0102                              plate  86.0 /  86.0  timing  12.9 /  12.9  duty   75 /   75  load 2.54 / 2.54  injector  16053 /  16053
+    full pedal MAF               5 V  P0103                              plate  86.0 /  86.0  timing  12.9 /  12.9  duty   75 /   75  load 2.54 / 2.54  injector  16053 /  16053
+    full pedal coolant           0 V  P0117 P2089 P2093                  plate  86.0 /  86.0  timing  14.6 /  14.7  duty   75 /   75  load 2.17 / 2.15  injector  14674 /  14489
+    full pedal coolant           5 V  P0118 P2089 P2093                  plate  86.0 /  86.0  timing  14.6 /  14.7  duty   75 /   75  load 2.17 / 2.15  injector  14674 /  14489
+    full pedal intake air        0 V  P0112                              plate  86.0 /  86.0  timing  15.0 /  15.1  duty   75 /   75  load 2.17 / 2.15  injector  13648 /  13471
+    full pedal intake air        5 V  P0113                              plate  86.0 /  86.0  timing  15.0 /  15.1  duty   75 /   75  load 2.17 / 2.15  injector  13648 /  13471
+    full pedal plate 1           0 V  P0122 P2089 P2093                  plate   7.0 /   7.0  timing  14.6 /  14.7  duty   75 /   75  load 2.17 / 2.15  injector      0 /      0
+    full pedal plate 1           5 V  P0123 P2089 P2093                  plate   7.0 /   7.0  timing  14.6 /  14.7  duty   75 /   75  load 2.17 / 2.15  injector      0 /      0
+    full pedal plate 2           0 V  P0222 P2089 P2093                  plate   7.0 /   7.0  timing  14.6 /  14.7  duty   75 /   75  load 2.17 / 2.15  injector      0 /      0
+    full pedal plate 2           5 V  P0223 P2089 P2093                  plate   7.0 /   7.0  timing  14.6 /  14.7  duty   75 /   75  load 2.17 / 2.15  injector      0 /      0
+    full pedal pedal 1           0 V  P2122                              plate  17.3 /  17.3  timing  14.6 /  14.7  duty   73 /   73  load 2.17 / 2.15  injector      0 /      0
+    full pedal pedal 1           5 V  P2123                              plate  17.3 /  17.3  timing  14.6 /  14.7  duty   73 /   73  load 2.17 / 2.15  injector      0 /      0
+    full pedal pedal 2           0 V  P2127                              plate  17.3 /  17.3  timing  14.6 /  14.7  duty   73 /   73  load 2.17 / 2.15  injector      0 /      0
+    full pedal pedal 2           5 V  P2128                              plate  17.3 /  17.3  timing  14.6 /  14.7  duty   73 /   73  load 2.17 / 2.15  injector      0 /      0
+    full pedal knock             0 V  P0327                              plate  86.0 /  86.0  timing   4.3 /   4.4  duty   75 /   75  load 2.17 / 2.15  injector  13648 /  13471
+    full pedal knock             5 V  P0328                              plate  86.0 /  86.0  timing   4.3 /   4.4  duty   75 /   75  load 2.17 / 2.15  injector  13648 /  13471
+    full pedal tumble R          0 V  P2016                              plate  86.0 /  86.0  timing  11.7 /  11.8  duty   75 /   75  load 2.17 / 2.15  injector  13648 /  13471
+    full pedal tumble R          5 V  P2017                              plate  86.0 /  86.0  timing  14.6 /  14.7  duty   75 /   75  load 2.17 / 2.15  injector  13648 /  13471
+    full pedal tumble L          0 V  P2021                              plate  86.0 /  86.0  timing  11.7 /  11.8  duty   75 /   75  load 2.17 / 2.15  injector  13648 /  13471
+    full pedal tumble L          5 V  P2022                              plate  86.0 /  86.0  timing  14.6 /  14.7  duty   75 /   75  load 2.17 / 2.15  injector  13648 /  13471
+    full pedal air pump pressure 0 V  P2432                              plate  86.0 /  86.0  timing  14.6 /  14.7  duty   75 /   75  load 2.17 / 2.15  injector  13648 /  13471
+    full pedal air pump pressure 5 V  P2433                              plate  86.0 /  86.0  timing  14.6 /  14.7  duty   75 /   75  load 2.17 / 2.15  injector  13648 /  13471
+    N1 PASS the same codes in the same order in both files
+    N2 PASS end states that differ by more than without a fault: none
+    N3 PASS motor off, limp and fuel cut come at the same time
+    ALL PASS 3

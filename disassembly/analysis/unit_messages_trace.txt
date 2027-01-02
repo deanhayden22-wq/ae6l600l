@@ -1032,7 +1032,7 @@ LISTING
 ;   pool 0x017958: .long 0xFFFF5EF5  RAM
 
 ==== 0x017758 ====
-CONTRACT   start-up: Start-up: clears [5EBC], [5EBE], sets [5EF5] = 60, then all outputs to their fixed values.
+CONTRACT   start-up: Start-up: clears [5EBC], [5EBE], sets [5EF5] = 250 (not 60, item 1124), then all outputs to their fixed values.
 LISTING
 ; function 0x017758..0x01777E  19 instructions  rom AE5L600L 20g rev 20.19c.bin
 017758: 4F22  sts.l pr,@-r15
@@ -1337,7 +1337,7 @@ LISTING
 ;   pool 0x017A94: .long 0xFFFF5EEC  RAM
 
 ==== 0x0179C8 ====
-CONTRACT   debounce of byte 7: [5EDB] -> [5EFE] after 0x0C21B8 (1) equal passes.
+CONTRACT   debounce of byte 7: [5EDB] -> [5EFE] after 10 equal passes (byte 0x0C21B8 = 10; "1" stood here, corrections item 1101).
 LISTING
 ; function 0x0179C8..0x017A46  63 instructions  rom AE5L600L 20g rev 20.19c.bin
 ; GBR is set once in this function: 0xFFFF5EDB
@@ -1409,7 +1409,7 @@ LISTING
 ;   pool 0x017AA0: .long 0x000C21B8  CAL
 
 ==== 0x017A72 ====
-CONTRACT   a fixed option value: [5EDA] = ROM byte 0x0C21B9 (10).
+CONTRACT   a fixed option value: [5EDA] = ROM byte 0x0C21B9 (2; the 10 written here before was 0x0C21B8, corrected by item 807).
 LISTING
 ; function 0x017A72..0x017A7C  5 instructions  rom AE5L600L 20g rev 20.19c.bin
 017A72: D60E  mov.l @(0x017AAC),r6          ; = 0x000C21B9 CAL
@@ -1421,7 +1421,7 @@ LISTING
 ;   pool 0x017AB0: .long 0xFFFF5EDA  RAM
 
 ==== 0x017A7C ====
-CONTRACT   an option that is off: [5F02] = 1 when [5EDA] is 2 or 7; always 0 here ([5EDA] = 10).
+CONTRACT   an option that is off: [5F02] = 1 when [5EDA] is 2 or 7; always 1 here ([5EDA] = 2, corrected by item 807); nothing else reads it.
 LISTING
 ; function 0x017A7C..0x017A94  12 instructions  rom AE5L600L 20g rev 20.19c.bin
 017A7C: D50C  mov.l @(0x017AB0),r5          ; = 0xFFFF5EDA RAM

@@ -1,0 +1,62 @@
+LATER: item 648 completes this (docs/corrections.md): `scripts/score_log.py` now scores the zone with the added timing of 20.19g
+====================================================================================================================
+HOW LONG THE PART PEDAL DRIVE OF 20.19G MUST LAST
+====================================================================================================================
+Date           : 2027-01-01 (Batch 62 row 449, corrections item 643)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : count in the raw logs of 20.18a to 20.19f, scripts/trace/how_long_for_added_timing.py (no pass/fail checks, it needs the raw logs)
+Builds on      : items 581, 622, 631, 632
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 449): the zone with added timing was driven for 93 seconds without a knock step. How long must a test drive last before it can say "safe"?
+
+SHORT ANSWER: about 2.5 minutes inside the zone with no knock, which is some 50 held stays of 3 s, to rule out one knock a minute. 1.2 minutes rule out two a minute. Less than that says only
+that it is not bad. One fall of FLKC by 1.0 in the zone already counts as a warning.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Warm rows with the pedal down by engine speed and load, knock steps at least 3 s apart. For no incident in T minutes, rates above 2.3 / T a minute are ruled out with a one in ten chance of being wrong.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    3000-3900 rpm, load 1.4-2.1           14.2 min,  17 incidents, 1.20 a minute
+    3900-5300 rpm, load 0.0-0.3            0.1 min,   0 incidents, so under 33.9 a minute
+    3900-5300 rpm, load 0.3-0.6            1.1 min,   0 incidents, so under 2.1 a minute
+    3900-5300 rpm, load 0.6-0.9            1.8 min,   0 incidents, so under 1.3 a minute
+    3900-5300 rpm, load 0.9-1.2            1.8 min,   1 incidents, 0.55 a minute
+    3900-5300 rpm, load 1.2-1.5            1.3 min,   0 incidents, so under 1.8 a minute
+    3900-5300 rpm, load 1.5-1.8            1.0 min,   0 incidents, so under 2.3 a minute
+    3900-5300 rpm, load 1.8-2.1            0.8 min,   0 incidents, so under 2.9 a minute
+    3900-5300 rpm, load 2.1-2.4            0.5 min,   1 incidents, 2.08 a minute
+    3900-5300 rpm, load 2.4-2.7            0.5 min,   1 incidents, 1.84 a minute
+    3900-5300 rpm, load 2.7-3.0            0.4 min,   3 incidents, 6.88 a minute
+    3900-5300 rpm, load 3.0-3.3            0.5 min,   3 incidents, 6.16 a minute
+    3900-5300 rpm, load 3.3-3.6            0.2 min,   1 incidents, 6.61 a minute
+    3900-5300 rpm, load 3.6-3.9            0.0 min,   0 incidents, so under 127.9 a minute
+    added zone                             1.6 min,   0 incidents, so under 1.5 a minute
+    minutes without an incident that rule out a rate: 0.29 a minute: 7.9, 0.50 a minute: 4.6, 1.00 a minute: 2.3, 2.00 a minute: 1.2, 4.00 a minute: 0.6
+    one stay in the zone lasts 0.3 s (middle); a held stay of 3 s gives 0.05 min: 1 minute = 20 such stays; the zone so far 1.55 min
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: the 93 s so far rule out more than 1.5 a minute, with the old timing.
+- OBSERVED: just below the zone, 3000 to 3900 rpm at the same load, the count is 1.2 a minute (17 in 14.2 min). Above load 2.1 at the same engine speed it is 2 to 7 a minute.
+- INFERRED: the zone is the quiet spot between two places that knock. So one a minute is the rate to rule out.
+- INFERRED: a count in the zone with 20.19g of two or more in 2.5 minutes would mean: take the added timing out again.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Stays in traffic last 0.3 s in the middle, so the time only comes from a drive made for it.
+- The count does not know fuel, air temperature or gear.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

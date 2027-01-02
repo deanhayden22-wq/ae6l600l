@@ -1,0 +1,214 @@
+====================================================================================================================
+WHICH SCRIPTS STUMBLE OVER TWO RECORDINGS IN ONE FILE?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 91 row 784, corrections item 993)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 5-23 20.14 log0003.csv and 6-3 20.17 log0001.csv hold two recordings each (item 978). Both were split into two files in a copy of the log folder outside the repo, and every script of items 900 to 992 was run twice: on the logs as they are, and on the copy. The first run also answers row 785.
+Builds on      : items 900 to 992
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 784): which results could have been touched, and do all checks of this line still pass together?
+
+NO RESULT WAS TOUCHED, AND ALL CHECKS STILL PASS.
+  1. TWO RECORDINGS IN ONE FILE: with the two files split, every script of items 900 to 992 still ends ALL PASS. Left out of the split run: 946, which runs for many minutes, and the self-tests of 971 and 980, which are not about these two files.
+  2. WHAT MOVED is the last digit. The largest: item 918, mixture on fast presses +1.19 became +1.28, with an uncertainty of 0.26. Item 901 shows fewer rows only because its file name pattern does not take the split names.
+  3. ONE LABEL: item 991 names 5-23 log0003.csv as the log with the most mid pedal (61 s in 190 min); 54 s of it are in the second recording.
+  4. ALL TOGETHER (row 785): every script of items 900 to 992 passes on this branch.
+  5. ONE FIX: `scripts/check_car.py --test` stopped with an error in a copy of the repo without logs. It now takes the logs from ~/personal/ae6l600l/logs there, like the other scripts; ROM_LOGS still goes first.
+
+A RULE FOR NEW SCRIPTS stays as in item 978: where a row's time is under the one before, start afresh.
+OBSERVED: two full runs.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/check_car.py)
+====================================================================================================================
+    Logs as they are:
+    900 scripts/trace/second_read_boost_cut.py 28 ALL PASS 18
+    901 scripts/trace/rev_cut_old_logs.py 48 ALL PASS 9
+    902 scripts/trace/second_read_injector_pulse.py 62 ALL PASS 9
+    903 scripts/trace/second_read_knock_answer.py 50 ALL PASS 8
+    904 scripts/trace/second_read_timing_sum.py 67 ALL PASS 10
+    905 scripts/trace/second_read_duty.py 79 ALL PASS 10
+    908 scripts/trace/boost_target_misses.py 9 ALL PASS 5
+    909 scripts/trace/second_read_engine_load.py 35 ALL PASS 5
+    906 scripts/trace/second_read_full_pedal_fuel.py 109 ALL PASS 7
+    910 scripts/trace/second_read_plate_target.py 55 ALL PASS 4
+    907 scripts/trace/second_read_faults.py 136 ALL PASS 9
+    912 scripts/trace/second_read_cam_follow.py 15 ALL PASS 5
+    913 scripts/trace/second_read_fuel_learning.py 7 ALL PASS 4
+    914 scripts/trace/second_read_cruise_maps.py 17 ALL PASS 5
+    911 scripts/trace/second_read_torque_request.py 88 ALL PASS 6
+    916 scripts/trace/second_read_overrun_cut.py 7 ALL PASS 4
+    917 scripts/trace/second_read_fuel_after_cut.py 9 ALL PASS 4
+    919 scripts/trace/second_read_idle.py 11 ALL PASS 4
+    918 scripts/trace/second_read_tip_in_fuel.py 22 ALL PASS 5
+    920 scripts/trace/second_read_cold_starts.py 13 ALL PASS 4
+    921 scripts/trace/second_read_boost_pulls.py 14 ALL PASS 5
+    922 scripts/trace/second_read_closed_pedal_timing.py 12 ALL PASS 4
+    924 scripts/trace/walking_pace_timing.py 25 ALL PASS 7
+    925 scripts/trace/cold_idle_mixture.py 31 ALL PASS 4
+    915 scripts/trace/second_read_timing_drops.py 125 ALL PASS 3
+    923 scripts/trace/which_tune_per_log.py 91 ALL PASS 3
+    928 scripts/trace/lean_step_on_car.py 16 ALL PASS 4
+    927 scripts/trace/slow_press_lean.py 45 ALL PASS 6
+    926 scripts/trace/odd_cold_starts.py 50 ALL PASS 4
+    929 scripts/trace/quarter_pedal_plate.py 23 ALL PASS 6
+    930 scripts/trace/deep_idle_dips.py 35 ALL PASS 5
+    931 scripts/trace/knock_by_tune.py 52 ALL PASS 5
+    934 scripts/trace/airflow_curve_lean_step.py 19 ALL PASS 3
+    933 scripts/trace/idle_air_learning_speed.py 44 ALL PASS 7
+    935 scripts/trace/front_sensor_wideband.py 18 ALL PASS 4
+    937 scripts/trace/exhaust_temperature_column.py 21 ALL PASS 4
+    936 scripts/trace/where_fuel_goes.py 36 ALL PASS 3
+    932 scripts/trace/lean_step_without_cut.py 107 ALL PASS 6
+    938 scripts/trace/second_cold_retard.py 31 ALL PASS 7
+    939 scripts/trace/learned_knock_year.py 36 ALL PASS 8
+    941 scripts/trace/air_sum_warm_start.py 29 ALL PASS 4
+    940 scripts/trace/open_loop_light_load.py 51 ALL PASS 7
+    942 scripts/trace/airflow_dent.py 26 ALL PASS 5
+    945 scripts/trace/how_it_starts.py 1 ALL PASS 5
+    943 scripts/trace/fuel_keeps_up.py 17 ALL PASS 5
+    944 scripts/trace/fuel_at_80_mph.py 21 ALL PASS 5
+    947 scripts/trace/warm_intake_air.py 25 ALL PASS 5
+    950 scripts/trace/clutch_slip.py 26 ALL PASS 6
+    952 scripts/trace/turbo_spool.py 20 ALL PASS 4
+    951 scripts/trace/engine_breathing.py 29 ALL PASS 4
+    953 scripts/trace/warm_idle_year.py 23 ALL PASS 5
+    954 scripts/trace/front_sensor_speed.py 23 ALL PASS 5
+    955 scripts/trace/year_in_the_logs.py 0 ALL PASS 4
+    949 scripts/trace/boost_target_left_over.py 11 ALL PASS 4
+    948 scripts/trace/injector_trim_tables.py 42 ALL PASS 6
+    957 scripts/trace/pressure_sensors.py 45 ALL PASS 5
+    956 scripts/trace/duty_for_boost.py 45 ALL PASS 4
+    961 scripts/trace/knock_moments.py 22 ALL PASS 7
+    962 scripts/trace/knock_and_heat.py 29 ALL PASS 5
+    958 scripts/trace/throttle_plate_air.py 24 ALL PASS 6
+    959 scripts/trace/trims_by_drive.py 20 ALL PASS 5
+    965 scripts/trace/knock_by_gear.py 22 ALL PASS 4
+    964 scripts/trace/knocking_shifts.py 21 ALL PASS 7
+    968 scripts/trace/shift_cam_cells.py 20 ALL PASS 7
+    967 scripts/trace/mixture_after_shift.py 20 ALL PASS 6
+    969 scripts/trace/lift_fuel.py 20 ALL PASS 6
+    966 scripts/trace/knock_per_degree.py 18 ALL PASS 6
+    970 scripts/trace/cold_start_fuel.py 48 ALL PASS 6
+    974 scripts/trace/knock_left.py 13 ALL PASS 7
+    975 scripts/trace/airflow_curve_19f.py 4 ALL PASS 5
+    960 scripts/trace/hot_restart.py 190 ALL PASS 6
+    976 scripts/trace/rpm_hang.py 17 ALL PASS 5
+    979 scripts/trace/wheel_power.py 22 ALL PASS 4
+    972 scripts/trace/cam_edit_cost.py 63 ALL PASS 7
+    977 scripts/trace/passing_gear.py 20 ALL PASS 6
+    978 scripts/trace/log_quality.py 33 ALL PASS 8
+    after_flash_learning ALL PASS 3
+    cam_by_drives ALL PASS 6
+    injector_baseline ALL PASS 3
+    middle_gears_knock ALL PASS 5
+    wideband_drift ALL PASS 5
+    946 ALL PASS 5
+    row 788 ALL PASS 6
+    row 789 ALL PASS 9
+    row 790 ALL PASS 5
+    row 791 ALL PASS 5
+    row 792 ALL PASS 6
+    row 793 ALL PASS 4
+    row 794 ALL PASS 4
+    check_car.py --test: C1 PASS false alarms: 4 of 158 figures of past days
+    check_car.py --test: C2 PASS 9 of 9 planted faults found
+    check_car.py --test: C3 PASS 12-9 as it is: no LOOK
+    check_car.py --test: ALL PASS 3
+    Both files split:
+    900 scripts/trace/second_read_boost_cut.py 29 ALL PASS 18
+    901 scripts/trace/rev_cut_old_logs.py 41 ALL PASS 9
+    902 scripts/trace/second_read_injector_pulse.py 53 ALL PASS 9
+    903 scripts/trace/second_read_knock_answer.py 44 ALL PASS 8
+    904 scripts/trace/second_read_timing_sum.py 58 ALL PASS 10
+    905 scripts/trace/second_read_duty.py 69 ALL PASS 10
+    908 scripts/trace/boost_target_misses.py 8 ALL PASS 5
+    909 scripts/trace/second_read_engine_load.py 31 ALL PASS 5
+    906 scripts/trace/second_read_full_pedal_fuel.py 90 ALL PASS 7
+    910 scripts/trace/second_read_plate_target.py 46 ALL PASS 4
+    907 scripts/trace/second_read_faults.py 113 ALL PASS 9
+    912 scripts/trace/second_read_cam_follow.py 13 ALL PASS 5
+    913 scripts/trace/second_read_fuel_learning.py 8 ALL PASS 4
+    914 scripts/trace/second_read_cruise_maps.py 24 ALL PASS 5
+    916 scripts/trace/second_read_overrun_cut.py 8 ALL PASS 4
+    911 scripts/trace/second_read_torque_request.py 89 ALL PASS 6
+    917 scripts/trace/second_read_fuel_after_cut.py 12 ALL PASS 4
+    919 scripts/trace/second_read_idle.py 12 ALL PASS 4
+    918 scripts/trace/second_read_tip_in_fuel.py 26 ALL PASS 5
+    920 scripts/trace/second_read_cold_starts.py 16 ALL PASS 4
+    921 scripts/trace/second_read_boost_pulls.py 15 ALL PASS 5
+    922 scripts/trace/second_read_closed_pedal_timing.py 12 ALL PASS 4
+    924 scripts/trace/walking_pace_timing.py 27 ALL PASS 7
+    915 scripts/trace/second_read_timing_drops.py 128 ALL PASS 3
+    925 scripts/trace/cold_idle_mixture.py 24 ALL PASS 4
+    923 scripts/trace/which_tune_per_log.py 81 ALL PASS 3
+    928 scripts/trace/lean_step_on_car.py 17 ALL PASS 4
+    927 scripts/trace/slow_press_lean.py 47 ALL PASS 6
+    926 scripts/trace/odd_cold_starts.py 54 ALL PASS 4
+    929 scripts/trace/quarter_pedal_plate.py 26 ALL PASS 6
+    930 scripts/trace/deep_idle_dips.py 42 ALL PASS 5
+    931 scripts/trace/knock_by_tune.py 71 ALL PASS 5
+    934 scripts/trace/airflow_curve_lean_step.py 19 ALL PASS 3
+    933 scripts/trace/idle_air_learning_speed.py 53 ALL PASS 7
+    935 scripts/trace/front_sensor_wideband.py 22 ALL PASS 4
+    932 scripts/trace/lean_step_without_cut.py 98 ALL PASS 6
+    936 scripts/trace/where_fuel_goes.py 34 ALL PASS 3
+    937 scripts/trace/exhaust_temperature_column.py 22 ALL PASS 4
+    938 scripts/trace/second_cold_retard.py 28 ALL PASS 7
+    939 scripts/trace/learned_knock_year.py 37 ALL PASS 8
+    941 scripts/trace/air_sum_warm_start.py 32 ALL PASS 4
+    940 scripts/trace/open_loop_light_load.py 47 ALL PASS 7
+    942 scripts/trace/airflow_dent.py 25 ALL PASS 5
+    945 scripts/trace/how_it_starts.py 1 ALL PASS 5
+    943 scripts/trace/fuel_keeps_up.py 22 ALL PASS 5
+    944 scripts/trace/fuel_at_80_mph.py 29 ALL PASS 5
+    947 scripts/trace/warm_intake_air.py 28 ALL PASS 5
+    950 scripts/trace/clutch_slip.py 27 ALL PASS 6
+    952 scripts/trace/turbo_spool.py 20 ALL PASS 4
+    951 scripts/trace/engine_breathing.py 32 ALL PASS 4
+    953 scripts/trace/warm_idle_year.py 27 ALL PASS 5
+    949 scripts/trace/boost_target_left_over.py 15 ALL PASS 4
+    955 scripts/trace/year_in_the_logs.py 1 ALL PASS 4
+    954 scripts/trace/front_sensor_speed.py 28 ALL PASS 5
+    948 scripts/trace/injector_trim_tables.py 52 ALL PASS 6
+    956 scripts/trace/duty_for_boost.py 34 ALL PASS 4
+    957 scripts/trace/pressure_sensors.py 43 ALL PASS 5
+    961 scripts/trace/knock_moments.py 24 ALL PASS 7
+    962 scripts/trace/knock_and_heat.py 26 ALL PASS 5
+    958 scripts/trace/throttle_plate_air.py 23 ALL PASS 6
+    959 scripts/trace/trims_by_drive.py 19 ALL PASS 5
+    965 scripts/trace/knock_by_gear.py 23 ALL PASS 4
+    964 scripts/trace/knocking_shifts.py 21 ALL PASS 7
+    968 scripts/trace/shift_cam_cells.py 22 ALL PASS 7
+    967 scripts/trace/mixture_after_shift.py 21 ALL PASS 6
+    969 scripts/trace/lift_fuel.py 20 ALL PASS 6
+    966 scripts/trace/knock_per_degree.py 21 ALL PASS 6
+    970 scripts/trace/cold_start_fuel.py 49 ALL PASS 6
+    974 scripts/trace/knock_left.py 11 ALL PASS 7
+    975 scripts/trace/airflow_curve_19f.py 4 ALL PASS 5
+    960 scripts/trace/hot_restart.py 177 ALL PASS 6
+    976 scripts/trace/rpm_hang.py 14 ALL PASS 5
+    977 scripts/trace/passing_gear.py 16 ALL PASS 6
+    979 scripts/trace/wheel_power.py 19 ALL PASS 4
+    972 scripts/trace/cam_edit_cost.py 61 ALL PASS 7
+    978 scripts/trace/log_quality.py 28 ALL PASS 8
+    new_ground_19g ALL PASS 6
+    mid_pedal_19g ALL PASS 9
+    fans_19g ALL PASS 5
+    fuel_after_cut_19g ALL PASS 5
+    tip_in_pull_19g ALL PASS 6
+    drives_for_19g ALL PASS 4
+    injector_room_part_pedal ALL PASS 4
+    after_flash_learning ALL PASS 3
+    cam_by_drives ALL PASS 6
+    injector_baseline ALL PASS 3
+    middle_gears_knock ALL PASS 5
+    wideband_drift ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

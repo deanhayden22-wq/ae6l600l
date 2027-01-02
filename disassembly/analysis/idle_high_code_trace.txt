@@ -1,0 +1,68 @@
+====================================================================================================================
+WHY P0507 STAYED AWAY WITH IDLE AT 1265 RPM
+====================================================================================================================
+Date           : 2027-01-02 (Batch 77 row 563, corrections item 758)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/idle_high_code.py (6 runs of 100 s; a list, no pass/fail checks)
+Builds on      : items 326, 447, 751
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 563): is the code for a high idle able to come on this car?
+
+SHORT ANSWER: yes. In item 751 the faults of the test setup itself blocked it. With those switched off P0507 fails its test after 41 s with 5 g/s and 95 s with 3 g/s of air past the throttle. With 2 and 2.5 g/s the idle stays within 200 rpm and it never comes.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Warm idle with the engine model, all conditions of 0x07F106 once a second. Then the same with the codes of the setup switched off: no cam signal, no sensor heaters.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    condition | 5 g/s | 0 g/s, own codes off | 2 g/s, own codes off | 2.5 g/s, own codes off | 3 g/s, own codes off | 5 g/s, own codes off
+    intake pressure [620C] | 255.897 to 255.897 | 252.484 to 252.602 | 247.502 to 253.034 | 249.218 to 253.622 | 251.454 to 254.171 | 255.897 to 255.897
+    byte [5BE3] | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0
+    neutral [65C0] | 1 to 1 | 1 to 1 | 1 to 1 | 1 to 1 | 1 to 1 | 1 to 1
+    coolant [6350] | 90.002 to 90.002 | 90.002 to 90.002 | 90.002 to 90.002 | 90.002 to 90.002 | 90.002 to 90.002 | 90.002 to 90.002
+    passes since start [67EA] | 26 to 113 | 26 to 113 | 26 to 113 | 26 to 113 | 26 to 113 | 26 to 113
+    idle feedback on [8910] | 1 to 1 | 1 to 1 | 1 to 1 | 1 to 1 | 1 to 1 | 1 to 1
+    lambda [653C] | 1 to 1 | 1.092 to 1.092 | 1.092 to 1.092 | 1.092 to 1.092 | 1.092 to 1.092 | 1.092 to 1.092
+    speed [65FC] | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0
+    plate over idle [62F8] | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0
+    anti-stall [8B60] | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0
+    [65B1] | 1 to 1 | 1 to 1 | 1 to 1 | 1 to 1 | 1 to 1 | 1 to 1
+    [726C] | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0
+    rpm | 1264.57 to 1264.58 | 801.167 to 803.636 | 854.676 to 931.723 | 930.076 to 957.742 | 1002.21 to 1008.25 | 1264.57 to 1264.58
+    target [895C] | 800 to 800 | 800 to 800 | 800 to 800 | 800 to 800 | 800 to 800 | 800 to 800
+    [8998] | -2.499 to -2.499 | 0.055 to 0.067 | -2.499 to -0.433 | -2.499 to -0.47 | -2.499 to -0.596 | -2.499 to -2.499
+    [8AE4] | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0
+    at the lower limit [89EB] | 1 to 1 | 0 to 0 | 0 to 1 | 0 to 1 | 0 to 1 | 1 to 1
+    [89EA] | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0
+    steady passes [A350] | 65 to 255 | 152 to 255 | 50 to 255 | 60 to 255 | 37 to 255 | 65 to 255
+    [A351] | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0
+    steps high [A352] | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 0 | 0 to 3 | 0 to 8
+    may judge [A354] | 0 to 0 | 1 to 1 | 1 to 1 | 1 to 1 | 0 to 1 | 1 to 1
+    not too high [A356] | 0 to 0 | 1 to 1 | 0 to 1 | 0 to 1 | 0 to 0 | 0 to 0
+    codes | none | [('P0016', 67), ('P0018', 67)] | [('P0016', 67), ('P0018', 67)] | [('P0016', 67), ('P0018', 67)] | [('P0171', 60), ('P0507', 95)] | [('P0171', 50), ('P0507', 41)]
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: [A354], the permission, stays 0 in the setup of item 751 though rpm, coolant, lambda, pressure and time are all good. What is left is 0x0582D2(25): a stored code of inhibit list 25. The setup has two of its codes, P0032 and P0462.
+- OBSERVED with the own codes off: [A354] = 1. 3 g/s: 1002 rpm, P0507 at 95 s. 5 g/s: 1265 rpm, 41 s. 2 and 2.5 g/s: 855 to 958 rpm, none in 100 s.
+- OBSERVED, list 25 at 0x0AA0AB: P2195, P2196, P0131, P0132, P0134, P0030 to P0032, P014C, P014D, P015A, P015B, P0107, P0108, P0068, P0117, P0118, P0125, P0461 to P0463, P0500, P0851, P0852. Each keeps P0506 and P0507 quiet.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- P0171 shows too, at 50 and 60 s. It means nothing here: in this setup the front sensor reads a fixed 1.09.
+- P0016 / P0018 at 67 s belong to the setup (no cam pulses).
+- A lamp needs the failure in two drives.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

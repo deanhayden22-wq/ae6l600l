@@ -1,0 +1,176 @@
+====================================================================================================================
+Item 898 (plan row 699). Cells called "no direct reader found".
+====================================================================================================================
+Date           : 2027-01-02 (Batch 82 row 699, corrections item 898)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : every routine run on random states with each read of these cells recorded;
+                 scripts/trace/emu_readers_through_pointers.py (all PASS); fn_dump listings.
+Builds on      : items 856 and 881 to 884
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+157 RAM labels said "No direct reader found". The search behind that only saw fixed addresses. Every routine was run again with each read recorded: 81 of the cells have a reader that takes the address from a pointer or a table in the ROM.
+
+====================================================================================================================
+THE CELLS
+====================================================================================================================
+  0xFFFF2016 vin_copy_1_copy: not certain: read with another width or through an index at 0x02E1C2, 0x02E1E0, 0x02E3AE
+  0xFFFF2028 vin_copy_1_copy_2: not certain: read with another width or through an index at 0x02E1CC, 0x02E1DA, 0x02E1E2
+  0xFFFF206C trap_log_entries_2: not certain: read with another width or through an index at 0x0BDB4A
+  0xFFFF219C fuel_level_average_value: not read in any run
+  0xFFFF2340 adc_self_test_result_value: not read in any run
+  0xFFFF2C00 misfire_tables_set_neutral_value: read at 0x07C844, 0x07C8E8
+  0xFFFF2C9C misfire_tables_set_neutral_value_2: read at 0x07C896, 0x07C93C
+  0xFFFF31E8 vapour_step_save_at_key_off_value: not read in any run
+  0xFFFF3478 leak_test_key_off_check_value: not read in any run
+  0xFFFF3810 code_memory_save_copy_value: not read in any run
+  0xFFFF4000 ram_tests_value: not read in any run
+  0xFFFF40F7 front_sensor_ohms_wait: read at 0x004F6A, 0x004F80, 0x005020, 0x005030, 0x005134, 0x005140
+  0xFFFF43EC pwm_blocked_channels_step_passes: read at 0x00C420, 0x00C48C, 0x00C4E6, 0x00C4F2
+  0xFFFF43F4 pwm_blocked_channels_step_flag: read at 0x00C412
+  0xFFFF4510 cam_angle_measure_flag: not certain: read with another width or through an index at 0x0086AE
+  0xFFFF451C cam_angle_measure_value: read at 0x00DAE8
+  0xFFFF5BC4 spare_timers_step_a_value: not certain: read with another width or through an index at 0x00FE3C, 0x010E68
+  0xFFFF5BCC spare_timers_step_b_value: not certain: read with another width or through an index at 0x00FDFC, 0x00FE08, 0x00FE0E
+  0xFFFF5C18 front_o2_heater_duty_value_2: read at 0x012CD0, 0x012CF2
+  0xFFFF5C42 front_o2_full_heat_time_passes: read at 0x012D7A, 0x013054
+  0xFFFF5C49 front_o2_heater_duty_flag: read at 0x012CAC
+  0xFFFF5C6E front_o2_heater_duty_value_4: read at 0x012CA2
+  0xFFFF62C4 plate_1_sample_newest_copy: not read in any run
+  0xFFFF6688 rpm_histories_shift_copy: not read in any run
+  0xFFFF66C0 rpm_histories_shift_copy_2: not read in any run
+  0xFFFF67D0 half_turn_time_us_copy: not certain: read with another width or through an index at 0x0233BC
+  0xFFFF6956 hard_stop_record_copy: not read in any run
+  0xFFFF6965 hard_stop_record_copy_2: not read in any run
+  0xFFFF6974 hard_stop_record_copy_3: not read in any run
+  0xFFFF6983 hard_stop_record_copy_4: not read in any run
+  0xFFFF6992 hard_stop_record_copy_5: not read in any run
+  0xFFFF69A1 hard_stop_record_copy_6: not read in any run
+  0xFFFF6A68 adc_self_test_start_value: not certain: read with another width or through an index at 0x027F06, 0x027F12, 0x027F22
+  0xFFFF6A70 adc_reference_steady_test_copy: not certain: read with another width or through an index at 0x027F12, 0x027F22, 0x02813A
+  0xFFFF6AE4 ecu_test_second_chip_answers_passes: read at 0x02A5F8, 0x02A65C
+  0xFFFF6AF7 ecu_test_second_chip_answers_value: read at 0x02A65C, 0x02A672
+  0xFFFF6B0D ecu_test_ten_steps_flag: not certain: read with another width or through an index at 0x02A326, 0x02A65C, 0x02A672
+  0xFFFF725D eeprom_kept_block_write_step_flag: read at 0x02EB22
+  0xFFFF7465 post_cut_hold_count_flag: read at 0x031B60
+  0xFFFF7466 post_cut_hold_count_flag_2: read at 0x031B06, 0x031BF2
+  0xFFFF7469 overrun_cut_tier_copy: read at 0x031B22
+  0xFFFF7471 post_cut_hold_count_flag_3: not read in any run
+  0xFFFF7488 afc_model_operating_point_value: read at 0x032050
+  0xFFFF748C afc_model_pole_delay_coeffs_value: read at 0x031FD4
+  0xFFFF7490 afc_model_pole_delay_coeffs_value_2: read at 0x032026, 0x0320E8
+  0xFFFF7498 afc_model_pole_delay_coeffs_value_4: read at 0x03200A
+  0xFFFF749C afc_model_pole_delay_coeffs_value_5: read at 0x032018
+  0xFFFF74A0 afc_model_pole_delay_coeffs_value_6: read at 0x03202C, 0x0320D2
+  0xFFFF74A4 afc_model_pole_delay_coeffs_value_7: read at 0x0320D8
+  0xFFFF74A8 afc_target_pole_coeffs_value: read at 0x03205E
+  0xFFFF74AC afc_target_pole_coeffs_value_2: read at 0x032070
+  0xFFFF74B0 afc_target_pole_coeffs_value_3: read at 0x0320CA
+  0xFFFF74B4 afc_target_pole_coeffs_value_4: read at 0x0320CE
+  0xFFFF74B8 afc_controller_coeff_polynomial_value: read at 0x0328E6
+  0xFFFF74CC afc_controller_coeff_polynomial_value_2: not certain: read with another width or through an index at 0x032166, 0x032196, 0x03275C
+  0xFFFF7578 state_block_update_value: not read in any run
+  0xFFFF757C state_block_update_value_2: not read in any run
+  0xFFFF7624 state_block_update_value_3: not read in any run
+  0xFFFF7628 state_block_update_value_4: not read in any run
+  0xFFFF762C state_block_update_value_5: not read in any run
+  0xFFFF7734 load_x_injector_scaling_copy: read at 0x032E8C
+  0xFFFF77B7 afc_lo_bound_update_flag: read at 0x032FFC
+  0xFFFF77E0 cl_target_vapour_term_calc_value: read at 0x033D98
+  0xFFFF78BC rear_trim_target_gain: read at 0x0355E4
+  0xFFFF78C0 rear_trim_step_term: read at 0x0356B8
+  0xFFFF78C4 rear_trim_p_gain: read at 0x03568E
+  0xFFFF78C8 rear_trim_i_gain: read at 0x0356AA
+  0xFFFF78CC rear_trim_p_low_limit: read at 0x035686
+  0xFFFF78D0 rear_trim_p_high_limit: read at 0x035682
+  0xFFFF78D4 ctl7904_gain_and_window_select_value: read at 0x03559E
+  0xFFFF78D8 ctl7904_gain_and_window_select_value_2: read at 0x03559A
+  0xFFFF78DC ctl7904_gain_and_window_select_value_3: read at 0x0356C6
+  0xFFFF78E0 ctl7904_gain_and_window_select_value_4: read at 0x0356D2
+  0xFFFF78E8 rear_trim_volts_error_used: read at 0x03560A, 0x03568A, 0x0356A4
+  0xFFFF78EC rear_trim_volts_error_lag: read at 0x035662, 0x035674
+  0xFFFF78F0 rear_trim_controller_value: read at 0x03565E
+  0xFFFF78F4 rear_trim_controller_value_2: read at 0x035670
+  0xFFFF78F8 rear_trim_p_term: read at 0x0356B2
+  0xFFFF78FC rear_trim_controller_value_3: read at 0x035706
+  0xFFFF7908 rear_trim_i_sum: read at 0x0356A0, 0x035700
+  0xFFFF790C rear_trim_centre_copy: read at 0x035038
+  0xFFFF7AE8 neutral_fuel_target_value: not read in any run
+  0xFFFF7DA9 angle_scheduler_4ch_flag: not certain: read with another width or through an index at 0x03D65C, 0x03DE92, 0x03DEA0
+  0xFFFF7DAA angle_scheduler_4ch_value: not certain: read with another width or through an index at 0x03DA48, 0x03DDCA, 0x03DEC4
+  0xFFFF7DAB angle_scheduler_4ch_flag_2: not read in any run
+  0xFFFF7DAC angle_scheduler_4ch_value_2: not certain: read with another width or through an index at 0x03D522, 0x03D596
+  0xFFFF7DAE sched_records_flag6_set_flag: not read in any run
+  0xFFFF7DB0 injector_records_init_value: not certain: read with another width or through an index at 0x03D8FE, 0x03D9F0, 0x03DB58
+  0xFFFF81D4 knock_range_lo_copy: not certain: read with another width or through an index at 0x043812
+  0xFFFF82C0 spark_mode_change_value: read at 0x046CEA, 0x0472C8, 0x0473DA, 0x04753A, 0x04769E, 0x0476AC
+  0xFFFF82C1 spark_driver_step_value: not certain: read with another width or through an index at 0x0473E4, 0x0476C8
+  0xFFFF82C2 spark_groups_arm_flag: not read in any run
+  0xFFFF82C9 spark_driver_step_flag: not certain: read with another width or through an index at 0x0470C8, 0x0470DE, 0x0472A0
+  0xFFFF8898 base_idle_air_choose_value: not certain: read with another width or through an index at 0x0502BC, 0x0502CC
+  0xFFFF88C0 base_idle_air_choose_value_4: not certain: read with another width or through an index at 0x0504C4, 0x0504D4
+  0xFFFF932F front_stuck_run_count_a_step_flag: not read in any run
+  0xFFFF9330 front_stuck_run_count_a_step_flag_2: not read in any run
+  0xFFFF9331 front_stuck_run_count_b_step_flag: not read in any run
+  0xFFFF9332 front_stuck_run_count_b_step_flag_2: not read in any run
+  0xFFFF937C front_mean_fall_size: read at 0x06862C
+  0xFFFF9390 o2mon_lambda_copies_value: read at 0x0680DA
+  0xFFFF9394 o2mon_sharpness_sum_value: read at 0x068798
+  0xFFFF939C o2mon_movement_sum_value: not read in any run
+  0xFFFF93D4 front_side_time_share: not read in any run
+  0xFFFF941C o2test_mean_flow_rpm_a_value: read at 0x069EFC
+  0xFFFF9420 o2test_mean_flow_rpm_a_value_2: read at 0x069F0A
+  0xFFFF942C o2test_mean_flow_rpm_a_value_5: not read in any run
+  0xFFFF9430 o2test_mean_flow_rpm_a_value_6: not read in any run
+  0xFFFF9438 o2test_mean_flow_rpm_a_value_8: not read in any run
+  0xFFFF943C o2test_mean_flow_rpm_b_value: read at 0x06A0D4
+  0xFFFF9440 o2test_mean_flow_rpm_b_value_2: read at 0x06A0E4
+  0xFFFF944C o2test_mean_flow_rpm_b_value_5: read at 0x06A220
+  0xFFFF9450 o2test_mean_flow_rpm_b_value_6: read at 0x06A230
+  0xFFFF9458 o2test_mean_flow_rpm_b_value_8: not read in any run
+  0xFFFF946C o2mon_turn_dwell_passes_2: read at 0x0689EE, 0x068A7E, 0x068AD6
+  0xFFFF9472 o2mon_turn_dwell_copy: not read in any run
+  0xFFFF9474 o2mon_turn_dwell_copy_2: not read in any run
+  0xFFFF9476 o2mon_side_timers_value: read at 0x069024, 0x0690B8
+  0xFFFF947A o2mon_side_time_compare_copy: not read in any run
+  0xFFFF947C o2mon_side_time_compare_copy_2: not read in any run
+  0xFFFF9480 o2mon_side_timers_passes: read at 0x068E9C, 0x068F52
+  0xFFFF9482 o2mon_side_timers_value_3: read at 0x06900A, 0x0690AC
+  0xFFFF9484 o2mon_side_timers_passes_2: read at 0x068F3A
+  0xFFFF9488 front_o2_test_square_wave_passes: read at 0x069A62, 0x069A72
+  0xFFFF948A o2test_mean_flow_rpm_a_passes: read at 0x069F14
+  0xFFFF948C o2test_mean_flow_rpm_a_value_9: not read in any run
+  0xFFFF948E o2test_mean_flow_rpm_b_passes: read at 0x06A0F0
+  0xFFFF9490 o2test_mean_flow_rpm_b_value_9: read at 0x06A1E2, 0x06A202
+  0xFFFF94A8 front_o2_test_counts_flag: not read in any run
+  0xFFFF94A9 front_o2_test_counts_flag_2: not read in any run
+  0xFFFF9658 cam_rest_angle_corrected_value: read at 0x06E8C2
+  0xFFFF9808 catalyst_front_last_move: not read in any run
+  0xFFFF9810 catalyst_rear_last_move: not read in any run
+  0xFFFF9844 catalyst_rear_fall_time_value: not read in any run
+  0xFFFF98E0 catalyst_rear_fall_time_passes: not read in any run
+  0xFFFF98F4 misfire_mark_cylinder_flag: read at 0x074A6A
+  0xFFFFA294 rec159_window_decide_value: read at 0x07DCB6
+  0xFFFFA3AC p0137_airflow_pass_passes: read at 0x080862, 0x0808E0
+  0xFFFFA3F8 p0140_done_counters_flag: not read in any run
+  0xFFFFA3F9 p0140_done_counters_flag_2: not read in any run
+  0xFFFFA496 rear_fall_time_flag: not read in any run
+  0xFFFFA497 rear_fall_arm_flag: read at 0x083606
+  0xFFFFA4D5 rear_rise_steady_value: read at 0x083F56
+  0xFFFFA4D7 rear_rise_time_flag: not read in any run
+  0xFFFFA4D8 rear_rise_arm_flag: read at 0x083F0A, 0x083F86
+  0xFFFFA50D rear_stuck_rich_count_flag: read at 0x0847F6
+  0xFFFFA50E rear_stuck_rich_fall_seen_flag: not read in any run
+  0xFFFFABE6 cam_missing_running_count_value_2: read at 0x09016A, 0x090190
+  0xFFFFABE7 cam_missing_running_count_value_3: read at 0x090162
+  0xFFFFABE8 cam_missing_running_count_value_4: not read in any run
+  0xFFFFAC1C cam_monitor_ratio_count_flag: read at 0x090F26
+  0xFFFFAC1D cam_monitor_ratio_count_flag_2: not read in any run
+  0xFFFFAD65 status_set_state0_value: not certain: read with another width or through an index at 0x015498, 0x0995A8, 0x09FB32
+  0xFFFFADAA status_set_state0_value_2: not certain: read with another width or through an index at 0x029188, 0x0291A4, 0x0995A8
+  0xFFFFAF40 permanent_codes_update_value: read at 0x099AF8
+  0xFFFFB234 pending_codes_list_value: read at 0x0995EC
+  0xFFFFB3F4 diag_read_by_index_handler_value: not read in any run

@@ -1,0 +1,29 @@
+====================================================================================================================
+DO THE CHECKS OF BATCH 105 PASS TOGETHER?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 105 row 1299, corrections item 1299)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : alarms_check.py, after_a_drive_check.py and the page checks run together; check_lines.py on the newest branches.
+Builds on      : items 1276 and 1292
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1299): one line that says what was run and passed
+
+YES. 5 scripts, all PASS (list under OBSERVED). The first-drive page names the alarms (row 1297). Numbers, rows and files of the four lines fit; only names clash, as in item 1264 (row 1298).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/run_checks.py)
+====================================================================================================================
+    PASS  alarms_check.py: 46 s, ALL PASS 3
+    PASS  results_page_2.py: 0 s, ALL PASS 3
+    PASS  year_in_the_logs.py: 0 s, ALL PASS 4
+    PASS  pages_found.py: 0 s, ALL PASS 3
+    PASS  after_a_drive_check.py: 117 s, ALL PASS 3
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

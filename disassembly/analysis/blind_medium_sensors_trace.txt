@@ -1,0 +1,47 @@
+====================================================================================================================
+THE MEDIUM SENSOR AND HOUSEKEEPING FUNCTIONS READ BLIND
+====================================================================================================================
+Date           : 2027-01-02 (Batch 101 row 955, corrections item 1154)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 49 functions of 0x020678 to 0x02DC7E given to two readers who had only the listing and the ROM numbers; then compared with label and trace.  Each difference was run again here
+Builds on      : items 138, 239, 240, 245, 247 to 249, 294, 1139
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 955): do the medium functions of the sensor area (0x020000 to 0x02DFFF) do what their labels and traces say?
+
+49 WERE GIVEN OUT.  One is anti-theft code and was left alone.  Of the other 48, 39 agree, 4 had a wrong sentence, 5 were thin.  No tune number moves.
+
+WRONG
+  0x02121C  At a start the pedal work cells get the LIVE readings, not the kept zeros [X1].
+  0x021B64  [6557] does not mean "near target".  It is set once the reading has LEFT the target by 0.0146, and with it a sensor under 50 ohm counts as warming [6553] [X2].
+  0x020E6A  The tumble valve ends move at a key-on only if new learning marked them.  Three key-ons in a row move them once, not three times [X3].
+  0x02B0D0  "Catalyst hot" [6B62] has no 29 s timer.  One single cut over 25 s blocks it; ten cuts of 20 s do not.
+            It comes back once the estimate was hot for 90 s in all, the cut included [X7].
+
+THIN
+  0x021338  "Pedal moving down" [6537] is a latch: it holds until the pedal rises fast for 4 passes [X4].
+  0x024EE8  "Wide open" is a table: 25 % of plate at 2000 rpm, 43 at 4000, 58 at 6000; and the manifold must be within 50 mmHg of the estimate [X5].
+            With boost over outside pressure that second condition holds at once.
+  0x0250FC  The coasting path works only with an estimate of 733 mmHg or less, so not near sea level [X6].
+  0x028210  Fault byte [9724] also goes to 1 from byte [24F6], with no code stored [X8].
+  0x0224DA  The label still said "offsets"; item 1139 had settled that these cells are slow pressures (read).
+
+TWO SIDE SENTENCES in older pages were wrong and are corrected: the order of the vapour valve modes and what 0x02CDCA reads back.
+
+NOT ESTABLISHED: who sets [24F6] on the road.  The cell belongs to the tank pressure jump test.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_medium_sensors.py)
+====================================================================================================================
+    X1 PASS live readings 15.5 / 16.5, kept zeros 12.25 / 13.25: {'64C0': 15.5, '6490': 15.5, '64C4': 16.5, '6494': 16.5, '64CC': 0.84, '64C8': 0.28}
+    X2 PASS {'reading on target, 45 ohm': {'6557': 0, '6553': 0, '6558': 0, '6552': 0}, 'reading 0.03 off target, 45 ohm': {'6557': 1, '6553': 1, '6558': 0, '6552': 0}, 'back on target after that': {'6557': 1, '6553': 1, '6558': 0, '6552': 0}, '30 ohm': {'6557': 0, '6553': 0, '6558': 1, '6552': 1}}
+    X3 PASS (closed end, open end) from 20 / 130 after three key-ons in a row: marks [21CE], [21D0] clear [20.0, 130.0]; set once [21.7, 120.8]
+    X4 PASS [6537]: {'steady': 0, 'down to 20': 1, 'steady at 20 for 1000 passes': 1, 'up to 40': 0}
+    X5 PASS first whole per cent of plate that counts, by rpm: {2000.0: 25, 4000.0: 43, 6000.0: 58}; manifold equal to the estimate, 160 mmHg under it, fault byte: [1, 0, 0]
+    X6 PASS [68B8]: {'estimate 700': 1, 'estimate 740': 0, '90 km/h': 0, '1st gear': 0}
+    X7 PASS ([6B62], pass of its change): {'hot, no cut, first pass': [(1, None)], 'ten cuts of 20 s': (1, None), 'one cut of 26 s after 3 s hot, then hot': [(0, 50), (1, 121)], 'the same after 100 s hot': [(0, 50), (1, 1)]}
+    X8 PASS [9724] with no stored code: [24F6] = 0 -> 0, [24F6] = 1 -> 1
+    ALL PASS 8

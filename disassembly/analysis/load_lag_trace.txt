@@ -1,0 +1,98 @@
+====================================================================================================================
+THE LAG IN THE LOAD THE MAPS USE
+====================================================================================================================
+Date           : 2027-01-02 (Batch 71 row 515, corrections item 710)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/load_lag.py (copies of 20.19e in memory; a list, no pass/fail checks)
+Builds on      : items 114, 709; fn_01FE46_trace.txt
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 515): which number makes load trail the air, how long is the lag, and is it a lever?
+
+SHORT ANSWER: 0x0C3124 and 0x0C3128, both 0.09 for each half turn. Load is 135 ms late at 2000 rpm, 77 ms at 3500 and 54 ms at 5500. While load rises fast that gives up to 3.9, 2.8 and 1.5 degrees more timing for a moment.
+Twice the number halves it. The car does not need the edit: in its logs the effect is 0.2 to 0.5 degrees (item 711).
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Load from 1.0 to 2.5 in 0.3 s and back at three engine speeds, with the number at 0.09, 0.18, 0.36 and 1.0 (no lag). Then the full-pedal upshift of item 709 with the same copies.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    k, rpm | load behind the air at half way, ms: rising, falling | timing against k = 1 while rising: most, mean of 1 s | fuel factor: least, mean of 1 s
+    0.09 2000 | 135 120 | +3.87 +0.96 | -0.035 -0.011
+    0.18 2000 | 75 60 | +2.54 +0.46 | -0.020 -0.005
+    0.36 2000 | 30 15 | +1.23 +0.19 | -0.010 -0.002
+    1.00 2000 | 0 0 | +0.00 +0.00 | +0.000 +0.000
+    0.09 3500 | 77 77 | +2.83 +0.60 | -0.032 -0.009
+    0.18 3500 | 43 43 | +1.45 +0.26 | -0.018 -0.004
+    0.36 3500 | 17 17 | +0.58 +0.10 | -0.008 -0.002
+    1.00 3500 | 0 0 | +0.00 +0.00 | +0.000 +0.000
+    0.09 5500 | 54 54 | +1.51 +0.31 | -0.025 -0.006
+    0.18 5500 | 27 21 | +0.75 +0.13 | -0.016 -0.003
+    0.36 5500 | 11 10 | +0.29 +0.05 | -0.008 -0.001
+    1.00 5500 | 0 0 | +0.00 +0.00 | +0.000 +0.000
+
+    upshift at 4800 rpm, k 0.09: after the shift (held steady)
+        50 ms  3638 rpm -10.5 psi | load 0.51 (0.37) timing 22.08 (29.37) fuel factor 0.901 (1.109)
+       100 ms  3651 rpm  -9.0 psi | load 0.45 (0.53) timing 23.71 (27.75) fuel factor 1.210 (1.109)
+       200 ms  3677 rpm  -3.3 psi | load 0.72 (1.11) timing 21.86 (19.78) fuel factor 1.219 (1.163)
+       300 ms  3703 rpm  -0.8 psi | load 1.04 (1.31) timing 19.90 (19.54) fuel factor 1.193 (1.178)
+       500 ms  3755 rpm   4.2 psi | load 1.53 (1.76) timing 19.19 (18.06) fuel factor 1.275 (1.218)
+       700 ms  3807 rpm   9.2 psi | load 2.01 (2.24) timing 16.32 (14.91) fuel factor 1.368 (1.251)
+      1000 ms  3885 rpm  16.5 psi | load 2.74 (2.94) timing 13.24 (11.82) fuel factor 1.443 (1.336)
+      1500 ms  4015 rpm  18.1 psi | load 3.10 (3.09) timing 11.21 (11.23) fuel factor 1.392 (1.336)
+
+    upshift at 4800 rpm, k 0.18: after the shift (held steady)
+        50 ms  3638 rpm -10.5 psi | load 0.45 (0.37) timing 22.68 (29.37) fuel factor 0.901 (1.109)
+       100 ms  3651 rpm  -9.0 psi | load 0.40 (0.53) timing 24.13 (27.75) fuel factor 1.210 (1.109)
+       200 ms  3677 rpm  -3.3 psi | load 0.85 (1.11) timing 20.44 (19.78) fuel factor 1.219 (1.163)
+       300 ms  3703 rpm  -0.8 psi | load 1.18 (1.31) timing 19.72 (19.54) fuel factor 1.193 (1.178)
+       500 ms  3755 rpm   4.2 psi | load 1.63 (1.76) timing 18.88 (18.06) fuel factor 1.275 (1.218)
+       700 ms  3807 rpm   9.2 psi | load 2.11 (2.24) timing 15.53 (14.91) fuel factor 1.377 (1.251)
+      1000 ms  3885 rpm  16.5 psi | load 2.84 (2.94) timing 12.86 (11.82) fuel factor 1.466 (1.336)
+      1500 ms  4015 rpm  18.1 psi | load 3.09 (3.09) timing 11.22 (11.23) fuel factor 1.392 (1.336)
+
+    upshift at 4800 rpm, k 0.36: after the shift (held steady)
+        50 ms  3638 rpm -10.5 psi | load 0.42 (0.37) timing 22.88 (29.37) fuel factor 0.901 (1.109)
+       100 ms  3651 rpm  -9.0 psi | load 0.40 (0.53) timing 24.13 (27.75) fuel factor 1.210 (1.109)
+       200 ms  3677 rpm  -3.3 psi | load 0.97 (1.11) timing 19.95 (19.78) fuel factor 1.219 (1.163)
+       300 ms  3703 rpm  -0.8 psi | load 1.24 (1.31) timing 19.64 (19.54) fuel factor 1.193 (1.178)
+       500 ms  3755 rpm   4.2 psi | load 1.68 (1.76) timing 18.69 (18.06) fuel factor 1.275 (1.218)
+       700 ms  3807 rpm   9.2 psi | load 2.17 (2.24) timing 15.23 (14.91) fuel factor 1.377 (1.251)
+      1000 ms  3885 rpm  16.5 psi | load 2.89 (2.94) timing 12.59 (11.82) fuel factor 1.477 (1.336)
+      1500 ms  4015 rpm  18.1 psi | load 3.09 (3.09) timing 11.23 (11.23) fuel factor 1.392 (1.336)
+
+    upshift at 4800 rpm, k 1.00: after the shift (held steady)
+        50 ms  3638 rpm -10.5 psi | load 0.39 (0.37) timing 23.08 (29.37) fuel factor 0.901 (1.109)
+       100 ms  3651 rpm  -9.0 psi | load 0.43 (0.53) timing 24.11 (27.75) fuel factor 1.210 (1.109)
+       200 ms  3677 rpm  -3.3 psi | load 1.05 (1.11) timing 19.84 (19.78) fuel factor 1.219 (1.163)
+       300 ms  3703 rpm  -0.8 psi | load 1.27 (1.31) timing 19.59 (19.54) fuel factor 1.193 (1.178)
+       500 ms  3755 rpm   4.2 psi | load 1.71 (1.76) timing 18.41 (18.06) fuel factor 1.275 (1.218)
+       700 ms  3807 rpm   9.2 psi | load 2.20 (2.24) timing 15.06 (14.91) fuel factor 1.377 (1.251)
+      1000 ms  3885 rpm  16.5 psi | load 2.92 (2.94) timing 12.42 (11.82) fuel factor 1.479 (1.336)
+      1500 ms  4015 rpm  18.1 psi | load 3.09 (3.09) timing 11.23 (11.23) fuel factor 1.392 (1.336)
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: [63F8] = lag([63E8], 0.09) on every path outside the lift latch [641C] (020302 on). The same value stands in stock.
+- OBSERVED, mean over the second in which load rises: +0.96 degrees at 2000 rpm, +0.60 at 3500, +0.31 at 5500. Fuel factor 0.006 to 0.011 lower.
+- OBSERVED, upshift at 4800 rpm, 0.7 s after: timing 1.4 degrees over the steady value with 0.09, 0.6 with 0.18, 0.3 with 0.36, 0.2 without lag.
+- OBSERVED: load falls with the same delay.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- No definition names the two numbers.
+- The lag also smooths the pulsing of the airflow sensor. How uneven timing and fuel would get with a shorter lag was not tested. Only the car can show it.
+- Not a proposal.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

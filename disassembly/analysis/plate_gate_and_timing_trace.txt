@@ -1,0 +1,55 @@
+====================================================================================================================
+THE FLAG [6254] AND TIMING
+====================================================================================================================
+Date           : 2027-01-01 (Batch 62 row 444, corrections item 638)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : whole program, scripts/trace/emu_plate_gate_and_timing.py (2 checks, all PASS)
+Builds on      : items 121, 128, 129, 226, 635
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 444): item 635 found that [6254] held at 1 changes timing by up to 5.3 degrees. It was known only as the lock on tip-in fuel. What does it do?
+
+SHORT ANSWER: it switches the knock advance off. While the flag is 1 (throttle closed) the sum of the knock terms [81EC] is 0, and that sum also holds the
+advance "Knock Correction Advance Max" times IAM. In driving the flag is back at 0 about 12 ms after the pedal goes down, so nothing is lost.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The flag was held at 1 with the pedal down at two points and three coolant temperatures, and all timing cells compared. Then a pedal release and press with the flag left alone.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    coolant 90 C, 2800 rpm, load 1.0: timing 18.4, flag held at 1: 16.6 | [7E90] timing_final_slot0 -1.82, [7EB0] timing_total_minus_cap_slot0 -1.82, [7EB4] timing_no_idle_slot_1 -1.82, [7EB8] timing_no_idle_slot_2 -1.82, [7EBC] timing_no_idle_slot_3 -1.82, [81EC] timing_knock_sum -1.82
+    coolant 90 C, 4400 rpm, load 2.4: timing 15.3, flag held at 1: 10.1 | [7E90] timing_final_slot0 -5.28, [7EB0] timing_total_minus_cap_slot0 -5.28, [7EB4] timing_no_idle_slot_1 -5.28, [7EB8] timing_no_idle_slot_2 -5.28, [7EBC] timing_no_idle_slot_3 -5.28, [81EC] timing_knock_sum -5.27
+    coolant 40 C, 2800 rpm, load 1.0: timing 20.6, flag held at 1: 18.7 | [7E90] timing_final_slot0 -1.82, [7EB0] timing_total_minus_cap_slot0 -1.82, [7EB4] timing_no_idle_slot_1 -1.82, [7EB8] timing_no_idle_slot_2 -1.82, [7EBC] timing_no_idle_slot_3 -1.82, [81EC] timing_knock_sum -1.82
+    coolant 40 C, 4400 rpm, load 2.4: timing 17.4, flag held at 1: 12.2 | [7E90] timing_final_slot0 -5.28, [7EB0] timing_total_minus_cap_slot0 -5.28, [7EB4] timing_no_idle_slot_1 -5.28, [7EB8] timing_no_idle_slot_2 -5.28, [7EBC] timing_no_idle_slot_3 -5.28, [81EC] timing_knock_sum -5.27
+    coolant 10 C, 2800 rpm, load 1.0: timing 24.1, flag held at 1: 22.3 | [7E90] timing_final_slot0 -1.82, [7EB0] timing_total_minus_cap_slot0 -1.82, [7EB4] timing_no_idle_slot_1 -1.82, [7EB8] timing_no_idle_slot_2 -1.82, [7EBC] timing_no_idle_slot_3 -1.82, [81EC] timing_knock_sum -1.82
+    coolant 10 C, 4400 rpm, load 2.4: timing 20.9, flag held at 1: 15.7 | [7E90] timing_final_slot0 -5.27, [7EB0] timing_total_minus_cap_slot0 -5.27, [7EB4] timing_no_idle_slot_1 -5.27, [7EB8] timing_no_idle_slot_2 -5.27, [7EBC] timing_no_idle_slot_3 -5.27, [81EC] timing_knock_sum -5.27
+    pedal down: flag 0
+    released at 0 ms, pressed at 2500 ms: (ms, flag, plate %) [(760, 1, 7.6), (2512, 0, 9.1)]
+    G0 PASS the flag is 1 with the plate shut and 0 again when it opens
+    G1 PASS it is 0 12 ms after the press
+    ALL PASS 2
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: the whole change is [81EC]: 1.8 degrees at 2800 rpm / load 1.0 and 5.3 at 4400 / 2.4, the same warm and cold. That is the size of the
+  knock advance there (item 128).
+- OBSERVED: no other timing term changes while the pedal is down.
+- OBSERVED: after a release the flag becomes 1 when the plate reaches its closed stop, and 0 again 12 ms after the press.
+- INFERRED: timing that stays low by the whole knock advance with FBKC and FLKC at 0 could be this flag stuck at 1. Tip-in fuel would be missing too.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- No sign of a stuck flag exists in the logs (item 226).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

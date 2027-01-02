@@ -1,0 +1,40 @@
+====================================================================================================================
+THE REST OF IDLE, TORQUE AND THROTTLE READ BLIND
+====================================================================================================================
+Date           : 2027-01-02 (Batch 102 row 957, corrections item 1156)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 32 functions over 60 instructions that no blind reader had seen, read by one reader who had only the listing and the ROM numbers; then compared with label and trace.  The points that differed were run again here; the ones marked (read) were only read
+Builds on      : items 235, 246, 284, 310, 427, 1136
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 957): do the idle, torque and throttle functions that nobody had read a second time do what their labels say?
+
+27 OF 32 AGREE.  Two had a wrong sentence, three were thin.  No number in the tune moves.
+
+WRONG
+  0x053CEA  EXTRA IDLE AIR AFTER A START.  Item 284 ran the code as for an automatic ([65C5] = 0).  This car is a manual ([65C5] = 1) and reads the other three tables [J1]:
+                coolant C                    -20    0     20    50    80    90
+                normal start (0x0AED70)      11.0   5.0   3.0   1.75  2.75  2.75
+                repeated start (0x0AEDAC)     6.5   4.0   2.4   1.75  2.75  2.75
+            0x0AED84 acts on a normal start when the "other" maps are chosen; the maps start on Cruise at power-on (item 151).
+            An edit of 0x0AED48, 0x0AED5C or 0x0AED98 changes nothing on this car [J2].
+            The air halves in 2.2 to 3.2 s and is gone after 10 to 13 s [J5], close to what item 284 said.
+  0x0568D8  Only the label was old: the plate is pressed shut once the engine is under 200 rpm, not 300.  Item 1136 had settled it.
+
+THIN, COMPLETED
+  0x0552CE  The speed-warmth term holds between 11 and 19 km/h (table 0x0AEF3C, below).
+  0x056502  One of the three permissions needs the ignition on as well [J4].
+  0x05363A  A third input, [5E5C] < 500 (read).  Automatic only.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_rest_idle.py)
+====================================================================================================================
+    J1 PASS [8AEC] at (-20.0, 0.0, 20.0, 50.0, 80.0, 90.0) C: {'manual, normal start, cruise maps': [11.0, 5.0, 3.0, 1.75, 2.75, 2.75], 'manual, normal start, other maps': [6.5, 4.0, 2.4, 1.75, 2.75, 2.75], 'manual, repeated start': [6.5, 4.0, 2.4, 1.75, 2.75, 2.75], 'NOT manual, normal start': [11.0, 5.0, 3.0, 2.5, 2.75, 2.75], 'NOT manual, repeated start': [7.0, 5.0, 3.0, 2.5, 2.75, 2.75]}
+    J2 PASS does an edit of the table change the air on a manual car: {'0x0AED48': False, '0x0AED5C': False, '0x0AED98': False, '0x0AED70': True, '0x0AED84': True, '0x0AEDAC': True}
+          table 0x0AEF3C by km/h: {'dim': '1D', 'typecode': 0, 'type_name': 'float32', 'axes': {'x': [0.0, 10.0, 11.0, 19.0, 20.0, 30.0, 40.0, 50.0]}, 'values': [-0.699999988079071, -0.29999998211860657, 0.0, 0.0, 0.5, 2.0, 2.5, 3.0], 'scale': None, 'bias': None, 'fixed': None}
+    J4 PASS ([8CAA], [8CAC]) by (battery, ignition): {(5.5, 0): (0, 0), (5.5, 1): (0, 0), (12.0, 0): (0, 1), (12.0, 1): (1, 1)}
+    J5 PASS (air at the start, half after s, under 0.1 after s) by coolant C: {-10.0: (6.0, 2.2, 13.0), 20.0: (3.0, 2.7, 11.3), 50.0: (1.75, 3.2, 10.1), 90.0: (2.75, 3.2, 11.5)}
+    ALL PASS 4

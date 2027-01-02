@@ -1,0 +1,39 @@
+====================================================================================================================
+IS HALF THE TIP-IN TIMING PULL SAFE WHERE IT ACTS?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 92 row 792, corrections item 990)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 1,637 presses of all logs in which the pedal leaves closed and stays down for a second. 1,366 of them show the pull (timing falls by 5 degrees or more in 0.12 s). 271 do not: they ran the full timing of the map in that second, which is more than 20.19g will give. So the test has in part been run already.
+Builds on      : items 122, 224, 629, 915, 987
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 792): which presses are at risk, by gear and rpm, or none?
+
+NO SIGN OF RISK: PRESSES WITH THE FULL TIMING KNOCKED NO MORE THAN THOSE WITH THE PULL.
+  1. KNOCK STEP WITHIN 1.6 s, at the same load: load 1.0 to 1.4 with the pull 5.4 % (36 of 667), without 7.3 % (7 of 96). Load over 1.4 with 5.6 % (25 of 448), without 4.3 % (2 of 46). Without a pull 9 in all, 7.7 expected at the rate of the others.
+  2. UNDER LOAD 1.0 none, in 380 presses.
+  3. THE KNOCK SENSOR'S OWN FLAG, which is there in the first half second too, comes in 10 % of the presses with and without. It comes most at light load, so most of it is noise.
+  4. WHEN THEY KNOCK: 0.60 s after the press in the middle, when the pull (at 0.12 s) is over or ending. The pull does not prevent this knock. That is the moment of item 987: boost rises.
+  5. DEPTH: 1st 19, 2nd 16, 3rd 18, 4th 14, 5th 9 degrees; 20.19g gives back half.
+
+SO of the two edits that meet at a press, the throttle (item 987) is the one to suspect if knock rises, not the timing pull.
+LIMIT: only 142 presses without a pull at load 1.0 and more. A rise of the rate to 1.7 times would not show in them. Why those had no pull is known in kind (engine speed did not jump, item 224), so they are calmer presses.
+OBSERVED: logs.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/tip_in_pull_19g.py)
+====================================================================================================================
+    P1 PASS 1637 held presses, 1366 with a pull, 271 without; load at the pull 1.09 in the middle, over 1.0 in 59%, highest 2.56
+    P2 PASS depth (20.19g gives back half): 1. gear 19 (21), 2. gear 16 (376), 3. gear 18 (323), 4. gear 14 (354), 5. gear 9 (276)
+    P3 PASS with a pull (1366): flag in 0 to 0.8 s 132, 0.8 to 1.6 s 22; FBKC step 46, 27; without (271): flag in 0 to 0.8 s 26, 0.8 to 1.6 s 4; FBKC step 3, 7
+    P4 PASS by highest load in the first 0.8 s, presses with a flag in that time: 0 to 0.6: with 0/0, without 0/0, 0.6 to 1: with 46/251, without 18/129, 1 to 1.4: with 73/667, without 8/96, 1.4 to 9: with 13/448, without 0/46
+    P5 PASS presses with an FBKC step in 1.6 s by the same load: 0.6 to 1: with 0/251 (0.0%), without 0/129 (0.0%), 1 to 1.4: with 36/667 (5.4%), without 7/96 (7.3%), 1.4 to 9: with 25/448 (5.6%), without 2/46 (4.3%); without a pull 9, at the rate of those with one 7.7
+    P6 PASS the 61 presses with a pull that knocked: first step 0.60 s after the press, pull at 0.12 s, load in the first 0.8 s up to 1.34; by gear 1. 2/21, 2. 14/376, 3. 17/323, 4. 17/354, 5. 10/276
+    ALL PASS 6
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

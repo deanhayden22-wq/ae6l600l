@@ -1,0 +1,46 @@
+====================================================================================================================
+THE LARGE FUEL FUNCTIONS READ BLIND
+====================================================================================================================
+Date           : 2027-01-02 (Batch 97 row 935, corrections item 1132)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 46 functions of 0x02EFD2 to 0x03CD4A given to four readers who had only the listing and the ROM numbers; then compared with label and trace.  Every point called wrong was run on the ROM here
+Builds on      : items 1104, 1113, 1130, 152, 220, 221, 225, 410
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 935): does the written description of every large fuel function stand up when someone reads the code without seeing it?
+
+37 OF 46 AGREE: fuel base, injector time, transient fuel, closed-loop controller and target, fuel learning, rear trim, tip-in fuel, overrun cut.
+TWO WERE WRONG IN ONE POINT.
+  0x039F42, extra fuel while the cold-start air pump runs: it reaches +0.297 of the fuel base at 11.5 to 18 s, not 0.21, which is the value at 5 s (the old check only tried 5 and 20 s).
+     Cold starts only.  How long the pump really runs on this car was not checked.
+  0x033AD4, the counter behind the extra 6 % after a lean episode: it does not count down in every other pass; it waits while the hold after a fuel cut runs.  And a second episode adds 234
+     passes to what is left, up to 654 (42 s), so the 15 s of item 152 is for one cut alone.
+SEVEN WERE THIN AND ARE COMPLETED.  Worth knowing:
+  * Idle fuel balance (0x0389C4): both picked cylinders share one step, which is 0 once EITHER is at 3 %.  A learned cell that stands still may be held by the other cylinder.
+  * A torque cut asked by another control unit (0x03C516) always takes the same cylinders: at a request of 0, one cylinder keeps its fuel and three get none.  Item 1104: not reachable on this car.
+  * 0x03161E writes four readiness bytes; what each asks is now in the labels.  Fuel learning needs the strict one, [7453].
+NOT READ: five functions with the VIN and the serial memory (0x02E050 to 0x02EB02), and the incomplete points that only matter for switched-off cuts are in the readers' reports, not here.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_fuel.py)
+====================================================================================================================
+        coolant at start  0 C: 0.5s 0.000  1s 0.000  2s 0.000  5s 0.000  8s 0.000  11.5s 0.000  15s 0.000  17.9s 0.000  18s 0.000
+        coolant at start 10 C: 0.5s 0.000  1s 0.000  2s 0.000  5s 0.000  8s 0.000  11.5s 0.000  15s 0.000  17.9s 0.000  18s 0.000
+        coolant at start 15 C: 0.5s 0.027  1s 0.055  2s 0.086  5s 0.106  8s 0.125  11.5s 0.148  15s 0.148  17.9s 0.148  18s 0.000
+        coolant at start 20 C: 0.5s 0.054  1s 0.109  2s 0.172  5s 0.211  8s 0.251  11.5s 0.297  15s 0.297  17.9s 0.297  18s 0.000
+        coolant at start 60 C: 0.5s 0.054  1s 0.109  2s 0.172  5s 0.211  8s 0.251  11.5s 0.297  15s 0.297  17.9s 0.297  18s 0.000
+    F1 PASS the air pump fuel goes up to +0.297, not 0.21: 0.21 is its value at 5 s; the top is at 11.5 to 18 s
+        index 2: flags [7D14]..[7D17] by crank position at the start {0: [(1, 1, 1, 0)], 6: [(0, 1, 1, 1)], 12: [(1, 1, 0, 1)], 18: [(1, 0, 1, 1)]}
+        index 4: flags [7D14]..[7D17] by crank position at the start {0: [(1, 1, 0, 0)], 6: [(0, 0, 1, 1)], 12: [(1, 1, 0, 0)], 18: [(0, 0, 1, 1)]}
+        index 6: flags [7D14]..[7D17] by crank position at the start {0: [(1, 0, 0, 0)], 6: [(0, 0, 1, 0)], 12: [(0, 1, 0, 0)], 18: [(0, 0, 0, 1)]}
+        index 8: flags [7D14]..[7D17] by crank position at the start {0: [(0, 0, 0, 0)], 6: [(0, 0, 0, 0)], 12: [(0, 0, 0, 0)], 18: [(0, 0, 0, 0)]}
+    F2 PASS a torque cut always takes the SAME cylinders; index 2 leaves one cylinder with fuel, 4 two, 6 three, 8 all
+        normal (0.001, 0, 0, 3, -0.001, 0.0, 0.0, 0.001) | roughest at its limit (0.0, 0, 0, 3, 0.0, 0.0, 0.0, -0.0) | steadiest at its limit (0.0, 0, 0, 3, 0.0, 0.0, 0.0, 0.0) | two alike (0.0, 1, 255, 255, 0.0, 0.0, 0.0, 0.0)
+        (step [7B54], hold [7B64], steadiest [7B60], roughest [7B61], change of the four trims)
+    F3 PASS [7B64] is a HOLD flag, [7B60] does get a trim (minus), and when one of the two is at 0.03 neither moves
+        100 -> 99 | during the hold after a cut 100 | while lean 100 | episode ends from 0, 234, 600 -> (234, 468, 654)
+    F4 PASS the counter [7824] waits while the hold after a cut runs, and a second episode ADDS 234 passes, up to 654
+    ALL PASS 4

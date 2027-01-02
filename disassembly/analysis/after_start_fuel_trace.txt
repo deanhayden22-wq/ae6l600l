@@ -82,7 +82,7 @@ OBSERVED, THE PROGRAM (stock gives the same within 0.06 AFR)
 THE HOT-RESTART TERM, READ FROM THE CODE
   0x036BF4 (start value): coolant [6350] not below 79 C AND intake air [6364] not below 0 C -> [7A18] = 0.30 (0x0CC244).
   0x036C48: [7A14] = [7A18]; with the pedal pressed and [67EC] >= 624 passes it is at most 0.15 (0x0CC258).
-  0x036D14: after 188 passes (0x0CBC6A) of [7A1C] less 0.01 per pass (0x0CC250) down to 0.  It falls by 0.30 at once if byte [7C18] is 1 (0x0CC254).
+  0x036D14: after 188 passes (0x0CBC6A) of [7A1C] less 0.01 per pass (0x0CC250) down to 0, or to 0.2 for up to 90 s while the front sensor is not ready (item 1148).  It falls by 0.30 at once if byte [7C18] is 1 (0x0CC254).
   In the run: full for about 10 s, gone before 40 s.  All values are the same in stock, 20.19c and 20.19e.
 
 OBSERVED, THE CAR (base fuel in the log, column FFB, pedal up, s after 350 rpm; first number = coolant C at the start)

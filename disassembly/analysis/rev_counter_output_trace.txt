@@ -20,6 +20,7 @@ THE QUESTION (row 90): what does it decide, and is it a lever?
          standing, rpm below 1000                                 12.5 %: a little slow
   3. WHAT THAT HIDES [B2].  Rolling to a stop with the pedal up, a dip from 1000 to 700 rpm shows as 855 on this output.
      The logged engine speed [6624] is not touched, so a log shows the true dip.
+     A third case (item 1151): rolling above the idle target with the output behind, 5 % of each new value.
   4. A LEVER?  No.  It changes no fuel, timing or air.  The timing value [7FBC] is only compared with a limit of 65535, which it never reaches.
 
   Older labels on this group ("diag_monitor", "diag_readiness") are wrong.

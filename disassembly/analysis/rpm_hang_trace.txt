@@ -1,0 +1,58 @@
+====================================================================================================================
+HOW LONG DOES RPM HANG AFTER A LIFT FOR A GEAR CHANGE?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 89 row 776, corrections item 976)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : About 2,760 gear changes: pedal to 0 over 12 mph, then rpm leaves its gear because the clutch is in. The fall is measured from there. No clutch switch is logged; the clutch is inferred from rpm per mph.
+Builds on      : items 130, 916, 958, 969
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 776): does the tune hold rpm up between gears, and which table does it?
+
+THE FUEL DOES, NOT THE IDLE AIR. THE TABLE IS "Overrun Fuel Cut Delay".
+  1. THE FALL: 1525 rpm a second in the middle. From 1600 to 2000 rpm only 340, from 2000 to 2400 660, from 2400 to 2800 990, over 3200 1640 and more.
+  2. WHY SO SLOW LOW DOWN: the fuel cut cannot start under 2000 rpm and ends at 1800 (item 916). From 1600 rpm 5 % of the lifts have a cut, over 3200 all. With fuel on the engine just idles down.
+  3. WITH FUEL OFF ALL THROUGH the fall is the same in every tune: 1390 to 1630 a second from 2400 to 3600 rpm. So the higher "Idle Airflow Min Target Decel Adder" of 20.19c and the extra air since November (item 958) cost at most 7 %.
+  4. 20.19e CHANGED THE WAIT: its "Overrun Fuel Cut Delay" cells are up to twice those of 20.19c. The cut comes 0.36 s after the pedal in place of 0.20 s, and in lifts where fuel stays on for a part rpm falls by 1110 a second in place of 1480. Since November rpm is 400 lower after 0.68 s, in July after 0.56 s.
+  5. WHAT A SHIFT NEEDS, at the usual rpm: 1-2 1709 rpm in 1.28 s, 2-3 576 rpm in 0.74 s, 3-4 860 rpm in 0.84 s, 4-5 1207 rpm in 1.12 s.
+
+WHAT FOLLOWS: if rpm feels hung between gears since 20.19e, this is the table; the delays of 20.19c bring back 0.1 to 0.2 s. The price is a harder stop of the torque at each lift, which the longer delay was there to soften. For shifts under 2400 rpm no delay helps, as there is no cut.
+OBSERVED: logs and bins. INFERRED: that a longer delay was meant to soften the lift.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/rpm_hang.py)
+====================================================================================================================
+    R1 PASS 2758 gear changes with the clutch in; rpm falls by 1525 a second in the middle (127 to 2209); it starts 0.28 s after the pedal
+         from 1600: 343 a second, cut 5%, air 4.1 g/s per 1000 rpm, plate 6.7 %, 4.2 psi (128)
+         from 2000: 661 a second, cut 56%, air 3.8 g/s per 1000 rpm, plate 7.1 %, 3.9 psi (297)
+         from 2400: 998 a second, cut 82%, air 3.6 g/s per 1000 rpm, plate 7.5 %, 3.8 psi (323)
+         from 2800: 1444 a second, cut 95%, air 3.3 g/s per 1000 rpm, plate 7.9 %, 3.8 psi (410)
+         from 3200: 1636 a second, cut 100%, air 3.2 g/s per 1000 rpm, plate 8.6 %, 3.6 psi (515)
+         from 3600: 1769 a second, cut 100%, air 3.1 g/s per 1000 rpm, plate 9.4 %, 3.6 psi (433)
+         from 4000: 1873 a second, cut 100%, air 3.4 g/s per 1000 rpm, plate 10.6 %, 3.7 psi (275)
+         from 4400: 2055 a second, cut 100%, air 3.7 g/s per 1000 rpm, plate 12.2 %, 3.9 psi (157)
+         from 4800: 2226 a second, cut 100%, air 3.6 g/s per 1000 rpm, plate 12.5 %, 4.1 psi (95)
+    R3 PASS lifts from 2000 to 3600 rpm: May, June 1344 a second, 400 lower after 0.54 s (594), July to 8-2 1479 a second, 400 lower after 0.56 s (532), 8-4 to 8-22 1374 a second, 400 lower after 0.64 s (182), November on 1133 a second, 400 lower after 0.68 s (237)
+    R4 PASS fuel cut 1432 a second (1335), fuel on 878 (210)
+         by air, quarters: 2.9 g/s per 1000 rpm 1539, 3.3 g/s per 1000 rpm 1240, 3.6 g/s per 1000 rpm 1315, 4.1 g/s per 1000 rpm 1213
+         lifts from 2400 to 3600 rpm by tune: fall a second with fuel off all through, with fuel on for a part; wait for the cut; air
+           20.14   1481 (69), 1081 (34); 0.16 s; 3.0 g/s per 1000 rpm
+           20.15   1488 (39), 1412 (21); 0.20 s; 3.0 g/s per 1000 rpm
+           20.17a  1528 (10), 608 (6); 0.16 s; 3.5 g/s per 1000 rpm
+           20.18   1559 (83), 1636 (35); 0.20 s; 3.1 g/s per 1000 rpm
+           20.18a  1604 (74), 1707 (61); 0.20 s; 3.3 g/s per 1000 rpm
+           20.19   1633 (21), 1115 (10); 0.16 s; 2.6 g/s per 1000 rpm
+           20.19b  1388 (19), -; 0.20 s; 3.1 g/s per 1000 rpm
+           20.19c  1448 (205), 1478 (90); 0.20 s; 3.8 g/s per 1000 rpm
+           20.19e  1433 (74), 1114 (51); 0.36 s; 3.6 g/s per 1000 rpm
+           20.19f  1459 (14), 870 (13); 0.40 s; 3.7 g/s per 1000 rpm
+    R5 PASS fuel off all through: July and August 1536 (366), November on 1429 (124); share of lifts with fuel off all through 65% and 65%
+    R6 PASS fall needed: 1-2 from 3733: 1709 rpm, 1.28 s (690), 2-3 from 3156: 576 rpm, 0.74 s (867), 3-4 from 3370: 860 rpm, 0.84 s (684), 4-5 from 3358: 1207 rpm, 1.12 s (391)
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

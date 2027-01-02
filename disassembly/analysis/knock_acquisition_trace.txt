@@ -44,7 +44,7 @@ THE QUESTION (analysis-plan row 18): what one knock count is, what window is sam
      programs the END (compare := [4324], mode 2, state 3), and at the end match turns the interrupt off, reads the A/D
      once (0x004912), stores the sample and the slot, state 2, and sets up the gain of the NEXT slot [emulated W2].
      So the window is the 35..50 degrees that start 20 degrees after the arm-step edge:
-       [4318] = [8124] = 0x0AE26C(rpm) = 20 at every rpm;  [4314] = [8128] = 0x0AE278(rpm) = 35 up to 4000 rpm,
+       [4318] = [8124] = 0x0AE26C(rpm) = 20 at every rpm;  [4314] = [8128] = 0x0AE278(rpm) = 35 up to 3600 rpm, 40 at 4000 [item 1133],
        40 / 45, then 50 (from 0x043D68 each knock-task pass, copied with interrupts masked by 0x00A638; 20 / 35 at reset,
        0x043FE0) [emulated I3; item 148].  The window shape (mode 1 at the start, mode 2 at the end) is read as an output
        pin switched on and off, i.e. a gate for an external integrator: inferred, no pin trace.
@@ -67,7 +67,7 @@ THE QUESTION (analysis-plan row 18): what one knock count is, what window is sam
        range byte = [8DB4+c] = 2 if level + [81B6+c] >= 279 (= 0x0D298A 55 + 224), else [8DB0+c] = 1
        [81B6+c] := 55 (0x0D298A) in range 2, else 0;   [81D0+c] := g;  [430D+c] := g;  [4309+c] := range byte
      [emulated L1].  [8DB0..8DB7] = 1,1,1,1,2,2,2,2 are copied from 0x0D298C..0x0D2993 by 0x058800 [emulated L0].
-     0x0D2994 = 0xFF turns this auto-range on; any other value fixes [81D0+c] = (0x0D2994 & 7), and an odd fixed value
+     0x0D2994 = 0xFF turns this auto-range on; any other value fixes [81D0+c] = (0x0D2994 & 7), and a fixed 1, 3 or 7 (not 5, item 1133)
      is sent to the chip as 7 (0x043CFA..0x043D3C) [emulated N1].  0x0D298B = 0xFF selects the level test for the range
      byte; with 0 the range would follow an rpm hysteresis [81D8] whose thresholds 0x0D2D54 / 0x0D2D58 are 12799.8 rpm
      (dead either way).

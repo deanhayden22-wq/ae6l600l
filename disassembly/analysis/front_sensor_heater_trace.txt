@@ -26,7 +26,7 @@ THE QUESTION (row 57): why 7 s after one start and 47 s after another, and can t
         other starts at 0 to 5 C: 93 to 104 g (7.5 s), the "nothing kept" case; one at 4 C: 490 g (36 s), a value in between
      So temperature alone does not decide; the drive before does.
 
-  4. IN DRIVING.  Duty is 0 only while [5C44] = 0 (battery under 9 or over 16 V, cranking) [B2].  The ceiling falls from 75 % to 40 % with load and rpm,
+  4. IN DRIVING.  Duty is 0 while [5C44] = 0 (battery under 9 or over 16 V, cranking) [B2], and also when the sensor is hotter than its target of 31 ohm (item 1141).  The ceiling falls from 75 % to 40 % with load and rpm,
      where the exhaust heats the sensor [B3].  Nothing else that switches it off was found here.
 
   5. WHAT IT MEANS.  Up to 50 s without closed loop after a cold start that follows a short cold drive.  This is stock and harmless; judge fuel in that

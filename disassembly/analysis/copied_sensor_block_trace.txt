@@ -1,0 +1,46 @@
+====================================================================================================================
+THE REST OF THE COPIED BLOCK [8DC0] TO [8DCF]
+====================================================================================================================
+Date           : 2027-01-01 (Batch 63 row 455, corrections item 647)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : read from bytes: 0x058800, 0x00D940 and the tables at 0x011B74, 0x011B84
+Builds on      : items 335, 635
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 455): item 635 found a dozen wrong "knock" names in this block. What are the last sixteen bytes?
+
+SHORT ANSWER: cam sensor numbers. Eight are the crank steps at which the cam angles are measured, two for each of the four cams. Four are the step at which the pulses of a cam sensor are counted, and four the number of pulses
+expected. None belongs to the knock sensor.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The copying function 0x058800 was read for the source of each byte, then the reader of each: direct pools 0x00DBA8 and 0x00DBB8, and the pointer table 0x011B74 that 0x00D940 takes from pool 0x00DA18.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 0x00D940 handles four cams in a loop. For cam i it takes a pointer from 0x011B74 + 4i, that is [8DC0], [8DC2], [8DC4], [8DC6], and compares the crank step with the two bytes there
+  (00D992 mov.b @r5,r3 / 00D994 cmp/eq r3,r0).
+- OBSERVED: values: [8DC0] 0, 12; [8DC2] 6, 18 (from 0x0D8A30..33); [8DC4] 2, 14; [8DC6] 8, 20 (from 0x0C0112..115). A step is 30 degrees of crank.
+- OBSERVED: [8DC8 + i] is the step at which the pulses of cam i are checked (00DADC cmp/eq r2,r3): 1, 1 (0x0D8A50), 3, 3 (0x0C0111).
+- OBSERVED: [8DCC + i] is the number of pulses expected (00DB1A cmp/eq r2,r5; more or fewer is a fault value in [44E4 + i]): 3, 3 (0x0D8A4F), 2, 2 (0x0C0110).
+- INFERRED: cams 0 and 1 have another sensor wheel than 2 and 3, so they are the intake and the exhaust pair. Which is which: item 335 and the cam traces.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Not a lever. A change here gives cam sensor codes.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. 16 cells renamed and the comment of 0x058800 completed (decoded_labels.json, ImportAE5L600L.java).

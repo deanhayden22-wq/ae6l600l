@@ -1,0 +1,37 @@
+====================================================================================================================
+POWER AT THE WHEELS BY TUNE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 89 row 779, corrections item 979)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 167 pulls over 20 psi absolute in 2nd, 3rd and 4th gear. Power from the gain in speed (taken from rpm), air drag and rolling. Mass, drag area and the turning parts are from general tables, not measured on this car. Full pedal was the plan, but there are only 2 such pulls in all logs. As pulls differ in boost, tunes are compared by work for the same air.
+Builds on      : items 943, 951, 956, 968
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 779): which revision pulled best?
+
+THE LOGS CAN RANK THEM ONLY ROUGHLY. 20.19c AND 20.19e ARE AMONG THE BETTER ONES.
+  1. STRONGEST PULL: about 274 hp at the wheels at 5235 rpm, 35 psi absolute, 289 g/s, 3rd gear, 20.19c. The size is good to about 10 %.
+  2. WORK FOR THE SAME AIR: 0.96 hp for each g/s in 2nd, 0.90 in 3rd, 0.91 in 4th. That the gears agree within 7 % says the method holds together.
+  3. BY TUNE, against all tunes: 20.11 +9 % (8 to 11), 20.12 +3, 20.15 +1, 20.18 -9 (-16 to -2), 20.18a -3 (-6 to -3), 20.19 -4, 20.19c +3 (0 to 5), 20.19e +5 (0 to 9).
+  4. WHAT THAT IS WORTH: one passenger is 5 %, one percent of hill 7 to 10 hp, and both are unknown. So only steps of over about 5 % mean anything: 20.18 was weaker than 20.19c and 20.19e. Less cam (20.18a) did not make it weaker.
+  5. HOT AIR (99 F) against cool (68 F): 3 % less work for the same air.
+
+TO KNOW IT BETTER: three pulls in 3rd gear from 3000 to 6000 rpm, full pedal, the same flat road both ways, driver alone.
+OBSERVED: logs. TAKEN FROM GENERAL TABLES: mass, drag, turning parts.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/wheel_power.py)
+====================================================================================================================
+    W1 PASS 167 pulls: 20.11 {2: 5, 3: 2, 4: 3}, 20.12 {2: 3, 3: 6, 4: 9}, 20.13 {3: 1, 4: 3}, 20.14 {2: 3, 4: 3}, 20.15 {2: 2, 3: 4, 4: 8}, 20.16 {2: 1, 3: 1, 4: 1}, 20.17a {2: 1}, 20.18 {2: 2, 3: 4, 4: 5}, 20.18a {2: 11, 3: 11, 4: 10}, 20.19 {2: 1, 3: 3, 4: 6}, 20.19b {2: 2, 3: 2, 4: 2}, 20.19c {2: 10, 3: 14, 4: 13}, 20.19e {2: 6, 3: 4, 4: 3}, 20.19f {3: 1, 4: 1}
+    W2 PASS hp for each g/s of air: 2. gear 0.96 (47 pulls, half of them 0.90 to 1.00), 3. gear 0.90 (53 pulls, half of them 0.86 to 0.94), 4. gear 0.91 (67 pulls, half of them 0.87 to 1.00)
+    W3 PASS work for the same air against all tunes, %: 20.11 +9 (+8 to +11; 10), 20.12 +3 (-2 to +4; 18), 20.15 +1 (-1 to +6; 14), 20.18 -9 (-16 to -2; 11), 20.18a -3 (-6 to -3; 32), 20.19 -4 (-5 to -0; 10), 20.19c +3 (+0 to +5; 37), 20.19e +5 (-0 to +9; 13)
+    W4 PASS air F 68: +2 %, 84: -1 %, 99: -1 %; timing 11: -2 %, 13: +1 %, 15: +2 %; rpm 3725: +2 %, 4189: -0 %, 4654: -1 %; psi 21: +1 %, 26: -1 %, 31: -1 %
+         strongest pulls: 20.19c 3. gear 274 hp at 5235 rpm, 35 psi, 289 g/s, 20.19c 3. gear 268 hp at 4719 rpm, 32 psi, 256 g/s, 20.18a 3. gear 257 hp at 4975 rpm, 34 psi, 289 g/s, 20.19b 3. gear 257 hp at 4990 rpm, 33 psi, 275 g/s, 20.19c 4. gear 256 hp at 4584 rpm, 34 psi, 252 g/s
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

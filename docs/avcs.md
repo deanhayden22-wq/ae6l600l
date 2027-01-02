@@ -6,6 +6,7 @@
 |---|---|---|
 | The table target is what the cam gets | Target is 0 with the pedal released, and the cams stay parked until coolant 60 C, 10 s of running, a learned base angle, and target over 3 degrees or 3000 rpm. | 127 |
 | (missing) | The logged `avcs` is the measured angle of one cam, not the target. | 204 |
+| (missing) | After an upshift or tip-in the cam starts from 0 and needs about 0.7 s to reach the map. | 912 |
 | (missing) | A stored cam sensor or cam valve code parks both cams. | 300 |
 
 Captured 2026-05-04. AVCS = Active Valve Control System (Subaru's

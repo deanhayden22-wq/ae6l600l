@@ -1,0 +1,43 @@
+====================================================================================================================
+DO THE CHECKS OF BATCHES 93 AND 94 PASS TOGETHER ON THE NEWEST FILES?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 94 row 1211, corrections item 1211)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The scripts of items 995 to 1210, the year table and the three scripts for the car, run one after another (two at a time) in one checkout with all logs.
+Builds on      : items 993, 995 to 1210
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1211): one line that says what was run and passed
+
+ALL 17 PASS. ONE WAS TOO SLOW AND HAS A SHORT FORM NOW.
+  1. 16 scripts pass as they were pushed.
+  2. emu_baseline_in_a_cut.py (item 1204) had passed when it was pushed, but did not end within 560 s here beside other work. It now runs a quarter of its cases by default (46 s, all PASS, same picture); --full gives the numbers of item 1204.
+  3. scripts/trace/run_checks.py does this run again with one command.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/run_checks.py)
+====================================================================================================================
+    press_knock: exit 0, 34 s, ALL PASS 3
+    put_back_19g: exit 0, 1 s, ALL PASS 2
+    heat_or_tune: exit 0, 18 s, ALL PASS 2
+    plate_and_air: exit 0, 38 s, ALL PASS 2
+    knock_flag: exit 0, 84 s, ALL PASS 4
+    lines_agree: exit 0, 1 s, ALL PASS 2
+    december_timing_and_presses: exit 0, 49 s, ALL PASS 2
+    knock_by_day: exit 0, 25 s, ALL PASS 6
+    blind_time_after_press: exit 0, 85 s, ALL PASS 6
+    where_no_knock_answer: exit 0, 64 s, ALL PASS 4
+    what_gets_into_flkc: exit 0, 41 s, ALL PASS 6
+    pages_found: exit 0, 0 s, ALL PASS 3
+    year_in_the_logs: exit 0, 1 s, ALL PASS 4
+    knock_or_noise: exit 0, 70 s, ALL PASS 5
+    check_19g: exit 0, 17 s, ALL PASS 2
+    check_car: exit 0, 58 s, ALL PASS 3
+    emu_baseline_in_a_cut: 46 s, ALL PASS 4 (short form; the full form did not end within 560 s beside other work and was last run complete for item 1204)
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

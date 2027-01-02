@@ -1,0 +1,34 @@
+====================================================================================================================
+THE FAULT-TEST POINTS THAT ITEM 1145 HAD ONLY READ
+====================================================================================================================
+Date           : 2027-01-02 (Batch 102 row 962, corrections item 1159)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : the points marked (read) in the trace of item 1145, run in the emulator
+Builds on      : items 254, 272, 325, 341, 1145
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 962): do the fault-test statements that item 1145 had only read hold when the code runs?
+
+FIVE OF SIX RAN, AND ALL FIVE HOLD.
+  0x06CE8A  BRAKE CONTACTS.  A stop after 40 km/h with one contact on and the other off for 5 s is a bad stop.  The eighth one sets kept byte [24A4], and cruise stays off [B1].
+            If the silent contact moves only once on the way, the count starts again.  Stops of 3 s do not count.
+            So a brake switch that fails now and then is not found by this check.  Only one that is dead for the whole run is.
+  0x0693EC  The front sensor test pauses by itself: 7.5 s on, 7.5 s off, with every condition good all the time [B2].
+  0x07B2D2  Crank learning: the two load rows above the light one always get the values of the light one at 700, 1000 and 1500 rpm [B3].  From 2000 rpm each row keeps its own.
+  0x068F62  It compares falling with rising time of the front sensor.  Stretches under 500 passes (4 s) are thrown away [B4].
+  0x07BF3C  The coil test starts at the asked cylinder.  With "one in 4" it stays there; with any other number it moves through the cylinders [B5].  Off in this ROM.
+
+NOT RUN: [A188] as one bit per cylinder.  Items 1145 and the one before it (fault bit order, docs/corrections.md) read it the same way, but it was not run here.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/faults_read_points.py)
+====================================================================================================================
+    B1 PASS bad stop at which [24A4] is set (None = not in 9 stops): {'second contact never moves': 8, 'it moves once, in the 7th stop': None, 'stops of 3 s': None}
+    B2 PASS every condition kept good: (pass, [94B1]) [(939, 1), (1878, 0), (2817, 1)]; so on and off for [939, 939] passes of 8 ms = [7.5, 7.5] s
+    B3 PASS cylinder 1, start 100.. / 200.. / 300.. by load row; after, columns 700, 1000, 1500, 2000 rpm: {0: [100, 101, 102, 103], 1: [100, 101, 102, 203], 2: [100, 101, 102, 303]}
+    B4 PASS (rising, falling, length in passes): ([93D4] falling share, [93DC] ms rising, [93C0] ms falling) {(400, 400, 1000): (0.5, 3200.0, 3200.0), (600, 200, 1000): (0.25, 4800.0, 1600.0), (600, 200, 400): (0.0, 0.0, 0.0)}
+    B5 PASS cylinder 1 asked for; place in the firing order chosen each time, by "one in N": {4: [1, 1, 1, 1, 1, 1, 1, 1], 5: [1, 2, 3, 4, 1, 2, 3, 4], 7: [1, 4, 3, 2, 1, 4, 3, 2]}
+    ALL PASS 5

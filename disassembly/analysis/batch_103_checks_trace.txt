@@ -1,0 +1,36 @@
+====================================================================================================================
+DO THE CHECKS OF BATCH 103 PASS TOGETHER, AND DO THE PAGES AGREE?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 103 row 1275, corrections item 1275)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The scripts of items 1268 to 1270, names_that_clash.py and the page checks run together; check_lines.py on the newest branches; CLAUDE.md read against items 900 to 1270.
+Builds on      : items 901, 1240, 1244, 1264, 1268 to 1270
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1275): one line that says what was run and passed
+
+YES. 7 scripts, all PASS (list under OBSERVED). trim_by_pulse.py is kept out of the list: its second check fails, which is its finding (item 1268).
+CLAUDE.md, FOR THE OWNER (row 1272; not edited here, it holds the owner's own rules):
+  1. "Whether 20.19c's window B (0xD29C4 = 438) ever acts is still open." NOW: it acts after a cold start, after each pedal release, up to 4.1 degrees less retard (items 1240, 1244).
+  2. "log 0xFFFF65C0 and 0xFFFF65D0 once to confirm." NOW: only 0xFFFF65C0. The clutch byte [65D0] is confirmed by old logs (item 901).
+  3. WORTH ADDING: airflow under 4.35 g/s at a warm idle = air conditioning off, over 4.75 = on (item 1258); knock steps go with rising load (items 1224, 1228).
+THE FOUR LINES (row 1274): numbers, rows and files fit; only names clash, as in item 1264.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/run_checks.py)
+====================================================================================================================
+    PASS  fans_and_trim.py: 28 s, ALL PASS 1
+    PASS  idle_reading_19g.py: 14 s, ALL PASS 3
+    PASS  idle_trim_why.py: 46 s, ALL PASS 2
+    PASS  results_page_2.py: 0 s, ALL PASS 3
+    PASS  year_in_the_logs.py: 0 s, ALL PASS 4
+    PASS  pages_found.py: 0 s, ALL PASS 3
+    PASS  names_that_clash.py: 27 s, ALL PASS 2
+    ALL PASS 7
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

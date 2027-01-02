@@ -16,7 +16,7 @@ THE QUESTION (row 51): where does the throttle's own zero come from, and can it 
 
   1. THE ZERO is [20F4], subtracted from the plate reading everywhere.  It is a sum: learned stop + small driving corrections.
 
-  2. LEARNED STOP.  About as soon as the engine has stopped after key-off (under 300 rpm, within 5 s, battery over 6.2 V) the motor presses the plate
+  2. LEARNED STOP.  About as soon as the engine has stopped after key-off (under 200 rpm, item 1136, within 5 s, battery over 6.2 V) the motor presses the plate
      shut [B1].  When it pushes at 95 % or more and the reading is steady for 10 passes (about 0.1 s) [B2], 0x01E360 stores it in [211C] / [2124].
        never learned before   the reading is taken as it is
        later                  it moves a quarter of the difference per pass, and the phase ends once stored [A1, B1]
@@ -34,8 +34,8 @@ THE QUESTION (row 51): where does the throttle's own zero come from, and can it 
   5. SO: a cleaned or dirty throttle body corrects itself over a few key-offs, by itself.  Cutting the battery feed within about 10 s of key-off
      interrupts it, and then the next start waits for the throttle (item 241).  After a battery reset, leave the key on for a moment before cranking.
 
-  6. 0x04B358 keeps a list of ten throttle-motor events in kept memory [33AA..33B3] (1, 2, 4, 8 = cause) with seven readings of the first and of
-     the first one with [2508] = 1 [D1].  Cause 2 also occurs in the normal key-off test, so a filled list alone is no sign of trouble.
+  6. 0x04B358 keeps a list of ten throttle-motor events in kept memory [33AA..33B3] (1, 2, 4, 8 = cause) with seven readings of the LAST entry and of
+     the first pass with [2508] = 1 [D1] (item 1136; one lasting cause fills all ten places in ten passes).  Cause 2 also occurs in the normal key-off test, so a filled list alone is no sign of trouble.
 
 A LOG (one parked read is enough): f32 0xFFFF20F4 (zero in use), 0xFFFF211C (learned stop), 0xFFFF2104, 0xFFFF2140, byte 0xFFFF627E.
 

@@ -1,0 +1,46 @@
+====================================================================================================================
+THE REST OF THE TUNED AREA READ BLIND: FUEL, CLOSED LOOP, FUEL CUTS, KNOCK
+====================================================================================================================
+Date           : 2027-01-02 (Batch 102 row 956, corrections item 1155)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock for the two windows
+Method         : 46 functions over 60 instructions that no blind reader had seen, read by two readers who had only the listing and the ROM numbers; then compared with label and trace.  The points that differed were run again here; the ones marked (read) were only read
+Builds on      : items 220, 229, 242, 243, 253, 276, 409, 625
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 956): do the functions of the tuned area that nobody had read a second time do what their labels say?
+
+36 OF 46 AGREE.  One had a wrong sentence, nine were thin.
+
+WRONG, AND IT MATTERS WHEN YOU READ A LOG
+  0x045F9A is the window of IAM learning, not of fine knock learning (FLKC) [R2].  FLKC has its own, 0x046A4A.  Seen with rpm and load rising, in steps of 50 rpm and 0.05 [R1]:
+                       rpm              load
+      IAM    20.19c    1800 to 6550     1.00 to 3.95
+      FLKC   20.19c    1600 to 6350     1.30 to 3.45
+      IAM    stock     1600 to 5550     1.00 to 2.95
+      FLKC   stock     1600 to 6350     1.30 to 2.95
+  So in 20.19c a knock above 6400 rpm or load 3.5 is not written into the learned table.  FLKC there only shows what was learned in the cells before.
+  The newest 20.19g has the same numbers in both windows (0x0D2EBC.., 0x0D2F6C.., read).  No number is wrong.  Whether the FLKC window should grow is the owner's choice; nothing here asks for it.
+
+THIN, COMPLETED
+  0x04248C  The tip-in factor [8068] is one of two numbers, 1.0 up to 20.19c, and is only renewed when bit 1 of [8075] is set [R3].
+  0x03700A  The throttle gate of the hot enrichment starts at 30 % (2400 rpm) but ends only under 9 % [R4].
+  0x037492  The quick half share holds only for a falling flow shortly after a load drop [R5].
+  0x033DBE  Always 0 at any rpm: its two flags exclude each other [R6].
+  0x036848  The exhaust temperature estimate is slow.  At full load [79A8] needs about half a minute to come near its end value [R7].
+            A short pull does not show it.
+  0x03CABE, 0x03E2BC, 0x03E4C4, 0x03E6E0: missing side conditions (read), see the labels.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_rest_tuned.py)
+====================================================================================================================
+    R1 PASS seen with rpm and load rising: IAM window 0x045F9A 20.19c: 1800 to 6550 rpm, load 1.0 to 3.95; FLKC window 0x046A4A 20.19c: 1600 to 6350 rpm, load 1.3 to 3.45; IAM window 0x045F9A stock: 1600 to 5550 rpm, load 1.0 to 2.95; FLKC window 0x046A4A stock: 1600 to 6350 rpm, load 1.3 to 2.95
+    R2 PASS [8287..828A] all 0 / all 1 -> [8277] (IAM learning) [0, 1]; [82AD..82B0] all 0 / all 1 -> [829E] (FLKC learning) [0, 1]
+    R3 PASS [8068] from 0.7: {'bit clear': 0.7, 'bit set, 20 calls': 1.0, 'bit set, 40 calls': 1.0}; manual car numbers 0x0D2C9C, 0x0D2CA4 = [1.0, 1.0]
+    R4 PASS (throttle, gate [7A3C]) at 2400 rpm: [(20.0, 0), (29.0, 0), (31.0, 1), (20.0, 1), (9.5, 1), (8.5, 0), (20.0, 0)]
+    R5 PASS filter share: {'rising': 0.25, 'falling, 5 passes after': 0.5, 'falling, 30 passes after': 0.25}
+    R6 PASS ([786C], [786D], [77F4]) by rpm, both bytes must be 1: {3000.0: (0, 1, 0.0), 9990.0: (0, 1, 0.0), 10010.0: (1, 0, 0.0), 12000.0: (1, 0, 0.0)}
+    R7 PASS cells ([79A4], [79A8]) at 3000 rpm, load 0.5: (676, 676); then 6000 rpm, load 3: after s {5: (1115, 784), 10: (1137, 897), 30: (1138, 1088)}; in the end (1138, 1138)
+    ALL PASS 7

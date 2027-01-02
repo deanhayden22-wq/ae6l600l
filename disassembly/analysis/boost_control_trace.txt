@@ -3025,7 +3025,7 @@ NOT ESTABLISHED (and what would settle it)
       (corrections item 120).  The functions that load a neighbouring base (GBR 0xFFFF5BD8 .. 0xFFFF5C75 in
       0x011F16 .. 0x013534; literals 0xFFFF5C74 .. 0xFFFF5C96 in 0x013534 / 0x0137C6 / 0x08DD28) were covered by
       that linear pass only, not decoded.  Settle: decode those functions and every callee that takes a pointer.
-  N12 What byte [24F6] does in 0x028210 (read at 028400; five values of it left the four gate bytes unchanged).
+  N12 (answered in item 1154: it sets [9724]) What byte [24F6] does in 0x028210 (read at 028400; five values of it left the four gate bytes unchanged).
 
 ==================================================================================================================
 REVIEW HISTORY  (third, deciding pass, 2026-11-29: tracer vs adversarial reviewer; the bytes and the emulator decide.

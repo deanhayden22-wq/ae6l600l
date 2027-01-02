@@ -1,0 +1,52 @@
+====================================================================================================================
+THE PRESSURE SENSOR AGAINST THE OUTSIDE PRESSURE
+====================================================================================================================
+Date           : 2027-01-02 (Batch 76 row 559, corrections item 754)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/drive_by_drive.py outside (raw logs, not in the repo; a list, no pass/fail checks)
+Builds on      : items 245, 720, 732
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 559): has the pressure sensor an offset?
+
+SHORT ANSWER: none over about 0.3 psi, as far as the logs can tell. There is no row with the engine stopped. Wide open under 2200 rpm the pressure is within -0.44 to +0.14 psi of the outside.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Logged manifold pressure minus logged outside pressure, engine stopped, and with more than 80 % throttle between 1200 and 2200 rpm.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    drive | engine stopped: rows, pressure minus outside psi | wide open under 2200 rpm: rows, minus outside | outside psi
+    5-28 20.15 | 0, +nan | 5, -0.01 | 14.36
+    6-21 pcv fix 20.18 | 0, +nan | 22, +0.00 | 14.36
+    7-12 20.18 | 0, +nan | 1, -0.30 | 14.36
+    7-17 2 20.18a | 0, +nan | 15, +0.14 | 14.36
+    7-18 20.18a | 0, +nan | 3, -0.01 | 14.36
+    7-19 20.19 | 0, +nan | 1, -0.30 | 14.36
+    7-26 20.19b | 0, +nan | 3, -0.30 | 14.36
+    7-29 20.19c | 0, +nan | 1, -0.15 | 14.22
+    8-8 20.19c | 0, +nan | 1, -0.44 | 14.36
+    11-28 20.19e | 0, +nan | 3, +0.14 | 14.07
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 0 rows with the engine stopped in any log.
+- OBSERVED, wide open: 55 rows in 10 drives. The best filled day, 21 June, 22 rows: 0.00 psi. 17 July 15 rows: +0.14.
+- EXPECTED: a little under outside pressure, as air must flow in; over it once the turbo starts.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Few rows, and none since 28 November.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

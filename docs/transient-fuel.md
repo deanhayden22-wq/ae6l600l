@@ -1,5 +1,13 @@
 # Transient fueling — accel enrichment + tau-alpha
 
+## What the logs say about a load rise with the pedal already open (items 927, 1229, 1237 to 1239)
+
+* **Lean while load rises:** 0.8 to 3.9 % with a warm engine, more the faster it rises; 12.5 % under 60 C coolant. About 0.3 s later 1 to 2 % rich.
+* **Why:** the injectors give enough for the manifold pressure; part of the fuel stays in the port (inferred). Intake air makes no difference.
+* **What the ECU adds:** 1 to 4 % (`[73B4]`), already counted in the figures above.
+* **The number that would add more** is `0x0CBE20` (0.02). About 0.04 would fill the gap, but the extra fuel stays about 0.9 s and the gap lasts about 0.4 s. Not a proposal.
+* **Cold engine only:** the undefined table `0x0AD810` (coolant x pressure) multiplies this fuel. 7 of 1,867 logged minutes would feel an edit, so none is proposed (item 1254).
+
 ## No longer true (checked 2026-12-30 against items up to 441, corrections item 442)
 
 | This page says | What the ROM does | Item |

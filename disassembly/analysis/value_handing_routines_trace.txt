@@ -1,0 +1,107 @@
+====================================================================================================================
+Item 858 (plan row 658). 158 small routines that hand out one value.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 77 row 658, corrections item 858)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : each meaning written as a rule and compared with the ROM routine on random inputs,
+                 scripts/trace/emu_value_handing_routines.py (all PASS); fn_dump listings.
+Builds on      : items 111, 131, 400 and 808
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+Each name now says which value is handed out. 79 of them answer the scan tool, and the label comment gives the number the tool asks for, the cell and the step. The others are asked by the ECU itself: 39 turn a fault mark into 2 or 0, and the rest pass on one mark. None of them changes a value, and none holds a number that can be tuned.
+
+====================================================================================================================
+THE 0 CELLS
+====================================================================================================================
+Evidence: a letter and number = the check of that name in the script (OBSERVED).  "bytes" = read from the instructions, not run (OBSERVED in the code).
+"inferred" = the value is observed, the purpose is a conclusion.
+
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+; function 0x05D3E2..0x05D3F8  11 instructions  rom AE5L600L 20g rev 20.19c.bin
+05D3E2: 4F22  sts.l pr,@-r15
+05D3E4: D276  mov.l @(0x05D5C0),r2          ; = 0xFFFF62D4 RAM
+05D3E6: F428  fmov.s @r2,fr4
+05D3E8: D265  mov.l @(0x05D580),r2          ; = 0x000BE5A8 ROM
+05D3EA: F68D  fldi0 fr6
+05D3EC: C775  mova @(0x05D5C4),r0           ; -> 0x05D5C4: long 0x3EA0A0A0 f32 0.3137255
+05D3EE: 420B  jsr @r2                       ; -> 0x0BE5A8
+05D3F0: F508  fmov.s @r0,fr5
+05D3F2: 4F26  lds.l @r15+,pr
+05D3F4: 000B  rts
+05D3F6: 600C  extu.b r0,r0
+;   pool 0x05D580: .long 0x000BE5A8  ROM
+;   pool 0x05D5C0: .long 0xFFFF62D4  RAM
+
+; function 0x05D5A6..0x05D5AA  2 instructions  rom AE5L600L 20g rev 20.19c.bin
+05D5A6: 7E90  add #-112,r14
+05D5A8: C280  mov.l r0,@(512,gbr)
+
+; function 0x029BA8..0x029BAE  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+029BA8: D201  mov.l @(0x029BB0),r2          ; = 0xFFFF979E RAM
+029BAA: 000B  rts
+029BAC: 6020  mov.b @r2,r0
+;   pool 0x029BB0: .long 0xFFFF979E  RAM
+
+; function 0x0297A0..0x0297B0  8 instructions  rom AE5L600L 20g rev 20.19c.bin
+0297A0: D65C  mov.l @(0x029914),r6          ; = 0xFFFF9704 RAM
+0297A2: 6260  mov.b @r6,r2
+0297A4: 2228  tst r2,r2
+0297A6: 8F01  bf/s 0x0297AC
+0297A8: E002  mov #2,r0
+0297AA: E000  mov #0,r0
+0297AC: 000B  rts
+0297AE: 0009  nop
+;   pool 0x029914: .long 0xFFFF9704  RAM
+
+; function 0x0A879A..0x0A87B2  12 instructions  rom AE5L600L 20g rev 20.19c.bin
+0A879A: 4F22  sts.l pr,@-r15
+0A879C: D20D  mov.l @(0x0A87D4),r2          ; = 0xFFFF63B4 RAM
+0A879E: F428  fmov.s @r2,fr4
+0A87A0: D231  mov.l @(0x0A8868),r2          ; = 0x000BE5D8 ROM
+0A87A2: F68D  fldi0 fr6
+0A87A4: C73A  mova @(0x0A8890),r0           ; -> 0x0A8890: long 0x3C23D70A f32 0.01
+0A87A6: 420B  jsr @r2                       ; -> 0x0BE5D8
+0A87A8: F508  fmov.s @r0,fr5
+0A87AA: D23A  mov.l @(0x0A8894),r2          ; = 0xFFFFAF7E RAM
+0A87AC: 4F26  lds.l @r15+,pr
+0A87AE: 000B  rts
+0A87B0: 2201  mov.w r0,@r2
+;   pool 0x0A87D4: .long 0xFFFF63B4  RAM
+;   pool 0x0A8868: .long 0x000BE5D8  ROM
+;   pool 0x0A8894: .long 0xFFFFAF7E  RAM
+
+; function 0x074A54..0x074A82  23 instructions  rom AE5L600L 20g rev 20.19c.bin
+074A54: 2FE6  mov.l r14,@-r15
+074A56: 4F22  sts.l pr,@-r15
+074A58: 7FFC  add #-4,r15
+074A5A: 6E43  mov r4,r14
+074A5C: D2A1  mov.l @(0x074CE4),r2          ; = 0x0000317C ROM
+074A5E: E4B0  mov #-80,r4
+074A60: 420B  jsr @r2                       ; -> 0x00317C
+074A62: 644C  extu.b r4,r4
+074A64: 6403  mov r0,r4
+074A66: D6A0  mov.l @(0x074CE8),r6          ; = 0xFFFF98F4 RAM
+074A68: 60EC  extu.b r14,r0
+074A6A: 026C  mov.b @(r0,r6),r2
+074A6C: 2F20  mov.b r2,@r15
+074A6E: E500  mov #0,r5
+074A70: 0654  mov.b r5,@(r0,r6)
+074A72: D69E  mov.l @(0x074CEC),r6          ; = 0x00003190 ROM
+074A74: 460B  jsr @r6                       ; -> 0x003190
+074A76: 0009  nop
+074A78: 60F0  mov.b @r15,r0
+074A7A: 7F04  add #4,r15
+074A7C: 4F26  lds.l @r15+,pr
+074A7E: 000B  rts
+074A80: 6EF6  mov.l @r15+,r14
+;   pool 0x074CE4: .long 0x0000317C  ROM
+;   pool 0x074CE8: .long 0xFFFF98F4  RAM
+;   pool 0x074CEC: .long 0x00003190  ROM

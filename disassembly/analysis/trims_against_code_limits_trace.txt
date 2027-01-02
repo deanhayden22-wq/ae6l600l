@@ -1,0 +1,61 @@
+====================================================================================================================
+HOW CLOSE THE TRIMS CAME TO A MIXTURE CODE IN THE LOGS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 74 row 546, corrections item 741)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/trims_against_code_limits.py (raw logs, not in the repo; a list, no pass/fail checks)
+Builds on      : items 328, 735
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 546): how much room is there between the trims of this car and P0171 / P0172?
+
+SHORT ANSWER: plenty: in 5,221 stretches of ten seconds the nearest was 13 points away from P0171 and 9 from P0172. Half the time the total correction is within about 2 %.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+AFC + AFL in warm closed loop, 20.18 to 20.19f, as means over 10 s, against the two limit tables at the airflow of the stretch.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    5221 stretches of 10 s in warm closed loop
+    revision | stretches | total correction %: 1 % lowest, middle, 1 % highest | least room to P0171, to P0172 (points)
+    20.18 | 852 | -7.0 -1.7 +7.1 | 17.3 12.0
+    20.18a | 831 | -11.8 +0.0 +8.4 | 13.3 9.4
+    20.19 | 231 | -6.0 +1.6 +7.2 | 17.1 19.4
+    20.19b | 230 | -13.2 -2.2 +6.9 | 21.7 14.9
+    20.19c | 1766 | -7.7 +0.4 +7.9 | 15.3 9.4
+    20.19e | 1035 | -8.9 +0.1 +8.1 | 14.0 9.7
+    20.19f | 276 | -4.4 +0.4 +9.3 | 15.2 22.6
+    closest to P0171
+       13.3 points left: +13.2 % at 31.0 g/s, 3299 rpm, 20.18a 7-17 2 20.18a
+       13.8 points left: +12.7 % at 32.0 g/s, 3439 rpm, 20.18a 7-17 2 20.18a
+       14.0 points left: +12.5 % at 26.1 g/s, 3796 rpm, 20.19e 11-24 20.19e
+       15.2 points left: +11.3 % at 22.1 g/s, 2086 rpm, 20.19f 12-31 20.19f
+    closest to P0172
+       9.4 points left: -17.6 % at 18.8 g/s, 1813 rpm, 20.18a 7-18 20.18a
+       9.4 points left: -20.2 % at 8.9 g/s, 1847 rpm, 20.19c 8-2 20.19c
+       9.7 points left: -17.6 % at 12.9 g/s, 2101 rpm, 20.19e 11-28 20.19e
+       10.0 points left: -17.4 % at 12.3 g/s, 1713 rpm, 20.19c 8-2 20.19c
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, middle value by revision: -2.2 to +1.6 %. 98 % of the stretches lie between -13 and +9 %.
+- OBSERVED, nearest to P0171: +13.2 % at 31 g/s (7-17, 20.18a), 13.3 points left.
+- OBSERVED, nearest to P0172: -17.6 % at 18.8 g/s (7-18, 20.18a) and -20.2 % at 8.9 g/s (8-2, 20.19c), 9.4 points left.
+- FROM ITEM 328: the code needs 50 s beyond the limit, not 10.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- 20.18 and 20.19c of this summer were partly logged with other injector or airflow settings; the revisions are not compared here.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

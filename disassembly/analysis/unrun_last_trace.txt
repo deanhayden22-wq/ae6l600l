@@ -1,0 +1,36 @@
+====================================================================================================================
+THE LAST STATEMENTS THAT WERE READ BUT NEVER RUN
+====================================================================================================================
+Date           : 2027-01-02 (Batch 99 row 944, corrections item 1144)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock and all tuned bins for the switch bytes
+Method         : The routines named by item 1134 as read only were run alone with the cells they read set by hand; the switch bytes were read from every bin in rom/
+Builds on      : items 266, 314, 329, 366, 1134
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 944): do the last statements that were read but never run hold?
+
+HOLD:
+  0x06E760  forgets both learned cam rest angles and the "learned" byte [R2].
+  0x09710C  at a start: nothing when the wake-up timer itself woke the ECU.  Otherwise a start that came before the asked time proves nothing and counts one try, unless the wake-up count is already there [R3].
+  0x079D7C  short misfire window: one bad window is enough when the code of record 39 or 40 is already stored; otherwise three, or one at high pressure or rpm [R4].
+  0x08070E  P0137 stores after 314 passes of 64 ms (20 s) with the rear sensor low at 20 g/s, never at 5 g/s in 45 s [R5].
+WRONG, rear_sensor_response_trace.txt:
+  1. It said P0137 and P0140 are off in stock too.  Stock has both ON; all 21 tuned bins have them off [R1].  P013A is on everywhere.
+  2. The two halves of P0140 were swapped.  0x081120 tests the HIGHEST rear voltage: under 0.55 V is bad.  0x081468 tests the LOWEST: over 0.15 V is bad [R6].
+
+NO EFFECT ON THE TUNE: both codes are off in the tune.  In the service mode of the test nothing was run.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/unrun_last.py)
+====================================================================================================================
+    R1 PASS switch byte in stock / in the 21 tuned bins: {'P0137': (1, {0}), 'P0140': (1, {0}), 'P013A': (1, {1})}
+    R2 PASS 0x06E760: kept cam rest angles [24E8] [24EC] 0000FFFF, learned byte [24F0] 00FF (0 with its inverse)
+       0x09710C (verdict routine called, tries [360C], timer seen working [35F4]): {'woken by the timer': (False, 4, 0), 'early, late count behind': (True, 5, 0), 'early, count caught up': (False, 0, 1), 'in time, count over': (False, 0, 1), 'in time, count short': (True, 5, 0)}
+    R3 PASS wake-up timer: nothing when the timer itself woke the ECU; otherwise a miss (+1, verdict asked) or a proof (count to 0, [35F4] = 1)
+    R4 PASS short misfire window: {'1 bad window': 'passed', '1 bad window, pressure or rpm high': 'stored', '3 bad windows': 'stored', '1 bad window, record 40 stored': 'stored', '1 bad window, record 39 stored': 'stored'}
+    R5 PASS P0137 (off in the tune) asked after 64 ms passes: rear sensor low at 20 g/s 314, low at 5 g/s 0, not low 0 (0 = never in 700)
+    R6 PASS P0140 (off in the tune): first cell keeps the highest, second the lowest rear voltage (0.7, 0.1); (bad, good), verdict: {'highest 0.5': ((1, 0), ['stored']), 'highest 0.6': ((0, 1), []), 'lowest 0.1': ((0, 1), []), 'lowest 0.2': ((1, 0), ['stored'])}
+    ALL PASS 6

@@ -601,7 +601,7 @@ LISTING
 ;   DESC 0x0AAF98 1D uint16 x2 data 0.005..0.5
 
 ==== 0x03E77E ====
-CONTRACT   [7E68]: slow copy of [2240] for the monitors
+CONTRACT   [7E68]: [2240] for the first 16 passes, then a slow copy of [7E64] (item 1162), for the monitors
 LISTING
 ; function 0x03E77E..0x03E7C0  33 instructions  rom AE5L600L 20g rev 20.19c.bin
 03E77E: 4F22  sts.l pr,@-r15

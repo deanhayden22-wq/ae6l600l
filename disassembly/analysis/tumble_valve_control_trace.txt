@@ -51,7 +51,7 @@ FOR THE TUNE
 
 NOT ESTABLISHED
   * Whether this car has the valves (no log in the repo records them).  LOG f32 0xFFFF6458 and 0xFFFF645C with byte 0xFFFF90BE: 0 with the flag on and 100 with it off = working.
-  * The sequence after key-off (0x061294: closes, then opens for 0.2 s at 25 %, then reports through 0x00DCE4) was read, not emulated.
+  * The sequence after key-off (0x061294: closes, then opens for 0.2 s at 25 %, then reports through 0x00DCE4) was read only here; item 1130 emulated it.
   * The learning of the stops in 0x0209DC.
 
 ====================================================================================================================
@@ -874,7 +874,7 @@ LISTING
 ;   DESC 0x0AF61C 1D uint8 x2 data 0..12.5
 
 ==== 0x061294 ====
-CONTRACT   ignition off, for at most 50 counts: closes, then opens for 25 passes at 25.1 %, then done ([90BF], [90C0]). [read only]
+CONTRACT   ignition off for MORE than 50 counts (0.2 s): closes at 35 %, then 15 %, then opens for 25 passes at 25.1 %, then done ([90BF], [90C0]). [corrected and emulated, item 1130]
 LISTING
 ; function 0x061294..0x0613C0  150 instructions  rom AE5L600L 20g rev 20.19c.bin
 ; GBR is set once in this function: 0xFFFF9094

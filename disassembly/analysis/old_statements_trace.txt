@@ -1,0 +1,30 @@
+====================================================================================================================
+DO THE TRACES CONTRADICT EACH OTHER?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 97 row 939, corrections item 1138)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : text check over all traces, all labels and docs/corrections.md; the pairs it finds were read by me
+Builds on      : items 1101, 1102, 1112, 1115
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 939): item 1101 checked numbers against the ROM.  Do two traces say different things about the same cell?
+
+NO CONTRADICTION.  585 limits are written as "cell, direction, number".  51 of them appear with both directions in different places.  I read all 51: each is the two sides of one rule
+  (on from 70, off below 70) or the same rule written the other way round.  25 cells are written with a unit, none with two.
+
+THE REAL FAULT WAS ANOTHER ONE.  96 times a later item corrects, narrows or completes an earlier one.  41 traces and 26 items did not say so: who opens the old file alone reads the old answer.
+  Each now carries one line, "LATER: item N corrects this" with the title of item N, at the top of the trace or under the heading of the item.
+
+LIMIT.  Only limits written next to the cell's address are compared.  A contradiction written in words alone is not found this way; items 1112 and 1115 read for those.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/old_statements.py)
+====================================================================================================================
+    PASS T1 585 limits of a cell in traces and labels, 51 written with both directions in different places; 51 read, all the two sides of one rule
+    PASS T2 25 cells written with a unit, 0 with two different ones
+    PASS T3 100 later items correct, narrow or complete an earlier one; 0 traces do not say so
+    PASS T4 56 of them correct it; 0 items do not say so
+    ALL PASS

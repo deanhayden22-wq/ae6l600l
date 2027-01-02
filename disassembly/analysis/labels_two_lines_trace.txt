@@ -1,0 +1,118 @@
+====================================================================================================================
+Item 897 (plan row 697). Labels that two lines of the overnight work describe differently.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 82 row 697, corrections item 897)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the label lists of the four lines compared, each contradiction run in the emulator;
+                 scripts/trace/emu_labels_two_lines.py (all PASS); fn_dump listings.
+Builds on      : items 254, 410, 427, 804, 806, 830, 837, 847, 863 and 864
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+Four lines of work ran the same night. 72 addresses got different names on two lines. In most the meaning is the same. Eight groups contradicted each other; each was settled by running the routine, and this line's wrong labels are corrected.
+
+====================================================================================================================
+THE LABELS
+====================================================================================================================
+NEW NAMES AND TEXTS ON THIS LINE
+
+  0x039668: rear_o2_rich_hold_check -> rear_o2_hold_check
+  0xFFFF7BB0: rear_o2_rich_hold -> rear_o2_closed_loop_hold
+  0x0CBC8C: rear_o2_rich_hold_rear_o2_rich_count_limit -> rear_o2_hold_count_limit
+  0x0CC3F4: rear_o2_rich_hold_rich_target_part_limit -> rear_o2_hold_rich_target_part_limit
+  0x0CC3F8: rear_o2_rich_hold_rear_o2_volts_copy_limit -> rear_o2_hold_volts_limit_high
+  0x03A4FE: high_load_check -> load_speed_window_check
+  0x05149A: idle_floor_cams_timer -> idle_floor_in_gear_set
+  0x05703C: throttle_speed_estimate_calc -> throttle_position_filter
+  0xFFFF8D18: throttle_speed_estimate -> throttle_position_filter_state
+  0xFFFF8D08: plate_speed_estimate_part -> throttle_position_filter_part
+  0xFFFF8D1A: plate_speed_last_pass -> throttle_position_filter_old
+  0x0D618A: throttle_speed_estimate_factor -> throttle_position_filter_gain_now
+  0x0D6190: throttle_speed_estimate_plate_speed_last_pass_factor_high -> throttle_position_filter_own_last_factor
+  0x0D6192: throttle_speed_estimate_plate_speed_last_pass_factor_low -> throttle_position_filter_gain_before
+  0xFFFF658C: air_pump_pressure_slow_a -> air_pump_pressure_highest
+  0xFFFF6590: air_pump_pressure_slow_b -> air_pump_pressure_lowest
+  0xFFFF6560: air_pump_pressure_slow_a_last -> air_pump_pressure_highest_last
+  0xFFFF6564: air_pump_pressure_slow_b_last -> air_pump_pressure_lowest_last
+  0xFFFF6568: air_pump_pressure_mmhg_copy -> air_pump_pressure_middle
+  0xFFFF94B4: front_test_value_under_mean -> front_test_model_side
+  0x069B10: front_o2_test_sensor_side -> front_o2_test_model_side
+
+THE SAME ADDRESS, NAMED BY TWO LINES (branches of 2027-01-02, 04:50 New York)
+  Those of the list above are settled there. In the rest the meaning is the same: take either name.
+
+  0x02796C: tandem tank_vent_output_drive, lane4 vent_valve_output
+  0x039668: tandem rear_o2_rich_hold_check, lane4 cl_hold_off_7BB0_writer
+  0x03A4FE: tandem high_load_check, lane4 narrow_window_flag_7C20
+  0x05149A: tandem idle_floor_cams_timer, lane4 idle_floor_7_8954
+  0x051558: tandem idle_target_low_battery_calc, lane4 idle_floors_battery_and_start
+  0x05703C: tandem throttle_speed_estimate_calc, lane4 throttle_position_filter
+  0xFFFF412C: tandem intake_air_count_smoothed, lane4 intake_air_sensor_counts
+  0xFFFF4148: tandem coolant_count_smoothed, lane4 coolant_sensor_counts
+  0xFFFF5E96: tandem gearbox_byte_zero, lane4 gearbox_byte_5E96_zero
+  0xFFFF6242: tandem throttle_counts_main, lane4 throttle_plate_counts
+  0xFFFF6568: tandem air_pump_pressure_mmhg_copy, lane4 air_pump_line_mid_pressure
+  0xFFFF658C: tandem air_pump_pressure_slow_a, lane4 sai_pressure_highest_658C
+  0xFFFF6590: tandem air_pump_pressure_slow_b, lane4 sai_pressure_lowest_6590
+  0xFFFF659C: tandem throttle_motor_supply_raw_mean, lane4 sensor_supply_counts
+  0xFFFF659E: tandem throttle_motor_supply_raw, lane4 sensor_supply_counts_raw
+  0xFFFF7445: tandem cranking_copy, lane4 transient_stalled_copy
+  0xFFFF78A7: tandem closed_loop_call_counts_passes, lane3 afl_gate_7448_passes
+  0xFFFF78A8: tandem closed_loop_call_counts_passes_2, lane3 afl_gate_7453_passes
+  0xFFFF7D0A: tandem torque_cut_pattern_turned, lane4 torque_cut_pattern_next_7D0A
+  0xFFFF8950: tandem idle_floor_cranking, lane4 idle_floor_after_start
+  0xFFFF8A21: tandem idle_rpm_off_while_steady, lane4 idle_air_learn_rpm_off_target
+  0xFFFF8A9D: tandem at_no_gear_air, lane4 idle_in_gear_settled
+  0xFFFF8CCC: tandem engine_turning_300rpm, lane4 engine_still_turning_8CCC
+  0xFFFF8D08: tandem plate_speed_estimate_part, lane4 throttle_position_filter_part
+  0xFFFF8D1A: tandem plate_speed_last_pass, lane4 throttle_position_filter_old
+  0xFFFF8DC0: tandem cam_0_angle_step_1, lane3 cam_0_angle_step_a_8DC0, lane4 cam_0_angle_step_1, lane1 cam_0_angle_step_a_8DC0
+  0xFFFF8DC1: tandem cam_0_angle_step_2, lane3 cam_0_angle_step_b_8DC1, lane4 cam_0_angle_step_2, lane1 cam_0_angle_step_b_8DC1
+  0xFFFF8DC2: tandem cam_1_angle_step_1, lane3 cam_1_angle_step_a_8DC2, lane4 cam_1_angle_step_1, lane1 cam_1_angle_step_a_8DC2
+  0xFFFF8DC3: tandem cam_1_angle_step_2, lane3 cam_1_angle_step_b_8DC3, lane4 cam_1_angle_step_2, lane1 cam_1_angle_step_b_8DC3
+  0xFFFF8DC4: tandem cam_2_angle_step_1, lane3 cam_2_angle_step_a_8DC4, lane4 cam_2_angle_step_1, lane1 cam_2_angle_step_a_8DC4
+  0xFFFF8DC5: tandem cam_2_angle_step_2, lane3 cam_2_angle_step_b_8DC5, lane4 cam_2_angle_step_2, lane1 cam_2_angle_step_b_8DC5
+  0xFFFF8DC6: tandem cam_3_angle_step_1, lane3 cam_3_angle_step_a_8DC6, lane4 cam_3_angle_step_1, lane1 cam_3_angle_step_a_8DC6
+  0xFFFF8DC7: tandem cam_3_angle_step_2, lane3 cam_3_angle_step_b_8DC7, lane4 cam_3_angle_step_2, lane1 cam_3_angle_step_b_8DC7
+  0xFFFF8DC8: tandem cam_0_count_step, lane3 cam_0_count_step_8DC8, lane4 cam_0_count_step, lane1 cam_0_count_step_8DC8
+  0xFFFF8DC9: tandem cam_1_count_step, lane3 cam_1_count_step_8DC9, lane4 cam_1_count_step, lane1 cam_1_count_step_8DC9
+  0xFFFF8DCA: tandem cam_2_count_step, lane3 cam_2_count_step_8DCA, lane4 cam_2_count_step, lane1 cam_2_count_step_8DCA
+  0xFFFF8DCB: tandem cam_3_count_step, lane3 cam_3_count_step_8DCB, lane4 cam_3_count_step, lane1 cam_3_count_step_8DCB
+  0xFFFF8DCC: tandem cam_0_pulses_expected, lane3 cam_0_pulses_expected_8DCC, lane4 cam_0_pulses_expected, lane1 cam_0_pulses_expected_8DCC
+  0xFFFF8DCD: tandem cam_1_pulses_expected, lane3 cam_1_pulses_expected_8DCD, lane4 cam_1_pulses_expected, lane1 cam_1_pulses_expected_8DCD
+  0xFFFF8DCE: tandem cam_2_pulses_expected, lane3 cam_2_pulses_expected_8DCE, lane4 cam_2_pulses_expected, lane1 cam_2_pulses_expected_8DCE
+  0xFFFF8DCF: tandem cam_3_pulses_expected, lane3 cam_3_pulses_expected_8DCF, lane4 cam_3_pulses_expected, lane1 cam_3_pulses_expected_8DCF
+  0xFFFF8DF8: tandem fan_on_temp_step_1, lane4 fan_on_temp_1
+  0xFFFF94AD: tandem rear_o2_flag_conditions_value, lane3 front_o2_test_collect
+  0xFFFF94B4: tandem front_test_value_under_mean, lane4 front_o2_test_fuel_side_94B4
+  0xFFFF9680: tandem cam_rest_mon_vs_learned_flag, lane3 cam_corr_at_reference_0
+  0xFFFFA188: tandem misfire_last_firing_counted, lane4 misfire_mon_cylinder_bits_A188
+  0xFFFFA30C: tandem torque_test_01_wrong_pedal_raw, lane4 self_test_result_7E664
+  0xFFFFA30D: tandem torque_test_02_wrong_pedal_percent, lane4 self_test_result_7E6D2
+  0xFFFFA30E: tandem torque_test_03_wrong_final_pedal, lane4 self_test_result_7E714
+  0xFFFFA30F: tandem torque_test_04_wrong_pedal_speed_factor, lane4 self_test_result_7E7D0
+  0xFFFFA310: tandem torque_test_05_wrong_8604, lane4 self_test_result_7E82A
+  0xFFFFA311: tandem torque_test_06_wrong_862C, lane4 self_test_result_7E864
+  0xFFFFA312: tandem torque_test_07_wrong_torque_request, lane4 self_test_result_7E890
+  0xFFFFA313: tandem torque_test_08_wrong_torque_request_2, lane4 self_test_result_7E8C0
+  0xFFFFA314: tandem torque_test_09_wrong_plate_from_maps, lane4 self_test_result_7E8F2
+  0xFFFFA315: tandem torque_test_10_wrong_start_plate, lane4 self_test_result_7E91E
+  0xFFFFA316: tandem torque_test_11_wrong_idle_plate, lane4 self_test_result_7E94A
+  0xFFFFA317: tandem torque_test_12_wrong_final_plate, lane4 self_test_result_7E976
+  0xFFFFA318: tandem torque_test_13_wrong_motor_target, lane4 self_test_result_7E9B4
+  0xFFFFA319: tandem torque_test_14_wrong_8634, lane4 self_test_result_7EADC
+  0xFFFFA31A: tandem torque_test_15_wrong_torque_fall, lane4 self_test_result_7EB08
+  0xFFFFA31B: tandem torque_test_16_wrong_8648, lane4 self_test_result_7EB38
+  0xFFFFA31C: tandem torque_test_17_wrong_8650, lane4 self_test_result_7EB7A
+  0xFFFFA31D: tandem torque_test_18_wrong_8658, lane4 self_test_result_7EBA6
+  0xFFFFA31E: tandem torque_test_19_wrong_8660, lane4 self_test_result_7EBD2
+  0xFFFFA31F: tandem torque_test_20_wrong_gearbox_request, lane4 self_test_result_7EC02
+  0xFFFFA320: tandem torque_test_21_wrong_866C, lane4 self_test_result_7EC42
+  0xFFFFA321: tandem torque_test_22_wrong_cruise_request, lane4 self_test_result_7EC6E
+  0xFFFFA322: tandem torque_test_23_wrong_follow_permit, lane4 self_test_result_7ECAE
+  0xFFFFA323: tandem torque_test_24_wrong_plate_over_stop, lane4 self_test_result_7ECD0
+  0xFFFFA324: tandem torque_test_25_wrong_follow_fault, lane4 self_test_result_7ECFC
+  0xFFFFA325: tandem torque_test_26_wrong_8674, lane4 self_test_result_7EE00

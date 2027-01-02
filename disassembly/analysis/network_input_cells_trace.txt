@@ -16,7 +16,7 @@ THE QUESTION (row 230): what do the cells 0xFFFF5BD8 to 0xFFFF5FFC hold?  30 of 
   Every cell in the range now has a name taken from what its writer does.  Names that were wrong, not just empty:
      [20AC] "system_init_counter_A"      = passes with the A/C compressor on, kept with the key off
      [5BE2] "engine_condition_flags"     = A/C compressor output
-     [5C75] "sensor_peripheral_status"   = tumble valve motor line
+     [5C75] "sensor_peripheral_status"   = "do not judge the tumble motor lines now" (item 1141)
      [5E94] "task37_gate_byte_5E94"      = automatic gearbox asks for less torque
      [5F97] [5F98] [5F99] "sensor_burst_buf_3..5" = three bits from the brake unit that block cruise control
      [5FFC] "io_state_register"          = cruise control speed
@@ -31,7 +31,7 @@ FUNCTIONS
 ====================================================================================================================
 
 ==== 0x012432 ====
-CONTRACT   [5BDE] counts 64 ms passes since the A/C switch came on.
+CONTRACT   [5BDE]: 255 with the A/C switch off; 0 at under 500 rpm with the compressor on, then counts 64 ms passes (item 1158).
 LISTING
 ; function 0x012432..0x012472  32 instructions  rom AE5L600L 20g rev 20.19c.bin
 012432: 4F22  sts.l pr,@-r15
@@ -460,7 +460,7 @@ LISTING
 ;   pool 0x01284C: .long 0x000BE554  ROM
 
 ==== 0x01278C ====
-CONTRACT   [5BEA] = 1 when [7A28] = 1, the coolant is over 120 C and [5BE5] is 0.
+CONTRACT   [5BEA] = 1 when [7A28] = 1, the coolant is over 120 C and [5BE5] is 0.  Never true in use (item 1166).
 LISTING
 ; function 0x01278C..0x0127DA  39 instructions  rom AE5L600L 20g rev 20.19c.bin
 ; GBR is set once in this function: 0xFFFF5BE5

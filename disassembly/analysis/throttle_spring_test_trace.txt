@@ -13,7 +13,7 @@ ANSWER
 ====================================================================================================================
 THE QUESTION (row 66): what does the plate do in phase [8CA4], and what does the monitor behind [212E] store?
 
-  1. THE MOVE.  Counter [8C9C] runs from 0 to 445 in 8 ms passes, about 3.6 s, after the closed stop has been learned [A1]:
+  1. THE MOVE.  Counter [8C9C] runs from 0 to 445 in 8 ms passes (jumps ahead when a step is reached early: item 1136), about 3.6 s, after the closed stop has been learned [A1]:
        0 to 0.3 s     plate held 7 units open, then the motor is off for 0.1 s
        0.4 to 1.8 s   plate driven open in small steps to 40 units
        at 1.8 s       motor off.  The spring must pull the plate back by itself.

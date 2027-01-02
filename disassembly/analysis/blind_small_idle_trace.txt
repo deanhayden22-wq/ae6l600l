@@ -1,0 +1,39 @@
+====================================================================================================================
+IDLE, THROTTLE, TORQUE AND CAMS READ BLIND, FUNCTIONS OF 30 TO 60 INSTRUCTIONS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 103 row 965, corrections item 1164)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 150 functions, read by four readers who had only the listing and the ROM numbers; then compared with label and trace.  Points marked with a check were run here; the others were only read
+Builds on      : items 228, 236, 305, 317, 428, 1136
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 965): do the small functions of idle, throttle, torque and cams do what their labels say?
+
+134 OF 150 AGREE.  Two old trace lines were wrong (their labels were right already), fourteen descriptions were thin.  NO NUMBER IN THE TUNE MOVES.
+Six functions were left out: one belongs to an access test, five have no label and were not looked into.
+
+WORTH KNOWING
+  0x058F08  SECOND RADIATOR FAN.  When both fans are asked for with the fans off, the first comes at once and the second after 95 passes [P5], about 3 s
+            (32 ms a pass is taken from the earlier traces).  If one fan has been on for longer, the second comes at once.  Off is at once.
+  0x06D222  NETWORK CODES (U codes) are SET only over 10.9 V with the starter off, but they can be CLEARED at low battery too [P1].
+  0x05FE08  The starter is given up after 2 s without a crank or cam pulse, but not while byte [96A0] is 1 [P2].  Its label calls that the code for no crank signal.
+  0x0632A8  When the cam error changes sign, only the slow part is cleared; the fast part keeps its old value for that one pass [P3].
+  0x068C62  The second lambda copy [93D0] has no lag, it is only held to 0.75 to 2.0 [P4].
+
+OLD TRACE LINES PUT RIGHT (read)
+  0x05149A writes the idle floor [8954], not [8968].   0x056ED4 starts the plate position filter, not a speed estimate.
+
+THIN, COMPLETED (read): 0x0567F6, 0x05735A, 0x059B42, 0x0594A0, 0x05E9F0, 0x05FDAC, 0x061BC8, 0x063312, 0x06FF1A: see the labels.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_small_idle.py)
+====================================================================================================================
+    P1 PASS (may set [95D8], may clear [95D9]): {'12 V': (1, 1), '10 V': (0, 1), 'cranking': (0, 1), '[5DBC] = 1': (0, 0)}
+    P2 PASS ([905D], count [9064]) after 100 passes of cranking without a pulse, by [96A0]: {0: (1, 100), 1: (0, 0)}
+    P3 PASS (slow [92C4], fast [92BC]), before (1, 3), error 4 or -4: {'same sign': (2.8, 1.2), 'sign change': (0.0, 3.0)}
+    P4 PASS [93D0] after one call from 1.0, by [654C]: {0.7: 0.75, 0.9: 0.9, 1.3: 1.3, 2.5: 2.0}
+    P5 PASS (output [8E09] at pass 1, pass at which 2 comes, output one pass after the request ends): {'both asked, fans off': (1, 96, 0), 'both asked, one on for long': (2, 1, 0)}
+    ALL PASS 5

@@ -16,20 +16,20 @@ THE QUESTION (row 42): what does [682C] measure?
   1. [682C], in C (0x024150, every 64 ms): the lowest of coolant [6350] and intake air [6364] since the start.  It only falls [C3].
        cold start (within 2 s of the start, coolant under 40 and within 5 C of intake air): it begins at the lower of the two [C1]
        warm restart: it begins at the value kept from before, plus 2 C at most, so a hot engine bay cannot raise it [C2]
-     [6830] is the same with its own kept copy.  Kept copies: [2224], [222C]; [2234] is stored after 60 s over 50 km/h.
+     [6830] is the same with its own kept copy.  Kept copies: [2224], [222C]; [2234] is stored at the stop, if 60 s over 50 km/h came before.
      So it stands for "how cold is it outside", and it can be too low later in a warming day, never too high.
      Readers: monitors that are blocked in the cold (item 211: under -7 C), misfire limits, and the vapour valve, which steps every 64 ms
      instead of 0.38 s while it is under 40 C -- so nearly always (item 234).
 
   2. [2270], in C, kept (0x025B28, every 1.024 s): the outside-air estimate used by the fans (limit 35) [O1] [O2]
-       = the lowest of ( [2270] + a small rise while driving over 10 km/h for a while, intake air - [2260], coolant ), not under [682C]
+       = the lowest of ( [2270] + a very slow rise by air flow (item 1161) after long driving at 40 km/h or more, intake air - [2260], coolant ), not under [682C]
        50 with an intake-air sensor code
      [2260], 0..20 C, is the heat the intake air has picked up from the engine bay while standing [O3].
      In the test: 45 C intake air at a standstill leaves the estimate at 20; on the road with 27 C air it climbs slowly to 27.
 
 NOT ESTABLISHED
   * [637C]: 0x01FAFC averages [6374] with the key on; what [6374] is was not traced.
-  A log can show: f32 0xFFFF2270 beside IAT on a hot day; it should read near the weather.
+  A log can show: f32 0xFFFF2270 beside IAT on a hot day; it is near the weather only after a long drive: it falls at once but climbs very slowly (item 1161).
 
 ====================================================================================================================
 FUNCTIONS

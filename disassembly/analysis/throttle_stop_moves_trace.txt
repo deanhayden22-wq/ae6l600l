@@ -17,7 +17,7 @@ THE QUESTION (row 60): can these two "throttle position checks" limit or switch 
 
   1. PHASE [8CA2], waiting for the engine to stop: 0x055D10 asks for [8C88] = 2.0 units above the zero at any rpm [A1], 0 outside the phase [A2].
      A table by rpm (0x0AEEE4: 9.4 up to 300 rpm, 0 at 301..900, 3.8 above) would shape the run-down, but the byte 0x0D6188 = 1 switches it off.
-  2. PHASE [8CA3], learning the closed stop: 0x055BD8 starts at the plate's place and lowers the wanted position by 0.4 per pass until it is 0,
+  2. PHASE [8CA3], learning the closed stop: 0x055BD8 starts at the stop plus the last target (at most 8.776 above it, item 1150), waits until the plate is near and lowers the wanted position by 0.4 per step until it is 0,
      which presses the plate on its stop [B1].
 
   In driving both bytes are 0 (0x05604E sets them only in the key-off and key-on sequences), so neither can touch the throttle on the road.

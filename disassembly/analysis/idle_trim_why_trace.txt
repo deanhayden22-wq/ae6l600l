@@ -1,0 +1,194 @@
+====================================================================================================================
+WHY IS THE WARM IDLE TRIM LOWER WITH THE AIR CONDITIONING ON?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 103 row 1268, corrections item 1268)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 0x027032 (share of fuel that may come from tank vapour) read and run; trim against the time since the car stopped; trim standing and moving at equal airflow and at equal injector pulse length.
+Builds on      : items 229, 234, 1263
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1268): tank vapour, pulse length, heat: each ruled in or out
+
+NONE OF THE THREE. WHAT IS LEFT IS THE AIRFLOW READING ITSELF, NOT SETTLED.
+  1. TANK VAPOUR: NO. With the throttle closed (byte [6254] = 1) the share comes from table 0x0AB230 with the air conditioning on and 0x0AB244 with it off. Both are 0 in every cell, so no vapour is burned at idle either way. With the throttle open it may be 7 % (table 0x0AB258).
+  2. HEAT WHILE STANDING: NO. From 5 s to 180 s and more after the stop the trim stays within 0.4 % in the mean of 21 stops with it off (+4.2 %) and of 6 with it on (-0.5 %).
+  3. PULSE LENGTH: NO. It was my guess; the test failed. At equal pulse length standing and moving differ by 1.4 %, at equal airflow over the whole range by only 0.4 %.
+  4. FANS: NO, see item 1269.
+WHAT IS LEFT: the sensor curve between 1.25 and 1.40 V, or air that does not pass the sensor. A fixed leak would need about 0.6 g/s to give this step. INFERRED, and the logs cannot tell the two apart.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/idle_trim_why.py)
+====================================================================================================================
+    Y1 PASS vapour share allowed, throttle {'closed, off': 0.0, 'closed, on': 0.0, 'open': 0.07}
+         air conditioning off, 21 stops; trim at 20-45 s +4.2 %; change against that: 5-20 s -0.1 (-0.3 to +0.2), 20; 20-45 s +0.0 (+0.0 to +0.0), 21; 45-90 s -0.2 (-0.4 to -0.0), 21; 90-180 s -0.4 (-0.7 to +0.1), 20; 180-400 s -0.1 (-1.0 to +1.2), 10
+         air conditioning on, 6 stops; trim at 20-45 s -0.5 %; change against that: 5-20 s -0.2 (-0.6 to +0.2), 6; 20-45 s +0.0 (+0.0 to +0.0), 6; 45-90 s +0.1 (-0.3 to +0.4), 6; 90-180 s -0.2 (-1.5 to +0.5), 6
+    Y3 PASS table above
+    ALL PASS 2
+    trim_by_pulse.py:
+         standing, trim by pulse length: 2.0 ms +3.4 % (47), 2.4 ms +4.8 % (48), 2.6 ms -0.4 % (29), 2.8 ms +2.1 % (13)
+         moving, trim by pulse length: 1.8 ms +2.4 % (8), 2.0 ms +1.0 % (54), 2.4 ms +3.7 % (65), 2.6 ms +3.6 % (27), 2.8 ms +3.3 % (13)
+    W1 PASS table above
+    W2 FAIL standing less moving: equal airflow +0.4 % (-0.2 to +1.1), 39 logs; equal pulse length +1.4 % (+0.7 to +2.0), 52 logs
+    FAIL 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+
+0x027032  share of the fuel that may come from tank vapour: with the throttle closed from two tables that are 0 everywhere
+; function 0x027032..0x027132  128 instructions  rom AE5L600L 20g rev 20.19c.bin
+027032: 2FE6  mov.l r14,@-r15
+027034: 4F22  sts.l pr,@-r15
+027036: FFCB  fmov.s fr12,@-r15
+027038: FFEB  fmov.s fr14,@-r15
+02703A: FFFB  fmov.s fr15,@-r15
+02703C: 7FF8  add #-8,r15
+02703E: D281  mov.l @(0x027244),r2          ; = 0xFFFF6898 RAM
+027040: F428  fmov.s @r2,fr4
+027042: D281  mov.l @(0x027248),r2          ; = 0xFFFF6624 RAM
+027044: FF28  fmov.s @r2,fr15
+027046: D281  mov.l @(0x02724C),r2          ; = 0xFFFF62F8 RAM
+027048: FC28  fmov.s @r2,fr12
+02704A: D281  mov.l @(0x027250),r2          ; = 0xFFFF6254 RAM
+02704C: 6020  mov.b @r2,r0
+02704E: D681  mov.l @(0x027254),r6          ; = 0xFFFF5BE2 RAM
+027050: 8801  cmp/eq #1,r0
+027052: 8F13  bf/s 0x02707C
+027054: 6560  mov.b @r6,r5
+027056: 605C  extu.b r5,r0
+027058: 8801  cmp/eq #1,r0
+02705A: 8B07  bf 0x02706C
+02705C: D47E  mov.l @(0x027258),r4          ; = 0x000AB230 DESC
+02705E: D26D  mov.l @(0x027214),r2          ; = 0x000BE830 ROM
+027060: 2F22  mov.l r2,@r15
+027062: 420B  jsr @r2                       ; -> 0x0BE830
+027064: 0009  nop
+027066: DE6C  mov.l @(0x027218),r14         ; = 0xFFFF6A50 RAM
+027068: A00E  bra 0x027088
+02706A: 0009  nop
+02706C: D47B  mov.l @(0x02725C),r4          ; = 0x000AB244 DESC
+02706E: D269  mov.l @(0x027214),r2          ; = 0x000BE830 ROM
+027070: 2F22  mov.l r2,@r15
+027072: 420B  jsr @r2                       ; -> 0x0BE830
+027074: 0009  nop
+027076: DE68  mov.l @(0x027218),r14         ; = 0xFFFF6A50 RAM
+027078: A006  bra 0x027088
+02707A: 0009  nop
+02707C: D478  mov.l @(0x027260),r4          ; = 0x000AB258 DESC
+02707E: D665  mov.l @(0x027214),r6          ; = 0x000BE830 ROM
+027080: 2F62  mov.l r6,@r15
+027082: 460B  jsr @r6                       ; -> 0x0BE830
+027084: 0009  nop
+027086: DE64  mov.l @(0x027218),r14         ; = 0xFFFF6A50 RAM
+027088: E0DC  mov #-36,r0
+02708A: FE07  fmov.s fr0,@(r0,r14)
+02708C: FEE6  fmov.s @(r0,r14),fr14
+02708E: D562  mov.l @(0x027218),r5          ; = 0xFFFF6A50 RAM
+027090: 8453  mov.b @(3,r5),r0
+027092: C880  tst #128,r0
+027094: 0029  movt r0
+027096: CA01  xor #1,r0
+027098: 8801  cmp/eq #1,r0
+02709A: 8B10  bf 0x0270BE
+02709C: 8452  mov.b @(2,r5),r0
+02709E: C820  tst #32,r0
+0270A0: 890D  bt 0x0270BE
+0270A2: D470  mov.l @(0x027264),r4          ; = 0x000AB168 DESC
+0270A4: 66F2  mov.l @r15,r6
+0270A6: 460B  jsr @r6                       ; -> target NOT statically resolved
+0270A8: F4FC  fmov fr15,fr4
+0270AA: E004  mov #4,r0
+0270AC: FF07  fmov.s fr0,@(r0,r15)
+0270AE: D46E  mov.l @(0x027268),r4          ; = 0x000AB17C DESC
+0270B0: 66F2  mov.l @r15,r6
+0270B2: 460B  jsr @r6                       ; -> target NOT statically resolved
+0270B4: F4CC  fmov fr12,fr4
+0270B6: E004  mov #4,r0
+0270B8: F9F6  fmov.s @(r0,r15),fr9
+0270BA: FE92  fmul fr9,fr14
+0270BC: FE02  fmul fr0,fr14
+0270BE: E0C0  mov #-64,r0
+0270C0: FEE7  fmov.s fr14,@(r0,r14)
+0270C2: D46A  mov.l @(0x02726C),r4          ; = 0x000AB21C DESC
+0270C4: 66F2  mov.l @r15,r6
+0270C6: E0C8  mov #-56,r0
+0270C8: 460B  jsr @r6                       ; -> target NOT statically resolved
+0270CA: F4E6  fmov.s @(r0,r14),fr4
+0270CC: E0BC  mov #-68,r0
+0270CE: FE07  fmov.s fr0,@(r0,r14)
+0270D0: D667  mov.l @(0x027270),r6          ; = 0x000BE608 ROM
+0270D2: F4E6  fmov.s @(r0,r14),fr4
+0270D4: C75A  mova @(0x027240),r0           ; -> 0x027240: long 0x3B960000 f32 0.004577637
+0270D6: F608  fmov.s @r0,fr6
+0270D8: 460B  jsr @r6                       ; -> 0x0BE608
+0270DA: F58D  fldi0 fr5
+0270DC: 620C  extu.b r0,r2
+0270DE: 2228  tst r2,r2
+0270E0: 891D  bt 0x02711E
+0270E2: D663  mov.l @(0x027270),r6          ; = 0x000BE608 ROM
+0270E4: C756  mova @(0x027240),r0           ; -> 0x027240: long 0x3B960000 f32 0.004577637
+0270E6: F608  fmov.s @r0,fr6
+0270E8: F58D  fldi0 fr5
+0270EA: E0A8  mov #-88,r0
+0270EC: 460B  jsr @r6                       ; -> 0x0BE608
+0270EE: F4E6  fmov.s @(r0,r14),fr4
+0270F0: 620C  extu.b r0,r2
+0270F2: 2228  tst r2,r2
+0270F4: 890E  bt 0x027114
+0270F6: D25F  mov.l @(0x027274),r2          ; = 0x000BE628 ROM
+0270F8: E0BC  mov #-68,r0
+0270FA: F4E6  fmov.s @(r0,r14),fr4
+0270FC: E0A8  mov #-88,r0
+0270FE: 420B  jsr @r2                       ; -> 0x0BE628
+027100: F5E6  fmov.s @(r0,r14),fr5
+027102: F40C  fmov fr0,fr4
+027104: D25C  mov.l @(0x027278),r2          ; = 0x000BE56C ROM
+027106: E0C0  mov #-64,r0
+027108: F6E6  fmov.s @(r0,r14),fr6
+02710A: 420B  jsr @r2                       ; -> 0x0BE56C
+02710C: F58D  fldi0 fr5
+02710E: E0B8  mov #-72,r0
+027110: A008  bra 0x027124
+027112: FE07  fmov.s fr0,@(r0,r14)
+027114: E0C0  mov #-64,r0
+027116: F8E6  fmov.s @(r0,r14),fr8
+027118: E0B8  mov #-72,r0
+02711A: A003  bra 0x027124
+02711C: FE87  fmov.s fr8,@(r0,r14)
+02711E: F88D  fldi0 fr8
+027120: E0B8  mov #-72,r0
+027122: FE87  fmov.s fr8,@(r0,r14)
+027124: 7F08  add #8,r15
+027126: FFF9  fmov.s @r15+,fr15
+027128: FEF9  fmov.s @r15+,fr14
+02712A: FCF9  fmov.s @r15+,fr12
+02712C: 4F26  lds.l @r15+,pr
+02712E: 000B  rts
+027130: 6EF6  mov.l @r15+,r14
+;   pool 0x027214: .long 0x000BE830  ROM
+;   pool 0x027218: .long 0xFFFF6A50  RAM
+;   pool 0x027244: .long 0xFFFF6898  RAM
+;   pool 0x027248: .long 0xFFFF6624  RAM
+;   pool 0x02724C: .long 0xFFFF62F8  RAM
+;   pool 0x027250: .long 0xFFFF6254  RAM
+;   pool 0x027254: .long 0xFFFF5BE2  RAM
+;   pool 0x027258: .long 0x000AB230  DESC
+;   pool 0x02725C: .long 0x000AB244  DESC
+;   pool 0x027260: .long 0x000AB258  DESC
+;   pool 0x027264: .long 0x000AB168  DESC
+;   pool 0x027268: .long 0x000AB17C  DESC
+;   pool 0x02726C: .long 0x000AB21C  DESC
+;   pool 0x027270: .long 0x000BE608  ROM
+;   pool 0x027274: .long 0x000BE628  ROM
+;   pool 0x027278: .long 0x000BE56C  ROM
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AB168 1D uint8 x10 data 1..1
+;   DESC 0x0AB17C 1D uint8 x10 data 1..1
+;   DESC 0x0AB21C 1D uint16 x14 data 0..0.817719
+;   DESC 0x0AB230 1D uint16 x10 data 0..0
+;   DESC 0x0AB244 1D uint16 x10 data 0..0
+;   DESC 0x0AB258 1D uint16 x10 data 0.0700073..0.0700073

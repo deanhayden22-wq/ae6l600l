@@ -1,0 +1,45 @@
+====================================================================================================================
+KNOCK AFTER A GEAR CHANGE WITH LOAD NOT RISING: WHAT IS DIFFERENT?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 99 row 1245, corrections item 1245)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The knocks at load 1.0 to 1.2 in the first 1.5 s after a gear change with load risen by less than 0.05 in 0.28 s, all tunes from 20.17 on; each placed among rows of the same kind, tune group and rpm that did not knock, in 13 figures.
+Builds on      : items 961, 964, 968, 1228
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1245): a cause of its own, or chance
+
+IT WAS MOSTLY TUNE 20.18, WHOSE CAM MAP HAS BEEN CHANGED SINCE.
+  1. BY TUNE: 7 of 11 steps in 1.2 minutes of 20.18. All tunes since: 3 in 5.4 minutes.
+  2. WHAT IS DIFFERENT: the intake cam had moved further forward in the half second before the knock (place 0.72 where 0.5 is the middle, chance 1 %, about one in eight with 13 figures looked at). Nothing else stands out.
+  3. THAT FITS items 964 and 968: after a shift 20.18 brought in much cam. 20.18a took it out.
+  4. SO item 1228's "cause of its own" is the cam map of 20.18. What is left since 20.18a, 3 steps, is too little to look for a cause.
+LIMIT: 11 steps.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/shift_knock_no_rise.py)
+====================================================================================================================
+         11 steps, 11 with enough rows to compare; 6.9 minutes
+         intake cam: 0.47, by chance 75 %
+         timing: 0.38, by chance 17 %
+         FFB: 0.56, by chance 47 %
+         wideband: 0.58, by chance 34 %
+         intake air: 0.54, by chance 63 %
+         plate: 0.45, by chance 53 %
+         pedal: 0.43, by chance 43 %
+         load: 0.43, by chance 43 %
+         load less 1 s before: 0.59, by chance 28 %
+         rpm change in 0.3 s: 0.64, by chance 10 %
+         time since the shift: 0.33, by chance 5 %
+         time since the press: 0.37, by chance 13 %
+         cam less 0.5 s before: 0.72, by chance 1 %
+    H1 PASS places above
+    H2 PASS 20.17 1 in 0.2 min; 20.17a 0 in 0.1 min; 20.18 7 in 1.2 min; 20.18a 1 in 1.3 min; 20.19 0 in 0.2 min; 20.19b 0 in 0.1 min; 20.19c 0 in 2.5 min; 20.19e 2 in 1.1 min; 20.19f 0 in 0.2 min
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

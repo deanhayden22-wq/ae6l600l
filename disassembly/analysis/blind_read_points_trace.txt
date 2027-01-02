@@ -1,0 +1,32 @@
+====================================================================================================================
+THE POINTS OF TONIGHT'S BLIND READINGS THAT WERE ONLY READ
+====================================================================================================================
+Date           : 2027-01-02 (Batch 101 row 953, corrections item 1152)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : The points marked "(read)" in the traces of items 1140 and 1141, run in the emulator; those of item 1145 are listed below as not run
+Builds on      : items 1140, 1141, 1145
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 953): do the points hold that the blind readers of items 1140, 1141 and 1145 only read?
+
+RUN, ALL HOLD
+  0x05F954  The starter output stays on for 4000 passes in a row with the engine not running: no time limit in this routine on this car [S1].
+            So let go of the key when the engine does not catch (inferred: the key contact then ends it).
+  0x01511C  "Cannot give the torque asked for" is two bytes: [5DDF] and [5DB4].  They differ on coolant (only [5DDF]) and on an automatic (only [5DB4]) [S2].
+  0x0153D0  The network message 0x411 carries at most FOUR stored codes, the first four in the order of the ROM table, place by place [S3].
+            With more than four stored, a device on the network does not see the rest.  A scan tool on the plug should (inferred).
+  0x01E816  Counts passes with the motor pressed against the closed stop [6288] or the open stop [628A] [S4].
+
+STILL ONLY READ (item 1145): 0x068F62, 0x07BF3C, 0x0693EC, 0x06CE8A, 0x07B2D2 and [A188] (beside 0x069B10).  All are about fault tests, none about the tune.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_read_points.py)
+====================================================================================================================
+    S1 PASS starter output on in 4000 passes in a row with the engine not running: 4000
+    S2 PASS ([5DDF], [5DB4], reasons [5D9C]): {'all well': (0, 0, 0), 'battery 7.5 V': (1, 1, 32), 'coolant 145 C': (1, 0, 0), '[5F95] = 0': (1, 0, 128), 'automatic': (0, 1, 0), 'cranking [65C2]': (1, 1, 8)}
+    S3 PASS (code, place 0 to 3) in eight passes, 0x3FFF = none: {'two stored': (['0336', '0011', '3FFF', '3FFF', '0336', '0011', '3FFF', '3FFF'], [0, 1, 2, 3, 0, 1, 2, 3]), 'six stored': (['0336', '0500', '0011', '0101', '0336', '0500', '0011', '0101'], [0, 1, 2, 3, 0, 1, 2, 3]), 'lamp byte 0': (['3FFF', '3FFF', '3FFF', '3FFF', '3FFF', '3FFF', '3FFF', '3FFF'], [0, 1, 2, 3, 0, 1, 2, 3])}
+    S4 PASS ([6288] closing side, [628A] opening side) after 10 passes: {'closing 97 %': (9, 0), 'opening 97 %': (0, 9), 'closing 90 %': (0, 0), 'closing 97 %, plate moving': (0, 0), '[8CA9] = 0': (0, 0)}
+    ALL PASS 4

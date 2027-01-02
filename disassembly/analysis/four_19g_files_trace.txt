@@ -1,0 +1,51 @@
+====================================================================================================================
+DO THE FOUR FILES NAMED 20.19G LEAVE WRONG NUMBERS IN THE DOCS?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 92 row 795, corrections item 994)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The four files were compared table by table with 20.19f. The emulator checks of items 624, 628, 629, 631, 632 and 642, which pin the second file, were run again in a copy outside the repo with the newest file in its place, and the two outputs compared line by line.
+Builds on      : items 620 to 632, 642, 944, 968, 975; items 1108 and 1109 of the fourth line of work
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 795): which quoted numbers hold for the newest file and which do not?
+
+NEARLY ALL HOLD. TWO ITEMS NEED NEW NUMBERS, AND ONE RULE FOR READING A LOG WAS WRONG FOR EVERY FILE.
+  1. THE SAME IN ALL FOUR: airflow curve, base timing, intake cam. So items 621 to 624, 631, 632, 944, 968 and 975 hold. Run again on the newest file, 624, 629, 631 and 632 give the same output to the last digit.
+  2. ITEM 628 (plate at part pedal) IS OUT OF DATE. Newest file above 20.19f, points: 3000 rpm +5.0 / 6.2 / 6.5 / 4.6 at 41 / 51 / 62 / 72 % pedal (second file 1.8 to 4.9 there); 3600 rpm +4.3 / 5.9 / 6.2 / 1.0 (second file 0). The boost target too is up to 0.2 psi higher at 2600 to 3000 rpm; duty is the same.
+  3. ITEM 642 (one press): in the newest file the plate is at 57 to 59 % after half a second in 3rd gear and lower, in place of 54; load 0.02 higher in the model. The pull and the timing in the first 0.3 s are the same.
+  4. A WRONG RULE: "FBKC within 0.3 s of the press points to the halved timing pull, later knock to the throttle" (item 642). In 1,637 held presses of the year no knock step came within 0.3 s, and 3 of 70 before 0.5 s, because FBKC takes no steps then (item 122). 46 of 70 came at 0.5 to 0.8 s, which is simply when it may act again. Time cannot tell the two edits apart. The line on the page is corrected.
+  5. WHAT CAN: put one of the two back and compare (items 987 and 990 say which first: the throttle).
+  6. Only the third and the newest file have the earlier fans and 7 % fuel after a cut. Check number of the newest in an OBD app: 739D B4AC (item 1108).
+
+OBSERVED: bins and logs. EMULATED: points 1 to 3. Items 620, 621 and 630 were run again after this was first written: the same output to the last digit.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/four_19g_files.py)
+====================================================================================================================
+    F0 PASS four different files
+         MAF Sensor Scaling                                             first 4, second 4, third 4, newest 4
+         Base Timing Primary Cruise                                     first 10, second 10, third 10, newest 10
+         Base Timing Reference Cruise (AVCS related)                    first 10, second 10, third 10, newest 10
+         Base Timing Primary Non-Cruise                                 first 10, second 10, third 10, newest 10
+         Base Timing Reference Non-Cruise (AVCS related)                first 10, second 10, third 10, newest 10
+         Intake Cam Advance Angle Cruise (AVCS)                         first 11, second 11, third 11, newest 11
+         Intake Cam Advance Angle Non-Cruise (AVCS)                     first 11, second 11, third 11, newest 11
+         Requested Torque (Accelerator Pedal) SI-DRIVE Sport            first 0, second 0, third 0, newest 31
+         Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp      first 0, second 0, third 0, newest 31
+         Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent      first 0, second 0, third 0, newest 31
+         Target Throttle Plate Position Cruise (Requested Torque Ratio) first 0, second 12, third 12, newest 16
+         Target Throttle Plate Position Non-Cruise (Requested Torque Ra first 0, second 12, third 12, newest 16
+         Radiator Fan Modes A (ECT)                                     first 0, second 0, third 4, newest 4
+         Radiator Fan Modes B (ECT)                                     first 0, second 0, third 4, newest 4
+         tip-in pull, 0xD2C9C and 0xD2CA4                               first 0, second 2, third 2, newest 2
+         extra fuel after a cut, 0xCC410                                first 0, second 0, third 16, newest 16
+    F2 PASS 7 tables are changed alike in all four: MAF Sensor Scaling; Base Timing Primary Cruise; Base Timing Reference Cruise (AVCS related); Base Timing Primary Non-Cruise; Base Timing Reference Non-Cruise (AVCS related); Intake Cam Advance Angle Cruise (AVCS); Intake Cam Advance Angle Non-Cruise (AVCS)
+    F3 PASS 1637 held presses, 70 with a knock step: 0 to 0.3 s 0, 0.3 to 0.5 s 3, 0.5 to 0.8 s 46, 0.8 to 1.2 s 13, 1.2 to 1.6 s 8
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
