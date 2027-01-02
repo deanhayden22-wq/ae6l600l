@@ -21668,3 +21668,17 @@ Trace: `disassembly/analysis/lasting_knock_trace.txt`. Script: `scripts/trace/la
 * **So** a quiet FBKC does not prove a quiet cylinder. The next log shows it: `logcfg.txt` already holds KnkSig, KnkThr and KnkCyl. A cylinder whose KnkThr stands 15 counts or more above its usual value at that rpm is loud all the time.
 
 Needs a log: how loud real knock is on this engine, and whether one cylinder's level stands higher than the others. No edit advised.
+
+---
+
+## 1755. When the crank position is lost, one coil can stay on for a whole engine cycle, 100 ms at most; no injector stays open — **ANSWERS plan row 1821; ADDS to items 233, 336 and 1725; 2027-01-02; SINGLE READER; EMULATION WITH MODELLED TIMERS**
+
+Trace: `disassembly/analysis/position_lost_outputs_trace.txt`. Script: `scripts/trace/position_lost_outputs.py` (5 checks, ALL PASS).
+
+* **Coil:** it gets its off time only in the last 30° step before the spark (`0x008856`). If the steps stop just before, it stays on: 25 to 28 ms at 6000 rpm, 45 to 52 at 3000, 100 ms at 900. Normal is 4.6. The limit is 25000 x 4 us at `0x008730`.
+* **Spark at 900 rpm:** it then falls at a place nobody chose. Two or three other sparks can be missing.
+* **Injectors:** waiting pulses are cancelled, an open one ends normally. One or two pulses are missing, double or late. All is normal again within two turns.
+* **Stall:** the same can happen when the crank stops with a coil just switched on.
+* **Rare:** only 4 of the 30 teeth can do it (item 1725). A bang with byte `0xFFFF4192` under 255 afterwards points to the crank sensor or its wire (inferred).
+
+Not covered: how the coil itself stands 100 ms. No tune number is involved.

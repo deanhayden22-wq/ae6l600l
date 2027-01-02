@@ -1,0 +1,109 @@
+====================================================================================================================
+CRANK POSITION LOST WHILE THE ENGINE RUNS: A COIL CAN STAY ON FOR UP TO 100 ms, INJECTORS DO NOT STAY OPEN
+====================================================================================================================
+Date           : 2027-01-02 (batch 110, row 1821, corrections item 1755)
+Reference      : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449 (coil, injector and decoder code); warm RAM from a 20.19e run
+Method         : scripts/trace/position_lost_outputs.py (5 checks, ALL PASS, about 3 minutes).  The ROM's position decoder on a modelled crank wheel with one tooth left out;
+                 its messages drive the whole 30-degree list, the coil code and the injector code.  The eight timer channels are played by the script.
+Builds on      : items 233 (coil driver), 336 (injector placing), 303 (decoder), 1725 (one lost tooth; branch lost-crank-tooth-2027-01-02)
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1821): does a coil stay switched on when the position is lost, and is fuel given at the wrong place?
+
+  COIL       yes, one coil, once.  Normal is 4.6 ms.  It stays on until its next turn comes, one engine cycle later (25 to 28 ms at 6000 rpm, 45 to 52 at 3000), and never over 100 ms:
+             a one-shot of 25000 x 4 us ends it.  Under about 1250 rpm that limit comes first, and the spark then falls at a place nobody chose.
+  INJECTOR   no pulse stays open.  One or two pulses are missing, given twice or up to 210 degrees late, then all is normal again within two turns.
+  SPARKS     two or three are missing when the position is lost at once (teeth 110 and 470); with teeth 330 and 690 one comes 33 degrees late and one 92 to 128 degrees early first.
+  AT A STALL the same can happen: in one of the runs the crank stopped with a coil just switched on, and it stayed on for 100 ms.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+  A coil gets its off time only in the last 30-degree step before the spark.  Until then the off time stands far away:
+
+008720: 9506  mov.w @(0x008730),r5          ; = 0x61A8 (25000)
+008722: B0E9  bsr 0x0088F8
+008856: E27D  mov #125,r2
+008858: 3B23  cmp/ge r2,r11
+00885A: 8D37  bt/s 0x0088CC
+00889E: 23E1  mov.w r14,@r3
+
+  0x0088F8 loads the one-shot with 25000.  0x008856 asks whether the spark is more than one step and 0.5 ms away; if so 0x00889E, which writes the off time, is passed over.
+  If the steps stop between switching on and that last step, only the one-shot is left to switch the coil off.
+
+  When the position is lost, message 23 with value 0 runs 0x00E5BC: coil requests cleared, injector pulses that wait are cancelled (0x009D48), one that is open runs to its end.
+
+00E5C0: D33B  mov.l @(0x00E6B0),r3          ; = 0x000084D8 ROM
+00E5C4: 430B  jsr @r3                       ; -> 0x0084D8
+04AEBE: D272  mov.l @(0x04B088),r2          ; = 0x0003DBFC ROM
+04AEC0: 420B  jsr @r2                       ; -> 0x03DBFC
+
+  0x0084D8 clears the request only, not the timer.  Degrees below count from the start of the two turns with the missing tooth.
+
+     900 rpm, load 0.35, tooth None: messages (number, value, degrees) []
+         sparks (coil, degrees, ms on): 1: -189 4.6, 3: -9 4.6, 0: 171 4.6, 2: 351 4.6, 1: 531 4.6, 3: 711 4.6, 0: 891 4.6, 2: 1071 4.6
+         pulses (injector, opens, closes, ms): 0: -235 -222 2.46, 2: -55 -42 2.45, 1: 125 138 2.50, 3: 305 318 2.49, 0: 485 498 2.46, 2: 665 678 2.45, 1: 845 858 2.50, 3: 1025 1038 2.49 | still on at the end []
+     900 rpm, load 0.35, tooth 110: messages (number, value, degrees) [(23, 0, 300), (23, 1, 540)]
+         sparks (coil, degrees, ms on): 1: -189 4.6, 3: -9 4.6, 0: 686 100.0, 3: 711 4.6, 0: 891 4.6, 2: 1071 4.6
+         pulses (injector, opens, closes, ms): 0: -235 -222 2.46, 2: -55 -42 2.45, 1: 125 138 2.50, 1: 275 288 2.50, 0: 540 553 2.46, 2: 665 678 2.45, 1: 845 858 2.50, 3: 1025 1038 2.49 | still on at the end []
+     900 rpm, load 0.35, tooth 330: messages (number, value, degrees) [(23, 0, 560), (23, 1, 720)]
+         sparks (coil, degrees, ms on): 1: -189 4.6, 3: -9 4.6, 0: 171 4.6, 2: 384 10.8, 1: 403 2.3, 0: 891 3.9, 2: 1071 4.6, 3: 1110 100.0
+         pulses (injector, opens, closes, ms): 0: -235 -222 2.46, 2: -55 -42 2.45, 1: 125 138 2.50, 3: 305 318 2.49, 2: 547 560 2.45, 2: 720 733 2.45, 1: 862 875 2.50, 3: 1037 1050 2.49 | still on at the end []
+     900 rpm, load 0.35, tooth 470: messages (number, value, degrees) [(23, 0, 660), (23, 1, 900)]
+         sparks (coil, degrees, ms on): 1: -189 4.6, 3: -9 4.6, 0: 171 4.6, 2: 351 4.6, 1: 1046 100.0, 2: 1071 4.6
+         pulses (injector, opens, closes, ms): 0: -235 -222 2.46, 2: -55 -42 2.45, 1: 125 138 2.50, 3: 305 318 2.49, 0: 485 498 2.46, 0: 635 648 2.46, 1: 900 914 2.50, 3: 1025 1038 2.49 | still on at the end []
+     900 rpm, load 0.35, tooth 690: messages (number, value, degrees) [(23, 0, 920), (23, 1, 1080)]
+         sparks (coil, degrees, ms on): 1: -189 4.6, 3: -9 4.6, 0: 171 4.6, 2: 351 4.6, 1: 531 4.6, 3: 744 10.8, 0: 763 2.3, 2: 1470 100.0
+         pulses (injector, opens, closes, ms): 0: -235 -222 2.46, 2: -55 -42 2.45, 1: 125 138 2.50, 3: 305 318 2.49, 0: 485 498 2.46, 2: 665 678 2.45, 3: 906 920 2.49 | still on at the end []
+     3000 rpm, load 0.6, tooth None: messages (number, value, degrees) []
+         sparks (coil, degrees, ms on): 1: -196 4.6, 3: -16 4.6, 0: 164 4.6, 2: 344 4.6, 1: 524 4.6, 3: 704 4.6, 0: 884 4.6, 2: 1064 4.6
+         pulses (injector, opens, closes, ms): 0: -389 -319 3.92, 2: -210 -139 3.94, 1: -27 41 3.80, 3: 153 221 3.80, 0: 331 401 3.92, 2: 510 581 3.94, 1: 693 761 3.80, 3: 873 941 3.80 | still on at the end []
+     3000 rpm, load 0.6, tooth 110: messages (number, value, degrees) [(23, 0, 300), (23, 1, 540)]
+         sparks (coil, degrees, ms on): 1: -196 4.6, 3: -16 4.6, 3: 704 4.6, 0: 884 44.6, 2: 1064 4.6
+         pulses (injector, opens, closes, ms): 0: -389 -319 3.92, 2: -210 -139 3.94, 1: -27 41 3.80, 0: 540 611 3.92, 2: 540 611 3.94, 1: 693 761 3.80, 3: 873 941 3.80 | still on at the end []
+     3000 rpm, load 0.6, tooth 330: messages (number, value, degrees) [(23, 0, 560), (23, 1, 720)]
+         sparks (coil, degrees, ms on): 1: -196 4.6, 3: -16 4.6, 0: 164 4.6, 2: 377 6.4, 1: 432 2.3, 0: 884 3.5, 2: 1064 4.6, 3: 1424 52.3
+         pulses (injector, opens, closes, ms): 0: -389 -319 3.92, 2: -210 -139 3.94, 1: -27 41 3.80, 3: 153 221 3.80, 0: 331 401 3.92, 2: 390 461 3.94, 2: 720 791 3.94, 1: 743 811 3.80, 3: 918 986 3.80 | still on at the end []
+     3000 rpm, load 0.6, tooth 470: messages (number, value, degrees) [(23, 0, 660), (23, 1, 900)]
+         sparks (coil, degrees, ms on): 1: -196 4.6, 3: -16 4.6, 0: 164 4.6, 2: 344 4.6, 2: 1064 4.6, 1: 1244 44.6
+         pulses (injector, opens, closes, ms): 0: -389 -319 3.92, 2: -210 -139 3.94, 1: -27 41 3.80, 3: 153 221 3.80, 0: 331 401 3.92, 1: 900 969 3.80, 3: 900 969 3.80 | still on at the end []
+     3000 rpm, load 0.6, tooth 690: messages (number, value, degrees) [(23, 0, 920), (23, 1, 1080)]
+         sparks (coil, degrees, ms on): 1: -196 4.6, 3: -16 4.6, 0: 164 4.6, 2: 344 4.6, 1: 524 4.6, 3: 737 6.4, 0: 792 2.3, 2: 1784 52.3
+         pulses (injector, opens, closes, ms): 0: -389 -319 3.92, 2: -210 -139 3.94, 1: -27 41 3.80, 3: 153 221 3.80, 0: 331 401 3.92, 2: 510 581 3.94, 1: 693 761 3.80, 3: 753 821 3.80 | still on at the end []
+     6000 rpm, load 2.0, tooth None: messages (number, value, degrees) []
+         sparks (coil, degrees, ms on): 1: -191 4.6, 3: -12 4.6, 0: 169 4.6, 2: 349 4.6, 1: 529 4.6, 3: 708 4.6, 0: 889 4.6, 2: 1069 4.6
+         pulses (injector, opens, closes, ms): 3: -720 -259 12.80, 0: -540 -72 13.00, 2: -360 105 12.90, 1: -180 281 12.80, 3: 0 461 12.80, 0: 180 648 13.00, 2: 360 825 12.90, 1: 540 1001 12.80 | still on at the end []
+     6000 rpm, load 2.0, tooth 110: messages (number, value, degrees) [(23, 0, 300), (23, 1, 540)]
+         sparks (coil, degrees, ms on): 1: -191 4.6, 3: -12 4.6, 3: 708 4.6, 0: 889 24.6, 2: 1069 4.6
+         pulses (injector, opens, closes, ms): 3: -720 -259 12.80, 0: -540 -72 13.00, 2: -360 105 12.90, 1: -180 281 12.80, 3: 0 611 16.96, 1: 540 1001 12.80, 2: 540 1005 12.90 | still on at the end []
+     6000 rpm, load 2.0, tooth 330: messages (number, value, degrees) [(23, 0, 560), (23, 1, 720)]
+         sparks (coil, degrees, ms on): 1: -191 4.6, 3: -12 4.6, 0: 169 4.6, 2: 382 5.5, 1: 473 2.3, 0: 889 3.5, 2: 1069 4.6, 3: 1428 28.0
+         pulses (injector, opens, closes, ms): 3: -720 -259 12.80, 0: -540 -72 13.00, 2: -360 105 12.90, 1: -180 281 12.80, 3: 0 461 12.80, 0: 180 648 13.00 | still on at the end []
+     6000 rpm, load 2.0, tooth 470: messages (number, value, degrees) [(23, 0, 660), (23, 1, 900)]
+         sparks (coil, degrees, ms on): 1: -191 4.6, 3: -12 4.6, 0: 169 4.6, 2: 349 4.6, 2: 1069 4.6, 1: 1249 24.6
+         pulses (injector, opens, closes, ms): 3: -720 -259 12.80, 0: -540 -72 13.00, 2: -360 105 12.90, 1: -180 281 12.80, 3: 0 461 12.80, 0: 180 648 13.00, 2: 360 974 17.06 | still on at the end []
+     6000 rpm, load 2.0, tooth 690: messages (number, value, degrees) [(23, 0, 920), (23, 1, 1080)]
+         sparks (coil, degrees, ms on): 1: -191 4.6, 3: -12 4.6, 0: 169 4.6, 2: 349 4.6, 1: 529 4.6, 3: 741 5.5, 0: 833 2.3, 2: 1789 28.0
+         pulses (injector, opens, closes, ms): 3: -720 -259 12.80, 0: -540 -72 13.00, 2: -360 105 12.90, 1: -180 281 12.80, 3: 0 461 12.80, 0: 180 648 13.00, 2: 360 825 12.90, 1: 540 1001 12.80 | still on at the end []
+  A1 PASS no tooth left out: eight sparks in four turns, coils on for under 6 ms, and the pulses of four turns
+  L1 PASS longest time a coil is on, ms: 900 rpm 100.0, 100.0, 100.0, 100.0; 3000 rpm 44.6, 52.3, 44.6, 52.3; 6000 rpm 24.6, 28.0, 24.6, 28.0
+  L2 PASS sparks fewer than normal in four turns (a coil that stayed on counts as a spark): 900 rpm 2, 0, 2, 0; 3000 rpm 3, 0, 2, 0; 6000 rpm 3, 0, 2, 0
+  L3 PASS no coil and no injector is on at the end
+  E1 PASS the crank stops at the end of the run: coil still on then, ms in all: (900.0, 3, 4.6), (3000.0, 3, 4.6), (6000.0, 0, 100.0), (6000.0, 3, 4.6)
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+  * It is rare: 4 of the 30 teeth next to a gap in the wheel can do it (item 1725), and no lost tooth was seen in the car logs there.
+  * One long switch-on of 100 ms is not a danger by itself; many of them would heat the coil (inferred; the coil's own current limit is not in the ROM).
+  * A single bang or stumble at low rpm with byte 0xFFFF4192 under 255 afterwards points to the crank sensor or its wire, not to fuel or timing (inferred).
+  * No number of the tune is involved.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+  * The timer chip is modelled simply: on at its count, off at its count or when the one-shot is down.
+  * The engine turns at an even speed through the fault; other starting points within the step can shift single values.
+  * The spark stop that the emulator always has (no key) was taken off by hand, as in item 233.
