@@ -16499,3 +16499,19 @@ Trace: `disassembly/analysis/lag_noise_in_logs_trace.txt`. Script: `scripts/trac
 
 * **Still no reason to edit:** the lag is worth only 0.2 to 0.5° after a gear change (item 711).
 * **Not known:** high boost (too few steady stretches), and pulsing faster than the log.
+
+---
+
+## 722. A press with a cold engine is 10 to 20 % richer for 0.3 s and 2 to 4° more timing; after a second it is like a warm one — **ANSWERS plan row 527; ADDS to items 121 and 664; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/cold_press_trace.txt`. Script: `scripts/trace/press_wrong_sensor.py cold`.
+
+| Coolant | Lambda against warm: first 0.3 s | 0.3 to 1 s | later | Tip-in amount | Timing after 0.3 s |
+|---|---|---|---|---|---|
+| 85 °C | 0 | 0 | 0 | 2714 | 17.8° |
+| 60 °C | −10 % | −3 % | 0 | not listed | not listed |
+| 40 °C | −14 % | −5 % | +1.5 % | 3257 | 19.6° |
+| 20 °C | −20 % | −7 % | +2 % | 4343 | 21.4° |
+
+* **Cold stumble:** the program does a lot against it, so it is not simply missing fuel in a cold press. Whether the amount fits this engine needs the wideband: `AFR`, `FFB` and coolant in one press at 40 °C.
+* **Full pedal on a cold engine** gets more timing than warm, not less.
