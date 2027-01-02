@@ -397,6 +397,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00011880L, "io_F738_toggle_bit15");
         n += drop(0x00011A7CL, "intake_channel_table");
         n += drop(0x00011BA4L, "rtos_secondary_subtask_table");
+        n += drop(0x00012432L, "ac_switch_on_time");
         n += drop(0x00013D58L, "ssm_fuel_state_evaluator");
         n += drop(0x00014278L, "bit_test_nz");
         n += drop(0x00015400L, "dtc_readout_loop");
@@ -1284,6 +1285,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF20D4L, "system_init_flags_B");
         n += drop(0xFFFF20F4L, "system_config_timer_A");
         n += drop(0xFFFF2150L, "keyon_sample_rec_a");
+        n += drop(0xFFFF217CL, "coolant_at_wake");
         n += drop(0xFFFF21ACL, "gbr_sys_21AC");
         n += drop(0xFFFF2220L, "initpair_2220_out_2220");
         n += drop(0xFFFF2278L, "hard_stop_record_work_2278");
@@ -1410,10 +1412,12 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF44C0L, "atu_output_timing_chD");
         n += drop(0xFFFF44E8L, "mps_current_readings");
         n += drop(0xFFFF5BD8L, "gbr_io_5BD8");
+        n += drop(0xFFFF5BDEL, "ac_switch_on_time_count_5BDE");
         n += drop(0xFFFF5BDFL, "gbr_io_5BDF");
         n += drop(0xFFFF5BE1L, "gbr_io_5BE1");
         n += drop(0xFFFF5BE2L, "engine_condition_flags");
         n += drop(0xFFFF5BE3L, "peripheral_status");
+        n += drop(0xFFFF5BE4L, "ac_pedal_edge");
         n += drop(0xFFFF5BE4L, "gbr_io_5BE4");
         n += drop(0xFFFF5BE5L, "gbr_io_5BE5");
         n += drop(0xFFFF5C10L, "gbr_io_5C10");
@@ -2402,7 +2406,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2338 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2342 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

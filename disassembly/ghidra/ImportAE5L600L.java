@@ -6869,7 +6869,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "poweron_state_trace.txt (corrections item 114).");
         count += labelComment(0x00010B2AL, "trap_log_add_entry",
             "[DECODED] Looks through the five kept fault log entries for the same code and counts it, or adds "
-            + "it. (item 431) Trace: code_names_trace.txt (corrections item 431).");
+            + "it; with five full a new code is only in [20A0] / [20A4], which always hold the latest. (items "
+            + "431, 1158) (item 1158) Trace: blind_cruise_network_trace.txt (corrections item 1158).");
         count += labelComment(0x00010C1EL, "byte_5BAA_set",
             "[DECODED] byte [5BAA] := r4. (item 440) Trace: names_for_traced_functions_trace.txt (corrections "
             + "item 440).");
@@ -7018,11 +7019,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [5BE2] and output bit from [5BE3]. (item 236) Trace: ac_and_fans_trace.txt "
             + "(corrections item 236).");
         count += labelComment(0x0001200AL, "ac_compressor_permission",
-            "[DECODED] [5BE3] := 1 with the A/C switch on and no pedal, rpm, coolant or start-up block. (item "
-            + "236) Trace: ac_and_fans_trace.txt (corrections item 236).");
+            "[DECODED] [5BE3] := 1 with the A/C switch on and no pedal, rpm, coolant or start-up block; waits "
+            + "2 s after rpm last fell fast under 3000, and 4 s after a near-stall. (items 236, 1158) (item "
+            + "1158) Trace: blind_cruise_network_trace.txt (corrections item 1158).");
         count += labelComment(0x00012198L, "ac_pedal_cut_edge",
-            "[DECODED] [5BE4] := 1 for one pass when the pedal rises over table 0x0AA760 (30 % to 32 km/h, 75 "
-            + "% from 40) at 4 km/h or more. (item 236) Trace: ac_and_fans_trace.txt (corrections item 236).");
+            "[DECODED] [5BE4] := 1 when the pedal rises over table 0x0AA760 (30 % to 32 km/h, 75 % from 40) "
+            + "at 4 km/h or more; stays 1 until 5 % under it or under 4 km/h. (items 236, 1158) (item 1158) "
+            + "Trace: blind_cruise_network_trace.txt (corrections item 1158).");
         count += labelComment(0x00012232L, "ac_coolant_block",
             "[DECODED] [5BE5] := 1 at 112 C or more, 0 under 111. (item 236) Trace: ac_and_fans_trace.txt "
             + "(corrections item 236).");
@@ -7032,9 +7035,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0001229EL, "ac_off_time",
             "[DECODED] [5BDA] counts passes since a pedal cut; [5BD8] := 266 passes with the pedal held, 0 "
             + "after. (item 236) Trace: ac_and_fans_trace.txt (corrections item 236).");
-        count += labelComment(0x00012432L, "ac_switch_on_time",
-            "[DECODED] [5BDE] counts 64 ms passes since the A/C switch came on. (item 420) Trace: "
-            + "network_input_cells_trace.txt (corrections item 420).");
+        count += labelComment(0x00012432L, "ac_near_stall_wait",
+            "[DECODED] [5BDE]: 255 with the A/C switch off; 0 at under 500 rpm with the compressor on; else "
+            + "+1 per 64 ms. (items 420, 1158) (item 1158) Trace: blind_cruise_network_trace.txt (corrections "
+            + "item 1158).");
         count += labelComment(0x00012472L, "ac_brake_press_timers",
             "[DECODED] [5BE7], [5BE8]: how long ago the brake-press counts [5BDF], [5BE0] reached their "
             + "limits. (item 420) Trace: network_input_cells_trace.txt (corrections item 420).");
@@ -7071,9 +7075,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Key-on check of [20B0] and [20B8]. (item 392) Trace: "
             + "start_up_pieces_below_020000_trace.txt (corrections item 392).");
         count += labelComment(0x00012928L, "front_o2_use_permit",
-            "[DECODED] Every 32 ms: [5C44] := 1 at battery 9..16 V, coolant over -40, not cranking; else 0 "
-            + "(logged AFR then reads 14.70). (item 248) Trace: logged_afr_1470_trace.txt (corrections item "
-            + "248).");
+            "[DECODED] Every 32 ms: [5C44] := 1 at battery 9..16 V, coolant over -40, not cranking and no "
+            + "front sensor code ([9708] = 0); else 0 (logged AFR then reads 14.70). (items 248, 1158) (item "
+            + "1158) Trace: blind_cruise_network_trace.txt (corrections item 1158).");
         count += labelComment(0x000129E6L, "front_o2_heater_mode",
             "[DECODED] Every 128 ms: heater mode [5C6B]; 5.5 % until [63D0] exceeds [5C3C], then 30 % for 4 "
             + "s, then full. (item 252) Trace: front_sensor_heater_trace.txt (corrections item 252).");
@@ -7119,8 +7123,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [5C8A] := duty in counts of 24; [5C87] := 0 off, 1 open, 2 close. (item 222) Trace: "
             + "tumble_valve_control_trace.txt (corrections item 222).");
         count += labelComment(0x00013422L, "tumble_motor_line_read",
-            "[DECODED] Every 24 calls: both drivers off for a moment, reads the two fault pins. (item 392) "
-            + "Trace: start_up_pieces_below_020000_trace.txt (corrections item 392).");
+            "[DECODED] Every 24 calls: both drivers off for a moment, reads the two fault pins; a low pin "
+            + "also sets [5C75] / [5C76]. (items 392, 1158) (item 1158) Trace: blind_cruise_network_trace.txt "
+            + "(corrections item 1158).");
         count += labelComment(0x00013534L, "tumble_motor_line_sample",
             "[DECODED] Reads the four motor line bits, keeps the fault counters and sets the motor direction "
             + "on port F754 bits 10 and 11. (item 1141) Trace: blind_boost_cruise_trace.txt (corrections item "
@@ -7420,8 +7425,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Key-on check of [20BC] and [20BE]. (item 392) Trace: "
             + "start_up_pieces_below_020000_trace.txt (corrections item 392).");
         count += labelComment(0x0001628AL, "torque_not_able_start_values",
-            "[DECODED] Start-up: [5DDF], [5DE0], [5DB4] := 1. (item 270) Trace: torque_not_able_trace.txt "
-            + "(corrections item 270).");
+            "[DECODED] Start-up: [5DDF], [5DE0], [5DB4], [5DA4] := 1, and the start values of the \"not able\" "
+            + "flags [5D9E]..[5DA3]. (items 270, 1158) (item 1158) Trace: blind_cruise_network_trace.txt "
+            + "(corrections item 1158).");
         count += labelComment(0x00016352L, "can_send_cells_start",
             "[DECODED] Start-up of the send cells. (item 392) Trace: start_up_pieces_below_020000_trace.txt "
             + "(corrections item 392).");
@@ -7577,8 +7583,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Bits 3, 2, 1 -> [5EEC]..[5EEE], bit 0 -> [5EF3]. (item 291) Trace: "
             + "unit_messages_trace.txt (corrections item 291).");
         count += labelComment(0x000179C8L, "rx514_byte7_debounce",
-            "[DECODED] [5EDB] -> [5EFE] after 10 equal passes (byte 0x0C21B8). (item 291) Trace: "
-            + "unit_messages_trace.txt (corrections item 291).");
+            "[DECODED] [5EDB] -> [5EFE] after 10 equal passes (byte 0x0C21B8); the first reading at once. "
+            + "(items 291, 1158) (item 1158) Trace: blind_cruise_network_trace.txt (corrections item 1158).");
         count += labelComment(0x00017A46L, "rx620_blower_select",
             "[DECODED] 0x0C1499 == 0: [5EF9] = [5EFA] (blower on), [5EF6] = min([5EF7], 7) (level); else the "
             + "pair [5EFB] / [5EF8]. Trace: switch_status_block_trace.txt (corrections item 216).");
@@ -7665,8 +7671,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [5FB7] := frame 0x501 bit AND frame 0x512 bit AND pedal released AND engine able to "
             + "give torque. (item 392) Trace: start_up_pieces_below_020000_trace.txt (corrections item 392).");
         count += labelComment(0x0001856AL, "gear_set_select_5FB8",
-            "[DECODED] [5FB8] from two frame 0x512 bits, held 63 passes. (item 392) Trace: "
-            + "start_up_pieces_below_020000_trace.txt (corrections item 392).");
+            "[DECODED] [5FB8] from two frame 0x512 bits through an up / down count 65..191: 63 net passes "
+            + "from the start value. Both gear sets are equal. (items 392, 1158) (item 1158) Trace: "
+            + "blind_cruise_network_trace.txt (corrections item 1158).");
         count += labelComment(0x00018630L, "cruise_kept_damaged",
             "[DECODED] 1 when either kept cruise block is damaged. (item 404) Trace: start_pieces_trace.txt "
             + "(corrections item 404).");
@@ -7686,7 +7693,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "(corrections item 153).");
         count += labelComment(0x0001871EL, "cruise_switch_bits_4484",
             "[DECODED] Bytes [5FC2] [5FC3] [5FD6] [5FD5] [5FD3] := bits 1, 3, 0, 2, 4 of u16 [4484]; [5FD2] "
-            + ":= [5FD3] held 3 passes. Trace: gear_byte_cruise_switches_trace.txt (corrections item 153).");
+            + ":= [5FD3] from the 4th pass in a row. (item 1158) (item 1158) Trace: "
+            + "blind_cruise_network_trace.txt (corrections item 1158).");
         count += labelComment(0x000187B0L, "cruise_main_debounce",
             "[DECODED] [5FC9] := [5FC1] held 6 passes (0x0C21C4); counter u16 [5FDA]. Trace: "
             + "gear_byte_cruise_switches_trace.txt (corrections item 153).");
@@ -7744,8 +7752,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "fns_01AF24_01991A_trace.txt (corrections item 125).");
         count += labelComment(0x00019460L, "cruise_gain_climb",
             "[DECODED] Climbing factor [6070], lagged, from table 0x0AACD0 on (speed change, error): 1.0 to "
-            + "5.5; back to 1.0 when the speed recovers. (item 332) Trace: cruise_gain_trace.txt (corrections "
-            + "item 332).");
+            + "5.5, only with the set speed unchanged for 375 passes; else back to 1.0. (items 332, 1158) (item "
+            + "1158) Trace: blind_cruise_network_trace.txt (corrections item 1158).");
         count += labelComment(0x00019566L, "hold_ctl_factor_60B0_lag",
             "[DECODED] [60C8] = f32[0xC264C + 4(k-1)], k = byte [5FC0] limited 1..6 (all six 1.0); [60B0] = "
             + "0x0BEA40 lag toward [60C8] (weight 0xC2288 = 0.75, snap [60C0]). Trace: "
@@ -7856,11 +7864,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [613C] = 6.8, [6140] = [6144] = 1.6 km/h: set speed steps. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
         count += labelComment(0x0001A96EL, "hold_set_request",
-            "[DECODED] [6156] = rising edge of [5FCB] with [6155]==0, [6134] <= S < [6138], permit on; else "
-            + "reject byte [615D]. Trace: hold_controller_permit_trace.txt (corrections item 145).");
+            "[DECODED] [6156] = rising edge of [5FCB] with [6155]==0, [6134] <= S < [6138], permit on; reject "
+            + "byte [615D] when out of range, or in range with the main byte on but no permit. (item 1158) "
+            + "(item 1158) Trace: blind_cruise_network_trace.txt (corrections item 1158).");
         count += labelComment(0x0001AA7EL, "hold_resume_request",
             "[DECODED] [6157] = rising edge of [5FCC] with [6155]==0, S >= 32, set-point [20CC] non-zero, "
-            + "permit on; else reject [615E]. Trace: hold_controller_permit_trace.txt (corrections item 145).");
+            + "permit on; reject [615E] when those fail, or hold with the main byte on but no permit. (item "
+            + "1158) (item 1158) Trace: blind_cruise_network_trace.txt (corrections item 1158).");
         count += labelComment(0x0001AB1AL, "cruise_hold_buttons",
             "[DECODED] [6158] := 1 climb to the set speed after one resume press, until 2.5 km/h short of it; "
             + "[6169] the same from above; [616B] := 1 when a button held 38 passes took over: its release "
@@ -7880,8 +7890,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [615F] := set button held 0.3 s or longer; on release [6160] or [616E]. (item 333) "
             + "Trace: cruise_set_speed_trace.txt (corrections item 333).");
         count += labelComment(0x0001ADDCL, "cruise_hold_up",
-            "[DECODED] [6161] := resume button held 0.3 s or longer; on release [6162], [6163] or [6164]. "
-            + "(item 333) Trace: cruise_set_speed_trace.txt (corrections item 333).");
+            "[DECODED] [6161] := resume button held 0.3 s or longer; [6162], [6163], [6164] on release and "
+            + "also at the top speed or when [5F46] changes. (items 333, 1158) (item 1158) Trace: "
+            + "blind_cruise_network_trace.txt (corrections item 1158).");
         count += labelComment(0x0001AF24L, "hold_ctl_setpoint_records_20CC_20C4_update",
             "[DECODED] Writes guarded float records 0xFFFF20CC (A) and 0xFFFF20C4 (B, stored as clamp(B, 0, "
             + "230.0)) every call from S = f32[5FFC] and state bytes [6155]..[616E]; six step counters "
@@ -7913,8 +7924,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "cruise_set_speed_trace.txt (corrections item 333).");
         count += labelComment(0x0001BAB0L, "cruise_lamps",
             "[DECODED] [61B8] SET lamp, [61B9] CRUISE lamp for frame 0x411; the CRUISE lamp blinks 1 s on, 1 "
-            + "s off while the main switch is refused ([5FC7]). (item 333) Trace: cruise_set_speed_trace.txt "
-            + "(corrections item 333).");
+            + "s off while the main switch is refused ([5FC7]); both on for the first 3 s of cranking. (items "
+            + "333, 1158) (item 1158) Trace: blind_cruise_network_trace.txt (corrections item 1158).");
         count += labelComment(0x0001BBF0L, "cruise_refused_for_code",
             "[DECODED] [61C0] := one of three fault bytes, unless [AE0F] = 1. (item 392) Trace: "
             + "start_up_pieces_below_020000_trace.txt (corrections item 392).");
@@ -7923,9 +7934,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "T=0x01BBF0. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0001BC4CL, "cruise_unit_fault_61C4",
-            "[DECODED] [61C4] = 1 for a cruise fault: [5F47], [6068], or 125 passes with [5F95] = 0, [5EE3], "
-            + "[5EE2], [5E97] = 2 or [5F45]. (item 292) Trace: cruise_unit_messages_trace.txt (corrections item "
-            + "292).");
+            "[DECODED] [61C4] = 1 for a cruise fault, from 125 passes after ignition on: [5F47], [6068], or "
+            + "125 passes with [5F95] = 0, [5EE3], [5EE2], [5E97] = 2 or [5F45]. (items 292, 1158) (item 1158) "
+            + "Trace: blind_cruise_network_trace.txt (corrections item 1158).");
         count += labelComment(0x0001BD34L, "cruise_off_reason_record",
             "[DECODED] Records why cruise control dropped out or a set / resume was refused: [61CC]..[61CE]. "
             + "Why the main switch was refused: kept [20DA]. (item 1141) Trace: blind_boost_cruise_trace.txt "
@@ -7943,11 +7954,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] r0 := 1 when any of the eleven kept bytes [20D4]..[20E8] fails its copy check. (item "
             + "333) Trace: cruise_set_speed_trace.txt (corrections item 333).");
         count += labelComment(0x0001C13EL, "cruise_reason_faults",
-            "[DECODED] Stores why cruise is refused: brake switch, lamp or throttle fault, speed jumps, stuck "
-            + "button, neutral switch. (item 393) Trace: engine_lamp_state_trace.txt (corrections item 393).");
+            "[DECODED] Stores why cruise is refused, first match only: brake switch, lamp or throttle fault, "
+            + "speed jumps, stuck button, brake contacts, neutral switch. (items 393, 1158) (item 1158) Trace: "
+            + "blind_cruise_network_trace.txt (corrections item 1158).");
         count += labelComment(0x0001C2A0L, "cruise_reason_switched_off",
-            "[DECODED] Reason bits when the main switch or a message ends cruise control. (item 287) Trace: "
-            + "cruise_off_reasons_trace.txt (corrections item 287).");
+            "[DECODED] Reason bits when a message or fault ends cruise control; switching off by the button "
+            + "leaves no bit. (items 287, 1158) (item 1158) Trace: blind_cruise_network_trace.txt (corrections "
+            + "item 1158).");
         count += labelComment(0x0001C32CL, "cruise_reason_set_refused",
             "[DECODED] Reason bit when a set request is refused. (item 287) Trace: "
             + "cruise_off_reasons_trace.txt (corrections item 287).");
@@ -8180,8 +8193,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [2140], [2148]: up to 2.5 when the motor saturates shut before the target. (item 246) "
             + "Trace: throttle_zero_trace.txt (corrections item 246).");
         count += labelComment(0x0001EACAL, "throttle_upper_stop_learn",
-            "[DECODED] Kept upper stop [2138]: moved by the measured position less 1.286, not under 97.9235. "
-            + "(item 429) Trace: undefined_numbers_sensors_trace.txt (corrections item 429).");
+            "[DECODED] Kept upper stop [2138]: measured position less 1.286, at most 7.6925 down a step, not "
+            + "under 97.9235, no upper limit; 105.616 is the default and the limit only when [212E] or [2130] "
+            + "comes. (items 429, 1158) (item 1158) Trace: blind_cruise_network_trace.txt (corrections item "
+            + "1158).");
         count += labelComment(0x0001EBE0L, "keyon_sample_init",
             "[DECODED] Init: if byte [366C] == 1 then words [2170] = [2172] = 0x00FF (any other value leaves "
             + "them as found); [62B0..62C4] = six copies of [6228]. Trace: tipin_gate_trace.txt (corrections "
@@ -8313,11 +8328,12 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [6310] := 0 once the plate has gone past 0x0C32E4. (item 338) Trace: "
             + "kept_positions_trace.txt (corrections item 338).");
         count += labelComment(0x0001F6E0L, "coolant_temp_update",
-            "[DECODED] coolant [6354], [6358], [6350] from [4144]; the value held at start. (item 440) Trace: "
-            + "names_for_traced_functions_trace.txt (corrections item 440).");
+            "[DECODED] coolant [6354], [6358], [6350] from [4144]; the values held at start; [217C] at "
+            + "key-off. (items 201, 440, 1158) (item 1158) Trace: blind_cruise_network_trace.txt (corrections "
+            + "item 1158).");
         count += labelComment(0x0001F7E0L, "coolant_at_stop_save",
-            "[DECODED] Coolant kept once as the engine stops or the key goes off. (item 338) Trace: "
-            + "kept_positions_trace.txt (corrections item 338).");
+            "[DECODED] Coolant [6350] kept as the engine stops, or on every pass of the key-off sequence. "
+            + "(items 338, 1158) (item 1158) Trace: blind_cruise_network_trace.txt (corrections item 1158).");
         count += labelComment(0x0001F870L, "coolant_cells_init_copy",
             "[DECODED] Init stub (0x047C40 at 047E12): [635C] = [6358] = [6354] = [6350] = [4144]; byte "
             + "[6363] = [65F6]. Trace: throttle_plate_trace.txt (corrections item 125).");
@@ -8328,8 +8344,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] r0 := 1 when a kept coolant value fails its check. (item 338) Trace: "
             + "kept_positions_trace.txt (corrections item 338).");
         count += labelComment(0x0001F97CL, "intake_air_cells",
-            "[DECODED] [6364] := [4128], or 20.0 C with a sensor fault; also a copy and lagged volts. (item "
-            + "340) Trace: sensor_filters_trace.txt (corrections item 340).");
+            "[DECODED] [6364] := [4128], or 20.0 C with a sensor fault; [6368] the same but only while "
+            + "cranking; two lagged voltages. (items 340, 1158) (item 1158) Trace: "
+            + "blind_cruise_network_trace.txt (corrections item 1158).");
         count += labelComment(0x0001FA16L, "intake_air_cells_start",
             "[DECODED] Start values of the same cells. (item 340) Trace: sensor_filters_trace.txt "
             + "(corrections item 340).");
@@ -21657,9 +21674,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: worked out in the writer. Written by 0x01E0FA, 0x01E360; used only there. (item "
             + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
         count += labelComment(0xFFFF2138L, "motor_target_upper_limit_record",
-            "[TRACED] guarded float record (kept RAM): upper limit of [8CE0]; default 105.616, never stored "
-            + "above it (0x01E77C 01E782, 0x01EACA 01EB4E). Trace: throttle_plate_trace.txt (corrections item "
-            + "125).");
+            "[TRACED] guarded float record (kept RAM): upper limit of [8CE0]; default 105.616; a learning "
+            + "step can store more. (item 1158) (item 1158) Trace: blind_cruise_network_trace.txt (corrections "
+            + "item 1158).");
         count += labelComment(0xFFFF2140L, "stuck_trim_start_kept_2140",
             "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01E74A, "
             + "0x01E786, 0x01E9F0; used by 0x01DC9E, 0x01E9F0. (item 448) Trace: cells_without_store_trace.txt "
@@ -21695,9 +21712,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2178L, "keyoff_rest_done",
             "[TRACED] Kept pair: done for this key-off. (item 338) Trace: kept_positions_trace.txt "
             + "(corrections item 338).");
-        count += labelComment(0xFFFF217CL, "coolant_at_wake",
-            "[TRACED] f32 kept: first coolant reading of this wake-up. (item 338) Trace: "
-            + "kept_positions_trace.txt (corrections item 338).");
+        count += labelComment(0xFFFF217CL, "coolant_at_last_key_off",
+            "[TRACED] f32 kept: coolant when the ignition was last switched off; after a reset of kept memory "
+            + "the first reading. (items 201, 1158) (item 1158) Trace: blind_cruise_network_trace.txt "
+            + "(corrections item 1158).");
         count += labelComment(0xFFFF2184L, "coolant_at_engine_stop",
             "[TRACED] f32 kept: coolant when the engine last stopped. (item 338) Trace: "
             + "kept_positions_trace.txt (corrections item 338).");
@@ -25878,10 +25896,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5BDCL, "ac_state_pass_count_out_5BDC",
             "[TRACED] u16: worked out in the writer. Written by 0x011EAA, 0x0127DA; read by 0x012890. (item "
             + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5BDEL, "ac_switch_on_time_count_5BDE",
-            "[TRACED] u8: steps up by 1. Written by 0x011EAA, 0x012432; read by 0x01200A. Trace "
-            + "ac_and_fans_trace.txt: \"CONTRACT   [5BDE]: passes since the switch came on. [bytes]\" (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5BDEL, "ac_near_stall_wait_5BDE",
+            "[TRACED] u8: 255 = no wait; 0 when rpm falls under 500 with the compressor on, then counts 64 ms "
+            + "passes; the compressor waits for 62. (item 1158) (item 1158) Trace: "
+            + "blind_cruise_network_trace.txt (corrections item 1158).");
         count += labelComment(0xFFFF5BDFL, "ac_brake_presses",
             "[TRACED] u8 brake presses at a stop; always 0 (speed limit 0 km/h). (item 420) Trace: "
             + "network_input_cells_trace.txt (corrections item 420).");
@@ -25898,9 +25916,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5BE3L, "ac_compressor_on",
             "[TRACED] byte: 1 = air-conditioning compressor allowed. Not a clutch or cruise state. (item 236) "
             + "Trace: ac_and_fans_trace.txt (corrections item 236).");
-        count += labelComment(0xFFFF5BE4L, "ac_pedal_edge",
-            "[TRACED] u8 1 for one pass when the pedal goes over its table: compressor off. (item 420) Trace: "
-            + "network_input_cells_trace.txt (corrections item 420).");
+        count += labelComment(0xFFFF5BE4L, "ac_pedal_over",
+            "[TRACED] u8 1 while the pedal is over its table; the reader 0x01229E makes the one-time cut from "
+            + "it. (items 420, 1158) (item 1158) Trace: blind_cruise_network_trace.txt (corrections item 1158).");
         count += labelComment(0xFFFF5BE5L, "ac_coolant_too_hot",
             "[TRACED] u8 1 = coolant over the A/C limit (112 C on, 111 C off) or coolant sensor code. (item "
             + "420) Trace: network_input_cells_trace.txt (corrections item 420).");
@@ -26035,8 +26053,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: worked out in the writer. Written by 0x012928; read by 0x0129E6. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
         count += labelComment(0xFFFF5C44L, "front_o2_usable",
-            "[TRACED] Byte: 0 = front sensor not used, lambda set to 1.0 (14.70). (item 248) Trace: "
-            + "logged_afr_1470_trace.txt (corrections item 248).");
+            "[TRACED] Byte: 0 = front sensor not used, lambda set to 1.0 (14.70): battery, cold, cranking or "
+            + "a front sensor code. (items 248, 1158) (item 1158) Trace: blind_cruise_network_trace.txt "
+            + "(corrections item 1158).");
         count += labelComment(0xFFFF5C45L, "front_o2_use_permit_work_5C45",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x012928; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");

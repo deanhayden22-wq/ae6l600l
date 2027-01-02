@@ -9657,7 +9657,7 @@ Named 4 functions and 4 cells (cluster `tumble_valve_position`). **Two parked re
 `disassembly/analysis/logged_afr_1470_trace.txt`; `scripts/trace/emu_logged_afr_1470.py` (5 checks PASS). Same in stock, 20.19c and 20.19e. Closes
 the open point of item 239.
 
-* Byte `[5C44]` = 0 (logged AFR forced to 14.70) needs battery under 9 V or over 16 V, coolant under −40 °C, or cranking.
+* Byte `[5C44]` = 0 (logged AFR forced to 14.70) needs battery under 9 V or over 16 V, coolant under −40 °C, cranking, or a front sensor code (`[9708]`, item 1158).
 * A cold sensor passes no current and also reads 14.70, with no flag in the log. Files start with 5 to 8 s of it mostly; 36 and 47 s at 43 °F.
 * **Rule for logs:** drop AFR from a start until the first value other than 14.70. The log's AFR step is about 0.115, so 14.70 later is ordinary.
 * The five stretches over 2 s at 14.70 while moving agree with the wideband column.
@@ -10906,7 +10906,7 @@ Trace: `disassembly/analysis/kept_positions_trace.txt`. Emulation: `scripts/trac
 * **Key-off:** 3.6 s after key-off the spring rest position of the plate goes into kept `[2158]`. Skipped with the key back on, a throttle fault, a failed spring test or an odd reading.
 * **Next start:** the closed position is moved by (rest at key-on − rest at key-off), at most 0.5 units.
 * **Battery disconnect:** closed position 10.384 and "not learned", rest 22; the closed stop is learned again as item 246 describes.
-* **Coolant:** `[217C]` is the first reading of this wake-up; `[2184]`, `[218C]` are the value when the engine stopped (−40 after a disconnect).
+* **Coolant:** `[217C]` is the value when the ignition was last switched off (items 201 and 1158; this item first said "first reading of this wake-up"); `[2184]`, `[218C]` are the value when the engine stopped (−40 after a disconnect).
 * **Only the car can tell:** how far the rest position really moves. Parked read of f32 `0xFFFF2150`, `0xFFFF2158`, `0xFFFF625C`.
 
 Named 28 functions and 11 cells (cluster `kept_positions`). No lever.
@@ -17031,3 +17031,15 @@ Trace: `disassembly/analysis/blind_rest_cams_trace.txt`. Checks: `scripts/trace/
 * **The cams' "direct correction"** (`0x063150`, `0x0631FC`, numbers `0x0D9F44`..`0x0D9F60`) is a kick of one or a few passes when the error jumps by over 12.5° at once. A cam that stays 4, 8 or 12° short gets nothing from it.
 * **For a lagging cam** look at the learned hold duty `0xFFFF9288`, its limits and the error table, not at these numbers.
 * **15 of 20** functions agree. Nothing in the tune moves.
+
+---
+
+## 1158. A logged AFR of exactly 14.70 while driving can be a stored front sensor code; 47 of 71 functions read blind agree — **ANSWERS plan row 960 too; CORRECTS items 248, 338 and 420; EMULATION; ANSWERS plan row 959; 2027-01-02; THREE BLIND READERS, DIFFERENCES RUN**
+
+Trace: `disassembly/analysis/blind_cruise_network_trace.txt`. Checks: `scripts/trace/blind_cruise_network.py`.
+
+* **AFR at exactly 14.70 while driving:** a front sensor code (`[9708]`) also clears `[5C44]`. Item 248 had left that out. Read the codes before trusting such a log.
+* **Air conditioning:** after rpm falls under 500 the compressor stays off for 4 s (`[5BDE]`).
+* **`[217C]`** is the coolant at the last key-off (corrects item 338, agrees with item 201).
+* **Kept upper throttle stop `[2138]`** can go above 105.616; **`[5BE4]`** is a level, not a pulse; the cruise main switch counts from the 4th pass.
+* **47 of 71** functions agree, 19 were thin. Nothing in the tune moves.

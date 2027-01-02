@@ -14,7 +14,8 @@ ANSWER
 ====================================================================================================================
 THE QUESTION (row 53): what sets and clears [5C44], and how does one recognise a row that is not a measurement?
 
-  1. [5C44] (0x012928, every 32 ms) = 1 when battery is 9 to 16 V, coolant is over -40 and the engine is not cranking [A1].  0 makes the logged
+  1. (Item 1158 adds: a front sensor code, [9708] = 1, clears it too, also while driving.)
+     [5C44] (0x012928, every 32 ms) = 1 when battery is 9 to 16 V, coolant is over -40 and the engine is not cranking [A1].  0 makes the logged
      value exactly 14.70 (lambda 1.0), and so does a stopped engine [A2].  Nothing else writes it as far as found.  So while driving it stays 1.
 
   2. THE CASE THAT MATTERS IS A COLD SENSOR.  A sensor that is not hot passes no current, and no current reads as 14.70.  There is no flag for it in

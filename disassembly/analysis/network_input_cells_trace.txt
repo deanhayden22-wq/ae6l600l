@@ -31,7 +31,7 @@ FUNCTIONS
 ====================================================================================================================
 
 ==== 0x012432 ====
-CONTRACT   [5BDE] counts 64 ms passes since the A/C switch came on.
+CONTRACT   [5BDE]: 255 with the A/C switch off; 0 at under 500 rpm with the compressor on, then counts 64 ms passes (item 1158).
 LISTING
 ; function 0x012432..0x012472  32 instructions  rom AE5L600L 20g rev 20.19c.bin
 012432: 4F22  sts.l pr,@-r15

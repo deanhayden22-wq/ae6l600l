@@ -22,7 +22,7 @@ THE QUESTION (row 144): what is kept in [2158]..[2194], and what happens after a
   BATTERY DISCONNECT [Z2, T1]: closed position goes back to 10.384 and "not learned"; rest positions to 22.  Item 246 says what follows: the closed
   stop is learned again at the next key-on or key-off.
 
-  COOLANT KEPT [T1, T2]: [217C] first reading of this wake-up; [2184] and [218C] the coolant when the engine stopped.  They feed the intake-heat estimate,
+  COOLANT KEPT [T1, T2]: [217C] the coolant when the ignition was last switched off (item 1158); [2184] and [218C] the coolant when the engine stopped.  They feed the intake-heat estimate,
   the rear O2 heater and the exhaust-temperature start value.  [2194] has no reader.  After a battery disconnect the last three are -40 until the first stop.
 
 LIMITS

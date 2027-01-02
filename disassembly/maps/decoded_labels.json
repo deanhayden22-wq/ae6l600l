@@ -15750,10 +15750,10 @@
    "address": "0xFFFF2138",
    "kind": "ram",
    "name": "motor_target_upper_limit_record",
-   "comment": "guarded float record (kept RAM): upper limit of [8CE0]; default 105.616, never stored above it (0x01E77C 01E782, 0x01EACA 01EB4E).",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
+   "comment": "guarded float record (kept RAM): upper limit of [8CE0]; default 105.616; a learning step can store more. (item 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "motor_target_upper_limit_record"
   },
   {
@@ -23242,20 +23242,20 @@
    "address": "0x01A96E",
    "kind": "function",
    "name": "hold_set_request",
-   "comment": "[6156] = rising edge of [5FCB] with [6155]==0, [6134] <= S < [6138], permit on; else reject byte [615D].",
-   "trace": "disassembly/analysis/hold_controller_permit_trace.txt",
-   "item": 145,
-   "cluster": "hold_controller_permit",
+   "comment": "[6156] = rising edge of [5FCB] with [6155]==0, [6134] <= S < [6138], permit on; reject byte [615D] when out of range, or in range with the main byte on but no permit. (item 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "hold_set_request"
   },
   {
    "address": "0x01AA7E",
    "kind": "function",
    "name": "hold_resume_request",
-   "comment": "[6157] = rising edge of [5FCC] with [6155]==0, S >= 32, set-point [20CC] non-zero, permit on; else reject [615E].",
-   "trace": "disassembly/analysis/hold_controller_permit_trace.txt",
-   "item": 145,
-   "cluster": "hold_controller_permit",
+   "comment": "[6157] = rising edge of [5FCC] with [6155]==0, S >= 32, set-point [20CC] non-zero, permit on; reject [615E] when those fail, or hold with the main byte on but no permit. (item 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "hold_resume_request"
   },
   {
@@ -24212,10 +24212,10 @@
    "address": "0x01871E",
    "kind": "function",
    "name": "cruise_switch_bits_4484",
-   "comment": "Bytes [5FC2] [5FC3] [5FD6] [5FD5] [5FD3] := bits 1, 3, 0, 2, 4 of u16 [4484]; [5FD2] := [5FD3] held 3 passes.",
-   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
-   "item": 153,
-   "cluster": "gear_byte_cruise_switches",
+   "comment": "Bytes [5FC2] [5FC3] [5FD6] [5FD5] [5FD3] := bits 1, 3, 0, 2, 4 of u16 [4484]; [5FD2] := [5FD3] from the 4th pass in a row. (item 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "cruise_switch_bits_4484"
   },
   {
@@ -28082,20 +28082,20 @@
    "address": "0x01200A",
    "kind": "function",
    "name": "ac_compressor_permission",
-   "comment": "[5BE3] := 1 with the A/C switch on and no pedal, rpm, coolant or start-up block. (item 236)",
-   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
-   "item": 236,
-   "cluster": "ac_and_fans",
+   "comment": "[5BE3] := 1 with the A/C switch on and no pedal, rpm, coolant or start-up block; waits 2 s after rpm last fell fast under 3000, and 4 s after a near-stall. (items 236, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "ac_compressor_permission"
   },
   {
    "address": "0x012198",
    "kind": "function",
    "name": "ac_pedal_cut_edge",
-   "comment": "[5BE4] := 1 for one pass when the pedal rises over table 0x0AA760 (30 % to 32 km/h, 75 % from 40) at 4 km/h or more. (item 236)",
-   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
-   "item": 236,
-   "cluster": "ac_and_fans",
+   "comment": "[5BE4] := 1 when the pedal rises over table 0x0AA760 (30 % to 32 km/h, 75 % from 40) at 4 km/h or more; stays 1 until 5 % under it or under 4 km/h. (items 236, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "ac_pedal_cut_edge"
   },
   {
@@ -29232,10 +29232,10 @@
    "address": "0x012928",
    "kind": "function",
    "name": "front_o2_use_permit",
-   "comment": "Every 32 ms: [5C44] := 1 at battery 9..16 V, coolant over -40, not cranking; else 0 (logged AFR then reads 14.70). (item 248)",
-   "trace": "disassembly/analysis/logged_afr_1470_trace.txt",
-   "item": 248,
-   "cluster": "logged_afr_1470",
+   "comment": "Every 32 ms: [5C44] := 1 at battery 9..16 V, coolant over -40, not cranking and no front sensor code ([9708] = 0); else 0 (logged AFR then reads 14.70). (items 248, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "front_o2_use_permit"
   },
   {
@@ -29262,10 +29262,10 @@
    "address": "0xFFFF5C44",
    "kind": "ram",
    "name": "front_o2_usable",
-   "comment": "Byte: 0 = front sensor not used, lambda set to 1.0 (14.70). (item 248)",
-   "trace": "disassembly/analysis/logged_afr_1470_trace.txt",
-   "item": 248,
-   "cluster": "logged_afr_1470",
+   "comment": "Byte: 0 = front sensor not used, lambda set to 1.0 (14.70): battery, cold, cranking or a front sensor code. (items 248, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "front_o2_usable"
   },
   {
@@ -30662,10 +30662,10 @@
    "address": "0x01628A",
    "kind": "function",
    "name": "torque_not_able_start_values",
-   "comment": "Start-up: [5DDF], [5DE0], [5DB4] := 1. (item 270)",
-   "trace": "disassembly/analysis/torque_not_able_trace.txt",
-   "item": 270,
-   "cluster": "torque_not_able",
+   "comment": "Start-up: [5DDF], [5DE0], [5DB4], [5DA4] := 1, and the start values of the \"not able\" flags [5D9E]..[5DA3]. (items 270, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "torque_not_able_start_values"
   },
   {
@@ -32052,20 +32052,20 @@
    "address": "0x01C13E",
    "kind": "function",
    "name": "cruise_reason_faults",
-   "comment": "Stores why cruise is refused: brake switch, lamp or throttle fault, speed jumps, stuck button, neutral switch. (item 393)",
-   "trace": "disassembly/analysis/engine_lamp_state_trace.txt",
-   "item": 393,
-   "cluster": "engine_lamp_state",
+   "comment": "Stores why cruise is refused, first match only: brake switch, lamp or throttle fault, speed jumps, stuck button, brake contacts, neutral switch. (items 393, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "cruise_reason_faults"
   },
   {
    "address": "0x01C2A0",
    "kind": "function",
    "name": "cruise_reason_switched_off",
-   "comment": "Reason bits when the main switch or a message ends cruise control. (item 287)",
-   "trace": "disassembly/analysis/cruise_off_reasons_trace.txt",
-   "item": 287,
-   "cluster": "cruise_off_reasons",
+   "comment": "Reason bits when a message or fault ends cruise control; switching off by the button leaves no bit. (items 287, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "cruise_reason_switched_off"
   },
   {
@@ -32382,10 +32382,10 @@
    "address": "0x0179C8",
    "kind": "function",
    "name": "rx514_byte7_debounce",
-   "comment": "[5EDB] -> [5EFE] after 10 equal passes (byte 0x0C21B8). (item 291)",
-   "trace": "disassembly/analysis/unit_messages_trace.txt",
-   "item": 291,
-   "cluster": "unit_messages",
+   "comment": "[5EDB] -> [5EFE] after 10 equal passes (byte 0x0C21B8); the first reading at once. (items 291, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "rx514_byte7_debounce"
   },
   {
@@ -32632,10 +32632,10 @@
    "address": "0x01BC4C",
    "kind": "function",
    "name": "cruise_unit_fault_61C4",
-   "comment": "[61C4] = 1 for a cruise fault: [5F47], [6068], or 125 passes with [5F95] = 0, [5EE3], [5EE2], [5E97] = 2 or [5F45]. (item 292)",
-   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
-   "item": 292,
-   "cluster": "cruise_unit_messages",
+   "comment": "[61C4] = 1 for a cruise fault, from 125 passes after ignition on: [5F47], [6068], or 125 passes with [5F95] = 0, [5EE3], [5EE2], [5E97] = 2 or [5F45]. (items 292, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "cruise_unit_fault_61C4"
   },
   {
@@ -41892,10 +41892,10 @@
    "address": "0x019460",
    "kind": "function",
    "name": "cruise_gain_climb",
-   "comment": "Climbing factor [6070], lagged, from table 0x0AACD0 on (speed change, error): 1.0 to 5.5; back to 1.0 when the speed recovers. (item 332)",
-   "trace": "disassembly/analysis/cruise_gain_trace.txt",
-   "item": 332,
-   "cluster": "cruise_gain",
+   "comment": "Climbing factor [6070], lagged, from table 0x0AACD0 on (speed change, error): 1.0 to 5.5, only with the set speed unchanged for 375 passes; else back to 1.0. (items 332, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "cruise_gain_climb"
   },
   {
@@ -42032,10 +42032,10 @@
    "address": "0x01ADDC",
    "kind": "function",
    "name": "cruise_hold_up",
-   "comment": "[6161] := resume button held 0.3 s or longer; on release [6162], [6163] or [6164]. (item 333)",
-   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
-   "item": 333,
-   "cluster": "cruise_set_speed",
+   "comment": "[6161] := resume button held 0.3 s or longer; [6162], [6163], [6164] on release and also at the top speed or when [5F46] changes. (items 333, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "cruise_hold_up"
   },
   {
@@ -42082,10 +42082,10 @@
    "address": "0x01BAB0",
    "kind": "function",
    "name": "cruise_lamps",
-   "comment": "[61B8] SET lamp, [61B9] CRUISE lamp for frame 0x411; the CRUISE lamp blinks 1 s on, 1 s off while the main switch is refused ([5FC7]). (item 333)",
-   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
-   "item": 333,
-   "cluster": "cruise_set_speed",
+   "comment": "[61B8] SET lamp, [61B9] CRUISE lamp for frame 0x411; the CRUISE lamp blinks 1 s on, 1 s off while the main switch is refused ([5FC7]); both on for the first 3 s of cranking. (items 333, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "cruise_lamps"
   },
   {
@@ -43362,10 +43362,10 @@
    "address": "0x01F7E0",
    "kind": "function",
    "name": "coolant_at_stop_save",
-   "comment": "Coolant kept once as the engine stops or the key goes off. (item 338)",
-   "trace": "disassembly/analysis/kept_positions_trace.txt",
-   "item": 338,
-   "cluster": "kept_positions",
+   "comment": "Coolant [6350] kept as the engine stops, or on every pass of the key-off sequence. (items 338, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "coolant_at_stop_save"
   },
   {
@@ -43441,12 +43441,12 @@
   {
    "address": "0xFFFF217C",
    "kind": "ram",
-   "name": "coolant_at_wake",
-   "comment": "f32 kept: first coolant reading of this wake-up. (item 338)",
-   "trace": "disassembly/analysis/kept_positions_trace.txt",
-   "item": 338,
-   "cluster": "kept_positions",
-   "decoded_name": "coolant_at_wake"
+   "name": "coolant_at_last_key_off",
+   "comment": "f32 kept: coolant when the ignition was last switched off; after a reset of kept memory the first reading. (items 201, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
+   "decoded_name": "coolant_at_last_key_off"
   },
   {
    "address": "0xFFFF2184",
@@ -44052,10 +44052,10 @@
    "address": "0x01F97C",
    "kind": "function",
    "name": "intake_air_cells",
-   "comment": "[6364] := [4128], or 20.0 C with a sensor fault; also a copy and lagged volts. (item 340)",
-   "trace": "disassembly/analysis/sensor_filters_trace.txt",
-   "item": 340,
-   "cluster": "sensor_filters",
+   "comment": "[6364] := [4128], or 20.0 C with a sensor fault; [6368] the same but only while cranking; two lagged voltages. (items 340, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "intake_air_cells"
   },
   {
@@ -55362,10 +55362,10 @@
    "address": "0x01856A",
    "kind": "function",
    "name": "gear_set_select_5FB8",
-   "comment": "[5FB8] from two frame 0x512 bits, held 63 passes. (item 392)",
-   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
-   "item": 392,
-   "cluster": "start_up_pieces_below_020000",
+   "comment": "[5FB8] from two frame 0x512 bits through an up / down count 65..191: 63 net passes from the start value. Both gear sets are equal. (items 392, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "gear_set_select_5FB8"
   },
   {
@@ -55512,10 +55512,10 @@
    "address": "0x013422",
    "kind": "function",
    "name": "tumble_motor_line_read",
-   "comment": "Every 24 calls: both drivers off for a moment, reads the two fault pins. (item 392)",
-   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
-   "item": 392,
-   "cluster": "start_up_pieces_below_020000",
+   "comment": "Every 24 calls: both drivers off for a moment, reads the two fault pins; a low pin also sets [5C75] / [5C76]. (items 392, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "tumble_motor_line_read"
   },
   {
@@ -63241,12 +63241,12 @@
   {
    "address": "0x012432",
    "kind": "function",
-   "name": "ac_switch_on_time",
-   "comment": "[5BDE] counts 64 ms passes since the A/C switch came on. (item 420)",
-   "trace": "disassembly/analysis/network_input_cells_trace.txt",
-   "item": 420,
-   "cluster": "network_input_cells",
-   "decoded_name": "ac_switch_on_time"
+   "name": "ac_near_stall_wait",
+   "comment": "[5BDE]: 255 with the A/C switch off; 0 at under 500 rpm with the compressor on; else +1 per 64 ms. (items 420, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
+   "decoded_name": "ac_near_stall_wait"
   },
   {
    "address": "0x012472",
@@ -63361,12 +63361,12 @@
   {
    "address": "0xFFFF5BE4",
    "kind": "ram",
-   "name": "ac_pedal_edge",
-   "comment": "u8 1 for one pass when the pedal goes over its table: compressor off. (item 420)",
-   "trace": "disassembly/analysis/network_input_cells_trace.txt",
-   "item": 420,
-   "cluster": "network_input_cells",
-   "decoded_name": "ac_pedal_edge"
+   "name": "ac_pedal_over",
+   "comment": "u8 1 while the pedal is over its table; the reader 0x01229E makes the one-time cut from it. (items 420, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
+   "decoded_name": "ac_pedal_over"
   },
   {
    "address": "0xFFFF5BE5",
@@ -66882,10 +66882,10 @@
    "address": "0x01EACA",
    "kind": "function",
    "name": "throttle_upper_stop_learn",
-   "comment": "Kept upper stop [2138]: moved by the measured position less 1.286, not under 97.9235. (item 429)",
-   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
-   "item": 429,
-   "cluster": "undefined_numbers_sensors",
+   "comment": "Kept upper stop [2138]: measured position less 1.286, at most 7.6925 down a step, not under 97.9235, no upper limit; 105.616 is the default and the limit only when [212E] or [2130] comes. (items 429, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "throttle_upper_stop_learn"
   },
   {
@@ -68732,10 +68732,10 @@
    "address": "0x010B2A",
    "kind": "function",
    "name": "trap_log_add_entry",
-   "comment": "Looks through the five kept fault log entries for the same code and counts it, or adds it. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
+   "comment": "Looks through the five kept fault log entries for the same code and counts it, or adds it; with five full a new code is only in [20A0] / [20A4], which always hold the latest. (items 431, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "trap_log_add_entry"
   },
   {
@@ -75612,10 +75612,10 @@
    "address": "0x01F6E0",
    "kind": "function",
    "name": "coolant_temp_update",
-   "comment": "coolant [6354], [6358], [6350] from [4144]; the value held at start. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
+   "comment": "coolant [6354], [6358], [6350] from [4144]; the values held at start; [217C] at key-off. (items 201, 440, 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
    "decoded_name": "coolant_temp_update"
   },
   {
@@ -78291,12 +78291,12 @@
   {
    "address": "0xFFFF5BDE",
    "kind": "ram",
-   "name": "ac_switch_on_time_count_5BDE",
-   "comment": "u8: steps up by 1. Written by 0x011EAA, 0x012432; read by 0x01200A. Trace ac_and_fans_trace.txt: \"CONTRACT   [5BDE]: passes since the switch came on. [bytes]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_switch_on_time_count_5BDE"
+   "name": "ac_near_stall_wait_5BDE",
+   "comment": "u8: 255 = no wait; 0 when rpm falls under 500 with the compressor on, then counts 64 ms passes; the compressor waits for 62. (item 1158) (item 1158)",
+   "trace": "disassembly/analysis/blind_cruise_network_trace.txt",
+   "item": 1158,
+   "cluster": "blind_cruise_network",
+   "decoded_name": "ac_near_stall_wait_5BDE"
   },
   {
    "address": "0xFFFF5BE0",
