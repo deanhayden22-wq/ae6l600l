@@ -8340,8 +8340,8 @@ are identical in stock, 20.19c and 20.19e.
   `0x00CFB0` from `0x00D0C0`, a port read not decoded here.
 * **Debounce:** set `[5FCB]` and resume `[5FCC]` = input held 3 passes, and only while `[5FD0]` (all buttons released
   for 3 passes, `0x018BD2`); cancel inputs `[5FCD]` `[5FCE]` `[5FD1]` = held 2, `[5FD7]` = `[5FD5]` held 3, `[5FD4]` =
-  byte `[65C0]` held 6; all only while `[5FF5]` and `[5FF6]`, which `0x0187F0` sets 38 passes after the latch `[6155]` /
-  the resume request `[6157]` last ended. Main: `[5FC9]` = `[5FC1]` held 6 (`0x0187B0`), and `0x0188A8` toggles `[5FCA]`
+  byte `[65C0]` held 6; all only while `[5FF5]` and `[5FF6]`, which `0x0187F0` sets 38 passes after the latch `[6155]`
+  ended / the resume request `[6157]` began (item 1166). Main: `[5FC9]` = `[5FC1]` held 6 (`0x0187B0`), and `0x0188A8` toggles `[5FCA]`
   on each rising edge.
 * Retired: "sensor_io_state_secondary" (`[5FC0]`), "io_peripheral_workspace" (`[5FC2]`), "gbr_io_5FC9" (`[5FC9]`),
   "atu_timer_period" (`[447C]`).
@@ -17115,3 +17115,15 @@ Trace: `disassembly/analysis/blind_small_sensor_area_trace.txt`. Checks: `script
 * **Grams since the start `0xFFFF63D4`** stand still while cranking and during fuel cuts.
 * **Wrong:** `0x021F90` averages as the key-off state ends, not at key-off; `0x02A428` marks every kind of reset, not the last; `0x025F76` copies the wheel speeds unsmoothed.
 * **65 of 77** functions agree, 9 were thin. Nothing in the tune moves.
+
+---
+
+## 1166. The small functions of air conditioning, network and cruise: 90 of 106 read blind agree; one flag to the dash was written down the wrong way round — **CORRECTS items 153, 339, 420 and 440 in part; EMULATION; ANSWERS plan row 967; 2027-01-02; FOUR BLIND READERS, SIX POINTS RUN**
+
+Trace: `disassembly/analysis/blind_small_air_network_cruise_trace.txt`. Checks: `scripts/trace/blind_small_air_network_cruise.py`.
+
+* **Wrong way round:** `0xFFFF5DD9` (frame 0x411) is 1 **below** the speed at which fuel comes back, not above.
+* **Flags, not counts:** `0xFFFF5DDD` = four or more injectors cut, `0xFFFF5DDE` = two or three. One cut injector shows in neither.
+* **Cruise:** after a resume request the buttons do nothing for 38 passes from its start, not its end.
+* **Air conditioning:** the 120 °C cut `0x01278C` can never come; the one at 112 °C is always first. A coolant sensor code keeps the compressor off.
+* **90 of 106** functions agree, 13 were thin. Nothing in the tune moves.

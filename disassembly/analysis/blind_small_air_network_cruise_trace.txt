@@ -1,0 +1,41 @@
+====================================================================================================================
+AIR CONDITIONING, NETWORK AND CRUISE READ BLIND, FUNCTIONS OF 30 TO 60 INSTRUCTIONS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 103 row 967, corrections item 1166)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 107 functions of 0x010000 to 0x01FFFF, read by four readers who had only the listing and the ROM numbers; then compared with label and trace.
+                 The readers had CLAUDE.md in view, which names a few of the cells; no label of these functions.  Points marked [Q..] were run here; the others were only read
+Builds on      : items 153, 236, 252, 270, 339, 392, 410, 420, 440
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 967): do the small functions of air conditioning, network and cruise do what their labels say?
+
+90 OF 106 AGREE.  Three had a wrong sentence, 13 were thin.  NO NUMBER IN THE TUNE MOVES.  0x011DCC has no label and stays without one.
+
+WRONG
+  0x015672  The flag [5DD9], sent in frame 0x411, is 1 while rpm is BELOW the speed at which fuel comes back, not above [Q1].  At idle it is 1, in a pull 0.
+            While the overrun cut is on the band is narrower: under [7C78] + 17.5 rpm.
+  0x015624  [5DDD] and [5DDE] are flags, not counts: 4 or more injectors cut, and 2 or 3 cut [Q3].  A single cut injector shows in neither.
+            launch_closure_trace.txt had this right; the label did not.
+  0x0187F0  The 38 passes in which cruise buttons do nothing run from the START of a resume request, not from its end [Q2].  For cruise itself they run from its end, as written.
+
+WORTH KNOWING
+  0x01278C  THE 120 C AIR CONDITIONING CUT CANNOT COME.  The 112 C cut (0x012232) runs just before it and blocks it [Q5].  The compressor goes off at 112 C coolant and back on under 111.
+  0x012232  With a coolant sensor code the compressor stays off at any temperature [Q5].
+  0x014DA8  The torque sent is 0 during a fuel cut only while the cut index [7D10] is 8; that is always so on this car [Q4].
+
+THIN, COMPLETED (read): 0x0108DA, 0x011EAA, 0x012F84, 0x0156F6, 0x016102, 0x016C1E, 0x0187B0, 0x01B6EC, 0x01D8F4, 0x01FA9C: see the labels.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_small_air_network_cruise.py)
+====================================================================================================================
+    Q1 PASS [5DD9] with [7C78] = 1800 and [7C6C] = 200, by overrun cut [7C9D] and rpm: {0: {900: 1, 1799: 1, 1810: 1, 1830: 1, 1999: 1, 2000: 0, 3000: 0}, 1: {900: 1, 1799: 1, 1810: 1, 1830: 0, 1999: 0, 2000: 0, 3000: 0}}
+    Q2 PASS passes until [5FF5] / [5FF6] are 1 again: {'[6155] on 20 passes, then off': 38, '[6155] goes on': 0, '[6157] goes on': 38, '[6157] on 20 passes, then off': 18}
+    Q3 PASS ([5DDD], [5DDE]) by cut mask [7D80]: {'0': (0, 0), '1': (0, 0), '11': (0, 1), '111': (0, 1), '1111': (1, 0), '1111111111111111': (1, 0)}
+    Q4 PASS [5DA8] of 120 by ([7D10], any cut [7C68]): {(8, 0): 120.0, (8, 1): 0.0, (4, 0): 60.0, (4, 1): 60.0, (2, 0): 30.0, (2, 1): 30.0}
+    Q5 PASS coolant 90 to 129.5 C and back in 0.5 C steps: [5BE5] on in 73 of 160 passes, [5BEA] in 0; with a coolant sensor code ([9705] = 1) at 80 and 125 C: [(1, 0), (1, 0)]
+    Q6 PASS [20AC] from 500 after two passes with the compressor on: {'key-off finished, ignition comes on': 0, 'key-off not finished, ignition comes on': 502}
+    ALL PASS 6

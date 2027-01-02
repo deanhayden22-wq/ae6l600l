@@ -3248,7 +3248,7 @@ LISTING
 ;   pool 0x015084: .long 0xFFFF5E98  RAM
 
 ==== 0x015624 ====
-CONTRACT   counts the cut channels of [7D80] into [5DDD] and [5DDE].
+CONTRACT   [5DDD] = 1 with 4 or more channels of [7D80] cut, [5DDE] = 1 with 2 or 3 (item 1166).
 LISTING
 ; function 0x015624..0x015672  39 instructions  rom AE5L600L 20g rev 20.19c.bin
 015624: 2FE6  mov.l r14,@-r15

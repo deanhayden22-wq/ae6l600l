@@ -401,6 +401,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00013D58L, "ssm_fuel_state_evaluator");
         n += drop(0x00014278L, "bit_test_nz");
         n += drop(0x00015400L, "dtc_readout_loop");
+        n += drop(0x00015624L, "cut_cylinders_count_send");
+        n += drop(0x00015672L, "msg_overrun_5DD9");
         n += drop(0x00016558L, "battery_voltage_state_eval");
         n += drop(0x00016708L, "gpio_fault_status_eval");
         n += drop(0x000182ECL, "call4_then_tail_branch");
@@ -1430,6 +1432,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF5BE4L, "ac_pedal_edge");
         n += drop(0xFFFF5BE4L, "gbr_io_5BE4");
         n += drop(0xFFFF5BE5L, "gbr_io_5BE5");
+        n += drop(0xFFFF5BEAL, "ac_hot_coolant_cut_out_5BEA");
         n += drop(0xFFFF5C10L, "gbr_io_5C10");
         n += drop(0xFFFF5C24L, "gbr_io_5C24");
         n += drop(0xFFFF5C3CL, "gbr_io_5C3C");
@@ -1454,6 +1457,9 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF5DB5L, "si_drive_mode");
         n += drop(0xFFFF5DBAL, "gbr_io_5DBA");
         n += drop(0xFFFF5DC0L, "gbr_io_5DC0");
+        n += drop(0xFFFF5DD9L, "msg_overrun_5DD9_out_5DD9");
+        n += drop(0xFFFF5DDDL, "cut_cylinders_count_send_out_5DDD");
+        n += drop(0xFFFF5DDEL, "cut_cylinders_count_send_out_5DDE");
         n += drop(0xFFFF5DECL, "gbr_io_5DEC");
         n += drop(0xFFFF5E40L, "sensor_data_misc");
         n += drop(0xFFFF5E58L, "gbr_io_5E58");
@@ -2424,7 +2430,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2360 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2366 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

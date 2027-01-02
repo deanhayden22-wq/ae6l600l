@@ -48,7 +48,7 @@ it ([680C]..[6824]), and where the hold controller's set / resume / cancel bytes
         cancel   [5FCD] = [5FC4] held 2, [5FCE] = [5FC5] held 2, [5FD1] = [5FC6] held 2 (0x0C21CA..CE),
                  [5FD7] = [5FD5] held 3 (with [5FD0]), [5FD4] = byte [65C0] held 6 (0x0C21D0).
         All of them register only while [5FF5] and [5FF6] are 1: 0x0187F0 sets each after 38 passes (0x0C21C6 /
-        0x0C21C8) since the latch [6155] or the resume request [6157] last ended -- a re-arm delay.
+        0x0C21C8) since the latch [6155] ended or the resume request [6157] began (item 1166) -- a re-arm delay.
   4. WHAT ONLY THE CAR CAN SETTLE: which switch drives each bit (the physical cruise stalk, brake and clutch are the
      natural reading of main / set / resume and of the three cancel inputs, and [65C0] is a cancel input here as it is
      an edge input of the cruise-map decision of item 151 -- all inferred).  Log u16 0xFFFF4484, u16 0xFFFF447C and
@@ -574,7 +574,7 @@ LISTING
 
 ==== 0x0187F0..0x018860 (56): the re-arm delays [5FF5] / [5FF6] ====
 CONTRACT
-  [5FF5] = 38 passes (0x0C21C6) since the latch [6155] last fell; [5FF6] the same for [6157].  ANSWER 3.  Not emulated.
+  [5FF5] = 38 passes (0x0C21C6) since the latch [6155] last fell; [5FF6] the same since [6157] last ROSE (item 1166).  ANSWER 3.
 LISTING
 ; function 0x0187F0..0x018860  56 instructions  rom AE5L600L 20g rev 20.19c.bin
 ; GBR is set once in this function: 0xFFFF5FDC

@@ -3560,10 +3560,10 @@
    "address": "0x0108DA",
    "kind": "function",
    "name": "boot_wdt_arm",
-   "comment": "Inside a 0xE0 section: delay(300), 0x011880, byte 0xFFFF0008:=r4; r4==0 -> 0x010C52(4); 0x010878(300.0).",
-   "trace": "disassembly/analysis/poweron_state_trace.txt",
-   "item": 114,
-   "cluster": "poweron_state",
+   "comment": "Inside a 0xE0 section: delay(300), 0x011880, byte 0xFFFF0008 := r4. r4 = 2: nothing more. r4 = 1: 0x010C52(3), others 0x010C52(4); then 0x010878(300.0) for all but 2. (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
    "decoded_name": "boot_wdt_arm"
   },
   {
@@ -24232,20 +24232,20 @@
    "address": "0x0187B0",
    "kind": "function",
    "name": "cruise_main_debounce",
-   "comment": "[5FC9] := [5FC1] held 6 passes (0x0C21C4); counter u16 [5FDA].",
-   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
-   "item": 153,
-   "cluster": "gear_byte_cruise_switches",
+   "comment": "[5FC9] := [5FC1] held 6 passes in a row (0x0C21C4); counter u16 [5FDA]. Also sets [5FC8], which it never clears. (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
    "decoded_name": "cruise_main_debounce"
   },
   {
    "address": "0x0187F0",
    "kind": "function",
    "name": "cruise_rearm_delays",
-   "comment": "[5FF5] / [5FF6] := 38 passes (0x0C21C6 / C8) since latch [6155] / resume request [6157] last ended.",
-   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
-   "item": 153,
-   "cluster": "gear_byte_cruise_switches",
+   "comment": "[5FF5] := 1 from 38 passes (0x0C21C6) after latch [6155] goes OFF; [5FF6] := 1 from 38 passes (0x0C21C8) after resume request [6157] comes ON. (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
    "decoded_name": "cruise_rearm_delays"
   },
   {
@@ -24402,20 +24402,20 @@
    "address": "0xFFFF5FF5",
    "kind": "ram",
    "name": "cruise_rearm_latch",
-   "comment": "1 once 38 passes have passed since the hold latch [6155] was last set (0x0187F0).",
-   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
-   "item": 153,
-   "cluster": "gear_byte_cruise_switches",
+   "comment": "1 once 38 passes have passed since the hold latch [6155] went off (0x0187F0). (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
    "decoded_name": "cruise_rearm_latch"
   },
   {
    "address": "0xFFFF5FF6",
    "kind": "ram",
    "name": "cruise_rearm_resume",
-   "comment": "1 once 38 passes have passed since the resume request [6157] was last set (0x0187F0).",
-   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
-   "item": 153,
-   "cluster": "gear_byte_cruise_switches",
+   "comment": "1 once 38 passes have passed since the resume request [6157] came on, whether or not it is still on (0x0187F0). (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
    "decoded_name": "cruise_rearm_resume"
   },
   {
@@ -28102,10 +28102,10 @@
    "address": "0x012232",
    "kind": "function",
    "name": "ac_coolant_block",
-   "comment": "[5BE5] := 1 at 112 C or more, 0 under 111. (item 236)",
-   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
-   "item": 236,
-   "cluster": "ac_and_fans",
+   "comment": "[5BE5] := 1 at coolant 112 C or more, 0 under 111, held between; always 1 with a coolant sensor code ([9705]). (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
    "decoded_name": "ac_coolant_block"
   },
   {
@@ -29512,10 +29512,10 @@
    "address": "0x012F84",
    "kind": "function",
    "name": "front_o2_dry_grams_wanted",
-   "comment": "[5C3C] := min(table(coolant, start air) + kept [20B0], table(start air)): grams of air before heating. (item 252)",
-   "trace": "disassembly/analysis/front_sensor_heater_trace.txt",
-   "item": 252,
-   "cluster": "front_sensor_heater",
+   "comment": "[5C3C] := min(table 0x0AA834(start coolant, start air) + kept [20B0], table 0x0AA80C(start air)), grams of air before heating: 0 from 20 C start air up. 1625 with a coolant or air sensor code. (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
    "decoded_name": "front_o2_dry_grams_wanted"
   },
   {
@@ -29852,10 +29852,10 @@
    "address": "0x01FA9C",
    "kind": "function",
    "name": "fuel_level_litres",
-   "comment": "[6374] := fuel level in litres from resistance [5EC0] through table 0x0AF450. (item 257)",
-   "trace": "disassembly/analysis/fuel_level_trace.txt",
-   "item": 257,
-   "cluster": "fuel_level",
+   "comment": "[6374] := fuel level in litres from resistance [5EC0] through table 0x0AF450, smoothed 1/32 per pass from 0, so it reads near full (65) just after a start. (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
    "decoded_name": "fuel_level_litres"
   },
   {
@@ -30632,10 +30632,10 @@
    "address": "0x014DA8",
    "kind": "function",
    "name": "own_torque_total",
-   "comment": "[5D98] := [5D50] + friction [5D90]; [5DA8] := the same x cut index / 8, 0 while any fuel cut is on. (item 270)",
-   "trace": "disassembly/analysis/torque_not_able_trace.txt",
-   "item": 270,
-   "cluster": "torque_not_able",
+   "comment": "[5D98] := [5D50] + friction [5D90]. [5DA8] := [5D98] x [7D10] / 8, but 0 when [7D10] = 8 (always so here) and any fuel cut is on. (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
    "decoded_name": "own_torque_total"
   },
   {
@@ -42042,10 +42042,10 @@
    "address": "0x01B6EC",
    "kind": "function",
    "name": "cruise_button_time",
-   "comment": "[614C] / [614E]: passes the set / resume button has been down, 0 when released. (item 333)",
-   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
-   "item": 333,
-   "cluster": "cruise_set_speed",
+   "comment": "[614C] / [614E]: passes the set / resume button has been down, 0 when released or while the permit [6165] is 0. (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
    "decoded_name": "cruise_button_time"
   },
   {
@@ -43032,10 +43032,10 @@
    "address": "0x01D8F4",
    "kind": "function",
    "name": "throttle_main_choose",
-   "comment": "Main throttle reading: the fine one near closed, the coarse one further open. (item 337)",
-   "trace": "disassembly/analysis/sensor_pass_trace.txt",
-   "item": 337,
-   "cluster": "sensor_pass",
+   "comment": "Main throttle reading: the fine one near closed; the coarse one further open or with the fault flag [9738]. (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
    "decoded_name": "throttle_main_choose"
   },
   {
@@ -43542,10 +43542,10 @@
    "address": "0x0156F6",
    "kind": "function",
    "name": "shift_hint_time",
-   "comment": "Passes the hint has been on. (item 339)",
-   "trace": "disassembly/analysis/dash_messages_trace.txt",
-   "item": 339,
-   "cluster": "dash_messages",
+   "comment": "[5DC0]: passes the hint ([5DD1] = 2) has been on; 65535 while it is off. (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
    "decoded_name": "shift_hint_time"
   },
   {
@@ -43621,12 +43621,12 @@
   {
    "address": "0x015672",
    "kind": "function",
-   "name": "msg_overrun_5DD9",
-   "comment": "[5DD9]: engine speed above the fuel-cut resume range (sent in 0x411). (item 339)",
-   "trace": "disassembly/analysis/dash_messages_trace.txt",
-   "item": 339,
-   "cluster": "dash_messages",
-   "decoded_name": "msg_overrun_5DD9"
+   "name": "msg_below_cut_resume_5DD9",
+   "comment": "[5DD9], sent in frame 0x411: 1 while rpm is BELOW resume speed [7C78] + [7C6C]; while the overrun cut [7C9D] is on, only below [7C78] + table 0x0AAA40 (17.5 rpm warm). (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
+   "decoded_name": "msg_below_cut_resume_5DD9"
   },
   {
    "address": "0x014E74",
@@ -55202,10 +55202,10 @@
    "address": "0x016C1E",
    "kind": "function",
    "name": "gearbox_messages_defaults",
-   "comment": "Default bytes: [5E94] = 0, [5E95] = 8, the rest 0. (item 392)",
-   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
-   "item": 392,
-   "cluster": "start_up_pieces_below_020000",
+   "comment": "Gearbox message defaults: [5E60] = 510.0, [5E95] = [5EA0] = 8, the rest 0. (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
    "decoded_name": "gearbox_messages_defaults"
   },
   {
@@ -55502,10 +55502,10 @@
    "address": "0x011EAA",
    "kind": "function",
    "name": "ac_start",
-   "comment": "Start-up of the air conditioning cells. (item 392)",
-   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
-   "item": 392,
-   "cluster": "start_up_pieces_below_020000",
+   "comment": "Start-up of the air conditioning cells: pedal limit [5BEC] := table 0x0AA760(speed), [5C02] := 1 if the pedal is over it, all pass counts to 65535 / 255 (full). (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
    "decoded_name": "ac_start"
   },
   {
@@ -63292,10 +63292,10 @@
    "address": "0x01278C",
    "kind": "function",
    "name": "ac_hot_coolant_cut",
-   "comment": "[5BEA] = 1 when [7A28] = 1, the coolant is over 120 C and [5BE5] is 0. (item 420)",
-   "trace": "disassembly/analysis/network_input_cells_trace.txt",
-   "item": 420,
-   "cluster": "network_input_cells",
+   "comment": "[5BEA] := 1 when [7A28] = 1, coolant 120 C or more and [5BE5] = 0. Never true in use: 0x012232, just before in the same list, has set [5BE5] from 112 C on. (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
    "decoded_name": "ac_hot_coolant_cut"
   },
   {
@@ -75451,12 +75451,12 @@
   {
    "address": "0x015624",
    "kind": "function",
-   "name": "cut_cylinders_count_send",
-   "comment": "counts the cut channels of [7D80] into [5DDD] and [5DDE]. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "cut_cylinders_count_send"
+   "name": "msg_cut_injectors_flags",
+   "comment": "From cut mask [7D80]: [5DDD] = 1 with 4 or more channels cut, [5DDE] = 1 with 2 or 3. Two flags, no count; one channel cut shows in neither. (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
+   "decoded_name": "msg_cut_injectors_flags"
   },
   {
    "address": "0x0156EE",
@@ -75492,10 +75492,10 @@
    "address": "0x016102",
    "kind": "function",
    "name": "msg_engine_ok_flag",
-   "comment": "1 only with no lamp, no fault and rpm under the limit constant 0x0CC504. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
+   "comment": "[5D85] := 1 only with no lamp, no fault, rpm under 0x0CC504 and no cruise torque request [6155]. (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
    "decoded_name": "msg_engine_ok_flag"
   },
   {
@@ -78341,12 +78341,12 @@
   {
    "address": "0xFFFF5BEA",
    "kind": "ram",
-   "name": "ac_hot_coolant_cut_out_5BEA",
-   "comment": "u8: worked out in the writer. Written by 0x01278C; read by 0x0127DA, 0x012890. Trace start_up_pieces_below_020000_trace.txt: \"CONTRACT   Passes since [5BE2] changed, while [5BEA] = 1.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_hot_coolant_cut_out_5BEA"
+   "name": "ac_hot_coolant_cut_dead",
+   "comment": "u8 always 0: the 112 C limit [5BE5] comes first. Written by 0x01278C; read by 0x0127DA, 0x012890. (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
+   "decoded_name": "ac_hot_coolant_cut_dead"
   },
   {
    "address": "0xFFFF5BEB",
@@ -80111,12 +80111,12 @@
   {
    "address": "0xFFFF5DD9",
    "kind": "ram",
-   "name": "msg_overrun_5DD9_out_5DD9",
-   "comment": "u8: worked out in the writer. Written by 0x015672; read by 0x01469A. Trace dash_messages_trace.txt: \"CONTRACT   [5DD9]: engine speed above the fuel-cut resume range (sent in 0x411).\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_overrun_5DD9_out_5DD9"
+   "name": "msg_below_cut_resume",
+   "comment": "u8 1 = rpm under the speed at which fuel comes back (not over it). Written by 0x015672, sent in frame 0x411, last byte, bit 2. (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
+   "decoded_name": "msg_below_cut_resume"
   },
   {
    "address": "0xFFFF5DDA",
@@ -80151,22 +80151,22 @@
   {
    "address": "0xFFFF5DDD",
    "kind": "ram",
-   "name": "cut_cylinders_count_send_out_5DDD",
-   "comment": "u8: worked out in the writer. Written by 0x015624; read by 0x01469A. Trace can_transmit_set_trace.txt: \"0  flags: b7 [5DDD]==1, b6 [5DDE]==1, b5 [5D7B]==1, b4 [5D7C]==1, b3 [5DE0]!=1 (inverted), b2 [5DB4]==1,\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cut_cylinders_count_send_out_5DDD"
+   "name": "msg_all_injectors_cut",
+   "comment": "u8 1 = 4 or more bits of cut mask [7D80] set. Frame 0x411 byte 0 bit 7. (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
+   "decoded_name": "msg_all_injectors_cut"
   },
   {
    "address": "0xFFFF5DDE",
    "kind": "ram",
-   "name": "cut_cylinders_count_send_out_5DDE",
-   "comment": "u8: worked out in the writer. Written by 0x015624; read by 0x01469A. Trace can_transmit_set_trace.txt: \"0  flags: b7 [5DDD]==1, b6 [5DDE]==1, b5 [5D7B]==1, b4 [5D7C]==1, b3 [5DE0]!=1 (inverted), b2 [5DB4]==1,\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cut_cylinders_count_send_out_5DDE"
+   "name": "msg_two_or_three_injectors_cut",
+   "comment": "u8 1 = 2 or 3 bits of cut mask [7D80] set; 0 again at 4. Frame 0x411 byte 0 bit 6. (item 1166)",
+   "trace": "disassembly/analysis/blind_small_air_network_cruise_trace.txt",
+   "item": 1166,
+   "cluster": "blind_small_air_network_cruise",
+   "decoded_name": "msg_two_or_three_injectors_cut"
   },
   {
    "address": "0xFFFF5DE2",
