@@ -16533,3 +16533,14 @@ Trace: `disassembly/analysis/newest_19g_every_situation_trace.txt`. Checks: `scr
 * **Fuel:** injector time about 1 to 3 % shorter at high airflow, from the airflow curve. The mixture asked for does not move, so the wideband at full pedal is the thing to watch on the first drive.
 * **Tip-in fuel** is the same in a real press, or slightly more. The "−1739" in the list comes from swapping tables on a running engine.
 * **Not shown here:** fans (item 1111), fuel after a cut (item 1110) and knock.
+
+---
+
+## 1121. A failed sensor does the same with the newest 20.19g as with 20.19f: same codes, same limp mode, same fuel cut — **CHECK OF AN EDIT; EMULATION; ANSWERS plan row 920; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/sensor_faults_newest_19g_trace.txt`. Checks: `scripts/trace/sensor_faults_newest_19g.py`.
+
+* **72 sensor faults, both files:** same codes, same order, same time to limp mode and fuel cut. The edits touch tables, not fault limits.
+* **Plate or pedal sensor:** injectors off at these rpm, plate at 7 % or about 17 %. **Pressure sensor:** spring boost only. **Knock sensor:** 10.3° less timing.
+* **Airflow sensor:** boost stays on while load is worked out from pressure. Item 646 stands: no boost with an airflow code.
+* **Not covered:** a sensor that reads a little wrong, and the 5 % more air the engine takes in at half pedal (item 998).
