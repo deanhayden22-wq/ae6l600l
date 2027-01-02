@@ -1029,6 +1029,14 @@ the journal on another model. About 3 hours.
 | 1273 | ✓ **Is an airflow edit for idle worth making?** — done 2027-01-02 (batch 103) | items 1263, 1268 to 1270 | item 1269: no: closed loop holds idle and the cause is not known |
 | 1274 | ✓ **Do the four lines still fit together at the end of the night?** — done 2027-01-02 (batch 103) | `scripts/check_lines.py`, `scripts/trace/names_that_clash.py` | item 1275: numbers, rows and files fit; only names clash |
 | 1275 | ✓ **Do the checks of batch 103 pass together, and do the pages agree?** — done 2027-01-02 (batch 103) | `scripts/trace/run_checks.py`, `docs/findings-for-the-tune.md` | item 1275: 7 scripts pass; lines for CLAUDE.md listed |
+| 1292 | **What in a log means stop and look, and can a script find it?** (batch 105) | limits of `docs/next-steps-with-the-car.md`, items 358, 545 | `scripts/alarms.py`: boost, knock, learning, lean, duty, heat |
+| 1293 | **How often did that happen in 2026?** (batch 105) | all logs of 20.15 to 20.19f | hits an hour by kind and tune group |
+| 1294 | **Does the one command show it first?** (batch 105) | `scripts/after_a_drive.py` | yes, above everything else |
+| 1295 | **Does each alarm fire when it should, and only then?** (batch 105) | a calm log made by rule, each one put in and just missed | six of six, none false |
+| 1296 | **Was the boost of 8-8 over its target?** (batch 105) | `docs/tune-state.md`, the target of 20.19c | over target or as asked |
+| 1297 | **Does the first-drive page name the alarms?** (batch 105) | `docs/first-drives-20.19g.md` | one line |
+| 1298 | **Do the four lines still fit together?** (batch 105) | `scripts/check_lines.py` | clashes, or none |
+| 1299 | **Do the checks of batch 105 pass together?** (batch 105) | `scripts/trace/run_checks.py` | one line that says what was run and passed |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
