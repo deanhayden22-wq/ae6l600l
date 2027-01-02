@@ -16569,3 +16569,15 @@ Trace: `disassembly/analysis/lines_joined_rehearsal_trace.txt`. Checks: `scripts
 * **16 plan rows** stood there twice, open in one line and done in another. The done one is kept.
 * **By hand:** six text lines it prints, and the label `0xFFFF6BD4` (name of tandem, comment of lane4).
 * **The newest 20.19g** is the one in `rom/` after the merge.
+
+---
+
+## 1120. In ten minutes of steady running nothing at the engine drifts: load, timing, mixture, fuel, throttle, boost and cam stay the same to the last digit — **EMULATION; ANSWERS plan row 919; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/ten_minutes_trace.txt`. Checks: `scripts/trace/ten_minutes.py`.
+
+* **Nothing drifts:** load, timing, mixture, fuel, throttle, boost and cam keep the same value from 60 s to 600 s, in cruise, at idle and at 4000 rpm full load.
+* **For logs:** a slow change at steady rpm and pedal comes from an input (coolant, intake air, airflow, outside pressure), from learned fuel or from knock. There is no hidden timer.
+* **Tumble valves** get a 0.1 s pulse toward closed about every 10 s of holding open (item 805). Fuel and timing do not see it.
+* **P0230, P0016 and P0018** in the trace come from the simple car model, which lacks those signals.
+* **Not covered:** knock, drifting sensors and learning, which had nothing to correct.
