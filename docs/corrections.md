@@ -15910,3 +15910,14 @@ Trace: `disassembly/analysis/network_frame_byte_cells_trace.txt`. Emulation: `sc
 - **Wheel speeds:** the four of frame 0x513 are 0.05625 km/h a step at floats `0xFFFF5F68`, `0xFFFF5F6C`, `0xFFFF5F70`, `0xFFFF5F74`. Logged together they show wheel spin. Which wheel is which is not known from the ROM.
 - **Byte order:** two-byte values come low byte first.
 - **Lever:** none.
+
+---
+
+## 845. 35 idle air, injection and timing cells (row 645)
+
+Trace: `disassembly/analysis/idle_air_injection_helper_cells_trace.txt`. Emulation: `scripts/trace/emu_idle_air_injection_helper_cells.py` (12 checks, all PASS).
+
+- **Cold idle:** the cell in use is float `0xFFFF87EC`, the value after the slow step is `0xFFFF87E8`. Going down it moves 0.01 a pass, going up at once. Log both beside coolant `0xFFFF6350` only if a cold idle is too high or dips.
+- **Coolant jump:** a cell ignores a new table value 0.5 or more above it, so a coolant sensor that suddenly reads colder does not raise the idle air. Observed in the emulator.
+- **Cylinder health:** bytes `0xFFFF7A98` to `0xFFFF7A9B` count rough firings by cylinder slot. They move only while the idle balance runs (item 225).
+- **Lever:** tables `0x0AE940`, `0x0AE954`, `0x0AEA80`, `0x0AE968`, `0x0AE9F4` (valves closed) and `0x0AE8C8`, `0x0AE8DC`, `0x0AEAA8`, `0x0AE8F0`, `0x0AE9B8` (open) set base idle air against coolant. Change a pair together. Nothing here says they need it.

@@ -124931,42 +124931,42 @@
   {
    "address": "0xFFFF7D88",
    "kind": "ram",
-   "name": "injection_durations_export_elem_7D88",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x03D648; used by 0x05D48E. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "injection_durations_export_elem_7D88"
+   "name": "injection_time_with_dead_time_slot_1",
+   "comment": "f32: Injector time with dead time, us, slot 1. The standard logger sends this one (id 0x021). (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "injection_time_with_dead_time_slot_1"
   },
   {
    "address": "0xFFFF7D98",
    "kind": "ram",
-   "name": "injection_durations_export_elem_7D98",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x03D648; used by 0x0243B6, 0x07CB30. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "injection_durations_export_elem_7D98"
+   "name": "injection_time_slot_1",
+   "comment": "f32: Injector time without dead time, us, slot 1. 0 = injector off. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "injection_time_slot_1"
   },
   {
    "address": "0xFFFF7D9C",
    "kind": "ram",
-   "name": "injection_durations_export_elem_7D9C",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x03D648; used by 0x07CB30. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "injection_durations_export_elem_7D9C"
+   "name": "injection_time_slot_2",
+   "comment": "f32: Injector time without dead time, us, slot 2. 0 = injector off. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "injection_time_slot_2"
   },
   {
    "address": "0xFFFF7DA0",
    "kind": "ram",
-   "name": "injection_durations_export_elem_7DA0",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x03D648; used by 0x07CB30. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "injection_durations_export_elem_7DA0"
+   "name": "injection_time_slot_3",
+   "comment": "f32: Injector time without dead time, us, slot 3. 0 = injector off. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "injection_time_slot_3"
   },
   {
    "address": "0xFFFF7E59",
@@ -125011,12 +125011,12 @@
   {
    "address": "0xFFFF7EE0",
    "kind": "ram",
-   "name": "ignition_timing_sum_and_clamp_in_7EE0",
-   "comment": "32 bit: no store was found; used by 0x03F368. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "ignition_timing_sum_and_clamp_in_7EE0"
+   "name": "timing_add_scan_tool_mode_2",
+   "comment": "f32: Degrees added to the timing only in scan tool timing mode 2. No writer found, so 0. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "timing_add_scan_tool_mode_2"
   },
   {
    "address": "0xFFFF7FEE",
@@ -125271,202 +125271,202 @@
   {
    "address": "0xFFFF87F8",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_87F8",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_87F8"
+   "name": "idle_air_manual_state_1_valves_closed",
+   "comment": "f32: Base idle air by coolant, manual car, idle state 1, tumble valves closed. Table 0x0AE940. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_manual_state_1_valves_closed"
   },
   {
    "address": "0xFFFF8800",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_8800",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8800"
+   "name": "idle_air_auto_state_1_valves_closed",
+   "comment": "f32: The same for an automatic, idle state 1, tumble valves closed. Table 0x0AE97C. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_auto_state_1_valves_closed"
   },
   {
    "address": "0xFFFF8804",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_8804",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8804"
+   "name": "idle_air_manual_state_2_valves_closed",
+   "comment": "f32: Base idle air by coolant, manual car, idle state 2, tumble valves closed. Table 0x0AE954. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_manual_state_2_valves_closed"
   },
   {
    "address": "0xFFFF8808",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_8808",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8808"
+   "name": "idle_air_auto_state_2_valves_closed",
+   "comment": "f32: The same for an automatic, idle state 2, tumble valves closed. Table 0x0AE990. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_auto_state_2_valves_closed"
   },
   {
    "address": "0xFFFF880C",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_880C",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_880C"
+   "name": "idle_air_manual_state_3_valves_closed",
+   "comment": "f32: Base idle air by coolant, manual car, idle state 3, tumble valves closed. Table 0x0AEA80. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_manual_state_3_valves_closed"
   },
   {
    "address": "0xFFFF8810",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_8810",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8810"
+   "name": "idle_air_auto_state_3_valves_closed",
+   "comment": "f32: The same for an automatic, idle state 3, tumble valves closed. Table 0x0AEA94. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_auto_state_3_valves_closed"
   },
   {
    "address": "0xFFFF8814",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_8814",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8814"
+   "name": "idle_air_manual_state_4_valves_closed",
+   "comment": "f32: Base idle air by coolant, manual car, idle state 4, tumble valves closed. Table 0x0AE968. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_manual_state_4_valves_closed"
   },
   {
    "address": "0xFFFF8818",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_8818",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8818"
+   "name": "idle_air_auto_state_4_valves_closed",
+   "comment": "f32: The same for an automatic, idle state 4, tumble valves closed. Table 0x0AEA6C. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_auto_state_4_valves_closed"
   },
   {
    "address": "0xFFFF881C",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_881C",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_881C"
+   "name": "idle_air_manual_state_8_valves_closed",
+   "comment": "f32: Base idle air by coolant, manual car, idle state 8, tumble valves closed. Table 0x0AE9F4. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_manual_state_8_valves_closed"
   },
   {
    "address": "0xFFFF8820",
    "kind": "ram",
-   "name": "base_idle_air_cells_seed_elem_8820",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x0500E8; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_cells_seed_elem_8820"
+   "name": "idle_air_auto_state_8_valves_closed",
+   "comment": "f32: The same for an automatic, idle state 8, tumble valves closed. Table 0x0AEA1C. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_auto_state_8_valves_closed"
   },
   {
    "address": "0xFFFF8848",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_8848",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8848"
+   "name": "idle_air_manual_state_1_valves_open",
+   "comment": "f32: Base idle air by coolant, manual car, idle state 1, tumble valves open. Table 0x0AE8C8. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_manual_state_1_valves_open"
   },
   {
    "address": "0xFFFF884C",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_884C",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_884C"
+   "name": "idle_air_auto_state_1_valves_open",
+   "comment": "f32: The same for an automatic, idle state 1, tumble valves open. Table 0x0AE904. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_auto_state_1_valves_open"
   },
   {
    "address": "0xFFFF8850",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_8850",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8850"
+   "name": "idle_air_manual_state_2_valves_open",
+   "comment": "f32: Base idle air by coolant, manual car, idle state 2, tumble valves open. Table 0x0AE8DC. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_manual_state_2_valves_open"
   },
   {
    "address": "0xFFFF8854",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_8854",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8854"
+   "name": "idle_air_auto_state_2_valves_open",
+   "comment": "f32: The same for an automatic, idle state 2, tumble valves open. Table 0x0AE918. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_auto_state_2_valves_open"
   },
   {
    "address": "0xFFFF8858",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_8858",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8858"
+   "name": "idle_air_manual_state_3_valves_open",
+   "comment": "f32: Base idle air by coolant, manual car, idle state 3, tumble valves open. Table 0x0AEAA8. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_manual_state_3_valves_open"
   },
   {
    "address": "0xFFFF885C",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_885C",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_885C"
+   "name": "idle_air_auto_state_3_valves_open",
+   "comment": "f32: The same for an automatic, idle state 3, tumble valves open. Table 0x0AEABC. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_auto_state_3_valves_open"
   },
   {
    "address": "0xFFFF8860",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_8860",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8860"
+   "name": "idle_air_manual_state_4_valves_open",
+   "comment": "f32: Base idle air by coolant, manual car, idle state 4, tumble valves open. Table 0x0AE8F0. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_manual_state_4_valves_open"
   },
   {
    "address": "0xFFFF8864",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_8864",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8864"
+   "name": "idle_air_auto_state_4_valves_open",
+   "comment": "f32: The same for an automatic, idle state 4, tumble valves open. Table 0x0AEA44. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_auto_state_4_valves_open"
   },
   {
    "address": "0xFFFF8868",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_8868",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8868"
+   "name": "idle_air_manual_state_8_valves_open",
+   "comment": "f32: Base idle air by coolant, manual car, idle state 8, tumble valves open. Table 0x0AE9B8. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_manual_state_8_valves_open"
   },
   {
    "address": "0xFFFF886C",
    "kind": "ram",
-   "name": "base_idle_air_by_coolant_87E8_elem_886C",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "base_idle_air_by_coolant_87E8_elem_886C"
+   "name": "idle_air_auto_state_8_valves_open",
+   "comment": "f32: The same for an automatic, idle state 8, tumble valves open. Table 0x0AE9E0. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "idle_air_auto_state_8_valves_open"
   },
   {
    "address": "0xFFFF8EE2",
@@ -126221,12 +126221,12 @@
   {
    "address": "0xFFFF6A53",
    "kind": "ram",
-   "name": "cap_6A04_from_afl_and_7D68_elem_6A53",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02782C; used by 0x027032. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cap_6A04_from_afl_and_7D68_elem_6A53"
+   "name": "purge_cap_bits",
+   "comment": "u8: Bit 7: 1 while [7D68] is above 0 (4e-6), 0 when it is 0. Then the rear trim factor [6A34] may act. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "purge_cap_bits"
   },
   {
    "address": "0xFFFF6ACA",
@@ -126731,12 +126731,12 @@
   {
    "address": "0xFFFF7913",
    "kind": "ram",
-   "name": "rear_o2_side_compare_elem_7913",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x0352DE; used by 0x0359A4, 0x05D948, 0x073164 and 1 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "rear_o2_side_compare_elem_7913"
+   "name": "rear_sensor_rich_side",
+   "comment": "u8: 1 = smoothed rear sensor volts [78B4] at or over the target [78B8] (rich side), 0 = 0.0048 V under it (lean side). (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "rear_sensor_rich_side"
   },
   {
    "address": "0xFFFF7951",
@@ -126761,22 +126761,22 @@
   {
    "address": "0xFFFF798A",
    "kind": "ram",
-   "name": "ctl7904_periodic_learn_gate_elem_798A",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x03580C; used by 0x0359A4. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "ctl7904_periodic_learn_gate_elem_798A"
+   "name": "rear_learn_closed_throttle_copy",
+   "comment": "u8: Copy of [6254] for the rear trim learning. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "rear_learn_closed_throttle_copy"
   },
   {
    "address": "0xFFFF798B",
    "kind": "ram",
-   "name": "ctl7904_periodic_learn_gate_elem_798B",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x03580C; used by 0x0358A0. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "ctl7904_periodic_learn_gate_elem_798B"
+   "name": "rear_learn_scan_tool_copy",
+   "comment": "u8: Copy of [8F24], the scan tool flag, for the rear trim learning. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "rear_learn_scan_tool_copy"
   },
   {
    "address": "0xFFFF79F3",
@@ -126871,62 +126871,62 @@
   {
    "address": "0xFFFF7A99",
    "kind": "ram",
-   "name": "per_cyl_addend_7A78_elem_7A99",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x037710; used by 0x03757A, 0x0375B8, 0x037710. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "per_cyl_addend_7A78_elem_7A99"
+   "name": "rough_firings_cyl_slot_1",
+   "comment": "u8: Rough firings of cylinder slot 1; 0 after three smooth ones in a row. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "rough_firings_cyl_slot_1"
   },
   {
    "address": "0xFFFF7A9A",
    "kind": "ram",
-   "name": "per_cyl_addend_7A78_elem_7A9A",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x037710; used by 0x03757A, 0x0375B8, 0x037710. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "per_cyl_addend_7A78_elem_7A9A"
+   "name": "rough_firings_cyl_slot_2",
+   "comment": "u8: Rough firings of cylinder slot 2; 0 after three smooth ones in a row. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "rough_firings_cyl_slot_2"
   },
   {
    "address": "0xFFFF7A9B",
    "kind": "ram",
-   "name": "per_cyl_addend_7A78_elem_7A9B",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x037710; used by 0x03757A, 0x0375B8, 0x037710. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "per_cyl_addend_7A78_elem_7A9B"
+   "name": "rough_firings_cyl_slot_3",
+   "comment": "u8: Rough firings of cylinder slot 3; 0 after three smooth ones in a row. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "rough_firings_cyl_slot_3"
   },
   {
    "address": "0xFFFF7A9D",
    "kind": "ram",
-   "name": "per_cyl_addend_7A78_elem_7A9D",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x037710; used by 0x03757A, 0x0375B8, 0x037710. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "per_cyl_addend_7A78_elem_7A9D"
+   "name": "smooth_firings_cyl_slot_1",
+   "comment": "u8: Smooth firings in a row of cylinder slot 1; 0 after a rough one. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "smooth_firings_cyl_slot_1"
   },
   {
    "address": "0xFFFF7A9E",
    "kind": "ram",
-   "name": "per_cyl_addend_7A78_elem_7A9E",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x037710; used by 0x03757A, 0x0375B8, 0x037710. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "per_cyl_addend_7A78_elem_7A9E"
+   "name": "smooth_firings_cyl_slot_2",
+   "comment": "u8: Smooth firings in a row of cylinder slot 2; 0 after a rough one. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "smooth_firings_cyl_slot_2"
   },
   {
    "address": "0xFFFF7A9F",
    "kind": "ram",
-   "name": "per_cyl_addend_7A78_elem_7A9F",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x037710; used by 0x03757A, 0x0375B8, 0x037710. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "per_cyl_addend_7A78_elem_7A9F"
+   "name": "smooth_firings_cyl_slot_3",
+   "comment": "u8: Smooth firings in a row of cylinder slot 3; 0 after a rough one. (item 845)",
+   "trace": "disassembly/analysis/idle_air_injection_helper_cells_trace.txt",
+   "item": 845,
+   "cluster": "idle_air_injection_helper_cells",
+   "decoded_name": "smooth_firings_cyl_slot_3"
   },
   {
    "address": "0xFFFF7AD4",

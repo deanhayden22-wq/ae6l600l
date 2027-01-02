@@ -3529,6 +3529,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF6A50L, "purge_permission_bit7_work_6A50");
         n += drop(0xFFFF6A51L, "purge_vacuum_flags_out_6A51");
         n += drop(0xFFFF6A52L, "purge_permission_bit7_out_6A52");
+        n += drop(0xFFFF6A53L, "cap_6A04_from_afl_and_7D68_elem_6A53");
         n += drop(0xFFFF6A54L, "drain_valve_pin_first_out_6A54");
         n += drop(0xFFFF6A55L, "drive_data_frame_6A54_work_6A55");
         n += drop(0xFFFF6A56L, "drain_valve_pin_first_work_6A56");
@@ -3951,6 +3952,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF7904L, "aggregator_fuel_output");
         n += drop(0xFFFF7904L, "ctl7904_out");
         n += drop(0xFFFF7904L, "fuel_corr_param_A");
+        n += drop(0xFFFF7913L, "rear_o2_side_compare_elem_7913");
         n += drop(0xFFFF794CL, "clol_phase1_arm_word");
         n += drop(0xFFFF7950L, "gbr_afc_7950");
         n += drop(0xFFFF7951L, "ctl7904_far_off_count_7948_out_7951");
@@ -3961,6 +3963,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF7968L, "ol_enrichment_blend");
         n += drop(0xFFFF7986L, "clol_phase1_counter");
         n += drop(0xFFFF7988L, "clol_pathA_workspace");
+        n += drop(0xFFFF798AL, "ctl7904_periodic_learn_gate_elem_798A");
+        n += drop(0xFFFF798BL, "ctl7904_periodic_learn_gate_elem_798B");
         n += drop(0xFFFF798CL, "ol_enrichment_accum");
         n += drop(0xFFFF798CL, "timing_state_var");
         n += drop(0xFFFF79A0L, "ol_blend_coeff");
@@ -4004,6 +4008,12 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF7A74L, "fuel_trim_af_ratio");
         n += drop(0xFFFF7A75L, "vapour_fuel_start_work_7A75");
         n += drop(0xFFFF7A78L, "gbr_afl_7A78");
+        n += drop(0xFFFF7A99L, "per_cyl_addend_7A78_elem_7A99");
+        n += drop(0xFFFF7A9AL, "per_cyl_addend_7A78_elem_7A9A");
+        n += drop(0xFFFF7A9BL, "per_cyl_addend_7A78_elem_7A9B");
+        n += drop(0xFFFF7A9DL, "per_cyl_addend_7A78_elem_7A9D");
+        n += drop(0xFFFF7A9EL, "per_cyl_addend_7A78_elem_7A9E");
+        n += drop(0xFFFF7A9FL, "per_cyl_addend_7A78_elem_7A9F");
         n += drop(0xFFFF7AA0L, "gbr_afl_7AA0");
         n += drop(0xFFFF7AB0L, "injector_trim_workspace");
         n += drop(0xFFFF7AB4L, "afl_multiplier_output");
@@ -4145,7 +4155,11 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF7D7CL, "step_7D68_and_store_work_7D7C");
         n += drop(0xFFFF7D7DL, "init_7D58_block_work_7D7D");
         n += drop(0xFFFF7D84L, "sched_active_duration_plus_734C");
+        n += drop(0xFFFF7D88L, "injection_durations_export_elem_7D88");
         n += drop(0xFFFF7D94L, "sched_active_duration_export");
+        n += drop(0xFFFF7D98L, "injection_durations_export_elem_7D98");
+        n += drop(0xFFFF7D9CL, "injection_durations_export_elem_7D9C");
+        n += drop(0xFFFF7DA0L, "injection_durations_export_elem_7DA0");
         n += drop(0xFFFF7E4CL, "transient_accum_ptr");
         n += drop(0xFFFF7E58L, "at_03E2BC_out_7E58");
         n += drop(0xFFFF7E59L, "at_03E352_out_7E59");
@@ -4172,6 +4186,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF7EC0L, "base_advance_state");
         n += drop(0xFFFF7EC8L, "timing_subtrahend");
         n += drop(0xFFFF7ED4L, "gbr_tim_7ED4");
+        n += drop(0xFFFF7EE0L, "ignition_timing_sum_and_clamp_in_7EE0");
         n += drop(0xFFFF7EE9L, "press_timing_cap_trigger_dead_out_7EE9");
         n += drop(0xFFFF7EEAL, "press_timing_cap_trigger_dead_out_7EEA");
         n += drop(0xFFFF7EECL, "gbr_tim_7EEC");
@@ -4594,6 +4609,26 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF87ECL, "gbr_ign_87EC");
         n += drop(0xFFFF87F0L, "at_050222_work_87F0");
         n += drop(0xFFFF87F4L, "at_050222_work_87F4");
+        n += drop(0xFFFF87F8L, "base_idle_air_by_coolant_87E8_elem_87F8");
+        n += drop(0xFFFF8800L, "base_idle_air_by_coolant_87E8_elem_8800");
+        n += drop(0xFFFF8804L, "base_idle_air_by_coolant_87E8_elem_8804");
+        n += drop(0xFFFF8808L, "base_idle_air_by_coolant_87E8_elem_8808");
+        n += drop(0xFFFF880CL, "base_idle_air_by_coolant_87E8_elem_880C");
+        n += drop(0xFFFF8810L, "base_idle_air_by_coolant_87E8_elem_8810");
+        n += drop(0xFFFF8814L, "base_idle_air_by_coolant_87E8_elem_8814");
+        n += drop(0xFFFF8818L, "base_idle_air_by_coolant_87E8_elem_8818");
+        n += drop(0xFFFF881CL, "base_idle_air_by_coolant_87E8_elem_881C");
+        n += drop(0xFFFF8820L, "base_idle_air_cells_seed_elem_8820");
+        n += drop(0xFFFF8848L, "base_idle_air_by_coolant_87E8_elem_8848");
+        n += drop(0xFFFF884CL, "base_idle_air_by_coolant_87E8_elem_884C");
+        n += drop(0xFFFF8850L, "base_idle_air_by_coolant_87E8_elem_8850");
+        n += drop(0xFFFF8854L, "base_idle_air_by_coolant_87E8_elem_8854");
+        n += drop(0xFFFF8858L, "base_idle_air_by_coolant_87E8_elem_8858");
+        n += drop(0xFFFF885CL, "base_idle_air_by_coolant_87E8_elem_885C");
+        n += drop(0xFFFF8860L, "base_idle_air_by_coolant_87E8_elem_8860");
+        n += drop(0xFFFF8864L, "base_idle_air_by_coolant_87E8_elem_8864");
+        n += drop(0xFFFF8868L, "base_idle_air_by_coolant_87E8_elem_8868");
+        n += drop(0xFFFF886CL, "base_idle_air_by_coolant_87E8_elem_886C");
         n += drop(0xFFFF88E8L, "neutral_switch_copy_88E8");
         n += drop(0xFFFF88E9L, "idle_target_state_copy_88E9");
         n += drop(0xFFFF88ECL, "gbr_ign_88EC");
@@ -7239,7 +7274,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 7175 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 7210 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

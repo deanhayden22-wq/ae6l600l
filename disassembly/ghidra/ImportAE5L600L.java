@@ -30484,9 +30484,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Bit 7: closed loop, or lost for 7 passes or less. Bit 5: intake air -40 C or more. "
             + "Bit 3: always. Bit 2: under 11000 rpm. Written by 0x0268AE, 0x026FA8, 0x02760C and 1 more. (item "
             + "808) Trace: fault_memory_cells_trace.txt (corrections item 808).");
-        count += labelComment(0xFFFF6A53L, "cap_6A04_from_afl_and_7D68_elem_6A53",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x02782C; used "
-            + "by 0x027032. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF6A53L, "purge_cap_bits",
+            "[TRACED] u8: Bit 7: 1 while [7D68] is above 0 (4e-6), 0 when it is 0. Then the rear trim factor "
+            + "[6A34] may act. (item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item "
+            + "845).");
         count += labelComment(0xFFFF6A54L, "tank_vent_valve_output",
             "[TRACED] u8: 1 = vent valve of the fuel tank driven: a leak test asks for it, or a scan tool "
             + "test pulses it. Pin 0xFFFFF74E bit 15. Written by 0x027918, 0x02796C. (item 808) Trace: "
@@ -32425,10 +32426,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: written every pass by 0x034FDA through 0x063A88+108 (0x035106 := 1, 0x0351DE := 0): "
             + "the [7904] rear-O2 controller enable; latches [786B]. (item 158) Trace: lean_step_7912_trace.txt "
             + "(corrections item 158).");
-        count += labelComment(0xFFFF7913L, "rear_o2_side_compare_elem_7913",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x0352DE; used "
-            + "by 0x0359A4, 0x05D948, 0x073164 and 1 more. (item 449) Trace: small_open_questions_trace.txt "
-            + "(corrections item 449).");
+        count += labelComment(0xFFFF7913L, "rear_sensor_rich_side",
+            "[TRACED] u8: 1 = smoothed rear sensor volts [78B4] at or over the target [78B8] (rich side), 0 = "
+            + "0.0048 V under it (lean side). (item 845) Trace: idle_air_injection_helper_cells_trace.txt "
+            + "(corrections item 845).");
         count += labelComment(0xFFFF7914L, "rear_trim_gate_rpm",
             "[TRACED] f32 copy of [6624]. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections "
             + "item 439).");
@@ -32526,12 +32527,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7988L, "ctl7904_allowed_count",
             "[TRACED] u16 passes with [7950] = 1. (item 409) Trace: names_open_loop_trace.txt (corrections "
             + "item 409).");
-        count += labelComment(0xFFFF798AL, "ctl7904_periodic_learn_gate_elem_798A",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x03580C; used "
-            + "by 0x0359A4. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF798BL, "ctl7904_periodic_learn_gate_elem_798B",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x03580C; used "
-            + "by 0x0358A0. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF798AL, "rear_learn_closed_throttle_copy",
+            "[TRACED] u8: Copy of [6254] for the rear trim learning. (item 845) Trace: "
+            + "idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF798BL, "rear_learn_scan_tool_copy",
+            "[TRACED] u8: Copy of [8F24], the scan tool flag, for the rear trim learning. (item 845) Trace: "
+            + "idle_air_injection_helper_cells_trace.txt (corrections item 845).");
         count += labelComment(0xFFFF798CL, "ol_enrichment",
             "[TRACED] open-loop enrichment; OL side of FFB sum 0x02FFE0 is min([798C]+[7A20],0.52); "
             + "written only by 0x03606C (ramp/direct) and reset 0x03602A Trace: ol_enrichment_trace.txt "
@@ -32807,33 +32808,27 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7A98L, "per_cyl_rough_count",
             "[TRACED] u8 x 4: rough firings per slot. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
-        count += labelComment(0xFFFF7A99L, "per_cyl_addend_7A78_elem_7A99",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x037710; used "
-            + "by 0x03757A, 0x0375B8, 0x037710. (item 449) Trace: small_open_questions_trace.txt (corrections "
-            + "item 449).");
-        count += labelComment(0xFFFF7A9AL, "per_cyl_addend_7A78_elem_7A9A",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x037710; used "
-            + "by 0x03757A, 0x0375B8, 0x037710. (item 449) Trace: small_open_questions_trace.txt (corrections "
-            + "item 449).");
-        count += labelComment(0xFFFF7A9BL, "per_cyl_addend_7A78_elem_7A9B",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x037710; used "
-            + "by 0x03757A, 0x0375B8, 0x037710. (item 449) Trace: small_open_questions_trace.txt (corrections "
-            + "item 449).");
+        count += labelComment(0xFFFF7A99L, "rough_firings_cyl_slot_1",
+            "[TRACED] u8: Rough firings of cylinder slot 1; 0 after three smooth ones in a row. (item 845) "
+            + "Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF7A9AL, "rough_firings_cyl_slot_2",
+            "[TRACED] u8: Rough firings of cylinder slot 2; 0 after three smooth ones in a row. (item 845) "
+            + "Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF7A9BL, "rough_firings_cyl_slot_3",
+            "[TRACED] u8: Rough firings of cylinder slot 3; 0 after three smooth ones in a row. (item 845) "
+            + "Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
         count += labelComment(0xFFFF7A9CL, "per_cyl_smooth_count",
             "[TRACED] u8 x 4: smooth firings per slot. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
-        count += labelComment(0xFFFF7A9DL, "per_cyl_addend_7A78_elem_7A9D",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x037710; used "
-            + "by 0x03757A, 0x0375B8, 0x037710. (item 449) Trace: small_open_questions_trace.txt (corrections "
-            + "item 449).");
-        count += labelComment(0xFFFF7A9EL, "per_cyl_addend_7A78_elem_7A9E",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x037710; used "
-            + "by 0x03757A, 0x0375B8, 0x037710. (item 449) Trace: small_open_questions_trace.txt (corrections "
-            + "item 449).");
-        count += labelComment(0xFFFF7A9FL, "per_cyl_addend_7A78_elem_7A9F",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x037710; used "
-            + "by 0x03757A, 0x0375B8, 0x037710. (item 449) Trace: small_open_questions_trace.txt (corrections "
-            + "item 449).");
+        count += labelComment(0xFFFF7A9DL, "smooth_firings_cyl_slot_1",
+            "[TRACED] u8: Smooth firings in a row of cylinder slot 1; 0 after a rough one. (item 845) Trace: "
+            + "idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF7A9EL, "smooth_firings_cyl_slot_2",
+            "[TRACED] u8: Smooth firings in a row of cylinder slot 2; 0 after a rough one. (item 845) Trace: "
+            + "idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF7A9FL, "smooth_firings_cyl_slot_3",
+            "[TRACED] u8: Smooth firings in a row of cylinder slot 3; 0 after a rough one. (item 845) Trace: "
+            + "idle_air_injection_helper_cells_trace.txt (corrections item 845).");
         count += labelComment(0xFFFF7AA0L, "per_cyl_counter_gate_7AA0",
             "[TRACED] u8, set by 0x037604 from eleven tests; zeroed by 0x03757E. Trace: ffb_cl_side_trace.txt "
             + "(corrections item 114).");
@@ -33762,22 +33757,21 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7D84L, "injection_time_with_dead_time",
             "[TRACED] 4 x f32 injector time with dead time, us. (item 416) Trace: "
             + "injector_swap_sweep_trace.txt (corrections item 416).");
-        count += labelComment(0xFFFF7D88L, "injection_durations_export_elem_7D88",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x03D648; "
-            + "used by 0x05D48E. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF7D88L, "injection_time_with_dead_time_slot_1",
+            "[TRACED] f32: Injector time with dead time, us, slot 1. The standard logger sends this one (id "
+            + "0x021). (item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
         count += labelComment(0xFFFF7D94L, "injection_time",
             "[TRACED] 4 x f32 injector time without dead time, us. (item 416) Trace: "
             + "injector_swap_sweep_trace.txt (corrections item 416).");
-        count += labelComment(0xFFFF7D98L, "injection_durations_export_elem_7D98",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x03D648; "
-            + "used by 0x0243B6, 0x07CB30. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF7D9CL, "injection_durations_export_elem_7D9C",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x03D648; "
-            + "used by 0x07CB30. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF7DA0L, "injection_durations_export_elem_7DA0",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x03D648; "
-            + "used by 0x07CB30. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF7D98L, "injection_time_slot_1",
+            "[TRACED] f32: Injector time without dead time, us, slot 1. 0 = injector off. (item 845) Trace: "
+            + "idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF7D9CL, "injection_time_slot_2",
+            "[UNVERIFIED] f32: Injector time without dead time, us, slot 2. 0 = injector off. (item 845) Trace: "
+            + "idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF7DA0L, "injection_time_slot_3",
+            "[TRACED] f32: Injector time without dead time, us, slot 3. 0 = injector off. (item 845) Trace: "
+            + "idle_air_injection_helper_cells_trace.txt (corrections item 845).");
         count += labelComment(0xFFFF7DA4L, "sched_duration_scale_1p0",
             "[TRACED] Constant 1.0 written by 0x03D68C every task-5 pass before 0x03D856. Trace: "
             + "fns_03D856_02EB02_trace.txt (corrections item 114).");
@@ -33941,9 +33935,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7EDCL, "timing_sum_const_7EDC",
             "[TRACED] f32 12.0, set once. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections "
             + "item 439).");
-        count += labelComment(0xFFFF7EE0L, "ignition_timing_sum_and_clamp_in_7EE0",
-            "[TRACED] 32 bit: no store was found; used by 0x03F368. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF7EE0L, "timing_add_scan_tool_mode_2",
+            "[TRACED] f32: Degrees added to the timing only in scan tool timing mode 2. No writer found, so "
+            + "0. (item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
         count += labelComment(0xFFFF7EE4L, "timing_floor",
             "[TRACED] 0x03F00C: -20.0 on every path with shipped tables. Trace: overrun_timing_trace.txt "
             + "(corrections item 114).");
@@ -35932,86 +35926,66 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Step of the base idle air [87E8] in this pass: 100 up (at once), 0.01 down, or "
             + "[87F0]. Written by 0x0500E4, 0x050222. (item 819) Trace: throttle_inner_cells_trace.txt "
             + "(corrections item 819).");
-        count += labelComment(0xFFFF87F8L, "base_idle_air_by_coolant_87E8_elem_87F8",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF8800L, "base_idle_air_by_coolant_87E8_elem_8800",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF8804L, "base_idle_air_by_coolant_87E8_elem_8804",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF8808L, "base_idle_air_by_coolant_87E8_elem_8808",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF880CL, "base_idle_air_by_coolant_87E8_elem_880C",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF8810L, "base_idle_air_by_coolant_87E8_elem_8810",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF8814L, "base_idle_air_by_coolant_87E8_elem_8814",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF8818L, "base_idle_air_by_coolant_87E8_elem_8818",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF881CL, "base_idle_air_by_coolant_87E8_elem_881C",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF8820L, "base_idle_air_cells_seed_elem_8820",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x0500E8; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF8848L, "base_idle_air_by_coolant_87E8_elem_8848",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF884CL, "base_idle_air_by_coolant_87E8_elem_884C",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF8850L, "base_idle_air_by_coolant_87E8_elem_8850",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF8854L, "base_idle_air_by_coolant_87E8_elem_8854",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF8858L, "base_idle_air_by_coolant_87E8_elem_8858",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF885CL, "base_idle_air_by_coolant_87E8_elem_885C",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF8860L, "base_idle_air_by_coolant_87E8_elem_8860",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF8864L, "base_idle_air_by_coolant_87E8_elem_8864",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF8868L, "base_idle_air_by_coolant_87E8_elem_8868",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF886CL, "base_idle_air_by_coolant_87E8_elem_886C",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; "
-            + "used by 0x0500E4, 0x050222. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
+        count += labelComment(0xFFFF87F8L, "idle_air_manual_state_1_valves_closed",
+            "[TRACED] f32: Base idle air by coolant, manual car, idle state 1, tumble valves closed. Table "
+            + "0x0AE940. (item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF8800L, "idle_air_auto_state_1_valves_closed",
+            "[UNVERIFIED] f32: The same for an automatic, idle state 1, tumble valves closed. Table 0x0AE97C. "
+            + "(item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF8804L, "idle_air_manual_state_2_valves_closed",
+            "[UNVERIFIED] f32: Base idle air by coolant, manual car, idle state 2, tumble valves closed. Table "
+            + "0x0AE954. (item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF8808L, "idle_air_auto_state_2_valves_closed",
+            "[UNVERIFIED] f32: The same for an automatic, idle state 2, tumble valves closed. Table 0x0AE990. "
+            + "(item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF880CL, "idle_air_manual_state_3_valves_closed",
+            "[UNVERIFIED] f32: Base idle air by coolant, manual car, idle state 3, tumble valves closed. Table "
+            + "0x0AEA80. (item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF8810L, "idle_air_auto_state_3_valves_closed",
+            "[UNVERIFIED] f32: The same for an automatic, idle state 3, tumble valves closed. Table 0x0AEA94. "
+            + "(item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF8814L, "idle_air_manual_state_4_valves_closed",
+            "[UNVERIFIED] f32: Base idle air by coolant, manual car, idle state 4, tumble valves closed. Table "
+            + "0x0AE968. (item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF8818L, "idle_air_auto_state_4_valves_closed",
+            "[UNVERIFIED] f32: The same for an automatic, idle state 4, tumble valves closed. Table 0x0AEA6C. "
+            + "(item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF881CL, "idle_air_manual_state_8_valves_closed",
+            "[UNVERIFIED] f32: Base idle air by coolant, manual car, idle state 8, tumble valves closed. Table "
+            + "0x0AE9F4. (item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF8820L, "idle_air_auto_state_8_valves_closed",
+            "[UNVERIFIED] f32: The same for an automatic, idle state 8, tumble valves closed. Table 0x0AEA1C. "
+            + "(item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF8848L, "idle_air_manual_state_1_valves_open",
+            "[UNVERIFIED] f32: Base idle air by coolant, manual car, idle state 1, tumble valves open. Table "
+            + "0x0AE8C8. (item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF884CL, "idle_air_auto_state_1_valves_open",
+            "[UNVERIFIED] f32: The same for an automatic, idle state 1, tumble valves open. Table 0x0AE904. (item "
+            + "845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF8850L, "idle_air_manual_state_2_valves_open",
+            "[UNVERIFIED] f32: Base idle air by coolant, manual car, idle state 2, tumble valves open. Table "
+            + "0x0AE8DC. (item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF8854L, "idle_air_auto_state_2_valves_open",
+            "[UNVERIFIED] f32: The same for an automatic, idle state 2, tumble valves open. Table 0x0AE918. (item "
+            + "845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF8858L, "idle_air_manual_state_3_valves_open",
+            "[UNVERIFIED] f32: Base idle air by coolant, manual car, idle state 3, tumble valves open. Table "
+            + "0x0AEAA8. (item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF885CL, "idle_air_auto_state_3_valves_open",
+            "[UNVERIFIED] f32: The same for an automatic, idle state 3, tumble valves open. Table 0x0AEABC. (item "
+            + "845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF8860L, "idle_air_manual_state_4_valves_open",
+            "[UNVERIFIED] f32: Base idle air by coolant, manual car, idle state 4, tumble valves open. Table "
+            + "0x0AE8F0. (item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF8864L, "idle_air_auto_state_4_valves_open",
+            "[UNVERIFIED] f32: The same for an automatic, idle state 4, tumble valves open. Table 0x0AEA44. (item "
+            + "845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF8868L, "idle_air_manual_state_8_valves_open",
+            "[UNVERIFIED] f32: Base idle air by coolant, manual car, idle state 8, tumble valves open. Table "
+            + "0x0AE9B8. (item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        count += labelComment(0xFFFF886CL, "idle_air_auto_state_8_valves_open",
+            "[TRACED] f32: The same for an automatic, idle state 8, tumble valves open. Table 0x0AE9E0. (item "
+            + "845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
         count += labelComment(0xFFFF88E8L, "neutral_last_pass_base_air",
             "[TRACED] u8: Neutral switch [65C0] of the last pass, for the base idle air. Written by 0x0500E4, "
             + "0x0500E8, 0x050222. (item 834) Trace: throttle_idle_helper_cells_trace.txt (corrections item "
