@@ -185791,6 +185791,846 @@
    "item": 883,
    "cluster": "front_sensor_catalyst_last_cells",
    "decoded_name": "misfire_mon_start_cleared"
+  },
+  {
+   "address": "0xFFFFA270",
+   "kind": "ram",
+   "name": "p219a_test_counts_cleared",
+   "comment": "u16: Only ever set to 0 (in 0x07D400 p219a_test_counts_clear). Written by 0x07D400, 0x07D554, 0x07DF6C. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p219a_test_counts_cleared"
+  },
+  {
+   "address": "0xFFFFA278",
+   "kind": "ram",
+   "name": "p219a_test_counts_cleared_2",
+   "comment": "u16: Only ever set to 0 (in 0x07D400 p219a_test_counts_clear). Written by 0x07D400, 0x07D554, 0x07DF6C. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p219a_test_counts_cleared_2"
+  },
+  {
+   "address": "0xFFFFA280",
+   "kind": "ram",
+   "name": "p219a_test_counts_cleared_3",
+   "comment": "u16: Only ever set to 0 (in 0x07D400 p219a_test_counts_clear). Written by 0x07D400, 0x07D554, 0x07DF6C. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p219a_test_counts_cleared_3"
+  },
+  {
+   "address": "0xFFFFA288",
+   "kind": "ram",
+   "name": "p219a_test_counts_cleared_4",
+   "comment": "u16: Only ever set to 0 (in 0x07D400 p219a_test_counts_clear). Written by 0x07D400, 0x07D554, 0x07DF6C. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p219a_test_counts_cleared_4"
+  },
+  {
+   "address": "0xFFFFA294",
+   "kind": "ram",
+   "name": "rec159_window_decide_value",
+   "comment": "u8: Worked out in 0x07DC88 rec159_window_decide. No direct reader found. Written by 0x07DC88. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rec159_window_decide_value"
+  },
+  {
+   "address": "0xFFFFA3AC",
+   "kind": "ram",
+   "name": "p0137_airflow_pass_passes",
+   "comment": "u16: Passes counted in 0x080852 p0137_airflow_pass_count; back to 0 when its condition ends. No direct reader found. Written by 0x080852, 0x0808C2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0137_airflow_pass_passes"
+  },
+  {
+   "address": "0xFFFFA3BC",
+   "kind": "ram",
+   "name": "rear_o2_test_permit_passes",
+   "comment": "u16: Passes counted in 0x08054A rear_o2_test_permit; back to 0 when its condition ends. Test: it >= 156 (0x0C498C rear_o2_test_limit). Written by 0x08054A. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_o2_test_permit_passes"
+  },
+  {
+   "address": "0xFFFFA3BE",
+   "kind": "ram",
+   "name": "rear_o2_test_permit_passes_2",
+   "comment": "u16: Passes counted in 0x08054A rear_o2_test_permit; back to 0 when its condition ends. Test: it >= 156 (0x0C498C rear_o2_test_limit). Written by 0x08054A. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_o2_test_permit_passes_2"
+  },
+  {
+   "address": "0xFFFFA3C0",
+   "kind": "ram",
+   "name": "p0138_report_passes",
+   "comment": "u16: Passes counted in 0x0806BC p0138_report; back to 0 when its condition ends. Test: it >= 39 (0x0C498E p0138_report_limit). Written by 0x0806BC. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0138_report_passes"
+  },
+  {
+   "address": "0xFFFFA3C4",
+   "kind": "ram",
+   "name": "p0137_verdict_passes",
+   "comment": "u16: Passes counted in 0x0808C2 p0137_verdict; back to 0 when its condition ends. Test: it >= 313 (0x0C4990 p0137_verdict_limit_1). Written by 0x0808C2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0137_verdict_passes"
+  },
+  {
+   "address": "0xFFFFA3C6",
+   "kind": "ram",
+   "name": "p0137_verdict_passes_2",
+   "comment": "u16: Passes counted in 0x0808C2 p0137_verdict; back to 0 when its condition ends. Test: it >= 313 (0x0C4992 p0137_verdict_limit_2). Written by 0x0808C2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0137_verdict_passes_2"
+  },
+  {
+   "address": "0xFFFFA3C8",
+   "kind": "ram",
+   "name": "p0137_verdict_passes_3",
+   "comment": "u16: Passes counted in 0x0808C2 p0137_verdict; back to 0 when its condition ends. Test: it >= 2344 (0x0C4994 p0137_verdict_limit_3). Written by 0x0808C2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0137_verdict_passes_3"
+  },
+  {
+   "address": "0xFFFFA3CA",
+   "kind": "ram",
+   "name": "p0137_verdict_passes_4",
+   "comment": "u16: Passes counted in 0x0808C2 p0137_verdict; back to 0 when its condition ends. Test: it >= [A3B0]. Written by 0x0808C2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0137_verdict_passes_4"
+  },
+  {
+   "address": "0xFFFFA3CC",
+   "kind": "ram",
+   "name": "p0137_verdict_passes_5",
+   "comment": "u16: Passes counted in 0x0808C2 p0137_verdict; back to 0 when its condition ends. Test: it >= [A3B2]. Written by 0x0808C2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0137_verdict_passes_5"
+  },
+  {
+   "address": "0xFFFFA3CE",
+   "kind": "ram",
+   "name": "p0137_zone_bit4_passes",
+   "comment": "u16: Passes counted in 0x080876 p0137_zone_bit4; back to 0 when its condition ends. Test: it >= 469 (0x0C499A p0137_zone_bit4_limit). Written by 0x080876. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0137_zone_bit4_passes"
+  },
+  {
+   "address": "0xFFFFA3E4",
+   "kind": "ram",
+   "name": "p0140_highest_volts_now",
+   "comment": "f32: Highest rear sensor volts so far. = max([43FC], [A3E4]). Test: 0.55 (0x0C52B0 p0140_permit_a_p0140_rear_target_margin_high) > it, [A3E8] > it. Written by 0x081120, 0x0818B0. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0140_highest_volts_now"
+  },
+  {
+   "address": "0xFFFFA3F4",
+   "kind": "ram",
+   "name": "p0140_low_verdict_flag",
+   "comment": "u8: 1 or 0, set in 0x081120 p0140_low_verdict. Test: it = 1. Written by 0x081120. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0140_low_verdict_flag"
+  },
+  {
+   "address": "0xFFFFA3F5",
+   "kind": "ram",
+   "name": "p0140_low_verdict_flag_2",
+   "comment": "u8: 1 or 0, set in 0x081120 p0140_low_verdict. Test: it = 1. Written by 0x081120. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0140_low_verdict_flag_2"
+  },
+  {
+   "address": "0xFFFFA3F6",
+   "kind": "ram",
+   "name": "p0140_high_verdict_flag",
+   "comment": "u8: 1 or 0, set in 0x081468 p0140_high_verdict. Test: it = 1. Written by 0x081468. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0140_high_verdict_flag"
+  },
+  {
+   "address": "0xFFFFA3F7",
+   "kind": "ram",
+   "name": "p0140_high_verdict_flag_2",
+   "comment": "u8: 1 or 0, set in 0x081468 p0140_high_verdict. Test: it = 1. Written by 0x081468. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0140_high_verdict_flag_2"
+  },
+  {
+   "address": "0xFFFFA3F8",
+   "kind": "ram",
+   "name": "p0140_done_counters_flag",
+   "comment": "u8: 1 or 0, set in 0x080C7C p0140_done_counters. No direct reader found. Written by 0x080C7C. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0140_done_counters_flag"
+  },
+  {
+   "address": "0xFFFFA3F9",
+   "kind": "ram",
+   "name": "p0140_done_counters_flag_2",
+   "comment": "u8: 1 or 0, set in 0x080C7C p0140_done_counters. No direct reader found. Written by 0x080C7C. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0140_done_counters_flag_2"
+  },
+  {
+   "address": "0xFFFFA3FC",
+   "kind": "ram",
+   "name": "p0140_low_ready_flag",
+   "comment": "u8: 1 or 0, set in 0x0810F6 p0140_low_ready. Test: it = 1. Written by 0x0810F6. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0140_low_ready_flag"
+  },
+  {
+   "address": "0xFFFFA3FD",
+   "kind": "ram",
+   "name": "p0140_high_ready_flag",
+   "comment": "u8: 1 or 0, set in 0x08143E p0140_high_ready. Test: it = 1. Written by 0x08143E. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0140_high_ready_flag"
+  },
+  {
+   "address": "0xFFFFA3FE",
+   "kind": "ram",
+   "name": "p0140_low_arm_flag",
+   "comment": "u8: 1 or 0, set in 0x081038 p0140_low_arm. Test: it = 1. Written by 0x081038. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0140_low_arm_flag"
+  },
+  {
+   "address": "0xFFFFA3FF",
+   "kind": "ram",
+   "name": "p0140_high_arm_flag",
+   "comment": "u8: 1 or 0, set in 0x08138A p0140_high_arm. Test: it = 1. Written by 0x08138A. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0140_high_arm_flag"
+  },
+  {
+   "address": "0xFFFFA400",
+   "kind": "ram",
+   "name": "p0140_low_verdict_flag_3",
+   "comment": "u8: 1 or 0, set in 0x081120 p0140_low_verdict. Test: it = 1. Written by 0x081120, 0x0815B4, 0x081766. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0140_low_verdict_flag_3"
+  },
+  {
+   "address": "0xFFFFA401",
+   "kind": "ram",
+   "name": "p0140_service_verdict_flag",
+   "comment": "u8: 1 or 0, set in 0x081626 p0140_service_verdict. Test: it = 1. Written by 0x081120, 0x0815B4, 0x081626. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0140_service_verdict_flag"
+  },
+  {
+   "address": "0xFFFFA402",
+   "kind": "ram",
+   "name": "p0140_high_verdict_flag_3",
+   "comment": "u8: 1 or 0, set in 0x081468 p0140_high_verdict. Test: it = 1. Written by 0x081468, 0x0815B4, 0x081766. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0140_high_verdict_flag_3"
+  },
+  {
+   "address": "0xFFFFA403",
+   "kind": "ram",
+   "name": "p0140_service_verdict_flag_2",
+   "comment": "u8: 1 or 0, set in 0x081626 p0140_service_verdict. Test: it = 1. Written by 0x081468, 0x0815B4, 0x081626. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0140_service_verdict_flag_2"
+  },
+  {
+   "address": "0xFFFFA42C",
+   "kind": "ram",
+   "name": "rear_heater_line_passes",
+   "comment": "u16: Passes counted in 0x08232E rear_heater_line_count; back to 0 when its condition ends. Test: it > 1250 (0x0C499C rear_heater_codes_report_limit_high). Written by 0x08232E. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_heater_line_passes"
+  },
+  {
+   "address": "0xFFFFA42E",
+   "kind": "ram",
+   "name": "rear_heater_line_passes_2",
+   "comment": "u16: Passes counted in 0x08232E rear_heater_line_count; back to 0 when its condition ends. Test: it > 320 (0x0C499E rear_heater_codes_report_limit_low). Written by 0x08232E. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_heater_line_passes_2"
+  },
+  {
+   "address": "0xFFFFA488",
+   "kind": "ram",
+   "name": "rear_fall_time_value",
+   "comment": "u16: Worked out in 0x08340C rear_fall_time. = [A4B4]. Test: [A48A] >= it. Written by 0x08340C. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_fall_time_value"
+  },
+  {
+   "address": "0xFFFFA490",
+   "kind": "ram",
+   "name": "rear_heater_warm_timer_passes",
+   "comment": "u16: Passes counted in 0x082BA6 rear_heater_warm_timer; back to 0 when its condition ends. Test: it >= 6.25e+04 (0x0C494E rear_heater_warm_timer_limit). Written by 0x082BA6. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_heater_warm_timer_passes"
+  },
+  {
+   "address": "0xFFFFA495",
+   "kind": "ram",
+   "name": "rear_fall_allowed_value",
+   "comment": "u8: Worked out in 0x082CF4 rear_fall_allowed. Test: it = 1. Written by 0x082CF4. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_fall_allowed_value"
+  },
+  {
+   "address": "0xFFFFA496",
+   "kind": "ram",
+   "name": "rear_fall_time_flag",
+   "comment": "u8: 1 or 0, set in 0x08340C rear_fall_time. No direct reader found. Written by 0x08340C. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_fall_time_flag"
+  },
+  {
+   "address": "0xFFFFA497",
+   "kind": "ram",
+   "name": "rear_fall_arm_flag",
+   "comment": "u8: 1 or 0, set in 0x08356C rear_fall_arm. No direct reader found. Written by 0x08356C. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_fall_arm_flag"
+  },
+  {
+   "address": "0xFFFFA4C4",
+   "kind": "ram",
+   "name": "rear_rise_step_now",
+   "comment": "f32: Rise of the rear sensor volts in this pass. = ([A4E0] - [A4E4]). Test: 0.1 (0x0C5384 rear_rise_jump_limit) > /it - [A4E8]/. Written by 0x083DF0. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_rise_step_now"
+  },
+  {
+   "address": "0xFFFFA4D0",
+   "kind": "ram",
+   "name": "rear_rise_time_value",
+   "comment": "u16: Worked out in 0x083C70 rear_rise_time. = [A4F0]. Test: [A4D2] >= it. Written by 0x083C70. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_rise_time_value"
+  },
+  {
+   "address": "0xFFFFA4D5",
+   "kind": "ram",
+   "name": "rear_rise_steady_value",
+   "comment": "u8: Worked out in 0x083F8E rear_rise_steady. No direct reader found. Written by 0x083F8E. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_rise_steady_value"
+  },
+  {
+   "address": "0xFFFFA4D6",
+   "kind": "ram",
+   "name": "rear_rise_allowed_value",
+   "comment": "u8: Worked out in 0x083ADC rear_rise_allowed. Test: it = 1. Written by 0x083ADC. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_rise_allowed_value"
+  },
+  {
+   "address": "0xFFFFA4D7",
+   "kind": "ram",
+   "name": "rear_rise_time_flag",
+   "comment": "u8: 1 or 0, set in 0x083C70 rear_rise_time. No direct reader found. Written by 0x083C70. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_rise_time_flag"
+  },
+  {
+   "address": "0xFFFFA4D8",
+   "kind": "ram",
+   "name": "rear_rise_arm_flag",
+   "comment": "u8: 1 or 0, set in 0x083EC0 rear_rise_arm. No direct reader found. Written by 0x083EC0. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_rise_arm_flag"
+  },
+  {
+   "address": "0xFFFFA4DB",
+   "kind": "ram",
+   "name": "rear_rise_time_flag_2",
+   "comment": "u8: 1 or 0, set in 0x083C70 rear_rise_time. Test: it = 1. Written by 0x083C70. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_rise_time_flag_2"
+  },
+  {
+   "address": "0xFFFFA4DC",
+   "kind": "ram",
+   "name": "rear_rise_jump_check_flag",
+   "comment": "u8: 1 or 0, set in 0x083DF0 rear_rise_jump_check. Test: it = 1. Written by 0x083C70, 0x083DF0. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_rise_jump_check_flag"
+  },
+  {
+   "address": "0xFFFFA4E8",
+   "kind": "ram",
+   "name": "rear_rise_step_last",
+   "comment": "f32: The same, one pass earlier. Test: 0.1 (0x0C5384 rear_rise_jump_limit) > /[A4C4] - it/. Written by 0x083DF0. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_rise_step_last"
+  },
+  {
+   "address": "0xFFFFA4F2",
+   "kind": "ram",
+   "name": "rear_rise_steady_passes",
+   "comment": "u16: Passes counted in 0x083F8E rear_rise_steady; back to 0 when its condition ends. Test: it >= 78 (0x0C496E rear_rise_steady_limit). Written by 0x083F8E. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_rise_steady_passes"
+  },
+  {
+   "address": "0xFFFFA4FF",
+   "kind": "ram",
+   "name": "rear_rise_wait_flag_copy",
+   "comment": "u8: Copy of [A4D8]. Test: it = 1. Written by 0x083F48. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_rise_wait_flag_copy"
+  },
+  {
+   "address": "0xFFFFA500",
+   "kind": "ram",
+   "name": "rear_rise_wait_flag_2",
+   "comment": "u8: 1 or 0, set in 0x083F48 rear_rise_wait_flag. Test: it = 1. Written by 0x083C70, 0x083F48. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_rise_wait_flag_2"
+  },
+  {
+   "address": "0xFFFFA501",
+   "kind": "ram",
+   "name": "rear_rise_time_flag_3",
+   "comment": "u8: 1 or 0, set in 0x083C70 rear_rise_time. Test: it = 1. Written by 0x083C70. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_rise_time_flag_3"
+  },
+  {
+   "address": "0xFFFFA50A",
+   "kind": "ram",
+   "name": "rear_stuck_rich_passes",
+   "comment": "u16: Passes counted in 0x0846BE rear_stuck_rich_count; back to 0 when its condition ends. Test: it > 125 (0x0C4980 rear_stuck_rich_verdict_limit_low) or 250 (0x0C4982 rear_stuck_rich_verdict_limit_high). Written by 0x0846BE. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_stuck_rich_passes"
+  },
+  {
+   "address": "0xFFFFA50C",
+   "kind": "ram",
+   "name": "rear_stuck_rich_arm_flag",
+   "comment": "u8: 1 or 0, set in 0x08447A rear_stuck_rich_arm. Test: it = 1. Written by 0x08447A. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_stuck_rich_arm_flag"
+  },
+  {
+   "address": "0xFFFFA50D",
+   "kind": "ram",
+   "name": "rear_stuck_rich_count_flag",
+   "comment": "u8: 1 or 0, set in 0x0846BE rear_stuck_rich_count. No direct reader found. Written by 0x0846BE. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_stuck_rich_count_flag"
+  },
+  {
+   "address": "0xFFFFA50E",
+   "kind": "ram",
+   "name": "rear_stuck_rich_fall_seen_flag",
+   "comment": "u8: 1 or 0, set in 0x08477C rear_stuck_rich_fall_seen. No direct reader found. Written by 0x08477C. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_stuck_rich_fall_seen_flag"
+  },
+  {
+   "address": "0xFFFFA524",
+   "kind": "ram",
+   "name": "rear_stuck_lean_verdict_passes",
+   "comment": "u16: Passes counted in 0x084CD4 rear_stuck_lean_verdict; back to 0 when its condition ends. Test: it > 3750 (0x0C4988 rear_stuck_lean_verdict_limit_1) or 3750 (0x0C498A rear_stuck_lean_verdict_limit_2). Written by 0x084CD4. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_stuck_lean_verdict_passes"
+  },
+  {
+   "address": "0xFFFFA526",
+   "kind": "ram",
+   "name": "rear_stuck_lean_arm_flag",
+   "comment": "u8: 1 or 0, set in 0x084B1A rear_stuck_lean_arm. Test: it = 1. Written by 0x084B1A. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_stuck_lean_arm_flag"
+  },
+  {
+   "address": "0xFFFFA823",
+   "kind": "ram",
+   "name": "rear_trim_code_snapshot_match_flag",
+   "comment": "u8: 1 or 0, set in 0x08CBDA rear_trim_code_snapshot_match. Test: it = 1. Written by 0x08CBDA. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "rear_trim_code_snapshot_match_flag"
+  },
+  {
+   "address": "0xFFFFA895",
+   "kind": "ram",
+   "name": "tumble_sensor_high_code_passes",
+   "comment": "u8: Passes counted in 0x08E2FC tumble_sensor_high_code; back to 0 when its condition ends. Test: it >= 125 (0x0D8A4C tumble_sensor_high_code_limit). Written by 0x08E2FC. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "tumble_sensor_high_code_passes"
+  },
+  {
+   "address": "0xFFFFA896",
+   "kind": "ram",
+   "name": "tumble_sensor_low_code_passes",
+   "comment": "u8: Passes counted in 0x08E364 tumble_sensor_low_code; back to 0 when its condition ends. Test: it >= 125 (0x0D8A4D tumble_sensor_low_code_limit). Written by 0x08E364. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "tumble_sensor_low_code_passes"
+  },
+  {
+   "address": "0xFFFFA8DC",
+   "kind": "ram",
+   "name": "p0128_start_cleared",
+   "comment": "f32: Only ever set to 0 (in 0x08E408 p0128_start). Written by 0x08E408. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "p0128_start_cleared"
+  },
+  {
+   "address": "0xFFFFABE4",
+   "kind": "ram",
+   "name": "cam_missing_running_count_value",
+   "comment": "u8: Worked out in 0x090156 cam_missing_running_count. Test: (it + 1 (0x0D8A53 cam_missing_count_step_up)) >= 14 (0x0D8A52 cam_missing_count_limit), it >= 1 (0x0D8A54 cam_missing_count_step_down). Written by 0x090156. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "cam_missing_running_count_value"
+  },
+  {
+   "address": "0xFFFFABE6",
+   "kind": "ram",
+   "name": "cam_missing_running_count_value_2",
+   "comment": "u8: Worked out in 0x090156 cam_missing_running_count. No direct reader found. Written by 0x090156. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "cam_missing_running_count_value_2"
+  },
+  {
+   "address": "0xFFFFABE7",
+   "kind": "ram",
+   "name": "cam_missing_running_count_value_3",
+   "comment": "u8: Worked out in 0x090156 cam_missing_running_count. = [ABE6]. No direct reader found. Written by 0x090156. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "cam_missing_running_count_value_3"
+  },
+  {
+   "address": "0xFFFFABE8",
+   "kind": "ram",
+   "name": "cam_missing_running_count_value_4",
+   "comment": "u8: Worked out in 0x090156 cam_missing_running_count. = [ABE7]. No direct reader found. Written by 0x090156. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "cam_missing_running_count_value_4"
+  },
+  {
+   "address": "0xFFFFABF5",
+   "kind": "ram",
+   "name": "cam_missing_cranking_passes",
+   "comment": "u8: Passes counted in 0x090272 cam_missing_cranking_count; back to 0 when its condition ends. Test: it >= 94 (0x0D8A4E cam_missing_cranking_count_limit). Written by 0x090272. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "cam_missing_cranking_passes"
+  },
+  {
+   "address": "0xFFFFAC1C",
+   "kind": "ram",
+   "name": "cam_monitor_ratio_count_flag",
+   "comment": "u8: 1 or 0, set in 0x090EF2 cam_monitor_ratio_count. No direct reader found. Written by 0x090EF2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "cam_monitor_ratio_count_flag"
+  },
+  {
+   "address": "0xFFFFAC1D",
+   "kind": "ram",
+   "name": "cam_monitor_ratio_count_flag_2",
+   "comment": "u8: 1 or 0, set in 0x090EF2 cam_monitor_ratio_count. No direct reader found. Written by 0x090EF2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "cam_monitor_ratio_count_flag_2"
+  },
+  {
+   "address": "0xFFFFAC1F",
+   "kind": "ram",
+   "name": "cam_track_mon_cleared",
+   "comment": "u8: Only ever set to 0 (in 0x0906B2 cam_track_mon_clear). Written by 0x0906B2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "cam_track_mon_cleared"
+  },
+  {
+   "address": "0xFFFFAC20",
+   "kind": "ram",
+   "name": "cam_track_mon_cleared_2",
+   "comment": "u8: Only ever set to 0 (in 0x0906B2 cam_track_mon_clear). Written by 0x0906B2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "cam_track_mon_cleared_2"
+  },
+  {
+   "address": "0xFFFFAC21",
+   "kind": "ram",
+   "name": "cam_track_mon_cleared_3",
+   "comment": "u8: Only ever set to 0 (in 0x0906B2 cam_track_mon_clear). Written by 0x0906B2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "cam_track_mon_cleared_3"
+  },
+  {
+   "address": "0xFFFFAC3A",
+   "kind": "ram",
+   "name": "cam_track_mon_cleared_4",
+   "comment": "u8: Only ever set to 0 (in 0x0906B2 cam_track_mon_clear). Written by 0x0906B2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "cam_track_mon_cleared_4"
+  },
+  {
+   "address": "0xFFFFAC3B",
+   "kind": "ram",
+   "name": "cam_track_mon_cleared_5",
+   "comment": "u8: Only ever set to 0 (in 0x0906B2 cam_track_mon_clear). Written by 0x0906B2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "cam_track_mon_cleared_5"
+  },
+  {
+   "address": "0xFFFFAC3C",
+   "kind": "ram",
+   "name": "cam_track_mon_cleared_6",
+   "comment": "u8: Only ever set to 0 (in 0x0906B2 cam_track_mon_clear). Written by 0x0906B2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "cam_track_mon_cleared_6"
+  },
+  {
+   "address": "0xFFFFAC3D",
+   "kind": "ram",
+   "name": "cam_track_mon_cleared_7",
+   "comment": "u8: Only ever set to 0 (in 0x0906B2 cam_track_mon_clear). Written by 0x0906B2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "cam_track_mon_cleared_7"
+  },
+  {
+   "address": "0xFFFFAC4C",
+   "kind": "ram",
+   "name": "cam_track_mon_cleared_8",
+   "comment": "u16: Only ever set to 0 (in 0x0906B2 cam_track_mon_clear). Written by 0x0906B2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "cam_track_mon_cleared_8"
+  },
+  {
+   "address": "0xFFFFAC4E",
+   "kind": "ram",
+   "name": "cam_track_mon_cleared_9",
+   "comment": "u16: Only ever set to 0 (in 0x0906B2 cam_track_mon_clear). Written by 0x0906B2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "cam_track_mon_cleared_9"
+  },
+  {
+   "address": "0xFFFFAC5C",
+   "kind": "ram",
+   "name": "cam_track_mon_cleared_10",
+   "comment": "u16: Only ever set to 0 (in 0x0906B2 cam_track_mon_clear). Written by 0x0906B2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "cam_track_mon_cleared_10"
+  },
+  {
+   "address": "0xFFFFAC5E",
+   "kind": "ram",
+   "name": "cam_track_mon_cleared_11",
+   "comment": "u16: Only ever set to 0 (in 0x0906B2 cam_track_mon_clear). Written by 0x0906B2. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "cam_track_mon_cleared_11"
+  },
+  {
+   "address": "0xFFFFAD65",
+   "kind": "ram",
+   "name": "status_set_state0_value",
+   "comment": "u8: Worked out in 0x0A1CC0 dtc_status_set_state0. No direct reader found. Written by 0x0A1CC0, 0x0A5180. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "status_set_state0_value"
+  },
+  {
+   "address": "0xFFFFADAA",
+   "kind": "ram",
+   "name": "status_set_state0_value_2",
+   "comment": "u8: Worked out in 0x0A1CC0 dtc_status_set_state0. No direct reader found. Written by 0x0A1CC0, 0x0A5180. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "status_set_state0_value_2"
+  },
+  {
+   "address": "0xFFFFAF40",
+   "kind": "ram",
+   "name": "permanent_codes_update_value",
+   "comment": "u16: Worked out in 0x0A1200 permanent_codes_update. = [7204]. No direct reader found. Written by 0x0A1200. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "permanent_codes_update_value"
+  },
+  {
+   "address": "0xFFFFB234",
+   "kind": "ram",
+   "name": "pending_codes_list_value",
+   "comment": "u8: Worked out in 0x099590 pending_codes_list. No direct reader found. Written by 0x099590. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "pending_codes_list_value"
+  },
+  {
+   "address": "0xFFFFB3F4",
+   "kind": "ram",
+   "name": "diag_read_by_index_handler_value",
+   "comment": "u8: Worked out in 0x09A3AC diag_read_by_index_handler_0xA8. No direct reader found. Written by 0x09A3AC. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "diag_read_by_index_handler_value"
+  },
+  {
+   "address": "0xFFFFB6F4",
+   "kind": "ram",
+   "name": "scan_timers_cleared",
+   "comment": "f32: Only ever set to 0 (in 0x09DCCC scan_timers_clear). Written by 0x09DCCC. (item 884)",
+   "trace": "disassembly/analysis/rear_sensor_cam_last_cells_trace.txt",
+   "item": 884,
+   "cluster": "rear_sensor_cam_last_cells",
+   "decoded_name": "scan_timers_cleared"
   }
  ]
 }
