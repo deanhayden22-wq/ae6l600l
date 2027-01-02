@@ -15695,7 +15695,7 @@ Trace: `disassembly/analysis/boost_target_misses_trace.txt`. Checks: `scripts/tr
 * **Why single rows miss:** the table is steep (about 0.17 psi per unit of torque near 240 to 280) and the logger reads the channels one after another.
 * **The target is an absolute pressure.** At 14.36 psi outside the same cell shows 0.34 psi more boost than at 14.7.
 * **Logged outside pressure** (`[689C]`) stands for the cell the boost code uses (`[6898]`) within 0.06 psi.
-* **Left over:** 426 rows, most in the 12-9 20.19e logs, not explained one by one.
+* **Left over:** 426 rows, most in the 12-9 20.19e logs. **Explained in item 949:** the pedal flickers by one step between two log rows.
 
 ---
 
@@ -16239,3 +16239,15 @@ Trace: `disassembly/analysis/injector_trim_tables_trace.txt`. Checks: `scripts/t
 * **Curve edits:** 1 % in the airflow curve moves fuel by 1.0 to 1.25 % at short pulses.
 * **Injector swap:** these tables belong to the present injectors. Set them anew, or to 0 to start.
 * **Not proven:** the full-pedal half of the tables (5 % off).
+
+---
+
+## 949. The 426 rows are pedal flicker: one sensor step (0.39 %, 3.3 units of torque) between two log rows explains 420 of them; at 4000 rpm one such step moves the tuned target by up to 2.4 psi, 0.4 in stock — **CAR LOGS; ANSWERS plan row 749; CLOSES the open point of item 908; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/boost_target_left_over_trace.txt`. Checks: `scripts/trace/boost_target_left_over.py` (4, all PASS).
+
+* **Cause:** the pedal flickers by one sensor step between two log rows. 420 of 426 rows fit then; the control fits 20 to 24 %.
+* **The target law is complete.**
+* **Steepness:** one pedal step moves the target by up to 2.4 psi in 20.18a to 20.19g (4000 rpm, 21 % pedal), 0.43 in stock.
+* **Why:** "Target Boost_" goes from 1 to 15 psi between torque 170 and 200 at 4000 rpm.
+* **If light boost feels like a switch** from 3600 rpm up, smooth the cells at torque 170 to 240. No edit proposed.
