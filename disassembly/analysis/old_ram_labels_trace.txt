@@ -1,0 +1,396 @@
+====================================================================================================================
+Item 849 (plan row 649). 45 RAM labels: 42 from before the function programme and three neighbours.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 76 row 649, corrections item 849)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : each meaning written as a rule and compared with the ROM routine on random inputs,
+                 scripts/trace/emu_old_ram_labels.py (all PASS); fn_dump listings.
+Builds on      : items 80, 106, 223, 241, 336, 407, 410 and 440
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+The chip register names were wrong. 0xFFFF0020 and 0xFFFF12B0 to 0xFFFF12C8 are ordinary on-chip RAM of the task system, and three of the five are never read by code that runs. The 22 cells named after idle control, knock, injection or the A/D converter belong to the anti-theft code. They now say so and nothing more. 0xFFFF7C10 is no fuel trim: it counts rough firings of cylinder 1 while fuel is added, and its limit of 65535 means it changes nothing.
+
+====================================================================================================================
+THE 45 LABELS
+====================================================================================================================
+Evidence: a letter and number = the check of that name in the script (OBSERVED).  "bytes" = read from the instructions, not run (OBSERVED in the code).
+"inferred" = the value is observed, the purpose is a conclusion.
+
+  [11C8]  8 bytes rtos_TCB_task0
+          Record of task 0 (code 0x00E1B0): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer.  [A1]
+  [11D0]  8 bytes rtos_TCB_task1
+          Record of task 1 (code 0x00DD52): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer.  [A1]
+  [11D8]  8 bytes rtos_TCB_task2
+          Record of task 2 (code 0x00DDAC): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer.  [A1]
+  [11E0]  8 bytes rtos_TCB_task3
+          Record of task 3 (code 0x00DE38): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer.  [A1]
+  [11E8]  8 bytes rtos_TCB_task4
+          Record of task 4 (code 0x00DE92): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer.  [A1]
+  [11F0]  8 bytes rtos_TCB_task5
+          Record of task 5 (code 0x00E486): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer.  [A1]
+  [11F8]  8 bytes rtos_TCB_task6
+          Record of task 6 (code 0x00E4BA): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer.  [A1]
+  [1200]  8 bytes rtos_TCB_task7
+          Record of task 7 (code 0x00E2FC): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer.  [A1]
+  [1208]  8 bytes rtos_TCB_task8
+          Record of task 8 (code 0x00E3B2): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer.  [A1]
+  [1210]  8 bytes rtos_TCB_task9
+          Record of task 9 (code 0x00E448): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer.  [A1]
+  [1218]  8 bytes rtos_TCB_task10
+          Record of task 10 (code 0x00DF14): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer.  [A1]
+  [1220]  8 bytes rtos_TCB_task11
+          Record of task 11 (code 0x00E3E4): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer.  [A1]
+  [1228]  8 bytes rtos_TCB_task12
+          Record of task 12 (code 0x00E4E6): byte +0 state, +1 level, +3 requests still free, long +4 stack pointer.  [A1]
+  [0020]  -    resource_records_never_used
+          Not a chip register: on-chip RAM. Only two kernel routines name it (0x002D10, 0x002DE4) and nothing calls them.  [B4]
+  [1288]  u8   highest_ready_task_level
+          First byte of the kernel block: highest level with a task waiting, 0xFF = none. The block runs to [12AF] (rtos_core_trace.txt).  [bytes]
+  [12B0]  long stack_pointer_before_kernel
+          Not a chip register: stack pointer when the task system started; 0x003354 goes back to it.  [B1]
+  [12B4]  u8   never_read_zero_12B4
+          Not a chip register: set to 0 once, never read.  [B3 B4]
+  [12B5]  u8   never_read_zero_12B5
+          Not a chip register: set to 0 once, never read.  [B3 B4]
+  [12C8]  long task_stack_top_never_used
+          Not a chip register: stack top from table 0x003F40. Its only reader is a routine nothing calls.  [B2 B4]
+  [7C10]  u16  rough_firings_fuel_added_cyl1
+          Rough firings of cylinder 1 while fuel is being added. 0 with the engine stopped. Changes nothing: its limit is 65535.  [D1 D2 D3]
+  [7C12]  u16  rough_firings_fuel_added_cyl2
+          Rough firings of cylinder 2 while fuel is being added. 0 with the engine stopped. Changes nothing: its limit is 65535.  [D1 D2 D3]
+  [7C14]  u16  rough_firings_fuel_added_cyl3
+          Rough firings of cylinder 3 while fuel is being added. 0 with the engine stopped. Changes nothing: its limit is 65535.  [D1 D2 D3]
+  [7C16]  u16  rough_firings_fuel_added_cyl4
+          Rough firings of cylinder 4 while fuel is being added. 0 with the engine stopped. Changes nothing: its limit is 65535.  [D1 D2 D3]
+  [33F4]  -    anti_theft_area_33F4
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [341A]  -    anti_theft_area_341A
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [341C]  -    anti_theft_area_341C
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [3420]  -    anti_theft_area_3420
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [4254]  -    anti_theft_area_4254
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [425F]  -    anti_theft_area_425F
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [69AC]  -    anti_theft_area_69AC
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [8378]  -    anti_theft_area_8378
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [837B]  -    anti_theft_area_837B
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [837C]  -    anti_theft_area_837C
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [837E]  -    anti_theft_area_837E
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [8387]  -    anti_theft_area_8387
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [8389]  -    anti_theft_area_8389
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [8391]  -    anti_theft_area_8391
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [83A5]  -    anti_theft_area_83A5
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [83AA]  -    anti_theft_area_83AA
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [83AB]  -    anti_theft_area_83AB
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [83AC]  -    anti_theft_area_83AC
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [83CC]  -    anti_theft_area_83CC
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [83E3]  -    anti_theft_area_83E3
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [8408]  -    anti_theft_area_8408
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+  [840C]  -    anti_theft_area_840C
+          Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, injection or sensor data.  [C1]
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+; function 0x002EDC..0x002F82  83 instructions  rom AE5L600L 20g rev 20.19c.bin
+002EDC: 2FE6  mov.l r14,@-r15
+002EDE: 2FD6  mov.l r13,@-r15
+002EE0: 2FC6  mov.l r12,@-r15
+002EE2: 0D02  stc sr,r13
+002EE4: DE28  mov.l @(0x002F88),r14         ; = 0xFFFF1288 RAM
+002EE6: EC00  mov #0,r12
+002EE8: D328  mov.l @(0x002F8C),r3          ; = 0x00003F84 ROM
+002EEA: 2FB6  mov.l r11,@-r15
+002EEC: 4F22  sts.l pr,@-r15
+002EEE: 7FFC  add #-4,r15
+002EF0: 2F41  mov.w r4,@r15
+002EF2: 6BF1  mov.w @r15,r11
+002EF4: 52E4  mov.l @(16,r14),r2
+002EF6: 4B08  shll2 r11
+002EF8: 4B08  shll2 r11
+002EFA: 3B3C  add r3,r11
+002EFC: 54B1  mov.l @(4,r11),r4
+002EFE: 420E  ldc r2,sr
+002F00: 8443  mov.b @(3,r4),r0
+002F02: 2008  tst r0,r0
+002F04: 8B02  bf 0x002F0C
+002F06: 4D0E  ldc r13,sr
+002F08: A02A  bra 0x002F60
+002F0A: EC04  mov #4,r12
+002F0C: D320  mov.l @(0x002F90),r3          ; = 0x00003206 ROM
+002F0E: 70FF  add #-1,r0
+002F10: 8043  mov.b r0,@(3,r4)
+002F12: 84B2  mov.b @(2,r11),r0
+002F14: 65F1  mov.w @r15,r5
+002F16: 6603  mov r0,r6
+002F18: 430B  jsr @r3                       ; -> 0x003206
+002F1A: 64E3  mov r14,r4
+002F1C: 2008  tst r0,r0
+002F1E: 891C  bt 0x002F5A
+002F20: 932F  mov.w @(0x002F82),r3          ; = 0x00F0 (240)
+002F22: 23D9  and r13,r3
+002F24: 52E2  mov.l @(8,r14),r2
+002F26: 232B  or r2,r3
+002F28: 2338  tst r3,r3
+002F2A: 8F13  bf/s 0x002F54
+002F2C: 5BE6  mov.l @(24,r14),r11
+002F2E: 84B1  mov.b @(1,r11),r0
+002F30: 2008  tst r0,r0
+002F32: 8B0F  bf 0x002F54
+002F34: 9226  mov.w @(0x002F84),r2          ; = 0x0100 (256)
+002F36: 1E22  mov.l r2,@(8,r14)
+002F38: D116  mov.l @(0x002F94),r1          ; = 0x00003F2C ROM
+002F3A: 6312  mov.l @r1,r3
+002F3C: 2338  tst r3,r3
+002F3E: 8902  bt 0x002F46
+002F40: D315  mov.l @(0x002F98),r3          ; = 0x0000300E ROM
+002F42: 430B  jsr @r3                       ; -> 0x00300E
+002F44: E402  mov #2,r4
+002F46: 66B3  mov r11,r6
+002F48: D214  mov.l @(0x002F9C),r2          ; = 0x00003440 ROM
+002F4A: 65D3  mov r13,r5
+002F4C: 420B  jsr @r2                       ; -> 0x003440
+002F4E: 64E3  mov r14,r4
+002F50: A00F  bra 0x002F72
+002F52: 0009  nop
+002F54: 4D0E  ldc r13,sr
+002F56: A00C  bra 0x002F72
+002F58: 0009  nop
+002F5A: 4D0E  ldc r13,sr
+002F5C: A009  bra 0x002F72
+002F5E: 0009  nop
+002F60: D30F  mov.l @(0x002FA0),r3          ; = 0x00003F24 ROM
+002F62: 6232  mov.l @r3,r2
+002F64: 2228  tst r2,r2
+002F66: 8904  bt 0x002F72
+002F68: 56E2  mov.l @(8,r14),r6
+002F6A: E501  mov #1,r5
+002F6C: D20D  mov.l @(0x002FA4),r2          ; = 0x00003030 ROM
+002F6E: 420B  jsr @r2                       ; -> 0x003030
+002F70: E404  mov #4,r4
+002F72: 60C3  mov r12,r0
+002F74: 7F04  add #4,r15
+002F76: 4F26  lds.l @r15+,pr
+002F78: 6BF6  mov.l @r15+,r11
+002F7A: 6CF6  mov.l @r15+,r12
+002F7C: 6DF6  mov.l @r15+,r13
+002F7E: 000B  rts
+002F80: 6EF6  mov.l @r15+,r14
+;   pool 0x002F84: .long 0x01000000  const
+;   pool 0x002F88: .long 0xFFFF1288  RAM
+;   pool 0x002F8C: .long 0x00003F84  ROM
+;   pool 0x002F90: .long 0x00003206  ROM
+;   pool 0x002F94: .long 0x00003F2C  ROM
+;   pool 0x002F98: .long 0x0000300E  ROM
+;   pool 0x002F9C: .long 0x00003440  ROM
+;   pool 0x002FA0: .long 0x00003F24  ROM
+;   pool 0x002FA4: .long 0x00003030  ROM
+
+; function 0x003324..0x003350  22 instructions  rom AE5L600L 20g rev 20.19c.bin
+003324: D00D  mov.l @(0x00335C),r0          ; = 0x00003F1C ROM
+003326: 6000  mov.b @r0,r0
+003328: 644E  exts.b r4,r4
+00332A: 3402  cmp/hs r0,r4
+00332C: 8B01  bf 0x003332
+00332E: 000B  rts
+003330: E000  mov #0,r0
+003332: 4F03  stc.l sr,@-r15
+003334: 4F22  sts.l pr,@-r15
+003336: D00D  mov.l @(0x00336C),r0          ; = 0xFFFF12B0 RAM
+003338: 20F2  mov.l r15,@r0
+00333A: D00B  mov.l @(0x003368),r0          ; = 0x00003F20 ROM
+00333C: 6002  mov.l @r0,r0
+00333E: 400E  ldc r0,sr
+003340: D008  mov.l @(0x003364),r0          ; = 0x00003F44 ROM
+003342: 6F02  mov.l @r0,r15
+003344: D20A  mov.l @(0x003370),r2          ; = 0xFFFF1288 RAM
+003346: D002  mov.l @(0x003350),r0          ; = 0x00000100 ROM
+003348: 1202  mov.l r0,@(8,r2)
+00334A: D005  mov.l @(0x003360),r0          ; = 0x000036C4 ROM
+00334C: 402B  jmp @r0                       ; -> 0x0036C4
+00334E: 0009  nop
+;   pool 0x003350: .long 0x00000100  ROM
+;   pool 0x00335C: .long 0x00003F1C  ROM
+;   pool 0x003360: .long 0x000036C4  ROM
+;   pool 0x003364: .long 0x00003F44  ROM
+;   pool 0x003368: .long 0x00003F20  ROM
+;   pool 0x00336C: .long 0xFFFF12B0  RAM
+;   pool 0x003370: .long 0xFFFF1288  RAM
+
+; function 0x003354..0x00335C  4 instructions  rom AE5L600L 20g rev 20.19c.bin
+003354: D005  mov.l @(0x00336C),r0          ; = 0xFFFF12B0 RAM
+003356: 6F02  mov.l @r0,r15
+003358: 002B  rte
+00335A: 0009  nop
+;   pool 0x00336C: .long 0xFFFF12B0  RAM
+
+; function 0x00330C..0x00331A  7 instructions  rom AE5L600L 20g rev 20.19c.bin
+00330C: 8441  mov.b @(1,r4),r0
+00330E: 4008  shll2 r0
+003310: D102  mov.l @(0x00331C),r1          ; = 0x00003F40 ROM
+003312: 031E  mov.l @(r0,r1),r3
+003314: D202  mov.l @(0x003320),r2          ; = 0xFFFF12C8 RAM
+003316: 000B  rts
+003318: 2232  mov.l r3,@r2
+;   pool 0x00331C: .long 0x00003F40  ROM
+;   pool 0x003320: .long 0xFFFF12C8  RAM
+
+; function 0x00377C..0x003784  4 instructions  rom AE5L600L 20g rev 20.19c.bin
+00377C: D201  mov.l @(0x003784),r2          ; = 0xFFFF12B5 RAM
+00377E: E300  mov #0,r3
+003780: 000B  rts
+003782: 2230  mov.b r3,@r2
+;   pool 0x003784: .long 0xFFFF12B5  RAM
+
+; function 0x003788..0x003790  4 instructions  rom AE5L600L 20g rev 20.19c.bin
+003788: D201  mov.l @(0x003790),r2          ; = 0xFFFF12B4 RAM
+00378A: E300  mov #0,r3
+00378C: 000B  rts
+00378E: 2230  mov.b r3,@r2
+;   pool 0x003790: .long 0xFFFF12B4  RAM
+
+; function 0x03A350..0x03A3E6  75 instructions  rom AE5L600L 20g rev 20.19c.bin
+03A350: 2FE6  mov.l r14,@-r15
+03A352: 4F22  sts.l pr,@-r15
+03A354: FFEB  fmov.s fr14,@-r15
+03A356: 7FFC  add #-4,r15
+03A358: D247  mov.l @(0x03A478),r2          ; = 0xFFFF99B4 RAM
+03A35A: FE28  fmov.s @r2,fr14
+03A35C: D647  mov.l @(0x03A47C),r6          ; = 0xFFFF9FC6 RAM
+03A35E: D248  mov.l @(0x03A480),r2          ; = 0x0002B28C ROM
+03A360: 420B  jsr @r2                       ; -> 0x02B28C
+03A362: 6E60  mov.b @r6,r14
+03A364: 600C  extu.b r0,r0
+03A366: 8801  cmp/eq #1,r0
+03A368: 8B38  bf 0x03A3DC
+03A36A: D22E  mov.l @(0x03A424),r2          ; = 0xFFFF7C0C RAM
+03A36C: F828  fmov.s @r2,fr8
+03A36E: FE85  fcmp/gt fr8,fr14
+03A370: 8B34  bf 0x03A3DC
+03A372: 62EC  extu.b r14,r2
+03A374: E603  mov #3,r6
+03A376: 3267  cmp/gt r6,r2
+03A378: 8930  bt 0x03A3DC
+03A37A: D242  mov.l @(0x03A484),r2          ; = 0x00063B6C ROM
+03A37C: 60EC  extu.b r14,r0
+03A37E: 042C  mov.b @(r0,r2),r4
+03A380: 644C  extu.b r4,r4
+03A382: E100  mov #0,r1
+03A384: 6613  mov r1,r6
+03A386: 6513  mov r1,r5
+03A388: DE3F  mov.l @(0x03A488),r14         ; = 0x000CC604 CAL
+03A38A: A009  bra 0x03A3A0
+03A38C: E704  mov #4,r7
+03A38E: D23F  mov.l @(0x03A48C),r2          ; = 0xFFFF7A78 RAM
+03A390: 6053  mov r5,r0
+03A392: F826  fmov.s @(r0,r2),fr8
+03A394: F9E8  fmov.s @r14,fr9
+03A396: F895  fcmp/gt fr9,fr8
+03A398: 8B00  bf 0x03A39C
+03A39A: E101  mov #1,r1
+03A39C: 7601  add #1,r6
+03A39E: 7504  add #4,r5
+03A3A0: 3673  cmp/ge r7,r6
+03A3A2: 8BF4  bf 0x03A38E
+03A3A4: D23A  mov.l @(0x03A490),r2          ; = 0xFFFF7BE4 RAM
+03A3A6: F928  fmov.s @r2,fr9
+03A3A8: D23A  mov.l @(0x03A494),r2          ; = 0x000CC5FC CAL
+03A3AA: F828  fmov.s @r2,fr8
+03A3AC: F985  fcmp/gt fr8,fr9
+03A3AE: 8908  bt 0x03A3C2
+03A3B0: D239  mov.l @(0x03A498),r2          ; = 0xFFFF7A14 RAM
+03A3B2: F928  fmov.s @r2,fr9
+03A3B4: D239  mov.l @(0x03A49C),r2          ; = 0x000CC600 CAL
+03A3B6: F828  fmov.s @r2,fr8
+03A3B8: F985  fcmp/gt fr8,fr9
+03A3BA: 8902  bt 0x03A3C2
+03A3BC: 6013  mov r1,r0
+03A3BE: 8801  cmp/eq #1,r0
+03A3C0: 8B0C  bf 0x03A3DC
+03A3C2: 4400  shll r4
+03A3C4: 2F42  mov.l r4,@r15
+03A3C6: D621  mov.l @(0x03A44C),r6          ; = 0xFFFF7C10 RAM
+03A3C8: 6043  mov r4,r0
+03A3CA: 046D  mov.w @(r0,r6),r4
+03A3CC: D234  mov.l @(0x03A4A0),r2          ; = 0x000BE554 ROM
+03A3CE: 644D  extu.w r4,r4
+03A3D0: 420B  jsr @r2                       ; -> 0x0BE554
+03A3D2: E501  mov #1,r5
+03A3D4: 6203  mov r0,r2
+03A3D6: 60F2  mov.l @r15,r0
+03A3D8: D61C  mov.l @(0x03A44C),r6          ; = 0xFFFF7C10 RAM
+03A3DA: 0625  mov.w r2,@(r0,r6)
+03A3DC: 7F04  add #4,r15
+03A3DE: FEF9  fmov.s @r15+,fr14
+03A3E0: 4F26  lds.l @r15+,pr
+03A3E2: 000B  rts
+03A3E4: 6EF6  mov.l @r15+,r14
+;   pool 0x03A424: .long 0xFFFF7C0C  RAM
+;   pool 0x03A44C: .long 0xFFFF7C10  RAM
+;   pool 0x03A478: .long 0xFFFF99B4  RAM
+;   pool 0x03A47C: .long 0xFFFF9FC6  RAM
+;   pool 0x03A480: .long 0x0002B28C  ROM
+;   pool 0x03A484: .long 0x00063B6C  ROM
+;   pool 0x03A488: .long 0x000CC604  CAL
+;   pool 0x03A48C: .long 0xFFFF7A78  RAM
+;   pool 0x03A490: .long 0xFFFF7BE4  RAM
+;   pool 0x03A494: .long 0x000CC5FC  CAL
+;   pool 0x03A498: .long 0xFFFF7A14  RAM
+;   pool 0x03A49C: .long 0x000CC600  CAL
+;   pool 0x03A4A0: .long 0x000BE554  ROM
+
+; function 0x03A3E6..0x03A41E  28 instructions  rom AE5L600L 20g rev 20.19c.bin
+03A3E6: 4F22  sts.l pr,@-r15
+03A3E8: D211  mov.l @(0x03A430),r2          ; = 0x00022F92 ROM
+03A3EA: 420B  jsr @r2                       ; -> 0x022F92
+03A3EC: 0009  nop
+03A3EE: 600C  extu.b r0,r0
+03A3F0: 8801  cmp/eq #1,r0
+03A3F2: 8B11  bf 0x03A418
+03A3F4: C70A  mova @(0x03A420),r0           ; -> 0x03A420: long 0x45FA0000 f32 8000
+03A3F6: F908  fmov.s @r0,fr9
+03A3F8: D20A  mov.l @(0x03A424),r2          ; = 0xFFFF7C0C RAM
+03A3FA: E0FC  mov #-4,r0
+03A3FC: F297  fmov.s fr9,@(r0,r2)
+03A3FE: F29A  fmov.s fr9,@r2
+03A400: E600  mov #0,r6
+03A402: 6563  mov r6,r5
+03A404: E404  mov #4,r4
+03A406: A005  bra 0x03A414
+03A408: 6163  mov r6,r1
+03A40A: D226  mov.l @(0x03A4A4),r2          ; = 0xFFFF7C10 RAM
+03A40C: 6053  mov r5,r0
+03A40E: 0215  mov.w r1,@(r0,r2)
+03A410: 7601  add #1,r6
+03A412: 7502  add #2,r5
+03A414: 3643  cmp/ge r4,r6
+03A416: 8BF8  bf 0x03A40A
+03A418: 4F26  lds.l @r15+,pr
+03A41A: 000B  rts
+03A41C: 0009  nop
+;   pool 0x03A424: .long 0xFFFF7C0C  RAM
+;   pool 0x03A430: .long 0x00022F92  ROM
+;   pool 0x03A4A4: .long 0xFFFF7C10  RAM

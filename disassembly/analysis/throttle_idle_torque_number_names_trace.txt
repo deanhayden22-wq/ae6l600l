@@ -1,0 +1,986 @@
+====================================================================================================================
+Item 868 (plan row 668). Single numbers of throttle, idle speed and torque.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 78 row 668, corrections item 868)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : each number changed in the emulator and its routine run again with the same inputs,
+                 scripts/trace/emu_throttle_idle_torque_number_names.py (all PASS); fn_dump listings.
+Builds on      : items 427 and 637
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+Each of the 422 now has a name that says which cell it acts on and how: a limit, a step, a smoothing factor or a start value. 245 are limits. In the emulator 125 were seen in the comparison the label names, and 198 more changed the result when the number was changed. The other 99 are read from the bytes only, because the test runs did not reach their path. 8 limits lie where no real reading gets, so that question always has the same answer and the part behind it is fixed. No number here differs between stock and the tune.
+
+====================================================================================================================
+THE 422 NUMBERS
+====================================================================================================================
+Evidence: a letter and number = the check of that name in the script (OBSERVED).  "bytes" = read from the instructions, not run (OBSERVED in the code).
+"inferred" = the value is observed, the purpose is a conclusion.
+
+  [0C303B]  u8   throttle_steady_on_stop_limit
+          4 (stock the same). Use: this > 5 in 0x05668E throttle_steady_on_stop. Changing it changes the result in the emulator.  [B1]
+  [0C32FC]  f32  throttle_steady_on_stop_plate_position_now_stop_limit_low
+          0.2441 (stock the same). Use: this > |[8CB0] - ?| in 0x05668E throttle_steady_on_stop. [8CB0] = plate_position_now_stop_check. Changing it changes the result in the emulator.  [B1]
+  [0D614C]  u8   idle_plate_floor_limit
+          90 (stock the same). Use: this = 90 in 0x0554EC idle_plate_floor_calc. Changing it changes the result in the emulator.  [B1]
+  [0D614D]  u8   throttle_phase_wait_stop_limit
+          0 (stock the same). Use: this = 0 in 0x0567F6 throttle_phase_wait_stop. Changing it changes the result in the emulator.  [B1]
+  [0D614E]  u8   throttle_phase_learn_stop_limit_low
+          0 (stock the same). Use: this = 0 in 0x0568D8 throttle_phase_learn_stop. Read from the bytes only.  [bytes]
+  [0D614F]  u8   throttle_phase_learn_stop_limit_high
+          255 (stock the same). Use: this = 0 in 0x0568D8 throttle_phase_learn_stop. Read from the bytes only.  [bytes]
+  [0D6150]  u8   throttle_phase_test_run_limit
+          0 (stock the same). Use: this = 0 in 0x05698A throttle_phase_test_run. Changing it changes the result in the emulator.  [B1]
+  [0D6151]  u8   ecu_test_step_count_limit_1
+          90 (stock the same). Use: this = 0 in 0x056220 ecu_test_step_count. Read from the bytes only.  [bytes]
+  [0D6152]  u8   throttle_test_windows_limit
+          90 (stock the same). Use: this = 90 in 0x056430 throttle_test_windows. Read from the bytes only.  [bytes]
+  [0D6153]  u8   throttle_tests_allowed_limit_1
+          255 (stock the same). Use: this = 0 in 0x056502 throttle_tests_allowed. Changing it changes the result in the emulator.  [B1]
+  [0D6154]  u8   throttle_tests_allowed_limit_2
+          0 (stock the same). Use: this = 0 in 0x056502 throttle_tests_allowed. Changing it changes the result in the emulator.  [B1]
+  [0D6155]  u8   throttle_tests_allowed_limit_3
+          0 (stock the same). Use: this = 0 in 0x056502 throttle_tests_allowed. Changing it changes the result in the emulator.  [B1]
+  [0D6177]  u8   second_chip_restart_key_on_limit
+          1 (stock the same). Use: this = 1 in 0x056CB4 second_chip_restart_key_on; returns this in 0x056CB4 second_chip_restart_key_on. Changing it changes the result in the emulator.  [B1]
+  [0D6178]  u8   second_chip_restart_limit
+          0 (stock the same). Use: this = 1 in 0x056CDE second_chip_restart_update. Read from the bytes only.  [bytes]
+  [0D6179]  u8   throttle_servo_pass_throttle_passes_on_target_limit
+          11 (stock the same). Use: [8D62] > this in 0x056FB0 throttle_servo_pass. [8D62] = throttle_passes_on_target. Seen in a comparison in the emulator.  [A1]
+  [0D617A]  u8   throttle_i_limit
+          0 (stock the same). Use: this = 0 in 0x05755A throttle_i_update. Changing it changes the result in the emulator.  [B1]
+  [0D617D]  u8   idle_feedback_term_limiter_limit_1
+          1 (stock the same). Use: this = 0 in 0x052084 idle_feedback_term_limiter. Changing it changes the result in the emulator.  [B1]
+  [0D617E]  u8   min_idle_air_target_and_slew_limit
+          90 (stock the same). Use: this = 90 in 0x050720 min_idle_air_target_and_slew. Changing it changes the result in the emulator.  [B1]
+  [0D617F]  u8   idle_feedback_enable_limit_1
+          0 (stock the same). Use: this = 0 in 0x050A5A idle_feedback_enable. Read from the bytes only.  [bytes]
+  [0D6180]  u8   idle_feedback_enable_limit_2
+          0 (stock the same). Use: this = 0 in 0x050A5A idle_feedback_enable. Read from the bytes only.  [bytes]
+  [0D6181]  u8   idle_wanted_manifold_pressure_limit
+          0 (stock the same). Use: this = 0 in 0x051D70 idle_wanted_manifold_pressure. Changing it changes the result in the emulator.  [B1]
+  [0D6182]  u8   idle_feedback_candidate_and_tracking_limit
+          0 (stock the same). Use: this = 0 in 0x051EF4 idle_feedback_candidate_and_tracking. Changing it changes the result in the emulator.  [B1]
+  [0D6183]  u8   idle_feedback_term_limiter_limit_2
+          1 (stock the same). Use: this = 0 in 0x052084 idle_feedback_term_limiter. Read from the bytes only.  [bytes]
+  [0D6184]  u8   idle_air_timing_term_limit
+          90 (stock the same). Use: this = 90 in 0x053ED8 idle_air_timing_term. Changing it changes the result in the emulator.  [B1]
+  [0D6185]  u8   idle_air_speed_sag_term_pullaway_steps_limit
+          8 (stock the same). Use: [8BCC] >= this in 0x054852 idle_air_speed_sag_term. [8BCC] = pullaway_steps. Seen in a comparison in the emulator.  [A1]
+  [0D6186]  u8   anti_stall_limit
+          1 (stock the same). Use: this = 1 in 0x054B18 anti_stall_permit. Changing it changes the result in the emulator.  [B1]
+  [0D6187]  u8   idle_target_ramp_anti_stall_key_on_mark_limit
+          125 (stock the same). Use: [8BA0] > this in 0x054BF2 idle_target_ramp_step. [8BA0] = anti_stall_key_on_mark. Seen in a comparison in the emulator.  [A1]
+  [0D6188]  u8   throttle_rundown_target_limit
+          1 (stock the same). Use: this = 1 in 0x055D10 throttle_rundown_target. Changing it changes the result in the emulator.  [B1]
+  [0D6189]  u8   idle_air_rpm_falls_term_limit
+          0 (stock the same). Use: this = 0 in 0x05408C idle_air_rpm_falls_term. Read from the bytes only.  [bytes]
+  [0D618A]  u16  throttle_speed_estimate_factor
+          2883 (stock the same). Use: ([8D18] * this) >= 0 in 0x05703C throttle_speed_estimate; argument r4 of 0x0BDD5A: ([624A] * this) in 0x056ED4 throttle_observer_start. [8D18] = throttle_speed_estimate. Changing it changes the result in the emulator.  [B1]
+  [0D618C]  u16  throttle_observer_start_argument
+          61288 (stock the same). Use: argument r5 of 0x0BE654: ? in 0x056ED4 throttle_observer_start; shll16 of this in 0x056ED4 throttle_observer_start. Changing it changes the result in the emulator.  [B1]
+  [0D618E]  u16  throttle_control_reset_throttle_integrator_value
+          0 (stock the same). Use: [8D48] = this in 0x056E78 throttle_control_reset; [8D32] = this in 0x056ED4 throttle_observer_start. [8D48] = throttle_integrator. Changing it changes the result in the emulator.  [B1]
+  [0D6190]  u16  throttle_speed_estimate_plate_speed_last_pass_factor_high
+          63317 (stock the same). Use: ([8D1A] * this) >= 0 in 0x05703C throttle_speed_estimate. [8D1A] = plate_speed_last_pass. Changing it changes the result in the emulator.  [B1]
+  [0D6192]  u16  throttle_speed_estimate_plate_speed_last_pass_factor_low
+          62850 (stock the same). Use: ([8D1A] * this) >= 0 in 0x05703C throttle_speed_estimate. [8D1A] = plate_speed_last_pass. Changing it changes the result in the emulator.  [B1]
+  [0D6194]  u16  throttle_gains_settled_argument_1
+          768 (stock the same). Use: argument r4 of 0x0BDD1C: (this + 32768) in 0x0571A4 throttle_gains_settled; (this + 32768) in 0x0571A4 throttle_gains_settled. Changing it changes the result in the emulator.  [B1]
+  [0D6196]  u16  throttle_gains_settled_argument_2
+          1280 (stock the same). Use: argument r4 of 0x0BDD1C: (this + 32768) in 0x0571A4 throttle_gains_settled; (this + 32768) in 0x0571A4 throttle_gains_settled. Changing it changes the result in the emulator.  [B1]
+  [0D6198]  u16  throttle_control_reset_servo_p_gain_hold_value
+          768 (stock the same). Use: [8D22] = this in 0x056E78 throttle_control_reset; [8D26] = this in 0x056E78 throttle_control_reset. [8D22] = servo_p_gain_hold. Changing it changes the result in the emulator.  [B1]
+  [0D619A]  u16  throttle_control_reset_throttle_gain_i_held_value
+          1280 (stock the same). Use: [8D24] = this in 0x056E78 throttle_control_reset; [8D44] = this in 0x056E78 throttle_control_reset. [8D24] = throttle_gain_i_held. Changing it changes the result in the emulator.  [B1]
+  [0D619C]  u16  throttle_gains_scaled_servo_p_gain_hold_factor
+          230 (stock the same). Use: (this * [8D22]) >= 0 in 0x05721E throttle_gains_scaled; ? >= 32767 in 0x05721E throttle_gains_scaled. [8D22] = servo_p_gain_hold. Changing it changes the result in the emulator.  [B1]
+  [0D619E]  u16  throttle_gains_scaled_throttle_gain_i_held_factor
+          282 (stock the same). Use: (this * [8D24]) >= 0 in 0x05721E throttle_gains_scaled; ? > ? in 0x05721E throttle_gains_scaled. [8D24] = throttle_gain_i_held. Changing it changes the result in the emulator.  [B1]
+  [0D61A0]  u16  throttle_p_and_i_input_servo_output_limit_low
+          2048 (stock the same). Use: [8D3A] >= this in 0x0572FE throttle_p_and_i_input. [8D3A] = servo_output. Seen in a comparison in the emulator.  [A1]
+  [0D61A2]  u16  throttle_p_and_i_input_servo_output_limit_high
+          63488 (stock the same). Use: [8D3A] > this in 0x0572FE throttle_p_and_i_input. [8D3A] = servo_output. Seen in a comparison in the emulator.  [A1]
+  [0D61A4]  u16  throttle_i_step_help_throttle_integrator_value_1
+          0 (stock the same). Use: [8D48] = this or 0 in 0x057492 throttle_i_step_help; returns this or [8D60] or 0 or 0 or [8D48] in 0x057492 throttle_i_step_help. [8D48] = throttle_integrator. Changing it changes the result in the emulator.  [B1]
+  [0D61A6]  u16  throttle_i_step_help_throttle_integrator_value_2
+          0 (stock the same). Use: [8D48] = 0 or this in 0x057492 throttle_i_step_help; returns 0 or [8D60] or 0 or this or [8D48] in 0x057492 throttle_i_step_help. [8D48] = throttle_integrator. Changing it changes the result in the emulator.  [B1]
+  [0D61A8]  u16  throttle_i_throttle_motor_i_plus_kick_value
+          0 (stock the same). Use: [8D32] = this in 0x05755A throttle_i_update. [8D32] = throttle_motor_i_plus_kick. Changing it changes the result in the emulator.  [B1]
+  [0D61AA]  u16  throttle_i_base_filter_limit_1
+          240 (stock the same). Use: this = ? in 0x05763E throttle_i_base_filter; (([8D48] * this) + ([8D32] * 240)) >= 0 in 0x05763E throttle_i_base_filter. Changing it changes the result in the emulator.  [B1]
+  [0D61AC]  u16  throttle_i_base_filter_limit_2
+          240 (stock the same). Use: this = ? in 0x05763E throttle_i_base_filter; (([8D48] * 240) + ([8D32] * this)) >= 0 in 0x05763E throttle_i_base_filter. Changing it changes the result in the emulator.  [B1]
+  [0D61AE]  u16  throttle_friction_reset_throttle_motor_friction_value_1
+          0 (stock the same). Use: [8D36] = this in 0x057738 throttle_friction_reset; returns this in 0x057738 throttle_friction_reset. [8D36] = throttle_motor_friction_offset. Changing it changes the result in the emulator.  [B1]
+  [0D61B0]  u16  throttle_friction_reset_throttle_motor_friction_value_2
+          0 (stock the same). Use: [8D36] = this in 0x057738 throttle_friction_reset; returns this in 0x057738 throttle_friction_reset. [8D36] = throttle_motor_friction_offset. Changing it changes the result in the emulator.  [B1]
+  [0D61B2]  u16  idle_target_low_battery_passes_since_low_battery_limit
+          37500 (stock the same). Use: [8986] > this in 0x051558 idle_target_low_battery_calc. [8986] = passes_since_low_battery. Seen in a comparison in the emulator.  [A1]
+  [0D61B4]  u16  idle_target_low_battery_run_passes_limit
+          1250 (stock the same). Use: [67EC] >= this in 0x051558 idle_target_low_battery_calc. [67EC] = passes_since_cranking. Seen in a comparison in the emulator.  [A1]
+  [0D61B6]  u16  idle_target_low_battery_under_12v_passes_limit
+          1250 (stock the same). Use: [8982] >= this in 0x051558 idle_target_low_battery_calc. [8982] = battery_under_12v_passes. Seen in a comparison in the emulator.  [A1]
+  [0D61B8]  u16  idle_target_low_battery_under_11v5_passes_limit
+          1250 (stock the same). Use: [8984] >= this in 0x051558 idle_target_low_battery_calc. [8984] = battery_under_11v5_passes. Seen in a comparison in the emulator.  [A1]
+  [0D61BA]  u16  idle_air_drift_sample_drift_steady_idle_passes_limit
+          60 (stock the same). Use: [8B4C] >= this in 0x054640 idle_air_drift_sample. [8B4C] = drift_steady_idle_passes. Read from the bytes only.  [bytes]
+  [0D61BC]  u16  idle_air_drift_sample_run_passes_limit
+          937 (stock the same). Use: [67EC] >= this in 0x054640 idle_air_drift_sample. [67EC] = passes_since_cranking. Seen in a comparison in the emulator.  [A1]
+  [0D61BE]  u16  idle_air_learn_idle_load_switches_still_limit
+          125 (stock the same). Use: [8A2C] >= this in 0x052644 idle_air_learn_permit; [8B4A] >= this in 0x054260 idle_air_drift_correction. [8A2C] = idle_load_switches_still_passes. Read from the bytes only.  [bytes]
+  [0D61C0]  u16  learned_idle_air_record_idle_air_average_count_limit
+          100 (stock the same). Use: [346C] > this in 0x055062 learned_idle_air_record_update. [346C] = idle_air_average_count. Seen in a comparison in the emulator.  [A1]
+  [0D61C2]  u16  idle_air_average_learn_run_passes_limit
+          7500 (stock the same). Use: [67EC] >= this in 0x0550EE idle_air_average_learn. [67EC] = passes_since_cranking. Seen in a comparison in the emulator.  [A1]
+  [0D61C4]  u16  throttle_press_shut_target_press_shut_far_passes_limit
+          1 (stock the same). Use: [8C80] >= this in 0x055BD8 throttle_press_shut_target. [8C80] = press_shut_far_passes. Seen in a comparison in the emulator.  [A1]
+  [0D61C6]  u16  throttle_press_shut_target_press_shut_near_passes_limit
+          1 (stock the same). Use: [8C82] >= this in 0x055BD8 throttle_press_shut_target. [8C82] = press_shut_near_passes. Seen in a comparison in the emulator.  [A1]
+  [0D61C8]  u16  key_off_passes_count_passes_with_off_limit
+          6 (stock the same). Use: [8C9A] >= this in 0x055F62 key_off_passes_count. [8C9A] = passes_with_65A9_off. Seen in a comparison in the emulator.  [A1]
+  [0D61CA]  u16  second_reader_three_bytes_passes_with_off_limit
+          1875 (stock the same). Use: [8C9A] > this in 0x0567A6 second_reader_three_bytes. [8C9A] = passes_with_65A9_off. Seen in a comparison in the emulator.  [A1]
+  [0D61CC]  u16  throttle_phase_wait_stop_passes_with_off_limit
+          375 (stock the same). Use: [8C9A] >= this in 0x0567F6 throttle_phase_wait_stop. [8C9A] = passes_with_65A9_off. Seen in a comparison in the emulator.  [A1]
+  [0D61CE]  u16  throttle_phase_learn_stop_passes_with_off_limit
+          625 (stock the same). Use: [8C9A] >= this in 0x0568D8 throttle_phase_learn_stop; [8C98] >= this in 0x0568D8 throttle_phase_learn_stop. [8C9A] = passes_with_65A9_off. Changing it changes the result in the emulator.  [B1]
+  [0D61D0]  u16  ecu_test_step_count_spring_test_still_at_40_limit
+          4 (stock the same). Use: [8CD2] > this in 0x056220 ecu_test_step_count. [8CD2] = spring_test_still_at_40_passes. Read from the bytes only.  [bytes]
+  [0D61D2]  u16  ecu_test_step_count_spring_test_good_passes_limit
+          4 (stock the same). Use: [8CD4] > this in 0x056220 ecu_test_step_count. [8CD4] = spring_test_good_passes. Read from the bytes only.  [bytes]
+  [0D61D4]  u16  throttle_test_windows_ecu_test_limit_1
+          38 (stock the same). Use: [8C9C] >= this in 0x056430 throttle_test_windows. [8C9C] = ecu_test_step. Seen in a comparison in the emulator.  [A1]
+  [0D61D6]  u16  throttle_test_windows_ecu_test_limit_2
+          50 (stock the same). Use: [8C9C] >= this in 0x056430 throttle_test_windows; [8C9C] = this in 0x056BB8 throttle_spring_test_target. [8C9C] = ecu_test_step. Seen in a comparison in the emulator.  [A1]
+  [0D61D8]  u16  ecu_test_step_count_limit_2
+          225 (stock the same). Use: this >= 2 in 0x056220 ecu_test_step_count; [8C9C] >= (this + -2) or 0 in 0x056220 ecu_test_step_count. Seen in a comparison in the emulator.  [A1]
+  [0D61DA]  u16  ecu_test_step_count_limit_3
+          425 (stock the same). Use: this >= 2 in 0x056220 ecu_test_step_count; [8C9C] >= (this + -2) or 0 in 0x056220 ecu_test_step_count. Seen in a comparison in the emulator.  [A1]
+  [0D61DC]  u16  throttle_test_windows_ecu_test_limit_3
+          425 (stock the same). Use: [8C9C] >= this in 0x056430 throttle_test_windows. [8C9C] = ecu_test_step. Seen in a comparison in the emulator.  [A1]
+  [0D61DE]  u16  throttle_spring_test_target_ecu_test_limit
+          425 (stock the same). Use: [8C9C] >= this in 0x056BB8 throttle_spring_test_target; [8C9C] = this in 0x056CDE second_chip_restart_update. [8C9C] = ecu_test_step. Seen in a comparison in the emulator.  [A1]
+  [0D61E0]  u16  throttle_driver_off_set_ecu_test_limit
+          427 (stock the same). Use: [8C9C] >= this in 0x056DB8 throttle_driver_off_set. [8C9C] = ecu_test_step. Seen in a comparison in the emulator.  [A1]
+  [0D61E2]  u16  throttle_test_windows_ecu_test_limit_4
+          446 (stock the same). Use: [8C9C] >= this in 0x056430 throttle_test_windows. [8C9C] = ecu_test_step. Seen in a comparison in the emulator.  [A1]
+  [0D61E4]  u16  throttle_motor_supply_drive_ecu_test_limit
+          446 (stock the same). Use: [8C9C] >= this in 0x0563D8 throttle_motor_supply_drive. [8C9C] = ecu_test_step. Seen in a comparison in the emulator.  [A1]
+  [0D61E6]  u16  ecu_test_step_count_limit_4
+          1211 (stock the same). Use: this >= 2 in 0x056220 ecu_test_step_count; [8C9C] >= (this + -2) or 0 in 0x056220 ecu_test_step_count. Read from the bytes only.  [bytes]
+  [0D61E8]  u16  key_off_work_open_flag_ecu_test_limit
+          1225 (stock the same). Use: [8C9C] >= this in 0x0565A2 key_off_work_open_flag; [8C98] > (625 + this) in 0x05698A throttle_phase_test_run. [8C9C] = ecu_test_step. Seen in a comparison in the emulator.  [A1]
+  [0D61EA]  u16  throttle_tests_allowed_passes_with_on_limit
+          0 (stock the same). Use: [8C98] >= this in 0x056502 throttle_tests_allowed. [8C98] = passes_with_65A9_on. Seen in a comparison in the emulator.  [A1]
+  [0D61EC]  u16  key_off_work_open_flag_passes_with_off_limit
+          2000 (stock the same). Use: [8C9A] >= this in 0x0565A2 key_off_work_open_flag. [8C9A] = passes_with_65A9_off. Seen in a comparison in the emulator.  [A1]
+  [0D61EE]  u16  throttle_steady_on_stop_found_passes_limit
+          10 (stock the same). Use: [8CC8] >= this in 0x05668E throttle_steady_on_stop. [8CC8] = stop_found_passes. Seen in a comparison in the emulator.  [A1]
+  [0D61F0]  u16  throttle_rundown_motor_pushing_run_down_motor_full_passes_limit
+          5 (stock the same). Use: [8C9E] >= this in 0x056762 throttle_rundown_motor_pushing; [8CAF] = ? in 0x056762 throttle_rundown_motor_pushing. [8C9E] = run_down_motor_full_passes. Seen in a comparison in the emulator.  [A1]
+  [0D61F2]  u16  pedal_fault_plate_target_passes_since_pedal_fault_limit
+          63 (stock the same). Use: [8CF4] > this in 0x056B02 pedal_fault_plate_target. [8CF4] = passes_since_pedal_fault. Seen in a comparison in the emulator.  [A1]
+  [0D61FA]  u16  throttle_target_quantize_limit
+          16 (stock the same). Use: 0x0BDD88() > this in 0x056F40 throttle_target_quantize; argument r6 of 0x0571A4: this in 0x05776A throttle_control_step. Changing it changes the result in the emulator.  [B1]
+  [0D61FC]  u16  throttle_control_throttle_time_since_kick_step_up
+          1311 (stock the same). Use: [8D3E] = 0 or ([8D3E] + this) in 0x05776A throttle_control_step. [8D3E] = throttle_time_since_kick. Changing it changes the result in the emulator.  [B1]
+  [0D61FE]  u16  throttle_i_step_help_throttle_target_step_size_limit
+          10 (stock the same). Use: [8D5C] > this in 0x057492 throttle_i_step_help. [8D5C] = throttle_target_step_size. Seen in a comparison in the emulator.  [A1]
+  [0D6200]  u16  throttle_i_step_help_throttle_target_ticks_margin_1
+          5 (stock the same). Use: [8D3C] > ([8D60] + this) in 0x057492 throttle_i_step_help. [8D3C] = throttle_target_ticks, [8D60] = throttle_spring_rest_count. Read from the bytes only.  [bytes]
+  [0D6202]  u16  throttle_i_step_help_throttle_target_ticks_margin_2
+          5 (stock the same). Use: [8D3C] >= ([8D60] - this) in 0x057492 throttle_i_step_help. [8D3C] = throttle_target_ticks, [8D60] = throttle_spring_rest_count. Read from the bytes only.  [bytes]
+  [0D6204]  u16  throttle_command_by_voltage_argument
+          2048 (stock the same). Use: argument r6 of 0x0BDD5A: ? in 0x0577E6 throttle_command_by_voltage; neg of this in 0x0577E6 throttle_command_by_voltage. Changing it changes the result in the emulator.  [B1]
+  [0D6206]  u16  throttle_command_limit_high
+          1828 (stock the same). Use: 0x0BDD88() > this in 0x05783C throttle_command_limit. Changing it changes the result in the emulator.  [B1]
+  [0D6208]  u16  throttle_command_limit_low
+          20 (stock the same). Use: 0x0BDD88() >= this in 0x05783C throttle_command_limit. Changing it changes the result in the emulator.  [B1]
+  [0D620A]  u16  throttle_command_limit_throttle_command_limited_value_high
+          2048 (stock the same). Use: [8D40] = this or 0 or 0x0BDD88() in 0x05783C throttle_command_limit. [8D40] = throttle_command_limited. Changing it changes the result in the emulator.  [B1]
+  [0D620C]  u16  throttle_command_limit_throttle_command_limited_value_low
+          0 (stock the same). Use: [8D40] = 2048 or this or 0x0BDD88() in 0x05783C throttle_command_limit. [8D40] = throttle_command_limited. Changing it changes the result in the emulator.  [B1]
+  [0D6216]  u16  idle_feedback_enable_passes_since_overrun_cut_value
+          8 (stock the same). Use: [891A] = this in 0x050A5A idle_feedback_enable. [891A] = passes_since_overrun_cut. Seen in a comparison in the emulator.  [A1]
+  [0D6218]  u16  min_idle_air_target_and_slew_idle_work_countdown_value
+          8 (stock the same). Use: [8912] = this in 0x050720 min_idle_air_target_and_slew; [8912] = ([8912] + -1) or this in 0x050A5A idle_feedback_enable. [8912] = idle_work_countdown. Seen in a comparison in the emulator.  [A1]
+  [0D621A]  u16  idle_feedback_enable_run_passes_limit
+          256 (stock the same). Use: [67EC] > this in 0x050A5A idle_feedback_enable. [67EC] = passes_since_cranking. Seen in a comparison in the emulator.  [A1]
+  [0D621C]  u16  idle_target_state_table_floors_run_passes_limit
+          625 (stock the same). Use: [67EC] >= this in 0x050E0C idle_target_state_table_floors. [67EC] = passes_since_cranking. Seen in a comparison in the emulator.  [A1]
+  [0D621E]  u16  idle_target_state_table_floors_ac_pressure_switch_passes_limit
+          0 (stock the same). Use: [8980] >= this in 0x050E0C idle_target_state_table_floors. [8980] = ac_pressure_switch_passes. Seen in a comparison in the emulator.  [A1]
+  [0D6220]  u16  idle_target_state_table_floors_calls_since_limit
+          3516 (stock the same). Use: [897E] > this in 0x050E0C idle_target_state_table_floors. [897E] = calls_since_8991_step. Seen in a comparison in the emulator.  [A1]
+  [0D6222]  u16  idle_floor1_window_counter_battery_weak_with_ac_passes_limit
+          5 (stock the same). Use: [898A] >= this in 0x051A50 idle_floor1_window_counter. [898A] = battery_weak_with_ac_passes. Seen in a comparison in the emulator.  [A1]
+  [0D6224]  u16  idle_target_state_table_floors_radiator_fan_passes_limit
+          0 (stock the same). Use: [898E] >= this in 0x050E0C idle_target_state_table_floors. [898E] = radiator_fan_passes_898E. Seen in a comparison in the emulator.  [A1]
+  [0D6226]  u16  idle_target_state_table_floors_passes_since_steering_air_limit_1
+          24 (stock the same). Use: [897C] > this in 0x050E0C idle_target_state_table_floors. [897C] = passes_since_steering_air. Seen in a comparison in the emulator.  [A1]
+  [0D6228]  u16  idle_target_state_table_floors_passes_since_steering_air_limit_2
+          24 (stock the same). Use: [897C] > this in 0x050E0C idle_target_state_table_floors. [897C] = passes_since_steering_air. Seen in a comparison in the emulator.  [A1]
+  [0D622A]  u16  idle_target_by_cams_cam_off_rest_passes_limit
+          375 (stock the same). Use: [898C] >= this in 0x051400 idle_target_by_cams_calc. [898C] = cam_off_rest_passes_898C. Seen in a comparison in the emulator.  [A1]
+  [0D622C]  u16  idle_target_low_battery_passes_since_start_speed_limit
+          94 (stock the same). Use: [8988] >= this in 0x051558 idle_target_low_battery_calc. [8988] = passes_since_start_speed. Seen in a comparison in the emulator.  [A1]
+  [0D622E]  u16  idle_feedback_term_limiter_idle_feedback_pass_counters_limit
+          25 (stock the same). Use: [8A00] > this in 0x052084 idle_feedback_term_limiter. [8A00] = idle_feedback_pass_counters. Read from the bytes only.  [bytes]
+  [0D6230]  u16  idle_feedback_term_limiter_steering_switch_on_passes_limit
+          25 (stock the same). Use: [8A02] > this in 0x052084 idle_feedback_term_limiter. [8A02] = steering_switch_on_passes. Read from the bytes only.  [bytes]
+  [0D6232]  u16  idle_feedback_term_limiter_passes_since_overrun_cut_limit
+          124 (stock the same). Use: [8A0C] > this in 0x052084 idle_feedback_term_limiter. [8A0C] = passes_since_overrun_cut_8A0C. Read from the bytes only.  [bytes]
+  [0D6234]  u16  idle_feedback_term_limiter_in_gear_passes_limit
+          128 (stock the same). Use: [8A08] > this in 0x052084 idle_feedback_term_limiter. [8A08] = in_gear_passes_8A08. Read from the bytes only.  [bytes]
+  [0D6236]  u16  idle_feedback_term_limiter_limit_3
+          0 (stock the same). Use: this = 0 in 0x052084 idle_feedback_term_limiter; [8A0A] > this in 0x052084 idle_feedback_term_limiter. Read from the bytes only.  [bytes]
+  [0D6238]  u16  idle_feedback_term_limiter_limit_4
+          0 (stock the same). Use: this = 0 in 0x052084 idle_feedback_term_limiter; [8A06] > this in 0x052084 idle_feedback_term_limiter. Read from the bytes only.  [bytes]
+  [0D623A]  u16  idle_feedback_term_limiter_limit_5
+          0 (stock the same). Use: this = 0 in 0x052084 idle_feedback_term_limiter; [8A04] > this in 0x052084 idle_feedback_term_limiter. Read from the bytes only.  [bytes]
+  [0D623C]  u16  idle_feedback_term_limiter_run_passes_limit
+          125 (stock the same). Use: [67EC] >= this in 0x052084 idle_feedback_term_limiter. [67EC] = passes_since_cranking. Read from the bytes only.  [bytes]
+  [0D623E]  u16  idle_air_learn_idle_learn_condition_passes_limit
+          125 (stock the same). Use: [8A26] >= this in 0x052644 idle_air_learn_permit. [8A26] = idle_learn_condition_passes. Read from the bytes only.  [bytes]
+  [0D6240]  u16  idle_air_learn_passes_since_wheel_turned_limit
+          0 (stock the same). Use: [8A2E] >= this in 0x052644 idle_air_learn_permit. [8A2E] = passes_since_wheel_turned. Read from the bytes only.  [bytes]
+  [0D6242]  u16  idle_air_learn_neutral_switch_still_passes_limit_1
+          0 (stock the same). Use: [8A30] >= this in 0x052644 idle_air_learn_permit. [8A30] = neutral_switch_still_passes. Read from the bytes only.  [bytes]
+  [0D6244]  u16  idle_air_learn_neutral_switch_still_passes_limit_2
+          0 (stock the same). Use: [8A30] >= this in 0x052644 idle_air_learn_permit. [8A30] = neutral_switch_still_passes. Read from the bytes only.  [bytes]
+  [0D6246]  u16  idle_air_learn_idle_learn_condition_2_limit
+          8192 (stock the same). Use: [8A32] >= this in 0x052644 idle_air_learn_permit. [8A32] = idle_learn_condition_2_passes. Read from the bytes only.  [bytes]
+  [0D6248]  u16  idle_air_learn_cells_idle_learn_up_passes_limit
+          250 (stock the same). Use: [8A28] >= this in 0x052BCE idle_air_learn_cells; [8A2A] >= this in 0x052BCE idle_air_learn_cells. [8A28] = idle_learn_up_passes. Seen in a comparison in the emulator.  [A1]
+  [0D624A]  u16  steering_air_run_passes_limit
+          250 (stock the same). Use: [67EC] >= this in 0x052F80 steering_air_step. [67EC] = passes_since_cranking. Changing it changes the result in the emulator.  [B1]
+  [0D624C]  u16  steering_air_passes_since_steering_on_limit
+          125 (stock the same). Use: [8A46] >= this in 0x052F80 steering_air_step. [8A46] = passes_since_steering_on. Changing it changes the result in the emulator.  [B1]
+  [0D624E]  u16  steering_air_steering_pump_on_passes_limit
+          38 (stock the same). Use: [8A44] >= this in 0x052F80 steering_air_step. [8A44] = steering_pump_on_passes. Seen in a comparison in the emulator.  [A1]
+  [0D6250]  u16  steering_air_request_steering_rpm_drop_passes_limit
+          0 (stock the same). Use: [8A76] >= this in 0x053248 steering_air_request. [8A76] = steering_rpm_drop_passes. Read from the bytes only.  [bytes]
+  [0D6252]  u16  steering_air_request_passes_since_wheel_far_limit
+          0 (stock the same). Use: [8A78] >= this in 0x053248 steering_air_request. [8A78] = passes_since_wheel_far. Seen in a comparison in the emulator.  [A1]
+  [0D6254]  u16  idle_air_steering_passes_under_500_rpm_limit
+          6 (stock the same). Use: [8A7A] >= this in 0x05336A idle_air_steering. [8A7A] = passes_under_500_rpm. Seen in a comparison in the emulator.  [A1]
+  [0D6256]  u16  steering_edge_air_zero_steering_on_passes_left_value
+          4 (stock the same). Use: [8A7C] = this in 0x053498 steering_edge_air_zero. [8A7C] = steering_on_passes_left. Changing it changes the result in the emulator.  [B1]
+  [0D6258]  u16  at_gear_air_passes_since_neutral_left_limit
+          0 (stock the same). Use: [8A9E] > this in 0x05363A at_gear_air_permit. [8A9E] = passes_since_neutral_left. Seen in a comparison in the emulator.  [A1]
+  [0D625A]  u16  idle_air_in_gear_at_run_passes_limit
+          250 (stock the same). Use: [67EC] > this in 0x0536BC idle_air_in_gear_at. [67EC] = passes_since_cranking. Seen in a comparison in the emulator.  [A1]
+  [0D625C]  u16  after_start_air_warm_fade_after_start_fade_passes_warm_limit_1
+          4 (stock the same). Use: [8AF4] >= this or 4 in 0x053C7E after_start_air_warm_fade; [8AF6] >= this or 4 in 0x053D78 after_start_air_fade. [8AF4] = after_start_fade_passes_warm. Changing it changes the result in the emulator.  [B1]
+  [0D625E]  u16  after_start_air_warm_fade_after_start_fade_passes_warm_limit_2
+          4 (stock the same). Use: [8AF4] >= 4 or this in 0x053C7E after_start_air_warm_fade; [8AF6] >= 4 or this in 0x053D78 after_start_air_fade. [8AF4] = after_start_fade_passes_warm. Changing it changes the result in the emulator.  [B1]
+  [0D6260]  u16  anti_stall_air_run_passes_limit
+          625 (stock the same). Use: [67EC] >= this in 0x054CA2 anti_stall_air_calc. [67EC] = passes_since_cranking. Seen in a comparison in the emulator.  [A1]
+  [0D6262]  u16  anti_stall_air_accel_released_count_limit
+          250 (stock the same). Use: [8BCE] >= this in 0x054CA2 anti_stall_air_calc. [8BCE] = accel_released_count. Changing it changes the result in the emulator.  [B1]
+  [0D6264]  u16  throttle_rundown_target_run_down_step_passes_1_limit
+          1 (stock the same). Use: [8C90] >= this in 0x055D10 throttle_rundown_target. [8C90] = run_down_step_passes_1. Read from the bytes only.  [bytes]
+  [0D6266]  u16  throttle_rundown_target_run_down_step_passes_2_limit
+          1 (stock the same). Use: [8C92] >= this in 0x055D10 throttle_rundown_target. [8C92] = run_down_step_passes_2. Read from the bytes only.  [bytes]
+  [0D6268]  u16  idle_air_rpm_falls_term_run_passes_limit
+          625 (stock the same). Use: [67EC] >= this in 0x05408C idle_air_rpm_falls_term. [67EC] = passes_since_cranking. Seen in a comparison in the emulator.  [A1]
+  [0D6270]  f32  idle_target_low_battery_value
+          800 (stock the same). Use: [8944] = this in 0x051558 idle_target_low_battery_calc. [8944] = idle_target_low_battery. Changing it changes the result in the emulator.  [B1]
+  [0D6274]  f32  idle_target_low_battery_idle_low_battery_line_value
+          12 (stock the same). Use: [894C] = this in 0x051558 idle_target_low_battery_calc. [894C] = idle_low_battery_line. Changing it changes the result in the emulator.  [B1]
+  [0D627C]  f32  idle_target_low_battery_limit
+          11.5 (stock the same). Use: this > [4130] in 0x051558 idle_target_low_battery_calc. [4130] = battery_voltage. Seen in a comparison in the emulator.  [A1]
+  [0D6280]  f32  idle_target_final_gearbox_value_zero_number
+          1000 (stock the same). Use: min([5E70], this) in 0x0517A0 idle_target_final; max((((min(max([8920], [893C]), [8958]) + [8960]) - [8934]) - [8948]), min([5E70], this)) in 0x0517A0 idle_target_final. [5E70] = gearbox_value_5E70_zero. Changing it changes the result in the emulator.  [B1]
+  [0D6284]  f32  idle_air_drift_sample_airflow_limit_high
+          10 (stock the same). Use: [63C4] > this in 0x054640 idle_air_drift_sample. [63C4] = mass_airflow_gps. Read from the bytes only.  [bytes]
+  [0D6288]  f32  idle_air_drift_sample_airflow_limit_low
+          1.8 (stock the same). Use: this > [63C4] in 0x054640 idle_air_drift_sample. [63C4] = mass_airflow_gps. Seen in a comparison in the emulator.  [A1]
+  [0D628C]  f32  idle_air_drift_sample_coolant_limit
+          -30 (stock the same). Use: this > [6350] in 0x054640 idle_air_drift_sample. [6350] = coolant_temp. Read from the bytes only.  [bytes]
+  [0D6290]  f32  idle_air_drift_sample_rpm_limit
+          3000 (stock the same). Use: [6624] > this in 0x054640 idle_air_drift_sample. [6624] = rpm. Read from the bytes only.  [bytes]
+  [0D6294]  f32  idle_air_drift_sample_plate_target_pedal_copy_limit
+          0.001 (stock the same). Use: this > [8434] in 0x054640 idle_air_drift_sample. [8434] = plate_target_pedal_copy. Read from the bytes only.  [bytes]
+  [0D6298]  f32  idle_air_drift_sample_idle_air_wanted_change_limit
+          0.1 (stock the same). Use: this > |[87A4] - 0| in 0x054640 idle_air_drift_sample. [87A4] = idle_air_wanted_change. Read from the bytes only.  [bytes]
+  [0D629C]  f32  idle_air_drift_sample_drift_air_meter_steady_smoothing
+          0.25 (stock the same). Use: [8B20] = smooth([63C4], [8B20], this) in 0x054640 idle_air_drift_sample. [8B20] = drift_air_meter_steady, [63C4] = mass_airflow_gps. Read from the bytes only.  [bytes]
+  [0D62A0]  f32  idle_air_drift_sample_drift_air_asked_steady_factor
+          1 (stock the same). Use: [8B24] = max(smooth(([87A0] + -[8A1C] * this), [8B24], 0.25), 0) in 0x054640 idle_air_drift_sample; returns max(smooth(([87A0] + -[8A1C] * this), [8B24], 0.25), 0) in 0x054640 idle_air_drift_sample. [8B24] = drift_air_asked_steady, [87A0] = idle_air_demand_clamped, [8A1C] = idle_air_learn_cold. Read from the bytes only.  [bytes]
+  [0D62A4]  f32  idle_air_drift_sample_drift_air_asked_steady_smoothing
+          0.25 (stock the same). Use: [8B24] = max(smooth(([87A0] + -[8A1C] * 1), [8B24], this), 0) in 0x054640 idle_air_drift_sample; returns max(smooth(([87A0] + -[8A1C] * 1), [8B24], this), 0) in 0x054640 idle_air_drift_sample. [8B24] = drift_air_asked_steady, [87A0] = idle_air_demand_clamped, [8A1C] = idle_air_learn_cold. Read from the bytes only.  [bytes]
+  [0D62A8]  f32  idle_air_drift_reference_idle_feedback_air_term_limit
+          0.1 (stock the same). Use: this > [8998] in 0x05456E idle_air_drift_reference. [8998] = idle_feedback_air_term. Seen in a comparison in the emulator.  [A1]
+  [0D62AC]  f32  idle_air_drift_correction_drift_error_limit_1
+          -0.5 (stock the same). Use: [8B38] > this in 0x054260 idle_air_drift_correction. [8B38] = drift_error. Read from the bytes only.  [bytes]
+  [0D62B0]  f32  idle_air_drift_correction_drift_error_limit_2
+          0.3 (stock the same). Use: this > [8B38] in 0x054260 idle_air_drift_correction. [8B38] = drift_error. Read from the bytes only.  [bytes]
+  [0D62B4]  f32  idle_air_drift_correction_idle_air_drift_added_limit_low
+          -1.25 (stock the same). Use: [8B30] > this in 0x054260 idle_air_drift_correction. [8B30] = idle_air_drift_added. Read from the bytes only.  [bytes]
+  [0D62B8]  f32  idle_air_drift_correction_idle_air_drift_added_limit_high
+          0.7 (stock the same). Use: this > [8B30] in 0x054260 idle_air_drift_correction. [8B30] = idle_air_drift_added. Read from the bytes only.  [bytes]
+  [0D62BC]  f32  idle_air_drift_correction_drift_slow_part_step_up_1
+          0.0008 (stock the same). Use: [8B2C] = limit(([8B2C] + this), [8B3C] to 1.8) in 0x054260 idle_air_drift_correction. [8B2C] = drift_slow_part, [8B3C] = drift_slow_part_low_limit. Read from the bytes only.  [bytes]
+  [0D62C0]  f32  idle_air_drift_correction_drift_slow_part_step_up_2
+          0.0002 (stock the same). Use: ([8B2C] + this) in 0x054260 idle_air_drift_correction; min(([8B2C] + this), 0) in 0x054260 idle_air_drift_correction. [8B2C] = drift_slow_part. Read from the bytes only.  [bytes]
+  [0D62C4]  f32  idle_air_drift_correction_drift_slow_part_step_down_1
+          0.0008 (stock the same). Use: ([8B2C] - this) in 0x054260 idle_air_drift_correction; limit(([8B2C] + 0.0008) or ([8B2C] - this), [8B3C] to 1.8) in 0x054260 idle_air_drift_correction. [8B2C] = drift_slow_part. Read from the bytes only.  [bytes]
+  [0D62C8]  f32  idle_air_drift_correction_drift_slow_part_step_down_2
+          0.0002 (stock the same). Use: ([8B2C] - this) in 0x054260 idle_air_drift_correction; max(([8B2C] - this), 0) in 0x054260 idle_air_drift_correction. [8B2C] = drift_slow_part. Read from the bytes only.  [bytes]
+  [0D62CC]  f32  idle_air_drift_correction_drift_slow_part_ceiling
+          1.8 (stock the same). Use: [8B2C] = limit(([8B2C] + 0.0008), [8B3C] to this) in 0x054260 idle_air_drift_correction. [8B2C] = drift_slow_part, [8B3C] = drift_slow_part_low_limit. Read from the bytes only.  [bytes]
+  [0D62D0]  f32  idle_air_drift_correction_drift_slow_part_low_limit_value_high
+          0 (stock the same). Use: [8B3C] = this in 0x054260 idle_air_drift_correction. [8B3C] = drift_slow_part_low_limit. Changing it changes the result in the emulator.  [B1]
+  [0D62D4]  f32  idle_air_drift_correction_drift_slow_part_low_limit_value_low
+          -1.8 (stock the same). Use: [8B3C] = this in 0x054260 idle_air_drift_correction. [8B3C] = drift_slow_part_low_limit. Changing it changes the result in the emulator.  [B1]
+  [0D62D8]  f32  idle_air_drift_correction_drift_error_limit_3
+          -0.5 (stock the same). Use: [8B38] > this in 0x054260 idle_air_drift_correction. [8B38] = drift_error. Read from the bytes only.  [bytes]
+  [0D62DC]  f32  idle_air_drift_correction_drift_error_limit_4
+          0.5 (stock the same). Use: this > [8B38] in 0x054260 idle_air_drift_correction; [8B34] = limit(max((([8B38] - this) * 1), [8B34]), [8B40] to 0.5) in 0x054260 idle_air_drift_correction. [8B38] = drift_error. Read from the bytes only.  [bytes]
+  [0D62E0]  f32  idle_air_drift_correction_drift_quick_part_factor
+          1 (stock the same). Use: [8B34] = limit(max((([8B38] - 0.5) * this), [8B34]), [8B40] to 0.5) in 0x054260 idle_air_drift_correction. [8B34] = drift_quick_part, [8B38] = drift_error, [8B40] = idle_drift_fast_low. Read from the bytes only.  [bytes]
+  [0D62E4]  f32  idle_air_drift_correction_drift_quick_part_step_up
+          0.0002 (stock the same). Use: min(([8B34] + this), 0) in 0x054260 idle_air_drift_correction; ([8B34] + this) in 0x054260 idle_air_drift_correction. [8B34] = drift_quick_part. Read from the bytes only.  [bytes]
+  [0D62E8]  f32  idle_air_drift_correction_drift_quick_part_step_down
+          0.0002 (stock the same). Use: max(([8B34] - this), 0) in 0x054260 idle_air_drift_correction; ([8B34] - this) in 0x054260 idle_air_drift_correction. [8B34] = drift_quick_part. Read from the bytes only.  [bytes]
+  [0D62EC]  f32  idle_air_drift_correction_idle_drift_fast_low_value_1
+          0 (stock the same). Use: [8B40] = this or 0 in 0x054260 idle_air_drift_correction. [8B40] = idle_drift_fast_low. Changing it changes the result in the emulator.  [B1]
+  [0D62F0]  f32  idle_air_drift_correction_idle_drift_fast_low_value_2
+          0 (stock the same). Use: [8B40] = 0 or this in 0x054260 idle_air_drift_correction. [8B40] = idle_drift_fast_low. Changing it changes the result in the emulator.  [B1]
+  [0D62F4]  f32  idle_air_drift_correction_drift_quick_part_ceiling
+          0.5 (stock the same). Use: [8B34] = limit(max((([8B38] - 0.5) * 1), [8B34]), [8B40] to this) in 0x054260 idle_air_drift_correction. [8B34] = drift_quick_part, [8B38] = drift_error, [8B40] = idle_drift_fast_low. Read from the bytes only.  [bytes]
+  [0D62F8]  f32  learned_idle_air_record_idle_air_average_limit_high
+          0.1 (stock the same). Use: this > [3464] in 0x055062 learned_idle_air_record_update. [3464] = idle_air_average. Seen in a comparison in the emulator.  [A1]
+  [0D62FC]  f32  learned_idle_air_record_idle_air_average_limit_low
+          -0.1 (stock the same). Use: [3464] > this in 0x055062 learned_idle_air_record_update. [3464] = idle_air_average. Seen in a comparison in the emulator.  [A1]
+  [0D6300]  f32  learned_idle_air_record_step_up
+          0.07 (stock the same). Use: ([345C] + this) in 0x055062 learned_idle_air_record_update; limit([3464] or ([345C] + this) or ([345C] - 0.04), 0 to 6) in 0x055062 learned_idle_air_record_update. [345C] = learned_idle_air_record. Changing it changes the result in the emulator.  [B1]
+  [0D6304]  f32  learned_idle_air_record_step_down
+          0.04 (stock the same). Use: ([345C] - this) in 0x055062 learned_idle_air_record_update; limit([3464] or ([345C] + 0.07) or ([345C] - this), 0 to 6) in 0x055062 learned_idle_air_record_update. [345C] = learned_idle_air_record. Changing it changes the result in the emulator.  [B1]
+  [0D6308]  f32  learned_idle_air_record_floor
+          0 (stock the same). Use: [345C] = limit([3464], this to 6) in 0x055062 learned_idle_air_record_update. [345C] = learned_idle_air_record, [3464] = idle_air_average. Changing it changes the result in the emulator.  [B1]
+  [0D630C]  f32  learned_idle_air_record_ceiling
+          6 (stock the same). Use: [345C] = limit([3464], 0 to this) in 0x055062 learned_idle_air_record_update. [345C] = learned_idle_air_record, [3464] = idle_air_average. Changing it changes the result in the emulator.  [B1]
+  [0D6310]  f32  idle_air_average_learn_start_coolant_limit
+          -40 (stock the same). Use: this > [6354] in 0x0550EE idle_air_average_learn. [6354] = coolant_at_start. Seen in a comparison in the emulator.  [A1]
+  [0D6314]  f32  idle_air_average_learn_coolant_limit
+          80 (stock the same). Use: this > [6350] in 0x0550EE idle_air_average_learn. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D6318]  f32  idle_air_average_learn_idle_air_average_gear_part_value_1
+          0.2 (stock the same). Use: [8BE4] = this or 0 or 0 in 0x0550EE idle_air_average_learn. [8BE4] = idle_air_average_gear_part. Changing it changes the result in the emulator.  [B1]
+  [0D631C]  f32  idle_air_average_learn_idle_air_average_gear_part_value_2
+          0 (stock the same). Use: [8BE4] = 0.2 or this or 0 in 0x0550EE idle_air_average_learn. [8BE4] = idle_air_average_gear_part. Changing it changes the result in the emulator.  [B1]
+  [0D6320]  f32  idle_air_average_learn_idle_air_average_gear_part_value_3
+          0 (stock the same). Use: [8BE4] = 0.2 or 0 or this in 0x0550EE idle_air_average_learn. [8BE4] = idle_air_average_gear_part. Changing it changes the result in the emulator.  [B1]
+  [0D6324]  f32  speed_warmth_term_limit
+          50 (stock the same). Use: this > [65FC] in 0x0552CE speed_warmth_term. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D6328]  f32  learned_idle_air_start_idle_speed_history_value
+          100 (stock the same). Use: [8BDC] = this in 0x054FC4 learned_idle_air_start; [8BDC] = limit(this, 0 to 170) in 0x0552CE speed_warmth_term. [8BDC] = idle_speed_history. Changing it changes the result in the emulator.  [B1]
+  [0D632C]  f32  speed_warmth_term_idle_speed_history_ceiling
+          170 (stock the same). Use: [8BDC] = limit(100, 0 to this) in 0x0552CE speed_warmth_term. [8BDC] = idle_speed_history. Changing it changes the result in the emulator.  [B1]
+  [0D6330]  f32  idle_plate_floor_idle_air_plate_floor_ceiling
+          6.5 (stock the same). Use: [8C14] = min([8C1C], this) in 0x0554EC idle_plate_floor_calc; returns min([8C1C], this) in 0x0554EC idle_plate_floor_calc. [8C14] = idle_air_plate_floor, [8C1C] = outside_torque_floor_plate. Changing it changes the result in the emulator.  [B1]
+  [0D6334]  f32  torque_cap_feedback_outside_cap_minus_torque_limit_low
+          0 (stock the same). Use: this > [8C6C] in 0x055A74 torque_cap_feedback. [8C6C] = outside_cap_minus_torque. Seen in a comparison in the emulator.  [A1]
+  [0D6338]  f32  torque_cap_feedback_outside_cap_minus_torque_limit_high
+          3 (stock the same). Use: this > [8C6C] in 0x055A74 torque_cap_feedback. [8C6C] = outside_cap_minus_torque. Seen in a comparison in the emulator.  [A1]
+  [0D633C]  f32  torque_cap_feedback_torque_cap_feedback_i_floor
+          -150 (stock the same). Use: [8C64] = limit((-0.6 + [8C64]), this to 150) in 0x055A74 torque_cap_feedback; returns limit((-0.6 + [8C64]), this to 150) in 0x055A74 torque_cap_feedback. [8C64] = torque_cap_feedback_i. Changing it changes the result in the emulator.  [B1]
+  [0D6340]  f32  torque_cap_feedback_torque_cap_feedback_i_ceiling
+          150 (stock the same). Use: [8C64] = limit((-0.6 + [8C64]), -150 to this) in 0x055A74 torque_cap_feedback; returns limit((-0.6 + [8C64]), -150 to this) in 0x055A74 torque_cap_feedback. [8C64] = torque_cap_feedback_i. Changing it changes the result in the emulator.  [B1]
+  [0D6344]  f32  torque_cap_feedback_torque_cap_feedback_i_value
+          -0.6 (stock the same). Use: [8C64] = limit((this + [8C64]), -150 to 150) in 0x055A74 torque_cap_feedback; returns limit((this + [8C64]), -150 to 150) in 0x055A74 torque_cap_feedback. [8C64] = torque_cap_feedback_i. Changing it changes the result in the emulator.  [B1]
+  [0D6348]  f32  torque_cap_feedback_torque_cap_feedback_i_step_up
+          0.6 (stock the same). Use: ([8C64] + this) in 0x055A74 torque_cap_feedback; limit((-0.6 + [8C64]) or ([8C64] + this), -150 to 150) in 0x055A74 torque_cap_feedback. [8C64] = torque_cap_feedback_i. Changing it changes the result in the emulator.  [B1]
+  [0D634C]  f32  torque_cap_falling_fast_torque_cap_fall_per_pass_limit
+          10.4 (stock the same). Use: [8C70] > this in 0x055B24 torque_cap_falling_fast_check. [8C70] = torque_cap_fall_per_pass. Seen in a comparison in the emulator.  [A1]
+  [0D6350]  f32  throttle_press_shut_target_throttle_sensor_offset_kept_margin_1
+          8.776 (stock the same). Use: ([20F4] + this) > [6228] in 0x055BD8 throttle_press_shut_target; [8C7C] = ([20F4] + this) in 0x055BD8 throttle_press_shut_target. [20F4] = throttle_sensor_offset_kept, [6228] = throttle_pos_main_unit. Changing it changes the result in the emulator.  [B1]
+  [0D6354]  f32  throttle_press_shut_target_throttle_sensor_offset_kept_margin_2
+          10.776 (stock the same). Use: ([20F4] + this) > [6228] in 0x055BD8 throttle_press_shut_target; (([20F4] + this) - 0.1221) > [6228] in 0x055BD8 throttle_press_shut_target. [20F4] = throttle_sensor_offset_kept, [6228] = throttle_pos_main_unit. Changing it changes the result in the emulator.  [B1]
+  [0D6358]  f32  throttle_press_shut_target_throttle_sensor_offset_kept_margin_3
+          0.1221 (stock the same). Use: (([20F4] + 10.776) - this) > [6228] in 0x055BD8 throttle_press_shut_target; [8C7C] = min((([20F4] + 10.776) - this), ([842C] + [20F4])) in 0x055BD8 throttle_press_shut_target. [20F4] = throttle_sensor_offset_kept, [6228] = throttle_pos_main_unit. Changing it changes the result in the emulator.  [B1]
+  [0D635C]  f32  throttle_press_shut_target_throttle_press_shut_position_floor
+          0 (stock the same). Use: [8C7C] = max(([8C7C] - 0), this) in 0x055BD8 throttle_press_shut_target. [8C7C] = throttle_press_shut_position. Changing it changes the result in the emulator.  [B1]
+  [0D6360]  f32  throttle_press_shut_target_throttle_press_shut_position_step_down_1
+          0 (stock the same). Use: [8C7C] = max(([8C7C] - this), 0) in 0x055BD8 throttle_press_shut_target. [8C7C] = throttle_press_shut_position. Changing it changes the result in the emulator.  [B1]
+  [0D6364]  f32  throttle_press_shut_target_throttle_press_shut_position_step_down_2
+          0.4 (stock the same). Use: ([8C7C] - this) in 0x055BD8 throttle_press_shut_target; max(([8C7C] - 0) or [8C7C] or ([8C7C] - this), 0) in 0x055BD8 throttle_press_shut_target. [8C7C] = throttle_press_shut_position. Changing it changes the result in the emulator.  [B1]
+  [0D6368]  f32  throttle_phase_wait_stop_rpm_limit_low
+          100 (stock the same). Use: this > [6624] in 0x0567F6 throttle_phase_wait_stop. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D636C]  f32  throttle_phase_wait_stop_rpm_limit_high
+          8100 (stock the same). Use: this > [6624] in 0x0567F6 throttle_phase_wait_stop. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "under".  [A1]
+  [0D6370]  f32  throttle_keyoff_phases_rpm_limit
+          300 (stock the same). Use: this > [6624] in 0x05604E throttle_keyoff_phases; (this - 100) > [6624] in 0x05604E throttle_keyoff_phases. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D6374]  f32  throttle_keyoff_phases_rpm_margin
+          100 (stock the same). Use: (300 - this) > [6624] in 0x05604E throttle_keyoff_phases. [6624] = rpm. Changing it changes the result in the emulator.  [B1]
+  [0D6378]  f32  throttle_keyoff_phases_battery_voltage_lag_limit_1
+          6.2 (stock the same). Use: this > [63B0] in 0x05604E throttle_keyoff_phases; (this - 0.2) > [63B0] in 0x05604E throttle_keyoff_phases. [63B0] = battery_voltage_lag. Seen in a comparison in the emulator.  [A1]
+  [0D637C]  f32  throttle_keyoff_phases_battery_voltage_lag_margin
+          0.2 (stock the same). Use: (6.2 - this) > [63B0] in 0x05604E throttle_keyoff_phases. [63B0] = battery_voltage_lag. Changing it changes the result in the emulator.  [B1]
+  [0D6380]  f32  throttle_keyoff_phases_battery_voltage_lag_limit_2
+          6 (stock the same). Use: this > [63B0] in 0x05604E throttle_keyoff_phases; this > [6598] in 0x056430 throttle_test_windows. [63B0] = battery_voltage_lag. Seen in a comparison in the emulator.  [A1]
+  [0D6384]  f32  throttle_keyoff_phases_battery_voltage_lag_limit_3
+          6.2 (stock the same). Use: this > [63B0] in 0x05604E throttle_keyoff_phases; this > [6598] in 0x056430 throttle_test_windows. [63B0] = battery_voltage_lag. Seen in a comparison in the emulator.  [A1]
+  [0D6388]  f32  ecu_test_step_count_throttle_pos_main_unit_limit
+          0.1221 (stock the same). Use: |[6228] - [8CB0]| > this in 0x056220 ecu_test_step_count. [6228] = throttle_pos_main_unit, [8CB0] = plate_position_now_stop_check. Changing it changes the result in the emulator.  [B1]
+  [0D638C]  f32  throttle_tests_allowed_battery_voltage_lag_limit
+          6 (stock the same). Use: this > [63B0] in 0x056502 throttle_tests_allowed. [63B0] = battery_voltage_lag. Seen in a comparison in the emulator.  [A1]
+  [0D6390]  f32  throttle_steady_on_stop_servo_duty_percent_limit
+          95 (stock the same). Use: this > |[8D4C] - 0| in 0x05668E throttle_steady_on_stop. [8D4C] = servo_duty_percent. Changing it changes the result in the emulator.  [B1]
+  [0D6394]  f32  throttle_steady_on_stop_plate_position_now_stop_limit_high
+          0.8 (stock the same). Use: this > |[8CB0] - ?| in 0x05668E throttle_steady_on_stop. [8CB0] = plate_position_now_stop_check. Changing it changes the result in the emulator.  [B1]
+  [0D6398]  f32  pedal_fault_plate_target_start_step_down
+          0 (stock the same). Use: [8CF0] = ([2150] - this) in 0x056AEC pedal_fault_plate_target_start; [8CF0] = min(([2150] - this), ([8798] + [20F4])) in 0x056B02 pedal_fault_plate_target. [8CF0] = pedal_fault_plate, [2150] = throttle_spring_rest. Changing it changes the result in the emulator.  [B1]
+  [0D639C]  f32  pedal_fault_plate_target_step_up
+          0.009 (stock the same). Use: ([8CF0] + this) in 0x056B02 pedal_fault_plate_target; min(([2150] - 0), ([8798] + [20F4]) or ([8CF0] + this)) in 0x056B02 pedal_fault_plate_target. [8CF0] = pedal_fault_plate. Changing it changes the result in the emulator.  [B1]
+  [0D63A0]  f32  throttle_spring_test_target_throttle_spring_test_plate_value_1
+          7 (stock the same). Use: [8CF8] = this in 0x056BB8 throttle_spring_test_target. [8CF8] = throttle_spring_test_plate_target. Changing it changes the result in the emulator.  [B1]
+  [0D63A4]  f32  ecu_test_step_count_throttle_spring_test_plate_limit
+          40 (stock the same). Use: near([8CF8], this, +-0.00190735) = 0 in 0x056220 ecu_test_step_count; [8CF8] = min(([8CF8] + 0.25), this) in 0x056BB8 throttle_spring_test_target. [8CF8] = throttle_spring_test_plate_target. Changing it changes the result in the emulator.  [B1]
+  [0D63A8]  f32  throttle_spring_test_target_throttle_spring_test_plate_step_up
+          0.25 (stock the same). Use: [8CF8] = min(([8CF8] + this), 40) in 0x056BB8 throttle_spring_test_target. [8CF8] = throttle_spring_test_plate_target. Read from the bytes only.  [bytes]
+  [0D63AC]  f32  throttle_spring_test_target_throttle_spring_test_plate_number
+          1 (stock the same). Use: ([8CF8] + 0.25 or this) in 0x056BB8 throttle_spring_test_target; min(([8CF8] + 0.25) or ([8CF8] + 0.25 or this), 40) in 0x056BB8 throttle_spring_test_target. [8CF8] = throttle_spring_test_plate_target. Changing it changes the result in the emulator.  [B1]
+  [0D63B0]  f32  throttle_spring_test_target_throttle_spring_test_plate_limit
+          18.111 (stock the same). Use: [8CF8] > this in 0x056BB8 throttle_spring_test_target. [8CF8] = throttle_spring_test_plate_target. Seen in a comparison in the emulator.  [A1]
+  [0D63B4]  f32  throttle_spring_test_target_throttle_spring_test_plate_value_2
+          10 (stock the same). Use: [8CF8] = this in 0x056BB8 throttle_spring_test_target. [8CF8] = throttle_spring_test_plate_target. Changing it changes the result in the emulator.  [B1]
+  [0D63B8]  f32  throttle_spring_test_target_throttle_spring_test_plate_step_down
+          0.6 (stock the same). Use: [8CF8] = max(([8CF8] - this), ([2150] - [20F4])) in 0x056BB8 throttle_spring_test_target. [8CF8] = throttle_spring_test_plate_target, [2150] = throttle_spring_rest, [20F4] = throttle_sensor_offset_kept. Changing it changes the result in the emulator.  [B1]
+  [0D63BC]  f32  throttle_spring_test_target_throttle_spring_test_plate_value_3
+          45 (stock the same). Use: [8CF8] = this in 0x056BB8 throttle_spring_test_target. [8CF8] = throttle_spring_test_plate_target. Changing it changes the result in the emulator.  [B1]
+  [0D646C]  f32  base_idle_air_choose_value_1
+          100 (stock the same). Use: [87F4] = [87F0] or this or 0.01 or 0.01 in 0x050222 base_idle_air_choose. [87F4] = base_idle_air_step, [87F0] = base_idle_air_even_step. Changing it changes the result in the emulator.  [B1]
+  [0D6470]  f32  base_idle_air_choose_value_2
+          0.01 (stock the same). Use: [87F4] = [87F0] or 100 or this or 0.01 in 0x050222 base_idle_air_choose. [87F4] = base_idle_air_step, [87F0] = base_idle_air_even_step. Changing it changes the result in the emulator.  [B1]
+  [0D6474]  f32  base_idle_air_choose_value_3
+          0.01 (stock the same). Use: [87F4] = [87F0] or 100 or 0.01 or this in 0x050222 base_idle_air_choose. [87F4] = base_idle_air_step, [87F0] = base_idle_air_even_step. Changing it changes the result in the emulator.  [B1]
+  [0D6478]  f32  base_idle_air_choose_speed_limit
+          4 (stock the same). Use: this > [65FC] in 0x050222 base_idle_air_choose. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D647C]  f32  base_idle_air_choose_margin
+          0.5 (stock the same). Use: ([87FC] + this) or (? + this) > ? in 0x050222 base_idle_air_choose; ([8824] + this) or (? + this) > ? in 0x050222 base_idle_air_choose. Changing it changes the result in the emulator.  [B1]
+  [0D6488]  f32  min_idle_air_target_and_slew_min_idle_air_slewed_limit_1
+          1 (stock the same). Use: [88F4] > ... in 0x050720 min_idle_air_target_and_slew; ... > [88F4] in 0x050720 min_idle_air_target_and_slew. [88F4] = min_idle_air_slewed. Changing it changes the result in the emulator.  [B1]
+  [0D648C]  f32  min_idle_air_target_and_slew_min_idle_air_slewed_limit_2
+          1 (stock the same). Use: [88F4] > ... in 0x050720 min_idle_air_target_and_slew; ... > [88F4] in 0x050720 min_idle_air_target_and_slew. [88F4] = min_idle_air_slewed. Changing it changes the result in the emulator.  [B1]
+  [0D6490]  f32  min_idle_air_target_and_slew_min_idle_air_slewed_limit_3
+          1 (stock the same). Use: [88F4] > ... in 0x050720 min_idle_air_target_and_slew; ... > [88F4] in 0x050720 min_idle_air_target_and_slew. [88F4] = min_idle_air_slewed. Changing it changes the result in the emulator.  [B1]
+  [0D6494]  f32  min_idle_air_target_and_slew_min_idle_air_slewed_limit_4
+          1 (stock the same). Use: [88F4] > ... in 0x050720 min_idle_air_target_and_slew; ... > [88F4] in 0x050720 min_idle_air_target_and_slew. [88F4] = min_idle_air_slewed. Changing it changes the result in the emulator.  [B1]
+  [0D6498]  f32  min_idle_air_target_and_slew_min_idle_air_learned_share_value
+          0.5 (stock the same). Use: [8900] = this or 1 in 0x050720 min_idle_air_target_and_slew. [8900] = min_idle_air_learned_share. Changing it changes the result in the emulator.  [B1]
+  [0D649C]  f32  min_idle_air_target_and_slew_coolant_limit
+          -40 (stock the same). Use: [6350] > this in 0x050720 min_idle_air_target_and_slew. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D64A0]  f32  min_idle_air_target_and_slew_min_idle_air_slewed_limit_5
+          1.2 (stock the same). Use: [88F4] > ... in 0x050720 min_idle_air_target_and_slew; ... > [88F4] in 0x050720 min_idle_air_target_and_slew. [88F4] = min_idle_air_slewed. Changing it changes the result in the emulator.  [B1]
+  [0D64AC]  f32  min_idle_air_floor_speed_limit_low
+          10 (stock the same). Use: this > [65FC] in 0x0508AA min_idle_air_floor_calc. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D64B0]  f32  min_idle_air_floor_coolant_limit
+          60 (stock the same). Use: this > [6350] in 0x0508AA min_idle_air_floor_calc. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D64B4]  f32  min_idle_air_floor_speed_limit_high
+          15 (stock the same). Use: this > [65FC] in 0x0508AA min_idle_air_floor_calc. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D64B8]  f32  idle_feedback_enable_idle_speed_target_final_margin
+          700 (stock the same). Use: ([895C] + this) > [890C] in 0x050A5A idle_feedback_enable; ([895C] + this) > [6624] in 0x050A5A idle_feedback_enable. [895C] = idle_speed_target_final, [890C] = idle_target_plus_margin. Changing it changes the result in the emulator.  [B1]
+  [0D64BC]  f32  idle_feedback_enable_idle_air_after_start_limit
+          0.25 (stock the same). Use: this > [8AE4] in 0x050A5A idle_feedback_enable. [8AE4] = idle_air_after_start. Read from the bytes only.  [bytes]
+  [0D64C0]  f32  idle_feedback_enable_limit_3
+          1 (stock the same). Use: 0 > this in 0x050A5A idle_feedback_enable; ([895C] + this) > [6624] in 0x050A5A idle_feedback_enable. Changing it changes the result in the emulator.  [B1]
+  [0D64C4]  f32  idle_feedback_enable_limit_4
+          0 (stock the same). Use: this > 1 in 0x050A5A idle_feedback_enable; ([895C] + this) > [6624] in 0x050A5A idle_feedback_enable. Changing it changes the result in the emulator.  [B1]
+  [0D64C8]  f32  idle_feedback_enable_idle_air_anti_stall_limit
+          100 (stock the same). Use: [8B60] > this in 0x050A5A idle_feedback_enable. [8B60] = idle_air_anti_stall. Seen in a comparison in the emulator.  [A1]
+  [0D64D0]  f32  idle_target_state_table_floors_coolant_limit
+          70 (stock the same). Use: this > [6350] in 0x050E0C idle_target_state_table_floors. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D64D4]  f32  idle_target_state_table_floors_speed_limit_low
+          4 (stock the same). Use: this > [65FC] in 0x050E0C idle_target_state_table_floors. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D64D8]  f32  idle_target_state_table_floors_speed_limit_high
+          510 (stock the same). Use: this > [65FC] in 0x050E0C idle_target_state_table_floors. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "under".  [A1]
+  [0D64E4]  f32  idle_floor1_window_counter_battery_margin
+          0.292 (stock the same). Use: (12.8 - this) > [4130] in 0x051A50 idle_floor1_window_counter. [4130] = battery_voltage. Changing it changes the result in the emulator.  [B1]
+  [0D64E8]  f32  idle_target_state_table_floors_idle_floor_battery_or_ac_value_1
+          800 (stock the same). Use: [8940] = this or 750 or 800 or 0 in 0x050E0C idle_target_state_table_floors. [8940] = idle_floor_battery_or_ac. Changing it changes the result in the emulator.  [B1]
+  [0D64EC]  f32  idle_target_state_table_floors_idle_floor_battery_or_ac_value_2
+          750 (stock the same). Use: [8940] = 800 or this or 800 or 0 in 0x050E0C idle_target_state_table_floors. [8940] = idle_floor_battery_or_ac. Changing it changes the result in the emulator.  [B1]
+  [0D64F0]  f32  idle_target_state_table_floors_idle_floor_battery_or_ac_value_3
+          800 (stock the same). Use: [8940] = 800 or 750 or this or 0 in 0x050E0C idle_target_state_table_floors. [8940] = idle_floor_battery_or_ac. Changing it changes the result in the emulator.  [B1]
+  [0D64F4]  f32  idle_target_state_table_floors_idle_floor_electrical_value
+          750 (stock the same). Use: [8930] = this in 0x050E0C idle_target_state_table_floors. [8930] = idle_floor_electrical. Changing it changes the result in the emulator.  [B1]
+  [0D64F8]  f32  idle_target_state_table_floors_idle_floor_steering_value
+          750 (stock the same). Use: [8938] = this in 0x050E0C idle_target_state_table_floors. [8938] = idle_floor_steering. Changing it changes the result in the emulator.  [B1]
+  [0D64FC]  f32  idle_air_learn_limit_high
+          750 (stock the same). Use: 10000 > this in 0x052644 idle_air_learn_permit; [8938] = max(([8938] - this), 0) in 0x050E0C idle_target_state_table_floors. Changing it changes the result in the emulator.  [B1]
+  [0D6500]  f32  idle_target_low_battery_rpm_limit
+          650 (stock the same). Use: this > [6624] in 0x051558 idle_target_low_battery_calc. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D6504]  f32  idle_air_learn_limit_low
+          0 (stock the same). Use: near(this, 0, +-0.195312) = 0 in 0x052644 idle_air_learn_permit; [8954] = this in 0x05149A idle_floor_cams_timer. Changing it changes the result in the emulator.  [B1]
+  [0D6508]  f32  idle_floor_cams_timer_idle_floor_in_gear_step_down
+          800 (stock the same). Use: [8954] = max(([8954] - this), 0) in 0x05149A idle_floor_cams_timer; returns 0x0299AC() or max(([8954] - this), 0) in 0x05149A idle_floor_cams_timer. [8954] = idle_floor_in_gear. Changing it changes the result in the emulator.  [B1]
+  [0D650C]  f32  idle_target_ceiling_reset_value_1
+          12800 (stock the same). Use: [8958] = this in 0x0516B0 idle_target_ceiling_reset. [8958] = idle_target_ceiling. Changing it changes the result in the emulator.  [B1]
+  [0D6510]  f32  idle_target_ceiling_reset_value_2
+          12800 (stock the same). Use: [8958] = this in 0x0516B0 idle_target_ceiling_reset. [8958] = idle_target_ceiling. Changing it changes the result in the emulator.  [B1]
+  [0D6514]  f32  idle_target_ceiling_reset_value_3
+          12800 (stock the same). Use: [8958] = this in 0x0516B0 idle_target_ceiling_reset. [8958] = idle_target_ceiling. Changing it changes the result in the emulator.  [B1]
+  [0D6518]  f32  idle_offset_for_aircon_idle_target_aircon_offset_value_1
+          0 (stock the same). Use: [8934] = 0 or this or 0 in 0x0518BE idle_offset_for_aircon. [8934] = idle_target_aircon_offset. Changing it changes the result in the emulator.  [B1]
+  [0D651C]  f32  idle_offset_for_aircon_idle_target_aircon_offset_value_2
+          0 (stock the same). Use: [8934] = 0 or 0 or this in 0x0518BE idle_offset_for_aircon. [8934] = idle_target_aircon_offset. Read from the bytes only.  [bytes]
+  [0D6520]  f32  idle_target_offset_choose_value_1
+          100 (stock the same). Use: [8948] = this or 100 or 100 or 100 in 0x0518FC idle_target_offset_choose. [8948] = idle_target_offset. Changing it changes the result in the emulator.  [B1]
+  [0D6524]  f32  idle_target_offset_choose_value_2
+          100 (stock the same). Use: [8948] = 100 or this or 100 or 100 in 0x0518FC idle_target_offset_choose. [8948] = idle_target_offset. Changing it changes the result in the emulator.  [B1]
+  [0D6528]  f32  idle_target_offset_choose_value_3
+          100 (stock the same). Use: [8948] = 100 or 100 or this or 100 in 0x0518FC idle_target_offset_choose. [8948] = idle_target_offset. Changing it changes the result in the emulator.  [B1]
+  [0D652C]  f32  idle_target_offset_choose_value_4
+          100 (stock the same). Use: [8948] = 100 or 100 or 100 or this in 0x0518FC idle_target_offset_choose. [8948] = idle_target_offset. Changing it changes the result in the emulator.  [B1]
+  [0D6538]  f32  idle_pressure_and_speed_steady_idle_manifold_pressure_floor
+          0 (stock the same). Use: [89A4] = limit([42FC], this to 760) in 0x051B06 idle_pressure_and_speed_steady. [89A4] = idle_manifold_pressure, [42FC] = manifold_pressure_4ms. Changing it changes the result in the emulator.  [B1]
+  [0D653C]  f32  idle_pressure_and_speed_steady_idle_manifold_pressure_ceiling
+          760 (stock the same). Use: [89A4] = limit([42FC], 0 to this) in 0x051B06 idle_pressure_and_speed_steady. [89A4] = idle_manifold_pressure, [42FC] = manifold_pressure_4ms. Changing it changes the result in the emulator.  [B1]
+  [0D6540]  f32  idle_pressure_and_speed_steady_idle_map_steady_limit
+          20 (stock the same). Use: this > |[89A0] - [89A4]| in 0x051B06 idle_pressure_and_speed_steady. [89A0] = idle_map_steady, [89A4] = idle_manifold_pressure. Changing it changes the result in the emulator.  [B1]
+  [0D6544]  f32  idle_pressure_and_speed_steady_idle_pressure_filter_weight_value_low
+          0.125 (stock the same). Use: [89A8] = 1 or this in 0x051B06 idle_pressure_and_speed_steady. [89A8] = idle_pressure_filter_weight. Changing it changes the result in the emulator.  [B1]
+  [0D6548]  f32  idle_pressure_and_speed_steady_idle_pressure_filter_weight_value_high
+          1 (stock the same). Use: [89A8] = this or 0.125 in 0x051B06 idle_pressure_and_speed_steady. [89A8] = idle_pressure_filter_weight. Changing it changes the result in the emulator.  [B1]
+  [0D654C]  f32  idle_pressure_and_speed_steady_idle_feedback_rpm_smoothing
+          0.25 (stock the same). Use: [89AC] = smooth([6624], [89AC], this) in 0x051B06 idle_pressure_and_speed_steady; returns |[89A0] - [89A4]| or smooth([6624], [89AC], this) in 0x051B06 idle_pressure_and_speed_steady. [89AC] = idle_feedback_rpm, [6624] = rpm. Changing it changes the result in the emulator.  [B1]
+  [0D6550]  f32  idle_speed_aim_path_step_down
+          40 (stock the same). Use: [89B0] = max(([89AC] - this), 0) in 0x051BCE idle_speed_aim_path; returns max(([89AC] - this), 0) in 0x051BCE idle_speed_aim_path. [89B0] = idle_speed_aim, [89AC] = idle_feedback_rpm. Changing it changes the result in the emulator.  [B1]
+  [0D6554]  f32  idle_speed_aim_path_idle_rpm_error_wanted_limit
+          -30 (stock the same). Use: this > [89F0] in 0x051BCE idle_speed_aim_path. [89F0] = idle_rpm_error_wanted. Changing it changes the result in the emulator.  [B1]
+  [0D6558]  f32  idle_speed_aim_path_idle_wanted_rpm_error_share_value_high
+          0.984 (stock the same). Use: [89B4] = this in 0x051BCE idle_speed_aim_path. [89B4] = idle_wanted_rpm_error_share. Changing it changes the result in the emulator.  [B1]
+  [0D655C]  f32  idle_speed_aim_path_idle_wanted_rpm_error_share_value_low
+          0.875 (stock the same). Use: [89B4] = this in 0x051BCE idle_speed_aim_path. [89B4] = idle_wanted_rpm_error_share. Changing it changes the result in the emulator.  [B1]
+  [0D6560]  f32  idle_wanted_manifold_pressure_idle_wanted_map_floor
+          0 (stock the same). Use: [89B8] = limit(([89C4] + [89A0]), this to 760) in 0x051D70 idle_wanted_manifold_pressure; returns limit(([89C4] + [89A0]), this to 760) in 0x051D70 idle_wanted_manifold_pressure. [89B8] = idle_wanted_map, [89C4] = idle_map_correction, [89A0] = idle_map_steady. Changing it changes the result in the emulator.  [B1]
+  [0D6564]  f32  idle_wanted_manifold_pressure_idle_wanted_map_ceiling
+          760 (stock the same). Use: [89B8] = limit(([89C4] + [89A0]), 0 to this) in 0x051D70 idle_wanted_manifold_pressure; returns limit(([89C4] + [89A0]), 0 to this) in 0x051D70 idle_wanted_manifold_pressure. [89B8] = idle_wanted_map, [89C4] = idle_map_correction, [89A0] = idle_map_steady. Changing it changes the result in the emulator.  [B1]
+  [0D6568]  f32  idle_feedback_candidate_and_tracking_divisor
+          1 (stock the same). Use: [89F8] = ((([89B8] - [61FC]) * 1) + (([89B8] - [61FC]) / this) * ([6624] / 60)) in 0x051EF4 idle_feedback_candidate_and_tracking; (0 + [89C0] * this) in 0x051D70 idle_wanted_manifold_pressure. [89F8] = idle_feedback_candidate, [89B8] = idle_wanted_map, [61FC] = manifold_pressure_mean. Read from the bytes only.  [bytes]
+  [0D656C]  f32  idle_wanted_manifold_pressure_idle_air_per_turn_number
+          0 (stock the same). Use: (this + [89C0] * 1) in 0x051D70 idle_wanted_manifold_pressure; limit(([89C4] + [89A0]) or (this + [89C0] * 1), 0 to 760) in 0x051D70 idle_wanted_manifold_pressure. [89C0] = idle_air_per_turn. Read from the bytes only.  [bytes]
+  [0D6570]  f32  idle_air_terms_from_pressure_idle_air_fill_term_factor
+          8.84635 (stock the same). Use: [89CC] = limit(((((([89B8] - [89A0]) - ([89A0] - [89FC])) * this) / 1000) * [89D4]), -150 to 150) in 0x051E34 idle_air_terms_from_pressure. [89CC] = idle_air_fill_term, [89B8] = idle_wanted_map, [89A0] = idle_map_steady. Changing it changes the result in the emulator.  [B1]
+  [0D6574]  f32  idle_air_terms_from_pressure_idle_air_fill_term_divisor
+          1000 (stock the same). Use: [89CC] = limit(((((([89B8] - [89A0]) - ([89A0] - [89FC])) * 8.84635) / this) * [89D4]), -150 to 150) in 0x051E34 idle_air_terms_from_pressure. [89CC] = idle_air_fill_term, [89B8] = idle_wanted_map, [89A0] = idle_map_steady. Changing it changes the result in the emulator.  [B1]
+  [0D6578]  f32  idle_air_terms_from_pressure_idle_air_engine_term_factor
+          0.1 (stock the same). Use: [89D0] = limit(((((([89B0] * [89B8]) + -[89AC] * [89A0]) * this) / 32768) * [89D4]), -150 to 150) in 0x051E34 idle_air_terms_from_pressure; returns limit(((((([89B0] * [89B8]) + -[89AC] * [89A0]) * this) / 32768) * [89D4]), -150 to 150) in 0x051E34 idle_air_terms_from_pressure. [89D0] = idle_air_engine_term, [89B0] = idle_speed_aim, [89B8] = idle_wanted_map. Changing it changes the result in the emulator.  [B1]
+  [0D657C]  f32  idle_air_terms_from_pressure_idle_air_engine_term_divisor
+          32768 (stock the same). Use: [89D0] = limit(((((([89B0] * [89B8]) + -[89AC] * [89A0]) * 0.1) / this) * [89D4]), -150 to 150) in 0x051E34 idle_air_terms_from_pressure; returns limit(((((([89B0] * [89B8]) + -[89AC] * [89A0]) * 0.1) / this) * [89D4]), -150 to 150) in 0x051E34 idle_air_terms_from_pressure. [89D0] = idle_air_engine_term, [89B0] = idle_speed_aim, [89B8] = idle_wanted_map. Changing it changes the result in the emulator.  [B1]
+  [0D6580]  f32  idle_feedback_candidate_and_tracking_factor
+          1 (stock the same). Use: [89F8] = ((([89B8] - [61FC]) * this) + (([89B8] - [61FC]) / 1) * ([6624] / 60)) in 0x051EF4 idle_feedback_candidate_and_tracking. [89F8] = idle_feedback_candidate, [89B8] = idle_wanted_map, [61FC] = manifold_pressure_mean. Read from the bytes only.  [bytes]
+  [0D6584]  f32  idle_feedback_candidate_and_tracking_idle_feedback_minus_slow_ceiling
+          0.05 (stock the same). Use: [89DC] = limit(([8998] - [899C]), -this to this) in 0x051EF4 idle_feedback_candidate_and_tracking. [89DC] = idle_feedback_minus_slow_part, [8998] = idle_feedback_air_term, [899C] = idle_feedback_tracking_state. Changing it changes the result in the emulator.  [B1]
+  [0D6588]  f32  idle_feedback_term_limiter_speed_limit_1
+          300 (stock the same). Use: this > [65FC] in 0x052084 idle_feedback_term_limiter. [65FC] = vehicle_speed_kmh. Read from the bytes only. No real reading gets there, so the answer is always "under".  [bytes]
+  [0D658C]  f32  idle_feedback_term_limiter_rpm_lag_k03125_capped_margin
+          10 (stock the same). Use: ([6628] + this) > [6624] in 0x052084 idle_feedback_term_limiter. [6628] = rpm_lag_k03125_capped, [6624] = rpm. Changing it changes the result in the emulator.  [B1]
+  [0D6590]  f32  idle_feedback_term_limiter_idle_feedback_candidate_limit
+          10 (stock the same). Use: this > [89F8] in 0x052084 idle_feedback_term_limiter; max(this, 0) or max(this, -[8AE4]) > [89E0] in 0x052084 idle_feedback_term_limiter. [89F8] = idle_feedback_candidate. Changing it changes the result in the emulator.  [B1]
+  [0D6594]  f32  idle_feedback_term_limiter_speed_limit_2
+          2 (stock the same). Use: this > [65FC] in 0x052084 idle_feedback_term_limiter. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D6598]  f32  idle_feedback_term_limiter_speed_limit_3
+          4 (stock the same). Use: this > [65FC] in 0x052084 idle_feedback_term_limiter. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D659C]  f32  idle_feedback_term_limiter_rpm_change_limit_1
+          -50 (stock the same). Use: -50 or this > [6634] in 0x052084 idle_feedback_term_limiter. [6634] = rpm_change. Read from the bytes only.  [bytes]
+  [0D65A0]  f32  idle_feedback_term_limiter_rpm_change_limit_2
+          -50 (stock the same). Use: this or -50 > [6634] in 0x052084 idle_feedback_term_limiter. [6634] = rpm_change. Changing it changes the result in the emulator.  [B1]
+  [0D65A4]  f32  idle_air_learn_coolant_limit
+          70 (stock the same). Use: this > [6350] in 0x052644 idle_air_learn_permit. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D65A8]  f32  idle_air_learn_rpm_limit_low
+          -35.2 (stock the same). Use: this > ([6624] - [895C]) in 0x052644 idle_air_learn_permit. [6624] = rpm, [895C] = idle_speed_target_final. Read from the bytes only.  [bytes]
+  [0D65AC]  f32  idle_air_learn_rpm_limit_high
+          35.2 (stock the same). Use: this > ([6624] - [895C]) in 0x052644 idle_air_learn_permit. [6624] = rpm, [895C] = idle_speed_target_final. Read from the bytes only.  [bytes]
+  [0D65B0]  f32  idle_air_learn_load_change_fast_limit_low
+          -0.05 (stock the same). Use: this > [73D8] in 0x052644 idle_air_learn_permit. [73D8] = load_change_fast. Read from the bytes only.  [bytes]
+  [0D65B4]  f32  idle_air_learn_load_change_fast_limit_high
+          0.05 (stock the same). Use: this > [73D8] in 0x052644 idle_air_learn_permit. [73D8] = load_change_fast. Read from the bytes only.  [bytes]
+  [0D65B8]  f32  idle_air_learn_plate_target_pedal_copy_limit
+          0.001 (stock the same). Use: this > [8434] in 0x052644 idle_air_learn_permit. [8434] = plate_target_pedal_copy. Read from the bytes only.  [bytes]
+  [0D65BC]  f32  idle_air_learn_idle_air_wanted_change_limit
+          0.1 (stock the same). Use: this > |[87A4] - 0| in 0x052644 idle_air_learn_permit. [87A4] = idle_air_wanted_change. Read from the bytes only.  [bytes]
+  [0D65C0]  f32  idle_air_learn_cells_start_coolant_limit
+          -40 (stock the same). Use: this > [6354] in 0x052BCE idle_air_learn_cells. [6354] = coolant_at_start. Seen in a comparison in the emulator.  [A1]
+  [0D65C4]  f32  idle_air_learn_idle_air_demand_clamped_limit
+          0 (stock the same). Use: [87A0] > this in 0x052644 idle_air_learn_permit. [87A0] = idle_air_demand_clamped. Read from the bytes only.  [bytes]
+  [0D65C8]  f32  idle_air_learn_cells_idle_feedback_air_term_limit_high
+          0.1 (stock the same). Use: this > [8998] in 0x052BCE idle_air_learn_cells. [8998] = idle_feedback_air_term. Seen in a comparison in the emulator.  [A1]
+  [0D65CC]  f32  idle_air_learn_cells_idle_feedback_air_term_limit_low
+          -0.1 (stock the same). Use: this > [8998] in 0x052BCE idle_air_learn_cells. [8998] = idle_feedback_air_term. Seen in a comparison in the emulator.  [A1]
+  [0D65D0]  f32  idle_air_learn_cells_idle_air_learn_cold_margin_1
+          0.08 (stock the same). Use: ([8A1C] + this) or [8A1C] or ([8A1C] - 0.08) or (? + this) > -1 or -0.6 in 0x052BCE idle_air_learn_cells; 1 > ([8A1C] + this) or [8A1C] or ([8A1C] - 0.08) in 0x052BCE idle_air_learn_cells. [8A1C] = idle_air_learn_cold. Read from the bytes only.  [bytes]
+  [0D65D4]  f32  idle_air_learn_cells_idle_air_learn_cold_margin_2
+          0.08 (stock the same). Use: ([8A1C] + 0.08) or [8A1C] or ([8A1C] - this) or (? + 0.08) > -1 or -0.6 in 0x052BCE idle_air_learn_cells; 1 > ([8A1C] + 0.08) or [8A1C] or ([8A1C] - this) in 0x052BCE idle_air_learn_cells. [8A1C] = idle_air_learn_cold. Read from the bytes only.  [bytes]
+  [0D65D8]  f32  idle_air_learn_cells_limit_1
+          -0.6 (stock the same). Use: ? > -1 or this or -0.6 or -1 in 0x052BCE idle_air_learn_cells. Read from the bytes only.  [bytes]
+  [0D65DC]  f32  idle_air_learn_cells_limit_2
+          0.6 (stock the same). Use: 1 or this or 6 or 1 > ? in 0x052BCE idle_air_learn_cells. Read from the bytes only.  [bytes]
+  [0D65E8]  f32  idle_air_learn_cells_limit_3
+          -0.6 (stock the same). Use: ? > -1 or -0.6 or this or -1 in 0x052BCE idle_air_learn_cells. Read from the bytes only.  [bytes]
+  [0D65EC]  f32  idle_air_learn_cells_limit_4
+          6 (stock the same). Use: 1 or 0.6 or this or 1 > ? in 0x052BCE idle_air_learn_cells. Read from the bytes only.  [bytes]
+  [0D65F8]  f32  idle_air_learn_cells_limit_5
+          -1 (stock the same). Use: ? > -1 or -0.6 or -0.6 or this in 0x052BCE idle_air_learn_cells. Read from the bytes only.  [bytes]
+  [0D6600]  f32  idle_air_learn_cells_limit_6
+          -1 (stock the same). Use: ? > this or -0.6 or -0.6 or -1 in 0x052BCE idle_air_learn_cells; [8A1C] = this or 1 or ([8A1C] + 0.08) in 0x052BCE idle_air_learn_cells. Read from the bytes only.  [bytes]
+  [0D6604]  f32  idle_air_learn_cells_limit_7
+          1 (stock the same). Use: 1 or 0.6 or 6 or this > ? in 0x052BCE idle_air_learn_cells. Read from the bytes only.  [bytes]
+  [0D660C]  f32  idle_air_learn_cells_limit_8
+          1 (stock the same). Use: this or 0.6 or 6 or 1 > ? in 0x052BCE idle_air_learn_cells; [8A1C] = -1 or this or ([8A1C] + 0.08) in 0x052BCE idle_air_learn_cells. Read from the bytes only.  [bytes]
+  [0D6620]  f32  steering_air_rpm_limit
+          2000 (stock the same). Use: this > [6624] in 0x052F80 steering_air_step. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D6624]  f32  steering_air_coolant_limit
+          70 (stock the same). Use: this > [6350] in 0x052F80 steering_air_step. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D6628]  f32  steering_air_idle_air_steering_on_value_high
+          1.5 (stock the same). Use: [8A40] = this or 0 in 0x052F80 steering_air_step. [8A40] = idle_air_steering_on. Changing it changes the result in the emulator.  [B1]
+  [0D662C]  f32  steering_air_idle_air_steering_on_value_low
+          0 (stock the same). Use: [8A40] = 1.5 or this in 0x052F80 steering_air_step. [8A40] = idle_air_steering_on. Read from the bytes only.  [bytes]
+  [0D6630]  f32  steering_air_speed_limit
+          6 (stock the same). Use: this > [65FC] in 0x052F80 steering_air_step. [65FC] = vehicle_speed_kmh. Changing it changes the result in the emulator.  [B1]
+  [0D6634]  f32  steering_air_idle_air_steering_on_step_down
+          0.012 (stock the same). Use: [8A40] = max(([8A40] - this), 0) in 0x052F80 steering_air_step. [8A40] = idle_air_steering_on. Changing it changes the result in the emulator.  [B1]
+  [0D6638]  f32  idle_load_air_follow_step_down
+          100 (stock the same). Use: [8A50] = max(([8A50] - this), [8A4C]) in 0x0530E4 idle_load_air_follow; returns max(([8A50] - this), [8A4C]) in 0x0530E4 idle_load_air_follow. [8A50] = idle_load_air, [8A4C] = idle_load_air_wanted. Changing it changes the result in the emulator.  [B1]
+  [0D663C]  f32  idle_air_target_offset_speed_limit_1
+          300 (stock the same). Use: 300 or this > [65FC] in 0x053124 idle_air_target_offset. [65FC] = vehicle_speed_kmh. Changing it changes the result in the emulator.  [B1]
+  [0D6640]  f32  idle_air_target_offset_speed_limit_2
+          300 (stock the same). Use: this or 300 > [65FC] in 0x053124 idle_air_target_offset. [65FC] = vehicle_speed_kmh. Changing it changes the result in the emulator.  [B1]
+  [0D6644]  f32  idle_air_learn_idle_target_second_copy_limit
+          10000 (stock the same). Use: this > ([8964] - [8924]) in 0x052644 idle_air_learn_permit. [8964] = idle_target_second_copy, [8924] = idle_target_after_ramp. Read from the bytes only.  [bytes]
+  [0D6648]  f32  steering_air_request_coolant_limit
+          40 (stock the same). Use: this > [6350] in 0x053248 steering_air_request. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D664C]  f32  steering_air_request_rpm_limit_1
+          1500 (stock the same). Use: this > [6624] in 0x053248 steering_air_request; (this + 50) > [6624] in 0x053248 steering_air_request. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D6650]  f32  steering_air_request_rpm_limit_2
+          0 (stock the same). Use: this or 0 > [6624] in 0x053248 steering_air_request. [6624] = rpm. Changing it changes the result in the emulator.  [B1]
+  [0D6654]  f32  steering_air_request_rpm_limit_3
+          0 (stock the same). Use: 0 or this > [6624] in 0x053248 steering_air_request. [6624] = rpm. Changing it changes the result in the emulator.  [B1]
+  [0D6658]  f32  steering_air_request_speed_limit_high
+          300 (stock the same). Use: this > [65FC] in 0x053248 steering_air_request. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "under".  [A1]
+  [0D665C]  f32  steering_air_request_rpm_change_limit_low
+          -100 (stock the same). Use: this > [6634] in 0x053248 steering_air_request. [6634] = rpm_change. Seen in a comparison in the emulator.  [A1]
+  [0D6660]  f32  steering_air_request_rpm_limit_4
+          0 (stock the same). Use: this > [6624] in 0x053248 steering_air_request. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is never "under".  [A1]
+  [0D6664]  f32  steering_air_request_rpm_limit_5
+          0 (stock the same). Use: this > [6624] in 0x053248 steering_air_request. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is never "under".  [A1]
+  [0D6668]  f32  steering_air_request_speed_limit_low
+          100 (stock the same). Use: this > [65FC] in 0x053248 steering_air_request. [65FC] = vehicle_speed_kmh. Read from the bytes only.  [bytes]
+  [0D666C]  f32  steering_air_request_rpm_change_limit_high
+          100 (stock the same). Use: this > [6634] in 0x053248 steering_air_request. [6634] = rpm_change. Seen in a comparison in the emulator.  [A1]
+  [0D6670]  f32  steering_air_request_rpm_limit_6
+          0 (stock the same). Use: this > [6624] in 0x053248 steering_air_request. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is never "under".  [A1]
+  [0D6674]  f32  idle_air_steering_rpm_limit
+          500 (stock the same). Use: this > [6624] in 0x05336A idle_air_steering. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D6678]  f32  idle_air_steering_idle_air_steering_pump_step_up
+          1 (stock the same). Use: [8A60] = ([8A70] + this) or [8A70] or 0 in 0x05336A idle_air_steering. [8A60] = idle_air_steering_pump, [8A70] = steering_pump_idle_air. Changing it changes the result in the emulator.  [B1]
+  [0D667C]  f32  idle_air_steering_pump_idle_air_value_1
+          0.8 (stock the same). Use: [8A70] = 0.8 or this in 0x05336A idle_air_steering. [8A70] = steering_pump_idle_air. Changing it changes the result in the emulator.  [B1]
+  [0D6680]  f32  idle_air_steering_pump_idle_air_value_2
+          0.8 (stock the same). Use: [8A70] = this or 0.8 in 0x05336A idle_air_steering. [8A70] = steering_pump_idle_air. Changing it changes the result in the emulator.  [B1]
+  [0D6684]  f32  idle_air_steering_outside_pressure_limit
+          400 (stock the same). Use: this > [6898] in 0x05336A idle_air_steering. [6898] = atm_pressure_current. Seen in a comparison in the emulator.  [A1]
+  [0D6688]  f32  wheel_far_idle_air_zero_idle_air_wheel_far_value
+          0 (stock the same). Use: [8A64] = this in 0x0533DE wheel_far_idle_air_zero. [8A64] = idle_air_wheel_far. Changing it changes the result in the emulator.  [B1]
+  [0D668C]  f32  wheel_far_idle_air_zero_idle_air_wheel_far_step_down
+          0 (stock the same). Use: [8A64] = max(([8A64] - this), 0) in 0x0533DE wheel_far_idle_air_zero. [8A64] = idle_air_wheel_far. Changing it changes the result in the emulator.  [B1]
+  [0D6690]  f32  steering_edge_air_zero_speed_limit
+          0 (stock the same). Use: [65FC] > this in 0x053498 steering_edge_air_zero. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D6694]  f32  steering_edge_air_zero_coolant_limit_high
+          119 (stock the same). Use: this > [6350] in 0x053498 steering_edge_air_zero. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D6698]  f32  steering_edge_air_zero_coolant_limit_low
+          118 (stock the same). Use: this > [6350] in 0x053498 steering_edge_air_zero. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D669C]  f32  steering_edge_air_zero_idle_speed_target_final_limit
+          10000 (stock the same). Use: |[895C] - [6624]| > this in 0x053498 steering_edge_air_zero. [895C] = idle_speed_target_final, [6624] = rpm. Read from the bytes only.  [bytes]
+  [0D66A0]  f32  steering_edge_air_zero_idle_air_steering_edge_value
+          0 (stock the same). Use: [8A6C] = this or 0 in 0x053498 steering_edge_air_zero. [8A6C] = idle_air_steering_edge. Changing it changes the result in the emulator.  [B1]
+  [0D66A4]  f32  at_gear_air_at_rpm_slip_cell_limit_high
+          12800 (stock the same). Use: this > ([8A84] - [8A88]) in 0x05363A at_gear_air_permit. [8A84] = at_rpm_slip_cell, [8A88] = at_lowest_slip_in_gear. Changing it changes the result in the emulator.  [B1]
+  [0D66A8]  f32  at_gear_air_at_rpm_slip_cell_limit_low
+          12700 (stock the same). Use: this > ([8A84] - [8A88]) in 0x05363A at_gear_air_permit. [8A84] = at_rpm_slip_cell, [8A88] = at_lowest_slip_in_gear. Changing it changes the result in the emulator.  [B1]
+  [0D66AC]  f32  at_gear_air_gearbox_value_zero_limit
+          500 (stock the same). Use: this > [5E5C] in 0x05363A at_gear_air_permit. [5E5C] = gearbox_value_5E5C_zero. Seen in a comparison in the emulator.  [A1]
+  [0D66B0]  f32  idle_air_in_gear_at_speed_limit
+          300 (stock the same). Use: this > [65FC] in 0x0536BC idle_air_in_gear_at. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "under".  [A1]
+  [0D66B4]  f32  idle_air_in_gear_at_rpm_slip_cell_margin
+          0 (stock the same). Use: [8A84] > ([8AB0] - this) in 0x0536BC idle_air_in_gear_at. [8A84] = at_rpm_slip_cell, [8AB0] = at_slip_high_1. Changing it changes the result in the emulator.  [B1]
+  [0D66B8]  f32  idle_air_in_gear_at_slip_high_2_margin
+          0 (stock the same). Use: ([8AB4] - this) > [8A84] in 0x0536BC idle_air_in_gear_at. [8AB4] = at_slip_high_2, [8A84] = at_rpm_slip_cell. Changing it changes the result in the emulator.  [B1]
+  [0D66BC]  f32  at_gear_step_air_ceiling
+          0 (stock the same). Use: [8A98] = min(([8A98] + 0), this) in 0x05390A at_gear_step_air_calc; returns min(([8A98] + 0), this) in 0x05390A at_gear_step_air_calc. [8A98] = at_gear_step_air. Read from the bytes only.  [bytes]
+  [0D66C0]  f32  at_gear_step_air_step_up
+          0 (stock the same). Use: [8A98] = min(([8A98] + this), 0) in 0x05390A at_gear_step_air_calc; returns min(([8A98] + this), 0) in 0x05390A at_gear_step_air_calc. [8A98] = at_gear_step_air. Read from the bytes only.  [bytes]
+  [0D66C4]  f32  at_gear_step_air_step_down
+          0 (stock the same). Use: [8A98] = max(([8A98] - this), 0) in 0x05390A at_gear_step_air_calc. [8A98] = at_gear_step_air. Changing it changes the result in the emulator.  [B1]
+  [0D66C8]  f32  idle_air_electric_load_rpm_limit
+          10000 (stock the same). Use: this > [6624] in 0x0539C8 idle_air_electric_load; (this + 50) > [6624] in 0x0539C8 idle_air_electric_load. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D66CC]  f32  idle_air_electric_load_idle_air_electrical_value
+          0.6 (stock the same). Use: [8AC4] = (min(((([8AC8] + [8ACC]) + [8AD0]) + [8AC0]), this) + [8ADC]) in 0x0539C8 idle_air_electric_load; returns (min(((([8AC8] + [8ACC]) + [8AD0]) + [8AC0]), this) + [8ADC]) in 0x0539C8 idle_air_electric_load. [8AC4] = idle_air_electrical, [8AC8] = lights_idle_air, [8ACC] = blower_idle_air. Changing it changes the result in the emulator.  [B1]
+  [0D66D0]  f32  idle_air_electric_load_lights_idle_air_value
+          0.17 (stock the same). Use: [8AC8] = this or 0 in 0x0539C8 idle_air_electric_load. [8AC8] = lights_idle_air. Changing it changes the result in the emulator.  [B1]
+  [0D66D4]  f32  idle_air_electric_load_blower_idle_air_value
+          0.18 (stock the same). Use: [8ACC] = this or 0 in 0x0539C8 idle_air_electric_load. [8ACC] = blower_idle_air. Changing it changes the result in the emulator.  [B1]
+  [0D66D8]  f32  idle_air_electric_load_defogger_idle_air_value
+          0.25 (stock the same). Use: [8AD0] = this or 0 in 0x0539C8 idle_air_electric_load. [8AD0] = defogger_idle_air. Changing it changes the result in the emulator.  [B1]
+  [0D66DC]  f32  idle_air_for_air_pump_air_pump_start_idle_air_step_down
+          100 (stock the same). Use: [8AD8] = max(([8AD8] - this), 0) in 0x053A76 idle_air_for_air_pump. [8AD8] = air_pump_start_idle_air. Changing it changes the result in the emulator.  [B1]
+  [0D66E0]  f32  idle_air_fans_speed_limit_1
+          4 (stock the same). Use: this or 4 > [65FC] in 0x053AF8 idle_air_fans. [65FC] = vehicle_speed_kmh. Changing it changes the result in the emulator.  [B1]
+  [0D66E4]  f32  idle_air_fans_speed_limit_2
+          4 (stock the same). Use: 4 or this > [65FC] in 0x053AF8 idle_air_fans. [65FC] = vehicle_speed_kmh. Changing it changes the result in the emulator.  [B1]
+  [0D66E8]  f32  idle_air_fans_idle_air_fan_part_value_low
+          0.06 (stock the same). Use: [8AC0] = this in 0x053AF8 idle_air_fans. [8AC0] = idle_air_fan_part. Changing it changes the result in the emulator.  [B1]
+  [0D66EC]  f32  idle_air_fans_idle_air_fan_part_value_high
+          0.3 (stock the same). Use: [8AC0] = this in 0x053AF8 idle_air_fans. [8AC0] = idle_air_fan_part. Changing it changes the result in the emulator.  [B1]
+  [0D66F0]  f32  idle_air_timing_term_idle_air_for_retarded_timing_smoothing_1
+          0.5 (stock the same). Use: [8AFC] = smooth([8B00], [8AFC], this) in 0x053ED8 idle_air_timing_term; returns table 0AF058 or smooth([8B00], [8AFC], this) in 0x053ED8 idle_air_timing_term. [8AFC] = idle_air_for_retarded_timing, [8B00] = cold_retard_air_wanted. Changing it changes the result in the emulator.  [B1]
+  [0D66F4]  f32  idle_air_timing_term_idle_air_for_retarded_timing_smoothing_2
+          0.0625 (stock the same). Use: [8AFC] = smooth([8B00], [8AFC], this) in 0x053ED8 idle_air_timing_term. [8AFC] = idle_air_for_retarded_timing, [8B00] = cold_retard_air_wanted. Changing it changes the result in the emulator.  [B1]
+  [0D66F8]  f32  idle_air_timing_term_cold_retard_air_state_factor_value_1
+          1 (stock the same). Use: [8B0C] = this or 1 or 1 or 1 or 1 in 0x053ED8 idle_air_timing_term. [8B0C] = cold_retard_air_state_factor. Changing it changes the result in the emulator.  [B1]
+  [0D66FC]  f32  idle_air_timing_term_cold_retard_air_state_factor_value_2
+          1 (stock the same). Use: [8B0C] = 1 or 1 or this or 1 or 1 in 0x053ED8 idle_air_timing_term. [8B0C] = cold_retard_air_state_factor. Changing it changes the result in the emulator.  [B1]
+  [0D6700]  f32  idle_air_timing_term_cold_retard_air_state_factor_value_3
+          1 (stock the same). Use: [8B0C] = 1 or 1 or 1 or this or 1 in 0x053ED8 idle_air_timing_term. [8B0C] = cold_retard_air_state_factor. Changing it changes the result in the emulator.  [B1]
+  [0D6704]  f32  idle_air_timing_term_cold_retard_air_state_factor_value_4
+          1 (stock the same). Use: [8B0C] = 1 or 1 or 1 or 1 or this in 0x053ED8 idle_air_timing_term. [8B0C] = cold_retard_air_state_factor. Changing it changes the result in the emulator.  [B1]
+  [0D670C]  f32  idle_air_speed_sag_term_idle_air_pull_away_step_down_1
+          0.005 (stock the same). Use: [8B5C] = max(([8B5C] - this), [8BB4]) in 0x054852 idle_air_speed_sag_term. [8B5C] = idle_air_pull_away, [8BB4] = pullaway_air_raw. Read from the bytes only.  [bytes]
+  [0D6710]  f32  idle_air_speed_sag_term_idle_air_pull_away_step_down_2
+          0.01 (stock the same). Use: [8B5C] = max(([8B5C] - this), 0) in 0x054852 idle_air_speed_sag_term. [8B5C] = idle_air_pull_away. Changing it changes the result in the emulator.  [B1]
+  [0D6714]  f32  idle_air_speed_sag_term_idle_air_pull_away_step_down_3
+          1 (stock the same). Use: [8B5C] = max(([8B5C] - this), 0) in 0x054852 idle_air_speed_sag_term. [8B5C] = idle_air_pull_away. Changing it changes the result in the emulator.  [B1]
+  [0D6718]  f32  idle_air_speed_sag_term_pullaway_rpm_line_factor
+          0.7 (stock the same). Use: [8B50] = max((([8BA4] - [8BB0]) + [8BA8] * this), [8B54]) in 0x054852 idle_air_speed_sag_term. [8B50] = pullaway_rpm_line, [8BA4] = rpm_one_turn_last_pass, [8BB0] = pullaway_line_margin. Read from the bytes only.  [bytes]
+  [0D671C]  f32  idle_air_speed_sag_term_rpm_one_turn_last_pass_number
+          2 (stock the same). Use: (([8BA4] - [8BB0]) + [8BA8] * 0.7 or this) in 0x054852 idle_air_speed_sag_term. [8BA4] = rpm_one_turn_last_pass, [8BB0] = pullaway_line_margin, [8BA8] = rpm_slow_last_pass. Read from the bytes only.  [bytes]
+  [0D6720]  f32  idle_air_speed_sag_term_limit_low
+          4 (stock the same). Use: [65FC] > this in 0x054852 idle_air_speed_sag_term. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D6724]  f32  idle_air_speed_sag_term_limit_high
+          5 (stock the same). Use: [65FC] > this in 0x054852 idle_air_speed_sag_term. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D6728]  f32  anti_stall_coolant_limit_high
+          60 (stock the same). Use: this > [6350] in 0x054B18 anti_stall_permit. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D672C]  f32  anti_stall_coolant_limit_low
+          55 (stock the same). Use: this > [6350] in 0x054B18 anti_stall_permit. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D6730]  f32  anti_stall_air_anti_stall_air_raw_step_down
+          1 (stock the same). Use: [8BBC] = max(([8B60] - this), 0) in 0x054CA2 anti_stall_air_calc; returns max(([8B60] - this), 0) in 0x054CA2 anti_stall_air_calc. [8BBC] = anti_stall_air_raw, [8B60] = idle_air_anti_stall. Changing it changes the result in the emulator.  [B1]
+  [0D6734]  f32  anti_stall_air_idle_air_anti_stall_number
+          0.4 (stock the same). Use: ([8B60] - 1 or this) in 0x054CA2 anti_stall_air_calc; max(([8B60] - 1) or ([8B60] - 1 or this), 0) in 0x054CA2 anti_stall_air_calc. [8B60] = idle_air_anti_stall. Changing it changes the result in the emulator.  [B1]
+  [0D6738]  f32  anti_stall_air_rpm_margin_low
+          -100 (stock the same). Use: [6624] > ([8B8C] + this) in 0x054CA2 anti_stall_air_calc. [6624] = rpm, [8B8C] = idle_target_ramped. Changing it changes the result in the emulator.  [B1]
+  [0D673C]  f32  anti_stall_air_rpm_margin_high
+          100 (stock the same). Use: [6624] > ([8B8C] + this) in 0x054CA2 anti_stall_air_calc. [6624] = rpm, [8B8C] = idle_target_ramped. Changing it changes the result in the emulator.  [B1]
+  [0D6740]  f32  anti_stall_air_anti_stall_air_slow_smoothing
+          0.003 (stock the same). Use: [8B6C] = smooth([8B68], [8B6C], this) in 0x054CA2 anti_stall_air_calc. [8B6C] = anti_stall_air_slow, [8B68] = anti_stall_air_table. Changing it changes the result in the emulator.  [B1]
+  [0D6744]  f32  idle_sag_rpm_lag_smoothing
+          0.25 (stock the same). Use: [8B7C] = smooth([6624], [8B7C], this) in 0x054BB8 idle_sag_rpm_lag_step. [8B7C] = idle_sag_rpm_lag, [6624] = rpm. Changing it changes the result in the emulator.  [B1]
+  [0D6748]  f32  anti_stall_rpm_change_anti_stall_rpm_lag_smoothing
+          0.5 (stock the same). Use: [8B80] = smooth([6624], [8B80], this) in 0x0549FA anti_stall_rpm_change_calc; returns smooth([6624], [8B80], this) in 0x0549FA anti_stall_rpm_change_calc. [8B80] = anti_stall_rpm_lag, [6624] = rpm. Changing it changes the result in the emulator.  [B1]
+  [0D674C]  f32  idle_target_ramp_idle_target_ramped_step_up
+          1 (stock the same). Use: [8B8C] = min(([8B8C] + this), [895C]) in 0x054BF2 idle_target_ramp_step; returns min([8B8C], [8BC8]) or min(([8B8C] + this), [895C]) in 0x054BF2 idle_target_ramp_step. [8B8C] = idle_target_ramped, [895C] = idle_speed_target_final. Read from the bytes only.  [bytes]
+  [0D6750]  f32  anti_stall_air_store_idle_battery_max_of_2_limit
+          100 (stock the same). Use: this > ([8B9C] - [8B90]) in 0x054F36 anti_stall_air_store. [8B9C] = idle_battery_max_of_2, [8B90] = idle_battery_lag. Changing it changes the result in the emulator.  [B1]
+  [0D6754]  f32  anti_stall_air_store_anti_stall_air_raw_limit
+          2 (stock the same). Use: [8BBC] > this in 0x054F36 anti_stall_air_store. [8BBC] = anti_stall_air_raw. Seen in a comparison in the emulator.  [A1]
+  [0D6758]  f32  anti_stall_air_store_idle_air_anti_stall_factor
+          0 (stock the same). Use: [8B60] = ([8BBC] * this) or [8BBC] in 0x054F36 anti_stall_air_store. [8B60] = idle_air_anti_stall, [8BBC] = anti_stall_air_raw. Changing it changes the result in the emulator.  [B1]
+  [0D675C]  f32  idle_battery_lag_smoothing
+          0.5 (stock the same). Use: [8B90] = smooth([4130], [8B90], this) in 0x054F18 idle_battery_lag_step; returns smooth([4130], [8B90], this) in 0x054F18 idle_battery_lag_step. [8B90] = idle_battery_lag, [4130] = battery_voltage. Changing it changes the result in the emulator.  [B1]
+  [0D6760]  f32  idle_feedback_carry_over_floor
+          -1 (stock the same). Use: [8BF4] = limit(([8BF4] + [8C0C]), this to 5) in 0x0553C4 idle_feedback_carry_over_calc; returns limit(([8BF4] + [8C0C]), this to 5) in 0x0553C4 idle_feedback_carry_over_calc. [8BF4] = idle_feedback_carry_over, [8C0C] = idle_feedback_value_last_pass. Changing it changes the result in the emulator.  [B1]
+  [0D6764]  f32  idle_feedback_carry_over_ceiling
+          5 (stock the same). Use: [8BF4] = limit(([8BF4] + [8C0C]), -1 to this) in 0x0553C4 idle_feedback_carry_over_calc; returns limit(([8BF4] + [8C0C]), -1 to this) in 0x0553C4 idle_feedback_carry_over_calc. [8BF4] = idle_feedback_carry_over, [8C0C] = idle_feedback_value_last_pass. Changing it changes the result in the emulator.  [B1]
+  [0D6768]  f32  idle_air_subtracted_step_up
+          0.036 (stock the same). Use: [8C20] = min(([8C20] + this), [8C24]) in 0x0556A0 idle_air_subtracted_ramp; returns min(([8C20] + this), [8C24]) in 0x0556A0 idle_air_subtracted_ramp. [8C20] = idle_air_subtracted, [8C24] = idle_air_less_sum. Changing it changes the result in the emulator.  [B1]
+  [0D676C]  f32  idle_air_subtracted_step_down
+          0.008 (stock the same). Use: [8C20] = max(([8C20] - this), 0) in 0x0556A0 idle_air_subtracted_ramp. [8C20] = idle_air_subtracted. Changing it changes the result in the emulator.  [B1]
+  [0D6770]  f32  idle_air_subtract_conditions_speed_limit_1
+          4 (stock the same). Use: this > [65FC] in 0x0555A0 idle_air_subtract_conditions. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D6774]  f32  idle_air_subtract_conditions_speed_limit_2
+          2 (stock the same). Use: this > [65FC] in 0x0555A0 idle_air_subtract_conditions. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D6778]  f32  idle_air_subtract_conditions_speed_limit_3
+          15 (stock the same). Use: this > [65FC] in 0x0555A0 idle_air_subtract_conditions. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D677C]  f32  idle_air_subtract_conditions_coolant_limit_low
+          55 (stock the same). Use: this > [6350] in 0x0555A0 idle_air_subtract_conditions. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D6780]  f32  idle_air_subtract_conditions_coolant_limit_high
+          60 (stock the same). Use: this > [6350] in 0x0555A0 idle_air_subtract_conditions. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D6788]  f32  idle_air_subtract_parts_at_air_takeoff_integral_step_up
+          0.002 (stock the same). Use: [8C30] = ([8C30] + this) in 0x0558AC idle_air_subtract_parts. [8C30] = at_air_takeoff_integral. Changing it changes the result in the emulator.  [B1]
+  [0D678C]  f32  idle_air_subtract_parts_at_air_takeoff_integral_step_down
+          0.002 (stock the same). Use: [8C30] = ([8C30] - this) in 0x0558AC idle_air_subtract_parts. [8C30] = at_air_takeoff_integral. Changing it changes the result in the emulator.  [B1]
+  [0D6790]  f32  idle_air_subtract_parts_idle_air_subtracted_limit
+          1 (stock the same). Use: this > |[8C20] - [8C24]| in 0x0558AC idle_air_subtract_parts. [8C20] = idle_air_subtracted, [8C24] = idle_air_less_sum. Changing it changes the result in the emulator.  [B1]
+  [0D6794]  f32  throttle_rundown_target_throttle_pos_main_unit_margin
+          4.4 (stock the same). Use: hysteresis([6228], (this + [20F4]), 0.122) = 1 in 0x055D10 throttle_rundown_target; [8C94] = ? in 0x055D10 throttle_rundown_target. [6228] = throttle_pos_main_unit, [20F4] = throttle_sensor_offset_kept. Changing it changes the result in the emulator.  [B1]
+  [0D6798]  f32  throttle_rundown_target_throttle_pos_main_unit_limit
+          0.122 (stock the same). Use: hysteresis([6228], (4.4 + [20F4]), this) = 1 in 0x055D10 throttle_rundown_target; [8C94] = ? in 0x055D10 throttle_rundown_target. [6228] = throttle_pos_main_unit, [20F4] = throttle_sensor_offset_kept. Changing it changes the result in the emulator.  [B1]
+  [0D679C]  f32  throttle_rundown_target_coolant_limit
+          20 (stock the same). Use: this > [6350] in 0x055D10 throttle_rundown_target. [6350] = coolant_temp. Read from the bytes only.  [bytes]
+  [0D67A0]  f32  throttle_rundown_target_throttle_rundown_opening_value
+          2 (stock the same). Use: [8C88] = this in 0x055D10 throttle_rundown_target. [8C88] = throttle_rundown_opening. Changing it changes the result in the emulator.  [B1]
+  [0D67A4]  f32  throttle_rundown_target_throttle_rundown_opening_step_down_1
+          0 (stock the same). Use: [8C88] = max(([8C88] - this), table 0AEEE4) in 0x055D10 throttle_rundown_target; returns max(table 0AEEE4, 2) or max(([8C88] - this), table 0AEEE4) in 0x055D10 throttle_rundown_target. [8C88] = throttle_rundown_opening. Read from the bytes only.  [bytes]
+  [0D67A8]  f32  throttle_rundown_target_throttle_rundown_opening_step_down_2
+          0.47 (stock the same). Use: [8C88] = max(([8C88] - this), table 0AEEE4) in 0x055D10 throttle_rundown_target. [8C88] = throttle_rundown_opening. Read from the bytes only.  [bytes]
+  [0D67AC]  f32  throttle_rundown_target_throttle_rundown_opening_floor
+          2 (stock the same). Use: [8C88] = max(table 0AEEE4, this) in 0x055D10 throttle_rundown_target; returns max(table 0AEEE4, this) or max(([8C88] - 0), table 0AEEE4) in 0x055D10 throttle_rundown_target. [8C88] = throttle_rundown_opening. Read from the bytes only.  [bytes]
+  [0D67B0]  f32  throttle_rundown_slow_enough_rpm_limit
+          550 (stock the same). Use: [6624] > this in 0x055E5E throttle_rundown_slow_enough. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D67B4]  f32  idle_air_rpm_falls_term_idle_speed_target_final_margin
+          600 (stock the same). Use: ([895C] + this) > [6624] in 0x05408C idle_air_rpm_falls_term. [895C] = idle_speed_target_final, [6624] = rpm. Changing it changes the result in the emulator.  [B1]
+  [0D67B8]  f32  idle_air_rpm_falls_term_coolant_limit
+          40 (stock the same). Use: this > [6350] in 0x05408C idle_air_rpm_falls_term. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D67BC]  f32  idle_air_rpm_falls_term_pedal_limit
+          4.8 (stock the same). Use: this > [64D8] in 0x05408C idle_air_rpm_falls_term. [64D8] = accel_pedal. Seen in a comparison in the emulator.  [A1]
+  [0D67C0]  f32  idle_air_rpm_falls_term_speed_limit
+          10 (stock the same). Use: this > [65FC] in 0x05408C idle_air_rpm_falls_term. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D67C4]  f32  idle_air_rpm_falls_term_step_down
+          0 (stock the same). Use: [8B14] = table 0AEF04 or max(([8B14] - this), 0) in 0x05408C idle_air_rpm_falls_term; returns table 0AEF04 or max(([8B14] - this), 0) in 0x05408C idle_air_rpm_falls_term. [8B14] = idle_air_rpm_falls. Changing it changes the result in the emulator.  [B1]
+  [0D86FC]  u16  rear_o2_heater_duty_seconds_since_start_1024ms_margin_1
+          15 (stock the same). Use: [67EA] >= (this + [8D9C]) in 0x057FCC rear_o2_heater_duty. [67EA] = seconds_since_start_1024ms, [8D9C] = rear_heater_wait_seconds. Read from the bytes only.  [bytes]
+  [0D86FE]  u16  rear_o2_heater_duty_seconds_since_start_1024ms_margin_2
+          61 (stock the same). Use: [67EA] >= (this + [8D9C]) in 0x057FCC rear_o2_heater_duty. [67EA] = seconds_since_start_1024ms, [8D9C] = rear_heater_wait_seconds. Read from the bytes only.  [bytes]
+  [0D8700]  u16  rear_o2_heater_duty_seconds_since_start_1024ms_margin_3
+          63999 (stock the same). Use: [67EA] >= (this + [8D9C]) in 0x057FCC rear_o2_heater_duty. [67EA] = seconds_since_start_1024ms, [8D9C] = rear_heater_wait_seconds. Read from the bytes only.  [bytes]
+  [0D8704]  f32  rear_o2_heater_duty_battery_limit_low
+          11 (stock the same). Use: this > [4130] in 0x057FCC rear_o2_heater_duty. [4130] = battery_voltage. Seen in a comparison in the emulator.  [A1]
+  [0D8708]  f32  rear_o2_heater_duty_battery_limit_high
+          15.9 (stock the same). Use: this > [4130] in 0x057FCC rear_o2_heater_duty. [4130] = battery_voltage. Seen in a comparison in the emulator.  [A1]
+  [0D870C]  f32  rear_o2_heater_duty_rpm_limit
+          8000 (stock the same). Use: this > [6624] in 0x057FCC rear_o2_heater_duty. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D8710]  f32  rear_o2_heater_duty_coolant_limit
+          -15 (stock the same). Use: this > [6350] in 0x057FCC rear_o2_heater_duty. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D8714]  f32  rear_o2_heater_duty_load_margin
+          0.03 (stock the same). Use: [63F8] > ([8D84] + this) in 0x057FCC rear_o2_heater_duty. [63F8] = engine_load, [8D84] = rear_heater_load_limit. Changing it changes the result in the emulator.  [B1]
+  [0D8718]  f32  rear_o2_heater_duty_start_coolant_limit
+          0 (stock the same). Use: [6354] > this in 0x057FCC rear_o2_heater_duty. [6354] = coolant_at_start. Seen in a comparison in the emulator.  [A1]
+  [0D871C]  f32  rear_o2_heater_duty_coolant_at_engine_stop_2_limit_1
+          5 (stock the same). Use: this or 5 > ([218C] - [6354]) in 0x057FCC rear_o2_heater_duty. [218C] = coolant_at_engine_stop_2, [6354] = coolant_at_start. Read from the bytes only.  [bytes]
+  [0D8720]  f32  rear_o2_heater_duty_coolant_at_engine_stop_2_limit_2
+          5 (stock the same). Use: 5 or this > ([218C] - [6354]) in 0x057FCC rear_o2_heater_duty. [218C] = coolant_at_engine_stop_2, [6354] = coolant_at_start. Read from the bytes only.  [bytes]
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+; function 0x054B18..0x054BB8  80 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF8BA1
+054B18: 2FE6  mov.l r14,@-r15
+054B1A: 4F22  sts.l pr,@-r15
+054B1C: FFEB  fmov.s fr14,@-r15
+054B1E: FFFB  fmov.s fr15,@-r15
+054B20: 4F13  stc.l gbr,@-r15
+054B22: D076  mov.l @(0x054CFC),r0          ; = 0xFFFF8BA1 RAM
+054B24: 401E  ldc r0,gbr                    ; GBR = 0xFFFF8BA1
+054B26: 7FF4  add #-12,r15
+054B28: D275  mov.l @(0x054D00),r2          ; = 0xFFFF65FC RAM
+054B2A: FE28  fmov.s @r2,fr14
+054B2C: D275  mov.l @(0x054D04),r2          ; = 0xFFFF6350 RAM
+054B2E: FF28  fmov.s @r2,fr15
+054B30: D275  mov.l @(0x054D08),r2          ; = 0x00022CF4 ROM
+054B32: 420B  jsr @r2                       ; -> 0x022CF4
+054B34: 0009  nop
+054B36: 2F00  mov.b r0,@r15
+054B38: D674  mov.l @(0x054D0C),r6          ; = 0xFFFF65D0 RAM
+054B3A: D275  mov.l @(0x054D10),r2          ; = 0x0001CF16 ROM
+054B3C: 420B  jsr @r2                       ; -> 0x01CF16
+054B3E: 6E60  mov.b @r6,r14
+054B40: D674  mov.l @(0x054D14),r6          ; = 0x000D6720 CAL
+054B42: F868  fmov.s @r6,fr8
+054B44: FE85  fcmp/gt fr8,fr14
+054B46: 8D03  bt/s 0x054B50
+054B48: 620C  extu.b r0,r2
+054B4A: E001  mov #1,r0
+054B4C: A006  bra 0x054B5C
+054B4E: C030  mov.b r0,@(48,gbr)            ; gbr+48 = 0xFFFF8BD1
+054B50: D671  mov.l @(0x054D18),r6          ; = 0x000D6724 CAL
+054B52: F868  fmov.s @r6,fr8
+054B54: FE85  fcmp/gt fr8,fr14
+054B56: 8B01  bf 0x054B5C
+054B58: E000  mov #0,r0
+054B5A: C030  mov.b r0,@(48,gbr)            ; gbr+48 = 0xFFFF8BD1
+054B5C: D66F  mov.l @(0x054D1C),r6          ; = 0x000D6728 CAL
+054B5E: F868  fmov.s @r6,fr8
+054B60: F8F5  fcmp/gt fr15,fr8
+054B62: 8902  bt 0x054B6A
+054B64: E001  mov #1,r0
+054B66: A006  bra 0x054B76
+054B68: C031  mov.b r0,@(49,gbr)            ; gbr+49 = 0xFFFF8BD2
+054B6A: D66D  mov.l @(0x054D20),r6          ; = 0x000D672C CAL
+054B6C: F868  fmov.s @r6,fr8
+054B6E: F8F5  fcmp/gt fr15,fr8
+054B70: 8B01  bf 0x054B76
+054B72: E000  mov #0,r0
+054B74: C031  mov.b r0,@(49,gbr)            ; gbr+49 = 0xFFFF8BD2
+054B76: D56B  mov.l @(0x054D24),r5          ; = 0x000D6186 CAL
+054B78: 6050  mov.b @r5,r0
+054B7A: 8801  cmp/eq #1,r0
+054B7C: 8B13  bf 0x054BA6
+054B7E: 60F0  mov.b @r15,r0
+054B80: 8801  cmp/eq #1,r0
+054B82: 8B10  bf 0x054BA6
+054B84: 60EC  extu.b r14,r0
+054B86: 8801  cmp/eq #1,r0
+054B88: 8B0D  bf 0x054BA6
+054B8A: C430  mov.b @(48,gbr),r0            ; gbr+48 = 0xFFFF8BD1
+054B8C: 1F01  mov.l r0,@(4,r15)
+054B8E: 600C  extu.b r0,r0
+054B90: 8801  cmp/eq #1,r0
+054B92: 8B08  bf 0x054BA6
+054B94: C431  mov.b @(49,gbr),r0            ; gbr+49 = 0xFFFF8BD2
+054B96: 1F02  mov.l r0,@(8,r15)
+054B98: 600C  extu.b r0,r0
+054B9A: 8801  cmp/eq #1,r0
+054B9C: 8B03  bf 0x054BA6
+054B9E: 2228  tst r2,r2
+054BA0: 8B01  bf 0x054BA6
+054BA2: A001  bra 0x054BA8
+054BA4: E001  mov #1,r0
+054BA6: E000  mov #0,r0
+054BA8: C000  mov.b r0,@(0,gbr)             ; gbr+0 = 0xFFFF8BA1
+054BAA: 7F0C  add #12,r15
+054BAC: 4F17  ldc.l @r15+,gbr
+054BAE: FFF9  fmov.s @r15+,fr15
+054BB0: FEF9  fmov.s @r15+,fr14
+054BB2: 4F26  lds.l @r15+,pr
+054BB4: 000B  rts
+054BB6: 6EF6  mov.l @r15+,r14
+;   pool 0x054CFC: .long 0xFFFF8BA1  RAM
+;   pool 0x054D00: .long 0xFFFF65FC  RAM
+;   pool 0x054D04: .long 0xFFFF6350  RAM
+;   pool 0x054D08: .long 0x00022CF4  ROM
+;   pool 0x054D0C: .long 0xFFFF65D0  RAM
+;   pool 0x054D10: .long 0x0001CF16  ROM
+;   pool 0x054D14: .long 0x000D6720  CAL
+;   pool 0x054D18: .long 0x000D6724  CAL
+;   pool 0x054D1C: .long 0x000D6728  CAL
+;   pool 0x054D20: .long 0x000D672C  CAL
+;   pool 0x054D24: .long 0x000D6186  CAL
+
+; function 0x055B24..0x055B48  18 instructions  rom AE5L600L 20g rev 20.19c.bin
+055B24: F88D  fldi0 fr8
+055B26: D61E  mov.l @(0x055BA0),r6          ; = 0xFFFF8C78 RAM
+055B28: E0F8  mov #-8,r0
+055B2A: F966  fmov.s @(r0,r6),fr9
+055B2C: F895  fcmp/gt fr9,fr8
+055B2E: 8B02  bf 0x055B36
+055B30: E200  mov #0,r2
+055B32: 000B  rts
+055B34: 2620  mov.b r2,@r6
+055B36: F966  fmov.s @(r0,r6),fr9
+055B38: D224  mov.l @(0x055BCC),r2          ; = 0x000D634C CAL
+055B3A: F828  fmov.s @r2,fr8
+055B3C: F985  fcmp/gt fr8,fr9
+055B3E: 8B01  bf 0x055B44
+055B40: E201  mov #1,r2
+055B42: 2620  mov.b r2,@r6
+055B44: 000B  rts
+055B46: 0009  nop
+;   pool 0x055BA0: .long 0xFFFF8C78  RAM
+;   pool 0x055BCC: .long 0x000D634C  CAL

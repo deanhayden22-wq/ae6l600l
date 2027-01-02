@@ -1,0 +1,26 @@
+====================================================================================================================
+Item 890 (plan row 690). Do the log lists ask for the width the ECU stores?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 81 row 690, corrections item 890)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : channel lists and pages compared with the measured store widths;
+                 scripts/trace/emu_log_list_widths.py (all PASS); fn_dump listings.
+Builds on      : items 386, 443, 608, 610 and 889
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+All log lists are right. 94 channels of the logcfg files, 62 rows of the car log groups and parked reads, and about 120 cells that a page names with a type were compared with the stores of item 889. None asks for a wrong width.
+
+====================================================================================================================
+RESULT OF THE CHECK
+====================================================================================================================
+PASS  L1  channel lists: 94 entries, 2 without a known store, 0 with a wrong width []
+PASS  L2  car log groups and parked reads: 62 entries, 1 without a known store, 0 with a wrong width []
+PASS  L3  pages: 168 entries, 3 without a known store, 0 with a wrong width []
+PASS  L4  249 cells, 0 named with two widths on one page []
+
+262 entries. ALL PASS
+

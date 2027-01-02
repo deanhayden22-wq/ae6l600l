@@ -184,7 +184,7 @@ How to use it:
 | `0x0AAA0C` | x6 | 3500 to 5000 | `[65FC]` vehicle_speed_kmh | `0x015AD2` can_0x600_bit1_indicator | `[5E14]` |
 | `0x0AAA20` | x10 | 0.2031 to 1 | `[6624]` rpm | `0x015AD2` can_0x600_bit1_indicator | `[5E18]`, `[5D24]` can_600_indicator_hold |
 | `0x0AAA34` | x15 | 28 to 54 | `[6624]` rpm | `0x014E58` lookup_0AAA34_at_6624_to_5D90 | `[5D90]` addend_0AAA34_of_rpm, `[5E1C]` |
-| `0x0AAA40` | x12 | 17.5 to 175 | `[6638]` | `0x015672` msg_overrun_5DD9 | `[5E10]` |
+| `0x0AAA40` | x12 | 17.5 to 175 | `[6638]` | `0x015672` msg_rpm_near_resume_5DD9 | `[5E10]` |
 | `0x0AAA4C` | x16 | 1500 to 3000 | `[63F8]` engine_load | `0x015820` shift_hint_rpm | `[5DC4]`, `[5DC8]` |
 | `0x0AAA58` | x6 | 150 to 750 | `[7700]` afc_model_branch_flag | `0x015820` shift_hint_rpm | `[5DC8]`, `[5E38]` |
 | `0x0AAAD4` | 3x3 | 200 to 500 | `[63F8]` engine_load x `[6624]` rpm | `0x015AD2` can_0x600_bit1_indicator | `[5DB0]` |
@@ -242,8 +242,8 @@ How to use it:
 | `0x0AB4E0` | x12 | -800 to 200 | `[6B4C]` | `0x02ACD4` catalyst_heat_estimate | `[6B38]`, `[6B90]` |
 | `0x0AB4F4` | x9 | 0.85 to 1 | worked out in the code | `0x02ACD4` catalyst_heat_estimate | `[6B90]`, `[6B30]` catalyst_heat_est |
 | `0x0AB674` | x8 | 0 to 50 | worked out in the code | `0x02B68E` p050e_input_filters | `[6BC4]` |
-| `0x0AB688` | x10 | 71 to 200 | `[6354]` coolant_temp_70_on_fault | `0x02B7C0` p050e_counter | `[6BCC]` |
-| `0x0ABF54` | 2x11 | -300 to -150 | `[6350]` coolant_temp x worked out in the code | `0x02B940` p050a_counter | `[6BD0]` p050a_low_rpm_sum, `[6C10]` |
+| `0x0AB688` | x10 | 71 to 200 | `[6354]` coolant_temp_70_on_fault | `0x02B7C0` p050e_heat_check | `[6BCC]` |
+| `0x0ABF54` | 2x11 | -300 to -150 | `[6350]` coolant_temp x worked out in the code | `0x02B940` p050a_idle_check | `[6BD0]` p050a_low_rpm_sum, `[6C10]` |
 | `0x0AF450` | x16 | 0 to 65 | `[5EC0]` fuel_sender_ohms and `[638C]` | `0x01FA9C` fuel_level_litres | `[6374]` fuel_level_now |
 <!-- end sensors, cruise, vapour, catalyst model -->
 

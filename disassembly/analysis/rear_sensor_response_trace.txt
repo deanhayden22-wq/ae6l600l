@@ -3058,7 +3058,7 @@ LISTING
 ;   DESC 0x0AF3AC 1D uint8 x5 data 0.996094..0.996094
 
 ==== 0x082E96 ====
-CONTRACT   [A492]: passes with little heater power.
+CONTRACT   [A492]: 128 ms passes of this fuel cut (corrected by item 814; this line said "little heater power").
 LISTING
 ; function 0x082E96..0x082EC2  22 instructions  rom AE5L600L 20g rev 20.19c.bin
 082E96: 4F22  sts.l pr,@-r15

@@ -1959,6 +1959,8 @@ EXTERNAL RAM STRUCT @ 0x10000100 (inj_gate_ctrl_ram):
   Note: The external RAM at 0x10000000 is the board-level SRAM chip.
 
 EXTERNAL PERIPHERAL @ 0x00F00F00 (injector_hw_ctrl):
+  CORRECTED 2027-01-02 (item 854): this chip does not exist. The long at 0x003090 is two words, 0x00F0 and
+  0x0F00, used as masks; 0x00300E and 0x002FEC set and clear bits of the OS word 0xFFFF1290.
   Hardware I/O register on the external injection driver IC (ASIC/CPLD).
   func_300E: @(0x00F00F00) |= 0x8000   --> sets bit15 (triggers injection pulse)
   func_2FEC: @(0x00F00F00) &= 0x4000   --> reads/checks bit14 (injection status)
@@ -2036,7 +2038,7 @@ func_2FEC (0x2FEC) -- final hardware write:
 
 EXTERNAL PERIPHERAL SUMMARY:
   Address       Name               Description
-  0x00F00F00    injector_hw_ctrl   External injector ASIC/CPLD I/O register
+  0x00F00F00    (does not exist)   Two masks read as one long (item 854)
   0xFFFDFFFC    inj_timing_fn_ptr  Runtime injection timing fn (ext SRAM ptr)
   0x10000100    inj_gate_ctrl_ram  Gate state machine struct (ext SRAM)
 

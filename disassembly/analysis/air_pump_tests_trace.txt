@@ -790,7 +790,7 @@ LISTING
 088BD0: 0009  nop
 
 ==== 0x089090 ====
-CONTRACT   [A72A] = 0 pump off, 1 both valves open, 2 and 3 one open, 4 both shut.
+CONTRACT   [A72A] = 0 pump off, 1 both valves open, 2 valve 1 shut, 3 both shut, 4 valve 2 shut (corrected by item 815).
 LISTING
 ; function 0x089090..0x0890CC  30 instructions  rom AE5L600L 20g rev 20.19c.bin
 089090: D21F  mov.l @(0x089110),r2          ; = 0xFFFF8E46 RAM

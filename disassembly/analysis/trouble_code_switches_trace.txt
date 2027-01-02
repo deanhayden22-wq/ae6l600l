@@ -1,0 +1,528 @@
+====================================================================================================================
+Item 850 (plan row 650). The 196 trouble code switches 0x09A770 to 0x09A833.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 76 row 650, corrections item 850)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : each meaning written as a rule and compared with the ROM routine on random inputs,
+                 scripts/trace/emu_trouble_code_switches.py (all PASS); fn_dump listings.
+Builds on      : items 207, 293, 344, 349 and 373
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+Yes: each switch belongs to the code its name gives. The definition names 152 of the 196, and all 152 stand at the record with that code. With a switch at 0 a report of that code, failed or passed, changes nothing in memory, and any old bits of it are wiped every 1.024 s. The tune has 34 codes off that stock has on: P0458, P0459, P0141, P0420, P0456, P0137, P0138, P0038, P0037, P2096, P2097, P2444, P0411, P0410, P2431, P2433, P2432, P0413, P0140, P0414, P1410, P2443, P2442, P2441, P2440, P0417, P0416, P2420, P2419, P0453, P0452, P0455, P0451, P0441. 20.19c and 20.19e are the same.
+
+====================================================================================================================
+THE 196 SWITCHES
+====================================================================================================================
+Evidence: a letter and number = the check of that name in the script (OBSERVED).  "bytes" = read from the instructions, not run (OBSERVED in the code).
+"inferred" = the value is observed, the purpose is a conclusion.
+
+  [09A770]  u8   code_switch_P0335
+          Switch of trouble code P0335 (crankshaft pos. sensor a malfunction), record 0: 1 = on. Stock on, tune on. First of 196 switches.  [A1 A2 B1]
+  [09A771]  u8   code_switch_P0336
+          Switch of trouble code P0336 (crankshaft pos. sensor a range/perf), record 1: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A772]  u8   code_switch_P0604
+          Switch of trouble code P0604 (control module ram error), record 2: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A773]  u8   code_switch_P0102
+          Switch of trouble code P0102 (maf sensor low input), record 3: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A774]  u8   code_switch_P0103
+          Switch of trouble code P0103 (maf sensor high input), record 4: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A775]  u8   code_switch_P0500
+          Switch of trouble code P0500 (vehicle speed sensor a), record 5: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A776]  u8   code_switch_P0327
+          Switch of trouble code P0327 (knock sensor 1 low input), record 6: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A777]  u8   code_switch_P0328
+          Switch of trouble code P0328 (knock sensor 1 high input), record 7: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A778]  u8   code_switch_P0122
+          Switch of trouble code P0122 (tps a low input), record 8: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A779]  u8   code_switch_P0123
+          Switch of trouble code P0123 (tps a high input), record 9: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A77A]  u8   code_switch_P0117
+          Switch of trouble code P0117 (coolant temp sensor low input), record 10: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A77B]  u8   code_switch_P0118
+          Switch of trouble code P0118 (coolant temp sensor high input), record 11: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A77C]  u8   code_switch_P0125
+          Switch of trouble code P0125 (insufficient coolant temp (fueling)), record 12: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A77D]  u8   code_switch_P0462
+          Switch of trouble code P0462 (fuel level sensor low input), record 13: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A77E]  u8   code_switch_P0463
+          Switch of trouble code P0463 (fuel level sensor high input), record 14: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A77F]  u8   code_switch_P0461
+          Switch of trouble code P0461 (fuel level sensor range/perf), record 15: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A780]  u8   code_switch_P0851
+          Switch of trouble code P0851 (neutral switch input low), record 16: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A781]  u8   code_switch_P0852
+          Switch of trouble code P0852 (neutral switch input high), record 17: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A782]  u8   code_switch_P0506
+          Switch of trouble code P0506 (idle control rpm lower than expected), record 18: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A783]  u8   code_switch_P0507
+          Switch of trouble code P0507 (idle control rpm high than expected), record 19: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A784]  u8   code_switch_P0011
+          Switch of trouble code P0011 (camshaft pos. - timing over-advanced 1), record 20: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A785]  u8   code_switch_P0021
+          Switch of trouble code P0021 (camshaft pos. - timing over-advanced 2), record 21: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A786]  u8   code_switch_P1400
+          Switch of trouble code P1400 (fuel tank pressure sol. low), record 22: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A787]  u8   code_switch_P1420
+          Switch of trouble code P1420 (fuel tank pressure sol. high input), record 23: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A788]  u8   code_switch_P0458
+          Switch of trouble code P0458 (evap purge valve circuit low), record 24: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A789]  u8   code_switch_P0459
+          Switch of trouble code P0459 (evap purge valve circuit high), record 25: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A78A]  u8   code_switch_P0141
+          Switch of trouble code P0141 (rear o2 sensor malfunction), record 26: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A78B]  u8   code_switch_P0174
+          Switch of trouble code P0174 (not in the definition), record 27: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A78C]  u8   code_switch_P0175
+          Switch of trouble code P0175 (not in the definition), record 28: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A78D]  u8   code_switch_P0420
+          Switch of trouble code P0420 (cat efficiency below threshold), record 29: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A78E]  u8   code_switch_P0456
+          Switch of trouble code P0456 (evap leak detected (very small)), record 30: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A78F]  u8   code_switch_P0171
+          Switch of trouble code P0171 (system too lean), record 31: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A790]  u8   code_switch_P0172
+          Switch of trouble code P0172 (system too rich), record 32: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A791]  u8   code_switch_P0301
+          Switch of trouble code P0301 (misfire cylinder 1), record 33: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A792]  u8   code_switch_P0302
+          Switch of trouble code P0302 (misfire cylinder 2), record 34: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A793]  u8   code_switch_P0303
+          Switch of trouble code P0303 (misfire cylinder 3), record 35: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A794]  u8   code_switch_P0304
+          Switch of trouble code P0304 (misfire cylinder 4), record 36: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A795]  u8   code_switch_P0305
+          Switch of trouble code P0305 (not in the definition), record 37: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A796]  u8   code_switch_P0306
+          Switch of trouble code P0306 (not in the definition), record 38: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A797]  u8   code_switch_P0000_record_39
+          Switch of record 39, which has no code of its own. Stock on, tune on.  [A1 A2 B1]
+  [09A798]  u8   code_switch_P0000_record_40
+          Switch of record 40, which has no code of its own. Stock on, tune on.  [A1 A2 B1]
+  [09A799]  u8   code_switch_P0137
+          Switch of trouble code P0137 (rear o2 sensor low voltage), record 41: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A79A]  u8   code_switch_P0131
+          Switch of trouble code P0131 (front o2 sensor low input), record 42: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A79B]  u8   code_switch_P0132
+          Switch of trouble code P0132 (front o2 sensor high input), record 43: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A79C]  u8   code_switch_P0138
+          Switch of trouble code P0138 (rear o2 sensor high voltage), record 44: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A79D]  u8   code_switch_P0112
+          Switch of trouble code P0112 (iat sensor low input), record 45: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A79E]  u8   code_switch_P0113
+          Switch of trouble code P0113 (iat sensor high input), record 46: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A79F]  u8   code_switch_P0111
+          Switch of trouble code P0111 (iat sensor range/perf), record 47: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7A0]  u8   code_switch_P0038
+          Switch of trouble code P0038 (rear o2 sensor high input), record 48: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7A1]  u8   code_switch_P0032
+          Switch of trouble code P0032 (front o2 sensor high input), record 49: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7A2]  u8   code_switch_P0037
+          Switch of trouble code P0037 (rear o2 sensor low input), record 50: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7A3]  u8   code_switch_P0031
+          Switch of trouble code P0031 (front o2 sensor low input), record 51: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7A4]  u8   code_switch_P0107
+          Switch of trouble code P0107 (map sensor low input), record 52: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7A5]  u8   code_switch_P0108
+          Switch of trouble code P0108 (map sensor high input), record 53: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7A6]  u8   code_switch_P0128
+          Switch of trouble code P0128 (thermostat malfunction), record 54: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7A7]  u8   code_switch_P0245
+          Switch of trouble code P0245 (wastegate solenoid a low), record 55: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7A8]  u8   code_switch_P0246
+          Switch of trouble code P0246 (wastegate solenoid a high), record 56: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7A9]  u8   code_switch_P0244
+          Switch of trouble code P0244 (wastegate solenoid a range/perf), record 57: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7AA]  u8   code_switch_P0230
+          Switch of trouble code P0230 (fuel pump primary circuit), record 58: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7AB]  u8   code_switch_P0068
+          Switch of trouble code P0068 (map sensor range/perf), record 59: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7AC]  u8   code_switch_P0101
+          Switch of trouble code P0101 (maf sensor range/perf), record 60: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7AD]  u8   code_switch_P0134
+          Switch of trouble code P0134 (front o2 sensor no activity), record 61: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7AE]  u8   code_switch_P0030
+          Switch of trouble code P0030 (front o2 sensor range/perf), record 62: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7AF]  u8   code_switch_P2109
+          Switch of trouble code P2109 (tps a minimum stop perf), record 63: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7B0]  u8   code_switch_P0222
+          Switch of trouble code P0222 (tps b low input), record 64: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7B1]  u8   code_switch_P0223
+          Switch of trouble code P0223 (tps b high input), record 65: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7B2]  u8   code_switch_P1160
+          Switch of trouble code P1160 (abnormal return spring), record 66: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7B3]  u8   code_switch_P2102
+          Switch of trouble code P2102 (throttle actuator circuit low), record 67: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7B4]  u8   code_switch_P2103
+          Switch of trouble code P2103 (throttle actuator circuit high), record 68: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7B5]  u8   code_switch_P2101
+          Switch of trouble code P2101 (throttle actuator circuit range/perf), record 69: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7B6]  u8   code_switch_P2096
+          Switch of trouble code P2096 (post catalyst too lean b1), record 70: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7B7]  u8   code_switch_P2138
+          Switch of trouble code P2138 (tps d/e voltage), record 71: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7B8]  u8   code_switch_P2127
+          Switch of trouble code P2127 (tps e circuit low input), record 72: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7B9]  u8   code_switch_P2128
+          Switch of trouble code P2128 (tps e circuit high input), record 73: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7BA]  u8   code_switch_P2122
+          Switch of trouble code P2122 (tps d circuit low input), record 74: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7BB]  u8   code_switch_P2123
+          Switch of trouble code P2123 (tps d circuit high input), record 75: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7BC]  u8   code_switch_P2135
+          Switch of trouble code P2135 (tps a/b voltage), record 76: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7BD]  u8   code_switch_P2097
+          Switch of trouble code P2097 (post catalyst too rich b1), record 77: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7BE]  u8   code_switch_P0390
+          Switch of trouble code P0390 (not in the definition), record 78: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A7BF]  u8   code_switch_P0365
+          Switch of trouble code P0365 (not in the definition), record 79: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A7C0]  u8   code_switch_P0345
+          Switch of trouble code P0345 (camshaft pos. sensor a bank 2), record 80: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7C1]  u8   code_switch_P0340
+          Switch of trouble code P0340 (camshaft pos. sensor a malfunction), record 81: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7C2]  u8   code_switch_P0605
+          Switch of trouble code P0605 (control module rom error), record 82: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7C3]  u8   code_switch_P2095
+          Switch of trouble code P2095 (not in the definition), record 83: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A7C4]  u8   code_switch_P2094
+          Switch of trouble code P2094 (not in the definition), record 84: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A7C5]  u8   code_switch_P2091
+          Switch of trouble code P2091 (not in the definition), record 85: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A7C6]  u8   code_switch_P2090
+          Switch of trouble code P2090 (not in the definition), record 86: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A7C7]  u8   code_switch_P2093
+          Switch of trouble code P2093 (ocv solenoid a2 circuit short), record 87: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7C8]  u8   code_switch_P2092
+          Switch of trouble code P2092 (ocv solenoid a2 circuit open), record 88: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7C9]  u8   code_switch_P2089
+          Switch of trouble code P2089 (ocv solenoid a1 circuit short), record 89: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7CA]  u8   code_switch_P2088
+          Switch of trouble code P2088 (ocv solenoid a1 circuit open), record 90: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7CB]  u8   code_switch_P2099
+          Switch of trouble code P2099 (not in the definition), record 91: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A7CC]  u8   code_switch_P2098
+          Switch of trouble code P2098 (not in the definition), record 92: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A7CD]  u8   code_switch_P0700
+          Switch of trouble code P0700 (not in the definition), record 93: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A7CE]  u8   code_switch_P2004
+          Switch of trouble code P2004 (tgv - intake manifold runner 1 stuck open), record 94: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7CF]  u8   code_switch_P2006
+          Switch of trouble code P2006 (tgv - intake manifold runner 1 stuck closed), record 95: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7D0]  u8   code_switch_P2005
+          Switch of trouble code P2005 (tgv - intake manifold runner 2 stuck open), record 96: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7D1]  u8   code_switch_P2007
+          Switch of trouble code P2007 (tgv - intake manifold runner 2 stuck closed), record 97: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7D2]  u8   code_switch_P2227
+          Switch of trouble code P2227 (not in the definition), record 98: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A7D3]  u8   code_switch_P2016
+          Switch of trouble code P2016 (tgv - intake manifold runner 1 pos. sensor low), record 99: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7D4]  u8   code_switch_P2017
+          Switch of trouble code P2017 (tgv - intake manifold runner 1 pos. sensor high), record 100: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7D5]  u8   code_switch_P2021
+          Switch of trouble code P2021 (tgv - intake manifold runner 2 pos. sensor low), record 101: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7D6]  u8   code_switch_P2022
+          Switch of trouble code P2022 (tgv - intake manifold runner 2 pos. sensor high), record 102: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7D7]  u8   code_switch_P2009
+          Switch of trouble code P2009 (tgv - intake manifold runner 1 circuit low), record 103: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7D8]  u8   code_switch_P2012
+          Switch of trouble code P2012 (tgv - intake manifold runner 2 circuit low), record 104: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7D9]  u8   code_switch_P2008
+          Switch of trouble code P2008 (tgv - intake manifold runner 1 circuit open), record 105: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7DA]  u8   code_switch_P2011
+          Switch of trouble code P2011 (tgv - intake manifold runner 2 circuit open), record 106: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7DB]  u8   code_switch_P2444
+          Switch of trouble code P2444 (secondary air pump 1 stuck on b1), record 107: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7DC]  u8   code_switch_P0411
+          Switch of trouble code P0411 (secondary air pump incorrect flow), record 108: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7DD]  u8   code_switch_P0410
+          Switch of trouble code P0410 (secondary air pump system), record 109: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7DE]  u8   code_switch_P2431
+          Switch of trouble code P2431 (secondary air pump circuit range/perf), record 110: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7DF]  u8   code_switch_P2433
+          Switch of trouble code P2433 (secondary air pump circuit high), record 111: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7E0]  u8   code_switch_P2432
+          Switch of trouble code P2432 (secondary air pump circuit low), record 112: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7E1]  u8   code_switch_P0413
+          Switch of trouble code P0413 (secondary air pump a open), record 113: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7E2]  u8   code_switch_P0140
+          Switch of trouble code P0140 (rear o2 sensor no activity), record 114: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7E3]  u8   code_switch_P0414
+          Switch of trouble code P0414 (secondary air pump a shorted), record 115: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7E4]  u8   code_switch_P0018
+          Switch of trouble code P0018 (crankshaft/camshaft correlation 2a), record 116: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7E5]  u8   code_switch_P0016
+          Switch of trouble code P0016 (crankshaft/camshaft correlation 1a), record 117: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7E6]  u8   code_switch_P1410
+          Switch of trouble code P1410 (secondary air pump valve stuck open), record 118: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7E7]  u8   code_switch_P2443
+          Switch of trouble code P2443 (secondary air pump 2 stuck closed), record 119: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7E8]  u8   code_switch_P2442
+          Switch of trouble code P2442 (secondary air pump valve 2 stuck open), record 120: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7E9]  u8   code_switch_P2441
+          Switch of trouble code P2441 (secondary air pump valve 1 stuck closed), record 121: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7EA]  u8   code_switch_P2440
+          Switch of trouble code P2440 (secondary air pump valve 1 stuck open), record 122: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7EB]  u8   code_switch_P0417
+          Switch of trouble code P0417 (secondary air pump b shorted), record 123: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7EC]  u8   code_switch_P0416
+          Switch of trouble code P0416 (secondary air pump b open), record 124: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A7ED]  u8   code_switch_P0024
+          Switch of trouble code P0024 (not in the definition), record 125: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A7EE]  u8   code_switch_P0014
+          Switch of trouble code P0014 (not in the definition), record 126: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A7EF]  u8   code_switch_P050E
+          Switch of trouble code P050E (not in the definition), record 127: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7F0]  u8   code_switch_P0019
+          Switch of trouble code P0019 (not in the definition), record 128: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A7F1]  u8   code_switch_P0017
+          Switch of trouble code P0017 (not in the definition), record 129: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A7F2]  u8   code_switch_P0201
+          Switch of trouble code P0201 (injector circuit malfunction cylinder 1), record 130: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7F3]  u8   code_switch_P0204
+          Switch of trouble code P0204 (injector circuit malfunction cylinder 4), record 131: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7F4]  u8   code_switch_P0203
+          Switch of trouble code P0203 (injector circuit malfunction cylinder 3), record 132: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7F5]  u8   code_switch_P0202
+          Switch of trouble code P0202 (injector circuit malfunction cylinder 2), record 133: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7F6]  u8   code_switch_U0422
+          Switch of trouble code U0422 (can invalid data received from biu), record 134: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7F7]  u8   code_switch_U0140
+          Switch of trouble code U0140 (can lost communication with biu), record 135: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7F8]  u8   code_switch_U0402
+          Switch of trouble code U0402 (can invalid data received from tcm), record 136: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7F9]  u8   code_switch_U0101
+          Switch of trouble code U0101 (can lost communication with tcm), record 137: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7FA]  u8   code_switch_U0416
+          Switch of trouble code U0416 (can invalid data received from vdc), record 138: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7FB]  u8   code_switch_U0122
+          Switch of trouble code U0122 (can lost communication with vdc), record 139: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7FC]  u8   code_switch_U0073
+          Switch of trouble code U0073 (can communication bus a off), record 140: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7FD]  u8   code_switch_P050B
+          Switch of trouble code P050B (cold start ignition timing performance), record 141: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7FE]  u8   code_switch_P050A
+          Switch of trouble code P050A (cold start idle air control system performance), record 142: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A7FF]  u8   code_switch_P2610
+          Switch of trouble code P2610 (ecm/pcm internal engine off timer performance), record 143: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A800]  u8   code_switch_P2420
+          Switch of trouble code P2420 (evap switching valve high), record 144: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A801]  u8   code_switch_P2419
+          Switch of trouble code P2419 (evap switching valve low), record 145: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A802]  u8   code_switch_P2401
+          Switch of trouble code P2401 (evap leak detection pump control circuit low), record 146: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A803]  u8   code_switch_P0453
+          Switch of trouble code P0453 (evap pressure sensor high input), record 147: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A804]  u8   code_switch_P0452
+          Switch of trouble code P0452 (evap pressure sensor low input), record 148: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A805]  u8   code_switch_P015B
+          Switch of trouble code P015B (o2 sensor delayed response lean to rich b1 s1), record 149: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A806]  u8   code_switch_P015A
+          Switch of trouble code P015A (o2 sensor delayed response rich to lean b1 s1), record 150: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A807]  u8   code_switch_P014D
+          Switch of trouble code P014D (o2 sensor slow response lean to rich b1 s1), record 151: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A808]  u8   code_switch_P014C
+          Switch of trouble code P014C (o2 sensor slow response rich to lean b1 s1), record 152: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A809]  u8   code_switch_P1451
+          Switch of trouble code P1451 (evaporative emission cont. sys.), record 153: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A80A]  u8   code_switch_P1449
+          Switch of trouble code P1449 (evaporative emission cont. sys. air filter clog), record 154: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A80B]  u8   code_switch_P0455
+          Switch of trouble code P0455 (evap emission control system leak detected (gross leak)), record 155: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A80C]  u8   code_switch_P0451
+          Switch of trouble code P0451 (evap pressure sensor range/perf), record 156: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A80D]  u8   code_switch_P0441
+          Switch of trouble code P0441 (evap incorrect purge flow), record 157: 1 = on. Stock on, tune off.  [A1 A2 B1]
+  [09A80E]  u8   code_switch_P219B
+          Switch of trouble code P219B (not in the definition), record 158: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A80F]  u8   code_switch_P219A
+          Switch of trouble code P219A (bank 1 afr imbalance), record 159: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A810]  u8   code_switch_P2404
+          Switch of trouble code P2404 (evap leak detection pump sense circuit range/perf), record 160: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A811]  u8   code_switch_P2402
+          Switch of trouble code P2402 (evap leak detection pump control circuit high), record 161: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A812]  u8   code_switch_P013F
+          Switch of trouble code P013F (o2 sensor delayed response lean to rich b1 s2), record 162: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A813]  u8   code_switch_P013E
+          Switch of trouble code P013E (o2 sensor delayed response rich to lean b1 s2), record 163: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A814]  u8   code_switch_P013B
+          Switch of trouble code P013B (o2 sensor slow response lean to rich b1 s2), record 164: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A815]  u8   code_switch_P013A
+          Switch of trouble code P013A (o2 sensor slow response rich to lean b1 s2), record 165: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A816]  u8   code_switch_P0354
+          Switch of trouble code P0354 (ignition coil d primary/secondary circuit malfunction), record 166: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A817]  u8   code_switch_P0353
+          Switch of trouble code P0353 (ignition coil c primary/secondary circuit malfunction), record 167: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A818]  u8   code_switch_P0352
+          Switch of trouble code P0352 (ignition coil b primary/secondary circuit malfunction), record 168: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A819]  u8   code_switch_P0351
+          Switch of trouble code P0351 (ignition coil a primary/secondary circuit malfunction), record 169: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A81A]  u8   code_switch_P0512
+          Switch of trouble code P0512 (starter request circuit), record 170: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A81B]  u8   code_switch_P0616
+          Switch of trouble code P0616 (not in the definition), record 171: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A81C]  u8   code_switch_P0617
+          Switch of trouble code P0617 (not in the definition), record 172: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A81D]  u8   code_switch_P2195
+          Switch of trouble code P2195 (not in the definition), record 173: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A81E]  u8   code_switch_P2196
+          Switch of trouble code P2196 (not in the definition), record 174: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A81F]  u8   code_switch_P0560
+          Switch of trouble code P0560 (not in the definition), record 175: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A820]  u8   code_switch_P0116
+          Switch of trouble code P0116 (not in the definition), record 176: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A821]  u8   code_switch_P081A
+          Switch of trouble code P081A (not in the definition), record 177: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A822]  u8   code_switch_P062F
+          Switch of trouble code P062F (not in the definition), record 178: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A823]  u8   code_switch_P060B
+          Switch of trouble code P060B (not in the definition), record 179: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A824]  u8   code_switch_P060A
+          Switch of trouble code P060A (not in the definition), record 180: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A825]  u8   code_switch_P0606
+          Switch of trouble code P0606 (not in the definition), record 181: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A826]  u8   code_switch_P2119
+          Switch of trouble code P2119 (not in the definition), record 182: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A827]  u8   code_switch_P145A
+          Switch of trouble code P145A (not in the definition), record 183: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A828]  u8   code_switch_P0391
+          Switch of trouble code P0391 (not in the definition), record 184: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A829]  u8   code_switch_P0366
+          Switch of trouble code P0366 (not in the definition), record 185: 1 = on. Stock off, tune off.  [A1 A2 B1]
+  [09A82A]  u8   code_switch_P0346
+          Switch of trouble code P0346 (not in the definition), record 186: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A82B]  u8   code_switch_P0341
+          Switch of trouble code P0341 (camshaft pos. sensor a range/perf), record 187: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A82C]  u8   code_switch_P0300
+          Switch of trouble code P0300 (not in the definition), record 188: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A82D]  u8   code_switch_P04AC
+          Switch of trouble code P04AC (not in the definition), record 189: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A82E]  u8   code_switch_P04AD
+          Switch of trouble code P04AD (not in the definition), record 190: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A82F]  u8   code_switch_P2257
+          Switch of trouble code P2257 (not in the definition), record 191: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A830]  u8   code_switch_P2258
+          Switch of trouble code P2258 (not in the definition), record 192: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A831]  u8   code_switch_P04DB
+          Switch of trouble code P04DB (not in the definition), record 193: 1 = on. Stock on, tune on.  [A1 A2 B1]
+  [09A832]  u8   code_switch_P0000_record_194
+          Switch of record 194, which has no code of its own. Stock off, tune off.  [bytes]
+  [09A833]  u8   code_switch_P0000_record_195
+          Switch of record 195, which has no code of its own. Stock off, tune off.  [bytes]
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+; function 0x09ED90..0x09EDEC  46 instructions  rom AE5L600L 20g rev 20.19c.bin
+09ED90: 2FE6  mov.l r14,@-r15
+09ED92: 4F22  sts.l pr,@-r15
+09ED94: D670  mov.l @(0x09EF58),r6          ; = 0xFFFFB71C RAM
+09ED96: 6260  mov.b @r6,r2
+09ED98: 2228  tst r2,r2
+09ED9A: 8F24  bf/s 0x09EDE6
+09ED9C: 6E43  mov r4,r14
+09ED9E: D66F  mov.l @(0x09EF5C),r6          ; = 0x0009A770 ROM
+09EDA0: 60E3  mov r14,r0
+09EDA2: 006C  mov.b @(r0,r6),r0
+09EDA4: 8801  cmp/eq #1,r0
+09EDA6: 8B1E  bf 0x09EDE6
+09EDA8: D267  mov.l @(0x09EF48),r2          ; = 0xFFFF36F4 RAM
+09EDAA: 6620  mov.b @r2,r6
+09EDAC: 626C  extu.b r6,r2
+09EDAE: 2228  tst r2,r2
+09EDB0: 8B07  bf 0x09EDC2
+09EDB2: D36B  mov.l @(0x09EF60),r3          ; = 0x000A1CC0 ROM
+09EDB4: 430B  jsr @r3                       ; -> 0x0A1CC0
+09EDB6: 64E3  mov r14,r4
+09EDB8: 64E3  mov r14,r4
+09EDBA: 4F26  lds.l @r15+,pr
+09EDBC: D369  mov.l @(0x09EF64),r3          ; = 0x000A240C ROM
+09EDBE: 432B  jmp @r3                       ; -> 0x0A240C
+09EDC0: 6EF6  mov.l @r15+,r14
+09EDC2: E6FF  mov #-1,r6
+09EDC4: 666C  extu.b r6,r6
+09EDC6: 3260  cmp/eq r6,r2
+09EDC8: 8B04  bf 0x09EDD4
+09EDCA: 64E3  mov r14,r4
+09EDCC: 4F26  lds.l @r15+,pr
+09EDCE: D366  mov.l @(0x09EF68),r3          ; = 0x000A4FE4 ROM
+09EDD0: 432B  jmp @r3                       ; -> 0x0A4FE4
+09EDD2: 6EF6  mov.l @r15+,r14
+09EDD4: E6A5  mov #-91,r6
+09EDD6: 666C  extu.b r6,r6
+09EDD8: 3260  cmp/eq r6,r2
+09EDDA: 8B04  bf 0x09EDE6
+09EDDC: 64E3  mov r14,r4
+09EDDE: 4F26  lds.l @r15+,pr
+09EDE0: D362  mov.l @(0x09EF6C),r3          ; = 0x000A50A0 ROM
+09EDE2: 432B  jmp @r3                       ; -> 0x0A50A0
+09EDE4: 6EF6  mov.l @r15+,r14
+09EDE6: 4F26  lds.l @r15+,pr
+09EDE8: 000B  rts
+09EDEA: 6EF6  mov.l @r15+,r14
+;   pool 0x09EF48: .long 0xFFFF36F4  RAM
+;   pool 0x09EF58: .long 0xFFFFB71C  RAM
+;   pool 0x09EF5C: .long 0x0009A770  ROM
+;   pool 0x09EF60: .long 0x000A1CC0  ROM
+;   pool 0x09EF64: .long 0x000A240C  ROM
+;   pool 0x09EF68: .long 0x000A4FE4  ROM
+;   pool 0x09EF6C: .long 0x000A50A0  ROM
+
+; function 0x09EDEC..0x09EE48  46 instructions  rom AE5L600L 20g rev 20.19c.bin
+09EDEC: 2FE6  mov.l r14,@-r15
+09EDEE: 4F22  sts.l pr,@-r15
+09EDF0: D659  mov.l @(0x09EF58),r6          ; = 0xFFFFB71C RAM
+09EDF2: 6260  mov.b @r6,r2
+09EDF4: 2228  tst r2,r2
+09EDF6: 8F24  bf/s 0x09EE42
+09EDF8: 6E43  mov r4,r14
+09EDFA: D658  mov.l @(0x09EF5C),r6          ; = 0x0009A770 ROM
+09EDFC: 60E3  mov r14,r0
+09EDFE: 006C  mov.b @(r0,r6),r0
+09EE00: 8801  cmp/eq #1,r0
+09EE02: 8B1E  bf 0x09EE42
+09EE04: D250  mov.l @(0x09EF48),r2          ; = 0xFFFF36F4 RAM
+09EE06: 6620  mov.b @r2,r6
+09EE08: 626C  extu.b r6,r2
+09EE0A: 2228  tst r2,r2
+09EE0C: 8B07  bf 0x09EE1E
+09EE0E: D358  mov.l @(0x09EF70),r3          ; = 0x000A58D6 ROM
+09EE10: 430B  jsr @r3                       ; -> 0x0A58D6
+09EE12: 64E3  mov r14,r4
+09EE14: 64E3  mov r14,r4
+09EE16: 4F26  lds.l @r15+,pr
+09EE18: D356  mov.l @(0x09EF74),r3          ; = 0x000A5ABC ROM
+09EE1A: 432B  jmp @r3                       ; -> 0x0A5ABC
+09EE1C: 6EF6  mov.l @r15+,r14
+09EE1E: E6FF  mov #-1,r6
+09EE20: 666C  extu.b r6,r6
+09EE22: 3260  cmp/eq r6,r2
+09EE24: 8B04  bf 0x09EE30
+09EE26: 64E3  mov r14,r4
+09EE28: 4F26  lds.l @r15+,pr
+09EE2A: D353  mov.l @(0x09EF78),r3          ; = 0x000A5AF0 ROM
+09EE2C: 432B  jmp @r3                       ; -> 0x0A5AF0
+09EE2E: 6EF6  mov.l @r15+,r14
+09EE30: E6A5  mov #-91,r6
+09EE32: 666C  extu.b r6,r6
+09EE34: 3260  cmp/eq r6,r2
+09EE36: 8B04  bf 0x09EE42
+09EE38: 64E3  mov r14,r4
+09EE3A: 4F26  lds.l @r15+,pr
+09EE3C: D34F  mov.l @(0x09EF7C),r3          ; = 0x000A5D40 ROM
+09EE3E: 432B  jmp @r3                       ; -> 0x0A5D40
+09EE40: 6EF6  mov.l @r15+,r14
+09EE42: 4F26  lds.l @r15+,pr
+09EE44: 000B  rts
+09EE46: 6EF6  mov.l @r15+,r14
+;   pool 0x09EF48: .long 0xFFFF36F4  RAM
+;   pool 0x09EF58: .long 0xFFFFB71C  RAM
+;   pool 0x09EF5C: .long 0x0009A770  ROM
+;   pool 0x09EF70: .long 0x000A58D6  ROM
+;   pool 0x09EF74: .long 0x000A5ABC  ROM
+;   pool 0x09EF78: .long 0x000A5AF0  ROM
+;   pool 0x09EF7C: .long 0x000A5D40  ROM

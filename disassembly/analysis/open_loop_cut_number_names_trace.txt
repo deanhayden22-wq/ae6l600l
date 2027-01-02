@@ -1,0 +1,1045 @@
+====================================================================================================================
+Item 867 (plan row 667). Single numbers of open loop, idle fuel and the fuel cuts.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 78 row 667, corrections item 867)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : each number changed in the emulator and its routine run again with the same inputs,
+                 scripts/trace/emu_open_loop_cut_number_names.py (all PASS); fn_dump listings.
+Builds on      : items 425 and 637
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+Each of the 329 now has a name that says which cell it acts on and how: a limit, a step, a smoothing factor or a start value. 210 are limits. In the emulator 151 were seen in the comparison the label names, and 137 more changed the result when the number was changed. The other 41 are read from the bytes only, because the test runs did not reach their path. 20 limits lie where no real reading gets, so that question always has the same answer and the part behind it is fixed. No number here differs between stock and the tune.
+
+====================================================================================================================
+THE 329 NUMBERS
+====================================================================================================================
+Evidence: a letter and number = the check of that name in the script (OBSERVED).  "bytes" = read from the instructions, not run (OBSERVED in the code).
+"inferred" = the value is observed, the purpose is a conclusion.
+
+  [0C1491]  u8   closed_throttle_timing_limit
+          0 (stock the same). Use: this = 1 in 0x03FCA2 closed_throttle_timing_calc. Changing it changes the result in the emulator.  [B1]
+  [0C2220]  u16  rpm_banded_count_threshold_ladder_overrun_delay_add_1_value
+          625 (stock the same). Use: [7C84] = this in 0x03AF88 rpm_banded_count_threshold_ladder. [7C84] = overrun_delay_add_1. Changing it changes the result in the emulator.  [B1]
+  [0C2222]  u16  rpm_banded_count_threshold_ladder_overrun_delay_add_step_2_value
+          625 (stock the same). Use: [7C86] = this in 0x03AF88 rpm_banded_count_threshold_ladder. [7C86] = overrun_delay_add_step_2. Changing it changes the result in the emulator.  [B1]
+  [0C2224]  u16  rpm_banded_count_threshold_ladder_overrun_delay_add_a_value
+          625 (stock the same). Use: [7C88] = this in 0x03AF88 rpm_banded_count_threshold_ladder. [7C88] = overrun_delay_add_a. Changing it changes the result in the emulator.  [B1]
+  [0C2226]  u16  rpm_banded_count_threshold_ladder_overrun_delay_add_b_value
+          625 (stock the same). Use: [7C8A] = this in 0x03AF88 rpm_banded_count_threshold_ladder. [7C8A] = overrun_delay_add_b. Changing it changes the result in the emulator.  [B1]
+  [0C30C0]  u16  quiet_pressure_store_tank_pressure_test_wait_limit
+          78 (stock the same). Use: [7E70] >= this in 0x03E6E0 quiet_pressure_store. [7E70] = tank_pressure_test_wait. Read from the bytes only.  [bytes]
+  [0C30C2]  u16  atm_estimate_slow_copy_atm_kept_passes_limit
+          16 (stock the same). Use: [68A0] >= this in 0x03E77E atm_estimate_slow_copy. [68A0] = atm_kept_passes. Seen in a comparison in the emulator.  [A1]
+  [0C34DC]  f32  atm_estimate_slow_copy_test_pressure_smoothing
+          0.0313 (stock the same). Use: [7E68] = smooth([7E64], [7E68], this) in 0x03E77E atm_estimate_slow_copy; returns 0x05CC9A() or smooth([7E64], [7E68], this) in 0x03E77E atm_estimate_slow_copy. [7E68] = test_pressure, [7E64] = tank_pressure_test_value. Changing it changes the result in the emulator.  [B1]
+  [0C34E0]  f32  quiet_pressure_store_vapour_flow_gps_limit
+          100 (stock the same). Use: this > [69F4] in 0x03E6E0 quiet_pressure_store. [69F4] = vapour_flow_gps. Changing it changes the result in the emulator.  [B1]
+  [0C4200]  f32  vapour_fuel_taken_out_vapour_fuel_coolant_limit
+          -40 (stock the same). Use: this > [7A68] in 0x0371E6 vapour_fuel_taken_out_update. [7A68] = vapour_fuel_coolant. Seen in a comparison in the emulator.  [A1]
+  [0C56B4]  f32  leak_test_out1_soak_leak_test_pressure_limit_low
+          -38.303 (stock the same). Use: [AC6C] > this in 0x03E2BC leak_test_out1_soak. [AC6C] = leak_test_pressure. Seen in a comparison in the emulator.  [A1]
+  [0C56B8]  f32  leak_test_out1_soak_leak_test_pressure_limit_high
+          -36.96 (stock the same). Use: [AC6C] > this in 0x03E2BC leak_test_out1_soak. [AC6C] = leak_test_pressure. Seen in a comparison in the emulator.  [A1]
+  [0C56BC]  f32  leak_test_out2_soak_leak_test_pressure_limit_low
+          -38.303 (stock the same). Use: [AC6C] > this in 0x03E4C4 leak_test_out2_soak. [AC6C] = leak_test_pressure. Seen in a comparison in the emulator.  [A1]
+  [0C56C0]  f32  leak_test_out2_soak_leak_test_pressure_limit_high
+          -36.96 (stock the same). Use: [AC6C] > this in 0x03E4C4 leak_test_out2_soak. [AC6C] = leak_test_pressure. Seen in a comparison in the emulator.  [A1]
+  [0CBBF2]  u8   ol_enrichment_limit
+          90 (stock the same). Use: this = 90 in 0x03606C ol_enrichment_update. Changing it changes the result in the emulator.  [B1]
+  [0CBBF3]  u8   hot_enrichment_load_gate_hot_enrich_load_passes_a_limit
+          6 (stock the same). Use: [7A3F] >= this in 0x036F76 hot_enrichment_load_gate. [7A3F] = hot_enrich_load_passes_a. Seen in a comparison in the emulator.  [A1]
+  [0CBBF4]  u8   hot_enrichment_load_gate_hot_enrich_load_passes_b_limit
+          0 (stock the same). Use: [7A40] >= this in 0x036F76 hot_enrichment_load_gate. [7A40] = hot_enrich_load_passes_b. Seen in a comparison in the emulator.  [A1]
+  [0CBBF5]  u8   vapour_flow_share_vapour_fuel_start_passes_limit
+          23 (stock the same). Use: [7A50] >= this in 0x03726A vapour_flow_share_calc. [7A50] = vapour_fuel_start_passes. Seen in a comparison in the emulator.  [A1]
+  [0CBBF6]  u8   vapour_flow_lag_gain_vapour_lag_passes_a_limit
+          16 (stock the same). Use: [7A51] > this in 0x037492 vapour_flow_lag_gain. [7A51] = vapour_lag_passes_a. Seen in a comparison in the emulator.  [A1]
+  [0CBBF7]  u8   vapour_flow_lag_gain_vapour_lag_passes_b_limit
+          16 (stock the same). Use: [7A52] > this in 0x037492 vapour_flow_lag_gain. [7A52] = vapour_lag_passes_b. Seen in a comparison in the emulator.  [A1]
+  [0CBBF8]  u8   cylinder_balance_gate_limit
+          1 (stock the same). Use: this = 1 in 0x037604 cylinder_balance_gate. Read from the bytes only.  [bytes]
+  [0CBBF9]  u8   cylinder_balance_gate_stable_pass_count_limit
+          38 (stock the same). Use: [7AB0] >= this in 0x037604 cylinder_balance_gate. [7AB0] = stable_895C_pass_count. Read from the bytes only.  [bytes]
+  [0CBBFA]  u8   cylinder_balance_addend_limit_low
+          1 (stock the same). Use: ? > this in 0x037710 cylinder_balance_addend. Changing it changes the result in the emulator.  [B1]
+  [0CBBFB]  u8   cylinder_balance_addend_limit_high
+          2 (stock the same). Use: ? >= this in 0x037710 cylinder_balance_addend. Changing it changes the result in the emulator.  [B1]
+  [0CBBFC]  u8   neutral_fuel_mode_limit
+          0 (stock the same). Use: this = 0 in 0x038002 neutral_fuel_mode; this = 16 in 0x038002 neutral_fuel_mode. Changing it changes the result in the emulator.  [B1]
+  [0CBBFD]  u8   trip_trim_off_store_limit_high
+          32 (stock the same). Use: [7AF1] >= this in 0x038076 trip_trim_off_store. Seen in a comparison in the emulator.  [A1]
+  [0CBBFE]  u8   fuel_addend_never_on_fn382C2_cnt8_limit
+          0 (stock the same). Use: [7B3C] >= this in 0x0382C2 fuel_addend_never_on_calc. [7B3C] = fn382C2_cnt8. Seen in a comparison in the emulator.  [A1]
+  [0CBBFF]  u8   tumble_valve_fuel_hold_argument_1
+          4 (stock the same). Use: argument r5 of 0x03949E: this in 0x038E64 tumble_valve_fuel_hold. Changing it changes the result in the emulator.  [B1]
+  [0CBC00]  u8   tumble_valve_fuel_hold_argument_2
+          0 (stock the same). Use: argument r5 of 0x03949E: this in 0x038E64 tumble_valve_fuel_hold. Changing it changes the result in the emulator.  [B1]
+  [0CBC01]  u8   tumble_valve_fuel_hold_argument_3
+          8 (stock the same). Use: argument r5 of 0x03949E: this in 0x038E64 tumble_valve_fuel_hold. Changing it changes the result in the emulator.  [B1]
+  [0CBC02]  u8   tumble_valve_fuel_hold_argument_4
+          0 (stock the same). Use: argument r5 of 0x03949E: this in 0x038E64 tumble_valve_fuel_hold. Changing it changes the result in the emulator.  [B1]
+  [0CBC03]  u8   post_cut_wait_count_value
+          0 (stock the same). Use: [7BD0] = this in 0x039868 post_cut_wait_count. [7BD0] = post_cut_wait. Changing it changes the result in the emulator.  [B1]
+  [0CBC04]  u8   plate_window_by_air_gear_estimate_limit
+          2 (stock the same). Use: this > [6810] in 0x0399FE plate_window_by_air_update. [6810] = gear_estimate. Read from the bytes only.  [bytes]
+  [0CBC05]  u8   rpm_step_limit
+          0 (stock the same). Use: this = 0 in 0x039B1E rpm_step_check; this = 1 in 0x039B1E rpm_step_check. Changing it changes the result in the emulator.  [B1]
+  [0CBC06]  u8   air_pump_fuel_limit_high
+          1 (stock the same). Use: this = 0 in 0x039F42 air_pump_fuel_calc. Changing it changes the result in the emulator.  [B1]
+  [0CBC07]  u8   tipin_factor_start_tipin_factor_d_countdown_value
+          1 (stock the same). Use: [7C62] = this in 0x03A5E4 tipin_factor_start; returns this or stopped? in 0x03A97A tipin_dfactor_reseed_and_counter_clear. [7C62] = tipin_factor_d_countdown. Changing it changes the result in the emulator.  [B1]
+  [0CBC0A]  u8   overrun_count_limit
+          128 (stock the same). Use: this = -128 in 0x03B3DA overrun_count_writer. Changing it changes the result in the emulator.  [B1]
+  [0CBC0B]  u8   speed_limit_speed_limit_active_passes_limit
+          3 (stock the same). Use: [7CE7] > this in 0x03BB6C speed_limit_check; [7CE7] = this in 0x03BB6C speed_limit_check. [7CE7] = speed_limit_active_passes. Seen in a comparison in the emulator.  [A1]
+  [0CBC0C]  u8   speed_limit_speed_limit_quiet_passes_limit
+          3 (stock the same). Use: [7CE6] > this in 0x03BB6C speed_limit_check; [7CE6] = this in 0x03BB6C speed_limit_check. [7CE6] = speed_limit_quiet_passes. Seen in a comparison in the emulator.  [A1]
+  [0CBC0D]  u8   boost_limit_fuel_cut_boost_limit_cut_count_limit
+          63 (stock the same). Use: [7CE9] >= this in 0x03BD38 boost_limit_fuel_cut. [7CE9] = boost_limit_cut_count. Seen in a comparison in the emulator.  [A1]
+  [0CBC0E]  u8   gearbox_cut_round_limit
+          1 (stock the same). Use: this = 0 in 0x03C8FE gearbox_cut_round. Changing it changes the result in the emulator.  [B1]
+  [0CBC0F]  u8   vapour_fuel_share_learn_limit
+          0 (stock the same). Use: this = 0 in 0x03CD4A vapour_fuel_share_learn. Changing it changes the result in the emulator.  [B1]
+  [0CBC10]  u8   vapour_fuel_share_vapour_step_passes_limit
+          100 (stock the same). Use: [7D7A] >= this in 0x03CFDA vapour_fuel_share_step; [7D78] >= this in 0x03D23A vapour_fuel_share_step_step. [7D7A] = vapour_step_passes. Seen in a comparison in the emulator.  [A1]
+  [0CBC5E]  u16  ol_delay_word_value_1
+          1250 (stock the same). Use: [79C4] = 0 or 0 or 1250 or this or 0 in 0x03643A ol_delay_word_update. [79C4] = ol_delay_word. Changing it changes the result in the emulator.  [B1]
+  [0CBC60]  u16  ol_delay_word_value_2
+          1250 (stock the same). Use: [79C4] = 0 or 0 or this or 1250 or 0 in 0x03643A ol_delay_word_update. [79C4] = ol_delay_word. Changing it changes the result in the emulator.  [B1]
+  [0CBC64]  u16  ol_delay_word_exhaust_temp_over_count_limit
+          0 (stock the same). Use: [79F0] >= this in 0x03643A ol_delay_word_update. [79F0] = exhaust_temp_over_count. Seen in a comparison in the emulator.  [A1]
+  [0CBC6C]  u16  post_start_step_down_run_passes_limit
+          11250 (stock the same). Use: [67EC] >= this in 0x036D14 post_start_step_down. [67EC] = passes_since_cranking. Seen in a comparison in the emulator.  [A1]
+  [0CBC70]  u16  hot_coolant_enrichment_run_passes_limit
+          1250 (stock the same). Use: [67EC] >= this in 0x036E86 hot_coolant_enrichment_calc. [67EC] = passes_since_cranking. Seen in a comparison in the emulator.  [A1]
+  [0CBC72]  u16  cylinder_balance_gate_run_passes_limit_low
+          75 (stock the same). Use: [67EC] >= this in 0x037604 cylinder_balance_gate. [67EC] = passes_since_cranking. Seen in a comparison in the emulator.  [A1]
+  [0CBC74]  u16  cylinder_balance_gate_run_passes_limit_high
+          7500 (stock the same). Use: [67EC] > this in 0x037604 cylinder_balance_gate. [67EC] = passes_since_cranking. Seen in a comparison in the emulator.  [A1]
+  [0CBC76]  u16  trip_trim_off_store_passes_since_copy_limit
+          20 (stock the same). Use: [7AEC] >= this in 0x038076 trip_trim_off_store. [7AEC] = passes_since_67EE_copy. Seen in a comparison in the emulator.  [A1]
+  [0CBC78]  u16  trip_count_passes_since_copy_limit
+          322 (stock the same). Use: [7AEC] >= this in 0x037FBA trip_count_step. [7AEC] = passes_since_67EE_copy. Seen in a comparison in the emulator.  [A1]
+  [0CBC7A]  u16  idle_correction_permission_dead_run_passes_limit_1
+          0 (stock the same). Use: [67EC] >= this in 0x03817C idle_correction_permission_dead. [67EC] = passes_since_cranking. Seen in a comparison in the emulator.  [A1]
+  [0CBC7C]  u16  idle_correction_permission_dead_run_passes_limit_2
+          0 (stock the same). Use: [67EC] >= this in 0x03817C idle_correction_permission_dead. [67EC] = passes_since_cranking. Seen in a comparison in the emulator.  [A1]
+  [0CBC84]  u16  fuel_addend_never_on_fn382C2_cnt16_limit_1
+          0 (stock the same). Use: [7B3A] >= this in 0x0382C2 fuel_addend_never_on_calc. [7B3A] = fn382C2_cnt16. Seen in a comparison in the emulator.  [A1]
+  [0CBC8A]  u16  fuel_addend_never_on_fn382C2_cnt16_limit_2
+          0 (stock the same). Use: [7B3A] >= this in 0x0382C2 fuel_addend_never_on_calc. [7B3A] = fn382C2_cnt16. Seen in a comparison in the emulator.  [A1]
+  [0CBC8C]  u16  rear_o2_rich_hold_rear_o2_rich_count_limit
+          0 (stock the same). Use: [7BB2] >= this in 0x039668 rear_o2_rich_hold_check. [7BB2] = rear_o2_rich_count. Read from the bytes only.  [bytes]
+  [0CBC8E]  u16  cl_limit_flags_off_addend_on_passes_limit
+          0 (stock the same). Use: [7C02] >= this in 0x039E6E cl_limit_flags_off. [7C02] = addend_7BE4_on_passes. Changing it changes the result in the emulator.  [B1]
+  [0CBC90]  u16  overrun_tier_comparator_overrun_cut_count_limit
+          625 (stock the same). Use: [7CAA] > this in 0x03AE6C overrun_tier_comparator. [7CAA] = overrun_cut_count. Seen in a comparison in the emulator.  [A1]
+  [0CBC92]  u16  overrun_tier_comparator_limit
+          0 (stock the same). Use: this = 0 in 0x03AE6C overrun_tier_comparator; ? >= this in 0x03AF88 rpm_banded_count_threshold_ladder. Changing it changes the result in the emulator.  [B1]
+  [0CBC94]  u16  overrun_count_run_passes_limit
+          750 (stock the same). Use: [67EC] >= this in 0x03B3DA overrun_count_writer. [67EC] = passes_since_cranking. Seen in a comparison in the emulator.  [A1]
+  [0CBC96]  u16  overrun_count_pedal_released_passes_limit
+          0 (stock the same). Use: [7CAC] >= this in 0x03B3DA overrun_count_writer; [7CAE] >= this in 0x03B3DA overrun_count_writer. [7CAC] = pedal_released_passes_7CAC. Seen in a comparison in the emulator.  [A1]
+  [0CBC98]  u16  resume_rpm_threshold_with_adders_overrun_edge_passes_left_value
+          31 (stock the same). Use: [7CB0] = this in 0x03AB94 resume_rpm_threshold_with_adders. [7CB0] = overrun_65BF_edge_passes_left. Changing it changes the result in the emulator.  [B1]
+  [0CBC9A]  u16  resume_rpm_threshold_with_adders_overrun_neutral_edge_passes_limit
+          88 (stock the same). Use: [7CA8] >= this in 0x03AB94 resume_rpm_threshold_with_adders. [7CA8] = overrun_neutral_edge_passes. Seen in a comparison in the emulator.  [A1]
+  [0CBC9C]  u16  resume_rpm_threshold_with_adders_overrun_passes_since_pedal_limit
+          188 (stock the same). Use: [7C82] >= this in 0x03AB94 resume_rpm_threshold_with_adders. [7C82] = overrun_passes_since_pedal_released. Seen in a comparison in the emulator.  [A1]
+  [0CBC9E]  u16  rpm_banded_count_threshold_ladder_limit
+          13 (stock the same). Use: this >= 0 in 0x03AF88 rpm_banded_count_threshold_ladder; [7C8C] = 0 or this in 0x03AF88 rpm_banded_count_threshold_ladder. Changing it changes the result in the emulator.  [B1]
+  [0CBCC0]  u16  rpm_banded_count_threshold_ladder_passes_since_gearbox_request_limit
+          38 (stock the same). Use: [5E74] >= this in 0x03AF88 rpm_banded_count_threshold_ladder. [5E74] = passes_since_gearbox_request. Seen in a comparison in the emulator.  [A1]
+  [0CBD92]  u16  rpm_banded_count_threshold_ladder_overrun_delay_other_base_value
+          250 (stock the same). Use: [7C80] = this in 0x03AF88 rpm_banded_count_threshold_ladder. [7C80] = overrun_delay_other_base. Read from the bytes only.  [bytes]
+  [0CBD94]  u16  vapour_fuel_share_vapour_step_wait_limit
+          201 (stock the same). Use: [7D74] >= this in 0x03CFDA vapour_fuel_share_step. [7D74] = vapour_step_wait. Seen in a comparison in the emulator.  [A1]
+  [0CBD96]  u16  speed_signal_speed_suspect_count_limit
+          125 (stock the same). Use: [7CC8] >= this in 0x03B810 speed_signal_check. [7CC8] = speed_suspect_count. Seen in a comparison in the emulator.  [A1]
+  [0CBD98]  u16  speed_signal_speed_sample_passes_limit
+          125 (stock the same). Use: [7CD6] >= this in 0x03B810 speed_signal_check. [7CD6] = speed_sample_passes. Seen in a comparison in the emulator.  [A1]
+  [0CBD9A]  u16  parked_rev_limit_parked_rev_limit_count_a_limit
+          469 (stock the same). Use: [7CCA] >= this in 0x03B8E6 parked_rev_limit_check. [7CCA] = parked_rev_limit_count_a. Read from the bytes only.  [bytes]
+  [0CBD9C]  u16  parked_rev_limit_parked_rev_passes_limit
+          1094 (stock the same). Use: [7CCC] >= this in 0x03B8E6 parked_rev_limit_check. [7CCC] = parked_rev_passes_4000. Read from the bytes only.  [bytes]
+  [0CBD9E]  u16  parked_rev_limit_parked_limit_timer_a_limit
+          4688 (stock the same). Use: [7CCE] >= this in 0x03B8E6 parked_rev_limit_check. [7CCE] = parked_limit_timer_a. Read from the bytes only.  [bytes]
+  [0CBDA0]  u16  parked_rev_limit_parked_limit_timer_b_limit
+          4688 (stock the same). Use: [7CD0] >= this in 0x03B8E6 parked_rev_limit_check. [7CD0] = parked_limit_timer_b. Read from the bytes only.  [bytes]
+  [0CBDA2]  u16  torque_cut_change_age_torque_cut_passes_limit
+          65535 (stock the same). Use: [7D0E] >= this in 0x03C67A torque_cut_change_age. [7D0E] = torque_cut_passes. Seen in a comparison in the emulator.  [A1]
+  [0CBDA4]  u16  torque_cut_change_age_no_cut_hold_value
+          1250 (stock the same). Use: [7D0C] = this in 0x03C67A torque_cut_change_age. [7D0C] = no_cut_hold. Changing it changes the result in the emulator.  [B1]
+  [0CBDA6]  u16  ext_cut_hold_flag_torque_cut_message_age_limit
+          250 (stock the same). Use: [7D1C] > this in 0x03C6F0 ext_cut_hold_flag. [7D1C] = torque_cut_message_age. Seen in a comparison in the emulator.  [A1]
+  [0CBDA8]  u16  misfire_count_reached_misfire_passes_this_turns_limit
+          1000 (stock the same). Use: [9FA6] >= this in 0x03A230 misfire_count_reached_check. [9FA6] = misfire_passes_this_1000_turns. Seen in a comparison in the emulator.  [A1]
+  [0CBDAA]  u16  misfire_count_reached_misfires_in_turns_limit
+          18 (stock the same). Use: [9FAA] >= this in 0x03A230 misfire_count_reached_check. [9FAA] = misfires_in_1000_turns. Read from the bytes only.  [bytes]
+  [0CBDAC]  u16  misfire_count_reached_limit_1
+          65535 (stock the same). Use: ? > this in 0x03A230 misfire_count_reached_check. Read from the bytes only.  [bytes]
+  [0CBDAE]  u16  misfire_count_reached_limit_2
+          0 (stock the same). Use: ? > this in 0x03A230 misfire_count_reached_check. Read from the bytes only.  [bytes]
+  [0CBDB0]  u16  high_load_window_passes_in_limit
+          18750 (stock the same). Use: [7C22] >= this in 0x03A4FE high_load_check. [7C22] = window_7C20_passes_in. Read from the bytes only.  [bytes]
+  [0CBDB2]  u16  high_load_window_passes_out_limit
+          0 (stock the same). Use: [7C24] >= this in 0x03A4FE high_load_check. [7C24] = window_7C20_passes_out. Seen in a comparison in the emulator.  [A1]
+  [0CBDB4]  u32  get_fixed_injector_ticks_number
+          30800 (stock the same). Use: returns this in 0x03D634 get_fixed_injector_ticks; argument r4 of 0x009E44: this in 0x03D640 injector_latency_fixed_start. Changing it changes the result in the emulator.  [B1]
+  [0CC20C]  f32  ol_delay_word_rpm_limit
+          4800 (stock the same). Use: this > [6624] in 0x03643A ol_delay_word_update. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC214]  f32  ol_delay_word_exhaust_temp_estimate_limit
+          930 (stock the same). Use: 930 or this > [79A4] in 0x03643A ol_delay_word_update; (930 - 0) or (930 or this - 0) > [79A4] in 0x03643A ol_delay_word_update. [79A4] = exhaust_temp_estimate. Changing it changes the result in the emulator.  [B1]
+  [0CC218]  f32  ol_delay_word_exhaust_temp_estimate_margin
+          0 (stock the same). Use: (930 - this) or (930 or 930 - this) > [79A4] in 0x03643A ol_delay_word_update. [79A4] = exhaust_temp_estimate. Changing it changes the result in the emulator.  [B1]
+  [0CC24C]  f32  post_start_step_down_post_start_left_floor
+          0.2 (stock the same). Use: [7A18] = max(([7A18] - 0.01), this) in 0x036D14 post_start_step_down; returns max(([7A18] - 0.3), 0) or max(([7A18] - 0.01), this) in 0x036D14 post_start_step_down. [7A18] = post_start_7A14_left. Read from the bytes only.  [bytes]
+  [0CC250]  f32  post_start_step_down_post_start_left_step_down
+          0.01 (stock the same). Use: [7A18] = max(([7A18] - this), 0.2) in 0x036D14 post_start_step_down; [7A18] = max(([7A18] - this), 0) in 0x036D14 post_start_step_down. [7A18] = post_start_7A14_left. Changing it changes the result in the emulator.  [B1]
+  [0CC25C]  f32  hot_enrichment_load_gate_coolant_limit
+          119.5 (stock the same). Use: this > [6350] in 0x036F76 hot_enrichment_load_gate. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0CC260]  f32  hot_enrichment_gates_hot_coolant_enrichment_cell_limit_low
+          100 (stock the same). Use: this > [7A2C] in 0x03700A hot_enrichment_gates. [7A2C] = hot_coolant_enrichment_cell. Seen in a comparison in the emulator.  [A1]
+  [0CC264]  f32  hot_enrichment_gates_hot_coolant_enrichment_cell_limit_high
+          101 (stock the same). Use: this > [7A2C] in 0x03700A hot_enrichment_gates. [7A2C] = hot_coolant_enrichment_cell. Seen in a comparison in the emulator.  [A1]
+  [0CC268]  f32  hot_enrichment_gates_hot_enrich_plate_limit
+          8.96 (stock the same). Use: this > [7A30] in 0x03700A hot_enrichment_gates. [7A30] = hot_enrich_plate. Seen in a comparison in the emulator.  [A1]
+  [0CC26C]  f32  hot_enrichment_gates_hot_enrich_rpm_limit_1
+          0 (stock the same). Use: this > [7A34] in 0x03700A hot_enrichment_gates. [7A34] = hot_enrich_rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC270]  f32  hot_enrichment_gates_hot_enrich_rpm_limit_2
+          0 (stock the same). Use: this > [7A34] in 0x03700A hot_enrichment_gates. [7A34] = hot_enrich_rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC274]  f32  hot_coolant_enrichment_hot_coolant_enrichment_cell_limit_low
+          102 (stock the same). Use: this > [7A2C] in 0x036E86 hot_coolant_enrichment_calc. [7A2C] = hot_coolant_enrichment_cell. Seen in a comparison in the emulator.  [A1]
+  [0CC278]  f32  hot_coolant_enrichment_hot_coolant_enrichment_cell_limit_high
+          105 (stock the same). Use: this > [7A2C] in 0x036E86 hot_coolant_enrichment_calc. [7A2C] = hot_coolant_enrichment_cell. Seen in a comparison in the emulator.  [A1]
+  [0CC27C]  f32  hot_coolant_enrichment_hot_enrich_rpm_limit_low
+          12000 (stock the same). Use: this > [7A34] in 0x036E86 hot_coolant_enrichment_calc. [7A34] = hot_enrich_rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC280]  f32  hot_coolant_enrichment_hot_enrich_rpm_limit_high
+          12800 (stock the same). Use: this > [7A34] in 0x036E86 hot_coolant_enrichment_calc. [7A34] = hot_enrich_rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC284]  f32  hot_enrichment_start_value_hot_coolant_enrichment_value_1
+          0.1 (stock the same). Use: [7A20] = 0.1 or this in 0x036E60 hot_enrichment_start_value; [7A38] = 0.1 or this in 0x036E86 hot_coolant_enrichment_calc. [7A20] = hot_coolant_enrichment. Changing it changes the result in the emulator.  [B1]
+  [0CC288]  f32  hot_enrichment_start_value_hot_coolant_enrichment_value_2
+          0.1 (stock the same). Use: [7A20] = this or 0.1 in 0x036E60 hot_enrichment_start_value; [7A38] = this or 0.1 in 0x036E86 hot_coolant_enrichment_calc. [7A20] = hot_coolant_enrichment. Changing it changes the result in the emulator.  [B1]
+  [0CC28C]  f32  hot_coolant_enrichment_hot_enrich_value_1
+          0.2 (stock the same). Use: [7A38] = 0.2 or this in 0x036E86 hot_coolant_enrichment_calc. [7A38] = hot_enrich_step. Changing it changes the result in the emulator.  [B1]
+  [0CC290]  f32  hot_coolant_enrichment_hot_enrich_value_2
+          0.2 (stock the same). Use: [7A38] = this or 0.2 in 0x036E86 hot_coolant_enrichment_calc. [7A38] = hot_enrich_step. Changing it changes the result in the emulator.  [B1]
+  [0CC294]  f32  vapour_fuel_taken_out_ceiling
+          0.5 (stock the same). Use: [7A44] = min((([7D6C] * [7A48]) * 100), this) in 0x0371E6 vapour_fuel_taken_out_update; returns 0x01CF52() or min((([7D6C] * [7A48]) * 100), this) in 0x0371E6 vapour_fuel_taken_out_update. [7A44] = vapour_fuel_taken_out, [7D6C] = vapour_fuel_share, [7A48] = vapour_fuel_share_lagged. Changing it changes the result in the emulator.  [B1]
+  [0CC298]  f32  vapour_flow_lag_gain_load_cell_delta_limit_high
+          0.05 (stock the same). Use: this > [63FC] in 0x037492 vapour_flow_lag_gain. [63FC] = load_cell_delta. Seen in a comparison in the emulator.  [A1]
+  [0CC29C]  f32  vapour_flow_lag_gain_load_cell_delta_limit_low
+          -0.05 (stock the same). Use: this > [63FC] in 0x037492 vapour_flow_lag_gain. [63FC] = load_cell_delta. Seen in a comparison in the emulator.  [A1]
+  [0CC2A0]  f32  vapour_flow_lag_gain_vapour_flow_lag_factor_value_1
+          0.25 (stock the same). Use: [7A58] = this or 0.25 or 0.5 or 0.25 in 0x037492 vapour_flow_lag_gain. [7A58] = vapour_flow_lag_factor. Changing it changes the result in the emulator.  [B1]
+  [0CC2A4]  f32  vapour_flow_lag_gain_vapour_flow_lag_factor_value_2
+          0.25 (stock the same). Use: [7A58] = 0.25 or this or 0.5 or 0.25 in 0x037492 vapour_flow_lag_gain. [7A58] = vapour_flow_lag_factor. Changing it changes the result in the emulator.  [B1]
+  [0CC2A8]  f32  vapour_flow_lag_gain_vapour_flow_lag_factor_value_3
+          0.5 (stock the same). Use: [7A58] = 0.25 or 0.25 or this or 0.25 in 0x037492 vapour_flow_lag_gain. [7A58] = vapour_flow_lag_factor. Changing it changes the result in the emulator.  [B1]
+  [0CC2AC]  f32  vapour_flow_lag_gain_vapour_flow_lag_factor_value_4
+          0.25 (stock the same). Use: [7A58] = 0.25 or 0.25 or 0.5 or this in 0x037492 vapour_flow_lag_gain. [7A58] = vapour_flow_lag_factor. Changing it changes the result in the emulator.  [B1]
+  [0CC2B0]  f32  vapour_drawn_sum_engine_off_seconds_keyon_limit
+          720 (stock the same). Use: this > [8EAC] in 0x03740C vapour_drawn_sum. [8EAC] = engine_off_seconds_keyon. Seen in a comparison in the emulator.  [A1]
+  [0CC2B4]  f32  cylinder_balance_gate_throttle_limit
+          6.3 (stock the same). Use: this > [62F8] in 0x037604 cylinder_balance_gate. [62F8] = plate_opening_above_idle_plate. Seen in a comparison in the emulator.  [A1]
+  [0CC2B8]  f32  cylinder_balance_gate_rpm_limit
+          300 (stock the same). Use: [6624] > this in 0x037604 cylinder_balance_gate. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC2BC]  f32  cylinder_balance_gate_manifold_pressure_limit
+          500 (stock the same). Use: this > [620C] in 0x037604 cylinder_balance_gate. [620C] = manifold_pressure. Seen in a comparison in the emulator.  [A1]
+  [0CC2C0]  f32  cylinder_balance_gate_idle_speed_target_final_limit
+          100 (stock the same). Use: this > |[895C] - [7AAC]| in 0x037604 cylinder_balance_gate. [895C] = idle_speed_target_final, [7AAC] = idle_target_last_fuel_balance. Changing it changes the result in the emulator.  [B1]
+  [0CC2C4]  f32  cylinder_balance_addend_front_o2_lambda_lag_limit
+          0.75 (stock the same). Use: [6540] > this in 0x037710 cylinder_balance_addend. [6540] = front_o2_lambda_lag. Seen in a comparison in the emulator.  [A1]
+  [0CC2C8]  f32  cylinder_balance_addend_per_cyl_addend_cap_0_value
+          1 (stock the same). Use: [7A88] = this in 0x037710 cylinder_balance_addend; [7A8C] = this in 0x037710 cylinder_balance_addend. [7A88] = per_cyl_addend_cap_0. Changing it changes the result in the emulator.  [B1]
+  [0CC2CC]  f32  cylinder_balance_addend_per_cyl_addend_cap_0_step_down
+          0.025 (stock the same). Use: [7A88] = max(([7A78] - this), 0.2) in 0x037710 cylinder_balance_addend; [7A8C] = max(([7A7C] - this), 0.2) in 0x037710 cylinder_balance_addend. [7A88] = per_cyl_addend_cap_0, [7A78] = per_cyl_addend_0. Changing it changes the result in the emulator.  [B1]
+  [0CC2D0]  f32  cylinder_balance_addend_per_cyl_addend_cap_0_floor
+          0.2 (stock the same). Use: [7A88] = max(([7A78] - 0.025), this) in 0x037710 cylinder_balance_addend; [7A8C] = max(([7A7C] - 0.025), this) in 0x037710 cylinder_balance_addend. [7A88] = per_cyl_addend_cap_0, [7A78] = per_cyl_addend_0. Changing it changes the result in the emulator.  [B1]
+  [0CC2E4]  f32  cylinder_balance_addend_margin
+          0.4 (stock the same). Use: a cell = limit(min((? + this), ?), 0 to ?) in 0x037710 cylinder_balance_addend. Changing it changes the result in the emulator.  [B1]
+  [0CC2E8]  f32  cylinder_balance_addend_per_cyl_addend_0_step_down_1
+          0.0035 (stock the same). Use: [7A78] = limit(max(([7A78] - this), 0), 0 to [7A88]) in 0x037710 cylinder_balance_addend. [7A78] = per_cyl_addend_0, [7A88] = per_cyl_addend_cap_0. Changing it changes the result in the emulator.  [B1]
+  [0CC2EC]  f32  cylinder_balance_addend_per_cyl_addend_0_step_down_2
+          0.8 (stock the same). Use: [7A78] = limit(max(([7A78] - this), 0), 0 to [7A88]) in 0x037710 cylinder_balance_addend. [7A78] = per_cyl_addend_0, [7A88] = per_cyl_addend_cap_0. Changing it changes the result in the emulator.  [B1]
+  [0CC2F0]  f32  injector_pair_factor_rpm_copy_limit
+          10000 (stock the same). Use: this > [7AD4] in 0x037B74 injector_pair_factor_calc. [7AD4] = rpm_copy_7AD4. Seen in a comparison in the emulator.  [A1]
+  [0CC2F4]  f32  intake_heat_soak_blend_soak_blend_zero_factor_1
+          0 (stock the same). Use: [7AB8] = ((([31AC] * 0) + [31A4] * this) / 0) in 0x037F00 intake_heat_soak_blend; returns ((([31AC] * 0) + [31A4] * this) / 0) in 0x037F00 intake_heat_soak_blend. [7AB8] = soak_blend_zero, [31AC] = coolant_soak_kept_unused, [31A4] = iat_soak_kept_unused. Changing it changes the result in the emulator.  [B1]
+  [0CC2FC]  f32  intake_heat_soak_blend_soak_blend_zero_factor_2
+          0 (stock the same). Use: [7AB8] = ((([31AC] * this) + [31A4] * 0) / 0) in 0x037F00 intake_heat_soak_blend; returns ((([31AC] * this) + [31A4] * 0) / 0) in 0x037F00 intake_heat_soak_blend. [7AB8] = soak_blend_zero, [31AC] = coolant_soak_kept_unused, [31A4] = iat_soak_kept_unused. Changing it changes the result in the emulator.  [B1]
+  [0CC300]  f32  intake_heat_soak_blend_soak_blend_zero_divisor
+          0 (stock the same). Use: [7AB8] = ((([31AC] * 0) + [31A4] * 0) / this) in 0x037F00 intake_heat_soak_blend; returns ((([31AC] * 0) + [31A4] * 0) / this) in 0x037F00 intake_heat_soak_blend. [7AB8] = soak_blend_zero, [31AC] = coolant_soak_kept_unused, [31A4] = iat_soak_kept_unused. Changing it changes the result in the emulator.  [B1]
+  [0CC304]  f32  iat_ect_soak_filter_start_iat_soak_kept_unused_smoothing
+          0 (stock the same). Use: [31A4] = smooth([6364], [6364], this) or [6364] in 0x037ABA iat_ect_soak_filter_start; [31A4] = smooth([6364], [31A4], this) in 0x037C52 iat_ect_soak_filter_task. [31A4] = iat_soak_kept_unused, [6364] = intake_air_temp. Changing it changes the result in the emulator.  [B1]
+  [0CC308]  f32  iat_ect_soak_filter_start_intake_air_temp_limit
+          200 (stock the same). Use: this > [6364] in 0x037ABA iat_ect_soak_filter_start. [6364] = intake_air_temp. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "under".  [A1]
+  [0CC30C]  f32  iat_ect_soak_filter_start_coolant_limit
+          -200 (stock the same). Use: this > [6350] in 0x037ABA iat_ect_soak_filter_start. [6350] = coolant_temp. Seen in a comparison in the emulator. No real reading gets there, so the answer is never "under".  [A1]
+  [0CC310]  f32  iat_ect_soak_filter_start_coolant_soak_kept_unused_smoothing
+          0 (stock the same). Use: [31AC] = smooth([6350], [6350], this) or [6350] in 0x037ABA iat_ect_soak_filter_start; [31AC] = smooth([6350], [31AC], this) in 0x037C52 iat_ect_soak_filter_task. [31AC] = coolant_soak_kept_unused, [6350] = coolant_temp. Changing it changes the result in the emulator.  [B1]
+  [0CC314]  f32  injector_factor_gate_airflow_limit_1
+          0 (stock the same). Use: [63C4] > this in 0x037DD2 injector_factor_gate_check. [63C4] = mass_airflow_gps. Seen in a comparison in the emulator.  [A1]
+  [0CC318]  f32  injector_factor_gate_airflow_limit_2
+          0 (stock the same). Use: [63C4] > this in 0x037DD2 injector_factor_gate_check. [63C4] = mass_airflow_gps. Seen in a comparison in the emulator.  [A1]
+  [0CC31C]  f32  injector_factor_gate_coolant_copy_fuel_limit_low
+          118 (stock the same). Use: this > [7AD8] in 0x037DD2 injector_factor_gate_check. [7AD8] = coolant_copy_fuel. Seen in a comparison in the emulator.  [A1]
+  [0CC320]  f32  injector_factor_gate_coolant_copy_fuel_limit_high
+          119 (stock the same). Use: this > [7AD8] in 0x037DD2 injector_factor_gate_check. [7AD8] = coolant_copy_fuel. Seen in a comparison in the emulator.  [A1]
+  [0CC324]  f32  injector_factor_gate_speed_limit_1
+          0 (stock the same). Use: [65FC] > this in 0x037DD2 injector_factor_gate_check. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0CC328]  f32  injector_factor_gate_speed_limit_2
+          0 (stock the same). Use: [65FC] > this in 0x037DD2 injector_factor_gate_check. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0CC334]  f32  trip_trim_off_store_limit_low
+          0.0005 (stock the same). Use: 0 > this in 0x038076 trip_trim_off_store; [31B4] = min((this + [31B4]), [7AE8]) in 0x038076 trip_trim_off_store. Read from the bytes only.  [bytes]
+  [0CC338]  f32  trip_learning_reset_kept_never_changed_value
+          0 (stock the same). Use: [31B4] = this in 0x037F94 trip_learning_reset. [31B4] = kept_31B4_never_changed. Changing it changes the result in the emulator.  [B1]
+  [0CC33C]  f32  neutral_fuel_target_value_1
+          0 (stock the same). Use: [7AE8] = this in 0x03802E neutral_fuel_target. Changing it changes the result in the emulator.  [B1]
+  [0CC340]  f32  neutral_fuel_target_value_2
+          0 (stock the same). Use: [7AE8] = this in 0x03802E neutral_fuel_target. Changing it changes the result in the emulator.  [B1]
+  [0CC344]  f32  neutral_fuel_target_value_3
+          0 (stock the same). Use: [7AE8] = this in 0x03802E neutral_fuel_target. Changing it changes the result in the emulator.  [B1]
+  [0CC348]  f32  neutral_fuel_target_value_4
+          0 (stock the same). Use: [7AE8] = this in 0x03802E neutral_fuel_target. Changing it changes the result in the emulator.  [B1]
+  [0CC34C]  f32  trip_count_speed_limit
+          50 (stock the same). Use: this > [65FC] in 0x037FBA trip_count_step. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0CC350]  f32  idle_correction_permission_dead_rpm_margin
+          0 (stock the same). Use: [6624] > ([895C] - this) in 0x03817C idle_correction_permission_dead; ([895C] + this) > [6624] in 0x03817C idle_correction_permission_dead. [6624] = rpm, [895C] = idle_speed_target_final. Changing it changes the result in the emulator.  [B1]
+  [0CC35C]  f32  idle_correction_permission_dead_cold_start_retard_limit
+          0 (stock the same). Use: this > [7FBC] in 0x03817C idle_correction_permission_dead. [7FBC] = cold_start_retard. Read from the bytes only.  [bytes]
+  [0CC360]  f32  idle_correction_permission_dead_speed_limit
+          0 (stock the same). Use: this > [65FC] in 0x03817C idle_correction_permission_dead. [65FC] = vehicle_speed_kmh. Read from the bytes only. No real reading gets there, so the answer is never "under".  [bytes]
+  [0CC364]  f32  idle_correction_permission_dead_fn382C2_ofs_step_down
+          0 (stock the same). Use: [7AF8] = ([895C] - this) in 0x03817C idle_correction_permission_dead. [7AF8] = fn382C2_ofs, [895C] = idle_speed_target_final. Read from the bytes only.  [bytes]
+  [0CC368]  f32  fuel_addend_never_on_idle_map_correction_limit_1
+          0 (stock the same). Use: [89C4] > this in 0x0382C2 fuel_addend_never_on_calc. [89C4] = idle_map_correction. Seen in a comparison in the emulator.  [A1]
+  [0CC36C]  f32  fuel_addend_never_on_dual_acc_a_limited_factor
+          0 (stock the same). Use: [7B10] = limit(([7B14] + ([7B08] + [7B0C]) * this), -1 to 1) in 0x0382C2 fuel_addend_never_on_calc. [7B10] = dual_acc_a_limited, [7B14] = fn382C2_acc_a, [7B08] = dual_acc_a_part_1. Read from the bytes only.  [bytes]
+  [0CC370]  f32  fuel_addend_never_on_fn382C2_acc_b_limit
+          0 (stock the same). Use: this > [7B24] in 0x0382C2 fuel_addend_never_on_calc. [7B24] = fn382C2_acc_b. Seen in a comparison in the emulator.  [A1]
+  [0CC374]  f32  fuel_addend_never_on_idle_map_correction_limit_2
+          0 (stock the same). Use: this > [89C4] in 0x0382C2 fuel_addend_never_on_calc. [89C4] = idle_map_correction. Seen in a comparison in the emulator.  [A1]
+  [0CC378]  f32  fuel_addend_never_on_dual_acc_b_limited_factor
+          0 (stock the same). Use: [7B20] = limit(([7B24] + ([7B18] + [7B1C]) * this), -1 to 1) in 0x0382C2 fuel_addend_never_on_calc. [7B20] = dual_acc_b_limited, [7B24] = fn382C2_acc_b, [7B18] = dual_acc_b_part_1. Read from the bytes only.  [bytes]
+  [0CC37C]  f32  fuel_addend_never_on_fn382C2_step_up
+          0 (stock the same). Use: [7B34] = min((min([7B34], table 0AC698) + this), 1) in 0x0382C2 fuel_addend_never_on_calc; returns min((min([7B34], table 0AC698) + this), 1) in 0x0382C2 fuel_addend_never_on_calc. [7B34] = fn382C2_ramp. Changing it changes the result in the emulator.  [B1]
+  [0CC380]  f32  fuel_addend_never_on_fn382C2_x_out_limit
+          0 (stock the same). Use: [7AF4] > this in 0x0382C2 fuel_addend_never_on_calc; -this > [7AF4] in 0x0382C2 fuel_addend_never_on_calc. [7AF4] = fn382C2_x_out. Seen in a comparison in the emulator.  [A1]
+  [0CC384]  f32  fuel_addend_never_on_fn382C2_x_out_number_1
+          0 (stock the same). Use: ([7AF4] - 0 or this) in 0x0382C2 fuel_addend_never_on_calc; max(([7AF4] - 0) or ([7AF4] - 0 or this), 0) in 0x0382C2 fuel_addend_never_on_calc. [7AF4] = fn382C2_x_out. Changing it changes the result in the emulator.  [B1]
+  [0CC388]  f32  fuel_addend_never_on_fn382C2_x_out_step_down_1
+          0 (stock the same). Use: [7AF4] = max(([7AF4] - this), 0) in 0x0382C2 fuel_addend_never_on_calc. [7AF4] = fn382C2_x_out. Changing it changes the result in the emulator.  [B1]
+  [0CC38C]  f32  fuel_addend_never_on_fn382C2_x_out_number_2
+          0 (stock the same). Use: ([7AF4] + 0 or this) in 0x0382C2 fuel_addend_never_on_calc; min(([7AF4] + 0) or ([7AF4] + 0 or this), 0) in 0x0382C2 fuel_addend_never_on_calc. [7AF4] = fn382C2_x_out. Changing it changes the result in the emulator.  [B1]
+  [0CC390]  f32  fuel_addend_never_on_fn382C2_x_out_step_up_1
+          0 (stock the same). Use: [7AF4] = min(([7AF4] + this), 0) in 0x0382C2 fuel_addend_never_on_calc. [7AF4] = fn382C2_x_out. Changing it changes the result in the emulator.  [B1]
+  [0CC394]  f32  fuel_addend_never_on_fn382C2_x_out_number_3
+          0 (stock the same). Use: ([7AF4] - 0 or this) in 0x0382C2 fuel_addend_never_on_calc; max(([7AF4] - 0) or ([7AF4] - 0 or this), 0) in 0x0382C2 fuel_addend_never_on_calc. [7AF4] = fn382C2_x_out. Read from the bytes only.  [bytes]
+  [0CC398]  f32  fuel_addend_never_on_fn382C2_x_out_step_down_2
+          0 (stock the same). Use: [7AF4] = max(([7AF4] - this), 0) in 0x0382C2 fuel_addend_never_on_calc. [7AF4] = fn382C2_x_out. Changing it changes the result in the emulator.  [B1]
+  [0CC39C]  f32  fuel_addend_never_on_fn382C2_x_out_number_4
+          0 (stock the same). Use: ([7AF4] + 0 or this) in 0x0382C2 fuel_addend_never_on_calc; min(([7AF4] + 0) or ([7AF4] + 0 or this), 0) in 0x0382C2 fuel_addend_never_on_calc. [7AF4] = fn382C2_x_out. Read from the bytes only.  [bytes]
+  [0CC3A0]  f32  fuel_addend_never_on_fn382C2_x_out_step_up_2
+          0 (stock the same). Use: [7AF4] = min(([7AF4] + this), 0) in 0x0382C2 fuel_addend_never_on_calc. [7AF4] = fn382C2_x_out. Read from the bytes only.  [bytes]
+  [0CC3A4]  f32  idle_balance_fuel_gate_rpm_limit
+          900 (stock the same). Use: this > [6624] in 0x038940 idle_balance_fuel_gate. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC3A8]  f32  idle_balance_fuel_gate_idle_speed_target_final_limit
+          100 (stock the same). Use: this > |[895C] - [6624]| in 0x038940 idle_balance_fuel_gate. [895C] = idle_speed_target_final, [6624] = rpm. Changing it changes the result in the emulator.  [B1]
+  [0CC3AC]  f32  idle_balance_fuel_gate_coolant_limit
+          70 (stock the same). Use: this > [6350] in 0x038940 idle_balance_fuel_gate. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0CC3B4]  f32  idle_balance_fuel_gate_load_limit
+          0.5 (stock the same). Use: this > [63F8] in 0x038940 idle_balance_fuel_gate. [63F8] = engine_load. Seen in a comparison in the emulator.  [A1]
+  [0CC3B8]  f32  idle_balance_fuel_pick_limit
+          0.2 (stock the same). Use: |? - ?| > this in 0x0389C4 idle_balance_fuel_pick. Read from the bytes only.  [bytes]
+  [0CC3BC]  f32  idle_balance_fuel_pick_idle_balance_step_a_value
+          -0.03 (stock the same). Use: [7B58] = |(this - ?) - 0| in 0x0389C4 idle_balance_fuel_pick; [31BC] = limit(([31BC] + -[7B54]), this to 0.03) in 0x038BD2 idle_balance_fuel_trims. [7B58] = idle_balance_step_a. Changing it changes the result in the emulator.  [B1]
+  [0CC3C0]  f32  idle_balance_fuel_pick_idle_balance_step_b_value
+          0.03 (stock the same). Use: [7B5C] = |(this - ?) - 0| in 0x0389C4 idle_balance_fuel_pick; [31BC] = limit(([31BC] + -[7B54]), -0.03 to this) in 0x038BD2 idle_balance_fuel_trims. [7B5C] = idle_balance_step_b. Changing it changes the result in the emulator.  [B1]
+  [0CC3C8]  f32  tumble_open_bits_with_gap_tumble_valve_1_open_pct_limit_1
+          9.5 (stock the same). Use: this > [6458] in 0x039316 tumble_open_bits_with_gap; this > [645C] in 0x039316 tumble_open_bits_with_gap. [6458] = tumble_valve_1_open_pct. Seen in a comparison in the emulator.  [A1]
+  [0CC3CC]  f32  tumble_open_bits_with_gap_tumble_valve_1_open_pct_limit_2
+          10 (stock the same). Use: this > [6458] in 0x039316 tumble_open_bits_with_gap; this > [645C] in 0x039316 tumble_open_bits_with_gap. [6458] = tumble_valve_1_open_pct. Seen in a comparison in the emulator.  [A1]
+  [0CC3D0]  f32  tumble_open_bits_with_gap_tumble_valve_1_open_pct_limit_3
+          79.5 (stock the same). Use: this > [6458] in 0x039316 tumble_open_bits_with_gap; this > [645C] in 0x039316 tumble_open_bits_with_gap. [6458] = tumble_valve_1_open_pct. Seen in a comparison in the emulator.  [A1]
+  [0CC3D4]  f32  tumble_open_bits_with_gap_tumble_valve_1_open_pct_limit_4
+          80 (stock the same). Use: this > [6458] in 0x039316 tumble_open_bits_with_gap; this > [645C] in 0x039316 tumble_open_bits_with_gap. [6458] = tumble_valve_1_open_pct. Seen in a comparison in the emulator.  [A1]
+  [0CC3D8]  f32  tumble_open_bits_with_gap_tumble_valve_1_open_pct_limit_5
+          79.5 (stock the same). Use: this > [6458] in 0x039316 tumble_open_bits_with_gap; this > [645C] in 0x039316 tumble_open_bits_with_gap. [6458] = tumble_valve_1_open_pct. Seen in a comparison in the emulator.  [A1]
+  [0CC3DC]  f32  tumble_open_bits_with_gap_tumble_valve_1_open_pct_limit_6
+          80 (stock the same). Use: this > [6458] in 0x039316 tumble_open_bits_with_gap; this > [645C] in 0x039316 tumble_open_bits_with_gap. [6458] = tumble_valve_1_open_pct. Seen in a comparison in the emulator.  [A1]
+  [0CC3E0]  f32  tumble_valve_fuel_hold_blk7B7C_mult_M_factor_1
+          0 (stock the same). Use: [7B98] = ((1 + ([73E8] + -1) * this) * (1 + ([7400] + -1) * 0)) in 0x038E64 tumble_valve_fuel_hold. [7B98] = blk7B7C_mult_M, [73E8] = transient_airpressure_factor, [7400] = transient_fuel_multiplier. Changing it changes the result in the emulator.  [B1]
+  [0CC3E4]  f32  tumble_valve_fuel_hold_blk7B7C_mult_M_factor_2
+          0 (stock the same). Use: [7B98] = ((1 + ([73E8] + -1) * 0) * (1 + ([7400] + -1) * this)) in 0x038E64 tumble_valve_fuel_hold. [7B98] = blk7B7C_mult_M, [73E8] = transient_airpressure_factor, [7400] = transient_fuel_multiplier. Changing it changes the result in the emulator.  [B1]
+  [0CC3EC]  f32  rich_target_part_rich_target_part_raw_ceiling
+          0 (stock the same). Use: [7BAC] = limit(((1 / (1 - [7800])) + -1), 0 to this) in 0x03952C rich_target_part_calc. [7BAC] = rich_target_part_raw, [7800] = cl_target_warmup_limit. Changing it changes the result in the emulator.  [B1]
+  [0CC3F0]  f32  rich_target_part_number
+          0 (stock the same). Use: limit(?, 0 to 0 or this) in 0x03952C rich_target_part_calc. Changing it changes the result in the emulator.  [B1]
+  [0CC3F4]  f32  rear_o2_rich_hold_rich_target_part_limit
+          0 (stock the same). Use: this > [7BA8] in 0x039668 rear_o2_rich_hold_check. [7BA8] = rich_target_part. Changing it changes the result in the emulator.  [B1]
+  [0CC3F8]  f32  rear_o2_rich_hold_rear_o2_volts_copy_limit
+          1 (stock the same). Use: [7BB4] > this in 0x039668 rear_o2_rich_hold_check. [7BB4] = rear_o2_volts_copy_7BB4. Changing it changes the result in the emulator.  [B1]
+  [0CC3FC]  f32  small_pulse_factor_F_rpm_limit
+          4000 (stock the same). Use: this > [6624] in 0x0397AC small_pulse_factor_F. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC404]  f32  post_cut_fuel_rear_o2_volts_limit
+          0.25 (stock the same). Use: this > [43FC] in 0x03988E post_cut_fuel_calc. [43FC] = rear_o2_volts_raw. Changing it changes the result in the emulator.  [B1]
+  [0CC408]  f32  post_cut_fuel_front_o2_lambda_atm_comp_limit
+          1 (stock the same). Use: this > [653C] in 0x03988E post_cut_fuel_calc. [653C] = front_o2_lambda_atm_comp. Changing it changes the result in the emulator.  [B1]
+  [0CC40C]  f32  post_cut_fuel_speed_limit
+          0 (stock the same). Use: this > [65FC] in 0x03988E post_cut_fuel_calc. [65FC] = vehicle_speed_kmh. Changing it changes the result in the emulator. No real reading gets there, so the answer is never "under".  [B1]
+  [0CC414]  f32  post_cut_fuel_post_cut_fuel_term_value_1
+          0.15 (stock the same). Use: [7BCC] = this or 0.15 in 0x03988E post_cut_fuel_calc. [7BCC] = post_cut_fuel_term. Read from the bytes only.  [bytes]
+  [0CC418]  f32  post_cut_fuel_post_cut_fuel_term_value_2
+          0.15 (stock the same). Use: [7BCC] = 0.15 or this in 0x03988E post_cut_fuel_calc. [7BCC] = post_cut_fuel_term. Changing it changes the result in the emulator.  [B1]
+  [0CC41C]  f32  post_cut_fuel_post_cut_fuel_term_value_3
+          0.15 (stock the same). Use: [7BCC] = this or 0.15 in 0x03988E post_cut_fuel_calc. [7BCC] = post_cut_fuel_term. Changing it changes the result in the emulator.  [B1]
+  [0CC420]  f32  plate_window_by_air_throttle_limit
+          100 (stock the same). Use: [62F8] > this in 0x0399FE plate_window_by_air_update. [62F8] = plate_opening_above_idle_plate. Seen in a comparison in the emulator.  [A1]
+  [0CC424]  f32  plate_window_by_air_pedal_percent_change_2_limit
+          0.25 (stock the same). Use: this > |[64E0] - 0| in 0x0399FE plate_window_by_air_update; (this + 0.25) > |[64E0] - 0| in 0x0399FE plate_window_by_air_update. [64E0] = pedal_percent_change_2_passes. Changing it changes the result in the emulator.  [B1]
+  [0CC428]  f32  plate_window_by_air_pedal_percent_change_2_margin
+          0.25 (stock the same). Use: (0.25 + this) > |[64E0] - 0| in 0x0399FE plate_window_by_air_update. [64E0] = pedal_percent_change_2_passes. Changing it changes the result in the emulator.  [B1]
+  [0CC42C]  f32  plate_window_by_air_rpm_limit_1
+          0 (stock the same). Use: this > [6624] in 0x0399FE plate_window_by_air_update. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is never "under".  [A1]
+  [0CC430]  f32  plate_window_by_air_rpm_limit_2
+          10 (stock the same). Use: [6624] > this in 0x0399FE plate_window_by_air_update. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC434]  f32  plate_window_by_air_rpm_limit_3
+          1700 (stock the same). Use: this > [6624] in 0x0399FE plate_window_by_air_update. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC438]  f32  plate_window_by_air_rpm_limit_4
+          4400 (stock the same). Use: [6624] > this in 0x0399FE plate_window_by_air_update. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC43C]  f32  plate_window_by_air_load_limit_low
+          1.2 (stock the same). Use: this > [63F8] in 0x0399FE plate_window_by_air_update. [63F8] = engine_load. Seen in a comparison in the emulator.  [A1]
+  [0CC440]  f32  plate_window_by_air_load_limit_high
+          2.8 (stock the same). Use: [63F8] > this in 0x0399FE plate_window_by_air_update. [63F8] = engine_load. Seen in a comparison in the emulator.  [A1]
+  [0CC444]  f32  plate_window_by_air_ol_enrichment_limit
+          1 (stock the same). Use: [798C] > this in 0x0399FE plate_window_by_air_update. [798C] = ol_enrichment. Changing it changes the result in the emulator.  [B1]
+  [0CC448]  f32  plate_window_by_air_coolant_limit
+          78 (stock the same). Use: this > [6350] in 0x0399FE plate_window_by_air_update. [6350] = coolant_temp. Read from the bytes only.  [bytes]
+  [0CC44C]  f32  cl_target_upper_limit_choose_cl_target_max_now_limit
+          0.98 (stock the same). Use: this > [7BD8] in 0x039D1C cl_target_upper_limit_choose. [7BD8] = cl_target_max_now. Seen in a comparison in the emulator.  [A1]
+  [0CC450]  f32  cl_target_upper_limit_choose_cl_target_max_now_value
+          0.95 (stock the same). Use: [7BD8] = this or 1.05 or max(([7BD8] - 0.1), table 0AD348) in 0x039D1C cl_target_upper_limit_choose; [7BDC] = min(this, 1.05) or min(1.05, 1.05) in 0x039D1C cl_target_upper_limit_choose. [7BD8] = cl_target_max_now. Changing it changes the result in the emulator.  [B1]
+  [0CC454]  f32  cl_target_upper_limit_choose_cl_target_max_now_step_down
+          0.1 (stock the same). Use: [7BD8] = 0.95 or 1.05 or max(([7BD8] - this), table 0AD348) in 0x039D1C cl_target_upper_limit_choose. [7BD8] = cl_target_max_now. Changing it changes the result in the emulator.  [B1]
+  [0CC458]  f32  cl_target_upper_limit_choose_cl_target_max_now_step_up
+          0.0005 (stock the same). Use: ([7BD8] + this) in 0x039D1C cl_target_upper_limit_choose. [7BD8] = cl_target_max_now. Changing it changes the result in the emulator.  [B1]
+  [0CC45C]  f32  air_pump_fuel_step_up
+          0.03 (stock the same). Use: ([7BE4] + this) in 0x039F42 air_pump_fuel_calc; min(([7BE4] + this), [7BE8]) in 0x039F42 air_pump_fuel_calc. [7BE4] = air_pump_fuel. Changing it changes the result in the emulator.  [B1]
+  [0CC460]  f32  air_pump_fuel_step_down_1
+          0.02 (stock the same). Use: ([7BE4] - this) in 0x039F42 air_pump_fuel_calc; max(([7BE4] - this), 0) in 0x039F42 air_pump_fuel_calc. [7BE4] = air_pump_fuel. Changing it changes the result in the emulator.  [B1]
+  [0CC464]  f32  air_pump_fuel_step_down_2
+          0 (stock the same). Use: ([7BE4] - this) in 0x039F42 air_pump_fuel_calc; max(([7BE4] - this), 0) in 0x039F42 air_pump_fuel_calc. [7BE4] = air_pump_fuel. Changing it changes the result in the emulator.  [B1]
+  [0CC468]  f32  air_pump_fuel_step_down_3
+          0.03 (stock the same). Use: ([7BE4] - this) in 0x039F42 air_pump_fuel_calc; max(([7BE4] - this), 0) in 0x039F42 air_pump_fuel_calc. [7BE4] = air_pump_fuel. Changing it changes the result in the emulator.  [B1]
+  [0CC46C]  f32  air_pump_fuel_step_down_4
+          0 (stock the same). Use: ([7BE4] - this) in 0x039F42 air_pump_fuel_calc; max(([7BE4] - this), 0) in 0x039F42 air_pump_fuel_calc. [7BE4] = air_pump_fuel. Changing it changes the result in the emulator.  [B1]
+  [0CC470]  f32  air_pump_fuel_number
+          0 (stock the same). Use: max(([7BE4] - 0), this) in 0x039F42 air_pump_fuel_calc. [7BE4] = air_pump_fuel. Changing it changes the result in the emulator.  [B1]
+  [0CC474]  f32  air_pump_fuel_step_down_5
+          0 (stock the same). Use: ([7BE4] - this) in 0x039F42 air_pump_fuel_calc; max(([7BE4] - this), 0) in 0x039F42 air_pump_fuel_calc. [7BE4] = air_pump_fuel. Changing it changes the result in the emulator.  [B1]
+  [0CC478]  f32  air_pump_fuel_step_down_6
+          0.3 (stock the same). Use: ([7BE4] - this) in 0x039F42 air_pump_fuel_calc; max(([7BE4] - this), 0) in 0x039F42 air_pump_fuel_calc. [7BE4] = air_pump_fuel. Changing it changes the result in the emulator.  [B1]
+  [0CC47C]  f32  cl_limit_flags_off_air_pump_fuel_limit
+          100 (stock the same). Use: this > [7BE4] in 0x039E6E cl_limit_flags_off. [7BE4] = air_pump_fuel. Seen in a comparison in the emulator.  [A1]
+  [0CC480]  f32  cl_limit_flags_off_front_o2_lambda_atm_comp_limit_1
+          0 (stock the same). Use: this > [653C] in 0x039E6E cl_limit_flags_off. [653C] = front_o2_lambda_atm_comp. Seen in a comparison in the emulator.  [A1]
+  [0CC484]  f32  cl_limit_flags_off_airflow_limit
+          0 (stock the same). Use: this > [63C4] in 0x039E6E cl_limit_flags_off. [63C4] = mass_airflow_gps. Seen in a comparison in the emulator. No real reading gets there, so the answer is never "under".  [A1]
+  [0CC488]  f32  cl_limit_flags_off_front_o2_lambda_atm_comp_limit_2
+          0 (stock the same). Use: this > [653C] in 0x039E6E cl_limit_flags_off. [653C] = front_o2_lambda_atm_comp. Seen in a comparison in the emulator.  [A1]
+  [0CC48C]  f32  air_pump_fuel_limit_low
+          0 (stock the same). Use: this > [7BE4] in 0x039F42 air_pump_fuel_calc. [7BE4] = air_pump_fuel. Read from the bytes only.  [bytes]
+  [0CC490]  f32  air_pump_fuel_floor
+          0 (stock the same). Use: [7BE4] = limit(0x03A196(), this to 0) in 0x039F42 air_pump_fuel_calc; returns limit(0x03A196(), this to 0) in 0x039F42 air_pump_fuel_calc. [7BE4] = air_pump_fuel. Read from the bytes only.  [bytes]
+  [0CC494]  f32  air_pump_fuel_ceiling
+          0 (stock the same). Use: [7BE4] = limit(0x03A196(), 0 to this) in 0x039F42 air_pump_fuel_calc; returns limit(0x03A196(), 0 to this) in 0x039F42 air_pump_fuel_calc. [7BE4] = air_pump_fuel. Read from the bytes only.  [bytes]
+  [0CC4AC]  f32  tipin_factor_tipin_factor_d_state_step_down
+          0.096 (stock the same). Use: [7C34] = max(([7C34] - this), 1) or table 0AD3C4 or [7C34] in 0x03A8C8 tipin_factor_step. [7C34] = tipin_factor_d_state. Changing it changes the result in the emulator.  [B1]
+  [0CC4B0]  f32  resume_rpm_threshold_with_adders_overrun_resume_rpm_adders_value
+          300 (stock the same). Use: [7C7C] = (((((this + 0) + 1100) + 1000) + 600) + 0) in 0x03AB94 resume_rpm_threshold_with_adders. [7C7C] = overrun_resume_rpm_adders. Changing it changes the result in the emulator.  [B1]
+  [0CC4B4]  f32  resume_rpm_threshold_with_adders_speed_limit
+          17 (stock the same). Use: this > [65FC] in 0x03AB94 resume_rpm_threshold_with_adders. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0CC4B8]  f32  resume_rpm_threshold_with_adders_overrun_resume_rpm_adders_step_up_1
+          1100 (stock the same). Use: [7C7C] = (((((300 + 0) + this) + 1000) + 600) + 0) in 0x03AB94 resume_rpm_threshold_with_adders. [7C7C] = overrun_resume_rpm_adders. Changing it changes the result in the emulator.  [B1]
+  [0CC4BC]  f32  resume_rpm_threshold_with_adders_rpm_change_limit_low
+          -50 (stock the same). Use: this > [6634] in 0x03AB94 resume_rpm_threshold_with_adders. [6634] = rpm_change. Seen in a comparison in the emulator.  [A1]
+  [0CC4C0]  f32  resume_rpm_threshold_with_adders_overrun_resume_rpm_adders_step_up_2
+          1000 (stock the same). Use: [7C7C] = (((((300 + 0) + 1100) + this) + 600) + 0) in 0x03AB94 resume_rpm_threshold_with_adders. [7C7C] = overrun_resume_rpm_adders. Changing it changes the result in the emulator.  [B1]
+  [0CC4C4]  f32  resume_rpm_threshold_with_adders_overrun_resume_rpm_adders_step_up_3
+          0 (stock the same). Use: [7C7C] = (((((300 + 0) + 1100) + 1000) + 600) + this) in 0x03AB94 resume_rpm_threshold_with_adders. [7C7C] = overrun_resume_rpm_adders. Changing it changes the result in the emulator.  [B1]
+  [0CC4C8]  f32  resume_rpm_threshold_with_adders_overrun_resume_rpm_adders_step_up_4
+          600 (stock the same). Use: [7C7C] = (((((300 + 0) + 1100) + 1000) + this) + 0) in 0x03AB94 resume_rpm_threshold_with_adders. [7C7C] = overrun_resume_rpm_adders. Changing it changes the result in the emulator.  [B1]
+  [0CC4CC]  f32  resume_rpm_threshold_with_adders_rpm_change_limit_high
+          15 (stock the same). Use: this > [6634] in 0x03AB94 resume_rpm_threshold_with_adders. [6634] = rpm_change. Seen in a comparison in the emulator.  [A1]
+  [0CC4D0]  f32  resume_rpm_threshold_with_adders_limit
+          10000 (stock the same). Use: this > [6624] in 0x03AB94 resume_rpm_threshold_with_adders. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "under".  [A1]
+  [0CC4D4]  f32  resume_rpm_threshold_with_adders_overrun_resume_band_latch_value_1
+          200 (stock the same). Use: [7C70] = this in 0x03AB94 resume_rpm_threshold_with_adders. [7C70] = overrun_resume_band_latch. Changing it changes the result in the emulator.  [B1]
+  [0CC4D8]  f32  resume_rpm_threshold_with_adders_overrun_resume_band_latch_value_2
+          1000 (stock the same). Use: [7C70] = this in 0x03AB94 resume_rpm_threshold_with_adders. [7C70] = overrun_resume_band_latch. Changing it changes the result in the emulator.  [B1]
+  [0CC4DC]  f32  resume_rpm_threshold_with_adders_overrun_resume_band_latch_value_3
+          200 (stock the same). Use: [7C70] = this in 0x03AB94 resume_rpm_threshold_with_adders. [7C70] = overrun_resume_band_latch. Changing it changes the result in the emulator.  [B1]
+  [0CC4E0]  f32  resume_rpm_threshold_with_adders_overrun_resume_band_latch_value_4
+          1000 (stock the same). Use: [7C70] = this in 0x03AB94 resume_rpm_threshold_with_adders. [7C70] = overrun_resume_band_latch. Changing it changes the result in the emulator.  [B1]
+  [0CC4E4]  f32  resume_rpm_threshold_with_adders_overrun_resume_band_adders_value
+          100 (stock the same). Use: [7C74] = ((this + 0) + 1000) or (this + 0) in 0x03AB94 resume_rpm_threshold_with_adders. [7C74] = overrun_resume_band_adders. Changing it changes the result in the emulator.  [B1]
+  [0CC4E8]  f32  resume_rpm_threshold_with_adders_overrun_resume_band_adders_step_up
+          1000 (stock the same). Use: [7C74] = ((100 + 0) + this) or (100 + 0) in 0x03AB94 resume_rpm_threshold_with_adders. [7C74] = overrun_resume_band_adders. Changing it changes the result in the emulator.  [B1]
+  [0CC4F8]  f32  rpm_banded_count_threshold_ladder_speed_limit
+          500 (stock the same). Use: this > [65FC] in 0x03AF88 rpm_banded_count_threshold_ladder. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "under".  [A1]
+  [0CC4FC]  f32  rpm_banded_count_threshold_ladder_coolant_limit
+          40 (stock the same). Use: this > [6350] in 0x03AF88 rpm_banded_count_threshold_ladder. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0CC51C]  f32  speed_limit_high
+          510 (stock the same). Use: 510 or this > [65FC] in 0x03BB6C speed_limit_check. [65FC] = vehicle_speed_kmh. Changing it changes the result in the emulator.  [B1]
+  [0CC524]  f32  speed_limit_low
+          505 (stock the same). Use: 505 or this > [65FC] in 0x03BB6C speed_limit_check. [65FC] = vehicle_speed_kmh. Changing it changes the result in the emulator.  [B1]
+  [0CC52C]  f32  speed_limit_manifold_pressure_limit
+          1260 (stock the same). Use: this > [620C] in 0x03BB6C speed_limit_check. [620C] = manifold_pressure. Seen in a comparison in the emulator.  [A1]
+  [0CC530]  f32  speed_limit_rpm_limit
+          10000 (stock the same). Use: this > [6624] in 0x03BB6C speed_limit_check. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "under".  [A1]
+  [0CC538]  f32  gearbox_cut_amount_gearbox_torque_cut_pct_limit
+          20 (stock the same). Use: this > [5E64] in 0x03C82E gearbox_cut_amount. [5E64] = gearbox_torque_cut_pct. Seen in a comparison in the emulator.  [A1]
+  [0CC53C]  f32  fuel_ratio_lags_fuel_ratio_lag_fast_smoothing
+          0.125 (stock the same). Use: [7D5C] = smooth([7D58], [7D5C], this) in 0x03D0B8 fuel_ratio_lags. [7D5C] = fuel_ratio_lag_fast, [7D58] = injector_ratio_start_cell. Changing it changes the result in the emulator.  [B1]
+  [0CC540]  f32  fuel_ratio_lags_fuel_ratio_lag_60_smoothing
+          0.015625 (stock the same). Use: [7D60] = smooth([7D58], [7D60], this) in 0x03D0B8 fuel_ratio_lags. [7D60] = fuel_ratio_lag_60, [7D58] = injector_ratio_start_cell. Changing it changes the result in the emulator.  [B1]
+  [0CC544]  f32  fuel_ratio_lags_fuel_ratio_lag_64_smoothing
+          0.015625 (stock the same). Use: [7D64] = smooth([7D58], [7D64], this) in 0x03D0B8 fuel_ratio_lags. [7D64] = fuel_ratio_lag_64, [7D58] = injector_ratio_start_cell. Changing it changes the result in the emulator.  [B1]
+  [0CC548]  f32  vapour_fuel_share_learn_post_start_target_term_limit
+          1 (stock the same). Use: [7A14] > this in 0x03CD4A vapour_fuel_share_learn. [7A14] = post_start_target_term. Seen in a comparison in the emulator.  [A1]
+  [0CC54C]  f32  vapour_fuel_share_step_fuel_ratio_lag_64_limit_high
+          1.05 (stock the same). Use: this > [7D64] in 0x03D23A vapour_fuel_share_step_step; this > [7D5C] in 0x03D23A vapour_fuel_share_step_step. [7D64] = fuel_ratio_lag_64. Seen in a comparison in the emulator.  [A1]
+  [0CC550]  f32  vapour_fuel_share_step_fuel_ratio_lag_64_limit_low
+          0.95 (stock the same). Use: this > [7D64] in 0x03D23A vapour_fuel_share_step_step; this > [7D5C] in 0x03D23A vapour_fuel_share_step_step. [7D64] = fuel_ratio_lag_64. Seen in a comparison in the emulator.  [A1]
+  [0CC554]  f32  vapour_fuel_share_step_fn_out_step_down
+          0.000244 (stock the same). Use: returns max(([7D68] - this), 0) or min(([7D68] + [7D70]), 0.25) in 0x03D23A vapour_fuel_share_step_step. [7D68] = fn_03CD4A_out, [7D70] = vapour_share_up_step. Read from the bytes only.  [bytes]
+  [0CC558]  f32  vapour_fuel_share_fuel_ratio_lag_64_limit_high
+          1.05 (stock the same). Use: this > [7D64] in 0x03CFDA vapour_fuel_share_step; this > [7D5C] in 0x03CFDA vapour_fuel_share_step. [7D64] = fuel_ratio_lag_64. Changing it changes the result in the emulator.  [B1]
+  [0CC55C]  f32  vapour_fuel_share_fuel_ratio_lag_64_limit_low
+          0.95 (stock the same). Use: this > [7D64] in 0x03CFDA vapour_fuel_share_step; this > [7D5C] in 0x03CFDA vapour_fuel_share_step. [7D64] = fuel_ratio_lag_64. Changing it changes the result in the emulator.  [B1]
+  [0CC560]  f32  vapour_fuel_share_step_down
+          0.000244 (stock the same). Use: [7D6C] = max(([7D6C] - this), 0) in 0x03CFDA vapour_fuel_share_step; returns 0x029BA4() or max(([7D6C] - this), 0) in 0x03CFDA vapour_fuel_share_step. [7D6C] = vapour_fuel_share. Read from the bytes only.  [bytes]
+  [0CC564]  f32  vapour_fuel_share_step_up
+          0.000488 (stock the same). Use: [7D6C] = min(([7D6C] + this), 0.25) in 0x03CFDA vapour_fuel_share_step. [7D6C] = vapour_fuel_share. Changing it changes the result in the emulator.  [B1]
+  [0CC568]  f32  fuel_ratio_up_vapour_share_up_value
+          0.0002441 (stock the same). Use: [7D70] = this in 0x03D21A fuel_ratio_up_step. [7D70] = vapour_share_up_step. Changing it changes the result in the emulator.  [B1]
+  [0CC56C]  f32  injector_ratio_block_start_vapour_share_up_value
+          0.000488 (stock the same). Use: [7D70] = this in 0x03CD00 injector_ratio_block_start. [7D70] = vapour_share_up_step. Changing it changes the result in the emulator.  [B1]
+  [0CC57C]  f32  speed_signal_rpm_limit
+          1500 (stock the same). Use: this > [6624] in 0x03B810 speed_signal_check. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC580]  f32  speed_signal_rev_limit_rpm_copy_limit
+          2000 (stock the same). Use: this > |[7CC0] - [6624]| in 0x03B810 speed_signal_check. [7CC0] = rev_limit_rpm_copy, [6624] = rpm. Changing it changes the result in the emulator.  [B1]
+  [0CC584]  f32  speed_signal_rev_limit_speed_copy_limit
+          50 (stock the same). Use: this > ([7CC4] - [65FC]) in 0x03B810 speed_signal_check. [7CC4] = rev_limit_speed_copy, [65FC] = vehicle_speed_kmh. Changing it changes the result in the emulator.  [B1]
+  [0CC588]  f32  parked_rev_limit_rpm_limit_1
+          5600 (stock the same). Use: this > [6624] in 0x03B8E6 parked_rev_limit_check. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC58C]  f32  parked_rev_limit_rpm_limit_2
+          5100 (stock the same). Use: this > [6624] in 0x03B8E6 parked_rev_limit_check. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC590]  f32  parked_rev_limit_rpm_limit_3
+          4000 (stock the same). Use: this > [6624] in 0x03B8E6 parked_rev_limit_check. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC594]  f32  parked_rev_limit_rpm_limit_4
+          3500 (stock the same). Use: this > [6624] in 0x03B8E6 parked_rev_limit_check. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC598]  f32  parked_rev_limit_rpm_limit_5
+          2600 (stock the same). Use: this > [6624] in 0x03B8E6 parked_rev_limit_check. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC59C]  f32  parked_rev_limit_rpm_limit_6
+          1900 (stock the same). Use: this > [6624] in 0x03B8E6 parked_rev_limit_check. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC5A0]  f32  parked_rev_limit_rpm_limit_7
+          2600 (stock the same). Use: this > [6624] in 0x03B8E6 parked_rev_limit_check. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC5A4]  f32  parked_rev_limit_rpm_limit_8
+          1900 (stock the same). Use: this > [6624] in 0x03B8E6 parked_rev_limit_check. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC5A8]  f32  parked_rev_limit_rpm_limit_9
+          1250 (stock the same). Use: this > [6624] in 0x03B8E6 parked_rev_limit_check. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC5AC]  f32  parked_rev_limit_rpm_limit_10
+          1500 (stock the same). Use: this > [6624] in 0x03B8E6 parked_rev_limit_check. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC5B0]  f32  torque_cut_choose_torque_cap_percent_limit_1
+          0 (stock the same). Use: [7D04] > this in 0x03C440 torque_cut_choose; [7D04] > (this + 5) in 0x03C440 torque_cut_choose. [7D04] = torque_cap_percent. Seen in a comparison in the emulator.  [A1]
+  [0CC5B4]  f32  torque_cut_choose_torque_cap_percent_limit_2
+          0 (stock the same). Use: [7D04] > this in 0x03C440 torque_cut_choose; [7D04] > (this + 5) in 0x03C440 torque_cut_choose. [7D04] = torque_cap_percent. Seen in a comparison in the emulator.  [A1]
+  [0CC5B8]  f32  torque_cut_choose_torque_cap_percent_limit_3
+          0 (stock the same). Use: [7D04] > this in 0x03C440 torque_cut_choose; [7D04] > (this + 5) in 0x03C440 torque_cut_choose. [7D04] = torque_cap_percent. Seen in a comparison in the emulator.  [A1]
+  [0CC5BC]  f32  torque_cut_choose_torque_cap_percent_margin
+          5 (stock the same). Use: [7D04] > (0 + this) in 0x03C440 torque_cut_choose; [7D04] > (0 + this) in 0x03C440 torque_cut_choose. [7D04] = torque_cap_percent. Changing it changes the result in the emulator.  [B1]
+  [0CC5C0]  f32  throttle_fault_cuts_rpm_limit_high
+          3000 (stock the same). Use: this > [6624] in 0x03BE70 throttle_fault_cuts_check; (this - 500) > [6624] in 0x03BE70 throttle_fault_cuts_check. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC5C4]  f32  throttle_fault_cuts_rpm_margin_high
+          500 (stock the same). Use: (3000 - this) > [6624] in 0x03BE70 throttle_fault_cuts_check. [6624] = rpm. Changing it changes the result in the emulator.  [B1]
+  [0CC5C8]  f32  throttle_fault_cuts_throttle_plate_angle_limit
+          22.75 (stock the same). Use: this > [62DC] in 0x03BE70 throttle_fault_cuts_check. [62DC] = throttle_plate_angle. Seen in a comparison in the emulator.  [A1]
+  [0CC5CC]  f32  throttle_fault_cuts_rpm_limit_low
+          1000 (stock the same). Use: this > [6624] in 0x03BE70 throttle_fault_cuts_check; (this - 200) > [6624] in 0x03BE70 throttle_fault_cuts_check. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC5D0]  f32  throttle_fault_cuts_rpm_margin_low
+          200 (stock the same). Use: (1000 - this) > [6624] in 0x03BE70 throttle_fault_cuts_check. [6624] = rpm. Changing it changes the result in the emulator.  [B1]
+  [0CC5D4]  f32  throttle_fault_zone_rpm_limit_1
+          1000 (stock the same). Use: this > [6624] in 0x03BFA6 throttle_fault_zone; (this - 100) > [6624] in 0x03BFA6 throttle_fault_zone. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC5D8]  f32  throttle_fault_zone_rpm_limit_2
+          1800 (stock the same). Use: this > [6624] in 0x03BFA6 throttle_fault_zone; (this - 100) > [6624] in 0x03BFA6 throttle_fault_zone. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC5DC]  f32  throttle_fault_zone_rpm_limit_3
+          5000 (stock the same). Use: this > [6624] in 0x03BFA6 throttle_fault_zone; (this - 100) > [6624] in 0x03BFA6 throttle_fault_zone. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0CC5E0]  f32  throttle_fault_zone_rpm_margin
+          100 (stock the same). Use: (1000 - this) > [6624] in 0x03BFA6 throttle_fault_zone; (1800 - this) > [6624] in 0x03BFA6 throttle_fault_zone. [6624] = rpm. Changing it changes the result in the emulator.  [B1]
+  [0CC5E4]  f32  throttle_fault_zone_pedal_limit_low
+          34.5 (stock the same). Use: this > [64D8] in 0x03BFA6 throttle_fault_zone; (this - 13.8) > [64D8] in 0x03BFA6 throttle_fault_zone. [64D8] = accel_pedal. Seen in a comparison in the emulator.  [A1]
+  [0CC5E8]  f32  throttle_fault_zone_pedal_limit_high
+          69 (stock the same). Use: this > [64D8] in 0x03BFA6 throttle_fault_zone; (this - 13.8) > [64D8] in 0x03BFA6 throttle_fault_zone. [64D8] = accel_pedal. Seen in a comparison in the emulator.  [A1]
+  [0CC5EC]  f32  throttle_fault_zone_pedal_margin
+          13.8 (stock the same). Use: (34.5 - this) > [64D8] in 0x03BFA6 throttle_fault_zone; (69 - this) > [64D8] in 0x03BFA6 throttle_fault_zone. [64D8] = accel_pedal. Changing it changes the result in the emulator.  [B1]
+  [0CC5F4]  f32  misfire_count_reached_limit_3
+          -0.09 (stock the same). Use: ? > this in 0x03A230 misfire_count_reached_check. Changing it changes the result in the emulator.  [B1]
+  [0CC5F8]  f32  misfire_count_reached_ctl7904_centre_rec_limit
+          -0.009 (stock the same). Use: [318C] > this in 0x03A230 misfire_count_reached_check. [318C] = ctl7904_centre_rec. Read from the bytes only.  [bytes]
+  [0CC5FC]  f32  cyl_term_event_count_air_pump_fuel_limit
+          1 (stock the same). Use: [7BE4] > this in 0x03A350 cyl_term_event_count. [7BE4] = air_pump_fuel. Seen in a comparison in the emulator.  [A1]
+  [0CC600]  f32  cyl_term_event_count_post_start_target_term_limit
+          1 (stock the same). Use: [7A14] > this in 0x03A350 cyl_term_event_count. [7A14] = post_start_target_term. Seen in a comparison in the emulator.  [A1]
+  [0CC604]  f32  cyl_term_event_count_limit
+          1 (stock the same). Use: ? > this in 0x03A350 cyl_term_event_count. Changing it changes the result in the emulator.  [B1]
+  [0CC608]  f32  high_load_term_high_load_term_off_step_up
+          0 (stock the same). Use: [7C1C] = min(([7C1C] + this), 0) in 0x03A4A8 high_load_term_calc; returns 0x03A4FE() or min(([7C1C] + this), 0) in 0x03A4A8 high_load_term_calc. [7C1C] = high_load_term_off. Read from the bytes only.  [bytes]
+  [0CC60C]  f32  high_load_term_high_load_term_off_step_down
+          0 (stock the same). Use: [7C1C] = max(([7C1C] - this), 0) in 0x03A4A8 high_load_term_calc. [7C1C] = high_load_term_off. Changing it changes the result in the emulator.  [B1]
+  [0CC610]  f32  high_load_term_high_load_term_off_ceiling
+          0 (stock the same). Use: [7C1C] = min(([7C1C] + 0), this) in 0x03A4A8 high_load_term_calc; returns 0x03A4FE() or min(([7C1C] + 0), this) in 0x03A4A8 high_load_term_calc. [7C1C] = high_load_term_off. Read from the bytes only.  [bytes]
+  [0CC614]  f32  high_load_limit_low
+          4.9 (stock the same). Use: this > [63F8] in 0x03A4FE high_load_check. [63F8] = engine_load. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "under".  [A1]
+  [0CC618]  f32  high_load_limit_high
+          5 (stock the same). Use: this > [63F8] in 0x03A4FE high_load_check. [63F8] = engine_load. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "under".  [A1]
+  [0CC61C]  f32  high_load_speed_limit_low
+          300 (stock the same). Use: this > [65FC] in 0x03A4FE high_load_check. [65FC] = vehicle_speed_kmh. Read from the bytes only. No real reading gets there, so the answer is always "under".  [bytes]
+  [0CC620]  f32  high_load_speed_limit_high
+          301 (stock the same). Use: this > [65FC] in 0x03A4FE high_load_check. [65FC] = vehicle_speed_kmh. Read from the bytes only. No real reading gets there, so the answer is always "under".  [bytes]
+  [0D2970]  u8   no_spark_count_limit_no_spark_counts_allowed_value_1
+          0 (stock the same). Use: [7E74] = this in 0x03E9C8 no_spark_count_limit. [7E74] = no_spark_counts_allowed. Changing it changes the result in the emulator.  [B1]
+  [0D2971]  u8   no_spark_count_limit_no_spark_counts_allowed_value_2
+          4 (stock the same). Use: [7E74] = this in 0x03E9C8 no_spark_count_limit. [7E74] = no_spark_counts_allowed. Changing it changes the result in the emulator.  [B1]
+  [0D2972]  u8   no_spark_count_limit_no_spark_counts_allowed_value_3
+          3 (stock the same). Use: [7E74] = this in 0x03E9C8 no_spark_count_limit. [7E74] = no_spark_counts_allowed. Read from the bytes only.  [bytes]
+  [0D2973]  u8   no_spark_count_limit_no_spark_counts_allowed_value_4
+          0 (stock the same). Use: [7E74] = this in 0x03E9C8 no_spark_count_limit. [7E74] = no_spark_counts_allowed. Changing it changes the result in the emulator.  [B1]
+  [0D2974]  u8   ignition_timing_sum_and_clamp_chain2_window_counter_value
+          10 (stock the same). Use: [7F01] = this in 0x03F368 ignition_timing_sum_and_clamp. [7F01] = chain2_window_counter. Changing it changes the result in the emulator.  [B1]
+  [0D2975]  u8   ignition_timing_sum_and_clamp_steering_timing_passes_left_value
+          0 (stock the same). Use: [7F02] = this in 0x03F368 ignition_timing_sum_and_clamp. [7F02] = steering_timing_passes_left. Changing it changes the result in the emulator.  [B1]
+  [0D2976]  u8   ignition_timing_sum_and_clamp_limit
+          90 (stock the same). Use: this = 90 in 0x03F368 ignition_timing_sum_and_clamp. Changing it changes the result in the emulator.  [B1]
+  [0D2977]  u8   press_timing_cap_trigger_dead_press_cap_step_passes_limit_high
+          50 (stock the same). Use: [7F00] >= this in 0x03EBD8 press_timing_cap_trigger_dead. [7F00] = press_cap_step_passes. Seen in a comparison in the emulator.  [A1]
+  [0D2978]  u8   press_timing_cap_trigger_dead_press_cap_step_passes_limit_low
+          3 (stock the same). Use: [7F00] >= this in 0x03EBD8 press_timing_cap_trigger_dead. [7F00] = press_cap_step_passes. Seen in a comparison in the emulator.  [A1]
+  [0D2979]  u8   logged_timing_bounds_cut_passes_for_timing_limit
+          0 (stock the same). Use: [7EE8] >= this in 0x03F00C logged_timing_bounds. [7EE8] = cut_passes_for_timing. Seen in a comparison in the emulator.  [A1]
+  [0D297A]  u8   logged_timing_bounds_passes_since_fuel_cut_began_limit
+          125 (stock the same). Use: [7EE9] >= this in 0x03F00C logged_timing_bounds. [7EE9] = passes_since_fuel_cut_began_7EE9. Read from the bytes only.  [bytes]
+  [0D29AA]  u16  spark_off_after_key_off_coils_off_count_limit
+          16 (stock the same). Use: [7E8E] >= this in 0x03EB8C spark_off_after_key_off. [7E8E] = coils_off_count. Seen in a comparison in the emulator.  [A1]
+  [0D29F4]  f32  spark_mode_choose_coolant_limit
+          119 (stock the same). Use: this > [6350] in 0x03E8DC spark_mode_choose. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D29F8]  f32  no_spark_count_limit_coolant_limit_1
+          -25 (stock the same). Use: this > [6350] in 0x03E9C8 no_spark_count_limit. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D29FC]  f32  no_spark_count_limit_coolant_limit_2
+          -15 (stock the same). Use: this > [6350] in 0x03E9C8 no_spark_count_limit. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D2A00]  f32  no_spark_count_limit_coolant_limit_3
+          -3 (stock the same). Use: this > [6350] in 0x03E9C8 no_spark_count_limit. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D2A04]  f32  last_start_ok_idle_speed_target_final_margin
+          300 (stock the same). Use: ([895C] - this) > [6624] in 0x03EA0C last_start_ok_check. [895C] = idle_speed_target_final, [6624] = rpm. Changing it changes the result in the emulator.  [B1]
+  [0D2A20]  f32  ignition_timing_sum_and_clamp_throttle_limit
+          0 (stock the same). Use: this > [62F8] in 0x03F368 ignition_timing_sum_and_clamp. [62F8] = plate_opening_above_idle_plate. Seen in a comparison in the emulator. No real reading gets there, so the answer is never "under".  [A1]
+  [0D2A24]  f32  ignition_timing_sum_and_clamp_speed_limit
+          0 (stock the same). Use: this > [65FC] in 0x03F368 ignition_timing_sum_and_clamp. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so the answer is never "under".  [A1]
+  [0D2A28]  f32  ignition_timing_sum_and_clamp_rpm_limit_1
+          0 (stock the same). Use: this > [6624] in 0x03F368 ignition_timing_sum_and_clamp. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is never "under".  [A1]
+  [0D2A2C]  f32  ignition_timing_sum_and_clamp_rpm_limit_2
+          0 (stock the same). Use: this > [6624] in 0x03F368 ignition_timing_sum_and_clamp. [6624] = rpm. Read from the bytes only. No real reading gets there, so the answer is never "under".  [bytes]
+  [0D2A30]  f32  ignition_timing_sum_and_clamp_coolant_limit
+          119 (stock the same). Use: this > [6350] in 0x03F368 ignition_timing_sum_and_clamp. [6350] = coolant_temp. Read from the bytes only.  [bytes]
+  [0D2A48]  f32  press_timing_cap_trigger_dead_plate_airflow_limit
+          -5 (stock the same). Use: this > [62F4] in 0x03EBD8 press_timing_cap_trigger_dead. [62F4] = plate_airflow_step. Seen in a comparison in the emulator.  [A1]
+  [0D2A4C]  f32  press_timing_cap_trigger_dead_coolant_limit
+          200 (stock the same). Use: this > [6350] in 0x03EBD8 press_timing_cap_trigger_dead. [6350] = coolant_temp. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "under".  [A1]
+  [0D2AB8]  f32  clutch_lift_pull_trigger_rpm_limit
+          0 (stock the same). Use: this > [6624] in 0x03EF58 clutch_lift_pull_trigger. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is never "under".  [A1]
+  [0D2AC0]  f32  closed_throttle_blend_weight_rpm_limit_1
+          6000 (stock the same). Use: this > [6624] in 0x03FBBC closed_throttle_blend_weight. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D2AC4]  f32  closed_throttle_blend_weight_rpm_limit_2
+          6000 (stock the same). Use: this > [6624] in 0x03FBBC closed_throttle_blend_weight. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D2AC8]  f32  closed_throttle_blend_weight_speed_limit_high
+          200 (stock the same). Use: this > [65FC] in 0x03FBBC closed_throttle_blend_weight. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D2ACC]  f32  closed_throttle_blend_weight_speed_limit_low
+          0 (stock the same). Use: this > [65FC] in 0x03FBBC closed_throttle_blend_weight. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so the answer is never "under".  [A1]
+  [0D2AD0]  f32  closed_throttle_blend_weight_blend_weight_k_step_down
+          0.0156 (stock the same). Use: [7F10] = limit(([7F10] - this), 0 to 1) or limit(([7F10] - this) or 0, 0 to 1) in 0x03FBBC closed_throttle_blend_weight; returns limit(([7F10] - this), 0 to 1) in 0x03FBBC closed_throttle_blend_weight. [7F10] = blend_weight_k. Changing it changes the result in the emulator.  [B1]
+  [0D2AD4]  f32  closed_throttle_blend_weight_blend_weight_k_step_up
+          0.0156 (stock the same). Use: ([7F10] + this) in 0x03FBBC closed_throttle_blend_weight; limit(([7F10] - 0.0156) or 0 or ([7F10] + this), 0 to 1) in 0x03FBBC closed_throttle_blend_weight. [7F10] = blend_weight_k. Changing it changes the result in the emulator.  [B1]
+  [0D2AD8]  f32  closed_throttle_timing_coast_timing_table_part_step_up
+          0 (stock the same). Use: [7F14] = min(([7F14] + this), [7F50]) in 0x03FCA2 closed_throttle_timing_calc. [7F14] = coast_timing_table_part, [7F50] = coast_timing_rpm_table. Changing it changes the result in the emulator.  [B1]
+  [0D8A6C]  u16  spark_state_engine_stopped_limit
+          2736 (stock the same). Use: this >= 250 in 0x03EA62 spark_state_engine_stopped. Changing it changes the result in the emulator.  [B1]
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+; function 0x03B8E6..0x03BB48  242 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF7CCA
+03B8E6: 2FE6  mov.l r14,@-r15
+03B8E8: 4F22  sts.l pr,@-r15
+03B8EA: FFCB  fmov.s fr12,@-r15
+03B8EC: FFEB  fmov.s fr14,@-r15
+03B8EE: FFFB  fmov.s fr15,@-r15
+03B8F0: 4F13  stc.l gbr,@-r15
+03B8F2: D045  mov.l @(0x03BA08),r0          ; = 0xFFFF7CCA RAM
+03B8F4: 401E  ldc r0,gbr                    ; GBR = 0xFFFF7CCA
+03B8F6: 7FD8  add #-40,r15
+03B8F8: D244  mov.l @(0x03BA0C),r2          ; = 0xFFFF6350 RAM
+03B8FA: FE28  fmov.s @r2,fr14
+03B8FC: D233  mov.l @(0x03B9CC),r2          ; = 0xFFFF65FC RAM
+03B8FE: FC28  fmov.s @r2,fr12
+03B900: D233  mov.l @(0x03B9D0),r2          ; = 0xFFFF6624 RAM
+03B902: FF28  fmov.s @r2,fr15
+03B904: D634  mov.l @(0x03B9D8),r6          ; = 0xFFFF65C0 RAM
+03B906: D242  mov.l @(0x03BA10),r2          ; = 0x00029AA0 ROM
+03B908: 420B  jsr @r2                       ; -> 0x029AA0
+03B90A: 6E60  mov.b @r6,r14
+03B90C: D241  mov.l @(0x03BA14),r2          ; = 0x000297A0 ROM
+03B90E: 420B  jsr @r2                       ; -> 0x0297A0
+03B910: 2F00  mov.b r0,@r15
+03B912: D541  mov.l @(0x03BA18),r5          ; = 0x000582AC ROM
+03B914: 450B  jsr @r5                       ; -> 0x0582AC
+03B916: 80F4  mov.b r0,@(4,r15)
+03B918: D440  mov.l @(0x03BA1C),r4          ; = 0x0001CF16 ROM
+03B91A: 440B  jsr @r4                       ; -> 0x01CF16
+03B91C: 80F8  mov.b r0,@(8,r15)
+03B91E: 640C  extu.b r0,r4
+03B920: D63F  mov.l @(0x03BA20),r6          ; = 0xFFFF85D7 RAM
+03B922: 6260  mov.b @r6,r2
+03B924: C409  mov.b @(9,gbr),r0             ; gbr+9 = 0xFFFF7CD3
+03B926: 6703  mov r0,r7
+03B928: 6043  mov r4,r0
+03B92A: 8801  cmp/eq #1,r0
+03B92C: 891D  bt 0x03B96A
+03B92E: 84F4  mov.b @(4,r15),r0
+03B930: 2008  tst r0,r0
+03B932: 8B1A  bf 0x03B96A
+03B934: 66F0  mov.b @r15,r6
+03B936: 2668  tst r6,r6
+03B938: 8B17  bf 0x03B96A
+03B93A: C73A  mova @(0x03BA24),r0           ; -> 0x03BA24: long 0x42700000 f32 60
+03B93C: F808  fmov.s @r0,fr8
+03B93E: F8E5  fcmp/gt fr14,fr8
+03B940: 8913  bt 0x03B96A
+03B942: 2228  tst r2,r2
+03B944: 8B11  bf 0x03B96A
+03B946: 84F8  mov.b @(8,r15),r0
+03B948: 2008  tst r0,r0
+03B94A: 8B0E  bf 0x03B96A
+03B94C: 627C  extu.b r7,r2
+03B94E: 2228  tst r2,r2
+03B950: 8B03  bf 0x03B95A
+03B952: C735  mova @(0x03BA28),r0           ; -> 0x03BA28: long 0x40C00000 f32 6
+03B954: F808  fmov.s @r0,fr8
+03B956: F8C5  fcmp/gt fr12,fr8
+03B958: 8905  bt 0x03B966
+03B95A: 6023  mov r2,r0
+03B95C: 8801  cmp/eq #1,r0
+03B95E: 8B04  bf 0x03B96A
+03B960: 60EC  extu.b r14,r0
+03B962: 8801  cmp/eq #1,r0
+03B964: 8B01  bf 0x03B96A
+03B966: A001  bra 0x03B96C
+03B968: E001  mov #1,r0
+03B96A: E000  mov #0,r0
+03B96C: C008  mov.b r0,@(8,gbr)             ; gbr+8 = 0xFFFF7CD2
+03B96E: D22F  mov.l @(0x03BA2C),r2          ; = 0x000CC588 CAL
+03B970: F828  fmov.s @r2,fr8
+03B972: F8F5  fcmp/gt fr15,fr8
+03B974: 8902  bt 0x03B97C
+03B976: E001  mov #1,r0
+03B978: A006  bra 0x03B988
+03B97A: C00E  mov.b r0,@(14,gbr)            ; gbr+14 = 0xFFFF7CD8
+03B97C: D22C  mov.l @(0x03BA30),r2          ; = 0x000CC58C CAL
+03B97E: F828  fmov.s @r2,fr8
+03B980: F8F5  fcmp/gt fr15,fr8
+03B982: 8B01  bf 0x03B988
+03B984: E000  mov #0,r0
+03B986: C00E  mov.b r0,@(14,gbr)            ; gbr+14 = 0xFFFF7CD8
+03B988: D22A  mov.l @(0x03BA34),r2          ; = 0x000CC590 CAL
+03B98A: F828  fmov.s @r2,fr8
+03B98C: F8F5  fcmp/gt fr15,fr8
+03B98E: 8902  bt 0x03B996
+03B990: E001  mov #1,r0
+03B992: A006  bra 0x03B9A2
+03B994: C00F  mov.b r0,@(15,gbr)            ; gbr+15 = 0xFFFF7CD9
+03B996: D228  mov.l @(0x03BA38),r2          ; = 0x000CC594 CAL
+03B998: F828  fmov.s @r2,fr8
+03B99A: F8F5  fcmp/gt fr15,fr8
+03B99C: 8B01  bf 0x03B9A2
+03B99E: E000  mov #0,r0
+03B9A0: C00F  mov.b r0,@(15,gbr)            ; gbr+15 = 0xFFFF7CD9
+03B9A2: D226  mov.l @(0x03BA3C),r2          ; = 0x000CC598 CAL
+03B9A4: F828  fmov.s @r2,fr8
+03B9A6: F8F5  fcmp/gt fr15,fr8
+03B9A8: 8902  bt 0x03B9B0
+03B9AA: E001  mov #1,r0
+03B9AC: A006  bra 0x03B9BC
+03B9AE: C010  mov.b r0,@(16,gbr)            ; gbr+16 = 0xFFFF7CDA
+03B9B0: D223  mov.l @(0x03BA40),r2          ; = 0x000CC59C CAL
+03B9B2: F828  fmov.s @r2,fr8
+03B9B4: F8F5  fcmp/gt fr15,fr8
+03B9B6: 8B01  bf 0x03B9BC
+03B9B8: E000  mov #0,r0
+03B9BA: C010  mov.b r0,@(16,gbr)            ; gbr+16 = 0xFFFF7CDA
+03B9BC: D221  mov.l @(0x03BA44),r2          ; = 0x000CC5A0 CAL
+03B9BE: F828  fmov.s @r2,fr8
+03B9C0: F8F5  fcmp/gt fr15,fr8
+03B9C2: 8941  bt 0x03BA48
+03B9C4: E001  mov #1,r0
+03B9C6: A045  bra 0x03BA54
+03B9C8: C011  mov.b r0,@(17,gbr)            ; gbr+17 = 0xFFFF7CDB
+;   pool 0x03B9CA: .word 0x0000
+;   pool 0x03B9CC: .long 0xFFFF65FC  RAM
+;   pool 0x03B9CE: .word 0x65FC
+;   pool 0x03B9D0: .long 0xFFFF6624  RAM
+;   pool 0x03B9D2: .word 0x6624
+;   pool 0x03B9D4: .long 0xFFFF63F8  RAM
+;   pool 0x03B9D6: .word 0x63F8
+;   pool 0x03B9D8: .long 0xFFFF65C0  RAM
+;   pool 0x03B9DA: .word 0x65C0
+;   pool 0x03B9DC: .long 0xFFFF7CC8  RAM
+;   pool 0x03B9DE: .word 0x7CC8
+;   pool 0x03B9E0: .long 0x000CC570  CAL
+;   pool 0x03B9E2: .word 0xC570
+;   pool 0x03B9E4: .long 0x000CC574  CAL
+;   pool 0x03B9E6: .word 0xC574
+;   pool 0x03B9E8: .long 0x000CC578  CAL
+;   pool 0x03B9EA: .word 0xC578
+;   pool 0x03B9EC: .long 0x000BE554  ROM
+;   pool 0x03B9EE: .word 0xE554
+;   pool 0x03B9F0: .long 0x000CBD96  CAL
+;   pool 0x03B9F2: .word 0xBD96
+;   pool 0x03B9F4: .long 0x000CBD98  CAL
+;   pool 0x03B9F6: .word 0xBD98
+;   pool 0x03B9F8: .long 0x000CC57C  CAL
+;   pool 0x03B9FA: .word 0xC57C
+;   pool 0x03B9FC: .long 0x000BEAB0  ROM
+;   pool 0x03B9FE: .word 0xEAB0
+;   pool 0x03BA00: .long 0x000CC580  CAL
+;   pool 0x03BA02: .word 0xC580
+;   pool 0x03BA04: .long 0x000CC584  CAL
+;   pool 0x03BA06: .word 0xC584
+;   pool 0x03BA08: .long 0xFFFF7CCA  RAM
+;   pool 0x03BA0A: .word 0x7CCA
+;   pool 0x03BA0C: .long 0xFFFF6350  RAM
+;   pool 0x03BA0E: .word 0x6350
+;   pool 0x03BA10: .long 0x00029AA0  ROM
+;   pool 0x03BA12: .word 0x9AA0
+;   pool 0x03BA14: .long 0x000297A0  ROM
+;   pool 0x03BA16: .word 0x97A0
+;   pool 0x03BA18: .long 0x000582AC  ROM
+;   pool 0x03BA1A: .word 0x82AC
+;   pool 0x03BA1C: .long 0x0001CF16  ROM
+;   pool 0x03BA1E: .word 0xCF16
+;   pool 0x03BA20: .long 0xFFFF85D7  RAM
+;   pool 0x03BA22: .word 0x85D7
+;   pool 0x03BA24: .long 0x42700000  const f32 60
+;   pool 0x03BA26: .word 0x0000
+;   pool 0x03BA28: .long 0x40C00000  const f32 6
+;   pool 0x03BA2A: .word 0x0000
+;   pool 0x03BA2C: .long 0x000CC588  CAL
+;   pool 0x03BA2E: .word 0xC588
+;   pool 0x03BA30: .long 0x000CC58C  CAL
+;   pool 0x03BA32: .word 0xC58C
+;   pool 0x03BA34: .long 0x000CC590  CAL
+;   pool 0x03BA36: .word 0xC590
+;   pool 0x03BA38: .long 0x000CC594  CAL
+;   pool 0x03BA3A: .word 0xC594
+;   pool 0x03BA3C: .long 0x000CC598  CAL
+;   pool 0x03BA3E: .word 0xC598
+;   pool 0x03BA40: .long 0x000CC59C  CAL
+;   pool 0x03BA42: .word 0xC59C
+;   pool 0x03BA44: .long 0x000CC5A0  CAL
+;   pool 0x03BA46: .word 0xC5A0
+03BA48: D23F  mov.l @(0x03BB48),r2          ; = 0x000CC5A4 CAL
+03BA4A: F828  fmov.s @r2,fr8
+03BA4C: F8F5  fcmp/gt fr15,fr8
+03BA4E: 8B01  bf 0x03BA54
+03BA50: E000  mov #0,r0
+03BA52: C011  mov.b r0,@(17,gbr)            ; gbr+17 = 0xFFFF7CDB
+03BA54: C408  mov.b @(8,gbr),r0             ; gbr+8 = 0xFFFF7CD2
+03BA56: 8801  cmp/eq #1,r0
+03BA58: 8B2B  bf 0x03BAB2
+03BA5A: C40E  mov.b @(14,gbr),r0            ; gbr+14 = 0xFFFF7CD8
+03BA5C: 8801  cmp/eq #1,r0
+03BA5E: 8F06  bf/s 0x03BA6E
+03BA60: E000  mov #0,r0
+03BA62: D23A  mov.l @(0x03BB4C),r2          ; = 0x000BE554 ROM
+03BA64: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF7CCA
+03BA66: 1F03  mov.l r0,@(12,r15)
+03BA68: 640D  extu.w r0,r4
+03BA6A: 420B  jsr @r2                       ; -> 0x0BE554
+03BA6C: E501  mov #1,r5
+03BA6E: C100  mov.w r0,@(0,gbr)             ; gbr+0 = 0xFFFF7CCA
+03BA70: C40F  mov.b @(15,gbr),r0            ; gbr+15 = 0xFFFF7CD9
+03BA72: 8801  cmp/eq #1,r0
+03BA74: 8F06  bf/s 0x03BA84
+03BA76: E000  mov #0,r0
+03BA78: D234  mov.l @(0x03BB4C),r2          ; = 0x000BE554 ROM
+03BA7A: C501  mov.w @(2,gbr),r0             ; gbr+2 = 0xFFFF7CCC
+03BA7C: 1F04  mov.l r0,@(16,r15)
+03BA7E: 640D  extu.w r0,r4
+03BA80: 420B  jsr @r2                       ; -> 0x0BE554
+03BA82: E501  mov #1,r5
+03BA84: C101  mov.w r0,@(2,gbr)             ; gbr+2 = 0xFFFF7CCC
+03BA86: C410  mov.b @(16,gbr),r0            ; gbr+16 = 0xFFFF7CDA
+03BA88: 8801  cmp/eq #1,r0
+03BA8A: 8F06  bf/s 0x03BA9A
+03BA8C: E000  mov #0,r0
+03BA8E: D22F  mov.l @(0x03BB4C),r2          ; = 0x000BE554 ROM
+03BA90: C502  mov.w @(4,gbr),r0             ; gbr+4 = 0xFFFF7CCE
+03BA92: 1F05  mov.l r0,@(20,r15)
+03BA94: 640D  extu.w r0,r4
+03BA96: 420B  jsr @r2                       ; -> 0x0BE554
+03BA98: E501  mov #1,r5
+03BA9A: C102  mov.w r0,@(4,gbr)             ; gbr+4 = 0xFFFF7CCE
+03BA9C: C411  mov.b @(17,gbr),r0            ; gbr+17 = 0xFFFF7CDB
+03BA9E: 8801  cmp/eq #1,r0
+03BAA0: 8B0B  bf 0x03BABA
+03BAA2: D22A  mov.l @(0x03BB4C),r2          ; = 0x000BE554 ROM
+03BAA4: E501  mov #1,r5
+03BAA6: C503  mov.w @(6,gbr),r0             ; gbr+6 = 0xFFFF7CD0
+03BAA8: 1F06  mov.l r0,@(24,r15)
+03BAAA: 420B  jsr @r2                       ; -> 0x0BE554
+03BAAC: 640D  extu.w r0,r4
+03BAAE: A005  bra 0x03BABC
+03BAB0: 0009  nop
+03BAB2: E000  mov #0,r0
+03BAB4: C100  mov.w r0,@(0,gbr)             ; gbr+0 = 0xFFFF7CCA
+03BAB6: C101  mov.w r0,@(2,gbr)             ; gbr+2 = 0xFFFF7CCC
+03BAB8: C102  mov.w r0,@(4,gbr)             ; gbr+4 = 0xFFFF7CCE
+03BABA: E000  mov #0,r0
+03BABC: C103  mov.w r0,@(6,gbr)             ; gbr+6 = 0xFFFF7CD0
+03BABE: C408  mov.b @(8,gbr),r0             ; gbr+8 = 0xFFFF7CD2
+03BAC0: 8801  cmp/eq #1,r0
+03BAC2: 8B1F  bf 0x03BB04
+03BAC4: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF7CCA
+03BAC6: D522  mov.l @(0x03BB50),r5          ; = 0x000CBD9A CAL
+03BAC8: 6251  mov.w @r5,r2
+03BACA: 3022  cmp/hs r2,r0
+03BACC: 8917  bt 0x03BAFE
+03BACE: C501  mov.w @(2,gbr),r0             ; gbr+2 = 0xFFFF7CCC
+03BAD0: 1F07  mov.l r0,@(28,r15)
+03BAD2: 660D  extu.w r0,r6
+03BAD4: D51F  mov.l @(0x03BB54),r5          ; = 0x000CBD9C CAL
+03BAD6: 6251  mov.w @r5,r2
+03BAD8: 652D  extu.w r2,r5
+03BADA: 3653  cmp/ge r5,r6
+03BADC: 890F  bt 0x03BAFE
+03BADE: C502  mov.w @(4,gbr),r0             ; gbr+4 = 0xFFFF7CCE
+03BAE0: 1F08  mov.l r0,@(32,r15)
+03BAE2: 660D  extu.w r0,r6
+03BAE4: D51C  mov.l @(0x03BB58),r5          ; = 0x000CBD9E CAL
+03BAE6: 6251  mov.w @r5,r2
+03BAE8: 652D  extu.w r2,r5
+03BAEA: 3653  cmp/ge r5,r6
+03BAEC: 8907  bt 0x03BAFE
+03BAEE: C503  mov.w @(6,gbr),r0             ; gbr+6 = 0xFFFF7CD0
+03BAF0: 1F09  mov.l r0,@(36,r15)
+03BAF2: 660D  extu.w r0,r6
+03BAF4: D519  mov.l @(0x03BB5C),r5          ; = 0x000CBDA0 CAL
+03BAF6: 6251  mov.w @r5,r2
+03BAF8: 652D  extu.w r2,r5
+03BAFA: 3653  cmp/ge r5,r6
+03BAFC: 8B04  bf 0x03BB08
+03BAFE: E001  mov #1,r0
+03BB00: A002  bra 0x03BB08
+03BB02: C00A  mov.b r0,@(10,gbr)            ; gbr+10 = 0xFFFF7CD4
+03BB04: E000  mov #0,r0
+03BB06: C00A  mov.b r0,@(10,gbr)            ; gbr+10 = 0xFFFF7CD4
+03BB08: D215  mov.l @(0x03BB60),r2          ; = 0x000CC5AC CAL
+03BB0A: F828  fmov.s @r2,fr8
+03BB0C: F8F5  fcmp/gt fr15,fr8
+03BB0E: 8902  bt 0x03BB16
+03BB10: E001  mov #1,r0
+03BB12: A006  bra 0x03BB22
+03BB14: C012  mov.b r0,@(18,gbr)            ; gbr+18 = 0xFFFF7CDC
+03BB16: D213  mov.l @(0x03BB64),r2          ; = 0x000CC5A8 CAL
+03BB18: F828  fmov.s @r2,fr8
+03BB1A: F8F5  fcmp/gt fr15,fr8
+03BB1C: 8B01  bf 0x03BB22
+03BB1E: E000  mov #0,r0
+03BB20: C012  mov.b r0,@(18,gbr)            ; gbr+18 = 0xFFFF7CDC
+03BB22: C40A  mov.b @(10,gbr),r0            ; gbr+10 = 0xFFFF7CD4
+03BB24: 8801  cmp/eq #1,r0
+03BB26: 8B04  bf 0x03BB32
+03BB28: C412  mov.b @(18,gbr),r0            ; gbr+18 = 0xFFFF7CDC
+03BB2A: 8801  cmp/eq #1,r0
+03BB2C: 8B01  bf 0x03BB32
+03BB2E: A001  bra 0x03BB34
+03BB30: E001  mov #1,r0
+03BB32: E000  mov #0,r0
+03BB34: C00B  mov.b r0,@(11,gbr)            ; gbr+11 = 0xFFFF7CD5
+03BB36: D20C  mov.l @(0x03BB68),r2          ; = 0x0003D2FC ROM
+03BB38: 7F28  add #40,r15
+03BB3A: 4F17  ldc.l @r15+,gbr
+03BB3C: FFF9  fmov.s @r15+,fr15
+03BB3E: FEF9  fmov.s @r15+,fr14
+03BB40: FCF9  fmov.s @r15+,fr12
+03BB42: 4F26  lds.l @r15+,pr
+03BB44: 422B  jmp @r2                       ; -> 0x03D2FC
+03BB46: 6EF6  mov.l @r15+,r14
+;   pool 0x03BB48: .long 0x000CC5A4  CAL
+;   pool 0x03BB4C: .long 0x000BE554  ROM
+;   pool 0x03BB50: .long 0x000CBD9A  CAL
+;   pool 0x03BB54: .long 0x000CBD9C  CAL
+;   pool 0x03BB58: .long 0x000CBD9E  CAL
+;   pool 0x03BB5C: .long 0x000CBDA0  CAL
+;   pool 0x03BB60: .long 0x000CC5AC  CAL
+;   pool 0x03BB64: .long 0x000CC5A8  CAL
+;   pool 0x03BB68: .long 0x0003D2FC  ROM
+
+; function 0x037FBA..0x038002  36 instructions  rom AE5L600L 20g rev 20.19c.bin
+037FBA: 4F22  sts.l pr,@-r15
+037FBC: D258  mov.l @(0x038120),r2          ; = 0xFFFF65FC RAM
+037FBE: F828  fmov.s @r2,fr8
+037FC0: D258  mov.l @(0x038124),r2          ; = 0x000CC34C CAL
+037FC2: F928  fmov.s @r2,fr9
+037FC4: F985  fcmp/gt fr8,fr9
+037FC6: 8902  bt 0x037FCE
+037FC8: E001  mov #1,r0
+037FCA: D153  mov.l @(0x038118),r1          ; = 0xFFFF7AEC RAM
+037FCC: 8013  mov.b r0,@(3,r1)
+037FCE: D152  mov.l @(0x038118),r1          ; = 0xFFFF7AEC RAM
+037FD0: 8412  mov.b @(2,r1),r0
+037FD2: 2008  tst r0,r0
+037FD4: 8B12  bf 0x037FFC
+037FD6: 6611  mov.w @r1,r6
+037FD8: D553  mov.l @(0x038128),r5          ; = 0x000CBC78 CAL
+037FDA: 6251  mov.w @r5,r2
+037FDC: 3622  cmp/hs r2,r6
+037FDE: 8B0D  bf 0x037FFC
+037FE0: 8413  mov.b @(3,r1),r0
+037FE2: 8801  cmp/eq #1,r0
+037FE4: 8B0A  bf 0x037FFC
+037FE6: D251  mov.l @(0x03812C),r2          ; = 0x000BE53C ROM
+037FE8: E501  mov #1,r5
+037FEA: D749  mov.l @(0x038110),r7          ; = 0xFFFF31B8 RAM
+037FEC: 6670  mov.b @r7,r6
+037FEE: 420B  jsr @r2                       ; -> 0x0BE53C
+037FF0: 646C  extu.b r6,r4
+037FF2: D747  mov.l @(0x038110),r7          ; = 0xFFFF31B8 RAM
+037FF4: 2700  mov.b r0,@r7
+037FF6: E001  mov #1,r0
+037FF8: D147  mov.l @(0x038118),r1          ; = 0xFFFF7AEC RAM
+037FFA: 8012  mov.b r0,@(2,r1)
+037FFC: 4F26  lds.l @r15+,pr
+037FFE: 000B  rts
+038000: 0009  nop
+;   pool 0x038110: .long 0xFFFF31B8  RAM
+;   pool 0x038118: .long 0xFFFF7AEC  RAM
+;   pool 0x038120: .long 0xFFFF65FC  RAM
+;   pool 0x038124: .long 0x000CC34C  CAL
+;   pool 0x038128: .long 0x000CBC78  CAL
+;   pool 0x03812C: .long 0x000BE53C  ROM

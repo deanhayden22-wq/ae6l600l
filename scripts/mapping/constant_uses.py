@@ -193,7 +193,10 @@ def one(pc, op, arg, R, M, G, rec):
             elif v and v.k: rec(pc, 'store', f'{ram(e) if e and e >= 0xFFFF0000 else "a cell"} = {v.t}', v.k)
             return G
         put(dst, g(src)); return G
-    if op in ('extu.b', 'extu.w', 'exts.b', 'exts.w'): put(a[1], g(a[0])); return G
+    if op in ('extu.b', 'extu.w', 'exts.b', 'exts.w'):
+        v = g(a[0]); m = 0xFF if op[-1] == 'b' else 0xFFFF
+        if op[:4] == 'extu' and v and v.n is not None and not v.k and -128 <= (v.n ^ 0x80000000) - 0x80000000 < 0: v = num(v.n & m)      # mov #-48; extu.b = 208
+        put(a[1], v); return G
     if op in CMP:
         x, y = (V(a[0][1:], n=int(a[0][1:])) if a[0][0] == '#' else g(a[0])) or V('?'), g(a[1]) or V('?')
         if x.k or y.k: rec(pc, 'compare', f'{y.t} {CMP[op]} {x.t}', x.k | y.k)
@@ -280,6 +283,7 @@ PAGES = [  # file, title, area of the readers, left out
     ('timing-and-knock', 'Timing and knock', 0x40000, 0x47000, ()),
     ('throttle-idle-torque', 'Throttle, idle speed, requested torque', 0x50000, 0x58000, ((0x57A88, 0x57FB0),)),
     ('boost-cams-pump', 'Boost, cams, fuel pump, fans, air pump', 0x47000, 0x66000, ((0x4B000, 0x4F400), (0x50000, 0x58000), (0x5CD7C, 0x5CDE0))),
+    ('self-tests', 'Self-tests', 0x66000, 0xA9000, ()),
     ('sensors-and-network', 'Sensors and network', 0x11000, 0x2E000, ((0x11D64, 0x11E1F), (0x261B2, 0x2639B))),
 ]
 
@@ -326,13 +330,13 @@ def page(p):
     L = [f'# Numbers no definition names: {title}', '', f'{len(R)} single numbers read by the code at `0x{lo:06X}`..`0x{hi - 1:06X}`. Made by `scripts/mapping/constant_uses.py --doc`; only the notes are written by hand.', '',
          '* The use is read from the bytes. It says what is compared or multiplied with what, not whether that path is ever taken.',
          '* "it" is the number of the row. `[6624]` is the RAM cell `0xFFFF6624`. "?" is a value the tool could not follow.',
-         '* Nothing here is a recommendation to edit. No number in this list has been tried on the car.', '', '<!-- notes -->' + note + '<!-- notes -->', '', '| Address | Type | Stock | 20.19c | Use | Function |', '|---|---|---|---|---|---|']
+         '* Nothing here is a recommendation to edit. No number in this list has been tried on the car.', '', '<!-- notes -->' + note + '<!-- notes -->', '', '| Address | Name | Type | Stock | 20.19c | Use | Function |', '|---|---|---|---|---|---|---|']
     cells = set()
     for a, ty, s, v, txt in R:
         for t, _ in txt: cells |= set(re.findall(r'\[(\w{4})\]', t))
         u = '<br>'.join(t.replace('|', '\\|') for t, _ in txt) or '?'
         fs = '<br>'.join(f'`0x{x:06X}` {N.get(x, "")}'.strip() for x in dict.fromkeys(x for _, x in txt))
-        L.append(f'| `0x{a:06X}` | {ty} | {s} | {"same" if s == v else "**" + v + "**"} | {u} | {fs} |')
+        L.append(f'| `0x{a:06X}` | {N.get(a, "")} | {ty} | {s} | {"same" if s == v else "**" + v + "**"} | {u} | {fs} |')
     L += ['', '## Cells in the list', '', '| Cell | Project name |', '|---|---|'] + [f'| `[{c}]` | {N.get(0xFFFF0000 + int(c, 16), "")} |' for c in sorted(cells)]
     os.makedirs(os.path.dirname(path), exist_ok=True); open(path, 'w').write('\n'.join(L) + '\n'); print(path, len(R))
 

@@ -2080,7 +2080,7 @@ LISTING OF THE SMALL FUNCTIONS
 01427E: 000B  rts
 014280: CA01  xor #1,r0
 ; function 0x01774A..0x017758  7 instructions  chain3_017A46_017A7C
-;   goes to 0x017A46 (rx620_blower_select), 0x017A72 (const_0A_to_5EDA), 0x017A7C (option_5F02_set)
+;   goes to 0x017A46 (rx620_blower_select), 0x017A72 (const_2_to_5EDA), 0x017A7C (option_5F02_always_1)
 01774A: 4F22  sts.l pr,@-r15
 01774C: B17B  bsr 0x017A46
 01774E: 0009  nop
