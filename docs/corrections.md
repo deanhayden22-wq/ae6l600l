@@ -16408,3 +16408,14 @@ Trace: `disassembly/analysis/mixture_after_shift_trace.txt`. Checks: `scripts/tr
 * **Shifts 5 % lean for 0.1 s under load:** 67 of 104 in May and June, 10 of 43 since November; steady driving scatters as much.
 * **No case for more fuel after shifts.**
 * **Not settled:** the first 0.35 s.
+
+---
+
+## 969. An earlier overrun cut is not worth it for fuel: lifts burn 1.13 % of all fuel before the injectors stop, half the wait saves 0.56 % — **CAR LOGS; ANSWERS plan row 769; ADDS to items 916 and 936; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/lift_fuel_trace.txt`. Checks: `scripts/trace/lift_fuel.py` (6, all PASS).
+
+* **Wait:** 0.36 s in the middle (0.12 to 0.60), 0.43 g for each lift, 1.13 % of all fuel.
+* **Half the wait:** saves 0.56 %, 19.90 to about 20.0 miles per gallon.
+* **More is burned standing and rolling under 12 mph** with the pedal closed: 4.14 %.
+* **So:** choose the overrun delay by feel, not for fuel.
