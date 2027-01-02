@@ -28,7 +28,7 @@ OUTPUT VALUES, written again whether they changed or not [H3]
 INFERRED
   Wastegate, vapour and spare outputs write their next edge at each edge.  If that one word is disturbed the output waits for the 16 bit timer to come round, 0.26 s
   at 250 kHz, then goes on.
-  Injector and coil edges are set anew for each firing, so a disturbed one costs one firing.
+  Injector and coil edges are set anew for each firing, so a disturbed one costs one firing.  (Item 1742: not always; a missed switch-on time silences two coils for 0.13 s.)
 
 FOR TUNING: nothing.  An output that is wrong for seconds is not a disturbed register.
 
