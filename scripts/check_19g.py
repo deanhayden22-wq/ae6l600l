@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""Hold the first logs of 20.19g against what was forecast for it: does each of its seven edits show in the log, and does the car answer as expected?  Plan row 780, item 980.
+"""Hold the first logs of 20.19g against what was forecast for it: does each of its eight edits show in the log, and does the car answer as expected?  Plan row 780, item 980.
 
-    python3 scripts/check_19g.py "logs/<folder>" ["logs/<another>" ...]        --test  runs it on the logs of 20.19f (must say "as before") and on the same logs with the seven edits written into the rows (must say "as forecast")
+    python3 scripts/check_19g.py "logs/<folder>" ["logs/<another>" ...]        --test  runs it on the logs of 20.19f (must say "as before") and on the same logs with the edits written into the rows (must say "as forecast")
 
-  The edits are those of the third file named 20.19g (docs/tune-state.md, "20.19f -> 20.19g"); cam, timing and airflow are the same in all three.  "before" = the numbers of 20.19e / 20.19f logs, measured by this script; "forecast" = item or page named.
-  Every line ends with: as forecast / as before / between / too few.  A line "as before" in all of 1, 3 and 4 means: the file in the car is not 20.19g.
+  The edits are those of the fourth and last file named 20.19g (docs/tune-state.md on main, "20.19f -> 20.19g", "Requested Torque" at 3600 rpm x 44 % = 316.5); cam, timing and airflow are the same in all four.  "before" = the numbers of 20.19e / 20.19f logs, measured by this script; "forecast" = item or page named.
+  Every line ends with: as forecast / as before / between / too few.  A line "as before" in all of 1, 3 and 4 means: the file in the car is not 20.19g.  Lines 1 and 3 as forecast but 10 as before: one of the three older files of that name.
 """
 import csv, glob, os, statistics as st, sys
 from multiprocessing import Pool
-md = st.median; ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); LOGS = [p for p in (os.path.join(ROOT, 'logs'), os.path.expanduser('~/personal/ae6l600l/logs')) if glob.glob(p + '/12-31*')]; COL = ('time', 'RPM', 'MPH', 'MAF', 'MAF(V)', 'AFC', 'AFL', 'wbo2', 'FFB', 'IPW', 'Accelerator', 'Throttle', 'Timing', 'FBKC', 'FLKC', 'avcs', 'MAP', 'ECT', 'IAT', 'AFR')
-t, rpm, mph, maf, vlt, afc, afl, wb, ffb, ipw, ped, plate, tim, fb, fl, cam, mp, ect, iat, afr = range(len(COL))
+md = st.median; ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); LOGS = [p for p in (os.path.join(ROOT, 'logs'), os.path.expanduser('~/personal/ae6l600l/logs')) if glob.glob(p + '/12-31*')]; COL = ('time', 'RPM', 'MPH', 'MAF', 'MAF(V)', 'AFC', 'AFL', 'wbo2', 'FFB', 'IPW', 'Accelerator', 'Throttle', 'Timing', 'FBKC', 'FLKC', 'avcs', 'MAP', 'ECT', 'IAT', 'AFR', 'RQTQ')
+t, rpm, mph, maf, vlt, afc, afl, wb, ffb, ipw, ped, plate, tim, fb, fl, cam, mp, ect, iat, afr, rqt = range(len(COL))
 CURVE = {2.827: (71.11, 69.40), 3.151: (106.72, 104.60), 3.260: (122.41, 120.20), 3.520: (163.45, 158.50)}
+PED, RQ_OLD, RQ_NEW = (31.0, 37.0, 44.0, 52.0, 58.0, 64.3, 71.4), ((279.5, 291.0, 301.0, 305.5, 305.5, 308.0, 314.0), (287.8, 298.0, 308.0, 312.5, 315.0, 317.7, 325.0), (287.6, 297.0, 307.0, 311.5, 316.0, 319.0, 325.0), (287.0, 296.0, 306.5, 310.6, 315.0, 319.0, 325.0), (286.0, 295.0, 306.0, 309.8, 314.0, 319.0, 325.0), (275.3, 290.7, 304.6, 308.4, 313.5, 318.7, 325.0), (263.4, 287.0, 303.0, 306.7, 312.0, 318.0, 325.0), (248.4, 282.0, 301.1, 304.8, 310.5, 317.0, 325.0)), ((279.5, 291.0, 301.0, 305.5, 305.5, 308.0, 314.0), (287.8, 301.8, 313.0, 317.2, 318.8, 320.4, 325.0), (287.6, 302.9, 316.4, 319.2, 321.7, 323.4, 325.0), (287.0, 303.4, 316.5, 320.7, 323.5, 324.8, 325.7), (286.0, 302.5, 315.5, 319.3, 321.9, 323.9, 325.0), (275.3, 299.3, 314.6, 318.6, 321.0, 323.3, 325.0), (263.4, 291.6, 308.2, 311.9, 316.3, 319.8, 325.0), (248.4, 282.0, 301.1, 304.8, 310.5, 317.0, 325.0))      # requested torque by pedal, rows 2400 to 5200 rpm every 400, 20.19f and the fourth 20.19g
 CAM = {(1900, 1.1): (14.0, 10.0), (1900, 1.2): (14.7, 10.75), (2200, 1.1): (14.0, 10.0), (2200, 1.2): (14.7, 10.75)}
+
+
+def torque(M, n, p):
+    i = min(int((n - 2400) // 400), 6); y = (n - 2400) / 400 - i; j = max(k for k in range(6) if PED[k] <= p); x = (p - PED[j]) / (PED[j + 1] - PED[j]); return (M[i][j] * (1 - x) + M[i][j + 1] * x) * (1 - y) + (M[i + 1][j] * (1 - x) + M[i + 1][j + 1] * x) * y
 
 
 def near(v, x, w): return abs(v - x) <= w
@@ -33,6 +38,7 @@ def read(f, plant=False):
             if 40 <= x[ped] <= 72 and 2300 <= x[rpm] < 3300: x[plate] += 3
             if x[ped] > .5 and x[t] - shut < .8 and i + 38 < len(R): x[tim] += max(0, max(y[tim] for y in R[i + 1:i + 30]) - x[tim]) / 2
             if x[ped] < .5: shut = x[t]
+            if 38 <= x[ped] < 66 and 2900 <= x[rpm] < 4700: x[rqt] += torque(RQ_NEW, x[rpm], x[ped]) - torque(RQ_OLD, x[rpm], x[ped])
             if x[ipw] == 0: cut = x[t]
             elif 0 < x[t] - cut < 1.2 and x[ffb] < 13.2: x[ffb] += .94; x[wb] += .9
     return R
@@ -40,7 +46,7 @@ def read(f, plant=False):
 
 def one(a):
     """One log: lists of raw readings for every line of the report."""
-    f, plant = a; R = read(f, plant); o = {k: [] for k in ('curve', 'mix', 'cam', 'zone', 'press', 'plate', 'after', 'hot', 'shift')}; o['zone'] = []; cut = None; shut = -99
+    f, plant = a; R = read(f, plant); o = {k: [] for k in ('curve', 'mix', 'cam', 'zone', 'press', 'plate', 'after', 'hot', 'shift', 'rq', 'mid')}; o['zone'] = []; cut = None; shut = -99
     for i in range(20, len(R) - 45):
         x = R[i]; l = x[maf] * 60 / max(x[rpm], 1); w = R[i - 12:i + 1]
         if x[ped] < .5: shut = x[t]
@@ -53,6 +59,8 @@ def one(a):
         if 3900 <= x[rpm] < 5300 and 1.4 <= l < 2.1: o['zone'].append((x[tim] - x[fb] - x[fl], x[rpm], l, x[iat], x[fb] - R[i - 1][fb] < -.9 or x[fl] - R[i - 1][fl] < -.9))
         if R[i - 1][ped] < .5 <= x[ped] and x[rpm] > 1800 and x[mph] > 8 and max(y[ped] for y in R[i:i + 15]) > 30 and min(y[ped] for y in R[i + 2:i + 30]) > 12: z = [y[tim] for y in R[i:i + 38]]; k = z.index(min(z[:20])); o['press'].append((max(z[k:]) - z[k] if k else 0, sum(R[j][fb] - R[j - 1][fb] < -.9 for j in range(i, i + 25))))
         if 42 <= x[ped] < 72 and 2400 <= x[rpm] < 3300 and max(y[ped] for y in w) - min(y[ped] for y in w) < 5: o['plate'].append(((int(x[ped] // 6), int(x[rpm] // 300)), x[plate]))
+        if 38 <= x[ped] < 66 and 2900 <= x[rpm] < 4700 and max(y[ped] for y in w) - min(y[ped] for y in w) < 3: a, b = torque(RQ_OLD, x[rpm], x[ped]), torque(RQ_NEW, x[rpm], x[ped]); o['rq'].append((x[rqt] - a, b - a))
+        if 3000 <= x[rpm] < 3800 and 2 <= l < 3.3: o['mid'].append(x[fb] - R[i - 1][fb] < -.9 or x[fl] - R[i - 1][fl] < -.9)
         if x[ipw] == 0: cut = x[t] if cut is None else cut
         elif cut is not None:
             if x[t] - cut > .3 and x[ect] > 165 and x[mph] > 8: o['after'].append((min(y[ffb] for y in R[i:i + 12]), md(y[wb] for y in R[i + 12:i + 18])))
@@ -85,6 +93,8 @@ def report(D, B, out=print):
     R = {k: md(x for kk, x in B['plate'] if kk == k) for k in {k for k, x in B['plate']} if sum(kk == k for kk, x in B['plate']) >= 15}; d = [x - R[k] for k, x in D['plate'] if k in R]; line(6, 'throttle plate at 42 to 72 % pedal, 2400 to 3300 rpm', len(d) > 40, f'{md(d) if d else 0:+.1f} points against before ({len(d)} rows), forecast +2 to +6', call(md(d), 0, 3) if d else '')
     a, b = ([x for x, w in z['after']] for z in (B, D)); w = [w for x, w in D['after'] if 10 < w < 19]; line(7, 'fuel after a fuel cut', len(b) > 7, f'richest FFB in the first 0.5 s {md(b) if b else 0:.2f}, {md(a):.2f} before, forecast 13.6; wideband after 0.5 s {md(w) if w else 0:.1f} (forecast 14.2 to 14.7), over 15.5: {sum(x > 15.5 for x in w)} of {len(w)}', call(md(b), md(a), 13.62) if b else '')
     h = D['hot']; line(8, 'radiator fans, standing warm', len(h) > 3000, f'coolant {md(h) if h else 0:.0f} F in the middle, {100 * sum(x >= 203 for x in h) / max(len(h), 1):.0f} % of the time at 203 or more (8 % before), highest {max(h or [0]):.0f}; forecast: hardly ever over 202', ('AS FORECAST' if sum(x >= 203 for x in h) < .01 * len(h) else 'as before') if h else '')
+    q = D['rq']; line(10, 'torque request at 38 to 66 % pedal, 2900 to 4700 rpm, is it the FOURTH file', len(q) > 40, f'logged RQTQ {md(u for u, v in q) if q else 0:+.1f} against the map of 20.19f ({len(q)} rows), forecast {md(v for u, v in q) if q else 0:+.1f}', call(sum(u for u, v in q), 0, sum(v for u, v in q)) if q else '')
+    out(f'     knock steps at 3000 to 3800 rpm, load 2.0 to 3.3: {sum(D["mid"])} in {len(D["mid"]) * .04:.0f} s; 20.19c to f 4 in 43 s. If it knocks there, put the 31 pedal cells back first (docs/tune-state.md)')
     out(f'9  knock after gear changes in the cam cells of item 968: {sum(D["shift"])} in {len(D["shift"])} rows; 20.18a to 20.19c 0.5, 20.19e and f 1.8, 20.18 15 per 1000 rows'); return r
 
 
@@ -94,8 +104,8 @@ def main(a):
     B = gather(ref)
     if a == ['--test']:
         mute = lambda *a: None; f = [f for f in ref if '19f' in f]; print('A. the real logs of 20.19f'); x = report(gather(f), B); x6 = report(B, B, mute)
-        print('B. the same rows with the edits written in'); y = report(gather(f, True), B); y6 = report(gather(ref, True), B, mute); print('C. all reference logs, lines 3 to 7: real', [x6[n] for n in (3, 4, 5, 6, 7)], 'with the edits', [y6[n] for n in (3, 4, 5, 6, 7)])
-        bad = [n for n in (1, 3, 4, 5, 6, 7) if x[n] not in ('as before', 'too few') or y[n] not in ('AS FORECAST', 'too few')] + [n for n in (3, 4, 5, 6, 7) if (x6[n], y6[n]) != ('as before', 'AS FORECAST')]; print('ALL PASS 2' if not bad else f'FAIL in lines {bad}'); return bool(bad)
+        print('B. the same rows with the edits written in'); y = report(gather(f, True), B); y6 = report(gather(ref, True), B, mute); print('C. all reference logs, lines 3 to 7 and 10: real', [x6[n] for n in (3, 4, 5, 6, 7, 10)], 'with the edits', [y6[n] for n in (3, 4, 5, 6, 7, 10)])
+        bad = [n for n in (1, 3, 4, 5, 6, 7, 10) if x[n] not in ('as before', 'too few') or y[n] not in ('AS FORECAST', 'too few')] + [n for n in (3, 4, 5, 6, 7, 10) if (x6[n], y6[n]) != ('as before', 'AS FORECAST')]; print('ALL PASS 2' if not bad else f'FAIL in lines {bad}'); return bool(bad)
     fs = [f for p in a for q in (p, *(os.path.join(os.path.dirname(L), p) for L in LOGS)) for f in (sorted(glob.glob(q + '/log[0-9]*.csv')) if os.path.isdir(q) else [q] if os.path.isfile(q) else [])]; fs = sorted({os.path.realpath(f) for f in fs})
     if not fs: print('no log found in', a); return 1
     print(f'{len(fs)} logs against {len(ref)} logs of 20.19e and 20.19f'); r = report(gather(fs), B); print('lines too thin to judge:', [n for n, v in r.items() if v == 'too few'] or 'none'); return 0

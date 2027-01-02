@@ -16544,14 +16544,14 @@ Trace: `disassembly/analysis/log_quality_trace.txt`. Checks: `scripts/trace/log_
 
 ---
 
-## 980. `scripts/check_19g.py` holds the first 20.19g log against its forecasts: which file is in the car, whether each of the seven edits shows, and whether mixture and knock answer as expected — **TOOL; CAR LOGS; ANSWERS plan row 780; NOT YET RUN ON A REAL 20.19g LOG; 2027-01-02; SECOND READER; EMULATION**
+## 980. `scripts/check_19g.py` holds the first 20.19g log against its forecasts: which file is in the car, whether each of the eight edits shows, and whether mixture and knock answer as expected — **TOOL; CAR LOGS; ANSWERS plan row 780; NOT YET RUN ON A REAL 20.19g LOG; 2027-01-02; SECOND READER; EMULATION**
 
 Trace: `disassembly/analysis/check_19g_trace.txt`. Checks: `scripts/check_19g.py` (`--test`: 2, all PASS).
 
 * **Use:** `python3 scripts/check_19g.py "logs/<folder>"`, about 15 seconds.
 * **Is it 20.19g:** airflow at the same sensor voltage is 2.3 % lower. Line 1 says so.
 * **Stop sign:** line 2 "LEANER than forecast" at 2.8 to 3.55 V, or two FLKC steps in the added timing zone.
-* **Three files carry the name 20.19g;** cam, airflow and timing are the same in all three.
+* **Four files carry the name 20.19g;** cam, airflow and timing are the same in all four. Only the last has the higher torque request at 37 to 64 % pedal (main, 2027-01-02): line 10 reads it from logged RQTQ, up to 10 over 20.19f.
 * **Tested** with the edits written into real rows. No real log of 20.19g exists yet.
 
 ---
