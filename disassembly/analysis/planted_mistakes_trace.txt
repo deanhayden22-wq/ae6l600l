@@ -1,0 +1,82 @@
+====================================================================================================================
+DO THE TWO CHECKS BEFORE A FLASH NOTICE A BAD EDIT?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 67 row 488, corrections item 684)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/emu_planted_mistakes.py (8 files with one mistake each; a list, no pass/fail checks)
+Builds on      : items 127, 518, 547, 644, 674
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 488): eight files with one planted mistake each: which of them do check_tune.py and compare_on_engine.py notice?
+
+SHORT ANSWER: all eight are noticed, but only with both. check_tune.py names seven and misses a dent in the throttle plate map. compare_on_engine.py shows that one and is silent on
+five others, because those edits do nothing at the points it runs or nothing at all.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The files are made in a temporary folder from 20.19e with the checksums put right. Nothing in rom/ was touched. The engine run used the 132 steady points, a pedal press and a full pull.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+    base timing +2 degrees, twin forgotten
+       check_tune: TRAP  twin        "Base Timing Primary Non-Cruise" raised in 25 cells above its "Reference" twin; the twin is the upper limit (127, 537); LOOK  fourmaps    25 cells were the same in the four base timing maps and are not any more; changed: Primary Cruise 0, Primary Non-Cruise 25, Referenc
+       on the engine: 0 of 132 steady points; pedal press and full pull the same
+
+    timing edit in the Cruise pair only
+       check_tune: LOOK  fourmaps    25 cells were the same in the four base timing maps and are not any more; changed: Primary Cruise 25, Primary Non-Cruise 0, Referenc
+       on the engine: 0 of 132 steady points; pedal press and full pull the same
+
+    injector scaling 5 % off
+       check_tune: TRAP  feed        boost target over what the injectors feed at 80 F air, colder is worse (519, 546), psi: 5600 rpm 18.0 against 17.6, 6000 rpm 17.0 ag; TRAP  injectors   Injector Flow Scaling changed by x1.050, but these did not move with it (518): Cranking Fuel Injector Pulse Width A (ECT), Cranking ; TRAP  deadtime    new injector flow, but the dead time table is unchanged (518)
+       on the engine: 126 of 132 steady points (pulse us +812.50 at 3000/2.6); press: pulse us +534.00; pull: pulse us +1026.00
+
+    a table of the torque self-test
+       check_tune: TRAP  unnamed     bytes changed that no definition names: 0xC631C..C6323; TRAP  selftest    questions of the torque self-test changed: P0606 and a fuel cut within a second (644). Put them back: records 0x0AB6C4
+       on the engine: 0 of 132 steady points; pedal press and full pull the same
+
+    boost target 6 % up at high request
+       check_tune: TRAP  feed        boost target over what the injectors feed at 80 F air, colder is worse (519, 546), psi: 5600 rpm 20.0 against 19.2, 6000 rpm 18.9 ag; LOOK  dutywith    Target Boost changed, duty tables not; boost follows mostly the duty (515, 530)
+       on the engine: 90 of 132 steady points (boost target mm +101.00 at 3400/0.5, duty +12.21 at 4200/2.6); press: boost target mm +93.09; pull: load +0.14, pulse us +853.75, duty +2.83, boost target mm +101.00
+
+    a dead tip-in table
+       check_tune: TRAP  dead        edited, but these do nothing in this tune (417, tables-without-effect.md): Throttle Tip-in Enrichment A
+       on the engine: 0 of 132 steady points; pedal press and full pull the same
+
+    a dent in the pedal map at 16.5 % pedal
+       check_tune: TRAP  sidrive     the three SI-DRIVE pedal maps differ; only Sport is used (120)
+       on the engine: 0 of 132 steady points; pedal press and full pull the same
+
+    a dent in the plate map at ratio 0.5
+       check_tune: nothing new
+       on the engine: 7 of 132 steady points (plate -3.39 at 5600/1.3); pedal press and full pull the same
+
+    noticed by neither: none
+
+    real	47m18.954s
+    user	0m7.188s
+    sys	0m0.234s
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: a timing edit without the twin moves nothing on the engine. That is right, the ECU takes the smaller map. Only check_tune.py says why.
+- OBSERVED: an edit in the Cruise pair alone moves nothing at the 132 points. INFERRED: the program is on the Non-Cruise maps at load 0.9 and up, where the edit lies (item 679).
+- OBSERVED: the dent in the pedal map at 16.5 % pedal moves nothing at the 132 points. They do not use that pedal. check_tune.py notices it only because the three pedal maps are no longer alike.
+- OBSERVED: the changed self-test table gives no fuel cut within the 1.2 s of this run. Item 644 has the cut for other changes of such tables. check_tune.py calls it a trap.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Eight mistakes, chosen by the one who wrote the tools. Another kind of mistake can still pass both.
+- A typing error of one cell in a map the engine run does not visit is the weak spot. Rows 492 and 498 follow from it.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

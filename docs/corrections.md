@@ -15882,3 +15882,23 @@ Trace: `disassembly/analysis/hot_restart_trace.txt`. Scripts: `scripts/trace/emu
 * **The smell of fuel after a fuel stop** is asked for by the program, from about 80 °C coolant. It is not the injectors or the airflow curve.
 * **To change it:** the number `0x0CC244` (0.30) or the coolant border `0x0CC234` (79 °C). Neither is in ECUFlash. Not proposed.
 * **Tables that act:** the crank tables, "Base Timing Idle A / B (Neutral)", the after-start tables and "Timing Compensation Imm. Cruise A (ECT)".
+
+---
+
+## 684. The two checks before a flash catch all eight planted mistakes, but only together — **ANSWERS plan row 488; TESTS items 547 and 674; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/planted_mistakes_trace.txt`. Script: `scripts/trace/emu_planted_mistakes.py`.
+
+| Mistake | `check_tune.py` | `compare_on_engine.py` |
+|---|---|---|
+| timing raised, twin forgotten | TRAP | silent (the edit does nothing) |
+| timing in the Cruise pair only | LOOK | silent |
+| injector scaling 5 % off | TRAP | 126 of 132 points |
+| a table of the torque self-test | TRAP | silent |
+| boost target 6 % up | TRAP | 90 points |
+| a dead tip-in table | TRAP | silent (does nothing) |
+| a dent in the pedal map at 16.5 % | TRAP, by luck | silent |
+| a dent in the plate map | **silent** | 7 points |
+
+* **Rule:** run both before a flash. Silence of one is not enough.
+* **Weak spot:** a wrong cell where the engine run does not go.
