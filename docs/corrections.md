@@ -21723,3 +21723,23 @@ Trace: `disassembly/analysis/cam_rise_low_rpm_trace.txt`. Script: `scripts/trace
 * **Half as fast in item 1780** was mostly slow changes of the target, not the cam.
 * **For a cam edit under 2000 rpm:** the cam follows it, up to 0.2 s later than higher up.
 * **Soon after a log starts** the cam can stand still for 1 to 4 s with the target well ahead, also warm (37 of 53 such stays; most likely its zero is not learned yet). Leave the first minute out.
+
+---
+
+## 1810. A cylinder that knocks at every firing of a pull gets one or two FBKC steps at the start and nothing at the top; in a log it looks like one single knock — **ANSWERS plan row 1930; EXTENDS items 1735 and 1790; 2027-01-02; SINGLE READER; EMULATION WITH A MADE-UP KNOCK SIGNAL**
+
+Trace: `disassembly/analysis/knock_in_a_pull_trace.txt`. Script: `scripts/trace/knock_in_a_pull.py` (4 checks, ALL PASS).
+
+| 2500 to 5500 rpm in 3 s, 5° needed | Out at 3100 to 4900 rpm | From 4900 |
+|---|---|---|
+| ECU told of every knock (control) | 5.5 to 6.2 | 5.4 to 6.0 |
+| One cylinder, every firing, from load 1.5 | 0.5 to 2.7 | 0 to 0.2 |
+| The same, already knocking under load 1 | 0 | 0 |
+| One cylinder, one firing in three | 2.1 to 4.7 | 1.6 to 3.1 |
+
+* **Nothing is learned** from knock at every firing. One firing in three leaves −2.0 in one cell.
+* **In a log:** one step of −1.4 low in a pull, then back to 0. That is also what one single knock looks like.
+* **To tell them apart:** KnkThr by KnkCyl (item 1773) or `scripts/loud_cylinder.py` on `loud-cylinder-check-2027-01-02`.
+* **No lever.** Making the detector less sensitive would make it worse.
+
+Not known: whether this engine ever knocks at every firing. Real knock usually skips firings, and that the ECU sees.

@@ -1,0 +1,51 @@
+====================================================================================================================
+KNOCK AT EVERY FIRING THROUGH A WHOLE PULL: ONE OR TWO STEPS AT THE START, 0 TO 2.7 DEGREES TAKEN OUT WHERE 5 ARE NEEDED, NOTHING AT THE TOP
+====================================================================================================================
+Date           : 2027-01-02 (batch 113, row 1930, corrections item 1810)
+Reference bin  : rom/AE5L600L 20g rev 20.19e.bin  (md5 8218227088515ae8565b136be6377e73)
+Method         : scripts/trace/knock_in_a_pull.py (4 checks, ALL PASS, about 3 minutes).  The whole program, 2500 to 5500 rpm in 3 s at load 2.0, twice.  Knock flag from the ROM's own detector (0x043782) on a made-up
+                 signal: a knocking firing is 4 times normal, and normal again once 5 degrees are out.
+Builds on      : items 1735 (detector alone), 1790 (the same at steady rpm), 473 (steps and way back)
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1930): how many degrees does the ECU take out in a pull in which one cylinder knocks at every firing?
+
+  KNOCK FROM LOAD 1.5 UP, EVERY FIRING OF ONE CYLINDER: one flag in the first pull, two in the second.  Degrees out from 3100 to 4900 rpm: 1.3, 0.9, 0.5 in the first, 2.7, 2.4, 2.0 in the second.
+  From 4900 rpm up 0.0 and 0.2.  Five are needed, so the cylinder knocks on to the top of both pulls.  All four cylinders: the same with one flag each.
+  NOTHING IS LEARNED from it: the learned table stays empty.
+  TOLD OF EVERY KNOCK (control): 5.4 to 6.2 degrees from 3100 rpm up.
+  ONE FIRING IN THREE: 1.6 to 4.7 degrees, and -2.0 is learned in one cell.
+  KNOCK THAT BEGINS UNDER LOAD 1 (from the first firing of the pull): no degree at all.  The flags come while load is still under 0.9, where the ECU does not answer knock; when load is there, the level has
+  already risen.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+  who, how loud, seconds, knock from which load on | first pull: degrees out by rpm from 2500, 3100, 3700, 4300, 4900 (flags / knocking firings) | second pull | learned cells
+     none                  x4 3 s, from load 1.5 | 0.0 (0/0), 0.0 (0/0), 0.0 (0/0), 0.0 (0/0), 0.0 (0/0) | 0.0 (0/0), 0.0 (0/0), 0.0 (0/0), 0.0 (0/0), 0.0 (0/0) | {}
+     told, one cylinder    x4 3 s, from load 1.5 | 1.1 (4/4), 5.5 (0/0), 5.5 (1/1), 6.2 (0/0), 5.4 (5/5) | 5.4 (1/1), 6.2 (0/0), 5.8 (0/0), 6.0 (0/0), 6.0 (0/0) | {32: -1.01}
+     one cylinder          x4 3 s, from load 1.5 | 0.4 (1/5), 1.3 (0/17), 0.9 (0/20), 0.5 (0/23), 0.0 (0/25) | 0.7 (2/5), 2.7 (0/17), 2.4 (0/20), 2.0 (0/23), 0.2 (0/26) | {}
+     one cylinder          x4 3 s, from load 0.0 | 0.0 (3/14), 0.0 (0/17), 0.0 (0/20), 0.0 (0/23), 0.0 (0/25) | 0.0 (3/13), 0.0 (0/17), 0.0 (0/20), 0.0 (0/23), 0.0 (0/26) | {}
+     all                   x4 3 s, from load 1.5 | 0.5 (1/21), 1.3 (0/68), 0.9 (0/79), 0.5 (0/92), 0.0 (0/103) | 0.5 (1/21), 1.3 (0/68), 0.9 (0/79), 0.5 (0/92), 0.0 (0/103) | {}
+     all                   x4 3 s, from load 0.0 | 0.0 (6/55), 0.0 (0/68), 0.0 (0/79), 0.0 (0/92), 0.0 (0/103) | 0.0 (7/55), 0.0 (0/68), 0.0 (0/79), 0.0 (0/92), 0.0 (0/103) | {}
+     one cylinder, 1 in 3  x4 3 s, from load 1.5 | 0.0 (0/0), 2.5 (2/5), 2.5 (0/4), 2.1 (0/4), 1.6 (2/7) | 1.0 (0/0), 2.2 (1/6), 3.3 (1/5), 4.7 (1/5), 3.1 (1/13) | {32: -2.02}
+  P1 PASS told of every knock, degrees out from 3100 rpm up, each pull: 5.7, 6.0
+  P2 PASS one cylinder 0.7, 1.8, 0.0, 0.0; all 0.7, 0.7, 0.0, 0.0 (pull 1, 2; order as above); begun under load 1: 0.0 at most
+  P3 PASS one firing in three of one cylinder 2.2, 3.3
+  P4 PASS no knock 0.0, 0.0
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+  * One FBKC step of -1.4 low in a pull and then a rise back to 0 is what this looks like in a log.  It looks the same as one single knock that is over.
+  * To tell them apart: KnkThr by KnkCyl (items 1773 and 1790), or the script of the line loud-cylinder-check (scripts/loud_cylinder.py).
+  * Nothing in the tune changes this: the level follows at a fixed rate per firing (item 148).  A less sensitive detector would make it worse (item 615).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+  * Made-up signal: the same loudness at every firing, going down evenly with timing.  Real knock usually comes at some of the firings; then the ECU sees it (last line above).
+  * One loudness, one pull length by default; `all` adds 8 times normal and a 7 s pull and was not run for this page.
+  * The knocking cylinder differs from the others in the detector only; the timing answer is for all four.
