@@ -1,0 +1,142 @@
+====================================================================================================================
+DO TWO EDITS ADD UP?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 66 row 480, corrections item 676)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/emu_do_edits_add_up.py (13 tables, 4 step sizes up and down, all 78 pairs; a list, no pass/fail checks)
+Builds on      : items 127, 662, 669
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 480): the pages give one tenth on one table. Can that be scaled, and can two edits be added?
+
+SHORT ANSWER: mostly yes. Timing, load, injector, cam and boost target tables follow in step, and 113 of 132 pairs that move the same output add up within 15 %.
+What breaks it is a limit: full throttle, the torque cap, the duty cap, the cam rest position, a switch to open loop.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Three situations of item 662: 4400 rpm at load 2.4 hot, 3000 rpm at load 0.6 ("cruise"), and a pedal press. Steps are a share of the table's LARGEST value,
+added to every cell. Every trial starts from the same moment of the run.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    hot: effect of 2.5, 5, 10, 20 % up | down
+       base timing (both)     timing           +1.41 +2.46 +5.27 +10.55 | -1.41 -2.46 -5.27 -10.55 
+       coolant timing B       timing           +1.41 +2.81 +5.27 +10.55 | -1.41 -2.81 -5.27 -10.55 
+       intake air timing A    timing           +1.05 +2.11 +4.57 +9.14 | -1.05 -2.11 -4.57 -9.14 
+       knock advance          timing           +0.35 +0.35 +0.70 +1.41 | -0.35 -0.35 -0.70 -1.41 
+       open loop map          mixture factor   +0.01 +0.02 +0.03 +0.07 | -0.01 -0.02 -0.03 -0.07 NOT IN STEP
+       open loop map          pulse us         +87.75 +175.50 +351.25 +790.50 | -88.00 -175.75 -351.50 -790.75 
+       open loop coolant      mixture factor   +0.01 +0.01 +0.03 +0.05 | -0.01 -0.01 -0.03 -0.05 
+       open loop coolant      pulse us         +76.25 +152.50 +305.25 +610.50 | -76.50 -152.75 -305.50 -610.75 
+       load compensation      load             +0.04 +0.06 +0.14 +0.27 | -0.04 -0.06 -0.14 -0.27 
+       load compensation      timing           -0.17 -0.29 -0.63 -1.31 | +0.17 +0.29 +0.63 +1.22 
+       load compensation      mixture factor   +0.00 +0.00 +0.01 +0.02 | -0.00 -0.00 -0.01 -0.01 
+       load compensation      pulse us         +240.00 +420.50 +903.50 +1866.50 | -239.50 -418.75 -895.00 -1722.25 
+       injector scaling       pulse us         +357.25 +714.75 +1429.75 +2859.50 | -357.50 -715.00 -1430.00 -2859.75 
+       boost target           duty             +1.39 +1.39 +1.39 +1.39 | -2.73 -7.10 -17.08 -8.61 NOT IN STEP
+       boost target           boost target mm  +42.00 +85.00 +169.00 +338.00 | -42.00 -85.00 -169.00 -338.00 
+       initial duty           duty             +1.39 +1.39 +1.39 +1.39 | -2.00 -4.00 -8.00 -16.00 
+       cam map                cam target       +0.75 +1.50 +3.00 +6.00 | -0.75 -1.50 -3.00 -6.00 
+       pedal map              plate            +0.00 +0.00 +0.00 +0.00 | +0.00 +0.00 +0.00 -49.80 NOT IN STEP
+       pedal map              torque request   +0.00 +0.00 +0.00 +0.00 | +0.00 +0.00 -16.08 -54.36 NOT IN STEP
+       pedal map              boost target mm  +0.00 +0.00 +0.00 +0.00 | +0.00 +0.00 +0.00 -22.45 NOT IN STEP
+       plate map              plate            +0.00 +0.00 +0.00 +0.00 | +0.00 +0.00 +0.00 -7.72 NOT IN STEP
+    cruise: effect of 2.5, 5, 10, 20 % up | down
+       base timing (both)     timing           +1.41 +2.46 +5.27 +10.55 | -1.41 -2.46 -5.27 -10.55 
+       coolant timing B       timing           +1.41 +2.81 +5.27 +10.55 | -1.41 -2.81 -5.27 -10.55 
+       intake air timing A    timing           +1.05 +2.10 +4.54 +9.08 | -1.05 -2.10 -4.54 -9.08 
+       knock advance          timing           +0.35 +0.35 +0.70 +1.41 | +0.00 +0.00 +0.00 +0.00 
+       open loop map          mixture factor   +0.00 +0.00 +0.00 +0.06 | +0.00 +0.00 +0.00 +0.00 NOT IN STEP
+       open loop map          pulse us         +0.00 +0.00 +0.00 +179.00 | +0.00 +0.00 +0.00 +0.00 NOT IN STEP
+       load compensation      load             +0.01 +0.02 +0.04 +0.07 | -0.01 -0.02 -0.04 -0.07 
+       load compensation      timing           -0.17 -0.28 -0.60 -1.19 | +0.22 +0.39 +0.84 +1.63 
+       load compensation      pulse us         +51.25 +88.75 +189.00 +364.50 | -53.25 -93.00 -199.00 -383.00 
+       load compensation      cam target       +0.02 +0.02 +0.02 +0.02 | -0.14 -0.25 -0.53 -1.02 
+       injector scaling       pulse us         +81.00 +161.00 +321.25 +642.50 | -84.75 -169.25 -337.25 -669.00 
+       boost target           duty             +0.00 +0.00 +0.00 +0.00 | +0.00 +0.00 +0.00 -7.77 NOT IN STEP
+       boost target           boost target mm  +42.00 +85.00 +169.00 +338.00 | -42.00 -85.00 -169.00 -338.00 
+       initial duty           duty             +0.00 +0.00 +0.00 +0.00 | +0.00 +0.00 -0.45 -8.45 NOT IN STEP
+       cam map                cam target       +0.75 +1.50 +3.00 +6.00 | -0.75 -1.50 -3.00 -6.00 
+       pedal map              mixture factor   +0.00 +0.10 +0.10 +0.10 | +0.00 +0.00 +0.00 +0.00 NOT IN STEP
+       pedal map              pulse us         +0.00 +302.25 +302.25 +302.25 | +0.00 +0.00 +0.00 +0.00 NOT IN STEP
+       pedal map              plate            +5.36 +47.86 +47.86 +47.86 | -4.29 -8.08 -12.76 -16.34 NOT IN STEP
+       pedal map              torque request   +9.57 +19.14 +38.28 +39.00 | -9.57 -19.14 -38.28 -76.56 NOT IN STEP
+       pedal map              duty             +0.01 +0.02 +0.86 +0.88 | -0.01 +0.08 -7.61 -5.98 NOT IN STEP
+       pedal map              boost target mm  +12.44 +24.88 +61.36 +63.20 | -12.44 -87.99 -247.10 -512.14 NOT IN STEP
+       plate map              plate            +2.15 +4.30 +8.60 +17.20 | -2.15 -4.30 -8.60 -17.20 
+    press: effect of 2.5, 5, 10, 20 % up | down
+       base timing (both)     timing           +0.05 +0.09 +0.18 +4.95 | -0.05 -0.09 -0.18 -0.37 NOT IN STEP
+       coolant timing B       timing           +1.41 +2.81 +5.27 +10.55 | -1.41 -2.01 -2.01 -2.01 NOT IN STEP
+       intake air timing A    timing           +0.40 +1.20 +3.61 +8.09 | -0.26 -0.52 -0.60 -0.60 NOT IN STEP
+       open loop map          mixture factor   +0.00 +0.00 +0.00 +0.04 | +0.00 +0.00 +0.00 +0.00 NOT IN STEP
+       open loop map          pulse us         +23.00 +46.25 +115.25 +606.50 | -23.00 -61.25 -179.25 -474.25 NOT IN STEP
+       open loop coolant      pulse us         +0.00 +0.00 +0.00 +0.00 | +0.00 -7.25 -71.25 -199.00 
+       load compensation      load             +0.02 +0.03 +0.07 +0.14 | -0.02 -0.03 -0.07 -0.14 
+       load compensation      pulse us         +134.25 +235.00 +504.25 +1080.25 | -134.00 -257.25 -525.00 -993.75 
+       load compensation      cam target       +0.64 +1.13 +2.42 +4.67 | -0.64 -1.13 -1.20 -1.20 NOT IN STEP
+       injector scaling       pulse us         +264.00 +534.00 +1150.25 +2294.50 | -264.00 -528.00 -1055.75 -2012.75 
+       boost target           duty             +0.00 +0.00 +0.00 +0.00 | +0.00 +0.00 -5.00 -5.00 NOT IN STEP
+       boost target           boost target mm  +42.00 +85.00 +169.00 +338.00 | -42.00 -85.00 -169.00 -338.00 
+       initial duty           duty             +0.00 +0.00 +0.00 +0.00 | +0.00 +0.00 +0.00 -5.69 NOT IN STEP
+       cam map                cam target       +0.70 +1.39 +2.78 +5.57 | -0.70 -1.39 -1.63 -2.01 NOT IN STEP
+       pedal map              load             +0.05 +0.18 +0.18 +0.18 | -0.02 -0.05 -0.09 -0.12 NOT IN STEP
+       pedal map              timing           +0.16 +0.16 +0.16 +0.16 | +0.06 -0.36 -1.90 +0.55 NOT IN STEP
+       pedal map              mixture factor   +0.00 +0.01 +0.01 +0.01 | -0.00 -0.00 -0.00 -0.00 
+       pedal map              pulse us         +361.25 +1670.50 +1681.25 +1681.25 | -196.75 -367.75 -681.25 -962.00 NOT IN STEP
+       pedal map              plate            +8.78 +45.74 +45.74 +45.74 | -4.25 -8.32 -14.30 -18.30 NOT IN STEP
+       pedal map              torque request   +9.57 +19.14 +38.28 +76.56 | -9.57 -19.14 -38.28 -76.56 
+       pedal map              duty             +0.00 +0.00 +0.00 +0.00 | +0.00 +0.00 -5.00 -5.00 NOT IN STEP
+       pedal map              boost target mm  +20.64 +41.28 +113.49 +136.25 | -20.64 -66.73 -279.51 -535.34 NOT IN STEP
+       pedal map              cam target       +1.60 +5.95 +6.00 +6.00 | -0.80 -1.20 -1.20 -1.20 NOT IN STEP
+       plate map              load             +0.01 +0.01 +0.03 +0.05 | -0.01 -0.01 -0.03 -0.06 
+       plate map              pulse us         +53.00 +106.25 +212.50 +398.50 | -53.00 -106.00 -211.75 -467.75 
+       plate map              plate            +1.98 +3.96 +7.91 +15.83 | -1.82 -3.04 -4.06 -5.56 NOT IN STEP
+       plate map              cam target       +0.23 +0.45 +0.91 +1.71 | -0.23 -0.45 -0.91 -1.20 NOT IN STEP
+    pairs where both move the same output: 132, of them not the sum (more than 15 % off): 19
+        hot knock advance load compensation +10 % timing alone 0.7 -0.63 together 0.65
+        hot knock advance load compensation -10 % timing alone -0.7 0.63 together -0.65
+        cruise base timing (both) load compensation -10 % timing alone -5.27 0.84 together -5.22
+        cruise intake air timing A load compensation -10 % timing alone -4.54 0.84 together -4.49
+        cruise knock advance load compensation +10 % timing alone 0.7 -0.6 together 0.65
+        cruise initial duty pedal map -10 % duty alone -0.45 -7.61 together -15.61
+        cruise pedal map plate map +10 % plate alone 47.86 8.6 together 47.86
+        press base timing (both) intake air timing A +10 % timing alone 0.18 3.61 together 4.63
+        press coolant timing B intake air timing A -10 % timing alone -2.01 -0.6 together -2.01
+        press coolant timing B pedal map -10 % timing alone -2.01 -1.9 together -1.9
+        press intake air timing A pedal map -10 % timing alone -0.6 -1.9 together -1.9
+        press load compensation cam map -10 % cam target alone -1.2 -1.63 together -1.63
+        press load compensation pedal map -10 % cam target alone -1.2 -1.2 together -1.2
+        press load compensation plate map -10 % cam target alone -1.2 -0.91 together -1.2
+        press boost target pedal map -10 % duty alone -5.0 -5.0 together -5.0
+        press cam map pedal map -10 % cam target alone -1.63 -1.2 together -1.58
+        press cam map plate map -10 % cam target alone -1.63 -0.91 together -1.63
+        press pedal map plate map -10 % pulse us alone -681.25 -211.75 together -1114.5
+        press pedal map plate map -10 % cam target alone -1.2 -0.91 together -1.2
+    not in step with the size of the edit: 34 [('hot', 'open loop map', 'mixture factor'), ('hot', 'boost target', 'duty'), ('hot', 'pedal map', 'plate'), ('hot', 'pedal map', 'torque request'), ('hot', 'pedal map', 'boost target mm'), ('hot', 'plate map', 'plate'), ('cruise', 'open loop map', 'mixture factor'), ('cruise', 'open loop map', 'pulse us'), ('cruise', 'boost target', 'duty'), ('cruise', 'initial duty', 'duty'), ('cruise', 'pedal map', 'mixture factor'), ('cruise', 'pedal map', 'pulse us'), ('cruise', 'pedal map', 'plate'), ('cruise', 'pedal map', 'torque request'), ('cruise', 'pedal map', 'duty'), ('cruise', 'pedal map', 'boost target mm'), ('press', 'base timing (both)', 'timing'), ('press', 'coolant timing B', 'timing'), ('press', 'intake air timing A', 'timing'), ('press', 'open loop map', 'mixture factor'), ('press', 'open loop map', 'pulse us'), ('press', 'load compensation', 'cam target'), ('press', 'boost target', 'duty'), ('press', 'initial duty', 'duty'), ('press', 'cam map', 'cam target'), ('press', 'pedal map', 'load'), ('press', 'pedal map', 'timing'), ('press', 'pedal map', 'pulse us'), ('press', 'pedal map', 'plate'), ('press', 'pedal map', 'duty'), ('press', 'pedal map', 'boost target mm'), ('press', 'pedal map', 'cam target'), ('press', 'plate map', 'plate'), ('press', 'plate map', 'cam target')]
+    480 87.55s
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, in step in the two steady situations: base timing (both maps together), coolant and intake air timing, load compensation, injector scaling, boost target, cam map.
+- OBSERVED, not in step: pedal map, plate map near full throttle, duty near its cap, open loop map while closed loop is running.
+- OBSERVED: the pedal map at 3000 rpm: 2.5 % more gives 5 points more plate, 5 % more gives 48 points.
+- OBSERVED in 20.19e, the reason: "Target Throttle Plate Position" goes from about 54 to 102 between ratio 0.99 and 1.0. Reaching the torque cap opens the plate fully.
+- OBSERVED: load compensation moves timing the other way from the timing maps, because more load reads a lower timing cell. Small differences in the list come from that.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- "Cruise" here asks for torque 311 with boost duty 79 %. It is a steady 3000 rpm with a good deal of pedal, not light cruise.
+- Engine speed and true air do not answer the edits.
+- Pairs only. Three edits at once were not tried.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

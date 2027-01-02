@@ -15773,3 +15773,14 @@ Trace: `disassembly/analysis/tables_rare_states_trace.txt`. Script: `scripts/tra
 * **Clutch lift:** four "Map Switching" numbers are its conditions, not map switching.
 * **Revved standing:** with "Base Timing Idle Minimum Vehicle Speed Enable" at 0 timing is 8° higher.
 * **Still nothing is not dead.** `docs/tables-without-effect.md` is the list of those.
+
+---
+
+## 676. Two edits add up unless a limit is near; the largest jump is the throttle plate at the torque cap — **ANSWERS plan row 480; FOLLOWS items 662 and 669; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/do_edits_add_up_trace.txt`. Script: `scripts/trace/emu_do_edits_add_up.py`.
+
+* **In step:** timing, load, injector, cam and boost target tables. Half the edit gives half the effect.
+* **Pairs:** 113 of 132 add up within 15 %. The other 19 sit at a limit or are small differences.
+* **The jump to know:** "Target Throttle Plate Position" goes from about 54 to 102 between torque ratio 0.99 and 1.0. At 3000 rpm 2.5 % more in the pedal map gives 5 points more plate, 5 % more gives 48.
+* **So** the numbers of `docs/what-each-table-moves.md` can be scaled and added for small edits. For the pedal and plate maps run `scripts/compare_on_engine.py` on the file instead.
