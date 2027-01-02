@@ -15706,3 +15706,15 @@ Trace: `disassembly/analysis/second_read_engine_load_trace.txt`. Checks: `script
 * **Seen on the car:** in quick rises the logs fit with this lag (middle error 0.06) and not without it (0.37).
 * **In a quick tip-in** the air is at load 1.2 to 1.4 while the maps are still read at 0.65 to 0.75, for 0.1 to 0.3 s.
 * **Tool:** `scripts/ecu_load.py` has both parts; use it for quick events.
+
+---
+
+## 910. The last 1 to 2 points of the throttle plate are learned idle air plus the air conditioning: 99.7 % of steady rows fit with one air value per log; the learned part dropped from about 2.0 to 0.3 with the 20.19e flash — **CAR LOGS; ANSWERS plan row 710; CLOSES the open part of the Throttle row in the channel index; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_plate_target_trace.txt`. Checks: `scripts/trace/second_read_plate_target.py` (5, all PASS).
+
+* **What was missing:** learned idle air (`[345C]`, `[8A14]`) and load air (`[8A50]`) are added to the air floor while driving too. One air value per log brings steady rows within one point from 49 % to 99.7 %.
+* **Air conditioning:** ten August logs switch between two levels about 1.15 air units apart, which is 0.8 point of plate. No log from November on does.
+* **Learned part:** about 2.0 in August, 1.5 on 11-20, 0 to 0.9 after the 20.19e flash on 11-24. No floor table differs between the two revisions, so the flash most likely cleared it.
+* **For comparing revisions:** after a flash the plate sits about 1.5 points lower at the same light pedal until idle air is learned again.
+* **Proof in a log:** f32 `0xFFFF345C` and `0xFFFF8A50`.
