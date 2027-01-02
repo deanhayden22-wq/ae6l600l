@@ -123501,12 +123501,12 @@
   {
    "address": "0xFFFF315C",
    "kind": "ram",
-   "name": "kept_3158_bytes_clear_work_315C",
-   "comment": "u16: worked out in the writer. Written by 0x02EE78, 0x02EF26, 0x02F57E and 1 more; used by 0x02F57E. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "kept_3158_bytes_clear_work_315C"
+   "name": "kept_ran_or_long_crank",
+   "comment": "u8 pair: Kept: 1 = the engine was over 800 rpm, or cranked 500 passes, since the marks were cleared. With [315A] it makes the restart mark [3158]. Written by 0x02EE78, 0x02EF26, 0x02F57E and 1 more. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "kept_ran_or_long_crank"
   },
   {
    "address": "0xFFFF315E",
@@ -124611,152 +124611,152 @@
   {
    "address": "0xFFFF7237",
    "kind": "ram",
-   "name": "vin_write_dispatch_work_7237",
-   "comment": "u8: worked out in the writer. Written by 0x02E36C, 0x02E45C, 0x02E67C; used by 0x02E36C, 0x02E45C, 0x02E67C. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_write_dispatch_work_7237"
+   "name": "vin_write_word_address",
+   "comment": "u8: Word address in the chip, 24 to 50. Written by 0x02E36C, 0x02E45C, 0x02E67C. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "vin_write_word_address"
   },
   {
    "address": "0xFFFF7238",
    "kind": "ram",
-   "name": "vin_write_dispatch_work_7238",
-   "comment": "u8: worked out in the writer. Written by 0x02E36C, 0x02E45C, 0x02E67C; used by 0x02E36C, 0x02E45C, 0x02E67C. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_write_dispatch_work_7238"
+   "name": "vin_write_running",
+   "comment": "u8: 255 = the write has begun, 0 = not. Written by 0x02E36C, 0x02E45C, 0x02E67C. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "vin_write_running"
   },
   {
    "address": "0xFFFF7239",
    "kind": "ram",
-   "name": "vin_write_dispatch_work_7239",
-   "comment": "u8: worked out in the writer. Written by 0x02E36C, 0x02E45C, 0x02E67C; used by 0x02E36C, 0x02E45C, 0x02E67C. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_write_dispatch_work_7239"
+   "name": "vin_write_busy_passes",
+   "comment": "u8: Passes the chip was still busy; 254 ends the write. Written by 0x02E36C, 0x02E45C, 0x02E67C. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "vin_write_busy_passes"
   },
   {
    "address": "0xFFFF723A",
    "kind": "ram",
-   "name": "vin_write_dispatch_work_723A",
-   "comment": "u8: worked out in the writer. Written by 0x02E36C, 0x02E45C, 0x02E67C; used by 0x02E36C, 0x02E45C, 0x02E67C. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_write_dispatch_work_723A"
+   "name": "vin_write_copy",
+   "comment": "u8: Which of the three copies is being written, 0 to 2. Written by 0x02E36C, 0x02E45C, 0x02E67C. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "vin_write_copy"
   },
   {
    "address": "0xFFFF723B",
    "kind": "ram",
-   "name": "vin_write_dispatch_work_723B",
-   "comment": "u8: worked out in the writer. Written by 0x02E36C, 0x02E45C, 0x02E67C; used by 0x02E36C, 0x02E45C, 0x02E67C. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_write_dispatch_work_723B"
+   "name": "vin_write_byte",
+   "comment": "u8: Byte place in that copy, 0 to 16. Written by 0x02E36C, 0x02E45C, 0x02E67C. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "vin_write_byte"
   },
   {
    "address": "0xFFFF723C",
    "kind": "ram",
-   "name": "vin_write_dispatch_work_723C",
-   "comment": "u8: worked out in the writer. Written by 0x02E36C, 0x02E45C; used by 0x02E36C, 0x02E45C. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_write_dispatch_work_723C"
+   "name": "vin_write_new_passes",
+   "comment": "u8: Passes of the write of a new VIN. Written by 0x02E36C, 0x02E45C. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "vin_write_new_passes"
   },
   {
    "address": "0xFFFF723D",
    "kind": "ram",
-   "name": "vin_write_dispatch_work_723D",
-   "comment": "u8: worked out in the writer. Written by 0x02E36C, 0x02E67C; used by 0x02E36C, 0x02E67C. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_write_dispatch_work_723D"
+   "name": "vin_write_repair_passes",
+   "comment": "u8: Passes of the repair of a damaged copy. Written by 0x02E36C, 0x02E67C. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "vin_write_repair_passes"
   },
   {
    "address": "0xFFFF723E",
    "kind": "ram",
-   "name": "vin_copies_load_work_723E",
-   "comment": "u8: worked out in the writer. Written by 0x02E050, 0x02E1A2, 0x02E36C and 1 more; used by 0x02E36C. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_copies_load_work_723E"
+   "name": "vin_copy_repair_needed",
+   "comment": "u8: 55 (hex) = one of the three copies differed at key-on and will be rewritten. Written by 0x02E050, 0x02E1A2, 0x02E36C and 1 more. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "vin_copy_repair_needed"
   },
   {
    "address": "0xFFFF7240",
    "kind": "ram",
-   "name": "vin_write_dispatch_work_7240",
-   "comment": "u16: worked out in the writer. Written by 0x02E36C, 0x02E45C, 0x02E67C; used by 0x02E36C, 0x02E45C, 0x02E67C. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_write_dispatch_work_7240"
+   "name": "vin_write_word",
+   "comment": "u16: The two bytes being written. Written by 0x02E36C, 0x02E45C, 0x02E67C. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "vin_write_word"
   },
   {
    "address": "0xFFFF724C",
    "kind": "ram",
-   "name": "eeprom_cam_angles_pack_work_724C",
-   "comment": "u16: worked out in the writer. Written by 0x02EA98; no reader with a known address. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "eeprom_cam_angles_pack_work_724C"
+   "name": "cam_save_zero_4",
+   "comment": "u16: Cam angles for the memory chip: always 0. Written by 0x02EA98. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "cam_save_zero_4"
   },
   {
    "address": "0xFFFF724E",
    "kind": "ram",
-   "name": "eeprom_cam_angles_pack_work_724E",
-   "comment": "u16: worked out in the writer. Written by 0x02EA98; no reader with a known address. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "eeprom_cam_angles_pack_work_724E"
+   "name": "cam_save_learned",
+   "comment": "u16: Cam angles for the memory chip: learned mark [24F0] in the high byte. Written by 0x02EA98. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "cam_save_learned"
   },
   {
    "address": "0xFFFF7250",
    "kind": "ram",
-   "name": "eeprom_cam_angles_pack_work_7250",
-   "comment": "u16: worked out in the writer. Written by 0x02EA98; no reader with a known address. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "eeprom_cam_angles_pack_work_7250"
+   "name": "cam_save_check",
+   "comment": "u16: Cam angles for the memory chip: check word, AA55 less the sum of the other five. Written by 0x02EA98. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "cam_save_check"
   },
   {
    "address": "0xFFFF7252",
    "kind": "ram",
-   "name": "eeprom_writeback_pass_work_7252",
-   "comment": "u16: worked out in the writer. Written by 0x02EB02; used by 0x02EB02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "eeprom_writeback_pass_work_7252"
+   "name": "cam_save_address",
+   "comment": "u16: Word address in the chip, 483 to 488. Written by 0x02EB02. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "cam_save_address"
   },
   {
    "address": "0xFFFF7254",
    "kind": "ram",
-   "name": "eeprom_writeback_pass_work_7254",
-   "comment": "u16: worked out in the writer. Written by 0x02EB02; used by 0x02EB02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "eeprom_writeback_pass_work_7254"
+   "name": "cam_save_word",
+   "comment": "u16: The word being written. Written by 0x02EB02. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "cam_save_word"
   },
   {
    "address": "0xFFFF7256",
    "kind": "ram",
-   "name": "eeprom_writeback_pass_work_7256",
-   "comment": "u16: worked out in the writer. Written by 0x02EB02; used by 0x02EB02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "eeprom_writeback_pass_work_7256"
+   "name": "cam_save_read_back",
+   "comment": "u16: The word read back to check it. Written by 0x02EB02. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "cam_save_read_back"
   },
   {
    "address": "0xFFFF72D9",
@@ -124771,142 +124771,142 @@
   {
    "address": "0xFFFF7864",
    "kind": "ram",
-   "name": "cl_target_reset_engine_stopped_work_7864",
-   "comment": "u8: worked out in the writer. Written by 0x0332A2; no reader with a known address. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cl_target_reset_engine_stopped_work_7864"
+   "name": "zero_at_stop_7864",
+   "comment": "u8: 0 with the engine stopped. No reader found. Written by 0x0332A2. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "zero_at_stop_7864"
   },
   {
    "address": "0xFFFF786F",
    "kind": "ram",
-   "name": "write_77F4_always_0_work_786F",
-   "comment": "u8: worked out in the writer. Written by 0x033DBE; used by 0x033DBE. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "write_77F4_always_0_work_786F"
+   "name": "crank_request_last_786F",
+   "comment": "u8: Last value of [65C2]. Written by 0x033DBE. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "crank_request_last_786F"
   },
   {
    "address": "0xFFFF7A6C",
    "kind": "ram",
-   "name": "vapour_fuel_chain_work_7A6C",
-   "comment": "u8: worked out in the writer. Written by 0x037186; no reader with a known address. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vapour_fuel_chain_work_7A6C"
+   "name": "always_zero_7A6C",
+   "comment": "u8: 0 on every pass. Written by 0x037186. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "always_zero_7A6C"
   },
   {
    "address": "0xFFFF7ACC",
    "kind": "ram",
-   "name": "s4_factor_7ABC_work_7ACC",
-   "comment": "32 bit: worked out in the writer. Written by 0x037D74; used by 0x037D74. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "s4_factor_7ABC_work_7ACC"
+   "name": "fuel_factor_table_input",
+   "comment": "f32: Copy of [7320] for table 0x0AD71C. Written by 0x037D74. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "fuel_factor_table_input"
   },
   {
    "address": "0xFFFF7B28",
    "kind": "ram",
-   "name": "at_0382C2_work_7B28",
-   "comment": "32 bit: worked out in the writer. Written by 0x038178, 0x0382C2; used by 0x038178, 0x0382C2. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "at_0382C2_work_7B28"
+   "name": "idle_part_speed_change_4",
+   "comment": "f32: A quarter of the speed change over four windows. 0: this part is never on. Written by 0x038178, 0x0382C2. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "idle_part_speed_change_4"
   },
   {
    "address": "0xFFFF7B2C",
    "kind": "ram",
-   "name": "at_0382C2_work_7B2C",
-   "comment": "32 bit: worked out in the writer. Written by 0x038178, 0x0382C2; used by 0x038178, 0x0382C2. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "at_0382C2_work_7B2C"
+   "name": "idle_part_speed_change_1",
+   "comment": "f32: Speed change over one window. 0: this part is never on. Written by 0x038178, 0x0382C2. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "idle_part_speed_change_1"
   },
   {
    "address": "0xFFFF7B30",
    "kind": "ram",
-   "name": "at_0382C2_work_7B30",
-   "comment": "32 bit: worked out in the writer. Written by 0x038178, 0x0382C2; used by 0x038178, 0x0382C2. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "at_0382C2_work_7B30"
+   "name": "idle_part_speed_change_diff",
+   "comment": "f32: [7B28] less [7B2C]. 0: this part is never on. Written by 0x038178, 0x0382C2. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "idle_part_speed_change_diff"
   },
   {
    "address": "0xFFFF7BA4",
    "kind": "ram",
-   "name": "at_03952C_work_7BA4",
-   "comment": "32 bit: worked out in the writer. Written by 0x039524, 0x03952C; no reader with a known address. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "at_03952C_work_7BA4"
+   "name": "rich_target_part_copy",
+   "comment": "f32: Copy of [7BA8]. Written by 0x039524, 0x03952C. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "rich_target_part_copy"
   },
   {
    "address": "0xFFFF7C00",
    "kind": "ram",
-   "name": "cl_limit_flags_off_work_7C00",
-   "comment": "u16: worked out in the writer. Written by 0x039E6E; used by 0x039E6E. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cl_limit_flags_off_work_7C00"
+   "name": "air_pump_fuel_passes_needed",
+   "comment": "u16: Passes after the start before the limit may count, by coolant. Written by 0x039E6E. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "air_pump_fuel_passes_needed"
   },
   {
    "address": "0xFFFF7C24",
    "kind": "ram",
-   "name": "high_load_flag_7C20_work_7C24",
-   "comment": "u16: worked out in the writer. Written by 0x03A4FE; used by 0x03A4FE. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "high_load_flag_7C20_work_7C24"
+   "name": "window_7C20_passes_out",
+   "comment": "u16: Passes outside that window. Written by 0x03A4FE. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "window_7C20_passes_out"
   },
   {
    "address": "0xFFFF7CD9",
    "kind": "ram",
-   "name": "cut_parked_rev_limit_7CD5_work_7CD9",
-   "comment": "u8: worked out in the writer. Written by 0x03B8E6; used by 0x03B8E6. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cut_parked_rev_limit_7CD5_work_7CD9"
+   "name": "parked_rev_over_4000",
+   "comment": "u8: 1 = 4000 rpm or more, 0 under 3500. Written by 0x03B8E6. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "parked_rev_over_4000"
   },
   {
    "address": "0xFFFF7CDA",
    "kind": "ram",
-   "name": "cut_parked_rev_limit_7CD5_work_7CDA",
-   "comment": "u8: worked out in the writer. Written by 0x03B8E6; used by 0x03B8E6. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cut_parked_rev_limit_7CD5_work_7CDA"
+   "name": "parked_rev_over_2600_a",
+   "comment": "u8: 1 = 2600 rpm or more, 0 under 1900. Written by 0x03B8E6. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "parked_rev_over_2600_a"
   },
   {
    "address": "0xFFFF7CDB",
    "kind": "ram",
-   "name": "cut_parked_rev_limit_7CD5_work_7CDB",
-   "comment": "u8: worked out in the writer. Written by 0x03B8E6; used by 0x03B8E6. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cut_parked_rev_limit_7CD5_work_7CDB"
+   "name": "parked_rev_over_2600_b",
+   "comment": "u8: 1 = 2600 rpm or more, 0 under 1900. Same numbers as [7CDA]. Written by 0x03B8E6. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "parked_rev_over_2600_b"
   },
   {
    "address": "0xFFFF7CDC",
    "kind": "ram",
-   "name": "cut_parked_rev_limit_7CD5_work_7CDC",
-   "comment": "u8: worked out in the writer. Written by 0x03B8E6; used by 0x03B8E6. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cut_parked_rev_limit_7CD5_work_7CDC"
+   "name": "parked_rev_cut_rpm_ok",
+   "comment": "u8: 1 = 1500 rpm or more, 0 under 1250. The parked cut needs it. Written by 0x03B8E6. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "parked_rev_cut_rpm_ok"
   },
   {
    "address": "0xFFFF7D40",
@@ -125821,12 +125821,12 @@
   {
    "address": "0xFFFF315A",
    "kind": "ram",
-   "name": "kept_3158_bytes_clear_work_315A",
-   "comment": "u16: worked out in the writer. Written by 0x02EE78, 0x02EF26, 0x02F57E and 1 more; used by 0x02F57E. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "kept_3158_bytes_clear_work_315A"
+   "name": "kept_injector_fired",
+   "comment": "u8 pair: Kept: 1 = an injector was fired since the marks were cleared. Written by 0x02EE78, 0x02EF26, 0x02F57E and 1 more. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "kept_injector_fired"
   },
   {
    "address": "0xFFFF33B8",
@@ -126281,82 +126281,82 @@
   {
    "address": "0xFFFF7234",
    "kind": "ram",
-   "name": "eeprom_request_7234_set_out_7234",
-   "comment": "u8: worked out in the writer. Written by 0x02E34E, 0x02E35A, 0x02E36C and 1 more; used by 0x02D31E, 0x02E36C, 0x02E7D8. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "eeprom_request_7234_set_out_7234"
+   "name": "vin_write_request",
+   "comment": "u8: 1 = a new VIN is to be written to the memory chip. Written by 0x02E34E, 0x02E35A, 0x02E36C and 1 more. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "vin_write_request"
   },
   {
    "address": "0xFFFF7235",
    "kind": "ram",
-   "name": "set_7235_1_out_7235",
-   "comment": "u8: worked out in the writer. Written by 0x02E364, 0x02E36C, 0x02E45C; used by 0x02E36C, 0x02E7E2. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "set_7235_1_out_7235"
+   "name": "vin_write_go",
+   "comment": "u8: 1 = the write may begin. Written by 0x02E364, 0x02E36C, 0x02E45C. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "vin_write_go"
   },
   {
    "address": "0xFFFF7236",
    "kind": "ram",
-   "name": "eeprom_request_7234_set_work_7236",
-   "comment": "u8: worked out in the writer. Written by 0x02E34E, 0x02E35A, 0x02E36C and 1 more; used by 0x02E36C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "eeprom_request_7234_set_work_7236"
+   "name": "vin_write_request_check",
+   "comment": "u8: AA = the request in [7234] is genuine. Written by 0x02E34E, 0x02E35A, 0x02E36C and 1 more. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "vin_write_request_check"
   },
   {
    "address": "0xFFFF7246",
    "kind": "ram",
-   "name": "eeprom_cam_angles_pack_work_7246",
-   "comment": "u16: worked out in the writer. Written by 0x02EA98; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "eeprom_cam_angles_pack_work_7246"
+   "name": "cam_save_angle_0",
+   "comment": "u16: Cam angles for the memory chip: learned cam rest angle [24E8]. Written by 0x02EA98. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "cam_save_angle_0"
   },
   {
    "address": "0xFFFF724A",
    "kind": "ram",
-   "name": "eeprom_cam_angles_pack_work_724A",
-   "comment": "u16: worked out in the writer. Written by 0x02EA98; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "eeprom_cam_angles_pack_work_724A"
+   "name": "cam_save_zero_3",
+   "comment": "u16: Cam angles for the memory chip: always 0. Written by 0x02EA98. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "cam_save_zero_3"
   },
   {
    "address": "0xFFFF7259",
    "kind": "ram",
-   "name": "eeprom_writeback_pass_work_7259",
-   "comment": "u8: worked out in the writer. Written by 0x02EB02; used by 0x02EB02. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "eeprom_writeback_pass_work_7259"
+   "name": "cam_save_passes",
+   "comment": "u8: Passes of this save. Written by 0x02EB02. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "cam_save_passes"
   },
   {
    "address": "0xFFFF7267",
    "kind": "ram",
-   "name": "eeprom_writeback_pass_work_7267",
-   "comment": "u8: worked out in the writer. Written by 0x02EB02; used by 0x02EB02. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "eeprom_writeback_pass_work_7267"
+   "name": "cam_save_check_waits",
+   "comment": "u8: 1 = a written word still has to be read back. Written by 0x02EB02. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "cam_save_check_waits"
   },
   {
    "address": "0xFFFF7269",
    "kind": "ram",
-   "name": "eeprom_phase_dispatch_work_7269",
-   "comment": "u8: worked out in the writer. Written by 0x02E8C0; used by 0x02E8C0. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "eeprom_phase_dispatch_work_7269"
+   "name": "shutdown_step_last_7269",
+   "comment": "u8: Last value of the shutdown step [8E98]. Written by 0x02E8C0. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "shutdown_step_last_7269"
   },
   {
    "address": "0xFFFF726A",
@@ -126371,12 +126371,12 @@
   {
    "address": "0xFFFF7274",
    "kind": "ram",
-   "name": "at_02F22A_then_02EFD2_work_7274",
-   "comment": "32 bit: worked out in the writer. Written by 0x02EF4C, 0x02EFD2; used by 0x02EF4C, 0x02EFD2. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_02F22A_then_02EFD2_work_7274"
+   "name": "after_start_floor_factor",
+   "comment": "f32: The least injector time after a start is multiplied by this each pass. By start coolant, 8 tables. Written by 0x02EF4C, 0x02EFD2. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "after_start_floor_factor"
   },
   {
    "address": "0xFFFF72A2",
@@ -126391,62 +126391,62 @@
   {
    "address": "0xFFFF72A4",
    "kind": "ram",
-   "name": "at_02F85E_work_72A4",
-   "comment": "u8: worked out in the writer. Written by 0x02EF08, 0x02EF3C, 0x02EF56 and 1 more; used by 0x02EF3C, 0x02EF56. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_02F85E_work_72A4"
+   "name": "start_table_72A4",
+   "comment": "u8: From byte table 0x0AC2A4, 0 in every cell. Written by 0x02EF08, 0x02EF3C, 0x02EF56 and 1 more. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "start_table_72A4"
   },
   {
    "address": "0xFFFF72CC",
    "kind": "ram",
-   "name": "injection_angle_term_7278_work_72CC",
-   "comment": "u8: worked out in the writer. Written by 0x02F2D8; used by 0x02F2D8. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "injection_angle_term_7278_work_72CC"
+   "name": "cam_0_over_1000",
+   "comment": "u8: 1 = cam position of channel 0 is 1000 or more: never. Written by 0x02F2D8. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "cam_0_over_1000"
   },
   {
    "address": "0xFFFF72CD",
    "kind": "ram",
-   "name": "injection_angle_term_7278_work_72CD",
-   "comment": "u8: worked out in the writer. Written by 0x02F2D8; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "injection_angle_term_7278_work_72CD"
+   "name": "always_zero_72CD",
+   "comment": "u8: 0 on every pass. Written by 0x02F2D8. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "always_zero_72CD"
   },
   {
    "address": "0xFFFF72CE",
    "kind": "ram",
-   "name": "injection_angle_term_7278_work_72CE",
-   "comment": "u8: worked out in the writer. Written by 0x02F2D8; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "injection_angle_term_7278_work_72CE"
+   "name": "always_zero_72CE",
+   "comment": "u8: 0 on every pass. Written by 0x02F2D8. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "always_zero_72CE"
   },
   {
    "address": "0xFFFF72D1",
    "kind": "ram",
-   "name": "at_02F22A_then_02EFD2_work_72D1",
-   "comment": "u8: worked out in the writer. Written by 0x02EF4C, 0x02EFD2, 0x02F83E; used by 0x02EF4C, 0x02EFD2. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_02F22A_then_02EFD2_work_72D1"
+   "name": "test_pulse_was_on",
+   "comment": "u8: 1 = a test pulse was on. It picks the other set of floor tables. Written by 0x02EF4C, 0x02EFD2, 0x02F83E. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "test_pulse_was_on"
   },
   {
    "address": "0xFFFF72D2",
    "kind": "ram",
-   "name": "at_02F718_then_02F768_work_72D2",
-   "comment": "u8: worked out in the writer. Written by 0x02EF26, 0x02F768; used by 0x02EF26, 0x02F768. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_02F718_then_02F768_work_72D2"
+   "name": "start_marks_cleared",
+   "comment": "u8: 1 = the kept start marks were cleared after key-off. Written by 0x02EF26, 0x02F768. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "start_marks_cleared"
   },
   {
    "address": "0xFFFF72D3",
@@ -126491,22 +126491,22 @@
   {
    "address": "0xFFFF72F9",
    "kind": "ram",
-   "name": "at_02FB96_work_72F9",
-   "comment": "u8: worked out in the writer. Written by 0x02FB84, 0x02FB96; used by 0x02FB84, 0x02FB96. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_02FB96_work_72F9"
+   "name": "long_crank_limit",
+   "comment": "u8: Cranking passes, 38 to 116 by coolant, after which the fuel is cut back. Written by 0x02FB84, 0x02FB96. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "long_crank_limit"
   },
   {
    "address": "0xFFFF73A2",
    "kind": "ram",
-   "name": "init_73A2_work_73A2",
-   "comment": "u8: worked out in the writer. Written by 0x030744, 0x030754, 0x03082E; used by 0x030754, 0x03082E. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "init_73A2_work_73A2"
+   "name": "start_state_1_last_73A2",
+   "comment": "u8: Last value of ([67FC] == 1). Written by 0x030744, 0x030754, 0x03082E. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "start_state_1_last_73A2"
   },
   {
    "address": "0xFFFF7444",
@@ -126531,52 +126531,52 @@
   {
    "address": "0xFFFF7467",
    "kind": "ram",
-   "name": "post_cut_hold_7464_work_7467",
-   "comment": "u8: worked out in the writer. Written by 0x031A6A; used by 0x031A6A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "post_cut_hold_7464_work_7467"
+   "name": "post_cut_hold_drop",
+   "comment": "u8: Firings taken off the hold [7464] when the throttle opens, 0 to 100 by rpm. Written by 0x031A6A. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "post_cut_hold_drop"
   },
   {
    "address": "0xFFFF77B9",
    "kind": "ram",
-   "name": "afc_g2_predicate_work_77B9",
-   "comment": "u8: worked out in the writer. Written by 0x032D52; used by 0x032D52. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "afc_g2_predicate_work_77B9"
+   "name": "afc_test_rpm_over_11000",
+   "comment": "u8: 1 = 11,000 rpm or more, 0 under 10,000. Never on the road. Written by 0x032D52. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "afc_test_rpm_over_11000"
   },
   {
    "address": "0xFFFF77BA",
    "kind": "ram",
-   "name": "afc_g2_predicate_work_77BA",
-   "comment": "u8: worked out in the writer. Written by 0x032D52; used by 0x032D52. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "afc_g2_predicate_work_77BA"
+   "name": "afc_test_rpm_under_12000",
+   "comment": "u8: 1 = under 12,000 rpm, 0 from 13,000. Written by 0x032D52. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "afc_test_rpm_under_12000"
   },
   {
    "address": "0xFFFF77BB",
    "kind": "ram",
-   "name": "afc_g2_predicate_work_77BB",
-   "comment": "u8: worked out in the writer. Written by 0x032D52; used by 0x032D52. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "afc_g2_predicate_work_77BB"
+   "name": "vapour_permission_last_77BB",
+   "comment": "u8: Last value of bit 7 of [6A29]. Written by 0x032D52. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "vapour_permission_last_77BB"
   },
   {
    "address": "0xFFFF7826",
    "kind": "ram",
-   "name": "write_77F4_always_0_work_7826",
-   "comment": "u16: worked out in the writer. Written by 0x033DBE; used by 0x033DBE. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "write_77F4_always_0_work_7826"
+   "name": "start_target_passes_used",
+   "comment": "u16: Passes the start part of the target was used: stays 0. Written by 0x033DBE. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "start_target_passes_used"
   },
   {
    "address": "0xFFFF785A",
@@ -126591,12 +126591,12 @@
   {
    "address": "0xFFFF7862",
    "kind": "ram",
-   "name": "write_77F4_always_0_work_7862",
-   "comment": "u16: worked out in the writer. Written by 0x033DBE; used by 0x033DBE. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "write_77F4_always_0_work_7862"
+   "name": "start_target_passes_allowed",
+   "comment": "u16: Table by start coolant, 0 in every cell. Written by 0x033DBE. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "start_target_passes_allowed"
   },
   {
    "address": "0xFFFF7866",
@@ -126641,52 +126641,52 @@
   {
    "address": "0xFFFF786C",
    "kind": "ram",
-   "name": "write_77F4_always_0_work_786C",
-   "comment": "u8: worked out in the writer. Written by 0x033DBE; used by 0x033DBE. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "write_77F4_always_0_work_786C"
+   "name": "start_target_rpm_over",
+   "comment": "u8: 1 = 10,000 rpm or more. Written by 0x033DBE. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "start_target_rpm_over"
   },
   {
    "address": "0xFFFF786D",
    "kind": "ram",
-   "name": "write_77F4_always_0_work_786D",
-   "comment": "u8: worked out in the writer. Written by 0x033DBE; used by 0x033DBE. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "write_77F4_always_0_work_786D"
+   "name": "start_target_rpm_under",
+   "comment": "u8: 1 = under 10,000 rpm. Written by 0x033DBE. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "start_target_rpm_under"
   },
   {
    "address": "0xFFFF786E",
    "kind": "ram",
-   "name": "write_77F4_always_0_work_786E",
-   "comment": "u8: worked out in the writer. Written by 0x033DBE; used by 0x033DBE. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "write_77F4_always_0_work_786E"
+   "name": "start_target_plate_small",
+   "comment": "u8: 1 = plate opening under 0: never. Written by 0x033DBE. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "start_target_plate_small"
   },
   {
    "address": "0xFFFF7871",
    "kind": "ram",
-   "name": "cl_target_reset_engine_stopped_work_7871",
-   "comment": "u8: worked out in the writer. Written by 0x0332A2, 0x0340A0; used by 0x0340A0. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cl_target_reset_engine_stopped_work_7871"
+   "name": "air_pump_step_last_7871",
+   "comment": "u8: Last value of the air pump step [8E7E]. Written by 0x0332A2, 0x0340A0. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "air_pump_step_last_7871"
   },
   {
    "address": "0xFFFF7872",
    "kind": "ram",
-   "name": "cl_target_reset_engine_stopped_work_7872",
-   "comment": "u8: worked out in the writer. Written by 0x0332A2, 0x0343CE; used by 0x0343CE. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cl_target_reset_engine_stopped_work_7872"
+   "name": "cl_target_pedal_over_200",
+   "comment": "u8: 1 = pedal at 200 % or more: never. 0 with the engine stopped. Written by 0x0332A2, 0x0343CE. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "cl_target_pedal_over_200"
   },
   {
    "address": "0xFFFF7880",
@@ -126711,22 +126711,22 @@
   {
    "address": "0xFFFF78A3",
    "kind": "ram",
-   "name": "afl_enable_conjunctions_78A3_7883_work_78A3",
-   "comment": "u8: worked out in the writer. Written by 0x0345A4; used by 0x0345A4. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "afl_enable_conjunctions_78A3_7883_work_78A3"
+   "name": "fuel_learning_steady",
+   "comment": "u8: 1 = A/F learning is not held back: intake air under 70 C, no start, tip-in, enrichment or air pump fuel, no outside cut. Written by 0x0345A4. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "fuel_learning_steady"
   },
   {
    "address": "0xFFFF78AA",
    "kind": "ram",
-   "name": "afl_seed_7878_work_78AA",
-   "comment": "u8: worked out in the writer. Written by 0x034488; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "afl_seed_7878_work_78AA"
+   "name": "learned_fuel_loaded",
+   "comment": "u8: 1 = the learned fuel was loaded from its cell. Written by 0x034488. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "learned_fuel_loaded"
   },
   {
    "address": "0xFFFF7913",
@@ -126781,92 +126781,92 @@
   {
    "address": "0xFFFF79F3",
    "kind": "ram",
-   "name": "at_036322_work_79F3",
-   "comment": "u8: worked out in the writer. Written by 0x03605A, 0x036322; used by 0x03605A, 0x036322. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_036322_work_79F3"
+   "name": "ol_light_load",
+   "comment": "u8: 1 = plate and fuel pulse are both under their full-load lines. Written by 0x03605A, 0x036322. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "ol_light_load"
   },
   {
    "address": "0xFFFF79F4",
    "kind": "ram",
-   "name": "ol_gate_init_work_79F4",
-   "comment": "u8: worked out in the writer. Written by 0x036008, 0x03605A, 0x036322; used by 0x03605A, 0x036322. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "ol_gate_init_work_79F4"
+   "name": "ol_light_load_last",
+   "comment": "u8: Value of [79F3] one pass ago. Written by 0x036008, 0x03605A, 0x036322. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "ol_light_load_last"
   },
   {
    "address": "0xFFFF79FD",
    "kind": "ram",
-   "name": "ol_delay_word_jump_work_79FD",
-   "comment": "u8: worked out in the writer. Written by 0x03605E, 0x03643A; used by 0x03605E, 0x03643A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "ol_delay_word_jump_work_79FD"
+   "name": "ol_exhaust_slow_hot",
+   "comment": "u8: 1 = the slow exhaust estimate is 10,000 or more: never. Written by 0x03605E, 0x03643A. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "ol_exhaust_slow_hot"
   },
   {
    "address": "0xFFFF79FE",
    "kind": "ram",
-   "name": "cl_ol_transition_test_work_79FE",
-   "comment": "u8: worked out in the writer. Written by 0x036978; used by 0x036978. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cl_ol_transition_test_work_79FE"
+   "name": "ol_plate_under_line",
+   "comment": "u8: 1 = plate more than 8.4 under its line [79CC], 0 = over the line. Written by 0x036978. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "ol_plate_under_line"
   },
   {
    "address": "0xFFFF79FF",
    "kind": "ram",
-   "name": "cl_ol_transition_test_work_79FF",
-   "comment": "u8: worked out in the writer. Written by 0x036978; used by 0x036978. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cl_ol_transition_test_work_79FF"
+   "name": "ol_pulse_under_line",
+   "comment": "u8: 1 = fuel pulse [7348] more than 756 under its line [79D0], 0 = over the line. Written by 0x036978. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "ol_pulse_under_line"
   },
   {
    "address": "0xFFFF7A03",
    "kind": "ram",
-   "name": "ol_delay_word_jump_work_7A03",
-   "comment": "u8: worked out in the writer. Written by 0x03605E, 0x03643A; used by 0x03605E, 0x03643A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "ol_delay_word_jump_work_7A03"
+   "name": "ol_plate_wide",
+   "comment": "u8: 1 = plate over 42 degrees: no delay before open loop. Written by 0x03605E, 0x03643A. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "ol_plate_wide"
   },
   {
    "address": "0xFFFF7A06",
    "kind": "ram",
-   "name": "ol_delay_word_jump_work_7A06",
-   "comment": "u8: worked out in the writer. Written by 0x03605E, 0x03643A; used by 0x03605E, 0x03643A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "ol_delay_word_jump_work_7A06"
+   "name": "ol_load_high",
+   "comment": "u8: 1 = load 1.25 or more, 0 under 1.15. Written by 0x03605E, 0x03643A. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "ol_load_high"
   },
   {
    "address": "0xFFFF7A0E",
    "kind": "ram",
-   "name": "at_036AB2_work_7A0E",
-   "comment": "u16: worked out in the writer. Written by 0x036AAA, 0x036AB2; used by 0x036AAA, 0x036AB2. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_036AB2_work_7A0E"
+   "name": "passes_in_gear_7A0E",
+   "comment": "u16: Passes with the neutral switch off. Written by 0x036AAA, 0x036AB2. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "passes_in_gear_7A0E"
   },
   {
    "address": "0xFFFF7A75",
    "kind": "ram",
-   "name": "vapour_fuel_start_work_7A75",
-   "comment": "u8: worked out in the writer. Written by 0x037156, 0x037450; used by 0x037450. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "vapour_fuel_start_work_7A75"
+   "name": "engine_stopped_last_7A75",
+   "comment": "u8: Engine stopped, one pass ago. Written by 0x037156, 0x037450. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "engine_stopped_last_7A75"
   },
   {
    "address": "0xFFFF7A99",
@@ -126931,72 +126931,72 @@
   {
    "address": "0xFFFF7AD4",
    "kind": "ram",
-   "name": "at_037B74_work_7AD4",
-   "comment": "32 bit: worked out in the writer. Written by 0x037B68, 0x037B74; used by 0x037B68, 0x037B74. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_037B74_work_7AD4"
+   "name": "rpm_copy_7AD4",
+   "comment": "f32: Engine speed for the block at 0x037B74. Written by 0x037B68, 0x037B74. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "rpm_copy_7AD4"
   },
   {
    "address": "0xFFFF7ADF",
    "kind": "ram",
-   "name": "iat_ect_soak_filter_start_work_7ADF",
-   "comment": "u8: worked out in the writer. Written by 0x037ABA, 0x037DD2; used by 0x037DD2. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "iat_ect_soak_filter_start_work_7ADF"
+   "name": "hot_gate_no_airflow",
+   "comment": "u8: 1 = airflow 0. Written by 0x037ABA, 0x037DD2. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "hot_gate_no_airflow"
   },
   {
    "address": "0xFFFF7AE0",
    "kind": "ram",
-   "name": "factor_7AB4_gate_7ADC_work_7AE0",
-   "comment": "u8: worked out in the writer. Written by 0x037DD2; used by 0x037DD2. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "factor_7AB4_gate_7ADC_work_7AE0"
+   "name": "hot_gate_coolant",
+   "comment": "u8: 1 = coolant 119 C or more, 0 under 118. Written by 0x037DD2. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "hot_gate_coolant"
   },
   {
    "address": "0xFFFF7AE1",
    "kind": "ram",
-   "name": "iat_ect_soak_filter_start_work_7AE1",
-   "comment": "u8: worked out in the writer. Written by 0x037ABA, 0x037DD2; used by 0x037DD2. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "iat_ect_soak_filter_start_work_7AE1"
+   "name": "hot_gate_standing",
+   "comment": "u8: 1 = speed 0. Written by 0x037ABA, 0x037DD2. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "hot_gate_standing"
   },
   {
    "address": "0xFFFF7AEE",
    "kind": "ram",
-   "name": "trip_count_31B8_work_7AEE",
-   "comment": "u8: worked out in the writer. Written by 0x037FBA; used by 0x037FBA. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "trip_count_31B8_work_7AEE"
+   "name": "drive_counted_31B8",
+   "comment": "u8: 1 = this drive has been counted in [31B8]. Written by 0x037FBA. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "drive_counted_31B8"
   },
   {
    "address": "0xFFFF7B3D",
    "kind": "ram",
-   "name": "arm_block_7B3A_then_reset_work_7B3D",
-   "comment": "u8: worked out in the writer. Written by 0x038158, 0x03816E, 0x03817C; used by 0x03816E, 0x03817C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "arm_block_7B3A_then_reset_work_7B3D"
+   "name": "neutral_switch_last_7B3D",
+   "comment": "u8: Last value of [65C0]. Written by 0x038158, 0x03816E, 0x03817C. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "neutral_switch_last_7B3D"
   },
   {
    "address": "0xFFFF7B41",
    "kind": "ram",
-   "name": "reset_then_0x03817C_work_7B41",
-   "comment": "u8: worked out in the writer. Written by 0x03816E, 0x03817C; used by 0x03816E, 0x03817C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "reset_then_0x03817C_work_7B41"
+   "name": "crank_mark_copy_7B41",
+   "comment": "u8: Copy of [726C]. Written by 0x03816E, 0x03817C. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "crank_mark_copy_7B41"
   },
   {
    "address": "0xFFFF7B61",
@@ -127021,72 +127021,72 @@
   {
    "address": "0xFFFF7B63",
    "kind": "ram",
-   "name": "idle_balance_fuel_pick_work_7B63",
-   "comment": "u8: worked out in the writer. Written by 0x0389C4; used by 0x0389C4. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "idle_balance_fuel_pick_work_7B63"
+   "name": "idle_cylinders_too_alike",
+   "comment": "u8: 1 = two cylinders are within 0.2 in roughness, so none is picked for more or less fuel. Written by 0x0389C4. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "idle_cylinders_too_alike"
   },
   {
    "address": "0xFFFF7BB4",
    "kind": "ram",
-   "name": "rear_o2_rich_hold_jump_work_7BB4",
-   "comment": "32 bit: worked out in the writer. Written by 0x039528, 0x039668; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "rear_o2_rich_hold_jump_work_7BB4"
+   "name": "rear_o2_volts_copy_7BB4",
+   "comment": "f32: Copy of the rear sensor voltage [43FC]. Written by 0x039528, 0x039668. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "rear_o2_volts_copy_7BB4"
   },
   {
    "address": "0xFFFF7BE3",
    "kind": "ram",
-   "name": "write_7BE0_enable_work_7BE3",
-   "comment": "u8: worked out in the writer. Written by 0x0399FE; used by 0x0399FE. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "write_7BE0_enable_work_7BE3"
+   "name": "pedal_steady_7BE3",
+   "comment": "u8: 1 = the pedal moves less than 0.25 % in two passes, 0 from 0.5 %. Written by 0x0399FE. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "pedal_steady_7BE3"
   },
   {
    "address": "0xFFFF7C05",
    "kind": "ram",
-   "name": "air_pump_fuel_reset_stopped_work_7C05",
-   "comment": "u8: worked out in the writer. Written by 0x039E20, 0x039E6E; used by 0x039E6E. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "air_pump_fuel_reset_stopped_work_7C05"
+   "name": "air_pump_fuel_limit",
+   "comment": "u8: 1 = the limit condition was met. Needs a front lambda under 0: never. Written by 0x039E20, 0x039E6E. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "air_pump_fuel_limit"
   },
   {
    "address": "0xFFFF7C06",
    "kind": "ram",
-   "name": "air_pump_fuel_reset_stopped_work_7C06",
-   "comment": "u8: worked out in the writer. Written by 0x039E20, 0x039E6E; used by 0x039E6E. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "air_pump_fuel_reset_stopped_work_7C06"
+   "name": "air_pump_fuel_limit_last",
+   "comment": "u8: Last value of [7C05]. Written by 0x039E20, 0x039E6E. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "air_pump_fuel_limit_last"
   },
   {
    "address": "0xFFFF7C22",
    "kind": "ram",
-   "name": "high_load_flag_7C20_work_7C22",
-   "comment": "u16: worked out in the writer. Written by 0x03A4FE; used by 0x03A4FE. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "high_load_flag_7C20_work_7C22"
+   "name": "window_7C20_passes_in",
+   "comment": "u16: Passes with load 4.9 to 5.0 and 300 to 301 km/h. Written by 0x03A4FE. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "window_7C20_passes_in"
   },
   {
    "address": "0xFFFF7C86",
    "kind": "ram",
-   "name": "rpm_banded_count_threshold_ladder_work_7C86",
-   "comment": "u16: worked out in the writer. Written by 0x03AF88; used by 0x03AF88. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "rpm_banded_count_threshold_ladder_work_7C86"
+   "name": "overrun_delay_add_step_2",
+   "comment": "u16: 625 with cruise control pulling, else 0: added to the wait before cut step 2. Written by 0x03AF88. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "overrun_delay_add_step_2"
   },
   {
    "address": "0xFFFF7C9F",
@@ -127101,12 +127101,12 @@
   {
    "address": "0xFFFF7CA0",
    "kind": "ram",
-   "name": "overrun_start_work_7CA0",
-   "comment": "u8: worked out in the writer. Written by 0x03AB60, 0x03B3DA; no reader with a known address. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "overrun_start_work_7CA0"
+   "name": "overrun_first_count_mark",
+   "comment": "u8: 1 at key-on and after rpm fell under the resume line; 0 once the overrun cut counts. Written by 0x03AB60, 0x03B3DA. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "overrun_first_count_mark"
   },
   {
    "address": "0xFFFF7CA3",
@@ -127141,12 +127141,12 @@
   {
    "address": "0xFFFF7CAC",
    "kind": "ram",
-   "name": "overrun_start_work_7CAC",
-   "comment": "u16: worked out in the writer. Written by 0x03AB60, 0x03B3DA; used by 0x03B3DA. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "overrun_start_work_7CAC"
+   "name": "pedal_released_passes_7CAC",
+   "comment": "u16: Passes with the pedal released ([85D7]). Starts at FFFF. Not used by the cut as shipped: it counts [7CAE] instead. Written by 0x03AB60, 0x03B3DA. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "pedal_released_passes_7CAC"
   },
   {
    "address": "0xFFFF7CB7",
@@ -127161,52 +127161,52 @@
   {
    "address": "0xFFFF7CBE",
    "kind": "ram",
-   "name": "cut_ignition_off_7CBC_work_7CBE",
-   "comment": "u16: worked out in the writer. Written by 0x03B7C4; used by 0x03B7C4. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cut_ignition_off_7CBC_work_7CBE"
+   "name": "ignition_off_passes_7CBE",
+   "comment": "u16: Passes with the ignition off. Full fuel cut from 2. Written by 0x03B7C4. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "ignition_off_passes_7CBE"
   },
   {
    "address": "0xFFFF7CCC",
    "kind": "ram",
-   "name": "cut_parked_rev_limit_7CD5_work_7CCC",
-   "comment": "u16: worked out in the writer. Written by 0x03B8E6; used by 0x03B8E6. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cut_parked_rev_limit_7CD5_work_7CCC"
+   "name": "parked_rev_passes_4000",
+   "comment": "u16: Passes parked with the pedal down over 4000 rpm. 1094 = time used up. Written by 0x03B8E6. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "parked_rev_passes_4000"
   },
   {
    "address": "0xFFFF7CD4",
    "kind": "ram",
-   "name": "cut_parked_rev_limit_7CD5_work_7CD4",
-   "comment": "u8: worked out in the writer. Written by 0x03B8E6; used by 0x03B8E6. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cut_parked_rev_limit_7CD5_work_7CD4"
+   "name": "parked_rev_time_up",
+   "comment": "u8: 1 = the parked rev limit has run out of time. Written by 0x03B8E6. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "parked_rev_time_up"
   },
   {
    "address": "0xFFFF7CD6",
    "kind": "ram",
-   "name": "speed_signal_suspect_7CD3_work_7CD6",
-   "comment": "u16: worked out in the writer. Written by 0x03B810; used by 0x03B810. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "speed_signal_suspect_7CD3_work_7CD6"
+   "name": "speed_sample_passes",
+   "comment": "u16: Passes since speed and rpm were last sampled, 125 = 1 s. Written by 0x03B810. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "speed_sample_passes"
   },
   {
    "address": "0xFFFF7CD8",
    "kind": "ram",
-   "name": "cut_parked_rev_limit_7CD5_work_7CD8",
-   "comment": "u8: worked out in the writer. Written by 0x03B8E6; used by 0x03B8E6. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cut_parked_rev_limit_7CD5_work_7CD8"
+   "name": "parked_rev_over_5600",
+   "comment": "u8: 1 = 5600 rpm or more, 0 under 5100. Written by 0x03B8E6. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "parked_rev_over_5600"
   },
   {
    "address": "0xFFFF7CE2",
@@ -127241,12 +127241,12 @@
   {
    "address": "0xFFFF7CE7",
    "kind": "ram",
-   "name": "cut_speed_limiter_7CE1_work_7CE7",
-   "comment": "u8: worked out in the writer. Written by 0x03BB6C; used by 0x03BB6C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cut_speed_limiter_7CE1_work_7CE7"
+   "name": "speed_limit_active_passes",
+   "comment": "u8: Passes in the speed limiter. It is set to 510 km/h: stays 0. Written by 0x03BB6C. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "speed_limit_active_passes"
   },
   {
    "address": "0xFFFF7CFB",
@@ -127281,22 +127281,22 @@
   {
    "address": "0xFFFF7CFF",
    "kind": "ram",
-   "name": "cut_throttle_fault_7CF9_work_7CFF",
-   "comment": "u8: worked out in the writer. Written by 0x03BE70; used by 0x03BE70. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cut_throttle_fault_7CF9_work_7CFF"
+   "name": "throttle_fault_rpm_over_3000",
+   "comment": "u8: 1 = 3000 rpm or more, 0 under 2500. Written by 0x03BE70. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "throttle_fault_rpm_over_3000"
   },
   {
    "address": "0xFFFF7D00",
    "kind": "ram",
-   "name": "cut_throttle_fault_7CF9_work_7D00",
-   "comment": "u8: worked out in the writer. Written by 0x03BE70; used by 0x03BE70. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cut_throttle_fault_7CF9_work_7D00"
+   "name": "throttle_fault_rpm_over_1000",
+   "comment": "u8: 1 = 1000 rpm or more, 0 under 800. Written by 0x03BE70. (item 817)",
+   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
+   "item": 817,
+   "cluster": "fuel_inner_cells",
+   "decoded_name": "throttle_fault_rpm_over_1000"
   },
   {
    "address": "0xFFFF7D0A",

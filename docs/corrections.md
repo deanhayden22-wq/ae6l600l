@@ -15505,3 +15505,17 @@ Trace: `disassembly/analysis/leak_scan_cells_trace.txt`. Emulation: `scripts/tra
 * **Corrected name:** `[34EC]` is a result, not a copy.
 
 No lever. No fuel, boost or timing table reads these cells. If a leak code comes up, Mode 06 tests C4, C8 and CA show how close the pump and tank pressures are to their limits.
+
+---
+
+## 817. 94 more cells of the fuel code have a meaning now; most are parts that are switched off — **ANSWERS plan row 617; CORRECTS a detail of items 232 and 409; ADDS to items 220, 223, 225, 230, 258, 440; REPLACES names of items 448 and 449; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/fuel_inner_cells_trace.txt`. Emulation: `scripts/trace/emu_fuel_inner_cells.py` (53 checks, all PASS).
+
+* **What holds learning back:** byte `0xFFFF78A3` is 1 when nothing does. It is 0 from 70 C intake air and while start, tip-in, enrichment or air pump fuel is added.
+* **Fuel cut marks:** `[7CD4]` = the parked rev limit ran out of time, `[7CBE]` = passes with the ignition off, `[7CFF]` and `[7D00]` = rpm marks of the throttle fault cut.
+* **Cruise control:** while it pulls, each step of the overrun cut waits 625 calls more.
+* **Start:** `[72F9]` = cranking passes (38 to 116) before the fuel is cut back; `[7274]` = the factor that takes the after-start floor down.
+* **Corrected (item 232):** `[7C20]` needs load 4.9 to 5.0 **and** 300 to 301 km/h. It is a narrow window, not "over".
+
+No lever. Many of these cells belong to parts that are switched off in every bin. If learned fuel does not move on a hot day, log `0xFFFF78A3`.
