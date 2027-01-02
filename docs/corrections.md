@@ -21493,3 +21493,41 @@ Trace: `disassembly/analysis/blind_small_air_network_cruise_trace.txt`. Checks: 
 * **Cruise:** after a resume request the buttons do nothing for 38 passes from its start, not its end.
 * **Air conditioning:** the 120 °C cut `0x01278C` can never come; the one at 112 °C is always first. A coolant sensor code keeps the compressor off.
 * **90 of 106** functions agree, 13 were thin. Nothing in the tune moves.
+* **Run:** 6 scripts, all pass.
+* **Page:** `docs/findings-for-the-tune.md`.
+
+---
+
+## 1300. The 8 lean moments since 20.18a have no common map cell: 2 are only the sensor reading late, 3 are fast load rises, 3 last up to a second or two at level pressure although the injector pulse is right for the air read — **CAR LOGS; ANSWERS plan row 1300; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/lean_moments_trace.txt`. Checks: `scripts/trace/lean_moments.py`.
+
+* **Sensor late (2):** 8-8 and 8-14 at 9705.8 s. Against the command of 0.32 s earlier at most 0.15 over.
+* **Fast load rise (3):** 7-15 and both of 8-22, pressure up 6 to 15 psi in 0.6 s, 0.6 to 0.9 over after the delay. The kind of item 927.
+* **Level pressure (3):** 7-17, 7-19 and 8-14 at 10022.6 s, 0.8 to 0.9 over. Pulse within 0.5 % of usual for the air read; the same rpm and pressure are normally within about 0.5 of the command.
+* **No table edit follows.** The cause of the last three is not settled: fuel pressure is not logged.
+
+---
+
+## 1301. The 13 deep knock steps since 20.18a are quick doubles, 9 of them within 2.5 s of the pedal leaving closed and 7 under 25 mph; load, load rise and cam are as in single steps — **CAR LOGS; ANSWERS plan row 1301; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/deep_knock_steps_trace.txt`. Checks: `scripts/trace/deep_knock_steps.py`.
+
+* **When:** 9 of 13 within 2.5 s of the pedal leaving closed (single steps 34 of 112); 7 of 13 under 25 mph (17 of 112).
+* **Quick:** 11 of 13 reached −2.8 within 0.16 s of the first fall.
+* **Highway:** 3, all after 30 s and more of held pedal.
+* **Coolant under 165 °F:** 4 of 13 against 3 of 112. Few events.
+* **No table is named.** Load, load rise and cam do not differ from single steps.
+* **Open:** knock or noise. KnkSig, KnkThr and KnkCnt1..4 of `logs/logcfg.txt` tell them apart (item 1209).
+
+---
+
+## 1302. The lower idle trim with the air conditioning on comes mostly from the tune's airflow curve: idle moves from 1.26 to 1.39 V, where the curve stands 5.4 % over stock in place of 1.2 % — **CAR LOGS AND BINS; SETTLES most of the open point of items 1263 and 1268; ANSWERS plan row 1302; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/idle_airflow_bump_trace.txt`. Checks: `scripts/trace/idle_airflow_bump.py`.
+
+* **Size:** 7 logs with both states show −6.8 %, the curve asks for −5.7 %. About 1 point is left.
+* **Checked away from idle:** in 342 stretches of slow driving the trim dips where the curve stands high (slope −0.62, 21 % explained; 3 % or nothing with the curve moved by 0.08 V).
+* **The humps of "MAF Sensor Scaling":** +8 % over stock at 1.36 V, +16 % at 1.48 V, +11 % at 1.59 V. The same in 20.18a to 20.19g.
+* **Rests on** the stock curve having the right shape here. A cubic through the tune's own curve finds the humps while driving but not the idle step (−0.8 %).
+* **For the tune:** smoothing 1.2 to 1.8 V is a candidate edit, not worked out.
