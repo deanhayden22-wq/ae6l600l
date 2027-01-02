@@ -25,7 +25,7 @@ FUEL USE [F1, F2]
 
 SWITCHED OFF OR EMPTY
   Shift-up hint [S1]: complete code (1500..3000 rpm by load), but the gear limit 0x0C1495 is 0, and no code sends the result.
-  SI-DRIVE count 0x015DB6: needs 120 % pedal, so it never counts (read, not emulated).
+  SI-DRIVE count 0x015DB6: needs 120 % pedal, so it never counts (run: item 1134).
 
 STORED CODES [D1]: up to four stored codes go round in frame 0x411, as plain code numbers.
 

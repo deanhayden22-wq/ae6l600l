@@ -36,7 +36,8 @@ THE QUESTION (row 92): what is the full list of reasons?
          0x40  neutral switch code [971D]                              0x08  trouble-code condition [AD44], or 0x029B40
          0x20  [6168]                                                  0x10  [6167]
      These bits are only added.  They are cleared by the first-start set-up 0x01C036 (called by 0x048732), so [20DA] still tells the reason on a later day (code read).
-  3. Engine stopped, main switched off and a few message causes go to other bits in 0x01C2A0 (code read, not run).
+  3. Engine stopped, main switched off and a few message causes go to other bits in 0x01C2A0 (run: item 1134):
+         [61CC] 0x04 ignition going off   [61CE] 0x20 frame 0x512 lost or [6068]   0x04 frame 0x520 bit or frames disagree   0x08 / 0x10 two bits of frame 0x514   [61D0] 0x02 [5E97] = 2
   4. READING.  RAM bytes 0xFFFF61CC..0xFFFF61D0 and 0xFFFF20DA.  The ECU's own scan-tool table also has them as entries 0x133..0x136, 0x1BA and 0x13A.
 
 A READ HELPS only if cruise control drops or refuses: then read these six bytes before switching off.

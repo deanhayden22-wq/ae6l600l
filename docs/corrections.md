@@ -16699,3 +16699,15 @@ Trace: `disassembly/analysis/blind_ignition_trace.txt`. Checks: `scripts/trace/b
 * **Knock window:** 35° up to 3,600 rpm, 40° at 4,000, 45° at 4,400, 50° from 4,800 (corrects item 156). Two pages said the knock counters miss none; they miss one on the very next firing (item 532).
 * **Tip-in timing pull:** the second pull in a window is about half the first, the third nearly nothing (from the bytes, not run).
 * **Three more wrong sentences** were about code that never runs. No tune number changes.
+
+---
+
+## 1134. Eight more read-only statements run: all hold — **CONFIRMS; EMULATION; ANSWERS plan row 933; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/unrun_codes_trace.txt`. Checks: `scripts/trace/unrun_codes.py`.
+
+* **Eight statements about codes, network and cruise that were only read were run, and all hold.**
+* **After a network fault cruise control cannot be set:** it wants 32 km/h (20 mph) and the ECU then uses a fixed 10 km/h. Cruise refusing while logged speed stands at 6 mph is one fault, not two.
+* **Cruise switched off by the ignition or a message** leaves one bit in `0xFFFF61CC`, `0xFFFF61CE` or `0xFFFF61D0`; the list is now in `cruise_off_reasons_trace.txt`.
+* **Permanent codes** are emptied in both copies by the tool setting 0xA5 in `[36B8]`.
+* **Still only read:** a few start-up resets, the misfire short cut `0x079D7C`, P0137 / P0140 and the service-tool paths.
