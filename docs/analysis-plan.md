@@ -884,7 +884,7 @@ the journal on another model. About 3 hours.
 | 652 | **What the old calibration labels name** (batch 76) | labels in `ImportAE5L600L.java` with no record in `decoded_labels.json`, other names starting `cal_` (158 labels) | which of them disagree with the definition as it is now or with the code that reads them? |
 | 653 | **What the table record labels name** (batch 76) | labels in `ImportAE5L600L.java` with no record in `decoded_labels.json`, names starting `desc_` (137 labels) | is the input in the name the one that reaches the table? |
 | 654 | **What the last old code and table labels name** (batch 76) | labels in `ImportAE5L600L.java` with no record in `decoded_labels.json`, the rest (62 labels and 54 `stubpool_slot` labels) | which names were proven wrong in an item but are still in the file? |
-| 655 | **What the small routines named by their shape do** (batch 76) | function names such as `call_X_then_Y`, `chain3_X_Y`, `self_test_X` (195 functions) | what job does each one do, in words? |
+| 655 | ✓ **What the small routines named by their shape do** — done 2027-01-02 (batch 76) | function names such as `call_X_then_Y`, `chain3_X_Y`, `self_test_X` (195 functions) | item 855: lists, single writes and processor test comparisons now carry the name of their job; none holds a tunable number |
 | 656 | **What the old RAM names that end in an address mean** (batch 76) | names ending in `_XXXX` from items before 444 (340 cells) | which of them have a plain meaning by now, and which are wrong? |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the

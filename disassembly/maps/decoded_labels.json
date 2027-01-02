@@ -1299,12 +1299,12 @@
   {
    "address": "0x003788",
    "kind": "function",
-   "name": "set_12B4_0",
-   "comment": "Shape class 46: u8[A] = V (V = 0 in every member). Member parameters: A=0xffff12b4 V=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "set_12B4_0"
+   "name": "boot_zero_12B4",
+   "comment": "[12B4] := 0. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "boot_zero_12B4"
   },
   {
    "address": "0x003794",
@@ -1829,12 +1829,12 @@
   {
    "address": "0x008FB8",
    "kind": "function",
-   "name": "set_4272_0",
-   "comment": "Shape class 46: u8[A] = V (V = 0 in every member). Member parameters: A=0xffff4272 V=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "set_4272_0"
+   "name": "anti_theft_4272_zero",
+   "comment": "[4272] := 0. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "anti_theft_4272_zero"
   },
   {
    "address": "0x009A54",
@@ -3939,12 +3939,12 @@
   {
    "address": "0x01774A",
    "kind": "function",
-   "name": "chain3_017A46_017A7C",
-   "comment": "Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x017A46 B=0x017A72 C=0x017A7C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain3_017A46_017A7C"
+   "name": "network_climate_inputs_step",
+   "comment": "Calls in this order: rx620_blower_select, const_2_to_5EDA, option_5F02_always_1. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "network_climate_inputs_step"
   },
   {
    "address": "0x01783A",
@@ -3959,12 +3959,12 @@
   {
    "address": "0x017D32",
    "kind": "function",
-   "name": "call_017DEA_then_017DF4",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x017DEA B=0x017DF4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_017DEA_then_017DF4"
+   "name": "network_strength_and_agree_step",
+   "comment": "Calls in this order: rx515_strength_copy, can515_520_agree. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "network_strength_and_agree_step"
   },
   {
    "address": "0x017DDC",
@@ -4259,12 +4259,12 @@
   {
    "address": "0x01CB1C",
    "kind": "function",
-   "name": "set_61E0_1",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFF61E0 I=1 (byte 0x01). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_61E0_1"
+   "name": "reinit_gate_C_set",
+   "comment": "[61E0] := 1 (reinit_gate_C). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "reinit_gate_C_set"
   },
   {
    "address": "0x01CEF6",
@@ -4439,12 +4439,12 @@
   {
    "address": "0x01EC20",
    "kind": "function",
-   "name": "byte_copy_1EC20",
-   "comment": "Class 40 (5): u8[B] = u8[A]; r2 = s8[A].",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_shapes_b",
-   "decoded_name": "byte_copy"
+   "name": "key_state_last_pass_keep",
+   "comment": "[62CE] := [8CA0], for the next pass. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "key_state_last_pass_keep"
   },
   {
    "address": "0x01EC2A",
@@ -4629,12 +4629,12 @@
   {
    "address": "0x01F3D0",
    "kind": "function",
-   "name": "set_6310_1",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFF6310 I=1 (byte 0x01). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_6310_1"
+   "name": "throttle_not_yet_wide_open_set",
+   "comment": "[6310] := 1 (throttle_not_yet_wide_open). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "throttle_not_yet_wide_open_set"
   },
   {
    "address": "0x01F478",
@@ -4749,12 +4749,12 @@
   {
    "address": "0x01FE34",
    "kind": "function",
-   "name": "chain3_020468_02053E",
-   "comment": "Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x020468 B=0x0204F8 C=0x02053E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain3_020468_02053E"
+   "name": "airflow_lag_and_totals_step",
+   "comment": "Calls in this order: airflow_smooth_63CC_63D8, air_mass_since_start_add, air_total_store_at_stop. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "airflow_lag_and_totals_step"
   },
   {
    "address": "0x01FE42",
@@ -4839,22 +4839,22 @@
   {
    "address": "0x021F34",
    "kind": "function",
-   "name": "chain5_021F70_022292",
-   "comment": "Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x021F70 B=0x021F90 C=0x021FE0 D=0x022230 E=0x022292. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain5_021F70_022292"
+   "name": "outside_pressure_step",
+   "comment": "Calls in this order: atm_group_start, atm_average_at_keyoff, air_pump_pressure_rise, pressure_agree_flag_6587, sai_pressure_offsets. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "outside_pressure_step"
   },
   {
    "address": "0x021F66",
    "kind": "function",
-   "name": "call_022210_then_0224DA",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x022210 B=0x0224DA. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_022210_then_0224DA"
+   "name": "outside_pressure_stopped_step",
+   "comment": "Calls in this order: atm_kept_2208_while_running, sai_pressure_offsets_stopped. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "outside_pressure_stopped_step"
   },
   {
    "address": "0x02259C",
@@ -4869,12 +4869,12 @@
   {
    "address": "0x02269A",
    "kind": "function",
-   "name": "byte_copy_2269A",
-   "comment": "Class 62 (3): u8[A+D] = u8[A]; r0 = s8[A].",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_shapes_b",
-   "decoded_name": "byte_copy"
+   "name": "test_pin_level_copy",
+   "comment": "Copies a pin level. Start-up and every 8 ms. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "test_pin_level_copy"
   },
   {
    "address": "0x02271C",
@@ -4919,12 +4919,12 @@
   {
    "address": "0x02272C",
    "kind": "function",
-   "name": "chain3_022746_022B9E",
-   "comment": "Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x022746 B=0x022760 C=0x022B9E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain3_022746_022B9E"
+   "name": "switch_inputs_start",
+   "comment": "Calls in this order: switch_block_init, switch_block_update, handle_strap_count_init. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "switch_inputs_start"
   },
   {
    "address": "0x02273A",
@@ -5039,12 +5039,12 @@
   {
    "address": "0x023278",
    "kind": "function",
-   "name": "call_0235F8_then_0238B2",
-   "comment": "Calls 0x0235F8 then tail-branches to 0x0238B2 (caller 0x04907C, every 8 timer ticks).",
-   "trace": "disassembly/analysis/rpm_679C_trace.txt",
-   "item": 125,
-   "cluster": "rpm_679C",
-   "decoded_name": "call_0235F8_then_0238B2"
+   "name": "pedal_lag_and_history_step",
+   "comment": "Calls in this order: pedal_cell_lag_and_abs_deviation_678C, shift_histories_6654_668C. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "pedal_lag_and_history_step"
   },
   {
    "address": "0x023282",
@@ -5181,22 +5181,22 @@
   {
    "address": "0x0240C8",
    "kind": "function",
-   "name": "call_023EB8_then_024024",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x023EB8 B=0x024024. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_023EB8_then_024024"
+   "name": "gear_step",
+   "comment": "Calls in this order: gear_estimate_writer, gear_steady_update. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "gear_step"
   },
   {
    "address": "0x0243AC",
    "kind": "function",
-   "name": "call_0243B6_then_02487C",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x0243B6 B=0x02487C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_0243B6_then_02487C"
+   "name": "snapshot_pack_step",
+   "comment": "Calls in this order: snapshot_pack_numbers, snapshot_pack_flags. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "snapshot_pack_step"
   },
   {
    "address": "0x024CA0",
@@ -5241,12 +5241,12 @@
   {
    "address": "0x0258C6",
    "kind": "function",
-   "name": "call_025BA8_then_025978",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x025BA8 B=0x025978. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_025BA8_then_025978"
+   "name": "intake_air_kept_step",
+   "comment": "Calls in this order: intake_air_keep, intake_heat_at_start. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "intake_air_kept_step"
   },
   {
    "address": "0x0258D0",
@@ -5261,12 +5261,12 @@
   {
    "address": "0x0258D4",
    "kind": "function",
-   "name": "call_0259E0_then_025B28",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x0259E0 B=0x025B28. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_0259E0_then_025B28"
+   "name": "intake_heat_and_outside_air_step",
+   "comment": "Calls in this order: intake_heat_soak, outside_air_estimate. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "intake_heat_and_outside_air_step"
   },
   {
    "address": "0x025C24",
@@ -5291,22 +5291,22 @@
   {
    "address": "0x0261A8",
    "kind": "function",
-   "name": "call_0261B2_then_02627E",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x0261B2 B=0x02627E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_0261B2_then_02627E"
+   "name": "anti_theft_start_pair",
+   "comment": "Calls in this order: 0x0261B2, 0x02627E. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "anti_theft_start_pair"
   },
   {
    "address": "0x0263DC",
    "kind": "function",
-   "name": "chain5_026406_0264A0",
-   "comment": "Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x026406 B=0x0265AE C=0x026410 D=0x026470 E=0x0264A0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain5_026406_0264A0"
+   "name": "unused_requests_step",
+   "comment": "Calls in this order: copyb_65F6_69D1, unused_crank_step_clear, unused_block_conditions, unused_request_clear, unused_request_hold. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "unused_requests_step"
   },
   {
    "address": "0x0263F2",
@@ -5341,22 +5341,22 @@
   {
    "address": "0x026634",
    "kind": "function",
-   "name": "set_69E4_to_69E7",
-   "comment": "Bytes [69E4] [69E5] [69E6] [69E7] := 1, r0 = 1 (stub class 35, re-run; write set exact).",
-   "trace": "disassembly/analysis/timing_bound_040AF6_trace.txt",
-   "item": 111,
-   "cluster": "timing_bound_040AF6",
-   "decoded_name": "set_69E4_to_69E7"
+   "name": "warm_engine_latches_start",
+   "comment": "[69E4] := 1 (cold_engine_until_70C_a). [69E5] := 1 (cold_engine_until_60C_a). [69E6] := 1 (gate_69E6). [69E7] := 1 (cold_engine_until_60C_b). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "warm_engine_latches_start"
   },
   {
    "address": "0x026642",
    "kind": "function",
-   "name": "chain3_026650_0266E0",
-   "comment": "Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x026650 B=0x026698 C=0x0266E0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain3_026650_0266E0"
+   "name": "warm_engine_latches_step",
+   "comment": "Calls in this order: warm_mass_flags_69E4, clear_69E6_69E7, purge_warmup_latch. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "warm_engine_latches_step"
   },
   {
    "address": "0x026698",
@@ -5461,22 +5461,22 @@
   {
    "address": "0x027D66",
    "kind": "function",
-   "name": "chain4_027D78_0280CC",
-   "comment": "Shape class 17: call A, B, C, then tail-branch to D Member parameters: A=0x027D78 B=0x027D86 C=0x027E34 D=0x0280CC. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain4_027D78_0280CC"
+   "name": "adc_self_test_step",
+   "comment": "Calls in this order: adc_test_allowed_copy, adc_reference_level_test, adc_reference_steady_test, adc_self_test_result. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "adc_self_test_step"
   },
   {
    "address": "0x027D78",
    "kind": "function",
-   "name": "byte_eq1_flag_27D78",
-   "comment": "Class 100 (2): u8[B] = (u8[A] == 1). For 0x027D78, B = 0xFFFF6A84, read back at @(0,gbr) by 0x027D86; 0x027D66 calls writer then reader.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_shapes_b",
-   "decoded_name": "byte_eq1_flag"
+   "name": "adc_test_allowed_copy",
+   "comment": "[6A84] := 1 when [8CAA] is 1. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "adc_test_allowed_copy"
   },
   {
    "address": "0x028200",
@@ -5711,12 +5711,12 @@
   {
    "address": "0x02BEF6",
    "kind": "function",
-   "name": "call_02BF00_then_02BF54",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x02BF00 B=0x02BF54. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_02BF00_then_02BF54"
+   "name": "second_chip_fault_step",
+   "comment": "Calls in this order: p0606_count_enable, second_chip_fault_count. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "second_chip_fault_step"
   },
   {
    "address": "0x02C210",
@@ -5781,12 +5781,12 @@
   {
    "address": "0x02E364",
    "kind": "function",
-   "name": "set_7235_1",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFF7235 I=1 (byte 0x01). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_7235_1"
+   "name": "vin_write_start",
+   "comment": "[7235] := 1 (vin_write_go). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "vin_write_start"
   },
   {
    "address": "0x02E7D8",
@@ -5873,12 +5873,12 @@
   {
    "address": "0x02EF26",
    "kind": "function",
-   "name": "call_02F718_then_02F768",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x02F718 B=0x02F768. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_02F718_then_02F768"
+   "name": "start_history_step",
+   "comment": "Calls in this order: start_history_bytes, start_history_clear. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "start_history_step"
   },
   {
    "address": "0x02EF30",
@@ -5913,12 +5913,12 @@
   {
    "address": "0x02EF4C",
    "kind": "function",
-   "name": "call_02F22A_then_02EFD2",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x02F22A B=0x02EFD2. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_02F22A_then_02EFD2"
+   "name": "injection_angle_and_floor_step",
+   "comment": "Calls in this order: injection_angle_sum_7280, per_channel_pulse_after_start_floor. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "injection_angle_and_floor_step"
   },
   {
    "address": "0x02EF56",
@@ -5993,12 +5993,12 @@
   {
    "address": "0x02FA6C",
    "kind": "function",
-   "name": "call_022F92_tail_02FA94_if1",
-   "comment": "Shape class 49: r = F() & 0xFF; if r == K (K = 1): tail-call G (r0 = 1 at G); else return r. Member parameters: F=0x22f92 K=1 G=0x2fa94. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "call_022F92_tail_02FA94_if1"
+   "name": "crank_factor_keep_when_stopped",
+   "comment": "With the engine stopped keeps the start fuel factor of this start, else nothing. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "crank_factor_keep_when_stopped"
   },
   {
    "address": "0x02FB1C",
@@ -6023,12 +6023,12 @@
   {
    "address": "0x02FB6C",
    "kind": "function",
-   "name": "call_022F92_tail_02FB88_if1",
-   "comment": "Shape class 49: r = F() & 0xFF; if r == K (K = 1): tail-call G (r0 = 1 at G); else return r. Member parameters: F=0x22f92 K=1 G=0x2fb88. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "call_022F92_tail_02FB88_if1"
+   "name": "long_crank_factor_reset_when_stopped",
+   "comment": "With the engine stopped resets the long-crank factor. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "long_crank_factor_reset_when_stopped"
   },
   {
    "address": "0x02FB84",
@@ -6073,12 +6073,12 @@
   {
    "address": "0x02FF7C",
    "kind": "function",
-   "name": "chain4_02FF8E_0301E4",
-   "comment": "Shape class 17: call A, B, C, then tail-branch to D Member parameters: A=0x02FF8E B=0x02FFA2 C=0x02FFE0 D=0x0301E4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain4_02FF8E_0301E4"
+   "name": "fuel_product_step",
+   "comment": "Calls in this order: set_pulse_lower_clamp, scan_tool_fuel_factor_7340, ffb_sum_and_clamp, fuel_product_ffb_afc_load. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "fuel_product_step"
   },
   {
    "address": "0x02FF8E",
@@ -6483,22 +6483,22 @@
   {
    "address": "0x033376",
    "kind": "function",
-   "name": "call_03388C_then_0338E2",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x03388C B=0x0338E2. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_03388C_then_0338E2"
+   "name": "closed_loop_target_counters_step",
+   "comment": "Calls in this order: cl_target_steady_counters, cl_target_copy_counters_dead. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "closed_loop_target_counters_step"
   },
   {
    "address": "0x0333E6",
    "kind": "function",
-   "name": "call_0339E4_then_033F9E",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x0339E4 B=0x033F9E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_0339E4_then_033F9E"
+   "name": "closed_loop_target_cold_and_test_step",
+   "comment": "Calls in this order: cl_target_cold_part_77D4, cl_target_test_part_77F8. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "closed_loop_target_cold_and_test_step"
   },
   {
    "address": "0x033460",
@@ -6573,12 +6573,12 @@
   {
    "address": "0x034596",
    "kind": "function",
-   "name": "call_034C54_then_034D2E",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x034C54 B=0x034D2E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_034C54_then_034D2E"
+   "name": "fuel_correction_wait_counters_step",
+   "comment": "Calls in this order: afc_lag_window_counter, afl_wait_countdown_787C. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "fuel_correction_wait_counters_step"
   },
   {
    "address": "0x0345A0",
@@ -6782,12 +6782,12 @@
   {
    "address": "0x036062",
    "kind": "function",
-   "name": "call_036962_then_036848",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x036962 B=0x036848. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_036962_then_036848"
+   "name": "exhaust_temp_and_rich_factor_step",
+   "comment": "Calls in this order: ol_target_multiplier_79A0, exhaust_temp_estimate. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "exhaust_temp_and_rich_factor_step"
   },
   {
    "address": "0x03606C",
@@ -6912,12 +6912,12 @@
   {
    "address": "0x037570",
    "kind": "function",
-   "name": "call_03757E_then_0376EC",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x03757E B=0x0376EC. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_03757E_then_0376EC"
+   "name": "cylinder_fuel_terms_reset_step",
+   "comment": "Calls in this order: reset_per_cyl_addends, count_7AB0. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "cylinder_fuel_terms_reset_step"
   },
   {
    "address": "0x03757A",
@@ -7062,32 +7062,32 @@
   {
    "address": "0x038928",
    "kind": "function",
-   "name": "call_038D34_then_038940",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x038D34 B=0x038940. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_038D34_then_038940"
+   "name": "idle_balance_fuel_gate_step",
+   "comment": "Calls in this order: idle_balance_fuel_reset_when_stopped, idle_balance_fuel_gate_7B62. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "idle_balance_fuel_gate_step"
   },
   {
    "address": "0x038932",
    "kind": "function",
-   "name": "chain3_0389C4_038C50",
-   "comment": "Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x0389C4 B=0x038BD2 C=0x038C50. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain3_0389C4_038C50"
+   "name": "idle_balance_fuel_all_step",
+   "comment": "Calls in this order: idle_balance_fuel_pick, idle_balance_fuel_trims, idle_balance_limit_update. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "idle_balance_fuel_all_step"
   },
   {
    "address": "0x038D34",
    "kind": "function",
-   "name": "call_022F92_tail_038D4C_if1",
-   "comment": "Shape class 49: r = F() & 0xFF; if r == K (K = 1): tail-call G (r0 = 1 at G); else return r. Member parameters: F=0x22f92 K=1 G=0x38d4c. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "call_022F92_tail_038D4C_if1"
+   "name": "idle_balance_fuel_reset_when_stopped",
+   "comment": "With the engine stopped clears the four idle balance fuel trims. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "idle_balance_fuel_reset_when_stopped"
   },
   {
    "address": "0x038DC0",
@@ -7232,12 +7232,12 @@
   {
    "address": "0x0399E0",
    "kind": "function",
-   "name": "chain3_0399FE_039D1C",
-   "comment": "Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x0399FE B=0x039B1E C=0x039D1C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain3_0399FE_039D1C"
+   "name": "rear_trim_target_limit_step",
+   "comment": "Calls in this order: write_7BE0_enable, rpm_step_flag_7BE1, cl_target_max_by_rear_trim_7BDC. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "rear_trim_target_limit_step"
   },
   {
    "address": "0x0399FE",
@@ -7262,22 +7262,22 @@
   {
    "address": "0x039E0C",
    "kind": "function",
-   "name": "call_039E20_then_039E4A",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x039E20 B=0x039E4A. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_039E20_then_039E4A"
+   "name": "air_pump_fuel_reset_and_count",
+   "comment": "Calls in this order: air_pump_fuel_reset_stopped, count_7C02_while_7C04. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "air_pump_fuel_reset_and_count"
   },
   {
    "address": "0x039E16",
    "kind": "function",
-   "name": "call_039E6E_then_039F42",
-   "comment": "Calls 0x039E6E with bsr, then tail-branches to 0x039F42.",
-   "trace": "disassembly/analysis/hole9_identity_trace.txt",
-   "item": 108,
-   "cluster": "hole9_identity",
-   "decoded_name": "call_039E6E_then_039F42"
+   "name": "air_pump_fuel_step",
+   "comment": "Calls in this order: cl_limit_flags_off, air_pump_fuel_7BE4. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "air_pump_fuel_step"
   },
   {
    "address": "0x03A21E",
@@ -7292,12 +7292,12 @@
   {
    "address": "0x03A226",
    "kind": "function",
-   "name": "call_03A32E_then_03A350",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x03A32E B=0x03A350. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_03A32E_then_03A350"
+   "name": "rough_firing_count_step",
+   "comment": "Calls in this order: misfire_flag_rpm_update, cyl_term_event_count. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "rough_firing_count_step"
   },
   {
    "address": "0x03A230",
@@ -7492,12 +7492,12 @@
   {
    "address": "0x03BCCC",
    "kind": "function",
-   "name": "set_7CE6_FF",
-   "comment": "Shape class 24: byte [K] = 0xFF Member parameters: K=0xFFFF7CE6 I=-1 (byte 0xFF). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_7CE6_FF"
+   "name": "speed_limit_quiet_passes_full",
+   "comment": "[7CE6] := 255 (speed_limit_quiet_passes). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "speed_limit_quiet_passes_full"
   },
   {
    "address": "0x03BCD4",
@@ -7582,12 +7582,12 @@
   {
    "address": "0x03C396",
    "kind": "function",
-   "name": "chain3_03C3F4_03C6E0",
-   "comment": "Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x03C3F4 B=0x03C440 C=0x03C6E0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain3_03C3F4_03C6E0"
+   "name": "torque_cut_step",
+   "comment": "Calls in this order: torque_cut_ratio_7D04, torque_cut_index_7D10, torque_cap_count_under_8. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "torque_cut_step"
   },
   {
    "address": "0x03C7EA",
@@ -7682,22 +7682,22 @@
   {
    "address": "0x03D552",
    "kind": "function",
-   "name": "call_02F8EA_tail_03D698_if1",
-   "comment": "Shape class 49: r = F() & 0xFF; if r == K (K = 1): tail-call G (r0 = 1 at G); else return r. Member parameters: F=0x2f8ea K=1 G=0x3d698. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "call_02F8EA_tail_03D698_if1"
+   "name": "injector_requests_while_cranking",
+   "comment": "While cranking asks for an injector request on all four channels. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "injector_requests_while_cranking"
   },
   {
    "address": "0x03D56A",
    "kind": "function",
-   "name": "call_02F8EA_tail_03D698_if0",
-   "comment": "Shape class 42: r = F(); if (r & 0xFF) == 0: tail-call G (r0 = r at G); else return r unchanged. Member parameters: F=0x2f8ea G=0x3d698. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "call_02F8EA_tail_03D698_if0"
+   "name": "injector_requests_while_running",
+   "comment": "The same once the engine runs. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "injector_requests_while_running"
   },
   {
    "address": "0x03D582",
@@ -7752,12 +7752,12 @@
   {
    "address": "0x03DBF4",
    "kind": "function",
-   "name": "set_7E55_1",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFF7E55 I=1 (byte 0x01). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_7E55_1"
+   "name": "injector_restart_request",
+   "comment": "[7E55] := 1 (sched_init_request). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "injector_restart_request"
   },
   {
    "address": "0x03DBFC",
@@ -7772,12 +7772,12 @@
   {
    "address": "0x03DD46",
    "kind": "function",
-   "name": "set_7E50_1",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFF7E50 I=1 (byte 0x01). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_7E50_1"
+   "name": "injector_pulse_fired_set",
+   "comment": "[7E50] := 1 (sched_fired_flag). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "injector_pulse_fired_set"
   },
   {
    "address": "0x03DD4E",
@@ -7882,32 +7882,32 @@
   {
    "address": "0x03E6CC",
    "kind": "function",
-   "name": "call_03E766_then_03E77E",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x03E766 B=0x03E77E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_03E766_then_03E77E"
+   "name": "tank_test_pressure_step_a",
+   "comment": "Calls in this order: test_pressure_copy, atm_estimate_slow_copy. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "tank_test_pressure_step_a"
   },
   {
    "address": "0x03E6D6",
    "kind": "function",
-   "name": "call_03E766_then_03E7C0",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x03E766 B=0x03E7C0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_03E766_then_03E7C0"
+   "name": "tank_test_pressure_step_b",
+   "comment": "Calls in this order: test_pressure_copy, test_pressure_filter_soak. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "tank_test_pressure_step_b"
   },
   {
    "address": "0x03EA5A",
    "kind": "function",
-   "name": "set_7E75_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFF7E75 I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_7E75_0"
+   "name": "cold_start_double_spark_off",
+   "comment": "[7E75] := 0 (cold_start_double_spark_ok). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "cold_start_double_spark_off"
   },
   {
    "address": "0x03ED56",
@@ -8343,12 +8343,12 @@
   {
    "address": "0x0432B0",
    "kind": "function",
-   "name": "set_80C8_FF",
-   "comment": "Shape class 24: byte [K] = 0xFF Member parameters: K=0xFFFF80C8 I=-1 (byte 0xFF). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_80C8_FF"
+   "name": "knock_probe_calls_full",
+   "comment": "[80C8] := 255 (calls_since_80C9_rise). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "knock_probe_calls_full"
   },
   {
    "address": "0x043368",
@@ -8373,12 +8373,12 @@
   {
    "address": "0x044132",
    "kind": "function",
-   "name": "set_81AC_FF",
-   "comment": "Shape class 24: byte [K] = 0xFF Member parameters: K=0xFFFF81AC I=-1 (byte 0xFF). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_81AC_FF"
+   "name": "knock_slot_none",
+   "comment": "[81AC] := 255 (knock_slot). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "knock_slot_none"
   },
   {
    "address": "0x044188",
@@ -8473,32 +8473,32 @@
   {
    "address": "0x0469C6",
    "kind": "function",
-   "name": "set_829C_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFF829C I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_829C_0"
+   "name": "flkc_no_knock_clear",
+   "comment": "[829C] := 0 (flkc_no_knock_yet). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "flkc_no_knock_clear"
   },
   {
    "address": "0x046A3A",
    "kind": "function",
-   "name": "set_829D_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFF829D I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_829D_0"
+   "name": "flkc_stepped_clear",
+   "comment": "[829D] := 0 (flkc_stepped). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "flkc_stepped_clear"
   },
   {
    "address": "0x046A42",
    "kind": "function",
-   "name": "set_82A0_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFF82A0 I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_82A0_0"
+   "name": "flkc_new_step_clear",
+   "comment": "[82A0] := 0 (flkc_new_step). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "flkc_new_step_clear"
   },
   {
    "address": "0x046DB8",
@@ -8533,12 +8533,12 @@
   {
    "address": "0x0475A8",
    "kind": "function",
-   "name": "set_831D_1",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFF831D I=1 (byte 0x01). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_831D_1"
+   "name": "spark_first_step_due_set",
+   "comment": "[831D] := 1 (spark_first_step_due). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "spark_first_step_due_set"
   },
   {
    "address": "0x047604",
@@ -8993,22 +8993,22 @@
   {
    "address": "0x05305E",
    "kind": "function",
-   "name": "byte_copy_5305E",
-   "comment": "Class 50 (4): u8[B] = u8[A]; r6 = s8[A].",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_shapes_b",
-   "decoded_name": "byte_copy"
+   "name": "steering_pump_last_pass_keep",
+   "comment": "[8A48] := [65BF], for the next pass. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "steering_pump_last_pass_keep"
   },
   {
    "address": "0x0530B8",
    "kind": "function",
-   "name": "call_0530C2_then_0530E4",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x0530C2 B=0x0530E4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_0530C2_then_0530E4"
+   "name": "idle_air_sum_and_follow_step",
+   "comment": "Calls in this order: sum5_to_8A4C, air_term_8A50_follow. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "idle_air_sum_and_follow_step"
   },
   {
    "address": "0x0530C2",
@@ -9033,12 +9033,12 @@
   {
    "address": "0x053228",
    "kind": "function",
-   "name": "chain5_053248_053546",
-   "comment": "Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x053248 B=0x05336A C=0x0533DE D=0x053498 E=0x053546. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain5_053248_053546"
+   "name": "idle_air_steering_step",
+   "comment": "Calls in this order: steering_air_request, idle_air_steering, idle_air_term_8A64, idle_air_steering_edge_8A6C, idle_air_steering_sum. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "idle_air_steering_step"
   },
   {
    "address": "0x05323E",
@@ -9053,22 +9053,22 @@
   {
    "address": "0x0535A0",
    "kind": "function",
-   "name": "chain5_05390A_0536BC",
-   "comment": "Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x05390A B=0x0535CA C=0x053610 D=0x05363A E=0x0536BC. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain5_05390A_0536BC"
+   "name": "idle_air_automatic_gearbox_step",
+   "comment": "Calls in this order: idle_in_gear_term_8A98, at_rpm_slip_calc, idle_rpm_low_in_gear_8A88, at_gear_load_flag_8A9C, idle_air_in_gear_at. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "idle_air_automatic_gearbox_step"
   },
   {
    "address": "0x0539B0",
    "kind": "function",
-   "name": "chain3_053AF8_0539C8",
-   "comment": "Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x053AF8 B=0x053A76 C=0x0539C8. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain3_053AF8_0539C8"
+   "name": "idle_air_electric_and_fans_step",
+   "comment": "Calls in this order: idle_air_fans, idle_air_8E46, idle_air_electric_load. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "idle_air_electric_and_fans_step"
   },
   {
    "address": "0x0539BE",
@@ -9083,12 +9083,12 @@
   {
    "address": "0x053C16",
    "kind": "function",
-   "name": "chain4_053D78_053C2C",
-   "comment": "Shape class 17: call A, B, C, then tail-branch to D Member parameters: A=0x053D78 B=0x053C44 C=0x053C7E D=0x053C2C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain4_053D78_053C2C"
+   "name": "idle_air_after_start_step",
+   "comment": "Calls in this order: after_start_air_fade, after_start_air_warm_load, after_start_air_warm_fade, after_start_air_max. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "idle_air_after_start_step"
   },
   {
    "address": "0x053C28",
@@ -9193,22 +9193,22 @@
   {
    "address": "0x055568",
    "kind": "function",
-   "name": "call_0555A0_then_055896",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x0555A0 B=0x055896. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_0555A0_then_055896"
+   "name": "idle_air_subtract_gate_step",
+   "comment": "Calls in this order: idle_air_subtract_conditions, torque_cap_flag_8C44. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "idle_air_subtract_gate_step"
   },
   {
    "address": "0x055572",
    "kind": "function",
-   "name": "chain5_0558AC_055856",
-   "comment": "Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x0558AC B=0x055716 C=0x0556F0 D=0x0556A0 E=0x055856. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain5_0558AC_055856"
+   "name": "idle_air_subtract_step",
+   "comment": "Calls in this order: idle_air_subtract_parts, idle_air_subtract_limit, idle_air_subtract_sum, subtracted_air_term_8C20, idle_subtract_done_flags. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "idle_air_subtract_step"
   },
   {
    "address": "0x0556A0",
@@ -9223,12 +9223,12 @@
   {
    "address": "0x0559C4",
    "kind": "function",
-   "name": "call_0559CE_then_0559D8",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x0559CE B=0x0559D8. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_0559CE_then_0559D8"
+   "name": "torque_cap_copies_step",
+   "comment": "Calls in this order: copyf_8C58_8C50, torque_cap_active_copy. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "torque_cap_copies_step"
   },
   {
    "address": "0x0559CE",
@@ -9243,12 +9243,12 @@
   {
    "address": "0x0559D8",
    "kind": "function",
-   "name": "byte_eq1_flag_559D8",
-   "comment": "Class 66 (3): u8[B] = (u8[A] == 1).",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_shapes_b",
-   "decoded_name": "byte_eq1_flag"
+   "name": "torque_cap_active_copy",
+   "comment": "[8C54] := 1 when [5FB5] is 1. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "torque_cap_active_copy"
   },
   {
    "address": "0x0559F8",
@@ -9403,12 +9403,12 @@
   {
    "address": "0x057B90",
    "kind": "function",
-   "name": "set_8D75_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFF8D75 I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_8D75_0"
+   "name": "anti_theft_8D75_zero",
+   "comment": "[8D75] := 0. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "anti_theft_8D75_zero"
   },
   {
    "address": "0x057FC8",
@@ -9533,12 +9533,12 @@
   {
    "address": "0x0588F0",
    "kind": "function",
-   "name": "call_058944_then_058992",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x058944 B=0x058992. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_058944_then_058992"
+   "name": "front_sensor_lag_start",
+   "comment": "Calls in this order: front_afr_lag_share, adc_reference_read. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "front_sensor_lag_start"
   },
   {
    "address": "0x0588FA",
@@ -9583,22 +9583,22 @@
   {
    "address": "0x058920",
    "kind": "function",
-   "name": "call_05892A_then_058944",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x05892A B=0x058944. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_05892A_then_058944"
+   "name": "input_edges_and_front_lag_step",
+   "comment": "Calls in this order: input_edges_take, front_afr_lag_share. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "input_edges_and_front_lag_step"
   },
   {
    "address": "0x058A84",
    "kind": "function",
-   "name": "set_B018_1",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFB018 I=1 (byte 0x01). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_B018_1"
+   "name": "scan_session_normal_set",
+   "comment": "[B018] := 1 (obd_session). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "scan_session_normal_set"
   },
   {
    "address": "0x058A8C",
@@ -9623,22 +9623,22 @@
   {
    "address": "0x058AA0",
    "kind": "function",
-   "name": "set_8E17_1",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFF8E17 I=1 (byte 0x01). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_8E17_1"
+   "name": "fan_calm_speed_set",
+   "comment": "[8E17] := 1 (fan_calm_speed_under_40). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "fan_calm_speed_set"
   },
   {
    "address": "0x05940A",
    "kind": "function",
-   "name": "set_8E30_1",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFF8E30 I=1 (byte 0x01). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_8E30_1"
+   "name": "reinit_gate_B_set",
+   "comment": "[8E30] := 1 (reinit_gate_B). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "reinit_gate_B_set"
   },
   {
    "address": "0x0594F8",
@@ -9853,12 +9853,12 @@
   {
    "address": "0x05B690",
    "kind": "function",
-   "name": "set_V_word_8ECC",
-   "comment": "V := 1 iff bit 1 of 0x006BC4(17) is 0 and byte 8EDA == 1; 8EE8 := 0/1/2; word 8ECC := build16(V); shadow 8EF6 := V.",
-   "trace": "disassembly/analysis/revlim_freeze_gate_trace.txt",
-   "item": 111,
-   "cluster": "revlim_freeze_gate",
-   "decoded_name": "set_V_word_8ECC"
+   "name": "woken_by_timer_pair_fill",
+   "comment": "Fills the pair [8ECC]: 1 = the wake-up timer woke the ECU as planned, 0 = key or neither. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "woken_by_timer_pair_fill"
   },
   {
    "address": "0x05B73C",
@@ -9974,12 +9974,12 @@
   {
    "address": "0x05D308",
    "kind": "function",
-   "name": "const_via_sat8_5D308",
-   "comment": "Class 114 (2): constant 128.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_shapes_b",
-   "decoded_name": "const_via_sat8"
+   "name": "scan_get_constant_a",
+   "comment": "Scan tool answer, always 128. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "scan_get_constant_a"
   },
   {
    "address": "0x05D31E",
@@ -10134,12 +10134,12 @@
   {
    "address": "0x05D50E",
    "kind": "function",
-   "name": "const_via_sat8_5D50E",
-   "comment": "Class 38 (6): 0x0BE5A8 with fr4 = 0.0: constant 40 40 50 50 128 40 by member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_shapes_b",
-   "decoded_name": "const_via_sat8"
+   "name": "scan_get_constant_b",
+   "comment": "Scan tool answer, always 40. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "scan_get_constant_b"
   },
   {
    "address": "0x05D522",
@@ -10274,12 +10274,12 @@
   {
    "address": "0x05D73E",
    "kind": "function",
-   "name": "const_via_sat8_5D73E",
-   "comment": "Class 69 (3): constant 128 / 64 / 128 via 0x0BE5A8 with fr4 = 0.0.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_shapes_b",
-   "decoded_name": "const_via_sat8"
+   "name": "scan_get_constant_c",
+   "comment": "Scan tool answer, always 128. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "scan_get_constant_c"
   },
   {
    "address": "0x05D768",
@@ -11175,22 +11175,22 @@
   {
    "address": "0x05E788",
    "kind": "function",
-   "name": "set_packed_word_36BA",
-   "comment": "word [36BA] = (v << 8) | (~v & 0xFF), v = r4 & 0xFF (through 0x0BE9A0). Writes exactly that word.",
-   "trace": "disassembly/analysis/timing_040528_trace.txt",
-   "item": 120,
-   "cluster": "timing_040528",
-   "decoded_name": "set_packed_word_36BA"
+   "name": "scan_set_idle_offset_a",
+   "comment": "Scan tool write: keeps the byte and its inverse in [36BA]. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "scan_set_idle_offset_a"
   },
   {
    "address": "0x05E798",
    "kind": "function",
-   "name": "set_packed_word_36BC",
-   "comment": "word [36BC] = (v << 8) | (~v & 0xFF), v = r4 & 0xFF. Writes exactly that word.",
-   "trace": "disassembly/analysis/timing_040528_trace.txt",
-   "item": 120,
-   "cluster": "timing_040528",
-   "decoded_name": "set_packed_word_36BC"
+   "name": "scan_set_idle_offset_b",
+   "comment": "Scan tool write: keeps the byte and its inverse in [36BC]. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "scan_set_idle_offset_b"
   },
   {
    "address": "0x05E7B4",
@@ -11405,12 +11405,12 @@
   {
    "address": "0x05E994",
    "kind": "function",
-   "name": "call_05E99E_then_05E9F0",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x05E99E B=0x05E9F0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_05E99E_then_05E9F0"
+   "name": "tester_keepalive_step",
+   "comment": "Calls in this order: keepalive_8F24_from_8F12, test_bytes_wipe. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "tester_keepalive_step"
   },
   {
    "address": "0x05E99E",
@@ -11868,12 +11868,12 @@
   {
    "address": "0x0616E4",
    "kind": "function",
-   "name": "set_9128_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFF9128 I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_9128_0"
+   "name": "cam_duty_window_clear",
+   "comment": "[9128] := 0 (cam_duty_window_latched). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "cam_duty_window_clear"
   },
   {
    "address": "0x0616EC",
@@ -11918,12 +11918,12 @@
   {
    "address": "0x06290C",
    "kind": "function",
-   "name": "chain3_06297E_06291E",
-   "comment": "Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x06297E B=0x062A46 C=0x06291E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain3_06297E_06291E"
+   "name": "cam_control_step",
+   "comment": "Calls in this order: cam_gate_9258, cam_gate_9259, cam_target_runner. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "cam_control_step"
   },
   {
    "address": "0x06291A",
@@ -11998,22 +11998,22 @@
   {
    "address": "0x0662C4",
    "kind": "function",
-   "name": "set_61E0_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFF61E0 I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_61E0_0"
+   "name": "reinit_gate_C_clear",
+   "comment": "[61E0] := 0 (reinit_gate_C). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "reinit_gate_C_clear"
   },
   {
    "address": "0x0664CA",
    "kind": "function",
-   "name": "call_0582AC_tail_066626_if0",
-   "comment": "Shape class 42: r = F(); if (r & 0xFF) == 0: tail-call G (r0 = r at G); else return r unchanged. Member parameters: F=0x582ac G=0x66626. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "call_0582AC_tail_066626_if0"
+   "name": "airflow_window_edges_if_normal",
+   "comment": "Copies the air flow window edges unless a scan tool mode is on. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "airflow_window_edges_if_normal"
   },
   {
    "address": "0x0665BC",
@@ -12049,12 +12049,12 @@
   {
    "address": "0x06B410",
    "kind": "function",
-   "name": "set_9544_FF",
-   "comment": "Shape class 24: byte [K] = 0xFF Member parameters: K=0xFFFF9544 I=-1 (byte 0xFF). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_9544_FF"
+   "name": "passes_without_fuel_cut_full",
+   "comment": "[9544] := 255 (passes_without_fuel_cut_p0030). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "passes_without_fuel_cut_full"
   },
   {
    "address": "0x06B450",
@@ -12069,12 +12069,12 @@
   {
    "address": "0x06B4C4",
    "kind": "function",
-   "name": "call_06B4CE_then_06B5AE",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x06B4CE B=0x06B5AE. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_06B4CE_then_06B5AE"
+   "name": "p0030_step",
+   "comment": "Calls in this order: p0030_conditions, p0030_call. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "p0030_step"
   },
   {
    "address": "0x06B754",
@@ -12099,42 +12099,42 @@
   {
    "address": "0x06B864",
    "kind": "function",
-   "name": "chain3_06B872_06B93C",
-   "comment": "Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x06B872 B=0x06B8B6 C=0x06B93C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain3_06B872_06B93C"
+   "name": "front_heater_line_step",
+   "comment": "Calls in this order: front_heater_line_allowed, front_heater_line_count, front_heater_line_call. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "front_heater_line_step"
   },
   {
    "address": "0x06BAD8",
    "kind": "function",
-   "name": "call_06BAE2_then_06BB52",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x06BAE2 B=0x06BB52. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_06BAE2_then_06BB52"
+   "name": "maf_volts_codes_step",
+   "comment": "Calls in this order: maf_volts_high_p0103, maf_volts_low_p0102. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "maf_volts_codes_step"
   },
   {
    "address": "0x06C000",
    "kind": "function",
-   "name": "call_06C00A_then_06C2A8",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x06C00A B=0x06C2A8. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_06C00A_then_06C2A8"
+   "name": "front_sensor_codes_step",
+   "comment": "Calls in this order: front_sensor_pin_check, dtc_P0134_front_o2_cold. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "front_sensor_codes_step"
   },
   {
    "address": "0x06C3CE",
    "kind": "function",
-   "name": "set_9584_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFF9584 I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_9584_0"
+   "name": "pedal_compare_allowed_clear",
+   "comment": "[9584] := 0 (pedal_compare_allowed_9584). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "pedal_compare_allowed_clear"
   },
   {
    "address": "0x06C3D6",
@@ -12189,12 +12189,12 @@
   {
    "address": "0x06CAF4",
    "kind": "function",
-   "name": "call_06CAFE_then_06CB98",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x06CAFE B=0x06CB98. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_06CAFE_then_06CB98"
+   "name": "air_pump_state_codes_step",
+   "comment": "Calls in this order: dtc_P2257_check, air_pump_state_p2258. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "air_pump_state_codes_step"
   },
   {
    "address": "0x06CDB0",
@@ -12209,12 +12209,12 @@
   {
    "address": "0x06D20C",
    "kind": "function",
-   "name": "chain5_06D222_06D4C0",
-   "comment": "Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x06D222 B=0x06D27A C=0x06D2DE D=0x06D3A8 E=0x06D4C0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain5_06D222_06D4C0"
+   "name": "network_codes_step",
+   "comment": "Calls in this order: network_codes_allowed, u0073_judge, u0122_u0416_judge, u0101_u0402_judge, dtc_U0140_U0422_judge. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "network_codes_step"
   },
   {
    "address": "0x06D5EA",
@@ -12229,12 +12229,12 @@
   {
    "address": "0x06D890",
    "kind": "function",
-   "name": "chain4_06DA84_06DB80",
-   "comment": "Shape class 17: call A, B, C, then tail-branch to D Member parameters: A=0x06DA84 B=0x06DA9E C=0x06DB50 D=0x06DB80. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain4_06DA84_06DB80"
+   "name": "air_pressure_codes_step",
+   "comment": "Calls in this order: air_pressure_volts, air_pressure_change, air_pressure_change_sum, air_pressure_low_high. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "air_pressure_codes_step"
   },
   {
    "address": "0x06E224",
@@ -12249,32 +12249,32 @@
   {
    "address": "0x06E47C",
    "kind": "function",
-   "name": "call_06E486_then_06E50E",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x06E486 B=0x06E50E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_06E486_then_06E50E"
+   "name": "valve_line_codes_step",
+   "comment": "Calls in this order: valve_line_p04ac, valve_line_p04ad. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "valve_line_codes_step"
   },
   {
    "address": "0x06E5BC",
    "kind": "function",
-   "name": "set_964E_FF_06E5BC",
-   "comment": "Shape class 24: byte [K] = 0xFF Member parameters: K=0xFFFF964E I=-1 (byte 0xFF). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_964E_FF"
+   "name": "purge_line_state_unknown_start",
+   "comment": "[964E] := 255 (purge_line_chip_state_last). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "purge_line_state_unknown_start"
   },
   {
    "address": "0x06E5C4",
    "kind": "function",
-   "name": "set_964E_FF_06E5C4",
-   "comment": "Shape class 24: byte [K] = 0xFF Member parameters: K=0xFFFF964E I=-1 (byte 0xFF). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_964E_FF"
+   "name": "purge_line_state_unknown_clear",
+   "comment": "[964E] := 255 (purge_line_chip_state_last). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "purge_line_state_unknown_clear"
   },
   {
    "address": "0x06E834",
@@ -12359,12 +12359,12 @@
   {
    "address": "0x06FC14",
    "kind": "function",
-   "name": "call_06FC70_then_06FC56",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x06FC70 B=0x06FC56. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_06FC70_then_06FC56"
+   "name": "throttle_fault_kept_start",
+   "comment": "Calls in this order: self_test_first_look_from_kept, throttle_fault_kept_clear. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "throttle_fault_kept_start"
   },
   {
    "address": "0x07042E",
@@ -12599,12 +12599,12 @@
   {
    "address": "0x0710C8",
    "kind": "function",
-   "name": "call_0710D2_then_071152",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x0710D2 B=0x071152. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_0710D2_then_071152"
+   "name": "fuel_level_volts_codes_step",
+   "comment": "Calls in this order: p0463_check, p0462_check. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "fuel_level_volts_codes_step"
   },
   {
    "address": "0x07120C",
@@ -12619,12 +12619,12 @@
   {
    "address": "0x0712C2",
    "kind": "function",
-   "name": "call_0714A4_then_07132C",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x0714A4 B=0x07132C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_0714A4_then_07132C"
+   "name": "fuel_level_stuck_code_step",
+   "comment": "Calls in this order: fuel_level_min_max, p0461_check. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "fuel_level_stuck_code_step"
   },
   {
    "address": "0x071328",
@@ -12639,12 +12639,12 @@
   {
    "address": "0x0717A8",
    "kind": "function",
-   "name": "call_0717DA_then_0717EC",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x0717DA B=0x0717EC. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_0717DA_then_0717EC"
+   "name": "call_count_test_step",
+   "comment": "Calls in this order: call_count_check, call_count_answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "call_count_test_step"
   },
   {
    "address": "0x071A66",
@@ -12709,12 +12709,12 @@
   {
    "address": "0x072F54",
    "kind": "function",
-   "name": "call_072F5E_then_073006",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x072F5E B=0x073006. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_072F5E_then_073006"
+   "name": "output_chip_status_step",
+   "comment": "Calls in this order: output_line_status_copy, output_chips_silent_flag. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "output_chip_status_step"
   },
   {
    "address": "0x0734E0",
@@ -12889,12 +12889,12 @@
   {
    "address": "0x077BBA",
    "kind": "function",
-   "name": "set_9A48_to_1",
-   "comment": "float [9A48] = 1.0. Only store to that cell found. Chain call 12 of 64 (13 of 66).",
-   "trace": "disassembly/analysis/fn_077FA0_trace.txt",
-   "item": 125,
-   "cluster": "fn_077FA0",
-   "decoded_name": "set_9A48_to_1"
+   "name": "misfire_limit_factor_one",
+   "comment": "[9A48] := 1.0, the factor on the misfire limits. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "misfire_limit_factor_one"
   },
   {
    "address": "0x077FA0",
@@ -13009,12 +13009,12 @@
   {
    "address": "0x07C9E8",
    "kind": "function",
-   "name": "call_07C9F2_then_07CA4C",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x07C9F2 B=0x07CA4C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_07C9F2_then_07CA4C"
+   "name": "starter_signal_codes_step",
+   "comment": "Calls in this order: p0617_report, p0616_report. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "starter_signal_codes_step"
   },
   {
    "address": "0x07CB16",
@@ -13029,22 +13029,22 @@
   {
    "address": "0x07CB1A",
    "kind": "function",
-   "name": "chain3_07CB30_07CCD0",
-   "comment": "Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x07CB30 B=0x07CC30 C=0x07CCD0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain3_07CB30_07CCD0"
+   "name": "injector_codes_step",
+   "comment": "Calls in this order: injector_check_allowed, injector_fault_counts, injector_codes_set_clear. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "injector_codes_step"
   },
   {
    "address": "0x07CB28",
    "kind": "function",
-   "name": "set_A232_1",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA232 I=1 (byte 0x01). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A232_1"
+   "name": "tip_in_pulse_seen_set",
+   "comment": "[A232] := 1 (tip_in_pulse_since_check). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "tip_in_pulse_seen_set"
   },
   {
    "address": "0x07CE6E",
@@ -13059,12 +13059,12 @@
   {
    "address": "0x07CE72",
    "kind": "function",
-   "name": "chain3_07CE80_07CF94",
-   "comment": "Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x07CE80 B=0x07CEF4 C=0x07CF94. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain3_07CE80_07CF94"
+   "name": "coil_codes_step",
+   "comment": "Calls in this order: coil_code_conditions, coil_code_count, coil_code_report. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "coil_codes_step"
   },
   {
    "address": "0x07D144",
@@ -13159,22 +13159,22 @@
   {
    "address": "0x07F584",
    "kind": "function",
-   "name": "call_07F58E_then_07F5EE",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x07F58E B=0x07F5EE. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_07F58E_then_07F5EE"
+   "name": "knock_line_codes_step",
+   "comment": "Calls in this order: knock_line_high_code, knock_line_low_code. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "knock_line_codes_step"
   },
   {
    "address": "0x07F678",
    "kind": "function",
-   "name": "set_A36C_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA36C I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A36C_0"
+   "name": "closed_stop_judge_clear",
+   "comment": "[A36C] := 0 (closed_stop_may_judge). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "closed_stop_judge_clear"
   },
   {
    "address": "0x07F69A",
@@ -13189,12 +13189,12 @@
   {
    "address": "0x07F8C8",
    "kind": "function",
-   "name": "set_A374_1",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA374 I=1 (byte 0x01). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A374_1"
+   "name": "tests_unfinished_set",
+   "comment": "[A374] := 1 (tests_unfinished). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "tests_unfinished_set"
   },
   {
    "address": "0x07F95A",
@@ -13219,12 +13219,12 @@
   {
    "address": "0x07FADC",
    "kind": "function",
-   "name": "set_A37E_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA37E I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A37E_0"
+   "name": "motor_duty_judge_clear",
+   "comment": "[A37E] := 0 (motor_duty_may_judge). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "motor_duty_judge_clear"
   },
   {
    "address": "0x07FAFE",
@@ -13239,22 +13239,22 @@
   {
    "address": "0x07FC80",
    "kind": "function",
-   "name": "set_A38C_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA38C I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A38C_0"
+   "name": "motor_supply_on_judge_clear",
+   "comment": "[A38C] := 0 (motor_supply_on_may_judge). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "motor_supply_on_judge_clear"
   },
   {
    "address": "0x07FC88",
    "kind": "function",
-   "name": "set_A38D_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA38D I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A38D_0"
+   "name": "motor_supply_off_judge_clear",
+   "comment": "[A38D] := 0 (motor_supply_off_may_judge). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "motor_supply_off_judge_clear"
   },
   {
    "address": "0x07FCAA",
@@ -13299,12 +13299,12 @@
   {
    "address": "0x080538",
    "kind": "function",
-   "name": "chain4_08054A_08070E",
-   "comment": "Shape class 17: call A, B, C, then tail-branch to D Member parameters: A=0x08054A B=0x0806AC C=0x0806BC D=0x08070E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain4_08054A_08070E"
+   "name": "rear_sensor_volts_codes_step",
+   "comment": "Calls in this order: rear_o2_enable_A3AE, rear_o2_switch_state_store, p0138_report, p0137_step. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "rear_sensor_volts_codes_step"
   },
   {
    "address": "0x080C50",
@@ -13409,12 +13409,12 @@
   {
    "address": "0x0822D0",
    "kind": "function",
-   "name": "chain3_0822DE_0823C4",
-   "comment": "Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x0822DE B=0x08232E C=0x0823C4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain3_0822DE_0823C4"
+   "name": "rear_heater_codes_all_step",
+   "comment": "Calls in this order: rear_heater_codes_allowed, rear_heater_line_count, rear_heater_codes_step. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "rear_heater_codes_all_step"
   },
   {
    "address": "0x0825E0",
@@ -13439,12 +13439,12 @@
   {
    "address": "0x0827FC",
    "kind": "function",
-   "name": "set_A44A_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA44A I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A44A_0"
+   "name": "open_spring_test_clear",
+   "comment": "[A44A] := 0 (open_spring_test_running). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "open_spring_test_clear"
   },
   {
    "address": "0x082810",
@@ -13499,12 +13499,12 @@
   {
    "address": "0x083AC6",
    "kind": "function",
-   "name": "chain5_083ADC_084028",
-   "comment": "Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x083ADC B=0x083EC0 C=0x083F48 D=0x083F8E E=0x084028. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain5_083ADC_084028"
+   "name": "rear_sensor_rise_test_step",
+   "comment": "Calls in this order: rear_rise_allowed, rear_rise_arm, rear_rise_wait_flag, rear_rise_steady, rear_rise_verdict_call. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "rear_sensor_rise_test_step"
   },
   {
    "address": "0x084378",
@@ -13559,22 +13559,22 @@
   {
    "address": "0x084E6C",
    "kind": "function",
-   "name": "call_084E80_then_085068",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x084E80 B=0x085068. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_084E80_then_085068"
+   "name": "tank_valve_line_codes_step",
+   "comment": "Calls in this order: p1400_check, p1420_check. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "tank_valve_line_codes_step"
   },
   {
    "address": "0x084E76",
    "kind": "function",
-   "name": "call_084F86_then_085164",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x084F86 B=0x085164. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_084F86_then_085164"
+   "name": "tank_valve_line_codes_service_step",
+   "comment": "Calls in this order: p1400_check_service, p1420_check_service. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "tank_valve_line_codes_service_step"
   },
   {
    "address": "0x085252",
@@ -13589,22 +13589,22 @@
   {
    "address": "0x085D88",
    "kind": "function",
-   "name": "chain4_085D9A_085EE2",
-   "comment": "Shape class 17: call A, B, C, then tail-branch to D Member parameters: A=0x085D9A B=0x085DE8 C=0x085E5C D=0x085EE2. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain4_085D9A_085EE2"
+   "name": "p0068_step",
+   "comment": "Calls in this order: p0068_allowed, p0068_low_count, p0068_high_count, p0068_report. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "p0068_step"
   },
   {
    "address": "0x085F8C",
    "kind": "function",
-   "name": "call_085F96_then_085FFC",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x085F96 B=0x085FFC. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_085F96_then_085FFC"
+   "name": "map_sensor_volts_codes_step",
+   "comment": "Calls in this order: p0108_map_high, p0107_map_low. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "map_sensor_volts_codes_step"
   },
   {
    "address": "0x08608C",
@@ -13629,32 +13629,32 @@
   {
    "address": "0x0860A4",
    "kind": "function",
-   "name": "chain3_0860B2_08614E",
-   "comment": "Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x0860B2 B=0x08611A C=0x08614E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain3_0860B2_08614E"
+   "name": "p2431_step",
+   "comment": "Calls in this order: p2431_allowed, p2431_key_on_pressure, p2431_verdict. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "p2431_step"
   },
   {
    "address": "0x087074",
    "kind": "function",
-   "name": "set_A59C_1",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA59C I=1 (byte 0x01). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A59C_1"
+   "name": "reinit_gate_A_set",
+   "comment": "[A59C] := 1 (reinit_gate_A). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "reinit_gate_A_set"
   },
   {
    "address": "0x08707C",
    "kind": "function",
-   "name": "set_A59C_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA59C I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A59C_0"
+   "name": "reinit_gate_A_clear",
+   "comment": "[A59C] := 0 (reinit_gate_A). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "reinit_gate_A_clear"
   },
   {
    "address": "0x087084",
@@ -13679,12 +13679,12 @@
   {
    "address": "0x087EF0",
    "kind": "function",
-   "name": "set_A5DE_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA5DE I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A5DE_0"
+   "name": "return_spring_test_clear",
+   "comment": "[A5DE] := 0 (return_spring_test_running). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "return_spring_test_clear"
   },
   {
    "address": "0x087F0C",
@@ -13719,12 +13719,12 @@
   {
    "address": "0x088270",
    "kind": "function",
-   "name": "call_08827A_then_088350",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x08827A B=0x088350. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_08827A_then_088350"
+   "name": "air_pump_pressure_volts_codes_step",
+   "comment": "Calls in this order: sai_pressure_sensor_low_p2432, sai_pressure_sensor_high_p2433. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "air_pump_pressure_volts_codes_step"
   },
   {
    "address": "0x08C3A8",
@@ -13789,62 +13789,62 @@
   {
    "address": "0x08CEC2",
    "kind": "function",
-   "name": "set_A83C_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA83C I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A83C_0"
+   "name": "starter_relay_stuck_on_clear",
+   "comment": "[A83C] := 0 (starter_relay_stuck_on). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "starter_relay_stuck_on_clear"
   },
   {
    "address": "0x08CECA",
    "kind": "function",
-   "name": "set_A83D_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA83D I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A83D_0"
+   "name": "starter_relay_high_passed_clear",
+   "comment": "[A83D] := 0 (starter_relay_high_passed). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "starter_relay_high_passed_clear"
   },
   {
    "address": "0x08CED2",
    "kind": "function",
-   "name": "set_A840_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA840 I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A840_0"
+   "name": "starter_relay_low_failed_clear",
+   "comment": "[A840] := 0 (starter_relay_low_failed). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "starter_relay_low_failed_clear"
   },
   {
    "address": "0x08CEDA",
    "kind": "function",
-   "name": "set_A841_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA841 I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A841_0"
+   "name": "starter_relay_low_passed_clear",
+   "comment": "[A841] := 0 (starter_relay_low_passed). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "starter_relay_low_passed_clear"
   },
   {
    "address": "0x08CF38",
    "kind": "function",
-   "name": "set_A84A_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA84A I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A84A_0"
+   "name": "clutch_interlock_verdict_clear",
+   "comment": "[A84A] := 0 (clutch_interlock_verdict_byte). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "clutch_interlock_verdict_clear"
   },
   {
    "address": "0x08CF40",
    "kind": "function",
-   "name": "set_A849_FF",
-   "comment": "Shape class 24: byte [K] = 0xFF Member parameters: K=0xFFFFA849 I=-1 (byte 0xFF). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A849_FF"
+   "name": "clutch_interlock_status_unknown",
+   "comment": "[A849] := 255 (clutch_interlock_status_byte). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "clutch_interlock_status_unknown"
   },
   {
    "address": "0x08D094",
@@ -13859,22 +13859,22 @@
   {
    "address": "0x08D186",
    "kind": "function",
-   "name": "set_A84C_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA84C I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A84C_0"
+   "name": "starter_signal_low_fail_clear",
+   "comment": "[A84C] := 0 (starter_signal_low_fail). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "starter_signal_low_fail_clear"
   },
   {
    "address": "0x08D18E",
    "kind": "function",
-   "name": "set_A84D_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA84D I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A84D_0"
+   "name": "starter_signal_low_passed_clear",
+   "comment": "[A84D] := 0 (p0616_passed). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "starter_signal_low_passed_clear"
   },
   {
    "address": "0x08D1D4",
@@ -13889,22 +13889,22 @@
   {
    "address": "0x08D2D8",
    "kind": "function",
-   "name": "set_A854_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA854 I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A854_0"
+   "name": "starter_signal_high_fail_clear",
+   "comment": "[A854] := 0 (starter_signal_high_fail). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "starter_signal_high_fail_clear"
   },
   {
    "address": "0x08D2E0",
    "kind": "function",
-   "name": "set_A855_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFA855 I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A855_0"
+   "name": "starter_signal_high_passed_clear",
+   "comment": "[A855] := 0 (p0617_passed). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "starter_signal_high_passed_clear"
   },
   {
    "address": "0x08D398",
@@ -13929,32 +13929,32 @@
   {
    "address": "0x08D908",
    "kind": "function",
-   "name": "call_08D912_then_08D982",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x08D912 B=0x08D982. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_08D912_then_08D982"
+   "name": "intake_air_volts_codes_step",
+   "comment": "Calls in this order: intake_air_high_p0113, intake_air_low_p0112. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "intake_air_volts_codes_step"
   },
   {
    "address": "0x08DA1C",
    "kind": "function",
-   "name": "set_A882_FF_08DA1C",
-   "comment": "Shape class 24: byte [K] = 0xFF Member parameters: K=0xFFFFA882 I=-1 (byte 0xFF). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A882_FF"
+   "name": "wastegate_chip_status_unknown_start",
+   "comment": "[A882] := 255 (wgmon_status_prev). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "wastegate_chip_status_unknown_start"
   },
   {
    "address": "0x08DA24",
    "kind": "function",
-   "name": "set_A882_FF_08DA24",
-   "comment": "Shape class 24: byte [K] = 0xFF Member parameters: K=0xFFFFA882 I=-1 (byte 0xFF). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_A882_FF"
+   "name": "wastegate_chip_status_unknown_clear",
+   "comment": "[A882] := 255 (wgmon_status_prev). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "wastegate_chip_status_unknown_clear"
   },
   {
    "address": "0x08DA2C",
@@ -14029,12 +14029,12 @@
   {
    "address": "0x08DC30",
    "kind": "function",
-   "name": "chain3_08DC80_08DD1A",
-   "comment": "Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x08DC80 B=0x08DCE4 C=0x08DD1A. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain3_08DC80_08DD1A"
+   "name": "tumble_motor_codes_step",
+   "comment": "Calls in this order: tumble_motor_codes_clear_both, tumble_motor_codes_on_both, tumble_motor_codes_off_both. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "tumble_motor_codes_step"
   },
   {
    "address": "0x08DE90",
@@ -14059,22 +14059,22 @@
   {
    "address": "0x08E1F6",
    "kind": "function",
-   "name": "call_08E202_twice_08E1F6",
-   "comment": "Shape class 54: call F(r4 = R1), then FALL THROUGH into F with r4 = R2: F is the function that starts at the member's end Member parameters: R1=0x9827c F=0x8e202 R2=0x98288. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "call_08E202_twice_08E1F6"
+   "name": "tumble_statistics_halve_both",
+   "comment": "Calls in this order: tumble_statistics_halve, tumble_statistics_halve. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "tumble_statistics_halve_both"
   },
   {
    "address": "0x08E2A0",
    "kind": "function",
-   "name": "chain3_08E2AE_08E346",
-   "comment": "Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x08E2AE B=0x08E2DE C=0x08E346. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain3_08E2AE_08E346"
+   "name": "tumble_sensor_codes_step",
+   "comment": "Calls in this order: tumble_sensor_codes_allowed, tumble_sensor_high_codes_both, tumble_sensor_low_codes_both. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "tumble_sensor_codes_step"
   },
   {
    "address": "0x08E588",
@@ -14109,12 +14109,12 @@
   {
    "address": "0x08FA3A",
    "kind": "function",
-   "name": "chain5_08FA54_08FB58",
-   "comment": "Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x08FA54 B=0x08FA78 C=0x08FAA4 D=0x08FAEC E=0x08FB58. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain5_08FA54_08FB58"
+   "name": "p0125_step",
+   "comment": "Calls in this order: p0125_time_limit, p0125_speed_credit, p0125_timer, p0125_allowed, p0125_report. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "p0125_step"
   },
   {
    "address": "0x08FA50",
@@ -14129,12 +14129,12 @@
   {
    "address": "0x08FC10",
    "kind": "function",
-   "name": "call_08FC1A_then_08FC8A",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x08FC1A B=0x08FC8A. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_08FC1A_then_08FC8A"
+   "name": "coolant_volts_codes_step",
+   "comment": "Calls in this order: p0118_coolant_high, p0117_coolant_low. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "coolant_volts_codes_step"
   },
   {
    "address": "0x08FD24",
@@ -14169,12 +14169,12 @@
   {
    "address": "0x0900AA",
    "kind": "function",
-   "name": "call_09021A_then_090334",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x09021A B=0x090334. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_09021A_then_090334"
+   "name": "cam_missing_codes_step",
+   "comment": "Calls in this order: cam_missing_cranking_check, p0340_p0345_report. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "cam_missing_codes_step"
   },
   {
    "address": "0x0903DC",
@@ -14219,82 +14219,82 @@
   {
    "address": "0x090F92",
    "kind": "function",
-   "name": "call_090F9E_twice_090F92",
-   "comment": "Shape class 54: call F(r4 = R1), then FALL THROUGH into F with r4 = R2: F is the function that starts at the member's end Member parameters: R1=0x982f4 F=0x90f9e R2=0x98354. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "call_090F9E_twice_090F92"
+   "name": "cam_monitor_ratio_word_both",
+   "comment": "Calls in this order: cam_monitor_ratio_word, cam_monitor_ratio_word. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "cam_monitor_ratio_word_both"
   },
   {
    "address": "0x090FFC",
    "kind": "function",
-   "name": "call_091008_twice_090FFC",
-   "comment": "Shape class 54: call F(r4 = R1), then FALL THROUGH into F with r4 = R2: F is the function that starts at the member's end Member parameters: R1=0x982f4 F=0x91008 R2=0x98354. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "call_091008_twice_090FFC"
+   "name": "cam_monitor_ratio_publish_both",
+   "comment": "Calls in this order: cam_monitor_ratio_publish, cam_monitor_ratio_publish. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "cam_monitor_ratio_publish_both"
   },
   {
    "address": "0x09123C",
    "kind": "function",
-   "name": "call_091246_then_091292",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x091246 B=0x091292. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_091246_then_091292"
+   "name": "p0500_group_step",
+   "comment": "Calls in this order: p0500_allowed, p0500_step. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "p0500_group_step"
   },
   {
    "address": "0x09148E",
    "kind": "function",
-   "name": "set_ACF6_when_V1",
-   "comment": "If V == 1 and byte 0xFFFF34D8 is not in {0, 20}: byte 0xFFFFACF6 := 1. This is the only resolved writer of ACF6, and it stores 1 only.",
-   "trace": "disassembly/analysis/revlim_freeze_gate_trace.txt",
-   "item": 111,
-   "cluster": "revlim_freeze_gate",
-   "decoded_name": "set_ACF6_when_V1"
+   "name": "code_mode_ACF6_if_woken_by_timer",
+   "comment": "[ACF6] := 1 when the timer woke the ECU and the leak test step is not 0 or 20. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "code_mode_ACF6_if_woken_by_timer"
   },
   {
    "address": "0x095A90",
    "kind": "function",
-   "name": "call_095AA4_then_095C10",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x095AA4 B=0x095C10. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_095AA4_then_095C10"
+   "name": "tank_switching_valve_codes_step",
+   "comment": "Calls in this order: p2419_check, p2420_check. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "tank_switching_valve_codes_step"
   },
   {
    "address": "0x095A9A",
    "kind": "function",
-   "name": "call_095B7E_then_095D28",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x095B7E B=0x095D28. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_095B7E_then_095D28"
+   "name": "tank_switching_valve_codes_key_off_step",
+   "comment": "Calls in this order: p2419_check_key_off, p2420_check_key_off. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "tank_switching_valve_codes_key_off_step"
   },
   {
    "address": "0x095E58",
    "kind": "function",
-   "name": "call_095E6C_then_095FD0",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x095E6C B=0x095FD0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_095E6C_then_095FD0"
+   "name": "leak_pump_codes_step",
+   "comment": "Calls in this order: p2401_check, p2402_check. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "leak_pump_codes_step"
   },
   {
    "address": "0x095E62",
    "kind": "function",
-   "name": "call_095F42_then_0960EA",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x095F42 B=0x0960EA. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_095F42_then_0960EA"
+   "name": "leak_pump_codes_key_off_step",
+   "comment": "Calls in this order: p2401_check_key_off, p2402_check_key_off. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "leak_pump_codes_key_off_step"
   },
   {
    "address": "0x096534",
@@ -14329,12 +14329,12 @@
   {
    "address": "0x097514",
    "kind": "function",
-   "name": "set_8E30_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFF8E30 I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_8E30_0"
+   "name": "reinit_gate_B_clear",
+   "comment": "[8E30] := 0 (reinit_gate_B). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "reinit_gate_B_clear"
   },
   {
    "address": "0x098686",
@@ -14433,12 +14433,12 @@
   {
    "address": "0x09CA10",
    "kind": "function",
-   "name": "set_B450_0",
-   "comment": "Shape class 46: u8[A] = V (V = 0 in every member). Member parameters: A=0xffffb450 V=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "set_B450_0"
+   "name": "scan_diag_mode_clear",
+   "comment": "[B450] := 0 (diag_mode_byte). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "scan_diag_mode_clear"
   },
   {
    "address": "0x09CA18",
@@ -14750,12 +14750,12 @@
   {
    "address": "0x0A85FC",
    "kind": "function",
-   "name": "set_AF72_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFAF72 I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_AF72_0"
+   "name": "scan_fuel_state_bank_2_zero",
+   "comment": "[AF72] := 0 (scan_id_03_fuel_state_bank_2). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "scan_fuel_state_bank_2_zero"
   },
   {
    "address": "0x0A86C4",
@@ -34191,262 +34191,262 @@
   {
    "address": "0x07E664",
    "kind": "function",
-   "name": "self_test_7E664",
-   "comment": "Comparison: raw pedal input against the smoothed value [64C0]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7E664"
+   "name": "self_test_pedal_raw",
+   "comment": "Compares the raw pedal input with the value in use. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_pedal_raw"
   },
   {
    "address": "0x07E6D2",
    "kind": "function",
-   "name": "self_test_7E6D2",
-   "comment": "Comparison: pedal percent [64F8]+[64FC]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7E6D2"
+   "name": "self_test_pedal_percent",
+   "comment": "Processor test. Comparison: pedal percent [64F8]+[64FC]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_pedal_percent"
   },
   {
    "address": "0x07E714",
    "kind": "function",
-   "name": "self_test_7E714",
-   "comment": "Comparison: final pedal percent [6500]+[6504]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7E714"
+   "name": "self_test_pedal_final",
+   "comment": "Processor test. Comparison: final pedal percent [6500]+[6504]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_pedal_final"
   },
   {
    "address": "0x07E7D0",
    "kind": "function",
-   "name": "self_test_7E7D0",
-   "comment": "Comparison: pedal speed limit factor [6508]+[650C]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7E7D0"
+   "name": "self_test_speed_factor",
+   "comment": "Processor test. Comparison: pedal speed limit factor [6508]+[650C]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_speed_factor"
   },
   {
    "address": "0x07E82A",
    "kind": "function",
-   "name": "self_test_7E82A",
-   "comment": "Comparison: [8604]+[8608]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7E82A"
+   "name": "self_test_cruise_and_cap",
+   "comment": "Processor test. Comparison: [8604]+[8608]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_cruise_and_cap"
   },
   {
    "address": "0x07E864",
    "kind": "function",
-   "name": "self_test_7E864",
-   "comment": "Comparison: [862C]+[8630]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7E864"
+   "name": "self_test_request_follower",
+   "comment": "Processor test. Comparison: [862C]+[8630]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_request_follower"
   },
   {
    "address": "0x07E890",
    "kind": "function",
-   "name": "self_test_7E890",
-   "comment": "Comparison: requested torque [860C]+[8614]+[861C]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7E890"
+   "name": "self_test_pedal_request",
+   "comment": "Processor test. Comparison: requested torque [860C]+[8614]+[861C]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_pedal_request"
   },
   {
    "address": "0x07E8C0",
    "kind": "function",
-   "name": "self_test_7E8C0",
-   "comment": "Comparison: requested torque, second result [8610]+[8618]+[8620]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7E8C0"
+   "name": "self_test_pedal_step",
+   "comment": "Processor test. Comparison: requested torque, second result [8610]+[8618]+[8620]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_pedal_step"
   },
   {
    "address": "0x07E8F2",
    "kind": "function",
-   "name": "self_test_7E8F2",
-   "comment": "Comparison: plate target from the throttle target maps [8624]+[8628]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7E8F2"
+   "name": "self_test_plate_map",
+   "comment": "Processor test. Comparison: plate target from the throttle target maps [8624]+[8628]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_plate_map"
   },
   {
    "address": "0x07E91E",
    "kind": "function",
-   "name": "self_test_7E91E",
-   "comment": "Comparison: start plate adder [845C]+[8460]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7E91E"
+   "name": "self_test_start_plate",
+   "comment": "Processor test. Comparison: start plate adder [845C]+[8460]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_start_plate"
   },
   {
    "address": "0x07E94A",
    "kind": "function",
-   "name": "self_test_7E94A",
-   "comment": "Comparison: idle air plate [87BC]+[87C0]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7E94A"
+   "name": "self_test_idle_plate",
+   "comment": "Processor test. Comparison: idle air plate [87BC]+[87C0]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_idle_plate"
   },
   {
    "address": "0x07E976",
    "kind": "function",
-   "name": "self_test_7E976",
-   "comment": "Comparison: final plate target [8450]+[8454]+[8458]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7E976"
+   "name": "self_test_plate_target",
+   "comment": "Processor test. Comparison: final plate target [8450]+[8454]+[8458]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_plate_target"
   },
   {
    "address": "0x07E9B4",
    "kind": "function",
-   "name": "self_test_7E9B4",
-   "comment": "Comparison: motor position target [8CE8]+[8CEC]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7E9B4"
+   "name": "self_test_motor_target",
+   "comment": "Processor test. Comparison: motor position target [8CE8]+[8CEC]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_motor_target"
   },
   {
    "address": "0x07EADC",
    "kind": "function",
-   "name": "self_test_7EADC",
-   "comment": "Comparison: [8634]+[8638]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7EADC"
+   "name": "self_test_rise_ramp",
+   "comment": "Processor test. Comparison: [8634]+[8638]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_rise_ramp"
   },
   {
    "address": "0x07EB08",
    "kind": "function",
-   "name": "self_test_7EB08",
-   "comment": "Comparison: requested torque fall [863C]+[8640]+[8644]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7EB08"
+   "name": "self_test_request_fall",
+   "comment": "Processor test. Comparison: requested torque fall [863C]+[8640]+[8644]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_request_fall"
   },
   {
    "address": "0x07EB38",
    "kind": "function",
-   "name": "self_test_7EB38",
-   "comment": "Comparison: [8648]+[864C]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7EB38"
+   "name": "self_test_request_cap",
+   "comment": "Processor test. Comparison: [8648]+[864C]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_request_cap"
   },
   {
    "address": "0x07EB7A",
    "kind": "function",
-   "name": "self_test_7EB7A",
-   "comment": "Comparison: [8650]+[8654]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7EB7A"
+   "name": "self_test_external_cap",
+   "comment": "Processor test. Comparison: [8650]+[8654]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_external_cap"
   },
   {
    "address": "0x07EBA6",
    "kind": "function",
-   "name": "self_test_7EBA6",
-   "comment": "Comparison: [8658]+[865C]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7EBA6"
+   "name": "self_test_rpm_cap",
+   "comment": "Processor test. Comparison: [8658]+[865C]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_rpm_cap"
   },
   {
    "address": "0x07EBD2",
    "kind": "function",
-   "name": "self_test_7EBD2",
-   "comment": "Comparison: [8660]+[8664]+[8668]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7EBD2"
+   "name": "self_test_request_as_pedal",
+   "comment": "Processor test. Comparison: [8660]+[8664]+[8668]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_request_as_pedal"
   },
   {
    "address": "0x07EC02",
    "kind": "function",
-   "name": "self_test_7EC02",
-   "comment": "Comparison: gearbox request flag [5DF0]+[5DF1]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7EC02"
+   "name": "self_test_gearbox_ignored",
+   "comment": "Processor test. Comparison: gearbox request flag [5DF0]+[5DF1]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_gearbox_ignored"
   },
   {
    "address": "0x07EC42",
    "kind": "function",
-   "name": "self_test_7EC42",
-   "comment": "Comparison: [866C]+[8670]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7EC42"
+   "name": "self_test_limit_85C4",
+   "comment": "Processor test. Comparison: [866C]+[8670]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_limit_85C4"
   },
   {
    "address": "0x07EC6E",
    "kind": "function",
-   "name": "self_test_7EC6E",
-   "comment": "Comparison: cruise switch bits [6171]+[6172]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7EC6E"
+   "name": "self_test_cruise_permit",
+   "comment": "Processor test. Comparison: cruise switch bits [6171]+[6172]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_cruise_permit"
   },
   {
    "address": "0x07ECAE",
    "kind": "function",
-   "name": "self_test_7ECAE",
-   "comment": "Comparison: throttle test permission [6AA6]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7ECAE"
+   "name": "self_test_follow_allowed",
+   "comment": "Processor test. Comparison: throttle test permission [6AA6]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_follow_allowed"
   },
   {
    "address": "0x07ECD0",
    "kind": "function",
-   "name": "self_test_7ECD0",
-   "comment": "Comparison: plate above stop [6A9C]+[6AA0]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7ECD0"
+   "name": "self_test_plate_above_stop",
+   "comment": "Processor test. Comparison: plate above stop [6A9C]+[6AA0]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_plate_above_stop"
   },
   {
    "address": "0x07ECFC",
    "kind": "function",
-   "name": "self_test_7ECFC",
-   "comment": "Comparison: throttle following test [6AA4]+[6AA5]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7ECFC"
+   "name": "self_test_follow_fault",
+   "comment": "Processor test. Comparison: throttle following test [6AA4]+[6AA5]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_follow_fault"
   },
   {
    "address": "0x07EE00",
    "kind": "function",
-   "name": "self_test_7EE00",
-   "comment": "Comparison: [8674]+[8678]. r0 = 1 when it is not the fixed answer. (item 301)",
-   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
-   "item": 301,
-   "cluster": "torque_self_tests",
-   "decoded_name": "self_test_7EE00"
+   "name": "self_test_table_cap",
+   "comment": "Processor test. Comparison: [8674]+[8678]. r0 = 1 when it is not the fixed answer. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_table_cap"
   },
   {
    "address": "0x0BB400",
@@ -38241,22 +38241,22 @@
   {
    "address": "0x04AFB2",
    "kind": "function",
-   "name": "call_023016_if_8EDC_0",
-   "comment": "While [8EDC] = 0 calls 0x023016. (item 319)",
-   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
-   "item": 319,
-   "cluster": "last_leftovers_047000",
-   "decoded_name": "call_023016_if_8EDC_0"
+   "name": "speed_history_shift_if_awake",
+   "comment": "Shifts the speed history while [8EDC] is 0. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "speed_history_shift_if_awake"
   },
   {
    "address": "0x04AFEA",
    "kind": "function",
-   "name": "call_01BFEC_if_8EDC_0",
-   "comment": "While [8EDC] = 0 calls 0x01BFEC. (item 319)",
-   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
-   "item": 319,
-   "cluster": "last_leftovers_047000",
-   "decoded_name": "call_01BFEC_if_8EDC_0"
+   "name": "cruise_reason_defaults_if_awake",
+   "comment": "Writes the cruise drop-out defaults while [8EDC] is 0. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "cruise_reason_defaults_if_awake"
   },
   {
    "address": "0x04AFFC",
@@ -68561,22 +68561,22 @@
   {
    "address": "0x00C36C",
    "kind": "function",
-   "name": "jump_00C374",
-   "comment": "Jump to 0x00C374. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "jump_00C374"
+   "name": "step_knock_line_state",
+   "comment": "Calls in this order: pwm_driver_adc_convert. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "step_knock_line_state"
   },
   {
    "address": "0x00C370",
    "kind": "function",
-   "name": "jump_00C3DA",
-   "comment": "Jump to 0x00C3DA. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "jump_00C3DA"
+   "name": "step_blocked_pwm_channels",
+   "comment": "Calls in this order: pwm_blocked_channels_step. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "step_blocked_pwm_channels"
   },
   {
    "address": "0x00CBEE",
@@ -68981,12 +68981,12 @@
   {
    "address": "0x04B4D8",
    "kind": "function",
-   "name": "jump_05A928",
-   "comment": "Jump to 0x05A928, one of four such jumps. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "jump_05A928"
+   "name": "serial_port_start_jump",
+   "comment": "Calls in this order: serial_port_start. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "serial_port_start_jump"
   },
   {
    "address": "0x0584BE",
@@ -69281,12 +69281,12 @@
   {
    "address": "0x08C31E",
    "kind": "function",
-   "name": "byte_A827_set_2",
-   "comment": "Byte [A827] = 2. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "byte_A827_set_2"
+   "name": "rear_trim_key_off_last_2",
+   "comment": "[A827] := 2 (rear_trim_codes_key_off_last). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "rear_trim_key_off_last_2"
   },
   {
    "address": "0x08E474",
@@ -69361,12 +69361,12 @@
   {
    "address": "0x0281CC",
    "kind": "function",
-   "name": "byte_96A0_is_1",
-   "comment": "r0 = ([96A0] == 1). (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "byte_96A0_is_1"
+   "name": "crank_pulse_seen_get",
+   "comment": "1 when a crank pulse came since the last look [96A0]. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "crank_pulse_seen_get"
   },
   {
    "address": "0x029AD0",
@@ -75371,12 +75371,12 @@
   {
    "address": "0x010C1E",
    "kind": "function",
-   "name": "byte_5BAA_set",
-   "comment": "byte [5BAA] := r4. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "byte_5BAA_set"
+   "name": "stack_was_filled_set",
+   "comment": "[5BAA] := 1 (stack_was_filled). (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "stack_was_filled_set"
   },
   {
    "address": "0x01126C",
@@ -76721,12 +76721,12 @@
   {
    "address": "0x05AA30",
    "kind": "function",
-   "name": "byte_8E94_store_locked",
-   "comment": "[8E94] := r4 with interrupts held off. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "byte_8E94_store_locked"
+   "name": "kline_speed_choice_store",
+   "comment": "Stores the serial speed choice [8E94] with interrupts held off. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "kline_speed_choice_store"
   },
   {
    "address": "0x05CBF6",
@@ -77011,22 +77011,22 @@
   {
    "address": "0x06FC56",
    "kind": "function",
-   "name": "self_test_kept_2504_clear",
-   "comment": "[2504] := 0 when [973F] is 1. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "self_test_kept_2504_clear"
+   "name": "throttle_fault_kept_clear",
+   "comment": "Clears the kept throttle fault mark. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "throttle_fault_kept_clear"
   },
   {
    "address": "0x06FC70",
    "kind": "function",
-   "name": "self_test_973F_from_kept",
-   "comment": "[973F] := 1 when [2504] was kept as 1. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "self_test_973F_from_kept"
+   "name": "self_test_first_look_from_kept",
+   "comment": "[973F] := 1 when the throttle fault mark was kept. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_first_look_from_kept"
   },
   {
    "address": "0x06FEB8",
@@ -77041,32 +77041,32 @@
   {
    "address": "0x070006",
    "kind": "function",
-   "name": "self_test_973F_release",
-   "comment": "clears [973F] once every test passed or after 5 s. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "self_test_973F_release"
+   "name": "self_test_first_look_end",
+   "comment": "Ends the first look [973F] once every test passed, or after 5 s. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_first_look_end"
   },
   {
    "address": "0x070252",
    "kind": "function",
-   "name": "self_test_effects_9756",
-   "comment": "OR of the effect byte of the active rows. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "self_test_effects_9756"
+   "name": "self_test_effects_apply",
+   "comment": "[9756] := all effects of the self-test rows that failed. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "self_test_effects_apply"
   },
   {
    "address": "0x070400",
    "kind": "function",
-   "name": "self_test_kept_2504_bad",
-   "comment": "check of [2504]. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "self_test_kept_2504_bad"
+   "name": "throttle_fault_kept_pair_bad",
+   "comment": "1 when the kept throttle fault mark and its inverse do not fit. (item 855)",
+   "trace": "disassembly/analysis/shape_named_routines_trace.txt",
+   "item": 855,
+   "cluster": "shape_named_routines",
+   "decoded_name": "throttle_fault_kept_pair_bad"
   },
   {
    "address": "0x0719DC",

@@ -15982,3 +15982,15 @@ Trace: `disassembly/analysis/trouble_code_switches_trace.txt`. Emulation: `scrip
 - **On, but not in the definition (20):** P050E, P0616, P0617, P2195, P2196, P0560, P0116, P081A, P062F, P060B, P060A, P0606, P2119, P0346, P0300, P04AC, P04AD, P2257, P2258, P04DB. The editor cannot show these. Among them are P0300 (misfire), P2195 and P2196 (front oxygen sensor stuck) and P0116 (coolant sensor).
 - **Size:** there are 196 switches, one byte each, not 93.
 - **Lever:** the switches only hide codes. They change no fuel, timing or boost by themselves.
+
+---
+
+## 855. 195 small routines named by their job instead of their shape (row 655)
+
+Trace: `disassembly/analysis/shape_named_routines_trace.txt`. Emulation: `scripts/trace/emu_shape_named_routines.py` (11 checks, all PASS).
+
+- **Lists:** the label comment of each list names what it calls, in order. That order matters in two places: `0x02FF7C` works out the fuel product last, and `0x03C396` picks the torque cut before it is counted.
+- **Processor test:** the motor target comparison (`0x07E9B4`) is skipped under 500 rpm.
+- **`[8ECC]`** is 1 only when the wake-up timer woke the ECU as planned, so the routines that test it run only in the sleep checks for a tank leak.
+- **Anti-theft:** three of the routines belong to that code. Their names say so and nothing more.
+- **Lever:** none.
