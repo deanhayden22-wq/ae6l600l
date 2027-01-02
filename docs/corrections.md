@@ -10326,7 +10326,7 @@ Named 21 functions and 6 cells (cluster `second_chip_answers`). Nothing here nee
 `disassembly/analysis/code_effects_trace.txt` (full table); `scripts/trace/emu_code_effects.py` (18 checks PASS, stock, 20.19c and 20.19e). Item 138 has which code sets which byte; this adds the effect.
 
 * **Duty 0:** P0244..P0246, P0107, P0108, P0068, P2257, and P2006..P2012 (tumble valves) while a valve reads under 20 %.
-* **Feedback knock correction fixed at −5.0°:** P0327, P0328, and the same tumble valve case. A steady −5.0 is a fault mode, not knock.
+* **Feedback knock correction fixed at −5.0°:** P0327, P0328, and the same tumble valve case. A steady −5.0 is a fault mode, not knock. **The knock advance goes too: −10.3° in all in boost (item 694).**
 * **Substitutes:** coolant 70 °C, intake air 20 °C, speed 10 km/h (P0500 or a network code), atmosphere 760 mmHg, load from manifold pressure after a MAF code.
 * **After a MAP sensor code the boost-limit fuel cut is off**; duty is 0 at the same time.
 * **Cam code:** cams parked at 9.36 %; IAM goes back to its start value only with the ignition off.
@@ -16033,3 +16033,22 @@ python3 scripts/compare_on_engine.py 20.19e 20.19g road
 | climb 3300 rpm, load 1.2 | fuel factor −0.03 |
 
 * **Meant:** the leaner highway cells are the edit of item 494.
+
+---
+
+## 694. 28 of 195 code records change something at the engine; a knock sensor code costs 10.3° in boost, twice what FBKC shows — **ANSWERS plan row 499; ADDS to items 300 and 646; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/every_stored_code_trace.txt`. Script: `scripts/trace/every_stored_code.py`.
+
+| Codes | Effect |
+|---|---|
+| P0327, P0328 knock sensor | timing −10.3° in boost: FBKC −5.0 and the knock advance 5.27 gone; nothing at light load |
+| P0117, P0118, P0116, P0125 coolant sensor | open loop after 1.5 s, fuel +10 %, also in boost |
+| P0107, P0108, P0068 pressure sensor | duty 0; fuel dips for about 0.2 s (deepest at idle) |
+| P0244 to P0246, P2257 wastegate | duty 0 |
+| P0101 to P0103 airflow sensor | load from pressure (on the car too low in boost, item 646) |
+| P2006, P2007, P2017, P2022 tumble valves | duty 0 and −10.3° in boost, under the condition of item 300 |
+| P0111 to P0113 intake air sensor | 20 °C assumed: +0.4° |
+
+* **In a log:** FBKC standing at exactly −5.0 and timing 10° low together mean a knock sensor code, not knock.
+* **Not testable here:** cam, idle speed and throttle codes.
