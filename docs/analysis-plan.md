@@ -955,7 +955,7 @@ the journal on another model. About 3 hours.
 | 1207 | ✓ **Does a false knock flag ever cost timing?** — done 2027-01-02 (batch 94) | items 609, 1200: flags at light load, one flag can take 1.0 out of FLKC | item 1207: no: 0 of 2,530 flags at light load |
 | 1208 | ✓ **Does knock after a press stay behind in FLKC?** — done 2027-01-02 (batch 94) | the 73 press knocks of item 995 and FLKC in the minute after each | item 1207: no; since 20.18a an FLKC step in 1 of 1,315 presses to load 1.3 and more |
 | 1209 | ✓ **One set of log channels for the first 20.19g drives** — done 2027-01-02 (batch 94) | open questions of items 224, 1200 and the page docs/first-drives-20.19g.md; size limit of a log request (item 1106 of the lane4 branches) | item 1209: none needed: `logcfg.txt` has them; `scripts/knock_or_noise.py` reads the answer |
-| 1210 | **Can every page made this week be found from docs/README.md?** (batch 94) | all pages added since 2026-12-30 in this line; links in both directions | no page that only its author knows |
+| 1210 | ✓ **Can every page made this week be found from docs/README.md?** — done 2027-01-02 (batch 94) | all pages added since 2026-12-30 in this line; links in both directions | item 1210: now yes; 15 of 24 new pages were missing in the index |
 | 1211 | **Do the checks of batches 93 and 94 pass together on the newest files?** (batch 94) | scripts of items 995 on, all bins of today, all logs | one line that says what was run and passed |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the

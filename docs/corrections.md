@@ -16862,3 +16862,13 @@ Trace: `disassembly/analysis/knock_or_noise_trace.txt`. Checks: `scripts/knock_o
 * **Needs** about an hour of mixed driving (100 presses at load 1.0 and more).
 * **Tried** on four made-up signals and one short drive, all told right; never on a real one.
 * **`check_19g.py` and `check_car.py`** read the new column order.
+
+---
+
+## 1210. Every page under docs/ can now be found from docs/README.md; 15 of the 24 new ones were missing there — **CHECK OF THE NOTES; ANSWERS plan row 1210; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/pages_found_trace.txt`. Checks: `scripts/trace/pages_found.py` (3, all PASS).
+
+* **Added** to `docs/README.md`: 15 new pages, five older ones, two scripts.
+* **Links:** none leads nowhere.
+* **After the merge** of the four lines run `python3 scripts/trace/pages_found.py` again; they add pages too.

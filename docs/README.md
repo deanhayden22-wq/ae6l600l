@@ -40,6 +40,11 @@ before making a decision.
 - [next-steps-with-the-car.md](next-steps-with-the-car.md) — what to build, log and drive next, in order, and what each result decides (item 595)
 - `scripts/score_log.py "logs/<day>"` — knock of new logs against before: minutes, incidents, verdict per zone (item 592)
 - [first-drives-20.19g.md](first-drives-20.19g.md) — one page for the first drives with 20.19g: which file, what to drive, what to read, and the old value of every changed cell, edit by edit
+- `scripts/check_19g.py "logs/<folder>"` — does each edit of 20.19g show in a log, and how often does it knock there (item 980)
+- `scripts/knock_or_noise.py "logs/<folder>"` — is the knock in the first second after a pedal press real (item 1209)
+- [car-log-list.md](car-log-list.md) — every open question that only a log can settle, with the channels for it
+- [staged-20.19f.md](staged-20.19f.md) — the December plan (timing and cam) tried in a copy; the cam half is in 20.19g
+- [tune-edits.md](tune-edits.md) — does each edit in the tune reach the engine?
 - [first-drives-after-injectors.md](first-drives-after-injectors.md) — one page for the first drives after new injectors: what to do in which order, and what each mistake looks like
 - [after-a-flash.md](after-a-flash.md) — what the ECU learns again after a flash, when, and what is off until then
 - [edit-side-effects.md](edit-side-effects.md) — which outputs move when one table is edited
@@ -66,6 +71,17 @@ before making a decision.
 
 **Reference**
 
+- [tables-without-effect.md](tables-without-effect.md) — tables in ECUFlash that do nothing in the current tune
+- [definition-names-checked.md](definition-names-checked.md) — the names in ECUFlash compared with the code
+- [editor-limits.md](editor-limits.md) — tables whose declared limits are too narrow
+- [undefined-tables.md](undefined-tables.md) and [tables-worth-a-definition.md](tables-worth-a-definition.md) — tables no definition names: what they do, and which deserve one
+- [constants/](constants/) — single numbers no definition names, by subject: [fuel](constants/fuel.md), [open loop and cuts](constants/open-loop-and-cuts.md),
+  [timing and knock](constants/timing-and-knock.md), [throttle, idle, torque](constants/throttle-idle-torque.md), [boost, cams, pump](constants/boost-cams-pump.md), [sensors and network](constants/sensors-and-network.md)
+- [architecture.md](architecture.md) — the chip, its instruction set and the right Ghidra language
+- [corrections.md](corrections.md) — every settled error and finding, numbered; [verification-status.md](verification-status.md) — how far each table and address is checked
+- [pipeline-plan.md](pipeline-plan.md) — the verify pipeline; [plans/valet-limiter.md](plans/valet-limiter.md) — a patch plan (a draft with placeholders, not flashable), with its claims in [plans/valet-limiter.claims.md](plans/valet-limiter.claims.md)
+- [scope-cliffs-flagged.md](scope-cliffs-flagged.md) — an open plan from May for filling in `cliffs_flagged.csv`; not built
+- [ssm-ids.md](ssm-ids.md) — the standard logger ids of this ROM
 - [cruise-tables.md](cruise-tables.md) — when the Cruise maps are used (and why it makes no difference in 20.19e), the pairs, addresses of the cruise tables
 - [ssm-read-patch.md](ssm-read-patch.md) — the 178-byte SSM
   read-addresses patch that makes extended logging possible.
