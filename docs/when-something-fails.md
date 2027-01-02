@@ -56,3 +56,4 @@ By sensor instead of by symptom: [sensor-failures.md](sensor-failures.md).
 * **Clearing the codes, or taking the battery off,** also wipes learned fuel, IAM and FLKC (items 124, 726).
 * **One stored code keeps other tests quiet:** [which-code-hides-which.md](which-code-hides-which.md) (item 1601). Look again after the repair.
 * **The tune switches 34 codes off** (item 344). A scan without codes does not prove that those parts are good.
+* **Front oxygen sensor stuck (P2195 / P2196)** is not judged while the rear sensor reads about 0.2 to 0.5 V (item 1606).

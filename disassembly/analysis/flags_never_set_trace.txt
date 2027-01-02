@@ -1,0 +1,98 @@
+====================================================================================================================
+FLAGS THAT CAN NEVER BE SET IN THE TUNE
+====================================================================================================================
+Date           : 2027-01-02 (batch 78, row 574, corrections item 1606)
+Reference bin  : rom/AE5L600L 20g rev 20.19g.bin   md5 ac54adbcb94a9838965a1d47be353668
+Also compared  : stock rom/ae5l600l.bin            md5 a8ea39d447f977e270e27ee670243c88
+Method         : scripts/trace/flags_never_set.py: "find" is the random search (4 min 47 s), without an argument it runs the settled cases (ALL PASS)
+Builds on      : items 138, 238, 278, 312, 742, 750, 761
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 574): item 761 found one flag that the zeroed rear trim makes impossible.  Are there more?
+
+SHORT ANSWER: none found that steers fuel, timing, boost or throttle.  One more test condition is lost: P2195 / P2196 (front oxygen sensor stuck) are
+not judged while the rear sensor reads from about 0.2 to 0.5 V.  Of the fault bytes only 0xFFFF9723 (tank pressure sensor) can never be 1, and it only
+serves the parked leak test.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Every function that reads a byte the tune changed (142 of them) was run twice on the same 240 random states, once as stock and once as the tune.
+A cell with one value in the tune and several in stock is "held".  Every function that loads a held cell was then run again with it held, until
+round 8 found nothing new.  A random state is not a real state: related cells do not fit each other.  So every lead was checked with fitting inputs.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+1. Cells the search found, by kind
+
+  Plain numbers of the tune, not flags : [4404] wastegate period, [63EC] [6428] load limit, [6814]..[6820] gear limits, [7C5D] tip-in count limit,
+                                         [8DF0]..[8DFC] fan temperatures (stock has two sets, both sets are equal in the tune).
+  Rear trim and its copies, fixed      : [318C] (check words [3190] [3192]), [7904], [790C], [A828], [9340]; log copies [685C] [685E];
+                                         scan-tool values [AFAA] [AF83] [986A] [9FF8].
+  P2096 / P2097 counters, fixed at 0   : [A820] [A821] [A82D] [A82E] [A833] [A834].  Both codes are switched off in the tune anyway.
+  False leads                          : [932E] and what follows from it ([9322] [AE01] [AEC0]), and [5D10].  See 2 and 3.
+
+2. P2195 / P2196: [932E] can be 1, but a gap is left
+
+  0x06665E lets the test run when the rear sensor is near its target OR the rear trim [7904] is at its limit.  In the tune the trim is 0 on every
+  pass, so the second way never comes.  "Near" is target - 0.2 V (constant 0x0C50C8).  Rear target 0.70 V, trim limits -0.02 / +0.02:
+
+    S1 PASS front too rich: P2195 comes at rear volts [0.1, 0.19, 0.51, 0.6, 0.69] with trim 0 (tune), [0.1, 0.19, 0.21, 0.3, 0.4, 0.49, 0.51, 0.6, 0.69] with the trim at its edge (stock)
+    S2 PASS front too lean: P2196 comes at rear volts [0.51, 0.6, 0.69, 0.71] with trim 0 (tune), [0.21, 0.3, 0.4, 0.49, 0.51, 0.6, 0.69, 0.71] with the trim at its edge (stock)
+
+  The random search called [932E] held at 0 because it holds [318C] at 0 while the limits [9314] / [9318], which are made from [318C], stayed random.
+
+3. [5D10], boost correction step up, is not held
+
+    B1 PASS boost correction step up [5D10] at 10 / 50 / 150 / 300 mmHg under target: {'stock': [0.051, 0.262, 0.925, 2.5], 'tune': [0.04, 0.179, 0.625, 0.0]} (not held)
+
+  At 300 mmHg (5.8 psi) under target the tune's table "Turbo Dynamics Integral Positive" gives 0: the integral stands still there, as tuned.
+
+4. Fault bytes whose codes are switched off
+
+  0x09ED90 returns at once for a code that is switched off (item 278), so the code no longer raises its fault byte.
+
+    byte     can still be raised by          no longer by
+    [9723]   nothing                         P0451 P0452 P0453
+    [9711] [9712]  P013A P013B P013E P013F   P0037 P0038 P0137 P0138 P0140 P0141
+    [9713] [9721]  P2257                     P2431 P2432 P2433 P2444
+    [9720]   P2257 P2258                     P0410 P0411 P0413 P0414 P0416 P0417 P1410 P2431 P2432 P2433 P2440..P2444
+    [9724]   P1449 P1451 P2404               P2419
+
+  What a byte at 1 would change:
+
+    [9711] in 034F94 rear_trim_enable_check             changes its result in   0 of 900 states:
+    [9711] in 039668 cl_hold_off_7BB0_writer            changes its result in 900 of 900 states: [7BB8] [7BB2] [7BB0]
+    [9720] in 025660 sai_flow_model                     changes its result in 383 of 900 states: [68E4] [68E0] [68FC] [68DC] [68D0]
+    [9720] in 033460 cl_lambda_target_and_reference     changes its result in 900 of 900 states: [7829] [7828] [77C4] [77C8] [77C0]
+    [9720] in 0415B8 ol_timing_retard_ramp_step         changes its result in   3 of 900 states: [8018] [8004] [8000]
+    [9720] in 059FB4 air_pump_valve_request             changes its result in 130 of 900 states: [8E64]
+    [9723] in 03E2BC leak_test_out1_soak                changes its result in 342 of 900 states: [7E58]
+    [9723] in 03E352 leak_test_out1_run                 changes its result in 391 of 900 states: [7E58] [7E5B] [7E5A]
+    [9723] in 03E4C4 leak_test_out2_soak                changes its result in 217 of 900 states: [7E60]
+    [9723] in 03E54C leak_test_out2_run                 changes its result in 245 of 900 states: [7E60] [7E61]
+    [9724] in 0272E2 vapour_valve_mode_pick             changes its result in 669 of 900 states: [6A45] [69FC] [69F0] [4140] [69F4]
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+  * P2195 / P2196 (inferred): a front sensor that reads too rich makes the ECU lean the engine out, and the rear sensor then drops towards 0 V, where
+    P2195 still comes.  So the gap costs little.
+  * Air pump (inferred): with a dead pump the tune stores no code, so the fixed closed-loop target of the first 20 s of a cold start (item 238) is
+    not dropped as it would be in stock.  Nothing changes once the engine is warm.
+  * No number in the tune has to move for any of this.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+  * The random search misses flags that need many conditions at once.  It did not find [7C18] of item 761.  "None found" is a lower bound.
+  * [9711] in 0x034F94 moved nothing in 900 states; the branch that asks for it was not reached, so this is not proven either way.
+  * Whether the air pump is still fitted is not known.  Log 0xFFFF8E46, 0xFFFF8E7E and 0xFFFF6568 from a cold start (item 238).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new names.  Comments of 0xFFFF932E, 0xFFFF9340 and 0xFFFF9723 extended.

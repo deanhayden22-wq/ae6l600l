@@ -10559,6 +10559,7 @@ Named 6 functions and 3 cells (cluster `serial_line_framing`). No lever. Nothing
 Trace: `disassembly/analysis/front_sensor_stuck_test_trace.txt`. Emulation: `scripts/trace/emu_front_sensor_stuck_test.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e.
 
 * **When it runs:** closed loop with rear trim, 70 °C, 20 km/h, 6 g/s, steady load, 60 s after start, no recent cut, rear sensor near its target or rear trim at its limit.
+* **In the tune** the rear trim is always 0, so neither code is judged at about 0.2 to 0.5 V on the rear sensor (item 1606).
 * **P2195:** smoothed front lambda `[6540]` under 0.85 for 10 s while the rear is under 0.7 V. **P2196:** over 1.15 for 10 s while the rear is over 0.2 V. About 14 s in all.
 * **Name against ROM:** the definitions call P2195 "stuck lean", but the ROM sets it on a rich reading (under 0.85).
 * **The tune:** open-loop tables, boost and full throttle cannot set these.
@@ -21510,3 +21511,17 @@ Trace: `disassembly/analysis/which_code_hides_which_trace.txt`. Script: `scripts
 * Lists and switches are the same in 20.19e, f and g. Nothing in the tune moves.
 
 Not settled: for six gates the last step, flag to code, rests on the older item named in the trace, because the random runs did not reach the flag.
+
+---
+
+## 1606. No further engine flag is lost to the zeroed rear trim; the stuck front sensor codes P2195 / P2196 have one blind range — **ANSWERS plan row 574; ADDS to items 278, 312 and 761; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/flags_never_set_trace.txt`. Script: `scripts/trace/flags_never_set.py` (ALL PASS; `find` repeats the search).
+
+* **Search:** 142 functions that read a changed byte, run as stock and as 20.19g on the same random states, then everything that follows from a fixed cell.
+* **New: P2195 / P2196** (front sensor stuck) are not judged while the rear sensor reads about 0.2 to 0.5 V. Stock opens that range when the rear trim is at its limit. Outside it both codes still come.
+* **Fault bytes:** only `0xFFFF9723` (tank pressure sensor) can never be 1. It serves the parked leak test only.
+* **Air pump:** a dead pump gives no code in the tune, so the fixed fuel target of the first 20 s of a cold start stays on.
+* Nothing in the tune moves.
+
+Not settled: the search misses flags that need many conditions at once (it missed the one of item 761), so "no further" is a lower bound.
