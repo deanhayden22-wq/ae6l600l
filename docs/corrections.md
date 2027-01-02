@@ -15463,3 +15463,17 @@ Trace: `disassembly/analysis/misfire_cells_trace.txt`. Emulation: `scripts/trace
 * **Limits:** 20 to 100 misfires in 400 firings by load and rpm (table `0x0ABC1C`), the lowest value seen in the window counts.
 
 No lever. A free cylinder health check: log u16 `0xFFFF9FBE`, `0xFFFF9FC0`, `0xFFFF9FC2`, `0xFFFF9FC4` on any drive. Even numbers near 0 are good; one cylinder well above the others points to its plug, coil or injector.
+
+---
+
+## 814. 168 cells of the self-tests and drive counts have a meaning now; the air pump results are value and limit pairs that a scan app shows as group 71, and `[2F74]` counts tested drives, not possible ones — **ANSWERS plan row 614; CORRECTS names of items 329, 367; ADDS to items 359, 383; REPLACES names of items 446, 447, 449; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/drive_air_pump_cells_trace.txt`. Emulation: `scripts/trace/emu_drive_air_pump_cells.py` (58 checks, all PASS).
+
+* **Air pump, heater and vapour tests keep value and limit side by side.** A generic app shows them under "Mode 06": group 71 air pump, 3D vapour flow. How near a part is to its code can be read without a log.
+* **Drive conditions:** `[A59F]` 600 s run, `[A5A0]` 300 s at 40 km/h or more, `[A5A1]` 30 s of idle, `[A5A2]` mild start, `[A5A3]` = 1 means a sensor code stops all counting.
+* **In-use ratios:** `[2F28]` / `[2F2C]` cams, `[2F30]` / `[2F34]` front sensor, `[2F38]` / `[2F3C]` rear sensor, `[2F74]` / `[2F78]` air pump.
+* **Corrected:** `0x082E96` times the fuel cut, not low heater power; `[2F74]` counts tested drives.
+* **Never run:** the air pulse tests with one valve shut (`[A73B]` is always 0).
+
+No lever. No fuel, boost or timing table reads these cells.
