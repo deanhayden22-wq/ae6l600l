@@ -16431,3 +16431,16 @@ Trace: `disassembly/analysis/earlier_fans_19g_trace.txt`. Checks: `scripts/trace
 * **Side effect:** only the idle air for the fans, +0.06 or +0.3 units at a standstill (item 235), as before but sooner. Idle target, timing and mixture at the same coolant are equal.
 * **How often, by the old logs:** standing warm 23 % of the time instead of 10; driving 3.4 % instead of 0.6. An upper limit: earlier fans keep the coolant lower.
 * **Needs the car:** that the fans go off at a long warm idle with the air conditioning off. Scan tool id `0x065`, bits 4 and 5, shows both steps.
+
+---
+
+## 1112. Of 154 page lines that cite a corrected finding, 5 had gone stale and are completed; 5 labels too, two of them swapped by item 1107 — **CHECK OF THE NOTES; CORRECTS two labels of item 1107 (`[6BD0]`, `[6BD8]`) and the name of `[6BD0]` in item 421; ANSWERS plan row 911; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/stale_quotes_trace.txt`. Checks: `scripts/trace/stale_quotes.py`.
+
+* **81 of 679 items were corrected later.** 154 page lines cite one of them without the later item. All were read; nearly all quote a part that still holds.
+* **Completed:** one more gate for the Cruise maps (317); the 5° second cold start retard needs the air conditioning compressor off (938); wrong P-numbers in old flag names (138); the tip-in timing drop is half as deep in 20.19g (629).
+* **Labels completed:** `[7D10]`, `[7D18]` (that cut never happens here, 270) and `0x083F48` (932).
+* **Swapped by item 1107, now right:** `[6BD0]` counts passes with good idle speed, `[6BD8]` those with low idle speed. Run in the emulator. The findings of item 1107 stand.
+* **Tool:** `stale_quotes.py --lines` gives the reading list again after new corrections.
+* **Not covered:** a wrong number quoted without its item number.

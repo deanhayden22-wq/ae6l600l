@@ -26392,9 +26392,9 @@
    "address": "0xFFFF7D10",
    "kind": "ram",
    "name": "torque_cut_index",
-   "comment": "u8: firings of eight that keep fuel under a torque-down request; 8 = no cut. (item 221)",
+   "comment": "u8: firings of eight that keep fuel under a torque-down request; 8 = no cut. Always 8 on this car, because [5DE0] is always 1. (items 221, 270)",
    "trace": "disassembly/analysis/torque_request_cap_trace.txt",
-   "item": 221,
+   "item": 270,
    "cluster": "torque_request_cap",
    "decoded_name": "torque_cut_index"
   },
@@ -28742,9 +28742,9 @@
    "address": "0xFFFF7D18",
    "kind": "ram",
    "name": "ext_cut_active_or_recent",
-   "comment": "byte: 1 = another unit cuts cylinders now or did within 250 calls; pauses fuel and knock learning. Not a scheduler status. (item 242)",
+   "comment": "byte: would be 1 when another unit cuts cylinders now or did within 250 calls, and pause fuel and knock learning. That cut never happens on this car ([5DE0] is always 1). (items 242, 270)",
    "trace": "disassembly/analysis/gearbox_cylinder_cut_trace.txt",
-   "item": 242,
+   "item": 270,
    "cluster": "gearbox_cut",
    "decoded_name": "ext_cut_active_or_recent"
   },
@@ -40932,9 +40932,9 @@
    "address": "0x083F48",
    "kind": "function",
    "name": "rear_rise_wait_flag",
-   "comment": "Waiting for the rise after the cut. (item 329)",
+   "comment": "Waiting for the rise of the rear sensor after a fuel cut of over 5 s; sets [A4DD], which makes the richer aim last up to 140 s. (items 329, 932)",
    "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
-   "item": 329,
+   "item": 932,
    "cluster": "rear_sensor_response",
    "decoded_name": "rear_rise_wait_flag"
   },
@@ -64241,12 +64241,12 @@
   {
    "address": "0xFFFF6BD0",
    "kind": "ram",
-   "name": "p050a_low_rpm_sum",
-   "comment": "f32 32 x passes in a row with rpm 150 to 300 under the idle target; over 156 x 32 fails P050A. (item 1107)",
+   "name": "p050a_idle_good_ms",
+   "comment": "f32 32 x passes in a row with rpm near enough to the idle target (within 150 to 300 by coolant); over 156 x 32 passes P050A. (item 1112)",
    "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
-   "item": 421,
+   "item": 1112,
    "cluster": "sensor_area_cells",
-   "decoded_name": "p050a_low_rpm_sum"
+   "decoded_name": "p050a_idle_good_ms"
   },
   {
    "address": "0xFFFF6BDC",
@@ -88961,12 +88961,12 @@
   {
    "address": "0xFFFF6BD8",
    "kind": "ram",
-   "name": "p050a_counter_work_6BD8",
-   "comment": "f32 32 x passes in a row with rpm near enough to the target; over 156 x 32 passes P050A. (item 1107)",
+   "name": "p050a_idle_low_ms",
+   "comment": "f32 32 x passes in a row with rpm 150 to 300 under the idle target; over 156 x 32 fails P050A. (item 1112)",
    "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
+   "item": 1112,
    "cluster": "cells_sensor_messages",
-   "decoded_name": "p050a_counter_work_6BD8"
+   "decoded_name": "p050a_idle_low_ms"
   },
   {
    "address": "0xFFFF6BE0",

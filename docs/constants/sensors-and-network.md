@@ -1281,7 +1281,7 @@
 | `[6BC4]` |  |
 | `[6BC8]` |  |
 | `[6BCC]` |  |
-| `[6BD0]` | p050a_low_rpm_sum |
+| `[6BD0]` | p050a_idle_good_ms |
 | `[6BD4]` |  |
 | `[6BD8]` |  |
 | `[6BDC]` | timing_under_reference_time |

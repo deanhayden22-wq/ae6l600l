@@ -17,7 +17,7 @@ def idle(ect, under, seen, n=400):
     e = mk(C); e.write(A(0x6BE6), 1, 1); e.write(A(0x8970), 1, 1); sf(e, 0x895C, 1300.); sf(e, 0x6624, 1300. - under); sf(e, 0x6350, ect); sf(e, 0x7FBC, 10. if seen else 0.)
     for i in range(1, n):
         e.steps = 0; e.call(0x2B940)
-        if e.read(A(0x6BEA), 1): return i, 'fails' if e.read(A(0x6BEB), 1) else 'passes'
+        if e.read(A(0x6BEA), 1): return i, 'fails' if e.read(A(0x6BEB), 1) else 'passes', f(e, 0x6BD0), f(e, 0x6BD8)
     return None
 
 
@@ -55,6 +55,7 @@ if __name__ == '__main__':
     report('I1', all(R[j][0] == 157 for j in I), 'P050A: the verdict comes after 157 passes of 32 ms in a row (5.0 s) on one side')
     report('I2', lim == {0.: 151, 15.: 226, 25.: 301, 50.: 301}, f'P050A: smallest step under the idle target that fails once the cold start retard has been there, by coolant C: {lim}')
     report('I3', all(R[('i', t, 101, 0)][1] == 'fails' and R[('i', t, 99, 0)][1] == 'passes' for t in lim), 'P050A: with no retard at all so far, more than 100 rpm under the target fails')
+    report('I4', all((R[('i', t, u, 1)][2] > 5000) == (R[('i', t, u, 1)][1] == 'passes') and (R[('i', t, u, 1)][3] > 5000) == (R[('i', t, u, 1)][1] == 'fails') for t in lim for u in (149, 301)), 'P050A: [6BD0] counts the good passes, [6BD8] the bad ones (item 1112)')
     print('   P050E index / limit at 14.0 s after the starter, rows: coolant, manifold mmHg, degrees of retard the engine really shows')
     for t in (10., 35.):
         for m in (200., 250., 300.): print(f'   {t:4.0f} C {m:4.0f} mmHg  ' + '   '.join(f"{s} deg: {R[('w', t, m, s, 0)][2]:5.1f} / {R[('w', t, m, s, 0)][3]:4.1f} {R[('w', t, m, s, 0)][1]}" for s in (0, 3, 6)))

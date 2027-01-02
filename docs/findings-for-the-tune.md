@@ -71,7 +71,7 @@ is 14 % at idle and 1.3 % at full pedal: trims that are off only at idle mean de
 | a start right at freezing richer than one at 50 °F | one factory cell, +17 % fuel for three seconds (650) |
 | about 15 % richer for a while after a fuel cut (7 % in 20.19g) | on purpose, while the catalyst recovers (220) |
 | fuel swinging ±3 % once a second at cruise | the front sensor test (254) |
-| timing drops about 15° for one to three rows just after the pedal goes down, FBKC 0 | an anti-shunt term, not knock (224) |
+| timing drops about 15° (half that in 20.19g) for one to three rows just after the pedal goes down, FBKC 0 | an anti-shunt term, not knock (224) |
 | timing drops 7 to 20° with the clutch in and rpm rising | the same kind of term, about 0.9 s (226) |
 | plate stays open half a second after a lift in gear | torque request running down (385) |
 | logged pressure stops at 36.98 psi absolute (about 22.3 psi of boost) | column MAP, SSM id `0x00D`, ends there; id `0x024` already at 18.4 psi of boost. Log f32 `0xFFFF620C` instead (418, 572) |

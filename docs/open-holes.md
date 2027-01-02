@@ -383,6 +383,7 @@ They are **not one family** — each needs its own evidence. Three rough groups:
    flag-reader names were accurate; the hand-written "helper" names
    (`float_load_from_desc`, `float_store_to_ram`, `sensor_scale_helper`,
    `dwell_calculator`, `fuel_desc_reader`) were wrong. All five retired.
+   *(Item 138 later: the P-numbers in those flag-reader names are wrong, 32 of 32; only "reads a flag" held.)*
    **Judge a label by whether the bytes support it, not by how it was produced.**
 
 ### Rules
