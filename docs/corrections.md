@@ -18822,6 +18822,20 @@ Trace: `disassembly/analysis/limit_pairs_trace.txt`. Emulation: `scripts/trace/e
 
 ---
 
+## 1604. 171 RAM cells have a standard logger id; of the 67 channels on the car-log list 12 have one — **ANSWERS plan row 1602; EXTENDS item 400; 2027-01-02; SINGLE READER; EMULATION ONLY**
+
+List: `docs/ssm-ids.md`, new parts "Is there an id for this cell?" (RAM cell to id) and "Channels of the car-log list that have an id". Trace: last part of `disassembly/analysis/ssm_ids_trace.txt`. Script: `scripts/trace/emu_ssm_ids.py` (8 checks, all PASS).
+
+* **Observed:** the ids reach 171 RAM cells. 88 ids that send one cell were read back after the cell was set: all 88 follow it.
+* **A plain logger with no RAM addresses can show** pump duty, battery volts, final wastegate duty, pressure, rear oxygen sensor volts, both intake cams and their valve duty, misfires by cylinder, learned knock correction in use, and the switches.
+* **It cannot show** FBKC, the load and engine speed the maps read, requested torque, target boost, the cold-start retard, the tip-in terms or the cruise weight. 55 of the 67 car-log channels need the RAM address.
+* **Saves log space:** in group H `MAPabs` and `DutyOut` need 2 bytes as `0x00D` and `0x030`, not 8. `0x00D` is the MAP already logged and stops at 36.98 psi absolute (item 572), so for a pull near that limit keep the RAM address.
+* The page still carried older cell names (check I6 failed); it is written again from the ROM.
+
+No lever, no new label. None of the ids new to the log has been read on the car.
+
+---
+
 ## 1602. Fixed limits close to what the car does: at load 3.5 FLKC stops learning, and the logs reach 3.48 — **CAR LOGS; ANSWERS plan row 1601; CORRECTS the name of `0x0CC020` (item 430); 2027-01-02; SINGLE READER; EMULATION**
 
 Trace: `disassembly/analysis/limits_near_driving_trace.txt`. Script: `scripts/trace/limits_near_driving.py` (`--check`: 2 checks, all PASS). Page: `docs/limits-near-driving.md`.

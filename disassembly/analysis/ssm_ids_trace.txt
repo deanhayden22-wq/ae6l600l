@@ -26,6 +26,12 @@ THE QUESTION (row 210): what stands behind every standard logger id, which are e
      One byte shows a shift exactly: clutch on and off.
   NO ID EXISTS for engine load [63F8], map speed [679C], requested torque [8558], target boost [5CA4] or FBKC [81F0]; those need the RAM address.
 
+  ADDED 2027-01-02 (row 1602, item 1604): FROM RAM CELL TO ID [I7, I8]
+     171 RAM cells stand behind the ids.  Observed: 88 ids that send one cell were read back after the cell was set, all follow it.
+     Of the 67 channels in docs/car-log-list.md 12 have an id: pump duty (twice), misfires of the four cylinders, pressure, wastegate duty,
+     battery volts (twice), A/C compressor (a switch bit) and the rear oxygen sensor.  The other 55 need the RAM address.
+     Not checked that way: ids made from several cells, high / low byte pairs and single switch bits (those were toggled bit by bit in I5).
+
 ====================================================================================================================
 FUNCTIONS
 ====================================================================================================================
