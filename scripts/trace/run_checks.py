@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Run several check scripts, two at a time, and say which pass.  Plan row 1211, item 1211.
 
-    python3 scripts/trace/run_checks.py                     the scripts of items 995 to 1226 and the scripts for the car (about 10 minutes)
+    python3 scripts/trace/run_checks.py                     the scripts of items 995 to 1235 and the scripts for the car (about 13 minutes)
     python3 scripts/trace/run_checks.py knock_flag.py ...   only these, from scripts/trace/ or scripts/
 """
 import os, subprocess, sys, time
 from multiprocessing.pool import ThreadPool
-H = os.path.dirname(os.path.abspath(__file__)); ALL = ['emu_baseline_in_a_cut.py', 'press_knock.py', 'put_back_19g.py', 'heat_or_tune.py', 'plate_and_air.py', 'knock_flag.py', 'lines_agree.py', 'december_timing_and_presses.py', 'knock_by_day.py', 'blind_time_after_press.py', 'where_no_knock_answer.py', 'what_gets_into_flkc.py', 'pages_found.py', 'year_in_the_logs.py', 'steps_after_press.py', 'equal_seconds.py', 'cost_of_press_steps.py', 'emu_stop_press_flags.py', 'emu_score_log.py', 'presses_that_knock.py', 'emu_count_and_step.py', 'logcfg_types.py', 'before_a_highway_step.py', 'first_drive_page.py', 'results_page_2.py', 'knock_or_noise.py --test', 'check_19g.py --test', 'check_car.py --test']
+H = os.path.dirname(os.path.abspath(__file__)); ALL = ['emu_baseline_in_a_cut.py', 'press_knock.py', 'put_back_19g.py', 'heat_or_tune.py', 'plate_and_air.py', 'knock_flag.py', 'lines_agree.py', 'december_timing_and_presses.py', 'knock_by_day.py', 'blind_time_after_press.py', 'where_no_knock_answer.py', 'what_gets_into_flkc.py', 'pages_found.py', 'year_in_the_logs.py', 'steps_after_press.py', 'equal_seconds.py', 'cost_of_press_steps.py', 'emu_stop_press_flags.py', 'emu_score_log.py', 'presses_that_knock.py', 'emu_count_and_step.py', 'logcfg_types.py', 'before_a_highway_step.py', 'first_drive_page.py', 'rising_load_everywhere.py', 'lean_while_rising.py', 'emu_rising_load_terms.py', 'knock_forecast_19g.py', 'emu_margin_in_a_rise.py', 'old_open_points.py', 'rev_cut_old_logs.py', 'results_page_2.py', 'knock_or_noise.py --test', 'check_19g.py --test', 'check_car.py --test']
 
 
 def one(c):

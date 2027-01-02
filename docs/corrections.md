@@ -15600,7 +15600,7 @@ Trace: `disassembly/analysis/second_read_boost_cut_trace.txt`. Checks: `scripts/
 
 ## 901. The rev limit and the launch patch, read a second time and found in old logs: clutch byte `[65D0]` is 1 with the clutch in; the second stage is never used on a manual — **CAR LOGS; ANSWERS plan row 701; CONFIRMS items 108 and 435; CLOSES the log point of item 216 for `[65D0]`; CORRECTS `docs/rev-limit-patch.md` (flat-foot bins, second stage); 2027-01-01; SECOND READER; EMULATION**
 
-Trace: `disassembly/analysis/rev_cut_in_logs_trace.txt`. Checks: `scripts/trace/rev_cut_in_logs.py` (9, all PASS).
+Trace: `disassembly/analysis/rev_cut_old_logs_trace.txt`. Checks: `scripts/trace/rev_cut_old_logs.py` (9, all PASS).
 
 * **Confirmed by emulation in six bins and by 54 cuts in old logs:** 4000 / 3980 standing, 6700 / 6680 moving.
 * **Clutch byte `0xFFFF65D0` = 1 with the clutch pressed.** Revisions 20.8 to 20.11 cut at 4700 rpm only with that byte at 1, and the logs show that cut only when the engine is free of the wheels. `0xFFFF65C0` (neutral) still needs its log.
@@ -16985,12 +16985,12 @@ Trace: `disassembly/analysis/before_a_highway_step_trace.txt`. Checks: `scripts/
 
 ## 1223. Of 756 open points in the old traces 140 need a log, 78 are about wiring or units and 211 name only cells that have a meaning by now; 61 of the other 310 were read and none bears on the tune — **CHECK OF THE NOTES; ANSWERS plan row 1223; 2027-01-02; SECOND READER; EMULATION**
 
-Trace: `disassembly/analysis/open_points_trace.txt`. Checks: `scripts/trace/open_points.py` (1, PASS).
+Trace: `disassembly/analysis/old_open_points_trace.txt`. Checks: `scripts/trace/old_open_points.py` (1, PASS).
 
 * **Count:** 17 settled, 140 log, 78 wiring or units, 211 all addresses named since, 310 none of these.
 * **Read by eye:** 61 of the 310 (all 37 from items 215 on, 24 older ones by chance): nothing an edit of the tune depends on.
 * **Not read:** the other 249. The sorting goes by words and addresses and is rough.
-* **List them:** `python3 scripts/trace/open_points.py --list left` (or log, wiring, named, settled).
+* **List them:** `python3 scripts/trace/old_open_points.py --list left` (or log, wiring, named, settled).
 
 ---
 
@@ -17073,3 +17073,13 @@ Trace: `disassembly/analysis/margin_in_a_rise_trace.txt`. Checks: `scripts/trace
 * **Load held:** margin 41 to 51 counts, swinging by itself.
 * **False flags in a rise of 10 / 20 % in 0.3 s:** x 0.7 / 0.6 with signal as load, x 0.6 / 1.8 as load squared, x 2.0 / 30 as load to the fourth. Seen: x 6.3.
 * **So** noise is the less likely cause, not ruled out. `scripts/knock_or_noise.py` on a log with the new channels settles it.
+
+---
+
+## 1235. The checks of batch 97 pass together; the knock page and the results page hold its findings; two files renamed to avoid a clash when merging — **CHECK OF THE CHECKS; ANSWERS plan row 1235; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/batch_97_checks_trace.txt`. Checks: `scripts/trace/run_checks.py` (11 scripts, all PASS).
+
+* **Run:** 11 scripts, all pass.
+* **Renamed:** `open_points` to `old_open_points` (item 1223), `rev_cut_in_logs` to `rev_cut_old_logs` (item 901).
+* **Pages:** `docs/knock.md`, `docs/findings-for-the-tune.md`.

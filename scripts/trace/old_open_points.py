@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Plan row 1223, item 1223: which open points of the traces are answered by now?
 
-    python3 scripts/trace/open_points.py            counts by group        --list GROUP   prints the points of one group: settled, named, log, wiring, left
+    python3 scripts/trace/old_open_points.py            counts by group        --list GROUP   prints the points of one group: settled, named, log, wiring, left
 
   Every point under a heading "NOT ESTABLISHED" in disassembly/analysis/ is put into the first group that fits:
   settled  the trace itself says so      log  it asks for a log or for the car      wiring  it asks what a pin, chip or register outside the program does      named  every address in it has a record with a meaning from a later item      left  none of these: to be read

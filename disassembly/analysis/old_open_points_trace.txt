@@ -17,10 +17,10 @@ NOTHING WAS FOUND LEFT IN THE CODE THAT WOULD CHANGE THE TUNE. BUT NOT EVERY POI
   2. READ BY EYE, 61 of the 310: no open point on fuel, timing, boost or throttle that an edit depends on. They are limits of method ("a search is a lower bound"), names of bits on a stalk or a relay, questions later items answered (the tick is 1 ms, item 218; the switches, item 216; cruise control, item 145), and inner details of monitors.
   3. NOT READ: 236 older points and 13 on subjects left alone on purpose or already confirmed in their own text.
   4. THE SORTING IS ROUGH: it goes by words and addresses. "Every address has a meaning" does not prove the question was answered.
-USE: scripts/trace/open_points.py --list log prints the 140 that need the car; docs/car-log-list.md holds those that matter.
+USE: scripts/trace/old_open_points.py --list log prints the 140 that need the car; docs/car-log-list.md holds those that matter.
 
 ====================================================================================================================
-OBSERVED: what the check script printed (scripts/trace/open_points.py)
+OBSERVED: what the check script printed (scripts/trace/old_open_points.py)
 ====================================================================================================================
     settled: 17
     log: 140

@@ -27,7 +27,7 @@ OBSERVED: what the check script printed (scripts/check_car.py)
 ====================================================================================================================
     Logs as they are:
     900 scripts/trace/second_read_boost_cut.py 28 ALL PASS 18
-    901 scripts/trace/rev_cut_in_logs.py 48 ALL PASS 9
+    901 scripts/trace/rev_cut_old_logs.py 48 ALL PASS 9
     902 scripts/trace/second_read_injector_pulse.py 62 ALL PASS 9
     903 scripts/trace/second_read_knock_answer.py 50 ALL PASS 8
     904 scripts/trace/second_read_timing_sum.py 67 ALL PASS 10
@@ -121,7 +121,7 @@ OBSERVED: what the check script printed (scripts/check_car.py)
     check_car.py --test: ALL PASS 3
     Both files split:
     900 scripts/trace/second_read_boost_cut.py 29 ALL PASS 18
-    901 scripts/trace/rev_cut_in_logs.py 41 ALL PASS 9
+    901 scripts/trace/rev_cut_old_logs.py 41 ALL PASS 9
     902 scripts/trace/second_read_injector_pulse.py 53 ALL PASS 9
     903 scripts/trace/second_read_knock_answer.py 44 ALL PASS 8
     904 scripts/trace/second_read_timing_sum.py 58 ALL PASS 10

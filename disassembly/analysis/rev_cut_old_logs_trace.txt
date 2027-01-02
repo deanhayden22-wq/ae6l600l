@@ -30,7 +30,7 @@ Also inferred: logs/Older/rom_rev_map.csv calls 3-21, 3-30 and 4-1 "stock". 3-30
 do that, so a patched ROM was already in the car on those two days.
 
 ====================================================================================================================
-OBSERVED: what the check script printed (scripts/trace/rev_cut_in_logs.py)
+OBSERVED: what the check script printed (scripts/trace/rev_cut_old_logs.py)
 ====================================================================================================================
     E1 PASS own model of 0x03B668 + patch beside the ROM code: stock 0 of 3000 differ, 20.8 tiny wrex 0 of 3000 differ, 20.11 0 of 3000 differ, 20.12 0 of 3000 differ, 20.19c 0 of 3000 differ, 20.19g 0 of 3000 differ
     E2 PASS limits met: stock [6700], 20.8 tiny wrex [4000, 4700, 6700], 20.11 [4000, 4700, 6700], 20.12 [4000, 6700], 20.19c [4000, 6700], 20.19g [4000, 6700]

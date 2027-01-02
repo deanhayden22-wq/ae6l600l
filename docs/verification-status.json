@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 02:54",
+ "generated": "2027-01-02 02:58",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 749
+  "disassembly_corpus_files": 750
  },
  "taxonomy": [
   {
@@ -11671,7 +11671,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/rev_cut_in_logs_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/rev_cut_old_logs_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -11715,7 +11715,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/rev_cut_in_logs_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/rev_cut_old_logs_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -28438,7 +28438,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/rev_cut_in_logs_trace.txt, disassembly/maps/cal_crossref.txt ..."
+     "detail": "4 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/rev_cut_old_logs_trace.txt, disassembly/maps/cal_crossref.txt ..."
     }
    ],
    "notes": [
@@ -28481,7 +28481,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/rev_cut_in_logs_trace.txt, disassembly/maps/cal_crossref.txt ..."
+     "detail": "4 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/rev_cut_old_logs_trace.txt, disassembly/maps/cal_crossref.txt ..."
     }
    ],
    "notes": [
@@ -28524,7 +28524,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/rev_cut_in_logs_trace.txt, disassembly/maps/cal_crossref.txt"
+     "detail": "3 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/rev_cut_old_logs_trace.txt, disassembly/maps/cal_crossref.txt"
     }
    ],
    "notes": [
@@ -28567,7 +28567,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/rev_cut_in_logs_trace.txt, disassembly/analysis/tune_state_page_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/rev_cut_old_logs_trace.txt, disassembly/analysis/tune_state_page_trace.txt ..."
     }
    ],
    "notes": [
@@ -64274,7 +64274,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/rev_cut_in_logs_trace.txt, disassembly/analysis/start_up_pieces_below_020000_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/rev_cut_old_logs_trace.txt, disassembly/analysis/start_up_pieces_below_020000_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
