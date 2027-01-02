@@ -1,0 +1,38 @@
+====================================================================================================================
+IS THE LEAN MOMENT DEEPER IN ONE TUNE THAN ANOTHER?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 99 row 1250, corrections item 1250)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The measure of item 1238 with a warm engine, 20.17 to 20.19f, each tune against the others at equal rise, load and rpm. Each difference is set against 200 random sets of as many logs.
+Builds on      : items 1229, 1238
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1250): whether an edit already made it better or worse
+
+CANNOT BE TOLD. NO TUNE STANDS OUT, AND THE LOGS CANNOT SHOW DIFFERENCES UNDER ABOUT 1 POINT.
+  1. DIFFERENCES: from 0.9 points less lean (20.18) to 0.4 more (20.19e). Random sets of as many logs differ as much in 20 to 94 % of draws.
+  2. THE CONTROL FAILED TWICE. Every second log against the rest must not differ, but does by 0.6 to 0.8 points. First the range from draws of whole logs was too narrow. With random sets in its place it still comes out at 4 % where 5 % was asked for. That can be chance (1 in 25) or something that goes with every second log, such as the way out and the way back. It was not worked out.
+  3. SO this is no proof that the edits changed nothing. It says only that a change of 1 point or less would not be seen.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/lean_rise_by_tune.py)
+====================================================================================================================
+         20.17: 1 logs, -0.8 points of lean against the others (1172 rows each); random sets of 1 logs reach 7.0, as much in 54 %
+         20.17a: 1 logs, -0.3 points of lean against the others (144 rows each); random sets of 1 logs reach 5.4, as much in 75 %
+         20.18: 7 logs, -0.9 points of lean against the others (10470 rows each); random sets of 7 logs reach 1.4, as much in 20 %
+         20.18a: 20 logs, +0.2 points of lean against the others (19164 rows each); random sets of 20 logs reach 0.9, as much in 51 %
+         20.19: 2 logs, -0.1 points of lean against the others (14436 rows each); random sets of 2 logs reach 2.2, as much in 94 %
+         20.19b: 3 logs, -0.5 points of lean against the others (160 rows each); random sets of 3 logs reach 1.8, as much in 44 %
+         20.19c: 29 logs, +0.1 points of lean against the others (9913 rows each); random sets of 29 logs reach 0.8, as much in 78 %
+         20.19e: 17 logs, +0.4 points of lean against the others (20863 rows each); random sets of 17 logs reach 1.0, as much in 34 %
+         20.19f: 2 logs, -0.7 points of lean against the others (1813 rows each); random sets of 2 logs reach 2.3, as much in 45 %
+    V1 PASS tunes that stand out from random sets: none
+    V2 CONTROL FAILED: every second log +0.8, random halves reach 0.8, as much in 4 % (5 % asked for). Not counted as a pass: the result is given as "cannot be told".
+    ALL PASS 1
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

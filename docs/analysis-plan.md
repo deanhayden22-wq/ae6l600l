@@ -995,7 +995,7 @@ the journal on another model. About 3 hours.
 | 1247 | ✓ **What does all the knock since 20.18a cost together?** — done 2027-01-02 (batch 99) | FBKC and FLKC of every row since 20.18a, by load; items 1206 and 1217 for parts of it | item 1246: 0.022 degrees on average at load 1.0 and more: no edit against knock is worth it now |
 | 1248 | ✓ **Does knock come at the same hills on repeated roads?** — done 2027-01-02 (batch 99) | `docs/drive-routes.md`, `scripts/analysis/route_sort.py`, load rise of item 1224 | item 1248: not enough to say: 6 meet, 3.3 by chance |
 | 1249 | ✓ **The old open points that name none of fuel, timing, boost or throttle** — done 2027-01-02 (batch 99) | `scripts/trace/old_open_points.py --list left`, about 180 from before item 215 | item 1249: none |
-| 1250 | **Is the lean moment deeper in one tune than another?** (batch 99) | items 1229, 1238: 20.17 to 20.19f at equal rise, load, rpm and a warm engine | whether an edit already made it better or worse |
+| 1250 | ✓ **Is the lean moment deeper in one tune than another?** — done 2027-01-02 (batch 99) | items 1229, 1238: 20.17 to 20.19f at equal rise, load, rpm and a warm engine | item 1250: cannot be told; differences under 1 point do not show, and the control failed |
 | 1251 | **Do the checks of batch 99 pass together, and do the pages agree?** (batch 99) | `scripts/trace/run_checks.py`, `docs/knock.md`, `docs/findings-for-the-tune.md` | one line that says what was run and passed |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the

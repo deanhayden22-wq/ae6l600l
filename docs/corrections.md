@@ -17206,3 +17206,13 @@ Trace: `disassembly/analysis/old_points_rest_trace.txt`. Checks: `scripts/trace/
 * **Cells asked about:** 316; 308 have a record now, 249 a name that says what they are.
 * **What is left:** kernel, rounding, test messages, monitor counts.
 * **About a lamp:** only whether P0011 / P0021 needs one or two detections the second time.
+
+---
+
+## 1250. No tune shows a deeper or shallower lean moment in a load rise, but the logs cannot show less than about 1 point and the control failed — **CAR LOGS; ANSWERS plan row 1250; NO RESULT; CONTROL FAILED; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/lean_rise_by_tune_trace.txt`. Checks: `scripts/trace/lean_rise_by_tune.py` (1 PASS; the control FAILED and is reported, not counted).
+
+* **Differences between tunes:** -0.9 to +0.4 points; random sets of as many logs differ as much in 20 to 94 %.
+* **The control failed:** every second log against the rest differs by 0.6 to 0.8 points, which chance gives in 4 %. The cause was not looked for.
+* **So** a change of 1 point or less would not be seen. This is no proof that nothing changed.
