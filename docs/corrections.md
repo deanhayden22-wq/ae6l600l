@@ -22027,6 +22027,7 @@ Row 1717; answers what item 365 left open. `disassembly/analysis/chip_registers_
 * **How often:** no fixed rate. About 1 ms at idle and 4 ms at 7000 rpm, estimated from item 457.
 * **Outputs are written again even when nothing changed:** throttle motor duty every 2 ms, intake cam valves and fuel pump every 16 ms, other switched outputs every 4 to 128 ms.
 * **Inferred:** a disturbed wastegate edge costs up to 0.26 s, an injector or coil edge one firing. (Measured in item 1742: a coil can cost more, two coils for 0.13 s.)
+* **A disturbed edge:** up to 0.29 s for the wastegate, one injection for an injector (item 1742); for a coil mostly one spark, at worst two coils for about 0.13 s (item 1771).
 * **For the tune:** nothing. An output that is wrong for seconds has another cause.
 
 ---
@@ -22193,3 +22194,68 @@ Trace: `disassembly/analysis/gates_to_their_flag_trace.txt`. Checks: `scripts/tr
 * **Misfire and the front sensor response test** had been run that way before (items 323 and 254), as had the other points of item 1134 (item 1144).
 * **The page `docs/which-code-hides-which.md` holds** for these tests too.
 * Limits measured just under and just over are in the trace. No tune number is involved.
+## 1741. The chips outside the processor get their settings again every 1 to 40 ms; the knock gain is set fresh for each cylinder (2027-01-02)
+
+Row 1813; completes item 1722. `disassembly/analysis/outside_chip_settings_trace.txt`, `scripts/trace/outside_chip_settings.py` (6 checks, all pass).
+
+* **Every 1 to 4 ms:** bus registers 1, 15 and 20, and two settings of each driver chip (idle loop `0x00E1B0`).
+* **Every 8 ms:** bus register 13 is read back and put right. Registers 3 to 12 come round in 40 ms.
+* **Knock gain** (registers 18 and 19): written for every knock window, so a wrong one lasts one cylinder.
+* **At key-on only:** the restart order to the second chip, and word F8 to both driver chips. F8 looks like a start order too (inferred).
+* **For the car:** an output or knock fault that stays is not a lost chip setting.
+* **Not checked:** what the bits mean inside the chips.
+
+---
+
+## 1742. One disturbed edge costs the wastegate at most 0.29 s and an injector one injection (2027-01-02)
+
+Row 1815; settles the inferred points of item 1722. `disassembly/analysis/one_disturbed_edge_trace.txt`, `scripts/trace/one_disturbed_edge.py` (4 checks, all pass).
+
+* **Wastegate:** 25 pulses a second. A wrong compare word gives one pulse of the wrong length in 233 of 288 cases. In the rest the valve stays on or off for up to 0.29 s.
+* **Wrong next-action bits:** one missing edge, over within 70 ms.
+* **Injector:** every arming writes start moment and open time anew, so only one injection is wrong.
+* **For the car:** a boost dip or spike of more than about 0.3 s has another cause.
+* **Coil:** mostly one spark, at worst two coils silent for about 0.13 s (item 1771). The timer itself is a model, not the chip.
+
+---
+
+## 1751. After a long lift: 15 % extra for a second, then 0.6 AFR richer for some 5 to 15 s; AFC reads +3 % meanwhile and learned fuel stays clean (2027-01-02)
+
+Row 1812. `disassembly/analysis/after_long_lift_trace.txt`, `scripts/trace/after_long_lift.py` (5 checks, all pass). 344 warm fuel cuts of 5.2 s or more.
+
+| After the fuel comes back | Front sensor less the normal aim |
+|---|---|
+| first second | base fuel 12.67 (15 % extra), closed loop mostly off |
+| 1 to 5 s | 0.6 AFR richer |
+| 8 to 15 s | 0.3 richer |
+| from 25 s | nothing in most lifts |
+
+* **In a log:** while the richer aim lasts, base fuel is 2 to 3 % up and AFC reads about +3 %. That is the aim, not a lean engine. Leave out the first 25 s after a long lift when you judge the airflow curve or the injectors.
+* **Learned fuel stays clean:** the ECU takes the aim out first (`0x034884`, run in three bins).
+* **Cost:** 0.6 g of fuel a lift.
+* **Inferred:** the rear sensor ends it. It is in no log yet (`0xFFFF43FC`).
+
+---
+
+## 1753. Kept values are tested at key-on before anything writes them again, so damage from key-off time is never hidden (2027-01-02)
+
+Row 1816; closes the open point of item 1708. `disassembly/analysis/kept_checked_first_trace.txt`, `scripts/trace/kept_checked_first.py` (4 checks, all pass).
+
+* **Order:** from the kernel start to the check `0x04793C` there is no write to kept memory (three bins, six memory fillings).
+* **It catches them:** 160 values damaged one at a time gave 160 cold starts; with all good the start is warm.
+* **1588 values are compared**, 17 more than item 244 found. The request word `[36BE]` is tested as well.
+* **Not caught:** a value damaged while the engine runs and then written anew, and byte `0xFFFF3440` (item 1771).
+* **For the car:** if AFL, FLKC and IAM are still there after a start, the kept memory was whole.
+
+---
+
+## 1771. The nine check scripts of batch 109 pass together; a second run of two rows adds a coil pair silent for 0.13 s and one unchecked idle byte (2027-01-02)
+
+Row 1817. `disassembly/analysis/batch_109_checks_trace.txt`. Rows 1811, 1815 and 1816 were also done on other branches at the same hour; the results agree, with three additions:
+
+* **Coil, CORRECTS item 1742:** a switch-on time that is already past silences two coils for about 0.13 s, not one spark.
+* **Injector:** a wrong open time holds it open until that cylinder's next injection, 40 ms at 3000 rpm.
+* **Idle air, ADDS to item 1753:** byte `0xFFFF3440` is not tested at key-on. Damaged, it sets the learned idle air to 0 and the ECU learns it again.
+* **Two items carry the number 1742:** this one's and the one on `one-disturbed-output-edge-2027-01-02`. Row 1811 is item 1752 on `self-tests-on-one-page-2027-01-02`.
+
+---

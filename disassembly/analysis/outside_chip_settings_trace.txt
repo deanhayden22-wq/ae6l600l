@@ -1,0 +1,69 @@
+====================================================================================================================
+THE SETTINGS IN THE CHIPS OUTSIDE THE PROCESSOR: HOW OFTEN ARE THEY WRITTEN AGAIN?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 109 row 1813, corrections item 1741)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449; idle loop, sensor step and knock window also in stock and 20.19e
+Method         : scripts/trace/outside_chip_settings.py: start list, every periodic list, one round of the idle loop run; each register write is noted
+Builds on      : items 156, 265, 299, 399, 1722
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1813): item 1722 covers the processor's own registers.  A setting lost in a chip outside it would stay wrong until someone writes it again: does anyone?
+
+YES, NEARLY ALL OF THEM, FROM EVERY 1 MS TO EVERY 40 MS.
+
+  every 1 to 4 ms (idle loop)   bus registers 1, 15, 20 (20 bit 3 holds the ECU's own power on), words A4 and A8 of both driver chips [R1]
+  every 8 ms                    bus register 13 is read back and put right when it differs [R6]
+  every 40 ms                   bus registers 3 to 12, the answers to the second chip, one pair each 8 ms [R2]
+  each knock window             bus registers 18 and 19, the knock gain: set fresh for every cylinder [R3]
+  each front sensor step        bus register 2 [R3]
+  every 4 to 8 ms               word 68 of driver chip 0
+  at key-on only                bus register 32 (the restart order to the second chip, not a setting) and word F8 of both driver chips [R4]
+
+FOR THE CAR: a knock gain that is wrong lasts one cylinder.  A fault of an output or of knock sensing that stays is not a lost chip setting.
+
+INFERRED: word F8 comes once after the two settings, so it looks like a start order.  If it is a setting, it is the only one that stays wrong until the next key-on.
+
+====================================================================================================================
+OBSERVED: what the check script printed
+====================================================================================================================
+       bus 1: start: 01, idle: 01
+       bus 2: front sensor step: 02
+       bus 3: start: 01, warm up: 01, pairs: 01, after a disturbance: 01
+       bus 4: start: 00, warm up: 00, pairs: 00, after a disturbance: 00
+       bus 5: start: 00, warm up: 5A, pairs: A5
+       bus 6: start: 00, warm up: 5A, pairs: A5
+       bus 7: start: 00, pairs: C0
+       bus 8: start: 00, pairs: 10
+       bus 9: start: 00, 8: 08, pairs: F7
+       bus 10: start: 00, 8: 07, pairs: F8
+       bus 11: start: 00, pairs: 00, after a disturbance: FF
+       bus 12: start: 00, pairs: 00, after a disturbance: FF
+       bus 13: start: 5F, after a disturbance: 5F
+       bus 15: idle: 00, reset: 00
+       bus 17: warm up: 02 02 02 02, 8: 02
+       bus 18: knock window: 21 21 21 21
+       bus 19: knock window: 00 00 00 00
+       bus 20: idle: 08
+       bus 32: start: 5A
+       driver 0 word 68: warm up: 00 00 00 00 00, 4: 00, 8: 00 00
+       driver 0 word A4: idle: 00, reset: 00
+       driver 0 word A8: idle: 00, reset: 00
+       driver 0 word F8: reset: 00
+       driver 1 word A4: idle: 00, reset: 00
+       driver 1 word A8: idle: 00, reset: 00
+       driver 1 word F8: reset: 00
+    R1 PASS written every round of the idle loop, 1 to 4 ms: bus registers 1, 15, 20 and two settings of each driver chip
+    R2 PASS bus registers 3 to 12: one pair every 8 ms, all five pairs in 40 ms
+    R3 PASS bus register 2 at each front sensor step, 18 (knock gain) at each knock window
+    R6 PASS bus register 13 with one bit turned over: read back and written right once, within 8 ms ([95])
+    R4 PASS written at key-on only: ['bus 32', 'driver 0 word F8', 'driver 1 word F8']
+    R5 PASS idle loop, sensor step and knock window: the same in 20.19c, 20.19e, stock
+    ALL PASS 6
+
+====================================================================================================================
+NOT CHECKED
+====================================================================================================================
+  What each bit means inside the chips: their data sheets are not in the repo.  The chips here only remember what was written.
+  The starter output and the key-off tests write bus registers too; they were not run.

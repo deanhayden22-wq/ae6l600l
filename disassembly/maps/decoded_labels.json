@@ -2734,10 +2734,10 @@
    "address": "0x00EE5C",
    "kind": "function",
    "name": "pwm_compare_match_handler",
-   "comment": "Compare-match handler reached from stub 0x0024CC: reloads on/off intervals from words [4408]/[4404] (on<126 -> never on; period-on<126 -> always on), alternates the low 3 bits of peripheral byte 0xFFFFF4EB between 1 and 2 and writes peripheral word 0xFFFFF4E2 = matched value + interval.",
-   "trace": "disassembly/analysis/boost_control_trace.txt",
-   "item": 125,
-   "cluster": "boost_control",
+   "comment": "Interrupt at each wastegate edge: turns the next-edge action in 0xFFFFF4EB round and writes the next moment to 0xFFFFF4E2 = this one + on or off time; under 126 counts that part is left out. A wrong word is over in 0.29 s at most. (item 1742)",
+   "trace": "disassembly/analysis/one_disturbed_edge_trace.txt",
+   "item": 1742,
+   "cluster": "one_disturbed_edge",
    "decoded_name": "pwm_compare_match_handler"
   },
   {
@@ -33866,10 +33866,10 @@
    "address": "0x04B6BC",
    "kind": "function",
    "name": "second_chip_next_pair",
-   "comment": "Picks pair [834A] 1..5, inverts it every other round ([8349]) and writes registers 3..12. (item 299)",
-   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
-   "item": 299,
-   "cluster": "second_chip_answers",
+   "comment": "Picks pair [834A] 1..5, inverts it every other round ([8349]) and writes registers 3..12; reads register 13 back and puts it right. Every 8 ms. (item 1741)",
+   "trace": "disassembly/analysis/outside_chip_settings_trace.txt",
+   "item": 1741,
+   "cluster": "outside_chip_settings",
    "decoded_name": "second_chip_next_pair"
   },
   {
@@ -57055,12 +57055,12 @@
   {
    "address": "0x00CB88",
    "kind": "function",
-   "name": "driver_chip_restart",
-   "comment": "Four words to the driver chip. (item 399)",
-   "trace": "disassembly/analysis/program_errors_trace.txt",
-   "item": 399,
-   "cluster": "program_errors",
-   "decoded_name": "driver_chip_restart"
+   "name": "driver_chip_settings_write",
+   "comment": "Words A4 and A8 to both driver chips; sent at key-on and again in every round of the idle loop, 1 to 4 ms. (item 1741)",
+   "trace": "disassembly/analysis/outside_chip_settings_trace.txt",
+   "item": 1741,
+   "cluster": "outside_chip_settings",
+   "decoded_name": "driver_chip_settings_write"
   },
   {
    "address": "0x00E534",
@@ -57166,10 +57166,10 @@
    "address": "0x00FC88",
    "kind": "function",
    "name": "power_hold_on",
-   "comment": "Sets bit 3 of register 20 of the companion chip. (item 399)",
-   "trace": "disassembly/analysis/program_errors_trace.txt",
-   "item": 399,
-   "cluster": "program_errors",
+   "comment": "Sets bit 3 of register 20 of the companion chip, which holds the ECU power on; repeated in every round of the idle loop. (item 1741)",
+   "trace": "disassembly/analysis/outside_chip_settings_trace.txt",
+   "item": 1741,
+   "cluster": "outside_chip_settings",
    "decoded_name": "power_hold_on"
   },
   {

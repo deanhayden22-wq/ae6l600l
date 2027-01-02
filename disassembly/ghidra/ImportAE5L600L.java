@@ -3601,9 +3601,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Start-up (from 0x00DF14): [447A]=3, chip selects on port F76C bits 3/4 set, mailbox "
             + "[4452..4479]=0xFF, [447B]=2, words [444E]/[4450]=0, then 0x00CB88 and two 0x00CC80 exchanges. "
             + "Trace: boost_disable_inputs_trace.txt (corrections item 141).");
-        count += labelComment(0x0000CB88L, "driver_chip_restart",
-            "[DECODED] Four words to the driver chip. (item 399) Trace: program_errors_trace.txt (corrections "
-            + "item 399).");
+        count += labelComment(0x0000CB88L, "driver_chip_settings_write",
+            "[DECODED] Words A4 and A8 to both driver chips; sent at key-on and again in every round of the "
+            + "idle loop, 1 to 4 ms. (item 1741) Trace: outside_chip_settings_trace.txt (corrections item "
+            + "1741).");
         count += labelComment(0x0000CBACL, "drv_chip_poll",
             "[DECODED] Task 9, every pass: [447A]+=1; at 4: [447A]=0 and 0x00CA72(k) for k=0,1,2,4,8,9,10,12 "
             + "(two driver chips, k>=8 = chip 1). So every 4th pass. Trace: boost_disable_inputs_trace.txt "
@@ -4237,10 +4238,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "G=0xe774 irq vector 132 via stub 0024B4. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000EE5CL, "pwm_compare_match_handler",
-            "[DECODED] Compare-match handler reached from stub 0x0024CC: reloads on/off intervals from words "
-            + "[4408]/[4404] (on<126 -> never on; period-on<126 -> always on), alternates the low 3 bits of "
-            + "peripheral byte 0xFFFFF4EB between 1 and 2 and writes peripheral word 0xFFFFF4E2 = matched value "
-            + "+ interval. Trace: boost_control_trace.txt (corrections item 125).");
+            "[DECODED] Interrupt at each wastegate edge: turns the next-edge action in 0xFFFFF4EB round and "
+            + "writes the next moment to 0xFFFFF4E2 = this one + on or off time; under 126 counts that part is "
+            + "left out. A wrong word is over in 0.29 s at most. (item 1742) Trace: "
+            + "one_disturbed_edge_trace.txt (corrections item 1742).");
         count += labelComment(0x0000EFA4L, "spare_output_edge",
             "[DECODED] The same for the third output. (item 364) Trace: output_duty_drivers_trace.txt "
             + "(corrections item 364).");
@@ -4607,8 +4608,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] goes to 0x005C84 with a ROM table. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
         count += labelComment(0x0000FC88L, "power_hold_on",
-            "[DECODED] Sets bit 3 of register 20 of the companion chip. (item 399) Trace: "
-            + "program_errors_trace.txt (corrections item 399).");
+            "[DECODED] Sets bit 3 of register 20 of the companion chip, which holds the ECU power on; "
+            + "repeated in every round of the idle loop. (item 1741) Trace: outside_chip_settings_trace.txt "
+            + "(corrections item 1741).");
         count += labelComment(0x0000FD34L, "stop_request_by_can",
             "[DECODED] Looks for one special network message (record 0x011BC4). (item 388) Trace: "
             + "lost_network_trace.txt (corrections item 388).");
@@ -10340,7 +10342,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "(corrections item 299).");
         count += labelComment(0x0004B6BCL, "second_chip_next_pair",
             "[DECODED] Picks pair [834A] 1..5, inverts it every other round ([8349]) and writes registers "
-            + "3..12. (item 299) Trace: second_chip_answers_trace.txt (corrections item 299).");
+            + "3..12; reads register 13 back and puts it right. Every 8 ms. (item 1741) Trace: "
+            + "outside_chip_settings_trace.txt (corrections item 1741).");
         count += labelComment(0x0004B862L, "second_chip_clear_pairs",
             "[DECODED] Register 13 := r4 and the ten pair registers := start values. (item 299) Trace: "
             + "second_chip_answers_trace.txt (corrections item 299).");
