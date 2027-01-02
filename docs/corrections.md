@@ -17096,3 +17096,13 @@ Trace: `disassembly/analysis/start_with_air_trace.txt`. Scripts: `scripts/trace/
 
 * **Logs:** 13 June 1212 rpm after 5 s and 1286 after 10 s. Summer 778 to 1001, since November 802 to 922 after 5 s.
 * **A sign without a log:** over 1100 rpm ten seconds after a warm start means much air past the throttle.
+
+---
+
+## 760. The learned idle air is a poor sign of air past the throttle; closing the hole at idle makes the speed dip once — **ANSWERS plan row 565; ADDS to items 142 and 751; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/learned_idle_air_trace.txt`. Script: `scripts/trace/learned_idle_air.py`.
+
+* **`0xFFFF8A14`:** −0.6 with 1 and with 1.5 g/s, 0 with 2.5 g/s. The throttle at equal airflow says more (item 752).
+* **After a repair** nothing has to be cleared for the idle: it finds its place within 20 s.
+* **Test by hand:** pinch the suspected hose at warm idle. If that is the path, the speed dips by 100 to 200 rpm for a moment and the throttle goes up from 2 towards 4 %.
