@@ -16458,6 +16458,8 @@ Trace: `disassembly/analysis/kept_mark_ways_out_trace.txt`. Script: `scripts/tra
 
 ## 719. 119 of the 123 all-zero tables do nothing when filled; the four that act can only open the throttle, take timing or take fuel — **ANSWERS plan row 524; COMPLETES item 634; 2027-01-02; SINGLE READER; EMULATION**
 
+> **In rare states three more act,** only while the starter turns: item 734.
+
 Trace: `disassembly/analysis/zero_tables_filled_trace.txt`. Script: `scripts/trace/zero_tables_filled.py`.
 
 | Table | What a filled cell does |
@@ -16696,3 +16698,18 @@ Trace: `disassembly/analysis/when_something_fails_trace.txt`. Script: `scripts/t
 
 * **Three parts:** 13 signs with their likely cause, 6 things that look like a fault and are none, and when the engine is normal again after a repair.
 * **The two that cost the most time if not known:** P2257 never clears by itself (item 718), and a steady FBKC of −5.0 is a code, not knock (item 300).
+
+---
+
+## 734. Three more all-zero tables act while the starter turns: two add fuel, one opens the throttle; 116 of the 123 do nothing in any state tried — **ANSWERS plan row 539; COMPLETES item 719; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/zero_tables_rare_states_trace.txt`. Script: `scripts/trace/zero_tables_rare_states.py`.
+
+| Table (by coolant) | What a filled cell does | Read by |
+|---|---|---|
+| `0x0AC9CC`, `0x0ACA30` | more fuel while cranking and in the first seconds | `0x03076E` |
+| `0x0AF130` | opens the throttle while cranking | `0x0BC328` into `[8440]` |
+
+* **Possible use:** if a hot or cold start ever takes too long, `0x0AF130` gives air at one coolant temperature without touching the idle. No start in the logs calls for it, so this is no proposal.
+* **Faults, launch control, low IAM, hot engine:** nothing beyond the four tables of item 719.
+* **Not run:** high ground and the rev limit.

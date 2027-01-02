@@ -1,0 +1,129 @@
+====================================================================================================================
+THE ALL-ZERO TABLES IN FAULTS AND RARE STATES
+====================================================================================================================
+Date           : 2027-01-02 (Batch 74 row 539, corrections item 734)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/zero_tables_rare_states.py (169 tries in each of 23 runs; a list, no pass/fail checks)
+Builds on      : items 114, 125, 719
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 539): is one of the silent zero tables a lever or a trap in faults and rare states?
+
+SHORT ANSWER: three more act, all only while the starter turns: two add fuel for cranking and the first seconds, one opens the throttle. In faults, launch control, low IAM and the other rare states nothing new acts. 116 of the 123 stay silent everywhere.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Filled as in item 719, with 25 % of the range and, where possible, a little below zero. States of item 476: lost sensors, pressure over its limit, launch control, IAM 0.4 and 0.6, knock cells at -3, neutral and clutch moves, hot coolant, hot air, cranking at -15 and 50 C, a start at -10 C.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    launch: 169 tries, 2 tables move an output
+        0AD154 -0.05 | mixture factor -0.4, pulse us -118.5
+        0AE170 -0.05 | timing -29.75
+    IAM 0.4: 169 tries, 2 tables move an output
+        0AD154 -0.05 | mixture factor -0.4, pulse us -3808.25
+        0AE170 -0.05 | timing -7
+    IAM 0.6: 169 tries, 2 tables move an output
+        0AD154 -0.05 | mixture factor -0.4, pulse us -3810
+        0AE170 -0.05 | timing -7
+    cells -3, learning mode 5: 169 tries, 2 tables move an output
+        0AD154 -0.05 | mixture factor -0.4, pulse us -3808.25
+        0AE170 -0.05 | timing -17.5
+    pressure over limit: 169 tries, 1 tables move an output
+        0AE170 -0.05 | timing -22
+    air flow lost: 169 tries, 1 tables move an output
+        0AE170 -0.05 | timing -34.61
+    pressure lost: 169 tries, 1 tables move an output
+        0AE170 -0.05 | timing -36.23
+    intake air lost: 169 tries, 1 tables move an output
+        0AE170 -0.05 | timing -36.23
+    coolant lost: 169 tries, 1 tables move an output
+        0AE170 -0.05 | timing -36.23
+    neutral: 169 tries, 4 tables move an output
+        0AD154 -0.05 | mixture factor -0.4, pulse us -426.75
+        0AE170 -0.05 | timing -2.77
+        0AE88C 0.25 | plate +11.87
+        0AF37C 0.25 | timing +24.96, plate +31.25
+    clutch, rpm rising: 169 tries, 4 tables move an output
+        0AD154 -0.05 | mixture factor -0.4
+        0AE170 -0.05 | timing -4.27
+        0AE88C 0.25 | plate +7.97
+        0AF37C 0.25 | plate +31.25
+    fast fall: 169 tries, 4 tables move an output
+        0AD154 -0.05 | mixture factor -0.34
+        0AE170 -0.05 | timing -3.2
+        0AE88C 0.25 | plate +9.91
+        0AF37C 0.25 | plate +31.25
+    roll to a stop: 169 tries, 4 tables move an output
+        0AD154 -0.05 | mixture factor -0.4, pulse us -465.75
+        0AE170 -0.05 | timing -12.92
+        0AE88C 0.25 | plate +9.51
+        0AF37C 0.25 | timing +2.4, plate +31.25
+    load and blip at idle: 169 tries, 4 tables move an output
+        0AD154 -0.05 | mixture factor -0.4, pulse us -643
+        0AE170 -0.05 | load +0.04, timing -7.4, pulse us +164.75, duty +1.28, cam target -5.46
+        0AE88C 0.25 | load +0.37, timing +2.07, mixture factor +0.43, pulse us +2037, plate +11.85, torque request -12.07, duty +6.56, boost target mm -38.97, cam target +14.54
+        0AF37C 0.25 | load +0.51, timing +6.74, mixture factor +0.41, pulse us +2982.25, plate +32.13, torque request -30.34, duty +3.15, boost target mm -32, cam target +10.96
+    coolant 101, 90 km/h: 169 tries, 4 tables move an output
+        0AD154 -0.05 | mixture factor -0.4, pulse us -970
+        0AE170 -0.05 | timing -13
+        0AE88C 0.25 | plate +7.72
+        0AF37C 0.25 | plate +31.25
+    coolant 101, 10 km/h: 169 tries, 4 tables move an output
+        0AD154 -0.05 | mixture factor -0.4, pulse us -970
+        0AE170 -0.05 | timing -13
+        0AE88C 0.25 | plate +7.72
+        0AF37C 0.25 | plate +31.25
+    crank -15 C, 0: 169 tries, 3 tables move an output
+        0AC9CC 0.25 | mixture factor +3.42
+        0ACA30 0.25 | mixture factor +3.42
+        0AF130 0.25 | plate +31.25
+    crank -15 C, 1: 169 tries, 3 tables move an output
+        0AC9CC 0.25 | mixture factor +3.42
+        0ACA30 0.25 | mixture factor +3.42
+        0AF130 0.25 | plate +31.25
+    crank 50 C, 0: 169 tries, 3 tables move an output
+        0AC9CC 0.25 | mixture factor +3.83
+        0ACA30 0.25 | mixture factor +3.83
+        0AF130 0.25 | plate +29
+    crank 50 C, 1: 169 tries, 3 tables move an output
+        0AC9CC 0.25 | mixture factor +3.83
+        0ACA30 0.25 | mixture factor +3.83
+        0AF130 0.25 | plate +29
+    air 65 C, IAM 0.7: 169 tries, 1 tables move an output
+        0AE170 -0.05 | timing -8.8
+    start -10 C: 169 tries, 4 tables move an output
+        0AC9CC 0.25 | mixture factor +3.56
+        0ACA30 0.25 | mixture factor +3.56
+        0AE88C 0.25 | load +0.06, plate +3.82
+        0AF130 0.25 | pulse us +131.25, plate +31.24
+    lift, valves shut: 169 tries, 4 tables move an output
+        0AD154 -0.05 | mixture factor -0.4, pulse us -450.75
+        0AE170 -0.05 | timing -6.3
+        0AE88C 0.25 | plate +8.01
+        0AF37C 0.25 | plate +31.25
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, 0x0AC9CC and 0x0ACA30 (by coolant): mixture factor +3.4 to +3.8 at 25 % of the range, in cranking and in the start at -10 C. Read by 0x03076E, which loads the after-start fuel while [726C] = 1.
+- OBSERVED, 0x0AF130 (by coolant): plate +29 to +31 points while cranking. Read by 0x0BC328 into [8440].
+- OBSERVED: all three hold zeros in stock too.
+- OBSERVED: the four tables of item 719 act in these states as they did there. Timing falls by up to 36 degrees with 0x0AE170 at -0.1.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Which of two twins the fuel tables belong to depends on a switch (0x0AC9CC or 0x0AC9B8, item 108's trace); the other was not split here.
+- High ground and the rev limit were not run with these tables.
+- One size of change only.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.
