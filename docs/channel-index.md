@@ -92,7 +92,7 @@ Source cells were read from the logger's own routines in the 20.19c bytes on 202
 | **MPH** | `[6600]` | `[65FC]` | Same, but 10 km/h with a speed sensor or network fault (items 388, 442) |
 | **AFR** | `[653C]` front sensor lambda, atmosphere-corrected | same | Not the wideband. Cannot read richer than 11.15; moves at most about 11 AFR/s (item 239) |
 | **EGT** | `[40C8]` | same | **Not exhaust temperature.** `logcfg.txt` reads P56, front A/F sensor resistance in ohms. Lower = hotter, but the ECU heats the sensor to hold 31, so it only shows changes for some seconds (item 610) |
-| **wbo2** | logger's analog input | none | Outside the ECU. Lags FFB by about 8 samples |
+| **wbo2** | logger's analog input | none | Outside the ECU. Lags FFB by about 8 samples. Reads 24 for the first 23 s after every start: its warm-up (item 925) |
 
 ## What to add to the log
 

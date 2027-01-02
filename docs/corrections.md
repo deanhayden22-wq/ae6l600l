@@ -15886,3 +15886,15 @@ Trace: `disassembly/analysis/walking_pace_timing_trace.txt`. Checks: `scripts/tr
 * **Drops of 8 degrees near 1560 rpm:** 8 of 13 are this term, 5 of them the moment it switches on; 2 are the pull when fuel returns; 3 open. None looks like knock.
 * **Tumble valves:** the table that fits is the one for `[647C]` = 1, so at low speed both valves read as shut: shut, or a sensor line at 0 V. Item 914's "gone or stay open" does not hold for "stay open".
 * **To settle:** log f32 `0xFFFF6458`, `0xFFFF645C` and byte `0xFFFF647C` from idle through a pull.
+
+---
+
+## 925. Cold idle is not lean by mistake: closed loop starts about 21 s after the start and meets its own cold aim within 0.04 AFR; logged FFB is up to 0.76 richer than that aim. Before that the engine runs about 11 % richer than asked — **CAR LOGS; ANSWERS plan row 725 and the open part of item 919; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/cold_idle_mixture_trace.txt`. Checks: `scripts/trace/cold_idle_mixture.py` (4, all PASS).
+
+* **Aim in closed loop** = 14.7 + "CL Fueling Target Compensation A (Load)" + "... Imm. Cruise (ECT)". The front sensor is on it within 0.04 from 40 to 175 °F.
+* **FFB is not the aim in closed loop.** It keeps the warm-up fuel; AFC takes it out again (−4 to −8 % until 100 °F).
+* **First 20 s:** about 11 % richer than asked in 21 of 21 cold starts. The pulse follows its formula, so this fuel is not added in the sum.
+* **Trap:** `wbo2` reads 24 for about 23 s after every start, warm too: sensor warm-up.
+* **Lever for cold idle mixture:** the two ECT tables of the closed-loop target, not the open-loop warm-up tables.
