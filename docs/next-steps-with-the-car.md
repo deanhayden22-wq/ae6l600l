@@ -52,6 +52,8 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 
 ## What the program says about 20.19g
 
+**Short version, with the old value of every cell: [first-drives-20.19g.md](first-drives-20.19g.md)** (item 996).
+
 * **Full pedal (620):** the same pull as 20.19e and f. It tests the boost tables, not the added timing.
 * **Everyday driving (621):** timing within 0.3° of 20.19f below 4000 rpm, up to 1.2° more from there; cam 1 to 3.5° lower at 1600 to 2400 rpm.
 * **The added timing (622)** acts at part pedal, 3900 to 5300 rpm and load 1.4 to 2.1: 93 seconds in 16 logged hours. It needs a drive of its own: 3rd gear, part pedal, load 1.5 to 1.9 (about 1 to 6 psi), FBKC and FLKC in view.

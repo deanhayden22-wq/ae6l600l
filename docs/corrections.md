@@ -16748,3 +16748,13 @@ Trace: `disassembly/analysis/plate_and_air_trace.txt`. Checks: `scripts/trace/pl
 * **20.19g:** about 5 % more load and 0.8 psi, 1 to 3 s after a press. Held longer, about half of that (item 628).
 * **Knock:** worth about one eighth more at a press. A large rise would have another cause.
 * **Limit:** more plate comes with more pedal; the plate alone may do less.
+
+---
+
+## 996. One page for the first drives with 20.19g: which of the four files, what to drive, what to read, and the 20.19f value of every changed cell, edit by edit; each edit can be put back alone — **PAGE `docs/first-drives-20.19g.md`; BINS; ANSWERS plan row 797; JOINS items 980 to 998; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/put_back_19g_trace.txt`. Checks: `scripts/trace/put_back_19g.py` (2, all PASS).
+
+* **Eight edits, no shared byte:** each can go back alone; all of them back give 20.19f but for the checksums.
+* **If knock rises after a press:** throttle first, then the tip-in pull.
+* **Two edits have no table in ECUFlash:** `0x0D2C9C` / `0x0D2CA4` (0.5 back to 1.0) and `0x0CC410` to `0x0CC41C` (0.07 back to 0.15).
