@@ -16970,3 +16970,22 @@ Trace: `disassembly/analysis/codes_switched_off_trace.txt`. Script: `scripts/tra
 * **114 tests compared with stock:** only the waiting times of P0107 and P0108 differ (31 checks, 8 in the tune), on purpose.
 * **Nine RAM cells** move in stock and stand still in 20.19e. None is named by a test. Two belong to the cam monitors, whose codes still work (item 708).
 * **Limit:** tests that need more than a minute, or a rear sensor that answers, were not reached this way.
+
+---
+
+## 751. The idle control hides air past the throttle until the plate is at its stop; then idle climbs — **ANSWERS plan row 556; ADDS to item 744; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/air_past_throttle_trace.txt`. Script: `scripts/trace/air_past_throttle.py`.
+
+| More air past the throttle | Throttle | Idle |
+|---|---|---|
+| 0 | 2.1 % | 804 rpm |
+| 1.0 g/s | 1.0 % | 803 |
+| 1.5 g/s | 0.5 % | 804 |
+| 2.0 g/s | 0.3 % (stop) | 855 |
+| 3.0 g/s | 0.3 % | 1002 |
+| 5.0 g/s | 0.3 % | 1265 |
+
+* **The start of this table is the winter state of the car,** which already has 1.2 to 1.8 g/s past the throttle (item 752).
+* **In June** the throttle was at 0.4 % with a normal idle: nearly out of room.
+* **No code** came in 90 s. Why P0507 stayed away was not looked for.
