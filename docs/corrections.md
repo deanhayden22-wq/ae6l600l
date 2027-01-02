@@ -16444,3 +16444,16 @@ Trace: `disassembly/analysis/stale_quotes_trace.txt`. Checks: `scripts/trace/sta
 * **Swapped by item 1107, now right:** `[6BD0]` counts passes with good idle speed, `[6BD8]` those with low idle speed. Run in the emulator. The findings of item 1107 stand.
 * **Tool:** `stale_quotes.py --lines` gives the reading list again after new corrections.
 * **Not covered:** a wrong number quoted without its item number.
+
+---
+
+## 1113. Thirty more random functions read blind: one label wrong, one incomplete; the wrong one led to three more wrong labels from the same item — **CHECK OF THE NOTES; CORRECTS four function labels of item 427; ANSWERS plan row 912; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/blind_sample_2_trace.txt`. Checks: `scripts/trace/blind_sample_2.py`.
+
+* **Result:** 28 of 30 readings agree with the label, 1 label was wrong, 1 incomplete. With item 1104: 1 wrong in 60.
+* **Wrong:** `0x057492` sets the I term of the throttle motor to 0 when a big target step crosses the spring's rest position. The label said it bumps it.
+* **Three more wrong labels of the same item (427):** `0x05703C` is a filter on the plate position, not a speed estimate; `0x05763E` writes `[8D34]`, not `[8D32]`; `0x05149A` writes the idle floor `[8954]` (always 0), not `[8968]`.
+* **Why:** item 427 relabelled code that older traces had already described correctly.
+* **For the tune:** nothing changes.
+* **Limits:** same reader as the rest of the night; functions over 100 instructions were not drawn.

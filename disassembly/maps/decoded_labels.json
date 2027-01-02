@@ -31752,7 +31752,7 @@
    "address": "0x02BF54",
    "kind": "function",
    "name": "second_chip_fault_count",
-   "comment": "Kept [307C] (P0606) = 1 after 7 calls with [6C45] = 1, [65A2] = 1. (item 282)",
+   "comment": "Kept [307C] (P0606) = 1 after 7 calls in a row with [6C45] = 1, [65A2] = 1; good mark [6C46] = 1 after 251 calls with [65A2] not 1. (items 282, 1113)",
    "trace": "disassembly/analysis/start_and_sensor_leftovers_trace.txt",
    "item": 282,
    "cluster": "start_and_sensor_leftovers",
@@ -66341,12 +66341,12 @@
   {
    "address": "0x05149A",
    "kind": "function",
-   "name": "idle_floor_cams_8968",
-   "comment": "Idle speed floor [8968] while a cam works outside its window; times it in [898C]. (item 427)",
+   "name": "idle_floor_7_8954",
+   "comment": "[8954], one of the idle speed floors: 0 on a manual car in gear with no fault, else counted down by 800 to 0. Always 0 as shipped. (items 120, 1113)",
    "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
    "item": 427,
    "cluster": "undefined_numbers_throttle_idle",
-   "decoded_name": "idle_floor_cams_8968"
+   "decoded_name": "idle_floor_7_8954"
   },
   {
    "address": "0x0516B0",
@@ -66451,12 +66451,12 @@
   {
    "address": "0x056ED4",
    "kind": "function",
-   "name": "throttle_observer_start",
-   "comment": "Starts the plate speed estimate [8D18] from target and position. (item 427)",
+   "name": "throttle_filter_preset",
+   "comment": "While the motor is off: I term 0 and the filter state [8D18] set so that the next filtered position equals the target. (items 139, 1113)",
    "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
    "item": 427,
    "cluster": "undefined_numbers_throttle_idle",
-   "decoded_name": "throttle_observer_start"
+   "decoded_name": "throttle_filter_preset"
   },
   {
    "address": "0x056F40",
@@ -66481,12 +66481,12 @@
   {
    "address": "0x05703C",
    "kind": "function",
-   "name": "throttle_speed_estimate",
-   "comment": "Plate speed estimate [8D18] / [8D1A] from the position [624A]. (item 427)",
+   "name": "throttle_position_filter",
+   "comment": "State of the filter on the plate position: [8D18] = 8 x [624A] - 0.542 x old; old in [8D1A]. 0x0570C0 turns it into [8D16]. (items 139, 1113)",
    "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
    "item": 427,
    "cluster": "undefined_numbers_throttle_idle",
-   "decoded_name": "throttle_speed_estimate"
+   "decoded_name": "throttle_position_filter"
   },
   {
    "address": "0x0571A4",
@@ -66502,7 +66502,7 @@
    "address": "0x05721E",
    "kind": "function",
    "name": "throttle_gains_scaled",
-   "comment": "Gains scaled by 230/256 and 282/256 of the start values. (item 427)",
+   "comment": "Gains by size of the error: table values held at their largest P and smallest I, times 230/256 and 282/256. (items 139, 427, 1113)",
    "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
    "item": 427,
    "cluster": "undefined_numbers_throttle_idle",
@@ -66521,12 +66521,12 @@
   {
    "address": "0x057492",
    "kind": "function",
-   "name": "throttle_i_step_help",
-   "comment": "Bumps the I term after a large target step. (item 427)",
+   "name": "throttle_i_drop_at_rest",
+   "comment": "Sets the I term [8D48] to 0 when a target change over 10 counts puts the target on the other side of the spring rest position [8D60], or on it. Needs [2172] = 1, a rest position sampled at key-on. (items 139, 1113)",
    "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
    "item": 427,
    "cluster": "undefined_numbers_throttle_idle",
-   "decoded_name": "throttle_i_step_help"
+   "decoded_name": "throttle_i_drop_at_rest"
   },
   {
    "address": "0x05755A",
@@ -66541,22 +66541,22 @@
   {
    "address": "0x05763E",
    "kind": "function",
-   "name": "throttle_i_base_filter",
-   "comment": "Mixes [8D48] into the base [8D32] by 240/256. (item 427)",
+   "name": "throttle_i_term_8D34",
+   "comment": "[8D34], the I part of the motor command: ([8D48] + [8D32]) x 240/4096. (items 139, 1113)",
    "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
    "item": 427,
    "cluster": "undefined_numbers_throttle_idle",
-   "decoded_name": "throttle_i_base_filter"
+   "decoded_name": "throttle_i_term_8D34"
   },
   {
    "address": "0x057738",
    "kind": "function",
-   "name": "throttle_friction_reset",
-   "comment": "[8D36] = 0. (item 427)",
+   "name": "throttle_friction_term_8D36",
+   "comment": "[8D36], a push in the direction of the error; its two sizes are 0, so it is always 0. (items 139, 1113)",
    "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
    "item": 427,
    "cluster": "undefined_numbers_throttle_idle",
-   "decoded_name": "throttle_friction_reset"
+   "decoded_name": "throttle_friction_term_8D36"
   },
   {
    "address": "0x05776A",
@@ -66591,12 +66591,12 @@
   {
    "address": "0xFFFF8D18",
    "kind": "ram",
-   "name": "throttle_speed_estimate",
-   "comment": "s16 plate speed estimate of the motor control. (item 427)",
+   "name": "throttle_position_filter_state",
+   "comment": "s16 state of the filter on the plate position; about 5.2 x [624A] when the plate stands still. Not a speed. (items 139, 1113)",
    "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
    "item": 427,
    "cluster": "undefined_numbers_throttle_idle",
-   "decoded_name": "throttle_speed_estimate"
+   "decoded_name": "throttle_position_filter_state"
   },
   {
    "address": "0xFFFF8D26",
@@ -93761,12 +93761,12 @@
   {
    "address": "0xFFFF8954",
    "kind": "ram",
-   "name": "idle_floor_cams_8968_out_8954",
-   "comment": "32 bit: worked out in the writer. Written by 0x05149A; read by 0x0513BA. Trace idle_speed_trace.txt: \"if flag == 1 and [971D] == 0 and [65C0] == 0:  [8954] = cal 0x0D6504            (= 0.0)\" (item 445)",
+   "name": "idle_floor_7",
+   "comment": "f32 idle speed floor written by 0x05149A, read by 0x0513BA; always 0 as shipped. (items 120, 1113)",
    "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
    "item": 445,
    "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "idle_floor_cams_8968_out_8954"
+   "decoded_name": "idle_floor_7"
   },
   {
    "address": "0xFFFF8958",
@@ -96381,32 +96381,32 @@
   {
    "address": "0xFFFF8D08",
    "kind": "ram",
-   "name": "throttle_speed_estimate_work_8D08",
+   "name": "throttle_position_filter_work_8D08",
    "comment": "32 bit: worked out in the writer. Written by 0x05703C; used only there. Trace throttle_servo_second_read_trace.txt: \"long [8D08] = A = (-2219 * x(k-1)) / 4096\" (item 445)",
    "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
    "item": 445,
    "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_speed_estimate_work_8D08"
+   "decoded_name": "throttle_position_filter_work_8D08"
   },
   {
    "address": "0xFFFF8D0C",
    "kind": "ram",
-   "name": "throttle_speed_estimate_out_8D0C",
+   "name": "throttle_position_filter_out_8D0C",
    "comment": "32 bit: worked out in the writer. Written by 0x05703C; read by 0x0570C0. Trace throttle_servo_trace.txt: \"[8D0C] = trunc(s0 * 2883 / 128); [8D10] = trunc(s1 * -2686 / 128).\" (item 445)",
    "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
    "item": 445,
    "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_speed_estimate_out_8D0C"
+   "decoded_name": "throttle_position_filter_out_8D0C"
   },
   {
    "address": "0xFFFF8D10",
    "kind": "ram",
-   "name": "throttle_speed_estimate_out_8D10",
+   "name": "throttle_position_filter_out_8D10",
    "comment": "32 bit: worked out in the writer. Written by 0x05703C; read by 0x0570C0. Trace throttle_servo_trace.txt: \"[8D0C] = trunc(s0 * 2883 / 128); [8D10] = trunc(s1 * -2686 / 128).\" (item 445)",
    "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
    "item": 445,
    "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_speed_estimate_out_8D10"
+   "decoded_name": "throttle_position_filter_out_8D10"
   },
   {
    "address": "0xFFFF8D16",
@@ -96421,12 +96421,12 @@
   {
    "address": "0xFFFF8D1A",
    "kind": "ram",
-   "name": "throttle_speed_estimate_copy_8D1A",
-   "comment": "u16: copy of [8D18] (follows it in 100% of the runs of 0x057194). Written by 0x05703C; used only there. Trace throttle_servo_second_read_trace.txt: \"CONTRACT   0x05703C: word [8D1A] = word [8D18]                                   x(k-1)\" (item 445)",
+   "name": "throttle_position_filter_old",
+   "comment": "s16 the value of [8D18] one pass before. (items 139, 1113)",
    "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
    "item": 445,
    "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_speed_estimate_copy_8D1A"
+   "decoded_name": "throttle_position_filter_old"
   },
   {
    "address": "0xFFFF8D1C",
@@ -96511,22 +96511,22 @@
   {
    "address": "0xFFFF8D34",
    "kind": "ram",
-   "name": "throttle_i_base_filter_out_8D34",
-   "comment": "u16: worked out in the writer. Written by 0x05763E; read by 0x056FB0. Trace throttle_servo_second_read_trace.txt: \"word [8D34] = clamp16((240 * s16 [8D48] + 240 * s16 [8D32]) / 4096);   byte [8D63] = 1\" (item 445)",
+   "name": "throttle_i_term",
+   "comment": "s16 I part of the motor command, written by 0x05763E. (items 139, 1113)",
    "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
    "item": 445,
    "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_i_base_filter_out_8D34"
+   "decoded_name": "throttle_i_term"
   },
   {
    "address": "0xFFFF8D36",
    "kind": "ram",
-   "name": "throttle_friction_reset_out_8D36",
+   "name": "throttle_friction_term_out_8D36",
    "comment": "u16: worked out in the writer. Written by 0x057738; read by 0x056FB0. Trace throttle_servo_second_read_trace.txt: \"0x057738: word [8D36] = 0 if ef == 0 or (byte [8D52] == 0 and step != 0)\" (item 445)",
    "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
    "item": 445,
    "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_friction_reset_out_8D36"
+   "decoded_name": "throttle_friction_term_out_8D36"
   },
   {
    "address": "0xFFFF8D38",
@@ -96681,12 +96681,12 @@
   {
    "address": "0xFFFF8D63",
    "kind": "ram",
-   "name": "throttle_i_base_filter_out_8D63",
+   "name": "throttle_i_term_out_8D63",
    "comment": "u8: worked out in the writer. Written by 0x056E78, 0x05763E, 0x0579B4; read by 0x05755A. Trace throttle_servo_second_read_trace.txt: \"CONTRACT   0x05755A: if byte [8D63] == 0 and cal byte 0x0D617A == 0 and byte [8D66] == 1 and byte [8D65] == 0:\" (item 445)",
    "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
    "item": 445,
    "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_i_base_filter_out_8D63"
+   "decoded_name": "throttle_i_term_out_8D63"
   },
   {
    "address": "0xFFFF8D64",

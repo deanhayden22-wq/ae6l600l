@@ -747,6 +747,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00050720L, "etb_cold_start_throttle");
         n += drop(0x00050A5AL, "etb_safety_interlock");
         n += drop(0x00050DE2L, "etb_target_compute_main");
+        n += drop(0x0005149AL, "idle_floor_cams_8968");
         n += drop(0x000517A0L, "sensor_composite_calc");
         n += drop(0x00051B06L, "etb_rpm_correction");
         n += drop(0x00052092L, "sensor_struct_8998_manager");
@@ -768,6 +769,11 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000549FAL, "task52_boost_feedback");
         n += drop(0x00054A5AL, "boost_feedback_reset");
         n += drop(0x00054F36L, "air_term_8B60");
+        n += drop(0x00056ED4L, "throttle_observer_start");
+        n += drop(0x0005703CL, "throttle_speed_estimate");
+        n += drop(0x00057492L, "throttle_i_step_help");
+        n += drop(0x0005763EL, "throttle_i_base_filter");
+        n += drop(0x00057738L, "throttle_friction_reset");
         n += drop(0x000582ACL, "check_diag_state");
         n += drop(0x000582D2L, "check_engine_running_diag");
         n += drop(0x000582E0L, "diag_read_pack_2val");
@@ -1919,6 +1925,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8920L, "sensor_struct_start");
         n += drop(0xFFFF8944L, "gbr_sens_8944");
         n += drop(0xFFFF8948L, "gbr_sens_8948");
+        n += drop(0xFFFF8954L, "idle_floor_cams_8968_out_8954");
         n += drop(0xFFFF895CL, "clamped_diff_895C");
         n += drop(0xFFFF895CL, "injector_data");
         n += drop(0xFFFF8968L, "gbr_sens_8968");
@@ -1962,13 +1969,21 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8CE0L, "knock_timing_retard_base");
         n += drop(0xFFFF8CFCL, "knock_struct_flag_8CFC");
         n += drop(0xFFFF8D04L, "ign_ext_counter_A");
+        n += drop(0xFFFF8D08L, "throttle_speed_estimate_work_8D08");
+        n += drop(0xFFFF8D0CL, "throttle_speed_estimate_out_8D0C");
+        n += drop(0xFFFF8D10L, "throttle_speed_estimate_out_8D10");
         n += drop(0xFFFF8D14L, "ignition_ext_workspace_A");
+        n += drop(0xFFFF8D18L, "throttle_speed_estimate");
+        n += drop(0xFFFF8D1AL, "throttle_speed_estimate_copy_8D1A");
         n += drop(0xFFFF8D22L, "gbr_tim_8D22");
         n += drop(0xFFFF8D2AL, "gbr_tim_8D2A");
         n += drop(0xFFFF8D2CL, "ign_ext_workspace_B");
+        n += drop(0xFFFF8D34L, "throttle_i_base_filter_out_8D34");
+        n += drop(0xFFFF8D36L, "throttle_friction_reset_out_8D36");
         n += drop(0xFFFF8D3AL, "gbr_tim_8D3A");
         n += drop(0xFFFF8D3CL, "gbr_tim_8D3C");
         n += drop(0xFFFF8D3CL, "servo_command_count");
+        n += drop(0xFFFF8D63L, "throttle_i_base_filter_out_8D63");
         n += drop(0xFFFF8D7CL, "gbr_tim_8D7C");
         n += drop(0xFFFF8DA0L, "atu_interp_float_state");
         n += drop(0xFFFF8DA0L, "knock_cal_copy_end");
@@ -2238,7 +2253,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2174 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2189 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }
