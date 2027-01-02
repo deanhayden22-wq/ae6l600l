@@ -861,7 +861,7 @@ the journal on another model. About 3 hours.
 | 479 | ✓ **The tables at altitude** — done 2027-01-01 (batch 66) | outside pressure 600 to 690 mmHg, same situations as item 662 | item 672: no table acts only at altitude; duty reaches 80 % at 3200 rpm from 690 mmHg on; above 5000 rpm the boost target falls to 16.5 psi at 690 and 13.6 at 600 mmHg |
 | 480 | **Do two edits add up?** (batch 66) | pairs of the strongest tables of item 669, each alone and together, and half steps | the pages give one tenth at a time. May the numbers be added and scaled when planning a revision? |
 | 481 | ✓ **Which cells of the main maps the logs use** — done 2027-01-01 (batch 66) | raw 20.19 to 20.19g logs; timing, open loop fuel, boost target, cam, airflow curve | item 673: page `docs/cells-used-in-logs.md`: 70 of 306 timing cells were used for 10 s or more in 16 hours; of the ten that 20.19g changes only four, 11 to 13 s each |
-| 482 | **One command that says what a new file changes on the running engine** (batch 66) | two ROM files, all situations of items 662 to 667 | `check_tune.py` lists changed cells; this lists what they do to timing, mixture, plate, boost and cam |
+| 482 | ✓ **One command that says what a new file changes on the running engine** — done 2027-01-01 (batch 66) | two ROM files, all situations of items 662 to 667 | item 674: `python3 scripts/compare_on_engine.py OLD NEW`: changed tables, 132 steady points, 17 situations, all edits together and one by one, in 4 minutes |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

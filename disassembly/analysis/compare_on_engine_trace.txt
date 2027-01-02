@@ -1,0 +1,196 @@
+====================================================================================================================
+ONE COMMAND THAT SAYS WHAT A NEW FILE DOES ON THE RUNNING ENGINE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 66 row 482, corrections item 674)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/compare_on_engine.py OLD NEW (4 minutes)
+Builds on      : items 621, 662 to 667
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 482): can a new ROM file be tried on the running program with one command, edit by edit?
+
+SHORT ANSWER: yes: python3 scripts/compare_on_engine.py 20.19e 20.19g. It lists the changed tables, what all edits together move at 132 steady points and in 17 situations,
+and what each table moves alone.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The program of the first file is run warm, then the bytes of the second are put in (with the stored ROM sums put right) and compared with an untouched copy.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    20.19e -> 20.19g: 381 changed bytes outside the checksum table, in 14 places
+         26 bytes  Engine Load Compensation Cruise (MP) (axis)
+         88 bytes  Engine Load Compensation Cruise (MP)
+         26 bytes  Engine Load Compensation Non-Cruise (MP) (axis)
+         88 bytes  Engine Load Compensation Non-Cruise (MP)
+         10 bytes  Primary Open Loop Fueling (KCA Alternate Mode)
+         10 bytes  Primary Open Loop Fueling (KCA Additive B Low)
+         10 bytes  Primary Open Loop Fueling (KCA Additive B High)
+         10 bytes  Base Timing Primary Cruise
+         10 bytes  Base Timing Primary Non-Cruise
+         10 bytes  Base Timing Reference Cruise (AVCS related)
+         10 bytes  Base Timing Reference Non-Cruise (AVCS related)
+         41 bytes  MAF Sensor Scaling
+         21 bytes  Intake Cam Advance Angle Cruise (AVCS)
+         21 bytes  Intake Cam Advance Angle Non-Cruise (AVCS)
+
+    132 steady points, 1600 to 6200 rpm, load 0.3 to 2.6, all edits together: something moves at 84
+        1600 rpm, load 1.1   cam target -1.96
+        1600 rpm, load 1.3   cam target -1.45
+        1600 rpm, load 1.9   load +0.03
+        1600 rpm, load 2.2   load +0.04
+        1600 rpm, load 2.6   load -0.11, mixture factor -0.01
+        1900 rpm, load 1.1   cam target -3.93
+        1900 rpm, load 1.3   pulse us -43.25, cam target -2.93
+        1900 rpm, load 1.5   pulse us +41.25
+        1900 rpm, load 1.7   load +0.04, pulse us +183, cam target +1.10
+        1900 rpm, load 2.2   load -0.09
+        1900 rpm, load 2.6   load -0.02
+        2200 rpm, load 0.9   pulse us -66.25
+        2200 rpm, load 1.1   pulse us -89.50, cam target -3.96
+        2200 rpm, load 1.3   cam target -2.95
+        2200 rpm, load 1.5   load +0.03, pulse us +206, cam target +1.12
+        2200 rpm, load 1.7   pulse us -48.00
+        2200 rpm, load 1.9   load -0.08, pulse us -470
+        2200 rpm, load 2.2   pulse us -117
+        2200 rpm, load 2.6   load -0.03, pulse us -165
+        2600 rpm, load 0.9   pulse us -50.50
+        2600 rpm, load 1.1   pulse us -128
+        2600 rpm, load 1.3   load +0.02, pulse us +131, cam target +0.51
+        2600 rpm, load 1.5   load -0.03, pulse us -162, cam target -0.73
+        2600 rpm, load 1.7   load -0.10, timing +0.66, pulse us -611, cam target -3.36
+        2600 rpm, load 1.9   pulse us -96.00
+        2600 rpm, load 2.2   load -0.02, pulse us -139
+        2600 rpm, load 2.6   load -0.12, timing +0.35, pulse us -742
+        3000 rpm, load 0.5   pulse us -55.50
+        3000 rpm, load 0.7   pulse us -78.00
+        3000 rpm, load 0.9   timing +0.37, pulse us -101
+        3000 rpm, load 1.1   mixture factor -0.02
+        3000 rpm, load 1.3   load -0.03, pulse us -232
+        3000 rpm, load 1.5   load -0.06, pulse us -314, cam target -1.46
+        3000 rpm, load 1.7   pulse us -59.75
+        3000 rpm, load 1.9   pulse us -146
+        3000 rpm, load 2.2   load -0.10, timing +0.41, pulse us -675
+        3000 rpm, load 2.6   load -0.07, timing +0.33, pulse us -545
+        3400 rpm, load 0.9   mixture factor -0.10, pulse us -441
+        3400 rpm, load 1.1   mixture factor -0.05, pulse us -294
+        3400 rpm, load 1.3   load -0.08, mixture factor -0.03, pulse us -573, cam target -0.65
+        3400 rpm, load 1.5   pulse us -66.75
+        3400 rpm, load 1.7   load -0.02, pulse us -133, cam target -0.67
+        3400 rpm, load 1.9   load -0.08, timing +0.59, pulse us -468
+        3400 rpm, load 2.2   load -0.10, timing +0.49, pulse us -632
+        3400 rpm, load 2.6   load -0.03, pulse us -221
+        3800 rpm, load 0.7   pulse us +69.25
+        3800 rpm, load 0.9   load +0.03, timing -0.37, mixture factor -0.08, pulse us -218
+        3800 rpm, load 1.1   load -0.05, mixture factor -0.05, pulse us -520
+        3800 rpm, load 1.3   mixture factor -0.01, pulse us -138
+        3800 rpm, load 1.5   pulse us -97.75
+        3800 rpm, load 1.7   load -0.07, timing +0.55, pulse us -394, cam target -2.10
+        3800 rpm, load 1.9   load -0.08, timing +0.79, pulse us -460
+        3800 rpm, load 2.6   load -0.07, timing +0.34, pulse us -442
+        4200 rpm, load 0.7   pulse us +90.50
+        4200 rpm, load 0.9   mixture factor -0.08, pulse us -354
+        4200 rpm, load 1.1   mixture factor -0.05, pulse us -264
+        4200 rpm, load 1.5   load -0.05, timing +0.37, pulse us -314, cam target -0.83
+        4200 rpm, load 1.7   load -0.08, timing +1.09, pulse us -468, cam target -0.79
+        4200 rpm, load 1.9   load -0.03, timing +0.81, pulse us -226
+        4200 rpm, load 2.2   load -0.04, pulse us -280
+        4600 rpm, load 0.7   pulse us +72.25
+        4600 rpm, load 0.9   load -0.04, timing +0.49, mixture factor -0.03, pulse us -316
+        4600 rpm, load 1.1   mixture factor -0.02, pulse us -122
+        4600 rpm, load 1.3   load -0.03, pulse us -164
+        4600 rpm, load 1.5   load -0.07, timing +0.55, pulse us -418
+        4600 rpm, load 1.7   load -0.05, timing +1.24, pulse us -293
+        4600 rpm, load 1.9   timing +0.85, pulse us -129
+        4600 rpm, load 2.2   load -0.03, pulse us -173
+        5000 rpm, load 0.7   pulse us +85.00
+        5000 rpm, load 0.9   load -0.04, timing +0.45, pulse us -245
+        5000 rpm, load 1.3   load -0.06, pulse us -290
+        5000 rpm, load 1.5   load -0.07, timing +0.37, pulse us -396
+        5000 rpm, load 1.7   timing +0.73, pulse us -49.00
+        5000 rpm, load 1.9   load -0.05, timing +0.85, pulse us -331
+        5600 rpm, load 0.7   pulse us -103
+        5600 rpm, load 0.9   pulse us -49.00
+        5600 rpm, load 1.1   load -0.03, pulse us -174
+        5600 rpm, load 1.3   load -0.06, pulse us -327
+        5600 rpm, load 1.7   load -0.04, pulse us -291
+        6200 rpm, load 0.5   pulse us +49.50
+        6200 rpm, load 0.7   load -0.04, mixture factor -0.02, pulse us -274
+        6200 rpm, load 1.1   load -0.05, pulse us -282
+        6200 rpm, load 1.3   pulse us -87.00
+        6200 rpm, load 1.5   load -0.03, pulse us -242
+
+    pedal press (press): load -0.05, pulse us -424, cam target -1.20
+          MAF Sensor Scaling                                           load -0.05, pulse us -400, cam target -1.20
+
+    full pull (pull): nothing moves
+
+    pedal lift (lift): nothing moves
+          Engine Load Compensation Non-Cruise (MP) (axis)              pulse us -88.00
+
+    cranking 20 C (crank): nothing moves
+
+    start at 20 C (start 20 C): nothing moves
+
+    cruise (cruise): pulse us -69.50
+
+    hot, high load (4400/2.4 hot): nothing moves
+
+    idle (idle): nothing moves
+
+    light cruise, valves shut (cruise maps): nothing moves
+
+    start at 0 C (start 0 C): nothing moves
+
+    start at 50 C (start 50 C): nothing moves
+
+    driving, coolant 40 C (2400/0.6 at 40 C): nothing moves
+
+    driving, coolant 40 C (3600/1.6 at 40 C): pulse us -76.50, cam target -0.57
+          MAF Sensor Scaling                                           pulse us -76.50, cam target -0.57
+
+    after knock (knock 4400/1.8): load -0.04, timing +1.14, pulse us -241
+          MAF Sensor Scaling                                           load -0.04, pulse us -241
+
+    after knock (knock 3500/1.2): load -0.05, mixture factor -0.05, pulse us -533
+          MAF Sensor Scaling                                           load -0.05, pulse us -312
+          Primary Open Loop Fueling (KCA Alternate Mode)               mixture factor -0.03, pulse us -161
+
+    1st gear, high load (gear 1): load -0.04, timing +0.81, pulse us -269
+          MAF Sensor Scaling                                           load -0.04, pulse us -269
+
+    5th gear, high load (gear 5): load -0.03, timing +0.50, pulse us -244
+          MAF Sensor Scaling                                           load -0.03, pulse us -244
+
+    rev limit (rev limit): nothing moves
+
+    215 to 245 km/h (top speed): pulse us -135
+          MAF Sensor Scaling                                           pulse us -135
+
+    real	3m50.873s
+    user	0m0.344s
+    sys	0m0.063s
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, 20.19e to 20.19g: timing up to +1.1 degrees near 4200 to 4600 rpm and load 1.7, as item 621 found another way.
+- OBSERVED: the airflow curve makes injector time 1 to 4 % shorter in part load and boost. Nothing moves at idle, in a start, or at the rev limit.
+- OBSERVED: the timing edit never shows table by table, because Primary and Reference must change together (item 127). Read the line for all edits.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Same true sensor volts for both files, as on the car. What closed loop and learning then do is not waited for.
+- It shows what the ECU asks for. It says nothing about knock, power or real boost.
+- It does not replace check_tune.py or the checksum check before a flash.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

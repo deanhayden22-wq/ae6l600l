@@ -15746,3 +15746,18 @@ Trace: `disassembly/analysis/cells_used_in_logs_trace.txt`. Script: `scripts/tra
 
 * **Fuel and airflow edits can be judged from a normal drive.** The timing edit needs a drive made for it (item 643).
 * **Nothing at load 2.4 and more** was used for 10 seconds, so a full pedal edit always needs its own pulls.
+
+---
+
+## 674. `scripts/compare_on_engine.py OLD NEW` puts a new file on the running program and lists what moves, in about 4 minutes — **ANSWERS plan row 482; AGREES with item 621; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/compare_on_engine_trace.txt`.
+
+```
+python3 scripts/compare_on_engine.py 20.19e 20.19g
+python3 scripts/compare_on_engine.py 20.19e path/to/new.bin steady press
+```
+
+* **Tried on 20.19e to 20.19g:** timing up to +1.1° at 4200 to 4600 rpm and load 1.7; injector time 1 to 4 % shorter in part load and boost; nothing at idle or in a start.
+* **Read the line for all edits first.** Base timing shows nothing table by table, because its two maps must change together (item 127).
+* **Not a safety check.** `check_tune.py` and the checksum check stay as they are.

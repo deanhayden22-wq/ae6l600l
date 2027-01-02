@@ -24,7 +24,7 @@ def word(d):
         o.append('stops' if x=='stopped' else '%s %s'%(x,' / '.join('%+.2f'%a if abs(a)<10 else '%+.0f'%a for a in v)))
     return ', '.join(o[:4])+(' …' if len(o)>4 else '')
 MORE={'cruisemaps':'light cruise, tumble valves shut','cold':'driving, coolant 40 °C','coldstart':'start at 0 °C','mild':'start at 50 °C','gear1':'1st gear, high load','gear5':'5th gear, high load','revlimit':'at the rev limit','topspeed':'215 to 245 km/h','knock':'after knock','learning':'fuel learning, 40 s'}
-DATA=os.path.join(H,'..','..','disassembly','maps','table_effects.json'); SMALL=DATA.replace('.json','_small.json')
+DATA=os.path.join(H,'..','..','disassembly','maps','table_effects.json'); SMALL=DATA.replace('.json','_small.json'); RARE=DATA.replace('.json','_rare.json')
 def page(R):
     """R = {situation: {'tried': n, 'moved': {table: {'+10%': {output: change}, '-10%': ...}}}}"""
     T=tables(); dead=CT.dead(); cat={}; S=[s for s in (*ORDER,*MORE) if s in R]; name={**HEAD,**MORE}
@@ -49,6 +49,11 @@ def page(R):
         o+=['## Acts, but on something not watched above','','Found by comparing the whole memory of the running program, each table halved and raised by half (`scripts/trace/emu_tables_that_seem_idle.py`, item 668). Cells: where the change shows in the situation with the fewest changed cells.','','| Table | Changes | Situations |','|---|---|---|']
         o+=['| %s (`0x%06X`) | %s | %s |'%(n,T[n].address,small[n]['cells'],', '.join(name[s] for s in S if s in small[n]['in'])) for c in sorted(cat) for n in sorted(cat[c]) if n in small and n in still]+['']
         still=[n for n in still if n not in small]
+    rare=json.load(open(RARE)) if os.path.exists(RARE) else {}
+    if rare:
+        o+=['## Acts only in a rare state, or when changed very far','','Changed to 0, halved, raised by half and times four; also with low IAM, a lost sensor, launch control, neutral, clutch lift, rolling to a stop, a load step at idle, hot coolant and hot air (`scripts/trace/emu_tables_rare_states.py`, item 675).','','| Table | Where and what |','|---|---|']
+        o+=['| %s (`0x%06X`) | %s |'%(n,T[n].address,rare[n]) for c in sorted(cat) for n in sorted(cat[c]) if n in rare and n in still]+['']
+        still=[n for n in still if n not in rare]
     o+=['## Changed nothing at all' if small else '## Moved nothing here','']+(['What each of them is for, and the condition it needs: `definition-names-checked.md`.',''] if small else [])+['| Group | Tables |','|---|---|']
     for c in sorted(cat):
         m=[n+(' (never acts)' if T[n].address in dead else '') for n in sorted(cat[c]) if n in still]
