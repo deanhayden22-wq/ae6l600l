@@ -16139,7 +16139,7 @@ Trace: `disassembly/analysis/how_it_starts_trace.txt`. Checks: `scripts/trace/ho
 * **Time to 700 rpm:** 0.24 to 0.36 s from the first row; 0.52 s at 27 °F.
 * **Starter speed:** about 180 rpm, 167 at 32 to 50 °F, 137 at 27 °F; the same from July to November.
 * **Flare:** 2,300 to 2,400 rpm cold, 2,000 hot. After 10 s: 1,500 to 1,600 up to 120 °F, 830 hot.
-* **First ECT row:** in 13 of 102 logs still the temperature of the drive before. Skip the first second.
+* **First ECT row:** in 13 of 102 logs still the temperature of the drive before. Skip the first second. Items 569 and 633 already had this and the cause (the logger); item 945 only counts the logs.
 * **No stall** in 126 starts.
 
 ---
@@ -16165,3 +16165,15 @@ Trace: `disassembly/analysis/clutch_slip_trace.txt`. Checks: `scripts/trace/clut
 * **The test works:** a planted 3 % slip is found at once.
 * **Ratios for log work:** 39.55, 61.75, 82.9 and 101.4 rpm per mph in 5th, 4th, 3rd and 2nd. Logged speed is 0.05 s late.
 * **Not seen:** 1st gear, the take-up after a shift, load over 3.5.
+
+---
+
+## 946. The thermostat holds 178 to 185 F on the highway from May to December; the coolant was never more than 3.9 C under the ECU estimate, and P0128 needs 11.1 — **CAR LOGS AND EMULATION; ANSWERS plan row 746; CONFIRMS item 352 on real drives; NOTE to item 945; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/thermostat_in_logs_trace.txt`. Checks: `scripts/trace/thermostat_in_logs.py` (5, all PASS).
+
+* **Highway:** 178 to 185 °F in the middle in every month, also with 25 °F air. Highest 208 °F.
+* **Warm-up to 160 °F:** 4.6 minutes in the middle, 2.2 to 8.7 apart from one of 19.6.
+* **P0128:** 22 of 22 judged starts pass. At most 3.9 °C under the estimate; the limit is 11.1.
+* **The test works:** coolant held at 158 °F sets the code.
+* **Do not fit a 160 °F thermostat** while this code is active.
