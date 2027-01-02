@@ -16465,3 +16465,19 @@ Trace: `disassembly/analysis/zero_tables_filled_trace.txt`. Script: `scripts/tra
 
 * **Leave all four at 0,** as in stock.
 * **The other 119** are no hidden levers in normal driving. Faults, high ground and launch control were not run.
+
+---
+
+## 720. In a press a wrong airflow reading shows only after about a second; a lean first moment points to a late signal, not to a wrong one — **ANSWERS plan row 525; EXTENDS items 690 and 701; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/press_wrong_sensor_trace.txt`. Script: `scripts/trace/press_wrong_sensor.py sensor`.
+
+| Error | First 0.3 s | 0.3 to 1 s | 1 to 2.5 s |
+|---|---|---|---|
+| airflow reads 5 % high | 0.5 % rich | 1.7 % rich | 3.9 % rich |
+| airflow reads 5 % low | 1.1 % lean | 3.1 % lean | 6.0 % lean |
+| airflow 100 ms late | 16 % lean | 12 % lean | 0 |
+| pressure 0.3 psi off | 0.1 % | 0.1 % | 0.1 % |
+| pressure 100 ms late | 5 % lean | 0.9 % rich | 0.2 % rich |
+
+* **Reading a log:** lean only in the first half second = timing of the signals or tip-in fuel. Lean from one second on = airflow curve, leak or injector size.
