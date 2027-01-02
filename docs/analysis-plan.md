@@ -1025,10 +1025,10 @@ the journal on another model. About 3 hours.
 | 1269 | ✓ **Do the radiator fans change the airflow reading or the trim at idle?** — done 2027-01-02 (batch 103) | items 988, 1258: coolant falling or rising, air conditioning off | item 1269: no: airflow +0.02 g/s, trim 0.0 % |
 | 1270 | ✓ **What will a warm idle read with the airflow curve of 20.19g?** — done 2027-01-02 (batch 103) | logged sensor volts of 20.19c, e and f through both curves | item 1270: the same as now: 3.8 g/s off, about 5.5 on |
 | 1271 | ✓ **Does the air conditioning rule of item 1258 hold in 20.19g?** — done 2027-01-02 (batch 103) | the same volts; limits 4.35 and 4.75 g/s | item 1270: yes, with the same limits |
-| 1272 | **Which lines of CLAUDE.md are out of date after items 900 to 1270?** (batch 103) | `CLAUDE.md` against the corrections of this line of work | each line with its replacement, for the owner |
+| 1272 | ✓ **Which lines of CLAUDE.md are out of date after items 900 to 1270?** — done 2027-01-02 (batch 103) | `CLAUDE.md` against the corrections of this line of work | item 1275: two sentences, with their replacements, listed for the owner |
 | 1273 | ✓ **Is an airflow edit for idle worth making?** — done 2027-01-02 (batch 103) | items 1263, 1268 to 1270 | item 1269: no: closed loop holds idle and the cause is not known |
-| 1274 | **Do the four lines still fit together at the end of the night?** (batch 103) | `scripts/check_lines.py`, `scripts/trace/names_that_clash.py` | clashes, or none |
-| 1275 | **Do the checks of batch 103 pass together, and do the pages agree?** (batch 103) | `scripts/trace/run_checks.py`, `docs/findings-for-the-tune.md` | one line that says what was run and passed |
+| 1274 | ✓ **Do the four lines still fit together at the end of the night?** — done 2027-01-02 (batch 103) | `scripts/check_lines.py`, `scripts/trace/names_that_clash.py` | item 1275: numbers, rows and files fit; only names clash |
+| 1275 | ✓ **Do the checks of batch 103 pass together, and do the pages agree?** — done 2027-01-02 (batch 103) | `scripts/trace/run_checks.py`, `docs/findings-for-the-tune.md` | item 1275: 7 scripts pass; lines for CLAUDE.md listed |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

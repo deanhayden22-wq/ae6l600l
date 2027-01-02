@@ -17415,3 +17415,13 @@ Trace: `disassembly/analysis/idle_reading_19g_trace.txt`. Checks: `scripts/trace
 * **Curves equal** at every point checked up to 2.0 V.
 * **The air conditioning rule** keeps its limits, 4.35 and 4.75 g/s.
 * **If idle reads otherwise after the flash,** look for a leak or a dirty sensor, not at the tune.
+
+---
+
+## 1275. The checks of batch 103 pass together; two sentences of CLAUDE.md are out of date, with their replacements — **CHECK OF THE CHECKS; ANSWERS plan rows 1272, 1274 and 1275; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/batch_103_checks_trace.txt`. Checks: `scripts/trace/run_checks.py` (7 scripts, all PASS).
+
+* **Run:** 7 scripts, all pass.
+* **`CLAUDE.md`, for the owner:** window B acts after a cold start (items 1240, 1244); only `0xFFFF65C0` still needs its log, `[65D0]` is the clutch (item 901). Not edited here.
+* **The four lines** fit together; only names clash (item 1264).
