@@ -16407,3 +16407,16 @@ Trace: `disassembly/analysis/newest_19g_part_pedal_trace.txt`. Checks: `scripts/
 * **Logs:** in this zone 504 s since 20.18a with 17 knock steps, and 191 s with 20.19c to f with 6. About 2 a minute, before the edit. No stay of 3 s with 20.19c to f.
 * **Needs the car:** four or five steady stays of 3 s at 50 % pedal, 4th gear, 2800 to 4400 rpm, with FBKC and FLKC.
 * **Not done:** the rise in load itself (air flow was held fixed).
+
+---
+
+## 1110. 7 % instead of 15 % extra fuel after a cut costs the catalyst about half a second: this short phase gives only a seventh of the extra fuel after a cut, the richer aim behind it gives the rest — **ANSWERS an open point of the newest 20.19g; EMULATION AND LOGS; ANSWERS plan row 909; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/less_fuel_after_cut_19g_trace.txt`. Checks: `scripts/trace/less_fuel_after_cut_19g.py`.
+
+* **In the program:** commanded 13.62 instead of 12.68 after a cut. The phase is as long as before, and closed loop returns at the same moment.
+* **Small part of the whole:** in 472 logged cuts this phase gave 14 % of the extra fuel. The richer closed-loop aim behind it (items 152, 928) gave the rest.
+* **Cost:** the richer aim then lasts about 0.5 s longer.
+* **Codes:** P013F needs 2 minutes under 0.3 V, so 0.5 s does not matter. P013B times a later part, which is the same (inferred).
+* **Estimate:** the logs do not hold the rear sensor; the amounts are good to about a third.
+* **Log to settle:** f32 `0xFFFF43FC` and f32 `0xFFFF77D8` over a few lifts with each file.
