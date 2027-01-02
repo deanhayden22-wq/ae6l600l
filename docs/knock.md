@@ -298,6 +298,7 @@ Documented in `knock_flkc_report.txt`, kept here for context:
 
 Just after the pedal is pressed, logged timing can drop by about 15 degrees for one to three rows while FBKC and FLKC stay 0. That is the
 stock tip-in timing pull `[805C]` (corrections item 224), not the knock control. It shows in about 6 of 10 presses from a closed pedal.
+A second drop in the same press is half as deep. After any lift, however short, the next press gets a whole one again (item 1720).
 
 ## Learning below load 1.25? Not worth it (item 593)
 

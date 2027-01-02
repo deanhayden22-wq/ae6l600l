@@ -21121,7 +21121,7 @@ Trace: `disassembly/analysis/blind_ignition_trace.txt`. Checks: `scripts/trace/b
 * **FBKC while IAM is learned:** a knock from 0 shows as **−1.4**, then −1.05, −0.7, −0.35, 0 in four passes, not −1.05 (corrects item 903).
 * **`0xFFFF8290` is not the last FLKC step.** As tuned nothing writes it. Do not log it (corrects item 411).
 * **Knock window:** 35° up to 3,600 rpm, 40° at 4,000, 45° at 4,400, 50° from 4,800 (corrects item 156). Two pages said the knock counters miss none; they miss one on the very next firing (item 532).
-* **Tip-in timing pull:** the second pull in a window is about half the first, the third nearly nothing (from the bytes, not run).
+* **Tip-in timing pull:** the second pull in a window is about half the first, the third nearly nothing (run and seen in the logs in item 1720; each new press starts again with a whole pull).
 * **Three more wrong sentences** were about code that never runs. No tune number changes.
 
 ---
@@ -21584,3 +21584,17 @@ Trace: `disassembly/analysis/alarm_limits_ecu_trace.txt`. Script: `scripts/trace
 * **A steady FBKC of −5.0** is a fault code of the knock sensor or the tumble valves (item 300), not knock. The alarm shows both the same way.
 
 Not established: codes are not logged, so "never set" is inferred from the times.
+
+---
+
+## 1720. Every new press of the pedal gets a whole tip-in timing pull again; only inside one press is the second half as deep — **ANSWERS plan row 1715; ADDS to items 224 and 1133; 2027-01-02; SINGLE READER; EMULATION; CAR LOGS**
+
+Trace: `disassembly/analysis/second_tip_in_pull_trace.txt`. Check: `scripts/trace/second_tip_in_pull.py` (6 checks, ALL PASS; `logs` for the car logs).
+
+* **Inside one press:** 23.7°, then 11.9°, then none (3rd gear, 20.19c to f). In 1st gear 29.6, 17.8, 5.9.
+* **Seen on the car:** 600 presses with two timing drops and no knock; the second is 0.50 of the first.
+* **After a lift** the count starts again, however short the lift was. In the logs the first drop is 15° after 0.15 to 0.5 s and 16° after more than 5 s.
+* **A long pull** ends by itself after 0.2 s, and the next is whole again if engine speed still runs away and the plate still opens.
+* **20.19g** halves all of it: 11.9° and 5.9°. That is the lever for jerky on-off driving.
+
+Not settled: nothing is logged with 20.19g yet. To see the term itself: f32 `0xFFFF805C`.

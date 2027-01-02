@@ -74065,12 +74065,12 @@
   {
    "address": "0xFFFF8074",
    "kind": "ram",
-   "name": "tipin_pull_running",
-   "comment": "u8. (item 439)",
-   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
-   "item": 439,
-   "cluster": "cells_fuel_timing_names",
-   "decoded_name": "tipin_pull_running"
+   "name": "tipin_pull_number",
+   "comment": "u8: 0 to 3, number of the tip-in pull in this press; picks the factor (3rd gear 1, 0.5, 0, 0). 0 again when disarmed: pedal lifted, or one pull of 0.2 s. (item 1720)",
+   "trace": "disassembly/analysis/second_tip_in_pull_trace.txt",
+   "item": 1720,
+   "cluster": "second_tip_in_pull",
+   "decoded_name": "tipin_pull_number"
   },
   {
    "address": "0xFFFF8075",
