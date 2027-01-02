@@ -16904,3 +16904,13 @@ Trace: `disassembly/analysis/equal_seconds_trace.txt`. Checks: `scripts/trace/eq
 * **Cam edit of 20.18a:** x 3.2 for 20.18 (2.0 to 4.9), x 2.9 in the first 2.5 s after a press, x 3.6 later.
 * **20.19c, 20.19e and f** against 20.18a to 20.19b: x 0.9 and x 0.8, both within chance.
 * **Comparing tunes** without looking at the seconds did no harm so far.
+
+---
+
+## 1217. Knock steps in the first second after a press cost 1.4 degrees for 2 s about once in two hours: no reason for an edit — **CAR LOGS; ANSWERS plan row 1217; ADDS to items 1205 and 1212; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/cost_of_press_steps_trace.txt`. Checks: `scripts/trace/cost_of_press_steps.py` (3, all PASS).
+
+* **How often:** 16 of 2,349 presses to load 1.0 and more (0.7 %), 29 hours of 20.18a to 20.19f.
+* **How much:** 1.4 degrees in the middle, 4.2 at worst, for about 2 s.
+* **Together** 1.3 degree seconds an hour of the 5.5 that FBKC takes.
