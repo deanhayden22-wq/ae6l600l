@@ -193,7 +193,10 @@ def one(pc, op, arg, R, M, G, rec):
             elif v and v.k: rec(pc, 'store', f'{ram(e) if e and e >= 0xFFFF0000 else "a cell"} = {v.t}', v.k)
             return G
         put(dst, g(src)); return G
-    if op in ('extu.b', 'extu.w', 'exts.b', 'exts.w'): put(a[1], g(a[0])); return G
+    if op in ('extu.b', 'extu.w', 'exts.b', 'exts.w'):
+        v = g(a[0]); m = 0xFF if op[-1] == 'b' else 0xFFFF
+        if op[:4] == 'extu' and v and v.n is not None and not v.k and -128 <= (v.n ^ 0x80000000) - 0x80000000 < 0: v = num(v.n & m)      # mov #-48; extu.b = 208
+        put(a[1], v); return G
     if op in CMP:
         x, y = (V(a[0][1:], n=int(a[0][1:])) if a[0][0] == '#' else g(a[0])) or V('?'), g(a[1]) or V('?')
         if x.k or y.k: rec(pc, 'compare', f'{y.t} {CMP[op]} {x.t}', x.k | y.k)
