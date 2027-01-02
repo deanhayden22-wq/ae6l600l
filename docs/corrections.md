@@ -15759,6 +15759,18 @@ Trace: `disassembly/analysis/second_read_fuel_learning_trace.txt`. Checks: `scri
 
 ---
 
+## 914. The Cruise rule holds in 22 bins and 33.6 h of logs; no logged value changes at the switch, and the air per turn stays within about 1 %, as if the tumble valves do not move — **BINS, CAR LOGS; ANSWERS plan row 714; CONFIRMS items 151, 219 and 574; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_cruise_maps_trace.txt`. Checks: `scripts/trace/second_read_cruise_maps.py` (5, all PASS).
+
+* **The rule is the same in all 22 bins.** Share in Cruise: 95 % under 20 mph, 59 % at 35 to 50, 32 % at 60 to 70, 11 % at 70 to 80, none above 80.
+* **A stay lasts 7 s in the middle** and always ends by torque (2,807 of 2,807).
+* **The pairs are equal** in 20.19c and 20.19e, so the switch moves neither timing nor cam.
+* **Tumble valves:** in 94 steady switches the air per turn at the same manifold pressure changed by less than the 1 % that could be seen. Inferred: they are gone or stay open. Not proven.
+* **Proof:** log f32 `0xFFFF6458`, `0xFFFF645C` and byte `0xFFFF90BE`.
+
+---
+
 ## 915. 96 % of sudden timing drops in the logs have a known cause that is not knock (tip-in pull, clutch lift, end of a fuel cut); 31 at a light steady pedal and 51 with the pedal closed are left over — **CAR LOGS, ROM CODE, EMULATION; ANSWERS most of plan row 715; ADDS to item 224; 2027-01-01; SECOND READER; EMULATION**
 
 Trace: `disassembly/analysis/second_read_timing_drops_trace.txt`. Checks: `scripts/trace/second_read_timing_drops.py` (3, all PASS).
@@ -15795,6 +15807,18 @@ Trace: `disassembly/analysis/second_read_fuel_after_cut_trace.txt`. Checks: `scr
 
 ---
 
+## 918. Tip-in fuel fires on the car: presses that move the plate faster than the start value read 0.7 AFR richer than slow ones, and in the May tunes with the higher start value they do not — **CAR LOGS; ANSWERS plan row 718 and open-holes 15; CONFIRMS items 121, 129 and 226; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_tip_in_fuel_trace.txt`. Checks: `scripts/trace/second_read_tip_in_fuel.py` (5, all PASS).
+
+* **Proof:** 0.24 s after the press the wideband is 0.76 AFR over the command for slow presses and 0.06 for fast ones, same pressure rise. The change sits at 2.0 to 2.7 points of plate per log row; the rule says 2.5.
+* **Control:** 20.8 to 20.14 start at 2.0 degrees in place of 0.85; there the fast presses are not richer (+1.19 against +0.88).
+* **Slow presses** are about 1 AFR lean at the worst moment, for 0.3 s.
+* **How often:** 7 % of 6,092 presses are fast enough.
+* **Inferred** from the wideband; the pulses themselves are still not logged (f32 `0xFFFF7C3C`, byte `0xFFFF7C5C`).
+
+---
+
 ## 919. Idle holds its target: 804 rpm in the middle over 146 warm minutes, on "Idle Speed Target A" from 40 F up; five of 126 stops dip under 600 rpm and recover — **CAR LOGS; ANSWERS plan row 719; CONFIRMS items 120 and 664 on the car; 2027-01-01; SECOND READER; EMULATION**
 
 Trace: `disassembly/analysis/second_read_idle_trace.txt`. Checks: `scripts/trace/second_read_idle.py` (4, all PASS).
@@ -15807,6 +15831,30 @@ Trace: `disassembly/analysis/second_read_idle_trace.txt`. Checks: `scripts/trace
 
 ---
 
+## 920. Cold starts: 46 of 53 follow the gram table for the coolant at the start, warm starts have no retard; the small timing rise at 22 s is closed loop starting — **CAR LOGS; ANSWERS plan row 720; CONFIRMS item 464 on all starts; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_cold_starts_trace.txt`. Checks: `scripts/trace/second_read_cold_starts.py` (4, all PASS).
+
+* **Cold starts:** timing returns for good 88 g in the middle after the table value for the start coolant; 46 of 53 within -60 to +260 g.
+* **It is the start coolant:** below 15 °C the coolant of that moment misses by 547 g.
+* **From 72 °C** no retard in 38 starts.
+* **A 2 degree rise at 22 s** comes at every temperature with closed loop starting and goes away again. The first version of the check mistook it for the end of the retard.
+* **Not checked:** the 7 starts outside the band, one by one. Proof would be f32 `0xFFFF7FBC` and `0xFFFF63D4`.
+
+---
+
+## 921. Boost holds within 1 psi once it reaches its target, but only 5 % of the demands over 8 psi reach it: at a quarter pedal the target is 11 to 15 psi and the plate is only 20 to 40 % open — **CAR LOGS; ANSWERS plan row 721; ADDS to items 905 and 908; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_boost_pulls_trace.txt`. Checks: `scripts/trace/second_read_boost_pulls.py` (5, all PASS).
+
+* **Once on target** and the pedal held: within 1 psi in 88 % of rows, 2 of 25 go over by 2 psi, for 0.3 s or less.
+* **Most never get there:** 79 of 1,536 demands over 8 psi.
+* **Why:** at a quarter pedal the torque request already asks for 11 to 15 psi, with the plate 20 to 40 % open. Boost behind it is 2 to 5 psi while the duty stands over 70.
+* **Lever:** the torque to plate map, not the boost tables.
+* **Inferred:** pressure before the plate is not measured. Full pedal pulls are almost absent from these logs.
+
+---
+
 ## 922. Coasting timing is on its rule from 12 mph up; the 25-degree pull when fuel comes back is left out when rpm falls fast (clutch in); 27 of the 51 open drops of item 915 are the clutch-lift pull at its smallest size — **CAR LOGS AND BYTES; ANSWERS plan row 722 in part; ADDS to items 113, 122, 226 and 915; 2027-01-01; SECOND READER; EMULATION**
 
 Trace: `disassembly/analysis/second_read_closed_pedal_timing_trace.txt`. Checks: `scripts/trace/second_read_closed_pedal_timing.py` (4, all PASS).
@@ -15815,3 +15863,14 @@ Trace: `disassembly/analysis/second_read_closed_pedal_timing_trace.txt`. Checks:
 * **Fuel back after a coast:** 20 to -5 degrees in one row, over 10 again after 0.4 s. `0x041C70` leaves it out when `[6634]` is under -20 (`0x0D2C08`): in the logs 214 pulls with rpm falling slowly, none in 107 with rpm falling fast.
 * **The 51 open drops of item 915:** 27 have the size of the clutch-lift pull at low manifold pressure, 7.4°. 14 at walking pace, 6 single-row jumps and 4 others stay open.
 * **Not knock:** -5 to 5° near 1800 rpm for half a second after a coast.
+
+---
+
+## 923. A log tells its tune to within a small group from airflow curve, pedal map and timing: 108 of 109 folder names fit; the logs of 3-30 and 4-1 carry the tables of 20.8, not stock — **CAR LOGS; ANSWERS plan row 723; CONFIRMS item 901 on 3-30 and 4-1; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/which_tune_per_log_trace.txt`. Checks: `scripts/trace/which_tune_per_log.py` (3, all PASS).
+
+* **Folder names:** the named tune is possible in 108 of 109 logs; `5-11 20.11/log0003` is a near miss on the airflow curve.
+* **Told apart:** 20.8, 20.9, 20.10/11, 20.12, 20.13 to 15, 20.16 to 17a, 20.18/18a, 20.19 and later. The letters of 20.19 mostly cannot be told apart this way.
+* **3-30 and 4-1** have the airflow, pedal and timing tables of 20.8, not of stock and not of the garn base file. 3-21 fits no file in `rom/`: another airflow curve.
+* **To change by hand:** both `rom_rev_map.csv` files for these three logs. There is no 20.7 file in `rom/` to compare with.

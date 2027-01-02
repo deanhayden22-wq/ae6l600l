@@ -703,7 +703,9 @@ A5 to A7, the never-read notes and the stale descriptions are still open.
 
 ---
 
-## 15. Is tip-in enrichment firing at all? (NEW 2026-11-29, corrections item 121)
+## 15. ~~Is tip-in enrichment firing at all?~~ — **CLOSED 2027-01-01: yes (corrections item 918)**
+
+Fast presses read 0.7 AFR richer than slow ones from the plate speed the rule gives; the May tunes with a higher start value do not show it. What follows is the history.
 
 No tip-in pulse is issued while byte `0xFFFF6254` != 0. Normally that byte is an "at idle
 position" flag that clears when the pedal is pressed. But while bytes `[62A8]`, `[62A9]` and the

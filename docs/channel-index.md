@@ -116,7 +116,7 @@ What each one costs: item 610. `logs/logcfg.txt` is at 71 of 84 bytes, so a new 
 | 2 | Learned idle air `[345C]`, load air `[8A50]` | Splits the last 1-2 points of throttle into learned air and air conditioning (item 910) |
 | 2 | Closed-loop target `[77C8]` | Closed-loop AFR and trims |
 | 3 | Knock signal `[8138]`, threshold `[8154]`, cylinder `[81AC]` | Real knock vs noise |
-| 3 | Tip-in gate `[6254]` | Whether tip-in fuel fires |
+| 3 | Tip-in gate `[6254]` | Nothing new: tip-in fuel fires (item 918, from the wideband) |
 | 3 | Map speed `[679C]` | Part-load transients |
 
 ## Keeping this current
