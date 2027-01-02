@@ -5,7 +5,7 @@
 | This page says | What the ROM does | Item |
 |---|---|---|
 | Rows 6400, 6450 and 6500 are all the soft cut | 20.19e raised the 6400 row to 350 at full pedal (20.19c: 70). Only 6450 and 6500 still cut. | 442 |
-| "6700 rpm hard cut" | 4000 rpm under 8 km/h (launch patch). After any rev cut, fuel returns only below 9.67 psi of boost. | 108, 435 |
+| "6700 rpm hard cut" | 4000 rpm under 8 km/h (launch patch). After any rev cut, fuel returns only below 24.36 psi absolute, about 10 psi of boost. | 108, 435, 1727 |
 | Target Boost and wastegate duty are the levers | In 4th gear and up the 350 torque limit stops the last column being used. | 436 |
 
 Captured 2026-05-04. The car is a 2013 USDM WRX MT with a 20G turbo

@@ -12223,6 +12223,8 @@ The "Map Switching" and "Timing Blend" single numbers are item 432. Nothing here
 
 ## 435. The other 71 tables in ECUFlash have fitting names and axes apart from the two "Duty Correction" ones; after a rev cut, fuel also waits for boost to drop under 9.67 psi — **ANSWERS plan row 245; 2026-12-30; SINGLE READER; EMULATED ON THREE ROMS**
 
+> **The 9.67 psi is the editor's number:** the code compares absolute pressure, 24.36 psi (item 1727).
+
 Trace: `disassembly/analysis/definition_other_tables_trace.txt`. Emulation: `scripts/trace/emu_definition_other_tables.py`. List: `docs/definition-names-checked.md`.
 
 * **Boost, wastegate, throttle, idle, cam, fan, gear and sensor tables:** all axes and shown numbers agree with the code. Only "Intake Duty Correction A" and "Exhaust Duty Correction A" are named wrong (item 112).
@@ -21638,3 +21640,16 @@ Trace: `disassembly/analysis/fault_modes_in_one_command_trace.txt`.
 * **Which one:** clutch `0xFFFF65D0` or neutral `0xFFFF65C0`, once the first log has shown that they are right. `logs/logcfg.txt` is not changed yet.
 
 Not established: how the real logger copes with 76 bytes.
+
+---
+
+## 1727. After a rev cut fuel waits for 24.4 psi absolute, not for 9.67 psi of boost: about 10 psi on this car's roads; the other left-over front-page limits hold — **ANSWERS plan row 1723; CORRECTS the wording of item 435; COMPLETES item 1135; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/front_limits_rest_trace.txt`. Checks: `scripts/trace/front_limits_rest.py` (3, all PASS).
+
+* **Fuel after a rev cut, launch included:** back at 1245 mmHg absolute, still off at 1275. The limit `0x0CC518` is 1260 mmHg = 24.36 psi absolute. The editor shows 9.67 psi because it takes off 760 mmHg.
+* **With 14.2 to 14.5 psi outside** that is 9.9 to 10.2 psi of boost.
+* **Cold-start retard:** 15 degrees when the coolant starts at 69.5 °C, none at 70.5 °C.
+* **Tip-in fuel at 0.85** was run to the last step of the number in item 121.
+
+Not run: flash voltages.

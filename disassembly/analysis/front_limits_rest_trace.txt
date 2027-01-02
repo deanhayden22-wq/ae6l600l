@@ -1,0 +1,34 @@
+====================================================================================================================
+THE FRONT-PAGE LIMITS THAT ITEM 1135 LEFT OUT
+====================================================================================================================
+Date           : 2027-01-02 (row 1723, corrections item 1727)
+Reference bin  : rom/AE5L600L 20g rev 20.19f.bin
+Method         : scripts/trace/front_limits_rest.py (3 checks, all PASS): whole program of 20.19f, just under and just over each limit
+Builds on      : items 121, 435, 464, 1135
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1723): do the limits that were only read hold when the program runs over them?
+
+SHORT ANSWER: yes. One wording was wrong: the fuel-resume limit after a rev cut is an absolute pressure. It is 9.67 psi of boost only when it is 14.7 psi outside; on this car's roads it is about 10 psi.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+- OBSERVED, rev limit and launch limiter: all four injectors off, rpm then back under the resume limit. At 1245 mmHg the fuel is back within 1.5 s; at 1275 mmHg it stays off. Number 0x0CC518 = 1260.0, compared with [620C], an absolute pressure (0x03B72C).
+- First try: 9.4 and 9.9 psi over an outside pressure of 745 mmHg. Fuel came back at both, because 9.9 psi is then 1257 mmHg. That showed the wording to be wrong.
+- OBSERVED, cold-start retard [7FBC] by coolant at the start, most degrees within 14 s: 68 C 15.2, 69.5 C 15.1, 70.5 C 0, 72 C 0.
+- Tip-in: 0.85 exactly fires, one step of the number under it does not (scripts/trace/emu_tipin_enrichment.py section C, item 121); not run again.
+- Logged outside pressure of the 20.19 logs: 13.9 to 14.8 psi, mostly 14.2 to 14.5. 1260 mmHg = 24.36 psi absolute, so 9.6 to 10.5 psi of boost.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The boost cut has its own items (358, 418); flash voltages were not run here.
+- Single reader.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+none: no new code was read.
