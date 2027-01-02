@@ -21121,7 +21121,7 @@ Trace: `disassembly/analysis/blind_ignition_trace.txt`. Checks: `scripts/trace/b
 * **FBKC while IAM is learned:** a knock from 0 shows as **−1.4**, then −1.05, −0.7, −0.35, 0 in four passes, not −1.05 (corrects item 903).
 * **`0xFFFF8290` is not the last FLKC step.** As tuned nothing writes it. Do not log it (corrects item 411).
 * **Knock window:** 35° up to 3,600 rpm, 40° at 4,000, 45° at 4,400, 50° from 4,800 (corrects item 156). Two pages said the knock counters miss none; they miss one on the very next firing (item 532).
-* **Tip-in timing pull:** the second pull in a window is about half the first, the third nearly nothing (from the bytes, not run).
+* **Tip-in timing pull:** the second pull in a window is about half the first, the third nearly nothing (from the bytes; run since, item 1709).
 * **Three more wrong sentences** were about code that never runs. No tune number changes.
 
 ---
@@ -21600,3 +21600,16 @@ Trace: `disassembly/analysis/byte_for_stored_code_trace.txt`. Script: `scripts/t
 * **Repaired on the way:** `docs/car-log-list.md` had two channels twice since a merge, and running its script would have lost two edits made by hand. Both agree again.
 
 Not established: no log has the channel yet.
+
+---
+
+## 1709. Every new press of the pedal brings the full tip-in timing pull again, however short the lift; only further pulls inside one press shrink — **ANSWERS plan row 1715; CONFIRMS item 1133 by running it; ADDS to items 224 and 629; 2027-01-02; SINGLE READER; EMULATION AND CAR LOGS**
+
+Trace: `disassembly/analysis/repeated_tip_in_pull_trace.txt`. Script: `scripts/trace/repeated_tip_in_pull.py` (3 checks, all PASS).
+
+* **Inside one press** the second pull is 0.3 to 0.6 of the first: 15.1, then 7.6 degrees in 2nd and 3rd gear (20.19f, quick plate).
+* **A new press** starts from the top, even after the pedal was closed for 0.02 s. On and off the pedal in traffic gets the full pull every time.
+* **In the logs** the timing drop after a lift of under 1 s is as deep as after one of over 5 s, within 1.5 degrees in 2nd, 3rd and 4th gear.
+* **20.19g** halves all of them, first and later.
+
+Not established: `0xFFFF805C` is in no log, so the depth in the logs also holds the step down from the coasting timing.

@@ -1348,9 +1348,9 @@ the journal on another model. About 3 hours.
 | 1712 | **What a stuck intake cam does to airflow reading, load and timing** (batch 107) | load `[63F8]`, cam maps, `emu_cam_*`, items 127, 140, 1603 | item 1603 left it open: a cam hanging at 5 degrees sets no code. What else in a log would show it? |
 | 1713 | **A warm start with too little air, with what the car has learned** (batch 107) | `[345C]`, `[3428]`, `0x052BCE`, `0x055062`; engine model of item 1703 | item 1703 started with nothing learned: how much better is a real start? |
 | 1714 | **Does one lost crank tooth cut, retard or set a code?** (batch 107) | crank decoder (items 297, 303), misfire windows (item 335) | one window then reads 818 in place of 3000 rpm; whether the decoder stops it first was not run |
-| 1715 | **The second and third tip-in timing pull in a row** (batch 107) | `[805C]`, item 224 and the count that shrinks the pull | read from bytes only, never run; on and off the pedal in traffic is exactly this case |
+| 1715 | ✓ **The second and third tip-in timing pull in a row** — done 2027-01-02 (batch 107) | `[805C]`, item 224 and the count that shrinks the pull | inside one press the second pull is about half the first; a new press brings the full pull again, even after a lift of 0.02 s. The logs agree: item 1709 |
 | 1716 | **What each fault mode looks like in an ordinary log** (batch 107) | effects of item 300 and 138, seen only through the columns of `logs/logcfg.txt` | codes are not logged: which modes can be told from knock, a lean moment or a weak pull, and which not |
-| 1717 | **How often the chip registers are checked again** (batch 107) | `0x00E1B0` and its callers, item 365 | left open there; says how long a disturbed output could stay wrong |
+| 1717 | ✓ **How often the chip registers are checked again** — already done in (batch 107) | `0x00E1B0` and its callers, item 365 | the recheck is part of the background loop, which comes round about every 1 ms, 4 ms at most at 7000 rpm: items 372 and 457 |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
