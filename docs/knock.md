@@ -128,8 +128,8 @@ Knock was put into the whole 20.19e program one half turn at a time. The FBKC ti
   short average) holds it off too. The learned cells are still used, only not changed.
 * **The fourth knock in a row in one cell** passes -3.8, wipes the learned table and restarts IAM at 1.0; each further knock takes 0.25 off IAM. Eight knocks in 0.25 s end at IAM 0.
 
-**Steady knock (item 1790).** Knock at every firing of a cylinder is flagged one to three times, then taken for normal: timing comes back in full and it knocks on. So FBKC 0 and IAM 1 in steady
-running prove only that nothing changed. KnkThr by KnkCyl shows it: 40 counts or more above that cylinder's usual value (item 1773).
+**Steady knock (item 1790).** Knock at every firing of a cylinder is flagged one to three times, then taken for normal: timing comes back in full and it knocks on. So FBKC 0 and IAM 1
+prove only that nothing changed. In a pull the flags stop as fast (item 1735). KnkThr by KnkCyl shows it: 40 counts or more above that cylinder's usual value (item 1773).
 
 ## Log the knock counters (item 532, 2026-12-31)
 

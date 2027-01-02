@@ -21678,7 +21678,7 @@ The whole program had been run before (item 1137), and how often the test runs a
 
 ---
 
-## 1790. With knock at every firing the ECU ends with no timing taken out and the knock goes on; FBKC 0 and IAM 1 do not prove a quiet engine in steady running — **ANSWERS plan row 1900; ADDS to item 1735; 2027-01-02; SINGLE READER; EMULATION WITH A MADE-UP KNOCK SIGNAL**
+## 1790. With knock at every firing the ECU ends with no timing taken out and the knock goes on; FBKC 0 and IAM 1 do not prove a quiet engine — **ANSWERS plan row 1900; ADDS to item 1735; 2027-01-02; SINGLE READER; EMULATION WITH A MADE-UP KNOCK SIGNAL**
 
 Trace: `disassembly/analysis/steady_weak_knock_trace.txt`. Script: `scripts/trace/steady_weak_knock.py` (3 checks, ALL PASS).
 
@@ -21691,7 +21691,18 @@ Trace: `disassembly/analysis/steady_weak_knock_trace.txt`. Script: `scripts/trac
 
 * **Why:** the threshold is made from each cylinder's own past firings. Knock that is always there becomes its normal level (items 148, 1735).
 * **The steps and the way back are right**, as the control shows. Only the detector goes quiet.
-* **In a pull** the signal changes with rpm and the start of knock is flagged. The gap is steady running.
+* **In a pull too:** with the detector alone at rising rpm the flags also stop after 0.1 to 0.3 s (item 1735, 500 rpm per second). The timing answer was run at steady rpm only. ~~The gap is steady running.~~
 * **To see it in a log:** KnkThr by KnkCyl at like rpm, 40 counts or more above that cylinder's usual value (item 1773). Both are in `logs/logcfg.txt`.
 
 Not known: whether this engine ever does it. No log holds these channels yet.
+
+---
+
+## 1800. The nine check scripts of batch 111 pass together; two rows were done twice and agree; item number 1790 stands for two texts — **ANSWERS plan row 1907; CORRECTS item 1790 (steady knock) in one sentence; 2027-01-02; CHECK OF THE SCRIPTS**
+
+Trace: `disassembly/analysis/batch_111_checks_trace.txt`.
+
+* **All nine pass,** four of this line and five of five other lines.
+* **Done twice without knowing:** rows 1903 (items 1788, 1791) and 1906 (items 1773, 1786). They agree. Only item 1786 finds P0011 with a slow cam and pulls in a row.
+* **Two items carry the number 1790:** steady knock on `steady-weak-knock-2027-01-02`, the script for a loud cylinder on `loud-cylinder-check-2027-01-02`. Name the branch with it until the lines are joined.
+* **Corrected:** lasting knock goes quiet in a pull as fast as in steady running.

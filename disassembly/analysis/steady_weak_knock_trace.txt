@@ -65,8 +65,9 @@ OBSERVED
 READING IT
 ====================================================================================================================
   * The threshold is made from each cylinder's own past firings (item 148).  Knock that is always there becomes the normal level.
-  * FBKC 0, FLKC 0 and IAM 1 in a steady cruise or a long steady pull do not prove a quiet engine.  They prove that nothing CHANGED.
-  * In a pull with rising rpm the signal changes all the time and the start of knock is flagged; the learned table keeps that.  The gap is steady running.
+  * FBKC 0, FLKC 0 and IAM 1 do not prove a quiet engine.  They prove that nothing CHANGED.
+  * In a pull the same: item 1735 ran the detector alone with 500 rpm more every second, and knock at every firing was flagged for 0.1 to 0.3 s only.  The first text of this page said the gap was steady running
+    only; that was wrong.
   * What shows it: KnkThr by KnkCyl at like rpm, 40 counts or more above that cylinder's usual value (item 1773).  Both are in logs/logcfg.txt.
 
 ====================================================================================================================
