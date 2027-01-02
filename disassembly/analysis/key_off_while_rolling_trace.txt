@@ -21,8 +21,8 @@ ANSWER
   STOCK     the same.
 
 NOT COVERED
-  How long the restart itself takes: the watchdog time and the first 4 KB of start code are not in this model.  Finding the crank position again takes up to two turns more (60 ms at 2000 rpm).
-  So the real gap is 0.2 s plus those two.  Whether the codes of that drive survive was not run: 0x05ADF4 calls the key-off code routine first, but [366C] stays 0 (unfinished key-off).
+  How long the restart itself takes: the watchdog time and the first 4 KB of start code are not in this model.  Finding the crank position takes two thirds of a turn at most and the first spark with fuel comes
+  within 590 degrees, 49 ms at 2000 rpm (item 1840; "up to two turns" stood here before).  Whether the codes of that drive survive was not run: 0x05ADF4 calls the key-off code routine first, but [366C] stays 0 (unfinished key-off).
   Model choices: start hold [6620] = 0 as with a learned closed stop (item 241); the processor's self-test 0x058594 answers "passed" (it fails only in the fast emulator, and two failures
   in a row would store P0606); the crank pulse clears [415C] as soon as the gate [4172] allows it.
   Not a thing to try on the road: with the key off the steering can lock.

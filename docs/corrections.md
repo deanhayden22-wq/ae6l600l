@@ -21646,7 +21646,7 @@ Trace: `disassembly/analysis/key_off_while_rolling_trace.txt`. Emulation: `scrip
 - **Later:** the ECU resets itself (item 269). The new start holds fuel and spark for 0.2 s (word `0xFFFF2220` = 25 passes), then pedal and timing are as before within 1 s.
 - **Mixture after it:** that of a hot start, pulse 12 % longer after 1 s and about a third after 5 s. A short black puff or an AFR near 11 there is normal.
 - **No code, and no learned value lost.**
-- **Not covered:** the time the reset itself takes, and whether codes set during that drive survive.
+- **Not covered:** the time the reset itself takes, and whether codes set during that drive survive. **Done since:** the time, except the outside watchdog (item 1840).
 - **Lever:** none. Do not try it on the road: the steering can lock.
 
 ## 1790. A script for the next log finds a cylinder that is loud all the time, which FBKC and the knock counters cannot show (row 1901; follows item 1735)
@@ -21659,3 +21659,21 @@ Script: `scripts/loud_cylinder.py "logs/<folder>"`. Trace: `disassembly/analysis
 - **Needs** a log with `logs/logcfg.txt` as it is, 10 minutes or more with pulls and light load. `after_a_drive.py` runs it too. Add `--against "logs/<older>"` later to compare with itself.
 - **Limits:** no such log exists yet, so the normal spread of this engine is not known. Loud is a reason to look at that cylinder, not proof of knock.
 - **The limit:** Item 1773 (another branch) asks for 40 counts before calling a raw KnkThr high, because single values wander. This script compares medians of many rows with the other cylinders and with light load; without knock it moved 3 counts at most in the made-up drives, so 15 is enough here. Under 40, drive again before acting.
+
+## 1840. After a restart while rolling the engine gets fuel and spark again in about a quarter second, most of it a fixed 0.2 s hold; only the wait of the outside watchdog is not in the ROM (row 1933; CORRECTS item 1760 "up to two turns")
+
+Trace: `disassembly/analysis/reset_to_first_spark_trace.txt`. Emulation: `scripts/trace/reset_to_first_spark.py` (5 checks, all PASS).
+
+| Part | Time |
+|---|---|
+| outside watchdog | not in the ROM, open |
+| boot | about 15 to 20 ms (inferred), 11.5 ms of it waiting for a flash tool |
+| start-up list | 1 to 2 ms (item 455) |
+| crank pulses ignored | 0.2 s |
+| position found, two injectors open | 90 to 240 degrees |
+| first spark | 270 to 420 degrees: 35 ms at most at 2000 rpm |
+| first spark with fuel | 430 to 590 degrees: 49 ms at most at 2000 rpm |
+
+- **The first spark is in the right cylinder** from every crank angle tried, a few degrees late.
+- **Needs the car:** nothing. A log stops at the restart, so the watchdog wait would need a scope.
+- **Lever:** none.
