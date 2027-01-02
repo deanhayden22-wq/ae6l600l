@@ -17383,3 +17383,14 @@ Trace: `disassembly/analysis/batch_102_checks_trace.txt`. Checks: `scripts/trace
 
 * **Run:** 8 scripts, all pass.
 * **Pages:** `docs/first-drives-20.19g.md`, `docs/next-steps-with-the-car.md`.
+
+---
+
+## 1268. The lower fuel trim at idle with the air conditioning on is not tank vapour (0 at idle by two empty tables), not heat and not pulse length; the airflow reading is what is left — **READ FROM THE ROM, EMULATION AND CAR LOGS; ANSWERS plan row 1268; NARROWS the open point of item 1263; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/idle_trim_why_trace.txt`. Checks: `scripts/trace/idle_trim_why.py` (2, all PASS, and trim_by_pulse.py, whose second check FAILS as reported).
+
+* **Tank vapour:** none at idle. `0x027032` takes table `0x0AB230` (air conditioning on) or `0x0AB244` (off) with the throttle closed; both are 0 everywhere. Open: 7 %.
+* **Heat while standing:** trim holds within 0.4 % for three minutes, in both states.
+* **Pulse length:** a guess that failed its test (`scripts/trace/trim_by_pulse.py`).
+* **Left:** the sensor curve at 1.25 to 1.40 V, or air past the sensor (about 0.6 g/s). Not settled.

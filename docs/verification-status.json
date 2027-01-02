@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 04:52",
+ "generated": "2027-01-02 04:58",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 779
+  "disassembly_corpus_files": 780
  },
  "taxonomy": [
   {
@@ -9141,7 +9141,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "214 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "215 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -30118,7 +30118,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "23 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
+     "detail": "24 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30642,7 +30642,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "71 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
+     "detail": "72 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30720,7 +30720,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "28 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/cam_position_fuel_branch_trace.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
+     "detail": "29 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/cam_position_fuel_branch_trace.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31216,7 +31216,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "64 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pressure_trace.txt ..."
+     "detail": "65 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pressure_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"

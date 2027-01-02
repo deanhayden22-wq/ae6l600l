@@ -1021,7 +1021,7 @@ the journal on another model. About 3 hours.
 | 1281 | ✓ **Does the ECU routine accept the longer request?** — done 2027-01-02 (batch 102) | `scripts/trace/emu_log_request_limit.py`, `logcfg_types.py`, `log_request_time.py` | item 1277: yes: 75 bytes, one byte each, 34.7 ms |
 | 1282 | ✓ **Do the four lines still fit together?** — done 2027-01-02 (batch 102) | `scripts/check_lines.py` | item 1283: numbers, rows and files fit; only names clash |
 | 1283 | ✓ **Do the checks of batch 102 pass together?** — done 2027-01-02 (batch 102) | `scripts/trace/run_checks.py` | item 1283: 8 scripts pass |
-| 1268 | **Why is the warm idle trim lower with the air conditioning on?** (batch 103) | open point of item 1263; `0x027032` and the logs of 20.18a to 20.19f | tank vapour, pulse length, heat: each ruled in or out |
+| 1268 | ✓ **Why is the warm idle trim lower with the air conditioning on?** — done 2027-01-02 (batch 103) | open point of item 1263; `0x027032` and the logs of 20.18a to 20.19f | item 1268: not vapour, heat or pulse length; the airflow reading is what is left |
 | 1269 | **Do the radiator fans change the airflow reading or the trim at idle?** (batch 103) | items 988, 1258: coolant falling or rising, air conditioning off | size in airflow and trim, or none |
 | 1270 | **What will a warm idle read with the airflow curve of 20.19g?** (batch 103) | logged sensor volts of 20.19c, e and f through both curves | airflow off and on, and what would be a surprise |
 | 1271 | **Does the air conditioning rule of item 1258 hold in 20.19g?** (batch 103) | the same volts; limits 4.35 and 4.75 g/s | the limits for 20.19g |
