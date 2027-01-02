@@ -12,7 +12,7 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.dirna
 import emu_editor_limits as M
 import second_read_plate_target as P
 LOGS = os.path.expanduser('~/personal/ae6l600l/logs/'); OK = []; md = st.median
-K = ('time', 'RPM', 'ECT', 'MPH', 'Accelerator', 'Throttle', 'Timing', 'MAF', 'IPW', 'AFR', 'IAT')
+K = ('time', 'RPM', 'ECT', 'MPH', 'Accelerator', 'Throttle', 'Timing', 'MAF', 'IPW', 'AFR', 'IAT'); ROMS = dict(M.ROMS)                                                                         # a copy: P.log reads M.ROMS, which is changed below
 
 
 def say(n, ok, t): OK.append(ok); print(n, 'PASS' if ok else 'FAIL', t, flush=True)
@@ -20,7 +20,7 @@ def say(n, ok, t): OK.append(ok); print(n, 'PASS' if ok else 'FAIL', t, flush=Tr
 
 def log(f):
     n = re.search(r'20\.1\d[a-g]?', f).group(); R = []; o = []; i = 30
-    P.M.ROMS = dict(M.ROMS, **{'20.19c': M.ROMS[n], '20.19e': M.ROMS[n]}); a = [x[2] for x in P.log(f)[1]]            # P.log picks one of these two names
+    P.M.ROMS = dict(ROMS, **{'20.19c': ROMS[n], '20.19e': ROMS[n]}); a = [x[2] for x in P.log(f)[1]]            # P.log picks one of these two names
     for q in csv.DictReader(open(f, errors='replace')):
         try: v = [float(q[k]) for k in K]
         except Exception: continue

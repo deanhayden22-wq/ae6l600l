@@ -24,7 +24,8 @@ LITTLE LEARNED IDLE AIR ON A HOT DAY, AND A FAST FALL OF ENGINE SPEED. THE WORST
   7. THE 6 STOPS WITH THE ENGINE OFF cannot be told from key-off; nothing new here.
 
 WHAT TO DO, no edit needed: after a flash let the fully warm engine stand at idle for about 4 minutes, then switch it off. The idle air learns only standing still, pedal closed, from 70 C, with loads steady; the floor part
-only at key-off after 202 s or more of it (item 235). It then steps by 0.07 at a time, so several such stops are needed for all of it [INFERRED that a flash clears it; the levels drop each time].
+only at key-off after 202 s or more of it (item 235). CORRECTED by item 933: the first such key-off after a flash takes over the whole amount at once, and the 202 s may be made up of several stops; only later ones step by 0.07.
+(Item 933 also corrected the learned air of the 20.19c logs in the list below: it was read against a wrong file and about a third too high. The counts and the finding did not change.)
 If dips stay after that, "Idle Airflow Min Target Decel Adder (RPM x ECT)" at 800 and 1200 rpm is the table that holds the plate then. NOT A PROPOSAL.
 
 OBSERVED: counts, learned air, plate. INFERRED: that the flash is what clears it, and air density in the cold.
@@ -47,13 +48,13 @@ OBSERVED: what the check script printed (scripts/trace/deep_idle_dips.py)
          7-18 20.18a               30    0%    794   1.27 1.56 1.61 1.79 3.01
          7-19 20.19                23   52%    597   0.24 1.02
          7-26 20.19b               15    0%    806   1.65 1.73 1.78
-         8-14 weekend 20.19c       88    0%    873   2.54 2.71 3.34 3.39 3.54 3.57 3.69
-         8-2 20.19c                91    5%    822   2.94 3.02 3.16 3.20 3.29 3.77 4.44 5.10
-         8-22 20.19c               13    0%    848   3.17 3.32
-         8-4 2 20.19c              23    0%    864   3.04 4.34
-         8-4 20.19c                20    5%    877   3.01 3.17 4.43 4.56
-         8-8 20.19c                13    0%    828   3.32 3.88
-       by learned air: -2 to 0.6: 7% of 162 (840), 0.6 to 1.2: 38% of 26 (697), 1.2 to 2: 2% of 144 (841), 2 to 9: 5% of 368 (840)
+         8-14 weekend 20.19c       88    0%    873   1.94 2.00 2.24 2.25 2.28 2.53 2.54
+         8-2 20.19c                91    5%    822   1.98 2.00 2.08 2.54 3.35 3.46
+         8-22 20.19c               13    0%    848   1.82 1.84
+         8-4 2 20.19c              23    0%    864   3.04 3.12
+         8-4 20.19c                20    5%    877   2.00 2.31 3.09 3.19
+         8-8 20.19c                13    0%    828   2.00 2.20
+       by learned air: -2 to 0.6: 7% of 162 (840), 0.6 to 1.2: 38% of 26 (697), 1.2 to 2: 2% of 191 (842), 2 to 9: 6% of 321 (834)
        by fall of engine speed, rpm a second: -3000 to -1000: 31% of 48 (685), -1000 to -700: 10% of 151 (804), -700 to -400: 7% of 180 (800), -400 to 50: 2% of 323 (890)
        by plate at 1300 to 800 rpm: 0 to 3: 10% of 52 (741), 3 to 4: 13% of 97 (846), 4 to 5: 7% of 163 (806), 5 to 6: 5% of 239 (848), 6 to 12: 4% of 179 (909)
        by air per turn: 0 to 4: 26% of 50 (706), 4 to 4.5: 9% of 119 (791), 4.5 to 5: 4% of 196 (846), 5 to 6: 4% of 234 (865), 6 to 20: 5% of 131 (851)
@@ -74,45 +75,45 @@ OBSERVED: what the check script printed (scripts/trace/deep_idle_dips.py)
          7-12 20.18/log0005.csv             learned 1.76: 0 of 7, fall -253, plate 5.5, air 5.1
          7-12 20.18/log0008.csv             learned 1.77: 1 of 36, fall -500, plate 4.3, air 4.6
          7-18 20.18a/log0010.csv            learned 1.79: 0 of 5, fall -517, plate 5.1, air 5.0
+         8-22 20.19c/log0002.csv            learned 1.82: 0 of 8, fall -234, plate 5.3, air 4.7
          7-12 20.18/log0003.csv             learned 1.84: 1 of 5, fall -179, plate 5.9, air 4.8
+         8-22 20.19c/log0001.csv            learned 1.84: 0 of 5, fall -330, plate 4.7, air 4.7
          7-12 20.18/log0007.csv             learned 1.88: 0 of 6, fall -318, plate 4.7, air 4.7
          7-17 20.18a/log0002.csv            learned 1.96: 0 of 14, fall -660, plate 4.7, air 4.7
+         8-2 20.19c/log0004.csv             learned 1.98: 0 of 7, fall -331, plate 5.5, air 4.7
+         8-2 20.19c/log0009.csv             learned 1.98: 0 of 7, fall -387, plate 4.7, air 4.5
+         8-2 20.19c/log0003.csv             learned 2.00: 0 of 4, fall -264, plate 5.8, air 5.0
+         8-2 20.19c/log0008.csv             learned 2.00: 1 of 3, fall -291, plate 5.9, air 5.0
+         8-4 20.19c/log0005.csv             learned 2.00: 0 of 6, fall -592, plate 5.9, air 5.0
+         8-14 weekend 20.19c/log0003.csv    learned 2.00: 0 of 4, fall -409, plate 4.9, air 4.6
+         8-8 20.19c/log0001.csv             learned 2.00: 0 of 5, fall -298, plate 4.7, air 5.0
+         8-2 20.19c/log0001.csv             learned 2.08: 0 of 6, fall -257, plate 6.1, air 5.3
+         8-8 20.19c/log0002.csv             learned 2.20: 0 of 8, fall -428, plate 5.4, air 4.6
+         8-14 weekend 20.19c/log0005.csv    learned 2.24: 0 of 15, fall -480, plate 5.1, air 4.5
+         8-14 weekend 20.19c/log0010.csv    learned 2.25: 0 of 22, fall -117, plate 5.9, air 5.2
+         8-14 weekend 20.19c/log0007.csv    learned 2.28: 0 of 12, fall -509, plate 5.9, air 5.2
          7-17 2 20.18a/log0003.csv          learned 2.31: 3 of 17, fall -598, plate 5.9, air 6.1
+         8-4 20.19c/log0001.csv             learned 2.31: 0 of 3, fall -1111, plate 6.3, air 5.9
          7-17 20.18a/log0003.csv            learned 2.38: 0 of 24, fall -531, plate 5.9, air 5.3
          7-12 20.18/log0002.csv             learned 2.43: 2 of 6, fall -407, plate 5.9, air 5.2
+         8-14 weekend 20.19c/log0009.csv    learned 2.53: 0 of 15, fall -366, plate 5.9, air 5.6
+         8-2 20.19c/log0005.csv             learned 2.54: 1 of 5, fall -735, plate 5.9, air 5.5
          8-14 weekend 20.19c/log0006.csv    learned 2.54: 0 of 18, fall -497, plate 5.9, air 5.0
          7-15 20.18a/log0005.csv            learned 2.67: 0 of 4, fall -561, plate 6.7, air 6.8
          7-16 20.18a/log0002.csv            learned 2.68: 2 of 6, fall -424, plate 6.3, air 6.2
          7-12 20.18/log0001.csv             learned 2.72: 2 of 23, fall -847, plate 5.9, air 5.5
          7-17 2 20.18a/log0002.csv          learned 2.79: 2 of 21, fall -434, plate 5.9, air 5.3
-         8-2 20.19c/log0001.csv             learned 2.94: 0 of 6, fall -257, plate 6.1, air 5.3
          7-18 20.18a/log0011.csv            learned 3.01: 0 of 6, fall -602, plate 5.9, air 5.4
-         8-4 20.19c/log0001.csv             learned 3.01: 0 of 3, fall -1111, plate 6.3, air 5.9
-         8-2 20.19c/log0004.csv             learned 3.02: 0 of 7, fall -331, plate 5.5, air 4.7
          8-4 2 20.19c/log0002.csv           learned 3.04: 0 of 8, fall -364, plate 6.9, air 6.2
-         8-2 20.19c/log0009.csv             learned 3.16: 0 of 7, fall -387, plate 4.7, air 4.5
-         8-4 20.19c/log0005.csv             learned 3.17: 0 of 6, fall -592, plate 5.9, air 5.0
-         8-22 20.19c/log0002.csv            learned 3.17: 0 of 8, fall -234, plate 5.3, air 4.7
-         8-2 20.19c/log0008.csv             learned 3.20: 1 of 3, fall -291, plate 5.9, air 5.0
+         8-4 20.19c/log0004.csv             learned 3.09: 1 of 5, fall -727, plate 6.1, air 5.8
+         8-4 2 20.19c/log0001.csv           learned 3.12: 0 of 15, fall -478, plate 5.9, air 5.2
+         8-4 20.19c/log0006.csv             learned 3.19: 0 of 5, fall -619, plate 7.1, air 7.1
          7-15 20.18a/log0006.csv            learned 3.23: 1 of 4, fall -988, plate 6.7, air 6.5
-         8-2 20.19c/log0003.csv             learned 3.29: 0 of 4, fall -264, plate 5.8, air 5.0
-         8-22 20.19c/log0001.csv            learned 3.32: 0 of 5, fall -330, plate 4.7, air 4.7
-         8-8 20.19c/log0001.csv             learned 3.32: 0 of 5, fall -298, plate 4.7, air 5.0
-         8-14 weekend 20.19c/log0010.csv    learned 3.34: 0 of 22, fall -117, plate 5.9, air 5.2
          7-15 20.18a/log0004.csv            learned 3.35: 1 of 3, fall -323, plate 6.3, air 6.4
-         8-14 weekend 20.19c/log0003.csv    learned 3.39: 0 of 4, fall -409, plate 4.9, air 4.6
+         8-2 20.19c/log0006.csv             learned 3.35: 3 of 40, fall -604, plate 6.3, air 6.1
          7-17 20.18a/log0004.csv            learned 3.43: 0 of 5, fall -380, plate 6.3, air 5.4
-         8-14 weekend 20.19c/log0005.csv    learned 3.54: 0 of 15, fall -480, plate 5.1, air 4.5
-         8-14 weekend 20.19c/log0009.csv    learned 3.57: 0 of 15, fall -366, plate 5.9, air 5.6
-         8-14 weekend 20.19c/log0007.csv    learned 3.69: 0 of 12, fall -509, plate 5.9, air 5.2
+         8-2 20.19c/log0007.csv             learned 3.46: 0 of 13, fall -188, plate 7.1, air 7.0
          7-17 2 20.18a/log0001.csv          learned 3.73: 0 of 5, fall -771, plate 6.1, air 5.4
-         8-2 20.19c/log0005.csv             learned 3.77: 1 of 5, fall -735, plate 5.9, air 5.5
-         8-8 20.19c/log0002.csv             learned 3.88: 0 of 8, fall -428, plate 5.4, air 4.6
-         8-4 2 20.19c/log0001.csv           learned 4.34: 0 of 15, fall -478, plate 5.9, air 5.2
-         8-4 20.19c/log0004.csv             learned 4.43: 1 of 5, fall -727, plate 6.1, air 5.8
-         8-2 20.19c/log0006.csv             learned 4.44: 3 of 40, fall -604, plate 6.3, air 6.1
-         8-4 20.19c/log0006.csv             learned 4.56: 0 of 5, fall -619, plate 7.1, air 7.1
-         8-2 20.19c/log0007.csv             learned 5.10: 0 of 13, fall -188, plate 7.1, air 7.0
        July and August: learned under 1.4 44% of 36, 1.4 or more 5% of 475; November and December 3% of 174
          fall -3000 to -900: 69% of 16 / 12% of 68 / 10% of 10
          fall -900 to -500: 57% of 7 / 6% of 157 / 4% of 46

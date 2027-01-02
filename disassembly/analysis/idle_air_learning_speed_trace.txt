@@ -1,0 +1,541 @@
+====================================================================================================================
+HOW FAST IDLE AIR IS LEARNED AFTER A FLASH
+====================================================================================================================
+Date           : 2027-01-01 (Batch 84 row 733, corrections item 933)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The four routines of the learned idle air run from the ROM in stock, 20.19c and 20.19e from the state its own reset routine 0x054FD6 leaves. One count is 250 passes of 8 ms; the first is run in full, for the others the pass counter is set to
+249 first, so 210 s take 105 calls. The held air (2.0 units) and a settled feedback are chosen by hand. The logs give the seconds of idle that can count (coolant 80 C, standing, pedal closed, 600 to 1000 rpm) and the learned air of item 930.
+While doing this an error in the script of item 930 was found: it changed the shared list of ROM files, so the learned air of the 20.19c logs was read against another file. Script and trace 930 are corrected; its counts and finding stand.
+Builds on      : idle_air_learned_term_trace.txt, throttle_plate_trace.txt, deep_idle_dips_trace.txt, items 235, 910, 930
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 733): item 930: dips come while learned idle air is low. How many minutes of warm standing did it take in the logs, and what does the routine give?
+
+ABOUT THREE AND A HALF MINUTES OF WARM STANDING IN TOTAL, THEN ONE KEY-OFF, RESTORES ALL OF IT. IT NEED NOT BE ONE STOP, AND NO REPEATS ARE NEEDED.
+  1. QUICK PART [3428]: one step of 0.08 each 2 seconds while the idle feedback is over 0.1. One unit takes about 25 s. Before the first full learning it may reach 6.0, after it 0.6 [E1].
+  2. SLOW PART: with coolant at 80 C or more, 60 s after the start, learning allowed and the feedback settled, each 2 s adds one to count [346C] and moves the average [3464]. At over 100 counts (202 s) the next key-off uses it.
+     Count and average are in the memory that is kept, so 100 s in one drive and 110 s in the next do as well as 210 s at once [E4].
+  3. THE FIRST KEY-OFF AFTER A FLASH TAKES THE WHOLE AVERAGE AT ONCE: holding 2.0 units, the floor air [345C] goes from 0 to 2.20 (0.2 is the allowance for neutral) [E3]. Only later ones move by +0.07 or -0.04 [E6].
+  4. ITEM 930 SAID "several such stops are needed". That is WRONG for the first time after a flash.
+  5. IN THE LOGS: the one log with under 100 s of such idle since its flash has 0.24 units (7-19, 20.19). All 32 logs of July and August with 300 s or more have 1.5 to 3.5. In November and December 19 logs with plenty of idle hold
+     only 0.0 to 0.9: there little is needed, so the small number is not a sign of missing learning.
+
+WHAT TO DO after a flash: let the fully warm engine stand for about 4 minutes in all, pedal closed, loads steady (no fan or air conditioning switching), then switch it off once.
+
+NEEDS A LOG to prove on the car: f32 0xFFFF345C, u16 0xFFFF346C and byte 0xFFFF3470 before and after the first long idle and key-off after a flash.
+
+OBSERVED: times and steps in the emulator; learned air in the logs. INFERRED: that flashing clears this memory (the levels drop each time, but nothing in the logs shows the cell itself).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/idle_air_learning_speed.py)
+====================================================================================================================
+    E1 PASS first step after 2.05 s, 0.64 units in 16.8 s (limit 6.0 before the flag, 0.6 after: 0.60)
+       key-offs as (floor air, count, average):
+         stock holding 2.0 units, idle (210, 210) s, flag 0 () [(2.2, 0, 0.0), (2.27, 0, 0.671)]
+         20.19c holding 2.0 units, idle (210, 210) s, flag 0 () [(2.2, 0, 0.0), (2.27, 0, 0.671)]
+         20.19e holding 2.0 units, idle (210, 210) s, flag 0 () [(2.2, 0, 0.0), (2.27, 0, 0.671)]
+         20.19c holding 2.0 units, idle (100, 110, 5) s, flag 0 () [(0.0, 50, 2.189), (2.2, 0, 0.0), (2.2, 2, 0.009)]
+         20.19c holding 2.0 units, idle (210, 210) s, flag 1 () [(0.07, 0, 0.668), (0.14, 0, 1.135)]
+         20.19c holding 2.0 units, idle (210,) s, flag 0 0x6350 [(0.0, 0, 0.0)]
+         20.19c holding 2.0 units, idle (210,) s, flag 0 0x8998 [(0.0, 0, 0.0)]
+         20.19c holding 0.6 units, idle (210,) s, flag 0 () [(0.8, 0, 0.0)]
+    E3 PASS first key-off after 210 s: floor air goes from 0 to 2.20 at once
+    E4 PASS 100 s and key-off: 0.0; 110 s more in the next drive and key-off: 2.20
+    E6 PASS with the flag already 1 the same idle gives 0.07
+    E7 PASS no count at 75 C coolant, and none while the feedback is 0.2
+    E5 PASS same in stock, 20.19c, 20.19e
+       20.18
+         7-12 20.18/log0001.csv               before     0 s, in it  363 s, learned 2.72
+         7-12 20.18/log0002.csv               before   363 s, in it    6 s, learned 2.43
+         7-12 20.18/log0003.csv               before   369 s, in it   18 s, learned 1.84
+         7-12 20.18/log0004.csv               before   387 s, in it   14 s, learned 1.72
+         7-12 20.18/log0005.csv               before   401 s, in it   19 s, learned 1.76
+         7-12 20.18/log0006.csv               before   420 s, in it   44 s
+         7-12 20.18/log0007.csv               before   464 s, in it   23 s, learned 1.88
+         7-12 20.18/log0008.csv               before   487 s, in it  141 s, learned 1.77
+       20.18a
+         7-15 20.18a/log0001.csv              before     0 s, in it   63 s
+         7-15 20.18a/log0002.csv              before    63 s, in it    8 s, learned 1.00
+         7-15 20.18a/log0003.csv              before    71 s, in it    0 s
+         7-15 20.18a/log0004.csv              before    71 s, in it   35 s, learned 3.35
+         7-15 20.18a/log0005.csv              before   107 s, in it   14 s, learned 2.67
+         7-15 20.18a/log0006.csv              before   120 s, in it    5 s, learned 3.23
+         7-16 20.18a/log0001.csv              before   125 s, in it    3 s, learned 0.93
+         7-16 20.18a/log0002.csv              before   128 s, in it    6 s, learned 2.68
+         7-17 2 20.18a/log0001.csv            before   134 s, in it   21 s, learned 3.73
+         7-17 2 20.18a/log0002.csv            before   155 s, in it  208 s, learned 2.79
+         7-17 2 20.18a/log0003.csv            before   363 s, in it  153 s, learned 2.31
+         7-17 2 20.18a/log0004.csv            before   516 s, in it   37 s, learned 1.65
+         7-17 20.18a/log0001.csv              before   552 s, in it   55 s, learned 1.67
+         7-17 20.18a/log0002.csv              before   608 s, in it   34 s, learned 1.96
+         7-17 20.18a/log0003.csv              before   641 s, in it  118 s, learned 2.38
+         7-17 20.18a/log0004.csv              before   759 s, in it    1 s, learned 3.43
+         7-18 20.18a/log0005.csv              before   760 s, in it    0 s, learned 1.27
+         7-18 20.18a/log0006.csv              before   760 s, in it    4 s, learned 1.56
+         7-18 20.18a/log0007.csv              before   764 s, in it   20 s
+         7-18 20.18a/log0008.csv              before   784 s, in it   25 s
+         7-18 20.18a/log0009.csv              before   809 s, in it   27 s, learned 1.61
+         7-18 20.18a/log0010.csv              before   837 s, in it  179 s, learned 1.79
+         7-18 20.18a/log0011.csv              before  1016 s, in it   12 s, learned 3.01
+       20.19
+         7-19 20.19/log0012.csv               before     0 s, in it   23 s, learned 0.24
+         7-19 20.19/log0013.csv               before    23 s, in it    0 s
+         7-19 20.19/log0014.csv               before    23 s, in it  526 s, learned 1.02
+       20.19b
+         7-26 20.19b/log0001.csv              before     0 s, in it  313 s, learned 1.78
+         7-26 20.19b/log0002.csv              before   313 s, in it   28 s, learned 1.65
+         7-26 20.19b/log0003.csv              before   341 s, in it 1000 s, learned 1.73
+       20.19c
+         7-29 20.19c/log0001.csv              before     0 s, in it  427 s, learned 2.01
+         7-29 20.19c/log0002.csv              before   427 s, in it    0 s
+         7-29 20.19c/log0003.csv              before   427 s, in it    0 s, learned 1.99
+         8-2 20.19c/log0001.csv               before   427 s, in it   35 s, learned 2.08
+         8-2 20.19c/log0002.csv               before   462 s, in it    4 s
+         8-2 20.19c/log0003.csv               before   466 s, in it    7 s, learned 2.00
+         8-2 20.19c/log0004.csv               before   473 s, in it   57 s, learned 1.98
+         8-2 20.19c/log0005.csv               before   529 s, in it 1119 s, learned 2.54
+         8-2 20.19c/log0006.csv               before  1649 s, in it  460 s, learned 3.35
+         8-2 20.19c/log0007.csv               before  2108 s, in it  272 s, learned 3.46
+         8-2 20.19c/log0008.csv               before  2380 s, in it    0 s, learned 2.00
+         8-2 20.19c/log0009.csv               before  2380 s, in it   19 s, learned 1.98
+         8-2 20.19c/log0010.csv               before  2399 s, in it    1 s
+         8-4 2 20.19c/log0001.csv             before  2400 s, in it   86 s, learned 3.12
+         8-4 2 20.19c/log0002.csv             before  2485 s, in it    8 s, learned 3.04
+         8-4 20.19c/log0001.csv               before  2493 s, in it    3 s, learned 2.31
+         8-4 20.19c/log0002.csv               before  2496 s, in it    0 s
+         8-4 20.19c/log0003.csv               before  2496 s, in it    4 s
+         8-4 20.19c/log0004.csv               before  2500 s, in it    3 s, learned 3.09
+         8-4 20.19c/log0005.csv               before  2503 s, in it  189 s, learned 2.00
+         8-4 20.19c/log0006.csv               before  2693 s, in it    6 s, learned 3.19
+         8-8 20.19c/log0001.csv               before  2698 s, in it   75 s, learned 2.00
+         8-8 20.19c/log0002.csv               before  2773 s, in it   23 s, learned 2.20
+         8-14 weekend 20.19c/log0003.csv      before  2796 s, in it   16 s, learned 2.00
+         8-14 weekend 20.19c/log0005.csv      before  2813 s, in it  205 s, learned 2.24
+         8-14 weekend 20.19c/log0006.csv      before  3017 s, in it   21 s, learned 2.54
+         8-14 weekend 20.19c/log0007.csv      before  3038 s, in it  330 s, learned 2.28
+         8-14 weekend 20.19c/log0009.csv      before  3369 s, in it   97 s, learned 2.53
+         8-14 weekend 20.19c/log0010.csv      before  3466 s, in it   40 s, learned 2.25
+         8-14 weekend 20.19c/log0011.csv      before  3506 s, in it  184 s, learned 1.94
+         8-22 20.19c/log0001.csv              before  3690 s, in it   52 s, learned 1.84
+         8-22 20.19c/log0002.csv              before  3742 s, in it   16 s, learned 1.82
+         11-20 20.19c/log0001.csv             before  3758 s, in it  328 s, learned 1.55
+         11-20 20.19c/log0002.csv             before  4086 s, in it  147 s, learned 1.53
+       20.19e
+         11-24 20.19e/log0001.csv             before     0 s, in it  336 s, learned 0.39
+         11-24 20.19e/log0002.csv             before   336 s, in it   48 s, learned 0.37
+         11-24 20.19e/log0003.csv             before   384 s, in it    1 s, learned 0.35
+         11-24 20.19e/log0004.csv             before   385 s, in it   10 s, learned 0.21
+         11-24 20.19e/log0005.csv             before   395 s, in it    1 s, learned 0.87
+         11-28 20.19e/log0001.csv             before   395 s, in it  111 s, learned 0.39
+         11-28 20.19e/log0002.csv             before   507 s, in it    0 s, learned 0.83
+         11-28 20.19e/log0003.csv             before   507 s, in it    0 s
+         11-28 20.19e/log0004.csv             before   507 s, in it  638 s, learned 0.32
+         11-28 20.19e/log0005.csv             before  1145 s, in it   11 s
+         11-28 20.19e/log0006.csv             before  1155 s, in it   12 s, learned 0.48
+         11-28 20.19e/log0007.csv             before  1167 s, in it    1 s
+         12-9 20.19e/log0001.csv              before  1168 s, in it  365 s, learned 0.04
+         12-9 20.19e/log0002.csv              before  1534 s, in it  504 s, learned 0.24
+         12-9 20.19e/log0003.csv              before  2037 s, in it    0 s
+         12-9 20.19e/log0004.csv              before  2037 s, in it  926 s, learned 0.30
+         12-9 20.19e/log0005.csv              before  2964 s, in it  336 s, learned 0.27
+         12-9 20.19e/log0006.csv              before  3300 s, in it    5 s, learned 0.02
+         12-9 20.19e/log0007.csv              before  3305 s, in it    4 s, learned 0.54
+         12-9 20.19e/log0008.csv              before  3309 s, in it    5 s, learned 0.41
+         12-9 20.19e/log0009.csv              before  3314 s, in it    4 s, learned 0.48
+         12-9 20.19e/log0010.csv              before  3317 s, in it    2 s, learned 0.36
+         12-9 20.19e/log0011.csv              before  3319 s, in it    2 s, learned 0.45
+       20.19f
+         12-31 20.19f/log0001.csv             before     0 s, in it    0 s
+         12-31 20.19f/log0002.csv             before     0 s, in it   73 s, learned 0.41
+         12-31 20.19f/log0003.csv             before    73 s, in it    0 s
+         12-31 20.19f/log0004.csv             before    73 s, in it    3 s, learned 0.36
+    L1 PASS July and August: 1 log with under 100 s of such idle since the flash 0.24 units, 32 logs after 300 s or more 1.53 to 3.46
+       20.19e, November and December, after 300 s or more: 0.02 to 0.87 in 19 logs, so there it is small because little is needed
+    ALL PASS 7
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+
+0x0550EE  count [346C] and average [3464], every 2 s while the idle is settled
+; function 0x0550EE..0x0552CE  167 instructions  rom AE5L600L 20g rev 20.19c.bin
+0550EE: 2FB6  mov.l r11,@-r15
+0550F0: 2FC6  mov.l r12,@-r15
+0550F2: 2FD6  mov.l r13,@-r15
+0550F4: 2FE6  mov.l r14,@-r15
+0550F6: 4F22  sts.l pr,@-r15
+0550F8: FFCB  fmov.s fr12,@-r15
+0550FA: FFEB  fmov.s fr14,@-r15
+0550FC: FFFB  fmov.s fr15,@-r15
+0550FE: D238  mov.l @(0x0551E0),r2          ; = 0xFFFF6354 RAM
+055100: FE28  fmov.s @r2,fr14
+055102: D238  mov.l @(0x0551E4),r2          ; = 0xFFFF6350 RAM
+055104: FF28  fmov.s @r2,fr15
+055106: D238  mov.l @(0x0551E8),r2          ; = 0xFFFF8998 RAM
+055108: FC28  fmov.s @r2,fr12
+05510A: D638  mov.l @(0x0551EC),r6          ; = 0xFFFF67EC RAM
+05510C: D238  mov.l @(0x0551F0),r2          ; = 0x00022CF4 ROM
+05510E: 420B  jsr @r2                       ; -> 0x022CF4
+055110: 6C61  mov.w @r6,r12
+055112: 620C  extu.b r0,r2
+055114: D637  mov.l @(0x0551F4),r6          ; = 0xFFFF65C0 RAM
+055116: 6660  mov.b @r6,r6
+055118: D537  mov.l @(0x0551F8),r5          ; = 0xFFFF5BE3 RAM
+05511A: 6450  mov.b @r5,r4
+05511C: D721  mov.l @(0x0551A4),r7          ; = 0xFFFF346C RAM
+05511E: 8474  mov.b @(4,r7),r0
+055120: 2228  tst r2,r2
+055122: 8F0B  bf/s 0x05513C
+055124: 6D03  mov r0,r13
+055126: 606C  extu.b r6,r0
+055128: 8801  cmp/eq #1,r0
+05512A: 8B03  bf 0x055134
+05512C: D233  mov.l @(0x0551FC),r2          ; = 0x000D6318 CAL
+05512E: DB17  mov.l @(0x05518C),r11         ; = 0xFFFF8BEC RAM
+055130: A007  bra 0x055142
+055132: F828  fmov.s @r2,fr8
+055134: D232  mov.l @(0x055200),r2          ; = 0x000D631C CAL
+055136: DB15  mov.l @(0x05518C),r11         ; = 0xFFFF8BEC RAM
+055138: A003  bra 0x055142
+05513A: F828  fmov.s @r2,fr8
+05513C: D231  mov.l @(0x055204),r2          ; = 0x000D6320 CAL
+05513E: F828  fmov.s @r2,fr8
+055140: DB12  mov.l @(0x05518C),r11         ; = 0xFFFF8BEC RAM
+055142: E0F8  mov #-8,r0
+055144: FB87  fmov.s fr8,@(r0,r11)
+055146: 6671  mov.w @r7,r6
+055148: 626D  extu.w r6,r2
+05514A: 425A  lds r2,fpul
+05514C: 6EDC  extu.b r13,r14
+05514E: 60E3  mov r14,r0
+055150: 8801  cmp/eq #1,r0
+055152: 8F06  bf/s 0x055162
+055154: F42D  float fpul,fr4
+055156: 2448  tst r4,r4
+055158: D42B  mov.l @(0x055208),r4          ; = 0x000AEF24 DESC
+05515A: 8B03  bf 0x055164
+05515C: D42B  mov.l @(0x05520C),r4          ; = 0x000AEF18 DESC
+05515E: A001  bra 0x055164
+055160: 0009  nop
+055162: D42B  mov.l @(0x055210),r4          ; = 0x000AEF30 DESC
+055164: D22B  mov.l @(0x055214),r2          ; = 0x000BE830 ROM
+055166: 420B  jsr @r2                       ; -> 0x0BE830
+055168: 0009  nop
+05516A: E0FC  mov #-4,r0
+05516C: FB07  fmov.s fr0,@(r0,r11)
+05516E: 84B1  mov.b @(1,r11),r0
+055170: 2008  tst r0,r0
+055172: 8B51  bf 0x055218
+055174: 60E3  mov r14,r0
+055176: 8801  cmp/eq #1,r0
+055178: 8B4E  bf 0x055218
+05517A: D408  mov.l @(0x05519C),r4          ; = 0xFFFF3464 RAM
+05517C: D206  mov.l @(0x055198),r2          ; = 0x000BDBCC ROM
+05517E: 420B  jsr @r2                       ; -> 0x0BDBCC
+055180: F48D  fldi0 fr4
+055182: A097  bra 0x0552B4
+055184: 0009  nop
+;   pool 0x055186: .word 0x0000
+;   pool 0x055188: .long 0x000D6328  CAL
+;   pool 0x05518A: .word 0x6328
+;   pool 0x05518C: .long 0xFFFF8BEC  RAM
+;   pool 0x05518E: .word 0x8BEC
+;   pool 0x055190: .long 0xFFFF3470  RAM
+;   pool 0x055192: .word 0x3470
+;   pool 0x055194: .long 0xFFFF345C  RAM
+;   pool 0x055196: .word 0x345C
+;   pool 0x055198: .long 0x000BDBCC  ROM
+;   pool 0x05519A: .word 0xDBCC
+;   pool 0x05519C: .long 0xFFFF3464  RAM
+;   pool 0x05519E: .word 0x3464
+;   pool 0x0551A0: .long 0x000BE9B0  ROM
+;   pool 0x0551A2: .word 0xE9B0
+;   pool 0x0551A4: .long 0xFFFF346C  RAM
+;   pool 0x0551A6: .word 0x346C
+;   pool 0x0551A8: .long 0x000BE9A0  ROM
+;   pool 0x0551AA: .word 0xE9A0
+;   pool 0x0551AC: .long 0x000BDCB6  ROM
+;   pool 0x0551AE: .word 0xDCB6
+;   pool 0x0551B0: .long 0x000BE990  ROM
+;   pool 0x0551B2: .word 0xE990
+;   pool 0x0551B4: .long 0x000BE980  ROM
+;   pool 0x0551B6: .word 0xE980
+;   pool 0x0551B8: .long 0xFFFF8E98  RAM
+;   pool 0x0551BA: .word 0x8E98
+;   pool 0x0551BC: .long 0xFFFF8BEC  RAM
+;   pool 0x0551BE: .word 0x8BEC
+;   pool 0x0551C0: .long 0x000D61C0  CAL
+;   pool 0x0551C2: .word 0x61C0
+;   pool 0x0551C4: .long 0x000D62F8  CAL
+;   pool 0x0551C6: .word 0x62F8
+;   pool 0x0551C8: .long 0x000D6300  CAL
+;   pool 0x0551CA: .word 0x6300
+;   pool 0x0551CC: .long 0x000D62FC  CAL
+;   pool 0x0551CE: .word 0x62FC
+;   pool 0x0551D0: .long 0x000D6304  CAL
+;   pool 0x0551D2: .word 0x6304
+;   pool 0x0551D4: .long 0x000BE56C  ROM
+;   pool 0x0551D6: .word 0xE56C
+;   pool 0x0551D8: .long 0x000D630C  CAL
+;   pool 0x0551DA: .word 0x630C
+;   pool 0x0551DC: .long 0x000D6308  CAL
+;   pool 0x0551DE: .word 0x6308
+;   pool 0x0551E0: .long 0xFFFF6354  RAM
+;   pool 0x0551E2: .word 0x6354
+;   pool 0x0551E4: .long 0xFFFF6350  RAM
+;   pool 0x0551E6: .word 0x6350
+;   pool 0x0551E8: .long 0xFFFF8998  RAM
+;   pool 0x0551EA: .word 0x8998
+;   pool 0x0551EC: .long 0xFFFF67EC  RAM
+;   pool 0x0551EE: .word 0x67EC
+;   pool 0x0551F0: .long 0x00022CF4  ROM
+;   pool 0x0551F2: .word 0x2CF4
+;   pool 0x0551F4: .long 0xFFFF65C0  RAM
+;   pool 0x0551F6: .word 0x65C0
+;   pool 0x0551F8: .long 0xFFFF5BE3  RAM
+;   pool 0x0551FA: .word 0x5BE3
+;   pool 0x0551FC: .long 0x000D6318  CAL
+;   pool 0x0551FE: .word 0x6318
+;   pool 0x055200: .long 0x000D631C  CAL
+;   pool 0x055202: .word 0x631C
+;   pool 0x055204: .long 0x000D6320  CAL
+;   pool 0x055206: .word 0x6320
+;   pool 0x055208: .long 0x000AEF24  DESC
+;   pool 0x05520A: .word 0xEF24
+;   pool 0x05520C: .long 0x000AEF18  DESC
+;   pool 0x05520E: .word 0xEF18
+;   pool 0x055210: .long 0x000AEF30  DESC
+;   pool 0x055212: .word 0xEF30
+;   pool 0x055214: .long 0x000BE830  ROM
+;   pool 0x055216: .word 0xE830
+055218: D250  mov.l @(0x05535C),r2          ; = 0x000D6310 CAL
+05521A: F828  fmov.s @r2,fr8
+05521C: F8E5  fcmp/gt fr14,fr8
+05521E: 8B01  bf 0x055224
+055220: 2EE8  tst r14,r14
+055222: 8B47  bf 0x0552B4
+055224: D24E  mov.l @(0x055360),r2          ; = 0x000D6314 CAL
+055226: F828  fmov.s @r2,fr8
+055228: F8F5  fcmp/gt fr15,fr8
+05522A: 8943  bt 0x0552B4
+05522C: D24D  mov.l @(0x055364),r2          ; = 0x000D65C8 CAL
+05522E: F828  fmov.s @r2,fr8
+055230: F8C5  fcmp/gt fr12,fr8
+055232: 8B3F  bf 0x0552B4
+055234: D24C  mov.l @(0x055368),r2          ; = 0x000D65CC CAL
+055236: F828  fmov.s @r2,fr8
+055238: F8C5  fcmp/gt fr12,fr8
+05523A: 893B  bt 0x0552B4
+05523C: D64B  mov.l @(0x05536C),r6          ; = 0xFFFF8A20 RAM
+05523E: 6060  mov.b @r6,r0
+055240: 8801  cmp/eq #1,r0
+055242: 8B37  bf 0x0552B4
+055244: D64A  mov.l @(0x055370),r6          ; = 0x000D61C2 CAL
+055246: 6261  mov.w @r6,r2
+055248: 652D  extu.w r2,r5
+05524A: 62CD  extu.w r12,r2
+05524C: 3253  cmp/ge r5,r2
+05524E: 8B31  bf 0x0552B4
+055250: D148  mov.l @(0x055374),r1          ; = 0x000BE554 ROM
+055252: 85B1  mov.w @(2,r11),r0
+055254: 640D  extu.w r0,r4
+055256: 410B  jsr @r1                       ; -> 0x0BE554
+055258: E501  mov #1,r5
+05525A: 81B1  mov.w r0,@(2,r11)
+05525C: 85B1  mov.w @(2,r11),r0
+05525E: D546  mov.l @(0x055378),r5          ; = 0x000D6248 CAL
+055260: 6251  mov.w @r5,r2
+055262: 3022  cmp/hs r2,r0
+055264: 8B28  bf 0x0552B8
+055266: E000  mov #0,r0
+055268: 81B1  mov.w r0,@(2,r11)
+05526A: D244  mov.l @(0x05537C),r2          ; = 0xFFFF8A14 RAM
+05526C: F828  fmov.s @r2,fr8
+05526E: E0EC  mov #-20,r0
+055270: F9B6  fmov.s @(r0,r11),fr9
+055272: F890  fadd fr9,fr8
+055274: E0F8  mov #-8,r0
+055276: F9B6  fmov.s @(r0,r11),fr9
+055278: F890  fadd fr9,fr8
+05527A: E0F4  mov #-12,r0
+05527C: FB87  fmov.s fr8,@(r0,r11)
+05527E: D740  mov.l @(0x055380),r7          ; = 0xFFFF346C RAM
+055280: E0F8  mov #-8,r0
+055282: F576  fmov.s @(r0,r7),fr5
+055284: D23F  mov.l @(0x055384),r2          ; = 0x000BEA40 ROM
+055286: E0FC  mov #-4,r0
+055288: F6B6  fmov.s @(r0,r11),fr6
+05528A: E0F4  mov #-12,r0
+05528C: F4B6  fmov.s @(r0,r11),fr4
+05528E: C73E  mova @(0x055388),r0           ; -> 0x055388: long 0x3B960000 f32 0.004577637
+055290: 420B  jsr @r2                       ; -> 0x0BEA40
+055292: F708  fmov.s @r0,fr7
+055294: D43D  mov.l @(0x05538C),r4          ; = 0xFFFF3464 RAM
+055296: D23E  mov.l @(0x055390),r2          ; = 0x000BDBCC ROM
+055298: 420B  jsr @r2                       ; -> 0x0BDBCC
+05529A: F40C  fmov fr0,fr4
+05529C: D738  mov.l @(0x055380),r7          ; = 0xFFFF346C RAM
+05529E: 6271  mov.w @r7,r2
+0552A0: D134  mov.l @(0x055374),r1          ; = 0x000BE554 ROM
+0552A2: E501  mov #1,r5
+0552A4: 410B  jsr @r1                       ; -> 0x0BE554
+0552A6: 642D  extu.w r2,r4
+0552A8: D23A  mov.l @(0x055394),r2          ; = 0x000BE9B0 ROM
+0552AA: 420B  jsr @r2                       ; -> 0x0BE9B0
+0552AC: 640D  extu.w r0,r4
+0552AE: D734  mov.l @(0x055380),r7          ; = 0xFFFF346C RAM
+0552B0: A002  bra 0x0552B8
+0552B2: 2702  mov.l r0,@r7
+0552B4: E000  mov #0,r0
+0552B6: 81B1  mov.w r0,@(2,r11)
+0552B8: 60D3  mov r13,r0
+0552BA: 80B1  mov.b r0,@(1,r11)
+0552BC: FFF9  fmov.s @r15+,fr15
+0552BE: FEF9  fmov.s @r15+,fr14
+0552C0: FCF9  fmov.s @r15+,fr12
+0552C2: 4F26  lds.l @r15+,pr
+0552C4: 6EF6  mov.l @r15+,r14
+0552C6: 6DF6  mov.l @r15+,r13
+0552C8: 6CF6  mov.l @r15+,r12
+0552CA: 000B  rts
+0552CC: 6BF6  mov.l @r15+,r11
+;   pool 0x05535C: .long 0x000D6310  CAL
+;   pool 0x055360: .long 0x000D6314  CAL
+;   pool 0x055364: .long 0x000D65C8  CAL
+;   pool 0x055368: .long 0x000D65CC  CAL
+;   pool 0x05536C: .long 0xFFFF8A20  RAM
+;   pool 0x055370: .long 0x000D61C2  CAL
+;   pool 0x055374: .long 0x000BE554  ROM
+;   pool 0x055378: .long 0x000D6248  CAL
+;   pool 0x05537C: .long 0xFFFF8A14  RAM
+;   pool 0x055380: .long 0xFFFF346C  RAM
+;   pool 0x055384: .long 0x000BEA40  ROM
+;   pool 0x05538C: .long 0xFFFF3464  RAM
+;   pool 0x055390: .long 0x000BDBCC  ROM
+;   pool 0x055394: .long 0x000BE9B0  ROM
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AEF18 1D float32 x6 data 0.002..0.1
+;   DESC 0x0AEF24 1D float32 x6 data 0.001..0.001
+;   DESC 0x0AEF30 1D float32 x6 data 0.001..0.1
+
+0x055062  key-off: whole average the first time, then 0.07 or 0.04
+; function 0x055062..0x0550EE  70 instructions  rom AE5L600L 20g rev 20.19c.bin
+055062: 2FE6  mov.l r14,@-r15
+055064: 4F22  sts.l pr,@-r15
+055066: FFEB  fmov.s fr14,@-r15
+055068: D653  mov.l @(0x0551B8),r6          ; = 0xFFFF8E98 RAM
+05506A: 6E60  mov.b @r6,r14
+05506C: D14D  mov.l @(0x0551A4),r1          ; = 0xFFFF346C RAM
+05506E: E0F0  mov #-16,r0
+055070: FE16  fmov.s @(r0,r1),fr14
+055072: E0F8  mov #-8,r0
+055074: F816  fmov.s @(r0,r1),fr8
+055076: 6611  mov.w @r1,r6
+055078: D750  mov.l @(0x0551BC),r7          ; = 0xFFFF8BEC RAM
+05507A: 6270  mov.b @r7,r2
+05507C: 2228  tst r2,r2
+05507E: 8B25  bf 0x0550CC
+055080: 2EE8  tst r14,r14
+055082: 8923  bt 0x0550CC
+055084: D24E  mov.l @(0x0551C0),r2          ; = 0x000D61C0 CAL
+055086: 6521  mov.w @r2,r5
+055088: 655D  extu.w r5,r5
+05508A: 626D  extu.w r6,r2
+05508C: 3257  cmp/gt r5,r2
+05508E: 8B1D  bf 0x0550CC
+055090: 8414  mov.b @(4,r1),r0
+055092: 2008  tst r0,r0
+055094: 8B06  bf 0x0550A4
+055096: FE8C  fmov fr8,fr14
+055098: D243  mov.l @(0x0551A8),r2          ; = 0x000BE9A0 ROM
+05509A: 420B  jsr @r2                       ; -> 0x0BE9A0
+05509C: E401  mov #1,r4
+05509E: D141  mov.l @(0x0551A4),r1          ; = 0xFFFF346C RAM
+0550A0: A00F  bra 0x0550C2
+0550A2: 8112  mov.w r0,@(4,r1)
+0550A4: D247  mov.l @(0x0551C4),r2          ; = 0x000D62F8 CAL
+0550A6: F928  fmov.s @r2,fr9
+0550A8: F985  fcmp/gt fr8,fr9
+0550AA: 8903  bt 0x0550B4
+0550AC: D246  mov.l @(0x0551C8),r2          ; = 0x000D6300 CAL
+0550AE: F828  fmov.s @r2,fr8
+0550B0: A007  bra 0x0550C2
+0550B2: FE80  fadd fr8,fr14
+0550B4: D245  mov.l @(0x0551CC),r2          ; = 0x000D62FC CAL
+0550B6: F928  fmov.s @r2,fr9
+0550B8: F895  fcmp/gt fr9,fr8
+0550BA: 8907  bt 0x0550CC
+0550BC: D244  mov.l @(0x0551D0),r2          ; = 0x000D6304 CAL
+0550BE: F828  fmov.s @r2,fr8
+0550C0: FE81  fsub fr8,fr14
+0550C2: D237  mov.l @(0x0551A0),r2          ; = 0x000BE9B0 ROM
+0550C4: 420B  jsr @r2                       ; -> 0x0BE9B0
+0550C6: E400  mov #0,r4
+0550C8: D136  mov.l @(0x0551A4),r1          ; = 0xFFFF346C RAM
+0550CA: 2102  mov.l r0,@r1
+0550CC: D241  mov.l @(0x0551D4),r2          ; = 0x000BE56C ROM
+0550CE: F4EC  fmov fr14,fr4
+0550D0: D641  mov.l @(0x0551D8),r6          ; = 0x000D630C CAL
+0550D2: F668  fmov.s @r6,fr6
+0550D4: D641  mov.l @(0x0551DC),r6          ; = 0x000D6308 CAL
+0550D6: 420B  jsr @r2                       ; -> 0x0BE56C
+0550D8: F568  fmov.s @r6,fr5
+0550DA: D42E  mov.l @(0x055194),r4          ; = 0xFFFF345C RAM
+0550DC: D22E  mov.l @(0x055198),r2          ; = 0x000BDBCC ROM
+0550DE: 420B  jsr @r2                       ; -> 0x0BDBCC
+0550E0: F40C  fmov fr0,fr4
+0550E2: D736  mov.l @(0x0551BC),r7          ; = 0xFFFF8BEC RAM
+0550E4: 27E0  mov.b r14,@r7
+0550E6: FEF9  fmov.s @r15+,fr14
+0550E8: 4F26  lds.l @r15+,pr
+0550EA: 000B  rts
+0550EC: 6EF6  mov.l @r15+,r14
+;   pool 0x055194: .long 0xFFFF345C  RAM
+;   pool 0x055198: .long 0x000BDBCC  ROM
+;   pool 0x0551A0: .long 0x000BE9B0  ROM
+;   pool 0x0551A4: .long 0xFFFF346C  RAM
+;   pool 0x0551A8: .long 0x000BE9A0  ROM
+;   pool 0x0551B8: .long 0xFFFF8E98  RAM
+;   pool 0x0551BC: .long 0xFFFF8BEC  RAM
+;   pool 0x0551C0: .long 0x000D61C0  CAL
+;   pool 0x0551C4: .long 0x000D62F8  CAL
+;   pool 0x0551C8: .long 0x000D6300  CAL
+;   pool 0x0551CC: .long 0x000D62FC  CAL
+;   pool 0x0551D0: .long 0x000D6304  CAL
+;   pool 0x0551D4: .long 0x000BE56C  ROM
+;   pool 0x0551D8: .long 0x000D630C  CAL
+;   pool 0x0551DC: .long 0x000D6308  CAL
+
+0x054FD6  clears all of it
+; function 0x054FD6..0x055000  21 instructions  rom AE5L600L 20g rev 20.19c.bin
+054FD6: 4F22  sts.l pr,@-r15
+054FD8: D46E  mov.l @(0x055194),r4          ; = 0xFFFF345C RAM
+054FDA: D26F  mov.l @(0x055198),r2          ; = 0x000BDBCC ROM
+054FDC: 420B  jsr @r2                       ; -> 0x0BDBCC
+054FDE: F48D  fldi0 fr4
+054FE0: D46E  mov.l @(0x05519C),r4          ; = 0xFFFF3464 RAM
+054FE2: D26D  mov.l @(0x055198),r2          ; = 0x000BDBCC ROM
+054FE4: 420B  jsr @r2                       ; -> 0x0BDBCC
+054FE6: F48D  fldi0 fr4
+054FE8: D26D  mov.l @(0x0551A0),r2          ; = 0x000BE9B0 ROM
+054FEA: 420B  jsr @r2                       ; -> 0x0BE9B0
+054FEC: E400  mov #0,r4
+054FEE: D56D  mov.l @(0x0551A4),r5          ; = 0xFFFF346C RAM
+054FF0: 2502  mov.l r0,@r5
+054FF2: D26D  mov.l @(0x0551A8),r2          ; = 0x000BE9A0 ROM
+054FF4: 420B  jsr @r2                       ; -> 0x0BE9A0
+054FF6: E400  mov #0,r4
+054FF8: D56A  mov.l @(0x0551A4),r5          ; = 0xFFFF346C RAM
+054FFA: 4F26  lds.l @r15+,pr
+054FFC: 000B  rts
+054FFE: 8152  mov.w r0,@(4,r5)
+;   pool 0x055194: .long 0xFFFF345C  RAM
+;   pool 0x055198: .long 0x000BDBCC  ROM
+;   pool 0x05519C: .long 0xFFFF3464  RAM
+;   pool 0x0551A0: .long 0x000BE9B0  ROM
+;   pool 0x0551A4: .long 0xFFFF346C  RAM
+;   pool 0x0551A8: .long 0x000BE9A0  ROM

@@ -9410,7 +9410,7 @@ Named 14 functions and 5 cells (cluster `purge_permission`). `[682C]` is not a f
 `disassembly/analysis/idle_load_air_trace.txt`; `scripts/trace/emu_idle_load_air.py` (10 checks PASS). Same in stock, 20.19c and 20.19e.
 
 * **Permit `[8A20]`:** speed within 1 km/h, accelerator released, coolant 70 C or more, loads steady for 1 s.
-* **Minimum idle air `[345C]`:** steps +0.07 or -0.04 at key-off, only after 202 s or more of warm steady idle (count `[346C]` over 100). The average
+* **Minimum idle air `[345C]`:** (the first time after a memory loss it takes the whole average at once, item 933) steps +0.07 or -0.04 at key-off, only after 202 s or more of warm steady idle (count `[346C]` over 100). The average
   it judges is kept `[3464]`.
 * **Load air `[8A50]`:** air conditioning 1.1 (inferred from its pressure switch), power steering 0.8, lights 0.17, blower 0.18, rear defogger 0.25,
   fans up to 0.3 (electric loads capped at 0.6). It is in the off-idle floor too, so these loads open the throttle slightly more at light pedal.
@@ -15958,7 +15958,7 @@ Trace: `disassembly/analysis/deep_idle_dips_trace.txt`. Checks: `scripts/trace/d
 * **Learned air:** five hot-weather logs with under 1.4 units dip in 44 % of returns, the other 49 in 5 %. First log on 20.19: 6 of 6.
 * **Same at equal speed of fall,** so not only the clutch foot. A fast fall adds to it.
 * **Not the maps:** 20.18a to 20.19 changed no idle table. In the cold little learned air does no harm (3 %).
-* **What to do after a flash:** let the warm engine stand at idle for about 4 minutes, then switch off; repeat on a few stops. That a flash clears the learned air is inferred.
+* **What to do after a flash:** let the warm engine stand at idle for about 4 minutes, then switch off. (**"Repeat on a few stops" stood here; not needed, item 933.**) That a flash clears the learned air is inferred.
 * **To settle:** f32 `0xFFFF345C` and `0xFFFF8A14` on the first and a later drive after a flash.
 
 ---
@@ -15985,3 +15985,17 @@ Trace: `disassembly/analysis/lean_step_without_cut_trace.txt`. Checks: `scripts/
 * **On the car:** 13 steps of over 42 s, 12 of them explained by a cut of 5 s or more; the longest 141 s. Lean spells without a cut are 31 of 2978 and not the reason.
 * **Worth a look:** the step only runs on while the rear sensor stays under 0.25 V, and it did so for about 2 minutes in three drives. In the emulator that sets code P013F. Read the codes once.
 * **Log:** `0xFFFF43FC`, byte `0xFFFFA4DD`, u16 `0xFFFF7824` over a long lift and 2 minutes after.
+
+---
+
+## 933. After a flash idle air is learned again in about 3.5 minutes of warm standing in total and one key-off: the first time takes the whole amount at once — **CAR LOGS; ANSWERS plan row 733; CORRECTS item 930 (advice, and learned air of the 20.19c logs); EXTENDS item 235; EMULATION; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/idle_air_learning_speed_trace.txt`. Checks: `scripts/trace/idle_air_learning_speed.py` (7, all PASS).
+
+* **Quick part:** 0.08 every 2 s while the idle feedback is over 0.1; about 25 s a unit.
+* **Slow part:** 202 s of settled idle at 80 °C or more, 60 s after the start. The count is kept over key-off, so several stops add up.
+* **First key-off after that:** the floor air `[345C]` takes the whole average at once (0 to 2.20 in the emulator). Only later ones step by +0.07 or −0.04. Item 930 had this wrong.
+* **Logs:** 0.24 units in the one log with under 100 s of such idle since its flash; 1.5 to 3.5 in 32 summer logs with 300 s or more. In the cold 0.0 to 0.9 is all that is needed.
+* **After a flash:** about 4 minutes of warm idle in all with steady loads, then one key-off.
+* **Log to prove it:** `0xFFFF345C`, u16 `0xFFFF346C`, byte `0xFFFF3470`.
+* **Script error found in item 930:** the learned air of its 20.19c logs was about a third too high; corrected, finding unchanged.
