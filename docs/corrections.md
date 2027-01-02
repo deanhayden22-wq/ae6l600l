@@ -15477,3 +15477,17 @@ Trace: `disassembly/analysis/drive_air_pump_cells_trace.txt`. Emulation: `script
 * **Never run:** the air pulse tests with one valve shut (`[A73B]` is always 0).
 
 No lever. No fuel, boost or timing table reads these cells.
+
+---
+
+## 815. 140 cells of the air valve, coolant, throttle sensor and cam tests have a meaning now; air pump state 3 is "both valves shut", not 4, and four old names were wrong — **ANSWERS plan row 615; CORRECTS names of items 360, 422; ADDS to items 228, 346, 352, 353, 363, 367; REPLACES names of item 447; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/air_valve_range_cells_trace.txt`. Emulation: `scripts/trace/emu_air_valve_range_cells.py` (54 checks, all PASS).
+
+* **Air pump valve states:** 1 both open, 2 valve 1 shut, **3 both shut**, 4 valve 2 shut. Item 360 had 3 and 4 swapped.
+* **Each air pump code** now has a cell for "measured", "good", the result and its limit. P0411 is set by a flow **over** its limit with a valve shut, P0410 by a pressure rise under 7 mmHg.
+* **Throttle sensor codes:** kept bytes `[30B0]` P2135, `[30B4]` P0123, `[30B6]` P0122, `[30B8]` P0223, `[30BA]` P0222 stay set over key-off.
+* **Thermostat test P0128:** bad flags `[A8CE]` `[A8D1]` `[A8D3]`, good flags `[A8CF]` `[A8D2]` `[A8D4]`; the real coolant must keep up with a model and reach about 86 C less a table value.
+* **Corrected names:** `[A698]` battery volts, `[A660]` a limit, `[A739]` = 1 good.
+
+No lever. No fuel, boost or timing table reads these cells. If a throttle fault came and went, the five kept bytes name the sensor.

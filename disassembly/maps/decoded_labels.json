@@ -49051,12 +49051,12 @@
   {
    "address": "0x089090",
    "kind": "function",
-   "name": "air_pump_valve_state",
-   "comment": "[A72A] = 0 pump off, 1 both valves open, 2 and 3 one open, 4 both shut. (item 360)",
-   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
-   "item": 360,
-   "cluster": "air_pump_tests",
-   "decoded_name": "air_pump_valve_state"
+   "name": "air_pump_valve_state_find",
+   "comment": "[A72A] = 0 pump off, 1 both valves open, 2 valve 1 shut, 3 both shut, 4 valve 2 shut. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_pump_valve_state_find"
   },
   {
    "address": "0x0890CC",
@@ -49202,10 +49202,10 @@
    "address": "0xFFFFA72A",
    "kind": "ram",
    "name": "air_pump_valve_state_now",
-   "comment": "byte: 0 pump off, 1 both valves open, 2 / 3 one open, 4 both shut. (item 360)",
-   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
-   "item": 360,
-   "cluster": "air_pump_tests",
+   "comment": "u8: 0 = pump off, 1 = both valves open, 2 = valve 1 shut, 3 = both shut, 4 = valve 2 shut. Older text had 3 and 4 swapped. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
    "decoded_name": "air_pump_valve_state_now"
   },
   {
@@ -64821,12 +64821,12 @@
   {
    "address": "0xFFFFA660",
    "kind": "ram",
-   "name": "air_swing_valve_2_result",
-   "comment": "f32 swing of valve 2 in the last judgement. (item 422)",
-   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
-   "item": 422,
-   "cluster": "check_and_code_cells",
-   "decoded_name": "air_swing_valve_2_result"
+   "name": "air_swing_valve_2_limit",
+   "comment": "f32: Lowest allowed value of [A65C]: three or four tables multiplied. The old name called it the swing. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_swing_valve_2_limit"
   },
   {
    "address": "0xFFFFA664",
@@ -64881,12 +64881,12 @@
   {
    "address": "0xFFFFA698",
    "kind": "ram",
-   "name": "air_step_1_rise",
-   "comment": "f32 mean pressure rise of step 1. (item 422)",
-   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
-   "item": 422,
-   "cluster": "check_and_code_cells",
-   "decoded_name": "air_step_1_rise"
+   "name": "air_valve_1_shut_volts",
+   "comment": "f32: Mean battery volts with valve 1 shut. The old name called it a pressure rise. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_valve_1_shut_volts"
   },
   {
    "address": "0xFFFFA69C",
@@ -65001,12 +65001,12 @@
   {
    "address": "0xFFFFA739",
    "kind": "ram",
-   "name": "air_pressure_rise_failed",
-   "comment": "u8 1 = pressure rise too small. (item 422)",
-   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
-   "item": 422,
-   "cluster": "check_and_code_cells",
-   "decoded_name": "air_pressure_rise_failed"
+   "name": "air_pressure_rise_good",
+   "comment": "u8: 1 = the pressure rise at pump start was 7 mmHg or more. The old name said the opposite. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_pressure_rise_good"
   },
   {
    "address": "0xFFFFA820",
@@ -111171,22 +111171,22 @@
   {
    "address": "0xFFFF3078",
    "kind": "ram",
-   "name": "setpair_3078_0_out_3078",
-   "comment": "u16: worked out in the writer. Written by 0x08C374, 0x08C3BC; read by 0x09FB7E, 0x0A08AE, 0x0A0ABA. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "setpair_3078_0_out_3078"
+   "name": "p2097_passed_as_stored",
+   "comment": "u8 pair: Kept: 1 = P2097 passed in the running state its fault was stored in. Written by 0x08C374, 0x08C3BC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p2097_passed_as_stored"
   },
   {
    "address": "0xFFFF307A",
    "kind": "ram",
-   "name": "setpair_307A_0_out_307A",
-   "comment": "u16: worked out in the writer. Written by 0x08C374, 0x08C3A8; read by 0x09FB7E, 0x0A08AE, 0x0A0ABA. Trace key_on_checks_trace.txt: \"CONTRACT   1 when one of [3060]..[307A] is damaged.\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "setpair_307A_0_out_307A"
+   "name": "p2096_passed_as_stored",
+   "comment": "u8 pair: Kept: the same for P2096. Written by 0x08C374, 0x08C3A8. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p2096_passed_as_stored"
   },
   {
    "address": "0xFFFF3088",
@@ -111251,292 +111251,292 @@
   {
    "address": "0xFFFF30B0",
    "kind": "ram",
-   "name": "setpair_30B0_0_out_30B0",
-   "comment": "u16: worked out in the writer. Written by 0x08EFC8, 0x08EFE2, 0x08F020 and 1 more; read by 0x06FC8A, 0x070768, 0x0707A8 and 2 more. Trace key_on_checks_trace.txt: \"CONTRACT   1 when [30B0] is damaged.\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "setpair_30B0_0_out_30B0"
+   "name": "p2135_kept",
+   "comment": "u8 pair: Kept over key-off: 1 = P2135, the two plate sensors disagree. Written by 0x08EFC8, 0x08EFE2, 0x08F020 and 1 more. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p2135_kept"
   },
   {
    "address": "0xFFFF30B4",
    "kind": "ram",
-   "name": "throttle_sensor_main_high_P0123_out_30B4",
-   "comment": "u16: worked out in the writer. Written by 0x08F2AC, 0x08F304, 0x08F328; read by 0x06FC8A, 0x070768, 0x0707A8 and 3 more. Trace tipin_enrichment_trace.txt: \"byte [30B0] == 1), [972D] = (byte [9744] == 1 or [30B0] == 1), [9743] = ([30B4] == 1 or [30B6]\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "throttle_sensor_main_high_P0123_out_30B4"
+   "name": "p0123_kept",
+   "comment": "u8 pair: Kept over key-off: 1 = P0123, main plate sensor too high. Written by 0x08F2AC, 0x08F304, 0x08F328. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0123_kept"
   },
   {
    "address": "0xFFFF30B6",
    "kind": "ram",
-   "name": "main_sensor_low_check_out_30B6",
-   "comment": "u16: worked out in the writer. Written by 0x08F2AC, 0x08F304, 0x08F41C; read by 0x06FC8A, 0x070768, 0x0707A8 and 3 more. Trace key_on_checks_trace.txt: \"CONTRACT   1 when [30B4] or [30B6] is damaged.\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "main_sensor_low_check_out_30B6"
+   "name": "p0122_kept",
+   "comment": "u8 pair: Kept over key-off: 1 = P0122, main plate sensor too low. Written by 0x08F2AC, 0x08F304, 0x08F41C. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0122_kept"
   },
   {
    "address": "0xFFFF30B8",
    "kind": "ram",
-   "name": "p0223_check_out_30B8",
-   "comment": "u16: worked out in the writer. Written by 0x08F534, 0x08F58C, 0x08F5B0; read by 0x06FC8A, 0x070768, 0x0707A8 and 3 more. Trace tipin_enrichment_trace.txt: \"== 1), [9744] = ([30B8] == 1 or [30BA] == 1) (0x06FC8A at 06FCB2..06FD04, bytes only; find_writers\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0223_check_out_30B8"
+   "name": "p0223_kept",
+   "comment": "u8 pair: Kept over key-off: 1 = P0223, second plate sensor too high. Written by 0x08F534, 0x08F58C, 0x08F5B0. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0223_kept"
   },
   {
    "address": "0xFFFF30BA",
    "kind": "ram",
-   "name": "p0222_check_out_30BA",
-   "comment": "u16: worked out in the writer. Written by 0x08F534, 0x08F58C, 0x08F6C2; read by 0x06FC8A, 0x070768, 0x0707A8 and 3 more. Trace key_on_checks_trace.txt: \"CONTRACT   1 when [30B8] or [30BA] is damaged.\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0222_check_out_30BA"
+   "name": "p0222_kept",
+   "comment": "u8 pair: Kept over key-off: 1 = P0222, second plate sensor too low. Written by 0x08F534, 0x08F58C, 0x08F6C2. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0222_kept"
   },
   {
    "address": "0xFFFF30DC",
    "kind": "ram",
-   "name": "kept_reset_and_cam_mon_blank_out_30DC",
-   "comment": "32 bit: worked out in the writer. Written by 0x090574; read by 0x0878E2. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_reset_and_cam_mon_blank_out_30DC"
+   "name": "cam_1_test_drives_done",
+   "comment": "u16 pair: Kept: drives with the cam 1 test finished (P0011). Written by 0x090574. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_1_test_drives_done"
   },
   {
    "address": "0xFFFF30E0",
    "kind": "ram",
-   "name": "kept_reset_and_cam_mon_blank_out_30E0",
-   "comment": "32 bit: worked out in the writer. Written by 0x090574; read by 0x0878E2. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_reset_and_cam_mon_blank_out_30E0"
+   "name": "cam_1_test_drives",
+   "comment": "u16 pair: Kept: drives that counted. Written by 0x090574. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_1_test_drives"
   },
   {
    "address": "0xFFFF30E8",
    "kind": "ram",
-   "name": "cam_track_mon_kept_to_twin_out_30E8",
-   "comment": "32 bit: worked out in the writer. Written by 0x090574, 0x0908B6, 0x091156; read by 0x09083C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_to_twin_out_30E8"
+   "name": "cam_1_follow_behind_copy",
+   "comment": "s16 pair: Copy of [30E4]. Written by 0x090574, 0x0908B6, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_1_follow_behind_copy"
   },
   {
    "address": "0xFFFF30F0",
    "kind": "ram",
-   "name": "cam_track_mon_kept_to_twin_out_30F0",
-   "comment": "32 bit: worked out in the writer. Written by 0x090574, 0x0908B6, 0x091156; read by 0x09083C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_to_twin_out_30F0"
+   "name": "cam_1_follow_ahead_copy",
+   "comment": "s16 pair: Copy of [30EC]. Written by 0x090574, 0x0908B6, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_1_follow_ahead_copy"
   },
   {
    "address": "0xFFFF30F4",
    "kind": "ram",
-   "name": "cam_track_mon_kept_from_twin_out_30F4",
-   "comment": "32 bit: worked out in the writer. Written by 0x090574, 0x09083C, 0x091156; read by 0x0908B6. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_from_twin_out_30F4"
+   "name": "cam_1_follow_behind_limit",
+   "comment": "s16 pair: Kept: limit of [30E4]; / 626 = 16.9 deg mean. Written by 0x090574, 0x09083C, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_1_follow_behind_limit"
   },
   {
    "address": "0xFFFF30F8",
    "kind": "ram",
-   "name": "cam_track_mon_kept_to_twin_out_30F8",
-   "comment": "32 bit: worked out in the writer. Written by 0x090574, 0x0908B6, 0x091156; read by 0x09083C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_to_twin_out_30F8"
+   "name": "cam_1_follow_behind_limit_copy",
+   "comment": "s16 pair: Copy of [30F4]. Written by 0x090574, 0x0908B6, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_1_follow_behind_limit_copy"
   },
   {
    "address": "0xFFFF30FC",
    "kind": "ram",
-   "name": "cam_track_mon_kept_from_twin_out_30FC",
-   "comment": "32 bit: worked out in the writer. Written by 0x090574, 0x09083C, 0x091156; read by 0x0908B6. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_from_twin_out_30FC"
+   "name": "cam_1_follow_ahead_limit",
+   "comment": "s16 pair: Kept: limit of [30EC]; / 626 = 16.9 deg mean. Written by 0x090574, 0x09083C, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_1_follow_ahead_limit"
   },
   {
    "address": "0xFFFF3100",
    "kind": "ram",
-   "name": "cam_track_mon_kept_to_twin_out_3100",
-   "comment": "32 bit: worked out in the writer. Written by 0x090574, 0x0908B6, 0x091156; read by 0x09083C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_to_twin_out_3100"
+   "name": "cam_1_follow_ahead_limit_copy",
+   "comment": "s16 pair: Copy of [30FC]. Written by 0x090574, 0x0908B6, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_1_follow_ahead_limit_copy"
   },
   {
    "address": "0xFFFF3104",
    "kind": "ram",
-   "name": "cam_track_mon_kept_from_twin_out_3104",
-   "comment": "u16: worked out in the writer. Written by 0x090574, 0x09083C, 0x091156; read by 0x0908B6. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_from_twin_out_3104"
+   "name": "cam_1_follow_behind_not_done",
+   "comment": "u8 pair: Kept: 0 = [30E4] is filled in, 1 = not done since the last clear. Written by 0x090574, 0x09083C, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_1_follow_behind_not_done"
   },
   {
    "address": "0xFFFF3106",
    "kind": "ram",
-   "name": "cam_track_mon_kept_to_twin_out_3106",
-   "comment": "u16: worked out in the writer. Written by 0x090574, 0x0908B6, 0x091156; read by 0x09083C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_to_twin_out_3106"
+   "name": "cam_1_follow_behind_not_done_copy",
+   "comment": "u8 pair: Copy of [3104]. Written by 0x090574, 0x0908B6, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_1_follow_behind_not_done_copy"
   },
   {
    "address": "0xFFFF3108",
    "kind": "ram",
-   "name": "cam_track_mon_kept_from_twin_out_3108",
-   "comment": "u16: worked out in the writer. Written by 0x090574, 0x09083C, 0x091156; read by 0x0908B6. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_from_twin_out_3108"
+   "name": "cam_1_follow_ahead_not_done",
+   "comment": "u8 pair: Kept: 0 = [30EC] is filled in, 1 = not done since the last clear. Written by 0x090574, 0x09083C, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_1_follow_ahead_not_done"
   },
   {
    "address": "0xFFFF310A",
    "kind": "ram",
-   "name": "cam_track_mon_kept_to_twin_out_310A",
-   "comment": "u16: worked out in the writer. Written by 0x090574, 0x0908B6, 0x091156; read by 0x09083C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_to_twin_out_310A"
+   "name": "cam_1_follow_ahead_not_done_copy",
+   "comment": "u8 pair: Copy of [3108]. Written by 0x090574, 0x0908B6, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_1_follow_ahead_not_done_copy"
   },
   {
    "address": "0xFFFF310C",
    "kind": "ram",
-   "name": "kept_reset_and_cam_mon_blank_out_310C",
-   "comment": "32 bit: worked out in the writer. Written by 0x090574; read by 0x0878E2. Trace monitor_inhibit_list_trace.txt: \"numerator   kept word [30DC] / [310C]: +1, once, on the first pass at which the record's bit in the\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_reset_and_cam_mon_blank_out_310C"
+   "name": "cam_2_test_drives_done",
+   "comment": "u16 pair: Kept: drives with the cam 2 test finished (P0021). Written by 0x090574. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_2_test_drives_done"
   },
   {
    "address": "0xFFFF3110",
    "kind": "ram",
-   "name": "kept_reset_and_cam_mon_blank_out_3110",
-   "comment": "32 bit: worked out in the writer. Written by 0x090574; read by 0x0878E2. Trace avcs_monitors_trace.txt: \"[A59C] == 0: longs [30DC] [30E0] [310C] [3110] := packed 0.  Then, for any [A59C], tail 0x091156.\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_reset_and_cam_mon_blank_out_3110"
+   "name": "cam_2_test_drives",
+   "comment": "u16 pair: Kept: drives that counted. Written by 0x090574. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_2_test_drives"
   },
   {
    "address": "0xFFFF3118",
    "kind": "ram",
-   "name": "cam_track_mon_kept_to_twin_out_3118",
-   "comment": "32 bit: worked out in the writer. Written by 0x090574, 0x0908B6, 0x091156; read by 0x09083C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_to_twin_out_3118"
+   "name": "cam_2_follow_behind_copy",
+   "comment": "s16 pair: Copy of [3114]. Written by 0x090574, 0x0908B6, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_2_follow_behind_copy"
   },
   {
    "address": "0xFFFF3120",
    "kind": "ram",
-   "name": "cam_track_mon_kept_to_twin_out_3120",
-   "comment": "32 bit: worked out in the writer. Written by 0x090574, 0x0908B6, 0x091156; read by 0x09083C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_to_twin_out_3120"
+   "name": "cam_2_follow_ahead_copy",
+   "comment": "s16 pair: Copy of [311C]. Written by 0x090574, 0x0908B6, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_2_follow_ahead_copy"
   },
   {
    "address": "0xFFFF3124",
    "kind": "ram",
-   "name": "cam_track_mon_kept_from_twin_out_3124",
-   "comment": "32 bit: worked out in the writer. Written by 0x090574, 0x09083C, 0x091156; read by 0x0908B6. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_from_twin_out_3124"
+   "name": "cam_2_follow_behind_limit",
+   "comment": "s16 pair: Kept: limit of [3114]; / 626 = 16.9 deg mean. Written by 0x090574, 0x09083C, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_2_follow_behind_limit"
   },
   {
    "address": "0xFFFF3128",
    "kind": "ram",
-   "name": "cam_track_mon_kept_to_twin_out_3128",
-   "comment": "32 bit: worked out in the writer. Written by 0x090574, 0x0908B6, 0x091156; read by 0x09083C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_to_twin_out_3128"
+   "name": "cam_2_follow_behind_limit_copy",
+   "comment": "s16 pair: Copy of [3124]. Written by 0x090574, 0x0908B6, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_2_follow_behind_limit_copy"
   },
   {
    "address": "0xFFFF312C",
    "kind": "ram",
-   "name": "cam_track_mon_kept_from_twin_out_312C",
-   "comment": "32 bit: worked out in the writer. Written by 0x090574, 0x09083C, 0x091156; read by 0x0908B6. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_from_twin_out_312C"
+   "name": "cam_2_follow_ahead_limit",
+   "comment": "s16 pair: Kept: limit of [311C]; / 626 = 16.9 deg mean. Written by 0x090574, 0x09083C, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_2_follow_ahead_limit"
   },
   {
    "address": "0xFFFF3130",
    "kind": "ram",
-   "name": "cam_track_mon_kept_to_twin_out_3130",
-   "comment": "32 bit: worked out in the writer. Written by 0x090574, 0x0908B6, 0x091156; read by 0x09083C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_to_twin_out_3130"
+   "name": "cam_2_follow_ahead_limit_copy",
+   "comment": "s16 pair: Copy of [312C]. Written by 0x090574, 0x0908B6, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_2_follow_ahead_limit_copy"
   },
   {
    "address": "0xFFFF3134",
    "kind": "ram",
-   "name": "cam_track_mon_kept_from_twin_out_3134",
-   "comment": "u16: worked out in the writer. Written by 0x090574, 0x09083C, 0x091156; read by 0x0908B6. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_from_twin_out_3134"
+   "name": "cam_2_follow_behind_not_done",
+   "comment": "u8 pair: Kept: 0 = [3114] is filled in, 1 = not done since the last clear. Written by 0x090574, 0x09083C, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_2_follow_behind_not_done"
   },
   {
    "address": "0xFFFF3136",
    "kind": "ram",
-   "name": "cam_track_mon_kept_to_twin_out_3136",
-   "comment": "u16: worked out in the writer. Written by 0x090574, 0x0908B6, 0x091156; read by 0x09083C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_to_twin_out_3136"
+   "name": "cam_2_follow_behind_not_done_copy",
+   "comment": "u8 pair: Copy of [3134]. Written by 0x090574, 0x0908B6, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_2_follow_behind_not_done_copy"
   },
   {
    "address": "0xFFFF3138",
    "kind": "ram",
-   "name": "cam_track_mon_kept_from_twin_out_3138",
-   "comment": "u16: worked out in the writer. Written by 0x090574, 0x09083C, 0x091156; read by 0x0908B6. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_from_twin_out_3138"
+   "name": "cam_2_follow_ahead_not_done",
+   "comment": "u8 pair: Kept: 0 = [311C] is filled in, 1 = not done since the last clear. Written by 0x090574, 0x09083C, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_2_follow_ahead_not_done"
   },
   {
    "address": "0xFFFF313A",
    "kind": "ram",
-   "name": "cam_track_mon_kept_to_twin_out_313A",
-   "comment": "u16: worked out in the writer. Written by 0x090574, 0x0908B6, 0x091156; read by 0x09083C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_kept_to_twin_out_313A"
+   "name": "cam_2_follow_ahead_not_done_copy",
+   "comment": "u8 pair: Copy of [3138]. Written by 0x090574, 0x0908B6, 0x091156. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_2_follow_ahead_not_done_copy"
   },
   {
    "address": "0xFFFF3484",
@@ -116521,22 +116521,22 @@
   {
    "address": "0xFFFFA640",
    "kind": "ram",
-   "name": "air_swing_valve_1_judge_out_A640",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08A028; read by 0x08A682. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_swing_valve_1_judge_out_A640"
+   "name": "air_swing_valve_1_last",
+   "comment": "f32: Swing of the line pressure when valve 2 shuts as well (state 2 to 3), last judgement. Written by 0x08A028. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_swing_valve_1_last"
   },
   {
    "address": "0xFFFFA644",
    "kind": "ram",
-   "name": "air_swing_valve_1_judge_out_A644",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08A028; read by 0x08A682. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_swing_valve_1_judge_out_A644"
+   "name": "air_swing_valve_1_limit",
+   "comment": "f32: Lowest allowed value of [A640]: three or four tables multiplied. Written by 0x08A028. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_swing_valve_1_limit"
   },
   {
    "address": "0xFFFFA648",
@@ -116561,12 +116561,12 @@
   {
    "address": "0xFFFFA65C",
    "kind": "ram",
-   "name": "air_swing_valve_2_judge_out_A65C",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08A27C; read by 0x08A4BC. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_swing_valve_2_judge_out_A65C"
+   "name": "air_swing_valve_2_last",
+   "comment": "f32: Swing of the line pressure when valve 1 opens again (state 3 to 4), last judgement. Written by 0x08A27C. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_swing_valve_2_last"
   },
   {
    "address": "0xFFFFA668",
@@ -116581,22 +116581,22 @@
   {
    "address": "0xFFFFA66C",
    "kind": "ram",
-   "name": "air_swing_valve_2_range_out_A66C",
-   "comment": "32 bit: worked out in the writer. Written by 0x08A44C; read by 0x08A27C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_swing_valve_2_range_out_A66C"
+   "name": "air_swing_valve_2_now",
+   "comment": "f32: Highest less lowest pressure of this measurement so far. Written by 0x08A44C. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_swing_valve_2_now"
   },
   {
    "address": "0xFFFFA674",
    "kind": "ram",
-   "name": "air_pulse_both_shut_judge_out_A674",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08A8AC; read by 0x08B00E. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pulse_both_shut_judge_out_A674"
+   "name": "air_pulse_both_shut_limit",
+   "comment": "f32: Limit of [A670] before the last table. Written by 0x08A8AC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_pulse_both_shut_limit"
   },
   {
    "address": "0xFFFFA678",
@@ -116641,12 +116641,12 @@
   {
    "address": "0xFFFFA694",
    "kind": "ram",
-   "name": "air_pressure_step_1_out_A694",
-   "comment": "32 bit: worked out in the writer. Written by 0x08AA8A; read by 0x08ADF6. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pressure_step_1_out_A694"
+   "name": "air_valve_1_shut_airflow",
+   "comment": "f32: Mean engine airflow with valve 1 shut, g/s. Written by 0x08AA8A. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_valve_1_shut_airflow"
   },
   {
    "address": "0xFFFFA6A0",
@@ -116661,22 +116661,22 @@
   {
    "address": "0xFFFFA6A4",
    "kind": "ram",
-   "name": "air_pressure_step_2_out_A6A4",
-   "comment": "32 bit: worked out in the writer. Written by 0x08ABC4; read by 0x08ADF6. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pressure_step_2_out_A6A4"
+   "name": "air_both_shut_pressure",
+   "comment": "f32: Mean line pressure with both valves shut, mmHg. Written by 0x08ABC4. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_both_shut_pressure"
   },
   {
    "address": "0xFFFFA6A8",
    "kind": "ram",
-   "name": "air_pressure_step_2_out_A6A8",
-   "comment": "32 bit: worked out in the writer. Written by 0x08ABC4; read by 0x08ADF6, 0x08B11E. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pressure_step_2_out_A6A8"
+   "name": "air_both_shut_volts",
+   "comment": "f32: Mean battery volts with both valves shut. Written by 0x08ABC4. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_both_shut_volts"
   },
   {
    "address": "0xFFFFA6B0",
@@ -116701,32 +116701,32 @@
   {
    "address": "0xFFFFA6B8",
    "kind": "ram",
-   "name": "air_pressure_step_3_out_A6B8",
-   "comment": "32 bit: worked out in the writer. Written by 0x08AD02; read by 0x08ADF6. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pressure_step_3_out_A6B8"
+   "name": "air_valve_2_shut_pressure",
+   "comment": "f32: Mean line pressure with valve 2 shut, mmHg. Written by 0x08AD02. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_valve_2_shut_pressure"
   },
   {
    "address": "0xFFFFA6BC",
    "kind": "ram",
-   "name": "air_pressure_step_3_out_A6BC",
-   "comment": "32 bit: worked out in the writer. Written by 0x08AD02; read by 0x08ADF6. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pressure_step_3_out_A6BC"
+   "name": "air_valve_2_shut_airflow",
+   "comment": "f32: Mean engine airflow with valve 2 shut, g/s. Written by 0x08AD02. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_valve_2_shut_airflow"
   },
   {
    "address": "0xFFFFA6C0",
    "kind": "ram",
-   "name": "air_pressure_step_3_out_A6C0",
-   "comment": "32 bit: worked out in the writer. Written by 0x08AD02; read by 0x08ADF6, 0x08B11E. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pressure_step_3_out_A6C0"
+   "name": "air_valve_2_shut_volts",
+   "comment": "f32: Mean battery volts with valve 2 shut. Written by 0x08AD02. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_valve_2_shut_volts"
   },
   {
    "address": "0xFFFFA6C4",
@@ -116751,62 +116751,62 @@
   {
    "address": "0xFFFFA6CC",
    "kind": "ram",
-   "name": "air_flow_estimate_out_A6CC",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08ADF6; read by 0x08B11E. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_flow_estimate_out_A6CC"
+   "name": "air_flow_valve_1_shut",
+   "comment": "f32: Air flow with valve 1 shut, from the line pressures and battery volts. Held at 4 or more. Written by 0x08ADF6. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_flow_valve_1_shut"
   },
   {
    "address": "0xFFFFA6D0",
    "kind": "ram",
-   "name": "air_flow_estimate_out_A6D0",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08ADF6; read by 0x08B11E. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_flow_estimate_out_A6D0"
+   "name": "air_flow_valve_2_shut",
+   "comment": "f32: Air flow with valve 2 shut, from the line pressures and battery volts. Held at 4 or more. Written by 0x08ADF6. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_flow_valve_2_shut"
   },
   {
    "address": "0xFFFFA6D4",
    "kind": "ram",
-   "name": "air_flow_estimate_out_A6D4",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08ADF6; read by 0x08B00E. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_flow_estimate_out_A6D4"
+   "name": "air_flow_valve_1_shut_plain",
+   "comment": "f32: The same without the battery volts. Used by the \"valve stays open\" codes. Written by 0x08ADF6. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_flow_valve_1_shut_plain"
   },
   {
    "address": "0xFFFFA6D8",
    "kind": "ram",
-   "name": "air_flow_estimate_out_A6D8",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08ADF6; read by 0x08B00E. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_flow_estimate_out_A6D8"
+   "name": "air_flow_valve_2_shut_plain",
+   "comment": "f32: The same without the battery volts. Used by the \"valve stays open\" codes. Written by 0x08ADF6. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_flow_valve_2_shut_plain"
   },
   {
    "address": "0xFFFFA6DC",
    "kind": "ram",
-   "name": "air_flow_estimate_out_A6DC",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08ADF6; read by 0x08B11E. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_flow_estimate_out_A6DC"
+   "name": "air_flow_valve_1_shut_limit",
+   "comment": "f32: Highest allowed value of [A6CC]. Over it sets P0411. Written by 0x08ADF6. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_flow_valve_1_shut_limit"
   },
   {
    "address": "0xFFFFA6E0",
    "kind": "ram",
-   "name": "air_flow_estimate_out_A6E0",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08ADF6; read by 0x08B11E. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_flow_estimate_out_A6E0"
+   "name": "air_flow_valve_2_shut_limit",
+   "comment": "f32: Highest allowed value of [A6D0]. Over it sets P0411. Written by 0x08ADF6. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_flow_valve_2_shut_limit"
   },
   {
    "address": "0xFFFFA6EC",
@@ -116831,42 +116831,42 @@
   {
    "address": "0xFFFFA6F4",
    "kind": "ram",
-   "name": "air_service_test_steps_out_A6F4",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08B5AA; read by 0x08B8BE. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_steps_out_A6F4"
+   "name": "air_service_step_2_rise",
+   "comment": "f32: Service step 2 (valve 2 shut): pressure rise, mmHg. Base of the limit of step 3. Written by 0x08B5AA. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_step_2_rise"
   },
   {
    "address": "0xFFFFA6FC",
    "kind": "ram",
-   "name": "air_service_test_steps_out_A6FC",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08B5AA; read by 0x08BA7C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_steps_out_A6FC"
+   "name": "air_service_step_1_need",
+   "comment": "f32: Lowest allowed rise of step 1, table 0x0AB638. Written by 0x08B5AA. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_step_1_need"
   },
   {
    "address": "0xFFFFA700",
    "kind": "ram",
-   "name": "air_service_test_steps_out_A700",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08B5AA; read by 0x08BA7C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_steps_out_A700"
+   "name": "air_service_step_2_result",
+   "comment": "f32: Pressure rise kept for test BB. Written by 0x08B5AA. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_step_2_result"
   },
   {
    "address": "0xFFFFA704",
    "kind": "ram",
-   "name": "air_service_test_steps_out_A704",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08B5AA; read by 0x08BA7C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_steps_out_A704"
+   "name": "air_service_step_2_need",
+   "comment": "f32: Lowest allowed rise of step 2: step 1 + 6 mmHg. Written by 0x08B5AA. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_step_2_need"
   },
   {
    "address": "0xFFFFA708",
@@ -116881,22 +116881,22 @@
   {
    "address": "0xFFFFA70C",
    "kind": "ram",
-   "name": "air_service_test_judge_out_A70C",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08B8BE; read by 0x08BA7C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_judge_out_A70C"
+   "name": "air_service_step_3_result",
+   "comment": "f32: Service step 3 (both shut): pressure rise, mmHg, kept for test BC. Written by 0x08B8BE. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_step_3_result"
   },
   {
    "address": "0xFFFFA710",
    "kind": "ram",
-   "name": "air_service_test_judge_out_A710",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x08B8BE; read by 0x08BA7C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_judge_out_A710"
+   "name": "air_service_step_3_need",
+   "comment": "f32: Lowest allowed rise of step 3: step 2 + 6 mmHg. Written by 0x08B8BE. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_step_3_need"
   },
   {
    "address": "0xFFFFA718",
@@ -116921,12 +116921,12 @@
   {
    "address": "0xFFFFA71E",
    "kind": "ram",
-   "name": "air_pulse_both_shut_sum_out_A71E",
-   "comment": "u16: worked out in the writer. Written by 0x08A9F2; read by 0x08A8AC. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pulse_both_shut_sum_out_A71E"
+   "name": "air_pulse_both_shut_passes",
+   "comment": "u16: Passes of this window; 208 make one. Written by 0x08A9F2. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_pulse_both_shut_passes"
   },
   {
    "address": "0xFFFFA720",
@@ -116961,12 +116961,12 @@
   {
    "address": "0xFFFFA728",
    "kind": "ram",
-   "name": "air_pump_on_shut_passes_out_A728",
-   "comment": "u16: the store was not reached in the runs. Written by 0x08B55C; read by 0x08B4CC. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pump_on_shut_passes_out_A728"
+   "name": "air_service_shut_passes",
+   "comment": "u16: Service test: passes with the pump on and both valves shut. Over 313 ends the test. Written by 0x08B55C. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_shut_passes"
   },
   {
    "address": "0xFFFFA72C",
@@ -117001,22 +117001,22 @@
   {
    "address": "0xFFFFA72F",
    "kind": "ram",
-   "name": "air_swing_valve_2_range_out_A72F",
-   "comment": "u8: worked out in the writer. Written by 0x08A44C; read by 0x08A27C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_swing_valve_2_range_out_A72F"
+   "name": "air_swing_valve_2_passes",
+   "comment": "u8: Passes of this measurement; 50 are needed. Written by 0x08A44C. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_swing_valve_2_passes"
   },
   {
    "address": "0xFFFFA730",
    "kind": "ram",
-   "name": "air_pulse_both_shut_sum_out_A730",
-   "comment": "u8: worked out in the writer. Written by 0x08A9F2; read by 0x08A8AC. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pulse_both_shut_sum_out_A730"
+   "name": "air_pulse_both_shut_windows",
+   "comment": "u8: Finished windows. Written by 0x08A9F2. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_pulse_both_shut_windows"
   },
   {
    "address": "0xFFFFA731",
@@ -117191,92 +117191,92 @@
   {
    "address": "0xFFFFA748",
    "kind": "ram",
-   "name": "air_swing_valve_1_judge_out_A748",
-   "comment": "u8: worked out in the writer. Written by 0x08A028; read by 0x08A20C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_swing_valve_1_judge_out_A748"
+   "name": "air_swing_valve_1_measuring",
+   "comment": "u8: 1 = the swing when valve 2 shuts as well (state 2 to 3) is measured now. Written by 0x08A028. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_swing_valve_1_measuring"
   },
   {
    "address": "0xFFFFA749",
    "kind": "ram",
-   "name": "air_swing_valve_1_judge_out_A749",
-   "comment": "u8: worked out in the writer. Written by 0x08A028, 0x08B2FC; read by 0x08A682. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_swing_valve_1_judge_out_A749"
+   "name": "air_swing_valve_1_good",
+   "comment": "u8: 1 = the swing reached its limit. Written by 0x08A028, 0x08B2FC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_swing_valve_1_good"
   },
   {
    "address": "0xFFFFA74A",
    "kind": "ram",
-   "name": "air_swing_valve_1_judge_out_A74A",
-   "comment": "u8: worked out in the writer. Written by 0x08A028, 0x08B2FC; read by 0x08A682. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_swing_valve_1_judge_out_A74A"
+   "name": "air_swing_valve_1_done",
+   "comment": "u8: 1 = measured in this drive. Written by 0x08A028, 0x08B2FC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_swing_valve_1_done"
   },
   {
    "address": "0xFFFFA74B",
    "kind": "ram",
-   "name": "air_swing_valve_2_judge_out_A74B",
-   "comment": "u8: worked out in the writer. Written by 0x08A27C; read by 0x08A44C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_swing_valve_2_judge_out_A74B"
+   "name": "air_swing_valve_2_measuring",
+   "comment": "u8: 1 = the swing when valve 1 opens again (state 3 to 4) is measured now. Written by 0x08A27C. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_swing_valve_2_measuring"
   },
   {
    "address": "0xFFFFA74C",
    "kind": "ram",
-   "name": "air_swing_valve_2_judge_out_A74C",
-   "comment": "u8: worked out in the writer. Written by 0x08A27C, 0x08B2FC; read by 0x08A4BC. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_swing_valve_2_judge_out_A74C"
+   "name": "air_swing_valve_2_good",
+   "comment": "u8: 1 = the swing reached its limit. Written by 0x08A27C, 0x08B2FC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_swing_valve_2_good"
   },
   {
    "address": "0xFFFFA74D",
    "kind": "ram",
-   "name": "air_swing_valve_2_judge_out_A74D",
-   "comment": "u8: worked out in the writer. Written by 0x08A27C, 0x08B2FC; read by 0x089948, 0x08A4BC. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_swing_valve_2_judge_out_A74D"
+   "name": "air_swing_valve_2_done",
+   "comment": "u8: 1 = measured in this drive. Written by 0x08A27C, 0x08B2FC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_swing_valve_2_done"
   },
   {
    "address": "0xFFFFA74E",
    "kind": "ram",
-   "name": "p2441_valve_1_shut_out_A74E",
-   "comment": "u8: worked out in the writer. Written by 0x08A4BC, 0x08B2FC; read by 0x08B2CC. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p2441_valve_1_shut_out_A74E"
+   "name": "p2441_measured",
+   "comment": "u8: 1 = one of the two P2441 measurements is done. Written by 0x08A4BC, 0x08B2FC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p2441_measured"
   },
   {
    "address": "0xFFFFA74F",
    "kind": "ram",
-   "name": "p2443_valve_2_shut_out_A74F",
-   "comment": "u8: worked out in the writer. Written by 0x08A682, 0x08B2FC; read by 0x08B2CC. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p2443_valve_2_shut_out_A74F"
+   "name": "p2443_measured",
+   "comment": "u8: 1 = one of the two P2443 measurements is done. Written by 0x08A682, 0x08B2FC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p2443_measured"
   },
   {
    "address": "0xFFFFA750",
    "kind": "ram",
-   "name": "air_pulse_both_shut_judge_out_A750",
-   "comment": "u8: worked out in the writer. Written by 0x08A8AC; read by 0x08A9F2. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pulse_both_shut_judge_out_A750"
+   "name": "air_pulse_both_shut_measuring",
+   "comment": "u8: 1 = pulses with both valves shut are measured now. Written by 0x08A8AC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_pulse_both_shut_measuring"
   },
   {
    "address": "0xFFFFA751",
@@ -117291,62 +117291,62 @@
   {
    "address": "0xFFFFA752",
    "kind": "ram",
-   "name": "air_pulse_both_shut_judge_out_A752",
-   "comment": "u8: worked out in the writer. Written by 0x08A8AC, 0x08B2FC; read by 0x089948, 0x08B00E. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pulse_both_shut_judge_out_A752"
+   "name": "air_pulse_both_shut_done",
+   "comment": "u8: 1 = measured in this drive. Written by 0x08A8AC, 0x08B2FC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_pulse_both_shut_done"
   },
   {
    "address": "0xFFFFA753",
    "kind": "ram",
-   "name": "air_pressure_step_1_out_A753",
-   "comment": "u8: worked out in the writer. Written by 0x08AA8A, 0x08B2FC; read by 0x089948. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pressure_step_1_out_A753"
+   "name": "air_valve_1_shut_means_done",
+   "comment": "u8: 1 = the means with valve 1 shut are made. Written by 0x08AA8A, 0x08B2FC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_valve_1_shut_means_done"
   },
   {
    "address": "0xFFFFA754",
    "kind": "ram",
-   "name": "air_pressure_step_2_out_A754",
-   "comment": "u8: worked out in the writer. Written by 0x08ABC4, 0x08B2FC; read by 0x089948. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pressure_step_2_out_A754"
+   "name": "air_both_shut_means_done",
+   "comment": "u8: 1 = the means with both valves shut are made. Written by 0x08ABC4, 0x08B2FC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_both_shut_means_done"
   },
   {
    "address": "0xFFFFA755",
    "kind": "ram",
-   "name": "air_pressure_step_3_out_A755",
-   "comment": "u8: worked out in the writer. Written by 0x08AD02, 0x08B2FC; read by 0x089948, 0x08ADF6. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pressure_step_3_out_A755"
+   "name": "air_valve_2_shut_means_done",
+   "comment": "u8: 1 = the means with valve 2 shut are made. Written by 0x08AD02, 0x08B2FC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_valve_2_shut_means_done"
   },
   {
    "address": "0xFFFFA756",
    "kind": "ram",
-   "name": "air_flow_estimate_out_A756",
-   "comment": "u8: worked out in the writer. Written by 0x08ADF6, 0x08B2FC; read by 0x08B00E, 0x08B11E. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_flow_estimate_out_A756"
+   "name": "air_flow_estimate_done",
+   "comment": "u8: 1 = the air flows are made in this drive. Written by 0x08ADF6, 0x08B2FC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_flow_estimate_done"
   },
   {
    "address": "0xFFFFA757",
    "kind": "ram",
-   "name": "p2440_p2442_valve_open_out_A757",
-   "comment": "u8: worked out in the writer. Written by 0x08B00E, 0x08B2FC; read by 0x08B2CC. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p2440_p2442_valve_open_out_A757"
+   "name": "p2440_p2442_measured",
+   "comment": "u8: 1 = the \"valve stays open\" codes can be judged. Written by 0x08B00E, 0x08B2FC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p2440_p2442_measured"
   },
   {
    "address": "0xFFFFA758",
@@ -117361,22 +117361,22 @@
   {
    "address": "0xFFFFA759",
    "kind": "ram",
-   "name": "p2440_p2442_valve_open_out_A759",
-   "comment": "u8: worked out in the writer. Written by 0x08B00E, 0x08B2FC; read by 0x08A4BC, 0x08A682. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p2440_p2442_valve_open_out_A759"
+   "name": "p2440_p2442_good",
+   "comment": "u8: 1 = neither valve stays open. Written by 0x08B00E, 0x08B2FC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p2440_p2442_good"
   },
   {
    "address": "0xFFFFA75A",
    "kind": "ram",
-   "name": "p0411_air_flow_out_A75A",
-   "comment": "u8: worked out in the writer. Written by 0x08B11E, 0x08B2FC; read by 0x08B2CC. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0411_air_flow_out_A75A"
+   "name": "p0411_measured",
+   "comment": "u8: 1 = P0411 can be judged. Written by 0x08B11E, 0x08B2FC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0411_measured"
   },
   {
    "address": "0xFFFFA75B",
@@ -117391,172 +117391,172 @@
   {
    "address": "0xFFFFA75C",
    "kind": "ram",
-   "name": "p0411_air_flow_out_A75C",
-   "comment": "u8: worked out in the writer. Written by 0x08B11E, 0x08B2FC; read by 0x08A4BC, 0x08A682. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0411_air_flow_out_A75C"
+   "name": "p0411_good",
+   "comment": "u8: 1 = both air flows are within their limits. Written by 0x08B11E, 0x08B2FC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0411_good"
   },
   {
    "address": "0xFFFFA75E",
    "kind": "ram",
-   "name": "air_pump_service_allowed_out_A75E",
-   "comment": "u8: worked out in the writer. Written by 0x08B400; read by 0x06D7CE, 0x06E0D4, 0x08B4CC. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pump_service_allowed_out_A75E"
+   "name": "air_service_allowed",
+   "comment": "u8: 1 = engine runs at 500 rpm or more for 41 passes with the ignition on. Written by 0x08B400. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_allowed"
   },
   {
    "address": "0xFFFFA75F",
    "kind": "ram",
-   "name": "air_pump_service_requests_out_A75F",
-   "comment": "u8: worked out in the writer. Written by 0x08B4CC; read by 0x059C3A. Trace special_exit_gate_trace.txt: \"D == 2 (0x0582AC):  [8E46] := 1 if [A75F] == 1; else 0 if rc; else unchanged\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pump_service_requests_out_A75F"
+   "name": "air_service_pump_request",
+   "comment": "u8: 1 = the service test asks for the air pump. Written by 0x08B4CC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_pump_request"
   },
   {
    "address": "0xFFFFA760",
    "kind": "ram",
-   "name": "air_pump_service_requests_out_A760",
-   "comment": "u8: worked out in the writer. Written by 0x08B4CC; read by 0x059F94, 0x05A498. Trace special_exit_gate_trace.txt: \"else [A760]==0 && [A761]==0 && r14 -> CLEAR;  else none\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pump_service_requests_out_A760"
+   "name": "air_service_valve_1_request",
+   "comment": "u8: 1 = the service test asks for valve 1 open. Written by 0x08B4CC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_valve_1_request"
   },
   {
    "address": "0xFFFFA761",
    "kind": "ram",
-   "name": "air_pump_service_requests_out_A761",
-   "comment": "u8: worked out in the writer. Written by 0x08B4CC; read by 0x059F94, 0x05A498. Trace special_exit_gate_trace.txt: \"else [A760]==0 && [A761]==0 && r14 -> CLEAR;  else none\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pump_service_requests_out_A761"
+   "name": "air_service_valve_2_request",
+   "comment": "u8: 1 = the service test asks for valve 2 open. Written by 0x08B4CC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_valve_2_request"
   },
   {
    "address": "0xFFFFA762",
    "kind": "ram",
-   "name": "air_service_test_steps_out_A762",
-   "comment": "u8: worked out in the writer. Written by 0x08B5AA, 0x08BD5A; read by 0x08BA7C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_steps_out_A762"
+   "name": "air_service_step_1_good",
+   "comment": "u8: 1 = step 1, both valves open, reached its limit. Written by 0x08B5AA, 0x08BD5A. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_step_1_good"
   },
   {
    "address": "0xFFFFA763",
    "kind": "ram",
-   "name": "air_service_test_steps_out_A763",
-   "comment": "u8: worked out in the writer. Written by 0x08B5AA, 0x08BD5A; read by 0x08BA7C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_steps_out_A763"
+   "name": "air_service_step_1_bad",
+   "comment": "u8: 1 = step 1, both valves open, stayed under its limit. Written by 0x08B5AA, 0x08BD5A. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_step_1_bad"
   },
   {
    "address": "0xFFFFA764",
    "kind": "ram",
-   "name": "air_service_test_steps_out_A764",
-   "comment": "u8: worked out in the writer. Written by 0x08B5AA, 0x08BD5A; read by 0x08B4CC, 0x08BA7C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_steps_out_A764"
+   "name": "air_service_step_1_judged",
+   "comment": "u8: 1 = step 1, both valves open, is judged. Written by 0x08B5AA, 0x08BD5A. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_step_1_judged"
   },
   {
    "address": "0xFFFFA765",
    "kind": "ram",
-   "name": "air_service_test_steps_out_A765",
-   "comment": "u8: worked out in the writer. Written by 0x08B5AA, 0x08BD5A; read by 0x08BA7C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_steps_out_A765"
+   "name": "air_service_step_2_good",
+   "comment": "u8: 1 = step 2, valve 2 shut, reached its limit. Written by 0x08B5AA, 0x08BD5A. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_step_2_good"
   },
   {
    "address": "0xFFFFA766",
    "kind": "ram",
-   "name": "air_service_test_steps_out_A766",
-   "comment": "u8: worked out in the writer. Written by 0x08B5AA, 0x08BD5A; read by 0x08BA7C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_steps_out_A766"
+   "name": "air_service_step_2_bad",
+   "comment": "u8: 1 = step 2, valve 2 shut, stayed under its limit. Written by 0x08B5AA, 0x08BD5A. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_step_2_bad"
   },
   {
    "address": "0xFFFFA767",
    "kind": "ram",
-   "name": "air_service_test_steps_out_A767",
-   "comment": "u8: worked out in the writer. Written by 0x08B5AA, 0x08BD5A; read by 0x08B4CC, 0x08BA7C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_steps_out_A767"
+   "name": "air_service_step_2_judged",
+   "comment": "u8: 1 = step 2, valve 2 shut, is judged. Written by 0x08B5AA, 0x08BD5A. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_step_2_judged"
   },
   {
    "address": "0xFFFFA768",
    "kind": "ram",
-   "name": "air_service_test_judge_out_A768",
-   "comment": "u8: worked out in the writer. Written by 0x08B8BE, 0x08BD5A; read by 0x08BA7C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_judge_out_A768"
+   "name": "air_service_shut_table_good",
+   "comment": "u8: 1 = both valves shut against table 0x0AB64C, reached its limit. Written by 0x08B8BE, 0x08BD5A. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_shut_table_good"
   },
   {
    "address": "0xFFFFA769",
    "kind": "ram",
-   "name": "air_service_test_judge_out_A769",
-   "comment": "u8: worked out in the writer. Written by 0x08B8BE, 0x08BD5A; read by 0x08BA7C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_judge_out_A769"
+   "name": "air_service_shut_table_bad",
+   "comment": "u8: 1 = both valves shut against table 0x0AB64C, stayed under its limit. Written by 0x08B8BE, 0x08BD5A. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_shut_table_bad"
   },
   {
    "address": "0xFFFFA76A",
    "kind": "ram",
-   "name": "air_service_test_judge_out_A76A",
-   "comment": "u8: worked out in the writer. Written by 0x08B8BE, 0x08BD5A; read by 0x08B4CC, 0x08BA7C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_judge_out_A76A"
+   "name": "air_service_shut_table_judged",
+   "comment": "u8: 1 = both valves shut against table 0x0AB64C, is judged. Written by 0x08B8BE, 0x08BD5A. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_shut_table_judged"
   },
   {
    "address": "0xFFFFA76B",
    "kind": "ram",
-   "name": "air_service_test_judge_out_A76B",
-   "comment": "u8: worked out in the writer. Written by 0x08B8BE, 0x08BD5A; read by 0x08BA7C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_judge_out_A76B"
+   "name": "air_service_step_3_good",
+   "comment": "u8: 1 = step 3, both valves shut against step 2, reached its limit. Written by 0x08B8BE, 0x08BD5A. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_step_3_good"
   },
   {
    "address": "0xFFFFA76C",
    "kind": "ram",
-   "name": "air_service_test_judge_out_A76C",
-   "comment": "u8: worked out in the writer. Written by 0x08B8BE, 0x08BD5A; read by 0x08BA7C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_judge_out_A76C"
+   "name": "air_service_step_3_bad",
+   "comment": "u8: 1 = step 3, both valves shut against step 2, stayed under its limit. Written by 0x08B8BE, 0x08BD5A. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_step_3_bad"
   },
   {
    "address": "0xFFFFA76D",
    "kind": "ram",
-   "name": "air_service_test_judge_out_A76D",
-   "comment": "u8: worked out in the writer. Written by 0x08B8BE, 0x08BD5A; read by 0x08B4CC, 0x08BA7C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_service_test_judge_out_A76D"
+   "name": "air_service_step_3_judged",
+   "comment": "u8: 1 = step 3, both valves shut against step 2, is judged. Written by 0x08B8BE, 0x08BD5A. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_service_step_3_judged"
   },
   {
    "address": "0xFFFFA770",
@@ -117751,42 +117751,42 @@
   {
    "address": "0xFFFFA7BA",
    "kind": "ram",
-   "name": "air_pump_state_times_out_A7BA",
-   "comment": "u16: worked out in the writer. Written by 0x08B366; read by 0x089948. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pump_state_times_out_A7BA"
+   "name": "air_valve_state_1_passes",
+   "comment": "u16: Passes on end with both valves open. Written by 0x08B366. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_valve_state_1_passes"
   },
   {
    "address": "0xFFFFA7BC",
    "kind": "ram",
-   "name": "air_pump_state_times_out_A7BC",
-   "comment": "u16: worked out in the writer. Written by 0x08B366; read by 0x089948. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pump_state_times_out_A7BC"
+   "name": "air_valve_state_2_passes",
+   "comment": "u16: Passes on end with valve 1 shut. Written by 0x08B366. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_valve_state_2_passes"
   },
   {
    "address": "0xFFFFA7BE",
    "kind": "ram",
-   "name": "air_pump_state_times_out_A7BE",
-   "comment": "u16: worked out in the writer. Written by 0x08B366; read by 0x089948, 0x08ABC4. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pump_state_times_out_A7BE"
+   "name": "air_valve_state_3_passes",
+   "comment": "u16: Passes on end with both valves shut. Written by 0x08B366. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_valve_state_3_passes"
   },
   {
    "address": "0xFFFFA7C0",
    "kind": "ram",
-   "name": "air_pump_state_times_out_A7C0",
-   "comment": "u16: worked out in the writer. Written by 0x08B366; read by 0x089948, 0x08AD02. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "air_pump_state_times_out_A7C0"
+   "name": "air_valve_state_4_passes",
+   "comment": "u16: Passes on end with valve 2 shut. Written by 0x08B366. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "air_valve_state_4_passes"
   },
   {
    "address": "0xFFFFA7C2",
@@ -118191,22 +118191,22 @@
   {
    "address": "0xFFFFA824",
    "kind": "ram",
-   "name": "kept_3060_code_values_clear_out_A824",
-   "comment": "u8: worked out in the writer. Written by 0x08C326; read by 0x0359A4. Trace rear_trim_codes_trace.txt: \"CONTRACT   [A824] = 1 when P2097 failed last drive or is stored.\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_3060_code_values_clear_out_A824"
+   "name": "p2097_failed_earlier",
+   "comment": "u8: 1 = P2097 failed in the last drive or is stored; the limits for a stored code are used. Written by 0x08C326. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p2097_failed_earlier"
   },
   {
    "address": "0xFFFFA825",
    "kind": "ram",
-   "name": "kept_3060_code_values_clear_out_A825",
-   "comment": "u8: worked out in the writer. Written by 0x08C326; read by 0x0359A4. Trace rear_trim_codes_trace.txt: \"CONTRACT   [A825] = 1 when P2096 failed last drive or is stored.\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "kept_3060_code_values_clear_out_A825"
+   "name": "p2096_failed_earlier",
+   "comment": "u8: The same for P2096. Written by 0x08C326. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p2096_failed_earlier"
   },
   {
    "address": "0xFFFFA826",
@@ -118381,32 +118381,32 @@
   {
    "address": "0xFFFFA83C",
    "kind": "ram",
-   "name": "set4_A83C_0_out_A83C",
-   "comment": "u8: worked out in the writer. Written by 0x08CD40, 0x08CD78, 0x08CEC2; read by 0x07C9F2. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "set4_A83C_0_out_A83C"
+   "name": "starter_relay_stuck_on",
+   "comment": "u8: 1 = relay line on with the starter output off. Its test does not run on this ROM. Written by 0x08CD40, 0x08CD78, 0x08CEC2. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "starter_relay_stuck_on"
   },
   {
    "address": "0xFFFFA83D",
    "kind": "ram",
-   "name": "set4_A83C_0_out_A83D",
-   "comment": "u8: worked out in the writer. Written by 0x08CD40, 0x08CD4E, 0x08CD78 and 1 more; read by 0x07C9F2. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "set4_A83C_0_out_A83D"
+   "name": "starter_relay_high_passed",
+   "comment": "u8: 1 = that test passed. Always 1 on this ROM. Written by 0x08CD40, 0x08CD4E, 0x08CD78 and 1 more. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "starter_relay_high_passed"
   },
   {
    "address": "0xFFFFA83E",
    "kind": "ram",
-   "name": "starter_relay_low_test_out_A83E",
-   "comment": "u8: worked out in the writer. Written by 0x08CD4E, 0x08CE14; read by 0x08CF62, 0x08CFBA. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "starter_relay_low_test_out_A83E"
+   "name": "starter_relay_crank_long",
+   "comment": "u8: 1 = cranking has lasted 13 passes. Test not run on this ROM. Written by 0x08CD4E, 0x08CE14. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "starter_relay_crank_long"
   },
   {
    "address": "0xFFFFA83F",
@@ -118421,22 +118421,22 @@
   {
    "address": "0xFFFFA840",
    "kind": "ram",
-   "name": "set4_A83C_0_out_A840",
-   "comment": "u8: worked out in the writer. Written by 0x08CD40, 0x08CD4E, 0x08CE14 and 1 more; read by 0x07C9E8, 0x07CA4C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "set4_A83C_0_out_A840"
+   "name": "starter_relay_low_failed",
+   "comment": "u8: 1 = a crank ended and the crank request was never seen. Test not run on this ROM. Written by 0x08CD40, 0x08CD4E, 0x08CE14 and 1 more. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "starter_relay_low_failed"
   },
   {
    "address": "0xFFFFA841",
    "kind": "ram",
-   "name": "set4_A83C_0_out_A841",
-   "comment": "u8: worked out in the writer. Written by 0x08CD40, 0x08CD4E, 0x08CE14 and 1 more; read by 0x07C9E8, 0x07CA4C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "set4_A83C_0_out_A841"
+   "name": "starter_relay_low_passed",
+   "comment": "u8: 1 = it was seen. Always 1 on this ROM. Written by 0x08CD40, 0x08CD4E, 0x08CE14 and 1 more. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "starter_relay_low_passed"
   },
   {
    "address": "0xFFFFA842",
@@ -118501,12 +118501,12 @@
   {
    "address": "0xFFFFA84D",
    "kind": "ram",
-   "name": "set2_A84C_0_out_A84D",
-   "comment": "u8: worked out in the writer. Written by 0x08D094, 0x08D09E, 0x08D18E; read by 0x07C9E8, 0x07CA4C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "set2_A84C_0_out_A84D"
+   "name": "p0616_passed",
+   "comment": "u8: 1 = the start signal was seen in a crank. Written by 0x08D094, 0x08D09E, 0x08D18E. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0616_passed"
   },
   {
    "address": "0xFFFFA84E",
@@ -118551,12 +118551,12 @@
   {
    "address": "0xFFFFA855",
    "kind": "ram",
-   "name": "set2_A854_0_out_A855",
-   "comment": "u8: worked out in the writer. Written by 0x08D1D4, 0x08D1DE, 0x08D2E0; read by 0x07C9F2. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "set2_A854_0_out_A855"
+   "name": "p0617_passed",
+   "comment": "u8: 1 = the start signal is off with the engine running. Written by 0x08D1D4, 0x08D1DE, 0x08D2E0. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0617_passed"
   },
   {
    "address": "0xFFFFA856",
@@ -118601,32 +118601,32 @@
   {
    "address": "0xFFFFA865",
    "kind": "ram",
-   "name": "p0111_allowed_out_A865",
-   "comment": "u8: worked out in the writer. Written by 0x08D5EE; read by 0x08D39C, 0x08D6BE. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0111_allowed_out_A865"
+   "name": "p0111_may_judge",
+   "comment": "u8: 1 = three such stops are counted; the intake air sensor may be judged. Written by 0x08D5EE. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0111_may_judge"
   },
   {
    "address": "0xFFFFA866",
    "kind": "ram",
-   "name": "p0111_warm_gate_out_A866",
-   "comment": "u8: the store was not reached in the runs. Written by 0x08D43A; read by 0x08D3D6, 0x08D498, 0x08D53E. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0111_warm_gate_out_A866"
+   "name": "p0111_warm",
+   "comment": "u8: 1 = coolant was 70 C or more with enough air since the start. Written by 0x08D43A. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0111_warm"
   },
   {
    "address": "0xFFFFA867",
    "kind": "ram",
-   "name": "p0111_drive_gate_out_A867",
-   "comment": "u8: worked out in the writer. Written by 0x08D498; read by 0x08D3D6. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0111_drive_gate_out_A867"
+   "name": "p0111_drove",
+   "comment": "u8: 1 = driven long enough since the last counted stop: 15 s at 40 km/h, 15 s in all at 15 g/s. Written by 0x08D498. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0111_drove"
   },
   {
    "address": "0xFFFFA868",
@@ -118801,12 +118801,12 @@
   {
    "address": "0xFFFFA8B0",
    "kind": "ram",
-   "name": "p0128_coolant_start_out_A8B0",
-   "comment": "32 bit: worked out in the writer. Written by 0x08E474, 0x08EA4C; read by 0x08EA56, 0x08EC3C. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [A8B0] := constant 0x0C545C.\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_coolant_start_out_A8B0"
+   "name": "p0128_coolant_wanted",
+   "comment": "f32: 86.1 C: the thermostat test passes at this less a table value. Written by 0x08E474, 0x08EA4C. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0128_coolant_wanted"
   },
   {
    "address": "0xFFFFA8B4",
@@ -118821,22 +118821,22 @@
   {
    "address": "0xFFFFA8B8",
    "kind": "ram",
-   "name": "p0128_difference_sums_out_A8B8",
-   "comment": "32 bit: worked out in the writer. Written by 0x08E408, 0x08E964; read by 0x08EA56. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_difference_sums_out_A8B8"
+   "name": "p0128_sum_since_start",
+   "comment": "f32: Modelled less real coolant, summed since the start. Written by 0x08E408, 0x08E964. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0128_sum_since_start"
   },
   {
    "address": "0xFFFFA8BC",
    "kind": "ram",
-   "name": "p0128_difference_sums_out_A8BC",
-   "comment": "32 bit: worked out in the writer. Written by 0x08E408, 0x08E964; read by 0x08EC3C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_difference_sums_out_A8BC"
+   "name": "p0128_sum_since_restart",
+   "comment": "f32: The same since the sum last restarted. Written by 0x08E408, 0x08E964. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0128_sum_since_restart"
   },
   {
    "address": "0xFFFFA8C0",
@@ -118851,12 +118851,12 @@
   {
    "address": "0xFFFFA8C4",
    "kind": "ram",
-   "name": "p0128_difference_sums_out_A8C4",
-   "comment": "32 bit: worked out in the writer. Written by 0x08E408, 0x08E964; read by 0x08EA56, 0x08EC3C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_difference_sums_out_A8C4"
+   "name": "p0128_sum_30s",
+   "comment": "f32: The same over the last 156 samples, 30 s. Written by 0x08E408, 0x08E964. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0128_sum_30s"
   },
   {
    "address": "0xFFFFA8CC",
@@ -118881,72 +118881,72 @@
   {
    "address": "0xFFFFA8CE",
    "kind": "ram",
-   "name": "p0128_verdict_early_out_A8CE",
-   "comment": "u8: worked out in the writer. Written by 0x08E408, 0x08EA56; read by 0x08E4F4, 0x08ED54. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_verdict_early_out_A8CE"
+   "name": "p0128_early_bad",
+   "comment": "u8: 1 = the real coolant lags the model early in the warm-up. Sets P0128. Written by 0x08E408, 0x08EA56. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0128_early_bad"
   },
   {
    "address": "0xFFFFA8CF",
    "kind": "ram",
-   "name": "p0128_verdict_early_out_A8CF",
-   "comment": "u8: worked out in the writer. Written by 0x08E408, 0x08EA56; read by 0x08E4F4, 0x08ED54. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_verdict_early_out_A8CF"
+   "name": "p0128_early_good",
+   "comment": "u8: 1 = it does not. Written by 0x08E408, 0x08EA56. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0128_early_good"
   },
   {
    "address": "0xFFFFA8D0",
    "kind": "ram",
-   "name": "p0128_allowed_out_A8D0",
-   "comment": "u8: worked out in the writer. Written by 0x08EB70; read by 0x08EC3C. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_allowed_out_A8D0"
+   "name": "p0128_may_judge",
+   "comment": "u8: 1 = start at -7 C or more, 30 km/h or more, no code in the way. Written by 0x08EB70. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0128_may_judge"
   },
   {
    "address": "0xFFFFA8D1",
    "kind": "ram",
-   "name": "p0128_verdict_warm_out_A8D1",
-   "comment": "u8: worked out in the writer. Written by 0x08E408, 0x08EC3C; read by 0x08E4F4, 0x08ED54. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_verdict_warm_out_A8D1"
+   "name": "p0128_first_bad",
+   "comment": "u8: 1 = at the first model temperature the coolant is too cold. Sets P0128. Written by 0x08E408, 0x08EC3C. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0128_first_bad"
   },
   {
    "address": "0xFFFFA8D2",
    "kind": "ram",
-   "name": "p0128_verdict_warm_out_A8D2",
-   "comment": "u8: worked out in the writer. Written by 0x08E408, 0x08EC3C; read by 0x08E4F4, 0x08ED54. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_verdict_warm_out_A8D2"
+   "name": "p0128_first_good",
+   "comment": "u8: 1 = at the first model temperature the coolant is warm enough. Written by 0x08E408, 0x08EC3C. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0128_first_good"
   },
   {
    "address": "0xFFFFA8D3",
    "kind": "ram",
-   "name": "p0128_verdict_warm_out_A8D3",
-   "comment": "u8: worked out in the writer. Written by 0x08E408, 0x08EC3C; read by 0x08E4F4, 0x08ED54. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_verdict_warm_out_A8D3"
+   "name": "p0128_second_bad",
+   "comment": "u8: 1 = at the second model temperature the coolant is too cold. Sets P0128. Written by 0x08E408, 0x08EC3C. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0128_second_bad"
   },
   {
    "address": "0xFFFFA8D4",
    "kind": "ram",
-   "name": "p0128_verdict_warm_out_A8D4",
-   "comment": "u8: worked out in the writer. Written by 0x08E408, 0x08EC3C; read by 0x08E4F4, 0x08ED54. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0128_verdict_warm_out_A8D4"
+   "name": "p0128_second_good",
+   "comment": "u8: 1 = at the second model temperature the coolant is warm enough. Written by 0x08E408, 0x08EC3C. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0128_second_good"
   },
   {
    "address": "0xFFFFA8D8",
@@ -119091,22 +119091,22 @@
   {
    "address": "0xFFFFAB77",
    "kind": "ram",
-   "name": "throttle_sensor_disagree_P2135_out_AB77",
-   "comment": "u8: worked out in the writer. Written by 0x08F020, 0x08F0E2; read by 0x06FC1E, 0x070006, 0x070768 and 1 more. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "throttle_sensor_disagree_P2135_out_AB77"
+   "name": "p2135_passed",
+   "comment": "u8: 1 = P2135 was good for 6 calls of 4 ms. Written by 0x08F020, 0x08F0E2. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p2135_passed"
   },
   {
    "address": "0xFFFFAB78",
    "kind": "ram",
-   "name": "p2135_run_out_AB78",
-   "comment": "u8: worked out in the writer. Written by 0x08F020, 0x08F0E2; read by 0x06FC8A. Trace throttle_fault_bytes_trace.txt: \"6 calls of 4 ms (24 ms)     [AB78] = 1: motor off, all cylinders cut from 3000 rpm.  No code.\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p2135_run_out_AB78"
+   "name": "p2135_bad_now",
+   "comment": "u8: 1 = P2135 is bad for 6 calls: the two plate sensors disagree. Written by 0x08F020, 0x08F0E2. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p2135_bad_now"
   },
   {
    "address": "0xFFFFAB79",
@@ -119171,42 +119171,42 @@
   {
    "address": "0xFFFFAB88",
    "kind": "ram",
-   "name": "throttle_sensor_main_high_P0123_out_AB88",
-   "comment": "u8: worked out in the writer. Written by 0x08F328; read by 0x06FC1E, 0x070006, 0x070768 and 1 more. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "throttle_sensor_main_high_P0123_out_AB88"
+   "name": "p0123_passed",
+   "comment": "u8: 1 = P0123 was good for 6 calls of 4 ms. Written by 0x08F328. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0123_passed"
   },
   {
    "address": "0xFFFFAB89",
    "kind": "ram",
-   "name": "main_sensor_low_check_out_AB89",
-   "comment": "u8: worked out in the writer. Written by 0x08F41C; read by 0x06FC1E, 0x070006, 0x070768 and 1 more. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "main_sensor_low_check_out_AB89"
+   "name": "p0122_passed",
+   "comment": "u8: 1 = P0122 was good for 6 calls of 4 ms. Written by 0x08F41C. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0122_passed"
   },
   {
    "address": "0xFFFFAB8A",
    "kind": "ram",
-   "name": "throttle_sensor_main_high_P0123_out_AB8A",
-   "comment": "u8: worked out in the writer. Written by 0x08F328; read by 0x06FC8A. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "throttle_sensor_main_high_P0123_out_AB8A"
+   "name": "p0123_bad_now",
+   "comment": "u8: 1 = P0123 is bad for 6 calls: main plate sensor too high. Written by 0x08F328. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0123_bad_now"
   },
   {
    "address": "0xFFFFAB8B",
    "kind": "ram",
-   "name": "main_sensor_low_check_out_AB8B",
-   "comment": "u8: worked out in the writer. Written by 0x08F41C; read by 0x06FC8A. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "main_sensor_low_check_out_AB8B"
+   "name": "p0122_bad_now",
+   "comment": "u8: 1 = P0122 is bad for 6 calls: main plate sensor too low. Written by 0x08F41C. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0122_bad_now"
   },
   {
    "address": "0xFFFFAB8C",
@@ -119271,42 +119271,42 @@
   {
    "address": "0xFFFFAB9C",
    "kind": "ram",
-   "name": "p0223_check_out_AB9C",
-   "comment": "u8: worked out in the writer. Written by 0x08F5B0; read by 0x06FC1E, 0x070006, 0x070768 and 1 more. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0223_check_out_AB9C"
+   "name": "p0223_passed",
+   "comment": "u8: 1 = P0223 was good for 6 calls of 4 ms. Written by 0x08F5B0. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0223_passed"
   },
   {
    "address": "0xFFFFAB9D",
    "kind": "ram",
-   "name": "p0222_check_out_AB9D",
-   "comment": "u8: worked out in the writer. Written by 0x08F6C2; read by 0x06FC1E, 0x070006, 0x070768 and 1 more. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0222_check_out_AB9D"
+   "name": "p0222_passed",
+   "comment": "u8: 1 = P0222 was good for 6 calls of 4 ms. Written by 0x08F6C2. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0222_passed"
   },
   {
    "address": "0xFFFFAB9E",
    "kind": "ram",
-   "name": "p0223_check_out_AB9E",
-   "comment": "u8: worked out in the writer. Written by 0x08F5B0; read by 0x06FC8A. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0223_check_out_AB9E"
+   "name": "p0223_bad_now",
+   "comment": "u8: 1 = P0223 is bad for 6 calls: second plate sensor too high. Written by 0x08F5B0. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0223_bad_now"
   },
   {
    "address": "0xFFFFAB9F",
    "kind": "ram",
-   "name": "p0222_check_out_AB9F",
-   "comment": "u8: worked out in the writer. Written by 0x08F6C2; read by 0x06FC8A. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0222_check_out_AB9F"
+   "name": "p0222_bad_now",
+   "comment": "u8: 1 = P0222 is bad for 6 calls: second plate sensor too low. Written by 0x08F6C2. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0222_bad_now"
   },
   {
    "address": "0xFFFFABA0",
@@ -119361,22 +119361,22 @@
   {
    "address": "0xFFFFABAA",
    "kind": "ram",
-   "name": "throttle_reading_pair_check_out_ABAA",
-   "comment": "u8: worked out in the writer. Written by 0x08F864; read by 0x06FC1E, 0x070006, 0x070768 and 1 more. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "throttle_reading_pair_check_out_ABAA"
+   "name": "p060b_passed",
+   "comment": "u8: 1 = P060B was good for 6 calls of 4 ms. Written by 0x08F864. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p060b_passed"
   },
   {
    "address": "0xFFFFABAB",
    "kind": "ram",
-   "name": "throttle_reading_pair_check_out_ABAB",
-   "comment": "u8: worked out in the writer. Written by 0x08F864; read by 0x06FC8A. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "throttle_reading_pair_check_out_ABAB"
+   "name": "p060b_bad_now",
+   "comment": "u8: 1 = P060B is bad for 6 calls: normal and magnified plate readings apart. Written by 0x08F864. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p060b_bad_now"
   },
   {
    "address": "0xFFFFABAC",
@@ -119441,12 +119441,12 @@
   {
    "address": "0xFFFFABC0",
    "kind": "ram",
-   "name": "p0125_allowed_out_ABC0",
-   "comment": "u8: worked out in the writer. Written by 0x08FAEC; read by 0x08FA3A, 0x08FB58. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0125_allowed_out_ABC0"
+   "name": "p0125_may_judge",
+   "comment": "u8: 1 = start coolant under 20 C, engine running, not judged yet in this drive. Written by 0x08FAEC. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0125_may_judge"
   },
   {
    "address": "0xFFFFABC8",
@@ -119461,32 +119461,32 @@
   {
    "address": "0xFFFFABCC",
    "kind": "ram",
-   "name": "p0116_keyon_average_out_ABCC",
-   "comment": "32 bit: worked out in the writer. Written by 0x08FDEE; read by 0x08FF28. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0116_keyon_average_out_ABCC"
+   "name": "p0116_coolant_mean",
+   "comment": "f32: Mean of 10 coolant readings after key-on. Written by 0x08FDEE. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0116_coolant_mean"
   },
   {
    "address": "0xFFFFABD0",
    "kind": "ram",
-   "name": "p0116_keyon_average_out_ABD0",
-   "comment": "u8: worked out in the writer. Written by 0x08FDEE; read by 0x08FEB6. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0116_keyon_average_out_ABD0"
+   "name": "p0116_means_ready",
+   "comment": "u8: 1 = both means are made. Written by 0x08FDEE. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0116_means_ready"
   },
   {
    "address": "0xFFFFABD1",
    "kind": "ram",
-   "name": "p0116_allowed_out_ABD1",
-   "comment": "u8: worked out in the writer. Written by 0x08FEB6; read by 0x08FF28. Trace coolant_cam_supply_checks_trace.txt: \"CONTRACT   [ABD1]: key-off coolant 57 C or more, engine off 6 h or more, key on under 60 s, mean ready.\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "p0116_allowed_out_ABD1"
+   "name": "p0116_may_judge",
+   "comment": "u8: 1 = engine off 6 h or more after a hot key-off, and the means are ready. Written by 0x08FEB6. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "p0116_may_judge"
   },
   {
    "address": "0xFFFFABD4",
@@ -119691,12 +119691,12 @@
   {
    "address": "0xFFFFAC00",
    "kind": "ram",
-   "name": "cam_track_mon_limits_out_AC00",
-   "comment": "u16: worked out in the writer. Written by 0x090E2A; read by 0x090BE0. Trace avcs_follow_monitor_trace.txt: \"CONTRACT   0x090E2A: byte [36F4] != 0xA5:  word [AC00] = 313;  [AC10] = 5300, [AC14] = -5300, [AC2C] = 5300, [AC30] = -5300\" (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_track_mon_limits_out_AC00"
+   "name": "cam_follow_window_passes",
+   "comment": "u16: Passes of one window of the cam following test: 313, in the service mode 469. Written by 0x090E2A. (item 815)",
+   "trace": "disassembly/analysis/air_valve_range_cells_trace.txt",
+   "item": 815,
+   "cluster": "air_valve_range_cells",
+   "decoded_name": "cam_follow_window_passes"
   },
   {
    "address": "0xFFFFAC02",
