@@ -21598,3 +21598,16 @@ Row 1810; adds to item 932. `disassembly/analysis/richer_step_end_trace.txt`, `s
 * **Needs a log:** f32 `0xFFFF43FC` and u16 `0xFFFF7824`, to see how often the rear sensor ends it.
 
 ---
+
+## 1741. The chips outside the processor get their settings again every 1 to 40 ms; the knock gain is set fresh for each cylinder (2027-01-02)
+
+Row 1813; completes item 1722. `disassembly/analysis/outside_chip_settings_trace.txt`, `scripts/trace/outside_chip_settings.py` (6 checks, all pass).
+
+* **Every 1 to 4 ms:** bus registers 1, 15 and 20, and two settings of each driver chip (idle loop `0x00E1B0`).
+* **Every 8 ms:** bus register 13 is read back and put right. Registers 3 to 12 come round in 40 ms.
+* **Knock gain** (registers 18 and 19): written for every knock window, so a wrong one lasts one cylinder.
+* **At key-on only:** the restart order to the second chip, and word F8 to both driver chips. F8 looks like a start order too (inferred).
+* **For the car:** an output or knock fault that stays is not a lost chip setting.
+* **Not checked:** what the bits mean inside the chips.
+
+---
