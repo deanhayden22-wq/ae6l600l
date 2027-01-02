@@ -1,0 +1,59 @@
+====================================================================================================================
+A SLOW FRONT OXYGEN SENSOR IN QUICK CHANGES
+====================================================================================================================
+Date           : 2027-01-02 (Batch 70 row 510, corrections item 705)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/slow_sensor_steps.py (15 runs of 100 s; engine model of item 480; a list, no pass/fail checks)
+Builds on      : items 239, 480, 701
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 510): does an old, slow sensor give swings or lean moments?
+
+SHORT ANSWER: twice as slow: hardly. Twice the delay with three times the lag: a little more time off target, and AFC begins to swing by 1 to 4 %. Four times the delay with six times the lag: closed loop swings by 45 to 50 % all the time.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Load and rpm go up and down between 2400 rpm / 0.4 and 3000 / 0.8 in 0.4 s, every 4 s. The airflow curve is right, 5 % or 10 % wrong at the higher flow. Exhaust delay and sensor lag are 1 to 4 and 1 to 6 times the normal ones.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    delay x, lag x, airflow curve at the higher flow | middle lambda, lowest, highest, % of time over 3 % off, AFC swing in the last steady 1.5 s
+    (1.0, 1.0, 1.0) | 0.988 0.856 1.179  18.7 %  0.5
+    (2.0, 1.0, 1.0) | 0.988 0.788 1.192  25.4 %  0.7
+    (1.0, 3.0, 1.0) | 0.988 0.831 1.181  20.7 %  0.5
+    (2.0, 3.0, 1.0) | 0.987 0.785 1.193  37.6 %  3.7
+    (4.0, 6.0, 1.0) | 0.992 0.743 1.260  77.5 %  47.3
+    (1.0, 1.0, 0.95) | 0.988 0.843 1.188  17.3 %  0.4
+    (2.0, 1.0, 0.95) | 0.988 0.814 1.207  23.1 %  0.6
+    (1.0, 3.0, 0.95) | 0.988 0.838 1.190  21.3 %  0.5
+    (2.0, 3.0, 0.95) | 0.987 0.810 1.206  33.7 %  2.3
+    (4.0, 6.0, 0.95) | 0.981 0.709 1.329  87.8 %  50.0
+    (1.0, 1.0, 0.9) | 0.988 0.821 1.197  18.2 %  0.1
+    (2.0, 1.0, 0.9) | 0.987 0.807 1.225  23.3 %  0.1
+    (1.0, 3.0, 0.9) | 0.988 0.813 1.200  23.0 %  0.1
+    (2.0, 3.0, 0.9) | 0.986 0.803 1.225  31.9 %  1.3
+    (4.0, 6.0, 0.9) | 1.007 0.799 1.337  90.4 %  45.5
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, right curve: time more than 3 % off target 19 % (normal), 25 % (delay x 2), 21 % (lag x 3), 38 % (both), 78 % (x 4 and x 6).
+- OBSERVED: AFC swing in the steady last 1.5 s: 0.5, 0.7, 0.5, 3.7 and 47 %.
+- OBSERVED: an airflow curve 5 or 10 % wrong adds little to that.
+- INFERRED: a log with AFC moving up and down by several % at steady cruise, a few times in ten seconds, points to a slow sensor or a leak before it, not to a table.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The large errors at each step (lambda 0.86 to 1.18) belong to this simple engine: it has no fuel on the walls and its air jumps with the plate. Only the comparison between the runs counts.
+- How slow the sensor on the car is was not measured here.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

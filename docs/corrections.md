@@ -16150,6 +16150,8 @@ Trace: `disassembly/analysis/full_load_minute_trace.txt`. Script: `scripts/trace
 
 ## 701. A front oxygen sensor that reads 2 to 3 % off puts 1 to 2 % into boost fuel; 1 % is never learned — **ANSWERS plan row 506; COMPLETES item 690; 2027-01-01; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
 
+> **A slow sensor:** item 705.
+
 Trace: `disassembly/analysis/front_sensor_error_trace.txt`. Script: `scripts/trace/other_fuel_and_sensor_error.py`.
 
 | Sensor reads | True lambda in cruise (0.986 before) | AFL | Mixture in boost (12.18 before) |
@@ -16208,3 +16210,20 @@ Trace: `disassembly/analysis/front_sensor_curve_trace.txt`. Script: `scripts/tra
 * **Logged AFR in cruise** stays at 14.50 in all cases: closed loop puts it there. Only the wideband shows the error.
 * **To make logged AFR agree with the wideband in boost** edit 11.15 to 13.18 only; that leaves fuel alone.
 * **Leave 14.19 to 15.21 alone.** The curve is stock.
+
+---
+
+## 705. A front oxygen sensor can be twice as slow without harm; much slower, and AFC swings at steady cruise — **ANSWERS plan row 510; COMPLETES item 701; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/slow_sensor_steps_trace.txt`. Script: `scripts/trace/slow_sensor_steps.py`.
+
+| Delay, lag | Time over 3 % off target | AFC swing at steady cruise |
+|---|---|---|
+| normal | 19 % | 0.5 % |
+| 2 ×, 1 × | 25 % | 0.7 % |
+| 1 ×, 3 × | 21 % | 0.5 % |
+| 2 ×, 3 × | 38 % | 3.7 % |
+| 4 ×, 6 × | 78 % | 47 % |
+
+* **Sign in a log:** AFC going up and down by several per cent at a steady pedal. No table cures that.
+* **Use the table to compare rows only.** The model engine makes each step worse than the real one.
