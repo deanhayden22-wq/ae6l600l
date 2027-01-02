@@ -1,0 +1,59 @@
+====================================================================================================================
+HOW STEADY IS THE WARM IDLE OVER THE YEAR?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 86 row 753, corrections item 953)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 506 pieces of 20 s standing warm with the pedal released (2.8 hours, 18 days from 17 May to 9 December). The spread of rpm in a piece shows hunting; the change from one log row to the next shows uneven firing.
+Builds on      : items 919, 930, 933
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 753): how far does the engine speed wander, how much air does the idle need, and did that change?
+
+STEADY, AND A LITTLE STEADIER IN WINTER THAN IN SUMMER.
+  1. SPREAD: 9 to 12 rpm on nearly every day, middle 10.2 up to mid July and 9.2 in November and December. Worst day 8-14 (19 rpm).
+  2. ROW TO ROW: 7.7 rpm before, 7.1 now. A cylinder that misses now and then would raise this first. A planted drop of 40 rpm once a second doubles it.
+  3. AIR NEEDED at 800 rpm: 4.3 g/s in spring, 3.8 in winter (-12 %), manifold pressure 5.1 and 4.9 psi. The airflow curve was edited in between, and the air conditioning runs more in summer, so only the pressure counts as a like for like figure: no leak shows (a leak would raise it).
+  4. DIPS of 75 rpm and more: 8 an hour before mid July, 20 in high summer, 1 since November. High summer is when the compressor switches most (item 930).
+
+OBSERVED: logs. INFERRED: the part of the compressor. NOT SEEN: idle on 12-31 after a full warm-up (too few pieces). Nothing to do.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/warm_idle_year.py)
+====================================================================================================================
+       day: pieces of 20 s, rpm, spread, row to row, MAP psi, airflow g/s, injector ms
+         5-17     12  806   10.2    7.4  4.79  4.02  2.17
+         5-23     36  803   10.7    8.4  5.08  4.27  2.30
+         5-30     18  804   14.0    8.4  5.37  4.57  2.30
+         6-3      18  804   10.2    7.7  4.93  4.19  2.30
+         6-5       7  805   10.1    7.7  5.08  4.29  2.30
+         7-12     15  806   10.0    6.9  6.67  5.87  2.82
+         7-17     15  803   11.9    7.2  5.95  5.25  2.56
+         7-18      8  802   10.3    8.1  4.79  3.69  2.05
+         7-19     17  804   10.1    7.0  4.79  3.75  2.05
+         7-26     60  804   11.1    7.2  6.60  5.77  2.82
+         7-29     21  802   11.2    8.5  5.22  4.02  2.30
+         8-2      82  803   10.2    7.5  5.15  4.01  2.30
+         8-4      10  803   11.8    8.1  5.08  4.02  2.30
+         8-14     30  804   19.0    7.5  5.66  4.64  2.43
+         11-20    15  802    9.1    7.2  4.79  3.74  2.05
+         11-24    15  803    9.0    7.1  4.79  3.62  2.05
+         11-28    30  802    9.4    7.6  4.93  3.79  2.05
+         12-9     86  803    9.6    6.5  4.93  3.79  2.30
+    W1 PASS 506 pieces, 2.8 h; spread of the days 9 to 19 rpm
+    W2 PASS spread May to mid July 10.2 rpm, November and December 9.2; row to row 7.7 and 7.1
+       rpm step: airflow g/s, MAP psi: before mid July / mid July to August / November on
+         700: - / - / -
+         750: - / - / -
+         800: 4.28 5.08 (111) / 4.02 5.22 (232) / 3.76 4.93 (146)
+         850: - / - / -
+    W3 PASS airflow at the same rpm, November on against before mid July: -12 %
+    W4 PASS pieces with a dip of 75 rpm or more, per hour: before mid July 8, mid July to August 20, November on 1
+    W5 PASS planted miss on 12-9: row to row 6.5 becomes 13.0
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

@@ -16201,3 +16201,15 @@ Trace: `disassembly/analysis/turbo_spool_trace.txt`. Checks: `scripts/trace/turb
 * **Engine speed decides:** 10 % more rpm makes it about 35 % shorter.
 * **Over the year:** +4 % (uncertainty 9) without a temperature term, +18 % with one. Only 8 rises in December, so this is not settled.
 * **To settle it:** three full-pedal pulls in 4th gear from 2500 rpm, repeated each season.
+
+---
+
+## 953. The warm idle is steady all year: 9 to 12 rpm spread on nearly every day, row to row 7.1 rpm in winter against 7.7 in spring; dips are fewest since November — **CAR LOGS; ANSWERS plan row 753; HEALTH CHECK, can be repeated; ADDS to items 919 and 930; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/warm_idle_year_trace.txt`. Checks: `scripts/trace/warm_idle_year.py` (5, all PASS).
+
+* **Spread of rpm:** 9 to 12 on nearly every day; 9.2 in winter, 10.2 in spring. Worst 8-14 with 19.
+* **No sign of a miss:** row to row 7.1 rpm, lower than in spring; a planted one doubles it.
+* **Manifold pressure at 800 rpm:** 5.1 psi in spring, 4.9 in winter. No leak shows.
+* **Dips of 75 rpm and more:** 8 an hour in spring, 20 in high summer, 1 since November.
+* **Nothing to do.**
