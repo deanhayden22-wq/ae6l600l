@@ -55,7 +55,7 @@ def main(a):
     for f in fs:
         miss = [c for c in NEED if c not in next(csv.reader(open(f, errors='replace')), [])]
         print(f'{f}: left out, channels missing: {", ".join(miss)}') if miss else ok.append(f)
-    if not ok: print('no log with the knock channels; use logs/logcfg.txt with its SWAP block in place'); return 2
+    if not ok: print('no log with the knock channels; use logs/logcfg.txt as it is, with its SWAP block in place'); return 2
     T, v = judge([rows(f) for f in ok]); [print(x) for x in T]; print('VERDICT:', v); return 0
 
 

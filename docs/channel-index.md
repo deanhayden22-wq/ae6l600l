@@ -104,7 +104,7 @@ have a one-byte id, against four bytes for a RAM float.
 `logs/logcfg_trace_channels.txt` has these ready to paste. Addresses come from the traces; **none has been confirmed on
 the car yet.** Each channel costs sample rate, so add only the group being worked on,
 and **keep the existing channels**: `explain_channel.py` needs them and `combine_logs.py` needs matching columns in a batch.
-What each one costs: item 610. `logs/logcfg.txt` is at 71 of 84 bytes, so a new channel goes in place of its SWAP block.
+What each one costs: item 610. `logs/logcfg.txt` is at 75 of 84 bytes (item 1277), so a new channel goes in place of its SWAP block.
 
 | Priority | Channel | Settles |
 |---|---|---|

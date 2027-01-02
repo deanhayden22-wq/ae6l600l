@@ -4,7 +4,7 @@ Row: address, type (f4 / u2 / u1), channel name, question it decides, what each 
 import os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 SIZE = {'f4': 4, 'u2': 2, 'u1': 1}
-LIMIT, BASE, SWAP = 84, 53, 18                      # bytes one request may ask for (item 386); logcfg.txt without its SWAP block, and that block (items 608, 610)
+LIMIT, BASE, SWAP = 84, 57, 18                      # bytes one request may ask for (item 386); logcfg.txt without its SWAP block, and that block (items 608, 610)
 G = [
  ('A', 'Full-throttle pull, 3rd and 4th gear', 'Two pulls to 6000 rpm. The most useful drive.', [
   (0x7E9C, 'f4', 'TimCyl4', 'How much more timing has cylinder 4?', 'expect up to 1.05 above logged timing', 441),
@@ -14,7 +14,6 @@ G = [
  ('B1', 'Normal mixed drive with lifts and shifts', 'Twenty minutes, warm engine.', [
   (0x77C8, 'f4', 'CL_tgt', 'What does closed loop aim at?', 'about 1.0 warm', 408),
   (0x805C, 'f4', 'TipPull', 'Is the short timing drop after a pedal press the stock pull?', 'equals the drop: yes', 224),
-  (0x6254, 'u1', 'TipGate', 'Is tip-in fuel free to act?', '0 with the throttle open: yes', 226),
   (0x7C3C, 'f4', 'TipAmt', 'How much fuel does a tip-in pulse add?', 'microseconds added per pulse; TipCount goes up with each and is 0 again 0.18 s after the last; expect about 5 on a stab', 495)]),
  ('B2', 'Normal mixed drive: load, engine speed and torque the maps use', 'Same drive, other channels.', [
   (0x63F8, 'f4', 'ECU_load', 'Which load do the tables really use?', 'expect up to 7 % above logged load', 114),
@@ -77,21 +76,18 @@ G = [
   (0x345C, 'f4', 'AirLearn', 'How much idle air has the ECU learned?', 'near 0 after a flash; engine speed dips on a clutch-in go with a low value', '910, 930, 933'),
   (0x346C, 'u2', 'AirLearnN', 'same', 'counts up while it learns', 933),
   (0x8A14, 'f4', 'AirLearnU', 'same', 'the part in use now', '910, 930'),
-  (0x8A50, 'f4', 'AirAC', 'What does the compressor add?', 'steps up with the compressor', 910),
-  (0x5BE3, 'u1', 'ACon', 'same', '1 = compressor asked for', '916, 938')]),
+  (0x8A50, 'f4', 'AirAC', 'What does the compressor add?', 'steps up with the compressor', 910)]),
  ('M', 'Cold drive-away, first 3 minutes', 'Overnight cold engine; once with the compressor off, once with defrost on.', [
   (0x7FBC, 'f4', 'ColdTim2', 'When does the cold-start retard end?', 'half a second after the pedal is pressed', '920, 926'),
   (0x63D4, 'f4', 'AirSum', 'same', 'grams of air since the start', 920),
-  (0x8000, 'f4', 'ColdTim3', 'Is the second retard hidden by the compressor?', '4.92 with the compressor off, 0 with it on', 938),
-  (0x5BE3, 'u1', 'ACon2', 'same', '1 = compressor asked for', 938)]),
+  (0x8000, 'f4', 'ColdTim3', 'Is the second retard hidden by the compressor?', '4.92 with the compressor off, 0 with it on', '926, 938')]),
  ('N', 'Town driving with shifts and lifts: sudden timing drops', 'Fifteen minutes, warm.', [
   (0x805C, 'f4', 'TipPull2', 'Which drops are the pull after a pedal press?', 'equals the drop: this one', 915),
-  (0x8028, 'f4', 'LiftPull', 'Which are the clutch-lift pull?', 'equals the drop: this one', 922),
-  (0x7EC8, 'f4', 'CoastTim', 'Which are the coasting timing?', 'equals logged timing: this one', 922),
-  (0x65D0, 'u1', 'Clutch', 'same', '1 = clutch pressed', '901, 922'),
-  (0x65C0, 'u1', 'Neutral', 'Is this byte the neutral switch?', '1 in neutral only: yes', '216, 901')]),
+  (0x8028, 'f4', 'LiftPull', 'Which are the clutch-lift pull?', 'equals the drop: this one', '462, 922'),
+  (0x7EC8, 'f4', 'CoastTim', 'Which are the coasting timing?', 'equals logged timing: this one', '226, 922')]),
 ]
 PLAIN = [
+ ('Any drive, `logcfg.txt` as it is', 'Is `0xFFFF65C0` the neutral switch, and is the air conditioning rule right? `python3 scripts/after_a_drive.py "logs/<folder>"` says it', '901, 1258, 1277'),
  ('One full-pedal pull with both wastegate duty tables at 0', 'What pressure does the wastegate spring hold? No map goes below it', 530),
  ('A full pull in air under 45 F', 'Does the smaller duty limit cost spool?', 511),
  ('A normal summer drive with the car as it is', 'Is the light load tilt the season or a change to the car?', 528),

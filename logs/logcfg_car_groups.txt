@@ -22,7 +22,7 @@ paramid = 0xFF8360
 isfloat = 1
 scalingrpn = x
 
-;---------------- B1. Normal mixed drive with lifts and shifts (13 bytes) ----------------
+;---------------- B1. Normal mixed drive with lifts and shifts (12 bytes) ----------------
 paramname = CL_tgt
 paramid = 0xFF77C8
 isfloat = 1
@@ -31,10 +31,6 @@ scalingrpn = x
 paramname = TipPull
 paramid = 0xFF805C
 isfloat = 1
-scalingrpn = x
-
-paramname = TipGate
-paramid = 0xFF6254
 scalingrpn = x
 
 paramname = TipAmt
@@ -285,7 +281,7 @@ paramid = 0xFF40D0
 isfloat = 1
 scalingrpn = x
 
-;---------------- L. Warm idle and a few stops, compressor on and off (15 bytes) ----------------
+;---------------- L. Warm idle and a few stops, compressor on and off (14 bytes) ----------------
 paramname = AirLearn
 paramid = 0xFF345C
 isfloat = 1
@@ -306,11 +302,7 @@ paramid = 0xFF8A50
 isfloat = 1
 scalingrpn = x
 
-paramname = ACon
-paramid = 0xFF5BE3
-scalingrpn = x
-
-;---------------- M. Cold drive-away, first 3 minutes (13 bytes) ----------------
+;---------------- M. Cold drive-away, first 3 minutes (12 bytes) ----------------
 paramname = ColdTim2
 paramid = 0xFF7FBC
 isfloat = 1
@@ -326,11 +318,7 @@ paramid = 0xFF8000
 isfloat = 1
 scalingrpn = x
 
-paramname = ACon2
-paramid = 0xFF5BE3
-scalingrpn = x
-
-;---------------- N. Town driving with shifts and lifts: sudden timing drops (14 bytes) ----------------
+;---------------- N. Town driving with shifts and lifts: sudden timing drops (12 bytes) ----------------
 paramname = TipPull2
 paramid = 0xFF805C
 isfloat = 1
@@ -344,12 +332,4 @@ scalingrpn = x
 paramname = CoastTim
 paramid = 0xFF7EC8
 isfloat = 1
-scalingrpn = x
-
-paramname = Clutch
-paramid = 0xFF65D0
-scalingrpn = x
-
-paramname = Neutral
-paramid = 0xFF65C0
 scalingrpn = x

@@ -2,7 +2,7 @@
 
 One list of every open question that needs a log or a parked read (items 106 to 954). Made by `scripts/trace/car_log_groups.py`; edit the list there.
 
-**Normal drives need nothing from this page.** `logs/logcfg.txt` asks for 71 of 84 bytes and covers a pull, the highway and knock at once (items 608, 610). The old group G (knock) is part of it now.
+**Normal drives need nothing from this page.** `logs/logcfg.txt` asks for 75 of 84 bytes and covers a pull, the highway and knock at once (items 608, 610). The old group G (knock) is part of it now.
 
 **For a special test:** take the SWAP block (18 bytes, marked) out of `logcfg.txt` and paste one group of `logs/logcfg_car_groups.txt` in its place. Every group is 18 bytes or less, so the log stays as fast. Put the block back afterwards. None of these channels has been tried on the car.
 
@@ -21,13 +21,12 @@ Two pulls to 6000 rpm. The most useful drive. 16 bytes.
 
 ## B1. Normal mixed drive with lifts and shifts
 
-Twenty minutes, warm engine. 13 bytes.
+Twenty minutes, warm engine. 12 bytes.
 
 | Address | Type | Channel | Question | What the answer means | Item |
 |---|---|---|---|---|---|
 | `0xFFFF77C8` | float | CL_tgt | What does closed loop aim at? | about 1.0 warm | 408 |
 | `0xFFFF805C` | float | TipPull | Is the short timing drop after a pedal press the stock pull? | equals the drop: yes | 224 |
-| `0xFFFF6254` | byte | TipGate | Is tip-in fuel free to act? | 0 with the throttle open: yes | 226 |
 | `0xFFFF7C3C` | float | TipAmt | How much fuel does a tip-in pulse add? | microseconds added per pulse; TipCount goes up with each and is 0 again 0.18 s after the last; expect about 5 on a stab | 495 |
 
 ## B2. Normal mixed drive: load, engine speed and torque the maps use
@@ -176,7 +175,7 @@ Warm engine, three times. 15 bytes.
 
 ## L. Warm idle and a few stops, compressor on and off
 
-Ten minutes, best on the first drives after a flash. 15 bytes.
+Ten minutes, best on the first drives after a flash. 14 bytes.
 
 | Address | Type | Channel | Question | What the answer means | Item |
 |---|---|---|---|---|---|
@@ -184,35 +183,32 @@ Ten minutes, best on the first drives after a flash. 15 bytes.
 | `0xFFFF346C` | 16 bit | AirLearnN | same | counts up while it learns | 933 |
 | `0xFFFF8A14` | float | AirLearnU | same | the part in use now | 910, 930 |
 | `0xFFFF8A50` | float | AirAC | What does the compressor add? | steps up with the compressor | 910 |
-| `0xFFFF5BE3` | byte | ACon | same | 1 = compressor asked for | 916, 938 |
 
 ## M. Cold drive-away, first 3 minutes
 
-Overnight cold engine; once with the compressor off, once with defrost on. 13 bytes.
+Overnight cold engine; once with the compressor off, once with defrost on. 12 bytes.
 
 | Address | Type | Channel | Question | What the answer means | Item |
 |---|---|---|---|---|---|
 | `0xFFFF7FBC` | float | ColdTim2 | When does the cold-start retard end? | half a second after the pedal is pressed | 920, 926 |
 | `0xFFFF63D4` | float | AirSum | same | grams of air since the start | 920 |
-| `0xFFFF8000` | float | ColdTim3 | Is the second retard hidden by the compressor? | 4.92 with the compressor off, 0 with it on | 938 |
-| `0xFFFF5BE3` | byte | ACon2 | same | 1 = compressor asked for | 938 |
+| `0xFFFF8000` | float | ColdTim3 | Is the second retard hidden by the compressor? | 4.92 with the compressor off, 0 with it on | 926, 938 |
 
 ## N. Town driving with shifts and lifts: sudden timing drops
 
-Fifteen minutes, warm. 14 bytes.
+Fifteen minutes, warm. 12 bytes.
 
 | Address | Type | Channel | Question | What the answer means | Item |
 |---|---|---|---|---|---|
 | `0xFFFF805C` | float | TipPull2 | Which drops are the pull after a pedal press? | equals the drop: this one | 915 |
-| `0xFFFF8028` | float | LiftPull | Which are the clutch-lift pull? | equals the drop: this one | 922 |
-| `0xFFFF7EC8` | float | CoastTim | Which are the coasting timing? | equals logged timing: this one | 922 |
-| `0xFFFF65D0` | byte | Clutch | same | 1 = clutch pressed | 901, 922 |
-| `0xFFFF65C0` | byte | Neutral | Is this byte the neutral switch? | 1 in neutral only: yes | 216, 901 |
+| `0xFFFF8028` | float | LiftPull | Which are the clutch-lift pull? | equals the drop: this one | 462, 922 |
+| `0xFFFF7EC8` | float | CoastTim | Which are the coasting timing? | equals logged timing: this one | 226, 922 |
 
 ## Drives that need no extra channel
 
 | Drive | Question | Item |
 |---|---|---|
+| Any drive, `logcfg.txt` as it is | Is `0xFFFF65C0` the neutral switch, and is the air conditioning rule right? `python3 scripts/after_a_drive.py "logs/<folder>"` says it | 901, 1258, 1277 |
 | One full-pedal pull with both wastegate duty tables at 0 | What pressure does the wastegate spring hold? No map goes below it | 530 |
 | A full pull in air under 45 F | Does the smaller duty limit cost spool? | 511 |
 | A normal summer drive with the car as it is | Is the light load tilt the season or a change to the car? | 528 |

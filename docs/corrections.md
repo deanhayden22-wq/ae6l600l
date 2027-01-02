@@ -17363,3 +17363,14 @@ Trace: `disassembly/analysis/after_a_drive_trace.txt`. Checks: `scripts/trace/af
 * **On top:** tune in the car, edits seen, knock by zone, car in order, warm idle against 20.19e.
 * **Checked** on three old days against the scripts run alone.
 * **Not yet:** a real log with the new channels of item 1277.
+
+---
+
+## 1277. Four switches now in every log at no cost in time: air conditioning, throttle closed, neutral, clutch (`logs/logcfg.txt`, 75 of 84 bytes) — **LOGGER FILE; EMULATION; ANSWERS plan rows 1277, 1278 and 1281; EXTENDS item 610; NOT YET TRIED ON THE CAR; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/four_free_channels_trace.txt`. Checks: `scripts/trace/emu_car_log_list.py` (4, all PASS; also logcfg_types.py (3), emu_log_request_limit.py (5)).
+
+* **Added:** `0xFFFF5BE3` ACon, `0xFFFF6254` ThrClosed, `0xFFFF65C0` Neutral, `0xFFFF65D0` Clutch.
+* **Same speed:** 69 to 75 bytes take 34.7 of the 40 ms (item 610).
+* **Copy the file** to the logging laptop after the merge.
+* **List check repaired:** three wrong item numbers in the list, and cells with several items are now read.
