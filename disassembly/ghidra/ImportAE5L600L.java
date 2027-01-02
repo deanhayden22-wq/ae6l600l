@@ -22317,18 +22317,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF25ACL, "misfire200_kept_coolant",
             "[TRACED] kept f32: coolant of the misfire code. (item 342) Trace: misfire_clearing_trace.txt "
             + "(corrections item 342).");
-        count += labelComment(0xFFFF25B4L, "misfire1000_snapshot_store_kept_25B4",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x075846, "
-            + "0x07B8C2; used by 0x07B8C2, 0x07BCC0. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF25BCL, "misfire1000_snapshot_store_kept_25BC",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x075846, "
-            + "0x07B8C2; used by 0x07B8C2, 0x07BCC0. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF25C4L, "misfire1000_snapshot_store_kept_25C4",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x075846, "
-            + "0x07B8C2; used by 0x07B8C2, 0x07BCC0. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
+        count += labelComment(0xFFFF25B4L, "misfire1000_code_rpm",
+            "[TRACED] f32: Kept: rpm of the last misfire when the 1000-turn misfire code came. 0 without the "
+            + "code. (item 841) Trace: misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF25BCL, "misfire1000_code_load",
+            "[TRACED] f32: Kept: load % at the same moment. 0 without the code. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF25C4L, "misfire1000_code_coolant",
+            "[TRACED] f32: Kept: coolant at the same moment. -40 without the code. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
         count += labelComment(0xFFFF25CCL, "misfire_cyl_corr_table",
             "[TRACED] Kept table: learned per-cylinder correction cells (u16 x 0.0152587890625 - 500), 312 "
             + "bytes per index [9FC6]; read by 0x0764EE. Not a tick counter. Trace: "
@@ -22373,47 +22370,40 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2BFCL, "misfire_test_injector_length",
             "[TRACED] Passes each injector stop lasts. (item 325) Trace: cylinder_test_output_trace.txt "
             + "(corrections item 325).");
-        count += labelComment(0xFFFF2BFEL, "misfire_test_coil_pattern_in_2BFE",
-            "[TRACED] u16: no store was found; used by 0x07BF3C. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF2BFEL, "misfire_test_cylinder_length",
+            "[TRACED] u16: Kept: firings the shop-tool misfire test stays with one cylinder. 65535 = it "
+            + "stays. Setting 0x0C48B8. (item 841) Trace: misfire_signal_kept_cells_trace.txt (corrections item "
+            + "841).");
         count += labelComment(0xFFFF2D38L, "misfire_kept_value_1",
             "[TRACED] f32 record of the misfire results; copy in [2D40]. Not a timer. (item 423) Trace: "
             + "kept_cells_named_trace.txt (corrections item 423).");
         count += labelComment(0xFFFF2D40L, "misfire_kept_value_1_copy",
             "[TRACED] f32 record, copy of [2D38]. (item 423) Trace: kept_cells_named_trace.txt (corrections "
             + "item 423).");
-        count += labelComment(0xFFFF2D48L, "misfire_kept_counters_restore_kept_2D48",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x074C7E, "
-            + "0x074E30, 0x07515E; used by 0x0752D4. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF2D50L, "misfire_kept_counters_save_kept_2D50",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x074C7E, "
-            + "0x074E30, 0x0752D4; used by 0x07515E. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF2D58L, "misfire_kept_counters_restore_kept_2D58",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x074C7E, "
-            + "0x074E30, 0x07515E; used by 0x0752D4. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF2D60L, "misfire_kept_counters_save_kept_2D60",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x074C7E, "
-            + "0x074E30, 0x0752D4; used by 0x07515E. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF2D68L, "misfire_kept_counters_restore_kept_2D68",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x074C7E, "
-            + "0x074E30, 0x07515E; used by 0x0752D4. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF2D70L, "misfire_kept_counters_save_kept_2D70",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x074C7E, "
-            + "0x074E30, 0x0752D4; used by 0x07515E. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF2D78L, "misfire_kept_counters_restore_kept_2D78",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x074C7E, "
-            + "0x074E30, 0x07515E; used by 0x0752D4. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF2D80L, "misfire_kept_counters_save_kept_2D80",
-            "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x074C7E, "
-            + "0x074E30, 0x0752D4; used by 0x07515E. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
+        count += labelComment(0xFFFF2D48L, "misfire_kept_value_2_unused",
+            "[TRACED] f32: Kept: place for a misfire result, always 0: only the clearing and the copying "
+            + "write it. (item 841) Trace: misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF2D50L, "misfire_kept_value_2_unused_copy",
+            "[TRACED] f32: Kept: copy of [2D48], always 0. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF2D58L, "misfire_kept_value_3_unused",
+            "[TRACED] f32: Kept: place for a misfire result, always 0: only the clearing and the copying "
+            + "write it. (item 841) Trace: misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF2D60L, "misfire_kept_value_3_unused_copy",
+            "[TRACED] f32: Kept: copy of [2D58], always 0. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF2D68L, "misfire_kept_value_4_unused",
+            "[TRACED] f32: Kept: place for a misfire result, always 0: only the clearing and the copying "
+            + "write it. (item 841) Trace: misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF2D70L, "misfire_kept_value_4_unused_copy",
+            "[TRACED] f32: Kept: copy of [2D68], always 0. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF2D78L, "misfire_kept_value_5_unused",
+            "[TRACED] f32: Kept: place for a misfire result, always 0: only the clearing and the copying "
+            + "write it. (item 841) Trace: misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF2D80L, "misfire_kept_value_5_unused_copy",
+            "[TRACED] f32: Kept: copy of [2D78], always 0. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
         count += labelComment(0xFFFF2D88L, "misfire_kept_counters",
             "[TRACED] u16 pair, first of the kept misfire counters. (item 423) Trace: "
             + "kept_cells_named_trace.txt (corrections item 423).");
@@ -25349,58 +25339,58 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF4330L, "crank_window_rpm_0",
             "[TRACED] Newest window speed, rpm; older ones at +4 .. +28. (item 335) Trace: "
             + "crank_window_trace.txt (corrections item 335).");
-        count += labelComment(0xFFFF4334L, "misfire_mon_chain_caller_ch0_in_4334",
-            "[UNVERIFIED] 32 bit: no store was found; used by 0x0758DE. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF4338L, "misfire_mon_chain_caller_ch0_in_4338",
-            "[UNVERIFIED] 32 bit: no store was found; used by 0x0758DE. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF433CL, "misfire_mon_chain_caller_ch0_in_433C",
-            "[UNVERIFIED] 32 bit: no store was found; used by 0x0758DE. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF4340L, "misfire_mon_chain_caller_ch0_in_4340",
-            "[UNVERIFIED] 32 bit: no store was found; used by 0x0758DE. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF4344L, "misfire_mon_chain_caller_ch0_in_4344",
-            "[UNVERIFIED] 32 bit: no store was found; used by 0x0758DE. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF4334L, "crank_window_rpm_0_1_back",
+            "[CITED] f32: Crank speed of the normal set, 1 window back. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF4338L, "crank_window_rpm_0_2_back",
+            "[UNVERIFIED] f32: Crank speed of the normal set, 2 windows back. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF433CL, "crank_window_rpm_0_3_back",
+            "[UNVERIFIED] f32: Crank speed of the normal set, 3 windows back. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF4340L, "crank_window_rpm_0_4_back",
+            "[UNVERIFIED] f32: Crank speed of the normal set, 4 windows back. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF4344L, "crank_window_rpm_0_5_back",
+            "[CITED] f32: Crank speed of the normal set, 5 windows back. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
         count += labelComment(0xFFFF4364L, "crank_windows_while_changing_0",
             "[UNVERIFIED] u16: Windows measured with the normal set while changing over at 8000 rpm. 10 are "
             + "needed. Written by 0x00BB6C. (item 831) Trace: crank_injector_network_driver_cells_trace.txt "
             + "(corrections item 831).");
-        count += labelComment(0xFFFF436CL, "crank_window_init_elem_436C",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x00BADC; used "
-            + "by 0x00BB6C, 0x0758DE. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF436DL, "crank_window_init_elem_436D",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x00BADC; used "
-            + "by 0x0758DE. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF436CL, "crank_window_last_0",
+            "[TRACED] u8: Which of the four windows of the normal set ended last, 0 to 3. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF436DL, "crank_window_state_at_end_0",
+            "[TRACED] u8: State [43B2] when the last window of the normal set ended. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
         count += labelComment(0xFFFF4370L, "crank_window_rpm_1",
             "[TRACED] The same for the set above 8000 rpm. (item 335) Trace: crank_window_trace.txt "
             + "(corrections item 335).");
-        count += labelComment(0xFFFF4374L, "misfire_mon_chain_caller_ch1_in_4374",
-            "[UNVERIFIED] 32 bit: no store was found; used by 0x075C4A. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF4378L, "misfire_mon_chain_caller_ch1_in_4378",
-            "[UNVERIFIED] 32 bit: no store was found; used by 0x075C4A. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF437CL, "misfire_mon_chain_caller_ch1_in_437C",
-            "[UNVERIFIED] 32 bit: no store was found; used by 0x075C4A. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF4380L, "misfire_mon_chain_caller_ch1_in_4380",
-            "[UNVERIFIED] 32 bit: no store was found; used by 0x075C4A. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF4384L, "misfire_mon_chain_caller_ch1_in_4384",
-            "[UNVERIFIED] 32 bit: no store was found; used by 0x075C4A. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF4374L, "crank_window_rpm_1_1_back",
+            "[UNVERIFIED] f32: Crank speed of the set above 8000 rpm, 1 window back. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF4378L, "crank_window_rpm_1_2_back",
+            "[UNVERIFIED] f32: Crank speed of the set above 8000 rpm, 2 windows back. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF437CL, "crank_window_rpm_1_3_back",
+            "[UNVERIFIED] f32: Crank speed of the set above 8000 rpm, 3 windows back. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF4380L, "crank_window_rpm_1_4_back",
+            "[UNVERIFIED] f32: Crank speed of the set above 8000 rpm, 4 windows back. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF4384L, "crank_window_rpm_1_5_back",
+            "[UNVERIFIED] f32: Crank speed of the set above 8000 rpm, 5 windows back. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
         count += labelComment(0xFFFF43A4L, "crank_windows_while_changing_1",
             "[UNVERIFIED] u16: The same with the set for above 8000 rpm. Written by 0x00BB6C. (item 831) Trace: "
             + "crank_injector_network_driver_cells_trace.txt (corrections item 831).");
-        count += labelComment(0xFFFF43ACL, "crank_window_init_elem_43AC",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x00BADC; used "
-            + "by 0x00BB6C, 0x075C4A. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF43ADL, "crank_window_init_elem_43AD",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x00BADC; used "
-            + "by 0x075C4A. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF43ACL, "crank_window_last_1",
+            "[TRACED] u8: Which of the four windows of the set above 8000 rpm ended last, 0 to 3. (item 841) "
+            + "Trace: misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF43ADL, "crank_window_state_at_end_1",
+            "[TRACED] u8: State [43B2] when the last window of the set above 8000 rpm ended. (item 841) "
+            + "Trace: misfire_signal_kept_cells_trace.txt (corrections item 841).");
         count += labelComment(0xFFFF43B0L, "crank_window_to_high",
             "[TRACED] 1 after a change to the high set. (item 335) Trace: crank_window_trace.txt (corrections "
             + "item 335).");
@@ -40956,14 +40946,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF98FCL, "misfire_sig_E_ch2",
             "[TRACED] f32: Signal E of set 2: the last D less this D, with the learned corrections. Written "
             + "by 0x076164. (item 813) Trace: misfire_cells_trace.txt (corrections item 813).");
-        count += labelComment(0xFFFF9900L, "misfire_signal_writer_elem_9900",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x0764EE; "
-            + "used by 0x078446, 0x0789C0. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF9904L, "misfire_signal_writer_elem_9904",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x0764EE; "
-            + "used by 0x078446, 0x0789C0. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
+        count += labelComment(0xFFFF9900L, "misfire_e_set1_before",
+            "[TRACED] f32: Misfire signal E of set 1 one firing ago. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF9904L, "misfire_e_set2_before",
+            "[TRACED] f32: Misfire signal E of set 2 one firing ago. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
         count += labelComment(0xFFFF9908L, "misfire_sig_D_in_use",
             "[TRACED] f32: Signal D in use: set 1 under 8000 rpm, set 2 above. Written by 0x0772BE. (item "
             + "840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
@@ -41012,12 +41000,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9960L, "misfire_s1_set2_before",
             "[UNVERIFIED] f32: Misfire signal S1 of set 2 one firing ago. Written by 0x076164. (item 840) Trace: "
             + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
-        count += labelComment(0xFFFF9964L, "misfire_signal_writer_elem_9964",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x0764EE; "
-            + "used by 0x078AC2. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF9968L, "misfire_signal_writer_elem_9968",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x0764EE; "
-            + "used by 0x078AC2. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF9964L, "misfire_s1_set1_2_before",
+            "[TRACED] f32: Misfire signal S1 of set 1 two firings ago. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF9968L, "misfire_s1_set2_2_before",
+            "[TRACED] f32: Misfire signal S1 of set 2 two firings ago. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
         count += labelComment(0xFFFF996CL, "misfire_sig_S2_ch1",
             "[TRACED] Float S2 = (x1 - x0) + (x4 - x5) or x1 - x0, channel 1 (0x0764EE). Trace: "
             + "misfire_signal_writer_trace.txt (corrections item 143).");
@@ -41036,12 +41024,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9980L, "misfire_s2_set2_before",
             "[TRACED] f32: Misfire signal S2 of set 2 one firing ago. Written by 0x076164. (item 840) Trace: "
             + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
-        count += labelComment(0xFFFF9984L, "misfire_signal_writer_elem_9984",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x0764EE; "
-            + "used by 0x078DEC. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF9988L, "misfire_signal_writer_elem_9988",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x0764EE; "
-            + "used by 0x078DEC. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF9984L, "misfire_s2_set1_2_before",
+            "[TRACED] f32: Misfire signal S2 of set 1 two firings ago. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF9988L, "misfire_s2_set2_2_before",
+            "[TRACED] f32: Misfire signal S2 of set 2 two firings ago. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
         count += labelComment(0xFFFF998CL, "misfire_sig_S2neg_ch1",
             "[TRACED] Float min(S2, 0), channel 1; shifted to [9990], [9994] (0x0764EE). Trace: "
             + "misfire_signal_writer_trace.txt (corrections item 143).");
@@ -41096,12 +41084,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF99C8L, "misfire_limit_upper_2_before",
             "[UNVERIFIED] f32: Upper limit [99C0] one firing ago. 4000 at the start. Written by 0x074A82, "
             + "0x076164. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
-        count += labelComment(0xFFFF99CCL, "misfire_mon_thresholds_load_elem_99CC",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; "
-            + "used by 0x078446. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF99D0L, "misfire_mon_thresholds_load_elem_99D0",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; "
-            + "used by 0x078446. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF99CCL, "misfire_limit_upper_1_2_before",
+            "[UNVERIFIED] f32: Upper limit of set 1 two firings ago. Test A uses it. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF99D0L, "misfire_limit_upper_2_2_before",
+            "[UNVERIFIED] f32: Upper limit of set 2 two firings ago. Test A uses it. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
         count += labelComment(0xFFFF99DCL, "misfire_limit_lower_1",
             "[UNVERIFIED] f32: Newest lower limit of misfire signal 1, after all corrections. Written by "
             + "0x074A82, 0x076164. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
@@ -41114,40 +41102,36 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF99E8L, "misfire_limit_lower_2_before",
             "[UNVERIFIED] f32: Lower limit [99E0] one firing ago. -4000 at the start. Written by 0x074A82, "
             + "0x076164. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
-        count += labelComment(0xFFFF99ECL, "misfire_mon_thresholds_load_elem_99EC",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; "
-            + "used by 0x078446. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF99F0L, "misfire_mon_thresholds_load_elem_99F0",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; "
-            + "used by 0x078446. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF99ECL, "misfire_limit_lower_1_2_before",
+            "[UNVERIFIED] f32: Lower limit of set 1 two firings ago. Test A uses it. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF99F0L, "misfire_limit_lower_2_2_before",
+            "[TRACED] f32: Lower limit of set 2 two firings ago. Test A uses it. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
         count += labelComment(0xFFFF99FCL, "misfire_limit_second_1",
             "[UNVERIFIED] f32: Newest second limit of misfire signal 1, after all corrections. Written by "
             + "0x074A82, 0x076164. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
         count += labelComment(0xFFFF9A00L, "misfire_limit_second_2",
             "[UNVERIFIED] f32: Newest second limit of misfire signal 2, after all corrections. Written by "
             + "0x074A82, 0x076164. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF9A04L, "misfire_mon_thresholds_load_elem_9A04",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; "
-            + "used by 0x0782B4, 0x078692, 0x07A7E8. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
-        count += labelComment(0xFFFF9A08L, "misfire_mon_thresholds_load_elem_9A08",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; "
-            + "used by 0x0782B4, 0x078692, 0x07A7E8. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
+        count += labelComment(0xFFFF9A04L, "misfire_limit_second_1_before",
+            "[UNVERIFIED] f32: Limit of signal S1 of set 1 one firing ago. Tests B and C use it. (item 841) "
+            + "Trace: misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF9A08L, "misfire_limit_second_2_before",
+            "[TRACED] f32: Limit of signal S1 of set 2 one firing ago. Tests B and C use it. (item 841) "
+            + "Trace: misfire_signal_kept_cells_trace.txt (corrections item 841).");
         count += labelComment(0xFFFF9A14L, "misfire_limit_third_1",
             "[UNVERIFIED] f32: Newest third limit of misfire signal 1, after all corrections. Written by "
             + "0x074A82, 0x076164. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
         count += labelComment(0xFFFF9A18L, "misfire_limit_third_2",
             "[UNVERIFIED] f32: Newest third limit of misfire signal 2, after all corrections. Written by "
             + "0x074A82, 0x076164. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF9A1CL, "misfire_mon_thresholds_load_elem_9A1C",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; "
-            + "used by 0x078800, 0x07A7E8. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
-        count += labelComment(0xFFFF9A20L, "misfire_mon_thresholds_load_elem_9A20",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; "
-            + "used by 0x078800, 0x07A7E8. (item 448) Trace: cells_without_store_trace.txt (corrections item "
-            + "448).");
+        count += labelComment(0xFFFF9A1CL, "misfire_limit_third_1_before",
+            "[TRACED] f32: Limit of signal S2 of set 1 one firing ago. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
+        count += labelComment(0xFFFF9A20L, "misfire_limit_third_2_before",
+            "[TRACED] f32: Limit of signal S2 of set 2 one firing ago. (item 841) Trace: "
+            + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
         count += labelComment(0xFFFF9A24L, "misfire_limit_second_s2",
             "[UNVERIFIED] f32: Limit of the second S2 test by load, rpm and coolant. Own map in a start. Written "
             + "by 0x074A82, 0x076164, 0x077BC4. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt "

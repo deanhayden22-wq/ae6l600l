@@ -1445,6 +1445,9 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF2590L, "catalyst_drive_counts_out_2590");
         n += drop(0xFFFF2594L, "catalyst_drive_counts_out_2594");
         n += drop(0xFFFF2598L, "catalyst_test_service_work_2598");
+        n += drop(0xFFFF25B4L, "misfire1000_snapshot_store_kept_25B4");
+        n += drop(0xFFFF25BCL, "misfire1000_snapshot_store_kept_25BC");
+        n += drop(0xFFFF25C4L, "misfire1000_snapshot_store_kept_25C4");
         n += drop(0xFFFF25CCL, "system_tick_counter");
         n += drop(0xFFFF2AACL, "gbr_sys_2AAC");
         n += drop(0xFFFF2AB0L, "misfire200_window_bad_work_2AB0");
@@ -1458,8 +1461,17 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF2BF8L, "gbr_sys_2BF8");
         n += drop(0xFFFF2BFAL, "egr_channel_selector");
         n += drop(0xFFFF2BFCL, "egr_timeout_counter");
+        n += drop(0xFFFF2BFEL, "misfire_test_coil_pattern_in_2BFE");
         n += drop(0xFFFF2D38L, "system_state_timer_A");
         n += drop(0xFFFF2D40L, "system_state_timer_B");
+        n += drop(0xFFFF2D48L, "misfire_kept_counters_restore_kept_2D48");
+        n += drop(0xFFFF2D50L, "misfire_kept_counters_save_kept_2D50");
+        n += drop(0xFFFF2D58L, "misfire_kept_counters_restore_kept_2D58");
+        n += drop(0xFFFF2D60L, "misfire_kept_counters_save_kept_2D60");
+        n += drop(0xFFFF2D68L, "misfire_kept_counters_restore_kept_2D68");
+        n += drop(0xFFFF2D70L, "misfire_kept_counters_save_kept_2D70");
+        n += drop(0xFFFF2D78L, "misfire_kept_counters_restore_kept_2D78");
+        n += drop(0xFFFF2D80L, "misfire_kept_counters_save_kept_2D80");
         n += drop(0xFFFF2D88L, "desc_partial_copy_2D88");
         n += drop(0xFFFF2D8CL, "misfire_kept_counters_save_out_2D8C");
         n += drop(0xFFFF2D90L, "misfire_kept_counters_restore_out_2D90");
@@ -2155,8 +2167,22 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF4328L, "tank_pressure_filter_out_4328");
         n += drop(0xFFFF432CL, "batv_calibrated");
         n += drop(0xFFFF432EL, "tank_pressure_filter_count_432E");
+        n += drop(0xFFFF4334L, "misfire_mon_chain_caller_ch0_in_4334");
+        n += drop(0xFFFF4338L, "misfire_mon_chain_caller_ch0_in_4338");
+        n += drop(0xFFFF433CL, "misfire_mon_chain_caller_ch0_in_433C");
+        n += drop(0xFFFF4340L, "misfire_mon_chain_caller_ch0_in_4340");
+        n += drop(0xFFFF4344L, "misfire_mon_chain_caller_ch0_in_4344");
         n += drop(0xFFFF4364L, "crank_window_step_work_4364");
+        n += drop(0xFFFF436CL, "crank_window_init_elem_436C");
+        n += drop(0xFFFF436DL, "crank_window_init_elem_436D");
+        n += drop(0xFFFF4374L, "misfire_mon_chain_caller_ch1_in_4374");
+        n += drop(0xFFFF4378L, "misfire_mon_chain_caller_ch1_in_4378");
+        n += drop(0xFFFF437CL, "misfire_mon_chain_caller_ch1_in_437C");
+        n += drop(0xFFFF4380L, "misfire_mon_chain_caller_ch1_in_4380");
+        n += drop(0xFFFF4384L, "misfire_mon_chain_caller_ch1_in_4384");
         n += drop(0xFFFF43A4L, "crank_window_step_work_43A4");
+        n += drop(0xFFFF43ACL, "crank_window_init_elem_43AC");
+        n += drop(0xFFFF43ADL, "crank_window_init_elem_43AD");
         n += drop(0xFFFF43B6L, "jump_00C374_work_43B6");
         n += drop(0xFFFF43B8L, "jump_00C374_work_43B8");
         n += drop(0xFFFF43BAL, "jump_00C374_work_43BA");
@@ -5774,6 +5800,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF98F1L, "catalyst_test_task_work_98F1");
         n += drop(0xFFFF98F2L, "catalyst_test_normal_work_98F2");
         n += drop(0xFFFF98FCL, "misfire_mon_start_out_98FC");
+        n += drop(0xFFFF9900L, "misfire_signal_writer_elem_9900");
+        n += drop(0xFFFF9904L, "misfire_signal_writer_elem_9904");
         n += drop(0xFFFF9908L, "misfire_sig_D_ch1_copy_9908");
         n += drop(0xFFFF9910L, "misfire_mon_start_out_9910");
         n += drop(0xFFFF9944L, "misfire_mon_window_differences_out_9944");
@@ -5783,11 +5811,15 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF9958L, "misfire_mon_start_out_9958");
         n += drop(0xFFFF995CL, "misfire_mon_start_out_copy_995C");
         n += drop(0xFFFF9960L, "misfire_mon_start_out_copy_9960");
+        n += drop(0xFFFF9964L, "misfire_signal_writer_elem_9964");
+        n += drop(0xFFFF9968L, "misfire_signal_writer_elem_9968");
         n += drop(0xFFFF9970L, "misfire_mon_start_out_9970");
         n += drop(0xFFFF9974L, "misfire_mon_start_out_9974");
         n += drop(0xFFFF9978L, "misfire_mon_start_out_9978");
         n += drop(0xFFFF997CL, "misfire_mon_start_out_copy_997C");
         n += drop(0xFFFF9980L, "misfire_mon_start_out_copy_9980");
+        n += drop(0xFFFF9984L, "misfire_signal_writer_elem_9984");
+        n += drop(0xFFFF9988L, "misfire_signal_writer_elem_9988");
         n += drop(0xFFFF9990L, "misfire_sig_S2neg_ch1_copy_9990");
         n += drop(0xFFFF9994L, "misfire_sig_S2neg_ch1_copy_9994");
         n += drop(0xFFFF9998L, "misfire_confirm_C_work_9998");
@@ -5801,14 +5833,22 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF99C0L, "misfire_start_values_work_99C0");
         n += drop(0xFFFF99C4L, "misfire_start_values_work_copy_99C4");
         n += drop(0xFFFF99C8L, "misfire_start_values_work_copy_99C8");
+        n += drop(0xFFFF99CCL, "misfire_mon_thresholds_load_elem_99CC");
+        n += drop(0xFFFF99D0L, "misfire_mon_thresholds_load_elem_99D0");
         n += drop(0xFFFF99DCL, "misfire_start_values_work_99DC");
         n += drop(0xFFFF99E0L, "misfire_start_values_work_99E0");
         n += drop(0xFFFF99E4L, "misfire_start_values_work_copy_99E4");
         n += drop(0xFFFF99E8L, "misfire_start_values_work_copy_99E8");
+        n += drop(0xFFFF99ECL, "misfire_mon_thresholds_load_elem_99EC");
+        n += drop(0xFFFF99F0L, "misfire_mon_thresholds_load_elem_99F0");
         n += drop(0xFFFF99FCL, "misfire_start_values_work_99FC");
         n += drop(0xFFFF9A00L, "misfire_start_values_work_9A00");
+        n += drop(0xFFFF9A04L, "misfire_mon_thresholds_load_elem_9A04");
+        n += drop(0xFFFF9A08L, "misfire_mon_thresholds_load_elem_9A08");
         n += drop(0xFFFF9A14L, "misfire_start_values_work_9A14");
         n += drop(0xFFFF9A18L, "misfire_start_values_work_9A18");
+        n += drop(0xFFFF9A1CL, "misfire_mon_thresholds_load_elem_9A1C");
+        n += drop(0xFFFF9A20L, "misfire_mon_thresholds_load_elem_9A20");
         n += drop(0xFFFF9A24L, "misfire_mon_thresholds_load_limit_9A24");
         n += drop(0xFFFF9A28L, "misfire_mon_thresholds_load_limit_copy_9A28");
         n += drop(0xFFFF9A34L, "misfire_mon_level_9A34_out_9A34");
@@ -7094,7 +7134,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 7030 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 7070 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

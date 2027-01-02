@@ -15865,3 +15865,14 @@ Trace: `disassembly/analysis/misfire_catalyst_helper_cells_trace.txt`. Emulation
 * The shift of the misfire limits for retarded timing (`[9A4C]`) is 0 on every path.
 
 Lever: none. Optional log: the five misfire counts above, for a whole drive.
+
+---
+
+## 841. 40 misfire cells: speeds of earlier windows, signals and limits of earlier firings, kept values (row 641)
+
+Trace: `disassembly/analysis/misfire_signal_kept_cells_trace.txt`. Emulation: `scripts/trace/emu_misfire_signal_kept_cells.py` (11 checks, all PASS).
+
+- **For a log:** `0xFFFF4330` is the newest crank speed and `0xFFFF4334`..`0xFFFF4344` are the five before it. One log row of all six shows the speed swing of the last firings without needing a fast log. They are only written under 8000 rpm.
+- **After a misfire code:** the floats `0xFFFF25B4`, `0xFFFF25BC`, `0xFFFF25C4` hold rpm, load % and coolant of the misfire. They stay through a key-off and go when the code is cleared. They say where to look first: a high load points to spark or boost, a low load to air leaks or an injector (that reading is inferred, not in the ROM).
+- **Always 0:** `0xFFFF2D48`..`0xFFFF2D80`. No routine gives them another value; the search covers direct and guarded stores, so this is observed for those and inferred for the rest.
+- **Lever:** none. These are results; the limits come from the tables of item 322.
