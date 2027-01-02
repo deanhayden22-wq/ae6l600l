@@ -16398,3 +16398,19 @@ Trace: `disassembly/analysis/front_sensor_swing_in_logs_trace.txt`. Script: `scr
 
 * **Use:** run the script again after some months. A median over about 6 % that stays is the sign to look at the sensor or for a leak before it.
 * **Not known:** what a new sensor would show on this car.
+
+---
+
+## 716. The rev limit acts 1 to 5 ms after 6700 rpm and on all four injectors at once; the highest speed in the logs is 6744 rpm — **ANSWERS plan row 521; CONFIRMS item 435; 2027-01-02; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/limiter_to_last_injection_trace.txt`. Scripts: `scripts/trace/limiter_to_last_injection.py`, `scripts/trace/rev_cut_in_logs.py`.
+
+| Engine speed climbs by | Cut complete at | Fuel back, boost under 9.67 psi | boost over 9.67 psi |
+|---|---|---|---|
+| 1000 rpm per second | 6702 to 6705 | 6665 to 6675 | not before boost has dropped |
+| 5000 | 6705 to 6720 | 6663 to 6668 | same |
+| 10,000 | 6720 to 6750 | 6666 to 6674 | same |
+
+* **In the logs** the limit was reached twice: 6744 rpm (20.17a, 5 June) and 6681 (20.18, 12 July). Never since.
+* **Raising the limit:** count on up to 50 rpm more than the cell says, plus what the last injections add (inferred: 50 to 100 rpm in first gear).
+* **No help** against a wrong downshift: there the wheels drive the engine.

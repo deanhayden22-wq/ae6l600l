@@ -900,7 +900,7 @@ the journal on another model. About 3 hours.
 | 518 | ✓ **When each sensor test first runs after key-on** — done 2027-01-02 (batch 71) | the tests of item 702 with real cranking (item 661) | item 713: 36 to 64 ms after the first turn of the starter for 13 sensor codes, so the first start after a repair already runs with the real sensor |
 | 519 | ✓ **Cold start without its timing retard** — done 2027-01-02 (batch 71) | `0x0AAF5C`, the cold-start retard tables, P050E (item 707) | item 714: no code with the retard gone or halved; airflow a third lower, idle within about 50 rpm; P050E is not judged under 5 degrees asked and passes with half |
 | 520 | ✓ **Signs of a slow front sensor in the logs** — done 2027-01-02 (batch 71) | item 705; existing logs | item 715: no: 3 to 5 % peak to peak in every tune from May to December, no growth; no sign of a sensor getting slower |
-| 521 | **From the rev limit to the last injection** (batch 71) | limiter `0x03B6DC` region, injector driver | How many ms and how many firings pass from 6700 rpm to no fuel, and how far does rpm run over in 1st to 3rd? |
+| 521 | ✓ **From the rev limit to the last injection** — done 2027-01-02 (batch 71) | limiter `0x03B6DC` region, injector driver | item 716: 1 to 5 ms, 2 to 50 rpm over; all four injectors at once; fuel back at about 6670 rpm but only under 9.67 psi; highest in the logs 6744 rpm |
 | 522 | **Pedal held down through a gear change** (batch 71) | limiter, clutch switch `[65D0]`, `[7EC8]`, `[805C]`, boost duty | What do fuel, timing, plate and boost do when the clutch goes down with the pedal flat, and can a code set? |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
