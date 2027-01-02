@@ -22321,3 +22321,55 @@ Trace: `disassembly/analysis/coil_left_on_trace.txt`. Script: `scripts/trace/coi
 * **Key-off:** the coils are held off after 0.5 s, before the crank stops: 0 of 18.
 
 Not covered: where a real engine tends to stop, and it rocking back. No tune number is involved.
+---
+
+## 1786. Three findings read again: lasting knock and the coil left on hold; a slow cam does set P0011 when short pulls follow each other — **ANSWERS plan row 1906; CORRECTS item 1730; CONFIRMS items 1735 and 1755; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/three_findings_again_trace.txt`. Script: `scripts/trace/three_findings_again.py` (7 checks, all pass).
+
+* **Slow cam (item 1730), CORRECTED:** "no code, not even at a hundredth of its speed" is true for this car's own drives and for one long pull. It is not true for pulls in a row:
+
+| Pulls at 30° of cam | 5° per second | 3 | 2 and less |
+|---|---|---|---|
+| 10 s, then 10 s off | no code | no code | P0011 after 49 s |
+| 7 s, then 10 s off | no code | no code | after 89 s |
+| 7 s, then 30 s off | no code | no code | after 189 s |
+| 5 s, then 10 s off | no code | after 154 s | after 154 s |
+
+* **Why:** the error is added up over several pulls until 20 s are full, and a slow cam never catches up in a short pull.
+* **So:** P0011 after a few hard pulls, with no code in normal driving, fits a slow cam. A healthy cam (48° per second and more) stays far from it.
+* **Lasting knock (item 1735) holds:** the detector written again from its bytes gives the same 764 flags as the ROM. It counts firings, not seconds: at 1500 rpm one loud cylinder is flagged for 1.0 to 1.6 s, at 4500 rpm for 0.2 to 0.5.
+* **Coil (item 1755) holds:** 100 ms is the most, set by a timer of the chip.
+
+Not established: the cam patterns are made up (4000 rpm, target 0 between pulls).
+
+---
+
+## 1791. The front oxygen sensor test leaves nothing behind: AFC averages out over its swings and is back at once, AFL does not learn from it — **ANSWERS plan row 1903; ADDS to items 254, 1137 and 1142; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/front_test_trims_trace.txt`. Script: `scripts/trace/front_test_trims.py` (4 checks, all pass; 83 runs of the test against 349 control spans).
+
+* **How often, how long:** already known. Nearly every drive of ten minutes or more, about 5 s (items 1137, 1142).
+* **AFC** jumps 3 % to each side and averages to within 1 % of where it was (−0.4 %, error 0.3). One, three and ten seconds later nothing is left.
+* **AFL** learns nothing meanwhile: byte `0xFFFF94B1` pauses it. If logged AFL jumps in the test, the airflow has crossed 23 g/s and another learned cell is shown.
+* **For a log review:** an average over a whole drive needs no correction for this test. Leave it out only when a MAF cell has few rows (softens the advice of item 254).
+
+No lever.
+
+---
+
+## 1793. Trouble codes survive a key off and on while rolling, and the restart counts as a new drive — **ANSWERS plan row 1920; CLOSES an open point of item 1760; ADDS to item 349; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/codes_over_rolling_restart_trace.txt`. Script: `scripts/trace/codes_over_rolling_restart.py` (6 checks, all pass).
+
+* **Stored codes stay,** and the lamp stays on (all 87 codes that store at the first failure).
+* **It counts as a drive:** the ECU runs its key-off routine `0x09ED4C` before it restarts. One of the 40 two-drive codes is stored when it fails once before and once after.
+* **After a repair** the lamp goes out with the third such restart in which the test passed.
+* **A reset in the middle of a drive without key-off** keeps stored codes, but forgets a first failure of a two-drive code.
+* Inferred: the same for every key-off of more than about 0.2 s, parked or rolling.
+
+No lever, nothing to log.
+
+**State of the list:** with this row the four sources of new rows are used up. What is left without a description is lock code, left alone on purpose, and points that need the car.
+
+---

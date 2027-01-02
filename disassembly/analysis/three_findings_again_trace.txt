@@ -1,0 +1,134 @@
+====================================================================================================================
+THREE FINDINGS READ AGAIN BY A SECOND READER: SLOW CAM, LASTING KNOCK, COIL LEFT ON  (plan row 1906, item 1786, 2027-01-02)
+====================================================================================================================
+Image: rom/AE5L600L 20g rev 20.19c.bin.  Script: scripts/trace/three_findings_again.py (parts cam, knock, coil).
+Read again: item 1730 (branch slow-cam-2027-01-02), item 1735 (lasting-knock-2027-01-02), item 1755 (position-lost-coils-2027-01-02).
+The bytes were read before the texts of those items; the harnesses share no model with theirs.
+
+ANSWER
+  A1  Slow cam: limits, counts and the drop-out are right.  TOO BROAD: "sets no code, not even at a hundredth of its normal speed".  It holds for
+      this car's own drives and for one long pull.  Short pulls one after the other do set P0011 at 3 degrees per second or less.   observed (emulation)
+  A2  Lasting knock: right.  The detector written again in Python from the bytes gives the same flags as the ROM in every call.           observed
+      The time to the last flag goes with the number of firings, so at 1500 rpm one loud cylinder is flagged for 1.0 to 1.6 s.             observed
+  A3  Coil: right.  A coil that gets no more steps has 25000 counts of 4 us = 100 ms in its guard timer.                                  observed
+      If the crank simply stops, 4 of 24 steps at 200 rpm and 8 at 900 rpm leave such a coil; row 1905 asks how often a real stall does it.
+
+WHY THE CODE COMES WITH SHORT PULLS (0x090BE0, 0x090966)
+  The errors are added up only in passes where the target is not 0 and has been steady for 47 passes (3.0 s).  Neither sum is cleared between
+  pulls: 313 passes may come from many pulls.  A cam at 1 degree per second is still 27 degrees behind 3 s into a pull at 30 and never catches
+  up in a short one, so every counted pass is a bad one.  In one long pull it does catch up and brings the mean down.
+  Light cruise between the pulls adds passes with little error and hides it; that is why the 42 hours of logs gave none.                  inferred
+  Pulls of 5 and 7 s are also too short for the drop-out (438 passes = 7.0 s with the duty already over 56 %).                            inferred
+
+--- the sum is only added to, and only cleared with a verdict ---
+090D18: 52D2  mov.l @(8,r13),r2
+090D1A: E600  mov #0,r6
+090D1C: 2261  mov.w r6,@r2
+090D1E: 52D4  mov.l @(16,r13),r2
+090D20: F18D  fldi0 fr1
+090D22: F21A  fmov.s fr1,@r2
+090D24: 52D5  mov.l @(20,r13),r2
+090D26: A04A  bra 0x090DBE
+090D28: F21A  fmov.s fr1,@r2
+090D2A: D21D  mov.l @(0x090DA0),r2          ; = 0x000C54D4 CAL
+090D2C: F828  fmov.s @r2,fr8
+090D2E: F085  fcmp/gt fr8,fr0
+090D30: 8B45  bf 0x090DBE
+090D32: F18D  fldi0 fr1
+090D34: F1E5  fcmp/gt fr14,fr1
+090D36: 8935  bt 0x090DA4
+090D38: 52D4  mov.l @(16,r13),r2
+090D3A: F828  fmov.s @r2,fr8
+090D3C: F8E0  fadd fr14,fr8
+090D3E: A035  bra 0x090DAC
+090D40: 52D4  mov.l @(16,r13),r2
+
+--- a coil is armed: start and end far away, 25000 in the guard ---
+008720: 9506  mov.w @(0x008730),r5          ; = 0x61A8 (25000)
+008722: B0E9  bsr 0x0088F8
+008724: 64E3  mov r14,r4
+008726: 64E3  mov r14,r4
+008728: 4F26  lds.l @r15+,pr
+00872A: A043  bra 0x0087B4
+00872C: 6EF6  mov.l @r15+,r14
+0088F8: 2FE6  mov.l r14,@-r15
+0088FA: 4F22  sts.l pr,@-r15
+0088FC: D21B  mov.l @(0x00896C),r2          ; = 0x000119E8 ROM
+0088FE: 7FFC  add #-4,r15
+008900: 2F40  mov.b r4,@r15
+008902: 6EF0  mov.b @r15,r14
+008904: 6EEC  extu.b r14,r14
+008906: 63E3  mov r14,r3
+008908: 4E00  shll r14
+00890A: 3E3C  add r3,r14
+00890C: 9328  mov.w @(0x008960),r3          ; = 0x7FFF (32767)
+00890E: 4E08  shll2 r14
+008910: 4E00  shll r14
+008912: 3E2C  add r2,r14
+008914: 54E3  mov.l @(12,r14),r4
+008916: 6441  mov.w @r4,r4
+008918: 343C  add r3,r4
+00891A: 51E1  mov.l @(4,r14),r1
+00891C: 2141  mov.w r4,@r1
+00891E: D014  mov.l @(0x008970),r0          ; = 0x00008000 ROM
+008920: 53E2  mov.l @(8,r14),r3
+008922: 340C  add r0,r4
+008924: 2341  mov.w r4,@r3
+008926: D113  mov.l @(0x008974),r1          ; = 0x00011848 ROM
+008928: 410B  jsr @r1                       ; -> 0x011848
+00892A: 64E2  mov.l @r14,r4
+00892C: 64F0  mov.b @r15,r4
+00892E: E001  mov #1,r0
+008930: D311  mov.l @(0x008978),r3          ; = 0xFFFF41F0 RAM
+008932: 644C  extu.b r4,r4
+008934: 4408  shll2 r4
+008936: 4400  shll r4
+008938: 343C  add r3,r4
+00893A: 8045  mov.b r0,@(5,r4)
+00893C: E000  mov #0,r0
+00893E: 8046  mov.b r0,@(6,r4)
+008940: 7F04  add #4,r15
+008942: 4F26  lds.l @r15+,pr
+008944: 000B  rts
+
+RUNS
+     passes to the drop-out: {'56.1': 438, '56.0': None, 'other cam': 438, '17.9': 438, '18.0': None, 'one good pass': 438}
+C1 PASS either duty over 56 or under 18 for 438 passes in a row; one good pass starts the count again
+     first P0011 after s (4 min, pulls at 30 degrees) | cam speed 5, 3, 2, 1, 0.5
+     pull 1e+09 s, 0 s off | none of 11, none of 11, none of 11, none of 11, 23
+     pull 10 s, 10 s off | none of 4, none of 4, 49, 49, 49
+     pull 7 s, 10 s off | none of 2, none of 2, 89, 89, 89
+     pull 7 s, 30 s off | none of 1, none of 1, 189, 189, 189
+     pull 5 s, 10 s off | none of 1, 154, 154, 154, 154
+C2 PASS no code at 5 degrees per second and more, whatever the pulls
+C3 PASS short pulls one after the other, cam at 1 degree per second: the code does come
+     copy against the ROM, worst difference (base, spread, threshold), flags, flags that differ:
+       (1500.0, 0.6, 1) [0.000737610790679355, 7.38542835847511e-05, 0.000973190680724656] 54 0
+       (1500.0, 0.6, 2) [0.0005271566992490762, 8.2102814264573e-05, 0.0007001469425631512] 73 0
+       (1500.0, 2.0, 1) [0.000737610790679355, 7.38542835847511e-05, 0.000973190680724656] 54 0
+K1 PASS 12 runs of 692 calls, 764 flags, 0 differ
+     rpm, noise | who, times normal: flags in 6 s, last flag at s (middle, 95 of 100), share flagged after 4 s
+      1500   6 | all x4: 13, 0.3-0.4, 0% | all x20: 26, 0.5-0.6, 0% | one cylinder x4: 6, 0.5-0.8, 0% | one cylinder x20: 13, 1.0-1.2, 0% | one firing in 4 x4: 52, 6.0-6.0, 63% | one firing in 4 x20: 77, 6.0-6.0, 100% | one firing in 2 x4: 17, 1.3-3.2, 0% | one firing in 2 x20: 115, 6.0-6.0, 89%
+      1500  11 | all x4: 10, 0.3-0.5, 0% | all x20: 24, 0.5-0.7, 0% | one cylinder x4: 5, 0.5-0.9, 0% | one cylinder x20: 12, 1.0-1.6, 0% | one firing in 4 x4: 35, 5.9-6.0, 40% | one firing in 4 x20: 77, 6.0-6.0, 100% | one firing in 2 x4: 15, 4.7-6.0, 2% | one firing in 2 x20: 118, 6.0-6.0, 92%
+      1500  16 | all x4: 6, 0.3-0.5, 0% | all x20: 21, 0.5-0.7, 0% | one cylinder x4: 3, 0.5-1.3, 0% | one cylinder x20: 13, 1.4-4.5, 0% | one firing in 4 x4: 25, 5.9-6.0, 35% | one firing in 4 x20: 77, 6.0-6.0, 100% | one firing in 2 x4: 18, 5.9-6.0, 15% | one firing in 2 x20: 124, 6.0-6.0, 92%
+      2500   6 | all x4: 12, 0.2-0.2, 0% | all x20: 25, 0.3-0.4, 0% | one cylinder x4: 6, 0.3-0.5, 0% | one cylinder x20: 13, 0.6-0.7, 0% | one firing in 4 x4: 82, 6.0-6.0, 64% | one firing in 4 x20: 127, 6.0-6.0, 100% | one firing in 2 x4: 20, 5.9-6.0, 4% | one firing in 2 x20: 214, 6.0-6.0, 99%
+      2500  11 | all x4: 10, 0.2-0.3, 0% | all x20: 24, 0.3-0.4, 0% | one cylinder x4: 5, 0.3-0.5, 0% | one cylinder x20: 12, 0.6-0.9, 0% | one firing in 4 x4: 53, 5.9-6.0, 36% | one firing in 4 x20: 127, 6.0-6.0, 100% | one firing in 2 x4: 29, 6.0-6.0, 16% | one firing in 2 x20: 215, 6.0-6.0, 97%
+      2500  16 | all x4: 6, 0.2-0.3, 0% | all x20: 21, 0.3-4.0, 0% | one cylinder x4: 3, 0.3-0.8, 0% | one cylinder x20: 13, 0.9-4.8, 0% | one firing in 4 x4: 48, 6.0-6.0, 48% | one firing in 4 x20: 127, 6.0-6.0, 100% | one firing in 2 x4: 51, 6.0-6.0, 34% | one firing in 2 x20: 219, 6.0-6.0, 94%
+      4500   6 | all x4: 12, 0.1-0.1, 0% | all x20: 26, 0.2-0.2, 0% | one cylinder x4: 6, 0.2-0.3, 0% | one cylinder x20: 13, 0.3-0.4, 0% | one firing in 4 x4: 145, 6.0-6.0, 60% | one firing in 4 x20: 226, 6.0-6.0, 100% | one firing in 2 x4: 112, 6.0-6.0, 52% | one firing in 2 x20: 413, 6.0-6.0, 99%
+      4500  11 | all x4: 10, 0.1-3.3, 0% | all x20: 24, 0.2-0.2, 0% | one cylinder x4: 5, 0.2-0.3, 0% | one cylinder x20: 12, 0.3-0.5, 0% | one firing in 4 x4: 97, 6.0-6.0, 42% | one firing in 4 x20: 226, 6.0-6.0, 100% | one firing in 2 x4: 128, 6.0-6.0, 53% | one firing in 2 x20: 412, 6.0-6.0, 98%
+      4500  16 | all x4: 7, 0.1-4.1, 0% | all x20: 22, 0.2-4.5, 0% | one cylinder x4: 4, 0.2-0.4, 0% | one cylinder x20: 13, 0.5-5.1, 0% | one firing in 4 x4: 115, 6.0-6.0, 69% | one firing in 4 x20: 226, 6.0-6.0, 100% | one firing in 2 x4: 158, 6.0-6.0, 53% | one firing in 2 x20: 412, 6.0-6.0, 96%
+      6500   6 | all x4: 8, 0.0-0.1, 0% | all x20: 23, 0.1-0.1, 0% | one cylinder x4: 4, 0.1-0.1, 0% | one cylinder x20: 11, 0.2-0.3, 0% | one firing in 4 x4: 170, 6.0-6.0, 51% | one firing in 4 x20: 328, 6.0-6.0, 100% | one firing in 2 x4: 260, 6.0-6.0, 56% | one firing in 2 x20: 626, 6.0-6.0, 99%
+      6500  11 | all x4: 8, 0.1-0.1, 0% | all x20: 23, 0.1-0.2, 0% | one cylinder x4: 4, 0.1-0.2, 0% | one cylinder x20: 12, 0.2-0.4, 0% | one firing in 4 x4: 163, 6.0-6.0, 62% | one firing in 4 x20: 328, 6.0-6.0, 100% | one firing in 2 x4: 259, 6.0-6.0, 54% | one firing in 2 x20: 617, 6.0-6.0, 98%
+      6500  16 | all x4: 7, 0.1-5.8, 0% | all x20: 23, 3.0-5.9, 0% | one cylinder x4: 4, 0.1-5.3, 0% | one cylinder x20: 15, 1.4-5.8, 0% | one firing in 4 x4: 213, 6.0-6.0, 83% | one firing in 4 x20: 328, 6.0-6.0, 100% | one firing in 2 x4: 282, 6.0-6.0, 53% | one firing in 2 x20: 610, 6.0-6.0, 95%
+K2 PASS every firing knocks (all or one cylinder): under 2 % still flagged after 4 s
+K3 PASS one firing in four, 8 times and more: over 30 % still flagged after 4 s
+     crank stops after a step: rpm | steps of 24 that leave a coil with no off time | guard register
+       200 | 4 | [25000] | switched on after the last step, ms: [28.73, 28.73, 28.73, 28.73]
+       900 | 8 | [25000] | switched on after the last step, ms: [8.36, 2.8, 8.36, 2.8, 8.36, 2.8, 8.36, 2.8]
+      3000 | 16 | [25000] | switched on after the last step, ms: [2.62, 0.95, -0.72, -2.38, 2.62, 0.95, -0.72, -2.38]
+      6000 | 24 | [25000] | switched on after the last step, ms: [-0.16, -0.99, -1.82, -2.66, 1.51, 0.68, -0.16, -0.99]
+S1 PASS a coil left on has the guard of 25000 counts of 4 us = 100 ms in its timer, always
+
+NOT COVERED
+  The cam patterns use a steady 4000 rpm and a target of 30 degrees, the highest cell of the map; between pulls the target is 0.
+  The signal of real knock is not known.  The ranging of the gain was held still in the knock runs.  The guard timer itself is the chip's.
