@@ -16658,3 +16658,15 @@ Trace: `disassembly/analysis/fuel_after_cut_19g_trace.txt`. Checks: `scripts/tra
 * **Over 15.5 for 0.2 s:** 6 % now, 14 % then; from 1.0 s on 2 % both. Under load 1 % and 3 %.
 * **Most after cuts of over 5 s:** 26 %. A stumble would show when coming back on the pedal after a long coast.
 * **441 cuts already had no extra fuel** in the command and read about 14.0.
+
+---
+
+## 990. Half the tip-in timing pull shows no risk: 142 loaded presses already ran the full timing and knocked as often as those with the pull (6.3 % against 5.5 %), and the knock comes at 0.6 s, when the pull is over — **CAR LOGS; ANSWERS plan row 792; ADDS to items 224 and 629; FORECAST FOR 20.19g; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/tip_in_pull_19g_trace.txt`. Checks: `scripts/trace/tip_in_pull_19g.py` (6, all PASS).
+
+* **Presses with a knock step** at load 1.0 and more: 61 of 1,115 with the pull (5.5 %), 9 of 142 without (6.3 %).
+* **The knock comes 0.60 s after the press,** the pull at 0.12 s. The pull does not prevent it.
+* **Under load 1.0** none in 380 presses.
+* **If knock rises at presses with 20.19g,** suspect the added throttle first (item 987), not this edit.
+* **Limit:** 142 presses; a rate up to 1.7 times as high would not show.
