@@ -15756,3 +15756,15 @@ Trace: `disassembly/analysis/second_read_fuel_learning_trace.txt`. Checks: `scri
 * **Season:** 6 to 23 g/s +1.2 % in August, −4.7 % on 12-9; 23 to 40 g/s −0.8 % and −3.9 %. All start at 0 after a flash.
 * **In boost** (over 40 g/s) learning never passed 0.8 %.
 * **For the tune:** do not rescale the MAF curve at 6 to 40 g/s from one season. The lever for the cold would be "MAF Compensation (IAT)" (`0x0C3BB0`), all 0 today.
+
+---
+
+## 915. 96 % of sudden timing drops in the logs have a known cause that is not knock (tip-in pull, clutch lift, end of a fuel cut); 31 at a light steady pedal and 51 with the pedal closed are left over — **CAR LOGS, ROM CODE, EMULATION; ANSWERS most of plan row 715; ADDS to item 224; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_timing_drops_trace.txt`. Checks: `scripts/trace/second_read_timing_drops.py` (3, all PASS).
+
+* **Pedal down:** 1,448 of 1,479 drops start within 0.8 s of the pedal leaving closed, the tip-in pull of item 224. FBKC was below 0 in one of all 1,479.
+* **The second timer of `0x041EEE`** (flag `[64F4]`, limit `0x0D29D0` = 0) can never open the window. Item 224 did not mention it.
+* **Pedal closed:** 229 ends of a fuel cut, 152 clutch lifts, 130 steps down to the coasting floor.
+* **Left over:** 31 with the pedal down (14 of them over 1.1 s after the press, at 0.4 to 7 % pedal), 51 with it closed. The ROM routines do not give those 31 from the logged pedal. No knock in any.
+* **To settle:** log f32 `0xFFFF805C`, bytes `0xFFFF64F5` and `0xFFFF8075` in light-pedal driving.

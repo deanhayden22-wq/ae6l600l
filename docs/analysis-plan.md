@@ -860,7 +860,7 @@ the journal on another model. About 3 hours.
 | 712 | ✓ **Second reading: cam target and how far the cam trails** — done 2027-01-01 (batch 81) | `0xFFFF9268`, `0xFFFF9168`, parking conditions | item 912: 93 % of rows within 2°; a big rise takes 0.4 to 0.5 s; every upshift starts with the cam at 0 and about 0.7 s short of its map |
 | 713 | ✓ **Second reading: closed-loop correction and what fuel learning takes from it** — done 2027-01-01 (batch 81) | `0xFFFF76D4`, `0xFFFF7878`, `0xFFFF316C`.. | item 913: four values by airflow seen on the car; 6 to 40 g/s goes from about 0 in August to −4 or −5 % in December; in boost never past 0.8 % |
 | 714 | **Second reading: when the Cruise maps are used** (batch 81) | `0x060ECC`..`0x06114E`, `0xFFFF90A8`, `0xFFFF90BE` | items 151, 219, 222, 663: what share of driving runs on them by gear and speed, and what switches them off |
-| 715 | **Second reading: short timing drops that are not knock** (batch 81) | `0xFFFF805C`, `0xFFFF8028`, `0xFFFF7FBC`, `0xFFFF803C` | items 113, 224, 226, 464: does every sudden timing drop in the logs have one of the known causes, or is one left over? |
+| 715 | ✓ **Second reading: short timing drops that are not knock** — done 2027-01-01 (batch 81) | `0xFFFF805C`, `0xFFFF8028`, `0xFFFF7FBC`, `0xFFFF803C` | item 915: 96 % have a known cause that is not knock; 31 at a light pedal and 51 with the pedal closed are open, log `[805C]`, `[64F5]`, `[8075]` |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
