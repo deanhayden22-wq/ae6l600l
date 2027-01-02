@@ -26,3 +26,4 @@ It prints `ok` or `LOOK` for thirteen values. Twenty minutes with the usual chan
 * **Load** is corrected for intake air temperature with the exponent seen in the logs (item 745).
 * **After a change of the airflow curve, the injector numbers or the cam maps** the normal values no longer hold. Rebuild with `health_check.py --make` after a few drives and change this table.
 * **It does not see** one weak cylinder (items 736, 742) or a leak between turbo and throttle at cruise (item 739).
+* **After a repair of the air path:** clear codes once, 4 minutes of warm idle, one key-off (item 1702).

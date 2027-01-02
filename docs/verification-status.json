@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 12:04",
+ "generated": "2027-01-02 12:25",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 1063
+  "disassembly_corpus_files": 1064
  },
  "taxonomy": [
   {
@@ -30206,7 +30206,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "19 file(s): disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/deep_idle_dips_trace.txt, disassembly/analysis/fn_0382C2_trace.txt ..."
+     "detail": "20 file(s): disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/deep_idle_dips_trace.txt, disassembly/analysis/first_start_after_repair_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -53980,7 +53980,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "12 file(s): disassembly/analysis/deep_idle_dips_trace.txt, disassembly/analysis/idle_air_learning_speed_trace.txt, disassembly/analysis/idle_cells_trace.txt ..."
+     "detail": "13 file(s): disassembly/analysis/deep_idle_dips_trace.txt, disassembly/analysis/first_start_after_repair_trace.txt, disassembly/analysis/idle_air_learning_speed_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -53997,7 +53997,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/idle_air_learning_speed_trace.txt, disassembly/analysis/idle_load_air_trace.txt, disassembly/analysis/ram_label_types_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/first_start_after_repair_trace.txt, disassembly/analysis/idle_air_learning_speed_trace.txt, disassembly/analysis/idle_load_air_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -54014,7 +54014,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "12 file(s): disassembly/analysis/deep_idle_dips_trace.txt, disassembly/analysis/idle_air_learned_term_trace.txt, disassembly/analysis/idle_air_learning_speed_trace.txt ..."
+     "detail": "13 file(s): disassembly/analysis/deep_idle_dips_trace.txt, disassembly/analysis/first_start_after_repair_trace.txt, disassembly/analysis/idle_air_learned_term_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -80833,7 +80833,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "15 file(s): disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/deep_idle_dips_trace.txt, disassembly/analysis/idle_air_learned_term_trace.txt ..."
+     "detail": "16 file(s): disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/deep_idle_dips_trace.txt, disassembly/analysis/first_start_after_repair_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -80867,7 +80867,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "12 file(s): disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/cruise_sensor_helper_cells_trace.txt, disassembly/analysis/deep_idle_dips_trace.txt ..."
+     "detail": "13 file(s): disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/cruise_sensor_helper_cells_trace.txt, disassembly/analysis/deep_idle_dips_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

@@ -17298,6 +17298,8 @@ Trace: `disassembly/analysis/start_with_air_trace.txt`. Scripts: `scripts/trace/
 
 ## 760. The learned idle air is a poor sign of air past the throttle; closing the hole at idle makes the speed dip once — **ANSWERS plan row 565; ADDS to items 142 and 751; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
 
+> **Corrected:** the speed settles, but the floor air cannot learn again after a repair of over about 0.7 g/s until the codes are cleared: item 1702.
+
 Trace: `disassembly/analysis/learned_idle_air_trace.txt`. Script: `scripts/trace/learned_idle_air.py`.
 
 * **`0xFFFF8A14`:** −0.6 with 1 and with 1.5 g/s, 0 with 2.5 g/s. The throttle at equal airflow says more (item 752).
@@ -21510,3 +21512,24 @@ Trace: `disassembly/analysis/which_code_hides_which_trace.txt`. Script: `scripts
 * Lists and switches are the same in 20.19e, f and g. Nothing in the tune moves.
 
 Not settled: for six gates the last step, flag to code, rests on the older item named in the trace, because the random runs did not reach the flag.
+
+---
+
+## 1702. After the air path is repaired the car starts normally but cannot learn its idle air back until the codes are cleared — **ANSWERS plan row 575; CORRECTS item 760 ("nothing has to be cleared"); ADDS to items 930 and 933; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/first_start_after_repair_trace.txt`. Script: `scripts/trace/first_start_after_repair.py` (11 checks, all PASS).
+
+| Warm idle after the repair | Learned | Feedback | Slow count after 25 s |
+|---|---|---|---|
+| 0.6 g/s less air, not cleared | 0.6 | 0.01 | 6, runs |
+| 1.2 g/s less, not cleared | 0.6, its cap | 0.58 | **0** |
+| 1.5 g/s less, not cleared | 0.6, its cap | 0.88 | **0** |
+| 1.5 g/s less, cleared | 1.4 | 0.07 | 6, runs |
+
+* **The start:** no stall at 0, 20 and 80 °C. Warm it dips once to about 720 rpm, 600 at worst, 440 with the air conditioning on.
+* **The block:** the slow count runs only while idle feedback `[8998]` is within ±0.1 (`0x0550EE`). The quick part is capped at 0.6 once flag `[3470]` is 1, so feedback carries the rest for good. Still 0 after 100 s.
+* **Why it matters:** with the pedal released from 2000 rpm the model falls to 543 to 651 rpm instead of 783. Summer drives with little learned air dipped in 44 % of returns (item 930).
+* **What to do after the repair:** clear codes once (or flash), about 4 minutes of warm idle with steady loads, one key-off. Clearing also wipes learned fuel, IAM and FLKC (item 124).
+* **Fuel:** nothing to unlearn, the sensor measured the extra air.
+
+Not settled: whether the car shows it. Log f32 `0xFFFF345C`, `0xFFFF8998`, `0xFFFF8A14`, u16 `0xFFFF346C`, byte `0xFFFF3470` at warm idle after the repair.
