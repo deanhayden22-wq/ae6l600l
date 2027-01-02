@@ -16420,3 +16420,14 @@ Trace: `disassembly/analysis/less_fuel_after_cut_19g_trace.txt`. Checks: `script
 * **Codes:** P013F needs 2 minutes under 0.3 V, so 0.5 s does not matter. P013B times a later part, which is the same (inferred).
 * **Estimate:** the logs do not hold the rear sensor; the amounts are good to about a third.
 * **Log to settle:** f32 `0xFFFF43FC` and f32 `0xFFFF77D8` over a few lifts with each file.
+
+---
+
+## 1111. The earlier fans of the newest 20.19g come on at 198 and 201 °F and go off at 190, moving or not; they change nothing else but a trace of idle air — **CHECK OF AN EDIT; FOLLOWS item 236; EMULATION AND LOGS; ANSWERS plan row 910; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/earlier_fans_19g_trace.txt`. Checks: `scripts/trace/earlier_fans_19g.py`.
+
+* **Temperatures, air conditioning off:** on at 92 and 94 °C (198 and 201 °F), off under 88 °C (190 °F). 20.19f: on at 95 and 97, off under 91, and 5 °C later in calm cruise. The new file has no later setting in cruise.
+* **Side effect:** only the idle air for the fans, +0.06 or +0.3 units at a standstill (item 235), as before but sooner. Idle target, timing and mixture at the same coolant are equal.
+* **How often, by the old logs:** standing warm 23 % of the time instead of 10; driving 3.4 % instead of 0.6. An upper limit: earlier fans keep the coolant lower.
+* **Needs the car:** that the fans go off at a long warm idle with the air conditioning off. Scan tool id `0x065`, bits 4 and 5, shows both steps.
