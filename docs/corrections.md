@@ -7527,6 +7527,8 @@ protocol rule from item 120 stands: a writer search is a lower bound.
 
 ## 128. Logged timing = base map + coolant + intake air + knock-advance-max × IAM (+ FBKC + FLKC); the Cruise/Non-Cruise weight is NOT inert in 20.19c — **NEW; CORRECTS the `task*_timing_*` labels at `0x03F368`, `0x04004A`, `0x042D54`..`0x044296`, 2026-11-29**
 
+> **20.19e (item 671):** the two knock-advance records now have the same axes, so there the map change moves no timing.
+
 `timing_sum_trace.txt` (audited). `0x03F368` (761 instructions) sums and clamps the four slots `[7E90..7E9C]`;
 `0x04004A` forms the base term `[7F0C]`.
 
@@ -15700,3 +15702,14 @@ Trace: `disassembly/analysis/held_cells_trace.txt`. Script: `scripts/trace/emu_h
 * **No effect when let go:** 13 cells, among them gear, coolant and the cranking flag outside a start.
 * **Needed:** ignition, anti-theft, test connector, clutch, neutral, steering pump, outside pressure and pin `[65A2]`. They are wires and sensors the emulation does not have; each is held at the value of a healthy car.
 * **Limit:** tested after the warm-up only.
+
+---
+
+## 671. The change between Cruise and Non-Cruise maps is a smooth second, and in 20.19e it changes nothing — **ANSWERS plan row 477; UPDATES item 128 for 20.19e; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/map_blend_trace.txt`. Check: `scripts/trace/emu_map_blend.py` (2 checks, all PASS).
+
+* **Straight line:** at weights 0 to 1 every output lies on the line between the two ends.
+* **20.19e and 20.19g:** both sets give the same timing, fuel, plate, boost target and cam. The axis difference of item 128 (up to 0.79°) was in 20.19c and is gone.
+* **Stock:** up to 17° of timing and 25° of cam, in steps of 0.2° at most.
+* **So a jerk at light pedal near the change-over** does not come from these maps. The tumble valves and the load-change fuel tables that switch with them are what is left.
