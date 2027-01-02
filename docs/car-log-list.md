@@ -1,6 +1,6 @@
 # What only the car can tell
 
-One list of every open question that needs a log or a parked read (items 106 to 610). Made by `scripts/trace/car_log_groups.py`; edit the list there.
+One list of every open question that needs a log or a parked read (items 106 to 954). Made by `scripts/trace/car_log_groups.py`; edit the list there.
 
 **Normal drives need nothing from this page.** `logs/logcfg.txt` asks for 71 of 84 bytes and covers a pull, the highway and knock at once (items 608, 610). The old group G (knock) is part of it now.
 
@@ -161,6 +161,53 @@ Half an hour, warm, with idle and steady 30 to 60 mph. Then run `scripts/trace/i
 | `0xFFFF5BE2` | byte | ACcomp | Does the mixture follow the air conditioning compressor? | 1 = compressor on; wideband over command moves with it: pump voltage or grounds, not the program | 595 |
 | `0xFFFF8354` | float | PumpDuty2 | same | 100 the whole time at load 1.0; compare only rows with the same duty | 595 |
 | `0xFFFF4130` | float | BattV2 | same | volts; a drop with the compressor on that goes with a leaner wideband: pump voltage | 595 |
+
+## K. One lift of more than 6 s in gear, then two minutes of steady driving
+
+Warm engine, three times. 15 bytes.
+
+| Address | Type | Channel | Question | What the answer means | Item |
+|---|---|---|---|---|---|
+| `0xFFFF43FC` | float | RearO2 | Why does the ECU hold the richer aim after a long lift? | rear sensor voltage: slow to rise after the lift = the sensor, see code P013F | 932 |
+| `0xFFFFA4DD` | byte | RearTest | same | state of the rear sensor test | 932 |
+| `0xFFFF7824` | 16 bit | LeanCnt | same | counter of the richer aim | 928, 932 |
+| `0xFFFF77D8` | float | LeanStep2 | same | -0.06 while the richer aim is on | 928, 932 |
+| `0xFFFF40D0` | float | FrontV | Is the front oxygen sensor getting slow? | voltage before the ECU speed limit: it should jump within 0.1 s when fuel comes back | 954 |
+
+## L. Warm idle and a few stops, compressor on and off
+
+Ten minutes, best on the first drives after a flash. 15 bytes.
+
+| Address | Type | Channel | Question | What the answer means | Item |
+|---|---|---|---|---|---|
+| `0xFFFF345C` | float | AirLearn | How much idle air has the ECU learned? | near 0 after a flash; engine speed dips on a clutch-in go with a low value | 910, 930, 933 |
+| `0xFFFF346C` | 16 bit | AirLearnN | same | counts up while it learns | 933 |
+| `0xFFFF8A14` | float | AirLearnU | same | the part in use now | 910, 930 |
+| `0xFFFF8A50` | float | AirAC | What does the compressor add? | steps up with the compressor | 910 |
+| `0xFFFF5BE3` | byte | ACon | same | 1 = compressor asked for | 916, 938 |
+
+## M. Cold drive-away, first 3 minutes
+
+Overnight cold engine; once with the compressor off, once with defrost on. 13 bytes.
+
+| Address | Type | Channel | Question | What the answer means | Item |
+|---|---|---|---|---|---|
+| `0xFFFF7FBC` | float | ColdTim2 | When does the cold-start retard end? | half a second after the pedal is pressed | 920, 926 |
+| `0xFFFF63D4` | float | AirSum | same | grams of air since the start | 920 |
+| `0xFFFF8000` | float | ColdTim3 | Is the second retard hidden by the compressor? | 4.92 with the compressor off, 0 with it on | 938 |
+| `0xFFFF5BE3` | byte | ACon2 | same | 1 = compressor asked for | 938 |
+
+## N. Town driving with shifts and lifts: sudden timing drops
+
+Fifteen minutes, warm. 14 bytes.
+
+| Address | Type | Channel | Question | What the answer means | Item |
+|---|---|---|---|---|---|
+| `0xFFFF805C` | float | TipPull2 | Which drops are the pull after a pedal press? | equals the drop: this one | 915 |
+| `0xFFFF8028` | float | LiftPull | Which are the clutch-lift pull? | equals the drop: this one | 922 |
+| `0xFFFF7EC8` | float | CoastTim | Which are the coasting timing? | equals logged timing: this one | 922 |
+| `0xFFFF65D0` | byte | Clutch | same | 1 = clutch pressed | 901, 922 |
+| `0xFFFF65C0` | byte | Neutral | Is this byte the neutral switch? | 1 in neutral only: yes | 216, 901 |
 
 ## Drives that need no extra channel
 

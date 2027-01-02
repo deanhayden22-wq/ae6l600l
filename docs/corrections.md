@@ -16251,3 +16251,14 @@ Trace: `disassembly/analysis/boost_target_left_over_trace.txt`. Checks: `scripts
 * **Steepness:** one pedal step moves the target by up to 2.4 psi in 20.18a to 20.19g (4000 rpm, 21 % pedal), 0.43 in stock.
 * **Why:** "Target Boost_" goes from 1 to 15 psi between torque 170 and 200 at 4000 rpm.
 * **If light boost feels like a switch** from 3600 rpm up, smooth the cells at torque 170 to 240. No edit proposed.
+
+---
+
+## 955. One page of results of items 900 to 954: the car is in order, three things are worth a look; four new log groups hold the channels those items ask for — **PAGE; ANSWERS plan row 755; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/year_in_the_logs_trace.txt`. Checks: `scripts/trace/year_in_the_logs.py` (4, all PASS).
+
+* **Page:** `docs/findings-for-the-tune.md`, section "What the logs of April to December 2026 say about the car": what is in order, what is worth a look, traps in the log columns.
+* **Log list:** `docs/car-log-list.md` has four new groups, K to N.
+* **Checked:** each number on the page stands in the item it names.
+* **Edits kept:** two lines changed by hand in the log list (items 900, 911) are now in its source.

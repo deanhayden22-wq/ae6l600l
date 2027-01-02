@@ -259,3 +259,97 @@ paramname = BattV2
 paramid = 0xFF4130
 isfloat = 1
 scalingrpn = x
+
+;---------------- K. One lift of more than 6 s in gear, then two minutes of steady driving (15 bytes) ----------------
+paramname = RearO2
+paramid = 0xFF43FC
+isfloat = 1
+scalingrpn = x
+
+paramname = RearTest
+paramid = 0xFFA4DD
+scalingrpn = x
+
+paramname = LeanCnt
+paramid = 0xFF7824
+databits = 16
+scalingrpn = x
+
+paramname = LeanStep2
+paramid = 0xFF77D8
+isfloat = 1
+scalingrpn = x
+
+paramname = FrontV
+paramid = 0xFF40D0
+isfloat = 1
+scalingrpn = x
+
+;---------------- L. Warm idle and a few stops, compressor on and off (15 bytes) ----------------
+paramname = AirLearn
+paramid = 0xFF345C
+isfloat = 1
+scalingrpn = x
+
+paramname = AirLearnN
+paramid = 0xFF346C
+databits = 16
+scalingrpn = x
+
+paramname = AirLearnU
+paramid = 0xFF8A14
+isfloat = 1
+scalingrpn = x
+
+paramname = AirAC
+paramid = 0xFF8A50
+isfloat = 1
+scalingrpn = x
+
+paramname = ACon
+paramid = 0xFF5BE3
+scalingrpn = x
+
+;---------------- M. Cold drive-away, first 3 minutes (13 bytes) ----------------
+paramname = ColdTim2
+paramid = 0xFF7FBC
+isfloat = 1
+scalingrpn = x
+
+paramname = AirSum
+paramid = 0xFF63D4
+isfloat = 1
+scalingrpn = x
+
+paramname = ColdTim3
+paramid = 0xFF8000
+isfloat = 1
+scalingrpn = x
+
+paramname = ACon2
+paramid = 0xFF5BE3
+scalingrpn = x
+
+;---------------- N. Town driving with shifts and lifts: sudden timing drops (14 bytes) ----------------
+paramname = TipPull2
+paramid = 0xFF805C
+isfloat = 1
+scalingrpn = x
+
+paramname = LiftPull
+paramid = 0xFF8028
+isfloat = 1
+scalingrpn = x
+
+paramname = CoastTim
+paramid = 0xFF7EC8
+isfloat = 1
+scalingrpn = x
+
+paramname = Clutch
+paramid = 0xFF65D0
+scalingrpn = x
+
+paramname = Neutral
+paramid = 0xFF65C0
+scalingrpn = x

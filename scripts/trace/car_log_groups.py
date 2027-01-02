@@ -29,7 +29,7 @@ G = [
  ('D1', 'Highway, 10 minutes', 'Steady 65 to 75 mph, once with cruise control.', [
   (0x90A8, 'f4', 'CruiseW', 'How often do the Cruise maps apply?', '0 = Cruise, 1 = Non-Cruise', 219),
   (0x90BE, 'u1', 'CruiseReq', 'same', '1 = cruise maps asked for', 219),
-  (0x6155, 'u1', 'CCtorque', 'Does cruise control ask for full torque on hills?', '1 = its torque request is active', 332),
+  (0x6155, 'u1', 'CCtorque', 'Does cruise control ask for full torque on hills? One old log shows up to 290 (item 911)', '1 = its torque request is active', 332),
   (0x60AC, 'f4', 'CCreq', 'same', 'size of the request', 332)]),
  ('D2', 'Highway: cams and misfires', 'Same drive, other channels.', [
   (0x9184, 'f4', 'CamErr', 'How well do the cams follow?', 'near 0 when steady: good. A lasting error late in the drive: that cam or valve is slow', 413),
@@ -67,6 +67,29 @@ G = [
   (0x5BE2, 'u1', 'ACcomp', 'Does the mixture follow the air conditioning compressor?', '1 = compressor on; wideband over command moves with it: pump voltage or grounds, not the program', 595),
   (0x8354, 'f4', 'PumpDuty2', 'same', '100 the whole time at load 1.0; compare only rows with the same duty', 595),
   (0x4130, 'f4', 'BattV2', 'same', 'volts; a drop with the compressor on that goes with a leaner wideband: pump voltage', 595)]),
+ ('K', 'One lift of more than 6 s in gear, then two minutes of steady driving', 'Warm engine, three times.', [
+  (0x43FC, 'f4', 'RearO2', 'Why does the ECU hold the richer aim after a long lift?', 'rear sensor voltage: slow to rise after the lift = the sensor, see code P013F', 932),
+  (0xA4DD, 'u1', 'RearTest', 'same', 'state of the rear sensor test', 932),
+  (0x7824, 'u2', 'LeanCnt', 'same', 'counter of the richer aim', '928, 932'),
+  (0x77D8, 'f4', 'LeanStep2', 'same', '-0.06 while the richer aim is on', '928, 932'),
+  (0x40D0, 'f4', 'FrontV', 'Is the front oxygen sensor getting slow?', 'voltage before the ECU speed limit: it should jump within 0.1 s when fuel comes back', 954)]),
+ ('L', 'Warm idle and a few stops, compressor on and off', 'Ten minutes, best on the first drives after a flash.', [
+  (0x345C, 'f4', 'AirLearn', 'How much idle air has the ECU learned?', 'near 0 after a flash; engine speed dips on a clutch-in go with a low value', '910, 930, 933'),
+  (0x346C, 'u2', 'AirLearnN', 'same', 'counts up while it learns', 933),
+  (0x8A14, 'f4', 'AirLearnU', 'same', 'the part in use now', '910, 930'),
+  (0x8A50, 'f4', 'AirAC', 'What does the compressor add?', 'steps up with the compressor', 910),
+  (0x5BE3, 'u1', 'ACon', 'same', '1 = compressor asked for', '916, 938')]),
+ ('M', 'Cold drive-away, first 3 minutes', 'Overnight cold engine; once with the compressor off, once with defrost on.', [
+  (0x7FBC, 'f4', 'ColdTim2', 'When does the cold-start retard end?', 'half a second after the pedal is pressed', '920, 926'),
+  (0x63D4, 'f4', 'AirSum', 'same', 'grams of air since the start', 920),
+  (0x8000, 'f4', 'ColdTim3', 'Is the second retard hidden by the compressor?', '4.92 with the compressor off, 0 with it on', 938),
+  (0x5BE3, 'u1', 'ACon2', 'same', '1 = compressor asked for', 938)]),
+ ('N', 'Town driving with shifts and lifts: sudden timing drops', 'Fifteen minutes, warm.', [
+  (0x805C, 'f4', 'TipPull2', 'Which drops are the pull after a pedal press?', 'equals the drop: this one', 915),
+  (0x8028, 'f4', 'LiftPull', 'Which are the clutch-lift pull?', 'equals the drop: this one', 922),
+  (0x7EC8, 'f4', 'CoastTim', 'Which are the coasting timing?', 'equals logged timing: this one', 922),
+  (0x65D0, 'u1', 'Clutch', 'same', '1 = clutch pressed', '901, 922'),
+  (0x65C0, 'u1', 'Neutral', 'Is this byte the neutral switch?', '1 in neutral only: yes', '216, 901')]),
 ]
 PLAIN = [
  ('One full-pedal pull with both wastegate duty tables at 0', 'What pressure does the wastegate spring hold? No map goes below it', 530),
@@ -111,12 +134,12 @@ def size(g):
 
 def doc():
     o = ['# What only the car can tell', '',
-         'One list of every open question that needs a log or a parked read (items 106 to 610). Made by `scripts/trace/car_log_groups.py`; edit the list there.', '',
+         'One list of every open question that needs a log or a parked read (items 106 to 954). Made by `scripts/trace/car_log_groups.py`; edit the list there.', '',
          f'**Normal drives need nothing from this page.** `logs/logcfg.txt` asks for {BASE + SWAP} of {LIMIT} bytes and covers a pull, the highway and knock at once (items 608, 610). '
          'The old group G (knock) is part of it now.', '',
          f'**For a special test:** take the SWAP block ({SWAP} bytes, marked) out of `logcfg.txt` and paste one group of `logs/logcfg_car_groups.txt` in its place. Every group is {SWAP} bytes or less, so the log stays as fast. '
          'Put the block back afterwards. None of these channels has been tried on the car.', '',
-         '**Code P0108 in a pull** (items 358 and 418), the one finding that can cost power, shows in every log: wgdc at 0 while MAP stays high.', '']
+         '**Code P0108 in a pull** (items 358 and 418), the one finding that can cost power, shows in every log: wgdc at 0 while MAP stays high. It comes back as soon as pressure is under the limit (item 900), so look for short pieces.', '']
     for k, name, how, rows in G:
         o += [f'## {k}. {name}', '', f'{how} {size((k, name, how, rows))} bytes.', '', '| Address | Type | Channel | Question | What the answer means | Item |', '|---|---|---|---|---|---|']
         o += [f'| `0xFFFF{a:04X}` | {({"f4": "float", "u2": "16 bit", "u1": "byte"})[t]} | {c} | {q} | {m} | {i} |' for a, t, c, q, m, i in rows] + [''] + ([AFTER[k], ''] if k in AFTER else [])

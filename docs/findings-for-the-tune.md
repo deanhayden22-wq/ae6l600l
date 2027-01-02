@@ -82,6 +82,48 @@ is 14 % at idle and 1.3 % at full pedal: trims that are off only at idle mean de
 
 What to log next, with ready channel groups: `car-log-list.md` (443).
 
+## What the logs of April to December 2026 say about the car (items 900 to 954)
+
+Checked against the logs, not only the program. `python3 scripts/trace/year_in_the_logs.py` tests this page against its items.
+
+**In order, nothing to do**
+
+| Part | What the logs show |
+|---|---|
+| Fuel supply | same fuel per ms of injector time within 1 % from 20 to over 90 % duty (943) |
+| Injector tables | they fit the injectors in the car; new injectors need their own (948) |
+| Clutch | no slip: within 0.1 % in gears 2 to 5 (950) |
+| Thermostat | 178 to 185 °F on the highway (946) |
+| Engine breathing | airflow at equal rpm, pressure and cam within 1 % from May to December (951) |
+| Warm idle | spread 9 to 12 rpm on nearly every day (953) |
+| Starting | all 126 starts catch within 0.24 to 0.36 s (945) |
+| Front sensor | agrees with the wideband within 0.1 to 0.2 AFR (935). Whether it gets slow cannot be read from logged AFR (954) |
+| Turbo | no large change, +4 % rise time with an uncertainty of 9; a small loss is not ruled out (952) |
+
+**Worth a look**
+
+| Subject | What to do |
+|---|---|
+| Rear sensor test | the long richer spells after a lift of over 5 s are this test. Read stored and pending codes once, P013F above all (932) |
+| First drives after a flash | let it idle warm for about 3.5 minutes in total, then key off once: idle air is learned then (933). Until then engine speed can dip under 600 rpm on a clutch-in (930) |
+| Quarter pedal | boost target asks for 4 to 14 psi more than the plate opening can give (929). From 4000 rpm one step of the pedal sensor moves the target by up to 2.4 psi (949) |
+| Airflow curve, 7.58 g/s at 1.48 V | stands 10 % over its neighbours; optional edit (942) |
+| Trims used for an airflow edit | keep only rows with the front sensor over 14.2 AFR (934) |
+| Highway fuel | 20.19g should give about 0.7 mpg back at 75 mph and more (944) |
+| Knock by tune | 20.18 knocked 2.1 to 2.5 times as often as the others, 20.19c less than half as often (931) |
+
+**Traps in the log columns**
+
+| Column | Trap |
+|---|---|
+| CL/OL | up to 2.4 s late in logs up to 8-2; AFC = 0 is the better sign for open loop (940) |
+| ECT | the first row can show the drive before (945) |
+| EGT | is the front sensor's resistance, not exhaust temperature (937) |
+| Injector duty | is cylinder 1, which is cut by 5 %: the other three reach 100 % first (902) |
+| FLKC | glides to the stored value: steps of -0.25 are not new knock (939) |
+| Timing at a walk | moves by +4.6 to -8.2 degrees to hold idle speed (924) |
+| Folders 3-30 and 4-1 | carry the tables of 20.8, not stock (923) |
+
 ## If something goes wrong on the car
 
 | Sign | First thing to know |
