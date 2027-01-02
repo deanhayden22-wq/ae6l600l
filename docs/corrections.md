@@ -21675,3 +21675,23 @@ Trace: `disassembly/analysis/front_test_fuel_in_logs_trace.txt`. Script: `script
 * **Reading a log:** AFC jumping 6 points every half second in a cruise is this test, not hunting, a leak or a MAF error. Leave those rows out when looking at one MAF cell in a short log.
 
 The whole program had been run before (item 1137), and how often the test runs and how quick the sensor is had been read from the logs (item 1142). Not separated: why AFL moves in one test of ten.
+
+---
+
+## 1790. With knock at every firing the ECU ends with no timing taken out and the knock goes on; FBKC 0 and IAM 1 do not prove a quiet engine in steady running — **ANSWERS plan row 1900; ADDS to item 1735; 2027-01-02; SINGLE READER; EMULATION WITH A MADE-UP KNOCK SIGNAL**
+
+Trace: `disassembly/analysis/steady_weak_knock_trace.txt`. Script: `scripts/trace/steady_weak_knock.py` (3 checks, ALL PASS).
+
+| 3500 rpm, 30 s, knock gone at 5° less timing | Flags | Degrees taken out, average |
+|---|---|---|
+| ECU told of every knock (control) | 17 to 18 | 5.5 to 5.8 |
+| One cylinder, every firing | 1 to 3 | 0 |
+| All four, every firing | 2 to 3 | 0 |
+| One cylinder, one firing in three | 11 to 16 | 2.4 to 3.3 |
+
+* **Why:** the threshold is made from each cylinder's own past firings. Knock that is always there becomes its normal level (items 148, 1735).
+* **The steps and the way back are right**, as the control shows. Only the detector goes quiet.
+* **In a pull** the signal changes with rpm and the start of knock is flagged. The gap is steady running.
+* **To see it in a log:** KnkThr by KnkCyl at like rpm, 40 counts or more above that cylinder's usual value (item 1773). Both are in `logs/logcfg.txt`.
+
+Not known: whether this engine ever does it. No log holds these channels yet.
