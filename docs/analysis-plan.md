@@ -979,7 +979,7 @@ the journal on another model. About 3 hours.
 | 1231 | ✓ **Which timing terms react to rising load, and are they on?** — done 2027-01-02 (batch 97) | `0x03F368` and its addends, tip-in pull `[805C]`, `[7BE2]`; whole program with load rising at a held pedal | item 1231: none; confirms item 566 |
 | 1232 | ✓ **Does a faster pedal knock more, and how much faster will 20.19g be?** — done 2027-01-02 (batch 97) | item 998 (5 points more plate, 4.4 % more load), presses and roll-ons of all tunes by load rise | item 1232: 2 to 7 % more at mid pedal: cannot be seen |
 | 1233 | ✓ **Did the cam edit of 20.18a work through rising load?** — done 2027-01-02 (batch 97) | items 968, 1213, 1224: 20.18 against 20.18a to b by load rise | item 1228: ranges too wide in this band: x 4.4 with load rising, x 6.2 without; the proof stays with items 968 and 1213 |
-| 1234 | **Can the knock signal be expected to rise with load rise?** (batch 97) | signal model of items 148 and 1218; level follows at 2 % a firing; load rise of 0.1 in 0.3 s | how many counts the margin shrinks: says whether false flags can explain item 1224 |
+| 1234 | ✓ **Can the knock signal be expected to rise with load rise?** — done 2027-01-02 (batch 97) | signal model of items 148 and 1218; level follows at 2 % a firing; load rise of 0.1 in 0.3 s | item 1234: only if the signal grows like load to the fourth: noise is less likely |
 | 1235 | **Do the checks of batch 97 pass together, and do the pages agree?** (batch 97) | `scripts/trace/run_checks.py`, `docs/knock.md`, `docs/findings-for-the-tune.md` | one line that says what was run and passed |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the

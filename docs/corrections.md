@@ -17063,3 +17063,13 @@ Trace: `disassembly/analysis/knock_forecast_19g_trace.txt`. Checks: `scripts/tra
 * **Now:** 11 knocks in 5.1 minutes at 37 to 66 % pedal, 2600 to 5000 rpm, load 1.0 and more, in 29 hours.
 * **With rises 5, 10, 20 % larger:** x 1.02, 1.04, 1.07.
 * **So** a clear increase with 20.19g has another cause; the limits for putting edits back stay.
+
+---
+
+## 1234. A threshold that lags explains the knock in rising load only if the signal grows like load to the fourth; with load or load squared it makes at most 1.8 times the false flags, seen are 6.3 — **EMULATION WITH ASSUMED SIGNAL LAWS; ANSWERS plan row 1234; ADDS to items 1218 and 1224; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/margin_in_a_rise_trace.txt`. Checks: `scripts/trace/emu_margin_in_a_rise.py` (2, all PASS).
+
+* **Load held:** margin 41 to 51 counts, swinging by itself.
+* **False flags in a rise of 10 / 20 % in 0.3 s:** x 0.7 / 0.6 with signal as load, x 0.6 / 1.8 as load squared, x 2.0 / 30 as load to the fourth. Seen: x 6.3.
+* **So** noise is the less likely cause, not ruled out. `scripts/knock_or_noise.py` on a log with the new channels settles it.
