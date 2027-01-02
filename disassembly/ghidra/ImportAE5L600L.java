@@ -39173,10 +39173,12 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 1 under 1100 rpm. (item 428) Trace: undefined_numbers_cams_fans_trace.txt "
             + "(corrections item 428).");
         count += labelComment(0xFFFF91C4L, "cam_duty_ch0_f32",
-            "[TRACED] f32 % = hold + error term + kick, before the current gain. Writer 0x061FEA. Latch "
+            "[TRACED] f32 % = hold + error term + kick, before the current gain. Writer 0x061FEA; 9.36 while "
+            + "parked (0x061FD4); 95 and 9.36 in turn in the cleaning strokes (0x0622F0, 0x062310). Latch "
             + "window 18 .. 56 (0x061652). Trace: avcs_monitors_trace.txt (corrections item 140).");
         count += labelComment(0xFFFF91C8L, "cam_duty_ch1_f32",
-            "[TRACED] f32 % = hold + error term + kick, before the current gain. Writer 0x061FEA. Latch "
+            "[TRACED] f32 % = hold + error term + kick, before the current gain. Writer 0x061FEA; 9.36 while "
+            + "parked (0x061FD4); 95 and 9.36 in turn in the cleaning strokes (0x0622F0, 0x062310). Latch "
             + "window 18 .. 56 (0x061652). Trace: avcs_monitors_trace.txt (corrections item 140).");
         count += labelComment(0xFFFF91CCL, "cam_output_to_driver_clear_91CC",
             "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x062116; read by 0x0633F8, 0x072674, "
@@ -41281,8 +41283,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = the swing ratio is measured. (item 345) Trace: catalyst_test_trace.txt "
             + "(corrections item 345).");
         count += labelComment(0xFFFF984CL, "cat_monitor_enable",
-            "[TRACED] Byte: catalyst-monitor enable, written by 0x073A74 / 0x074568. Trace: "
-            + "misfire_signal_writer_trace.txt (corrections item 143).");
+            "[TRACED] Byte: catalyst-monitor enable, written by 0x073A74 / 0x074568; cleared by 0x0744B2 "
+            + "after each verdict. Trace: misfire_signal_writer_trace.txt (corrections item 143).");
         count += labelComment(0xFFFF984DL, "catalyst_test_measuring",
             "[TRACED] u8: 1 = the P0420 test is measuring; selects target table B. (item 345) Trace: "
             + "catalyst_test_trace.txt (corrections item 345).");
@@ -43138,8 +43140,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x080538, 0x08070E, 0x0808C2; used only "
             + "there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
         count += labelComment(0xFFFFA3AEL, "rear_o2_enable_bits",
-            "[TRACED] Byte: bit 7 / bit 3 rear-O2 monitor enables, written by 0x08054A. Trace: "
-            + "misfire_signal_writer_trace.txt (corrections item 143).");
+            "[TRACED] Byte: bit 7 / bit 3 rear-O2 monitor enables, written by 0x08054A; bits also changed by "
+            + "the test step 0x08070E. Trace: misfire_signal_writer_trace.txt (corrections item 143).");
         count += labelComment(0xFFFFA3B0L, "at_08054A_08070E_work_A3B0",
             "[TRACED] u16: worked out in the writer. Written by 0x080538, 0x08070E, 0x0808C2; used only "
             + "there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");

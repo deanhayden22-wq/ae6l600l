@@ -16318,3 +16318,15 @@ Trace: `disassembly/analysis/label_cells_trace.txt`. Checks: `scripts/trace/labe
 * **Trap for later checks:** many monitors read all their cells through a ROM list of pointers (`0x063608`, `0x063A88`, `0x0975xx`, `0x0980xx`), so a search of the function's own literals misses them.
 * **Strength:** with labels swapped between functions, 94 % of names are flagged.
 * **Limit:** this proves addresses, not meanings. 17 labels on addresses outside the function list were not tested.
+
+---
+
+## 1103. The writers named in the RAM cell labels are right; four labels left out a second writer, two of them the cam valve duty — **CHECK OF THE NOTES; EXTENDS items 140, 428; ANSWERS plan row 902; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/cell_writers_trace.txt`. Checks: `scripts/trace/cell_writers.py`.
+
+* **Result:** 8,158 writers and 3,696 readers named in the labels. 28 were not seen by the script, and reading them found no false one.
+* **Cam valve duty `[91C4]` / `[91C8]`** has more writers than its label said: 9.36 % while parked, and 95 / 9.36 % in turn in the cleaning strokes (`0x0622F0`, `0x062310`). A logged 95 % is the cleaning, not the control loop.
+* **Also completed:** `[984C]` (cleared after each catalyst verdict) and `[A3AE]` (changed by the test step).
+* **Left alone:** about 75 labels that leave out a start-up or engine-stopped reset.
+* **Limit:** about 1,600 hand-written cell labels name no function and could not be tested.

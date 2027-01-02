@@ -1,0 +1,82 @@
+====================================================================================================================
+WHO WRITES EACH RAM CELL: THE CELL LABELS AGAINST THE CODE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 90 row 902, corrections item 1103)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : none (the labels describe the code of 20.19c)
+Method         : Every function was searched for loads and stores at known addresses and run on made-up states (ram_writers.collect, about 3 minutes). Every writer, reader, 'no writer' and 'never read' named in the comments of the 7,634 RAM cell labels was compared with that. Each difference was read by hand. Then the other way round: for every hand-written label that names a writer, the writers it leaves out were listed and looked up.
+Builds on      : items 444-449, 1102
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 902): is the writer named in each RAM cell label the real one, and the only one?
+
+THE NAMED WRITERS ARE RIGHT.
+  By hand: 255 writers and 67 readers named, 14 not seen by the script.  Made by the label script: 7,903 writers and 3,629 readers, 14 not seen.
+  All 28 were read.  They are stores through an index or a ROM list of pointers that the runs did not reach, cells below the searched range (boot), or sentences about a neighbour.
+  No cell called 'no writer' has a store at a known address, and no cell called 'never read' has a reader outside its own block.
+
+SOME LABELS WERE NOT COMPLETE.
+  79 labels name one writer where the code has more.  Nearly all the others are start-up or engine-stopped resets, or jumps to the named one, and were left alone.
+  Four now name the second writer, because it matters to somebody reading the value:
+    [91C4] [91C8]  cam valve duty: also 9.36 while parked (0x061FD4), and 95 / 9.36 in turn in the cleaning strokes (0x0622F0, 0x062310).
+                   A logged duty of 95 is the cleaning, not the control loop.
+    [984C]         catalyst test enable: 0x0744B2 clears it after each verdict.
+    [A3AE]         rear sensor test bits: the test step 0x08070E changes them too.
+
+HOW GOOD THE CHECK IS.  With the comments tested on other cells almost every writer claim fails, so a wrong one would show.
+
+WHAT IT DOES NOT SAY.  About 1,600 hand-written cell labels name no function, so there was nothing to compare.  Made-up states do not reach every store.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/cell_writers.py)
+====================================================================================================================
+    7634 RAM cell labels
+      writer  written by hand:  248 agree,   7 differ     made by the label script:  7889 agree,  14 differ
+      reader  written by hand:   60 agree,   7 differ     made by the label script:  3629 agree,   0 differ
+      none-w  written by hand:   15 agree,   0 differ     made by the label script:    23 agree,   0 differ
+      none-r  written by hand:   12 agree,   2 differ     made by the label script:    44 agree,   0 differ
+      only-w  written by hand:   19 agree,   2 differ     made by the label script:     0 agree,   1 differ
+      writer 010878  0000 boot_wdt_limit                     seen: -                                        | long; trunc(300/1.6384+0.5)=183 written by 0x010878; compared by 0x010AD8 (0x010AE8)
+      only-w         653C front_o2_lambda_atm_comp           seen: 21D7C                                    | Atmospheric-pressure-compensated front-O2 lambda, clamp(1 + ([8DE4]-1)*T_0x0AAE8C([6898]), 0.75, 2.0) (the definition formula /14.7), or 1.0; written only by 0x021A3C and 0x021D7C (1.0). NOT a sensor voltage.
+      writer 031C9C  76F8 r11_prev_r2_032204                 seen: -                                        | R11: = R2 at the end of every 0x032204 call (0x03283C); never written by 0x031C9C.
+      reader 034884  7884 afl_gate_g1                        seen: 71B58                                    | Conjunction written by 0x0347F0 body at 0x03487A; read by 0x034884 and 0x071B58.
+      only-w         798C ol_enrichment                      seen: 3602A                                    | [DECODED] open-loop enrichment; OL side of FFB sum 0x02FFE0 is min([798C]+[7A20],0.52); written only by 0x03606C (ramp/direct) and reset 0x03602A
+      reader 03606C  79C0 cl_ol_delay_counter_copy           seen: 3605A 36322                              | u16 counter (mov.w only, 0x036322). Not read by 0x03606C.
+      reader 078AC2  9A5C misfire_mon_ratio_9A5C             seen: 789C0                                    | float; written only by 0x077FA0 = 1-D(record by B0 and SW, N); read by 0x0789C0 (candidate dropped when x > ref * it). Siblings [9A60] [9A64] (reader 0x078AC2), [9A68] [9A6C] [9A70] [9A74] [9A78] [9A7C] (reader 0x078DEC).
+      reader 078DEC  9A5C misfire_mon_ratio_9A5C             seen: 789C0                                    | float; written only by 0x077FA0 = 1-D(record by B0 and SW, N); read by 0x0789C0 (candidate dropped when x > ref * it). Siblings [9A60] [9A64] (reader 0x078AC2), [9A68] [9A6C] [9A70] [9A74] [9A78] [9A7C] (reader 0x078DEC).
+      none-r         9FDE misfire_mon_tally_9FDE             seen: 789C0                                    | byte; saturating tally of 0x0789C0 ([9FDF]: 0x078AC2, [9FE0]: 0x078DEC); zeroed at pass 400; no reader found.
+      writer 000756  BFFC boot_marker_BFFC                   seen: -                                        | long 0x5AA5A55A written by 0x000756 on every boot-block exit; gates only the message window
+      writer 06EDC6  24E8 cam_rest_angle_learned_ch0         seen: 6E760 6E834                              | u16 with complement, * 0.00274658 deg. Writer 0x06EDC6.
+      writer 06EDC6  24EC cam_rest_angle_learned_ch1         seen: 6E760 6E844                              | u16 with complement, * 0.00274658 deg. Writer 0x06EDC6.
+      writer 06EDC6  24F0 cam_rest_angle_is_learned          seen: 6E760 6E854                              | u8 with complement: 1 = references stored. Writer 0x06EDC6.
+      reader 0764EE  25CC misfire_cyl_corr_table             seen: -                                        | Kept table: learned per-cylinder correction cells (u16 x 0.0152587890625 - 500), 312 bytes per index [9FC6]; read by 0x0764EE. Not a tick counter.
+      none-r         31F0 quiet_pressure_kept                seen: 3E6E0                                    | f32 mmHg (kept): last quiet test pressure. No reader outside its block found. (item 253)
+      writer 013108  5C46 front_o2_heater_stop_asked         seen: 129E6                                    | Set by 0x013108. (item 308)
+      reader 0340A0  7870 cl_target_special_block            seen: 33DBE                                    | Start of the block used by 0x0340A0 and 0x033DBE; f32 parts lie below it. (item 408)
+      reader 036F76  7A24 hot_enrich_load_gate_block         seen: -                                        | Base address used by 0x036F76. (item 409)
+      only-w         65E9 starter_request_hold_out_65E9      seen: 22D2C                                    | u8: worked out in the writer. Written by 0x022D2C; read by 0x022E8A. Trace flags_415C_36BE_trace.txt: "Byte [4172] is stored only by 0x006FFC (from 0x022E8A: 1 iff byte [65E9] == 1 or byte [6620] == 1 or word" (item 444)
+      writer 050222  87F8 base_idle_air_by_coolant_87E8_elem seen: -                                        | 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)
+      writer 050222  8804 base_idle_air_by_coolant_87E8_elem seen: -                                        | 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)
+      writer 050222  880C base_idle_air_by_coolant_87E8_elem seen: -                                        | 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)
+      writer 050222  8814 base_idle_air_by_coolant_87E8_elem seen: -                                        | 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)
+      writer 050222  881C base_idle_air_by_coolant_87E8_elem seen: -                                        | 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)
+      writer 050222  8848 base_idle_air_by_coolant_87E8_elem seen: -                                        | 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)
+      writer 050222  8850 base_idle_air_by_coolant_87E8_elem seen: -                                        | 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)
+      writer 050222  8858 base_idle_air_by_coolant_87E8_elem seen: -                                        | 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)
+      writer 050222  8860 base_idle_air_by_coolant_87E8_elem seen: -                                        | 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)
+      writer 050222  8868 base_idle_air_by_coolant_87E8_elem seen: -                                        | 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)
+      writer 00FDEC  5F7B mailbox_write_alternate_elem_5F7B  seen: -                                        | u8: element of a table or record. Stored through a pointer or index in 0x00FDEC; used by 0x017F1C. (item 449)
+      writer 09CD50  B202 ring_read_bytes_elem_B202          seen: -                                        | u8: element of a table or record. Stored through a pointer or index in 0x09CD50; used by 0x099130. (item 449)
+      writer 09CD50  B292 ring_read_bytes_elem_B292          seen: -                                        | u8: element of a table or record. Stored through a pointer or index in 0x09CD50; used by 0x099630. (item 449)
+      writer 09CD50  B29A ring_read_bytes_elem_B29A          seen: -                                        | u8: element of a table or record. Stored through a pointer or index in 0x09CD50; used by 0x0997D0. (item 449)
+    
+    control (each comment tested on the cell 500 records away):
+    7634 RAM cell labels
+      writer  written by hand:    2 agree, 253 differ     made by the label script:    63 agree, 7840 differ
+      reader  written by hand:    0 agree,  67 differ     made by the label script:    11 agree, 3618 differ
+      none-w  written by hand:    0 agree,  15 differ     made by the label script:     8 agree,  15 differ
+      none-r  written by hand:    0 agree,  14 differ     made by the label script:     9 agree,  35 differ
+      named   written by hand:   12 agree, 856 differ     made by the label script:     6 agree, 372 differ
+      only-w  written by hand:    3 agree,  18 differ     made by the label script:     0 agree,   1 differ
