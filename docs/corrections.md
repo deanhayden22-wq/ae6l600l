@@ -21673,3 +21673,19 @@ Trace: `disassembly/analysis/front_test_trims_trace.txt`. Script: `scripts/trace
 No lever.
 
 ---
+
+## 1793. Trouble codes survive a key off and on while rolling, and the restart counts as a new drive — **ANSWERS plan row 1920; CLOSES an open point of item 1760; ADDS to item 349; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/codes_over_rolling_restart_trace.txt`. Script: `scripts/trace/codes_over_rolling_restart.py` (6 checks, all pass).
+
+* **Stored codes stay,** and the lamp stays on (all 87 codes that store at the first failure).
+* **It counts as a drive:** the ECU runs its key-off routine `0x09ED4C` before it restarts. One of the 40 two-drive codes is stored when it fails once before and once after.
+* **After a repair** the lamp goes out with the third such restart in which the test passed.
+* **A reset in the middle of a drive without key-off** keeps stored codes, but forgets a first failure of a two-drive code.
+* Inferred: the same for every key-off of more than about 0.2 s, parked or rolling.
+
+No lever, nothing to log.
+
+**State of the list:** with this row the four sources of new rows are used up. What is left without a description is lock code, left alone on purpose, and points that need the car.
+
+---
