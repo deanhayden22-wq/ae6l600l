@@ -1042,9 +1042,9 @@ the journal on another model. About 3 hours.
 | 1286 | ✓ **How long does the engine take to warm up?** — done 2027-01-02 (batch 104) | every start under 80 F coolant | item 1286: about 8 minutes idling, 4 driving |
 | 1287 | ✓ **Why did the warm-up of 12-31 take 21 minutes?** — done 2027-01-02 (batch 104) | coolant every two minutes against other cold starts | item 1286: it idled in 36 F air; no sign of a bad thermostat on the road |
 | 1288 | ✓ **Is it better to idle or to drive off?** — done 2027-01-02 (batch 104) | the starts of row 1286 | item 1286: drive off gently: twice as fast |
-| 1289 | **Do the results pages name the health of the car?** (batch 104) | `docs/findings-for-the-tune.md` | one line |
-| 1290 | **Do the four lines still fit together?** (batch 104) | `scripts/check_lines.py` | clashes, or none |
-| 1291 | **Do the checks of batch 104 pass together?** (batch 104) | `scripts/trace/run_checks.py` | one line that says what was run and passed |
+| 1289 | ✓ **Do the results pages name the health of the car?** — done 2027-01-02 (batch 104) | `docs/findings-for-the-tune.md` | item 1291: yes, one line |
+| 1290 | ✓ **Do the four lines still fit together?** — done 2027-01-02 (batch 104) | `scripts/check_lines.py` | item 1291: numbers, rows and files fit; only names clash |
+| 1291 | ✓ **Do the checks of batch 104 pass together?** — done 2027-01-02 (batch 104) | `scripts/trace/run_checks.py` | item 1291: 6 scripts pass |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

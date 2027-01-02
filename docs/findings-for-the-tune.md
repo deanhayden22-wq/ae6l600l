@@ -144,6 +144,7 @@ Checked against the logs, not only the program. The same checks on a new log: `p
 | Air conditioning in old logs | at a warm idle airflow under 4.35 g/s is off, over 4.75 on (1258); compare idle figures within one group only: with it on the trim is about 5 to 7 % lower (1263) |
 | Cause of that lower trim | open; not tank vapour, heat or fans (1268, 1269) |
 | Warm idle in 20.19g | reads the same as now, 3.8 g/s with the air conditioning off: the new airflow curve starts above it (1270) |
+| Health of the car in the logs | the clutch does not slip (1284); boost after a press the same in August as in May (1285); warm-up normal (1286) |
 | What an edit could be | only less timing or less cam in the cells themselves: no term acts on a rise alone (1231) |
 | 20.19g at mid pedal | the faster rise should add 2 to 7 % knock there, which cannot be seen (1232). A clear increase has another cause |
 | After a pedal press | 7.3 times as frequent from 0.52 to 1 s after it as later (1212), 1.4 degrees for about 2 s, about 16 of 2,349 presses (1217). So no edit for it |

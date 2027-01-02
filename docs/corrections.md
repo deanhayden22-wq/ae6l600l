@@ -17475,3 +17475,12 @@ Trace: `disassembly/analysis/warm_up_trace.txt`. Checks: `scripts/trace/warm_up.
 * **Idling:** about 8 minutes and 220 g of fuel to 175 °F. **Driving:** 4 minutes, 317 g, 1.4 miles.
 * **12-31:** 21 minutes, 94 % standing in 36 °F air; stuck near 160 °F, then 174 °F within two minutes of driving. 180 °F on the road, so no sign of a stuck thermostat. Heater on full is the likely cause, not proven.
 * **Drive off gently:** the mixture goes lean in load rises on a cold engine (item 1238).
+
+---
+
+## 1291. The checks of batch 104 pass together; the results page names the health of the car — **CHECK OF THE CHECKS; ANSWERS plan rows 1289, 1290 and 1291; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/batch_104_checks_trace.txt`. Checks: `scripts/trace/run_checks.py` (6 scripts, all PASS).
+
+* **Run:** 6 scripts, all pass.
+* **Page:** `docs/findings-for-the-tune.md`.

@@ -1,0 +1,30 @@
+====================================================================================================================
+DO THE CHECKS OF BATCH 104 PASS TOGETHER?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 104 row 1291, corrections item 1291)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The scripts of items 1284 to 1286 and the page checks run together; check_lines.py on the newest branches.
+Builds on      : items 1284 to 1286
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1291): one line that says what was run and passed
+
+YES. 6 scripts, all PASS (list under OBSERVED). The results page has one line on the health of the car (row 1289). Numbers, rows and files of the four lines fit; only names clash, as in item 1264 (row 1290).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/run_checks.py)
+====================================================================================================================
+    PASS  spool_by_tune.py: 21 s, ALL PASS 1
+    PASS  clutch_slip.py: 24 s, ALL PASS 1
+    PASS  results_page_2.py: 0 s, ALL PASS 3
+    PASS  year_in_the_logs.py: 0 s, ALL PASS 4
+    PASS  pages_found.py: 0 s, ALL PASS 3
+    PASS  warm_up.py: 17 s, ALL PASS 2
+    ALL PASS 6
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
