@@ -131927,6 +131927,1456 @@
    "item": 850,
    "cluster": "trouble_code_switches",
    "decoded_name": "code_switch_P0000_record_195"
+  },
+  {
+   "address": "0x0AAE20",
+   "kind": "rom",
+   "name": "cal_Engine_Load_Limit_B_Maximum_RPM_Multiplier",
+   "comment": "table: Numbers of the definition table \"Engine Load Limit B Maximum (RPM) - Multiplier\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Engine_Load_Limit_B_Maximum_RPM_Multiplier"
+  },
+  {
+   "address": "0x0C0C08",
+   "kind": "rom",
+   "name": "cal_Target_Boost_Compensation_1st_Gear_Speed_Disable",
+   "comment": "table: Numbers of the definition table \"Target Boost Compensation (1st Gear) Speed Disable\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Target_Boost_Compensation_1st_Gear_Speed_Disable"
+  },
+  {
+   "address": "0x0C0C0C",
+   "kind": "rom",
+   "name": "cal_Target_Boost_Compensation_1st_Gear",
+   "comment": "table: Numbers of the definition table \"Target Boost Compensation (1st Gear)\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Target_Boost_Compensation_1st_Gear"
+  },
+  {
+   "address": "0x0C0C14",
+   "kind": "rom",
+   "name": "axis_coolant_of_2_tables_target_boost_comp_ect",
+   "comment": "scale: Scale for Coolant Temperature (16 points) of \"Target Boost Compensation (ECT)\"; Initial/Max Wastegate Duty Compensation (ECT). Input: coolant_temp [6350]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_coolant_of_2_tables_target_boost_comp_ect"
+  },
+  {
+   "address": "0x0C0C54",
+   "kind": "rom",
+   "name": "axis_intake_air_of_4_tables_initial_max_wastegate_duty_comp_iat",
+   "comment": "scale: Scale for Intake Temperature (16 points) of \"Initial/Max Wastegate Duty Compensation (IAT)\"; TD Proportional Compensation (IAT); TD Integral Positive Compensation (IAT); TD Integral Negative Compensation (IAT). Input: intake_air_temp [6364]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_intake_air_of_4_tables_initial_max_wastegate_duty_comp_iat"
+  },
+  {
+   "address": "0x0C0CF4",
+   "kind": "rom",
+   "name": "cal_Target_Boost_Compensation_ECT",
+   "comment": "table: Numbers of the definition table \"Target Boost Compensation (ECT)\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Target_Boost_Compensation_ECT"
+  },
+  {
+   "address": "0x0C0D04",
+   "kind": "rom",
+   "name": "axis_boost_error_of_turbo_dynamics_proportional",
+   "comment": "scale: Scale for Boost Error (9 points) of \"Turbo Dynamics Proportional\". Input: boost_error [5CA0]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_boost_error_of_turbo_dynamics_proportional"
+  },
+  {
+   "address": "0x0C0D3C",
+   "kind": "rom",
+   "name": "axis_boost_error_of_turbo_dynamics_integral_negative",
+   "comment": "scale: Scale for Boost Error (9 points) of \"Turbo Dynamics Integral Negative\". Input: boost_error [5CA0]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_boost_error_of_turbo_dynamics_integral_negative"
+  },
+  {
+   "address": "0x0C0D74",
+   "kind": "rom",
+   "name": "axis_boost_error_of_turbo_dynamics_integral_positive",
+   "comment": "scale: Scale for Boost Error (9 points) of \"Turbo Dynamics Integral Positive\". Input: boost_error [5CA0]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_boost_error_of_turbo_dynamics_integral_positive"
+  },
+  {
+   "address": "0x0C0E24",
+   "kind": "rom",
+   "name": "axis_intake_air_of_target_boost_comp_iat",
+   "comment": "scale: Scale for Intake Temperature (6 points) of \"Target Boost Compensation (IAT)_\". Input: intake_air_temp [6364]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_intake_air_of_target_boost_comp_iat"
+  },
+  {
+   "address": "0x0C0E3C",
+   "kind": "rom",
+   "name": "cal_Target_Boost_Compensation_IAT",
+   "comment": "table: Numbers of the definition table \"Target Boost Compensation (IAT)_\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Target_Boost_Compensation_IAT"
+  },
+  {
+   "address": "0x0C0E6C",
+   "kind": "rom",
+   "name": "axis_rpm_of_initial_max_wastegate_duty_comp_atm_pressure",
+   "comment": "scale: Scale for Engine Speed (4 points) of \"Initial/Max Wastegate Duty Compensation (Atm. Pressure)\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_initial_max_wastegate_duty_comp_atm_pressure"
+  },
+  {
+   "address": "0x0C0EAC",
+   "kind": "rom",
+   "name": "axis_rpm_of_target_boost_comp_atm_pressure",
+   "comment": "scale: Scale for Engine Speed (6 points) of \"Target Boost Compensation (Atm. Pressure)_\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_target_boost_comp_atm_pressure"
+  },
+  {
+   "address": "0x0C0EC4",
+   "kind": "rom",
+   "name": "cal_Target_Boost_Compensation_Atm_Pressure",
+   "comment": "table: Numbers of the definition table \"Target Boost Compensation (Atm. Pressure)_\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Target_Boost_Compensation_Atm_Pressure"
+  },
+  {
+   "address": "0x0C0F24",
+   "kind": "rom",
+   "name": "axis_rpm_of_max_wastegate_duty",
+   "comment": "scale: Scale for Engine Speed (13 points) of \"Max Wastegate Duty_\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_max_wastegate_duty"
+  },
+  {
+   "address": "0x0C111C",
+   "kind": "rom",
+   "name": "axis_rpm_of_initial_wastegate_duty",
+   "comment": "scale: Scale for Engine Speed (13 points) of \"Initial Wastegate Duty_\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_initial_wastegate_duty"
+  },
+  {
+   "address": "0x0C1304",
+   "kind": "rom",
+   "name": "axis_rpm_of_target_boost",
+   "comment": "scale: Scale for Engine Speed (15 points) of \"Target Boost_\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_target_boost"
+  },
+  {
+   "address": "0x0C1780",
+   "kind": "rom",
+   "name": "axis_load_of_calculated_engine_torque_a",
+   "comment": "scale: Scale for Engine Load (16 points) of \"Calculated Engine Torque A\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_calculated_engine_torque_a"
+  },
+  {
+   "address": "0x0C17C0",
+   "kind": "rom",
+   "name": "axis_rpm_of_calculated_engine_torque_a",
+   "comment": "scale: Scale for Engine Speed (16 points) of \"Calculated Engine Torque A\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_calculated_engine_torque_a"
+  },
+  {
+   "address": "0x0C1A00",
+   "kind": "rom",
+   "name": "axis_load_of_calculated_engine_torque_b",
+   "comment": "scale: Scale for Engine Load (16 points) of \"Calculated Engine Torque B\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_calculated_engine_torque_b"
+  },
+  {
+   "address": "0x0C1A40",
+   "kind": "rom",
+   "name": "axis_rpm_of_calculated_engine_torque_b",
+   "comment": "scale: Scale for Engine Speed (16 points) of \"Calculated Engine Torque B\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_calculated_engine_torque_b"
+  },
+  {
+   "address": "0x0C1C80",
+   "kind": "rom",
+   "name": "axis_load_of_calculated_engine_torque_c",
+   "comment": "scale: Scale for Engine Load (16 points) of \"Calculated Engine Torque C\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_calculated_engine_torque_c"
+  },
+  {
+   "address": "0x0C1CC0",
+   "kind": "rom",
+   "name": "axis_rpm_of_calculated_engine_torque_c",
+   "comment": "scale: Scale for Engine Speed (16 points) of \"Calculated Engine Torque C\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_calculated_engine_torque_c"
+  },
+  {
+   "address": "0x0C1F00",
+   "kind": "rom",
+   "name": "axis_load_of_calculated_engine_torque_d",
+   "comment": "scale: Scale for Engine Load (16 points) of \"Calculated Engine Torque D\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_calculated_engine_torque_d"
+  },
+  {
+   "address": "0x0C1F40",
+   "kind": "rom",
+   "name": "axis_rpm_of_calculated_engine_torque_d",
+   "comment": "scale: Scale for Engine Speed (16 points) of \"Calculated Engine Torque D\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_calculated_engine_torque_d"
+  },
+  {
+   "address": "0x0C3474",
+   "kind": "rom",
+   "name": "cal_Gear_Determination_Thresholds_A",
+   "comment": "table: Numbers of the definition table \"Gear Determination Thresholds A\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Gear_Determination_Thresholds_A"
+  },
+  {
+   "address": "0x0C3488",
+   "kind": "rom",
+   "name": "cal_Gear_Determination_Thresholds_B",
+   "comment": "table: Numbers of the definition table \"Gear Determination Thresholds B\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Gear_Determination_Thresholds_B"
+  },
+  {
+   "address": "0x0C349C",
+   "kind": "rom",
+   "name": "cal_Gear_Determination_Thresholds_C",
+   "comment": "table: Numbers of the definition table \"Gear Determination Thresholds C\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Gear_Determination_Thresholds_C"
+  },
+  {
+   "address": "0x0C3600",
+   "kind": "rom",
+   "name": "axis_rpm_of_engine_load_limit_b_maximum_rpm",
+   "comment": "scale: Scale for Engine Speed (2 points) of \"Engine Load Limit B Maximum (RPM)\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_engine_load_limit_b_maximum_rpm"
+  },
+  {
+   "address": "0x0C3B7C",
+   "kind": "rom",
+   "name": "axis_intake_air_of_maf_comp_iat",
+   "comment": "scale: Scale for Intake Temperature (5 points) of \"MAF Compensation (IAT)\". Input: intake_air_temp [6364]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_intake_air_of_maf_comp_iat"
+  },
+  {
+   "address": "0x0C3B90",
+   "kind": "rom",
+   "name": "axis_airflow_of_maf_comp_iat",
+   "comment": "scale: Scale for Mass Airflow (8 points) of \"MAF Compensation (IAT)\". Input: maf_window_max [6420]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_airflow_of_maf_comp_iat"
+  },
+  {
+   "address": "0x0C3BB0",
+   "kind": "rom",
+   "name": "cal_MAF_Compensation_IAT",
+   "comment": "table: Numbers of the definition table \"MAF Compensation (IAT)\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_MAF_Compensation_IAT"
+  },
+  {
+   "address": "0x0C3BD8",
+   "kind": "rom",
+   "name": "axis_manifold_pressure_of_engine_load_comp_cruise_mp",
+   "comment": "scale: Scale for Manifold Pressure (11 points) of \"Engine Load Compensation Cruise (MP)\". Input: manifold_pressure [620C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_manifold_pressure_of_engine_load_comp_cruise_mp"
+  },
+  {
+   "address": "0x0C3C04",
+   "kind": "rom",
+   "name": "axis_rpm_of_engine_load_comp_cruise_mp",
+   "comment": "scale: Scale for Engine Speed (14 points) of \"Engine Load Compensation Cruise (MP)\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_engine_load_comp_cruise_mp"
+  },
+  {
+   "address": "0x0C3C3C",
+   "kind": "rom",
+   "name": "cal_Engine_Load_Compensation_Cruise_MP",
+   "comment": "table: Numbers of the definition table \"Engine Load Compensation Cruise (MP)\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Engine_Load_Compensation_Cruise_MP"
+  },
+  {
+   "address": "0x0C3CD8",
+   "kind": "rom",
+   "name": "axis_manifold_pressure_of_engine_load_comp_non_cruise_mp",
+   "comment": "scale: Scale for Manifold Pressure (11 points) of \"Engine Load Compensation Non-Cruise (MP)\". Input: manifold_pressure [620C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_manifold_pressure_of_engine_load_comp_non_cruise_mp"
+  },
+  {
+   "address": "0x0C3D04",
+   "kind": "rom",
+   "name": "axis_rpm_of_engine_load_comp_non_cruise_mp",
+   "comment": "scale: Scale for Engine Speed (14 points) of \"Engine Load Compensation Non-Cruise (MP)\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_engine_load_comp_non_cruise_mp"
+  },
+  {
+   "address": "0x0C3D3C",
+   "kind": "rom",
+   "name": "cal_Engine_Load_Compensation_Non_Cruise_MP",
+   "comment": "table: Numbers of the definition table \"Engine Load Compensation Non-Cruise (MP)\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Engine_Load_Compensation_Non_Cruise_MP"
+  },
+  {
+   "address": "0x0CC840",
+   "kind": "rom",
+   "name": "axis_manifold_pressure_of_cranking_fuel_ipw_comp_map",
+   "comment": "scale: Scale for Manifold Pressure (10 points) of \"Cranking Fuel IPW Compensation (MAP)\". Input: manifold_pressure [620C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_manifold_pressure_of_cranking_fuel_ipw_comp_map"
+  },
+  {
+   "address": "0x0CC874",
+   "kind": "rom",
+   "name": "axis_pedal_of_cranking_fuel_ipw_comp_accelerator",
+   "comment": "scale: Scale for Accelerator Pedal Angle (10 points) of \"Cranking Fuel IPW Compensation (Accelerator)\". Input: accel_pedal [64D8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_pedal_of_cranking_fuel_ipw_comp_accelerator"
+  },
+  {
+   "address": "0x0CC8A8",
+   "kind": "rom",
+   "name": "axis_intake_air_of_cranking_fuel_ipw_comp_iat",
+   "comment": "scale: Scale for Intake Temperature (5 points) of \"Cranking Fuel IPW Compensation (IAT)\". Input: intake_air_temp [6364]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_intake_air_of_cranking_fuel_ipw_comp_iat"
+  },
+  {
+   "address": "0x0CCD38",
+   "kind": "rom",
+   "name": "axis_rpm_of_cl_to_ol_transition_with_delay_throttle",
+   "comment": "scale: Scale for Engine Speed (16 points) of \"CL to OL Transition with Delay (Throttle)\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_cl_to_ol_transition_with_delay_throttle"
+  },
+  {
+   "address": "0x0CCD88",
+   "kind": "rom",
+   "name": "axis_plate_of_minimum_primary_open_loop_enrichment_throttle",
+   "comment": "scale: Scale for Throttle Plate Opening Angle (6 points) of \"Minimum Primary Open Loop Enrichment (Throttle)\". Input: throttle_plate_angle [62DC]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_plate_of_minimum_primary_open_loop_enrichment_throttle"
+  },
+  {
+   "address": "0x0CCDA8",
+   "kind": "rom",
+   "name": "axis_pedal_of_minimum_primary_open_loop_enrichment_accelerator",
+   "comment": "scale: Scale for Accelerator Pedal Angle (6 points) of \"Minimum Primary Open Loop Enrichment (Accelerator)\". Input: accel_pedal [64D8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_pedal_of_minimum_primary_open_loop_enrichment_accelerator"
+  },
+  {
+   "address": "0x0CD128",
+   "kind": "rom",
+   "name": "axis_boost_error_of_tip_in_enrichment_comp_boost_error",
+   "comment": "scale: Scale for Boost Error (9 points) of \"Tip-in Enrichment Compensation (Boost Error)\". Input: target boost [5CA8] or outside pressure, the larger, minus manifold pressure [620C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_boost_error_of_tip_in_enrichment_comp_boost_error"
+  },
+  {
+   "address": "0x0CE5B8",
+   "kind": "rom",
+   "name": "axis_rpm_of_cl_to_ol_transition_with_delay_base_pulse_width",
+   "comment": "scale: Scale for Engine Speed (16 points) of \"CL to OL Transition with Delay (Base Pulse Width)\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_cl_to_ol_transition_with_delay_base_pulse_width"
+  },
+  {
+   "address": "0x0CE618",
+   "kind": "rom",
+   "name": "axis_airflow_of_cl_to_ol_transition_counter_step_value_maf",
+   "comment": "scale: Scale for Mass Airflow (10 points) of \"CL to OL Transition Counter Step Value (MAF)\". Input: mass_airflow_gps [63C4]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_airflow_of_cl_to_ol_transition_counter_step_value_maf"
+  },
+  {
+   "address": "0x0CED74",
+   "kind": "rom",
+   "name": "axis_plate_change_of_throttle_tip_in_enrichment_b",
+   "comment": "scale: Scale for Throttle Angle Change (18 points) of \"Throttle Tip-in Enrichment B\". Input: plate_change_2calls [62E4]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_plate_change_of_throttle_tip_in_enrichment_b"
+  },
+  {
+   "address": "0x0CF680",
+   "kind": "rom",
+   "name": "axis_rpm_of_cranking_fuel_ipw_comp_imm_non_cruise_rpm",
+   "comment": "scale: Scale for Engine Speed (5 points) of \"Cranking Fuel IPW Compensation Imm. Non-Cruise (RPM)\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_cranking_fuel_ipw_comp_imm_non_cruise_rpm"
+  },
+  {
+   "address": "0x0CF694",
+   "kind": "rom",
+   "name": "axis_coolant_of_cranking_fuel_ipw_comp_imm_non_cruise_rpm",
+   "comment": "scale: Scale for Coolant Temperature (7 points) of \"Cranking Fuel IPW Compensation Imm. Non-Cruise (RPM)\". Input: coolant_temp [6350]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_coolant_of_cranking_fuel_ipw_comp_imm_non_cruise_rpm"
+  },
+  {
+   "address": "0x0CF6D4",
+   "kind": "rom",
+   "name": "axis_rpm_of_cranking_fuel_ipw_comp_imm_cruise_rpm",
+   "comment": "scale: Scale for Engine Speed (5 points) of \"Cranking Fuel IPW Compensation Imm. Cruise (RPM)\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_cranking_fuel_ipw_comp_imm_cruise_rpm"
+  },
+  {
+   "address": "0x0CF6E8",
+   "kind": "rom",
+   "name": "axis_coolant_of_cranking_fuel_ipw_comp_imm_cruise_rpm",
+   "comment": "scale: Scale for Coolant Temperature (7 points) of \"Cranking Fuel IPW Compensation Imm. Cruise (RPM)\". Input: coolant_temp [6350]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_coolant_of_cranking_fuel_ipw_comp_imm_cruise_rpm"
+  },
+  {
+   "address": "0x0CF898",
+   "kind": "rom",
+   "name": "axis_load_of_min_primary_base_enrichment_1_non_cruise",
+   "comment": "scale: Scale for Engine Load (8 points) of \"Min Primary Base Enrichment 1 Non-Cruise\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_min_primary_base_enrichment_1_non_cruise"
+  },
+  {
+   "address": "0x0CF938",
+   "kind": "rom",
+   "name": "axis_load_of_min_primary_base_enrichment_1_cruise",
+   "comment": "scale: Scale for Engine Load (9 points) of \"Min Primary Base Enrichment 1 Cruise\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_min_primary_base_enrichment_1_cruise"
+  },
+  {
+   "address": "0x0CFCA4",
+   "kind": "rom",
+   "name": "axis_load_of_primary_open_loop_fueling_kca_alternate_mode",
+   "comment": "scale: Scale for Engine Load (17 points) of \"Primary Open Loop Fueling (KCA Alternate Mode)\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_primary_open_loop_fueling_kca_alternate_mode"
+  },
+  {
+   "address": "0x0CFCE8",
+   "kind": "rom",
+   "name": "axis_rpm_of_primary_open_loop_fueling_kca_alternate_mode",
+   "comment": "scale: Scale for Engine Speed (18 points) of \"Primary Open Loop Fueling (KCA Alternate Mode)\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_primary_open_loop_fueling_kca_alternate_mode"
+  },
+  {
+   "address": "0x0CFE64",
+   "kind": "rom",
+   "name": "axis_load_of_primary_open_loop_fueling_failsafe_kca_alternate_mode",
+   "comment": "scale: Scale for Engine Load (17 points) of \"Primary Open Loop Fueling (Failsafe)(KCA Alternate Mode)\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_primary_open_loop_fueling_failsafe_kca_alternate_mode"
+  },
+  {
+   "address": "0x0CFEA8",
+   "kind": "rom",
+   "name": "axis_rpm_of_primary_open_loop_fueling_failsafe_kca_alternate_mode",
+   "comment": "scale: Scale for Engine Speed (18 points) of \"Primary Open Loop Fueling (Failsafe)(KCA Alternate Mode)\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_primary_open_loop_fueling_failsafe_kca_alternate_mode"
+  },
+  {
+   "address": "0x0D01B8",
+   "kind": "rom",
+   "name": "axis_load_of_primary_open_loop_fueling_kca_additive_b_low",
+   "comment": "scale: Scale for Engine Load (17 points) of \"Primary Open Loop Fueling (KCA Additive B Low)\". The table is never read. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_primary_open_loop_fueling_kca_additive_b_low"
+  },
+  {
+   "address": "0x0D01FC",
+   "kind": "rom",
+   "name": "axis_rpm_of_primary_open_loop_fueling_kca_additive_b_low",
+   "comment": "scale: Scale for Engine Speed (18 points) of \"Primary Open Loop Fueling (KCA Additive B Low)\". The table is never read. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_primary_open_loop_fueling_kca_additive_b_low"
+  },
+  {
+   "address": "0x0D0378",
+   "kind": "rom",
+   "name": "axis_load_of_primary_open_loop_fueling_kca_additive_b_high",
+   "comment": "scale: Scale for Engine Load (17 points) of \"Primary Open Loop Fueling (KCA Additive B High)\". The table is never read. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_primary_open_loop_fueling_kca_additive_b_high"
+  },
+  {
+   "address": "0x0D03BC",
+   "kind": "rom",
+   "name": "axis_rpm_of_primary_open_loop_fueling_kca_additive_b_high",
+   "comment": "scale: Scale for Engine Speed (18 points) of \"Primary Open Loop Fueling (KCA Additive B High)\". The table is never read. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_primary_open_loop_fueling_kca_additive_b_high"
+  },
+  {
+   "address": "0x0D0538",
+   "kind": "rom",
+   "name": "axis_load_of_primary_open_loop_fueling_failsafe",
+   "comment": "scale: Scale for Engine Load (17 points) of \"Primary Open Loop Fueling (Failsafe)\". The table is never read. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_primary_open_loop_fueling_failsafe"
+  },
+  {
+   "address": "0x0D057C",
+   "kind": "rom",
+   "name": "axis_rpm_of_primary_open_loop_fueling_failsafe",
+   "comment": "scale: Scale for Engine Speed (18 points) of \"Primary Open Loop Fueling (Failsafe)\". The table is never read. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_primary_open_loop_fueling_failsafe"
+  },
+  {
+   "address": "0x0D07A4",
+   "kind": "rom",
+   "name": "axis_rpm_of_per_injector_pulse_width_comp_a",
+   "comment": "scale: Scale for Engine Speed (17 points) of \"Per Injector Pulse Width Compensation A\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_per_injector_pulse_width_comp_a"
+  },
+  {
+   "address": "0x0D0950",
+   "kind": "rom",
+   "name": "axis_rpm_of_per_injector_pulse_width_comp_b",
+   "comment": "scale: Scale for Engine Speed (17 points) of \"Per Injector Pulse Width Compensation B\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_per_injector_pulse_width_comp_b"
+  },
+  {
+   "address": "0x0D0AFC",
+   "kind": "rom",
+   "name": "axis_rpm_of_per_injector_pulse_width_comp_c",
+   "comment": "scale: Scale for Engine Speed (17 points) of \"Per Injector Pulse Width Compensation C\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_per_injector_pulse_width_comp_c"
+  },
+  {
+   "address": "0x0D0CA8",
+   "kind": "rom",
+   "name": "axis_rpm_of_per_injector_pulse_width_comp_d",
+   "comment": "scale: Scale for Engine Speed (17 points) of \"Per Injector Pulse Width Compensation D\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_per_injector_pulse_width_comp_d"
+  },
+  {
+   "address": "0x0D13A4",
+   "kind": "rom",
+   "name": "axis_load_of_cl_fueling_target_comp_imm_cruise_ect",
+   "comment": "scale: Scale for Engine Load (3 points) of \"CL Fueling Target Compensation Imm. Cruise (ECT)\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_cl_fueling_target_comp_imm_cruise_ect"
+  },
+  {
+   "address": "0x0D1410",
+   "kind": "rom",
+   "name": "axis_load_of_cl_fueling_target_comp_imm_non_cruise_ect",
+   "comment": "scale: Scale for Engine Load (3 points) of \"CL Fueling Target Compensation Imm. Non-Cruise (ECT)\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_cl_fueling_target_comp_imm_non_cruise_ect"
+  },
+  {
+   "address": "0x0D147C",
+   "kind": "rom",
+   "name": "axis_load_of_cl_fueling_target_comp_a_load",
+   "comment": "scale: Scale for Engine Load (11 points) of \"CL Fueling Target Compensation A (Load)\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_cl_fueling_target_comp_a_load"
+  },
+  {
+   "address": "0x0D14A8",
+   "kind": "rom",
+   "name": "axis_rpm_of_cl_fueling_target_comp_a_load",
+   "comment": "scale: Scale for Engine Speed (10 points) of \"CL Fueling Target Compensation A (Load)\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_cl_fueling_target_comp_a_load"
+  },
+  {
+   "address": "0x0D16DC",
+   "kind": "rom",
+   "name": "axis_load_of_cl_fueling_target_comp_b_load",
+   "comment": "scale: Scale for Engine Load (13 points) of \"CL Fueling Target Compensation B (Load)\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_cl_fueling_target_comp_b_load"
+  },
+  {
+   "address": "0x0D1710",
+   "kind": "rom",
+   "name": "axis_rpm_of_cl_fueling_target_comp_b_load",
+   "comment": "scale: Scale for Engine Speed (12 points) of \"CL Fueling Target Compensation B (Load)\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_cl_fueling_target_comp_b_load"
+  },
+  {
+   "address": "0x0D2548",
+   "kind": "rom",
+   "name": "axis_rpm_of_boost_limit_fuel_cut",
+   "comment": "scale: Scale for Engine Speed (6 points) of \"Boost Limit (Fuel Cut)_\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_boost_limit_fuel_cut"
+  },
+  {
+   "address": "0x0D2F8C",
+   "kind": "rom",
+   "name": "axis_coolant_of_8_tables_base_timing_idle_a_in_gear",
+   "comment": "scale: Scale for Coolant Temperature (16 points) of \"Base Timing Idle A (In-Gear)\"; Base Timing Idle B (In-Gear); Base Timing Idle A (Neutral); Base Timing Idle B (Neutral); Timing Compensation Imm. Cruise A (ECT); Timing Compensation Imm. Cruise B (ECT); Timing Compensation Imm. Non-Cruise A (ECT); Timing Compensation Imm. Non-Cruise B (ECT). Input: coolant_temp [6350]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_coolant_of_8_tables_base_timing_idle_a_in_gear"
+  },
+  {
+   "address": "0x0D300C",
+   "kind": "rom",
+   "name": "axis_rpm_of_base_timing_idle_minimum",
+   "comment": "scale: Scale for Engine Speed (9 points) of \"Base Timing Idle Minimum\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_base_timing_idle_minimum"
+  },
+  {
+   "address": "0x0D3248",
+   "kind": "rom",
+   "name": "axis_intake_air_of_timing_comp_a_iat",
+   "comment": "scale: Scale for Intake Temperature (16 points) of \"Timing Compensation A (IAT)\". Input: intake_air_temp [6364]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_intake_air_of_timing_comp_a_iat"
+  },
+  {
+   "address": "0x0D3860",
+   "kind": "rom",
+   "name": "axis_intake_air_of_timing_comp_b_iat",
+   "comment": "scale: Scale for Intake Temperature (16 points) of \"Timing Compensation B (IAT)\". Input: intake_air_temp [6364]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_intake_air_of_timing_comp_b_iat"
+  },
+  {
+   "address": "0x0D3C04",
+   "kind": "rom",
+   "name": "axis_rpm_of_rough_correction_learning_delay_increasing",
+   "comment": "scale: Scale for Engine Speed (10 points) of \"Rough Correction Learning Delay (Increasing)_\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_rough_correction_learning_delay_increasing"
+  },
+  {
+   "address": "0x0D4688",
+   "kind": "rom",
+   "name": "axis_load_of_base_timing_primary_cruise",
+   "comment": "scale: Scale for Engine Load (17 points) of \"Base Timing Primary Cruise\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_base_timing_primary_cruise"
+  },
+  {
+   "address": "0x0D46CC",
+   "kind": "rom",
+   "name": "axis_rpm_of_base_timing_primary_cruise",
+   "comment": "scale: Scale for Engine Speed (18 points) of \"Base Timing Primary Cruise\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_base_timing_primary_cruise"
+  },
+  {
+   "address": "0x0D4848",
+   "kind": "rom",
+   "name": "axis_load_of_base_timing_primary_non_cruise",
+   "comment": "scale: Scale for Engine Load (17 points) of \"Base Timing Primary Non-Cruise\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_base_timing_primary_non_cruise"
+  },
+  {
+   "address": "0x0D488C",
+   "kind": "rom",
+   "name": "axis_rpm_of_base_timing_primary_non_cruise",
+   "comment": "scale: Scale for Engine Speed (18 points) of \"Base Timing Primary Non-Cruise\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_base_timing_primary_non_cruise"
+  },
+  {
+   "address": "0x0D4A08",
+   "kind": "rom",
+   "name": "axis_load_of_base_timing_reference_cruise_avcs_related",
+   "comment": "scale: Scale for Engine Load (17 points) of \"Base Timing Reference Cruise (AVCS related)\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_base_timing_reference_cruise_avcs_related"
+  },
+  {
+   "address": "0x0D4A4C",
+   "kind": "rom",
+   "name": "axis_rpm_of_base_timing_reference_cruise_avcs_related",
+   "comment": "scale: Scale for Engine Speed (18 points) of \"Base Timing Reference Cruise (AVCS related)\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_base_timing_reference_cruise_avcs_related"
+  },
+  {
+   "address": "0x0D4BC8",
+   "kind": "rom",
+   "name": "axis_load_of_base_timing_reference_non_cruise_avcs_related",
+   "comment": "scale: Scale for Engine Load (17 points) of \"Base Timing Reference Non-Cruise (AVCS related)\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_base_timing_reference_non_cruise_avcs_related"
+  },
+  {
+   "address": "0x0D4C0C",
+   "kind": "rom",
+   "name": "axis_rpm_of_base_timing_reference_non_cruise_avcs_related",
+   "comment": "scale: Scale for Engine Speed (18 points) of \"Base Timing Reference Non-Cruise (AVCS related)\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_base_timing_reference_non_cruise_avcs_related"
+  },
+  {
+   "address": "0x0D4D88",
+   "kind": "rom",
+   "name": "axis_rpm_of_timing_comp_a_iat_activation",
+   "comment": "scale: Scale for Engine Speed (8 points) of \"Timing Compensation A (IAT) Activation\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_timing_comp_a_iat_activation"
+  },
+  {
+   "address": "0x0D4DA8",
+   "kind": "rom",
+   "name": "axis_load_of_timing_comp_a_iat_activation",
+   "comment": "scale: Scale for Engine Load (8 points) of \"Timing Compensation A (IAT) Activation\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_timing_comp_a_iat_activation"
+  },
+  {
+   "address": "0x0D5374",
+   "kind": "rom",
+   "name": "axis_load_of_timing_comp_per_gear_1st",
+   "comment": "scale: Scale for Engine Load (5 points) of \"Timing Compensation Per Gear (1st)\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_timing_comp_per_gear_1st"
+  },
+  {
+   "address": "0x0D5388",
+   "kind": "rom",
+   "name": "axis_rpm_of_timing_comp_per_gear_1st",
+   "comment": "scale: Scale for Engine Speed (3 points) of \"Timing Compensation Per Gear (1st)\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_timing_comp_per_gear_1st"
+  },
+  {
+   "address": "0x0D53A4",
+   "kind": "rom",
+   "name": "axis_load_of_timing_comp_per_gear_2nd",
+   "comment": "scale: Scale for Engine Load (5 points) of \"Timing Compensation Per Gear (2nd)\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_timing_comp_per_gear_2nd"
+  },
+  {
+   "address": "0x0D53B8",
+   "kind": "rom",
+   "name": "axis_rpm_of_timing_comp_per_gear_2nd",
+   "comment": "scale: Scale for Engine Speed (3 points) of \"Timing Compensation Per Gear (2nd)\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_timing_comp_per_gear_2nd"
+  },
+  {
+   "address": "0x0D53D4",
+   "kind": "rom",
+   "name": "axis_load_of_timing_comp_per_gear_3rd",
+   "comment": "scale: Scale for Engine Load (5 points) of \"Timing Compensation Per Gear (3rd)\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_timing_comp_per_gear_3rd"
+  },
+  {
+   "address": "0x0D53E8",
+   "kind": "rom",
+   "name": "axis_rpm_of_timing_comp_per_gear_3rd",
+   "comment": "scale: Scale for Engine Speed (3 points) of \"Timing Compensation Per Gear (3rd)\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_timing_comp_per_gear_3rd"
+  },
+  {
+   "address": "0x0D5404",
+   "kind": "rom",
+   "name": "axis_load_of_timing_comp_per_gear_4th",
+   "comment": "scale: Scale for Engine Load (5 points) of \"Timing Compensation Per Gear (4th)\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_timing_comp_per_gear_4th"
+  },
+  {
+   "address": "0x0D5418",
+   "kind": "rom",
+   "name": "axis_rpm_of_timing_comp_per_gear_4th",
+   "comment": "scale: Scale for Engine Speed (3 points) of \"Timing Compensation Per Gear (4th)\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_timing_comp_per_gear_4th"
+  },
+  {
+   "address": "0x0D5434",
+   "kind": "rom",
+   "name": "axis_load_of_timing_comp_per_gear_5th",
+   "comment": "scale: Scale for Engine Load (5 points) of \"Timing Compensation Per Gear (5th)\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_timing_comp_per_gear_5th"
+  },
+  {
+   "address": "0x0D5448",
+   "kind": "rom",
+   "name": "axis_rpm_of_timing_comp_per_gear_5th",
+   "comment": "scale: Scale for Engine Speed (3 points) of \"Timing Compensation Per Gear (5th)\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_timing_comp_per_gear_5th"
+  },
+  {
+   "address": "0x0D5464",
+   "kind": "rom",
+   "name": "axis_rpm_of_timing_comp_per_cylinder_a",
+   "comment": "scale: Scale for Engine Speed (14 points) of \"Timing Compensation Per Cylinder A\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_timing_comp_per_cylinder_a"
+  },
+  {
+   "address": "0x0D549C",
+   "kind": "rom",
+   "name": "axis_load_of_timing_comp_per_cylinder_a",
+   "comment": "scale: Scale for Engine Load (5 points) of \"Timing Compensation Per Cylinder A\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_timing_comp_per_cylinder_a"
+  },
+  {
+   "address": "0x0D54F8",
+   "kind": "rom",
+   "name": "axis_rpm_of_timing_comp_per_cylinder_b",
+   "comment": "scale: Scale for Engine Speed (14 points) of \"Timing Compensation Per Cylinder B\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_timing_comp_per_cylinder_b"
+  },
+  {
+   "address": "0x0D5530",
+   "kind": "rom",
+   "name": "axis_load_of_timing_comp_per_cylinder_b",
+   "comment": "scale: Scale for Engine Load (5 points) of \"Timing Compensation Per Cylinder B\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_timing_comp_per_cylinder_b"
+  },
+  {
+   "address": "0x0D558C",
+   "kind": "rom",
+   "name": "axis_rpm_of_timing_comp_per_cylinder_c",
+   "comment": "scale: Scale for Engine Speed (14 points) of \"Timing Compensation Per Cylinder C\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_timing_comp_per_cylinder_c"
+  },
+  {
+   "address": "0x0D55C4",
+   "kind": "rom",
+   "name": "axis_load_of_timing_comp_per_cylinder_c",
+   "comment": "scale: Scale for Engine Load (5 points) of \"Timing Compensation Per Cylinder C\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_timing_comp_per_cylinder_c"
+  },
+  {
+   "address": "0x0D5620",
+   "kind": "rom",
+   "name": "axis_rpm_of_timing_comp_per_cylinder_d",
+   "comment": "scale: Scale for Engine Speed (14 points) of \"Timing Compensation Per Cylinder D\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_timing_comp_per_cylinder_d"
+  },
+  {
+   "address": "0x0D5658",
+   "kind": "rom",
+   "name": "axis_load_of_timing_comp_per_cylinder_d",
+   "comment": "scale: Scale for Engine Load (6 points) of \"Timing Compensation Per Cylinder D\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_timing_comp_per_cylinder_d"
+  },
+  {
+   "address": "0x0D5878",
+   "kind": "rom",
+   "name": "axis_load_of_knock_correction_advance_max_cruise",
+   "comment": "scale: Scale for Engine Load (17 points) of \"Knock Correction Advance Max Cruise\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_knock_correction_advance_max_cruise"
+  },
+  {
+   "address": "0x0D58BC",
+   "kind": "rom",
+   "name": "axis_rpm_of_knock_correction_advance_max_cruise",
+   "comment": "scale: Scale for Engine Speed (18 points) of \"Knock Correction Advance Max Cruise\". Input: base_map_speed_input [7F4C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_knock_correction_advance_max_cruise"
+  },
+  {
+   "address": "0x0D5A38",
+   "kind": "rom",
+   "name": "axis_load_of_knock_correction_advance_max_non_cruise",
+   "comment": "scale: Scale for Engine Load (17 points) of \"Knock Correction Advance Max Non-Cruise\". Input: engine_load [63F8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_load_of_knock_correction_advance_max_non_cruise"
+  },
+  {
+   "address": "0x0D5A7C",
+   "kind": "rom",
+   "name": "axis_rpm_of_knock_correction_advance_max_non_cruise",
+   "comment": "scale: Scale for Engine Speed (18 points) of \"Knock Correction Advance Max Non-Cruise\". Input: base_map_speed_input [7F4C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_knock_correction_advance_max_non_cruise"
+  },
+  {
+   "address": "0x0D67C8",
+   "kind": "rom",
+   "name": "axis_coolant_of_4_tables_idle_speed_target_a",
+   "comment": "scale: Scale for Coolant Temperature (16 points) of \"Idle Speed Target A\"; Idle Speed Target B; Idle Speed Target C; Idle Speed Target D. Input: coolant_temp [6350]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_coolant_of_4_tables_idle_speed_target_a"
+  },
+  {
+   "address": "0x0D7DF8",
+   "kind": "rom",
+   "name": "axis_rpm_of_idle_airflow_min_target_decel_adder_rpm_x_ect",
+   "comment": "scale: Scale for Engine Speed (16 points) of \"Idle Airflow Min Target Decel Adder (RPM x ECT)\". Input: rpm [6624]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_idle_airflow_min_target_decel_adder_rpm_x_ect"
+  },
+  {
+   "address": "0x0D7EC4",
+   "kind": "rom",
+   "name": "axis_rpm_error_of_idle_speed_stability_a",
+   "comment": "scale: Scale for Engine Speed Delta (9 points) of \"Idle Speed Stability A\". Input: rpm_change [6634]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_error_of_idle_speed_stability_a"
+  },
+  {
+   "address": "0x0D8060",
+   "kind": "rom",
+   "name": "axis_rpm_error_of_idle_speed_stability_b",
+   "comment": "scale: Scale for Engine Speed Delta (9 points) of \"Idle Speed Stability B\". Input: rpm_change [6634]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_error_of_idle_speed_stability_b"
+  },
+  {
+   "address": "0x0D8A39",
+   "kind": "rom",
+   "name": "cal_Manifold_Pressure_Sensor_CEL_Delays",
+   "comment": "table: Numbers of the definition table \"Manifold Pressure Sensor CEL Delays\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Manifold_Pressure_Sensor_CEL_Delays"
+  },
+  {
+   "address": "0x0D8A88",
+   "kind": "rom",
+   "name": "cal_Manifold_Pressure_Sensor_Limits_CEL",
+   "comment": "table: Numbers of the definition table \"Manifold Pressure Sensor Limits (CEL)\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Manifold_Pressure_Sensor_Limits_CEL"
+  },
+  {
+   "address": "0x0D8BC4",
+   "kind": "rom",
+   "name": "axis_maf_volts_of_maf_sensor_scaling",
+   "comment": "scale: Scale for MAF sensor (54 points) of \"MAF Sensor Scaling\". Input: MAF sensor volts [4000]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_maf_volts_of_maf_sensor_scaling"
+  },
+  {
+   "address": "0x0D8C9C",
+   "kind": "rom",
+   "name": "cal_MAF_Sensor_Scaling",
+   "comment": "table: Numbers of the definition table \"MAF Sensor Scaling\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_MAF_Sensor_Scaling"
+  },
+  {
+   "address": "0x0D918C",
+   "kind": "rom",
+   "name": "axis_rpm_of_ignition_dwell",
+   "comment": "scale: Scale for Engine Speed (16 points) of \"Ignition Dwell\". Input: rpm_last_180deg [4150]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_ignition_dwell"
+  },
+  {
+   "address": "0x0D91CC",
+   "kind": "rom",
+   "name": "axis_battery_of_ignition_dwell",
+   "comment": "scale: Scale for Battery Volts (5 points) of \"Ignition Dwell\". Input: battery_voltage [4130]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_battery_of_ignition_dwell"
+  },
+  {
+   "address": "0x0F8B14",
+   "kind": "rom",
+   "name": "axis_rpm_of_torque_request_base_rpm",
+   "comment": "scale: Scale for Engine Speed (16 points) of \"Requested Torque Base (RPM)\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_torque_request_base_rpm"
+  },
+  {
+   "address": "0x0F8F84",
+   "kind": "rom",
+   "name": "axis_requested_torque_of_throttle_target_cruise_torque_request_ratio",
+   "comment": "scale: Scale for Requested Torque (Accelerator Pedal) (16 points) of \"Target Throttle Plate Position Cruise (Requested Torque Ratio)\". Input: request_after_rpm_cap [8558]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_requested_torque_of_throttle_target_cruise_torque_request_ratio"
+  },
+  {
+   "address": "0x0F8FC4",
+   "kind": "rom",
+   "name": "axis_rpm_of_throttle_target_cruise_torque_request_ratio",
+   "comment": "scale: Scale for Engine Speed (16 points) of \"Target Throttle Plate Position Cruise (Requested Torque Ratio)\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_throttle_target_cruise_torque_request_ratio"
+  },
+  {
+   "address": "0x0F9004",
+   "kind": "rom",
+   "name": "cal_Target_Throttle_Plate_Position_Cruise_Requested_Torque_R",
+   "comment": "table: Numbers of the definition table \"Target Throttle Plate Position Cruise (Requested Torque Ratio)\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Target_Throttle_Plate_Position_Cruise_Requested_Torque_R"
+  },
+  {
+   "address": "0x0F9204",
+   "kind": "rom",
+   "name": "axis_requested_torque_of_throttle_target_non_cruise_torque_request_ratio",
+   "comment": "scale: Scale for Requested Torque (Accelerator Pedal) (16 points) of \"Target Throttle Plate Position Non-Cruise (Requested Torque Ratio)\". Input: request_after_rpm_cap [8558]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_requested_torque_of_throttle_target_non_cruise_torque_request_ratio"
+  },
+  {
+   "address": "0x0F9244",
+   "kind": "rom",
+   "name": "axis_rpm_of_throttle_target_non_cruise_torque_request_ratio",
+   "comment": "scale: Scale for Engine Speed (16 points) of \"Target Throttle Plate Position Non-Cruise (Requested Torque Ratio)\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_throttle_target_non_cruise_torque_request_ratio"
+  },
+  {
+   "address": "0x0F9284",
+   "kind": "rom",
+   "name": "cal_Target_Throttle_Plate_Position_Non_Cruise_Requested_Torq",
+   "comment": "table: Numbers of the definition table \"Target Throttle Plate Position Non-Cruise (Requested Torque Ratio)\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Target_Throttle_Plate_Position_Non_Cruise_Requested_Torq"
+  },
+  {
+   "address": "0x0F9484",
+   "kind": "rom",
+   "name": "axis_requested_torque_of_throttle_target_maximum_torque_request_ratio",
+   "comment": "scale: Scale for Requested Torque (Accelerator Pedal) (16 points) of \"Target Throttle Plate Position Maximum (Requested Torque Ratio)\". Input: request_after_rpm_cap [8558]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_requested_torque_of_throttle_target_maximum_torque_request_ratio"
+  },
+  {
+   "address": "0x0F94C4",
+   "kind": "rom",
+   "name": "axis_rpm_of_throttle_target_maximum_torque_request_ratio",
+   "comment": "scale: Scale for Engine Speed (16 points) of \"Target Throttle Plate Position Maximum (Requested Torque Ratio)\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_throttle_target_maximum_torque_request_ratio"
+  },
+  {
+   "address": "0x0F9504",
+   "kind": "rom",
+   "name": "cal_Target_Throttle_Plate_Position_Maximum_Requested_Torque",
+   "comment": "table: Numbers of the definition table \"Target Throttle Plate Position Maximum (Requested Torque Ratio)\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Target_Throttle_Plate_Position_Maximum_Requested_Torque"
+  },
+  {
+   "address": "0x0F9730",
+   "kind": "rom",
+   "name": "axis_rpm_of_torque_request_limit_a_per_gear_engine_speed",
+   "comment": "scale: Scale for Engine Speed (16 points) of \"Requested Torque Limit A (Per Gear/Engine Speed)\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_torque_request_limit_a_per_gear_engine_speed"
+  },
+  {
+   "address": "0x0F9770",
+   "kind": "rom",
+   "name": "axis_gear_of_torque_request_limit_a_per_gear_engine_speed",
+   "comment": "scale: Scale for Gear (6 points) of \"Requested Torque Limit A (Per Gear/Engine Speed)\". Input: gear_5FC0 [5FC0]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_gear_of_torque_request_limit_a_per_gear_engine_speed"
+  },
+  {
+   "address": "0x0F9848",
+   "kind": "rom",
+   "name": "axis_rpm_of_torque_request_limit_b_per_gear_engine_speed",
+   "comment": "scale: Scale for Engine Speed (16 points) of \"Requested Torque Limit B (Per Gear/Engine Speed)\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_torque_request_limit_b_per_gear_engine_speed"
+  },
+  {
+   "address": "0x0F9888",
+   "kind": "rom",
+   "name": "axis_gear_of_torque_request_limit_b_per_gear_engine_speed",
+   "comment": "scale: Scale for Gear (6 points) of \"Requested Torque Limit B (Per Gear/Engine Speed)\". Input: gear_5FC0 [5FC0]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_gear_of_torque_request_limit_b_per_gear_engine_speed"
+  },
+  {
+   "address": "0x0F9960",
+   "kind": "rom",
+   "name": "axis_pedal_of_torque_request_pedal_si_drive_sport",
+   "comment": "scale: Scale for Accelerator Pedal Angle (15 points) of \"Requested Torque (Accelerator Pedal) SI-DRIVE Sport\". Input: accel_pedal [64D8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_pedal_of_torque_request_pedal_si_drive_sport"
+  },
+  {
+   "address": "0x0F999C",
+   "kind": "rom",
+   "name": "axis_rpm_of_torque_request_pedal_si_drive_sport",
+   "comment": "scale: Scale for Engine Speed (17 points) of \"Requested Torque (Accelerator Pedal) SI-DRIVE Sport\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_torque_request_pedal_si_drive_sport"
+  },
+  {
+   "address": "0x0F99E0",
+   "kind": "rom",
+   "name": "cal_Requested_Torque_Accelerator_Pedal_SI_DRIVE_Sport",
+   "comment": "table: Numbers of the definition table \"Requested Torque (Accelerator Pedal) SI-DRIVE Sport\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Requested_Torque_Accelerator_Pedal_SI_DRIVE_Sport"
+  },
+  {
+   "address": "0x0F9BE0",
+   "kind": "rom",
+   "name": "axis_pedal_of_torque_request_pedal_si_drive_sport_sharp",
+   "comment": "scale: Scale for Accelerator Pedal Angle (15 points) of \"Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp\". Input: accel_pedal [64D8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_pedal_of_torque_request_pedal_si_drive_sport_sharp"
+  },
+  {
+   "address": "0x0F9C1C",
+   "kind": "rom",
+   "name": "axis_rpm_of_torque_request_pedal_si_drive_sport_sharp",
+   "comment": "scale: Scale for Engine Speed (17 points) of \"Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_torque_request_pedal_si_drive_sport_sharp"
+  },
+  {
+   "address": "0x0F9C60",
+   "kind": "rom",
+   "name": "cal_Requested_Torque_Accelerator_Pedal_SI_DRIVE_Sport_Sharp",
+   "comment": "table: Numbers of the definition table \"Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Requested_Torque_Accelerator_Pedal_SI_DRIVE_Sport_Sharp"
+  },
+  {
+   "address": "0x0F9E60",
+   "kind": "rom",
+   "name": "axis_pedal_of_torque_request_pedal_si_drive_intelligent",
+   "comment": "scale: Scale for Accelerator Pedal Angle (15 points) of \"Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent\". Input: accel_pedal [64D8]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_pedal_of_torque_request_pedal_si_drive_intelligent"
+  },
+  {
+   "address": "0x0F9E9C",
+   "kind": "rom",
+   "name": "axis_rpm_of_torque_request_pedal_si_drive_intelligent",
+   "comment": "scale: Scale for Engine Speed (17 points) of \"Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "axis_rpm_of_torque_request_pedal_si_drive_intelligent"
+  },
+  {
+   "address": "0x0F9EE0",
+   "kind": "rom",
+   "name": "cal_Requested_Torque_Accelerator_Pedal_SI_DRIVE_Intelligent",
+   "comment": "table: Numbers of the definition table \"Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent\". (item 851)",
+   "trace": "disassembly/analysis/table_scale_labels_trace.txt",
+   "item": 851,
+   "cluster": "table_scale_labels",
+   "decoded_name": "cal_Requested_Torque_Accelerator_Pedal_SI_DRIVE_Intelligent"
   }
  ]
 }

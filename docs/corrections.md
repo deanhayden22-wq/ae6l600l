@@ -15994,3 +15994,17 @@ Trace: `disassembly/analysis/shape_named_routines_trace.txt`. Emulation: `script
 - **`[8ECC]`** is 1 only when the wake-up timer woke the ECU as planned, so the routines that test it run only in the sleep checks for a tank leak.
 - **Anti-theft:** three of the routines belong to that code. Their names say so and nothing more.
 - **Lever:** none.
+
+---
+
+## 851. 145 labels such as `cal_Engine_Speed` now name the table they belong to and the cell that feeds it (row 651)
+
+Trace: `disassembly/analysis/table_scale_labels_trace.txt`. Emulation: `scripts/trace/emu_table_scale_labels.py` (4 checks, all PASS).
+
+- **Same word, other cell:** 15 rpm scales follow the slower map rpm (`[679C]` or `[7F4C]`): base timing, knock advance, the requested torque maps and the throttle targets. 38 follow the plain rpm `[6624]`, ignition dwell follows `[4150]`.
+- **Tip-in "Boost Error":** its input is the larger of target boost and outside pressure, minus manifold pressure, not the boost error `[5CA0]` of the wastegate control.
+- **"MAF Compensation (IAT)"** follows the lagged airflow `[6420]`.
+- **Shared scales:** coolant scale `0x0D2F8C` serves eight idle timing tables, `0x0D67C8` four idle speed tables, `0x0C0C54` four boost tables and `0x0C0C14` two. An edit of one moves them all.
+- **Never read:** "Primary Open Loop Fueling (KCA Additive B Low)", "(KCA Additive B High)" and "(Failsafe)".
+- **Not measured here:** gear and MAF volts reach their tables by another route; their cells come from items 153 and 433.
+- **Lever:** none new.

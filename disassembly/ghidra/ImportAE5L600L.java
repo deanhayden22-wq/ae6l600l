@@ -2465,14 +2465,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] RomRaider: Boost Control Disable (Fine Correction)");
         count += labelComment(0x000C0BFC, "cal_Boost_Control_Disable_IAM",
             "[TRACED] RomRaider: Boost Control Disable (IAM)");
-        count += labelComment(0x000C0C08, "cal_Target_Boost_Compensation_1st_Gear_Speed_Disable",
-            "[TRACED] RomRaider: Target Boost Compensation (1st Gear) Speed Disable");
-        count += labelComment(0x000C0C0C, "cal_Target_Boost_Compensation_1st_Gear",
-            "[TRACED] RomRaider: Target Boost Compensation (1st Gear)");
-        count += labelComment(0x000C0C14, "cal_Coolant_Temperature",
-            "[CITED] RomRaider: Coolant Temperature");
-        count += labelComment(0x000C0C54, "cal_Intake_Temperature",
-            "[TRACED] RomRaider: Intake Temperature");
         count += labelComment(0x000C0C94, "cal_Initial_Max_Wastegate_Duty_Compensation_IAT",
             "[TRACED] RomRaider: Initial/Max Wastegate Duty Compensation (IAT)");
         count += labelComment(0x000C0CB4, "cal_Initial_Max_Wastegate_Duty_Compensation_ECT",
@@ -2483,94 +2475,28 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] RomRaider: TD Integral Negative Compensation (IAT)");
         count += labelComment(0x000C0CE4, "cal_TD_Integral_Positive_Compensation_IAT",
             "[TRACED] RomRaider: TD Integral Positive Compensation (IAT)");
-        count += labelComment(0x000C0CF4, "cal_Target_Boost_Compensation_ECT",
-            "[TRACED] RomRaider: Target Boost Compensation (ECT)");
-        count += labelComment(0x000C0D04, "cal_Boost_Error",
-            "[TRACED] RomRaider: Boost Error");
         count += labelComment(0x000C0D28, "cal_Turbo_Dynamics_Proportional",
             "[TRACED] RomRaider: Turbo Dynamics Proportional");
-        count += labelComment(0x000C0D3C, "cal_Boost_Error",
-            "[TRACED] RomRaider: Boost Error");
         count += labelComment(0x000C0D60, "cal_Turbo_Dynamics_Integral_Negative",
             "[CITED] RomRaider: Turbo Dynamics Integral Negative");
-        count += labelComment(0x000C0D74, "cal_Boost_Error",
-            "[TRACED] RomRaider: Boost Error");
         count += labelComment(0x000C0D98, "cal_Turbo_Dynamics_Integral_Positive",
             "[CITED] RomRaider: Turbo Dynamics Integral Positive");
-        count += labelComment(0x000C0E24, "cal_Intake_Temperature",
-            "[CITED] RomRaider: Intake Temperature");
-        count += labelComment(0x000C0E3C, "cal_Target_Boost_Compensation_IAT",
-            "[TRACED] RomRaider: Target Boost Compensation (IAT)_");
         count += labelComment(0x000C0E54, "cal_Atmospheric_Pressure",
             "[CITED] RomRaider: Atmospheric Pressure");
-        count += labelComment(0x000C0E6C, "cal_Engine_Speed",
-            "[UNVERIFIED] RomRaider: Engine Speed");
         count += labelComment(0x000C0E7C, "cal_Initial_Max_Wastegate_Duty_Compensation_Atm_Pressure",
             "[TRACED] RomRaider: Initial/Max Wastegate Duty Compensation (Atm. Pressure)");
         count += labelComment(0x000C0E94, "cal_Atmospheric_Pressure",
             "[TRACED] RomRaider: Atmospheric Pressure");
-        count += labelComment(0x000C0EAC, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000C0EC4, "cal_Target_Boost_Compensation_Atm_Pressure",
-            "[TRACED] RomRaider: Target Boost Compensation (Atm. Pressure)_");
         count += labelComment(0x000C0EE8, "cal_Requested_Torque",
             "[TRACED] RomRaider: Requested Torque");
-        count += labelComment(0x000C0F24, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
         count += labelComment(0x000C10E0, "cal_Requested_Torque",
             "[TRACED] RomRaider: Requested Torque");
-        count += labelComment(0x000C111C, "cal_Engine_Speed",
-            "[UNVERIFIED] RomRaider: Engine Speed");
         count += labelComment(0x000C12D8, "cal_Requested_Torque",
             "[TRACED] RomRaider: Requested Torque");
-        count += labelComment(0x000C1304, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
         count += labelComment(0x000C1598, "cal_Cluster_Display_Fuel_Consumption_Correction",
             "[TRACED] RomRaider: Cluster Display Fuel Consumption Correction");
-        count += labelComment(0x000C1780, "cal_Engine_Load",
-            "[CITED] RomRaider: Engine Load");
-        count += labelComment(0x000C17C0, "cal_Engine_Speed",
-            "[UNVERIFIED] RomRaider: Engine Speed");
-        count += labelComment(0x000C1A00, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000C1A40, "cal_Engine_Speed",
-            "[UNVERIFIED] RomRaider: Engine Speed");
-        count += labelComment(0x000C1C80, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000C1CC0, "cal_Engine_Speed",
-            "[UNVERIFIED] RomRaider: Engine Speed");
-        count += labelComment(0x000C1F00, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000C1F40, "cal_Engine_Speed",
-            "[UNVERIFIED] RomRaider: Engine Speed");
-        count += labelComment(0x000C3474, "cal_Gear_Determination_Thresholds_A",
-            "[TRACED] RomRaider: Gear Determination Thresholds A");
-        count += labelComment(0x000C3488, "cal_Gear_Determination_Thresholds_B",
-            "[TRACED] RomRaider: Gear Determination Thresholds B");
-        count += labelComment(0x000C349C, "cal_Gear_Determination_Thresholds_C",
-            "[TRACED] RomRaider: Gear Determination Thresholds C");
-        count += labelComment(0x000C3600, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
         count += labelComment(0x000C36F8, "cal_Atmospheric_Pressure",
             "[TRACED] RomRaider: Atmospheric Pressure");
-        count += labelComment(0x000C3B7C, "cal_Intake_Temperature",
-            "[TRACED] RomRaider: Intake Temperature");
-        count += labelComment(0x000C3B90, "cal_Mass_Airflow",
-            "[TRACED] RomRaider: Mass Airflow");
-        count += labelComment(0x000C3BB0, "cal_MAF_Compensation_IAT",
-            "[TRACED] RomRaider: MAF Compensation (IAT)");
-        count += labelComment(0x000C3BD8, "cal_Manifold_Pressure",
-            "[TRACED] RomRaider: Manifold Pressure");
-        count += labelComment(0x000C3C04, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000C3C3C, "cal_Engine_Load_Compensation_Cruise_MP",
-            "[TRACED] RomRaider: Engine Load Compensation Cruise (MP)");
-        count += labelComment(0x000C3CD8, "cal_Manifold_Pressure",
-            "[TRACED] RomRaider: Manifold Pressure");
-        count += labelComment(0x000C3D04, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000C3D3C, "cal_Engine_Load_Compensation_Non_Cruise_MP",
-            "[TRACED] RomRaider: Engine Load Compensation Non-Cruise (MP)");
         count += labelComment(0x000CBC09, "cal_Tip_in_Throttle_Cumulative_Reset",
             "[TRACED] RomRaider: Tip-in Throttle Cumulative Reset");
         count += labelComment(0x000CC4A8, "cal_Tip_in_Enrichment_Compensation_D_ECT_Activation",
@@ -2581,124 +2507,50 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] RomRaider: Speed Limiting Disable (Fuel Cut)");
         count += labelComment(0x000CC830, "cal_Min_Primary_Base_Enrichment_1_Non_Primary_OL",
             "[TRACED] RomRaider: Min Primary Base Enrichment 1 (Non-Primary OL)_");
-        count += labelComment(0x000CC840, "cal_Manifold_Pressure",
-            "[TRACED] RomRaider: Manifold Pressure");
         count += labelComment(0x000CC868, "cal_Cranking_Fuel_IPW_Compensation_MAP",
             "[TRACED] RomRaider: Cranking Fuel IPW Compensation (MAP)");
-        count += labelComment(0x000CC874, "cal_Accelerator_Pedal_Angle",
-            "[CITED] RomRaider: Accelerator Pedal Angle");
         count += labelComment(0x000CC89C, "cal_Cranking_Fuel_IPW_Compensation_Accelerator",
             "[TRACED] RomRaider: Cranking Fuel IPW Compensation (Accelerator)");
-        count += labelComment(0x000CC8A8, "cal_Intake_Temperature",
-            "[CITED] RomRaider: Intake Temperature");
         count += labelComment(0x000CC8BC, "cal_Cranking_Fuel_IPW_Compensation_IAT",
             "[TRACED] RomRaider: Cranking Fuel IPW Compensation (IAT)");
         count += labelComment(0x000CCD18, "cal_Timing_Compensation_MRP_Timing_Compensation_IAT",
             "[TRACED] RomRaider: 'Timing Compensation (MRP)' + 'Timing Compensation (IAT)'");
         count += labelComment(0x000CCD30, "cal_Primary_Open_Loop_Fueling_Compensation_Timing_Compensati",
             "[TRACED] RomRaider: Primary Open Loop Fueling Compensation (Timing Compensation)_");
-        count += labelComment(0x000CCD38, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000CCD88, "cal_Throttle_Plate_Opening_Angle",
-            "[TRACED] RomRaider: Throttle Plate Opening Angle");
         count += labelComment(0x000CCDA0, "cal_Minimum_Primary_Open_Loop_Enrichment_Throttle",
             "[TRACED] RomRaider: Minimum Primary Open Loop Enrichment (Throttle)");
-        count += labelComment(0x000CCDA8, "cal_Accelerator_Pedal_Angle",
-            "[TRACED] RomRaider: Accelerator Pedal Angle");
         count += labelComment(0x000CCDC0, "cal_Minimum_Primary_Open_Loop_Enrichment_Accelerator",
             "[TRACED] RomRaider: Minimum Primary Open Loop Enrichment (Accelerator)");
-        count += labelComment(0x000CD128, "cal_Boost_Error",
-            "[TRACED] RomRaider: Boost Error");
-        count += labelComment(0x000CE5B8, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000CE618, "cal_Mass_Airflow",
-            "[TRACED] RomRaider: Mass Airflow");
         count += labelComment(0x000CE6CC, "cal_Primary_Open_Loop_Fueling_Compensation_ECT",
             "[TRACED] RomRaider: Primary Open Loop Fueling Compensation (ECT)");
-        count += labelComment(0x000CED74, "cal_Throttle_Angle_Change",
-            "[TRACED] RomRaider: Throttle Angle Change");
-        count += labelComment(0x000CF680, "cal_Engine_Speed",
-            "[UNVERIFIED] RomRaider: Engine Speed");
-        count += labelComment(0x000CF694, "cal_Coolant_Temperature",
-            "[UNVERIFIED] RomRaider: Coolant Temperature");
         count += labelComment(0x000CF6B0, "cal_Cranking_Fuel_IPW_Compensation_Imm_Non_Cruise_RPM",
             "[TRACED] RomRaider: Cranking Fuel IPW Compensation Imm. Non-Cruise (RPM)");
-        count += labelComment(0x000CF6D4, "cal_Engine_Speed",
-            "[UNVERIFIED] RomRaider: Engine Speed");
-        count += labelComment(0x000CF6E8, "cal_Coolant_Temperature",
-            "[UNVERIFIED] RomRaider: Coolant Temperature");
         count += labelComment(0x000CF704, "cal_Cranking_Fuel_IPW_Compensation_Imm_Cruise_RPM",
             "[TRACED] RomRaider: Cranking Fuel IPW Compensation Imm. Cruise (RPM)");
-        count += labelComment(0x000CF898, "cal_Engine_Load",
-            "[UNVERIFIED] RomRaider: Engine Load");
         count += labelComment(0x000CF8B8, "cal_Min_Primary_Base_Enrichment_1_Non_Cruise",
             "[TRACED] RomRaider: Min Primary Base Enrichment 1 Non-Cruise");
-        count += labelComment(0x000CF938, "cal_Engine_Load",
-            "[UNVERIFIED] RomRaider: Engine Load");
         count += labelComment(0x000CF95C, "cal_Min_Primary_Base_Enrichment_1_Cruise",
             "[TRACED] RomRaider: Min Primary Base Enrichment 1 Cruise");
-        count += labelComment(0x000CFCA4, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000CFCE8, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000CFE64, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000CFEA8, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
         count += labelComment(0x000CFEF0, "cal_Primary_Open_Loop_Fueling_Failsafe_KCA_Alternate_Mode",
             "[TRACED] RomRaider: Primary Open Loop Fueling (Failsafe)(KCA Alternate Mode)");
-        count += labelComment(0x000D01B8, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D01FC, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000D0378, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D03BC, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000D0538, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D057C, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
         count += labelComment(0x000D0760, "cal_Last_Calculated_Base_Pulse_Width",
             "[TRACED] RomRaider: Last Calculated Base Pulse Width");
-        count += labelComment(0x000D07A4, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
         count += labelComment(0x000D07E8, "cal_Per_Injector_Pulse_Width_Compensation_A",
             "[TRACED] RomRaider: Per Injector Pulse Width Compensation A");
         count += labelComment(0x000D090C, "cal_Last_Calculated_Base_Pulse_Width",
             "[TRACED] RomRaider: Last Calculated Base Pulse Width");
-        count += labelComment(0x000D0950, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
         count += labelComment(0x000D0994, "cal_Per_Injector_Pulse_Width_Compensation_B",
             "[TRACED] RomRaider: Per Injector Pulse Width Compensation B");
         count += labelComment(0x000D0AB8, "cal_Last_Calculated_Base_Pulse_Width",
             "[TRACED] RomRaider: Last Calculated Base Pulse Width");
-        count += labelComment(0x000D0AFC, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
         count += labelComment(0x000D0B40, "cal_Per_Injector_Pulse_Width_Compensation_C",
             "[TRACED] RomRaider: Per Injector Pulse Width Compensation C");
         count += labelComment(0x000D0C64, "cal_Last_Calculated_Base_Pulse_Width",
             "[TRACED] RomRaider: Last Calculated Base Pulse Width");
-        count += labelComment(0x000D0CA8, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
         count += labelComment(0x000D0CEC, "cal_Per_Injector_Pulse_Width_Compensation_D",
             "[TRACED] RomRaider: Per Injector Pulse Width Compensation D");
-        count += labelComment(0x000D13A4, "cal_Engine_Load",
-            "[UNVERIFIED] RomRaider: Engine Load");
-        count += labelComment(0x000D1410, "cal_Engine_Load",
-            "[UNVERIFIED] RomRaider: Engine Load");
-        count += labelComment(0x000D147C, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D14A8, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000D16DC, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D1710, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
         count += labelComment(0x000D2530, "cal_Atmospheric_Pressure",
             "[CITED] RomRaider: Atmospheric Pressure");
-        count += labelComment(0x000D2548, "cal_Engine_Speed",
-            "[UNVERIFIED] RomRaider: Engine Speed");
         count += labelComment(0x000D29DE, "cal_Feedback_Correction_Negative_Advance_Delay",
             "[TRACED] RomRaider: Feedback Correction Negative Advance Delay");
         count += labelComment(0x000D29EE, "cal_Fine_Correction_Advance_Delay",
@@ -2719,10 +2571,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] RomRaider: Fine Correction Range (RPM)");
         count += labelComment(0x000D2F7C, "cal_Fine_Correction_Range_Load",
             "[TRACED] RomRaider: Fine Correction Range (Load)");
-        count += labelComment(0x000D2F8C, "cal_Coolant_Temperature",
-            "[TRACED] RomRaider: Coolant Temperature");
-        count += labelComment(0x000D300C, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
         count += labelComment(0x000D31B6, "cal_Base_Timing_Idle_B_In_Gear",
             "[TRACED] RomRaider: Base Timing Idle B (In-Gear)");
         count += labelComment(0x000D31D6, "cal_Base_Timing_Idle_B_Neutral",
@@ -2735,90 +2583,20 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] RomRaider: Timing Compensation Imm. Cruise A (ECT)");
         count += labelComment(0x000D3236, "cal_Timing_Compensation_Imm_Cruise_B_ECT",
             "[TRACED] RomRaider: Timing Compensation Imm. Cruise B (ECT)");
-        count += labelComment(0x000D3248, "cal_Intake_Temperature",
-            "[TRACED] RomRaider: Intake Temperature");
         count += labelComment(0x000D3288, "cal_Timing_Compensation_A_IAT",
             "[TRACED] RomRaider: Timing Compensation A (IAT)");
-        count += labelComment(0x000D3860, "cal_Intake_Temperature",
-            "[TRACED] RomRaider: Intake Temperature");
         count += labelComment(0x000D38A0, "cal_Timing_Compensation_B_IAT",
             "[TRACED] RomRaider: Timing Compensation B (IAT)");
-        count += labelComment(0x000D3C04, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
         count += labelComment(0x000D3C2C, "cal_Rough_Correction_Learning_Delay_Increasing",
             "[TRACED] RomRaider: Rough Correction Learning Delay (Increasing)_");
-        count += labelComment(0x000D4688, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D46CC, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000D4848, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D488C, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000D4A08, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D4A4C, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
         count += labelComment(0x000D4A94, "cal_Base_Timing_Reference_Cruise_AVCS_related",
             "[TRACED] RomRaider: Base Timing Reference Cruise (AVCS related)");
-        count += labelComment(0x000D4BC8, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D4C0C, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
         count += labelComment(0x000D4C54, "cal_Base_Timing_Reference_Non_Cruise_AVCS_related",
             "[TRACED] RomRaider: Base Timing Reference Non-Cruise (AVCS related)");
-        count += labelComment(0x000D4D88, "cal_Engine_Speed",
-            "[UNVERIFIED] RomRaider: Engine Speed");
-        count += labelComment(0x000D4DA8, "cal_Engine_Load",
-            "[UNVERIFIED] RomRaider: Engine Load");
         count += labelComment(0x000D4DC8, "cal_Timing_Compensation_A_IAT_Activation",
             "[TRACED] RomRaider: Timing Compensation A (IAT) Activation");
-        count += labelComment(0x000D5374, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D5388, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000D53A4, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D53B8, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000D53D4, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D53E8, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000D5404, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D5418, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000D5434, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D5448, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000D5464, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000D549C, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D54F8, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000D5530, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D558C, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000D55C4, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D5620, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000D5658, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D5878, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D58BC, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
         count += labelComment(0x000D5904, "cal_Knock_Correction_Advance_Max_Cruise",
             "[TRACED] RomRaider: Knock Correction Advance Max Cruise");
-        count += labelComment(0x000D5A38, "cal_Engine_Load",
-            "[TRACED] RomRaider: Engine Load");
-        count += labelComment(0x000D5A7C, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
         count += labelComment(0x000D5AC4, "cal_Knock_Correction_Advance_Max_Non_Cruise",
             "[TRACED] RomRaider: Knock Correction Advance Max Non-Cruise");
         count += labelComment(0x000D6214, "cal_Idle_Airflow_Min_Target_Decel_Initial_Idle_Activation_Ma",
@@ -2831,8 +2609,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] RomRaider: Idle Airflow Min Target Decel Ramping Adder Decreasing");
         count += labelComment(0x000D64A8, "cal_Idle_Airflow_Min_Target_Decel_Ramping_Adder_Increasing",
             "[TRACED] RomRaider: Idle Airflow Min Target Decel Ramping Adder Increasing");
-        count += labelComment(0x000D67C8, "cal_Coolant_Temperature",
-            "[TRACED] RomRaider: Coolant Temperature");
         count += labelComment(0x000D6F34, "cal_Idle_Speed_Target_A",
             "[TRACED] RomRaider: Idle Speed Target A");
         count += labelComment(0x000D6F74, "cal_Idle_Speed_Target_B",
@@ -2841,32 +2617,18 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] RomRaider: Idle Speed Target C");
         count += labelComment(0x000D7054, "cal_Idle_Speed_Target_D",
             "[TRACED] RomRaider: Idle Speed Target D");
-        count += labelComment(0x000D7DF8, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
         count += labelComment(0x000D7E38, "cal_Coolant_Temp",
             "[TRACED] RomRaider: Coolant Temp");
         count += labelComment(0x000D7E40, "cal_Idle_Airflow_Min_Target_Decel_Adder_RPM_x_ECT",
             "[TRACED] RomRaider: Idle Airflow Min Target Decel Adder (RPM x ECT)");
         count += labelComment(0x000D7E80, "cal_Idle_Speed_Error",
             "[TRACED] RomRaider: Idle Speed Error");
-        count += labelComment(0x000D7EC4, "cal_Engine_Speed_Delta",
-            "[TRACED] RomRaider: Engine Speed Delta");
         count += labelComment(0x000D7EE8, "cal_Idle_Speed_Stability_A",
             "[TRACED] RomRaider: Idle Speed Stability A");
         count += labelComment(0x000D801C, "cal_Idle_Speed_Error",
             "[TRACED] RomRaider: Idle Speed Error");
-        count += labelComment(0x000D8060, "cal_Engine_Speed_Delta",
-            "[CITED] RomRaider: Engine Speed Delta");
         count += labelComment(0x000D8084, "cal_Idle_Speed_Stability_B",
             "[TRACED] RomRaider: Idle Speed Stability B");
-        count += labelComment(0x000D8A39, "cal_Manifold_Pressure_Sensor_CEL_Delays",
-            "[TRACED] RomRaider: Manifold Pressure Sensor CEL Delays");
-        count += labelComment(0x000D8A88, "cal_Manifold_Pressure_Sensor_Limits_CEL",
-            "[TRACED] RomRaider: Manifold Pressure Sensor Limits (CEL)");
-        count += labelComment(0x000D8BC4, "cal_MAF_sensor",
-            "[TRACED] RomRaider: MAF sensor");
-        count += labelComment(0x000D8C9C, "cal_MAF_Sensor_Scaling",
-            "[TRACED] RomRaider: MAF Sensor Scaling");
         count += labelComment(0x000D8DDC, "cal_Coolant_Temp_Sensor",
             "[TRACED] RomRaider: Coolant Temp Sensor");
         count += labelComment(0x000D8E4C, "cal_Coolant_Temp_Sensor_Scaling",
@@ -2879,10 +2641,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] RomRaider: Fuel Temp Sensor");
         count += labelComment(0x000D9024, "cal_Fuel_Temp_Sensor_Scaling",
             "[TRACED] RomRaider: Fuel Temp Sensor Scaling");
-        count += labelComment(0x000D918C, "cal_Engine_Speed",
-            "[CITED] RomRaider: Engine Speed");
-        count += labelComment(0x000D91CC, "cal_Battery_Volts",
-            "[TRACED] RomRaider: Battery Volts");
         count += labelComment(0x000D91E0, "cal_Ignition_Dwell",
             "[TRACED] RomRaider: Ignition Dwell");
         count += labelComment(0x000D932C, "cal_Radiator_Fan_Modes_A_ECT",
@@ -2897,62 +2655,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] RomRaider: Speed Limiting (Throttle) SI-DRIVE Intelligent");
         count += labelComment(0x000F8960, "cal_Speed_Limiting_B_Throttle_SI_DRIVE_Sport_Sport_Sharp",
             "[TRACED] RomRaider: Speed Limiting B (Throttle) SI-DRIVE Sport/Sport Sharp");
-        count += labelComment(0x000F8B14, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
         count += labelComment(0x000F8B54, "cal_Requested_Torque_Base_RPM",
             "[TRACED] RomRaider: Requested Torque Base (RPM)");
-        count += labelComment(0x000F8F84, "cal_Requested_Torque_Accelerator_Pedal_to_Requested_Torque_B",
-            "[UNVERIFIED] RomRaider: 'Requested Torque (Accelerator Pedal)' to 'Requested Torque Base (RPM)'");
-        count += labelComment(0x000F8FC4, "cal_Engine_Speed",
-            "[UNVERIFIED] RomRaider: Engine Speed");
-        count += labelComment(0x000F9004, "cal_Target_Throttle_Plate_Position_Cruise_Requested_Torque_R",
-            "[TRACED] RomRaider: Target Throttle Plate Position Cruise (Requested Torque Ratio)");
-        count += labelComment(0x000F9204, "cal_Requested_Torque_Accelerator_Pedal_to_Requested_Torque_B",
-            "[UNVERIFIED] RomRaider: 'Requested Torque (Accelerator Pedal)' to 'Requested Torque Base (RPM)'");
-        count += labelComment(0x000F9244, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000F9284, "cal_Target_Throttle_Plate_Position_Non_Cruise_Requested_Torq",
-            "[TRACED] RomRaider: Target Throttle Plate Position Non-Cruise (Requested Torque Ratio)");
-        count += labelComment(0x000F9484, "cal_Requested_Torque_Accelerator_Pedal_to_Requested_Torque_B",
-            "[UNVERIFIED] RomRaider: 'Requested Torque (Accelerator Pedal)' to 'Requested Torque Base (RPM)'");
-        count += labelComment(0x000F94C4, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000F9504, "cal_Target_Throttle_Plate_Position_Maximum_Requested_Torque",
-            "[TRACED] RomRaider: Target Throttle Plate Position Maximum (Requested Torque Ratio)");
-        count += labelComment(0x000F9730, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000F9770, "cal_Gear",
-            "[TRACED] RomRaider: Gear");
         count += labelComment(0x000F9788, "cal_Requested_Torque_Limit_A_Per_Gear_Engine_Speed",
             "[TRACED] RomRaider: Requested Torque Limit A (Per Gear/Engine Speed)");
-        count += labelComment(0x000F9848, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000F9888, "cal_Gear",
-            "[TRACED] RomRaider: Gear");
         count += labelComment(0x000F98A0, "cal_Requested_Torque_Limit_B_Per_Gear_Engine_Speed",
             "[TRACED] RomRaider: Requested Torque Limit B (Per Gear/Engine Speed)");
-        count += labelComment(0x000F9960, "cal_Accelerator_Pedal_Angle",
-            "[TRACED] RomRaider: Accelerator Pedal Angle");
-        count += labelComment(0x000F999C, "cal_Engine_Speed",
-            "[TRACED] RomRaider: Engine Speed");
-        count += labelComment(0x000F99E0, "cal_Requested_Torque_Accelerator_Pedal_SI_DRIVE_Sport",
-            "[TRACED] RomRaider: Requested Torque (Accelerator Pedal) SI-DRIVE Sport");
-        count += labelComment(0x000F9BE0, "cal_Accelerator_Pedal_Angle",
-            "[TRACED] RomRaider: Accelerator Pedal Angle");
-        count += labelComment(0x000F9C1C, "cal_Engine_Speed",
-            "[UNVERIFIED] RomRaider: Engine Speed");
-        count += labelComment(0x000F9C60, "cal_Requested_Torque_Accelerator_Pedal_SI_DRIVE_Sport_Sharp",
-            "[TRACED] RomRaider: Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp");
-        count += labelComment(0x000F9E60, "cal_Accelerator_Pedal_Angle",
-            "[TRACED] RomRaider: Accelerator Pedal Angle");
-        count += labelComment(0x000F9E9C, "cal_Engine_Speed",
-            "[UNVERIFIED] RomRaider: Engine Speed");
-        count += labelComment(0x000F9EE0, "cal_Requested_Torque_Accelerator_Pedal_SI_DRIVE_Intelligent",
-            "[TRACED] RomRaider: Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent");
 
         // --- Alpha Engine Load Limit B Multiplier ---
-        count += labelComment(0x000AAE20, "cal_Engine_Load_Limit_B_Maximum_RPM_Multiplier",
-            "[TRACED] RomRaider: Engine Load Limit B Maximum (RPM) - Multiplier");
 
         // --- Map Switching - Cruise/Non-Cruise ---
         count += labelComment(0x000D29AE, "cal_Map_Switching_Cruise_Switch_Min_Delay_A",
@@ -3336,6 +3046,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += new DecodedLabels41().apply();
         count += new DecodedLabels42().apply();
         count += new DecodedLabels43().apply();
+        count += new DecodedLabels44().apply();
         // <<< END decoded labels <<<
         printf("ImportAE5L600L: Applied %d labels/comments.\n", count);
         printf("Done! ROM is labeled for AE5L600L analysis.\n");
@@ -20398,6 +20109,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000AAAB8L, "engine_torque_d_non_cruise_low_iam",
             "[TRACED] Record of Calculated Engine Torque D: Non-Cruise side of [5D54], taken in as IAM falls. "
             + "(item 435) Trace: definition_other_tables_trace.txt (corrections item 435).");
+        count += labelComment(0x000AAE20L, "cal_Engine_Load_Limit_B_Maximum_RPM_Multiplier",
+            "[TRACED] table: Numbers of the definition table \"Engine Load Limit B Maximum (RPM) - "
+            + "Multiplier\". (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
         count += labelComment(0x000AAF84L, "desc_1D_RPM_u16_15_AAF84",
             "[TRACED] Record, data 0x0C3A50; no definition name. The other name claimed a use. (item 406) "
             + "Trace: two_names_trace.txt (corrections item 406).");
@@ -20979,9 +20693,128 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000C0094L, "pedal_spike_repeat_limit",
             "[TRACED] u8 3; ? >= it; read by 0x005840 pedal_adc_spike_filter. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000C0C08L, "cal_Target_Boost_Compensation_1st_Gear_Speed_Disable",
+            "[TRACED] table: Numbers of the definition table \"Target Boost Compensation (1st Gear) Speed "
+            + "Disable\". (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C0C0CL, "cal_Target_Boost_Compensation_1st_Gear",
+            "[TRACED] table: Numbers of the definition table \"Target Boost Compensation (1st Gear)\". (item "
+            + "851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C0C14L, "axis_coolant_of_2_tables_target_boost_comp_ect",
+            "[TRACED] scale: Scale for Coolant Temperature (16 points) of \"Target Boost Compensation (ECT)\"; "
+            + "Initial/Max Wastegate Duty Compensation (ECT). Input: coolant_temp [6350]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C0C54L, "axis_intake_air_of_4_tables_initial_max_wastegate_duty_comp_iat",
+            "[TRACED] scale: Scale for Intake Temperature (16 points) of \"Initial/Max Wastegate Duty "
+            + "Compensation (IAT)\"; TD Proportional Compensation (IAT); TD Integral Positive Compensation "
+            + "(IAT); TD Integral Negative Compensation (IAT). Input: intake_air_temp [6364]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C0CF4L, "cal_Target_Boost_Compensation_ECT",
+            "[TRACED] table: Numbers of the definition table \"Target Boost Compensation (ECT)\". (item 851) "
+            + "Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C0D04L, "axis_boost_error_of_turbo_dynamics_proportional",
+            "[TRACED] scale: Scale for Boost Error (9 points) of \"Turbo Dynamics Proportional\". Input: "
+            + "boost_error [5CA0]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C0D3CL, "axis_boost_error_of_turbo_dynamics_integral_negative",
+            "[TRACED] scale: Scale for Boost Error (9 points) of \"Turbo Dynamics Integral Negative\". Input: "
+            + "boost_error [5CA0]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C0D74L, "axis_boost_error_of_turbo_dynamics_integral_positive",
+            "[TRACED] scale: Scale for Boost Error (9 points) of \"Turbo Dynamics Integral Positive\". Input: "
+            + "boost_error [5CA0]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C0E24L, "axis_intake_air_of_target_boost_comp_iat",
+            "[TRACED] scale: Scale for Intake Temperature (6 points) of \"Target Boost Compensation (IAT)_\". "
+            + "Input: intake_air_temp [6364]. (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000C0E3CL, "cal_Target_Boost_Compensation_IAT",
+            "[TRACED] table: Numbers of the definition table \"Target Boost Compensation (IAT)_\". (item 851) "
+            + "Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C0E6CL, "axis_rpm_of_initial_max_wastegate_duty_comp_atm_pressure",
+            "[TRACED] scale: Scale for Engine Speed (4 points) of \"Initial/Max Wastegate Duty Compensation "
+            + "(Atm. Pressure)\". Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections "
+            + "item 851).");
+        count += labelComment(0x000C0EACL, "axis_rpm_of_target_boost_comp_atm_pressure",
+            "[TRACED] scale: Scale for Engine Speed (6 points) of \"Target Boost Compensation (Atm. "
+            + "Pressure)_\". Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000C0EC4L, "cal_Target_Boost_Compensation_Atm_Pressure",
+            "[TRACED] table: Numbers of the definition table \"Target Boost Compensation (Atm. Pressure)_\". "
+            + "(item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C0F24L, "axis_rpm_of_max_wastegate_duty",
+            "[TRACED] scale: Scale for Engine Speed (13 points) of \"Max Wastegate Duty_\". Input: rpm [6624]. "
+            + "(item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C111CL, "axis_rpm_of_initial_wastegate_duty",
+            "[TRACED] scale: Scale for Engine Speed (13 points) of \"Initial Wastegate Duty_\". Input: rpm "
+            + "[6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C1304L, "axis_rpm_of_target_boost",
+            "[TRACED] scale: Scale for Engine Speed (15 points) of \"Target Boost_\". Input: rpm [6624]. (item "
+            + "851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C1780L, "axis_load_of_calculated_engine_torque_a",
+            "[TRACED] scale: Scale for Engine Load (16 points) of \"Calculated Engine Torque A\". Input: "
+            + "engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C17C0L, "axis_rpm_of_calculated_engine_torque_a",
+            "[TRACED] scale: Scale for Engine Speed (16 points) of \"Calculated Engine Torque A\". Input: rpm "
+            + "[6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C1A00L, "axis_load_of_calculated_engine_torque_b",
+            "[TRACED] scale: Scale for Engine Load (16 points) of \"Calculated Engine Torque B\". Input: "
+            + "engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C1A40L, "axis_rpm_of_calculated_engine_torque_b",
+            "[TRACED] scale: Scale for Engine Speed (16 points) of \"Calculated Engine Torque B\". Input: rpm "
+            + "[6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C1C80L, "axis_load_of_calculated_engine_torque_c",
+            "[TRACED] scale: Scale for Engine Load (16 points) of \"Calculated Engine Torque C\". Input: "
+            + "engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C1CC0L, "axis_rpm_of_calculated_engine_torque_c",
+            "[TRACED] scale: Scale for Engine Speed (16 points) of \"Calculated Engine Torque C\". Input: rpm "
+            + "[6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C1F00L, "axis_load_of_calculated_engine_torque_d",
+            "[TRACED] scale: Scale for Engine Load (16 points) of \"Calculated Engine Torque D\". Input: "
+            + "engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C1F40L, "axis_rpm_of_calculated_engine_torque_d",
+            "[TRACED] scale: Scale for Engine Speed (16 points) of \"Calculated Engine Torque D\". Input: rpm "
+            + "[6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
         count += labelComment(0x000C303AL, "option_byte_61F4_rom",
             "[TRACED] u8 0: option bits copied to [61F4], all off. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
+        count += labelComment(0x000C3474L, "cal_Gear_Determination_Thresholds_A",
+            "[TRACED] table: Numbers of the definition table \"Gear Determination Thresholds A\". (item 851) "
+            + "Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C3488L, "cal_Gear_Determination_Thresholds_B",
+            "[TRACED] table: Numbers of the definition table \"Gear Determination Thresholds B\". (item 851) "
+            + "Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C349CL, "cal_Gear_Determination_Thresholds_C",
+            "[TRACED] table: Numbers of the definition table \"Gear Determination Thresholds C\". (item 851) "
+            + "Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C3600L, "axis_rpm_of_engine_load_limit_b_maximum_rpm",
+            "[TRACED] scale: Scale for Engine Speed (2 points) of \"Engine Load Limit B Maximum (RPM)\". Input: "
+            + "rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C3B7CL, "axis_intake_air_of_maf_comp_iat",
+            "[TRACED] scale: Scale for Intake Temperature (5 points) of \"MAF Compensation (IAT)\". Input: "
+            + "intake_air_temp [6364]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C3B90L, "axis_airflow_of_maf_comp_iat",
+            "[TRACED] scale: Scale for Mass Airflow (8 points) of \"MAF Compensation (IAT)\". Input: "
+            + "maf_window_max [6420]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C3BB0L, "cal_MAF_Compensation_IAT",
+            "[TRACED] table: Numbers of the definition table \"MAF Compensation (IAT)\". (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C3BD8L, "axis_manifold_pressure_of_engine_load_comp_cruise_mp",
+            "[TRACED] scale: Scale for Manifold Pressure (11 points) of \"Engine Load Compensation Cruise "
+            + "(MP)\". Input: manifold_pressure [620C]. (item 851) Trace: table_scale_labels_trace.txt "
+            + "(corrections item 851).");
+        count += labelComment(0x000C3C04L, "axis_rpm_of_engine_load_comp_cruise_mp",
+            "[TRACED] scale: Scale for Engine Speed (14 points) of \"Engine Load Compensation Cruise (MP)\". "
+            + "Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C3C3CL, "cal_Engine_Load_Compensation_Cruise_MP",
+            "[TRACED] table: Numbers of the definition table \"Engine Load Compensation Cruise (MP)\". (item "
+            + "851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C3CD8L, "axis_manifold_pressure_of_engine_load_comp_non_cruise_mp",
+            "[TRACED] scale: Scale for Manifold Pressure (11 points) of \"Engine Load Compensation Non-Cruise "
+            + "(MP)\". Input: manifold_pressure [620C]. (item 851) Trace: table_scale_labels_trace.txt "
+            + "(corrections item 851).");
+        count += labelComment(0x000C3D04L, "axis_rpm_of_engine_load_comp_non_cruise_mp",
+            "[TRACED] scale: Scale for Engine Speed (14 points) of \"Engine Load Compensation Non-Cruise "
+            + "(MP)\". Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000C3D3CL, "cal_Engine_Load_Compensation_Non_Cruise_MP",
+            "[TRACED] table: Numbers of the definition table \"Engine Load Compensation Non-Cruise (MP)\". "
+            + "(item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
         count += labelComment(0x000C48DCL, "front_stuck_test_min_run_passes",
             "[TRACED] u16 7500; [67EC] >= it; read by 0x06665E front_stuck_conditions. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
@@ -21098,6 +20931,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000CC028L, "afl_coolant_to",
             "[TRACED] f32 95, and under this one. (item 424) Trace: undefined_numbers_fuel_trace.txt "
             + "(corrections item 424).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels18 {
+        int apply() {
+        int count = 0;
         count += labelComment(0x000CC05CL, "afl_learn_step",
             "[TRACED] f32 0.001; a cell = limit((? - it), -0.25 to 0.25); read by 0x034884 afl_learning_step. "
             + "(item 430) Trace: calibration_names_trace.txt (corrections item 430).");
@@ -21216,13 +21056,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000CC22CL, "drive_off_enrich_speed_max",
             "[TRACED] f32 0; it > [65FC]; read by 0x036AB2 drive_off_enrich_trigger_7A0C. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels18 {
-        int apply() {
-        int count = 0;
         count += labelComment(0x000CC230L, "drive_off_enrich_step_down",
             "[TRACED] f32 0.004; [7A08] = max(([7A08] - it), 0); read by 0x036B48 drive_off_enrich_7A08. "
             + "(item 430) Trace: calibration_names_trace.txt (corrections item 430).");
@@ -21290,9 +21123,148 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000CC578L, "speedo_check_rpm_B",
             "[TRACED] f32 2000; it > [6624]; read by 0x03B810 speed_signal_suspect_7CD3. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC840L, "axis_manifold_pressure_of_cranking_fuel_ipw_comp_map",
+            "[TRACED] scale: Scale for Manifold Pressure (10 points) of \"Cranking Fuel IPW Compensation "
+            + "(MAP)\". Input: manifold_pressure [620C]. (item 851) Trace: table_scale_labels_trace.txt "
+            + "(corrections item 851).");
+        count += labelComment(0x000CC874L, "axis_pedal_of_cranking_fuel_ipw_comp_accelerator",
+            "[TRACED] scale: Scale for Accelerator Pedal Angle (10 points) of \"Cranking Fuel IPW Compensation "
+            + "(Accelerator)\". Input: accel_pedal [64D8]. (item 851) Trace: table_scale_labels_trace.txt "
+            + "(corrections item 851).");
+        count += labelComment(0x000CC8A8L, "axis_intake_air_of_cranking_fuel_ipw_comp_iat",
+            "[TRACED] scale: Scale for Intake Temperature (5 points) of \"Cranking Fuel IPW Compensation "
+            + "(IAT)\". Input: intake_air_temp [6364]. (item 851) Trace: table_scale_labels_trace.txt "
+            + "(corrections item 851).");
+        count += labelComment(0x000CCD38L, "axis_rpm_of_cl_to_ol_transition_with_delay_throttle",
+            "[TRACED] scale: Scale for Engine Speed (16 points) of \"CL to OL Transition with Delay "
+            + "(Throttle)\". Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000CCD88L, "axis_plate_of_minimum_primary_open_loop_enrichment_throttle",
+            "[TRACED] scale: Scale for Throttle Plate Opening Angle (6 points) of \"Minimum Primary Open Loop "
+            + "Enrichment (Throttle)\". Input: throttle_plate_angle [62DC]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000CCDA8L, "axis_pedal_of_minimum_primary_open_loop_enrichment_accelerator",
+            "[TRACED] scale: Scale for Accelerator Pedal Angle (6 points) of \"Minimum Primary Open Loop "
+            + "Enrichment (Accelerator)\". Input: accel_pedal [64D8]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000CD128L, "axis_boost_error_of_tip_in_enrichment_comp_boost_error",
+            "[TRACED] scale: Scale for Boost Error (9 points) of \"Tip-in Enrichment Compensation (Boost "
+            + "Error)\". Input: target boost [5CA8] or outside pressure, the larger, minus manifold pressure "
+            + "[620C]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000CE5B8L, "axis_rpm_of_cl_to_ol_transition_with_delay_base_pulse_width",
+            "[TRACED] scale: Scale for Engine Speed (16 points) of \"CL to OL Transition with Delay (Base "
+            + "Pulse Width)\". Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections "
+            + "item 851).");
+        count += labelComment(0x000CE618L, "axis_airflow_of_cl_to_ol_transition_counter_step_value_maf",
+            "[TRACED] scale: Scale for Mass Airflow (10 points) of \"CL to OL Transition Counter Step Value "
+            + "(MAF)\". Input: mass_airflow_gps [63C4]. (item 851) Trace: table_scale_labels_trace.txt "
+            + "(corrections item 851).");
+        count += labelComment(0x000CED74L, "axis_plate_change_of_throttle_tip_in_enrichment_b",
+            "[TRACED] scale: Scale for Throttle Angle Change (18 points) of \"Throttle Tip-in Enrichment B\". "
+            + "Input: plate_change_2calls [62E4]. (item 851) Trace: table_scale_labels_trace.txt (corrections "
+            + "item 851).");
+        count += labelComment(0x000CF680L, "axis_rpm_of_cranking_fuel_ipw_comp_imm_non_cruise_rpm",
+            "[TRACED] scale: Scale for Engine Speed (5 points) of \"Cranking Fuel IPW Compensation Imm. "
+            + "Non-Cruise (RPM)\". Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt "
+            + "(corrections item 851).");
+        count += labelComment(0x000CF694L, "axis_coolant_of_cranking_fuel_ipw_comp_imm_non_cruise_rpm",
+            "[TRACED] scale: Scale for Coolant Temperature (7 points) of \"Cranking Fuel IPW Compensation Imm. "
+            + "Non-Cruise (RPM)\". Input: coolant_temp [6350]. (item 851) Trace: table_scale_labels_trace.txt "
+            + "(corrections item 851).");
+        count += labelComment(0x000CF6D4L, "axis_rpm_of_cranking_fuel_ipw_comp_imm_cruise_rpm",
+            "[TRACED] scale: Scale for Engine Speed (5 points) of \"Cranking Fuel IPW Compensation Imm. Cruise "
+            + "(RPM)\". Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000CF6E8L, "axis_coolant_of_cranking_fuel_ipw_comp_imm_cruise_rpm",
+            "[TRACED] scale: Scale for Coolant Temperature (7 points) of \"Cranking Fuel IPW Compensation Imm. "
+            + "Cruise (RPM)\". Input: coolant_temp [6350]. (item 851) Trace: table_scale_labels_trace.txt "
+            + "(corrections item 851).");
+        count += labelComment(0x000CF898L, "axis_load_of_min_primary_base_enrichment_1_non_cruise",
+            "[TRACED] scale: Scale for Engine Load (8 points) of \"Min Primary Base Enrichment 1 Non-Cruise\". "
+            + "Input: engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000CF938L, "axis_load_of_min_primary_base_enrichment_1_cruise",
+            "[TRACED] scale: Scale for Engine Load (9 points) of \"Min Primary Base Enrichment 1 Cruise\". "
+            + "Input: engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000CFCA4L, "axis_load_of_primary_open_loop_fueling_kca_alternate_mode",
+            "[TRACED] scale: Scale for Engine Load (17 points) of \"Primary Open Loop Fueling (KCA Alternate "
+            + "Mode)\". Input: engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections "
+            + "item 851).");
+        count += labelComment(0x000CFCE8L, "axis_rpm_of_primary_open_loop_fueling_kca_alternate_mode",
+            "[TRACED] scale: Scale for Engine Speed (18 points) of \"Primary Open Loop Fueling (KCA Alternate "
+            + "Mode)\". Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000CFE64L, "axis_load_of_primary_open_loop_fueling_failsafe_kca_alternate_mode",
+            "[TRACED] scale: Scale for Engine Load (17 points) of \"Primary Open Loop Fueling (Failsafe)(KCA "
+            + "Alternate Mode)\". Input: engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt "
+            + "(corrections item 851).");
+        count += labelComment(0x000CFEA8L, "axis_rpm_of_primary_open_loop_fueling_failsafe_kca_alternate_mode",
+            "[TRACED] scale: Scale for Engine Speed (18 points) of \"Primary Open Loop Fueling (Failsafe)(KCA "
+            + "Alternate Mode)\". Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections "
+            + "item 851).");
+        count += labelComment(0x000D01B8L, "axis_load_of_primary_open_loop_fueling_kca_additive_b_low",
+            "[TRACED] scale: Scale for Engine Load (17 points) of \"Primary Open Loop Fueling (KCA Additive B "
+            + "Low)\". The table is never read. (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000D01FCL, "axis_rpm_of_primary_open_loop_fueling_kca_additive_b_low",
+            "[TRACED] scale: Scale for Engine Speed (18 points) of \"Primary Open Loop Fueling (KCA Additive B "
+            + "Low)\". The table is never read. (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000D0378L, "axis_load_of_primary_open_loop_fueling_kca_additive_b_high",
+            "[TRACED] scale: Scale for Engine Load (17 points) of \"Primary Open Loop Fueling (KCA Additive B "
+            + "High)\". The table is never read. (item 851) Trace: table_scale_labels_trace.txt (corrections "
+            + "item 851).");
+        count += labelComment(0x000D03BCL, "axis_rpm_of_primary_open_loop_fueling_kca_additive_b_high",
+            "[TRACED] scale: Scale for Engine Speed (18 points) of \"Primary Open Loop Fueling (KCA Additive B "
+            + "High)\". The table is never read. (item 851) Trace: table_scale_labels_trace.txt (corrections "
+            + "item 851).");
+        count += labelComment(0x000D0538L, "axis_load_of_primary_open_loop_fueling_failsafe",
+            "[TRACED] scale: Scale for Engine Load (17 points) of \"Primary Open Loop Fueling (Failsafe)\". The "
+            + "table is never read. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D057CL, "axis_rpm_of_primary_open_loop_fueling_failsafe",
+            "[TRACED] scale: Scale for Engine Speed (18 points) of \"Primary Open Loop Fueling (Failsafe)\". "
+            + "The table is never read. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D07A4L, "axis_rpm_of_per_injector_pulse_width_comp_a",
+            "[TRACED] scale: Scale for Engine Speed (17 points) of \"Per Injector Pulse Width Compensation A\". "
+            + "Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D0950L, "axis_rpm_of_per_injector_pulse_width_comp_b",
+            "[TRACED] scale: Scale for Engine Speed (17 points) of \"Per Injector Pulse Width Compensation B\". "
+            + "Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D0AFCL, "axis_rpm_of_per_injector_pulse_width_comp_c",
+            "[TRACED] scale: Scale for Engine Speed (17 points) of \"Per Injector Pulse Width Compensation C\". "
+            + "Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D0CA8L, "axis_rpm_of_per_injector_pulse_width_comp_d",
+            "[TRACED] scale: Scale for Engine Speed (17 points) of \"Per Injector Pulse Width Compensation D\". "
+            + "Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
         count += labelComment(0x000D106CL, "cal_Injector_Latency",
             "[TRACED] Definition name: \"Injector Latency_\". The name comes from the definition file, not from "
             + "code. (item 406) Trace: two_names_trace.txt (corrections item 406).");
+        count += labelComment(0x000D13A4L, "axis_load_of_cl_fueling_target_comp_imm_cruise_ect",
+            "[TRACED] scale: Scale for Engine Load (3 points) of \"CL Fueling Target Compensation Imm. Cruise "
+            + "(ECT)\". Input: engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections "
+            + "item 851).");
+        count += labelComment(0x000D1410L, "axis_load_of_cl_fueling_target_comp_imm_non_cruise_ect",
+            "[TRACED] scale: Scale for Engine Load (3 points) of \"CL Fueling Target Compensation Imm. "
+            + "Non-Cruise (ECT)\". Input: engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt "
+            + "(corrections item 851).");
+        count += labelComment(0x000D147CL, "axis_load_of_cl_fueling_target_comp_a_load",
+            "[TRACED] scale: Scale for Engine Load (11 points) of \"CL Fueling Target Compensation A (Load)\". "
+            + "Input: engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000D14A8L, "axis_rpm_of_cl_fueling_target_comp_a_load",
+            "[TRACED] scale: Scale for Engine Speed (10 points) of \"CL Fueling Target Compensation A (Load)\". "
+            + "Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D16DCL, "axis_load_of_cl_fueling_target_comp_b_load",
+            "[TRACED] scale: Scale for Engine Load (13 points) of \"CL Fueling Target Compensation B (Load)\". "
+            + "Input: engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000D1710L, "axis_rpm_of_cl_fueling_target_comp_b_load",
+            "[TRACED] scale: Scale for Engine Speed (12 points) of \"CL Fueling Target Compensation B (Load)\". "
+            + "Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D2548L, "axis_rpm_of_boost_limit_fuel_cut",
+            "[TRACED] scale: Scale for Engine Speed (6 points) of \"Boost Limit (Fuel Cut)_\". Input: rpm "
+            + "[6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
         count += labelComment(0x000D2980L, "cut_exit_retard_calls",
             "[TRACED] u8 1; [8033] = it; read by 0x041BE4 cut_exit_retard_8028. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
@@ -21478,9 +21450,154 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D2F68L, "flkc_last_step_strong",
             "[TRACED] f32 2.8 stored to [8290], no effect. (item 426) Trace: "
             + "undefined_numbers_timing_knock_trace.txt (corrections item 426).");
+        count += labelComment(0x000D2F8CL, "axis_coolant_of_8_tables_base_timing_idle_a_in_gear",
+            "[TRACED] scale: Scale for Coolant Temperature (16 points) of \"Base Timing Idle A (In-Gear)\"; "
+            + "Base Timing Idle B (In-Gear); Base Timing Idle A (Neutral); Base Timing Idle B (Neutral); Timing "
+            + "Compensation Imm. Cruise A (ECT); Timing Compensation Imm. Cruise B (ECT); Timing Compensation "
+            + "Imm. Non-Cruise A (ECT); Timing Compensation Imm. Non-Cruise B (ECT). Input: coolant_temp "
+            + "[6350]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D300CL, "axis_rpm_of_base_timing_idle_minimum",
+            "[TRACED] scale: Scale for Engine Speed (9 points) of \"Base Timing Idle Minimum\". Input: rpm "
+            + "[6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D3248L, "axis_intake_air_of_timing_comp_a_iat",
+            "[TRACED] scale: Scale for Intake Temperature (16 points) of \"Timing Compensation A (IAT)\". "
+            + "Input: intake_air_temp [6364]. (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000D3860L, "axis_intake_air_of_timing_comp_b_iat",
+            "[TRACED] scale: Scale for Intake Temperature (16 points) of \"Timing Compensation B (IAT)\". "
+            + "Input: intake_air_temp [6364]. (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000D3C04L, "axis_rpm_of_rough_correction_learning_delay_increasing",
+            "[TRACED] scale: Scale for Engine Speed (10 points) of \"Rough Correction Learning Delay "
+            + "(Increasing)_\". Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections "
+            + "item 851).");
+        count += labelComment(0x000D4688L, "axis_load_of_base_timing_primary_cruise",
+            "[TRACED] scale: Scale for Engine Load (17 points) of \"Base Timing Primary Cruise\". Input: "
+            + "engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D46CCL, "axis_rpm_of_base_timing_primary_cruise",
+            "[TRACED] scale: Scale for Engine Speed (18 points) of \"Base Timing Primary Cruise\". Input: "
+            + "rec8_rpm_map_speed_mode_filtered [679C]. (item 851) Trace: table_scale_labels_trace.txt "
+            + "(corrections item 851).");
+        count += labelComment(0x000D4848L, "axis_load_of_base_timing_primary_non_cruise",
+            "[TRACED] scale: Scale for Engine Load (17 points) of \"Base Timing Primary Non-Cruise\". Input: "
+            + "engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D488CL, "axis_rpm_of_base_timing_primary_non_cruise",
+            "[TRACED] scale: Scale for Engine Speed (18 points) of \"Base Timing Primary Non-Cruise\". Input: "
+            + "rec8_rpm_map_speed_mode_filtered [679C]. (item 851) Trace: table_scale_labels_trace.txt "
+            + "(corrections item 851).");
+        count += labelComment(0x000D4A08L, "axis_load_of_base_timing_reference_cruise_avcs_related",
+            "[TRACED] scale: Scale for Engine Load (17 points) of \"Base Timing Reference Cruise (AVCS "
+            + "related)\". Input: engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt "
+            + "(corrections item 851).");
+        count += labelComment(0x000D4A4CL, "axis_rpm_of_base_timing_reference_cruise_avcs_related",
+            "[TRACED] scale: Scale for Engine Speed (18 points) of \"Base Timing Reference Cruise (AVCS "
+            + "related)\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D4BC8L, "axis_load_of_base_timing_reference_non_cruise_avcs_related",
+            "[TRACED] scale: Scale for Engine Load (17 points) of \"Base Timing Reference Non-Cruise (AVCS "
+            + "related)\". Input: engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt "
+            + "(corrections item 851).");
+        count += labelComment(0x000D4C0CL, "axis_rpm_of_base_timing_reference_non_cruise_avcs_related",
+            "[TRACED] scale: Scale for Engine Speed (18 points) of \"Base Timing Reference Non-Cruise (AVCS "
+            + "related)\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D4D88L, "axis_rpm_of_timing_comp_a_iat_activation",
+            "[TRACED] scale: Scale for Engine Speed (8 points) of \"Timing Compensation A (IAT) Activation\". "
+            + "Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D4DA8L, "axis_load_of_timing_comp_a_iat_activation",
+            "[TRACED] scale: Scale for Engine Load (8 points) of \"Timing Compensation A (IAT) Activation\". "
+            + "Input: engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000D5374L, "axis_load_of_timing_comp_per_gear_1st",
+            "[TRACED] scale: Scale for Engine Load (5 points) of \"Timing Compensation Per Gear (1st)\". Input: "
+            + "engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D5388L, "axis_rpm_of_timing_comp_per_gear_1st",
+            "[TRACED] scale: Scale for Engine Speed (3 points) of \"Timing Compensation Per Gear (1st)\". "
+            + "Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D53A4L, "axis_load_of_timing_comp_per_gear_2nd",
+            "[TRACED] scale: Scale for Engine Load (5 points) of \"Timing Compensation Per Gear (2nd)\". Input: "
+            + "engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D53B8L, "axis_rpm_of_timing_comp_per_gear_2nd",
+            "[TRACED] scale: Scale for Engine Speed (3 points) of \"Timing Compensation Per Gear (2nd)\". "
+            + "Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D53D4L, "axis_load_of_timing_comp_per_gear_3rd",
+            "[TRACED] scale: Scale for Engine Load (5 points) of \"Timing Compensation Per Gear (3rd)\". Input: "
+            + "engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D53E8L, "axis_rpm_of_timing_comp_per_gear_3rd",
+            "[TRACED] scale: Scale for Engine Speed (3 points) of \"Timing Compensation Per Gear (3rd)\". "
+            + "Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D5404L, "axis_load_of_timing_comp_per_gear_4th",
+            "[TRACED] scale: Scale for Engine Load (5 points) of \"Timing Compensation Per Gear (4th)\". Input: "
+            + "engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D5418L, "axis_rpm_of_timing_comp_per_gear_4th",
+            "[TRACED] scale: Scale for Engine Speed (3 points) of \"Timing Compensation Per Gear (4th)\". "
+            + "Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D5434L, "axis_load_of_timing_comp_per_gear_5th",
+            "[TRACED] scale: Scale for Engine Load (5 points) of \"Timing Compensation Per Gear (5th)\". Input: "
+            + "engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D5448L, "axis_rpm_of_timing_comp_per_gear_5th",
+            "[TRACED] scale: Scale for Engine Speed (3 points) of \"Timing Compensation Per Gear (5th)\". "
+            + "Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D5464L, "axis_rpm_of_timing_comp_per_cylinder_a",
+            "[TRACED] scale: Scale for Engine Speed (14 points) of \"Timing Compensation Per Cylinder A\". "
+            + "Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D549CL, "axis_load_of_timing_comp_per_cylinder_a",
+            "[TRACED] scale: Scale for Engine Load (5 points) of \"Timing Compensation Per Cylinder A\". Input: "
+            + "engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D54F8L, "axis_rpm_of_timing_comp_per_cylinder_b",
+            "[TRACED] scale: Scale for Engine Speed (14 points) of \"Timing Compensation Per Cylinder B\". "
+            + "Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D5530L, "axis_load_of_timing_comp_per_cylinder_b",
+            "[TRACED] scale: Scale for Engine Load (5 points) of \"Timing Compensation Per Cylinder B\". Input: "
+            + "engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D558CL, "axis_rpm_of_timing_comp_per_cylinder_c",
+            "[TRACED] scale: Scale for Engine Speed (14 points) of \"Timing Compensation Per Cylinder C\". "
+            + "Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D55C4L, "axis_load_of_timing_comp_per_cylinder_c",
+            "[TRACED] scale: Scale for Engine Load (5 points) of \"Timing Compensation Per Cylinder C\". Input: "
+            + "engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D5620L, "axis_rpm_of_timing_comp_per_cylinder_d",
+            "[TRACED] scale: Scale for Engine Speed (14 points) of \"Timing Compensation Per Cylinder D\". "
+            + "Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D5658L, "axis_load_of_timing_comp_per_cylinder_d",
+            "[TRACED] scale: Scale for Engine Load (6 points) of \"Timing Compensation Per Cylinder D\". Input: "
+            + "engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D5878L, "axis_load_of_knock_correction_advance_max_cruise",
+            "[TRACED] scale: Scale for Engine Load (17 points) of \"Knock Correction Advance Max Cruise\". "
+            + "Input: engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000D58BCL, "axis_rpm_of_knock_correction_advance_max_cruise",
+            "[TRACED] scale: Scale for Engine Speed (18 points) of \"Knock Correction Advance Max Cruise\". "
+            + "Input: base_map_speed_input [7F4C]. (item 851) Trace: table_scale_labels_trace.txt (corrections "
+            + "item 851).");
+        count += labelComment(0x000D5A38L, "axis_load_of_knock_correction_advance_max_non_cruise",
+            "[TRACED] scale: Scale for Engine Load (17 points) of \"Knock Correction Advance Max Non-Cruise\". "
+            + "Input: engine_load [63F8]. (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000D5A7CL, "axis_rpm_of_knock_correction_advance_max_non_cruise",
+            "[TRACED] scale: Scale for Engine Speed (18 points) of \"Knock Correction Advance Max Non-Cruise\". "
+            + "Input: base_map_speed_input [7F4C]. (item 851) Trace: table_scale_labels_trace.txt (corrections "
+            + "item 851).");
         count += labelComment(0x000D64CCL, "idle_target_b_coolant_min",
             "[TRACED] f32 119.0: coolant from which a start uses Idle Speed Target B. (item 417) Trace: "
             + "tables_without_effect_trace.txt (corrections item 417).");
+        count += labelComment(0x000D67C8L, "axis_coolant_of_4_tables_idle_speed_target_a",
+            "[TRACED] scale: Scale for Coolant Temperature (16 points) of \"Idle Speed Target A\"; Idle Speed "
+            + "Target B; Idle Speed Target C; Idle Speed Target D. Input: coolant_temp [6350]. (item 851) "
+            + "Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D7DF8L, "axis_rpm_of_idle_airflow_min_target_decel_adder_rpm_x_ect",
+            "[TRACED] scale: Scale for Engine Speed (16 points) of \"Idle Airflow Min Target Decel Adder (RPM "
+            + "x ECT)\". Input: rpm [6624]. (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000D7EC4L, "axis_rpm_error_of_idle_speed_stability_a",
+            "[TRACED] scale: Scale for Engine Speed Delta (9 points) of \"Idle Speed Stability A\". Input: "
+            + "rpm_change [6634]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D8060L, "axis_rpm_error_of_idle_speed_stability_b",
+            "[TRACED] scale: Scale for Engine Speed Delta (9 points) of \"Idle Speed Stability B\". Input: "
+            + "rpm_change [6634]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D8A39L, "cal_Manifold_Pressure_Sensor_CEL_Delays",
+            "[TRACED] table: Numbers of the definition table \"Manifold Pressure Sensor CEL Delays\". (item "
+            + "851) Trace: table_scale_labels_trace.txt (corrections item 851).");
         count += labelComment(0x000D8A40L, "p0336_wrong_turns_limit",
             "[TRACED] u8 10; [96A6] >= it; read by 0x06F114 crank_count_p0336. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
@@ -21496,6 +21613,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D8A54L, "cam_missing_count_step_down",
             "[TRACED] u8 1; [ABE4] >= it; read by 0x090156 cam_missing_running_count. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D8A88L, "cal_Manifold_Pressure_Sensor_Limits_CEL",
+            "[TRACED] table: Numbers of the definition table \"Manifold Pressure Sensor Limits (CEL)\". (item "
+            + "851) Trace: table_scale_labels_trace.txt (corrections item 851).");
         count += labelComment(0x000D8A8AL, "map_sensor_limit_low",
             "[TRACED] u16 10774: sensor count under which P0107 counts (0.82 V). (item 418) Trace: "
             + "map_sensor_limits_trace.txt (corrections item 418).");
@@ -21514,6 +21634,18 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D8B18L, "crank_check_rpm_max",
             "[TRACED] f32 3000; it > [6624]; read by 0x06F0CE crank_count_allowed. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D8BC4L, "axis_maf_volts_of_maf_sensor_scaling",
+            "[TRACED] scale: Scale for MAF sensor (54 points) of \"MAF Sensor Scaling\". Input: MAF sensor "
+            + "volts [4000]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D8C9CL, "cal_MAF_Sensor_Scaling",
+            "[TRACED] table: Numbers of the definition table \"MAF Sensor Scaling\". (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D918CL, "axis_rpm_of_ignition_dwell",
+            "[TRACED] scale: Scale for Engine Speed (16 points) of \"Ignition Dwell\". Input: rpm_last_180deg "
+            + "[4150]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000D91CCL, "axis_battery_of_ignition_dwell",
+            "[TRACED] scale: Scale for Battery Volts (5 points) of \"Ignition Dwell\". Input: battery_voltage "
+            + "[4130]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
         count += labelComment(0x000D9A3CL, "rev_output_smoothing_run_passes",
             "[TRACED] u16 250; [67EC] >= it; read by 0x060392 rev_output_smoothing_pick. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
@@ -21549,6 +21681,93 @@ public class ImportAE5L600L extends GhidraScript {
             + "(otherwise); else [0x0F1054] / [0x0F1048], both 0.0 in 20.19c. fr8=[0x0CC500]; jmp 0x03B6B2. "
             + "Clobbers r0,r2,fr6,fr8,fr9,T; no memory write; pr untouched (0x03B6A8 on entry, not the caller's "
             + "return address). Trace: launch_closure_trace.txt (corrections item 108).");
+        count += labelComment(0x000F8B14L, "axis_rpm_of_torque_request_base_rpm",
+            "[TRACED] scale: Scale for Engine Speed (16 points) of \"Requested Torque Base (RPM)\". Input: "
+            + "rec8_rpm_map_speed_mode_filtered [679C]. (item 851) Trace: table_scale_labels_trace.txt "
+            + "(corrections item 851).");
+        count += labelComment(0x000F8F84L, "axis_requested_torque_of_throttle_target_cruise_torque_request_ratio",
+            "[TRACED] scale: Scale for Requested Torque (Accelerator Pedal) (16 points) of \"Target Throttle "
+            + "Plate Position Cruise (Requested Torque Ratio)\". Input: request_after_rpm_cap [8558]. (item 851) "
+            + "Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000F8FC4L, "axis_rpm_of_throttle_target_cruise_torque_request_ratio",
+            "[TRACED] scale: Scale for Engine Speed (16 points) of \"Target Throttle Plate Position Cruise "
+            + "(Requested Torque Ratio)\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000F9004L, "cal_Target_Throttle_Plate_Position_Cruise_Requested_Torque_R",
+            "[TRACED] table: Numbers of the definition table \"Target Throttle Plate Position Cruise "
+            + "(Requested Torque Ratio)\". (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000F9204L, "axis_requested_torque_of_throttle_target_non_cruise_torque_request_ratio",
+            "[TRACED] scale: Scale for Requested Torque (Accelerator Pedal) (16 points) of \"Target Throttle "
+            + "Plate Position Non-Cruise (Requested Torque Ratio)\". Input: request_after_rpm_cap [8558]. (item "
+            + "851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000F9244L, "axis_rpm_of_throttle_target_non_cruise_torque_request_ratio",
+            "[TRACED] scale: Scale for Engine Speed (16 points) of \"Target Throttle Plate Position Non-Cruise "
+            + "(Requested Torque Ratio)\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000F9284L, "cal_Target_Throttle_Plate_Position_Non_Cruise_Requested_Torq",
+            "[TRACED] table: Numbers of the definition table \"Target Throttle Plate Position Non-Cruise "
+            + "(Requested Torque Ratio)\". (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000F9484L, "axis_requested_torque_of_throttle_target_maximum_torque_request_ratio",
+            "[TRACED] scale: Scale for Requested Torque (Accelerator Pedal) (16 points) of \"Target Throttle "
+            + "Plate Position Maximum (Requested Torque Ratio)\". Input: request_after_rpm_cap [8558]. (item "
+            + "851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000F94C4L, "axis_rpm_of_throttle_target_maximum_torque_request_ratio",
+            "[TRACED] scale: Scale for Engine Speed (16 points) of \"Target Throttle Plate Position Maximum "
+            + "(Requested Torque Ratio)\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000F9504L, "cal_Target_Throttle_Plate_Position_Maximum_Requested_Torque",
+            "[TRACED] table: Numbers of the definition table \"Target Throttle Plate Position Maximum "
+            + "(Requested Torque Ratio)\". (item 851) Trace: table_scale_labels_trace.txt (corrections item "
+            + "851).");
+        count += labelComment(0x000F9730L, "axis_rpm_of_torque_request_limit_a_per_gear_engine_speed",
+            "[TRACED] scale: Scale for Engine Speed (16 points) of \"Requested Torque Limit A (Per Gear/Engine "
+            + "Speed)\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000F9770L, "axis_gear_of_torque_request_limit_a_per_gear_engine_speed",
+            "[TRACED] scale: Scale for Gear (6 points) of \"Requested Torque Limit A (Per Gear/Engine Speed)\". "
+            + "Input: gear_5FC0 [5FC0]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000F9848L, "axis_rpm_of_torque_request_limit_b_per_gear_engine_speed",
+            "[TRACED] scale: Scale for Engine Speed (16 points) of \"Requested Torque Limit B (Per Gear/Engine "
+            + "Speed)\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000F9888L, "axis_gear_of_torque_request_limit_b_per_gear_engine_speed",
+            "[TRACED] scale: Scale for Gear (6 points) of \"Requested Torque Limit B (Per Gear/Engine Speed)\". "
+            + "Input: gear_5FC0 [5FC0]. (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000F9960L, "axis_pedal_of_torque_request_pedal_si_drive_sport",
+            "[TRACED] scale: Scale for Accelerator Pedal Angle (15 points) of \"Requested Torque (Accelerator "
+            + "Pedal) SI-DRIVE Sport\". Input: accel_pedal [64D8]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000F999CL, "axis_rpm_of_torque_request_pedal_si_drive_sport",
+            "[TRACED] scale: Scale for Engine Speed (17 points) of \"Requested Torque (Accelerator Pedal) "
+            + "SI-DRIVE Sport\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000F99E0L, "cal_Requested_Torque_Accelerator_Pedal_SI_DRIVE_Sport",
+            "[TRACED] table: Numbers of the definition table \"Requested Torque (Accelerator Pedal) SI-DRIVE "
+            + "Sport\". (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000F9BE0L, "axis_pedal_of_torque_request_pedal_si_drive_sport_sharp",
+            "[TRACED] scale: Scale for Accelerator Pedal Angle (15 points) of \"Requested Torque (Accelerator "
+            + "Pedal) SI-DRIVE Sport Sharp\". Input: accel_pedal [64D8]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000F9C1CL, "axis_rpm_of_torque_request_pedal_si_drive_sport_sharp",
+            "[TRACED] scale: Scale for Engine Speed (17 points) of \"Requested Torque (Accelerator Pedal) "
+            + "SI-DRIVE Sport Sharp\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000F9C60L, "cal_Requested_Torque_Accelerator_Pedal_SI_DRIVE_Sport_Sharp",
+            "[TRACED] table: Numbers of the definition table \"Requested Torque (Accelerator Pedal) SI-DRIVE "
+            + "Sport Sharp\". (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000F9E60L, "axis_pedal_of_torque_request_pedal_si_drive_intelligent",
+            "[TRACED] scale: Scale for Accelerator Pedal Angle (15 points) of \"Requested Torque (Accelerator "
+            + "Pedal) SI-DRIVE Intelligent\". Input: accel_pedal [64D8]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000F9E9CL, "axis_rpm_of_torque_request_pedal_si_drive_intelligent",
+            "[TRACED] scale: Scale for Engine Speed (17 points) of \"Requested Torque (Accelerator Pedal) "
+            + "SI-DRIVE Intelligent\". Input: rec8_rpm_map_speed_mode_filtered [679C]. (item 851) Trace: "
+            + "table_scale_labels_trace.txt (corrections item 851).");
+        count += labelComment(0x000F9EE0L, "cal_Requested_Torque_Accelerator_Pedal_SI_DRIVE_Intelligent",
+            "[TRACED] table: Numbers of the definition table \"Requested Torque (Accelerator Pedal) SI-DRIVE "
+            + "Intelligent\". (item 851) Trace: table_scale_labels_trace.txt (corrections item 851).");
         count += labelComment(0xFFFF0000L, "boot_wdt_limit",
             "[TRACED] long; trunc(300/1.6384+0.5)=183 written by 0x010878; compared by 0x010AD8 (0x010AE8) "
             + "Trace: poweron_state_trace.txt (corrections item 114).");
@@ -21699,6 +21918,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF20A0L, "trap_log_last_code",
             "[TRACED] u16 pair, code of the last program error. (item 423) Trace: kept_cells_named_trace.txt "
             + "(corrections item 423).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels19 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF20A4L, "trap_log_last_value",
             "[TRACED] u32 value stored with the last program error. (item 423) Trace: "
             + "kept_cells_named_trace.txt (corrections item 423).");
@@ -22182,13 +22408,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2410L, "front_test_rich_side_time_slow_limit",
             "[TRACED] u32 pair: Kept: largest good value for [2408]: 150. Written by 0x0677B8, 0x06B258. "
             + "(item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels19 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF2414L, "front_test_rich_side_time_slow_limit_copy",
             "[TRACED] u32 pair: Copy of [2410]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
             + "front_oxygen_cells_trace.txt (corrections item 810).");
@@ -22699,6 +22918,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2D9CL, "misfire_average_cyl1_copy",
             "[TRACED] u32 pair: Copy of [2D98], used to repair it. Written by 0x074E30, 0x0752D4. (item 813) "
             + "Trace: misfire_cells_trace.txt (corrections item 813).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels20 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF2DA0L, "misfire_last_drive_cyl1",
             "[TRACED] u32 pair: Kept: misfires of cylinder 1 in the last finished drive, stored at key-off. "
             + "Written by 0x074E30, 0x07515E. (item 813) Trace: misfire_cells_trace.txt (corrections item 813).");
@@ -23179,13 +23405,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16 pair: Kept: 32 ms passes with the air pump on. Back to 0 at the next start of the "
             + "count. Written by 0x088818, 0x089124. (item 814) Trace: drive_air_pump_cells_trace.txt "
             + "(corrections item 814).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels20 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF2F68L, "air_pump_passes_over_25gs",
             "[TRACED] u16 pair: Kept: 32 ms passes of these with airflow over 25 g/s. Back to 0 at the next "
             + "start of the count. Written by 0x088818, 0x089124. (item 814) Trace: "
@@ -23690,6 +23909,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF31F8L, "tank_pressure_check_kept_raw",
             "[TRACED] f32 kept copy of [7E64]. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels21 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF3200L, "crank_count_since_good_start",
             "[TRACED] u16 pair, value byte: crank counts; zeroed at power-up only after a start that worked. "
             + "(item 227) Trace: cold_restart_no_spark_trace.txt (corrections item 227).");
@@ -24174,13 +24400,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 pair: Kept: the P2401 check was good with the key off. Written by 0x095DDC, "
             + "0x095E6C, 0x095F42. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item "
             + "829).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels21 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF35D4L, "p0453_parked_fault",
             "[TRACED] u16 pair: P0453 seen while parked. (item 366) Trace: tank_sensor_codes_trace.txt "
             + "(corrections item 366).");
@@ -24705,6 +24924,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 pair: Kept: stored with a code: fuel level, 255 = 64 litres. Written by 0x0A40C0, "
             + "0x0A4576, 0x0A47A8 and 2 more. (item 832) Trace: late_driver_helper_cells_trace.txt (corrections "
             + "item 832).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels22 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF3744L, "snapshot_throttle_from_rest",
             "[TRACED] u8 pair: Kept: stored with a code: throttle from its learned rest, 255 = 100 %. Written "
             + "by 0x0A40C0, 0x0A4576, 0x0A47A8 and 2 more. (item 832) Trace: late_driver_helper_cells_trace.txt "
@@ -25186,13 +25412,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Resistance of the front oxygen sensor at the last reading, ohms, 17.6 to 760.7. "
             + "High = cold. Written by 0x004C68. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
             + "(corrections item 830).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels22 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF40C4L, "front_sensor_ohms_stepped",
             "[TRACED] f32: The same after a step limit of 800 ohms, which never limits. Written by 0x004C68. "
             + "(item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
@@ -25688,6 +25907,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF43C0L, "cam_valve_2_duty_sent",
             "[UNVERIFIED] f32: Duty cam oil valve output 2 has now, 0 to 1. Written by 0x00C148. (item 831) "
             + "Trace: crank_injector_network_driver_cells_trace.txt (corrections item 831).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels23 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF43C4L, "cam_valve_3_duty_sent",
             "[UNVERIFIED] f32: Duty cam oil valve output 3 has now, 0 to 1. Written by 0x00C148. (item 831) "
             + "Trace: crank_injector_network_driver_cells_trace.txt (corrections item 831).");
@@ -26154,13 +26380,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5BDFL, "ac_brake_presses",
             "[TRACED] u8 brake presses at a stop; always 0 (speed limit 0 km/h). (item 420) Trace: "
             + "network_input_cells_trace.txt (corrections item 420).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels23 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF5BE0L, "ac_brake_presses_b_5BE0",
             "[TRACED] u8: Second count of brake presses at a stop. Always 0: it needs a speed under 0 km/h. "
             + "Written by 0x0124F0. (item 801) Trace: boost_ac_cells_trace.txt (corrections item 801).");
@@ -26656,6 +26875,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5D34L, "frame_411_cruise_speed",
             "[TRACED] u8: Frame 0x411 byte 5. Cruise set value [5D6C]. Written by 0x01469A. (item 821) Trace: "
             + "boost_network_cells_trace.txt (corrections item 821).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels24 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF5D35L, "frame_411_cruise_flags",
             "[TRACED] u8: Frame 0x411 byte 6. Bits 7 to 0: [61B8] [61B9] [6154] [5FCD] [5FD9] [5FD8] [6155] "
             + "[5FCA]. Written by 0x01469A. (item 821) Trace: boost_network_cells_trace.txt (corrections item "
@@ -27116,13 +27342,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5E32L, "gear_last_pass_hint_end",
             "[TRACED] u8: [6812] of the last pass. Written by 0x0142CC, 0x0158EC. (item 835) Trace: "
             + "boost_network_helper_cells_trace.txt (corrections item 835).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels24 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF5E34L, "shift_hint_rpm_by_load",
             "[UNVERIFIED] f32: Shift-up speed by load. Written by 0x015820. (item 835) Trace: "
             + "boost_network_helper_cells_trace.txt (corrections item 835).");
@@ -27606,6 +27825,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5F12L, "rx514_missing_passes",
             "[TRACED] u8: Passes without frame 0x514. 63 = lost. Written by 0x016FAA, 0x01777E, 0x01783A. "
             + "(item 821) Trace: boost_network_cells_trace.txt (corrections item 821).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels25 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF5F13L, "rx620_missing_passes",
             "[TRACED] u8: Passes without frame 0x620. 63 = lost. Written by 0x016FAA, 0x01777E, 0x01783A. "
             + "(item 821) Trace: boost_network_cells_trace.txt (corrections item 821).");
@@ -28063,13 +28289,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6054L, "cruise_speed_change_smoothed",
             "[TRACED] f32: [6050] smoothed. Input of the cruise tables. Written by 0x018DC0. (item 836) "
             + "Trace: cruise_sensor_helper_cells_trace.txt (corrections item 836).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels25 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF6058L, "wheel_speed_mean_rx513",
             "[UNVERIFIED] f32: Mean of the two wheel speeds from the brake unit, km/h. 0 when they cannot be "
             + "used. Written by 0x018DC0. (item 822) Trace: cruise_sensor_cells_trace.txt (corrections item "
@@ -28558,6 +28777,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF61CCL, "cruise_off_reason_switches",
             "[TRACED] u8: 0x40 brake, 0x20 / 0x08 cancel, 0x10 neutral, 0x01 monitor. (item 287) (item 287) "
             + "Trace: cruise_off_reasons_trace.txt (corrections item 287).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels26 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF61CDL, "cruise_off_reason_driving",
             "[TRACED] u8: 0x10 rpm or gear, 0x08 speed, 0x02 pedal 75 s, 0x01 speed away 75 s. (item 287) "
             + "(item 287) Trace: cruise_off_reasons_trace.txt (corrections item 287).");
@@ -29019,13 +29245,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Coolant when the starter was last asked for; 70 C with a coolant sensor code. "
             + "Written by 0x01F6E0, 0x01F870. (item 836) Trace: cruise_sensor_helper_cells_trace.txt "
             + "(corrections item 836).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels26 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF635CL, "coolant_at_start_request",
             "[TRACED] f32: The same, always the reading. Written by 0x01F6E0, 0x01F870. (item 836) Trace: "
             + "cruise_sensor_helper_cells_trace.txt (corrections item 836).");
@@ -29523,6 +29742,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Front lambda without the outside-pressure correction, 0.75 to 2.0. For the "
             + "rear-sensor monitor. Written by 0x021A3C, 0x021D7C. (item 806) Trace: sensor_cells_trace.txt "
             + "(corrections item 806).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels27 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF6550L, "front_lean_length_6550",
             "[TRACED] u16 passes of the current [6554] episode. Trace: closed_loop_gate_bytes_trace.txt "
             + "(corrections item 152).");
@@ -29987,13 +30213,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF67C8L, "k_copy_of_0AAFAC_lookup",
             "[TRACED] f32, the k returned by record 0x0AAFAC([6624]) at 023328. Trace: rpm_679C_trace.txt "
             + "(corrections item 125).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels27 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF67CCL, "half_turn_time_us",
             "[TRACED] f32: Time of the last half turn, microseconds. Written by 0x0232A6. (item 822) Trace: "
             + "cruise_sensor_cells_trace.txt (corrections item 822).");
@@ -30535,6 +30754,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] u8: 1 = the heat from standing still is driven away: counter [691C] is 0 and 7500 "
             + "passes since the start. Written by 0x0258D0, 0x0258DE. (item 808) Trace: "
             + "fault_memory_cells_trace.txt (corrections item 808).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels28 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF6920L, "outside_air_rise_step",
             "[UNVERIFIED] f32: How much the outside air estimate may rise in a pass, table 0x0AAF28 by air flow. "
             + "Written by 0x0258D4, 0x025B28. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections "
@@ -30992,13 +31218,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6ADCL, "plate_moved_in_cutoff_passes",
             "[TRACED] u16: Passes the plate moved although it was cut off. The 4th is a fault. Written by "
             + "0x02A0C0. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels28 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF6ADEL, "plate_stayed_in_cutoff_passes",
             "[TRACED] u16: Passes the plate stayed during the cut-off. 10 pass the test. Written by 0x02A0C0. "
             + "(item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -31483,6 +31702,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF71EFL, "misfire_save_over",
             "[TRACED] u8: 1 = saving the misfire counts is over, or there was nothing to save. Written by "
             + "0x02C270. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels29 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF71F0L, "misfire_cells_write_state",
             "[TRACED] u8: 0 idle, 1 written again after a wrong read-back, 2 finished, 3 wrong three times. "
             + "Written by 0x02C47C, 0x02C7C0. (item 808) Trace: fault_memory_cells_trace.txt (corrections item "
@@ -31928,13 +32154,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF730CL, "ffb_cylinder_2",
             "[TRACED] f32 fuel factor of the second cylinder slot, 0 to 32. (item 424) Trace: "
             + "undefined_numbers_fuel_trace.txt (corrections item 424).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels29 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF7310L, "ffb_cylinder_3",
             "[TRACED] f32 fuel factor of the third cylinder slot, 0 to 32. (item 424) Trace: "
             + "undefined_numbers_fuel_trace.txt (corrections item 424).");
@@ -32405,6 +32624,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF77B9L, "afc_test_rpm_over_11000",
             "[UNVERIFIED] u8: 1 = 11,000 rpm or more, 0 under 10,000. Never on the road. Written by 0x032D52. "
             + "(item 817) Trace: fuel_inner_cells_trace.txt (corrections item 817).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels30 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF77BAL, "afc_test_rpm_under_12000",
             "[UNVERIFIED] u8: 1 = under 12,000 rpm, 0 from 13,000. Written by 0x032D52. (item 817) Trace: "
             + "fuel_inner_cells_trace.txt (corrections item 817).");
@@ -32860,13 +33086,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF79A8L, "exhaust_temp_estimate_slow",
             "[TRACED] f32 second, slower lag of [79A4]; its limits are 10000, so it does nothing. (item 409) "
             + "Trace: names_open_loop_trace.txt (corrections item 409).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels30 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF79ACL, "exhaust_temp_steady",
             "[TRACED] f32 value [79A4] moves toward: table by load and rpm x factor. (item 409) Trace: "
             + "names_open_loop_trace.txt (corrections item 409).");
@@ -33328,6 +33547,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7B60L, "steadiest_cylinder",
             "[TRACED] u8 index of the steadiest cylinder at idle. No fuel trim. (item 410) Trace: "
             + "names_fuel_cut_trace.txt (corrections item 410).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels31 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF7B61L, "idle_roughest_cylinder_7B61",
             "[UNVERIFIED] u8: Cylinder 0 to 3 with the largest scatter [6774]; it gets more fuel. 255 = none, or "
             + "two scatters closer than 0.2. Written by 0x0389C4, 0x038D16. (item 800) Trace: "
@@ -33778,13 +34004,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections item 439).");
         count += labelComment(0xFFFF7CD2L, "parked_limit_armed",
             "[TRACED] u8. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections item 439).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels31 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF7CD3L, "speed_signal_suspect",
             "[TRACED] u8: 1 = speed reads 0 while the engine looks driven. (item 223) Trace: "
             + "five_fuel_cuts_trace.txt (corrections item 223).");
@@ -34263,6 +34482,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7EE0L, "timing_add_scan_tool_mode_2",
             "[TRACED] f32: Degrees added to the timing only in scan tool timing mode 2. No writer found, so "
             + "0. (item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item 845).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels32 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF7EE4L, "timing_floor",
             "[TRACED] 0x03F00C: -20.0 on every path with shipped tables. Trace: overrun_timing_trace.txt "
             + "(corrections item 114).");
@@ -34716,13 +34942,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8054L, "pull_lag_band",
             "[UNVERIFIED] f32 constant. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections item "
             + "439).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels32 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF8058L, "pull_lag_step",
             "[UNVERIFIED] f32 constant. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections item "
             + "439).");
@@ -35198,6 +35417,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8264L, "knock_advance_extra_table",
             "[UNVERIFIED] f32 table 0x0AE6B8, all 0. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels33 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8268L, "knock_advance_extra",
             "[TRACED] f32 [8264] times [8200], 0 as shipped. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
@@ -35644,13 +35870,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: Result of the routine on fixed test numbers: always 0.0. Anything else means the "
             + "processor does not calculate right. Written by 0x0BC328. (item 833) Trace: "
             + "scan_torque_request_helper_cells_trace.txt (corrections item 833).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels33 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF8460L, "self_test_result_start_plate_2",
             "[TRACED] f32: Result of the routine on fixed test numbers: always 0.0. Anything else means the "
             + "processor does not calculate right. Written by 0x0BC328. (item 833) Trace: "
@@ -36185,6 +36404,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u32: Address of the table in use: Sport Sharp map. In the self-test a fixed test table. "
             + "Written by 0x0BCEA4. (item 832) Trace: late_driver_helper_cells_trace.txt (corrections item "
             + "832).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels34 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF877CL, "table_in_use_sport_share",
             "[TRACED] u32: Address of the table in use: share of the Sport request by speed and pedal. In the "
             + "self-test a fixed test table. Written by 0x0BCEA4. (item 832) Trace: "
@@ -36649,13 +36875,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF89E8L, "idle_steady_passes",
             "[TRACED] 8 ms passes steady at idle. (item 309) Trace: idle_pressure_regulator_trace.txt "
             + "(corrections item 309).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels34 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF89EAL, "idle_feedback_hold_flag",
             "[TRACED] u8 1 = a hold test fired (0x052084 0524A6); 89EB / 89EC / 89ED = lower limit / upper "
             + "limit / cap applied. Trace: throttle_plate_trace.txt (corrections item 125).");
@@ -37144,6 +37363,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8B9CL, "battery_max2_8B9C",
             "[TRACED] Max of the last two battery readings. Trace: idle_air_term_8b60_trace.txt (corrections "
             + "item 154).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels35 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8BA0L, "anti_stall_key_on_mark",
             "[TRACED] u8: 255 at key-on. Written by 0x054822, 0x054BF2. (item 819) Trace: "
             + "throttle_inner_cells_trace.txt (corrections item 819).");
@@ -37595,13 +37821,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8D1CL, "throttle_motor_error",
             "[TRACED] s16: Target less the looked-ahead plate position [8D16], counts. The motor control acts "
             + "on this. Written by 0x056FB0. (item 804) Trace: idle_cells_trace.txt (corrections item 804).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels35 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF8D1EL, "throttle_gain_p_by_error",
             "[TRACED] s16: P gain by plate error, 704 to 768. Written by 0x05721E. (item 819) Trace: "
             + "throttle_inner_cells_trace.txt (corrections item 819).");
@@ -38083,6 +38302,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8E5CL, "start_request_last_pass_air_pump",
             "[TRACED] u8: [65C2] of the last pass. Written by 0x05951C. (item 838) Trace: "
             + "fan_key_off_helper_cells_trace.txt (corrections item 838).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels36 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8E5DL, "cooled_25c_before_a",
             "[TRACED] u8: [8E48] of the last pass. Written by 0x05951C. (item 803) Trace: "
             + "throttle_cells_trace.txt (corrections item 803).");
@@ -38538,13 +38764,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF905AL, "starter_output",
             "[TRACED] byte: 1 = ECU starter output on (identity inferred). (item 264) Trace: "
             + "starter_control_trace.txt (corrections item 264).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels36 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF905BL, "starter_engine_running",
             "[TRACED] byte: 1 = engine runs, starter output off. (item 264) Trace: starter_control_trace.txt "
             + "(corrections item 264).");
@@ -39036,6 +39255,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF91ECL, "cam_2_duty_from_error",
             "[UNVERIFIED] f32: Duty of cam 2 from its error and rpm. 0 within half a degree. Written by 0x0623FE. "
             + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels37 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF91F0L, "cam_1_duty_from_error_speed",
             "[TRACED] f32: Duty of cam 1 from the speed of its error. Always 0. Written by 0x0623FE. (item "
             + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
@@ -39487,13 +39713,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9418L, "o2test_swing_centre_shift",
             "[TRACED] f32: shift added to the centre of the fuel swing. (item 274) Trace: "
             + "fuel_swing_control_trace.txt (corrections item 274).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels37 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF945EL, "front_sharp_calls",
             "[TRACED] u16: Calls collected for the sharpness test of the front sensor. Written by 0x067136. "
             + "(item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
@@ -39978,6 +40197,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] u16: Passes without the fault [5EBE], body unit counter stuck. Enough of them pass "
             + "U0422. Written by 0x06D20C, 0x06D4C0. (item 824) Trace: self_test_inner_cells_trace.txt "
             + "(corrections item 824).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels38 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF95E8L, "u0073_fault_state_now",
             "[TRACED] u8: Network fault state [5E40] of this pass, for U0073. Written by 0x06D27A. (item 839) "
             + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
@@ -40501,13 +40727,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = a throttle sensor test is bad right now, no code needed. Alone it gives level "
             + "3: throttle motor off. Written by 0x06FC8A. (item 809) Trace: fault_group_cells_trace.txt "
             + "(corrections item 809).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels38 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF9734L, "throttle_doubt_now_or_stored",
             "[TRACED] u8: 1 = a throttle sensor test is bad now or stored. Stops learning and the key-off "
             + "plate test. Written by 0x06FC8A. (item 809) Trace: fault_group_cells_trace.txt (corrections item "
@@ -40995,6 +41214,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF985BL, "catalyst_scan_long_trim_bank2",
             "[TRACED] u8: Always 128 (0 %): no second bank. Written by 0x073164, 0x074770. (item 812) Trace: "
             + "output_line_cells_trace.txt (corrections item 812).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels39 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF985CL, "catalyst_scan_manifold_kpa",
             "[TRACED] u8: Manifold pressure, kPa; for the stored values of P0420. Written by 0x074770. (item "
             + "813) Trace: misfire_cells_trace.txt (corrections item 813).");
@@ -41450,13 +41676,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9A68L, "misfire_c_neighbour_share_1",
             "[TRACED] f32: Test C: share of this loss one neighbour may have lost, by rpm. Written by "
             + "0x077FA0. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels39 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF9A6CL, "misfire_c_neighbour_share_2",
             "[TRACED] f32: Test C: the same for the other neighbour. Written by 0x077FA0. (item 840) Trace: "
             + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
@@ -41953,6 +42172,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA184L, "coil_3_off_by_test",
             "[TRACED] u8: Bit 0: 1 = coil 3 stays off for its next firing (shop tool cylinder test). Written "
             + "by 0x07BF3C. (item 825) Trace: cylinder_throttle_inner_cells_trace.txt (corrections item 825).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels40 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFA185L, "coil_4_off_by_test",
             "[TRACED] u8: Bit 0: 1 = coil 4 stays off for its next firing (shop tool cylinder test). Written "
             + "by 0x07BF3C. (item 825) Trace: cylinder_throttle_inner_cells_trace.txt (corrections item 825).");
@@ -42419,13 +42645,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = comparison 1 of 26 was wrong in the last round: raw pedal input. One wrong "
             + "answer makes the round bad; 16 bad rounds set P0606. Written by 0x07E2D8, 0x07E31C. (item 825) "
             + "Trace: cylinder_throttle_inner_cells_trace.txt (corrections item 825).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels40 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFA30DL, "torque_test_02_wrong_pedal_percent",
             "[TRACED] u8: 1 = comparison 2 of 26 was wrong in the last round: pedal percent. One wrong answer "
             + "makes the round bad; 16 bad rounds set P0606. Written by 0x07E2D8, 0x07E31C. (item 825) Trace: "
@@ -42941,6 +43160,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = the opening spring test failed. Cannot happen: 0 passes are wanted. Written by "
             + "0x082804, 0x08284E, 0x082974. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections "
             + "item 826).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels41 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFA450L, "rear_test_fuel_flow",
             "[TRACED] f32 fuel flow of the rear sensor test, ms x rpm / 60. (item 416) Trace: "
             + "injector_swap_sweep_trace.txt (corrections item 416).");
@@ -43409,13 +43635,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA594L, "double_value_answer_ready",
             "[TRACED] u8: 1 = a new answer of the double value check waits to be sent; 0 once sent. Written "
             + "by 0x086362, 0x08641C. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels41 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFA595L, "double_values_sum",
             "[TRACED] One-byte sum of the 43 values. (item 302) Trace: double_kept_values_trace.txt "
             + "(corrections item 302).");
@@ -43903,6 +44122,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA746L, "air_pulse_valve_2_done",
             "[TRACED] u8: 1 = the pulses with valve 2 shut were judged in this drive. Written by 0x089D28, "
             + "0x08B2FC. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels42 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFA747L, "air_pulse_valve_2_airflow_ok",
             "[TRACED] u8: 1 = airflow was 30 g/s or less for 16 passes in step 4. Written by 0x089D28. (item "
             + "827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
@@ -44366,13 +44592,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA855L, "p0617_passed",
             "[TRACED] u8: 1 = the start signal is off with the engine running. Written by 0x08D1D4, 0x08D1DE, "
             + "0x08D2E0. (item 815) Trace: air_valve_range_cells_trace.txt (corrections item 815).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels42 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFA856L, "p0617_signal_passes",
             "[UNVERIFIED] u16: Passes of 64 ms in a row with the start signal on and no crank. After 469 (30 s) "
             + "P0617. Written by 0x08D1DE. (item 828) Trace: starter_thermostat_sensor_cells_trace.txt "
@@ -44867,6 +45086,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAC1AL, "cam_1_test_ratio",
             "[TRACED] u16: Drives with the cam 1 test finished / drives counted, 8192 = 1. 65535 = none yet. "
             + "(item 846) Trace: cam_angle_helper_cells_trace.txt (corrections item 846).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels43 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFAC1EL, "cam_track_mon_single_fault_ch0",
             "[TRACED] u8 fault flag of the single-pass test 0x090B38, channel 0. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
@@ -45336,13 +45562,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Cylinder bits of the last emission misfire failure in this drive. Written by "
             + "0x09E96C, 0x0A0344, 0x0A1CC0 and 2 more. (item 832) Trace: late_driver_helper_cells_trace.txt "
             + "(corrections item 832).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels43 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFAD52L, "dtc_status_bits_base",
             "[TRACED] First of 90 DTC status bytes, set by 0x09ED90 with the kept array [3836]. Not a session "
             + "state. Trace: avcs_monitors_trace.txt (corrections item 140).");
@@ -45845,6 +46064,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFB019L, "obd_access_passed",
             "[TRACED] 1 = the access step was passed. (item 380) Trace: flash_request_services_trace.txt "
             + "(corrections item 380).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels44 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFB01AL, "no_other_unit_heard",
             "[TRACED] u8: 1 = no frame of a gearbox, body, brake or cruise unit in the first 250 passes with "
             + "the key on. Written by 0x0983E4. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt "
