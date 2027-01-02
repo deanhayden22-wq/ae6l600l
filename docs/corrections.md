@@ -17352,3 +17352,14 @@ Trace: `disassembly/analysis/batch_101_checks_trace.txt`. Checks: `scripts/trace
 
 * **Run:** 8 scripts, all pass.
 * **Pages:** `docs/first-drives-20.19g.md`, `docs/findings-for-the-tune.md`.
+
+---
+
+## 1276. One command after a drive: `scripts/after_a_drive.py` runs all five log scripts and puts a short answer on top — **TOOL; ANSWERS plan rows 1276 and 1280; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/after_a_drive_trace.txt`. Checks: `scripts/trace/after_a_drive_check.py` (3, all PASS).
+
+* **Use:** `python3 scripts/after_a_drive.py "logs/<folder>"`, or with `--short`.
+* **On top:** tune in the car, edits seen, knock by zone, car in order, warm idle against 20.19e.
+* **Checked** on three old days against the scripts run alone.
+* **Not yet:** a real log with the new channels of item 1277.
