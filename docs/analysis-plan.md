@@ -1037,6 +1037,14 @@ the journal on another model. About 3 hours.
 | 1297 | ✓ **Does the first-drive page name the alarms?** — done 2027-01-02 (batch 105) | `docs/first-drives-20.19g.md` | item 1299: yes |
 | 1298 | ✓ **Do the four lines still fit together?** — done 2027-01-02 (batch 105) | `scripts/check_lines.py` | item 1299: numbers, rows and files fit; only names clash |
 | 1299 | ✓ **Do the checks of batch 105 pass together?** — done 2027-01-02 (batch 105) | `scripts/trace/run_checks.py` | item 1299: 5 scripts pass |
+| 1284 | **Does the clutch slip under load?** (batch 104) | all logs of 2026: rpm per mph at high and low load, 3rd to 5th gear | percent by month |
+| 1285 | **Does the turbo come up as fast as it did?** (batch 104) | presses over 40 % pedal from 2200 to 3600 rpm, by tune group | psi at equal gear, rpm, pedal and air |
+| 1286 | **How long does the engine take to warm up?** (batch 104) | every start under 80 F coolant | minutes, fuel and miles to 175 F |
+| 1287 | **Why did the warm-up of 12-31 take 21 minutes?** (batch 104) | coolant every two minutes against other cold starts | thermostat, heater or idling |
+| 1288 | **Is it better to idle or to drive off?** (batch 104) | the starts of row 1286 | minutes, fuel, and what the tune does meanwhile |
+| 1289 | **Do the results pages name the health of the car?** (batch 104) | `docs/findings-for-the-tune.md` | one line |
+| 1290 | **Do the four lines still fit together?** (batch 104) | `scripts/check_lines.py` | clashes, or none |
+| 1291 | **Do the checks of batch 104 pass together?** (batch 104) | `scripts/trace/run_checks.py` | one line that says what was run and passed |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
