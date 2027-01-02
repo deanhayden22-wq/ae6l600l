@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 01:50",
+ "generated": "2027-01-02 01:52",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 726
+  "disassembly_corpus_files": 727
  },
  "taxonomy": [
   {
@@ -2089,7 +2089,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/maps/cal_crossref.txt"
+     "detail": "4 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/where_no_knock_answer_trace.txt ..."
     }
    ],
    "notes": [
@@ -15887,7 +15887,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -79352,7 +79352,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/fn_032204_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
+     "detail": "7 file(s): disassembly/analysis/fn_032204_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79369,7 +79369,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/fn_032204_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
+     "detail": "7 file(s): disassembly/analysis/fn_032204_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
     }
    ],
    "flag": "UNMAPPED"

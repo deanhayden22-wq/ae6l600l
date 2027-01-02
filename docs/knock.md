@@ -141,7 +141,8 @@ Read which byte goes up when FBKC or FLKC steps down. The totals say nothing: se
 * **FBKC is blind for 0.52 s after the pedal leaves closed, then steps ten times as often as later (item 1205),** at load 1.0 and more, mostly after a fuel cut. Real knock or noise is open. So compare FBKC only at the same time after the press; from 1 s on it is nearly as in steady driving.
 * **KNOCK_FLAG shows one knock in four.** It is 1 for a single firing, about 10 ms at 3000 rpm; the log has a row every 40 ms.
 * **Most flagged rows mean nothing.** 1,188 rows in 17.5 hours have the flag, 1,169 of them without a step: at light load and idle the detector flags
-  about every 20 s. Nothing answers under load 0.95, rising 1.0 ("Feedback Correction Minimum Load").
+  about every 20 s. Nothing answers under load 0.95, rising 1.0 ("Feedback Correction Minimum Load"); stock answers from 0.8. The car is at load 0.8 to 1.0
+  longer than over 1.0, so "FBKC 0" on the highway often says nothing (item 1206).
 * A flag at a logged load over 1.0 without a step: the plate was just opening, and the load the ECU uses was still under 1.0.
 
 ## Where to take timing out (item 537, 2026-12-31)

@@ -16828,3 +16828,14 @@ Trace: `disassembly/analysis/blind_time_after_press_trace.txt`. Checks: `scripts
 * **More after a fuel cut:** 17 a minute, 27 after a cut of 1 s and more, 3 (two steps) without one.
 * **Item 987:** 11 events seen at 37 to 66 % pedal, 9.6 expected at the same seconds after the press and load. The pedal range is not special.
 * **Real knock or noise is open.** Log `0xFFFF8138`, `0xFFFF8148`, `0xFFFF8154` through some 20 lifts and presses.
+
+---
+
+## 1206. The tune answers knock only from load 1.0 (stock from 0.8): the car spent 238 minutes at load 0.8 to 1.0 since 20.18a, more than over 1.0, where "FBKC 0" says nothing — **BINS, EMULATION AND CAR LOGS; NO EDIT PROPOSED; ANSWERS plan row 1206; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/where_no_knock_answer_trace.txt`. Checks: `scripts/trace/where_no_knock_answer.py` (4, all PASS).
+
+* **FBKC:** load 1.0 and more, 1200 to 6000 rpm in the tune; 0.8 and more, 1300 to 6300 rpm in stock. **FLKC:** load 1.3 and more, 1600 to 6300 rpm. Nothing from 6400 to the cut.
+* **In the program:** two knocks at 2600 rpm, load 0.9: stock −2.8°, 20.19e 0.
+* **Time at load 0.8 to 1.0:** 238 minutes against 164 over 1.0; flags 0.46 and 0.38 a minute.
+* **To see knock at highway load** log the counters `0xFFFF81AD`..`81B0`. The reason for the changed border is not in the repo.
