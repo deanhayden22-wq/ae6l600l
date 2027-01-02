@@ -17081,3 +17081,18 @@ Trace: `disassembly/analysis/idle_high_code_trace.txt`. Script: `scripts/trace/i
 
 * **Item 751 said "no code"** because its setup has P0032 and P0462 stored. The test waits while one of about 25 codes is stored: front sensor, intake pressure, coolant, fuel level, speed, neutral switch, P0068.
 * **For the car:** air past the throttle gives a code only when idle is already 200 rpm too high. The present 1.2 to 1.8 g/s (item 752) will never do that.
+
+---
+
+## 759. Air past the throttle makes a warm start settle slowly; 13 June shows it, the winter starts do not — **ANSWERS plan row 564; ADDS to items 485 and 752; 2027-01-02; SINGLE READER; EMULATION AND CAR LOGS**
+
+Trace: `disassembly/analysis/start_with_air_trace.txt`. Scripts: `scripts/trace/start_with_air.py`, `scripts/trace/start_settling_in_logs.py`.
+
+| Warm start, more air | Highest | After 5 s | After 20 s |
+|---|---|---|---|
+| 0 | 2199 rpm | 977 | 799 |
+| 1.5 g/s | 2315 | 1163 | 951 |
+| 3 g/s | 2452 | 1340 | 1077 |
+
+* **Logs:** 13 June 1212 rpm after 5 s and 1286 after 10 s. Summer 778 to 1001, since November 802 to 922 after 5 s.
+* **A sign without a log:** over 1100 rpm ten seconds after a warm start means much air past the throttle.
