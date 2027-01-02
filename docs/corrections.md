@@ -16141,3 +16141,15 @@ Trace: `disassembly/analysis/how_it_starts_trace.txt`. Checks: `scripts/trace/ho
 * **Flare:** 2,300 to 2,400 rpm cold, 2,000 hot. After 10 s: 1,500 to 1,600 up to 120 °F, 830 hot.
 * **First ECT row:** in 13 of 102 logs still the temperature of the drive before. Skip the first second.
 * **No stall** in 126 starts.
+
+---
+
+## 947. Warm intake air costs little: 1.5 degrees in the middle of 214 pulls, nearly all of it weather; heat under the hood takes 0.2, and 1.1 only in the first minute after a stand — **CAR LOGS; ANSWERS plan row 747; EXTENDS items 481 and 551; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/warm_intake_air_trace.txt`. Checks: `scripts/trace/warm_intake_air.py` (5, all PASS).
+
+* **Real pulls:** the table takes 1.5° in the middle, 4.1° at most. Heat under the hood is 0.2° of that (0.7° at 90 %).
+* **Over outside air:** 27 °F standing, 12 °F at 20 to 45 mph, 5 °F on the highway.
+* **After a stand:** half of the heat is gone in about 40 s. A pull in the first minute loses 1.1° on average.
+* **For log reviews:** wait one minute after a stand before a pull you want to compare.
+* **Not seen:** air temperature after the intercooler.

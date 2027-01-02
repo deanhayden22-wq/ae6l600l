@@ -1,0 +1,47 @@
+====================================================================================================================
+HOW MUCH TIMING WARM INTAKE AIR COSTS
+====================================================================================================================
+Date           : 2027-01-01 (Batch 85 row 747, corrections item 947)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Item 481 showed the table at work in the logs (0.39 degrees per 10 F). Here it is read at the intake air of every real pull (over 22 psi absolute, 1 s or more) and again at outside air; the difference is what heat under the hood costs. Outside air is taken as the lowest reading of the same log while driving: no log holds the real one. The sensor sits before the turbo, so it does not see what the intercooler does.
+Builds on      : items 481, 551
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 747): how hot does the intake air get in traffic, how fast does it fall once moving, and how many degrees does that take in real pulls?
+
+LITTLE. In 214 logged pulls the table takes 1.5 degrees in the middle and 4.1 at most, and nearly all of that is the weather. Heat under the hood costs 0.2 degrees in the middle pull and 0.7 or less in nine of ten.
+  1. HOW HOT: intake air reads 27 F over outside air standing, 22 in slow traffic, 12 at 20 to 45 mph, 7 at 45 to 65 and 5 above that (77 logs).
+  2. HOW FAST IT FALLS: after a stand half of the extra heat is gone within about 40 s of driving (19 cases). I expected faster cooling at higher speed; the few cases do not show it.
+  3. WHEN IT COUNTS: in the first minute after a stand of 60 s or more a pull loses 1.1 degrees on average and up to about 2 (10 pulls). After that 0.1 to 0.3.
+  4. Inside a pull the reading does not move (0 F in the middle).
+
+MEANING: drive one minute after a stand before a pull you want to compare. A cooler intake would bring back 0.2 degrees in a usual pull: not worth it for timing.
+OBSERVED: logs and table. INFERRED: outside air, and that the whole table value counts in a pull (item 481: all of it from load 0.6). NOT SEEN HERE: air temperature after the intercooler; the car has no sensor for it in the logs.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/warm_intake_air.py)
+====================================================================================================================
+       table, F: degrees  -40: 0.0  -22: 0.0  -4: 0.0  14: 0.0  32: 0.0  50: 0.0  68: -1.1  86: -1.8  104: -2.5  122: -3.2  140: -3.9  158: -4.6  176: -5.3  194: -6.0  212: -6.7  230: -6.7
+       intake air over outside air, F: mean (95 % point, middle of the logs)
+         standing   27.4  (23)
+         1-20 mph   22.0  (23)
+         20-45      11.7  (13)
+         45-65       6.7  (7)
+         over 65     5.5  (4)
+    W1 PASS 27 F over outside air standing, 6 at highway speed (77 logs)
+    W2 PASS half of the extra heat is gone after 36 s at 25 mph and more (7), 40 s slower (12)
+    W3 PASS 214 pulls: table takes 1.5 degrees in the middle, 2.1 at 90 %, 4.1 at most; of this heat soak 0.2, 0.7, 2.1
+         0-60 s after a stand:  10 pulls, heat soak costs 1.1 degrees
+         60-180 s after a stand:   3 pulls, heat soak costs 0.1 degrees
+         180-600 s after a stand:  22 pulls, heat soak costs 0.3 degrees
+         600-more s after a stand: 174 pulls, heat soak costs 0.3 degrees
+    W4 PASS 1.1 degrees in the first minute after a stand, 0.3 after 3 to 10 min
+    W5 PASS inside a pull the reading changes by 0 F (middle), -9 to 2
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

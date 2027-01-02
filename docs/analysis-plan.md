@@ -892,7 +892,7 @@ the journal on another model. About 3 hours.
 | 744 | ✓ **Why fuel use jumps at 80 mph** — done 2027-01-01 (batch 85) | speed, rpm, load, CL/OL, AFR in steady driving | item 944: four fifths is work (air drag), one fifth the open loop mixture; no fault at 80 mph; the map of 20.19g should give about 0.7 mpg back |
 | 745 | ✓ **How the car starts** — done 2027-01-01 (batch 85) | RPM from the first row of every log, coolant, intake air | item 945: 126 starts all catch within 0.36 s (0.52 at 27 F), starter speed steady from July to November, no stall; the first ECT row can be from the drive before |
 | 746 | **Does the thermostat hold?** (batch 85) | ECT by speed, load and intake air; the warm-up codes of item 348 area | how fast it warms up, which coolant temperature it holds on the highway in summer and in winter, and how close that is to the limits of the warm-up code |
-| 747 | **How much timing warm intake air costs** (batch 85) | IAT, timing, "Timing Compensation (IAT)" terms, pulls and cruise | how hot the intake air gets in traffic, how fast it falls once moving, and how many degrees of timing that takes in real pulls |
+| 747 | ✓ **How much timing warm intake air costs** — done 2027-01-01 (batch 85) | IAT, timing, "Timing Compensation (IAT)" terms, pulls and cruise | item 947: little: 1.5 degrees in the middle of 214 pulls, mostly weather; heat under the hood 0.2, and 1.1 in the first minute after a stand |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
