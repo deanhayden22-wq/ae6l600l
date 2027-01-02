@@ -6,7 +6,7 @@ Item 996. Everything here is a forecast or comes from older logs: no log of 20.1
 
 * **Four files have had the name 20.19g. Flash only the one on `main`** (sha256 starts `2434179d4b43`, commit fb8cf11). In ECUFlash, "Requested Torque (Accelerator Pedal) SI-DRIVE Sport" at 3600 rpm and 44 % must read **316.5**.
 * After it an OBD app should show the check number `739D B4AC` (item 1108, on the `lane4-` branches).
-* Learned fuel starts at 0. Drive 10 minutes of mixed roads before judging the mixture (`after-a-flash.md`, item 985).
+* Learned fuel starts at 0. Drive 10 minutes of mixed roads before judging the mixture (`after-a-flash.md`, item 985), and about a minute at 75 to 80 mph (over 40 g/s) before judging it in boost (item 1115).
 
 ## Drive
 

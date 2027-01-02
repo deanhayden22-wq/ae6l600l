@@ -16770,3 +16770,13 @@ Trace: `disassembly/analysis/knock_flag_trace.txt`. Checks: `scripts/trace/knock
 * **After a fuel cut** 14 to 15 %, without one 7 to 8 %: the baseline sinks while nothing burns (inferred).
 * **Under load 0.8** none of 1,728 flags came with an FBKC step.
 * **To settle the rest:** log `0xFFFF8138` and `0xFFFF8154` through some presses.
+
+---
+
+## 1201. The findings of this line (972 to 1200) agree with the other three on every shared subject; only the 0.3 s knock rule was wrong in all four and is corrected here — **CHECK OF THE NOTES; GOES ON FROM item 1115; ANSWERS plan row 1201; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/lines_agree_trace.txt`. Checks: `scripts/trace/lines_agree.py` (2, all PASS).
+
+* **Worked out twice, same result:** knock in the new pedal range (1109, 987), added plate (1119, 994), fuel after a cut (1110, 989), tip-in pull (699, 629).
+* **0.3 s rule of item 642:** corrected only in this line; no other line touched it, so the merge takes the corrected one.
+* **Learned fuel:** ten minutes for the cells up to 40 g/s (985), plus about a minute over 40 g/s for the one boost uses (1115).
