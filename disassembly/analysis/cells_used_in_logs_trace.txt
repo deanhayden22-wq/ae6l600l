@@ -1,0 +1,54 @@
+====================================================================================================================
+WHICH CELLS OF THE MAIN MAPS THE CAR USES
+====================================================================================================================
+Date           : 2027-01-01 (Batch 66 row 481, corrections item 673)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/cells_used_in_logs.py (61 raw logs of 20.19c, e, f; 16.3 hours warm)
+Builds on      : items 313, 622; docs/channel-index.md
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 481): in which cells of the main maps does the car spend enough time to judge an edit?
+
+SHORT ANSWER: 70 of the 306 timing cells were used for 10 seconds or more. Of the ten timing cells 20.19g changes, four were, with 11 to 13 seconds each in 16 hours.
+The fuel and airflow cells it changes are used for minutes to half an hour.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Each row counts for the nearest cell, with the load the ECU uses. Open loop fuel counts rows in open loop only. Result: docs/cells-used-in-logs.md.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    61 logs, 16.3 h
+    Base timing: 70 of 306 cells were used for 10 seconds or more. 20.19g changes 10 cells against 20.19e; 4 of them were used for 10 seconds or more.
+    Open loop fuel: 57 of 306 cells were used for 10 seconds or more. 20.19g changes 10 cells against 20.19e; 10 of them were used for 10 seconds or more.
+    Intake cam: 129 of 288 cells were used for 10 seconds or more. 20.19g changes 11 cells against 20.19e; 10 of them were used for 10 seconds or more.
+    Boost target: 60 of 165 cells were used for 10 seconds or more.
+    Pedal map: 67 of 255 cells were used for 10 seconds or more.
+    Throttle plate map: 113 of 256 cells were used for 10 seconds or more.
+    Airflow curve: 38 of 54 cells were used for 10 seconds or more. 20.19g changes 14 cells against 20.19e; 14 of them were used for 10 seconds or more.
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: no timing cell at load 2.37 or more was used for 10 seconds in 16 hours. Full pedal is seconds, not minutes.
+- OBSERVED: all ten open loop fuel cells 20.19g changes against 20.19e were used for 14 seconds to 41 minutes.
+- OBSERVED: the 14 points of the airflow curve it changes: 14 seconds (3.52 V) to 55 minutes (2.55 V).
+- OBSERVED: nothing was ever read above 4.3 V on the airflow curve.
+- The 74 seconds in the changed timing cells agree with item 622, which counted every row the edit reaches: 93 seconds.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Nearest cell only. The ECU blends up to four cells.
+- The driving is Dean's of July to December; other roads give other numbers.
+- Cruise and Non-Cruise copies are not told apart.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

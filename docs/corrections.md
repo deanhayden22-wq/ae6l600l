@@ -15730,3 +15730,19 @@ Trace: `disassembly/analysis/tables_at_altitude_trace.txt`. Script: `scripts/tra
 
 * **Before blaming a boost map in the mountains,** look at ATM in the log.
 * **The levers** are the two "(Atm. Pressure)" tables. Nothing hidden was found.
+
+---
+
+## 673. In 16 hours of logs 70 of 306 timing cells were used for 10 seconds or more; of the ten that 20.19g changes only four — **ANSWERS plan row 481; AGREES with item 622; 2027-01-01; SINGLE READER; LOGS**
+
+Trace: `disassembly/analysis/cells_used_in_logs_trace.txt`. Script: `scripts/trace/cells_used_in_logs.py`. Page: `docs/cells-used-in-logs.md`, with the changed cells in bold.
+
+| Map | Cells used for 10 s or more | Cells 20.19g changes against 20.19e | of them used for 10 s or more |
+|---|---|---|---|
+| Base timing | 70 of 306 | 10 | 4 |
+| Open loop fuel | 57 of 306 | 10 | 10 |
+| Intake cam | 129 of 288 | 11 | 10 |
+| Airflow curve | 38 of 54 | 14 | 14 |
+
+* **Fuel and airflow edits can be judged from a normal drive.** The timing edit needs a drive made for it (item 643).
+* **Nothing at load 2.4 and more** was used for 10 seconds, so a full pedal edit always needs its own pulls.

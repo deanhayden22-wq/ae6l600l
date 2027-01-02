@@ -7,6 +7,7 @@ byte-identical in 20.19e and 20.19f.
 
 What a tenth more or less on each table does, measured: `what-each-table-moves.md` (item 662).
 The other way round, which table for which effect: `which-table-for-which-effect.md` (item 669).
+How long the car really spends in each cell: `cells-used-in-logs.md` (item 673).
 
 20.19g is built and not flashed yet (2027-01-01). What the program says about it: `next-steps-with-the-car.md`, section "What the program says about 20.19g".
 
