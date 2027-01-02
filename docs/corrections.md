@@ -22530,3 +22530,13 @@ Trace: `disassembly/analysis/knock_blind_spells_trace.txt`. Script: `scripts/tra
 * **The 8 flags without a step** came as load was just crossing 1.0 (the ECU's load follows later; inferred).
 
 Not covered: knock the detector does not see (item 1790), and whether the flags after a press are knock or noise (item 1205). No edit proposed.
+## 1826. When the crank rocks back at a stop the ECU counts on forwards, but 0.5 s later it forgets the position, so a normal next start is right — **ANSWERS plan row 1931; ADDS to items 303 and 1792; 2027-01-02; SINGLE READER; EMULATION WITH MODELLED TIMERS**
+
+Trace: `disassembly/analysis/crank_rocks_back_trace.txt`. Script: `scripts/trace/crank_rocks_back.py` (7 checks, ALL PASS).
+
+* **While it rocks:** teeth have no direction, so the position is wrong in nearly every stop. In 12 of 36 stops one or two coils fire at a wrong place, with the engine nearly standing.
+* **Next start, more than 0.5 s after the last tooth:** always right (144 cases). `0x0079F4` clears everything.
+* **Key turned again within 0.5 s:** the old position is used for up to 7 steps, and in 10 of 36 stops a spark falls wrong, which could kick the starter. So wait a second after a stall.
+* No tune number is involved.
+
+Not covered: how far this engine really swings, and more than one swing.
