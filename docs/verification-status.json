@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 12:54",
+ "generated": "2027-01-02 13:09",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 1070
+  "disassembly_corpus_files": 1071
  },
  "taxonomy": [
   {
@@ -27608,7 +27608,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "31 file(s): disassembly/analysis/ad258_wot_enrichment_trace.txt, disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_valve_range_cells_trace.txt ..."
+     "detail": "32 file(s): disassembly/analysis/ad258_wot_enrichment_trace.txt, disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_valve_range_cells_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"

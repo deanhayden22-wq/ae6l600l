@@ -25,7 +25,9 @@ From the whole program run in the emulator with 20.19e, one sensor wire at 0 V o
 
 **How to use it on a log**
 
-`python3 scripts/fault_modes.py LOG.csv` looks for these marks and four more (item 1721).
+`python3 scripts/fault_modes.py LOG.csv` looks for these marks and the rest of item 1721.
+**The log shows the broken wire, not the substitute:** coolant and intake air read 248 °F at 0 V and −40 °F at 5 V (item 1726).
+FBKC stands at −5.0 only over load 0.95 (stock 0.75); at light load it is 0 with the same code.
 
 * FBKC stuck at exactly −5.0 under load: knock sensor (or tumble valve) code, not knock.
 * In that state the timing has no knock advance and no FLKC either (`0x044296`), although the log still shows their usual values.

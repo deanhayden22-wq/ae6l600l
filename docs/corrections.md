@@ -16244,7 +16244,7 @@ Trace: `disassembly/analysis/every_stored_code_trace.txt`. Script: `scripts/trac
 | Codes | Effect |
 |---|---|
 | P0327, P0328 knock sensor | timing −10.3° in boost: FBKC −5.0 and the knock advance 5.27 gone; nothing at light load |
-| P0117, P0118, P0116, P0125 coolant sensor | open loop after 1.5 s, fuel +10 %, also in boost |
+| P0117, P0118, P0116, P0125 coolant sensor (what the log shows: item 1726) | open loop after 1.5 s, fuel +10 %, also in boost |
 | P0107, P0108, P0068 pressure sensor | duty 0; fuel dips for about 0.2 s (deepest at idle) |
 | P0244 to P0246, P2257 wastegate | duty 0 |
 | P0101 to P0103 airflow sensor | load from pressure (on the car too low in boost, item 646) |
@@ -21616,6 +21616,21 @@ Not established: `0xFFFF805C` is in no log, so the depth in the logs also holds 
 
 ---
 
+## 1726. A broken coolant or intake air wire shows in the log as 248 or −40 °F, not as the value the ECU puts in its place; a broken pedal sensor holds the logged pedal at 15 % — **CORRECTS items 694 and 1721 and the page "when something fails"; ADDS to plan row 1716; 2027-01-02; SINGLE READER; EMULATION AND CAR LOGS**
+
+Trace: `disassembly/analysis/broken_wire_in_a_log_trace.txt`. Scripts: `scripts/trace/faults_in_a_log.py` (5 checks, all PASS), `scripts/fault_modes.py --test` (12 marks, all PASS).
+
+* **Coolant:** the log reads `0xFFFF4144`, before the substitute. The tables read `0xFFFF6350`, which then holds 158 °F. The page said the log stands at 70 °C: wrong.
+* **Intake air:** the same with `0xFFFF4128`; the tables use 68 °F. So this code CAN be seen in a log (item 1721 said no).
+* **Airflow:** 1.1 or 440.6 g/s.
+* **Knock sensor:** FBKC is −5.00 only over load 0.95. Under it `0x04438C` lets it go back to 0, so light cruise shows nothing. 91 of 102 logs had enough load to tell, not all.
+* **Pedal sensor:** the logged pedal is the held value, 15 % at most. The mark "plate does not follow the pedal" cannot see it; "no fuel with the pedal down" can.
+* **In 102 logs:** none of the four new marks.
+
+Not covered: P0116 and P0125 (coolant wrong but the wire good) leave the logged coolant normal. Not tried on the car. No lever.
+
+---
+
 ## 1721. Eight marks in the ordinary channels show whether a stored code is changing the engine; none is in 102 logs — **ANSWERS plan row 1716; ADDS to items 300, 467, 694 and 1707; NEW TOOL `scripts/fault_modes.py`; 2027-01-02; SINGLE READER; CAR LOGS**
 
 Trace: `disassembly/analysis/fault_modes_in_a_log_trace.txt`. Use: `python3 scripts/fault_modes.py LOG.csv`; `--test` runs the checks (8, all PASS).
@@ -21623,6 +21638,6 @@ Trace: `disassembly/analysis/fault_modes_in_a_log_trace.txt`. Use: `python3 scri
 * **The marks:** FBKC standing at −5.00; duty 0 with boost asked for; cam at 0 under load; speed 0 while driving; plate not following the pedal; AFR standing at 14.70; CL/OL 14; warm cruise in open loop.
 * **In the logs:** none stood long enough. So no knock sensor, cam, speed, throttle or front oxygen sensor code was active where the log had the driving to show it.
 * **Pressure and wastegate codes** can be judged in 16 logs only, because duty 0 shows only when boost is asked for.
-* **Not visible:** an intake air sensor code, and the many codes that change nothing at the engine.
+* **Not visible:** ~~an intake air sensor code, and~~ the many codes that change nothing at the engine. (Intake air is visible: item 1726.)
 
 Not established: a real fault in a log. The search was tried on good logs with the numbers changed.
