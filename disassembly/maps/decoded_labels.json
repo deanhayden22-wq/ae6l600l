@@ -12960,7 +12960,7 @@
    "address": "0x079A30",
    "kind": "function",
    "name": "misfire200_window_good",
-   "comment": "End of a good 200-turn window: report good, add the count to the kept totals, clear the counters. (item 342)",
+   "comment": "End of a good 200-turn window: report good, add the count to the kept totals, clear the counters. Good = count under the limit, or under the number of near misses [9FC9]. (items 342, 1612)",
    "trace": "disassembly/analysis/misfire_clearing_trace.txt",
    "item": 342,
    "cluster": "misfire_clearing",
@@ -21796,7 +21796,7 @@
    "address": "0x07267E",
    "kind": "function",
    "name": "cam_valve_mon_full_duty",
-   "comment": "Duty >= 99.61 % with measurement < 0.306, 126 passes in a row -> records 90 (P2088, ch 0) / 88 (P2092, ch 1).",
+   "comment": "Duty >= 99.61 % with measurement < 0.306, 126 passes in a row -> records 90 (P2088, ch 0) / 88 (P2092, ch 1). Pass: under 0.08 off with at least 0.14 expected. (items 140, 1612)",
    "trace": "disassembly/analysis/avcs_monitors_trace.txt",
    "item": 140,
    "cluster": "avcs_monitors",
@@ -21806,7 +21806,7 @@
    "address": "0x0727F0",
    "kind": "function",
    "name": "cam_valve_mon_zero_duty",
-   "comment": "Duty < 0.39 % with measurement >= 0.306, 126 passes in a row -> records 89 (P2089, ch 0) / 87 (P2093, ch 1).",
+   "comment": "Duty < 0.39 % with measurement >= 0.306, 126 passes in a row -> records 89 (P2089, ch 0) / 87 (P2093, ch 1). Passes at zero current too. (items 140, 1612)",
    "trace": "disassembly/analysis/avcs_monitors_trace.txt",
    "item": 140,
    "cluster": "avcs_monitors",
@@ -26956,10 +26956,10 @@
    "address": "0x06FC8A",
    "kind": "function",
    "name": "throttle_sensor_fault_groups",
-   "comment": "[972C] main sensor bad, [972D] second, [972E] either, [972F] disagree; [9730]..[9733] the same on unlatched bytes. (item 228)",
-   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
-   "item": 228,
-   "cluster": "throttle_fault_bytes",
+   "comment": "[972C] main sensor bad, [972D] second, [972E] either, [972F] disagree, stored faults. Live: [9730] main, [9731] second, [9732] both bad or disagree, [9733] any of them, [9734] any, live or stored. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
    "decoded_name": "throttle_sensor_fault_groups"
   },
   {
@@ -29705,12 +29705,12 @@
   {
    "address": "0x069856",
    "kind": "function",
-   "name": "front_o2_test_averages",
-   "comment": "Slow averages of AFC and target before the test: [93E4] = centre of the fuel square wave. (item 254)",
-   "trace": "disassembly/analysis/front_sensor_test_trace.txt",
-   "item": 254,
-   "cluster": "front_sensor_test",
-   "decoded_name": "front_o2_test_averages"
+   "name": "front_o2_swing_middle_prepare",
+   "comment": "Before the front sensor test, every 1024 ms: [93E4] := last AFC (0.9..1.1), the middle of the coming fuel swing; [93E8] := target, 25 % per call; [93F0] := target. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
+   "decoded_name": "front_o2_swing_middle_prepare"
   },
   {
    "address": "0x069A56",
@@ -29736,7 +29736,7 @@
    "address": "0x0724C8",
    "kind": "function",
    "name": "vapour_pause_on_trim",
-   "comment": "Word [97AC] := 703 after 40 passes with [97B4] outside its two limits; else counts down. (item 254)",
+   "comment": "Word [97AC] := 703 after 40 passes with [97B4] outside its two limits; else counts down. Also needs intake air under 70 C and [AE0B] = 1. (items 254, 1612)",
    "trace": "disassembly/analysis/front_sensor_test_trace.txt",
    "item": 254,
    "cluster": "front_sensor_test",
@@ -30836,7 +30836,7 @@
    "address": "0x06C4A2",
    "kind": "function",
    "name": "pedal_compare_counters",
-   "comment": "Difference over the limit (1.47 .. 3.12 by opening; raw 6.8 before the rest values are learned) for 15 calls stores [2498]. (item 272)",
+   "comment": "Difference over the limit (1.47 .. 3.12 by opening; raw 6.8 before the rest values are learned) for 15 calls stores [2498]. The calls need not follow each other: only 16 good ones in a row clear the count. (items 272, 1612)",
    "trace": "disassembly/analysis/pedal_and_brake_checks_trace.txt",
    "item": 272,
    "cluster": "pedal_and_brake_checks",
@@ -30935,12 +30935,12 @@
   {
    "address": "0x0685C0",
    "kind": "function",
-   "name": "o2mon_collected_time",
-   "comment": "Counts collected calls [945E] and sums air flow and its change while the test conditions hold. (item 273)",
-   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
-   "item": 273,
-   "cluster": "front_sensor_sharpness",
-   "decoded_name": "o2mon_collected_time"
+   "name": "front_sharp_sums",
+   "comment": "Front sensor sharpness: with [94AD] = 1 counts [945E], sums the lambda swing [937C] in [9380] (mean [9384]) and the change of air flow in [9388]. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
+   "decoded_name": "front_sharp_sums"
   },
   {
    "address": "0x06867A",
@@ -31055,18 +31055,18 @@
   {
    "address": "0x068D92",
    "kind": "function",
-   "name": "o2mon_target_moved",
-   "comment": "Marks a moved lambda target. (item 273)",
-   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
-   "item": 273,
-   "cluster": "front_sensor_sharpness",
-   "decoded_name": "o2mon_target_moved"
+   "name": "o2mon_lambda_crossed_target",
+   "comment": "Sets [94AE] when front lambda [93D0] crosses its target [94F8]; a target that moved by 1.0 or more clears it. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
+   "decoded_name": "o2mon_lambda_crossed_target"
   },
   {
    "address": "0x068E7E",
    "kind": "function",
    "name": "o2mon_side_timers",
-   "comment": "Counts time on the rich and on the lean side. (item 273)",
+   "comment": "Counts time on the rich and on the lean side. Counts only after the first crossing ([94AE] = 1). (items 273, 1612)",
    "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
    "item": 273,
    "cluster": "front_sensor_sharpness",
@@ -31116,7 +31116,7 @@
    "address": "0x068304",
    "kind": "function",
    "name": "o2mon_drive_data_conditions",
-   "comment": "Conditions (rpm, air flow, small load change, no cut) for collecting driving data; outline. (item 274)",
+   "comment": "Conditions (rpm, air flow, small load change, no cut) for collecting driving data; outline. The vapour valve must be shut, or open 20 passes with strength under 0.2. (items 274, 1612)",
    "trace": "disassembly/analysis/fuel_swing_control_trace.txt",
    "item": 274,
    "cluster": "fuel_swing_control",
@@ -31135,12 +31135,12 @@
   {
    "address": "0x069B9C",
    "kind": "function",
-   "name": "o2test_half_swing_extremes",
-   "comment": "Highest and lowest lambda of each half swing. (item 274)",
-   "trace": "disassembly/analysis/fuel_swing_control_trace.txt",
-   "item": 274,
-   "cluster": "fuel_swing_control",
-   "decoded_name": "o2test_half_swing_extremes"
+   "name": "o2test_full_swing_extremes",
+   "comment": "Lowest and highest lambda over a FULL swing. Pair A restarts when [94B4] goes to 1, pair B when it goes to 0. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
+   "decoded_name": "o2test_full_swing_extremes"
   },
   {
    "address": "0x069C80",
@@ -31306,7 +31306,7 @@
    "address": "0x06DC40",
    "kind": "function",
    "name": "air_valve_window_judge",
-   "comment": "After 63 passes: span > 0.05 V and sum > 5 V = one bad window; both under = pass. (item 275)",
+   "comment": "After 63 passes: span > 0.05 V and sum > 5 V = one bad window; both under = pass. A window in which outside pressure moved 200 mmHg is not counted; a good window clears the count. (items 275, 1612)",
    "trace": "disassembly/analysis/air_pump_checks_trace.txt",
    "item": 275,
    "cluster": "air_pump_checks",
@@ -31355,12 +31355,12 @@
   {
    "address": "0x06E0D4",
    "kind": "function",
-   "name": "air_pump_p2444_key_off",
-   "comment": "Key-off: pressure over 850 mmHg for 156 passes with the pump off sets code index 107. (item 275)",
-   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
-   "item": 275,
-   "cluster": "air_pump_checks",
-   "decoded_name": "air_pump_p2444_key_off"
+   "name": "air_pump_p2444_service_mode",
+   "comment": "Only in service mode ([36F4] = 0xA5) with the engine RUNNING: pressure over 850 mmHg for 157 passes with the pump off -> record 107 (P2444). (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
+   "decoded_name": "air_pump_p2444_service_mode"
   },
   {
    "address": "0xFFFF95FC",
@@ -32136,7 +32136,7 @@
    "address": "0x06C2A8",
    "kind": "function",
    "name": "dtc_P0134_front_o2_cold",
-   "comment": "Front sensor over 500 ohm with heater duty at 70 or more, about 41 s. (item 288)",
+   "comment": "Front sensor over 500 ohm with heater duty at 70 or more, about 41 s. 500 ohm or less is a pass at any heater duty. (items 288, 1612)",
    "trace": "disassembly/analysis/sensor_check_leftovers_trace.txt",
    "item": 288,
    "cluster": "sensor_check_leftovers",
@@ -32426,7 +32426,7 @@
    "address": "0x06D4C0",
    "kind": "function",
    "name": "dtc_U0140_U0422_judge",
-   "comment": "[5EBC] / [5EBE] = 1 -> code record 0x87 (U0140) / 0x86 (U0422); 16 good passes report healthy. (item 291)",
+   "comment": "[5EBC] / [5EBE] = 1 -> code record 0x87 (U0140) / 0x86 (U0422); 16 good passes report healthy. Needs the engine running, good battery and no fault of the network itself. (items 291, 1612)",
    "trace": "disassembly/analysis/unit_messages_trace.txt",
    "item": 291,
    "cluster": "unit_messages",
@@ -34046,10 +34046,10 @@
    "address": "0x0717EC",
    "kind": "function",
    "name": "call_count_answer",
-   "comment": "Pair 4: [9794] := 8 good, 7 bad; bad for 250 calls stores [2540] (P0606). (item 299)",
-   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
-   "item": 299,
-   "cluster": "second_chip_answers",
+   "comment": "Pair 4: [9794] := 8 good, 7 bad; 63 bad calls store [2540] (P0606), 250 good calls set [9796] = passed. Only while [AF3D] = 0. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
    "decoded_name": "call_count_answer"
   },
   {
@@ -35016,7 +35016,7 @@
    "address": "0x06D2DE",
    "kind": "function",
    "name": "u0122_u0416_judge",
-   "comment": "[5F58] sets U0122, [5F5A] sets U0416 (brake / stability unit). (item 305)",
+   "comment": "[5F58] sets U0122, [5F5A] sets U0416 (brake / stability unit). Needs the engine running, good battery and no fault of the network itself. (items 305, 1612)",
    "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
    "item": 305,
    "cluster": "remaining_sensor_checks",
@@ -35026,7 +35026,7 @@
    "address": "0x06D3A8",
    "kind": "function",
    "name": "u0101_u0402_judge",
-   "comment": "[5EAE] sets U0101, [5EB0] sets U0402 (gearbox unit). (item 305)",
+   "comment": "[5EAE] sets U0101, [5EB0] sets U0402 (gearbox unit). Needs the engine running, good battery and no fault of the network itself. (items 305, 1612)",
    "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
    "item": 305,
    "cluster": "remaining_sensor_checks",
@@ -36906,7 +36906,7 @@
    "address": "0x06C790",
    "kind": "function",
    "name": "pedal1_high_judge",
-   "comment": "[249C] := 1 after 4 passes high. (item 313)",
+   "comment": "[249C] := 1 after 4 passes high. The passes need not follow each other: one bad pass in four stores it at pass 13. (items 313, 1612)",
    "trace": "disassembly/analysis/kept_test_counters_trace.txt",
    "item": 313,
    "cluster": "kept_test_counters",
@@ -36916,7 +36916,7 @@
    "address": "0x06C80A",
    "kind": "function",
    "name": "pedal1_low_judge",
-   "comment": "[249E] := 1 after 13 passes low. (item 313)",
+   "comment": "[249E] := 1 after 13 passes low. The passes need not follow each other. (items 313, 1612)",
    "trace": "disassembly/analysis/kept_test_counters_trace.txt",
    "item": 313,
    "cluster": "kept_test_counters",
@@ -36966,7 +36966,7 @@
    "address": "0x06C9B8",
    "kind": "function",
    "name": "pedal2_high_judge",
-   "comment": "[24A0] := 1 after 13 passes high. (item 313)",
+   "comment": "[24A0] := 1 after 13 passes high. The passes need not follow each other. (items 313, 1612)",
    "trace": "disassembly/analysis/kept_test_counters_trace.txt",
    "item": 313,
    "cluster": "kept_test_counters",
@@ -36976,7 +36976,7 @@
    "address": "0x06CA32",
    "kind": "function",
    "name": "pedal2_low_judge",
-   "comment": "[24A2] := 1 after 13 passes low. (item 313)",
+   "comment": "[24A2] := 1 after 13 passes low. The passes need not follow each other. (items 313, 1612)",
    "trace": "disassembly/analysis/kept_test_counters_trace.txt",
    "item": 313,
    "cluster": "kept_test_counters",
@@ -37376,7 +37376,7 @@
    "address": "0x06F1AC",
    "kind": "function",
    "name": "scan_test_state",
-   "comment": "[96A8] test mode engine off, [96A9] engine running. (item 315)",
+   "comment": "[96A8] test mode engine off, [96A9] engine running. Both stay 0 in normal mode. (items 315, 1612)",
    "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
    "item": 315,
    "cluster": "crank_and_valve_line_tests",
@@ -38886,7 +38886,7 @@
    "address": "0x079108",
    "kind": "function",
    "name": "misfire_count_now",
-   "comment": "Counts one misfire at once: +1 to the cylinder of window index 0..3 (= cylinder 2, 4, 1, 3), to the 400- and 2000-firing totals and to the kept test values. (item 322)",
+   "comment": "Counts one misfire at once: +1 to the cylinder of window index 0..3 (= cylinder 2, 4, 1, 3), to the 400- and 2000-firing totals and to the kept test values. Not when the same bit of [A188] (last firing counted) is set. (items 322, 1612)",
    "trace": "disassembly/analysis/misfire_counting_trace.txt",
    "item": 322,
    "cluster": "misfire_counting",
@@ -38926,7 +38926,7 @@
    "address": "0x0798B0",
    "kind": "function",
    "name": "misfire_first_window_discard",
-   "comment": "At firing 400 with bit 0 of [A16D] set: throws the window away once, unless it holds 90 or more misfires. (item 322)",
+   "comment": "At firing 400 with bit 0 of [A16D] set: throws the window away once, unless it holds 90 or more misfires. A thrown-away window is then reported as passed by 0x079A30. (items 322, 1612)",
    "trace": "disassembly/analysis/misfire_counting_trace.txt",
    "item": 322,
    "cluster": "misfire_counting",
@@ -38956,10 +38956,10 @@
    "address": "0x079558",
    "kind": "function",
    "name": "misfire_test_values_key_off",
-   "comment": "At key-off (or on [AF3B] = 1): keeps the five misfire counts as test values and sets [2BF8]. (item 322)",
-   "trace": "disassembly/analysis/misfire_counting_trace.txt",
-   "item": 322,
-   "cluster": "misfire_counting",
+   "comment": "At key-off, and only if the engine ran (latch [A215] from [AF3B]): keeps the five misfire counts and sets [2BF8]. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
    "decoded_name": "misfire_test_values_key_off"
   },
   {
@@ -39706,7 +39706,7 @@
    "address": "0x07F460",
    "kind": "function",
    "name": "idle_code_high_count",
-   "comment": "[A352] + 1 for each 78 passes over 200 rpm high with the feedback air at its lower limit, or over 700 rpm high. (item 326)",
+   "comment": "[A352] + 1 for each 78 passes over 200 rpm high with the feedback air at its lower limit, or over 700 rpm high. The 700 rpm way also needs feedback plus after-start air at 0 or less and no hold. (items 326, 1612)",
    "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
    "item": 326,
    "cluster": "idle_speed_codes",
@@ -39906,7 +39906,7 @@
    "address": "0x07CEF4",
    "kind": "function",
    "name": "coil_code_count",
-   "comment": "[A235 + j] + 1 when the latched status is 1, 2 or 3, else 0; clears the latches. (item 327)",
+   "comment": "[A235 + j] + 1 when the latched status is 1, 2 or 3, else 0; clears the latches. The counts are kept while the test may not run. (items 327, 1612)",
    "trace": "disassembly/analysis/knock_coil_codes_trace.txt",
    "item": 327,
    "cluster": "knock_coil_codes",
@@ -41766,7 +41766,7 @@
    "address": "0x0782B4",
    "kind": "function",
    "name": "misfire_rough_pass_count",
-   "comment": "Counts a ROUGH window in [9FC9] and [9FCA]: slowing S1 between [9A34] (80 % of the misfire limit) and the misfire limit [9A04] / [9A08]. (item 331)",
+   "comment": "Counts a ROUGH window in [9FC9] and [9FCA]: slowing S1 between [9A34] (80 % of the misfire limit) and the misfire limit [9A04] / [9A08]. Needs [A176] bit 0 and: rpm >= 3500, or 25 calls since the last misfire, or standing in neutral. (items 331, 1612)",
    "trace": "disassembly/analysis/misfire_detection_trace.txt",
    "item": 331,
    "cluster": "misfire_detection",
@@ -44156,7 +44156,7 @@
    "address": "0x07AF32",
    "kind": "function",
    "name": "misfire_learn_sample",
-   "comment": "Adds one crank speed difference to the running average of the present cell. (item 341)",
+   "comment": "Adds one crank speed difference to the running average of the present cell. Only within 100 rpm of [9A8C]; 10 % new, 90 % old. (items 341, 1612)",
    "trace": "disassembly/analysis/misfire_learned_cells_trace.txt",
    "item": 341,
    "cluster": "misfire_learned_cells",
@@ -44306,7 +44306,7 @@
    "address": "0x07B7A8",
    "kind": "function",
    "name": "misfire200_snapshot_store",
-   "comment": "Record 40: snapshot to kept [259C], [25A4], [25AC] when a code exists; cleared when none does. (item 342)",
+   "comment": "Record 40: snapshot to kept [259C], [25A4], [25AC] when a code exists; cleared when none does. Only while the kept snapshot is blank: the first failure stays. (items 342, 1612)",
    "trace": "disassembly/analysis/misfire_clearing_trace.txt",
    "item": 342,
    "cluster": "misfire_clearing",
@@ -44316,7 +44316,7 @@
    "address": "0x07B8C2",
    "kind": "function",
    "name": "misfire1000_snapshot_store",
-   "comment": "The same for record 39: [25B4], [25BC], [25C4]. (item 342)",
+   "comment": "The same for record 39: [25B4], [25BC], [25C4]. Only while the kept snapshot is blank. (items 342, 1612)",
    "trace": "disassembly/analysis/misfire_clearing_trace.txt",
    "item": 342,
    "cluster": "misfire_clearing",
@@ -44326,7 +44326,7 @@
    "address": "0x07BA3C",
    "kind": "function",
    "name": "misfire200_similar",
-   "comment": "[A17A] bit 0 := now similar to the kept snapshot (375 rpm, 20 % load, same side of 71 C). (item 342)",
+   "comment": "[A17A] bit 0 := now similar to the kept snapshot (375 rpm, 20 % load, same side of 71 C). Only when record 40 has a code bit. (items 342, 1612)",
    "trace": "disassembly/analysis/misfire_clearing_trace.txt",
    "item": 342,
    "cluster": "misfire_clearing",
@@ -45046,7 +45046,7 @@
    "address": "0x07F71A",
    "kind": "function",
    "name": "throttle_stop_check",
-   "comment": "A learned closed throttle position outside 9.88 to 20.12 sets [2E2C]. (item 344)",
+   "comment": "A learned closed throttle position outside 9.88 to 20.12 sets [2E2C]. [627E] = 1 (plate did not move while learning) sets it too. (items 344, 1612)",
    "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
    "item": 344,
    "cluster": "fuel_level_codes",
@@ -45056,20 +45056,20 @@
    "address": "0x07F962",
    "kind": "function",
    "name": "monitor_flags_update",
-   "comment": "[2E30], [2E32], [2E34]: P2109, P1160, P2103 still to be tested since codes were cleared or since the last key-off. (item 344)",
-   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
-   "item": 344,
-   "cluster": "fuel_level_codes",
+   "comment": "At key-off [2E30], [2E32], [2E34] := 1 only if P2109, P1160, P2103 were NOT tested in the drive that ends; 0 once tested. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
    "decoded_name": "monitor_flags_update"
   },
   {
    "address": "0x07FA08",
    "kind": "function",
    "name": "all_tests_finished_check",
-   "comment": "[A374] := 0 when no enabled code still waits for its test. (item 344)",
-   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
-   "item": 344,
-   "cluster": "fuel_level_codes",
+   "comment": "[A374] := 0 when no enabled code of type 1 to 4 waits for its test. 19 enabled records of type 0 are not looked at, among them P0171, P0172, P0300 to P0304. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
    "decoded_name": "all_tests_finished_check"
   },
   {
@@ -45216,10 +45216,10 @@
    "address": "0xFFFFA374",
    "kind": "ram",
    "name": "tests_unfinished",
-   "comment": "u8: 1 = some enabled code still waits for its test since codes were cleared. (item 344)",
-   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
-   "item": 344,
-   "cluster": "fuel_level_codes",
+   "comment": "u8: 1 = some enabled code still waits for its test in this drive; set again at each key-on. Says nothing on P0171, P0172 and the misfire codes. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
    "decoded_name": "tests_unfinished"
   },
   {
@@ -45346,10 +45346,10 @@
    "address": "0x074208",
    "kind": "function",
    "name": "catalyst_swing_ratio",
-   "comment": "[9820] := rear swing / front swing after 313 passes and enough front swing; else starts over. (item 345)",
-   "trace": "disassembly/analysis/catalyst_test_trace.txt",
-   "item": 345,
-   "cluster": "catalyst_test",
+   "comment": "[9820] := rear swing / front swing as soon as the front swing sum is enough, at any count, with 15 to 45 g/s. 313 passes is only a check: under the lower limit it starts over, else goes on. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
    "decoded_name": "catalyst_swing_ratio"
   },
   {
@@ -45376,7 +45376,7 @@
    "address": "0x07396E",
    "kind": "function",
    "name": "catalyst_cut_wait",
-   "comment": "No measuring in a fuel cut and for a while after it. (item 345)",
+   "comment": "No measuring in a fuel cut and for a while after it. Ends when the rear sensor turns rich; no time limit while it stays lean. (items 345, 1612)",
    "trace": "disassembly/analysis/catalyst_test_trace.txt",
    "item": 345,
    "cluster": "catalyst_test",
@@ -49536,7 +49536,7 @@
    "address": "0x074E30",
    "kind": "function",
    "name": "misfire_kept_counters_clear",
-   "comment": "Kept counters to 0. (item 362)",
+   "comment": "Kept counters to 0. Ten flags [2DD8]..[2DFE] to 1. (items 362, 1612)",
    "trace": "disassembly/analysis/misfire_count_parts_trace.txt",
    "item": 362,
    "cluster": "misfire_count_parts",
@@ -69196,7 +69196,7 @@
    "address": "0x071D14",
    "kind": "function",
    "name": "p0172_count_permit",
-   "comment": "[97BC] = 1 when P0172 may count: vapour valve off, or on long enough. (item 864)",
+   "comment": "[97BC] = 1 when P0172 may count: vapour valve off, or on long enough. With the valve open also needs vapour strength [7D68] under 0.2. (items 864, 1612)",
    "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
    "item": 864,
    "cluster": "idle_throttle_test_routine_names",
@@ -69206,7 +69206,7 @@
    "address": "0x071F48",
    "kind": "function",
    "name": "lean_count_p0171",
-   "comment": "Counts the passes over the lean limit for P0171. (item 431)",
+   "comment": "Counts the passes over the lean limit for P0171. One point per 39 unbroken passes; 5 points report the code (196 passes). (items 431, 1612)",
    "trace": "disassembly/analysis/code_names_trace.txt",
    "item": 431,
    "cluster": "code_names",
@@ -69256,7 +69256,7 @@
    "address": "0x07CC30",
    "kind": "function",
    "name": "injector_fault_counts",
-   "comment": "Counts bad injector circuit states per cylinder. No sensor. (item 431)",
+   "comment": "Counts bad injector circuit states per cylinder. No sensor. The counts are kept while the test may not run. (items 431, 1612)",
    "trace": "disassembly/analysis/code_names_trace.txt",
    "item": 431,
    "cluster": "code_names",
@@ -71286,10 +71286,10 @@
    "address": "0xFFFF76D8",
    "kind": "ram",
    "name": "front_test_fuel_swing_middle",
-   "comment": "f32: middle of the +-3 % fuel swing of the front sensor test: [93E4] (1.0) + shift [9418]. Written by 0x032204. (item 1610)",
-   "trace": "disassembly/analysis/fuel_swing_cells_trace.txt",
-   "item": 1610,
-   "cluster": "fuel_swing_cells",
+   "comment": "f32: middle of the +-3 % fuel swing of the front sensor test: [93E4] (last AFC before the test) + shift [9418]. Written by 0x032204. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
    "decoded_name": "front_test_fuel_swing_middle"
   },
   {
@@ -76985,12 +76985,12 @@
   {
    "address": "0x06847E",
    "kind": "function",
-   "name": "rear_o2_flag_conditions",
-   "comment": "conditions of a rear-sensor monitor flag. (item 864)",
-   "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
-   "item": 864,
-   "cluster": "idle_throttle_test_routine_names",
-   "decoded_name": "rear_o2_flag_conditions"
+   "name": "front_sharp_collect_permit",
+   "comment": "[94AD] := 1 when 0x0685C0 may add this pass: conditions steady, vapour valve shut or open 20 passes with strength under 0.2, [7484] over 4.5. No rear sensor. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
+   "decoded_name": "front_sharp_collect_permit"
   },
   {
    "address": "0x06FC1E",
@@ -77106,7 +77106,7 @@
    "address": "0x077ADE",
    "kind": "function",
    "name": "misfire_retard_shift",
-   "comment": "[9A4C] from the timing difference. (item 864)",
+   "comment": "[9A4C] from the timing difference. Always 0: every number it can pick is 0.0. (items 864, 1612)",
    "trace": "disassembly/analysis/idle_throttle_test_routine_names_trace.txt",
    "item": 864,
    "cluster": "idle_throttle_test_routine_names",
@@ -100605,12 +100605,12 @@
   {
    "address": "0xFFFF9380",
    "kind": "ram",
-   "name": "front_sharp_airflow_sum",
-   "comment": "f32: Sum of the air flow over those calls. [9384] is the mean, g/s. Written by 0x067136. (item 824)",
-   "trace": "disassembly/analysis/self_test_inner_cells_trace.txt",
-   "item": 824,
-   "cluster": "self_test_inner_cells",
-   "decoded_name": "front_sharp_airflow_sum"
+   "name": "front_sharp_swing_sum",
+   "comment": "f32: Sum of the front lambda swings [937C]. Not air flow. Written by 0x0685C0. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
+   "decoded_name": "front_sharp_swing_sum"
   },
   {
    "address": "0xFFFF9388",
@@ -100766,10 +100766,10 @@
    "address": "0xFFFF93E4",
    "kind": "ram",
    "name": "front_test_centre_lambda",
-   "comment": "f32: Lambda round which the fuel is swung in the front sensor test. Always 1.0: nothing else writes it. Written by 0x067034, 0x067136. (item 810)",
-   "trace": "disassembly/analysis/front_oxygen_cells_trace.txt",
-   "item": 810,
-   "cluster": "front_oxygen_cells",
+   "comment": "f32: AFC factor round which the fuel is swung in the front sensor test: the last AFC before the test, kept in 0.9..1.1; 1.0 after it. Written by 0x069856. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
    "decoded_name": "front_test_centre_lambda"
   },
   {
@@ -100785,12 +100785,12 @@
   {
    "address": "0xFFFF93F0",
    "kind": "ram",
-   "name": "front_target_slow_mean",
-   "comment": "f32: Slow mean of the lambda target, kept up during the test too. Written by 0x067034, 0x067136. (item 824)",
-   "trace": "disassembly/analysis/self_test_inner_cells_trace.txt",
-   "item": 824,
-   "cluster": "self_test_inner_cells",
-   "decoded_name": "front_target_slow_mean"
+   "name": "front_target_before_test",
+   "comment": "f32: Plain copy of the lambda target. Written by 0x069856. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
+   "decoded_name": "front_target_before_test"
   },
   {
    "address": "0xFFFF93F4",
@@ -103125,12 +103125,12 @@
   {
    "address": "0xFFFF9732",
    "kind": "ram",
-   "name": "plate_both_bad",
-   "comment": "u8: 1 = both throttle position sensors are bad. Written by 0x06FC8A. (item 824)",
-   "trace": "disassembly/analysis/self_test_inner_cells_trace.txt",
-   "item": 824,
-   "cluster": "self_test_inner_cells",
-   "decoded_name": "plate_both_bad"
+   "name": "plate_both_or_disagree",
+   "comment": "u8: 1 = both throttle position sensors are bad, or they disagree. Written by 0x06FC8A. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
+   "decoded_name": "plate_both_or_disagree"
   },
   {
    "address": "0xFFFF9733",
@@ -164705,22 +164705,22 @@
   {
    "address": "0x0C48FC",
    "kind": "rom",
-   "name": "o2mon_collected_time_front_sharp_calls_limit_high",
-   "comment": "u16: 11250 (stock the same). Use: [945E] >= this or 750 in 0x0685C0 o2mon_collected_time. [945E] = front_sharp_calls. Changing it changes the result in the emulator. (item 871)",
+   "name": "front_sharp_sums_front_sharp_calls_limit_high",
+   "comment": "u16: 11250 (stock the same). Use: [945E] >= this or 750 in 0x0685C0 front_sharp_sums. [945E] = front_sharp_calls. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "o2mon_collected_time_front_sharp_calls_limit_high"
+   "decoded_name": "front_sharp_sums_front_sharp_calls_limit_high"
   },
   {
    "address": "0x0C48FE",
    "kind": "rom",
-   "name": "o2mon_collected_time_front_sharp_calls_limit_low",
-   "comment": "u16: 750 (stock the same). Use: [945E] >= 11250 or this in 0x0685C0 o2mon_collected_time. [945E] = front_sharp_calls. Read from the bytes only. (item 871)",
+   "name": "front_sharp_sums_front_sharp_calls_limit_low",
+   "comment": "u16: 750 (stock the same). Use: [945E] >= 11250 or this in 0x0685C0 front_sharp_sums. [945E] = front_sharp_calls. Read from the bytes only. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "o2mon_collected_time_front_sharp_calls_limit_low"
+   "decoded_name": "front_sharp_sums_front_sharp_calls_limit_low"
   },
   {
    "address": "0x0C4900",
@@ -164925,12 +164925,12 @@
   {
    "address": "0x0C4928",
    "kind": "rom",
-   "name": "front_o2_test_averages_run_passes_limit",
-   "comment": "u16: 7500 (stock the same). Use: [67EC] >= this in 0x069856 front_o2_test_averages. [67EC] = passes_since_cranking. Seen in a comparison in the emulator. (item 871)",
+   "name": "front_o2_swing_middle_prepare_run_passes_limit",
+   "comment": "u16: 7500 (stock the same). Use: [67EC] >= this in 0x069856 front_o2_swing_middle_prepare. [67EC] = passes_since_cranking. Seen in a comparison in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "front_o2_test_averages_run_passes_limit"
+   "decoded_name": "front_o2_swing_middle_prepare_run_passes_limit"
   },
   {
    "address": "0x0C492A",
@@ -166395,22 +166395,22 @@
   {
    "address": "0x0C4A50",
    "kind": "rom",
-   "name": "air_pump_p2444_key_off_p2444_pressure_high_passes_limit",
-   "comment": "u16: 156 (stock the same). Use: [962A] >= this in 0x06E0D4 air_pump_p2444_key_off; [962C] >= this in 0x06E0D4 air_pump_p2444_key_off. [962A] = p2444_pressure_high_passes. Seen in a comparison in the emulator. (item 871)",
+   "name": "air_pump_p2444_service_mode_p2444_pressure_high_passes_limit",
+   "comment": "u16: 156 (stock the same). Use: [962A] >= this in 0x06E0D4 air_pump_p2444_service_mode; [962C] >= this in 0x06E0D4 air_pump_p2444_service_mode. [962A] = p2444_pressure_high_passes. Seen in a comparison in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "air_pump_p2444_key_off_p2444_pressure_high_passes_limit"
+   "decoded_name": "air_pump_p2444_service_mode_p2444_pressure_high_passes_limit"
   },
   {
    "address": "0x0C4A52",
    "kind": "rom",
-   "name": "air_pump_p2444_key_off_air_pump_and_valves_off_limit",
-   "comment": "u16: 156 (stock the same). Use: [9620] >= this in 0x06E0D4 air_pump_p2444_key_off. [9620] = air_pump_and_valves_off_passes. Seen in a comparison in the emulator. (item 871)",
+   "name": "air_pump_p2444_service_mode_air_pump_and_valves_off_limit",
+   "comment": "u16: 156 (stock the same). Use: [9620] >= this in 0x06E0D4 air_pump_p2444_service_mode. [9620] = air_pump_and_valves_off_passes. Seen in a comparison in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "air_pump_p2444_key_off_air_pump_and_valves_off_limit"
+   "decoded_name": "air_pump_p2444_service_mode_air_pump_and_valves_off_limit"
   },
   {
    "address": "0x0C4A74",
@@ -170615,12 +170615,12 @@
   {
    "address": "0x0C5164",
    "kind": "rom",
-   "name": "rear_o2_flag_conditions_limit_low",
-   "comment": "f32: 0.2 (stock the same). Use: this > ? in 0x06847E rear_o2_flag_conditions. Changing it changes the result in the emulator. (item 871)",
+   "name": "front_sharp_collect_permit_limit_low",
+   "comment": "f32: 0.2 (stock the same). Use: this > ? in 0x06847E front_sharp_collect_permit. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "rear_o2_flag_conditions_limit_low"
+   "decoded_name": "front_sharp_collect_permit_limit_low"
   },
   {
    "address": "0x0C5168",
@@ -170675,22 +170675,22 @@
   {
    "address": "0x0C517C",
    "kind": "rom",
-   "name": "rear_o2_flag_conditions_limit_high",
-   "comment": "f32: 4.5 (stock the same). Use: ? > this in 0x06847E rear_o2_flag_conditions. Changing it changes the result in the emulator. (item 871)",
+   "name": "front_sharp_collect_permit_limit_high",
+   "comment": "f32: 4.5 (stock the same). Use: ? > this in 0x06847E front_sharp_collect_permit. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "rear_o2_flag_conditions_limit_high"
+   "decoded_name": "front_sharp_collect_permit_limit_high"
   },
   {
    "address": "0x0C5180",
    "kind": "rom",
-   "name": "o2mon_collected_time_front_sharp_airflow_change_limit",
-   "comment": "f32: 10000 (stock the same). Use: this > [9388] in 0x0685C0 o2mon_collected_time. [9388] = front_sharp_airflow_change_sum. Seen in a comparison in the emulator. (item 871)",
+   "name": "front_sharp_sums_front_sharp_airflow_change_limit",
+   "comment": "f32: 10000 (stock the same). Use: this > [9388] in 0x0685C0 front_sharp_sums. [9388] = front_sharp_airflow_change_sum. Seen in a comparison in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "o2mon_collected_time_front_sharp_airflow_change_limit"
+   "decoded_name": "front_sharp_sums_front_sharp_airflow_change_limit"
   },
   {
    "address": "0x0C5184",
@@ -170755,12 +170755,12 @@
   {
    "address": "0x0C519C",
    "kind": "rom",
-   "name": "o2mon_target_moved_limit",
-   "comment": "f32: 1 (stock the same). Use: this > |? - ?| in 0x068D92 o2mon_target_moved. Changing it changes the result in the emulator. (item 871)",
+   "name": "o2mon_lambda_crossed_target_limit",
+   "comment": "f32: 1 (stock the same). Use: this > |? - ?| in 0x068D92 o2mon_lambda_crossed_target. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "o2mon_target_moved_limit"
+   "decoded_name": "o2mon_lambda_crossed_target_limit"
   },
   {
    "address": "0x0C51A0",
@@ -170965,62 +170965,62 @@
   {
    "address": "0x0C51F0",
    "kind": "rom",
-   "name": "front_o2_test_averages_front_test_centre_lambda_ceiling",
-   "comment": "f32: 1.1 (stock the same). Use: [93E4] = limit(smooth([76D4], [93E4], 1), 0.9 to this) in 0x069856 front_o2_test_averages. [93E4] = front_test_centre_lambda, [76D4] = afc_correction. Changing it changes the result in the emulator. (item 871)",
+   "name": "front_o2_swing_middle_prepare_front_test_centre_lambda_ceiling",
+   "comment": "f32: 1.1 (stock the same). Use: [93E4] = limit(smooth([76D4], [93E4], 1), 0.9 to this) in 0x069856 front_o2_swing_middle_prepare. [93E4] = front_test_centre_lambda, [76D4] = afc_correction. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "front_o2_test_averages_front_test_centre_lambda_ceiling"
+   "decoded_name": "front_o2_swing_middle_prepare_front_test_centre_lambda_ceiling"
   },
   {
    "address": "0x0C51F4",
    "kind": "rom",
-   "name": "front_o2_test_averages_front_test_centre_lambda_floor",
-   "comment": "f32: 0.9 (stock the same). Use: [93E4] = limit(smooth([76D4], [93E4], 1), this to 1.1) in 0x069856 front_o2_test_averages. [93E4] = front_test_centre_lambda, [76D4] = afc_correction. Changing it changes the result in the emulator. (item 871)",
+   "name": "front_o2_swing_middle_prepare_front_test_centre_lambda_floor",
+   "comment": "f32: 0.9 (stock the same). Use: [93E4] = limit(smooth([76D4], [93E4], 1), this to 1.1) in 0x069856 front_o2_swing_middle_prepare. [93E4] = front_test_centre_lambda, [76D4] = afc_correction. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "front_o2_test_averages_front_test_centre_lambda_floor"
+   "decoded_name": "front_o2_swing_middle_prepare_front_test_centre_lambda_floor"
   },
   {
    "address": "0x0C51F8",
    "kind": "rom",
-   "name": "front_o2_test_averages_front_test_centre_lambda_smoothing",
-   "comment": "f32: 1 (stock the same). Use: [93E4] = limit(smooth([76D4], [93E4], this), 0.9 to 1.1) in 0x069856 front_o2_test_averages. [93E4] = front_test_centre_lambda, [76D4] = afc_correction. Changing it changes the result in the emulator. (item 871)",
+   "name": "front_o2_swing_middle_prepare_front_test_centre_lambda_smoothing",
+   "comment": "f32: 1 (stock the same). Use: [93E4] = limit(smooth([76D4], [93E4], this), 0.9 to 1.1) in 0x069856 front_o2_swing_middle_prepare. [93E4] = front_test_centre_lambda, [76D4] = afc_correction. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "front_o2_test_averages_front_test_centre_lambda_smoothing"
+   "decoded_name": "front_o2_swing_middle_prepare_front_test_centre_lambda_smoothing"
   },
   {
    "address": "0x0C51FC",
    "kind": "rom",
-   "name": "front_o2_test_averages_front_o2_signal_smooth_smoothing",
-   "comment": "f32: 0.25 (stock the same). Use: [93E8] = smooth([77C8], [93E8], this) or smooth(?, [93E8], this) in 0x069856 front_o2_test_averages. [93E8] = front_o2_signal_smooth, [77C8] = cl_lambda_target_out. Changing it changes the result in the emulator. (item 871)",
+   "name": "front_o2_swing_middle_prepare_front_o2_signal_smooth_smoothing",
+   "comment": "f32: 0.25 (stock the same). Use: [93E8] = smooth([77C8], [93E8], this) or smooth(?, [93E8], this) in 0x069856 front_o2_swing_middle_prepare. [93E8] = front_o2_signal_smooth, [77C8] = cl_lambda_target_out. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "front_o2_test_averages_front_o2_signal_smooth_smoothing"
+   "decoded_name": "front_o2_swing_middle_prepare_front_o2_signal_smooth_smoothing"
   },
   {
    "address": "0x0C5200",
    "kind": "rom",
-   "name": "front_o2_test_averages_front_test_middle_lambda_step_up",
-   "comment": "f32: 0 (stock the same). Use: [93EC] = ([93E8] + this) in 0x069856 front_o2_test_averages. [93EC] = front_test_middle_lambda, [93E8] = front_o2_signal_smooth. Changing it changes the result in the emulator. (item 871)",
+   "name": "front_o2_swing_middle_prepare_front_test_middle_lambda_step_up",
+   "comment": "f32: 0 (stock the same). Use: [93EC] = ([93E8] + this) in 0x069856 front_o2_swing_middle_prepare. [93EC] = front_test_middle_lambda, [93E8] = front_o2_signal_smooth. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "front_o2_test_averages_front_test_middle_lambda_step_up"
+   "decoded_name": "front_o2_swing_middle_prepare_front_test_middle_lambda_step_up"
   },
   {
    "address": "0x0C5204",
    "kind": "rom",
-   "name": "front_o2_test_averages_front_target_slow_mean_smoothing",
-   "comment": "f32: 1 (stock the same). Use: [93F0] = smooth([77C8], [93F0], this) or smooth(?, [93F0], this) in 0x069856 front_o2_test_averages; returns smooth([77C8], [93F0], this) or smooth(?, [93F0], this) in 0x069856 front_o2_test_averages. [93F0] = front_target_slow_mean, [77C8] = cl_lambda_target_out. Changing it changes the result in the emulator. (item 871)",
+   "name": "front_o2_swing_middle_prepare_front_target_slow_mean_smoothing",
+   "comment": "f32: 1 (stock the same). Use: [93F0] = smooth([77C8], [93F0], this) or smooth(?, [93F0], this) in 0x069856 front_o2_swing_middle_prepare; returns smooth([77C8], [93F0], this) or smooth(?, [93F0], this) in 0x069856 front_o2_swing_middle_prepare. [93F0] = front_target_before_test, [77C8] = cl_lambda_target_out. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "front_o2_test_averages_front_target_slow_mean_smoothing"
+   "decoded_name": "front_o2_swing_middle_prepare_front_target_slow_mean_smoothing"
   },
   {
    "address": "0x0C5208",
@@ -171086,7 +171086,7 @@
    "address": "0x0C5220",
    "kind": "rom",
    "name": "o2test_centre_correction_front_half_swing_middle_limit_1",
-   "comment": "f32: 1 (stock the same). Use: ([9414] - [93F0]) > this in 0x069D38 o2test_centre_correction. [9414] = front_half_swing_middle, [93F0] = front_target_slow_mean. Changing it changes the result in the emulator. (item 871)",
+   "comment": "f32: 1 (stock the same). Use: ([9414] - [93F0]) > this in 0x069D38 o2test_centre_correction. [9414] = front_half_swing_middle, [93F0] = front_target_before_test. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -171096,7 +171096,7 @@
    "address": "0x0C5224",
    "kind": "rom",
    "name": "o2test_centre_correction_o2test_swing_centre_shift_factor",
-   "comment": "f32: 1 (stock the same). Use: [9418] = ([9418] + ([9414] - [93F0]) * this) in 0x069D38 o2test_centre_correction. [9418] = o2test_swing_centre_shift, [9414] = front_half_swing_middle, [93F0] = front_target_slow_mean. Changing it changes the result in the emulator. (item 871)",
+   "comment": "f32: 1 (stock the same). Use: [9418] = ([9418] + ([9414] - [93F0]) * this) in 0x069D38 o2test_centre_correction. [9418] = o2test_swing_centre_shift, [9414] = front_half_swing_middle, [93F0] = front_target_before_test. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -171106,7 +171106,7 @@
    "address": "0x0C5228",
    "kind": "rom",
    "name": "o2test_centre_correction_front_half_swing_middle_limit_2",
-   "comment": "f32: -1 (stock the same). Use: this > ([9414] - [93F0]) in 0x069D38 o2test_centre_correction. [9414] = front_half_swing_middle, [93F0] = front_target_slow_mean. Changing it changes the result in the emulator. (item 871)",
+   "comment": "f32: -1 (stock the same). Use: this > ([9414] - [93F0]) in 0x069D38 o2test_centre_correction. [9414] = front_half_swing_middle, [93F0] = front_target_before_test. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
@@ -173505,12 +173505,12 @@
   {
    "address": "0x0C5618",
    "kind": "rom",
-   "name": "air_pump_p2444_key_off_air_pump_line_pressure_limit",
-   "comment": "f32: 850 (stock the same). Use: [6570] > this in 0x06E0D4 air_pump_p2444_key_off. [6570] = air_pump_line_pressure. Seen in a comparison in the emulator. (item 871)",
+   "name": "air_pump_p2444_service_mode_air_pump_line_pressure_limit",
+   "comment": "f32: 850 (stock the same). Use: [6570] > this in 0x06E0D4 air_pump_p2444_service_mode. [6570] = air_pump_line_pressure. Seen in a comparison in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "air_pump_p2444_key_off_air_pump_line_pressure_limit"
+   "decoded_name": "air_pump_p2444_service_mode_air_pump_line_pressure_limit"
   },
   {
    "address": "0x0C5664",
@@ -184805,12 +184805,12 @@
   {
    "address": "0xFFFF9384",
    "kind": "ram",
-   "name": "o2mon_collected_time_value",
-   "comment": "f32: Worked out in 0x0685C0 o2mon_collected_time. Test: it > 0.1 (0x0C5250 front_o2_verdict_limit_low) or 0.25 (0x0C5274 front_o2_verdict_limit_high). Written by 0x0685C0. (item 883)",
-   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
-   "item": 883,
-   "cluster": "front_sensor_catalyst_last_cells",
-   "decoded_name": "o2mon_collected_time_value"
+   "name": "front_sharp_swing_mean",
+   "comment": "f32: [9380] / count: mean front lambda swing. Test limits 0.1 (0x0C5250) and 0.25 (0x0C5274). Written by 0x0685C0. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
+   "decoded_name": "front_sharp_swing_mean"
   },
   {
    "address": "0xFFFF9390",
@@ -185095,12 +185095,12 @@
   {
    "address": "0xFFFF9478",
    "kind": "ram",
-   "name": "o2mon_side_time_compare_cleared",
-   "comment": "u16: Only ever set to 0 (in 0x068F62 o2mon_side_time_compare). Written by 0x068F62. (item 883)",
-   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
-   "item": 883,
-   "cluster": "front_sensor_catalyst_last_cells",
-   "decoded_name": "o2mon_side_time_compare_cleared"
+   "name": "o2mon_side_time_count",
+   "comment": "u16: counted up by 0x068E7E, set to 0 by 0x068F62. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
+   "decoded_name": "o2mon_side_time_count"
   },
   {
    "address": "0xFFFF947A",
@@ -185285,12 +185285,12 @@
   {
    "address": "0xFFFF94AE",
    "kind": "ram",
-   "name": "o2mon_target_moved_flag",
-   "comment": "u8: 1 or 0, set in 0x068D92 o2mon_target_moved. Test: it = 1. Written by 0x068D92. (item 883)",
-   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
-   "item": 883,
-   "cluster": "front_sensor_catalyst_last_cells",
-   "decoded_name": "o2mon_target_moved_flag"
+   "name": "o2mon_lambda_crossed_flag",
+   "comment": "u8: 1 = front lambda has crossed its target since the test began. Lets 0x068E7E count. Written by 0x068D92. (item 1612)",
+   "trace": "disassembly/analysis/blind_fault_tests_2_trace.txt",
+   "item": 1612,
+   "cluster": "blind_fault_tests_2",
+   "decoded_name": "o2mon_lambda_crossed_flag"
   },
   {
    "address": "0xFFFF94AF",

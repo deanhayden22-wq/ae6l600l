@@ -118,7 +118,7 @@
 | `0x0C479B` | p0030_conditions_limit_2 | u8 | 82 | same | [9545] >= 82 or **it** | `0x06B4CE` p0030_conditions |
 | `0x0C479C` | p0030_conditions_passes_without_fuel_cut_limit | u8 | 39 | same | [9544] >= **it** | `0x06B4CE` p0030_conditions |
 | `0x0C479D` | p0030_judge_limit | u8 | 20 | same | [9546] >= **it**<br>[9547] >= **it** | `0x06B5CC` p0030_judge |
-| `0x0C479E` | p0140_low_verdict_limit | u8 | 0 | same | **it** = 0 | `0x081120` p0140_low_verdict |
+| `0x0C479E` | p0140_low_verdict_limit | u8 | 0 | same | **it** = 0 | `0x081120` p0140_highest_verdict |
 | `0x0C479F` | p0140_low_ready_p0140_lean_cuts_a_limit | u8 | 1 | same | [A3F2] >= **it**<br>[A3F3] >= **it** | `0x0810F6` p0140_low_ready<br>`0x08143E` p0140_high_ready |
 | `0x0C47A0` | rear_fall_verdict_limit | u8 | 0 | same | **it** = 0 | `0x0836CE` rear_fall_verdict |
 | `0x0C47A1` | rear_fall_verdict_rear_fall_done_limit | u8 | 1 | same | [A494] >= **it** | `0x0836CE` rear_fall_verdict |
@@ -285,16 +285,16 @@
 | `0x0C48F6` | o2mon_drive_data_conditions_front_data_valve_closed_limit | u16 | 1 | same | [94D2] >= **it** or 0 | `0x068304` o2mon_drive_data_conditions |
 | `0x0C48F8` | o2mon_drive_data_conditions_front_data_load_steady_limit | u16 | 125 | same | [94D4] >= **it** | `0x068304` o2mon_drive_data_conditions |
 | `0x0C48FA` | o2mon_drive_data_conditions_no_cut_passes_front_slow_limit | u16 | 375 | same | [94D6] >= **it** | `0x068304` o2mon_drive_data_conditions |
-| `0x0C48FC` | o2mon_collected_time_front_sharp_calls_limit_high | u16 | 11250 | same | [945E] >= **it** or 750 | `0x0685C0` o2mon_collected_time |
-| `0x0C48FE` | o2mon_collected_time_front_sharp_calls_limit_low | u16 | 750 | same | [945E] >= 11250 or **it** | `0x0685C0` o2mon_collected_time |
+| `0x0C48FC` | front_sharp_sums_front_sharp_calls_limit_high | u16 | 11250 | same | [945E] >= **it** or 750 | `0x0685C0` front_sharp_sums |
+| `0x0C48FE` | front_sharp_sums_front_sharp_calls_limit_low | u16 | 750 | same | [945E] >= 11250 or **it** | `0x0685C0` front_sharp_sums |
 | `0x0C4900` | front_o2_verdict_front_sharp_calls_used_limit_high | u16 | 11250 | same | [9460] >= **it** or 750<br>[94D8] = **it** or 750<br>returns 240 or **it** or 750 | `0x06A61C` front_o2_verdict<br>`0x06867A` o2mon_sharpness_and_movement |
 | `0x0C4902` | front_o2_verdict_front_sharp_calls_used_limit_low | u16 | 750 | same | [9460] >= 11250 or **it**<br>[94D8] = 11250 or **it**<br>returns 240 or 11250 or **it** | `0x06A61C` front_o2_verdict<br>`0x06867A` o2mon_sharpness_and_movement |
 | `0x0C4904` | o2mon_turn_dwell_front_rich_turns_limit_high | u16 | 50 | same | [946E] >= **it** or 1<br>[9470] >= **it** or 1 | `0x068972` o2mon_turn_dwell |
 | `0x0C4906` | o2mon_turn_dwell_front_rich_turns_limit_low | u16 | 1 | same | [946E] >= 50 or **it**<br>[9470] >= 50 or **it** | `0x068972` o2mon_turn_dwell |
 | `0x0C4908` | o2mon_turn_dwell_limit_high | u16 | 10 | same | [946A] >= **it** or 3 | `0x068972` o2mon_turn_dwell |
 | `0x0C490A` | o2mon_turn_dwell_limit_low | u16 | 3 | same | [946A] >= 10 or **it** | `0x068972` o2mon_turn_dwell |
-| `0x0C490C` | o2mon_side_time_compare_limit_low | u16 | 500 | same | [947E] >= **it** | `0x068F62` o2mon_side_time_compare |
-| `0x0C490E` | o2mon_side_time_compare_limit_high | u16 | 37500 | same | [947E] > **it** | `0x068F62` o2mon_side_time_compare |
+| `0x0C490C` | o2mon_side_time_compare_limit_low | u16 | 500 | same | [947E] >= **it** | `0x068F62` o2mon_rise_fall_time_compare |
+| `0x0C490E` | o2mon_side_time_compare_limit_high | u16 | 37500 | same | [947E] > **it** | `0x068F62` o2mon_rise_fall_time_compare |
 | `0x0C4910` | front_o2_test_gate_run_passes_limit | u16 | 5000 | same | [67EC] >= **it** | `0x0693EC` front_o2_test_gate |
 | `0x0C4912` | front_o2_test_conditions_fast_enough_passes_front_limit | u16 | 625 | same | [94DA] >= **it** | `0x069158` front_o2_test_conditions |
 | `0x0C4914` | front_o2_test_conditions_front_test_rpm_airflow_limit | u16 | 94 | same | [94DC] >= **it** | `0x069158` front_o2_test_conditions |
@@ -307,7 +307,7 @@
 | `0x0C4922` | front_o2_test_gate_limit_4 | u16 | 31 | same | [9530] >= **it** | `0x0693EC` front_o2_test_gate |
 | `0x0C4924` | front_o2_test_gate_limit_5 | u16 | 938 | same | [9532] >= **it** | `0x0693EC` front_o2_test_gate |
 | `0x0C4926` | front_o2_test_gate_limit_6 | u16 | 78 | same | ? >= **it** | `0x0693EC` front_o2_test_gate |
-| `0x0C4928` | front_o2_test_averages_run_passes_limit | u16 | 7500 | same | [67EC] >= **it** | `0x069856` front_o2_test_averages |
+| `0x0C4928` | front_o2_swing_middle_prepare_run_passes_limit | u16 | 7500 | same | [67EC] >= **it** | `0x069856` front_o2_swing_middle_prepare |
 | `0x0C492A` | o2test_afc_step_hold_limit_1 | u16 | 0 | same | ? >= **it**<br>**it** or ([9486] + -1) >= 0<br>[9486] = 0 or **it** or ([9486] + -1) | `0x0699AC` o2test_afc_step_hold |
 | `0x0C492C` | o2test_afc_step_hold_limit_2 | u16 | 0 | same | ? >= **it**<br>[9486] = **it** or 0 or ([9486] + -1) | `0x0699AC` o2test_afc_step_hold |
 | `0x0C492E` | front_o2_test_square_wave_limit_high | u16 | 125 | same | ? > ?<br>? >= **it** | `0x069A56` front_o2_test_square_wave |
@@ -322,7 +322,7 @@
 | `0x0C4940` | front_heater_line_judge_p0032_wrong_passes_limit | u16 | 500 | same | [954A] > **it** | `0x06B978` front_heater_line_judge |
 | `0x0C4942` | p0140_permit_a_p0140_high_half_passes_limit | u16 | 3125 | same | [A3EC] >= **it**<br>[A3EE] >= **it** | `0x080E92` p0140_permit_a<br>`0x081240` p0140_permit_b |
 | `0x0C4944` | rear_o2_test_misfire_mon_event_count_400_limit | u16 | 65535 | same | [9FA8] >= **it** | `0x08054A` rear_o2_test_permit |
-| `0x0C4946` | p0140_low_arm_cut_lean_passes_limit | u16 | 78 | same | [A3E0] >= **it** | `0x081038` p0140_low_arm |
+| `0x0C4946` | p0140_low_arm_cut_lean_passes_limit | u16 | 78 | same | [A3E0] >= **it** | `0x081038` p0140_highest_arm |
 | `0x0C4948` | rear_fall_allowed_rear_heater_warm_passes_limit | u16 | 2813 | same | [A48C] >= **it** | `0x082CF4` rear_fall_allowed |
 | `0x0C494A` | rear_fall_allowed_rear_heater_on_passes_limit | u16 | 0 | same | [A48E] >= **it** | `0x082CF4` rear_fall_allowed |
 | `0x0C494C` | rear_heater_warm_timer_cut_lean_passes_limit | u16 | 62500 | same | [A3E0] >= **it** | `0x082BA6` rear_heater_warm_timer |
@@ -454,8 +454,8 @@
 | `0x0C4A4A` | air_valve_window_judge_pump_line_look_passes_limit | u16 | 63 | same | [9608] >= **it** | `0x06DC40` air_valve_window_judge |
 | `0x0C4A4C` | air_pump_p2444_running_pump_stopped_passes_limit_low | u16 | 94 | same | [9628] >= **it** | `0x06DEB2` air_pump_p2444_running |
 | `0x0C4A4E` | air_pump_p2444_running_pump_stopped_passes_limit_high | u16 | 250 | same | [9628] >= **it** | `0x06DEB2` air_pump_p2444_running |
-| `0x0C4A50` | air_pump_p2444_key_off_p2444_pressure_high_passes_limit | u16 | 156 | same | [962A] >= **it**<br>[962C] >= **it** | `0x06E0D4` air_pump_p2444_key_off |
-| `0x0C4A52` | air_pump_p2444_key_off_air_pump_and_valves_off_limit | u16 | 156 | same | [9620] >= **it** | `0x06E0D4` air_pump_p2444_key_off |
+| `0x0C4A50` | air_pump_p2444_service_mode_p2444_pressure_high_passes_limit | u16 | 156 | same | [962A] >= **it**<br>[962C] >= **it** | `0x06E0D4` air_pump_p2444_service_mode |
+| `0x0C4A52` | air_pump_p2444_service_mode_air_pump_and_valves_off_limit | u16 | 156 | same | [9620] >= **it** | `0x06E0D4` air_pump_p2444_service_mode |
 | `0x0C4A74` | p0453_tank_sensor_high_adc_tank_pressure_limit | u16 | 53674 | same | [4032] >= **it** | `0x096244` p0453_tank_sensor_high |
 | `0x0C4A76` | p0452_tank_sensor_low_adc_tank_pressure_limit | u16 | 12753 | same | [4032] >= **it** | `0x096386` p0452_tank_sensor_low |
 | `0x0C4A78` | p0441_passive_allowed_run_passes_limit | u16 | 0 | same | [67EC] >= **it** | `0x0853FE` p0441_passive_allowed |
@@ -781,23 +781,23 @@
 | `0x0C5158` | o2mon_lambda_copies_front_lambda_smoothed_tenth_smoothing | f32 | 0.1 | same | [9364] = smooth([653C], [9364], **it**) or smooth(?, [9364], **it**) | `0x0680C0` o2mon_lambda_copies |
 | `0x0C515C` | o2mon_lambda_copies_front_lambda_plain_smoothing | f32 | 1 | same | [9368] = smooth([653C], [9368], **it**) or smooth(?, [9368], **it**) | `0x0680C0` o2mon_lambda_copies |
 | `0x0C5160` | o2mon_average_extremes_front_lambda_mean_15_limit | f32 | 0.001 | same | ([9360] - [936C]) > **it**<br>([9374] - [9360]) > **it** | `0x06819E` o2mon_average_extremes |
-| `0x0C5164` | rear_o2_flag_conditions_limit_low | f32 | 0.2 | same | **it** > ? | `0x06847E` rear_o2_flag_conditions |
+| `0x0C5164` | front_sharp_collect_permit_limit_low | f32 | 0.2 | same | **it** > ? | `0x06847E` front_sharp_collect_permit |
 | `0x0C5168` | o2mon_drive_data_conditions_load_cell_delta_limit | f32 | 0.02 | same | **it** > \|[63FC] - 0\| | `0x068304` o2mon_drive_data_conditions |
 | `0x0C516C` | o2mon_drive_data_conditions_rpm_limit_low | f32 | 1000 | same | **it** or 1000 > [6624] | `0x068304` o2mon_drive_data_conditions |
 | `0x0C5170` | o2mon_drive_data_conditions_rpm_limit_high | f32 | 10000 | same | **it** or 10000 > [6624] | `0x068304` o2mon_drive_data_conditions |
 | `0x0C5174` | o2mon_drive_data_conditions_front_o2_airflow_smooth_limit_low | f32 | 10 | same | **it** or 5 > [9358] | `0x068304` o2mon_drive_data_conditions |
 | `0x0C5178` | o2mon_drive_data_conditions_front_o2_airflow_smooth_limit_high | f32 | 100 | same | **it** or 100 > [9358] | `0x068304` o2mon_drive_data_conditions |
-| `0x0C517C` | rear_o2_flag_conditions_limit_high | f32 | 4.5 | same | ? > **it** | `0x06847E` rear_o2_flag_conditions |
-| `0x0C5180` | o2mon_collected_time_front_sharp_airflow_change_limit | f32 | 10000 | same | **it** > [9388] | `0x0685C0` o2mon_collected_time |
+| `0x0C517C` | front_sharp_collect_permit_limit_high | f32 | 4.5 | same | ? > **it** | `0x06847E` front_sharp_collect_permit |
+| `0x0C5180` | front_sharp_sums_front_sharp_airflow_change_limit | f32 | 10000 | same | **it** > [9388] | `0x0685C0` front_sharp_sums |
 | `0x0C5184` | o2mon_lambda_fast_limit | f32 | 0.001 | same | **it** > ? | `0x068844` o2mon_lambda_fast |
 | `0x0C5188` | o2mon_lambda_fast_front_lambda_for_levels_smoothing_1 | f32 | 1 | same | [93A4] = limit(smooth([654C], [93A4], **it**), 0.75 to (1 + 1))<br>returns limit(smooth([654C], [93A4], **it**), 0.75 to (1 + 1)) | `0x068844` o2mon_lambda_fast |
 | `0x0C518C` | o2mon_lambda_fast_front_lambda_for_levels_smoothing_2 | f32 | 1 | same | smooth(?, [93A4], 1 or **it**) | `0x068844` o2mon_lambda_fast |
 | `0x0C5190` | o2mon_lambda_steps_front_lambda_for_levels_limit | f32 | 0.001 | same | word(limit((([93A4] + -1) / **it**), -32768 to 32767)) > 0<br>[9462] = word(limit((([93A4] + -1) / **it**), -32768 to 32767))<br>[9462] = (word(limit((([93A4] + -1) / **it**), -32768 to 32767)) + -1) | `0x0688A6` o2mon_lambda_steps |
 | `0x0C5194` | o2mon_lambda_second_front_lambda_for_swings_smoothing | f32 | 1 | same | [93D0] = limit(smooth([654C], [93D0], **it**), 0.75 to (1 + 1))<br>returns limit(smooth([654C], [93D0], **it**), 0.75 to (1 + 1)) | `0x068C62` o2mon_lambda_second |
 | `0x0C5198` | o2mon_side_and_extremes_front_lambda_for_swings_limit | f32 | 0.0001 | same | ([93D0] - [93C8]) > **it**<br>([93CC] - [93D0]) > **it** | `0x068CAC` o2mon_side_and_extremes |
-| `0x0C519C` | o2mon_target_moved_limit | f32 | 1 | same | **it** > \|? - ?\| | `0x068D92` o2mon_target_moved |
-| `0x0C51A0` | o2mon_side_time_compare_front_swing_ms_one_side_limit_high | f32 | 90000 | same | **it** or 4000 > ([93C0] + [93DC]) | `0x068F62` o2mon_side_time_compare |
-| `0x0C51A4` | o2mon_side_time_compare_front_swing_ms_one_side_limit_low | f32 | 4000 | same | 90000 or **it** > ([93C0] + [93DC])<br>**it** > ([947E] * 8 + 0) | `0x068F62` o2mon_side_time_compare |
+| `0x0C519C` | o2mon_lambda_crossed_target_limit | f32 | 1 | same | **it** > \|? - ?\| | `0x068D92` o2mon_lambda_crossed_target |
+| `0x0C51A0` | o2mon_side_time_compare_front_swing_ms_one_side_limit_high | f32 | 90000 | same | **it** or 4000 > ([93C0] + [93DC]) | `0x068F62` o2mon_rise_fall_time_compare |
+| `0x0C51A4` | o2mon_side_time_compare_front_swing_ms_one_side_limit_low | f32 | 4000 | same | 90000 or **it** > ([93C0] + [93DC])<br>**it** > ([947E] * 8 + 0) | `0x068F62` o2mon_rise_fall_time_compare |
 | `0x0C51A8` | front_o2_test_gate_outside_pressure_limit | f32 | 563 | same | **it** > [6898] | `0x0693EC` front_o2_test_gate |
 | `0x0C51AC` | front_o2_test_gate_coolant_limit | f32 | 70 | same | **it** > [6350] | `0x0693EC` front_o2_test_gate |
 | `0x0C51B0` | front_o2_test_conditions_speed_limit | f32 | 40 | same | **it** > [65FC]<br>(**it** - 10) > [65FC] | `0x069158` front_o2_test_conditions |
@@ -816,12 +816,12 @@
 | `0x0C51E4` | front_o2_test_gate_limit_9 | f32 | 0.9 | same | **it** > ? | `0x0693EC` front_o2_test_gate |
 | `0x0C51E8` | front_o2_test_gate_front_half_swing_middle_limit_high | f32 | 1.05 | same | [9414] > **it** | `0x0693EC` front_o2_test_gate |
 | `0x0C51EC` | front_o2_test_gate_front_half_swing_middle_limit_low | f32 | 0.95 | same | **it** > [9414] | `0x0693EC` front_o2_test_gate |
-| `0x0C51F0` | front_o2_test_averages_front_test_centre_lambda_ceiling | f32 | 1.1 | same | [93E4] = limit(smooth([76D4], [93E4], 1), 0.9 to **it**) | `0x069856` front_o2_test_averages |
-| `0x0C51F4` | front_o2_test_averages_front_test_centre_lambda_floor | f32 | 0.9 | same | [93E4] = limit(smooth([76D4], [93E4], 1), **it** to 1.1) | `0x069856` front_o2_test_averages |
-| `0x0C51F8` | front_o2_test_averages_front_test_centre_lambda_smoothing | f32 | 1 | same | [93E4] = limit(smooth([76D4], [93E4], **it**), 0.9 to 1.1) | `0x069856` front_o2_test_averages |
-| `0x0C51FC` | front_o2_test_averages_front_o2_signal_smooth_smoothing | f32 | 0.25 | same | [93E8] = smooth([77C8], [93E8], **it**) or smooth(?, [93E8], **it**) | `0x069856` front_o2_test_averages |
-| `0x0C5200` | front_o2_test_averages_front_test_middle_lambda_step_up | f32 | 0 | same | [93EC] = ([93E8] + **it**) | `0x069856` front_o2_test_averages |
-| `0x0C5204` | front_o2_test_averages_front_target_slow_mean_smoothing | f32 | 1 | same | [93F0] = smooth([77C8], [93F0], **it**) or smooth(?, [93F0], **it**)<br>returns smooth([77C8], [93F0], **it**) or smooth(?, [93F0], **it**) | `0x069856` front_o2_test_averages |
+| `0x0C51F0` | front_o2_swing_middle_prepare_front_test_centre_lambda_ceiling | f32 | 1.1 | same | [93E4] = limit(smooth([76D4], [93E4], 1), 0.9 to **it**) | `0x069856` front_o2_swing_middle_prepare |
+| `0x0C51F4` | front_o2_swing_middle_prepare_front_test_centre_lambda_floor | f32 | 0.9 | same | [93E4] = limit(smooth([76D4], [93E4], 1), **it** to 1.1) | `0x069856` front_o2_swing_middle_prepare |
+| `0x0C51F8` | front_o2_swing_middle_prepare_front_test_centre_lambda_smoothing | f32 | 1 | same | [93E4] = limit(smooth([76D4], [93E4], **it**), 0.9 to 1.1) | `0x069856` front_o2_swing_middle_prepare |
+| `0x0C51FC` | front_o2_swing_middle_prepare_front_o2_signal_smooth_smoothing | f32 | 0.25 | same | [93E8] = smooth([77C8], [93E8], **it**) or smooth(?, [93E8], **it**) | `0x069856` front_o2_swing_middle_prepare |
+| `0x0C5200` | front_o2_swing_middle_prepare_front_test_middle_lambda_step_up | f32 | 0 | same | [93EC] = ([93E8] + **it**) | `0x069856` front_o2_swing_middle_prepare |
+| `0x0C5204` | front_o2_swing_middle_prepare_front_target_slow_mean_smoothing | f32 | 1 | same | [93F0] = smooth([77C8], [93F0], **it**) or smooth(?, [93F0], **it**)<br>returns smooth([77C8], [93F0], **it**) or smooth(?, [93F0], **it**) | `0x069856` front_o2_swing_middle_prepare |
 | `0x0C5208` | o2test_afc_step_hold_limit_3 | f32 | 2 | same | \|? - ?\| > **it** | `0x0699AC` o2test_afc_step_hold |
 | `0x0C520C` | o2test_afc_step_hold_limit_4 | f32 | 2 | same | ? > **it** | `0x0699AC` o2test_afc_step_hold |
 | `0x0C5210` | o2test_afc_step_hold_front_test_centre_lambda_limit_low | f32 | 0 | same | [93E4] > **it** | `0x0699AC` o2test_afc_step_hold |
@@ -863,12 +863,12 @@
 | `0x0C52A4` | front_heater_line_count_front_heater_duty_smoothed_limit_high | f32 | 87.5 | same | **it** > [5C14] | `0x06B8B6` front_heater_line_count |
 | `0x0C52A8` | front_heater_line_count_front_heater_duty_smoothed_limit_low | f32 | 12.5 | same | **it** > [5C14] | `0x06B8B6` front_heater_line_count |
 | `0x0C52AC` | p0030_judge_front_o2_resistance_ohms_limit | f32 | 50 | same | [40C8] > **it**<br>[9542] = word(**it**) | `0x06B5CC` p0030_judge |
-| `0x0C52B0` | p0140_permit_a_p0140_rear_target_margin_high | f32 | 0.55 | same | (**it** + 0.05) > [A410]<br>**it** > [A3E4]<br>[A404] = word(**it**) | `0x080E92` p0140_permit_a<br>`0x081120` p0140_low_verdict |
+| `0x0C52B0` | p0140_permit_a_p0140_rear_target_margin_high | f32 | 0.55 | same | (**it** + 0.05) > [A410]<br>**it** > [A3E4]<br>[A404] = word(**it**) | `0x080E92` p0140_permit_a<br>`0x081120` p0140_highest_verdict |
 | `0x0C52B4` | p0140_permit_a_p0140_rear_target_margin_low | f32 | 0.05 | same | (0.55 + **it**) > [A410] | `0x080E92` p0140_permit_a |
 | `0x0C52B8` | p0140_permit_a_airflow_limit | f32 | 10 | same | **it** > [63C4] | `0x080E92` p0140_permit_a |
 | `0x0C52BC` | p0140_permit_a_coolant_limit | f32 | 70 | same | **it** > [6350] | `0x080E92` p0140_permit_a |
-| `0x0C52C0` | p0140_low_arm_cut_start_rpm_limit | f32 | 1600 | same | [A3D8] > **it** | `0x081038` p0140_low_arm |
-| `0x0C52C4` | p0140_high_verdict_p0140_lowest_volts_now_limit | f32 | 0.15 | same | [A3E8] > **it**<br>[A406] = word(**it**) | `0x081468` p0140_high_verdict |
+| `0x0C52C0` | p0140_low_arm_cut_start_rpm_limit | f32 | 1600 | same | [A3D8] > **it** | `0x081038` p0140_highest_arm |
+| `0x0C52C4` | p0140_high_verdict_p0140_lowest_volts_now_limit | f32 | 0.15 | same | [A3E8] > **it**<br>[A406] = word(**it**) | `0x081468` p0140_lowest_verdict |
 | `0x0C52C8` | p0140_service_verdict_p0140_lowest_volts_now_margin | f32 | 0.1 | same | ([A3E8] + **it**) > [A3E4]<br>[A40C] = word(**it**) | `0x081626` p0140_service_verdict |
 | `0x0C52CC` | p0140_service_verdict_limit | f32 | 0.55 | same | **it** > [A3E4]<br>[A408] = word(**it**) | `0x081626` p0140_service_verdict |
 | `0x0C52D0` | p0140_service_verdict_p0140_lowest_volts_now_limit | f32 | 0.15 | same | [A3E8] > **it**<br>[A40A] = word(**it**) | `0x081626` p0140_service_verdict |
@@ -1070,7 +1070,7 @@
 | `0x0C560C` | air_valve_window_judge_air_pressure_change_sum_limit | f32 | 5 | same | [95F0] > **it**<br>word(**it**) | `0x06DC40` air_valve_window_judge<br>`0x06DD20` air_valve_p1410_result |
 | `0x0C5610` | air_pump_test_allowed_battery_limit_3 | f32 | 7 | same | **it** > [4130] | `0x06DE44` air_pump_test_permission |
 | `0x0C5614` | air_pump_p2444_running_air_pump_line_pressure_margin | f32 | 50 | same | [6570] > ([95FC] + **it**) | `0x06DEB2` air_pump_p2444_running |
-| `0x0C5618` | air_pump_p2444_key_off_air_pump_line_pressure_limit | f32 | 850 | same | [6570] > **it** | `0x06E0D4` air_pump_p2444_key_off |
+| `0x0C5618` | air_pump_p2444_service_mode_air_pump_line_pressure_limit | f32 | 850 | same | [6570] > **it** | `0x06E0D4` air_pump_p2444_service_mode |
 | `0x0C5664` | p0441_passive_allowed_fn_out_limit | f32 | 0.2 | same | **it** > [7D68] | `0x0853FE` p0441_passive_allowed |
 | `0x0C5668` | p0441_passive_test_vapour_flow_gps_limit_low | f32 | 0 | same | [69F4] > **it** | `0x085500` p0441_passive_test |
 | `0x0C566C` | p0441_passive_test_vapour_valve_share_limit_low | f32 | 0 | same | [69F0] > **it** | `0x085500` p0441_passive_test |
@@ -1317,7 +1317,7 @@
 | `[6200]` | manifold_mean_change |
 | `[620C]` | manifold_pressure |
 | `[6228]` | throttle_pos_main_unit |
-| `[6242]` | throttle_counts_main |
+| `[6242]` | throttle_plate_counts |
 | `[6244]` | throttle_counts_magnified |
 | `[62DC]` | throttle_plate_angle |
 | `[62F0]` | throttle_opening_change |
@@ -1351,7 +1351,7 @@
 | `[67EA]` | seconds_since_start_1024ms |
 | `[67EC]` | passes_since_cranking |
 | `[67EE]` | seconds_since_start |
-| `[67F0]` | start_stumble_passes |
+| `[67F0]` | start_stumble_score |
 | `[682C]` | coldest_temp_since_start_cell |
 | `[6898]` | atm_pressure_current |
 | `[69EC]` | key_on_passes_task9 |
@@ -1387,8 +1387,8 @@
 | `[9314]` | ctl7904_window_low |
 | `[9318]` | ctl7904_window_high |
 | `[9320]` | front_stuck_passes |
-| `[9321]` |  |
-| `[9322]` |  |
+| `[9321]` | front_stuck_low_passes |
+| `[9322]` | front_stuck_high_passes |
 | `[9324]` | front_signal_max |
 | `[9328]` | front_signal_min |
 | `[9334]` | front_stuck_low_limit_scan |
@@ -1407,7 +1407,7 @@
 | `[9368]` | front_lambda_plain |
 | `[936C]` | front_mean_lowest |
 | `[9374]` | front_mean_highest |
-| `[9384]` |  |
+| `[9384]` | front_sharp_swing_mean |
 | `[9388]` | front_sharp_airflow_change_sum |
 | `[938C]` | front_lambda_smoothed_half |
 | `[93A4]` | front_lambda_for_levels |
@@ -1424,37 +1424,37 @@
 | `[93E4]` | front_test_centre_lambda |
 | `[93E8]` | front_o2_signal_smooth |
 | `[93EC]` | front_test_middle_lambda |
-| `[93F0]` | front_target_slow_mean |
+| `[93F0]` | front_target_before_test |
 | `[93F4]` | swing_a_lowest_now |
 | `[93F8]` | swing_a_highest_now |
 | `[93FC]` | swing_a_highest_before |
 | `[9400]` | swing_b_lowest_now |
 | `[9404]` | swing_b_lowest_before |
 | `[9408]` | swing_b_highest_now |
-| `[940C]` |  |
-| `[9410]` |  |
+| `[940C]` | o2test_middle_and_turn_mark_value_2 |
+| `[9410]` | o2test_middle_and_turn_mark_value_3 |
 | `[9414]` | front_half_swing_middle |
 | `[9418]` | o2test_swing_centre_shift |
-| `[9424]` |  |
-| `[9428]` |  |
-| `[9434]` |  |
-| `[9444]` |  |
-| `[9448]` |  |
-| `[9454]` |  |
-| `[945C]` |  |
+| `[9424]` | o2test_mean_flow_rpm_a_value_3 |
+| `[9428]` | o2test_mean_flow_rpm_a_value_4 |
+| `[9434]` | o2test_mean_flow_rpm_a_value_7 |
+| `[9444]` | o2test_mean_flow_rpm_b_value_3 |
+| `[9448]` | o2test_mean_flow_rpm_b_value_4 |
+| `[9454]` | o2test_mean_flow_rpm_b_value_7 |
+| `[945C]` | o2mon_lambda_copies_passes |
 | `[945E]` | front_sharp_calls |
 | `[9460]` | front_sharp_calls_used |
 | `[9462]` | front_level |
-| `[946A]` |  |
+| `[946A]` | o2mon_turn_dwell_passes |
 | `[946E]` | front_rich_turns |
 | `[9470]` | front_lean_turns |
-| `[947E]` |  |
+| `[947E]` | o2mon_side_timers_value_2 |
 | `[9486]` | swing_wait_after_step |
 | `[9498]` | front_o2_delay_a |
 | `[94A0]` | front_o2_delay_b |
 | `[94A2]` | front_mean_passes_restart |
 | `[94A3]` | front_mean_passes_all |
-| `[94A4]` |  |
+| `[94A4]` | front_o2_test_square_wave_passes_2 |
 | `[94A5]` | front_swing_waves |
 | `[94A6]` | front_delay_a_swings |
 | `[94A7]` | front_delay_b_swings |
@@ -1473,19 +1473,19 @@
 | `[94E4]` | movement_sample_divider |
 | `[94E5]` | sharpness_sample_divider |
 | `[94E6]` | load_change_divider |
-| `[951C]` |  |
-| `[951E]` |  |
-| `[9520]` |  |
-| `[952A]` |  |
+| `[951C]` | front_o2_data_conditions_value_2 |
+| `[951E]` | front_o2_data_conditions_passes |
+| `[9520]` | front_o2_data_conditions_passes_2 |
+| `[952A]` | front_o2_test_gate_value |
 | `[952C]` | front_test_closed_loop_passes |
-| `[952E]` |  |
-| `[9530]` |  |
-| `[9532]` |  |
+| `[952E]` | front_o2_test_gate_value_2 |
+| `[9530]` | front_o2_test_gate_passes |
+| `[9532]` | front_o2_test_gate_passes_2 |
 | `[9542]` | front_heater_limit_scan |
 | `[9544]` | passes_without_fuel_cut_p0030 |
-| `[9545]` |  |
-| `[9546]` |  |
-| `[9547]` |  |
+| `[9545]` | p0030_conditions_passes |
+| `[9546]` | p0030_judge_passes |
+| `[9547]` | p0030_judge_passes_2 |
 | `[9548]` | p0031_wrong_passes |
 | `[954A]` | p0032_wrong_passes |
 | `[9550]` | maf_high_passes |
@@ -1497,12 +1497,12 @@
 | `[9562]` | maf_high_passes_service |
 | `[9564]` | front_heater_duty_p0134 |
 | `[9568]` | front_pin_40D0_copy |
-| `[956C]` |  |
-| `[956E]` |  |
-| `[9570]` |  |
-| `[9572]` |  |
-| `[9574]` |  |
-| `[9576]` |  |
+| `[956C]` | front_sensor_pin_check_passes |
+| `[956E]` | front_sensor_pin_check_passes_2 |
+| `[9570]` | front_sensor_pin_check_passes_3 |
+| `[9572]` | front_sensor_pin_check_passes_4 |
+| `[9574]` | P0134_front_o2_cold_passes |
+| `[9576]` | P0134_front_o2_cold_passes_2 |
 | `[9578]` | front_pin_1_raw |
 | `[957A]` | front_pin_2_raw |
 | `[957C]` | pedal_2_opening_over_rest |
@@ -1552,26 +1552,26 @@
 | `[9646]` | p04ad_bad_passes |
 | `[9648]` | p0458_low_passes |
 | `[964A]` | p0459_high_passes |
-| `[9650]` |  |
+| `[9650]` | cam_rest_rpm_max |
 | `[9654]` | cam_rest_rpm_min |
-| `[9658]` |  |
-| `[965C]` |  |
-| `[9660]` |  |
+| `[9658]` | cam_rest_angle_corrected_value |
+| `[965C]` | cam_rest_angle_corrected_value_2 |
+| `[9660]` | cam_rest_angle_max_1 |
 | `[9664]` | cam_rest_angle_min_1 |
-| `[9670]` |  |
+| `[9670]` | cam_rest_angle_max_2 |
 | `[9674]` | cam_rest_angle_min_2 |
-| `[9678]` |  |
+| `[9678]` | cam_rest_angle_learn_passes |
 | `[9688]` | power_steering_same_passes |
-| `[968A]` | neutral_same_passes_968A |
-| `[968C]` |  |
-| `[968E]` |  |
-| `[9690]` |  |
-| `[9692]` |  |
-| `[9694]` |  |
+| `[968A]` | neutral_same_passes |
+| `[968C]` | cam_rest_mon_cam_still_passes |
+| `[968E]` | cam_rest_mon_cam_still_passes_2 |
+| `[9690]` | cam_rest_mon_vs_learned_passes |
+| `[9692]` | cam_rest_mon_window_passes |
+| `[9694]` | cam_rest_mon_window_passes_2 |
 | `[96A1]` | p0335_no_pulse_passes |
 | `[96A6]` | p0336_wrong_turns |
 | `[96AC]` | air_valve_1_low_passes |
-| `[96AD]` |  |
+| `[96AD]` | air_valve_line_high_judge_passes |
 | `[96B8]` | p1449_bad_passes |
 | `[96BC]` | tank_pressure_last |
 | `[96E8]` | tank_pressure_since_jump |
@@ -1601,8 +1601,8 @@
 | `[97CA]` | mixture_valve_pause_passes |
 | `[97DC]` | lean_passes |
 | `[97DD]` | rich_passes |
-| `[97DE]` |  |
-| `[97DF]` |  |
+| `[97DE]` | lean_count_p0171_passes |
+| `[97DF]` | rich_code_passes |
 | `[97E0]` | lean_back_passes |
 | `[97E1]` | lean_back_passes_same |
 | `[97E2]` | rich_back_passes |
@@ -1616,8 +1616,8 @@
 | `[9824]` | catalyst_number_raw |
 | `[9828]` | catalyst_number |
 | `[9834]` | catalyst_mean_airflow |
-| `[9838]` |  |
-| `[9844]` |  |
+| `[9838]` | catalyst_airflow_change |
+| `[9844]` | catalyst_rear_fall_time_value |
 | `[9846]` | catalyst_rear_fall_passes |
 | `[9850]` | p0420_limit |
 | `[9888]` | catalyst_front_swing_min |
@@ -1631,15 +1631,15 @@
 | `[98C8]` | afc_for_catalyst |
 | `[98D0]` | rear_volts_639c_for_catalyst |
 | `[98D4]` | rear_volts_unfiltered_for_catalyst |
-| `[98D8]` |  |
-| `[98DA]` |  |
+| `[98D8]` | catalyst_test_measuring_flag_passes |
+| `[98DA]` | catalyst_test_measuring_flag_passes_2 |
 | `[98DC]` | catalyst_measuring_run_passes |
-| `[98DE]` |  |
-| `[98E2]` |  |
-| `[98E3]` |  |
-| `[98E4]` |  |
+| `[98DE]` | catalyst_cut_wait_passes |
+| `[98E2]` | catalyst_front_swing_sum_passes |
+| `[98E3]` | catalyst_rear_swing_sum_passes |
+| `[98E4]` | catalyst_test_measuring_flag_passes_3 |
 | `[98E5]` | catalyst_lambda_on_target_passes |
-| `[98E6]` | catalyst_start_mark_98E6 |
+| `[98E6]` | catalyst_start_mark |
 | `[9908]` | misfire_sig_D_in_use |
 | `[9944]` | misfire_speed_drop_2_to_3_back |
 | `[9948]` | misfire_speed_drop_4_to_5_back |
@@ -1660,7 +1660,7 @@
 | `[9FA0]` | misfire_windows_since_start |
 | `[9FA2]` | misfire_start_delay |
 | `[9FA8]` | misfire_mon_event_count_400 |
-| `[9FAC]` | misfire_learn_wait_left |
+| `[9FAC]` | misfire_learn_round_left |
 | `[9FB6]` | misfire200_similar_bad |
 | `[9FBA]` | misfire1000_similar_bad |
 | `[9FC7]` | misfire_delay_firings |
@@ -1737,18 +1737,18 @@
 | `[A399]` | neutral_trips_stuck_off_second |
 | `[A3B4]` | p0137_passes_since_cut_began |
 | `[A3B8]` | rear_o2_trim_limit |
-| `[A3BC]` |  |
-| `[A3BE]` |  |
-| `[A3C0]` |  |
+| `[A3BC]` | rear_o2_test_permit_passes |
+| `[A3BE]` | rear_o2_test_permit_passes_2 |
+| `[A3C0]` | p0138_report_passes |
 | `[A3C2]` | p0137_heater_on_passes |
-| `[A3C4]` |  |
-| `[A3C6]` |  |
-| `[A3C8]` |  |
-| `[A3CE]` |  |
+| `[A3C4]` | p0137_verdict_passes |
+| `[A3C6]` | p0137_verdict_passes_2 |
+| `[A3C8]` | p0137_verdict_passes_3 |
+| `[A3CE]` | p0137_zone_bit4_passes |
 | `[A3D8]` | cut_start_rpm |
 | `[A3DC]` | cut_start_temp_estimate |
 | `[A3E0]` | cut_lean_passes |
-| `[A3E4]` |  |
+| `[A3E4]` | p0140_highest_volts_now |
 | `[A3E8]` | p0140_lowest_volts_now |
 | `[A3EC]` | p0140_high_half_passes |
 | `[A3EE]` | p0140_low_half_passes |
@@ -1761,8 +1761,8 @@
 | `[A40C]` | p0140_service_swing_wanted_mv |
 | `[A410]` | p0140_rear_target |
 | `[A428]` | p0141_passes |
-| `[A42C]` |  |
-| `[A42E]` |  |
+| `[A42C]` | rear_heater_line_passes |
+| `[A42E]` | rear_heater_line_passes_2 |
 | `[A434]` | rear_heater_duty_for_line_test |
 | `[A43E]` | output_chip_silent_passes |
 | `[A440]` | output_chip_bad_answer_passes |
@@ -1779,11 +1779,11 @@
 | `[A470]` | exhaust_temp_heater_aim |
 | `[A474]` | exhaust_temp_sensor_part |
 | `[A478]` | exhaust_temp_speed_lagged |
-| `[A484]` | exhaust_temp_estimate |
+| `[A484]` | exhaust_temp_estimate_rear_sensor_test |
 | `[A48A]` | rear_fall_passes |
 | `[A48C]` | rear_heater_warm_passes |
 | `[A48E]` | rear_heater_on_passes |
-| `[A490]` |  |
+| `[A490]` | rear_heater_warm_timer_passes |
 | `[A492]` | exhaust_temp_cut_passes |
 | `[A494]` | rear_fall_done |
 | `[A4A0]` | rear_fall_limit_ms |
@@ -1792,28 +1792,28 @@
 | `[A4B8]` | rear_fall_passes_after_cut |
 | `[A4B9]` | rear_fall_passes_still_high |
 | `[A4C2]` | exhaust_temp_warming_passes |
-| `[A4C4]` |  |
+| `[A4C4]` | rear_rise_step_now |
 | `[A4C8]` | rear_rise_largest_step |
 | `[A4CC]` | rear_rise_smallest_step |
 | `[A4D2]` | rear_rise_passes |
 | `[A4D4]` | rear_rise_done |
 | `[A4DE]` | rear_rise_limit_ms |
 | `[A4E0]` | rear_rise_volts |
-| `[A4E8]` |  |
+| `[A4E8]` | rear_rise_step_last |
 | `[A4EC]` | rear_rise_heater_warm_passes |
 | `[A4EE]` | rear_rise_heater_on_passes |
-| `[A4F2]` |  |
+| `[A4F2]` | rear_rise_steady_passes |
 | `[A4F4]` | rear_rise_passes_still_low |
 | `[A4F6]` | rear_rise_passes_waiting |
 | `[A4F8]` | rear_rise_passes_after_cut |
 | `[A504]` | rear_cut_lowest_volts |
 | `[A508]` | rear_cut_pass_count |
-| `[A50A]` |  |
+| `[A50A]` | rear_stuck_rich_passes |
 | `[A514]` | rear_cut_limit_ms |
 | `[A516]` | rear_cut_plain_fuel_passes |
 | `[A51B]` | rear_cut_tier |
 | `[A51C]` | rear_cut_volts |
-| `[A524]` |  |
+| `[A524]` | rear_stuck_lean_verdict_passes |
 | `[A52A]` | rear_lean_limit_passes |
 | `[A530]` | rear_lean_test_volts |
 | `[A538]` | p1400_service_good_passes |
@@ -1944,8 +1944,8 @@
 | `[A879]` | p0112_passes |
 | `[A87C]` | wgmon_low_count |
 | `[A87E]` | wgmon_high_count |
-| `[A895]` |  |
-| `[A896]` |  |
+| `[A895]` | tumble_sensor_high_code_passes |
+| `[A896]` | tumble_sensor_low_code_passes |
 | `[A8A0]` | p0128_model_heat_in |
 | `[A8A4]` | p0128_model_heat_slow |
 | `[A8A8]` | modelled_coolant_raw |
@@ -1984,9 +1984,9 @@
 | `[ABCC]` | p0116_coolant_mean |
 | `[ABDC]` | p0116_bad_passes |
 | `[ABDE]` | p0116_good_passes |
-| `[ABE4]` |  |
+| `[ABE4]` | cam_missing_running_count_value |
 | `[ABF4]` | cam_missing_count |
-| `[ABF5]` |  |
+| `[ABF5]` | cam_missing_cranking_passes |
 | `[AC00]` | cam_follow_window_passes |
 | `[AC08]` | cam_1_target_change |
 | `[AC0C]` | cam_track_ch0_target_sum |

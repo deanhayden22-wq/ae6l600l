@@ -18,7 +18,7 @@ SHORT ANSWER: neither is the sensor.  Both are fuel.  [76D8] is the middle round
 OBSERVED
 ====================================================================================================================
   0x032204 while [94B1] = 1 and [94B9] is not 1:
-    [76D8] = [93E4] (always 1.0) + [9418] (shift of the middle), taken over when the phase [94B3] changes
+    [76D8] = [93E4] (last AFC before the test, item 1612) + [9418] (shift of the middle), taken over when the phase [94B3] changes
     [76DC] = [76D8] + 0.03 in phase 0, [76D8] - 0.03 in phase 1     (table 0x0ABEE4, 0.03 in every cell)
     logged AFC [76D4] = [76DC], kept inside the AFC limits
   Otherwise [76DC] = 1.0.
