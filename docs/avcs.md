@@ -179,6 +179,8 @@ Sessions queued, not yet built:
   is what would.
 - **What it misses in the tune (item 1603):** a cam stuck at rest is found within minutes, but one that hangs 3 degrees or more off rest is not. The cruise targets (17 to 20) clear the 16.9 by little.
   An edit that takes 2 to 3 degrees of cam out at load 0.3 to 0.8 and 1900 to 3400 rpm leaves little but boost to find it. Compare the logged cam angle with the map in steady driving instead.
+- **A slow cam sets no code (item 1730):** not even at 0.5 degrees per second. The 1.5 s drop-out comes first, from about 2 degrees per second down. This car's cam rises at 48 to 84 degrees per second
+  at least once in every log; under about 20 in a whole drive means it is slow.
 - It is held off while a cam-sensor code (P0340, P0345, P0341, P0346) or a solenoid-circuit code (P2088, P2089,
   P2092, P2093) is stored: that is all the "enable list" `0x0582D2(75)` is (item 207,
   `monitor_inhibit_list_trace.txt`). Its other condition, byte `0xFFFFAE09`, is no more than: key on, not in scan-tool test mode, more than 2 s after

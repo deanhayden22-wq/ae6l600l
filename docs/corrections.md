@@ -20212,7 +20212,7 @@ Trace: `disassembly/analysis/stop_press_flags_trace.txt`. Checks: `scripts/trace
 * **Rising signal:** last false flag at firing 46; 24 of 28 early steps in the logs come later. The doubt left in item 1212 is gone.
 * **Best single number:** `0x0D2D74` (how fast the level follows) 0.02 to 0.15: a fifth of the false flags, steady running flags at 2.5 times normal instead of 2.7.
 * **Worse:** thresholds x 1.25 (3.5 times normal, most flags stay), `0x0D2D6C` x 4 (half the flags, 3.0 times).
-* **Not measured:** whether lasting knock would then be taken for normal. No edit advised: the steps cost little (item 1217) and may be real.
+* **Lasting knock** is taken for normal within a second even as shipped: item 1735. No edit advised: the steps cost little (item 1217) and may be real.
 
 ---
 
@@ -21718,7 +21718,7 @@ Not settled: functions over 200 instructions were not read.
   20.19g changed eleven cells, none across the limit.
 * **Without the code:** compare the logged cam angle with the map in steady driving. In the logs of 20.19e the gap is within about 2 degrees. A standing gap of more than that is the sign.
 
-Not established: a cam that moves but slowly; the change in load that a stuck cam itself makes.
+A cam that moves but slowly: item 1730. Not established: the change in load that a stuck cam itself makes.
 
 ---
 
@@ -22132,3 +22132,56 @@ Trace: `disassembly/analysis/tests_that_act_trace.txt`. Script: `scripts/trace/t
 * **Rear oxygen sensor test:** richer aim for up to 140 s after a long lift (items 932, 1732).
 * **How complete:** 169 cells are stored by test code and read by control code. The rest are faults, kept results, scan-tool and parked tests, or tests that never start in this tune.
 * **For a log review:** timing, boost, throttle and cams are never moved by a self test while driving. A change there has another cause.
+## 1730. A slow cam sets no code, not even at a hundredth of its normal speed; the 1.5 s drop-out comes first, and the logged angle shows it best — **ANSWERS plan row 1724; CLOSES the open point of item 1603; 2027-01-02; SINGLE READER; EMULATION WITH A CAM MODEL, AND CAR LOGS**
+
+Trace: `disassembly/analysis/slow_cam_trace.txt`. Script: `scripts/trace/slow_cam.py` (5 checks, ALL PASS).
+
+| Cam speed, degrees per second | Drop-out of item 140 | P0011 / P0021 in 42 h of this car's drives |
+|---|---|---|
+| 48 to 84 (this car) | none | none |
+| 5 to 10 | none | none |
+| 1 to 2 | on long pulls on boost, from 11.5 s on | none |
+| 0.5 | also at light cruise | none |
+| 0.15 | in nearly every drive | only if it still goes back fast: 32 of 33 long drives |
+
+* **Why:** the code wants 16.93° of gap on average over 20 s with a steady target. A slow cam catches up before that.
+* **How to see it:** the fastest rise of the logged cam angle. This car reaches 48° per second or more in every one of 46 logs. Under about 20 in a whole drive means a slow cam (inferred).
+* **This car's cam is healthy** in all logs of 20.19c, e and f.
+
+* **The cam that is not logged:** its drop-out takes the logged one to 0 as well (item 1723), so it shows from about 2° per second down. Between that and normal speed it stays unseen.
+
+Not established: a cam that is slow only with cold or hot oil.
+
+---
+
+## 1735. Knock at every firing is flagged for less than a second, then the ECU takes it for normal; knock now and then stays flagged — **ANSWERS plan row 1820; CLOSES the open point of item 1218; 2027-01-02; SINGLE READER; EMULATION WITH A MADE-UP SIGNAL**
+
+Trace: `disassembly/analysis/lasting_knock_trace.txt`. Script: `scripts/trace/lasting_knock.py` (3 checks, ALL PASS).
+
+| Who knocks | Flags | Last flag after |
+|---|---|---|
+| all cylinders, every firing, 4 to 20 times normal | 7 to 23 | 0.1 to 0.3 s |
+| one cylinder, each of its firings, 4 times normal | 1 to 2 | 0.1 s |
+| one cylinder, each of its firings, 8 to 20 times | 5 to 11 | 0.2 to 0.7 s |
+| one firing in four or in two, 8 times and more | most of them | never stops |
+
+* **Why:** the level follows the signal, and a knock must be about three times as loud as the level.
+* **Mostly harmless:** loud lasting knock takes out 7 to 12° within 0.3 s, and that normally ends it.
+* **The weak spot:** weak, steady knock in one cylinder gives one or two FBKC steps. Then timing comes back while it knocks on (inferred).
+* **So** a quiet FBKC does not prove a quiet cylinder. The next log shows it: `logcfg.txt` already holds KnkSig, KnkThr and KnkCyl. A cylinder whose KnkThr stands 15 counts or more above its usual value at that rpm is loud all the time.
+
+Needs a log: how loud real knock is on this engine, and whether one cylinder's level stands higher than the others. No edit advised.
+
+---
+
+## 1755. When the crank position is lost, one coil can stay on for a whole engine cycle, 100 ms at most; no injector stays open — **ANSWERS plan row 1821; ADDS to items 233, 336 and 1725; 2027-01-02; SINGLE READER; EMULATION WITH MODELLED TIMERS**
+
+Trace: `disassembly/analysis/position_lost_outputs_trace.txt`. Script: `scripts/trace/position_lost_outputs.py` (5 checks, ALL PASS).
+
+* **Coil:** it gets its off time only in the last 30° step before the spark (`0x008856`). If the steps stop just before, it stays on: 25 to 28 ms at 6000 rpm, 45 to 52 at 3000, 100 ms at 900. Normal is 4.6. The limit is 25000 x 4 us at `0x008730`.
+* **Spark at 900 rpm:** it then falls at a place nobody chose. Two or three other sparks can be missing.
+* **Injectors:** waiting pulses are cancelled, an open one ends normally. One or two pulses are missing, double or late. All is normal again within two turns.
+* **Stall:** the same can happen when the crank stops with a coil just switched on.
+* **Rare:** only 4 of the 30 teeth can do it (item 1725). A bang with byte `0xFFFF4192` under 255 afterwards points to the crank sensor or its wire (inferred).
+
+Not covered: how the coil itself stands 100 ms. No tune number is involved.
