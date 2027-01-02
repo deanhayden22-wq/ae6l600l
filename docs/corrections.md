@@ -16544,3 +16544,15 @@ Trace: `disassembly/analysis/sensor_faults_newest_19g_trace.txt`. Checks: `scrip
 * **Plate or pedal sensor:** injectors off at these rpm, plate at 7 % or about 17 %. **Pressure sensor:** spring boost only. **Knock sensor:** 10.3° less timing.
 * **Airflow sensor:** boost stays on while load is worked out from pressure. Item 646 stands: no boost with an airflow code.
 * **Not covered:** a sensor that reads a little wrong, and the 5 % more air the engine takes in at half pedal (item 998).
+
+---
+
+## 1122. The cam, added-timing and mid-pedal findings hold in direction, but the cam proof is weaker than item 981 says: 7 of 60 gear changes against 4 of 97 — **CAR LOGS; SECOND COUNT; NARROWS item 981; ANSWERS plan row 921; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/second_way_three_findings_trace.txt`. Checks: `scripts/trace/second_way_three_findings.py`.
+
+* **Cam cells of 20.18a:** 7 of 60 gear changes knocked with 20.18, 4 of 97 with 20.18a. By the count alone chance gives that in 7 %, not 0.03 %.
+* **The size is clearer:** 20.18 had runs of 3 to 6 steps (4 to 8°) in five of seven, 20.18a only single steps (chance 0.7 %). Less cam ended the long knocks, not every single step.
+* **Added timing of 20.19g:** 2.3 minutes in the changed cells, no knock, but only 9 s at the new timing. The test drive is still needed.
+* **Mid pedal of 20.19g:** 94 knock events an hour against 15 elsewhere under load. Look there first after the flash, as item 987 says.
+* **The run-length and 1.5 s figures** were added after the first count.
