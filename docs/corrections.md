@@ -15869,7 +15869,7 @@ Trace: `disassembly/analysis/unread_functions_trace.txt`. Script: `scripts/trace
 
 ---
 
-## 683. A hot restart asks for 9.4 to 10.5 in the first 5 s, in stock as in the tune, and uses the same tables as a cold start — **ANSWERS plan row 489; CONFIRMS item 477 with whole-program starts and 12 logged ones; 2027-01-01; SINGLE READER; EMULATION AND LOGS**
+## 683. A hot restart asks for 9.4 to 10.5 in the first 5 s, in stock as in the tune, and uses the same tables as a cold start — **ANSWERS plan row 489; CONFIRMS item 477 with whole-program starts and 11 logged ones; 2027-01-01; SINGLE READER; EMULATION AND LOGS**
 
 Trace: `disassembly/analysis/hot_restart_trace.txt`. Scripts: `scripts/trace/emu_hot_restart.py`, `emu_hot_restart_fuel.py`.
 
@@ -15877,7 +15877,7 @@ Trace: `disassembly/analysis/hot_restart_trace.txt`. Scripts: `scripts/trace/emu
 |---|---|---|---|---|
 | 75 °C, stock and 20.19e | 12.3 | 13.1 | 13.6 | 14.2 |
 | 90 °C, 20.19e (stock within 0.1) | 9.4 | 10.4 | 10.9 | 12.3 |
-| logs, 84 to 96 °C | 9.7 to 10.5 | 10.2 to 10.6 | 11.0 to 11.2 | 12.2 to 12.3 |
+| logs, 84 to 96 °C | 9.7 to 10.5 | 10.2 to 10.7 | 11.0 to 11.2 (one 12.2) | 12.2 to 12.3 |
 
 * **The smell of fuel after a fuel stop** is asked for by the program, from about 80 °C coolant. It is not the injectors or the airflow curve.
 * **To change it:** the number `0x0CC244` (0.30) or the coolant border `0x0CC234` (79 °C). Neither is in ECUFlash. Not proposed.

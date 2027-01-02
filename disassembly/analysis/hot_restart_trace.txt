@@ -109,7 +109,7 @@ OBSERVED
 ====================================================================================================================
 READING IT
 ====================================================================================================================
-- OBSERVED, program at 90 C: 9.4, 10.4, 10.9 and 12.3 at 2, 5, 10 and 20 s. Logs, 12 starts at 183 to 205 F: 9.7 to 10.5 at 2 s, 10.5 to 10.9 at 8 s, 12.2 to 12.3 at 20 s.
+- OBSERVED, program at 90 C: 9.4, 10.4, 10.9 and 12.3 at 2, 5, 10 and 20 s. Logs, 11 starts at 183 to 205 F: 9.7 to 10.5 at 2 s, 10.8 to 11.0 at 8 s, 12.2 to 12.3 at 20 s.
 - OBSERVED, logs at 156 to 169 F: 12.7 to 13.3 at 2 s. So the jump is on the car too.
 - OBSERVED: the term is [7A14] = 0.300, on from 80 C and 0 at 75 C, equal in stock and 20.19e.
 - OBSERVED: intake air at 60 C instead of 25 C changes one more table ("Timing Compensation A (IAT) Activation") and nothing in the start itself.
