@@ -16679,3 +16679,20 @@ Trace: `disassembly/analysis/bench_cells_no_table_trace.txt`. Emulation: `script
 - **Runs:** no routine wrote any of them on random states.
 - **So:** they stay 0 after a reset and the switches stay off, as far as the ROM shows. A tool that writes RAM directly is not covered.
 - **Lever:** none.
+
+---
+
+## 1600. Editing one half of an on/off pair of limits: once the two cross, one number does nothing and the gap is gone; no flag flutters by itself (row 1600)
+
+Trace: `disassembly/analysis/limit_pairs_trace.txt`. Emulation: `scripts/trace/emu_limit_pairs.py` (5 checks, all PASS).
+
+**126 pairs of neighbouring limits work as an on/off pair.** Each was run in the emulator as it is, with the lower number raised over the upper one, and with the upper one lowered under the lower one.
+
+- **Crossed:** the flag switches at one value both ways. It does not flutter with the reading held still, but a reading that wobbles at that value switches it on and off.
+- **Which number then counts:** the one the code tests first. The upper in 61 pairs, the lower in 45.
+  - Upper: rev limit cut (`0x0CC500`, `0x0CC510`, so a resume above the cut does nothing), "Boost Control Disable (IAM)", "CL Delay Maximum" load and speed.
+  - Lower: "TD Activation Thresholds" both, "Feedback Correction Minimum Load" and its upper rpm, the upper rpm and load ends of the Rough and Fine Correction ranges, the lower rpm end of Fine Correction (`0x0D2F6C`).
+- **Moved apart:** the gap grows. A cut of 7200 with the resume left at 6680 rpm holds fuel off for 520 rpm.
+- **20 more pairs** have a third limit on the cell or a timer behind the flag; there a flag can stick. They are listed in the trace.
+- **Not run one by one:** pairs that go through the helper `0x0BE800` as limit and gap (the lower rpm end of Feedback Correction, the lower ends of Rough Correction, the lower load end of Fine Correction). For the helper itself the upper number decides.
+- **Lever:** none. Rule for an edit: move both numbers by the same amount.

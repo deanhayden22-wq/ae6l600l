@@ -1,0 +1,291 @@
+====================================================================================================================
+Item 1600 (plan row 1600). What happens when only one half of an on/off pair of limits is edited?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 82 row 1600, corrections item 1600)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Method         : every pair found in the bytes, its routine run pass after pass with the reading below, between and above;
+                 scripts/trace/emu_limit_pairs.py (all PASS).
+Builds on      : items 424 to 429, 865 to 871, 108
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+126 pairs of neighbouring limits work as an on/off pair: a flag goes on at one number, off at the other, and keeps its state between them.
+If only one of the two is edited and they cross:
+  - NO FLUTTER BY ITSELF. With the reading held still, no flag changed from pass to pass in any of the 126.
+  - THE GAP IS GONE in the 106 simple pairs. The flag switches at one value both ways, so a reading that wobbles there switches it on and off.
+  - WHICH NUMBER THEN COUNTS depends on which one the code tests first: the upper in 61 pairs, the lower in 45. The other number does nothing any more.
+  - NO SIMPLE PAIR STICKS: the flag still goes on and off.
+  - 20 more have a third limit on the same cell, or a timer behind the flag. There a flag can stick. Read the routine before an edit.
+If only one is edited and they move apart, the gap grows: with the cut at 7200 and the resume left at 6680 rpm, fuel stays off for 520 rpm.
+WHY: both forms in the ROM test the two limits one after the other, without asking the flag first. 0x0456E0 tests the lower one first (0456E4), the rev limiter 0x03B6B2 the
+upper one (03B6C0, 03B6DA), the shared helper 0x0BE800 the upper one (0BE800).
+LIMITS: neighbouring numbers compared with one RAM cell are covered, plus the two rev limit stages, which sit behind the launch patch. Pairs that are not neighbours, pairs
+with a table on one side and the helper's own pairs (13 or so, limit minus gap) were not run one by one; for the helper the rule is checked on the helper itself.
+
+====================================================================================================================
+OBSERVED: what scripts/trace/emu_limit_pairs.py printed
+====================================================================================================================
+    
+    61 pairs: THE UPPER NUMBER DECIDES once they cross: the flag then switches there both ways
+      0x0C0258 65 / 0x0C025C 75  accel_pedal [64D8]  ac_off_time 0x01229E -> pedal_far_down_ac_last_pass [5C08], pedal_far_down_ac [5C05]
+      0x0C0280 30 / 0x0C0284 10  vehicle_speed_kmh [65FC]  ac_low_vacuum_flag 0x0126A4 -> ac_vacuum_flag [5BE9]
+      0x0C0370 45 / 0x0C0374 50  front_sensor_ohms_now [40C0]  front_o2_heater_duty 0x012B16 -> front_heater_second_step [5C4A], front_o2_heater_duty_flag_2 [5C6C]
+      0x0C0374 50 / 0x0C0378 44  front_sensor_ohms_now [40C0]  front_o2_heater_duty 0x012B16 -> front_heater_second_step [5C4A], front_o2_heater_duty_flag_2 [5C6C], front_o2_heater_duty_value_4 [5C6E]
+      0x0C0378 44 / 0x0C037C 49  front_sensor_ohms_now [40C0]  front_o2_heater_duty 0x012B16 -> front_o2_heater_duty_flag_3 [5C6D], front_o2_heater_duty_value_4 [5C6E]
+      0x0C0BFC 0.5 / 0x0C0C00 0.65  iam [3234]  boost_disable_iam_latch 0x0139B0 -> boost_disable_iam [5D07]  ("Boost Control Disable (IAM)")
+      0x0C307E 538 / 0x0C3080 542  throttle_counts_main [6242]  throttle_reading_ranges 0x01D9F0 -> throttle_over_magnified_bottom [624E]
+      0x0C33C4 8.5 / 0x0C33C8 9  battery_voltage [4130]  valve_current_battery_flag 0x0207D4 -> valve_current_battery_ok [6456]
+      0x0C33C4 8.5 / 0x0C33C8 9  battery_voltage [4130]  cam_valve_current_measure 0x0207FA -> valve_current_battery_ok [6456]
+      0x0C0258 65 / 0x0C025C 75  accel_pedal [64D8]  pedal_over_75_check 0x02198C -> pedal_over_75 [6538]
+      0x0C3458 0.56 / 0x0C345C 0.568  pedal_travel_after_zero [64A0]  pedal_resting_check 0x0219C8 -> pedal_resting [64F7]
+      0x0C31B0 1.1 / 0x0C31B4 1.18  front_o2_lambda_lag [6540]  front_lean_episode_check 0x021C68 -> front_lambda_lean_118 [6559]
+      0x0C320C 0.95 / 0x0C3210 1  load_raw_by_rpm [63E0]  rpm_filter_choice 0x02362C -> steady_air_over_1 [67E2]
+      0x0C3214 2.95 / 0x0C3218 3  load_raw_by_rpm [63E0]  rpm_filter_choice 0x02362C -> steady_air_under_2_95 [67E3]
+      0x0C31FC 1450 / 0x0C3200 1550  rpm [6624]  rpm_filter_choice 0x02362C -> flags_67E0_67E4_mode_hysteresis [67E0]
+      0x0C3204 4400 / 0x0C3208 4500  rpm [6624]  rpm_filter_choice 0x02362C -> steady_rpm_under_4400 [67E1]
+      0x0C3220 17.8 / 0x0C3224 32.3  pedal_cell_abs_deviation [678C]  rpm_filter_choice 0x02362C -> steady_rpm_change_small [67E4]
+      0x0C3284 1 / 0x0C3288 0  mass_airflow_gps [63C4]  sai_cut_recent_flag 0x0252D4 -> air_pump_maf_negative [690A]
+      0x0C327C 11000 / 0x0C3280 10000  rpm [6624]  sai_cut_recent_flag 0x0252D4 -> air_pump_rpm_over_11000 [6909]
+      0x0C4230 105 / 0x0C4234 110  accel_pedal [64D8]  purge_permission_bit7 0x0268AE -> purge_pedal_under_105 [6A4F]
+      0x0C4228 10000 / 0x0C422C 11000  rpm [6624]  purge_permission_bit7 0x0268AE -> purge_condition_bits [6A52]
+      0x0CBF14 10000 / 0x0CBF18 11000  rpm [6624]  afc_g2_predicate 0x032D52 -> afc_test_rpm_over_11000 [77B9]
+      0x0CBF1C 12000 / 0x0CBF20 13000  rpm [6624]  afc_g2_predicate 0x032D52 -> afc_test_rpm_under_12000 [77BA]
+      0x0CC014 200 / 0x0CC018 190  accel_pedal [64D8]  ol_delay_window_term_update 0x0343CE -> cl_target_pedal_over_200 [7872]
+      0x0CC1E4 90 / 0x0CC1E8 91  throttle_plate_angle [62DC]  ol_delay_word_update 0x03643A -> ol_delay_zero_plate_a [7A01]
+      0x0CC1EC 90 / 0x0CC1F0 91  throttle_plate_angle [62DC]  ol_delay_word_update 0x03643A -> ol_delay_zero_plate_b [7A02]
+      0x0CC204 1.15 / 0x0CC208 1.25  engine_load [63F8]  ol_delay_word_update 0x03643A -> ol_load_high [7A06]  ("CL Delay Maximum (Engine Load)")
+      0x0CC1F4 141.707 / 0x0CC1F8 144.928  vehicle_speed_kmh [65FC]  ol_delay_word_update 0x03643A -> ol_delay_zero_speed [7A04]  ("CL Delay Maximum (Vehicle Speed)")
+      0x0CC1DC 691.9 / 0x0CC1E0 699.9  atm_pressure_current [6898]  ol_delay_word_update 0x03643A -> ol_thin_air_flag [7A05]
+      0x0CC3C8 9.5 / 0x0CC3CC 10  tumble_valve_1_open_pct [6458]  tumble_open_bits_with_gap 0x039316 -> blk7B7C_flags_F0 [7B9F]
+      0x0CC3C8 9.5 / 0x0CC3CC 10  tumble_valve_2_open_pct [645C]  tumble_open_bits_with_gap 0x039316 -> blk7B7C_flags_F1 [7BA0]
+      0x0CC500 6700 / 0x0CC504 6680  rpm [6624]  rev_limit_flag_update_head 0x03B668 -> revlim_hyst_b1 [7CB9]  ("Rev Limit (Fuel Cut)")
+      0x0CC510 6700 / 0x0CC514 6680  rpm [6624]  rev_limit_flag_update_head 0x03B668 -> revlim_hyst_b2 [7CBA]  ("Rev Limit On (3)")
+      0x0CC588 5600 / 0x0CC58C 5100  rpm [6624]  parked_rev_limit_check 0x03B8E6 -> parked_rev_over_5600 [7CD8]
+      0x0CC590 4000 / 0x0CC594 3500  rpm [6624]  parked_rev_limit_check 0x03B8E6 -> parked_rev_over_4000 [7CD9]
+      0x0CC598 2600 / 0x0CC59C 1900  rpm [6624]  parked_rev_limit_check 0x03B8E6 -> parked_rev_over_2600_a [7CDA]
+      0x0CC5A0 2600 / 0x0CC5A4 1900  rpm [6624]  parked_rev_limit_check 0x03B8E6 -> parked_rev_over_2600_b [7CDB]
+      0x0CC5A8 1250 / 0x0CC5AC 1500  rpm [6624]  parked_rev_limit_check 0x03B8E6 -> parked_rev_cut_rpm_ok [7CDC]
+      0x0D2B34 300 / 0x0D2B38 400  rpm [6624]  idle_speed_timing_calc 0x040528 -> idle_speed_timing_rpm_ok [7FA5]
+      0x0D2EA4 7000 / 0x0D2EA8 7200  rpm [6624]  knock_probe_holdoff_check 0x0455E6 -> rpm_above_7200_hyst [8250]
+      0x0D6594 2 / 0x0D6598 4  vehicle_speed_kmh [65FC]  idle_feedback_term_limiter 0x052084 -> vehicle_moving_hyst_flag [8A13]
+      0x0D6694 119 / 0x0D6698 118  coolant_temp [6350]  steering_edge_air_zero 0x053498 -> coolant_over_119 [8A7F]
+      0x0D6728 60 / 0x0D672C 55  coolant_temp [6350]  anti_stall_permit 0x054B18 -> anti_stall_coolant_over_60 [8BD2]
+      0x0D6380 6 / 0x0D6384 6.2  battery_voltage_lag [63B0]  throttle_keyoff_phases 0x05604E -> battery_enough_for_spring_test [8CCB]
+      0x0D6380 6 / 0x0D6384 6.2  battery_voltage_lag [63B0]  throttle_test_windows 0x056430 -> battery_over_6v2 [8CCD], servo_drive_permission [8CA9]
+      0x0D6380 6 / 0x0D6384 6.2  throttle_motor_supply_volts [6598]  throttle_test_windows 0x056430 -> motor_supply_over_6v2 [8CCE], servo_drive_permission [8CA9]
+      0x0D9324 119 / 0x0D9328 120  rx514_temperature [5EC4]  fan_level_choose 0x058AC2 -> fan_hot_network_temperature [8E2E]
+      0x0D9374 32 / 0x0D9378 35  outside_air_estimate_cell [2270]  fan_calm_cruise 0x059080 -> fan_calm_outside_hot [8E19]
+      0x0D9390 35 / 0x0D9394 40  intake_air_temp [6364]  fan_calm_cruise 0x059080 -> fan_calm_intake_air_hot [8E1C]
+      0x0D9384 1 / 0x0D9388 1.2  engine_load [63F8]  fan_calm_cruise 0x059080 -> fan_calm_load_over_1_2 [8E1B], fan_calm_load_high_last [8E1D]
+      0x0D936C 90 / 0x0D9370 105  vehicle_speed_kmh [65FC]  fan_calm_cruise 0x059080 -> fan_calm_speed_over_105 [8E18]
+      0x0D937C 2500 / 0x0D9380 3000  rpm [6624]  fan_calm_cruise 0x059080 -> fan_calm_rpm_over_3000 [8E1A]
+      0x0D9B10 2900 / 0x0D9B14 3000  rpm_for_cruise_maps [90E8]  tgv_command_from_cruise 0x060C04 -> tgv_rpm_over_3000 [9111]
+      0x0D9E80 110 / 0x0D9E84 115  coolant_temp [6350]  cam_enable_limits 0x0616F0 -> cam_off_hot [9137]
+      0x0D9E90 8500 / 0x0D9E94 8600  rpm [6624]  cam_enable_limits 0x0616F0 -> cam_off_rpm_high [9139]
+      0x0D9F98 500 / 0x0D9F9C 600  rpm [6624]  cam_enable_limits 0x0616F0 -> cam_learn_rpm_high_enough [9134]
+      0x0D9EA8 2 / 0x0D9EAC 3  cam_target_from_maps_mixed [924C]  cam_feedback_conditions 0x06273A -> cam_target_over_3 [922F]
+      0x0D9EF4 8000 / 0x0D9EF8 8200  rpm [6624]  cam_target_from_maps 0x062C42 -> cam_rpm_over_8200 [927C]
+      0x0D6380 6 / 0x0D6384 6.2  throttle_motor_supply_volts [6598]  throttle_motor_supply_check 0x070188 -> throttle_motor_supply_present [9750]
+      0x0C5350 0.55 / 0x0C5354 0.5  rear_volts_unfiltered_for_catalyst [98D4]  catalyst_rear_fall_time 0x0742C4 -> rear_fall_end_band_last [98E9]
+      0x0C4FAC 254 / 0x0C4FB0 255  vehicle_speed_kmh [65FC]  misfire_least_pressure 0x07760E -> misfire_speed_over_255 [A219]
+    
+    45 pairs: THE LOWER NUMBER DECIDES once they cross
+      0x0C0248 112 / 0x0C024C 111  coolant_temp [6350]  ac_coolant_block 0x012232 -> ac_coolant_112C [5C06]
+      0x0C0250 5800 / 0x0C0254 5500  rpm [6624]  ac_rpm_block 0x01227A -> ac_blocked_by_rpm [5BE6]
+      0x0C0BD4 620.579 / 0x0C0BD8 672.294  target_boost_minus_atm [5CA4]  turbo_dynamics_p_i 0x013B98 -> td_gate_target [5D19]  ("TD Activation Thresholds (Target Boost)_")
+      0x0C0BE8 1900 / 0x0C0BEC 2000  rpm [6624]  turbo_dynamics_p_i 0x013B98 -> td_gate_rpm [5D1A]  ("TD Activation Thresholds (RPM)")
+      0x0C1540 -40 / 0x0C1544 -39  coolant_temp [6350]  coolant_very_cold_check 0x0164BA -> coolant_very_cold [5DA4]
+      0x0C1548 1350 / 0x0C154C 1375  rpm [6624]  rpm_too_low_check 0x0164DC -> rpm_too_low_for_cut [5D9F]
+      0x0C1558 -5 / 0x0C155C 0  coolant_temp [6350]  coolant_cold_check 0x0164FE -> coolant_under_minus_5 [5DA1]
+      0x0C152C 9 / 0x0C1530 9.5  battery_voltage [4130]  battery_low 0x016558 -> battery_low_9V [5E45]
+      0x0C3082 900 / 0x0C3084 904  throttle_counts_main [6242]  throttle_reading_ranges 0x01D9F0 -> throttle_over_match_range [624D]
+      0x0C3400 28 / 0x0C3404 30  vehicle_speed_kmh [65FC]  pedal_zero_learn 0x021416 -> speed_under_28 [653A]
+      0x0C3190 35 / 0x0C3194 40  front_o2_resistance_ohms [40C8]  front_o2_hot_flags 0x021B64 -> front_o2_hot_flags_flag_3 [6558]
+      0x0C4F4C 450 / 0x0C4F50 460  catalyst_heat_est [6B30]  catalyst_hot_steady_flag 0x02B0D0 -> cat_hot [6B61]
+      0x0CBE70 1000 / 0x0CBE74 1100  rpm [6624]  closed_loop_permission_writer 0x03161E -> cl_hysteresis_a [745D]
+      0x0CC0E0 10 / 0x0CC0E4 30  vehicle_speed_kmh [65FC]  ctl7904_offset_by_speed 0x03528A -> rear_trim_p_off [7940]
+      0x0CC260 100 / 0x0CC264 101  hot_coolant_enrichment_cell [7A2C]  hot_enrichment_gates 0x03700A -> hot_enrich_coolant_gate [7A3D]
+      0x0CC31C 118 / 0x0CC320 119  coolant_copy_fuel [7AD8]  injector_factor_gate_check 0x037DD2 -> hot_gate_coolant [7AE0]
+      0x0C56B4 -38.303 / 0x0C56B8 -36.96  leak_test_pressure [AC6C]  leak_test_out1_soak 0x03E2BC -> leak_output_1_low_pressure [7E5C]
+      0x0C56B4 -38.303 / 0x0C56B8 -36.96  leak_test_pressure [AC6C]  leak_test_out1_run 0x03E352 -> leak_output_1_low_pressure [7E5C]
+      0x0C56BC -38.303 / 0x0C56C0 -36.96  leak_test_pressure [AC6C]  leak_test_out2_soak 0x03E4C4 -> leak_output_2_low_pressure [7E62]
+      0x0C56BC -38.303 / 0x0C56C0 -36.96  leak_test_pressure [AC6C]  leak_test_out2_run 0x03E54C -> leak_output_2_low_pressure [7E62]
+      0x0D2AA8 7900 / 0x0D2AAC 8000  rpm [6624]  clutch_lift_retard_trigger 0x03EEB2 -> clutch_lift_rpm_band [7F07]  ("Map Switching Engine Speed Hysteresis Low")
+      0x0D2AEC 700 / 0x0D2AF0 600  rpm [6624]  closed_throttle_timing_calc 0x03FCA2 -> low_idle_timing_map_on [7F64]  ("Timing Blend RPM Activation Threshold")
+      0x0D2B2C 14 / 0x0D2B30 20  vehicle_speed_kmh [65FC]  idle_speed_timing_calc 0x040528 -> idle_speed_timing_slow_enough [7FA4]
+      0x0D2E1C -40 / 0x0D2E20 -39  coolant_temp [6350]  knock_probe_mode_select 0x044E04 -> knock_probe_cold_ect [824E]
+      0x0D2E9C 1000 / 0x0D2EA0 1050  rpm [6624]  knock_probe_holdoff_check 0x0455E6 -> rpm_above_1050_hyst [824F]
+      0x0D2DA4 0.95 / 0x0D2DA8 1  engine_load [63F8]  fbkc_load_flag 0x0456E0 -> fbkc_load_below_min [824A]  ("Feedback Correction Minimum Load")
+      0x0D2DB4 6000 / 0x0D2DB8 6100  rpm [6624]  fbkc_rpm_flags 0x04578C -> fbkc_rpm_below_hi [824C]  ("Feedback Correction Range (RPM)")
+      0x0D2F6C 1500 / 0x0D2F70 1600  rpm [6624]  fbkc_low_rpm_check 0x0457D2 -> rpm_below_fine_lo_hyst [824D]  ("Fine Correction Range (RPM)")
+      0x0D2ED4 3.95 / 0x0D2ED8 4  engine_load [63F8]  flkc_rpm_load_window 0x045F9A -> iam_window_load_below_top [828A]  ("Rough Correction Range (Load)")
+      0x0D2EC4 6550 / 0x0D2EC8 6600  rpm [6624]  flkc_rpm_load_window 0x045F9A -> iam_window_rpm_below_top [8288]  ("Rough Correction Range (RPM)")
+      0x0D2F84 3.45 / 0x0D2F88 3.5  engine_load [63F8]  flkc_window_bytes 0x046A4A -> flkc_window_load_high [82B0]  ("Fine Correction Range (Load)")
+      0x0D2F74 6300 / 0x0D2F78 6400  rpm [6624]  flkc_window_bytes 0x046A4A -> flkc_window_rpm_high [82AE]  ("Fine Correction Range (RPM)")
+      0x0D645C 10000 / 0x0D6460 11000  rpm [6624]  idle_air_sum_second_calc 0x04FEF2 -> idle_air_rpm_over_11000 [87E2]
+      0x0D6450 100 / 0x0D6454 110  fn_03CD4A_out [7D68]  idle_air_sum_second_calc 0x04FEF2 -> idle_air_hot_flow_over_110 [87E0]
+      0x0D6720 4 / 0x0D6724 5  vehicle_speed_kmh [65FC]  idle_air_speed_sag_term 0x054852 -> pullaway_standing [8BD0]
+      0x0D6720 4 / 0x0D6724 5  vehicle_speed_kmh [65FC]  anti_stall_permit 0x054B18 -> anti_stall_speed_under_4 [8BD1]
+      0x0D677C 55 / 0x0D6780 60  coolant_temp [6350]  idle_air_subtract_conditions 0x0555A0 -> take_off_coolant_under_55 [8C4E]
+      0x0D6774 2 / 0x0D6778 15  vehicle_speed_kmh [65FC]  idle_air_subtract_conditions 0x0555A0 -> take_off_speed_under_2 [8C4D]
+      0x0D93A0 800 / 0x0D93A4 1100  rpm [6624]  fan_coasting_level 0x058CA4 -> fan_level_for_coasting [8E08], coasting_in_gear_warm_before [8E2D], coasting_in_gear_warm [8E0D]
+      0x0D9364 40 / 0x0D9368 45  vehicle_speed_kmh [65FC]  fan_calm_cruise 0x059080 -> fan_calm_speed_under_40 [8E17]
+      0x0D9B34 45 / 0x0D9B38 50  airflow_for_cruise_maps [90F0]  cruise_condition_dwell 0x060ECC -> cruise_maps_airflow_ok [9117]
+      0x0D9E78 0 / 0x0D9E7C 5  coolant_temp [6350]  cam_enable_limits 0x0616F0 -> cam_off_cold [9136]
+      0x0D9E88 200 / 0x0D9E8C 300  rpm [6624]  cam_enable_limits 0x0616F0 -> cam_off_rpm_low [9138]
+      0x0D9FA0 1100 / 0x0D9FA4 1200  rpm [6624]  cam_enable_limits 0x0616F0 -> cam_learn_rpm_low_enough [9135]
+      0x0D9FD8 1100 / 0x0D9FDC 1200  rpm [6624]  cam_zero_rpm_flag 0x061F3C -> cam_zero_rpm_low [91C0]
+    
+    20 pairs: MORE THAN TWO LIMITS on the same cell, or a timer behind the flag: read the routine before an edit
+      0x0C4F24 390 / 0x0C4F28 500  cat_heat_pressure_slow [6B4C]  catalyst_heat_estimate 0x02ACD4 -> cat_heat_rising_15s [6BB4], cat_heat_start_reduction [6BB3]
+      0x0C4F28 500 / 0x0C4F2C 320  cat_heat_pressure_slow [6B4C]  catalyst_heat_estimate 0x02ACD4 -> cat_heat_rising_15s [6BB4], cat_heat_start_reduction [6BB3]
+      0x0C4F2C 320 / 0x0C4F30 260  cat_heat_pressure_slow [6B4C]  catalyst_heat_estimate 0x02ACD4 -> cat_heat_was_350 [6BB0], cat_heat_rising_15s [6BB4], cat_heat_was_390 [6BB2]
+      0x0CC1E8 91 / 0x0CC1EC 90  throttle_plate_angle [62DC]  ol_delay_word_update 0x03643A -> ol_delay_zero_plate_a [7A01], ol_delay_zero_plate_b [7A02], ol_plate_wide [7A03], ol_delay_zero_by_throttle [79C7]
+      0x0CC3D0 79.5 / 0x0CC3D4 80  tumble_valve_1_open_pct [6458]  tumble_open_bits_with_gap 0x039316 -> blk7B7C_flags_F0 [7B9F]
+      0x0CC3D4 80 / 0x0CC3D8 79.5  tumble_valve_1_open_pct [6458]  tumble_open_bits_with_gap 0x039316 -> blk7B7C_flags_F0 [7B9F]
+      0x0CC3D8 79.5 / 0x0CC3DC 80  tumble_valve_1_open_pct [6458]  tumble_open_bits_with_gap 0x039316 -> blk7B7C_flags_F0 [7B9F]
+      0x0CC3D0 79.5 / 0x0CC3D4 80  tumble_valve_2_open_pct [645C]  tumble_open_bits_with_gap 0x039316 -> blk7B7C_flags_F1 [7BA0]
+      0x0CC3D4 80 / 0x0CC3D8 79.5  tumble_valve_2_open_pct [645C]  tumble_open_bits_with_gap 0x039316 -> blk7B7C_flags_F1 [7BA0]
+      0x0CC3D8 79.5 / 0x0CC3DC 80  tumble_valve_2_open_pct [645C]  tumble_open_bits_with_gap 0x039316 -> blk7B7C_flags_F1 [7BA0]
+      0x0CC59C 1900 / 0x0CC5A0 2600  rpm [6624]  parked_rev_limit_check 0x03B8E6 -> parked_rev_over_2600_a [7CDA], parked_rev_over_2600_b [7CDB]
+      0x0D64D4 4 / 0x0D64D8 510  vehicle_speed_kmh [65FC]  idle_target_state_table_floors 0x050E0C -> idle_target_state [8970]
+      0x0D9388 1.2 / 0x0D938C 1  engine_load [63F8]  fan_calm_cruise 0x059080 -> fan_calm_load_high_last [8E1D], fan_calm_load_long_last [8E1E]
+      0x0D9AC6 400 / 0x0D9AC8 49  tumble_closing_travel_passes [90AE]  tgv_first_position 0x060AC4 -> tgv_closed_travel_done [90BC]
+      0x0C5354 0.5 / 0x0C5358 0.15  rear_volts_unfiltered_for_catalyst [98D4]  catalyst_rear_fall_time 0x0742C4 -> rear_fall_end_band_last [98E9], rear_fall_end_band [98E7]
+      0x0C5358 0.15 / 0x0C535C 0.2  rear_volts_unfiltered_for_catalyst [98D4]  catalyst_rear_fall_time 0x0742C4 -> rear_fall_end_band_last [98E9]
+      0x0C4B40 2.125 / 0x0C4B44 4.25  plate_1_opening [AB64]  throttle_sensor_disagree_P2135 0x08F0E2 -> p2135_bad_now [AB78]
+      0x0C4B44 4.25 / 0x0C4B48 9  plate_1_opening [AB64]  throttle_sensor_disagree_P2135 0x08F0E2 -> p2135_bad_now [AB78]
+      0x0C4A9C 938 / 0x0C4A9E 156  leak_step_passes [ACC6]  leak_test_steps 0x091AA4 -> leak_flag_valve_no_rise [ACD3]
+      0x0C4A9E 156 / 0x0C4AA0 109  leak_step_passes [ACC6]  leak_test_steps 0x091AA4 -> leak_step_last [AD02], leak_flag_valve_no_rise [ACD3]
+    
+    PASS  P1 469 neighbouring pairs on one cell, 126 seen to work as an on/off pair: upper decides 61, lower decides 45, more than two limits or a timer 20
+    PASS  P2 {('low first', 'as is'): 'on/off', ('low first', 'lower number raised'): 'one point, upper', ('low first', 'upper number lowered'): 'one point, upper', ('high first', 'as is'): 'on/off', ('high first', 'lower number raised'): 'one point, lower', ('high first', 'upper number lowered'): 'one point, lower', ('asks the flag', 'as is'): 'on/off', ('asks the flag', 'lower number raised'): 'flutter', ('asks the flag', 'upper number lowered'): 'flutter'}
+    PASS  P3 no flag changes at every pass with the cell held still, after either edit: []
+    PASS  P5 the rev limiter: [('0xcc500', '6700', '6680', ['0xffff7cb9']), ('0xcc510', '6700', '6680', ['0xffff7cba'])], cut number decides
+    PASS  P4 helper 0x0BE800: gap 10 keeps the flag from 90 to 100; gap -10 switches at 100 both ways
+    ALL PASS
+    
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+; function 0x0456E0..0x045702  17 instructions  rom AE5L600L 20g rev 20.19c.bin
+0456E0: D227  mov.l @(0x045780),r2          ; = 0x000D2DA4 CAL
+0456E2: F828  fmov.s @r2,fr8
+0456E4: F845  fcmp/gt fr4,fr8
+0456E6: 8B03  bf 0x0456F0
+0456E8: E201  mov #1,r2
+0456EA: D626  mov.l @(0x045784),r6          ; = 0xFFFF824A RAM [claim: fbkc_load_below_min TRACED]
+0456EC: 000B  rts
+0456EE: 2620  mov.b r2,@r6
+0456F0: D225  mov.l @(0x045788),r2          ; = 0x000D2DA8 CAL
+0456F2: F828  fmov.s @r2,fr8
+0456F4: F845  fcmp/gt fr4,fr8
+0456F6: 8902  bt 0x0456FE
+0456F8: E200  mov #0,r2
+0456FA: D622  mov.l @(0x045784),r6          ; = 0xFFFF824A RAM [claim: fbkc_load_below_min TRACED]
+0456FC: 2620  mov.b r2,@r6
+0456FE: 000B  rts
+045700: 0009  nop
+;   pool 0x045780: .long 0x000D2DA4  CAL
+;   pool 0x045784: .long 0xFFFF824A  RAM [claim: fbkc_load_below_min TRACED]
+;   pool 0x045788: .long 0x000D2DA8  CAL
+
+; function 0x03B6B2..0x03B74A  72 instructions  rom AE5L600L 20g rev 20.19c.bin
+03B6B2: D23B  mov.l @(0x03B7A0),r2          ; = 0x000CC504 CAL
+03B6B4: A004  bra 0x03B6C0
+03B6B6: F628  fmov.s @r2,fr6
+;   pool 0x03B6B8: .long 0xD03B402B  const
+;   pool 0x03B6BC: .long 0xD239F628  const
+03B6C0: F8F5  fcmp/gt fr15,fr8
+03B6C2: 8903  bt 0x03B6CC
+03B6C4: E001  mov #1,r0
+03B6C6: D539  mov.l @(0x03B7AC),r5          ; = 0xFFFF7CB8 RAM [claim: revlim_latch_b0 TRACED]
+03B6C8: A005  bra 0x03B6D6
+03B6CA: 8051  mov.b r0,@(1,r5)
+03B6CC: F6F5  fcmp/gt fr15,fr6
+03B6CE: 8B02  bf 0x03B6D6
+03B6D0: E000  mov #0,r0
+03B6D2: D536  mov.l @(0x03B7AC),r5          ; = 0xFFFF7CB8 RAM [claim: revlim_latch_b0 TRACED]
+03B6D4: 8051  mov.b r0,@(1,r5)
+03B6D6: D236  mov.l @(0x03B7B0),r2          ; = 0x000CC510 CAL [claim: cal_Rev_Limit_On_3 TRACED]
+03B6D8: F828  fmov.s @r2,fr8
+03B6DA: F8F5  fcmp/gt fr15,fr8
+03B6DC: 8903  bt 0x03B6E6
+03B6DE: E001  mov #1,r0
+03B6E0: D532  mov.l @(0x03B7AC),r5          ; = 0xFFFF7CB8 RAM [claim: revlim_latch_b0 TRACED]
+03B6E2: A007  bra 0x03B6F4
+03B6E4: 8052  mov.b r0,@(2,r5)
+03B6E6: D233  mov.l @(0x03B7B4),r2          ; = 0x000CC514 CAL [claim: cal_Rev_Limit_Off_3 TRACED]
+03B6E8: F828  fmov.s @r2,fr8
+03B6EA: F8F5  fcmp/gt fr15,fr8
+03B6EC: 8B02  bf 0x03B6F4
+03B6EE: E000  mov #0,r0
+03B6F0: D52E  mov.l @(0x03B7AC),r5          ; = 0xFFFF7CB8 RAM [claim: revlim_latch_b0 TRACED]
+03B6F2: 8052  mov.b r0,@(2,r5)
+03B6F4: 65F0  mov.b @r15,r5
+03B6F6: 2558  tst r5,r5
+03B6F8: 8B10  bf 0x03B71C
+03B6FA: 60DC  extu.b r13,r0
+03B6FC: 8801  cmp/eq #1,r0
+03B6FE: 8902  bt 0x03B706
+03B700: 84F4  mov.b @(4,r15),r0
+03B702: 8802  cmp/eq #2,r0
+03B704: 8B0A  bf 0x03B71C
+03B706: 60EC  extu.b r14,r0
+03B708: 8805  cmp/eq #5,r0
+03B70A: 8904  bt 0x03B716
+03B70C: 8807  cmp/eq #7,r0
+03B70E: 8902  bt 0x03B716
+03B710: 84F8  mov.b @(8,r15),r0
+03B712: 8802  cmp/eq #2,r0
+03B714: 8B02  bf 0x03B71C
+03B716: D525  mov.l @(0x03B7AC),r5          ; = 0xFFFF7CB8 RAM [claim: revlim_latch_b0 TRACED]
+03B718: A002  bra 0x03B720
+03B71A: 8452  mov.b @(2,r5),r0
+03B71C: D523  mov.l @(0x03B7AC),r5          ; = 0xFFFF7CB8 RAM [claim: revlim_latch_b0 TRACED]
+03B71E: 8451  mov.b @(1,r5),r0
+03B720: 600C  extu.b r0,r0
+03B722: 8801  cmp/eq #1,r0
+03B724: 8B02  bf 0x03B72C
+03B726: E201  mov #1,r2
+03B728: A006  bra 0x03B738
+03B72A: 2520  mov.b r2,@r5
+03B72C: D222  mov.l @(0x03B7B8),r2          ; = 0x000CC518 CAL [claim: cal_Rev_Limit_Fuel_Resume_Boost TRACED]
+03B72E: F828  fmov.s @r2,fr8
+03B730: F8C5  fcmp/gt fr12,fr8
+03B732: 8B01  bf 0x03B738
+03B734: E200  mov #0,r2
+03B736: 2520  mov.b r2,@r5
+03B738: D220  mov.l @(0x03B7BC),r2          ; = 0x0003D2FC ROM [claim: fuel_cut_mask_collect DECODED]
+03B73A: 7F0C  add #12,r15
+03B73C: FFF9  fmov.s @r15+,fr15
+03B73E: FEF9  fmov.s @r15+,fr14
+03B740: FCF9  fmov.s @r15+,fr12
+03B742: 4F26  lds.l @r15+,pr
+03B744: 6EF6  mov.l @r15+,r14
+03B746: 422B  jmp @r2                       ; -> 0x03D2FC [claim: fuel_cut_mask_collect DECODED]
+03B748: 6DF6  mov.l @r15+,r13
+;   pool 0x03B7A0: .long 0x000CC504  CAL
+;   pool 0x03B7AC: .long 0xFFFF7CB8  RAM [claim: revlim_latch_b0 TRACED]
+;   pool 0x03B7B0: .long 0x000CC510  CAL [claim: cal_Rev_Limit_On_3 TRACED]
+;   pool 0x03B7B4: .long 0x000CC514  CAL [claim: cal_Rev_Limit_Off_3 TRACED]
+;   pool 0x03B7B8: .long 0x000CC518  CAL [claim: cal_Rev_Limit_Fuel_Resume_Boost TRACED]
+;   pool 0x03B7BC: .long 0x0003D2FC  ROM [claim: fuel_cut_mask_collect DECODED]
+
+; function 0x0BE800..0x0BE81C  14 instructions  rom AE5L600L 20g rev 20.19c.bin
+0BE800: F545  fcmp/gt fr4,fr5
+0BE802: 8D02  bt/s 0x0BE80A
+0BE804: 0009  nop
+0BE806: A007  bra 0x0BE818
+0BE808: E501  mov #1,r5
+0BE80A: F561  fsub fr6,fr5
+0BE80C: F545  fcmp/gt fr4,fr5
+0BE80E: 8F02  bf/s 0x0BE816
+0BE810: 0009  nop
+0BE812: A001  bra 0x0BE818
+0BE814: E500  mov #0,r5
+0BE816: 6543  mov r4,r5
+0BE818: 000B  rts
+0BE81A: 6053  mov r5,r0

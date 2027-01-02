@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 05:22",
+ "generated": "2027-01-02 11:23",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 698
+  "disassembly_corpus_files": 699
  },
  "taxonomy": [
   {
@@ -1857,7 +1857,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/higher_rev_limit_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/higher_rev_limit_trace.txt ..."
     }
    ],
    "notes": [
@@ -2225,7 +2225,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/flkc_grid_interpolation_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/helpers_arith_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/flkc_grid_interpolation_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/helpers_arith_trace.txt ..."
     }
    ],
    "notes": [
@@ -9304,7 +9304,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/boost_control_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/boost_control_trace.txt ..."
     }
    ],
    "notes": [
@@ -9483,7 +9483,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/boost_network_cells_trace.txt, disassembly/maps/cal_crossref.txt"
+     "detail": "4 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/boost_network_cells_trace.txt, disassembly/analysis/limit_pairs_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -9618,7 +9618,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/boost_control_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/boost_control_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -11215,7 +11215,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/cl_ol_analysis.txt, disassembly/analysis/cl_ol_comprehensive_review.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
+     "detail": "8 file(s): disassembly/analysis/cl_ol_analysis.txt, disassembly/analysis/cl_ol_comprehensive_review.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -11255,7 +11255,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/cl_ol_analysis.txt, disassembly/analysis/cl_ol_comprehensive_review.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
+     "detail": "7 file(s): disassembly/analysis/cl_ol_analysis.txt, disassembly/analysis/cl_ol_comprehensive_review.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -11499,7 +11499,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/higher_rev_limit_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/higher_rev_limit_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -11539,7 +11539,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/limit_pairs_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -11671,7 +11671,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/torque_management_analysis.txt ..."
+     "detail": "5 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/limit_pairs_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -11715,7 +11715,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/torque_management_analysis.txt ..."
+     "detail": "5 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/limit_pairs_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -11759,7 +11759,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/definition_other_tables_trace.txt, disassembly/analysis/launch_closure_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/definition_other_tables_trace.txt, disassembly/analysis/launch_closure_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -14751,7 +14751,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/old_calibration_labels_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/limit_pairs_trace.txt, disassembly/analysis/map_switching_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -14795,7 +14795,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/old_calibration_labels_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/limit_pairs_trace.txt, disassembly/analysis/map_switching_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -15051,7 +15051,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/map_switching_raw.txt ..."
+     "detail": "7 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/limit_pairs_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -15091,7 +15091,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/ignition_timing_analysis.txt, disassembly/analysis/ignition_timing_raw.txt ..."
+     "detail": "8 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/ignition_timing_analysis.txt, disassembly/analysis/ignition_timing_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -15887,7 +15887,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/limit_pairs_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -76998,7 +76998,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/fuel_knock_cells_trace.txt, disassembly/analysis/launch_closure_trace.txt ..."
+     "detail": "11 file(s): disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/fuel_knock_cells_trace.txt, disassembly/analysis/launch_closure_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79352,7 +79352,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/fn_032204_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
+     "detail": "7 file(s): disassembly/analysis/fn_032204_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
     }
    ],
    "flag": "UNMAPPED"
