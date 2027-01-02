@@ -16090,6 +16090,8 @@ Trace: `disassembly/analysis/boost_cut_high_ground_trace.txt`. Script: `scripts/
 
 ## 697. Another fuel is learned in about a minute of steady cruise, and boost gets what was learned; 1 % is left over — **ANSWERS plan row 502; USES item 480; 2027-01-01; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
 
+> **CORRECTED by item 706:** the cruise only helps boost when closed loop runs over 40 g/s (20 s for 4 %). This run had 90 s at 43 g/s. Ordinary cruise is under that.
+
 Trace: `disassembly/analysis/other_fuel_trace.txt`. Script: `scripts/trace/other_fuel_and_sensor_error.py`.
 
 | Fuel needs | AFC / AFL after 10 s | after 60 s | In boost: AFL used, mixture (12.18 before) |
@@ -16227,3 +16229,21 @@ Trace: `disassembly/analysis/slow_sensor_steps_trace.txt`. Script: `scripts/trac
 
 * **Sign in a log:** AFC going up and down by several per cent at a steady pedal. No table cures that.
 * **Use the table to compare rows only.** The model engine makes each step worse than the real one.
+
+---
+
+## 706. After a fill with another fuel full pedal misses the whole difference until closed loop has run over 40 g/s: item 697 left that out — **ANSWERS plan row 511; CORRECTS item 697; CONFIRMS item 505; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/pull_after_fill_trace.txt`. Script: `scripts/trace/pull_after_fill.py`.
+
+| Fuel needs | Pull at once, or after 120 s at 28 g/s | after 20 s at 43 g/s | after 40 s at 43 g/s |
+|---|---|---|---|
+| 4 % more | 12.67 | 12.26 | 12.26 |
+| 8 % more | 13.16 | 12.67 | 12.29 |
+| 25 % more | 15.2 | 14.67 | 14.20 |
+
+(12.18 with the old fuel.)
+
+* **The mistake:** item 697 said "cruise a few minutes". Its run had spent 90 s at 43 g/s. Ordinary cruise is under 40 g/s and does nothing for boost.
+* **On the car** that range is rare in closed loop (items 538, 542), so expect the full difference.
+* **Check:** AFL in the pull itself is what was added.
