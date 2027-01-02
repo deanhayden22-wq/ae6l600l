@@ -16532,3 +16532,19 @@ Trace: `disassembly/analysis/downshift_full_pedal_trace.txt`. Script: `scripts/t
 * **4th is the useful gear** at that speed: more than twice the time before the next shift.
 * **A blip** takes up to 10° of timing for a moment. In a log that is not knock.
 * **Times are the model's;** real boost comes back slower after a shift.
+
+---
+
+## 724. A stuck neutral switch takes 4 to 6 points of throttle at light pedal and after a lift, a stuck clutch switch next to nothing; full pedal never changes — **ANSWERS plan row 529; USES item 216; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/stuck_switch_trace.txt`. Script: `scripts/trace/stuck_switch.py`.
+
+| Stuck switch | Cruise | After a lift | Full pedal, press | Idle |
+|---|---|---|---|---|
+| neutral, at "neutral" | plate 17 in place of 21 % | plate 1.8 in place of 6.5 %, fuel off sooner | nothing | nothing |
+| clutch, at "pressed" | nothing | 1 point less plate | nothing | nothing |
+| brake, stop light | nothing | nothing | nothing | nothing |
+
+* **How to see it:** bytes `0xFFFF65C0` (neutral), `0xFFFF65D0` (clutch) and `0xFFFF5FC4` (brake) in a log. One look at each settles it.
+* **The driver** would notice cruise control that refuses, or with the neutral switch a car that slows harder off the pedal (inferred from the plate).
+* **Code:** P0851 or P0852 for the neutral switch after three trips.
