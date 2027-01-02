@@ -16856,3 +16856,20 @@ Trace: `disassembly/analysis/one_cylinder_code_trace.txt`. Check: `scripts/trace
 * **Also needed:** a learned fuel cell over +7.5 % (lean) or under −16 % (rich), and 128 peaks in 2000 firings. One injector 20 % down gives only +4.4 % (item 736).
 * **For the car:** no code in this tune warns of one weak injector. P0171 does not (item 736) and P219A cannot. What is left: the idle balance cells (item 743) and the rough counter `0xFFFF9FC9` (item 738).
 * **No proposal:** the rear trim was switched off for good reasons (open-holes item 9).
+
+---
+
+## 743. The idle timing trims would show one injector that flows 10 % less or worse — **ANSWERS plan row 548; APPLIES item 225; 2027-01-02; SINGLE READER; EMULATION WITH ROUGH TORQUE**
+
+Trace: `disassembly/analysis/idle_balance_weak_injector_trace.txt`. Script: `scripts/trace/idle_balance_weak_injector.py`.
+
+| One injector | Its timing trim at idle | The others |
+|---|---|---|
+| 5 % down | +0.2° | −0.1° |
+| 10 % down | +0.8 to +2.0° | −0.1 to −0.2° |
+| 20 % down | +3.5° (the limit) | −0.9 to −2.1° |
+| 20 % up | −0.2 to −0.7° | +0.1° |
+
+* **Log once at warm idle**, two minutes, f32: `0xFFFF320C`, `0xFFFF3214`, `0xFFFF321C`, `0xFFFF3224` = cylinders 1 to 4. All within 1° of each other is good. One over +2° is worth a look at its injector, plug and compression.
+* **It is the only direct view of a single cylinder** in this tune (item 742).
+* **Rough:** torque over lambda and the inertia are estimates.
