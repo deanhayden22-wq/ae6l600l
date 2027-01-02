@@ -16225,6 +16225,8 @@ Trace: `disassembly/analysis/front_sensor_curve_trace.txt`. Script: `scripts/tra
 
 ## 705. A front oxygen sensor can be twice as slow without harm; much slower, and AFC swings at steady cruise — **ANSWERS plan row 510; COMPLETES item 701; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
 
+> **In the logs:** no sign of it, item 715.
+
 Trace: `disassembly/analysis/slow_sensor_steps_trace.txt`. Script: `scripts/trace/slow_sensor_steps.py`.
 
 | Delay, lag | Time over 3 % off target | AFC swing at steady cruise |
@@ -16379,3 +16381,20 @@ Trace: `disassembly/analysis/start_without_retard_trace.txt`. Script: `scripts/t
 * **P050E:** not judged without retard, passed with half (121 against a limit of 81).
 * **What it is for:** heat for the catalyst. It lasts 23 to 61 s and is stock.
 * **No reason to edit it** was found: low timing in the first minute is this term, not knock.
+
+---
+
+## 715. AFC at steady cruise moves by 3 to 5 % in every tune from May to December: no sign of a front sensor getting slower — **ANSWERS plan row 520; APPLIES item 705; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/front_sensor_swing_in_logs_trace.txt`. Script: `scripts/trace/front_sensor_swing_in_logs.py`.
+
+| Logs | Windows of 5 s | AFC peak to peak, median / 90 % |
+|---|---|---|
+| 20.15 to 20.17, May and June | 61 | 2.4 to 3.5 / 3.9 to 7.0 % |
+| 20.18 and 20.18a, July | 158 | 3.1 to 5.1 / 7.8 to 9.4 % |
+| 20.19c, August and November | 211 | 3.1 to 4.7 / 5.5 to 8.6 % |
+| 20.19e, 9 December | 52 | 3.9 / 6.2 % |
+| 20.19f, 31 December | 33 | 3.1 / 4.7 % |
+
+* **Use:** run the script again after some months. A median over about 6 % that stays is the sign to look at the sensor or for a leak before it.
+* **Not known:** what a new sensor would show on this car.
