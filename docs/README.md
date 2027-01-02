@@ -41,6 +41,7 @@ before making a decision.
 - [after-a-flash.md](after-a-flash.md) — what the ECU learns again after a flash, when, and what is off until then
 - [which-byte-says-why.md](which-byte-says-why.md) — by symptom: the address in the ECU that keeps the reason (item 885)
 - [flat-tables.md](flat-tables.md) — lookup tables that hold one value in every cell, and the cell each would move (item 886)
+- [checks-switched-off.md](checks-switched-off.md) — conditions that can only ever have one answer, all stock (item 888)
 - [edit-side-effects.md](edit-side-effects.md) — which outputs move when one table is edited
 - [workflow.md](workflow.md) — the drive→log→ingest→diff→propose→flash
   iteration loop. Read this before running any analysis script.

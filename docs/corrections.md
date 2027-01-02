@@ -16514,3 +16514,17 @@ Trace: `disassembly/analysis/old_names_in_comments_trace.txt`. Emulation: `scrip
 - **New tool:** `scripts/mapping/old_name.py NAME` says what an old name is called today. `--comments` lists comments that quote a retired name; `--fix` rewrites them.
 - **Not changed:** older trace files and older items keep the names they were written with. Use the tool for those.
 - **Lever:** none.
+
+---
+
+## 888. 105 checks can only ever give one answer because their number lies outside what the sensor can read; all are stock, and the page lists them (row 688)
+
+Trace: `disassembly/analysis/checks_switched_off_trace.txt`. Emulation: `scripts/trace/emu_checks_switched_off.py` (4 checks, all PASS).
+
+**New page: `docs/checks-switched-off.md`.** 105 comparisons that can only ever have one answer: 49 never fire, 56 always do.
+
+- **All stock:** the same in stock, 20.19c and 20.19e. The car maker switched them off this way.
+- **How sure:** 69 were run over the whole range of the reading and never changed their answer. With the number moved to mid-range, each of them did. The other 36 are read from the bytes.
+- **For the tune:** these conditions cannot be the reason for something in a log. Examples: the speed limits of the cold-start timing (510 km/h), the load and speed limits of the high-load check (4.9 and 300), the coolant limit of the throttle zero correction (200 C).
+- **Assumed:** the widest range a reading can have, such as rpm to 8000, load to 4 and speed to 255 km/h.
+- **Lever:** none proposed. Each could be switched on by its number, but what would follow was not studied.

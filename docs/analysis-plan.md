@@ -917,7 +917,7 @@ the journal on another model. About 3 hours.
 | 685 | ✓ **What the ECU can tell about its own reasons is** — done 2027-01-02 (batch 80) | the log addresses scattered over items 800 to 848 | item 885: 42 addresses that say why, by symptom, on one page: `docs/which-byte-says-why.md` |
 | 686 | ✓ **What the tables flat at a value other than 0 do is** — done 2027-01-02 (batch 80) | lookup tables without a definition that hold one value, not 0, as shipped (item 719 did the all-zero ones) | item 886: 228 tables hold one value, same as stock: 114 handed on as it is, 19 a factor, 15 a limit or part, 80 not seen; `docs/flat-tables.md` |
 | 687 | ✓ **What the old names still quoted in label comments should read is** — done 2027-01-02 (batch 80) | label comments in `decoded_labels.json` that quote a name no label carries any more | item 887: 208 comments give today's name; `scripts/mapping/old_name.py` looks an old name up |
-| 688 | **What the limits no reading can reach are** (batch 80) | the numbers of items 865 to 871 | which checks are switched off by their number alone? |
+| 688 | ✓ **What the limits no reading can reach are** — done 2027-01-02 (batch 80) | the numbers of items 865 to 871 | item 888: 105 checks with only one possible answer, all stock: 49 never fire, 56 always do; `docs/checks-switched-off.md` |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
