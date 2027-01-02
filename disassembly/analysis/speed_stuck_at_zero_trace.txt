@@ -1,0 +1,55 @@
+====================================================================================================================
+A SPEED SIGNAL STUCK AT 0 WHILE DRIVING
+====================================================================================================================
+Date           : 2027-01-01 (Batch 69 row 500, corrections item 695)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/speed_stuck_at_zero.py, scripts/trace/false_zero_speed_in_logs.py (lists, no pass/fail checks)
+Builds on      : items 300, 353, 454, 466
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 500): does the launch limit of 4000 rpm act on the road when the speed signal says 0?
+
+SHORT ANSWER: yes. In the tune the injectors are cut from 4000 rpm in gear, at light load and in boost. Stock goes on to 6700. It has never happened in the logs: no false 0 in 55.8 hours.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Whole program in 3rd gear, rpm raised from 2500 to 7000 and back, with the right speed and with 0. The logs of all revisions were searched for a speed of 0 between two rows over 15 mph less than 3 s apart.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    20.19e  full pedal  speed right       cut from 6700, fuel back at None | at 2500: {'timing': 12.12, 'load': 2.2, 'plate': 96.38, 'duty': 71.45, 'target': 765.25, 'torque': 367.4, 'gear': 3}
+    20.19e  full pedal  speed stuck at 0  cut from 4000, fuel back at None | at 2500: {'timing': 12.12, 'load': 2.2, 'plate': 96.38, 'duty': 71.45, 'target': 765.25, 'torque': 367.4, 'gear': 3}
+    20.19e  half boost  speed right       cut from 6700, fuel back at 6675 | at 2500: {'timing': 16.03, 'load': 1.5, 'plate': 96.38, 'duty': 80.0, 'target': 765.25, 'torque': 367.4, 'gear': 3}
+    20.19e  half boost  speed stuck at 0  cut from 4000, fuel back at 3975 | at 2500: {'timing': 16.03, 'load': 1.5, 'plate': 96.38, 'duty': 80.0, 'target': 765.25, 'torque': 367.4, 'gear': 3}
+    20.19e  light       speed right       cut from 6700, fuel back at 6675 | at 2500: {'timing': 27.38, 'load': 0.5, 'plate': 44.98, 'duty': 75.0, 'target': 445.33, 'torque': 302.06, 'gear': 3}
+    20.19e  light       speed stuck at 0  cut from 4000, fuel back at 3975 | at 2500: {'timing': 27.38, 'load': 0.5, 'plate': 41.45, 'duty': 75.0, 'target': 445.33, 'torque': 302.06, 'gear': 3}
+    stock   full pedal  speed right       cut from 6700, fuel back at None | at 2500: {'timing': 7.76, 'load': 2.2, 'plate': 96.38, 'duty': 8.01, 'target': 705.0, 'torque': 367.4, 'gear': 3}
+    stock   full pedal  speed stuck at 0  cut from 6700, fuel back at None | at 2500: {'timing': 7.76, 'load': 2.2, 'plate': 96.38, 'duty': 8.01, 'target': 705.0, 'torque': 367.4, 'gear': 3}
+    stock   half boost  speed right       cut from 6700, fuel back at 6625 | at 2500: {'timing': 18.77, 'load': 1.5, 'plate': 96.38, 'duty': 78.51, 'target': 705.0, 'torque': 367.4, 'gear': 3}
+    stock   half boost  speed stuck at 0  cut from 6700, fuel back at 6625 | at 2500: {'timing': 18.77, 'load': 1.5, 'plate': 96.38, 'duty': 78.51, 'target': 705.0, 'torque': 367.4, 'gear': 3}
+    stock   light       speed right       cut from 6700, fuel back at 6625 | at 2500: {'timing': 45.04, 'load': 0.5, 'plate': 35.94, 'duty': 78.51, 'target': 421.31, 'torque': 282.74, 'gear': 3}
+    stock   light       speed stuck at 0  cut from 6700, fuel back at 6625 | at 2500: {'timing': 45.04, 'load': 0.5, 'plate': 33.2, 'duty': 78.51, 'target': 421.31, 'torque': 282.74, 'gear': 3}
+    134 logs, 55.8 h with a speed; 0 times 0 between two rows over 15 mph
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, 20.19e: cut from 4000 rpm, fuel back at 3975 (load 0.5 and 1.5). With the right speed 6700 and 6675.
+- OBSERVED: at load 2.2 fuel did not come back until the run ended at 2500 rpm. That is the boost rule of item 454 (over 9.67 psi the cut does not let go). The pressure was held in the run, on a car it falls during a cut.
+- OBSERVED: nothing else changes except the throttle plate at light load, 3.5 points less.
+- OBSERVED: 134 logs, 55.8 h, no false 0.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- How likely a stuck 0 is was not judged. The speed comes from the brake unit over the network; if that unit falls silent, the ECU uses 10 km/h and the launch limit stays off (item 353).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

@@ -11061,7 +11061,7 @@ Named 26 functions and 4 cells (cluster `warm_up_codes`). No lever. Optional log
 Trace: `disassembly/analysis/speed_sensor_codes_trace.txt`. Emulation: `scripts/trace/emu_speed_sensor_codes.py` (5 checks, all PASS). Same in stock, 20.19c and 20.19e.
 
 * Speed reaches the engine unit only from the brake (ABS) unit over the network. P0500 = one of two wheel speeds at or above 300 km/h for 2.8 s, unless the brake unit announces it.
-* **A speed stuck at 0 is not seen.** The launch limiter works below 8 km/h, so with a false 0 it would stay on while driving (inferred from item 300 and the limiter's own rule, not run).
+* **A speed stuck at 0 is not seen.** The launch limiter works below 8 km/h, so with a false 0 it would stay on while driving (inferred from item 300 and the limiter's own rule, not run). **Run since: yes, cut from 4000 rpm (item 695).**
 * A silent brake unit gives a network code instead; both make the ECU use 10 km/h, which turns the launch limiter off.
 * Plan row 159 (P0011 / P0021, P0016 / P0018) was already answered by items 140, 204 and 206.
 
@@ -16052,3 +16052,14 @@ Trace: `disassembly/analysis/every_stored_code_trace.txt`. Script: `scripts/trac
 
 * **In a log:** FBKC standing at exactly −5.0 and timing 10° low together mean a knock sensor code, not knock.
 * **Not testable here:** cam, idle speed and throttle codes.
+
+---
+
+## 695. With a speed signal stuck at 0 the tune cuts fuel at 4000 rpm on the road; in 55.8 hours of logs that never happened — **ANSWERS plan row 500; CONFIRMS the inferred line of item 353; 2027-01-01; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/speed_stuck_at_zero_trace.txt`. Scripts: `scripts/trace/speed_stuck_at_zero.py`, `scripts/trace/false_zero_speed_in_logs.py`.
+
+* **Cut from 4000 rpm, back at 3975,** in 3rd gear at light load and in boost. Over 9.67 psi it lets go only when boost has fallen.
+* **Stock** is not affected. It comes from the launch patch.
+* **How to know it:** the speedometer or logged MPH at 0 while the car moves, and a hard cut at 4000 rpm. Lift, and keep under 4000 rpm.
+* **No false 0** between two moving rows in 134 logs.
