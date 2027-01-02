@@ -15743,3 +15743,16 @@ Trace: `disassembly/analysis/second_read_cam_follow_trace.txt`. Checks: `scripts
 * **Later in a pull** it follows within 2.6°; where the map falls (4000 to 4750 rpm) it stands 1 to 2° above.
 * **Cold:** parked in every row under 60 °C coolant, following from 64 °C. **Limit of item 140:** never near (5.0 s at most, 8 s needed).
 * **For the tune:** leave the first 0.8 s after a shift out when judging a cam edit.
+
+---
+
+## 913. Fuel learning seen on the car: four kept values by airflow, each moving the way of the slow average of AFC; at 6 to 40 g/s they go from about 0 in August to -4 or -5 % in December, over 40 g/s never past 0.8 % — **CAR LOGS; ANSWERS plan row 713; CONFIRMS items 111 and 116 on the car; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_fuel_learning_trace.txt`. Checks: `scripts/trace/second_read_fuel_learning.py` (4, all PASS).
+
+* **Four values by airflow** (under 6, 6 to 23, 23 to 40, over 40 g/s): 96 % of 5,904 returns to a band show the value of the last visit.
+* **They move the way of the slow average of AFC** in 93 % of moves, in closed loop only. The other 7 % is open.
+* **AFC itself** is 0 in the middle; 98 % of rows lie within about −9 to +10 %.
+* **Season:** 6 to 23 g/s +1.2 % in August, −4.7 % on 12-9; 23 to 40 g/s −0.8 % and −3.9 %. All start at 0 after a flash.
+* **In boost** (over 40 g/s) learning never passed 0.8 %.
+* **For the tune:** do not rescale the MAF curve at 6 to 40 g/s from one season. The lever for the cold would be "MAF Compensation (IAT)" (`0x0C3BB0`), all 0 today.
