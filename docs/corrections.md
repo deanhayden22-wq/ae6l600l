@@ -17136,3 +17136,13 @@ Trace: `disassembly/analysis/air_past_throttle_coasting_trace.txt`. Script: `scr
 
 * **In driving it does nothing you would feel:** intake pressure while coasting is up by 0.2 psi at most.
 * **Why still look:** the same path is under boost in a pull. Then air can go backwards through it, or oil vapour forwards.
+
+---
+
+## 763. At idle only P0507 reports air past the throttle; P0068 and P0101 stay quiet up to 10 g/s — **ANSWERS plan row 568 for idle; FOLLOWS item 758; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/more_air_codes_trace.txt`. Script: `scripts/trace/more_air_codes.py`.
+
+* **150 s of warm idle:** P0507 from 3 g/s up. P0068 and P0101 never, not even with 10 g/s.
+* **Not run:** the same while driving.
+* **So for a small path like the present one** the log is the only warning: `health_check.py` (item 757).
