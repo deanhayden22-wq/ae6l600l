@@ -21609,3 +21609,14 @@ Trace: `disassembly/analysis/limit_pairs_helper_trace.txt`. Emulation: `scripts/
 - **Fine Correction bottom rpm has two readers.** The learning window (`0x046A4A`, `[82AD]`) uses the helper: the upper number decides. A second flag (`0x0457D2`, `[824D]`) tests the lower number first: there the lower one decides (item 1600). If the two are crossed, the two flags switch at different rpm. So never cross this pair.
 - **Three pairs are stored as limit and gap:** boost-limit fuel cut (`0x0CC534`), tip-in speed trigger (`0x0D2C84`), throttle run-down (`0x0D6798`). There the off point moves along with the limit.
 - **Lever:** none new. Move both numbers by the same amount.
+
+## 1731. Of 111 items between 900 and 1721 that leave something open, 9 hold a point the ROM code can still answer, and none of them is a lever (row 1725; adds to items 1114, 1223, 1249)
+
+Trace: `disassembly/analysis/open_points_900_trace.txt`. Check: `scripts/trace/open_points_900.py` (2 checks: no item forgotten, none too many; `--all` prints the whole list).
+
+- **Read:** 158 places in 111 items that say "not established", "not run" or the like.
+- **40 need a log or the car,** mostly the first log of 20.19g or an address of `docs/car-log-list.md`.
+- **25 are answered since,** or have a plan row. **37 hold nothing to find out:** small samples, limits of a method, chips outside the program.
+- **9 are left for the code:** peak boost of the newest 20.19g in the whole program (1108), slow two-byte counters (1125), key off and on while rolling (1128), fault tests that were only read (1134, 1159, 1601), 15 quoted limits never reached by running (1146), whether lasting knock is taken for normal (1218), the front sensor test in the whole program (1706).
+- **Closed here from older records:** `0xFFFF7AF4` is a fuel addend that is never on (items 108, 863; label put right). `0xFFFF24F6` comes from the tank pressure test P1449 (item 809). The lamp for P050A and P050E comes at the second failing drive in a row (item 349).
+- **Limit:** found by words, sorted by reading. Branches not joined here are not in it.
