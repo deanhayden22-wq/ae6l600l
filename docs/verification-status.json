@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 04:09",
+ "generated": "2027-01-02 04:10",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 769
+  "disassembly_corpus_files": 770
  },
  "taxonomy": [
   {
@@ -30140,7 +30140,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "46 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/cylinder_mixture_gate_trace.txt ..."
+     "detail": "47 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/ac_from_old_logs_trace.txt, disassembly/analysis/can_transmit_set_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"

@@ -17281,3 +17281,14 @@ Trace: `disassembly/analysis/cold_start_19g_trace.txt`. Checks: `scripts/trace/e
 * **The seventh (7-29)**, a hard pull-away: timing up to 6.4 degrees higher and 0.9 AFR leaner just after a fuel cut. Both are edits of 20.19g.
 * **Warm idle:** the same in 20.19c, 20.19f and 20.19g, air conditioning off and on.
 * **Not seen here:** the new airflow curve and the plate, because both come from the log.
+
+---
+
+## 1258. Old logs show the air conditioning at a warm idle: airflow under 4.35 g/s is off, over 4.75 is on, with half a minute of 120 between — **CAR LOGS; ANSWERS plan row 1258; ADDS to items 910 and 938; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/ac_from_old_logs_trace.txt`. Checks: `scripts/trace/ac_from_old_logs.py` (3, all PASS).
+
+* **Rule, warm idle at 800 rpm:** under 4.35 g/s off, over 4.75 on. Only 0.4 % of the time lies between.
+* **Switches:** 15, by 1.2 g/s and 1.4 points of plate.
+* **When:** 45 % of July idle, 32 % of August, under 1 % in November and December.
+* **While driving** it cannot be told; log byte `0xFFFF5BE3`.
