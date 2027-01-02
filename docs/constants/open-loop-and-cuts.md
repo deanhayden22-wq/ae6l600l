@@ -88,7 +88,7 @@
 | `0x0CBC7C` | idle_correction_permission_dead_run_passes_limit_2 | u16 | 0 | same | [67EC] >= **it** | `0x03817C` idle_correction_permission_dead |
 | `0x0CBC84` | fuel_addend_never_on_fn382C2_cnt16_limit_1 | u16 | 0 | same | [7B3A] >= **it** | `0x0382C2` fuel_addend_never_on_calc |
 | `0x0CBC8A` | fuel_addend_never_on_fn382C2_cnt16_limit_2 | u16 | 0 | same | [7B3A] >= **it** | `0x0382C2` fuel_addend_never_on_calc |
-| `0x0CBC8C` | rear_o2_rich_hold_rear_o2_rich_count_limit | u16 | 0 | same | [7BB2] >= **it** | `0x039668` rear_o2_rich_hold_check |
+| `0x0CBC8C` | rear_o2_hold_count_limit | u16 | 0 | same | [7BB2] >= **it** | `0x039668` rear_o2_hold_check |
 | `0x0CBC8E` | cl_limit_flags_off_addend_on_passes_limit | u16 | 0 | same | [7C02] >= **it** | `0x039E6E` cl_limit_flags_off |
 | `0x0CBC90` | overrun_tier_comparator_overrun_cut_count_limit | u16 | 625 | same | [7CAA] > **it** | `0x03AE6C` overrun_tier_comparator |
 | `0x0CBC92` | overrun_tier_comparator_limit | u16 | 0 | same | **it** = 0<br>? >= **it**<br>[7C8C] = **it** or 13 | `0x03AE6C` overrun_tier_comparator<br>`0x03AF88` rpm_banded_count_threshold_ladder |
@@ -114,8 +114,8 @@
 | `0x0CBDAA` | misfire_count_reached_misfires_in_turns_limit | u16 | 18 | same | [9FAA] >= **it** | `0x03A230` misfire_count_reached_check |
 | `0x0CBDAC` | misfire_count_reached_limit_1 | u16 | 65535 | same | ? > **it** | `0x03A230` misfire_count_reached_check |
 | `0x0CBDAE` | misfire_count_reached_limit_2 | u16 | 0 | same | ? > **it** | `0x03A230` misfire_count_reached_check |
-| `0x0CBDB0` | high_load_window_passes_in_limit | u16 | 18750 | same | [7C22] >= **it** | `0x03A4FE` high_load_check |
-| `0x0CBDB2` | high_load_window_passes_out_limit | u16 | 0 | same | [7C24] >= **it** | `0x03A4FE` high_load_check |
+| `0x0CBDB0` | high_load_window_passes_in_limit | u16 | 18750 | same | [7C22] >= **it** | `0x03A4FE` load_speed_window_check |
+| `0x0CBDB2` | high_load_window_passes_out_limit | u16 | 0 | same | [7C24] >= **it** | `0x03A4FE` load_speed_window_check |
 | `0x0CBDB4` | get_fixed_injector_ticks_number | u32 | 30800 | same | returns **it**<br>argument r4 of 0x009E44: **it** | `0x03D634` get_fixed_injector_ticks<br>`0x03D640` injector_latency_fixed_start |
 | `0x0CBF40` | cl_target_lambda_max_start | f32 | 1.05 | same | [7BDC] = **it**<br>[7BD8] = 0.95 or **it** or max(([7BD8] - 0.1), table 0AD348)<br>[7BDC] = min(0.95, **it**) or min(**it**, **it**) | `0x0399EE` cl_target_max_start<br>`0x039D1C` cl_target_upper_limit_choose |
 | `0x0CC1CC` | at_gear4_ol_rpm_high | f32 | 5800 | same | 6100 or 3500 or 3500 or 3500 or 3500 or 3500 or 4300 or **it** > [6624] | `0x03643A` ol_delay_word_update |
@@ -243,8 +243,8 @@
 | `0x0CC3E8` | rich_target_part_max | f32 | 0.03 | same | [7BAC] = limit(((1 / (([77DC] + [77D8]) + 1)) + -1), 0 to **it**) | `0x03961C` rich_target_part_from_trims |
 | `0x0CC3EC` | rich_target_part_rich_target_part_raw_ceiling | f32 | 0 | same | [7BAC] = limit(((1 / (1 - [7800])) + -1), 0 to **it**) | `0x03952C` rich_target_part_calc |
 | `0x0CC3F0` | rich_target_part_number | f32 | 0 | same | limit(?, 0 to 0 or **it**) | `0x03952C` rich_target_part_calc |
-| `0x0CC3F4` | rear_o2_rich_hold_rich_target_part_limit | f32 | 0 | same | **it** > [7BA8] | `0x039668` rear_o2_rich_hold_check |
-| `0x0CC3F8` | rear_o2_rich_hold_rear_o2_volts_copy_limit | f32 | 1 | same | [7BB4] > **it** | `0x039668` rear_o2_rich_hold_check |
+| `0x0CC3F4` | rear_o2_hold_rich_target_part_limit | f32 | 0 | same | **it** > [7BA8] | `0x039668` rear_o2_hold_check |
+| `0x0CC3F8` | rear_o2_hold_volts_limit_high | f32 | 1 | same | [7BB4] > **it** | `0x039668` rear_o2_hold_check |
 | `0x0CC3FC` | small_pulse_factor_F_rpm_limit | f32 | 4000 | same | **it** > [6624] | `0x0397AC` small_pulse_factor_F |
 | `0x0CC400` | small_pulse_gate_us | f32 | 600 | same | **it** > [7344] | `0x0397AC` small_pulse_factor_F |
 | `0x0CC404` | post_cut_fuel_rear_o2_volts_limit | f32 | 0.25 | same | **it** > [43FC] | `0x03988E` post_cut_fuel_calc |
@@ -361,10 +361,10 @@
 | `0x0CC608` | high_load_term_high_load_term_off_step_up | f32 | 0 | same | [7C1C] = min(([7C1C] + **it**), 0)<br>returns 0x03A4FE() or min(([7C1C] + **it**), 0) | `0x03A4A8` high_load_term_calc |
 | `0x0CC60C` | high_load_term_high_load_term_off_step_down | f32 | 0 | same | [7C1C] = max(([7C1C] - **it**), 0) | `0x03A4A8` high_load_term_calc |
 | `0x0CC610` | high_load_term_high_load_term_off_ceiling | f32 | 0 | same | [7C1C] = min(([7C1C] + 0), **it**)<br>returns 0x03A4FE() or min(([7C1C] + 0), **it**) | `0x03A4A8` high_load_term_calc |
-| `0x0CC614` | high_load_limit_low | f32 | 4.9 | same | **it** > [63F8] | `0x03A4FE` high_load_check |
-| `0x0CC618` | high_load_limit_high | f32 | 5 | same | **it** > [63F8] | `0x03A4FE` high_load_check |
-| `0x0CC61C` | high_load_speed_limit_low | f32 | 300 | same | **it** > [65FC] | `0x03A4FE` high_load_check |
-| `0x0CC620` | high_load_speed_limit_high | f32 | 301 | same | **it** > [65FC] | `0x03A4FE` high_load_check |
+| `0x0CC614` | high_load_limit_low | f32 | 4.9 | same | **it** > [63F8] | `0x03A4FE` load_speed_window_check |
+| `0x0CC618` | high_load_limit_high | f32 | 5 | same | **it** > [63F8] | `0x03A4FE` load_speed_window_check |
+| `0x0CC61C` | high_load_speed_limit_low | f32 | 300 | same | **it** > [65FC] | `0x03A4FE` load_speed_window_check |
+| `0x0CC620` | high_load_speed_limit_high | f32 | 301 | same | **it** > [65FC] | `0x03A4FE` load_speed_window_check |
 | `0x0D2970` | no_spark_count_limit_no_spark_counts_allowed_value_1 | u8 | 0 | same | [7E74] = **it** | `0x03E9C8` no_spark_count_limit |
 | `0x0D2971` | no_spark_count_limit_no_spark_counts_allowed_value_2 | u8 | 4 | same | [7E74] = **it** | `0x03E9C8` no_spark_count_limit |
 | `0x0D2972` | no_spark_count_limit_no_spark_counts_allowed_value_3 | u8 | 3 | same | [7E74] = **it** | `0x03E9C8` no_spark_count_limit |

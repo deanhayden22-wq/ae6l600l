@@ -52,11 +52,11 @@ The access lock code (service 27) is left out of this page on purpose.
 | `0x0D6187` | idle_target_ramp_anti_stall_key_on_mark_limit | u8 | 125 | same | [8BA0] > **it** | `0x054BF2` idle_target_ramp_step |
 | `0x0D6188` | throttle_rundown_target_limit | u8 | 1 | same | **it** = 1 | `0x055D10` throttle_rundown_target |
 | `0x0D6189` | idle_air_rpm_falls_term_limit | u8 | 0 | same | **it** = 0 | `0x05408C` idle_air_rpm_falls_term |
-| `0x0D618A` | throttle_speed_estimate_factor | u16 | 2883 | same | ([8D18] * **it**) >= 0<br>argument r4 of 0x0BDD5A: ([624A] * **it**)<br>([624A] * **it**) | `0x05703C` throttle_speed_estimate_calc<br>`0x056ED4` throttle_observer_start |
+| `0x0D618A` | throttle_position_filter_gain_now | u16 | 2883 | same | ([8D18] * **it**) >= 0<br>argument r4 of 0x0BDD5A: ([624A] * **it**)<br>([624A] * **it**) | `0x05703C` throttle_position_filter<br>`0x056ED4` throttle_observer_start |
 | `0x0D618C` | throttle_observer_start_argument | u16 | 61288 | same | argument r5 of 0x0BE654: ?<br>shll16 of **it** | `0x056ED4` throttle_observer_start |
 | `0x0D618E` | throttle_control_reset_throttle_integrator_value | u16 | 0 | same | [8D48] = **it**<br>[8D32] = **it**<br>[8D48] = 0x0BDD5A() or **it** | `0x056E78` throttle_control_reset<br>`0x056ED4` throttle_observer_start<br>`0x05755A` throttle_i_update |
-| `0x0D6190` | throttle_speed_estimate_plate_speed_last_pass_factor_high | u16 | 63317 | same | ([8D1A] * **it**) >= 0 | `0x05703C` throttle_speed_estimate_calc |
-| `0x0D6192` | throttle_speed_estimate_plate_speed_last_pass_factor_low | u16 | 62850 | same | ([8D1A] * **it**) >= 0 | `0x05703C` throttle_speed_estimate_calc |
+| `0x0D6190` | throttle_position_filter_own_last_factor | u16 | 63317 | same | ([8D1A] * **it**) >= 0 | `0x05703C` throttle_position_filter |
+| `0x0D6192` | throttle_position_filter_gain_before | u16 | 62850 | same | ([8D1A] * **it**) >= 0 | `0x05703C` throttle_position_filter |
 | `0x0D6194` | throttle_gains_settled_argument_1 | u16 | 768 | same | argument r4 of 0x0BDD1C: (**it** + 32768)<br>(**it** + 32768) | `0x0571A4` throttle_gains_settled |
 | `0x0D6196` | throttle_gains_settled_argument_2 | u16 | 1280 | same | argument r4 of 0x0BDD1C: (**it** + 32768)<br>(**it** + 32768) | `0x0571A4` throttle_gains_settled |
 | `0x0D6198` | throttle_control_reset_servo_p_gain_hold_value | u16 | 768 | same | [8D22] = **it**<br>[8D26] = **it** | `0x056E78` throttle_control_reset |
@@ -272,8 +272,8 @@ The access lock code (service 27) is left out of this page on purpose.
 | `0x0D64F8` | idle_target_state_table_floors_idle_floor_steering_value | f32 | 750 | same | [8938] = **it** | `0x050E0C` idle_target_state_table_floors |
 | `0x0D64FC` | idle_air_learn_limit_high | f32 | 750 | same | 10000 > **it**<br>[8938] = max(([8938] - **it**), 0)<br>returns max(([8938] - **it**), 0) | `0x052644` idle_air_learn_permit<br>`0x050E0C` idle_target_state_table_floors |
 | `0x0D6500` | idle_target_low_battery_rpm_limit | f32 | 650 | same | **it** > [6624] | `0x051558` idle_target_low_battery_calc |
-| `0x0D6504` | idle_air_learn_limit_low | f32 | 0 | same | near(**it**, 0, +-0.195312) = 0<br>[8954] = **it** | `0x052644` idle_air_learn_permit<br>`0x05149A` idle_floor_cams_timer |
-| `0x0D6508` | idle_floor_cams_timer_idle_floor_in_gear_step_down | f32 | 800 | same | [8954] = max(([8954] - **it**), 0)<br>returns 0x0299AC() or max(([8954] - **it**), 0) | `0x05149A` idle_floor_cams_timer |
+| `0x0D6504` | idle_air_learn_limit_low | f32 | 0 | same | near(**it**, 0, +-0.195312) = 0<br>[8954] = **it** | `0x052644` idle_air_learn_permit<br>`0x05149A` idle_floor_in_gear_set |
+| `0x0D6508` | idle_floor_cams_timer_idle_floor_in_gear_step_down | f32 | 800 | same | [8954] = max(([8954] - **it**), 0)<br>returns 0x0299AC() or max(([8954] - **it**), 0) | `0x05149A` idle_floor_in_gear_set |
 | `0x0D650C` | idle_target_ceiling_reset_value_1 | f32 | 12800 | same | [8958] = **it** | `0x0516B0` idle_target_ceiling_reset |
 | `0x0D6510` | idle_target_ceiling_reset_value_2 | f32 | 12800 | same | [8958] = **it** | `0x0516B0` idle_target_ceiling_reset |
 | `0x0D6514` | idle_target_ceiling_reset_value_3 | f32 | 12800 | same | [8958] = **it** | `0x0516B0` idle_target_ceiling_reset |
@@ -650,8 +650,8 @@ The access lock code (service 27) is left out of this page on purpose.
 | `[8CF0]` | pedal_fault_plate |
 | `[8CF4]` | passes_since_pedal_fault |
 | `[8CF8]` | throttle_spring_test_plate_target |
-| `[8D18]` | throttle_speed_estimate |
-| `[8D1A]` | plate_speed_last_pass |
+| `[8D18]` | throttle_position_filter_state |
+| `[8D1A]` | throttle_position_filter_old |
 | `[8D1E]` | throttle_gain_p_by_error |
 | `[8D22]` | servo_p_gain_hold |
 | `[8D24]` | throttle_gain_i_held |

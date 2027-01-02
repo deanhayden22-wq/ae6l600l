@@ -1162,7 +1162,7 @@
 | `[6544]` | front_lambda_smooth_a |
 | `[6548]` | front_lambda_smooth_b |
 | `[655C]` | sai_pressure_slow |
-| `[6568]` | air_pump_pressure_mmhg_copy |
+| `[6568]` | air_pump_pressure_middle |
 | `[656C]` | pump_pressure_change |
 | `[6570]` | air_pump_line_pressure |
 | `[6578]` | sai_pressure_keyed_mean |

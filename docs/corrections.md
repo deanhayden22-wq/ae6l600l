@@ -16624,3 +16624,17 @@ Trace: `disassembly/analysis/named_writers_trace.txt`. Emulation: `scripts/trace
 - **52** are read from the bytes. Most take the address from a table of addresses in the ROM, such as `0x0743EE` for `0xFFFF9844` (table entry `0x097D68`). They were not seen running.
 - **For the next search:** a cell without a writer may be reached through such a table. Look for its address as a 4-byte number in the ROM before calling it constant.
 - **Lever:** none.
+
+---
+
+## 897. Of 18,655 labels, 72 have different names on two of the night's lines; 8 groups also differed in meaning and are settled (row 697)
+
+Trace: `disassembly/analysis/labels_two_lines_trace.txt`. Emulation: `scripts/trace/emu_labels_two_lines.py` (8 checks, all PASS).
+
+**72 of 18,655 labels have different names on two lines**; 59 more got the same new name twice. For most of the 72 either name is right. Eight groups differed in meaning and were run in the emulator:
+
+- **This line was wrong, now corrected:** `[8D18]` is a filtered plate position, not a speed. `[7BB0]` is set at a rear sensor voltage of 1.0 V or LESS, not above a limit. `0x03A4FE` tests a narrow window (load 4.9 to 5.0 and 300 to 301 km/h). `0x05149A` sets `[8954]`, not `[8968]`. `[658C]` and `[6590]` are the highest and lowest air pump pressure, `[6568]` their middle.
+- **This line was right:** `[659C]` and `[659E]` are the throttle motor supply (full scale 20 V), not the 5 V sensor supply. `[412C]` and `[4148]` are followed slowly; they are plain copies only at the start.
+- **Neither was exact:** `[94B4]` compares two closed loop model values, `[950C]` and `[9510]`. Which physical side it stands for is open.
+- **When merging:** the trace lists all 72 with both names.
+- **Lever:** none.

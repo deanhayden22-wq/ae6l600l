@@ -39,7 +39,7 @@ if __name__ == '__main__':
         elif c in WORD or t[2] and not p or (t[1], f) == (1, 'u16'): group += 1
         else: bad.append((r['address'], t[0][0], f))
     print('FAIL ' if bad else 'PASS ', f'T2  {n} labels with a type word: {ok} fit, {group} are cleared several at a time or byte by byte, {len(bad)} do not fit', bad[:5])
-    lo, hi = (struct.unpack('>f', TP.C[a:a + 4])[0] for a in (0x0D2AE8, 0x0D2AEC)); q = {k: f64(*k) for k in ((590., 0), (650., 0), (650., 1), (710., 1))}
+    lo, hi = (struct.unpack('>f', TP.C[a:a + 4])[0] for a in (0x0D2AF0, 0x0D2AEC)); q = {k: f64(*k) for k in ((590., 0), (650., 0), (650., 1), (710., 1))}
     b3 = not (q[(590., 0)] == {1} and q[(650., 0)] == {0} and q[(650., 1)] == {1} and q[(710., 1)] == {0})
     print('FAIL ' if b3 else 'PASS ', f'T3  [7F64]: limits {lo:g} / {hi:g} rpm;', q)
     good = not (d or bad or b3); print(f'\n{n} labels.', 'ALL PASS' if good else 'FAILED'); sys.exit(not good)

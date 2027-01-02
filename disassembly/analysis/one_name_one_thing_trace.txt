@@ -44,4 +44,4 @@ THE NEW NAMES
   0x036848: exhaust_temp_estimate -> exhaust_temp_estimate_calc
   0x07CB30: injector_check_allowed -> injector_check_permission
   0xFFFF3654: coolant_at_engine_stop -> coolant_at_engine_stop_for_air_pump
-  0x05703C: throttle_speed_estimate -> throttle_speed_estimate_calc
+  0x05703C: throttle_speed_estimate -> throttle_position_filter
