@@ -16094,3 +16094,14 @@ Trace: `disassembly/analysis/air_sum_warm_start_trace.txt`. Checks: `scripts/tra
 * **Tune:** a cold and a warm start get the same fuel. Only six RAM words differ, all inside the switched-off rear trim.
 * **Stock:** rear trim gain × 0.4 up to 640 g of air, × 1.0 from 1600 g; a start at 80 °C or more begins at 928 g.
 * **Unit:** 31.2 per g/s and second.
+
+---
+
+## 942. The dent at 6 to 8 g/s is mostly the airflow curve: 7.58 g/s at 1.48 V stands 10 % over its neighbours, and at the same rpm the correction jumps by 3 to 7 points on every day; the rest comes from standing with extra load — **CAR LOGS; BINS; ANSWERS plan row 742; FOLLOWS items 527 and 934; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/airflow_dent_trace.txt`. Checks: `scripts/trace/airflow_dent.py` (5, all PASS).
+
+* **Curve:** "MAF Sensor Scaling" point 7.58 g/s (1.480 V) stands 10 % over the line between its neighbours, 8.11 g/s 5 % under. Same in 20.19c to 20.19g.
+* **Same rpm (1400 to 2600):** correction −2 to −3 % at 6.4 to 7.6 g/s, +1 to +2.5 % at 8.1 to 10 g/s. Seven of seven days jump the same way.
+* **Standing** at 6.4 g/s reads −6.2 %: not a curve matter.
+* **Option, not a need:** 6.44 −2 %, 7.58 −3 %, 8.11 +1 %, and 9.27, 9.96, 11.89, 14.26 +2 to +3 %. Tried on the other half of the logs, the spread fell from about 2.0 to 1.1 %.
