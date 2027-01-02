@@ -15951,3 +15951,18 @@ Trace: `disassembly/analysis/smallest_step_trace.txt`. Script: `scripts/trace/sm
 | "Target Boost", duty, cam | 0.019 psi, 0.004 %, 0.005° |
 
 * **For a proposal:** write timing edits in multiples of 0.35° (0.35, 0.70, 1.05, 1.41). "+0.5°" becomes 0.35 or 0.70.
+
+---
+
+## 689. FFB, target boost, duty and CL/OL in a log can be 64 ms old; timing and injector time are new at every firing — **ANSWERS plan row 494; USES item 263; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/channel_age_trace.txt`. Script: `scripts/trace/channel_age.py`.
+
+| Renewed | Channels |
+|---|---|
+| every 64 ms | FFB, Trgt_Boost, wgdc, CL/OL |
+| every 8 ms | RQTQ, Accelerator, Throttle |
+| every firing (10 ms at 3000 rpm, 5 at 6000) | Timing, MAF, MAP, IPW, FLKC |
+
+* **In quick changes** do not compare FFB and IPW of the same row. FFB can be one or two rows behind.
+* **A fresher commanded mixture:** f32 `0xFFFF7310` (14.7 divided by it). **The ECU's own load:** f32 `0xFFFF63F8`. Both are new at every firing.
