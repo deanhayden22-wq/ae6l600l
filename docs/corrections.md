@@ -16295,3 +16295,19 @@ Trace: `disassembly/analysis/after_gear_change_trace.txt`. Script: `scripts/trac
 * **The cam target lags too:** 19° against 26° at 0.5 s.
 * **Against knock there** a degree of base timing would be needed in the cells passed while boost rises, at the cost of steady driving.
 * **The logs** (items 961, 964, 968 on branch `lane3-lines-together-2027-01-01`) put knock after shifts on the cam, not on timing. This effect is the smaller one.
+
+---
+
+## 710. The load the maps use is 54 to 135 ms late: one number, 0.09 per half turn, at `0x0C3124` and `0x0C3128`, the same in stock — **ANSWERS plan row 515; EXPLAINS item 709; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/load_lag_trace.txt`. Script: `scripts/trace/load_lag.py`.
+
+| Rpm | Load is late by | Extra timing while load rises from 1.0 to 2.5 in 0.3 s: most / mean of 1 s | with 0.18 instead of 0.09 |
+|---|---|---|---|
+| 2000 | 135 ms | 3.9° / 1.0° | 2.5° / 0.5° |
+| 3500 | 77 ms | 2.8° / 0.6° | 1.5° / 0.3° |
+| 5500 | 54 ms | 1.5° / 0.3° | 0.8° / 0.1° |
+
+* **When reading logs:** the log's own `load` has no lag. Shift it by these times before looking up a timing cell in a fast press.
+* **A lever, not a proposal:** the lag also smooths the airflow sensor, and that side was not tested.
+* **Need:** small. In the logs the effect after shifts is 0.2 to 0.5° (item 711).
