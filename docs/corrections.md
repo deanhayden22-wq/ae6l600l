@@ -17237,3 +17237,14 @@ Trace: `disassembly/analysis/starts_throttle_closed_trace.txt`. Checks: `scripts
 * **Likely reason on 7-29 and 8-8:** the air conditioning; with it on 2.5 and 1.7 degrees become 0.8 and 0.7. Not proven.
 * **Not the clutch:** 1.20 to 1.14 degrees.
 * **For the next logs:** bytes `0xFFFF6254` and `0xFFFF5BE3`.
+
+---
+
+## 1254. The undefined table `0x0AD810` adds load-rise fuel on a cold engine only; 7 of 1,867 logged minutes would feel it, so no edit — **EMULATION AND CAR LOGS; ANSWERS plan row 1254; ADDS to items 1238 and 1239; NOT A PROPOSAL; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/cold_only_rise_fuel_trace.txt`. Checks: `scripts/trace/emu_cold_only_rise_fuel.py` (3, all PASS).
+
+* **As is**, rise of 0.075 in load: 6.5 % at 20 C, 5.2 at 50 C, 2.2 at 85 C.
+* **Raised by half up to 60 C:** 9.7, 7.8 and 2.2 %. `0x0AD82C` has no part in it.
+* **Driving under 60 C:** 32 of 1,867 minutes, 7 at load 0.7 and more.
+* **No edit:** go easy until the engine is warm.
