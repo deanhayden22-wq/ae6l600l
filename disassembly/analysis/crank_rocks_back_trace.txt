@@ -1,0 +1,59 @@
+THE ENGINE STOPS AND THE CRANK ROCKS BACK: WHAT POSITION DOES THE ECU BELIEVE?
+Item 1826, plan row 1931.  2027-01-02.  Single reader.  Script: scripts/trace/crank_rocks_back.py (7 checks, ALL PASS).
+
+QUESTION
+  Item 1792 left out the crank rocking back as the engine stops.  Can a spark or an injection fall at a wrong place, then
+  or at the next start?
+
+WHAT THE CODE DOES (observed in the bytes)
+  0x0073F2   counts teeth and looks for the gaps in the wheel.  One sensor, no direction: a tooth that passes backwards
+             is counted as the next one forwards.
+  0x0070BA   poll; calls 0x0079F4, which reads bit 0 of 0xFFFFF6E8.
+  0079FE: 2348  tst r4,r3          ; bit 0 set: no edge for 2,000,000 counts = 0.5 s (item 303 and the flags_415C trace)
+  007A44: AB8C  bra 0x007160       ; position, cam marks and tooth speed are all cleared
+  So the position never outlives 0.5 s without a tooth.  The next start looks for it from nothing.
+
+MODEL
+  The ROM's decoder 0x007110 and cam edge 0x00713C get every edge of the wheel of items 303 and 320.  700 rpm, four turns of
+  coasting, 36 stop angles; a swing back of 20, 45, 90 or 150 degrees in 0.2 s; a pause; then the starter at 200 rpm.
+  The coil part is the ROM's coil code on the timer model of item 1792.
+  Assumed: a real swing takes about 0.2 s, goes back once, and the sensor gives an edge at the same place both ways.
+
+RESULT (emulated)
+  coil: crank degrees of its spark while coasting (middle, lowest, highest) {0: 170, 1: 529, 2: 350, 3: 710}
+     pause 0.1 s, back 20: stops of 36 with a wrong step while coasting 0, in the swing 24 (worst 30 deg), with the starter 34 (worst 260 deg, at most 7 steps); half-turn messages in the swing, each can order an injection: 4, at most 1 in one stop
+     pause 0.1 s, back 45: stops of 36 with a wrong step while coasting 0, in the swing 34 (worst 290 deg), with the starter 36 (worst 300 deg, at most 7 steps); half-turn messages in the swing, each can order an injection: 12, at most 1 in one stop
+     pause 0.1 s, back 90: stops of 36 with a wrong step while coasting 0, in the swing 36 (worst 350 deg), with the starter 30 (worst 360 deg, at most 7 steps); half-turn messages in the swing, each can order an injection: 16, at most 1 in one stop
+     pause 0.1 s, back 150: stops of 36 with a wrong step while coasting 0, in the swing 36 (worst 350 deg), with the starter 32 (worst 310 deg, at most 7 steps); half-turn messages in the swing, each can order an injection: 22, at most 1 in one stop
+     pause 0.25 s, back 20: stops of 36 with a wrong step while coasting 0, in the swing 24 (worst 30 deg), with the starter 32 (worst 260 deg, at most 7 steps); half-turn messages in the swing, each can order an injection: 4, at most 1 in one stop
+     pause 0.25 s, back 45: stops of 36 with a wrong step while coasting 0, in the swing 34 (worst 290 deg), with the starter 36 (worst 300 deg, at most 7 steps); half-turn messages in the swing, each can order an injection: 12, at most 1 in one stop
+     pause 0.25 s, back 90: stops of 36 with a wrong step while coasting 0, in the swing 36 (worst 350 deg), with the starter 30 (worst 360 deg, at most 7 steps); half-turn messages in the swing, each can order an injection: 16, at most 1 in one stop
+     pause 0.25 s, back 150: stops of 36 with a wrong step while coasting 0, in the swing 36 (worst 350 deg), with the starter 30 (worst 310 deg, at most 7 steps); half-turn messages in the swing, each can order an injection: 22, at most 1 in one stop
+     pause 1.0 s, back 20: stops of 36 with a wrong step while coasting 0, in the swing 24 (worst 30 deg), with the starter 0 (worst 0 deg, at most 0 steps); half-turn messages in the swing, each can order an injection: 4, at most 1 in one stop
+     pause 1.0 s, back 45: stops of 36 with a wrong step while coasting 0, in the swing 34 (worst 290 deg), with the starter 0 (worst 0 deg, at most 0 steps); half-turn messages in the swing, each can order an injection: 12, at most 1 in one stop
+     pause 1.0 s, back 90: stops of 36 with a wrong step while coasting 0, in the swing 36 (worst 350 deg), with the starter 0 (worst 0 deg, at most 0 steps); half-turn messages in the swing, each can order an injection: 16, at most 1 in one stop
+     pause 1.0 s, back 150: stops of 36 with a wrong step while coasting 0, in the swing 36 (worst 350 deg), with the starter 0 (worst 0 deg, at most 0 steps); half-turn messages in the swing, each can order an injection: 22, at most 1 in one stop
+  D1 PASS coasting forwards the position is right at every stop angle
+  D2 PASS a swing back counts as forwards
+  D3 PASS starter more than 0.5 s after the last tooth: no wrong step at any stop angle or swing
+  D4 PASS starter sooner: the old position is used for at most 7 steps, until the next gap in the wheel does not fit
+     coils, back 45, pause 1.0: coasting 398 sparks, 0 at a wrong place; swing 14 sparks, 14 at a wrong place (-281 to -31 deg from its own, 10 with the cylinder closed and compressing), in 12 of 36 stops; standing 6 sparks, 6 at a wrong place (-130 to -110 deg from its own, 5 with the cylinder closed and compressing), in 6 of 36 stops; starter 0 sparks, 0 at a wrong place
+     coils, back 90, pause 1.0: coasting 398 sparks, 0 at a wrong place; swing 16 sparks, 16 at a wrong place (-282 to -39 deg from its own, 10 with the cylinder closed and compressing), in 12 of 36 stops; standing 12 sparks, 12 at a wrong place (-215 to -155 deg from its own, 0 with the cylinder closed and compressing), in 12 of 36 stops; starter 0 sparks, 0 at a wrong place
+     coils, back 45, pause 0.1: coasting 398 sparks, 0 at a wrong place; swing 14 sparks, 14 at a wrong place (-281 to -31 deg from its own, 10 with the cylinder closed and compressing), in 12 of 36 stops; standing 2 sparks, 2 at a wrong place (-110 to -110 deg from its own, 2 with the cylinder closed and compressing), in 2 of 36 stops; starter 38 sparks, 14 at a wrong place (-287 to -109 deg from i
+  K1 PASS coasting: no spark at a wrong place
+  K2 PASS swing: one or two late coil ends at a wrong place in some stops; a later start has none
+  K3 PASS starter within 0.5 s: sparks at a wrong place do happen
+  ALL PASS 7
+
+READING IT
+  * In the swing the ECU counts on forwards.  In a third of the stops one or two coils that were still charging, or were
+    switched on by a wrong step, end there, 31 to 282 degrees from their own place.  That is one weak event at standstill.
+  * Half-turn messages: at most one in a swing.  Whether it gives an injection was not run; with the engine standing it
+    would only wet the port.
+  * Starter within 0.5 s of the last tooth: the old, wrong position is used for up to 7 steps of 30 degrees, and in
+    10 of 36 stops a spark falls at a wrong place, in some with the cylinder compressing.  Then the next gap in the wheel
+    does not fit, the position is dropped (message 23, 0) and found again.
+  * Later than 0.5 s: no wrong step in 144 cases.
+
+NOT COVERED
+  Where this engine stops and how far it swings; more than one swing; whether such a spark would light anything.
