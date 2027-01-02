@@ -15827,3 +15827,20 @@ Trace: `disassembly/analysis/tables_at_real_points_trace.txt`. Scripts: `scripts
 
 * **An edit for light cruise belongs in the Cruise maps;** one for highway load belongs in Non-Cruise. Keep both the same and the question does not arise.
 * **The "cruise" of item 662** was steady 3000 rpm with torque 311 asked for. The page now says so.
+
+---
+
+## 680. The pedal cliff at 16.5 % is gone in 20.19e: the plate moves 0.6 to 0.9 points per 1 % pedal up to 25 % — **ANSWERS plan row 486; UPDATES "Cruise pedal hunting" in `docs/open-issues.md`; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/pedal_slope_trace.txt`. Script: `scripts/trace/emu_pedal_slope.py`.
+
+Plate points per 1 % pedal at 3000 rpm, steepest place in the band:
+
+| Pedal | 8-12 | 12-16 | 16-20 | 25-30 | 40-50 | 50-60 | 70-80 | 80-100 |
+|---|---|---|---|---|---|---|---|---|
+| stock | 1.3 | 1.1 | 0.8 | 0.4 | 0.4 | 0.3 | 1.2 | 13.5 |
+| 20.19e | 0.7 | 0.6 | 0.7 | 1.1 | 0.6 | 0.3 | 13.3 | 0 |
+| 20.19g | 0.7 | 0.6 | 0.7 | 1.2 | 0.8 | 0.3 | 11.8 | 0 |
+
+* **If the pedal still hunts at light cruise,** the pedal and plate maps are not the reason. Closed loop hops (item 491) are the next suspect.
+* **Near 75 % pedal** the plate goes from about 56 to 100 within 5 % of pedal.
