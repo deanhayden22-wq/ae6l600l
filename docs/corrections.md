@@ -16704,7 +16704,7 @@ Trace: `disassembly/analysis/every_two_byte_cell_trace.txt`. Checks: `scripts/tr
 Trace: `disassembly/analysis/who_fills_the_lists_trace.txt`. Checks: `scripts/trace/who_fills_the_lists.py`.
 
 * **207 of 324** cells now have the routine and the instruction that fills them; the trace lists them.
-* **23** showed only the store of 0, **94** none: front sensor test results, wake-up timer, driver chip lines, scan tool answers.
+* **23** showed only the store of 0, **94** none: front sensor test results (answered since, item 1137), wake-up timer, driver chip lines, scan tool answers.
 * **No effect on the tune:** these are test results and answers, not fuel, timing or boost.
 * **Left for after the join:** the labels themselves and the 157 comments of item 1117, since they are on the tandem line.
 
@@ -16805,3 +16805,15 @@ Trace: `disassembly/analysis/old_statements_trace.txt`. Checks: `scripts/trace/o
 * **Fixed:** 41 older traces and 26 items did not say that a later item corrects, narrows or completes them. Each now has a "Later" line naming it.
 * **Keep it so:** `scripts/trace/old_statements.py --write` adds the line for new ones.
 * **Limit:** a contradiction written in words alone is not found this way. No tune number changes.
+
+---
+
+## 1137. All 33 kept results of the front sensor test have their writer, and in the whole program a sensor about 300 ms late sets the "delayed" code — **CLOSES an open group of item 1129; EMULATION; ANSWERS plan row 938; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/front_test_whole_trace.txt`. Checks: `scripts/trace/front_test_whole.py`.
+
+* **Writer found:** one call of `0x06A61C` fills all 33 kept results `0xFFFF2398`..`2470` (11 results, 11 limits, 11 done marks). Item 1129 counted them as "no store seen".
+* **When:** after about 170 s of suitable cruise; the swinging itself lasts about 5 s. The verdict also waits for 50 rises and 50 falls of normal mixture swing.
+* **What `[2438]` means:** it reads about 95 to 140 ms more than the sensor's own delay. The limit of 432 is reached at about 300 ms true delay (P015A, P015B).
+* **Optional health check:** parked after ten minutes of cruise, u16 `0xFFFF2438` in ms; a good sensor should read roughly 200 to 250 by this model.
+* **Limit of the model:** it has no cam signals, so the question "is another code stored" was answered by hand. No tune number changes.

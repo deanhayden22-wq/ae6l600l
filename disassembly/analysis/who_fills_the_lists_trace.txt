@@ -14,7 +14,7 @@ THE QUESTION (row 928): 324 cells are filled through lists of pointers, and thei
 
 207 ANSWERED.  The listing above gives the function and the storing instruction.
   23 HALF.      Only stores of 0 were seen, mostly counters whose condition the made-up memory never met.
-  94 OPEN.      No store seen.  They are the results of the front sensor test (0x06A61C, 1,112 instructions, which needs many filled inputs at once), the wake-up timer, driver chip lines and the lengths and buffers of scan tool answers.
+  94 OPEN.      No store seen.  The results of the front sensor test among them are answered: 0x06A61C fills all of them (item 1137).  The rest are the wake-up timer, driver chip lines and the lengths and buffers of scan tool answers.
 
 WHAT IT MEANS FOR THE TUNE: nothing.  Item 1118 and item 1126 held the one-byte cells of these lists, item 1125 the two-byte ones, and the ones that acted were fault results.
 

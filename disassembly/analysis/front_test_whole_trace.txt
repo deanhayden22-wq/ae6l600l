@@ -1,0 +1,35 @@
+====================================================================================================================
+THE FRONT SENSOR TEST RUN IN THE WHOLE PROGRAM
+====================================================================================================================
+Date           : 2027-01-02 (Batch 97 row 938, corrections item 1137)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : the verdict routine 0x06A61C called with a good sensor's numbers and its real storing routines; then the whole program driven at steady cruise with a front sensor that lags the fuel by a set time (30 ms smoothing).  The model has no cam signals and so stores cam codes, which block the test: its one "other code stored" question, 0x0582D2, was answered "no code" by hand
+Builds on      : items 254, 260, 273, 279, 1129
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 938): what fills the results of the front sensor test, what does it measure, when does it run?
+
+  1. WHO FILLS THEM.  One call of 0x06A61C writes all 33: 11 results, 11 limits and 11 "done" marks, each with its inverse [S1].  Item 1129 had listed them as "no store seen",
+     because the addresses are handed to a small storing routine.
+  2. WHEN.  In the whole program the test starts after about 170 s of suitable cruise and is over about 5 s later [W1].
+  3. THE VERDICT needs more than the test.  It waits for 50 rises and 50 falls of normal mixture swing as well, and counting stops once both are there.  With no swing in the first
+     130 s, or swing only in the first 60 s, no verdict came in 200 s of cruise [W4].
+  4. WHAT THE NUMBER MEANS.  The stored delay [2438] is not the sensor's own delay but about 95 to 140 ms more: 100 ms gives 232, 250 gives 384, 290 gives 424, 320 gives 448 [W2].
+     The limit is 432, so the codes P015A and P015B come when the sensor is really about 300 ms late [W3].
+
+HEALTH CHECK, OPTIONAL.  Parked after a cruise of ten minutes: u16 0xFFFF2438 in ms.  By this model a good sensor should read roughly 200 to 250 [inferred]; 0xFFFF2470 = 0x00FF means no result yet.
+
+NOT SETTLED: the real number on the car; the model's exhaust and sensor are simple.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/front_test_whole.py)
+====================================================================================================================
+    S1 PASS one call of 0x06A61C fills 22 numbers [2398]..[2440] (11 results, 11 limits) and 11 done marks [2448]..[2470], each with its inverse
+    W1 PASS test starts after [169.5] s of cruise and is over [4.5] s later
+    W2 PASS true delay -> stored reading [2438] in ms: 100 -> 232, 250 -> 384, 290 -> 424, 320 -> 448, 450 -> 544
+    W3 PASS codes by true delay: 100: none, 250: none, 290: none, 320: ['P015A', 'P015B'], 450: ['P015A', 'P015B']
+    W4 PASS stored reading with a natural swing all the time 288, only after 130 s 0, only in the first 60 s 0 (0 = no verdict)
+    ALL PASS 5
