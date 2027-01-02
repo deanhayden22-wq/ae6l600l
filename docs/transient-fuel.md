@@ -6,6 +6,7 @@
 * **Why:** the injectors give enough for the manifold pressure; part of the fuel stays in the port (inferred). Intake air makes no difference.
 * **What the ECU adds:** 1 to 4 % (`[73B4]`), already counted in the figures above.
 * **The number that would add more** is `0x0CBE20` (0.02). About 0.04 would fill the gap, but the extra fuel stays about 0.9 s and the gap lasts about 0.4 s. Not a proposal.
+* **Cold engine only:** the undefined table `0x0AD810` (coolant x pressure) multiplies this fuel. 7 of 1,867 logged minutes would feel an edit, so none is proposed (item 1254).
 
 ## No longer true (checked 2026-12-30 against items up to 441, corrections item 442)
 

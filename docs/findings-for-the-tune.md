@@ -141,6 +141,7 @@ Checked against the logs, not only the program. The same checks on a new log: `p
 | Earlier open loop | would not help: 42 of 43 knocks at load 1.0 to 1.2 come with more fuel already asked for (1236) |
 | After a cold start | the edit 0x0D29C4 of 20.18 holds the 20 degree retard off for 4.4 s after each pedal release (1240, seen in old logs 1244); no reason to change it |
 | What all knock costs | 0.022 degrees on average at load 1.0 and more since 20.18a (1246): no edit against knock is worth making now |
+| Air conditioning in old logs | at a warm idle airflow under 4.35 g/s is off, over 4.75 on (1258); compare idle figures within one group only |
 | What an edit could be | only less timing or less cam in the cells themselves: no term acts on a rise alone (1231) |
 | 20.19g at mid pedal | the faster rise should add 2 to 7 % knock there, which cannot be seen (1232). A clear increase has another cause |
 | After a pedal press | 7.3 times as frequent from 0.52 to 1 s after it as later (1212), 1.4 degrees for about 2 s, about 16 of 2,349 presses (1217). So no edit for it |

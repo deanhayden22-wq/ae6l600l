@@ -17292,3 +17292,12 @@ Trace: `disassembly/analysis/ac_from_old_logs_trace.txt`. Checks: `scripts/trace
 * **Switches:** 15, by 1.2 g/s and 1.4 points of plate.
 * **When:** 45 % of July idle, 32 % of August, under 1 % in November and December.
 * **While driving** it cannot be told; log byte `0xFFFF5BE3`.
+
+---
+
+## 1259. The checks of batch 100 pass together; the transient fuel and results pages hold its findings — **CHECK OF THE CHECKS; ANSWERS plan row 1259; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/batch_100_checks_trace.txt`. Checks: `scripts/trace/run_checks.py` (9 scripts, all PASS).
+
+* **Run:** 9 scripts, all pass.
+* **Pages:** `docs/transient-fuel.md`, `docs/findings-for-the-tune.md`.

@@ -1004,7 +1004,7 @@ the journal on another model. About 3 hours.
 | 1256 | ✓ **The eight RAM cells of the old open points that still have no record** — done 2027-01-02 (batch 100) | `0xFFFF94AD`, `78A7`, `78A8`, `9680`, `9685`, `1289`, `1290`, `1298` | item 1256: all eight have a record; none can be used for the tune |
 | 1257 | ✓ **Does idle with the air conditioning on change with 20.19g?** — done 2027-01-02 (batch 100) | item 1252; warm idle in the whole program, `[5BE3]` on and off, 20.19c, f and g | item 1255: the same in 20.19c, f and g, air conditioning off and on |
 | 1258 | ✓ **Can old logs tell when the air conditioning was on?** — done 2027-01-02 (batch 100) | item 1252: timing at warm idle with both states | item 1258: yes at a warm idle: airflow under 4.35 g/s off, over 4.75 on |
-| 1259 | **Do the checks of batch 100 pass together, and do the pages agree?** (batch 100) | `scripts/trace/run_checks.py`, `docs/transient-fuel.md`, `docs/findings-for-the-tune.md` | one line that says what was run and passed |
+| 1259 | ✓ **Do the checks of batch 100 pass together, and do the pages agree?** — done 2027-01-02 (batch 100) | `scripts/trace/run_checks.py`, `docs/transient-fuel.md`, `docs/findings-for-the-tune.md` | item 1259: 9 scripts pass; two pages up to date |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
