@@ -21536,3 +21536,14 @@ Trace: `disassembly/analysis/fuel_swing_cells_trace.txt`. Check: `scripts/trace/
 * **Logged AFC** follows the step, but only inside its own limits.
 * **`0xFFFF94B4`:** 0 = extra fuel now, 1 = less. It means nothing while `0xFFFF94B1` is 0.
 * In a log, AFC jumping between +3 and −3 % every 0.5 s shows the test (item 254). Nothing in the tune moves.
+
+---
+
+## 1611. The alarms now also show injectors that are open all the time; nothing else of weight in the log reviews was missed — **ANSWERS plan row 1304; ADDS to item 1292; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/alarms_and_reviews_trace.txt`. Checks: `scripts/trace/alarms_missed.py`, `scripts/trace/alarms_check.py` (ALL PASS).
+
+* **New, seventh alarm in `scripts/alarms.py`:** injectors open 100 % of the time. Then no map can add fuel.
+* **Since 20.18a** it comes in four logs: 7-18, 7-19, 7-26 and 8-8 (up to 106 %). Not once in 20.19e or 20.19f.
+* **13 of 18 findings** of the reviews are shown. Not shown: one boost peak of 0.28 s and four single learned knock steps of 1 degree.
+* **No limit changes.** Single learned steps come back to 0 within minutes; an alarm for each would only be noise.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Plan rows 1292 to 1296, item 1292: does scripts/alarms.py find what means "stop and look", and how often did that happen in 2026?
 
-  N1  all logs of 20.15 to 20.19f: hits by kind and tune group, per hour      N2  a calm log made by rule, then the same with each of the six put in for a moment: nothing in the first, exactly the one put in each time; just under the limit nothing
+  N1  all logs of 20.15 to 20.19f: hits by kind and tune group, per hour      N2  a calm log made by rule, then the same with each of the seven put in for a moment: nothing in the first, exactly the one put in each time; just under the limit nothing
   N3  after_a_drive.py shows the two boost hits of 8-8      Logs are only read; the made logs are temporary files.
 """
 import collections, csv, glob, os, subprocess, sys, tempfile
@@ -10,7 +10,7 @@ H = os.path.dirname(os.path.abspath(__file__)); S = os.path.dirname(H); sys.path
 import alarms as A
 L = os.path.expanduser('~/personal/ae6l600l/logs/'); OK = []; EARLY = ('20.15', '20.16', '20.17', '20.17a', '20.18')
 CALM = {'RPM': 3000, 'MAF': 80, 'Accelerator': 70, 'MAP': 26, 'ATM(psi)': 14.3, 'FBKC': 0, 'FLKC': 0, 'IAM': 1, 'wbo2': 12, 'FFB': 12, 'wgdc': 60, 'ECT': 190, 'IPW': 8}
-PUT = {'boost': ({'MAP': 35}, {'MAP': 34.2}), 'knock': ({'FBKC': -2.8}, {'FBKC': -2.1}), 'learning': ({'IAM': .9375}, {}), 'lean': ({'wbo2': 12.8}, {'wbo2': 12.6}), 'duty': ({'wgdc': 0, 'MAP': 27}, {'wgdc': 5, 'MAP': 27}), 'hot': ({'ECT': 230}, {'ECT': 224})}
+PUT = {'boost': ({'MAP': 35}, {'MAP': 34.2}), 'knock': ({'FBKC': -2.8}, {'FBKC': -2.1}), 'learning': ({'IAM': .9375}, {}), 'lean': ({'wbo2': 12.8}, {'wbo2': 12.6}), 'duty': ({'wgdc': 0, 'MAP': 27}, {'wgdc': 5, 'MAP': 27}), 'hot': ({'ECT': 230}, {'ECT': 224}), 'injectors': ({'IPW': 40}, {'IPW': 39.9})}
 
 
 def say(n, ok, t): OK.append(ok); print(n, 'PASS' if ok else 'FAIL', t, flush=True)
