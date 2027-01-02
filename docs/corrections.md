@@ -16277,3 +16277,21 @@ Trace: `disassembly/analysis/cam_speed_idle_codes_trace.txt`. Script: `scripts/t
 * **Timing is not corrected for it.** The timing map was tuned with the cam in place; whether it is too much or too little then is not in the program.
 * **P0500:** plate 1.8 points further open at idle; speed reads 10 km/h (item 300).
 * **P0506, P0507, U0122, U0140:** nothing in these runs.
+
+---
+
+## 709. While boost comes back after a gear change load is 0.2 to 0.3 behind the air, and timing stands 1 to 1.7° higher than it would at steady load — **ANSWERS plan row 514; ADDS to items 490 and 565; 2027-01-02; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/after_gear_change_trace.txt`. Script: `scripts/trace/after_gear_change.py`.
+
+| After the pedal is down (4800 rpm shift) | Load used / same air steady | Timing / steady | Fuel factor / steady |
+|---|---|---|---|
+| 0.5 s, 4 psi | 1.53 / 1.76 | 19.2 / 18.1 | 1.28 / 1.22 |
+| 0.7 s, 9 psi | 2.01 / 2.24 | 16.3 / 14.9 | 1.37 / 1.25 |
+| 1.0 s, 16 psi | 2.74 / 2.94 | 13.2 / 11.8 | 1.44 / 1.34 |
+| 1.5 s, 18 psi | equal within 2 % | equal | 1.39 / 1.34 |
+
+* **Fuel is safe:** the transient term `0xFFFF73B4` gives 0.14 more at that moment.
+* **The cam target lags too:** 19° against 26° at 0.5 s.
+* **Against knock there** a degree of base timing would be needed in the cells passed while boost rises, at the cost of steady driving.
+* **The logs** (items 961, 964, 968 on branch `lane3-lines-together-2027-01-01`) put knock after shifts on the cam, not on timing. This effect is the smaller one.
