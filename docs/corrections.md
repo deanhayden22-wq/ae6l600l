@@ -16649,3 +16649,15 @@ Trace: `disassembly/analysis/who_fills_the_lists_trace.txt`. Checks: `scripts/tr
 * **23** showed only the store of 0, **94** none: front sensor test results, wake-up timer, driver chip lines, scan tool answers.
 * **No effect on the tune:** these are test results and answers, not fuel, timing or boost.
 * **Left for after the join:** the labels themselves and the 157 comments of item 1117, since they are on the tandem line.
+
+---
+
+## 1130. Of 18 large functions read blind, 14 labels agree, one was wrong, two were thin and one had none — **DECODED; EMULATION; ANSWERS plan row 927; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/blind_sample_3_trace.txt`. Checks: `scripts/trace/blind_sample_3.py`.
+
+* **14 of 18** agree in inputs, numbers and polarity, among them the fuel cut delays, the retard after a cut, the spark driver and the minimum idle air.
+* **Wrong:** `0x061294` starts only once key-off has lasted 50 counts (0.2 s), not "for at most 50". Then the tumble valves close for 3.2 s and open for 0.2 s. Engine off, so nothing in the tune changes. The trace of item 222 is corrected.
+* **Completed:** `0x030F02` (third transient term always 0) and `0x042506`; **new label:** `0x04F368`, the self-test run of the torque request.
+* **Set aside:** two functions of access-lock code.
+* **All three samples together:** 78 functions, 2 labels wrong, 6 incomplete or missing.

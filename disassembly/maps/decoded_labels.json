@@ -26462,10 +26462,10 @@
    "address": "0x061294",
    "kind": "function",
    "name": "tgv_key_off_sequence",
-   "comment": "Ignition off: closes, then opens 25 passes at 25.1 %, then done. Read, not emulated. (item 222)",
-   "trace": "disassembly/analysis/tumble_valve_control_trace.txt",
-   "item": 222,
-   "cluster": "tumble_valve_control",
+   "comment": "After key-off, once [9122] has passed 50 (0.2 s): closes the tumble valves at 35 %, then 15 %, for 3.2 s, opens 0.2 s at 25.1 %, then done ([90BF] = 1). No closing help when coolant at wake was under -40. Emulated. (item 1130)",
+   "trace": "disassembly/analysis/blind_sample_3_trace.txt",
+   "item": 1130,
+   "cluster": "blind_sample_3",
    "decoded_name": "tgv_key_off_sequence"
   },
   {
@@ -61272,10 +61272,10 @@
    "address": "0x042506",
    "kind": "function",
    "name": "tip_in_pull_run",
-   "comment": "Tip-in timing pull (tipin_timing_pull_trace). (item 411)",
-   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
-   "item": 411,
-   "cluster": "names_knock_timing",
+   "comment": "Tip-in timing pull while the window is open: [805C] = amount by gear [8060] x step factor [8064] (step [8074] 0 to 3) x [806C] x [8068]; no clamp. Outside the window 0. (item 1130)",
+   "trace": "disassembly/analysis/blind_sample_3_trace.txt",
+   "item": 1130,
+   "cluster": "blind_sample_3",
    "decoded_name": "tip_in_pull_run"
   },
   {
@@ -65932,10 +65932,10 @@
    "address": "0x030F02",
    "kind": "function",
    "name": "transient_fuel_terms",
-   "comment": "Three terms of the transient fuel sum: [73F0], [73F4], [73F8] from the load change values [73D8] and [73DC]. (item 424)",
-   "trace": "disassembly/analysis/undefined_numbers_fuel_trace.txt",
-   "item": 424,
-   "cluster": "undefined_numbers_fuel",
+   "comment": "Three terms of the transient fuel sum: [73F0], [73F4], [73F8] from the load change values [73D8] and [73DC] and [73EC]. The third is always 0 (both gains 0x0CBE28, 0x0CBE2C are 0.0); a falling [73D8] weighs 15 times a rising one. (item 1130)",
+   "trace": "disassembly/analysis/blind_sample_3_trace.txt",
+   "item": 1130,
+   "cluster": "blind_sample_3",
    "decoded_name": "transient_fuel_terms"
   },
   {
@@ -129577,6 +129577,16 @@
    "item": 1118,
    "cluster": "every_flag_byte",
    "decoded_name": "cut_start_request_can"
+  },
+  {
+   "address": "0x04F368",
+   "kind": "function",
+   "name": "torque_request_self_test_run",
+   "decoded_name": "torque_request_self_test_run",
+   "comment": "Runs the 12 parts of the torque request with r4 = 1 and 2 (three of them also 3): their self-test copies, each between the interrupt lock. Every 32 ms. (item 1130)",
+   "item": 1130,
+   "cluster": "blind_sample_3",
+   "trace": "disassembly/analysis/blind_sample_3_trace.txt"
   }
  ]
 }
