@@ -16979,6 +16979,8 @@ Trace: `disassembly/analysis/codes_switched_off_trace.txt`. Script: `scripts/tra
 
 ## 751. The idle control hides air past the throttle until the plate is at its stop; then idle climbs — **ANSWERS plan row 556; ADDS to item 744; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
 
+> **Corrected:** P0507 does come, after 95 s with 3 g/s and 41 s with 5 g/s. Codes of the test setup had blocked it: item 758.
+
 Trace: `disassembly/analysis/air_past_throttle_trace.txt`. Script: `scripts/trace/air_past_throttle.py`.
 
 | More air past the throttle | Throttle | Idle |
@@ -17064,3 +17066,18 @@ Trace: `disassembly/analysis/health_check_more_trace.txt`. Page: [`docs/health-c
 * **New values:** air past the throttle, and wideband minus front sensor.
 * **LOOK for the air** in all five drives since 20 November and both June leak drives; in no drive from May or from 21 June to August.
 * **After the repair, or if the throttle body was cleaned:** one warm drive of twenty minutes and this command tell whether it is back to 0.
+
+---
+
+## 758. The high-idle code works: it needs about 3 g/s of air past the throttle, and a stored front sensor, pressure, coolant, fuel level or speed code keeps it quiet — **ANSWERS plan row 563; CORRECTS "no code" in item 751; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/idle_high_code_trace.txt`. Script: `scripts/trace/idle_high_code.py`.
+
+| More air than in winter | Idle | P0507 test fails after |
+|---|---|---|
+| 2.5 g/s | 930 to 958 rpm | not in 100 s |
+| 3 g/s | 1002 rpm | 95 s |
+| 5 g/s | 1265 rpm | 41 s |
+
+* **Item 751 said "no code"** because its setup has P0032 and P0462 stored. The test waits while one of about 25 codes is stored: front sensor, intake pressure, coolant, fuel level, speed, neutral switch, P0068.
+* **For the car:** air past the throttle gives a code only when idle is already 200 rpm too high. The present 1.2 to 1.8 g/s (item 752) will never do that.
