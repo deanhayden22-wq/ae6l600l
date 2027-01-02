@@ -16894,3 +16894,13 @@ Trace: `disassembly/analysis/steps_after_press_trace.txt`. Checks: `scripts/trac
 * **Firings:** a sunk threshold was back after 45 at most in the emulator (item 1204); 24 of 28 early steps come after 48 to 126. That speaks against noise from the cut alone, but the emulator used a made-up level signal.
 * **Shaking and timing:** no more uneven rpm than in quiet presses; too few events to judge timing.
 * **Knock or noise stays open** until a log with KnkSig and KnkThr (item 1209).
+
+---
+
+## 1213. 20.18 still knocks 3.2 times as often as the tunes after it when the seconds after the press are equal; no result between tunes changes — **CAR LOGS; ANSWERS plan row 1213; CONFIRMS items 931, 968 and 981; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/equal_seconds_trace.txt`. Checks: `scripts/trace/equal_seconds.py` (1, PASS).
+
+* **Cam edit of 20.18a:** x 3.2 for 20.18 (2.0 to 4.9), x 2.9 in the first 2.5 s after a press, x 3.6 later.
+* **20.19c, 20.19e and f** against 20.18a to 20.19b: x 0.9 and x 0.8, both within chance.
+* **Comparing tunes** without looking at the seconds did no harm so far.
