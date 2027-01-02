@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-01 20:43",
+ "generated": "2027-01-01 20:47",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 648
+  "disassembly_corpus_files": 649
  },
  "taxonomy": [
   {
@@ -9011,7 +9011,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "172 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "173 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -9037,7 +9037,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "64 file(s): disassembly/analysis/ad258_wot_enrichment_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
+     "detail": "65 file(s): disassembly/analysis/ad258_wot_enrichment_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -9115,7 +9115,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "93 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
+     "detail": "94 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -9141,7 +9141,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "207 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "208 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -30140,7 +30140,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "41 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/cylinder_mixture_gate_trace.txt ..."
+     "detail": "42 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/cylinder_mixture_gate_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30668,7 +30668,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "30 file(s): disassembly/analysis/air_pressure_trace.txt, disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
+     "detail": "31 file(s): disassembly/analysis/air_pressure_trace.txt, disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31068,7 +31068,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "87 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/air_pump_kept_results_trace.txt, disassembly/analysis/avcs_monitors_trace.txt ..."
+     "detail": "88 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/air_pump_kept_results_trace.txt, disassembly/analysis/avcs_monitors_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31094,7 +31094,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "126 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "127 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31120,7 +31120,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "24 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/cruise_off_reasons_trace.txt ..."
+     "detail": "25 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/cruise_off_reasons_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31142,7 +31142,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "103 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
+     "detail": "104 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31554,7 +31554,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "29 file(s): disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/crank_monitor_thresholds_trace.txt ..."
+     "detail": "30 file(s): disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/crank_monitor_thresholds_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31774,7 +31774,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "26 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/fn_0382C2_trace.txt ..."
+     "detail": "27 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/fn_0382C2_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31796,7 +31796,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "33 file(s): disassembly/analysis/air_pressure_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/flash_stage_two_trace.txt ..."
+     "detail": "34 file(s): disassembly/analysis/air_pressure_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/flash_stage_two_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32078,7 +32078,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "12 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/last_tuned_code_trace.txt ..."
+     "detail": "13 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/last_tuned_code_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32426,7 +32426,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "81 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/air_pump_codes_trace.txt ..."
+     "detail": "82 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/air_pump_codes_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32536,7 +32536,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "34 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/cold_restart_no_spark_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
+     "detail": "35 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/cold_restart_no_spark_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -69574,7 +69574,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "14 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/cranking_fuel_trace.txt, disassembly/analysis/ffb_cl_side_trace.txt ..."
+     "detail": "15 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/cranking_fuel_trace.txt, disassembly/analysis/ffb_cl_side_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -70491,7 +70491,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "16 file(s): disassembly/analysis/air_pump_tests_trace.txt, disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/cam_correlation_monitor_trace.txt ..."
+     "detail": "17 file(s): disassembly/analysis/air_pump_tests_trace.txt, disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/cam_correlation_monitor_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -71273,7 +71273,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/poweron_state_trace.txt, disassembly/analysis/second_read_cold_starts_trace.txt, disassembly/analysis/startup_order_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/odd_cold_starts_trace.txt, disassembly/analysis/poweron_state_trace.txt, disassembly/analysis/second_read_cold_starts_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -75211,7 +75211,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/analysis/names_closed_loop_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/analysis/names_closed_loop_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -78341,7 +78341,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/overrun_timing_trace.txt, disassembly/analysis/second_read_cold_starts_trace.txt, disassembly/analysis/timing_0410D4_0415B8_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/odd_cold_starts_trace.txt, disassembly/analysis/overrun_timing_trace.txt, disassembly/analysis/second_read_cold_starts_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -78528,7 +78528,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/second_read_cold_starts_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/odd_cold_starts_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79424,7 +79424,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "28 file(s): disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/fbkc_path_trace.txt ..."
+     "detail": "29 file(s): disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/fbkc_path_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -83028,7 +83028,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "11 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/idle_air_retard_term_trace.txt, disassembly/analysis/idle_air_sum_terms_trace.txt ..."
+     "detail": "12 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/idle_air_retard_term_trace.txt, disassembly/analysis/idle_air_sum_terms_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

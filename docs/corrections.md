@@ -15898,3 +15898,15 @@ Trace: `disassembly/analysis/cold_idle_mixture_trace.txt`. Checks: `scripts/trac
 * **First 20 s:** about 11 % richer than asked in 21 of 21 cold starts. The pulse follows its formula, so this fuel is not added in the sum.
 * **Trap:** `wbo2` reads 24 for about 23 s after every start, warm too: sensor warm-up.
 * **Lever for cold idle mixture:** the two ECT tables of the closed-loop target, not the open-loop warm-up tables.
+
+---
+
+## 926. The cold-start retard ends half a second after the pedal is pressed, which explains every start item 920 left over; and a second term, 4.92 degrees at light load, stays for 80 to 130 s of driving after a cold start — **CAR LOGS; ANSWERS plan row 726; COMPLETES items 464 and 920; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/odd_cold_starts_trace.txt`. Checks: `scripts/trace/odd_cold_starts.py` (4, all PASS).
+
+* **Pedal:** 12 starts with the pedal down early: retard 12 degrees before, 0.2 half a second later. No exceptions are left.
+* **Second term `0xFFFF8000`:** 4.92 degrees under the map while driving, load up to 1.1, until 130 s or 1440 g at 0 °C, 110 s or 1344 g at 20 °C, 80 s or 960 g from 40 °C. None from 70 °C at the start.
+* **Seen in 11 of 23 starts;** the code leaves it out when the A/C compressor is on (`[5BE3]`). That this is why the others lack it is inferred.
+* **For the tune:** leave the first two minutes after a cold start out of timing and knock reviews.
+* **To settle:** f32 `0xFFFF8000` with byte `0xFFFF5BE3` on a cold drive-away.
