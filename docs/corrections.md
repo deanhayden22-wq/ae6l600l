@@ -17114,3 +17114,14 @@ Trace: `disassembly/analysis/lean_rise_by_temperature_trace.txt`. Checks: `scrip
 * **Intake air:** 85 F and over against under 60 F +0.4 points (-0.5 to 0.8).
 * **After a gear change:** +1.4 points (0.7 to 2.4); not the main cause of knock there.
 * **Driving:** go easy on the pedal until coolant is over 140 F.
+
+---
+
+## 1239. Raising the load-rise fuel gain 0x0CBE20 from 0.02 to about 0.04 would fill the lean moment in a load rise, but the extra fuel stays 0.9 s and the gap lasts about 0.4 s: not a proposal — **EMULATION; ANSWERS plan row 1239; ADDS to items 927 and 1229; NOT A PROPOSAL; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/more_load_rise_fuel_trace.txt`. Checks: `scripts/trace/emu_more_load_rise_fuel.py` (3, all PASS).
+
+* **As is:** 1.1, 2.2 and 4.4 % added in rises of 0.035, 0.075 and 0.15 load in 0.28 s; the lean moments in the logs are what is left after that.
+* **At 0.05:** 2.7, 5.5 and 10.2 %; the added fuel stays over half its peak for about 0.9 s, so it would end rich.
+* **Gentle driving:** hardly any change. **Cold engine:** 23 % at 0.05, too much.
+* **Whether it would cut knock** is not known.
