@@ -3,7 +3,7 @@ THE FRONT PAGE NUMBERS ON THE NEWEST FILE, 20.19G
 ====================================================================================================================
 Date           : 2027-01-02 (Batch 90 row 907, corrections item 1108)
 Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
-Also compared  : stock, 20.19c, e, f and the third 20.19g (sha256 0d0d26408a364346)
+Also compared  : stock, 20.19c, e, f and the fourth 20.19g (sha256 2434179d4b430fdb)
 Method         : Every ROM address and table name on CLAUDE.md, findings-for-the-tune.md and channel-index.md was compared between 20.19c and 20.19g. Lines with a difference were read by hand. Then the statements about whole tables were checked in each file.
 Builds on      : items 128, 220, 224, 625, 932, 1101
 
@@ -22,7 +22,7 @@ FIRST: WHICH FILE IS THE NEWEST.  Four files have had the name 20.19g.  None was
   Item 625 and next-steps-with-the-car.md knew only two of them.  Both are completed.
 
 WHAT CHANGED ON THE FRONT PAGES
-  extra fuel after a fuel cut   0.15 > 0.07.  Logged FFB just after a cut should then read about 13.7 instead of 12.7 to 12.8 (worked out, not run)
+  extra fuel after a fuel cut   0.15 > 0.07.  Logged FFB just after a cut should then read about 13.6 instead of 12.7 (14.57 / 1.07; worked out, not run)
   tip-in timing pull            half in 20.19g
   Cruise / Non-Cruise timing    the two Knock Correction Advance Max tables have had the same rpm axis since 20.19e, so the 0.79 degree step is gone
   load compensation             0.973 to 1.078 in 20.19f and g, was 0.984 to 1.074
