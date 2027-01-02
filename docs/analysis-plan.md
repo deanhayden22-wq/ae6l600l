@@ -899,7 +899,7 @@ the journal on another model. About 3 hours.
 | 751 | ✓ **Does the engine breathe the same all year?** — done 2027-01-01 (batch 86) | MAF against MAP, RPM, IAT and cam in steady rows and pulls, May to December | item 951: yes: winter +0.9 % against summer at equal rpm, pressure and cam, all 27 days within 3.1 %; 55 F colder air brings only 2 % more airflow |
 | 752 | ✓ **Does the turbo spool the same all year?** — done 2027-01-01 (batch 86) | MAP and RPM in full-pedal pulls by gear, duty 80, month and tune | item 952: no large change: +4 % rise time May to December, uncertainty 9, but +18 % with a temperature term; 8 rises in December are too few to settle it |
 | 753 | ✓ **How steady is the warm idle over the year?** — done 2027-01-01 (batch 86) | RPM, timing, IPW, MAP standing warm, by month and tune | item 953: steady: 9 to 12 rpm spread all year, no sign of a miss or a leak, dips fewest since November |
-| 754 | **How quick is the front oxygen sensor?** (batch 86) | AFR, FFB, IPW at each end of a fuel cut; item 273 | time from fuel back to the sensor reading it, by month: an ageing sensor gets slow before it reads wrong |
+| 754 | ✓ **How quick is the front oxygen sensor?** — done 2027-01-01 (batch 86) | AFR, FFB, IPW at each end of a fuel cut; item 273 | item 954: as quick in December as in May: 0.157 s fall, 0.68 s delay after a cut in every month; ignore AFR for 0.8 s after a cut |
 | 755 | **One page with the results of rows 700 to 754** (batch 86) | items 900 to 954; `docs/findings-for-the-tune.md`, `docs/car-log-list.md` | what Dean can use from this lane, and which channels are still to be logged |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the

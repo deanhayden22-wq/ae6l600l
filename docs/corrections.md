@@ -16213,3 +16213,15 @@ Trace: `disassembly/analysis/warm_idle_year_trace.txt`. Checks: `scripts/trace/w
 * **Manifold pressure at 800 rpm:** 5.1 psi in spring, 4.9 in winter. No leak shows.
 * **Dips of 75 rpm and more:** 8 an hour in spring, 20 in high summer, 1 since November.
 * **Nothing to do.**
+
+---
+
+## 954. The front oxygen sensor is as quick in December as in May: 0.157 s fall and 0.68 s delay after a fuel cut in every month (2,311 cut ends) — **CAR LOGS; ANSWERS plan row 754; HEALTH CHECK, can be repeated; ADDS to items 273 and 935; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/front_sensor_speed_trace.txt`. Checks: `scripts/trace/front_sensor_speed.py` (5, all PASS).
+
+* **No ageing:** fall 0.157 s in every month; delay 0.67 to 0.70 s, +0.004 s from May to December.
+* **Wideband as a control:** 0.50 s delay in both May and December.
+* **For log reviews:** after a fuel cut ignore AFR for 0.8 s and wbo2 for 0.6 s.
+* **The test works:** a planted lag of 0.1 s is seen.
+* **Inferred:** the front reading comes later than the wideband because it is held at its top value of 20.33.

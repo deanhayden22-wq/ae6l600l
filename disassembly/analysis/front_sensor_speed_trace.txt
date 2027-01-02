@@ -1,0 +1,50 @@
+====================================================================================================================
+HOW QUICK IS THE FRONT OXYGEN SENSOR?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 86 row 754, corrections item 954)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : At the end of an overrun cut the exhaust changes from pure air to burnt mixture in one step. 2,311 such steps at 6 to 14 g/s show how long the logged front sensor (AFR) takes, with the outside wideband (wbo2) beside it as a control.
+Builds on      : items 273, 917, 935
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 754): how long from fuel back to the sensor reading it, and does that grow over the year?
+
+NOT SLOWER BY A HUNDREDTH OF A SECOND FROM MAY TO DECEMBER.
+  1. FALL from 19 to 15 AFR: 0.157 s in every month.
+  2. DELAY from fuel back to 17.5 AFR: 0.67 to 0.70 s in every month, +0.004 s from May to December. The wideband: 0.50 s in both.
+  3. BY AIRFLOW: 0.72 s at 6 to 8 g/s and 0.63 at 16 to 30. The wideband goes from 0.57 to 0.32. So about 0.55 s of the front reading does not depend on gas speed.
+  4. WHY the front reading comes 0.2 s after the wideband although it sits nearer the engine: most likely the reading is held at its top value of 20.33 while the sensor is still further up. Inferred, not traced.
+  5. THE TEST WORKS: 0.1 s of extra lag planted in December adds 0.05 s to the delay and 0.04 s to the fall.
+
+MEANING: the sensor is healthy; together with item 935 (no drift in what it reads) there is no reason to change it. FOR LOG REVIEWS: after a cut, ignore AFR for 0.8 s.
+OBSERVED: logs. NOT SEEN: how it follows small changes in closed loop.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/front_sensor_speed.py)
+====================================================================================================================
+       3491 ends of cuts, 2311 used.  month: number, front delay, fall; wideband delay, fall (s)
+          5:  760  0.683 0.157   0.502 0.145
+          6:   64  0.672 0.157   0.455 0.116
+          7:  677  0.678 0.157   0.482 0.153
+          8:  403  0.678 0.157   0.473 0.129
+         11:  162  0.695 0.157   0.503 0.125
+         12:  245  0.687 0.157   0.496 0.135
+    F1 PASS front sensor: fall 0.16 to 0.16 s, first to last month +0.000; delay +0.004
+    F2 PASS wideband: fall 0.12 to 0.15 s, first to last month -0.011; delay -0.007
+       airflow g/s: number, front delay, wideband delay
+         6-8:  670  0.718  0.574
+         8-10:  516  0.688  0.519
+         10-12:  593  0.670  0.453
+         12-16:  946  0.653  0.387
+         16-30:  672  0.634  0.322
+    F3 PASS delay 0.72 s at 6 to 8 g/s, 0.63 at the highest airflow
+    F4 PASS front minus wideband delay by month: 5: +0.18, 6: +0.22, 7: +0.19, 8: +0.21, 11: +0.19, 12: +0.19
+    F5 PASS planted lag of 0.1 s in month 12: fall +0.04 s, delay +0.05 s
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
