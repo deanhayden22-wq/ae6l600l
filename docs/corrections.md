@@ -17053,3 +17053,13 @@ Trace: `disassembly/analysis/rising_load_terms_trace.txt`. Checks: `scripts/trac
 * **Control:** knocks put in show at once.
 * **An edit against knock in rising load** can only be less timing or less cam in the cells, steady driving included.
 * **Item 563 found the same link of knock and rising load before** items 1224 and 1228, which add the band of load 1.0 to 1.2.
+
+---
+
+## 1232. The faster load rise of the new mid pedal in 20.19g should add only 2 to 7 % knock there, far too little to see; a clear increase would have another cause — **FORECAST FROM CAR LOGS; ANSWERS plan row 1232; ADDS to items 987 and 998; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/knock_forecast_19g_trace.txt`. Checks: `scripts/trace/knock_forecast_19g.py` (2, all PASS).
+
+* **Now:** 11 knocks in 5.1 minutes at 37 to 66 % pedal, 2600 to 5000 rpm, load 1.0 and more, in 29 hours.
+* **With rises 5, 10, 20 % larger:** x 1.02, 1.04, 1.07.
+* **So** a clear increase with 20.19g has another cause; the limits for putting edits back stay.
