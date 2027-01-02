@@ -15925,3 +15925,13 @@ Trace: `disassembly/analysis/table_edges_trace.txt`. Script: `scripts/trace/tabl
 * **Cam maps** end at 5500 rpm (8 s above). The last column then applies.
 * **Hot air:** "Target Boost Compensation (IAT)" ends at 104 °F with 0. So this table never lowers the boost target in hot air. It only lowers it in cold air under 32 °F (up to 15 %). Timing does come down with heat (item 692).
 * **Load compensation** ends with a row of 0 at 4000 rpm (4300 in 20.19g), so nothing is corrected above.
+
+---
+
+## 687. No cell of the tune looks like a typing error — **ANSWERS plan row 492; FOLLOWS item 684; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/odd_cells_trace.txt`. Script: `scripts/trace/odd_cells.py` (`python3 scripts/trace/odd_cells.py 20.19g`, seconds). Run it on a new file before a flash.
+
+* **The one odd cell stock does not have:** "Turbo Dynamics Integral Positive" drops from 1.0 at 3.97 psi of error to 0 at 4.0. There since 20.8. It stops the integral while the turbo spools (inferred).
+* **If boost ever settles 4 psi or more under target,** the positive integral stands still there (inferred from the table). Only the proportional part and the duty tables can help.
+* **20.19g load compensation:** three cells are 1 to 2 % away from their neighbours (2000, 2400 and 3300 rpm near 0 psi). Small, but worth smoothing with the next refit.

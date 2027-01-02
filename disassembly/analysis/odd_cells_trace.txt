@@ -1,0 +1,55 @@
+====================================================================================================================
+CELLS THAT STICK OUT FROM THEIR NEIGHBOURS
+====================================================================================================================
+Date           : 2027-01-01 (Batch 68 row 492, corrections item 687)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/odd_cells.py (140 tables; a list, no pass/fail checks)
+Builds on      : items 627, 684
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 492): is there a cell in the tune that looks like a typing error?
+
+SHORT ANSWER: one cell stands out that stock does not have: the last cell of "Turbo Dynamics Integral Positive" is 0 at 4.0 psi of boost error, next to 1.0 at 3.97. It has been so since 20.8
+and it makes sense: no integral while the turbo is still far from its target. Nothing looks like a typing error.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+For each cell the distance from the straight line between its two neighbours, in both directions. A cell is listed when it is a peak or a hole in every direction, more than 6 times the
+usual distance and more than 3 % of the table's range.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    NEW  Turbo Dynamics Integral Positive                               x 3.97 y 0: 1 between 0.699, 0 
+    old  Per Injector Pulse Width Compensation B                        x 2.0 y 2400.0: -6.25 between -2.34, -5.47, -1.56, -0.781 
+    old  Per Injector Pulse Width Compensation C                        x 3.0 y 2800.0: -1.56 between 0, 3.12, -0.781, 5.47 
+    old  Per Injector Pulse Width Compensation D                        x 3.0 y 1200.0: 0 between -3.12, -0.781, -8.59, -2.34 
+    old  Min Primary Base Enrichment 1 Cruise                           x 14.0 y 1.2: 0.121 between 0.301, 0.371, 0.141, 0.199 
+    old  Timing Compensation Per Cylinder D                             x 1600.0 y 1.0: 1.05 between 0, 0.352, 0, 0.352 
+    old  Timing Compensation Per Cylinder D                             x 2800.0 y 1.0: 0.703 between 0, 0, 0, 0.352 
+    old  Timing Compensation Per Cylinder D                             x 2000.0 y 1.3: 0.703 between 0.352, 0.352, 0.352, 0 
+    old  Timing Compensation Per Cylinder D                             x 4000.0 y 1.8: 1.05 between 0, 0, 0, 0 
+    140 tables looked at
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: eight other cells stand out. All are in stock too: per-injector fuel trims B to D, one cell of "Min Primary Base Enrichment 1 Cruise", four cells of the timing trim of cylinder 4.
+- OBSERVED: the stock table went on to 2.5 at 4.64 psi.
+- OBSERVED with looser limits (3 times, 1.5 %): three cells of the 20.19g load compensation: 2.3 at -1 psi and 2000 rpm, -0.8 at 0 psi and 2400 rpm, 4.3 at -1 psi and 3300 rpm, each 1 to 2 % away from its neighbours.
+- INFERRED: the 0 at 4 psi is meant as a hold, so the integral does not grow while the turbo spools.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- A wrong cell that lies on a slope, or a whole row that is off, is not found this way.
+- Cells on the edge of a table have neighbours on one side only and are not judged in that direction.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.
