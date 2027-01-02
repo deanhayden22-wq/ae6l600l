@@ -1,0 +1,65 @@
+====================================================================================================================
+DO SOME DAYS OR TANKS KNOCK MORE THAN OTHERS?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 93 row 1203, corrections item 1203)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 193 knock events of 111 logs on 29 days at load 1.0 and more, 2200 to 5000 rpm, against the number each day should have from its rpm, load and tune. The spread over days is held against 2,000 draws by chance.
+Builds on      : items 931, 962, 974
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1203): is there a spread beyond chance, which would point at fuel or weather?
+
+NOT SINCE 20.18. FROM THEN ON THE DAYS DIFFER NO MORE THAN CHANCE MAKES THEM.
+  1. SINCE 20.18 (July to December): chi square 22 over 16 days, chance gives 8 to 28. Over logs 40 over 42. No bad tank shows.
+  2. ONE DAY STANDS OUT A LITTLE: 8-8 with 5 events where 1.4 were expected (1 in 77). Among 18 days one such is nearly to be expected.
+  3. MAY AND JUNE do spread more than chance: 5-30 had 7 events where 1.8 were expected, 6-5 had 5 for 0.8. Those were short drives with tunes driven on one day only (20.16 and 20.17a), and the car had leaks then. Day, tune and leak cannot be taken apart.
+  4. FOR JUDGING A NEW TUNE: day to day luck needs no extra margin. The limits worked out by counting (items 981, 987, 991) may be used as they are.
+
+OBSERVED: logs. NOT KNOWN: which day had which tank; fill-ups are not in the logs. A difference of less than about half in one day's rate would not show.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/knock_by_day.py)
+====================================================================================================================
+    Y1 PASS 193 events, 111 logs, 29 days
+         5-10   group 0:   0 events,   0.5 expected,   0.6 min
+         5-11   group 0:   3 events,   2.0 expected,   1.6 min
+         5-17   group 0:  15 events,  28.3 expected,  56.9 min
+         5-22   group 0:  15 events,  13.3 expected,  24.5 min
+         5-23   group 0:  16 events,  16.8 expected,  33.8 min
+         5-25   group 0:   0 events,   0.8 expected,   0.9 min
+         5-26   group 0:   1 events,   1.7 expected,   1.4 min
+         5-28   group 0:  17 events,  13.8 expected,  23.3 min
+         5-30   group 0:   7 events,   1.8 expected,   2.5 min   chance of so many 0.002
+         6-3    group 0:   3 events,   2.2 expected,   3.7 min
+         6-5    group 0:   5 events,   0.8 expected,   1.1 min   chance of so many 0.001
+         7-12   group 1:  34 events,  34.0 expected,  17.7 min
+         7-15   group 2:   0 events,   1.0 expected,   2.0 min
+         7-16   group 2:   1 events,   0.7 expected,   1.2 min
+         7-17   group 2:  13 events,   8.4 expected,  13.9 min
+         7-18   group 2:  15 events,  16.1 expected,  29.3 min
+         7-19   group 2:  15 events,  17.9 expected,  28.1 min
+         7-26   group 2:   1 events,   0.8 expected,   1.4 min
+         7-29   group 3:   0 events,   0.2 expected,   0.9 min
+         8-2    group 3:   0 events,   3.3 expected,   6.5 min
+         8-4    group 3:   2 events,   2.7 expected,   4.2 min
+         8-8    group 3:   5 events,   1.4 expected,   1.3 min   chance of so many 0.013
+         8-14   group 3:   8 events,   5.2 expected,   8.1 min
+         8-22   group 3:   0 events,   1.2 expected,   1.4 min
+         11-20  group 3:   1 events,   2.2 expected,   4.2 min
+         11-24  group 4:   1 events,   0.2 expected,   1.1 min
+         11-28  group 4:   2 events,   1.3 expected,   1.8 min
+         12-9   group 4:  13 events,  13.1 expected,  36.3 min
+         12-31  group 4:   0 events,   1.4 expected,   5.3 min
+    Y2 days PASS chi square 70 over 27, by chance 16 to 42; chance of more 0.001; spread left after chance: +-18% of the rate
+    Y2 logs PASS chi square 90 over 58, by chance 39 to 83; chance of more 0.022; spread left after chance: +-10% of the rate
+    Y2 days from 20.18 on PASS chi square 22 over 16, by chance 8 to 28; chance of more 0.141; spread left after chance: +-0% of the rate
+    Y2 logs from 20.18 on PASS chi square 40 over 42, by chance 26 to 64; chance of more 0.508; spread left after chance: +-0% of the rate
+    Y2 days from 20.18 on without 8-8 PASS chi square 13 over 15, by chance 7 to 26; chance of more 0.586; spread left after chance: +-0% of the rate
+    ALL PASS 6
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

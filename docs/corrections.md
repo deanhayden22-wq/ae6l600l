@@ -16791,3 +16791,14 @@ Trace: `disassembly/analysis/december_timing_and_presses_trace.txt`. Checks: `sc
 * **Why:** 21 of 37 come at 2400 to 3200 rpm; the plan is full only from 3300.
 * **Highway:** 59 % of 54 knocks, mean 0.35°.
 * **If 20.19g knocks more after a press,** put the throttle edit back; this plan is not the answer.
+
+---
+
+## 1203. Since 20.18 no day knocks more than chance allows (16 days, chi square 22, chance 8 to 28), so no bad tank shows and a new tune can be judged by plain counting — **CAR LOGS; ANSWERS plan row 1203; SUPPORTS the limits of items 981, 987 and 991; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/knock_by_day_trace.txt`. Checks: `scripts/trace/knock_by_day.py` (6, all PASS).
+
+* **July to December:** chi square 22 over 16 days; chance gives 8 to 28. Over logs 40 over 42.
+* **8-8:** 5 events for 1.4 expected, the only day that stands out, about what chance gives among 18.
+* **May and June** spread more (5-30, 6-5), with one-day tunes and leaks.
+* **So** a new tune can be judged by counting, without extra margin for the day.

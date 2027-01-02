@@ -948,7 +948,7 @@ the journal on another model. About 3 hours.
 | 1200 | ✓ **What does the knock flag show that FBKC does not?** — done 2027-01-02 (batch 93) | `KNOCK_FLAG` in 10 % of presses, FBKC blind for the first half second (items 122, 990, 994) | item 1200: noise, by all signs: rarer with more load, no less with timing pulled, twice as frequent after a fuel cut |
 | 1201 | ✓ **Do the four lines of work contradict each other?** — done 2027-01-02 (batch 93) | items on the same subject in `lane3-`, `lane4-`, `tandem-` and the first line: 987 and 1109, 988 and 1111, 989 and 1110, others found by address | item 1201: no new contradiction; the 0.3 s knock rule was wrong in all four and is corrected here |
 | 1202 | ✓ **Would the December timing plan reach the presses that knock?** — done 2027-01-02 (batch 93) | items 580, 624: up to 0.7 degrees less at 3000 to 3800 rpm; item 987: 2400 to 3600 rpm | item 1202: only 12 of 37; most come under 3200 rpm, where the plan hardly acts; highway 59 % |
-| 1203 | **Do some days or tanks knock more than others?** (batch 93) | knock events by drive at equal rpm and load, same tune | spread beyond chance, or not |
+| 1203 | ✓ **Do some days or tanks knock more than others?** — done 2027-01-02 (batch 93) | knock events by drive at equal rpm and load, same tune | item 1203: no, not since 20.18: the spread over days is what chance gives |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
