@@ -103611,452 +103611,452 @@
   {
    "address": "0xFFFF2BEC",
    "kind": "ram",
-   "name": "setpair_2BEC_0_out_2BEC",
-   "comment": "u16: worked out in the writer. Written by 0x0757C6, 0x07BBAE; read by 0x09FB7E, 0x0A0344. Trace misfire_clearing_trace.txt: \"CONTRACT   [2BEC] := 1 with fewer than 20 misfires in those 400.\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "setpair_2BEC_0_out_2BEC"
+   "name": "misfire_200_similar_passed",
+   "comment": "u8 pair: Kept: 1 = fewer than 20 misfires in 400 firings under the conditions of the stored 200-turn fault. Written by 0x0757C6, 0x07BBAE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_200_similar_passed"
   },
   {
    "address": "0xFFFF2BEE",
    "kind": "ram",
-   "name": "setpair_2BEE_0_out_2BEE",
-   "comment": "u16: worked out in the writer. Written by 0x0757D6, 0x07BE30; read by 0x09FB7E, 0x0A0344. Trace misfire_clearing_trace.txt: \"CONTRACT   [2BEE] := 1 with fewer than 17 misfires in 2000.\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "setpair_2BEE_0_out_2BEE"
+   "name": "misfire_1000_similar_passed",
+   "comment": "u8 pair: Kept: 1 = fewer than 17 misfires in 2000 firings under the conditions of the stored 1000-turn fault. Written by 0x0757D6, 0x07BE30. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_1000_similar_passed"
   },
   {
    "address": "0xFFFF2BF0",
    "kind": "ram",
-   "name": "setpair_2BF0_0_out_2BF0",
-   "comment": "u16: worked out in the writer. Written by 0x0757E6, 0x07BB68; read by 0x0A0DF0. Trace misfire_clearing_trace.txt: \"CONTRACT   Firings in similar conditions, [9FB4]; at 400 [2BF0] := 1.\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "setpair_2BF0_0_out_2BF0"
+   "name": "misfire_200_similar_done",
+   "comment": "u8 pair: Kept: 1 = 400 firings under the stored conditions of the 200-turn fault were seen. Written by 0x0757E6, 0x07BB68. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_200_similar_done"
   },
   {
    "address": "0xFFFF2BF2",
    "kind": "ram",
-   "name": "setpair_2BF2_0_out_2BF2",
-   "comment": "u16: worked out in the writer. Written by 0x0757F6, 0x07BDEA; read by 0x0A0E6E. Trace misfire_clearing_trace.txt: \"CONTRACT   [9FB8]; at 2000 [2BF2] := 1.\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "setpair_2BF2_0_out_2BF2"
+   "name": "misfire_1000_similar_done",
+   "comment": "u8 pair: Kept: 1 = 2000 firings under the stored conditions of the 1000-turn fault were seen. Written by 0x0757F6, 0x07BDEA. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_1000_similar_done"
   },
   {
    "address": "0xFFFF2BF4",
    "kind": "ram",
-   "name": "setpair_2BF4_0_out_2BF4",
-   "comment": "u16: worked out in the writer. Written by 0x075806, 0x07BE64; read by 0x0A0F1C. Trace misfire_clearing_trace.txt: \"CONTRACT   [2BF4]: the same for record 39.\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "setpair_2BF4_0_out_2BF4"
+   "name": "misfire_1000_passed_for_lamp",
+   "comment": "u8 pair: Kept: 1 = the 1000-turn test passed, counts toward lamp off; 0 after a fault. Written by 0x075806, 0x07BE64. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_1000_passed_for_lamp"
   },
   {
    "address": "0xFFFF2BF6",
    "kind": "ram",
-   "name": "setpair_2BF6_0_out_2BF6",
-   "comment": "u16: worked out in the writer. Written by 0x075816, 0x07BBE4; read by 0x0A0F1C. Trace misfire_clearing_trace.txt: \"CONTRACT   [2BF6]: 1 = passed for the lamp-off count, 0 after a failure.\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "setpair_2BF6_0_out_2BF6"
+   "name": "misfire_200_passed_for_lamp",
+   "comment": "u8 pair: Kept: 1 = the 200-turn test passed, counts toward lamp off; 0 after a fault. Written by 0x075816, 0x07BBE4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_200_passed_for_lamp"
   },
   {
    "address": "0xFFFF2D8C",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2D8C",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2D8C"
+   "name": "misfire_average_all_copy",
+   "comment": "u32 pair: Copy of [2D88], used to repair it. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_all_copy"
   },
   {
    "address": "0xFFFF2D90",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2D90",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x074A82, 0x0752D4, 0x07963C and 1 more. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2D90"
+   "name": "misfire_last_drive_all",
+   "comment": "u32 pair: Kept: misfires of all cylinders in the last finished drive, stored at key-off. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_all"
   },
   {
    "address": "0xFFFF2D94",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2D94",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2D94"
+   "name": "misfire_last_drive_all_copy",
+   "comment": "u32 pair: Copy of [2D90], used to repair it. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_all_copy"
   },
   {
    "address": "0xFFFF2D98",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2D98",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x0752D4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2D98"
+   "name": "misfire_average_cyl1",
+   "comment": "u32 pair: Kept: average misfires per drive of cylinder 1 (90 % old, 10 % last drive). Service 06, test 0B. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_cyl1"
   },
   {
    "address": "0xFFFF2D9C",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2D9C",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2D9C"
+   "name": "misfire_average_cyl1_copy",
+   "comment": "u32 pair: Copy of [2D98], used to repair it. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_cyl1_copy"
   },
   {
    "address": "0xFFFF2DA0",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2DA0",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x074A82, 0x0752D4, 0x07963C and 1 more. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2DA0"
+   "name": "misfire_last_drive_cyl1",
+   "comment": "u32 pair: Kept: misfires of cylinder 1 in the last finished drive, stored at key-off. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_cyl1"
   },
   {
    "address": "0xFFFF2DA4",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2DA4",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2DA4"
+   "name": "misfire_last_drive_cyl1_copy",
+   "comment": "u32 pair: Copy of [2DA0], used to repair it. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_cyl1_copy"
   },
   {
    "address": "0xFFFF2DA8",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2DA8",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x0752D4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2DA8"
+   "name": "misfire_average_cyl2",
+   "comment": "u32 pair: Kept: average misfires per drive of cylinder 2 (90 % old, 10 % last drive). Service 06, test 0B. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_cyl2"
   },
   {
    "address": "0xFFFF2DAC",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2DAC",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2DAC"
+   "name": "misfire_average_cyl2_copy",
+   "comment": "u32 pair: Copy of [2DA8], used to repair it. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_cyl2_copy"
   },
   {
    "address": "0xFFFF2DB0",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2DB0",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x074A82, 0x0752D4, 0x07963C and 1 more. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2DB0"
+   "name": "misfire_last_drive_cyl2",
+   "comment": "u32 pair: Kept: misfires of cylinder 2 in the last finished drive, stored at key-off. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_cyl2"
   },
   {
    "address": "0xFFFF2DB4",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2DB4",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2DB4"
+   "name": "misfire_last_drive_cyl2_copy",
+   "comment": "u32 pair: Copy of [2DB0], used to repair it. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_cyl2_copy"
   },
   {
    "address": "0xFFFF2DB8",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2DB8",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x0752D4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2DB8"
+   "name": "misfire_average_cyl3",
+   "comment": "u32 pair: Kept: average misfires per drive of cylinder 3 (90 % old, 10 % last drive). Service 06, test 0B. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_cyl3"
   },
   {
    "address": "0xFFFF2DBC",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2DBC",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2DBC"
+   "name": "misfire_average_cyl3_copy",
+   "comment": "u32 pair: Copy of [2DB8], used to repair it. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_cyl3_copy"
   },
   {
    "address": "0xFFFF2DC0",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2DC0",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x074A82, 0x0752D4, 0x07963C and 1 more. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2DC0"
+   "name": "misfire_last_drive_cyl3",
+   "comment": "u32 pair: Kept: misfires of cylinder 3 in the last finished drive, stored at key-off. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_cyl3"
   },
   {
    "address": "0xFFFF2DC4",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2DC4",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2DC4"
+   "name": "misfire_last_drive_cyl3_copy",
+   "comment": "u32 pair: Copy of [2DC0], used to repair it. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_cyl3_copy"
   },
   {
    "address": "0xFFFF2DC8",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2DC8",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x0752D4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2DC8"
+   "name": "misfire_average_cyl4",
+   "comment": "u32 pair: Kept: average misfires per drive of cylinder 4 (90 % old, 10 % last drive). Service 06, test 0B. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_cyl4"
   },
   {
    "address": "0xFFFF2DCC",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2DCC",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2DCC"
+   "name": "misfire_average_cyl4_copy",
+   "comment": "u32 pair: Copy of [2DC8], used to repair it. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_cyl4_copy"
   },
   {
    "address": "0xFFFF2DD0",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2DD0",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x074A82, 0x0752D4, 0x07963C and 1 more. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2DD0"
+   "name": "misfire_last_drive_cyl4",
+   "comment": "u32 pair: Kept: misfires of cylinder 4 in the last finished drive, stored at key-off. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_cyl4"
   },
   {
    "address": "0xFFFF2DD4",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2DD4",
-   "comment": "32 bit: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2DD4"
+   "name": "misfire_last_drive_cyl4_copy",
+   "comment": "u32 pair: Copy of [2DD0], used to repair it. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_cyl4_copy"
   },
   {
    "address": "0xFFFF2DD8",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2DD8",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x0752D4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2DD8"
+   "name": "misfire_average_all_not_done",
+   "comment": "u8 pair: Kept: 0 = [2D88] is filled in, 1 = not done since the last clear. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_all_not_done"
   },
   {
    "address": "0xFFFF2DDA",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2DDA",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2DDA"
+   "name": "misfire_average_all_not_done_copy",
+   "comment": "u8 pair: Copy of [2DD8]. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_all_not_done_copy"
   },
   {
    "address": "0xFFFF2DDC",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2DDC",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x0752D4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2DDC"
+   "name": "misfire_last_drive_all_not_done",
+   "comment": "u8 pair: Kept: 0 = [2D90] is filled in or a misfire was counted since the last clear, 1 = neither. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_all_not_done"
   },
   {
    "address": "0xFFFF2DDE",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2DDE",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2DDE"
+   "name": "misfire_last_drive_all_not_done_copy",
+   "comment": "u8 pair: Copy of [2DDC]. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_all_not_done_copy"
   },
   {
    "address": "0xFFFF2DE0",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2DE0",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x0752D4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2DE0"
+   "name": "misfire_average_cyl1_not_done",
+   "comment": "u8 pair: Kept: 0 = [2D98] is filled in, 1 = not done since the last clear. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_cyl1_not_done"
   },
   {
    "address": "0xFFFF2DE2",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2DE2",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2DE2"
+   "name": "misfire_average_cyl1_not_done_copy",
+   "comment": "u8 pair: Copy of [2DE0]. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_cyl1_not_done_copy"
   },
   {
    "address": "0xFFFF2DE4",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2DE4",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x0752D4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2DE4"
+   "name": "misfire_last_drive_cyl1_not_done",
+   "comment": "u8 pair: Kept: 0 = [2DA0] is filled in or a misfire was counted since the last clear, 1 = neither. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_cyl1_not_done"
   },
   {
    "address": "0xFFFF2DE6",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2DE6",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2DE6"
+   "name": "misfire_last_drive_cyl1_not_done_copy",
+   "comment": "u8 pair: Copy of [2DE4]. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_cyl1_not_done_copy"
   },
   {
    "address": "0xFFFF2DE8",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2DE8",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x0752D4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2DE8"
+   "name": "misfire_average_cyl2_not_done",
+   "comment": "u8 pair: Kept: 0 = [2DA8] is filled in, 1 = not done since the last clear. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_cyl2_not_done"
   },
   {
    "address": "0xFFFF2DEA",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2DEA",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2DEA"
+   "name": "misfire_average_cyl2_not_done_copy",
+   "comment": "u8 pair: Copy of [2DE8]. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_cyl2_not_done_copy"
   },
   {
    "address": "0xFFFF2DEC",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2DEC",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x0752D4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2DEC"
+   "name": "misfire_last_drive_cyl2_not_done",
+   "comment": "u8 pair: Kept: 0 = [2DB0] is filled in or a misfire was counted since the last clear, 1 = neither. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_cyl2_not_done"
   },
   {
    "address": "0xFFFF2DEE",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2DEE",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2DEE"
+   "name": "misfire_last_drive_cyl2_not_done_copy",
+   "comment": "u8 pair: Copy of [2DEC]. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_cyl2_not_done_copy"
   },
   {
    "address": "0xFFFF2DF0",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2DF0",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x0752D4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2DF0"
+   "name": "misfire_average_cyl3_not_done",
+   "comment": "u8 pair: Kept: 0 = [2DB8] is filled in, 1 = not done since the last clear. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_cyl3_not_done"
   },
   {
    "address": "0xFFFF2DF2",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2DF2",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2DF2"
+   "name": "misfire_average_cyl3_not_done_copy",
+   "comment": "u8 pair: Copy of [2DF0]. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_cyl3_not_done_copy"
   },
   {
    "address": "0xFFFF2DF4",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2DF4",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x0752D4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2DF4"
+   "name": "misfire_last_drive_cyl3_not_done",
+   "comment": "u8 pair: Kept: 0 = [2DC0] is filled in or a misfire was counted since the last clear, 1 = neither. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_cyl3_not_done"
   },
   {
    "address": "0xFFFF2DF6",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2DF6",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2DF6"
+   "name": "misfire_last_drive_cyl3_not_done_copy",
+   "comment": "u8 pair: Copy of [2DF4]. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_cyl3_not_done_copy"
   },
   {
    "address": "0xFFFF2DF8",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2DF8",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x0752D4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2DF8"
+   "name": "misfire_average_cyl4_not_done",
+   "comment": "u8 pair: Kept: 0 = [2DC8] is filled in, 1 = not done since the last clear. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_cyl4_not_done"
   },
   {
    "address": "0xFFFF2DFA",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2DFA",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2DFA"
+   "name": "misfire_average_cyl4_not_done_copy",
+   "comment": "u8 pair: Copy of [2DF8]. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_average_cyl4_not_done_copy"
   },
   {
    "address": "0xFFFF2DFC",
    "kind": "ram",
-   "name": "misfire_kept_counters_restore_out_2DFC",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x07515E; read by 0x0752D4. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_restore_out_2DFC"
+   "name": "misfire_last_drive_cyl4_not_done",
+   "comment": "u8 pair: Kept: 0 = [2DD0] is filled in or a misfire was counted since the last clear, 1 = neither. Written by 0x074E30, 0x07515E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_cyl4_not_done"
   },
   {
    "address": "0xFFFF2DFE",
    "kind": "ram",
-   "name": "misfire_kept_counters_save_out_2DFE",
-   "comment": "u16: worked out in the writer. Written by 0x074E30, 0x0752D4; read by 0x07515E. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_kept_counters_save_out_2DFE"
+   "name": "misfire_last_drive_cyl4_not_done_copy",
+   "comment": "u8 pair: Copy of [2DFC]. Written by 0x074E30, 0x0752D4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_last_drive_cyl4_not_done_copy"
   },
   {
    "address": "0xFFFF2E20",
@@ -105271,22 +105271,22 @@
   {
    "address": "0xFFFF9855",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9855",
-   "comment": "u8: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9855"
+   "name": "catalyst_scan_fuel_state_2",
+   "comment": "u8: Second fuel control byte, always 0; for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_fuel_state_2"
   },
   {
    "address": "0xFFFF9856",
    "kind": "ram",
-   "name": "scan_load_copy_9856",
-   "comment": "u8: copy of [AF73] (follows it in 60% of the runs of 0x074770). Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "scan_load_copy_9856"
+   "name": "catalyst_scan_load",
+   "comment": "u8: Calculated load, 255 = 100 %; for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_load"
   },
   {
    "address": "0xFFFF9857",
@@ -105341,32 +105341,32 @@
   {
    "address": "0xFFFF985C",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_985C",
-   "comment": "u8: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_985C"
+   "name": "catalyst_scan_manifold_kpa",
+   "comment": "u8: Manifold pressure, kPa; for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_manifold_kpa"
   },
   {
    "address": "0xFFFF985E",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_985E",
-   "comment": "u16: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_985E"
+   "name": "catalyst_scan_rpm",
+   "comment": "u16: Rpm x 4, for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_rpm"
   },
   {
    "address": "0xFFFF9860",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9860",
-   "comment": "u8: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9860"
+   "name": "catalyst_scan_speed",
+   "comment": "u8: Speed, km/h; for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_speed"
   },
   {
    "address": "0xFFFF9861",
@@ -105391,12 +105391,12 @@
   {
    "address": "0xFFFF9864",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9864",
-   "comment": "u16: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9864"
+   "name": "catalyst_scan_airflow",
+   "comment": "u16: Airflow, 0.01 g/s; for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_airflow"
   },
   {
    "address": "0xFFFF9866",
@@ -105411,32 +105411,32 @@
   {
    "address": "0xFFFF9867",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9867",
-   "comment": "u8: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9867"
+   "name": "catalyst_scan_air_pump",
+   "comment": "u8: Air pump: 1 on, 4 off; for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_air_pump"
   },
   {
    "address": "0xFFFF9868",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9868",
-   "comment": "u8: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9868"
+   "name": "catalyst_scan_rear_volts",
+   "comment": "u8: Rear sensor, 0.005 V per step; for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_rear_volts"
   },
   {
    "address": "0xFFFF9869",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9869",
-   "comment": "u8: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9869"
+   "name": "catalyst_scan_rear_volts_bank2",
+   "comment": "u8: Always 0: no second bank. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_rear_volts_bank2"
   },
   {
    "address": "0xFFFF986A",
@@ -105461,22 +105461,22 @@
   {
    "address": "0xFFFF986C",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_986C",
-   "comment": "u16: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_986C"
+   "name": "catalyst_scan_run_time",
+   "comment": "u16: Seconds since the start; for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_run_time"
   },
   {
    "address": "0xFFFF986E",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_986E",
-   "comment": "u8: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_986E"
+   "name": "catalyst_scan_unused_986E",
+   "comment": "u8: Always 0: a scan value this car does not have. Which one was not worked out. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_unused_986E"
   },
   {
    "address": "0xFFFF986F",
@@ -105491,82 +105491,82 @@
   {
    "address": "0xFFFF9870",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9870",
-   "comment": "u8: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9870"
+   "name": "catalyst_scan_purge",
+   "comment": "u8: Vapour purge, 255 = 100 %; for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_purge"
   },
   {
    "address": "0xFFFF9871",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9871",
-   "comment": "u8: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9871"
+   "name": "catalyst_scan_fuel_level",
+   "comment": "u8: Fuel level (item 371); for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_fuel_level"
   },
   {
    "address": "0xFFFF9872",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9872",
-   "comment": "u16: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9872"
+   "name": "catalyst_scan_unused_9872",
+   "comment": "u16: Always 0: a scan value this car does not have. Which one was not worked out. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_unused_9872"
   },
   {
    "address": "0xFFFF9874",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9874",
-   "comment": "u8: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9874"
+   "name": "catalyst_scan_outside_kpa",
+   "comment": "u8: Outside pressure, kPa; for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_outside_kpa"
   },
   {
    "address": "0xFFFF9876",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9876",
-   "comment": "u16: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9876"
+   "name": "catalyst_scan_battery",
+   "comment": "u16: Battery, mV; for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_battery"
   },
   {
    "address": "0xFFFF9878",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9878",
-   "comment": "u16: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9878"
+   "name": "catalyst_scan_absolute_load",
+   "comment": "u16: Load against a full cylinder (item 351); for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_absolute_load"
   },
   {
    "address": "0xFFFF987A",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_987A",
-   "comment": "u16: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_987A"
+   "name": "catalyst_scan_mixture_wanted",
+   "comment": "u16: Wanted mixture ratio, 32768 = 1.0 (item 351); for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_mixture_wanted"
   },
   {
    "address": "0xFFFF987C",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_987C",
-   "comment": "u8: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_987C"
+   "name": "catalyst_scan_throttle_from_rest",
+   "comment": "u8: Throttle from its learned rest, 255 = 100 %; for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_throttle_from_rest"
   },
   {
    "address": "0xFFFF987D",
@@ -105581,62 +105581,62 @@
   {
    "address": "0xFFFF987E",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_987E",
-   "comment": "u8: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_987E"
+   "name": "catalyst_scan_throttle_2",
+   "comment": "u8: Second throttle sensor, 255 = 5 V; for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_throttle_2"
   },
   {
    "address": "0xFFFF987F",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_987F",
-   "comment": "u8: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_987F"
+   "name": "catalyst_scan_pedal_1",
+   "comment": "u8: First pedal sensor, 255 = 5 V; for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_pedal_1"
   },
   {
    "address": "0xFFFF9880",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9880",
-   "comment": "u8: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9880"
+   "name": "catalyst_scan_pedal_2",
+   "comment": "u8: Second pedal sensor, 255 = 5 V; for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_pedal_2"
   },
   {
    "address": "0xFFFF9881",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9881",
-   "comment": "u8: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9881"
+   "name": "catalyst_scan_throttle_wanted",
+   "comment": "u8: Wanted throttle plate / 86, 255 = 100 %; for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_throttle_wanted"
   },
   {
    "address": "0xFFFF9882",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9882",
-   "comment": "u8: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9882"
+   "name": "catalyst_scan_switch_support",
+   "comment": "u8: Which of neutral and clutch the car has: 2 or 4 (item 371); for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_switch_support"
   },
   {
    "address": "0xFFFF9883",
    "kind": "ram",
-   "name": "catalyst_scan_copies_out_9883",
-   "comment": "u8: worked out in the writer. Written by 0x074770; read by 0x0A4ADA. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "catalyst_scan_copies_out_9883"
+   "name": "catalyst_scan_switch_state",
+   "comment": "u8: Neutral and clutch state: 0, 2 or 4 (item 371); for the stored values of P0420. Written by 0x074770. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "catalyst_scan_switch_state"
   },
   {
    "address": "0xFFFF9884",
@@ -106001,12 +106001,12 @@
   {
    "address": "0xFFFF98FC",
    "kind": "ram",
-   "name": "misfire_mon_start_out_98FC",
-   "comment": "32 bit: worked out in the writer. Written by 0x076164; read by 0x078446, 0x0789C0. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_start_out_98FC"
+   "name": "misfire_sig_E_ch2",
+   "comment": "f32: Signal E of set 2: the last D less this D, with the learned corrections. Written by 0x076164. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_sig_E_ch2"
   },
   {
    "address": "0xFFFF9908",
@@ -106021,22 +106021,22 @@
   {
    "address": "0xFFFF9910",
    "kind": "ram",
-   "name": "misfire_mon_start_out_9910",
-   "comment": "32 bit: worked out in the writer. Written by 0x076164; read by 0x0772BE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_start_out_9910"
+   "name": "misfire_sig_D_ch2",
+   "comment": "f32: Signal D of set 2: speed lost across this firing, less the average loss of the last four windows. Written by 0x076164. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_sig_D_ch2"
   },
   {
    "address": "0xFFFF9944",
    "kind": "ram",
-   "name": "misfire_mon_window_differences_out_9944",
-   "comment": "32 bit: worked out in the writer. Written by 0x076164, 0x0763BE; read by 0x0764EE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_window_differences_out_9944"
+   "name": "misfire_speed_drop_2_to_3_back",
+   "comment": "f32: Window speed 2 back less 3 back, never under 0. High in the first 50 windows: S1 then uses the newest drop only. Written by 0x076164, 0x0763BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_speed_drop_2_to_3_back"
   },
   {
    "address": "0xFFFF9948",
@@ -106051,32 +106051,32 @@
   {
    "address": "0xFFFF9950",
    "kind": "ram",
-   "name": "misfire_mon_start_out_9950",
-   "comment": "32 bit: worked out in the writer. Written by 0x076164; read by 0x0772DE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_start_out_9950"
+   "name": "misfire_sig_S1_ch2",
+   "comment": "f32: Signal S1 of set 2: speed lost across this firing, less that one window pair earlier. Written by 0x076164. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_sig_S1_ch2"
   },
   {
    "address": "0xFFFF9954",
    "kind": "ram",
-   "name": "misfire_mon_start_out_9954",
-   "comment": "32 bit: worked out in the writer. Written by 0x076164; read by 0x0782B4, 0x078692, 0x078AC2 and 1 more. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_start_out_9954"
+   "name": "misfire_sig_S1pos_ch1",
+   "comment": "f32: Signal S1 of set 1, never under 0. Compared with the misfire limits. Written by 0x076164. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_sig_S1pos_ch1"
   },
   {
    "address": "0xFFFF9958",
    "kind": "ram",
-   "name": "misfire_mon_start_out_9958",
-   "comment": "32 bit: worked out in the writer. Written by 0x076164; read by 0x0782B4, 0x078692, 0x078AC2 and 1 more. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_start_out_9958"
+   "name": "misfire_sig_S1pos_ch2",
+   "comment": "f32: The same for set 2. Written by 0x076164. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_sig_S1pos_ch2"
   },
   {
    "address": "0xFFFF995C",
@@ -106101,32 +106101,32 @@
   {
    "address": "0xFFFF9970",
    "kind": "ram",
-   "name": "misfire_mon_start_out_9970",
-   "comment": "32 bit: worked out in the writer. Written by 0x076164; read by 0x0772DE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_start_out_9970"
+   "name": "misfire_sig_S2_ch2",
+   "comment": "f32: Signal S2 of set 2: speed lost across this firing, less that two window pairs earlier. Written by 0x076164. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_sig_S2_ch2"
   },
   {
    "address": "0xFFFF9974",
    "kind": "ram",
-   "name": "misfire_mon_start_out_9974",
-   "comment": "32 bit: worked out in the writer. Written by 0x076164; read by 0x078800, 0x078DEC, 0x07A7E8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_start_out_9974"
+   "name": "misfire_sig_S2pos_ch1",
+   "comment": "f32: Signal S2 of set 1, never under 0. Compared with the misfire limits. Written by 0x076164. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_sig_S2pos_ch1"
   },
   {
    "address": "0xFFFF9978",
    "kind": "ram",
-   "name": "misfire_mon_start_out_9978",
-   "comment": "32 bit: worked out in the writer. Written by 0x076164; read by 0x078800, 0x078DEC, 0x07A7E8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_start_out_9978"
+   "name": "misfire_sig_S2pos_ch2",
+   "comment": "f32: The same for set 2. Written by 0x076164. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_sig_S2pos_ch2"
   },
   {
    "address": "0xFFFF997C",
@@ -106201,42 +106201,42 @@
   {
    "address": "0xFFFF99AC",
    "kind": "ram",
-   "name": "misfire_mon_copy_window_values_out_99AC",
-   "comment": "32 bit: worked out in the writer. Written by 0x076164, 0x0772DE; read by 0x0232A2, 0x023458, 0x038178 and 1 more. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_copy_window_values_out_99AC"
+   "name": "window_speed_1_back_in_use",
+   "comment": "f32: Window speed 1 back of the set in use. Read by the cylinder balance code. Written by 0x076164, 0x0772DE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "window_speed_1_back_in_use"
   },
   {
    "address": "0xFFFF99B0",
    "kind": "ram",
-   "name": "misfire_mon_copy_window_values_out_99B0",
-   "comment": "32 bit: worked out in the writer. Written by 0x076164, 0x0772DE; read by 0x038178, 0x0382C2. Trace fn_077FA0_trace.txt: \"0x0772DE (44 instructions, chain call 9): floats [99A8] [99AC] [99B0] = the caller's copies of channel-record\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_copy_window_values_out_99B0"
+   "name": "window_speed_4_back_in_use",
+   "comment": "f32: Window speed 4 back of the set in use. Read by the cylinder balance code. Written by 0x076164, 0x0772DE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "window_speed_4_back_in_use"
   },
   {
    "address": "0xFFFF99B4",
    "kind": "ram",
-   "name": "misfire_mon_copy_window_values_out_99B4",
-   "comment": "32 bit: worked out in the writer. Written by 0x076164, 0x0772DE; read by 0x03757A, 0x0375B8, 0x037710 and 4 more. Trace neutral_fuel_terms_trace.txt: \"* What the roughness value [99B4] is in physical units.\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_copy_window_values_out_99B4"
+   "name": "firing_roughness_S1",
+   "comment": "f32: Signal S1 of the set in use: how much speed this firing lost. Read by the cylinder fuel and timing balance. Written by 0x076164, 0x0772DE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "firing_roughness_S1"
   },
   {
    "address": "0xFFFF99B8",
    "kind": "ram",
-   "name": "misfire_mon_copy_window_values_out_99B8",
-   "comment": "32 bit: worked out in the writer. Written by 0x076164, 0x0772DE; read by 0x039B1E. Trace fn_077FA0_trace.txt: \"[99B4] [99B8] = signal cells [994C] [996C] (bit 0 clear) or [9950] [9970] (bit 0 set).  Plain copies: no\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_copy_window_values_out_99B8"
+   "name": "firing_roughness_S2",
+   "comment": "f32: Signal S2 of the set in use. Read by the rpm step check 0x039B1E. Written by 0x076164, 0x0772DE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "firing_roughness_S2"
   },
   {
    "address": "0xFFFF99BC",
@@ -106381,12 +106381,12 @@
   {
    "address": "0xFFFF9A34",
    "kind": "ram",
-   "name": "misfire_mon_level_9A34_out_9A34",
-   "comment": "32 bit: worked out in the writer. Written by 0x074A82, 0x076164, 0x078142; read by 0x0782B4. Trace crank_monitor_thresholds_trace.txt: \"CONTRACT   no argument, no result.  f32 [9A34] = one lookup:\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_level_9A34_out_9A34"
+   "name": "misfire_rough_level",
+   "comment": "f32: Level of S1 above which a firing counts as rough, by load and rpm. Rough but under the misfire limit raises [9FC9]. Written by 0x074A82, 0x076164, 0x078142. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_rough_level"
   },
   {
    "address": "0xFFFF9A38",
@@ -106421,12 +106421,12 @@
   {
    "address": "0xFFFF9A44",
    "kind": "ram",
-   "name": "misfire_limit_factor_9A44_out_9A44",
-   "comment": "32 bit: worked out in the writer. Written by 0x074A82, 0x077B8E; read by 0x077BC4. Trace last_sensor_pieces_trace.txt: \"CONTRACT   [9A44] = record 0x0ABEB4 (rpm, load) when byte [90C8] is 1, else 1.0. Every cell is 1.0.\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_limit_factor_9A44_out_9A44"
+   "name": "misfire_limit_factor_cruise_held",
+   "comment": "f32: Factor on the misfire limits while [90C8] = 1. Always 1.0: its table holds only 1. Written by 0x074A82, 0x077B8E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_limit_factor_cruise_held"
   },
   {
    "address": "0xFFFF9A4C",
@@ -106491,42 +106491,42 @@
   {
    "address": "0xFFFF9A70",
    "kind": "ram",
-   "name": "misfire_mon_threshold_loader_out_9A70",
-   "comment": "32 bit: worked out in the writer. Written by 0x077FA0; read by 0x078DEC. Trace fn_077FA0_trace.txt: \"[9A70] = t(0x0AB368, N); [9A74] = t(0x0AB37C, N); [9A78] = t(0x0AB340, N); [9A7C] = t(0x0AB354, N)\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_threshold_loader_out_9A70"
+   "name": "misfire_dip_ratio_older",
+   "comment": "f32: Dip test of S2 (rule B): the older dip [9994] must be smaller than this share of the middle dip [9990]. Written by 0x077FA0. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_dip_ratio_older"
   },
   {
    "address": "0xFFFF9A74",
    "kind": "ram",
-   "name": "misfire_mon_threshold_loader_out_9A74",
-   "comment": "32 bit: worked out in the writer. Written by 0x077FA0; read by 0x078DEC. Trace fn_077FA0_trace.txt: \"[9A70] = t(0x0AB368, N); [9A74] = t(0x0AB37C, N); [9A78] = t(0x0AB340, N); [9A7C] = t(0x0AB354, N)\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_threshold_loader_out_9A74"
+   "name": "misfire_dip_ratio_newer",
+   "comment": "f32: The same for the newest dip [998C]. Written by 0x077FA0. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_dip_ratio_newer"
   },
   {
    "address": "0xFFFF9A78",
    "kind": "ram",
-   "name": "misfire_mon_threshold_loader_out_9A78",
-   "comment": "32 bit: worked out in the writer. Written by 0x077FA0; read by 0x078DEC. Trace fn_077FA0_trace.txt: \"[9A70] = t(0x0AB368, N); [9A74] = t(0x0AB37C, N); [9A78] = t(0x0AB340, N); [9A7C] = t(0x0AB354, N)\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_threshold_loader_out_9A78"
+   "name": "misfire_peak_ratio_older",
+   "comment": "f32: Peak test of S2 that arms the next check: the older value may be at most this share of the middle peak. Written by 0x077FA0. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_peak_ratio_older"
   },
   {
    "address": "0xFFFF9A7C",
    "kind": "ram",
-   "name": "misfire_mon_threshold_loader_out_9A7C",
-   "comment": "32 bit: worked out in the writer. Written by 0x077FA0; read by 0x078DEC. Trace fn_077FA0_trace.txt: \"[9A70] [9A74] [9A78] [9A7C] = 1-D(record by S, N)\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_threshold_loader_out_9A7C"
+   "name": "misfire_peak_ratio_newer",
+   "comment": "f32: The same for the newest value. Written by 0x077FA0. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_peak_ratio_newer"
   },
   {
    "address": "0xFFFF9A90",
@@ -106611,52 +106611,52 @@
   {
    "address": "0xFFFF9FBE",
    "kind": "ram",
-   "name": "misfire_first_window_discard_out_9FBE",
-   "comment": "u16: worked out in the writer. Written by 0x074C4C, 0x0798B0; read by 0x079108, 0x0792A2, 0x079558 and 1 more. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_first_window_discard_out_9FBE"
+   "name": "misfire_drive_cyl1",
+   "comment": "u16: Misfires of cylinder 1 in this drive. Live count. Written by 0x074C4C, 0x0798B0. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_drive_cyl1"
   },
   {
    "address": "0xFFFF9FC0",
    "kind": "ram",
-   "name": "misfire_first_window_discard_out_9FC0",
-   "comment": "u16: worked out in the writer. Written by 0x074C4C, 0x0798B0; read by 0x079108, 0x0792A2, 0x079558 and 1 more. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_first_window_discard_out_9FC0"
+   "name": "misfire_drive_cyl2",
+   "comment": "u16: Misfires of cylinder 2 in this drive. Live count. Written by 0x074C4C, 0x0798B0. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_drive_cyl2"
   },
   {
    "address": "0xFFFF9FC2",
    "kind": "ram",
-   "name": "misfire_first_window_discard_out_9FC2",
-   "comment": "u16: worked out in the writer. Written by 0x074C4C, 0x0798B0; read by 0x079108, 0x0792A2, 0x079558 and 1 more. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_first_window_discard_out_9FC2"
+   "name": "misfire_drive_cyl3",
+   "comment": "u16: Misfires of cylinder 3 in this drive. Live count. Written by 0x074C4C, 0x0798B0. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_drive_cyl3"
   },
   {
    "address": "0xFFFF9FC4",
    "kind": "ram",
-   "name": "misfire_first_window_discard_out_9FC4",
-   "comment": "u16: worked out in the writer. Written by 0x074C4C, 0x0798B0; read by 0x079108, 0x0792A2, 0x079558 and 1 more. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_first_window_discard_out_9FC4"
+   "name": "misfire_drive_cyl4",
+   "comment": "u16: Misfires of cylinder 4 in this drive. Live count. Written by 0x074C4C, 0x0798B0. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_drive_cyl4"
   },
   {
    "address": "0xFFFF9FCB",
    "kind": "ram",
-   "name": "misfire_mon_400_report_record40_out_9FCB",
-   "comment": "u8: worked out in the writer. Written by 0x074A82, 0x0783C2, 0x079A30 and 1 more; read by 0x079A18. Trace misfire_counting_trace.txt: \"CONTRACT   [9FCB] := lowest value of table 0x0ABC1C (load, rpm) met in the 400-firing window.\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_400_report_record40_out_9FCB"
+   "name": "misfire_limit_200_lowest",
+   "comment": "u8: Lowest allowed misfire count of table 0x0ABC1C (load, rpm) seen in this 200-turn window; becomes [9FCE] at its end. Written by 0x074A82, 0x0783C2, 0x079A30 and 1 more. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_limit_200_lowest"
   },
   {
    "address": "0xFFFF9FCD",
@@ -106721,392 +106721,392 @@
   {
    "address": "0xFFFF9FE3",
    "kind": "ram",
-   "name": "misfire_mon_400_report_record40_out_9FE3",
-   "comment": "u8: worked out in the writer. Written by 0x079D00; read by 0x0A47A8. Trace fn_077FA0_trace.txt: \"does; byte [9FE3] = 1 / 2 / 4 / 8 for the largest of bytes [9FD1..9FD4]; 0x09ED90(40).  Either way it then\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_400_report_record40_out_9FE3"
+   "name": "misfire_worst_cylinder_200",
+   "comment": "u8: Cylinder with most misfires in the failed 200-turn window: 1, 2, 4, 8 = cylinder 1, 2, 3, 4. Picks P0301 to P0304 for the stored values. Written by 0x079D00. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_worst_cylinder_200"
   },
   {
    "address": "0xFFFF9FE5",
    "kind": "ram",
-   "name": "misfire1000_window_end_out_9FE5",
-   "comment": "u8: worked out in the writer. Written by 0x079F8E; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire1000_window_end_out_9FE5"
+   "name": "misfire_worst_cylinder_1000",
+   "comment": "u8: The same for the failed 1000-turn window. Written by 0x079F8E. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_worst_cylinder_1000"
   },
   {
    "address": "0xFFFF9FE6",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FE6",
-   "comment": "u8: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FE6"
+   "name": "misfire_scan_fuel_state",
+   "comment": "u8: Fuel control state: 2 closed loop, 4 open loop, 1 open and cold, 8 fault; for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_fuel_state"
   },
   {
    "address": "0xFFFF9FE7",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FE7",
-   "comment": "u8: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FE7"
+   "name": "misfire_scan_fuel_state_2",
+   "comment": "u8: Second fuel control byte, always 0; for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_fuel_state_2"
   },
   {
    "address": "0xFFFF9FE8",
    "kind": "ram",
-   "name": "scan_load_copy_9FE8",
-   "comment": "u8: copy of [AF73] (follows it in 60% of the runs of 0x0797BE). Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "scan_load_copy_9FE8"
+   "name": "misfire_scan_load",
+   "comment": "u8: Calculated load, 255 = 100 %; for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_load"
   },
   {
    "address": "0xFFFF9FE9",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FE9",
-   "comment": "u8: worked out in the writer. Written by 0x074A82, 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FE9"
+   "name": "misfire_scan_coolant_temp",
+   "comment": "u8: Coolant + 40, degrees C; for the stored values of the misfire codes. Written by 0x074A82, 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_coolant_temp"
   },
   {
    "address": "0xFFFF9FEA",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FEA",
-   "comment": "u8: worked out in the writer. Written by 0x074A82, 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FEA"
+   "name": "misfire_scan_short_trim",
+   "comment": "u8: Short fuel trim, 128 = 0 %; for the stored values of the misfire codes. Written by 0x074A82, 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_short_trim"
   },
   {
    "address": "0xFFFF9FEB",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FEB",
-   "comment": "u8: worked out in the writer. Written by 0x074A82, 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FEB"
+   "name": "misfire_scan_long_trim",
+   "comment": "u8: Long fuel trim, 128 = 0 %; for the stored values of the misfire codes. Written by 0x074A82, 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_long_trim"
   },
   {
    "address": "0xFFFF9FEC",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FEC",
-   "comment": "u8: worked out in the writer. Written by 0x074A82, 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FEC"
+   "name": "misfire_scan_short_trim_bank2",
+   "comment": "u8: Always 128 (0 %): no second bank. Written by 0x074A82, 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_short_trim_bank2"
   },
   {
    "address": "0xFFFF9FED",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FED",
-   "comment": "u8: worked out in the writer. Written by 0x074A82, 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FED"
+   "name": "misfire_scan_long_trim_bank2",
+   "comment": "u8: Always 128 (0 %): no second bank. Written by 0x074A82, 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_long_trim_bank2"
   },
   {
    "address": "0xFFFF9FEE",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FEE",
-   "comment": "u8: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FEE"
+   "name": "misfire_scan_manifold_kpa",
+   "comment": "u8: Manifold pressure, kPa; for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_manifold_kpa"
   },
   {
    "address": "0xFFFF9FEF",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FEF",
-   "comment": "u8: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FEF"
+   "name": "misfire_scan_speed",
+   "comment": "u8: Speed, km/h; for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_speed"
   },
   {
    "address": "0xFFFF9FF0",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FF0",
-   "comment": "u8: worked out in the writer. Written by 0x074A82, 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FF0"
+   "name": "misfire_scan_timing",
+   "comment": "u8: Timing x 2 + 128; for the stored values of the misfire codes. Written by 0x074A82, 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_timing"
   },
   {
    "address": "0xFFFF9FF1",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FF1",
-   "comment": "u8: worked out in the writer. Written by 0x074A82, 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FF1"
+   "name": "misfire_scan_intake_air",
+   "comment": "u8: Intake air + 40, degrees C; for the stored values of the misfire codes. Written by 0x074A82, 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_intake_air"
   },
   {
    "address": "0xFFFF9FF2",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FF2",
-   "comment": "u16: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FF2"
+   "name": "misfire_scan_airflow",
+   "comment": "u16: Airflow, 0.01 g/s; for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_airflow"
   },
   {
    "address": "0xFFFF9FF4",
    "kind": "ram",
-   "name": "scan_plate_volts_copy_9FF4",
-   "comment": "u8: copy of [AF80] (follows it in 60% of the runs of 0x0797BE). Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "scan_plate_volts_copy_9FF4"
+   "name": "misfire_scan_throttle",
+   "comment": "u8: Throttle sensor, 255 = 5 V; for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_throttle"
   },
   {
    "address": "0xFFFF9FF5",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FF5",
-   "comment": "u8: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FF5"
+   "name": "misfire_scan_air_pump",
+   "comment": "u8: Air pump: 1 on, 4 off; for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_air_pump"
   },
   {
    "address": "0xFFFF9FF6",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FF6",
-   "comment": "u8: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FF6"
+   "name": "misfire_scan_rear_volts",
+   "comment": "u8: Rear sensor, 0.005 V per step; for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_rear_volts"
   },
   {
    "address": "0xFFFF9FF7",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FF7",
-   "comment": "u8: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FF7"
+   "name": "misfire_scan_rear_volts_bank2",
+   "comment": "u8: Always 0: no second bank. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_rear_volts_bank2"
   },
   {
    "address": "0xFFFF9FF8",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FF8",
-   "comment": "u8: worked out in the writer. Written by 0x074A82, 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FF8"
+   "name": "misfire_scan_rear_trim",
+   "comment": "u8: Rear sensor fuel trim, 128 = 0 %; for the stored values of the misfire codes. Written by 0x074A82, 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_rear_trim"
   },
   {
    "address": "0xFFFF9FF9",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FF9",
-   "comment": "u8: worked out in the writer. Written by 0x074A82, 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FF9"
+   "name": "misfire_scan_rear_trim_bank2",
+   "comment": "u8: Always 128 (0 %): no second bank. Written by 0x074A82, 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_rear_trim_bank2"
   },
   {
    "address": "0xFFFF9FFA",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FFA",
-   "comment": "u16: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FFA"
+   "name": "misfire_scan_run_time",
+   "comment": "u16: Seconds since the start; for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_run_time"
   },
   {
    "address": "0xFFFF9FFC",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FFC",
-   "comment": "u8: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FFC"
+   "name": "misfire_scan_unused_9FFC",
+   "comment": "u8: Always 0: a scan value this car does not have. Which one was not worked out. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_unused_9FFC"
   },
   {
    "address": "0xFFFF9FFD",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FFD",
-   "comment": "u8: worked out in the writer. Written by 0x074A82, 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FFD"
+   "name": "misfire_scan_unused_trim",
+   "comment": "u8: Always 128 (0 %). Which scan value it stands for was not worked out. Written by 0x074A82, 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_unused_trim"
   },
   {
    "address": "0xFFFF9FFE",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FFE",
-   "comment": "u8: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FFE"
+   "name": "misfire_scan_purge",
+   "comment": "u8: Vapour purge, 255 = 100 %; for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_purge"
   },
   {
    "address": "0xFFFF9FFF",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_9FFF",
-   "comment": "u8: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_9FFF"
+   "name": "misfire_scan_fuel_level",
+   "comment": "u8: Fuel level (item 371); for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_fuel_level"
   },
   {
    "address": "0xFFFFA000",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_A000",
-   "comment": "u16: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_A000"
+   "name": "misfire_scan_unused_A000",
+   "comment": "u16: Always 0: a scan value this car does not have. Which one was not worked out. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_unused_A000"
   },
   {
    "address": "0xFFFFA002",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_A002",
-   "comment": "u8: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_A002"
+   "name": "misfire_scan_outside_kpa",
+   "comment": "u8: Outside pressure, kPa; for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_outside_kpa"
   },
   {
    "address": "0xFFFFA004",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_A004",
-   "comment": "u16: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_A004"
+   "name": "misfire_scan_battery",
+   "comment": "u16: Battery, mV; for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_battery"
   },
   {
    "address": "0xFFFFA006",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_A006",
-   "comment": "u16: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_A006"
+   "name": "misfire_scan_absolute_load",
+   "comment": "u16: Load against a full cylinder (item 351); for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_absolute_load"
   },
   {
    "address": "0xFFFFA008",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_A008",
-   "comment": "u16: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_A008"
+   "name": "misfire_scan_mixture_wanted",
+   "comment": "u16: Wanted mixture ratio, 32768 = 1.0 (item 351); for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_mixture_wanted"
   },
   {
    "address": "0xFFFFA012",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_A012",
-   "comment": "u8: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_A012"
+   "name": "misfire_scan_throttle_from_rest",
+   "comment": "u8: Throttle from its learned rest, 255 = 100 %; for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_throttle_from_rest"
   },
   {
    "address": "0xFFFFA013",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_A013",
-   "comment": "u8: worked out in the writer. Written by 0x074A82, 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_A013"
+   "name": "misfire_scan_outside_air",
+   "comment": "u8: Outside air + 40, degrees C; for the stored values of the misfire codes. Written by 0x074A82, 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_outside_air"
   },
   {
    "address": "0xFFFFA014",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_A014",
-   "comment": "u8: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_A014"
+   "name": "misfire_scan_throttle_2",
+   "comment": "u8: Second throttle sensor, 255 = 5 V; for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_throttle_2"
   },
   {
    "address": "0xFFFFA015",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_A015",
-   "comment": "u8: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_A015"
+   "name": "misfire_scan_pedal_1",
+   "comment": "u8: First pedal sensor, 255 = 5 V; for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_pedal_1"
   },
   {
    "address": "0xFFFFA016",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_A016",
-   "comment": "u8: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_A016"
+   "name": "misfire_scan_pedal_2",
+   "comment": "u8: Second pedal sensor, 255 = 5 V; for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_pedal_2"
   },
   {
    "address": "0xFFFFA017",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_A017",
-   "comment": "u8: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_A017"
+   "name": "misfire_scan_throttle_wanted",
+   "comment": "u8: Wanted throttle plate / 86, 255 = 100 %; for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_throttle_wanted"
   },
   {
    "address": "0xFFFFA018",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_A018",
-   "comment": "u8: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_A018"
+   "name": "misfire_scan_switch_support",
+   "comment": "u8: Which of neutral and clutch the car has: 2 or 4 (item 371); for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_switch_support"
   },
   {
    "address": "0xFFFFA019",
    "kind": "ram",
-   "name": "misfire_counting_snapshot_out_A019",
-   "comment": "u8: worked out in the writer. Written by 0x0797BE; read by 0x0A47A8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_snapshot_out_A019"
+   "name": "misfire_scan_switch_state",
+   "comment": "u8: Neutral and clutch state: 0, 2 or 4 (item 371); for the stored values of the misfire codes. Written by 0x0797BE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_scan_switch_state"
   },
   {
    "address": "0xFFFFA01A",
@@ -107221,12 +107221,12 @@
   {
    "address": "0xFFFFA177",
    "kind": "ram",
-   "name": "misfire_count_now_out_A177",
-   "comment": "u8: worked out in the writer. Written by 0x079108, 0x0792A2; read by 0x0782B4, 0x078396, 0x0797BE and 3 more. Trace crank_monitor_thresholds_trace.txt: \"byte [A200] = 0 when bit 0 of [A177] is set, else saturating [A200] + 1          (every call)\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_count_now_out_A177"
+   "name": "misfire_counted_now",
+   "comment": "u8: Bit 0: 1 = a misfire was counted in this window. Written by 0x079108, 0x0792A2. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_counted_now"
   },
   {
    "address": "0xFFFFA17C",
@@ -107341,22 +107341,22 @@
   {
    "address": "0xFFFFA189",
    "kind": "ram",
-   "name": "misfire_counting_allowed_out_A189",
-   "comment": "u8: worked out in the writer. Written by 0x076164, 0x0778E4; read by 0x078800. Trace fn_077FA0_trace.txt: \"else:  bit 0 of [A221] = (byte [A189] == 1 and y > lim)\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_allowed_out_A189"
+   "name": "misfire_rule_A_allowed",
+   "comment": "u8: 1 = the S2 test against [9A1C] / [9A20] may flag a firing. Always 1: switch byte 0xC4776 is 0. Written by 0x076164, 0x0778E4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_rule_A_allowed"
   },
   {
    "address": "0xFFFFA18A",
    "kind": "ram",
-   "name": "misfire_counting_allowed_out_A18A",
-   "comment": "u8: worked out in the writer. Written by 0x076164, 0x0778E4; read by 0x078800, 0x078DEC. Trace crank_monitor_thresholds_trace.txt: \"byte [A18A] == 1, r1 = (signal > [9A28])\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_counting_allowed_out_A18A"
+   "name": "misfire_rule_B_allowed",
+   "comment": "u8: 1 = the second S2 test may flag a firing: set 1 in use, and starting or 600 to 2500 rpm at load 0.2 to 0.8. Written by 0x076164, 0x0778E4. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_rule_B_allowed"
   },
   {
    "address": "0xFFFFA18D",
@@ -107441,52 +107441,52 @@
   {
    "address": "0xFFFFA1C4",
    "kind": "ram",
-   "name": "misfire_mon_chain_caller_ch0_out_A1C4",
-   "comment": "32 bit: worked out in the writer. Written by 0x0758DE; read by 0x0764EE, 0x0772DE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_chain_caller_ch0_out_A1C4"
+   "name": "misfire_window_speed_set1_1_back",
+   "comment": "f32: Crank speed of the measuring window 1 back from the newest, set 1, in the units of [4330]. Written by 0x0758DE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_window_speed_set1_1_back"
   },
   {
    "address": "0xFFFFA1C8",
    "kind": "ram",
-   "name": "misfire_mon_chain_caller_ch0_out_A1C8",
-   "comment": "32 bit: worked out in the writer. Written by 0x0758DE; read by 0x0763BE, 0x0764EE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_chain_caller_ch0_out_A1C8"
+   "name": "misfire_window_speed_set1_2_back",
+   "comment": "f32: Crank speed of the measuring window 2 back from the newest, set 1, in the units of [4330]. Written by 0x0758DE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_window_speed_set1_2_back"
   },
   {
    "address": "0xFFFFA1CC",
    "kind": "ram",
-   "name": "misfire_mon_chain_caller_ch0_out_A1CC",
-   "comment": "32 bit: worked out in the writer. Written by 0x0758DE; read by 0x0763BE, 0x0764EE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_chain_caller_ch0_out_A1CC"
+   "name": "misfire_window_speed_set1_3_back",
+   "comment": "f32: Crank speed of the measuring window 3 back from the newest, set 1, in the units of [4330]. Written by 0x0758DE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_window_speed_set1_3_back"
   },
   {
    "address": "0xFFFFA1D0",
    "kind": "ram",
-   "name": "misfire_mon_chain_caller_ch0_out_A1D0",
-   "comment": "32 bit: worked out in the writer. Written by 0x0758DE; read by 0x0763BE, 0x0764EE, 0x0772DE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_chain_caller_ch0_out_A1D0"
+   "name": "misfire_window_speed_set1_4_back",
+   "comment": "f32: Crank speed of the measuring window 4 back from the newest, set 1, in the units of [4330]. Written by 0x0758DE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_window_speed_set1_4_back"
   },
   {
    "address": "0xFFFFA1D4",
    "kind": "ram",
-   "name": "misfire_mon_chain_caller_ch0_out_A1D4",
-   "comment": "32 bit: worked out in the writer. Written by 0x0758DE; read by 0x0763BE, 0x0764EE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_chain_caller_ch0_out_A1D4"
+   "name": "misfire_window_speed_set1_5_back",
+   "comment": "f32: Crank speed of the measuring window 5 back from the newest, set 1, in the units of [4330]. Written by 0x0758DE. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_window_speed_set1_5_back"
   },
   {
    "address": "0xFFFFA1D8",
@@ -107501,52 +107501,52 @@
   {
    "address": "0xFFFFA1DC",
    "kind": "ram",
-   "name": "misfire_mon_chain_caller_ch1_out_A1DC",
-   "comment": "32 bit: worked out in the writer. Written by 0x075C4A; read by 0x0764EE, 0x0772DE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_chain_caller_ch1_out_A1DC"
+   "name": "misfire_window_speed_set2_1_back",
+   "comment": "f32: Crank speed of the measuring window 1 back from the newest, set 2, in the units of [4330]. Written by 0x075C4A. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_window_speed_set2_1_back"
   },
   {
    "address": "0xFFFFA1E0",
    "kind": "ram",
-   "name": "misfire_mon_chain_caller_ch1_out_A1E0",
-   "comment": "32 bit: worked out in the writer. Written by 0x075C4A; read by 0x0763BE, 0x0764EE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_chain_caller_ch1_out_A1E0"
+   "name": "misfire_window_speed_set2_2_back",
+   "comment": "f32: Crank speed of the measuring window 2 back from the newest, set 2, in the units of [4330]. Written by 0x075C4A. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_window_speed_set2_2_back"
   },
   {
    "address": "0xFFFFA1E4",
    "kind": "ram",
-   "name": "misfire_mon_chain_caller_ch1_out_A1E4",
-   "comment": "32 bit: worked out in the writer. Written by 0x075C4A; read by 0x0763BE, 0x0764EE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_chain_caller_ch1_out_A1E4"
+   "name": "misfire_window_speed_set2_3_back",
+   "comment": "f32: Crank speed of the measuring window 3 back from the newest, set 2, in the units of [4330]. Written by 0x075C4A. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_window_speed_set2_3_back"
   },
   {
    "address": "0xFFFFA1E8",
    "kind": "ram",
-   "name": "misfire_mon_chain_caller_ch1_out_A1E8",
-   "comment": "32 bit: worked out in the writer. Written by 0x075C4A; read by 0x0763BE, 0x0764EE, 0x0772DE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_chain_caller_ch1_out_A1E8"
+   "name": "misfire_window_speed_set2_4_back",
+   "comment": "f32: Crank speed of the measuring window 4 back from the newest, set 2, in the units of [4330]. Written by 0x075C4A. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_window_speed_set2_4_back"
   },
   {
    "address": "0xFFFFA1EC",
    "kind": "ram",
-   "name": "misfire_mon_chain_caller_ch1_out_A1EC",
-   "comment": "32 bit: worked out in the writer. Written by 0x075C4A; read by 0x0763BE, 0x0764EE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_chain_caller_ch1_out_A1EC"
+   "name": "misfire_window_speed_set2_5_back",
+   "comment": "f32: Crank speed of the measuring window 5 back from the newest, set 2, in the units of [4330]. Written by 0x075C4A. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_window_speed_set2_5_back"
   },
   {
    "address": "0xFFFFA1F0",
@@ -107711,22 +107711,22 @@
   {
    "address": "0xFFFFA204",
    "kind": "ram",
-   "name": "misfire_mon_chain_caller_ch0_out_A204",
-   "comment": "u8: worked out in the writer. Written by 0x0758DE, 0x075C4A; read by 0x0763A4. Trace fn_077FA0_trace.txt: \"effects  inside the SR bracket 0x0BE81C / 0x0BE82C: [A204] = record byte +60, floats [A1C0..A1D4] = the six record\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_chain_caller_ch0_out_A204"
+   "name": "misfire_window_index_set1",
+   "comment": "u8: Window index of set 1, 0 to 3; becomes [9FC6] while set 1 is in use. 1, 2, 3, 0 = cylinder 1, 3, 2, 4. Written by 0x0758DE, 0x075C4A. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_window_index_set1"
   },
   {
    "address": "0xFFFFA205",
    "kind": "ram",
-   "name": "misfire_mon_chain_caller_ch1_out_A205",
-   "comment": "u8: worked out in the writer. Written by 0x0758DE, 0x075C4A; read by 0x0763A4. Trace fn_077FA0_trace.txt: \"elif u8 [A204] != u8 [A205]:                 no chain\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "misfire_mon_chain_caller_ch1_out_A205"
+   "name": "misfire_window_index_set2",
+   "comment": "u8: The same for set 2. Written by 0x0758DE, 0x075C4A. (item 813)",
+   "trace": "disassembly/analysis/misfire_cells_trace.txt",
+   "item": 813,
+   "cluster": "misfire_cells",
+   "decoded_name": "misfire_window_index_set2"
   },
   {
    "address": "0xFFFFA207",

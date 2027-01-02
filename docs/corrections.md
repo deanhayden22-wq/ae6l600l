@@ -15449,3 +15449,17 @@ Trace: `disassembly/analysis/output_line_cells_trace.txt`. Emulation: `scripts/t
 * **Rear sensor test:** kept `[2E48]` highest, `[2E50]` lowest, `[2E58]` swing, in mV; `[2E40]` of `[2E44]` drives tested.
 
 No lever. If a cylinder ever drops out: log bytes `0xFFFFA22D`..`0xFFFFA230` (injectors 1 to 4) and `0xFFFFA239`..`0xFFFFA23C` (coils 1 to 4). A value of 1, 2 or 3 points to the wiring or driver of that injector or coil.
+
+---
+
+## 813. 148 cells of the misfire monitor have a meaning now; `[9FBE]` `[9FC0]` `[9FC2]` `[9FC4]` count the misfires of cylinders 1, 2, 3, 4 in this drive — **ANSWERS plan row 613; ADDS to items 142, 322, 342, 383; REPLACES names of item 446; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/misfire_cells_trace.txt`. Emulation: `scripts/trace/emu_misfire_cells.py` (45 checks, all PASS).
+
+* **Misfires per cylinder, this drive:** u16 `[9FBE]` = cylinder 1, `[9FC0]` = 2, `[9FC2]` = 3, `[9FC4]` = 4, `[9FBC]` = all. They start at 0 at every key-on.
+* **Last drive:** kept `[2DA0]` `[2DB0]` `[2DC0]` `[2DD0]`, all `[2D90]`, stored at key-off. **Average per drive:** kept `[2D98]` `[2DA8]` `[2DB8]` `[2DC8]`, all `[2D88]`.
+* **Worst cylinder of a failed window:** `[9FE3]` (200 turns), `[9FE5]` (1000 turns): 1, 2, 4, 8 = cylinder 1, 2, 3, 4.
+* **Roughness:** `[99B4]` is how much crank speed this firing lost against the one before. The cylinder balance (item 225) learns from it.
+* **Limits:** 20 to 100 misfires in 400 firings by load and rpm (table `0x0ABC1C`), the lowest value seen in the window counts.
+
+No lever. A free cylinder health check: log u16 `0xFFFF9FBE`, `0xFFFF9FC0`, `0xFFFF9FC2`, `0xFFFF9FC4` on any drive. Even numbers near 0 are good; one cylinder well above the others points to its plug, coil or injector.
