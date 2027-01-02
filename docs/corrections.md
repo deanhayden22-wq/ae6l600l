@@ -22515,3 +22515,18 @@ Trace: `disassembly/analysis/knock_in_a_pull_trace.txt`. Script: `scripts/trace/
 * **No lever.** Making the detector less sensitive would make it worse.
 
 Not known: whether this engine ever knocks at every firing. Real knock usually skips firings, and that the ECU sees.
+## 1816. At load 1.0 and more a knock gets no answer in 2.6 % of the time, but 25 of 64 knock flags fall into exactly that part: the first 0.52 s after the pedal leaves closed — **ANSWERS plan row 1935; ADDS to items 1205 and 1206; 2027-01-02; SINGLE READER; EMULATION AND 90 CAR LOGS**
+
+Trace: `disassembly/analysis/knock_blind_spells_trace.txt`. Script: `scripts/trace/knock_blind_spells.py` (3 checks, ALL PASS).
+
+| Load 1.0 and more, since 20.18a | Time | Flags | With a step within 0.3 s |
+|---|---|---|---|
+| Answer open | 160.8 min, 97.4 % | 39 | 31 |
+| First 0.52 s of a press | 3.7 min, 2.2 % | 24 | 0 |
+| Under 1200 rpm, over 6000, pedal closed | 0.7 min, 0.4 % | 1 | 0 |
+
+* **For a log review:** FBKC and FLKC at 0 mean "no flag" almost everywhere at load. Right after a press they mean nothing; look at `KNOCK_FLAG` there.
+* **Who answers:** FBKC at load 1.0 to 1.3, FLKC from 1.35 and 2000 rpm in steady driving. Same in 20.19e and the newest 20.19g.
+* **The 8 flags without a step** came as load was just crossing 1.0 (the ECU's load follows later; inferred).
+
+Not covered: knock the detector does not see (item 1790), and whether the flags after a press are knock or noise (item 1205). No edit proposed.
