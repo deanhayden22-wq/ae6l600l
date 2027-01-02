@@ -15620,3 +15620,22 @@ Trace: `disassembly/analysis/self_test_inner_cells_trace.txt`. Emulation: `scrip
 * **Always 0 in a log:** `[9F94]`, `[9F98]`, `[9F9C]` are filled and emptied in the same pass.
 
 Lever: none. No log needed.
+
+---
+
+## 825. 127 more cells of the self tests have a meaning now: counts that climb before P0201 to P0204, P0351 to P0354, P2102, P2103, P2119, P0851 and P0852 set, and which of the 26 torque comparisons was wrong — **ANSWERS plan row 625; ADDS to items 299, 301, 325, 326, 327, 330, 343, 344, 812; REPLACES names of item 446; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/cylinder_throttle_inner_cells_trace.txt`. Emulation: `scripts/trace/emu_cylinder_throttle_inner_cells.py` (61 checks, all PASS).
+
+* **Counts that climb before a code sets** (bytes unless said; one good check puts most back to 0):
+  - Injectors, cylinder 1 to 4: `0xFFFFA229` to `0xFFFFA22C`. 10 set P0201 to P0204.
+  - Coils, cylinder 1 to 4: `0xFFFFA235` to `0xFFFFA238`. 10 set P0351 to P0354.
+  - Throttle motor at 95 % duty: u16 `0xFFFFA378`. 125 passes (2 s) set P2119.
+  - Throttle motor supply: u16 `0xFFFFA384` missing (22 set P2102), u16 `0xFFFFA388` stays on (38 set P2103).
+  - Neutral switch stuck: `0xFFFFA396` and `0xFFFFA398` on, `0xFFFFA397` and `0xFFFFA399` off. 3 trips in both set the code.
+* **No warning count:** P2109 (closed throttle stop) sets in the first pass it is out of range. P219A is reported at the end of one failed window.
+* **P0606 torque self test:** `[A30C]` to `[A325]` say which of the 26 comparisons was wrong. They check fixed answers, so a 1 points at the processor, not at a sensor.
+* **Neutral switch quick check:** bytes `0xFFFFA39D` and `0xFFFFA39E` are both 0 once the switch has shown neutral and in gear since the start.
+* **Injector check:** it waits after a tip-in pulse (`[A232]`) and during a fuel cut.
+
+Lever: none. No log needed.
