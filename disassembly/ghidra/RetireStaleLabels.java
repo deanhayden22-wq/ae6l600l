@@ -1343,6 +1343,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF366CL, "io_inj_driver_ctrl");
         n += drop(0xFFFF366CL, "timer_counter_A");
         n += drop(0xFFFF366EL, "io_output_packed");
+        n += drop(0xFFFF366EL, "key_off_unfinished");
         n += drop(0xFFFF3674L, "timer_counter_C");
         n += drop(0xFFFF367CL, "timer_counter_B");
         n += drop(0xFFFF3682L, "cal_output_buffer");
@@ -2117,7 +2118,9 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8DD4L, "knock_cal_copy_work_8DD4");
         n += drop(0xFFFF8DD8L, "knock_cal_copy_clear_8DD8");
         n += drop(0xFFFF8DDCL, "knock_cal_copy_clear_8DDC");
+        n += drop(0xFFFF8DF0L, "fan_on_temp_1");
         n += drop(0xFFFF8DF0L, "gbr_tim_8DF0");
+        n += drop(0xFFFF8DF8L, "fan_temp_and_speed_steps_work_8DF8");
         n += drop(0xFFFF8E02L, "gbr_sched_8E02");
         n += drop(0xFFFF8E06L, "gbr_sched_8E06");
         n += drop(0xFFFF8E0EL, "gbr_sched_8E0E");
@@ -2396,7 +2399,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2332 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2335 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

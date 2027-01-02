@@ -13337,8 +13337,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [8E5B]:=[65C2]; calls 0x05979C..0x059DB4 incl. 0x059862, 0x059AE2, 0x059C3A; "
             + "[8E5C]:=[8E5B]. Trace: special_exit_gate_trace.txt (corrections item 111).");
         count += labelComment(0x00059564L, "sai_pump_time_used",
-            "[DECODED] [3664], [3666] := the pump has had its time for this cold start. (item 238) Trace: "
-            + "secondary_air_pump_trace.txt (corrections item 238).");
+            "[DECODED] [3666] := no more pumping for this cold start: time used up, or an early stop that is "
+            + "the second one, comes after 3125 passes, or leaves 77 passes or less. [3664] counts the stops. "
+            + "Both clear when the engine has cooled down. (item 1151) Trace: blind_medium_fan_cam_trace.txt "
+            + "(corrections item 1151).");
         count += labelComment(0x000596F8L, "sai_pump_time_limits",
             "[DECODED] Cold-start air pump time limits by the higher of coolant and air temperature [8E34]. "
             + "(item 415) Trace: names_sched_trace.txt (corrections item 415).");
@@ -13516,8 +13518,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Starts the timer from zero, counts calls beside it, reads it back. Writes only the "
             + "timer block. (item 281) Trace: wake_timer_running_trace.txt (corrections item 281).");
         count += labelComment(0x0005C538L, "wake_timer_selftest_4ms",
-            "[DECODED] Same with the fast count [8EC4]. Writes only the timer block. (item 281) Trace: "
-            + "wake_timer_running_trace.txt (corrections item 281).");
+            "[DECODED] As 0x05C0C0 with the fast count [8EC4] of 2 ms, but never reads the timer chip back: "
+            + "starts it, counts, stops it. Writes only the timer block. (item 1151) Trace: "
+            + "blind_medium_fan_cam_trace.txt (corrections item 1151).");
         count += labelComment(0x0005C732L, "wake_timer_state6",
             "[DECODED] [8EC7] := 6 on [ACF7] = 1; [8ED7] := 1 when the state begins with battery >= 10.9 V. "
             + "(item 266) Trace: wake_timer_trace.txt (corrections item 266).");
@@ -14624,9 +14627,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [9084] = 30e6 / output period in us. (item 285) Trace: rev_counter_output_trace.txt "
             + "(corrections item 285).");
         count += labelComment(0x00060392L, "rev_output_smoothing_pick",
-            "[DECODED] [9080] = share of each new value: 1 normally, 0.005 rolling below idle target with the "
-            + "pedal up, 0.125 standing below 1000 rpm. (item 285) Trace: rev_counter_output_trace.txt "
-            + "(corrections item 285).");
+            "[DECODED] [9080] = share of each new value: 1 normally; with the pedal up 0.005 rolling below "
+            + "the idle target, 0.125 standing below 1000 rpm, 0.05 rolling above the idle target while the "
+            + "output is behind and the neutral switch has not moved for 625 passes. (item 1151) Trace: "
+            + "blind_medium_fan_cam_trace.txt (corrections item 1151).");
         count += labelComment(0x0006048EL, "rev_output_hand_over",
             "[DECODED] Hands [9080] and [908C] to 0x00D118. (item 285) Trace: rev_counter_output_trace.txt "
             + "(corrections item 285).");
@@ -24087,9 +24091,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Kept pair: 0x01FE by 0x05AAB2 and by arm 5 of 0x05AB44 (fall of [8CAD], state != 0); "
             + "0x00FF by arm 4 ([65A9]==1, arms 1..3 not taken). Gates 0x01EBE0. Trace: tipin_gate_trace.txt "
             + "(corrections item 125).");
-        count += labelComment(0xFFFF366EL, "key_off_unfinished",
-            "[TRACED] u8 pair, 0 once the key-off has finished, 1 after lost memory. (item 423) Trace: "
-            + "kept_cells_named_trace.txt (corrections item 423).");
+        count += labelComment(0xFFFF366EL, "key_off_finished",
+            "[TRACED] u8 pair: 0 from the start of the key-off, 1 from its last step just before the "
+            + "shutdown, and 1 after lost memory. So 0 at a start = the last key-off did not finish. (item "
+            + "1151) Trace: blind_medium_fan_cam_trace.txt (corrections item 1151).");
         count += labelComment(0xFFFF3670L, "pairs_366C_set_out_3670",
             "[TRACED] u16: worked out in the writer. Written by 0x05AAB2, 0x05AB44; read by 0x022746, "
             + "0x0231C2, 0x05F89C. Trace engine_off_time_trace.txt: \"CONTRACT   r0 = 1 if pair [366C], [366E] "
@@ -37998,15 +38003,15 @@ public class ImportAE5L600L extends GhidraScript {
             + "0x05FE08. Trace last_leftovers_047000_trace.txt: \"CONTRACT   [8DEC], [8DED] := edge flags of "
             + "inputs 0 and 1 (read and clear).\" (item 445) Trace: cells_throttle_boost_cams_trace.txt "
             + "(corrections item 445).");
-        count += labelComment(0xFFFF8DF0L, "fan_on_temp_1",
-            "[TRACED] f32 coolant for fan step 1 with its hysteresis, C. (item 415) Trace: "
-            + "names_sched_trace.txt (corrections item 415).");
+        count += labelComment(0xFFFF8DF0L, "fan_off_temp_1",
+            "[TRACED] f32 coolant under which fan step 1 goes off, 91 or 96 C. The limit to go on is [8DF8]. "
+            + "(item 1151) Trace: blind_medium_fan_cam_trace.txt (corrections item 1151).");
         count += labelComment(0xFFFF8DF4L, "fan_temp_and_speed_steps_work_8DF4",
             "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x058E28; used only there. (item 445) "
             + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DF8L, "fan_temp_and_speed_steps_work_8DF8",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x058E28; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF8DF8L, "fan_on_temp_1",
+            "[CITED] f32 coolant from which fan step 1 goes on, 95 or 100 C. The limit to go off is [8DF0]. "
+            + "(item 1151) Trace: blind_medium_fan_cam_trace.txt (corrections item 1151).");
         count += labelComment(0xFFFF8DFCL, "fan_temp_and_speed_steps_work_8DFC",
             "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x058E28; used only there. (item 445) "
             + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");

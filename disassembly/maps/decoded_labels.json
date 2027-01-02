@@ -28342,10 +28342,10 @@
    "address": "0x059564",
    "kind": "function",
    "name": "sai_pump_time_used",
-   "comment": "[3664], [3666] := the pump has had its time for this cold start. (item 238)",
-   "trace": "disassembly/analysis/secondary_air_pump_trace.txt",
-   "item": 238,
-   "cluster": "secondary_air_pump",
+   "comment": "[3666] := no more pumping for this cold start: time used up, or an early stop that is the second one, comes after 3125 passes, or leaves 77 passes or less. [3664] counts the stops. Both clear when the engine has cooled down. (item 1151)",
+   "trace": "disassembly/analysis/blind_medium_fan_cam_trace.txt",
+   "item": 1151,
+   "cluster": "blind_medium_fan_cam",
    "decoded_name": "sai_pump_time_used"
   },
   {
@@ -31712,10 +31712,10 @@
    "address": "0x05C538",
    "kind": "function",
    "name": "wake_timer_selftest_4ms",
-   "comment": "Same with the fast count [8EC4]. Writes only the timer block. (item 281)",
-   "trace": "disassembly/analysis/wake_timer_running_trace.txt",
-   "item": 281,
-   "cluster": "wake_timer_running",
+   "comment": "As 0x05C0C0 with the fast count [8EC4] of 2 ms, but never reads the timer chip back: starts it, counts, stops it. Writes only the timer block. (item 1151)",
+   "trace": "disassembly/analysis/blind_medium_fan_cam_trace.txt",
+   "item": 1151,
+   "cluster": "blind_medium_fan_cam",
    "decoded_name": "wake_timer_selftest_4ms"
   },
   {
@@ -31912,10 +31912,10 @@
    "address": "0x060392",
    "kind": "function",
    "name": "rev_output_smoothing_pick",
-   "comment": "[9080] = share of each new value: 1 normally, 0.005 rolling below idle target with the pedal up, 0.125 standing below 1000 rpm. (item 285)",
-   "trace": "disassembly/analysis/rev_counter_output_trace.txt",
-   "item": 285,
-   "cluster": "rev_counter_output",
+   "comment": "[9080] = share of each new value: 1 normally; with the pedal up 0.005 rolling below the idle target, 0.125 standing below 1000 rpm, 0.05 rolling above the idle target while the output is behind and the neutral switch has not moved for 625 passes. (item 1151)",
+   "trace": "disassembly/analysis/blind_medium_fan_cam_trace.txt",
+   "item": 1151,
+   "cluster": "blind_medium_fan_cam",
    "decoded_name": "rev_output_smoothing_pick"
   },
   {
@@ -62731,12 +62731,12 @@
   {
    "address": "0xFFFF8DF0",
    "kind": "ram",
-   "name": "fan_on_temp_1",
-   "comment": "f32 coolant for fan step 1 with its hysteresis, C. (item 415)",
-   "trace": "disassembly/analysis/names_sched_trace.txt",
-   "item": 415,
-   "cluster": "names_sched",
-   "decoded_name": "fan_on_temp_1"
+   "name": "fan_off_temp_1",
+   "comment": "f32 coolant under which fan step 1 goes off, 91 or 96 C. The limit to go on is [8DF8]. (item 1151)",
+   "trace": "disassembly/analysis/blind_medium_fan_cam_trace.txt",
+   "item": 1151,
+   "cluster": "blind_medium_fan_cam",
+   "decoded_name": "fan_off_temp_1"
   },
   {
    "address": "0xFFFF8E02",
@@ -65771,12 +65771,12 @@
   {
    "address": "0xFFFF366E",
    "kind": "ram",
-   "name": "key_off_unfinished",
-   "comment": "u8 pair, 0 once the key-off has finished, 1 after lost memory. (item 423)",
-   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
-   "item": 423,
-   "cluster": "kept_cells_named",
-   "decoded_name": "key_off_unfinished"
+   "name": "key_off_finished",
+   "comment": "u8 pair: 0 from the start of the key-off, 1 from its last step just before the shutdown, and 1 after lost memory. So 0 at a start = the last key-off did not finish. (item 1151)",
+   "trace": "disassembly/analysis/blind_medium_fan_cam_trace.txt",
+   "item": 1151,
+   "cluster": "blind_medium_fan_cam",
+   "decoded_name": "key_off_finished"
   },
   {
    "address": "0xFFFF367C",
@@ -97171,12 +97171,12 @@
   {
    "address": "0xFFFF8DF8",
    "kind": "ram",
-   "name": "fan_temp_and_speed_steps_work_8DF8",
-   "comment": "32 bit: worked out in the writer. Written by 0x058E28; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_temp_and_speed_steps_work_8DF8"
+   "name": "fan_on_temp_1",
+   "comment": "f32 coolant from which fan step 1 goes on, 95 or 100 C. The limit to go off is [8DF0]. (item 1151)",
+   "trace": "disassembly/analysis/blind_medium_fan_cam_trace.txt",
+   "item": 1151,
+   "cluster": "blind_medium_fan_cam",
+   "decoded_name": "fan_on_temp_1"
   },
   {
    "address": "0xFFFF8DFC",

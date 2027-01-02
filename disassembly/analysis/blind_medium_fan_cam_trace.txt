@@ -1,0 +1,35 @@
+====================================================================================================================
+THE MEDIUM FAN, KEY-OFF TIMER AND CAM FUNCTIONS READ BLIND
+====================================================================================================================
+Date           : 2027-01-02 (Batch 101 row 952, corrections item 1151)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 23 functions of 0x058800 to 0x0633F8 given to one reader who had only the listing and the ROM numbers, then compared with label and trace.  What did not agree was run here; [366E] and 0x05C538 were checked in the listing only
+Builds on      : items 238, 281, 285, 415, 423, 1140
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 952): is a description wrong in the medium-size fan, key-off timer, cruise map switch and cam functions?
+
+AGREE (20): 0x058800 0x058E28 0x059862 0x0599FE 0x05AB44 0x05AEB8 0x05B2E4 0x05B82E 0x05BE18 0x05C0C0 0x05C788 0x05ED62 0x05EE9C 0x05F08C 0x05F316
+  0x05FE7C 0x0606A6 0x061522 0x061C20 0x0633F8.  The cruise map switch and the cam functions are among them.
+
+TWO CELL NAMES said the opposite
+  [366E]  is 1 when the key-off HAS finished and 0 from its start (0x05AD62, 0x05ADA4, read): it was called "unfinished".
+  [8DF0]  is the temperature at which the fan goes OFF, 91 C; on is [8DF8], 95 C [F1].
+
+INCOMPLETE (3)
+  0x060392  the rev counter output also lags upward: 5 % of each new value while rolling above idle with the pedal up [F2].
+  0x059564  the cold-start air pump may try again after ONE early stop, if that came within 3125 passes and enough time was left [F3].
+  0x05C538  the fast self-test of the wake-up timer never reads the chip back (read).
+
+Nothing here moves a tune number.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_medium_fan_cam.py)
+====================================================================================================================
+    F1 PASS coolant C -> fan step by coolant [8E12]: [(80.0, 0), (93.0, 0), (95.5, 1), (93.0, 1), (90.0, 0)]; [8DF8], [8DF0] = (95.0, 91.0)
+    F2 PASS share of each new value [9080]: {'pedal down': 1.0, 'up, rolling, under idle': 0.005, 'up, standing, 900': 0.125, 'up, rolling, above idle, output behind': 0.05, 'same, neutral switch just moved': 1.0, 'same, output not behind': 1.0}
+    F3 PASS (passes run, earlier stops, passes left) at a stop -> ([3666] = no more pumping, stops counted): {(500, 0, 2000): (0, 1), (500, 1, 2000): (1, 2), (4000, 0, 2000): (1, 1), (500, 0, 20): (1, 1)}
+    ALL PASS 3

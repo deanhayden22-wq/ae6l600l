@@ -16947,3 +16947,14 @@ Trace: `disassembly/analysis/blind_medium_knock_idle_trace.txt`. Checks: `script
 * **Idle control steps every 64 ms,** not every 8 ms: clock `0xFFFF8912`. Only the smoothing before it runs every 8 ms.
 * **Knock learning starts over** when a fine-learning cell is 3.8 degrees or more UP, at any IAM. Downward the old rule stands (IAM 0.35 or more). Second way: four or more raised cells with IAM 0.31 to 0.69.
 * **Closed throttle stop at key-off:** the motor starts from the last target, at most 8.8 above the stop, not from where the plate is. No effect in driving.
+
+---
+
+## 1151. 23 medium fan, key-off timer and cam functions read blind: no description wrong, 20 agree, three were incomplete; two cell names said the opposite — **CORRECTS labels of items 415 and 423; EMULATION; ANSWERS plan row 952; 2027-01-02; SEPARATE READER, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_medium_fan_cam_trace.txt`. Checks: `scripts/trace/blind_medium_fan_cam.py`.
+
+* **20 of 23 agree,** among them the cruise map switch and the cam functions. No function description was wrong.
+* **Two cell names said the opposite:** `0xFFFF366E` is 1 when the key-off has finished (not "unfinished"); `0xFFFF8DF0` is the fan OFF temperature (91 °C), on is `0xFFFF8DF8` (95 °C).
+* **Cold-start air pump:** after one early stop it may run again in the same cold start; after the second it is done.
+* **Rev counter on the dash:** rolling with the pedal up it can lag upward too, not only downward. The logged rpm is not touched.
