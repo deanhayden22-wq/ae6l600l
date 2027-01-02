@@ -23,6 +23,8 @@ By sensor instead of by symptom: [sensor-failures.md](sensor-failures.md).
 | Lean with more timing for an instant | airflow sensor plug | logged MAF(V) | 469 |
 | Lean in a press from one second on | airflow curve, air leak, injector size | AFC + AFL before the press | 720 |
 | AFC + AFL about the same + at every airflow, lean at full pedal | split hose between airflow sensor and turbo | hose; load 5 to 10 % low for the pressure | 739 |
+| AFC + AFL about the same at every airflow, + or −, cruise AFR right | airflow sensor a few per cent off, or another fuel | load at the same pressure: off = sensor, unchanged = fuel | 1825 |
+| AFC + AFL biggest at low airflow, − | battery voltage read too low | logged battery against a meter | 1825 |
 | AFC + AFL large at idle, small at cruise | manifold leak | idle against 40 g/s | 739 |
 | Trims 0, boost rich and hard to hold | leak between turbo and throttle | load high for the pressure | 739 |
 | AFC + AFL + only at idle and low flow, full pedal right | exhaust leak before the front sensor | wideband at idle | 739 |
