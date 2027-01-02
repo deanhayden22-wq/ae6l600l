@@ -11,7 +11,7 @@ One LOOK on one short drive means little; the same LOOK on two drives is worth a
 """
 import bisect, collections, csv, glob, json, math, os, statistics as st, sys
 from multiprocessing import Pool
-HERE = os.path.dirname(os.path.abspath(__file__)); LOGS = os.environ.get('ROM_LOGS') or os.path.join(HERE, '..', 'logs'); REF = os.path.join(HERE, 'trace', 'car_reference_2026.json'); md = st.median
+HERE = os.path.dirname(os.path.abspath(__file__)); LOGS = os.environ.get('ROM_LOGS') or next((d for d in (os.path.join(HERE, '..', 'logs'), os.path.expanduser('~/personal/ae6l600l/logs')) if glob.glob(os.path.join(d, '*20.*', 'log[0-9]*.csv'))), os.path.join(HERE, '..', 'logs')); REF = os.path.join(HERE, 'trace', 'car_reference_2026.json'); md = st.median
 #        name, unit, smallest margin, days from (month of 2026), what a LOOK means (low / high), item
 PARTS = [
     ('fuel', 'Fuel per injector time', '%', 1.5, 0, 'low: pump, filter or an injector falls behind', 'high: injectors or dead time changed', 943),

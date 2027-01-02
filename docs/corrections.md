@@ -16692,3 +16692,14 @@ Trace: `disassembly/analysis/injector_room_part_pedal_trace.txt`. Checks: `scrip
 * **From about 4100 rpm** at about 32 psi absolute. Full boost comes at half pedal.
 * **20.19g:** at most 21 s in place of 12.5 at 37 to 66 % pedal.
 * **The mixture holds:** wideband within 0.5 % of the command over 85 % duty.
+
+---
+
+## 993. All checks of items 900 to 992 pass together, and the two log files that hold two recordings each changed no result: split or not, only last digits move — **CHECK OF THE NOTES; ANSWERS plan rows 784 and 785; ADDS to item 978; FIXES `check_car.py` in a copy without logs; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/all_checks_again_trace.txt`. Checks: `scripts/check_car.py` (3, all PASS).
+
+* **Two full runs:** logs as they are, and a copy with both files split. Every script ends ALL PASS both times.
+* **The most that moved:** item 918, +1.19 to +1.28 with an uncertainty of 0.26.
+* **`check_car.py --test`** failed where the repo copy has no logs; fixed.
+* **Left out of the split run:** items 946, 971 and 980.
