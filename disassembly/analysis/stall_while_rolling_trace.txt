@@ -1,0 +1,57 @@
+====================================================================================================================
+STALL AND RESTART WHILE THE CAR STILL ROLLS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 95 row 930, corrections item 1128)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock at 0 and 50 km/h [C7]; 116 raw logs of the 20.x tunes [L1]
+Method         : whole program with engine speed, pressure and airflow given from outside, at a standstill and at 50 km/h in the same order; then the logs.
+Builds on      : items 230, 930, 945, 264
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 930): the engine stalls at 30 mph.  What does the ECU give at the restart, and does it wait for the car to stop?
+
+IT DOES NOT WAIT.
+   Starter: the fuel is the same to the microsecond as in a start at a standstill [C2].  The first new pulse comes 133 ms after the starter turns the engine.
+   Clutch out in gear: the first pulse comes 21 ms after the engine turns, and the long cranking pulses are skipped, since engine speed is over 500 rpm at once [C3].
+   The pedal works as soon as the engine is over 500 rpm [C6].  Until then the plate stays at the same opening, whatever the pedal does.
+
+WHAT IS DIFFERENT WHILE ROLLING
+   Timing stays at 12 to 13 degrees.  At a standstill the idle control moves it between 9.5 and 17.7 to hold engine speed [C4].
+   So while rolling with the clutch in, a falling engine speed is caught by air and fuel only.  The logs show the same: 12 to 14 degrees through a dip to 341 rpm at 41 mph, and 18 only below 8 mph.
+
+HOW NEAR THE CAR CAME
+   No stall while rolling is in the logs.  The lowest are 309 rpm at 11 mph and 312 at 27 mph, both on 20.15 [L1]; the ECU calls it a stall at 300.  The dips come mostly in the first drives after a flash (item 930).
+
+NOT COVERED
+   The engine does not answer to the fuel in this model, so "it will catch" is not shown, only that the ECU does its part.
+   The codes printed come from inputs the model leaves still, and are the same at a standstill apart from P0616, which needs the car standing [C5].
+   A key switched off and on while rolling was not tried.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/stall_while_rolling.py)
+====================================================================================================================
+       20.19c 0.0 starter 0.95 | idle 1754 12.0 12.1 | stalled 1 kind 2 plate 20.4 | first new pulse after 133 ms | codes ['P0138', 'P0462', 'P0616', 'P2089', 'P2093'] 
+           ms, pulse us, timing, plate, stalled: (100, 1983, 9.5, 20.4, 1) (300, 4080, 13.1, 20.4, 1) (500, 4080, 13.1, 20.4, 1) (700, 4080, 13.1, 20.4, 1) (900, 2974, 17.7, 14.5, 0) (1000, 2808, 17.7, 14.5, 0) (1200, 2867, 16.3, 14.5, 0) (1500, 2752, 11.8, 14.5, 0) (2000, 2529, 9.6, 14.4, 0) (3000, 2275, 9.6, 13.8, 0) (5000, 2055, 9.6, 13.0, 0) (6000, 2006, 9.6, 12.8, 0)
+       20.19c 50.0 starter 0.95 | idle 1754 12.0 13.2 | stalled 1 kind 2 plate 20.4 | first new pulse after 133 ms | codes ['P0138', 'P0462', 'P2089', 'P2093'] 
+           ms, pulse us, timing, plate, stalled: (100, 1983, 12.0, 20.4, 1) (300, 4080, 12.0, 20.4, 1) (500, 4080, 12.0, 20.4, 1) (700, 4080, 12.0, 20.4, 1) (900, 2974, 13.0, 14.5, 0) (1000, 2808, 13.0, 14.5, 0) (1200, 2867, 13.0, 14.5, 0) (1500, 2752, 13.0, 14.5, 0) (2000, 2529, 13.0, 14.4, 0) (3000, 2275, 13.0, 13.9, 0) (5000, 2055, 13.0, 13.9, 0) (6000, 2006, 13.0, 13.9, 0)
+       20.19c 50.0 clutch 0.95 | idle 1754 12.0 13.2 | stalled 1 kind 2 plate 20.4 | first new pulse after 21 ms | codes ['P0138', 'P0462', 'P2089', 'P2093'] 
+           ms, pulse us, timing, plate, stalled: (100, 1802, 13.0, 14.5, 0) (300, 1897, 13.0, 14.5, 0) (500, 1935, 13.0, 14.5, 0) (700, 1954, 13.0, 14.5, 0) (900, 1962, 13.0, 14.5, 0) (1000, 1964, 13.0, 14.5, 0) (1200, 1950, 13.0, 14.4, 0) (1500, 1951, 13.0, 14.2, 0) (2000, 1951, 13.0, 13.9, 0) (3000, 1934, 13.0, 13.9, 0) (5000, 1900, 13.0, 13.9, 0) (6000, 1884, 13.0, 13.9, 0)
+       20.19c 50.0 clutch 2.0 | idle 1754 12.0 13.2 | stalled 1 kind 2 plate 20.4 | first new pulse after 21 ms | codes ['P0138', 'P0462', 'P2089', 'P2093'] 
+           ms, pulse us, timing, plate, stalled: (100, 1802, 14.4, 37.0, 0) (300, 1897, 18.4, 37.0, 0) (500, 1935, 22.0, 37.0, 0) (700, 1954, 23.0, 37.0, 0) (900, 1962, 23.0, 37.0, 0) (1000, 1964, 23.0, 37.0, 0) (1200, 1950, 23.0, 36.9, 0) (1500, 1951, 23.0, 36.7, 0) (2000, 1961, 23.0, 36.4, 0) (3000, 1934, 23.0, 36.2, 0) (5000, 1900, 23.0, 36.2, 0) (6000, 1799, 23.0, 36.2, 0)
+       20.19c 0.0 starter 2.0 | idle 1754 12.0 12.1 | stalled 1 kind 2 plate 20.4 | first new pulse after 133 ms | codes ['P0138', 'P0462', 'P0616', 'P2089', 'P2093'] 
+           ms, pulse us, timing, plate, stalled: (100, 1983, 9.5, 20.4, 1) (300, 4080, 15.4, 20.4, 1) (500, 4080, 16.8, 20.4, 1) (700, 4080, 17.8, 20.4, 1) (900, 2974, 22.9, 37.0, 0) (1000, 2808, 22.9, 37.0, 0) (1200, 2867, 23.0, 37.0, 0) (1500, 2752, 23.0, 37.0, 0) (2000, 2538, 23.0, 36.9, 0) (3000, 2275, 23.0, 36.3, 0) (5000, 2055, 23.0, 35.5, 0) (6000, 1922, 23.0, 35.3, 0)
+       stock 50.0 starter 0.95 | idle 1812 12.0 12.0 | stalled 1 kind 2 plate 20.4 | first new pulse after 133 ms | codes ['P0138', 'P0462', 'P2089', 'P2093'] 
+           ms, pulse us, timing, plate, stalled: (100, 2055, 12.0, 20.4, 1) (300, 4080, 12.0, 20.4, 1) (500, 4080, 12.0, 20.4, 1) (700, 4080, 12.0, 20.4, 1) (900, 2974, 15.0, 14.7, 0) (1000, 2807, 15.0, 14.7, 0) (1200, 2865, 15.0, 14.7, 0) (1500, 2750, 15.0, 14.7, 0) (2000, 2527, 15.0, 14.6, 0) (3000, 2273, 15.0, 14.0, 0) (5000, 2054, 15.0, 13.3, 0) (6000, 2004, 15.0, 13.1, 0)
+       stock 0.0 starter 0.95 | idle 1812 10.4 11.8 | stalled 1 kind 2 plate 20.4 | first new pulse after 133 ms | codes ['P0138', 'P0462', 'P0616', 'P2089', 'P2093'] 
+           ms, pulse us, timing, plate, stalled: (100, 2055, 9.0, 20.4, 1) (300, 4080, 13.1, 20.4, 1) (500, 4080, 13.1, 20.4, 1) (700, 4080, 13.1, 20.4, 1) (900, 2974, 18.1, 14.5, 0) (1000, 2807, 18.1, 14.5, 0) (1200, 2865, 16.7, 14.5, 0) (1500, 2750, 12.1, 14.5, 0) (2000, 2527, 10.0, 14.4, 0) (3000, 2273, 10.0, 13.8, 0) (5000, 2054, 10.0, 13.0, 0) (6000, 2004, 10.0, 12.8, 0)
+    C1 PASS the stall is seen in every run ([726C] = 1, kind of start [72A1] = 2) and ends when the engine turns
+    C2 PASS starter: every pulse at 50 km/h within 0 us of the one at a standstill; first after 133 and 133 ms
+    C3 PASS clutch: first new pulse 21 ms after the engine turns; pulses 1802, 1935, 1951, 1884 us at 0.1, 0.5, 2 and 6 s, against 1754 at idle before
+    C4 PASS timing 12.0 to 13.0 while rolling, 9.5 to 17.7 at a standstill; plate 13.9 to 20.4 and 12.6 to 20.4
+    C5 PASS codes after the stall: standstill ['P0138', 'P0462', 'P0616', 'P2089', 'P2093'], rolling ['P0138', 'P0462', 'P2089', 'P2093'], clutch ['P0138', 'P0462', 'P2089', 'P2093'] (all from inputs the model does not move)
+    C6 PASS pedal down while it turns: plate 36.2 instead of 13.9, pulses never under 1799 us: no cut, no hold
+    C7 PASS stock: rolling and standing within 0 us of each other too
+    L1 PASS 116 logs: lowest engine speed above 5 mph 309 rpm at 11 mph (5-25 20.15/log0001.csv); 312 rpm at 27 mph (5-26 20.15/log0001.csv); 337 rpm at 12 mph (7-19 20.19/log0012.csv)
+    ALL PASS 8

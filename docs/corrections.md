@@ -16604,3 +16604,15 @@ Trace: `disassembly/analysis/what_every_byte_is_trace.txt`. Checks: `scripts/tra
 * **Read by nobody:** 441 bytes in 48 pieces, spare list entries and single numbers between used ones. Scrambled at cruise, full pedal and a start, they change nothing.
 * **The 79.7 % "claimed by nothing" in the older notes** counts only definitions and record cells. It is not a measure of what is unknown.
 * **Not covered:** a self-test limit could still be among the 441; a class says who reads a byte, not what it means.
+
+---
+
+## 1128. A stall while rolling can be restarted at once: fuel is the same as at a standstill, and letting the clutch out brings fuel 21 ms after the engine turns — **EMULATION; CAR LOGS; ANSWERS plan row 930; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/stall_while_rolling_trace.txt`. Checks: `scripts/trace/stall_while_rolling.py`.
+
+* **Nothing waits for the car to stop.** Starter: same fuel as at a standstill. Clutch let out in gear: fuel 21 ms after the engine turns.
+* **Pedal:** no effect until engine speed is over 500 rpm, normal after that.
+* **Missing while rolling:** the idle control does not move timing above walking pace. It stays at 12 to 13 degrees, so a falling engine speed is caught by air and fuel only.
+* **Logs:** no stall while rolling. Lowest 309 rpm at 11 mph and 312 at 27 mph, on 20.15. The ECU counts a stall at 300.
+* **Not shown:** that the engine catches. The model shows what the ECU asks for.
