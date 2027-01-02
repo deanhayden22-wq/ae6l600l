@@ -1,0 +1,47 @@
+====================================================================================================================
+WHICH OPEN POINTS ARE STILL OPEN
+====================================================================================================================
+Date           : 2027-01-02 (Batch 92 row 913, corrections item 1114)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : docs/corrections.md against decoded_labels.json and the function list
+Method         : A script collects every sentence of corrections.md that leaves something open, and looks up what is known today about each address in it. All sentences were read by hand; for each address without a meaning the traces were searched for one.
+Builds on      : items 449, 594, 1112
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 913): the notes say 'not established' in about 450 places.  How much of that is really still open?
+
+ALMOST NOTHING IN THE PROGRAM.  451 sentences name 484 addresses.
+  428 had a meaning or a full trace already.
+   46 had only 'written by ...' as their label, or none, although a trace said what they are.  They have a real name now
+      (47 cells and 3 small functions in all, a few neighbours included).
+      Where the tandem line named the same cell tonight (items 801 to 832), its name is used here, so that the merge has one text.
+   10 are left: 6 functions and 1 cell of the lock code (left unread on purpose) and 3 chip registers.
+
+WHAT THE PROGRAM CAN STILL SETTLE
+  1. Edits with a SLOW effect.  Items 635 to 645 held cells, tables and numbers for 0.3 to 0.4 s.  What acts through delays, counts or learning was not seen.
+  2. The same during a start, at a pedal press and with a fault present.
+  3. Single flag bytes that choose a mode (item 904 left them out).
+
+WHAT ONLY THE CAR CAN SETTLE  (list of item 594, still valid)
+  a full pedal pull with the newest tune; a pull in hot air; a highway drive with the four knock counters; fuel pressure; the new injectors; two minutes at 43 g/s.
+  Smaller: whether the pump for the cold start air is fitted, whether the tumble valves work (0xFFFF6458, 0xFFFF645C), the ECU's own fault log (0xFFFF2060).
+
+LIMITS.  The script finds sentences by their words ('not established', 'unknown' ...).  An open point worded otherwise is missed.  A label with a meaning can still be wrong (item 1113 found 4).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/open_points.py)
+====================================================================================================================
+    469 sentences leave something open; 18 say themselves which item answers them; 451 left, in 246 items, naming 484 addresses
+    474 of them have a meaning or a full trace today; 10 do not:
+      00057C1A  items [311]  no label  
+      00057D86  items [311]  no label  
+      00057DDA  items [311]  no label  
+      00057FA0  items [311]  no label  
+      0005CD7C  items [318]  no label  
+      0005CDC6  items [318]  no label  
+      FFFF4254  items [35]  no label  
+      FFFFED00  items [97]  no label  
+      FFFFF738  items [96]  no label  
+      FFFFF834  items [107]  no label  

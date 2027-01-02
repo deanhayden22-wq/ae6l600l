@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 00:48",
+ "generated": "2027-01-02 00:55",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 694
+  "disassembly_corpus_files": 695
  },
  "taxonomy": [
   {
@@ -68380,7 +68380,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/fn_038E64_trace.txt, disassembly/analysis/second_read_cruise_maps_trace.txt, disassembly/analysis/tumble_valve_control_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/fn_038E64_trace.txt, disassembly/analysis/open_points_trace.txt, disassembly/analysis/second_read_cruise_maps_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -68397,7 +68397,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fn_038E64_trace.txt, disassembly/analysis/second_read_cruise_maps_trace.txt, disassembly/analysis/tumble_valve_control_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fn_038E64_trace.txt, disassembly/analysis/open_points_trace.txt, disassembly/analysis/second_read_cruise_maps_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

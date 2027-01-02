@@ -16457,3 +16457,17 @@ Trace: `disassembly/analysis/blind_sample_2_trace.txt`. Checks: `scripts/trace/b
 * **Why:** item 427 relabelled code that older traces had already described correctly.
 * **For the tune:** nothing changes.
 * **Limits:** same reader as the rest of the night; functions over 100 instructions were not drawn.
+
+---
+
+## 1114. Of 484 addresses once left open, 428 already had an answer; 46 more had one in a trace that never reached the label; what is left needs the car or has no use — **CHECK OF THE NOTES; NEW NAMES for 47 memory cells and 3 small functions; ANSWERS plan row 913; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/open_points_trace.txt`. Checks: `scripts/trace/open_points.py`.
+
+* **451 sentences** of this file leave something open; they name 484 addresses. 428 had an answer already.
+* **46 more** had only "written by ..." as label although a trace said what they are. Named now, among them `[3470]` (idle air learned once), `[5E96]` (gearbox message, 0 on this car), `[8584]` (torque request as pedal), `[9954]` (crank slowing for the misfire test).
+* **One text for the merge:** cells that the tandem line named tonight too (items 801 to 832) carry its name here.
+* **Left:** six functions and one cell of the lock code (unread on purpose) and three chip registers.
+* **The program can still settle:** edits with a slow effect, edits during a start, a pedal press or a fault, and single flag bytes that choose a mode (items 635 to 645 and 904 did not cover those).
+* **Only the car can settle:** the list in item 594 still holds.
+* **Limits:** sentences are found by their wording.
