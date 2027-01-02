@@ -166,6 +166,9 @@ Sessions queued, not yet built:
 
 `disassembly/analysis/avcs_follow_monitor_trace.txt`, corrections item 204. Not audited.
 
+**Is the cam still quick? (item 1780)** `python3 scripts/trace/cam_rise_in_logs.py`: the fastest quarter of the rises was 37 to 53 degrees per second in every folder of 2026. Under 25 in a warm drive means a slow cam; no code would say so.
+
+
 - **No cam-map cell is checked against a limit.** The monitor (`0x090930`, every 64 ticks) judges the error =
   target − measured position, not the target.
 - It sums that error, positive and negative separately, over 313 passes (20 s) of **steady, non-zero** target, and

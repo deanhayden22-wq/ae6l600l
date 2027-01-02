@@ -21636,3 +21636,18 @@ Trace: `disassembly/analysis/highest_boost_19g_trace.txt`. Emulation with a turb
 - **No code** in any of the 24 pulls.
 - **Limit:** the gain at half pedal hangs on a guess of what a part-open plate takes away. The ceiling does not.
 - **Lever:** none needed.
+
+---
+
+## 1780. The logged cam is as fast in December as in May: the fastest quarter of its rises is 37 to 53 degrees per second in every folder — **CAR LOGS; ANSWERS plan row 1902; ADDS to items 912 and 1730; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/cam_rise_over_a_year_trace.txt`. Script: `scripts/trace/cam_rise_in_logs.py` (3 checks, ALL PASS).
+
+| Coolant, °C | 60 to 70 | 70 to 80 | 80 to 90 | 90 and more |
+|---|---|---|---|---|
+| Fastest quarter of the rises over, degrees per second | 35 | 42 | 48 | 50 |
+
+* **Not slower:** 50, 52, 48 in the first three folders (May, June), 53, 52, 52 in the last three (November, December). 2,109 rises after a pedal press.
+* **To watch:** no code comes for a slow cam (item 1730). In a normal warm drive this number should be over 35; under 25 means a slow cam (inferred). The script prints a new folder as one more line.
+
+Not separated: why rises under 2000 rpm are slower (oil pressure or small map values). One cam only.
