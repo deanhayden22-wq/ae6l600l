@@ -4,6 +4,9 @@ One page out of about 470 items (corrections items 106 to 578, 2026-12-31; numbe
 seen in a log says so. Numbers in brackets are item numbers in `corrections.md`. "The tune" is 20.19c and 20.19e.
 20.19f is on the car since 2026-12-31: 20.19e with new MAF, load compensation and open loop cells. The limits and tables behind "Look at these first" are
 byte-identical in 20.19e and 20.19f.
+
+What a tenth more or less on each table does, measured: `what-each-table-moves.md` (item 662).
+
 20.19g is built and not flashed yet (2027-01-01). What the program says about it: `next-steps-with-the-car.md`, section "What the program says about 20.19g".
 
 ## Look at these first

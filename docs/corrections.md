@@ -15604,3 +15604,15 @@ Trace: `disassembly/analysis/real_start_trace.txt`. Check: `scripts/trace/emu_re
 * **Item 650, undefined tables:** the after-start fuel has two of its own, `0x0AD594` and `0x0AD5CC` (1.0 to 1.81 by outside pressure and coolant). Leave them.
 * **Item 652, single numbers:** still none worth an edit.
 * **Not affected:** anything more than a minute after a start, and all running-engine results.
+
+---
+
+## 662. What a tenth more or less on each ECUFlash table does, measured: 85 of 316 move something; `docs/what-each-table-moves.md` — **ANSWERS plan row 466; ADDS to item 417; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/what_each_table_moves_trace.txt`. Script: `scripts/trace/emu_what_each_table_moves.py`.
+
+* **How:** each table up and down by a tenth of its largest value, one at a time, in the whole running program of 20.19e.
+* **Widest reach:** "MAF Sensor Scaling" moves load, timing, mixture, fuel and cam at once.
+* **Boost:** a tenth on a boost target compensation does as much as a tenth on "Target Boost_".
+* **Timing:** raising only one of the base timing twins does nothing. Lowering one takes 5.3° out. Edit both (item 127).
+* **Not visible here:** dead time and the tables of cylinders 2 to 4; see item 668.

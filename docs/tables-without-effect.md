@@ -1,5 +1,7 @@
 # Tables in ECUFlash that do nothing in the current tune
 
+What the others do, with numbers: `what-each-table-moves.md` (item 662).
+
 Checked on 20.19c (corrections item 417, 2026-12-30). Look here before editing a
 table. "Switch" is what keeps the table off. Evidence: `scripts/trace/emu_tables_without_effect.py`
 runs each reader as the car has it (table never read, or result unchanged) and
