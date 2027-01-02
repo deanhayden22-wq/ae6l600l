@@ -1256,6 +1256,23 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF1230L, "SH7058_TIER_MTU0");
         n += drop(0xFFFF12B8L, "SH7058_SCI_TDR");
         n += drop(0xFFFF2004L, "system_init_flags");
+        n += drop(0xFFFF203AL, "vin_agreed_copy_elem_203A");
+        n += drop(0xFFFF203BL, "vin_agreed_copy_elem_203B");
+        n += drop(0xFFFF203CL, "vin_agreed_copy_elem_203C");
+        n += drop(0xFFFF203DL, "vin_agreed_copy_elem_203D");
+        n += drop(0xFFFF203EL, "vin_agreed_copy_elem_203E");
+        n += drop(0xFFFF203FL, "vin_agreed_copy_elem_203F");
+        n += drop(0xFFFF2040L, "vin_agreed_copy_elem_2040");
+        n += drop(0xFFFF2041L, "vin_agreed_copy_elem_2041");
+        n += drop(0xFFFF2042L, "vin_agreed_copy_elem_2042");
+        n += drop(0xFFFF2043L, "vin_agreed_copy_elem_2043");
+        n += drop(0xFFFF2044L, "vin_agreed_copy_elem_2044");
+        n += drop(0xFFFF2045L, "vin_agreed_copy_elem_2045");
+        n += drop(0xFFFF2046L, "vin_agreed_copy_elem_2046");
+        n += drop(0xFFFF2047L, "vin_agreed_copy_elem_2047");
+        n += drop(0xFFFF2048L, "vin_agreed_copy_elem_2048");
+        n += drop(0xFFFF2049L, "vin_agreed_copy_elem_2049");
+        n += drop(0xFFFF204AL, "vin_agreed_copy_elem_204A");
         n += drop(0xFFFF2060L, "sched_event_count");
         n += drop(0xFFFF2064L, "sched_event_table");
         n += drop(0xFFFF20A0L, "sched_last_event_id");
@@ -2337,6 +2354,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF4519L, "cam_edge_1_work_4519");
         n += drop(0xFFFF451AL, "cam_edge_2_work_451A");
         n += drop(0xFFFF451BL, "cam_timer_wrap_counts_work_451B");
+        n += drop(0xFFFF4572L, "message_take_elem_4572");
+        n += drop(0xFFFF4575L, "message_take_elem_4575");
+        n += drop(0xFFFF4578L, "message_take_elem_4578");
+        n += drop(0xFFFF457BL, "message_put_elem_457B");
         n += drop(0xFFFF5B64L, "reprogram_request_stop_out_5B64");
         n += drop(0xFFFF5B68L, "shutdown_wait_for_power_off_work_5B68");
         n += drop(0xFFFF5B88L, "clear_startup_bytes_5B88_5B8D_out_5B88");
@@ -4426,6 +4447,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF834AL, "second_chip_report_work_834A");
         n += drop(0xFFFF834BL, "second_chip_wrong_pair_out_834B");
         n += drop(0xFFFF834DL, "second_chip_wrong_pair_work_834D");
+        n += drop(0xFFFF834FL, "second_chip_read_back_in_834F");
         n += drop(0xFFFF8350L, "second_chip_report_work_8350");
         n += drop(0xFFFF8351L, "second_chip_report_work_8351");
         n += drop(0xFFFF8352L, "second_chip_report_work_8352");
@@ -5222,6 +5244,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8EDCL, "ol_dispatch_gate");
         n += drop(0xFFFF8EDCL, "sched_disable_flag");
         n += drop(0xFFFF8EDEL, "sensor_filter_workspace");
+        n += drop(0xFFFF8EE0L, "wake_timer_first_setting_in_8EE0");
+        n += drop(0xFFFF8EE2L, "wake_timer_first_setting_in_8EE2");
         n += drop(0xFFFF8EE4L, "wake_timer_first_setting_work_8EE4");
         n += drop(0xFFFF8EE6L, "wake_timer_selftest_64ms_out_8EE6");
         n += drop(0xFFFF8EE8L, "set_V_word_8ECC_out_8EE8");
@@ -5274,6 +5298,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8F3CL, "kline_command_do_out_8F3C");
         n += drop(0xFFFF903CL, "sched_task_dispatch_state");
         n += drop(0xFFFF9044L, "kline_command_parse_out_9044");
+        n += drop(0xFFFF904AL, "kline_bit8_of_904A_in_904A");
         n += drop(0xFFFF904FL, "kline_address_F0_out_904F");
         n += drop(0xFFFF9058L, "sched_state_A");
         n += drop(0xFFFF9059L, "starter_pass_8ms_out_9059");
@@ -5759,18 +5784,25 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF96AFL, "air_valve_lines_task_work_96AF");
         n += drop(0xFFFF96B0L, "chip_saves_result_out_96B0");
         n += drop(0xFFFF96B1L, "chip_saves_result_out_96B1");
+        n += drop(0xFFFF96B2L, "key_off_save_steps_flag_96B2");
+        n += drop(0xFFFF96B3L, "bit_off_sequence_state_copy_96B3");
+        n += drop(0xFFFF96B4L, "test_pressure_copy_96B4");
         n += drop(0xFFFF96B8L, "tank_pressure_jump_task_work_96B8");
         n += drop(0xFFFF96BCL, "gbr_learn_96BC");
+        n += drop(0xFFFF96C0L, "test_pressure_copy_96C0");
+        n += drop(0xFFFF96E4L, "tank_pressure_history_shift_elem_96E4");
         n += drop(0xFFFF96E8L, "tank_pressure_steady_jump_work_96E8");
         n += drop(0xFFFF96ECL, "tank_pressure_steady_jump_work_96EC");
         n += drop(0xFFFF96F0L, "gbr_learn_96F0");
         n += drop(0xFFFF96F4L, "p0451_allowed_out_96F4");
         n += drop(0xFFFF96F5L, "dtc_P0451_compare_out_96F5");
         n += drop(0xFFFF96F6L, "dtc_P0451_compare_out_96F6");
+        n += drop(0xFFFF96F8L, "manifold_pressure_4ms_copy_96F8");
         n += drop(0xFFFF96FCL, "dtc_P0451_compare_work_96FC");
         n += drop(0xFFFF96FEL, "dtc_P0451_compare_work_96FE");
         n += drop(0xFFFF9700L, "dtc_P0451_compare_work_9700");
         n += drop(0xFFFF9701L, "dtc_P0451_compare_work_9701");
+        n += drop(0xFFFF9702L, "key_on_pressure_jump_flag_9702");
         n += drop(0xFFFF9704L, "gbr_learn_9704");
         n += drop(0xFFFF970EL, "learning_flag_table_base");
         n += drop(0xFFFF971BL, "learning_flag_slot15");
@@ -7251,6 +7283,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB070L, "obd_frozen_value_reply_count_B070");
         n += drop(0xFFFFB074L, "service_03_stored_codes_work_B074");
         n += drop(0xFFFFB1FCL, "service_03_stored_codes_work_B1FC");
+        n += drop(0xFFFFB202L, "ring_read_bytes_elem_B202");
         n += drop(0xFFFFB208L, "obd_service_06_work_B208");
         n += drop(0xFFFFB20CL, "obd_test_group_find_work_B20C");
         n += drop(0xFFFFB210L, "gbr_stk_B210");
@@ -7276,7 +7309,9 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB230L, "service_07_pending_codes_work_B230");
         n += drop(0xFFFFB232L, "service_07_pending_codes_work_B232");
         n += drop(0xFFFFB290L, "obd_service_08_find_count_B290");
+        n += drop(0xFFFFB292L, "ring_read_bytes_elem_B292");
         n += drop(0xFFFFB298L, "obd_check_number_late_reply_out_B298");
+        n += drop(0xFFFFB29AL, "ring_read_bytes_elem_B29A");
         n += drop(0xFFFFB2A0L, "obd_vehicle_info_build_work_B2A0");
         n += drop(0xFFFFB2CCL, "obd_service_0A_reply_work_B2CC");
         n += drop(0xFFFFB2D6L, "obd_service_0A_reply_work_B2D6");
@@ -7290,6 +7325,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB448L, "obd_service_AA_work_B448");
         n += drop(0xFFFFB44CL, "diag_write_by_index_handler_0xB8_work_B44C");
         n += drop(0xFFFFB450L, "set_B450_0_out_B450");
+        n += drop(0xFFFFB6B5L, "scan_buffer_start_new_elem_B6B5");
+        n += drop(0xFFFFB6B6L, "ring_read_bytes_elem_B6B6");
         n += drop(0xFFFFB6BDL, "scan_build_first_work_B6BD");
         n += drop(0xFFFFB6BEL, "scan_build_flow_work_B6BE");
         n += drop(0xFFFFB6BFL, "scan_build_flow_work_B6BF");
@@ -7326,7 +7363,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 7262 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 7299 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

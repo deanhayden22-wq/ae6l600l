@@ -21343,57 +21343,57 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2004L, "vin_copy_1",
             "[TRACED] 18 bytes: first of three kept copies of the VIN (strong inference). (item 258) Trace: "
             + "memory_chip_id_trace.txt (corrections item 258).");
-        count += labelComment(0xFFFF203AL, "vin_agreed_copy_elem_203A",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x02E394; used "
-            + "by 0x0A9A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF203BL, "vin_agreed_copy_elem_203B",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x02E394; used "
-            + "by 0x0A9A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF203CL, "vin_agreed_copy_elem_203C",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x02E394; used "
-            + "by 0x0A9A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF203DL, "vin_agreed_copy_elem_203D",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x02E394; used "
-            + "by 0x0A9A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF203EL, "vin_agreed_copy_elem_203E",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x02E394; used "
-            + "by 0x0A9A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF203FL, "vin_agreed_copy_elem_203F",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x02E394; used "
-            + "by 0x0A9A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF2040L, "vin_agreed_copy_elem_2040",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x02E394; used "
-            + "by 0x0A9A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF2041L, "vin_agreed_copy_elem_2041",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x02E394; used "
-            + "by 0x0A9A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF2042L, "vin_agreed_copy_elem_2042",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x02E394; used "
-            + "by 0x0A9A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF2043L, "vin_agreed_copy_elem_2043",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x02E394; used "
-            + "by 0x0A9A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF2044L, "vin_agreed_copy_elem_2044",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x02E394; used "
-            + "by 0x0A9A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF2045L, "vin_agreed_copy_elem_2045",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x02E394; used "
-            + "by 0x0A9A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF2046L, "vin_agreed_copy_elem_2046",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x02E394; used "
-            + "by 0x0A9A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF2047L, "vin_agreed_copy_elem_2047",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x02E394; used "
-            + "by 0x0A9A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF2048L, "vin_agreed_copy_elem_2048",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x02E394; used "
-            + "by 0x0A9A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF2049L, "vin_agreed_copy_elem_2049",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x02E394; used "
-            + "by 0x0A9A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF204AL, "vin_agreed_copy_elem_204A",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x02E394; used "
-            + "by 0x0A9A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF203AL, "vin_answer_character_1",
+            "[TRACED] u8: Character 1 of the VIN sent to a scan tool; 255 when no two kept copies agree. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF203BL, "vin_answer_character_2",
+            "[UNVERIFIED] u8: Character 2 of the VIN sent to a scan tool; 255 when no two kept copies agree. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF203CL, "vin_answer_character_3",
+            "[TRACED] u8: Character 3 of the VIN sent to a scan tool; 255 when no two kept copies agree. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF203DL, "vin_answer_character_4",
+            "[UNVERIFIED] u8: Character 4 of the VIN sent to a scan tool; 255 when no two kept copies agree. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF203EL, "vin_answer_character_5",
+            "[UNVERIFIED] u8: Character 5 of the VIN sent to a scan tool; 255 when no two kept copies agree. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF203FL, "vin_answer_character_6",
+            "[UNVERIFIED] u8: Character 6 of the VIN sent to a scan tool; 255 when no two kept copies agree. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF2040L, "vin_answer_character_7",
+            "[UNVERIFIED] u8: Character 7 of the VIN sent to a scan tool; 255 when no two kept copies agree. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF2041L, "vin_answer_character_8",
+            "[UNVERIFIED] u8: Character 8 of the VIN sent to a scan tool; 255 when no two kept copies agree. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF2042L, "vin_answer_character_9",
+            "[UNVERIFIED] u8: Character 9 of the VIN sent to a scan tool; 255 when no two kept copies agree. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF2043L, "vin_answer_character_10",
+            "[UNVERIFIED] u8: Character 10 of the VIN sent to a scan tool; 255 when no two kept copies agree. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF2044L, "vin_answer_character_11",
+            "[UNVERIFIED] u8: Character 11 of the VIN sent to a scan tool; 255 when no two kept copies agree. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF2045L, "vin_answer_character_12",
+            "[UNVERIFIED] u8: Character 12 of the VIN sent to a scan tool; 255 when no two kept copies agree. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF2046L, "vin_answer_character_13",
+            "[UNVERIFIED] u8: Character 13 of the VIN sent to a scan tool; 255 when no two kept copies agree. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF2047L, "vin_answer_character_14",
+            "[UNVERIFIED] u8: Character 14 of the VIN sent to a scan tool; 255 when no two kept copies agree. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF2048L, "vin_answer_character_15",
+            "[UNVERIFIED] u8: Character 15 of the VIN sent to a scan tool; 255 when no two kept copies agree. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF2049L, "vin_answer_character_16",
+            "[UNVERIFIED] u8: Character 16 of the VIN sent to a scan tool; 255 when no two kept copies agree. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF204AL, "vin_answer_character_17",
+            "[UNVERIFIED] u8: Character 17 of the VIN sent to a scan tool; 255 when no two kept copies agree. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
         count += labelComment(0xFFFF204CL, "boot_handover_byte_204C",
             "[TRACED] byte; 0x77 at 0x00128A, 0x88 at 0x001324 (address from ROM long 0x002000) Trace: "
             + "poweron_state_trace.txt (corrections item 114).");
@@ -25757,18 +25757,18 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Pulses of cam signal 3 since the last check. 0 at every check = signal lost. "
             + "Written by 0x00DC58. (item 831) Trace: crank_injector_network_driver_cells_trace.txt "
             + "(corrections item 831).");
-        count += labelComment(0xFFFF4572L, "message_take_elem_4572",
-            "[CITED] u8: element of a table or record. Stored through a pointer or index in 0x00F97C; used "
-            + "by 0x00DD52. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF4575L, "message_take_elem_4575",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x00F97C; used "
-            + "by 0x00DDAC. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF4578L, "message_take_elem_4578",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x00F97C; used "
-            + "by 0x00DE38. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF457BL, "message_put_elem_457B",
-            "[CITED] u8: element of a table or record. Stored through a pointer or index in 0x00F870; used "
-            + "by 0x00DE92. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF4572L, "messages_waiting_queue_1",
+            "[CITED] u8: Messages waiting in queue 1, for system task 1. (item 848) Trace: "
+            + "messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF4575L, "messages_waiting_queue_2",
+            "[CITED] u8: Messages waiting in queue 2, for system task 2. (item 848) Trace: "
+            + "messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF4578L, "messages_waiting_queue_3",
+            "[CITED] u8: Messages waiting in queue 3, for system task 3. (item 848) Trace: "
+            + "messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF457BL, "messages_waiting_queue_4",
+            "[CITED] u8: Messages waiting in queue 4, for system task 4. (item 848) Trace: "
+            + "messages_scan_wake_cells_trace.txt (corrections item 848).");
         count += labelComment(0xFFFF5B64L, "stop_routine_list",
             "[TRACED] u32: Address of the list of stop routines: 0x000FB0. Written by 0x00FC04. (item 831) "
             + "Trace: crank_injector_network_driver_cells_trace.txt (corrections item 831).");
@@ -35152,9 +35152,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF834DL, "second_chip_wrong_pair_try",
             "[TRACED] u8: Try number [6ACB] the wrong pairs began with. Written by 0x04B880. (item 818) "
             + "Trace: timing_inner_cells_trace.txt (corrections item 818).");
-        count += labelComment(0xFFFF834FL, "second_chip_read_back_in_834F",
-            "[TRACED] u8: no store was found; used by 0x04B5EC. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF834FL, "second_chip_byte_2_in",
+            "[TRACED] u8: Second byte as the second chip sent it. Copied to [8334]; the answer store gets it "
+            + "turned over when [8349] = 1. (item 848) Trace: messages_scan_wake_cells_trace.txt (corrections "
+            + "item 848).");
         count += labelComment(0xFFFF8350L, "second_chip_first_pass_done",
             "[TRACED] u8: 255 after the first pass. Written by 0x04B50C. (item 818) Trace: "
             + "timing_inner_cells_trace.txt (corrections item 818).");
@@ -37965,12 +37966,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8EDEL, "wake_chip_time_raw",
             "[TRACED] u16 time read from the wake-up chip. (item 415) Trace: names_sched_trace.txt "
             + "(corrections item 415).");
-        count += labelComment(0xFFFF8EE0L, "wake_timer_first_setting_in_8EE0",
-            "[TRACED] u16: no store was found; used by 0x05B82E, 0x05BB38, 0x05BE18 and 4 more. (item 449) "
-            + "Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF8EE2L, "wake_timer_first_setting_in_8EE2",
-            "[TRACED] u16: no store was found; used by 0x05B82E, 0x05BB38, 0x05BE18 and 5 more. (item 448) "
-            + "Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF8EE0L, "wake_chip_setting_raw",
+            "[TRACED] u16: Wake-up time set in the timer chip: minutes, or 2 ms steps when [8EE2] = 1. (item "
+            + "848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF8EE2L, "wake_chip_fast_count",
+            "[TRACED] u8: 1 = the timer chip counts in 2 ms steps, 0 = in minutes. (item 848) Trace: "
+            + "messages_scan_wake_cells_trace.txt (corrections item 848).");
         count += labelComment(0xFFFF8EE4L, "wake_chip_busy_passes",
             "[TRACED] u16: Passes spent waiting for the timer chip before a setting; given up at 60. Written "
             + "by 0x05B82E, 0x05BB38, 0x05BE18. (item 803) Trace: throttle_cells_trace.txt (corrections item "
@@ -38156,9 +38157,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9044L, "kline_data_address",
             "[TRACED] u32: Memory address a K-line read or write works on; steps by 1 per byte. Written by "
             + "0x05F08C, 0x05F316. (item 805) Trace: cam_cruise_cells_trace.txt (corrections item 805).");
-        count += labelComment(0xFFFF904AL, "kline_bit8_of_904A_in_904A",
-            "[TRACED] u16: no store was found; used by 0x05F7D2. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF904AL, "kline_state_word_2",
+            "[TRACED] u16: Second state word of the older diagnostic line. Only bit 8 is read, by a routine "
+            + "for which no caller was found. (item 848) Trace: messages_scan_wake_cells_trace.txt (corrections "
+            + "item 848).");
         count += labelComment(0xFFFF904EL, "kline_tester_address",
             "[TRACED] Tester address accepted. (item 311) Trace: serial_line_framing_trace.txt (corrections "
             + "item 311).");
@@ -39856,16 +39858,16 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF96B1L, "chip_saves_good",
             "[TRACED] u8: 1 = all three savings worked. Both 0 = not judged yet. Written by 0x06F480. (item "
             + "809) Trace: fault_group_cells_trace.txt (corrections item 809).");
-        count += labelComment(0xFFFF96B2L, "key_off_save_steps_flag_96B2",
-            "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x06F40C; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF96B3L, "bit_off_sequence_state_copy_96B3",
-            "[UNVERIFIED] u8: copy of [8E98] (follows it in 60% of the runs of 0x06F40C). Written by 0x06F40C; "
-            + "used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF96B4L, "test_pressure_copy_96B4",
-            "[TRACED] 32 bit: copy of [7E68] (follows it in 100% of the runs of 0x06F532). Written by "
-            + "0x06F504, 0x06F532, 0x06F6B4; read by 0x06F5B8, 0x06F6E2. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF96B2L, "keyoff_last_save_asked",
+            "[TRACED] u8: 1 = the last save of this key-off was asked for (event 6). Written by 0x06F40C. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF96B3L, "keyoff_state_last",
+            "[UNVERIFIED] u8: Key-off state [8E98] at the last pass. Its rise asks for the first save. Written by "
+            + "0x06F40C. (item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF96B4L, "tank_pressure_10_passes_ago",
+            "[TRACED] f32: Tank pressure 10 passes (5.1 s) ago, mmHg. P1449 compares the pressure now with "
+            + "it. Written by 0x06F504, 0x06F532, 0x06F6B4. (item 848) Trace: "
+            + "messages_scan_wake_cells_trace.txt (corrections item 848).");
         count += labelComment(0xFFFF96B8L, "p1449_bad_passes",
             "[TRACED] u8: Bad passes in a row for P1449. Written by 0x06F5B8, 0x06F6E2. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
@@ -39882,13 +39884,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF96BCL, "tank_pressure_last",
             "[TRACED] f32 last tank pressure in the steady check. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFF96C0L, "test_pressure_copy_96C0",
-            "[TRACED] 32 bit: copy of [7E68] (follows it in 100% of the runs of 0x06F6B4). Written by "
-            + "0x06F6B4; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF96E4L, "tank_pressure_history_shift_elem_96E4",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x06F6B4; "
-            + "used by 0x06F6B4. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF96C0L, "tank_pressure_history_newest",
+            "[TRACED] f32: Newest of ten stored tank pressures, 0.5 s apart. Written by 0x06F6B4. (item 848) "
+            + "Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
+        count += labelComment(0xFFFF96E4L, "tank_pressure_history_oldest",
+            "[TRACED] f32: Oldest of the ten stored tank pressures. It moves on to [96B4]. (item 848) Trace: "
+            + "messages_scan_wake_cells_trace.txt (corrections item 848).");
         count += labelComment(0xFFFF96E8L, "tank_pressure_since_jump",
             "[TRACED] f32: Passes since the tank pressure last jumped. Counts as long enough at the start. "
             + "Written by 0x06F504, 0x06F5B4, 0x06F5C2. (item 824) Trace: self_test_inner_cells_trace.txt "
@@ -39911,10 +39912,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF96F6L, "p0451_pressure_good",
             "[TRACED] u8: 1 = tank pressure was nearer than 49 mmHg for 10 passes: P0451 passed. Written by "
             + "0x06F844, 0x06FA10. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
-        count += labelComment(0xFFFF96F8L, "manifold_pressure_4ms_copy_96F8",
-            "[UNVERIFIED] 32 bit: copy of [42FC] (follows it in 100% of the runs of 0x06F968). Written by "
-            + "0x06F8B2, 0x06F968; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
+        count += labelComment(0xFFFF96F8L, "key_on_pressure_first",
+            "[UNVERIFIED] f32: First pressure reading after the start, mmHg. Stands in for the key-on mean when "
+            + "nothing was averaged. Written by 0x06F8B2, 0x06F968. (item 848) Trace: "
+            + "messages_scan_wake_cells_trace.txt (corrections item 848).");
         count += labelComment(0xFFFF96FCL, "p0451_far_passes",
             "[TRACED] u16: Passes the tank pressure reading was far from its key-on mean (P0451). Written by "
             + "0x06FA10. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
@@ -39927,9 +39928,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9701L, "p0451_near_enough",
             "[TRACED] u8: 1 = near for long enough. Written by 0x06F844, 0x06FA10. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF9702L, "key_on_pressure_jump_flag_9702",
-            "[UNVERIFIED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x06F8B2, 0x06F968; used only there. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9702L, "key_on_pressure_first_taken",
+            "[UNVERIFIED] u8: 1 = [96F8] holds the first reading of this start. Written by 0x06F8B2, 0x06F968. "
+            + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
         count += labelComment(0xFFFF9704L, "dtcflag_vss_9704",
             "[TRACED] byte; vehicle-speed-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status "
             + "bit of one of these DTC records is set (array B: 5 P0500, 194 code 0000), only while byte [AD44] "
@@ -45576,9 +45577,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFB200L, "obd_service_06_buffer",
             "[TRACED] u16 reply length, then the request bytes. (item 383) Trace: "
             + "scan_tool_test_results_trace.txt (corrections item 383).");
-        count += labelComment(0xFFFFB202L, "ring_read_bytes_elem_B202",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x09CD50; used "
-            + "by 0x099130. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFFB202L, "scan_test_result_asked",
+            "[UNVERIFIED] u8: Service 06: number of the test result group the scan tool asked for. (item 848) "
+            + "Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
         count += labelComment(0xFFFFB208L, "obd_test_result_status",
             "[UNVERIFIED] u8: 0 = the test result service has something to answer. Written by 0x099130. (item "
             + "829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
@@ -45654,15 +45655,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFB290L, "obd_length_forced_test",
             "[TRACED] u16: Length of the answer, bytes (forced test). Written by 0x099630, 0x0996BA. (item "
             + "829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
-        count += labelComment(0xFFFFB292L, "ring_read_bytes_elem_B292",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x09CD50; used "
-            + "by 0x099630. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFFB292L, "scan_forced_test_asked",
+            "[UNVERIFIED] u8: Service 08: number of the test the scan tool asked to run. Only 01 exists. (item "
+            + "848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
         count += labelComment(0xFFFFB298L, "obd_length_vehicle_info",
             "[TRACED] u16: Length of the answer, bytes (vehicle info). Written by 0x0997D0, 0x09985A, "
             + "0x0998AA. (item 829) Trace: leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
-        count += labelComment(0xFFFFB29AL, "ring_read_bytes_elem_B29A",
-            "[UNVERIFIED] u8: element of a table or record. Stored through a pointer or index in 0x09CD50; used "
-            + "by 0x0997D0. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFFB29AL, "scan_vehicle_info_asked",
+            "[UNVERIFIED] u8: Service 09: number of the vehicle information the scan tool asked for. (item 848) "
+            + "Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
         count += labelComment(0xFFFFB2A0L, "obd_info_item",
             "[UNVERIFIED] u8: Vehicle information item asked for. Written by 0x0998AA. (item 829) Trace: "
             + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
@@ -45709,13 +45710,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFB6B4L, "scan_frame_in",
             "[TRACED] The received frame, 8 bytes. (item 387) Trace: scan_tool_message_layer_trace.txt "
             + "(corrections item 387).");
-        count += labelComment(0xFFFFB6B5L, "scan_buffer_start_new_elem_B6B5",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x09CC6E; used "
-            + "by 0x09D5A6, 0x09D5FA, 0x09D6EC. (item 449) Trace: small_open_questions_trace.txt (corrections "
-            + "item 449).");
-        count += labelComment(0xFFFFB6B6L, "ring_read_bytes_elem_B6B6",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x09CD50; used "
-            + "by 0x09D5FA, 0x09D6EC. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFFB6B5L, "scan_frame_in_byte_2",
+            "[TRACED] u8: Byte 2 of the received frame: service number of a short message, low length byte of "
+            + "a long one, block size of a go-on frame. (item 848) Trace: messages_scan_wake_cells_trace.txt "
+            + "(corrections item 848).");
+        count += labelComment(0xFFFFB6B6L, "scan_frame_in_byte_3",
+            "[TRACED] u8: Byte 3 of the received frame: service number of a long message, pause of a go-on "
+            + "frame. (item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
         count += labelComment(0xFFFFB6BCL, "scan_frame_out",
             "[TRACED] The frame to send, 8 bytes. (item 387) Trace: scan_tool_message_layer_trace.txt "
             + "(corrections item 387).");

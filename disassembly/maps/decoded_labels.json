@@ -102921,32 +102921,32 @@
   {
    "address": "0xFFFF96B2",
    "kind": "ram",
-   "name": "key_off_save_steps_flag_96B2",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x06F40C; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "key_off_save_steps_flag_96B2"
+   "name": "keyoff_last_save_asked",
+   "comment": "u8: 1 = the last save of this key-off was asked for (event 6). Written by 0x06F40C. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "keyoff_last_save_asked"
   },
   {
    "address": "0xFFFF96B3",
    "kind": "ram",
-   "name": "bit_off_sequence_state_copy_96B3",
-   "comment": "u8: copy of [8E98] (follows it in 60% of the runs of 0x06F40C). Written by 0x06F40C; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "bit_off_sequence_state_copy_96B3"
+   "name": "keyoff_state_last",
+   "comment": "u8: Key-off state [8E98] at the last pass. Its rise asks for the first save. Written by 0x06F40C. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "keyoff_state_last"
   },
   {
    "address": "0xFFFF96B4",
    "kind": "ram",
-   "name": "test_pressure_copy_96B4",
-   "comment": "32 bit: copy of [7E68] (follows it in 100% of the runs of 0x06F532). Written by 0x06F504, 0x06F532, 0x06F6B4; read by 0x06F5B8, 0x06F6E2. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "test_pressure_copy_96B4"
+   "name": "tank_pressure_10_passes_ago",
+   "comment": "f32: Tank pressure 10 passes (5.1 s) ago, mmHg. P1449 compares the pressure now with it. Written by 0x06F504, 0x06F532, 0x06F6B4. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "tank_pressure_10_passes_ago"
   },
   {
    "address": "0xFFFF96B8",
@@ -102961,12 +102961,12 @@
   {
    "address": "0xFFFF96C0",
    "kind": "ram",
-   "name": "test_pressure_copy_96C0",
-   "comment": "32 bit: copy of [7E68] (follows it in 100% of the runs of 0x06F6B4). Written by 0x06F6B4; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "test_pressure_copy_96C0"
+   "name": "tank_pressure_history_newest",
+   "comment": "f32: Newest of ten stored tank pressures, 0.5 s apart. Written by 0x06F6B4. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "tank_pressure_history_newest"
   },
   {
    "address": "0xFFFF96E8",
@@ -103021,12 +103021,12 @@
   {
    "address": "0xFFFF96F8",
    "kind": "ram",
-   "name": "manifold_pressure_4ms_copy_96F8",
-   "comment": "32 bit: copy of [42FC] (follows it in 100% of the runs of 0x06F968). Written by 0x06F8B2, 0x06F968; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "manifold_pressure_4ms_copy_96F8"
+   "name": "key_on_pressure_first",
+   "comment": "f32: First pressure reading after the start, mmHg. Stands in for the key-on mean when nothing was averaged. Written by 0x06F8B2, 0x06F968. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "key_on_pressure_first"
   },
   {
    "address": "0xFFFF96FC",
@@ -103071,12 +103071,12 @@
   {
    "address": "0xFFFF9702",
    "kind": "ram",
-   "name": "key_on_pressure_jump_flag_9702",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x06F8B2, 0x06F968; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "key_on_pressure_jump_flag_9702"
+   "name": "key_on_pressure_first_taken",
+   "comment": "u8: 1 = [96F8] holds the first reading of this start. Written by 0x06F8B2, 0x06F968. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "key_on_pressure_first_taken"
   },
   {
    "address": "0xFFFF9728",
@@ -123051,172 +123051,172 @@
   {
    "address": "0xFFFF203A",
    "kind": "ram",
-   "name": "vin_agreed_copy_elem_203A",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_agreed_copy_elem_203A"
+   "name": "vin_answer_character_1",
+   "comment": "u8: Character 1 of the VIN sent to a scan tool; 255 when no two kept copies agree. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "vin_answer_character_1"
   },
   {
    "address": "0xFFFF203B",
    "kind": "ram",
-   "name": "vin_agreed_copy_elem_203B",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_agreed_copy_elem_203B"
+   "name": "vin_answer_character_2",
+   "comment": "u8: Character 2 of the VIN sent to a scan tool; 255 when no two kept copies agree. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "vin_answer_character_2"
   },
   {
    "address": "0xFFFF203C",
    "kind": "ram",
-   "name": "vin_agreed_copy_elem_203C",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_agreed_copy_elem_203C"
+   "name": "vin_answer_character_3",
+   "comment": "u8: Character 3 of the VIN sent to a scan tool; 255 when no two kept copies agree. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "vin_answer_character_3"
   },
   {
    "address": "0xFFFF203D",
    "kind": "ram",
-   "name": "vin_agreed_copy_elem_203D",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_agreed_copy_elem_203D"
+   "name": "vin_answer_character_4",
+   "comment": "u8: Character 4 of the VIN sent to a scan tool; 255 when no two kept copies agree. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "vin_answer_character_4"
   },
   {
    "address": "0xFFFF203E",
    "kind": "ram",
-   "name": "vin_agreed_copy_elem_203E",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_agreed_copy_elem_203E"
+   "name": "vin_answer_character_5",
+   "comment": "u8: Character 5 of the VIN sent to a scan tool; 255 when no two kept copies agree. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "vin_answer_character_5"
   },
   {
    "address": "0xFFFF203F",
    "kind": "ram",
-   "name": "vin_agreed_copy_elem_203F",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_agreed_copy_elem_203F"
+   "name": "vin_answer_character_6",
+   "comment": "u8: Character 6 of the VIN sent to a scan tool; 255 when no two kept copies agree. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "vin_answer_character_6"
   },
   {
    "address": "0xFFFF2040",
    "kind": "ram",
-   "name": "vin_agreed_copy_elem_2040",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_agreed_copy_elem_2040"
+   "name": "vin_answer_character_7",
+   "comment": "u8: Character 7 of the VIN sent to a scan tool; 255 when no two kept copies agree. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "vin_answer_character_7"
   },
   {
    "address": "0xFFFF2041",
    "kind": "ram",
-   "name": "vin_agreed_copy_elem_2041",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_agreed_copy_elem_2041"
+   "name": "vin_answer_character_8",
+   "comment": "u8: Character 8 of the VIN sent to a scan tool; 255 when no two kept copies agree. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "vin_answer_character_8"
   },
   {
    "address": "0xFFFF2042",
    "kind": "ram",
-   "name": "vin_agreed_copy_elem_2042",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_agreed_copy_elem_2042"
+   "name": "vin_answer_character_9",
+   "comment": "u8: Character 9 of the VIN sent to a scan tool; 255 when no two kept copies agree. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "vin_answer_character_9"
   },
   {
    "address": "0xFFFF2043",
    "kind": "ram",
-   "name": "vin_agreed_copy_elem_2043",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_agreed_copy_elem_2043"
+   "name": "vin_answer_character_10",
+   "comment": "u8: Character 10 of the VIN sent to a scan tool; 255 when no two kept copies agree. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "vin_answer_character_10"
   },
   {
    "address": "0xFFFF2044",
    "kind": "ram",
-   "name": "vin_agreed_copy_elem_2044",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_agreed_copy_elem_2044"
+   "name": "vin_answer_character_11",
+   "comment": "u8: Character 11 of the VIN sent to a scan tool; 255 when no two kept copies agree. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "vin_answer_character_11"
   },
   {
    "address": "0xFFFF2045",
    "kind": "ram",
-   "name": "vin_agreed_copy_elem_2045",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_agreed_copy_elem_2045"
+   "name": "vin_answer_character_12",
+   "comment": "u8: Character 12 of the VIN sent to a scan tool; 255 when no two kept copies agree. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "vin_answer_character_12"
   },
   {
    "address": "0xFFFF2046",
    "kind": "ram",
-   "name": "vin_agreed_copy_elem_2046",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_agreed_copy_elem_2046"
+   "name": "vin_answer_character_13",
+   "comment": "u8: Character 13 of the VIN sent to a scan tool; 255 when no two kept copies agree. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "vin_answer_character_13"
   },
   {
    "address": "0xFFFF2047",
    "kind": "ram",
-   "name": "vin_agreed_copy_elem_2047",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_agreed_copy_elem_2047"
+   "name": "vin_answer_character_14",
+   "comment": "u8: Character 14 of the VIN sent to a scan tool; 255 when no two kept copies agree. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "vin_answer_character_14"
   },
   {
    "address": "0xFFFF2048",
    "kind": "ram",
-   "name": "vin_agreed_copy_elem_2048",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_agreed_copy_elem_2048"
+   "name": "vin_answer_character_15",
+   "comment": "u8: Character 15 of the VIN sent to a scan tool; 255 when no two kept copies agree. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "vin_answer_character_15"
   },
   {
    "address": "0xFFFF2049",
    "kind": "ram",
-   "name": "vin_agreed_copy_elem_2049",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_agreed_copy_elem_2049"
+   "name": "vin_answer_character_16",
+   "comment": "u8: Character 16 of the VIN sent to a scan tool; 255 when no two kept copies agree. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "vin_answer_character_16"
   },
   {
    "address": "0xFFFF204A",
    "kind": "ram",
-   "name": "vin_agreed_copy_elem_204A",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "vin_agreed_copy_elem_204A"
+   "name": "vin_answer_character_17",
+   "comment": "u8: Character 17 of the VIN sent to a scan tool; 255 when no two kept copies agree. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "vin_answer_character_17"
   },
   {
    "address": "0xFFFF20EC",
@@ -124111,42 +124111,42 @@
   {
    "address": "0xFFFF4572",
    "kind": "ram",
-   "name": "message_take_elem_4572",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x00F97C; used by 0x00DD52. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "message_take_elem_4572"
+   "name": "messages_waiting_queue_1",
+   "comment": "u8: Messages waiting in queue 1, for system task 1. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "messages_waiting_queue_1"
   },
   {
    "address": "0xFFFF4575",
    "kind": "ram",
-   "name": "message_take_elem_4575",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x00F97C; used by 0x00DDAC. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "message_take_elem_4575"
+   "name": "messages_waiting_queue_2",
+   "comment": "u8: Messages waiting in queue 2, for system task 2. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "messages_waiting_queue_2"
   },
   {
    "address": "0xFFFF4578",
    "kind": "ram",
-   "name": "message_take_elem_4578",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x00F97C; used by 0x00DE38. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "message_take_elem_4578"
+   "name": "messages_waiting_queue_3",
+   "comment": "u8: Messages waiting in queue 3, for system task 3. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "messages_waiting_queue_3"
   },
   {
    "address": "0xFFFF457B",
    "kind": "ram",
-   "name": "message_put_elem_457B",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x00F870; used by 0x00DE92. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "message_put_elem_457B"
+   "name": "messages_waiting_queue_4",
+   "comment": "u8: Messages waiting in queue 4, for system task 4. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "messages_waiting_queue_4"
   },
   {
    "address": "0xFFFF5C28",
@@ -125471,22 +125471,22 @@
   {
    "address": "0xFFFF8EE2",
    "kind": "ram",
-   "name": "wake_timer_first_setting_in_8EE2",
-   "comment": "u16: no store was found; used by 0x05B82E, 0x05BB38, 0x05BE18 and 5 more. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "wake_timer_first_setting_in_8EE2"
+   "name": "wake_chip_fast_count",
+   "comment": "u8: 1 = the timer chip counts in 2 ms steps, 0 = in minutes. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "wake_chip_fast_count"
   },
   {
    "address": "0xFFFF904A",
    "kind": "ram",
-   "name": "kline_bit8_of_904A_in_904A",
-   "comment": "u16: no store was found; used by 0x05F7D2. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "kline_bit8_of_904A_in_904A"
+   "name": "kline_state_word_2",
+   "comment": "u16: Second state word of the older diagnostic line. Only bit 8 is read, by a routine for which no caller was found. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "kline_state_word_2"
   },
   {
    "address": "0xFFFF914C",
@@ -125611,12 +125611,12 @@
   {
    "address": "0xFFFF96E4",
    "kind": "ram",
-   "name": "tank_pressure_history_shift_elem_96E4",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x06F6B4; used by 0x06F6B4. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "tank_pressure_history_shift_elem_96E4"
+   "name": "tank_pressure_history_oldest",
+   "comment": "f32: Oldest of the ten stored tank pressures. It moves on to [96B4]. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "tank_pressure_history_oldest"
   },
   {
    "address": "0xFFFF9900",
@@ -128381,12 +128381,12 @@
   {
    "address": "0xFFFF834F",
    "kind": "ram",
-   "name": "second_chip_read_back_in_834F",
-   "comment": "u8: no store was found; used by 0x04B5EC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "second_chip_read_back_in_834F"
+   "name": "second_chip_byte_2_in",
+   "comment": "u8: Second byte as the second chip sent it. Copied to [8334]; the answer store gets it turned over when [8349] = 1. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "second_chip_byte_2_in"
   },
   {
    "address": "0xFFFF8350",
@@ -128661,12 +128661,12 @@
   {
    "address": "0xFFFF8EE0",
    "kind": "ram",
-   "name": "wake_timer_first_setting_in_8EE0",
-   "comment": "u16: no store was found; used by 0x05B82E, 0x05BB38, 0x05BE18 and 4 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "wake_timer_first_setting_in_8EE0"
+   "name": "wake_chip_setting_raw",
+   "comment": "u16: Wake-up time set in the timer chip: minutes, or 2 ms steps when [8EE2] = 1. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "wake_chip_setting_raw"
   },
   {
    "address": "0xFFFF94B4",
@@ -128831,32 +128831,32 @@
   {
    "address": "0xFFFFB202",
    "kind": "ram",
-   "name": "ring_read_bytes_elem_B202",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x09CD50; used by 0x099130. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "ring_read_bytes_elem_B202"
+   "name": "scan_test_result_asked",
+   "comment": "u8: Service 06: number of the test result group the scan tool asked for. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "scan_test_result_asked"
   },
   {
    "address": "0xFFFFB292",
    "kind": "ram",
-   "name": "ring_read_bytes_elem_B292",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x09CD50; used by 0x099630. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "ring_read_bytes_elem_B292"
+   "name": "scan_forced_test_asked",
+   "comment": "u8: Service 08: number of the test the scan tool asked to run. Only 01 exists. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "scan_forced_test_asked"
   },
   {
    "address": "0xFFFFB29A",
    "kind": "ram",
-   "name": "ring_read_bytes_elem_B29A",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x09CD50; used by 0x0997D0. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "ring_read_bytes_elem_B29A"
+   "name": "scan_vehicle_info_asked",
+   "comment": "u8: Service 09: number of the vehicle information the scan tool asked for. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "scan_vehicle_info_asked"
   },
   {
    "address": "0xFFFFB2E8",
@@ -128891,22 +128891,22 @@
   {
    "address": "0xFFFFB6B5",
    "kind": "ram",
-   "name": "scan_buffer_start_new_elem_B6B5",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x09CC6E; used by 0x09D5A6, 0x09D5FA, 0x09D6EC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "scan_buffer_start_new_elem_B6B5"
+   "name": "scan_frame_in_byte_2",
+   "comment": "u8: Byte 2 of the received frame: service number of a short message, low length byte of a long one, block size of a go-on frame. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "scan_frame_in_byte_2"
   },
   {
    "address": "0xFFFFB6B6",
    "kind": "ram",
-   "name": "ring_read_bytes_elem_B6B6",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x09CD50; used by 0x09D5FA, 0x09D6EC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "ring_read_bytes_elem_B6B6"
+   "name": "scan_frame_in_byte_3",
+   "comment": "u8: Byte 3 of the received frame: service number of a long message, pause of a go-on frame. (item 848)",
+   "trace": "disassembly/analysis/messages_scan_wake_cells_trace.txt",
+   "item": 848,
+   "cluster": "messages_scan_wake_cells",
+   "decoded_name": "scan_frame_in_byte_3"
   },
   {
    "address": "0x0020DC",

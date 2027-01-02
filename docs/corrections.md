@@ -15946,3 +15946,15 @@ Trace: `disassembly/analysis/sensor_heater_test_cells_trace.txt`. Emulation: `sc
 - **Tip-in:** the plate change that starts tip-in fuel is the plate now less `0xFFFF631C`, two passes ago.
 - **Not known:** `0xFFFF6604` has no store that was found; only a copy of it is used.
 - **Lever:** none here.
+
+---
+
+## 848. 37 message, scan tool, wake-up timer and tank pressure cells (row 648)
+
+Trace: `disassembly/analysis/messages_scan_wake_cells_trace.txt`. Emulation: `scripts/trace/emu_messages_scan_wake_cells.py` (11 checks, all PASS).
+
+- **VIN:** the answer is made new at each request from three kept copies; two must agree. Nothing in the engine control was found that reads the answer.
+- **Queues:** bytes `0xFFFF4572`, `0xFFFF4575`, `0xFFFF4578` and `0xFFFF457B` count messages waiting. A count that stays high in a log would mean the ECU is overloaded. No sign of that was looked for in the logs.
+- **Tank pressure:** P1449 compares the pressure now with the one 5.1 s ago (`0xFFFF96B4`).
+- **Not known:** what sets `0xFFFF904A`.
+- **Lever:** none here.
