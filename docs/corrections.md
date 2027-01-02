@@ -17083,3 +17083,12 @@ Trace: `disassembly/analysis/batch_97_checks_trace.txt`. Checks: `scripts/trace/
 * **Run:** 11 scripts, all pass.
 * **Renamed:** `open_points` to `old_open_points` (item 1223), `rev_cut_in_logs` to `rev_cut_old_logs` (item 901).
 * **Pages:** `docs/knock.md`, `docs/findings-for-the-tune.md`.
+
+---
+
+## 1236. At load 1.0 to 1.2 the ECU asks for more fuel than 14.3 in 95 % of the time, and 42 of 43 knocks come there: an earlier switch to open loop would not help — **CAR LOGS; ANSWERS plan row 1236; ADDS to items 1224 and 1229; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/mixture_where_it_knocks_trace.txt`. Checks: `scripts/trace/mixture_where_it_knocks.py` (2, all PASS).
+
+* **FFB 14.3 and leaner:** 1 knock in 4.8 minutes; **13 to 14.3:** 18 in 32; **under 13:** 24 in 57.
+* **So** an earlier switch to open loop has almost nothing to act on.
