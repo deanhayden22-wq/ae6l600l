@@ -21510,3 +21510,19 @@ Trace: `disassembly/analysis/which_code_hides_which_trace.txt`. Script: `scripts
 * Lists and switches are the same in 20.19e, f and g. Nothing in the tune moves.
 
 Not settled: for six gates the last step, flag to code, rests on the older item named in the trace, because the random runs did not reach the flag.
+
+---
+
+## 1603. In the tune the cam code finds a cam stuck at rest on every longer drive, but not one that hangs 3 degrees or more off rest — **ANSWERS plan row 577; ADDS to items 204 and 764; 2027-01-02; SINGLE READER; MODEL CHECKED AGAINST ITEM 764, AND CAR LOGS**
+
+`stuck_cam_blind_area_trace.txt`, `scripts/trace/stuck_cam_blind_area.py` (map, model, drives; under a minute).
+
+* **P0011 / P0021 need an average gap of over 16.93 degrees** at 1300 rpm or more. In 20.19e and g 95 of 252 cells ask for that much: light cruise (load 0.3 to 0.8, 1900 to 3400 rpm) and
+  boost (load 1.5 up, to 4150 rpm). Between them (load 0.9 to 1.3) and from 4450 rpm up a stuck cam is never seen.
+* **105 logs through the monitor:** with a cam at rest the code would have come in all 33 logs with over 20 minutes warm, after 4.2 minutes in the middle. With the cam hanging at 2 degrees in 31 (e) and 32 (g),
+  at 3 degrees in 5 and 7, at 5 or 10 degrees in none. Stock's Non-Cruise map: 30, 23, 22, 18 and 9 of 33 at 0, 2, 3, 5 and 10.
+* **The next cam edit:** nine cells are over the limit by less than 1 degree, seventeen by less than 2, most at light cruise. Taking 2 to 3 degrees of cam out there would leave little but boost to find a stuck cam.
+  20.19g changed eleven cells, none across the limit.
+* **Without the code:** compare the logged cam angle with the map in steady driving. In the logs of 20.19e the gap is within about 2 degrees. A standing gap of more than that is the sign.
+
+Not established: a cam that moves but slowly; the change in load that a stuck cam itself makes.

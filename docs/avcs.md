@@ -177,6 +177,8 @@ Sessions queued, not yet built:
 - So the ramp-lag and pinned-at-0 questions in `open-issues.md` do not by themselves risk the code: lag during a
   ramp is not counted, and a 0° target never accumulates. A cell the cam cannot reach or hold, held steady for 20 s,
   is what would.
+- **What it misses in the tune (item 1603):** a cam stuck at rest is found within minutes, but one that hangs 3 degrees or more off rest is not. The cruise targets (17 to 20) clear the 16.9 by little.
+  An edit that takes 2 to 3 degrees of cam out at load 0.3 to 0.8 and 1900 to 3400 rpm leaves little but boost to find it. Compare the logged cam angle with the map in steady driving instead.
 - It is held off while a cam-sensor code (P0340, P0345, P0341, P0346) or a solenoid-circuit code (P2088, P2089,
   P2092, P2093) is stored: that is all the "enable list" `0x0582D2(75)` is (item 207,
   `monitor_inhibit_list_trace.txt`). Its other condition, byte `0xFFFFAE09`, is no more than: key on, not in scan-tool test mode, more than 2 s after
