@@ -16331,7 +16331,7 @@ Trace: `disassembly/analysis/throttle_plate_air_trace.txt`. Checks: `scripts/tra
 * **One step:** from 20 November on 1.6 g/s more at every opening. Warm idle 2.0 % plate instead of 4.3 %.
 * **More open area, not a moved sensor zero:** the gap is the same in air, not in angle. A cleaned or changed throttle body fits, and so does a crankcase valve that stays open.
 * **Not the tune:** 8-22 and 11-20 are both 20.19c.
-* **Ask Dean:** what was done to the intake in those weeks? If nothing, check the crankcase (PCV) valve and hoses.
+* **Ask Dean:** what was done to the intake in those weeks? If nothing, check the crankcase (PCV) valve and hoses: a PCV lean leak was found and fixed there once, between 6-16 and 6-21 (`logs/rom_rev_map.csv`).
 * **At the same light pedal nothing much changed:** +3 % air on 11-20, −5 % in 20.19e, because the ECU closes the plate by 0.8 and 1.6 points (`scripts/trace/light_pedal_air.py`, 2, all PASS). **"18 % more air, a keener light pedal since November" stood here; that was wrong:** it left out the learned idle air.
 
 ---
@@ -16456,3 +16456,15 @@ Trace: `disassembly/analysis/knock_per_degree_trace.txt`. Checks: `scripts/trace
 * **20.19e, 2 to 4° more cam:** 0.28 to 0.39, where the cam did not change 0.66 to 0.58. Points the same way, no proof (×1.40, 0.87 to 2.43).
 * **Timing:** no tune step changed base timing enough at points that are driven. To learn it: change timing alone by 2° or more and drive both for 5 hours.
 * **Trap:** inside one tune less timing goes with more knock, because the ECU moves the timing itself. Do not read a rate from that.
+
+---
+
+## 972. The 10 degrees less cam of 20.18a cost no air and no boost that can be seen (-0.4 %, -0.1 psi); whether it costs fuel on the highway is not settled, a few percent more air a mile is possible — **CAR LOGS; ANSWERS plan row 773 and, as far as the logs go, row 772; ADDS to item 968; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/cam_edit_cost_trace.txt`. Checks: `scripts/trace/cam_edit_cost.py` (7, all PASS).
+
+* **Airflow at equal rpm and pressure:** −0.4 % (−1.1 to +0.4) where the cam fell by 7° and more.
+* **Boost 0.6 s after a press:** −0.1 psi (−0.8 to +0.8).
+* **Highway, air a mile:** 3.5 % more in all later logs (0.9 to 5.5), but the earlier ones have the leaks found in June in them; 20.18 itself has three usable drives.
+* **To settle it:** the same road on the same day with both cam maps.
+* **History for item 958:** a PCV lean leak was already found and fixed between 6-16 and 6-21 (`logs/rom_rev_map.csv`).

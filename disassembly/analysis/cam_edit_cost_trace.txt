@@ -1,0 +1,39 @@
+====================================================================================================================
+DID THE CAM EDIT OF 20.18A COST OR SAVE FUEL ON THE HIGHWAY?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 89 row 772, corrections item 972)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Rows 772 and 773 together. 20.18 and 20.18a differ in the cam maps alone (item 968). Only 3 logs of 20.18 and 10 of 20.18a are long and warm enough. A first version compared fuel at equal speed AND pressure; that hides what a worse working cam would cost, as the pressure itself would rise, so it was replaced.
+Builds on      : items 589, 594, 968, 969
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 772): what did 10 degrees less intake cam cost in air, boost and fuel?
+
+NOTHING IN AIR OR BOOST THAT CAN BE SEEN. FUEL IS NOT SETTLED.
+  1. THE CAM went from 21.0 to 11.0 degrees where the map fell by over 8.
+  2. AIRFLOW at equal rpm and pressure: -0.4 % (-1.1 to +0.4) where the cam fell by 7 and more, +0.4 % (-0.5 to +1.4) where it did not.
+  3. BOOST 0.6 s after a press from 1900 to 3200 rpm: -0.1 psi (-0.8 to +0.8), 33 presses.
+  4. SPEED GAIN at equal rpm and injector time: +0.01 mph/s (-0.09 to +0.18). Hills make this too rough to see less than about a fifth of the road load.
+  5. FUEL ON THE HIGHWAY: 20.18a used 6 % more air a mile than 20.18 (1.5 to 11), all later logs 3.5 % more than all earlier ones (0.9 to 5.5). NEITHER IS PROOF: three drives of 20.18 do not average out hills and wind, and the older logs have the charge and PCV leaks in them that were found in June. Two halves of the later logs differ by as much as -3.7 to +4.5 %.
+
+WHAT FOLLOWS: nothing speaks for going back to 20 degrees. If fuel matters: the same road on the same day with both cams.
+OBSERVED: logs. Row 773 (pull at part load) is answered by 2 to 4.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/cam_edit_cost.py)
+====================================================================================================================
+    Q1 PASS 3 and 10 logs; logged cam where the map fell by over 8: 21.0 to 11.0 degrees
+    Q2 PASS airflow at equal rpm and pressure: no change +0.40 % (-0.51 to +1.44), 1 to 7 less +0.11 % (-0.78 to +1.08), 7 and more less -0.42 % (-1.14 to +0.35)
+    Q3 PASS air a mile at equal speed, 56 to 84 mph: +3.51 % (+0.87 to +5.54), 11 and 23 logs; not clean, the older logs have the charge and PCV leaks of May and June in them; 20.18 and 20.18a alone +6.27 % (+1.52 to +11.40)
+    Q4 PASS wideband there -0.70 % (-2.32 to +0.02)
+    Q5 PASS speed gain at equal rpm and injector time: no cam change +0.15 mph/s (-0.04 to +0.28), 4 and more less +0.01 mph/s (-0.09 to +0.18)
+    Q6 PASS pressure 0.6 s after a press: -0.10 psi (-0.81 to +0.81), 33 presses
+    Q7 PASS control, in two halves: airflow of 20.18a -0.69 % (-1.95 to +1.44), air a mile of the later logs -1.36 % (-3.67 to +4.48)
+    ALL PASS 7
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
