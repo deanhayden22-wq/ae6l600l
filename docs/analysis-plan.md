@@ -1388,7 +1388,7 @@ the journal on another model. About 3 hours.
 | 1932 | **Why does the cam rise slower under 2000 rpm: oil pressure or the map?** (batch 113) | item 1780; target map `0x0AF8D8`, log column avcs | item 1780 did not separate the two; a cam edit at low rpm depends on it |
 | 1933 | **How long from reset to the first spark and the first injection?** (batch 113) | item 1760 left the reset time out; `0x0000` vectors, word `0xFFFF2220` | how long is the engine without fuel after a restart while rolling? |
 | 1934 | **A wrong air or pressure sensor in cruise, with the front oxygen sensor correcting** (batch 113) | item 1729 (newest 20.19g) left the correction out | how much of a slightly wrong sensor does closed loop hide, and what shows in AFC and AFL? |
-| 1935 | **Logged knock steps against spells where the ECU cannot see knock** (batch 113) | items 226, 1735, 1790; FBKC in the logs, coasting blend and the 64 calls after it | in what share of loaded driving is the detector or its answer switched off? |
+| 1935 | ✓ **Logged knock steps against spells where the ECU cannot see knock** — done 2027-01-02 (batch 113) | items 226, 1735, 1790; FBKC in the logs, coasting blend and the 64 calls after it | 2.6 % of the time at load 1.0 and more, nearly all of it the first 0.52 s of a press; but 25 of 64 flags fall there and none got an answer. Elsewhere 31 of 39 did. |
 | 1936 | **Numbers and rows that stand for two things on the unmerged lines** (batch 113) | `docs/corrections.md` on every origin branch | one list for whoever joins the lines: 1707, 1723, 1729, 1742, 1790 at least |
 | 1937 | **Do the checks of batch 113 pass together?** (batch 113) | `scripts/trace/run_checks.py` | one line that says what was run and passed |
 
