@@ -902,6 +902,14 @@ the journal on another model. About 3 hours.
 | 670 | ✓ **What the single numbers of sensors and network are for** — done 2027-01-02 (batch 78) | single numbers the code reads from the calibration area that have no label, read at `0x011000`..`0x02DFFF` (`docs/constants/sensors-and-network.md`) | item 870: 788 numbers named by the cell they act on; 680 seen to act in the emulator, 23 are limits no real reading reaches |
 | 671 | ✓ **What the single numbers of the self-tests are for** — done 2027-01-02 (batch 78) | single numbers the code reads from the calibration area that have no label, read from `0x066000` on and below `0x011000`. No page lists them yet | item 871: 1417 numbers named by the cell they act on; 1020 seen to act in the emulator, 9 are limits no real reading reaches |
 | 672 | ✓ **What the RAM cells and numbers with an address left in the name are for** — done 2027-01-02 (batch 78) | names in `decoded_labels.json` that still hold an address: RAM cells and ROM numbers | item 872: for 178 names, yes; 130 keep it because it is the only thing that tells them apart |
+| 673 | **What the lookup tables of fuel, closed loop and learning are for** (batch 79) | table records still named after their size and address, read at `0x02E000`..`0x035FFF` | which cell arrives at each one, and what does it move? |
+| 674 | **What the lookup tables of open loop, idle fuel and the cuts are for** (batch 79) | table records still named after their size and address, read at `0x036000`..`0x03FFFF` | the same |
+| 675 | **What the lookup tables of timing and knock are for** (batch 79) | table records still named after their size and address, read at `0x040000`..`0x047FFF` | the same |
+| 676 | **What the lookup tables of throttle and torque are for** (batch 79) | table records still named after their size and address, read at `0x048000`..`0x050FFF` | the same |
+| 677 | **What the lookup tables of idle speed and idle air are for** (batch 79) | table records still named after their size and address, read at `0x051000`..`0x057FFF` | the same |
+| 678 | **What the lookup tables of boost, cams, fans and pumps are for** (batch 79) | table records still named after their size and address, read at `0x058000`..`0x065FFF` | the same |
+| 679 | **What the lookup tables of sensors, boost duty, cruise and network are for** (batch 79) | table records still named after their size and address, read below `0x02E000` | the same |
+| 680 | **What the lookup tables of the self-tests are for** (batch 79) | table records still named after their size and address, read from `0x066000` on | the same |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
