@@ -16363,3 +16363,19 @@ Trace: `disassembly/analysis/trusted_after_key_on_trace.txt`. Script: `scripts/t
 * **36 to 64 ms:** P0327, P0328, P0117, P0118, P0112, P0113, P0107, P0108, P0102, P0103, P0244, P2017, P2022.
 * **So** the first start after such a repair is a normal one. No drive and no erasing of codes is needed for the engine.
 * **If timing or boost stays low after the repair,** the fault is still there, or the code is one of the eight in item 712.
+
+---
+
+## 714. Taking the cold-start timing retard out sets no code; the engine idles on a third less air, so the exhaust warms slower — **ANSWERS plan row 519; USES items 464 and 707; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/start_without_retard_trace.txt`. Script: `scripts/trace/start_without_retard.py`.
+
+| 15 s after a start at 20 °C | Timing | Airflow | Idle |
+|---|---|---|---|
+| as it is | −0.9° | 13.1 g/s | 1459 rpm |
+| half the retard | 10.6° | 9.4 g/s | 1504 rpm |
+| no retard | 20.3° | 8.2 g/s | 1512 rpm |
+
+* **P050E:** not judged without retard, passed with half (121 against a limit of 81).
+* **What it is for:** heat for the catalyst. It lasts 23 to 61 s and is stock.
+* **No reason to edit it** was found: low timing in the first minute is this term, not knock.
