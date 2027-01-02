@@ -17165,7 +17165,7 @@ Trace: `disassembly/analysis/window_b_in_logs_trace.txt`. Checks: `scripts/trace
 
 * **Where 438 and 0 differ** (17 s in seven starts): logged timing 0.4 degrees off with 438, 6.0 with 0.
 * **Clearest:** 11-20 at 104 F 0.2 against 6.8, 12-9 at 79 F 0.2 against 3.5.
-* **Three warmer starts** fit neither value and decide nothing.
+* **Three warmer starts** fit neither value and decide nothing. *(A fault of the replay, item 1252.)*
 
 ---
 
@@ -17225,3 +17225,15 @@ Trace: `disassembly/analysis/batch_99_checks_trace.txt`. Checks: `scripts/trace/
 
 * **Run:** 9 scripts, all pass. The control of item 1250 failed and is printed as such.
 * **Pages:** `docs/knock.md`, `docs/findings-for-the-tune.md`.
+
+---
+
+## 1252. Logged starts fitted badly with the pedal up because the replay took the throttle for open: with `0xFFFF6254` held at 1 the timing error halves — **CAR LOGS AND EMULATION; ANSWERS plan row 1252; EXPLAINS the misfit of item 1244; A FAULT OF THE REPLAY; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/starts_throttle_closed_trace.txt`. Checks: `scripts/trace/starts_throttle_closed.py` (3, all PASS).
+
+* **Cause:** the byte `0xFFFF6254` (throttle closed) was 0 in the replay for much of the pedal-up time, so the idle-speed timing `[7F74]` was left out.
+* **Held at 1:** no start fits worse; the error over all seven falls by about half, from 1.2 degrees.
+* **Likely reason on 7-29 and 8-8:** the air conditioning; with it on 2.5 and 1.7 degrees become 0.8 and 0.7. Not proven.
+* **Not the clutch:** 1.20 to 1.14 degrees.
+* **For the next logs:** bytes `0xFFFF6254` and `0xFFFF5BE3`.
