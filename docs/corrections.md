@@ -16662,6 +16662,8 @@ Trace: `disassembly/analysis/stuck_switch_slow_trace.txt`. Script: `scripts/trac
 
 ## 731. On three cylinders the engine keeps idling, at 834 rpm with nearly twice the throttle; P0171 comes after 51 s of driving, the misfire code after about 3 to 50 s — **ANSWERS plan row 536; COMPLETES item 725; 2027-01-02; SINGLE READER; EMULATION WITH ENGINE MODELS**
 
+> **Each dead firing is counted:** item 738.
+
 > **P0171 at idle:** the limit is wider there, 38 %: item 735.
 
 Trace: `disassembly/analysis/dead_cylinder_idle_codes_trace.txt`. Script: `scripts/trace/dead_cylinder_idle_codes.py`.
@@ -16767,3 +16769,18 @@ Trace: `disassembly/analysis/crawl_neutral_stuck_trace.txt`. Script: `scripts/tr
 * **In gear the right program gives more air** than in neutral (plate 3.6 in place of 2.5 %), so the car pulls along at 890 to 970 rpm.
 * **What the driver may feel:** the car crawls about 150 rpm slower. That is a hint, no more.
 * **Not run:** letting the clutch up.
+
+---
+
+## 738. The misfire test counts every firing of a dead cylinder from idle to 6500 rpm; a cylinder with half its torque is mostly only "rough" — **ANSWERS plan row 543; CONFIRMS the times of item 731; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/dead_cylinder_detected_trace.txt`. Script: `scripts/trace/dead_cylinder_detected.py`.
+
+| Torque missing in one cylinder | Counted as misfire | Only "rough" |
+|---|---|---|
+| all | 100 of 100 at all 8 points | none |
+| half | at 3 of 8 points | at 5 of 8 points |
+| a quarter | never | never |
+
+* **Useful without a code:** byte `0xFFFF9FC9` counts rough passes. If it climbs in a steady cruise while `0xFFFF9FD1` to `0xFFFF9FD4` stay at 0, one cylinder is weak.
+* **Limit:** dips are worked out from torque and inertia, not measured.
