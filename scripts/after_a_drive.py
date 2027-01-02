@@ -66,6 +66,7 @@ def main(a):
         if ' min, ' in l and i: print(f'  knock, {s[i - 1].split(",")[0]}: {l.strip()}')
     c = O['check_car'].splitlines(); print('  car: ' + (c[-1] if c else 'no answer')); [print('    ' + x.strip()) for x in c if re.match(r'\s*look', x, re.I)]; print('  ' + idle(F))
     print('  ' + new_bytes(F))
+    import fault_modes as FM; h = [f'{k} {o[k][0]:.0f} s, {os.path.basename(f)} t {o[k][1]:.0f} ({FM.MARKS[k][1]})' for f, o in map(FM.one, F) for k in FM.MARKS if o[k][0] >= FM.MARKS[k][0]]; print('  fault modes (item 1721): ' + ('; '.join(h) or 'no mark of a stored code'))
     for n in ('knock_or_noise', 'which_cylinder'): print(f'  {n}: ' + (O[n].splitlines() or ['no answer'])[-1])
     if bad: print('  STOPPED WITH AN ERROR: ' + ', '.join(bad))
     if not short:

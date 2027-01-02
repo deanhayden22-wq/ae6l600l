@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 13:01",
+ "generated": "2027-01-02 13:04",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 1070
+  "disassembly_corpus_files": 1071
  },
  "taxonomy": [
   {
@@ -28716,7 +28716,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "123 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/air_pump_kept_results_trace.txt, disassembly/analysis/avcs_monitors_trace.txt ..."
+     "detail": "124 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/air_pump_kept_results_trace.txt, disassembly/analysis/avcs_monitors_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -67426,7 +67426,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "38 file(s): disassembly/analysis/batch_103_checks_trace.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/boost_network_cells_trace.txt ..."
+     "detail": "39 file(s): disassembly/analysis/batch_103_checks_trace.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/boost_network_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -99150,7 +99150,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "13 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/byte_for_stored_code_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt ..."
+     "detail": "14 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/byte_for_stored_code_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

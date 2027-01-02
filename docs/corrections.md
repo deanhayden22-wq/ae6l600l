@@ -21626,3 +21626,15 @@ Trace: `disassembly/analysis/fault_modes_in_a_log_trace.txt`. Use: `python3 scri
 * **Not visible:** an intake air sensor code, and the many codes that change nothing at the engine.
 
 Not established: a real fault in a log. The search was tried on good logs with the numbers changed.
+
+---
+
+## 1723. `after_a_drive.py` now says whether a stored code was changing the engine; the lamp byte fits into every log only in place of another one — **ANSWERS plan rows 1718 and 1719; FOLLOWS items 1707 and 1721; 2027-01-02; SINGLE READER; EMULATION AND CAR LOGS**
+
+Trace: `disassembly/analysis/fault_modes_in_one_command_trace.txt`.
+
+* **Short answer:** a new line, "fault modes". On the logs of 12-31 it says none; on a copy with FBKC held at −5.00 it names the knock sensor.
+* **`0xFFFFAD44` in every log:** 75 bytes take 34.7 ms of the 40 ms between two rows, 76 take 36.7. So it should replace a byte, not be added.
+* **Which one:** clutch `0xFFFF65D0` or neutral `0xFFFF65C0`, once the first log has shown that they are right. `logs/logcfg.txt` is not changed yet.
+
+Not established: how the real logger copes with 76 bytes.
