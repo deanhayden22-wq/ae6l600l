@@ -15910,3 +15910,15 @@ Trace: `disassembly/analysis/odd_cold_starts_trace.txt`. Checks: `scripts/trace/
 * **Seen in 11 of 23 starts;** the code leaves it out when the A/C compressor is on (`[5BE3]`). That this is why the others lack it is inferred.
 * **For the tune:** leave the first two minutes after a cold start out of timing and knock reviews.
 * **To settle:** f32 `0xFFFF8000` with byte `0xFFFF5BE3` on a cold drive-away.
+
+---
+
+## 927. A slow pedal press is 4 to 12 % lean for 0.4 s, growing with the pressure rise; load-rise fuel answers with about 2 %, stock and tune alike — **CAR LOGS; ANSWERS plan row 727; ADDS to items 560 and 918; EMULATION; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/slow_press_lean_trace.txt`. Checks: `scripts/trace/slow_press_lean.py` (6, all PASS).
+
+* **How deep:** 4.0 % under 1 psi of rise to 12 % at 3 to 5 psi; 14 % at 1300 to 1800 rpm, 4.6 % above 3500; almost none from 12 psi absolute up.
+* **Which term:** only `0xFFFF73B4`, 1.9 to 2.4 % at its peak. `0xFFFF7B8C` and `0xFFFF7BCC` stay 0.
+* **Not the tune:** stock's "Tau Input A Rising Load Activation" rows give the same for a press this slow.
+* **What would move it:** the undefined number `0x0CBE20` (0.02); at 0.05 the term peaks at 4.8 to 5.9 %. It would also stay on longer than the gap. Not a proposal.
+* **Inferred:** the cause is fuel wetting the port walls.
