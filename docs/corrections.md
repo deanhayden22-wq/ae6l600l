@@ -16517,3 +16517,15 @@ Trace: `disassembly/analysis/wheel_power_trace.txt`. Checks: `scripts/trace/whee
 * **Only steps over about 5 % count:** a passenger or a hill of 1 % does as much.
 * **Less cam (20.18a) did not make it weaker.**
 * **Only 2 full pedal pulls** exist in all logs. Better: three in 3rd gear, 3000 to 6000 rpm, the same flat road both ways, driver alone.
+
+---
+
+## 977. For passing 4th gear gains 10 mph in half the time of 5th at the same pedal (3.3 against 7.3 s at 25 to 35 %), as the turbo needs 1.0 s in place of 3.6 s; 3rd is faster still but ends at 81 mph; the lower gear brings no more knock — **CAR LOGS; ANSWERS plan row 777; ADDS to item 952; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/passing_gear_trace.txt`. Checks: `scripts/trace/passing_gear.py` (6, all PASS).
+
+* **10 mph more at 25 to 35 % pedal:** 3rd 2.2 s, 4th 3.3 s, 5th 7.3 s. At 35 to 50 %: 4th 2.6 s, 5th 5.6 s.
+* **Why:** 20 psi absolute is there after 0.9 s in 3rd, 1.0 s in 4th, 3.6 s in 5th.
+* **3rd ends at 81 mph** (6700 rpm): good for 50 to 70, not for 60 to 80.
+* **Knock:** 1 of 13 passes in 3rd, 3 of 56 in 4th, 18 of 165 in 5th.
+* **Not in it:** the time of the shift down.
