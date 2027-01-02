@@ -1,7 +1,7 @@
 ====================================================================================================================
 Item 841 (plan row 641). 40 cells of the misfire test: crank speeds of earlier windows, signals and limits of earlier firings, and kept values.
 ====================================================================================================================
-Date           : 2027-01-02 (Batch 74 row 641, corrections item 841)
+Date           : 2027-01-02 (Batch 75 row 641, corrections item 841)
 Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
 Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
                  (md5 8218227088515ae8565b136be6377e73).
