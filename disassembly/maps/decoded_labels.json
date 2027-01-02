@@ -136327,6 +136327,1156 @@
    "item": 852,
    "cluster": "old_calibration_labels",
    "decoded_name": "cal_Requested_Torque_Limit_B_Per_Gear_Engine_Speed"
+  },
+  {
+   "address": "0x00207C",
+   "kind": "function",
+   "name": "irq0_entry",
+   "comment": "code: Entry of interrupt line 0: saves the processor state, then jumps to 0x00E8D8, which reports it as not used. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "irq0_entry"
+  },
+  {
+   "address": "0x002094",
+   "kind": "function",
+   "name": "irq1_entry",
+   "comment": "code: Entry of interrupt line 1: saves the processor state, then jumps to 0x00E8E4, which reports it as not used. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "irq1_entry"
+  },
+  {
+   "address": "0x0020AC",
+   "kind": "function",
+   "name": "irq2_entry",
+   "comment": "code: Entry of interrupt line 2: saves the processor state, then jumps to 0x00E8F0, which reports it as not used. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "irq2_entry"
+  },
+  {
+   "address": "0x0020C4",
+   "kind": "function",
+   "name": "irq3_entry",
+   "comment": "code: Entry of interrupt line 3: saves the processor state, then jumps to 0x00E8FC, which reports it as not used. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "irq3_entry"
+  },
+  {
+   "address": "0x003F80",
+   "kind": "rom",
+   "name": "os_task_table",
+   "comment": "number: 13 tasks x 16 bytes: state and priority, stack size, control block in RAM, entry routine. Entry of task 9 (8 ms) is 0x00E448. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "os_task_table"
+  },
+  {
+   "address": "0x00FA40",
+   "kind": "function",
+   "name": "set_vector_base_and_start_os",
+   "comment": "code: Sets VBR from r2 and FPSCR = 0x00040001 (round toward zero), runs 0x0040CA, then the OS start. Only caller is app_entry. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "set_vector_base_and_start_os"
+  },
+  {
+   "address": "0x011848",
+   "kind": "function",
+   "name": "store_u16_twice_to_one_address",
+   "comment": "code: Writes one u16 to the same address twice, with interrupts held off. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "store_u16_twice_to_one_address"
+  },
+  {
+   "address": "0x011CA8",
+   "kind": "rom",
+   "name": "slow_list_events",
+   "comment": "number: Message numbers 6 to 12 for the lists of 16, 32, 64, 128, 256, 512 and 1024 ms, then 13 to 19 as the matching list marks for [5BBC]; read by slow_list_picker 0x010D58. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "slow_list_events"
+  },
+  {
+   "address": "0x045DD8",
+   "kind": "rom",
+   "name": "fbkc_half",
+   "comment": "number: 0.5: a number in the knock code, loaded at 0x045C9A and 0x045CE2. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "fbkc_half"
+  },
+  {
+   "address": "0x04BBE4",
+   "kind": "rom",
+   "name": "lit_addr_of_passes_since_power_on_8366",
+   "comment": "number: Address of the fuel pump cells 0xFFFF8366 in the code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_passes_since_power_on_8366"
+  },
+  {
+   "address": "0x04E0B8",
+   "kind": "function",
+   "name": "routine_04E0B8_not_described",
+   "comment": "code: Small dispatcher in code left undescribed on purpose. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "routine_04E0B8_not_described"
+  },
+  {
+   "address": "0x05D3F8",
+   "kind": "function",
+   "name": "return_zero_05D3F8",
+   "comment": "code: Returns 0. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "return_zero_05D3F8"
+  },
+  {
+   "address": "0x09A834",
+   "kind": "rom",
+   "name": "trouble_code_records",
+   "comment": "number: 195 records x 20 bytes, number 0 to 194, in the order of the switches at 0x09A770 (the old comment said 93). (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "trouble_code_records"
+  },
+  {
+   "address": "0x0AD090",
+   "kind": "rom",
+   "name": "record_ol_enrichment_ramp_step",
+   "comment": "number: Record of \"Primary Open Loop Enrichment Ramp Step (RPM)\": scale 0x0CE580, numbers 0x0CE5A4. Not learned fuel. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "record_ol_enrichment_ramp_step"
+  },
+  {
+   "address": "0x0AD620",
+   "kind": "rom",
+   "name": "record_afc_model_dead_time",
+   "comment": "number: Record of \"AFC Model Dead Time (MAF x RPM)\", numbers 0x0CFA38. Not a cam table. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "record_afc_model_dead_time"
+  },
+  {
+   "address": "0x0AD848",
+   "kind": "rom",
+   "name": "record_afc_model_time_constant",
+   "comment": "number: Record of \"AFC Model Time Constant (MAF x RPM)\", numbers 0x0D121C. Not a cam table. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "record_afc_model_time_constant"
+  },
+  {
+   "address": "0x0AD928",
+   "kind": "rom",
+   "name": "record_cl_offset_load_rpm_zero",
+   "comment": "number: Load [63F8] x engine speed [6624] into [7844] in the closed loop code; numbers 0x0D1A68, 0.0 in every cell. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "record_cl_offset_load_rpm_zero"
+  },
+  {
+   "address": "0x0BF600",
+   "kind": "rom",
+   "name": "padding_0BF600",
+   "comment": "number: Empty bytes before 0x0BF604. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "padding_0BF600"
+  },
+  {
+   "address": "0x0FFC50",
+   "kind": "rom",
+   "name": "vector_table_running",
+   "comment": "number: Exception and interrupt addresses used once the program runs (VBR). (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "vector_table_running"
+  },
+  {
+   "address": "0x00F00F00",
+   "kind": "rom",
+   "name": "not_an_address_F00F00",
+   "comment": "number: Does not exist. The long at 0x003090 is two separate words, 0x00F0 and 0x0F00, used as masks at 0x003076 and 0x003080. No injector chip there. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "not_an_address_F00F00"
+  },
+  {
+   "address": "0x00E5EC",
+   "kind": "rom",
+   "name": "lit_addr_of_task_pass_gate",
+   "comment": "number: Address of routine 0x010A46 (task_pass_gate), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_task_pass_gate"
+  },
+  {
+   "address": "0x00E5F0",
+   "kind": "rom",
+   "name": "lit_addr_of_reprogram_request_stop",
+   "comment": "number: Address of routine 0x00FC04 (reprogram_request_stop), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_reprogram_request_stop"
+  },
+  {
+   "address": "0x00E5F4",
+   "kind": "rom",
+   "name": "lit_addr_of_pedal_adc_spike_filter",
+   "comment": "number: Address of routine 0x005840 (pedal_adc_spike_filter), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_pedal_adc_spike_filter"
+  },
+  {
+   "address": "0x00E5F8",
+   "kind": "rom",
+   "name": "lit_addr_of_throttle_position_range_check",
+   "comment": "number: Address of routine 0x00D658 (throttle_position_range_check), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_throttle_position_range_check"
+  },
+  {
+   "address": "0x00E5FC",
+   "kind": "rom",
+   "name": "lit_addr_of_drv_chip_poll",
+   "comment": "number: Address of routine 0x00CBAC (drv_chip_poll), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_drv_chip_poll"
+  },
+  {
+   "address": "0x00E600",
+   "kind": "rom",
+   "name": "lit_addr_of_task_8ms_list",
+   "comment": "number: Address of routine 0x04907C (task_8ms_list), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_task_8ms_list"
+  },
+  {
+   "address": "0x00E604",
+   "kind": "rom",
+   "name": "lit_addr_of_injector_refill_every_16",
+   "comment": "number: Address of routine 0x009A58 (injector_refill_every_16), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_injector_refill_every_16"
+  },
+  {
+   "address": "0x00E608",
+   "kind": "rom",
+   "name": "lit_addr_of_rev_output_run",
+   "comment": "number: Address of routine 0x00D268 (rev_output_run), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_rev_output_run"
+  },
+  {
+   "address": "0x00E60C",
+   "kind": "rom",
+   "name": "lit_addr_of_empty_fn_00CBEE",
+   "comment": "number: Address of routine 0x00CBEE (empty_fn_00CBEE), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_empty_fn_00CBEE"
+  },
+  {
+   "address": "0x00E610",
+   "kind": "rom",
+   "name": "lit_addr_of_os_task_end",
+   "comment": "number: Address of routine 0x0035A4 (os_task_end), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_os_task_end"
+  },
+  {
+   "address": "0x00E614",
+   "kind": "rom",
+   "name": "lit_addr_of_mailbox_read_alternate",
+   "comment": "number: Address of routine 0x00FE22 (mailbox_read_alternate), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_mailbox_read_alternate"
+  },
+  {
+   "address": "0x00E618",
+   "kind": "rom",
+   "name": "lit_addr_of_knock_window_step",
+   "comment": "number: Address of routine 0x00A878 (knock_window_step), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_knock_window_step"
+  },
+  {
+   "address": "0x00E61C",
+   "kind": "rom",
+   "name": "lit_addr_of_cam_angle_measure",
+   "comment": "number: Address of routine 0x00D940 (cam_angle_measure), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_cam_angle_measure"
+  },
+  {
+   "address": "0x00E620",
+   "kind": "rom",
+   "name": "lit_addr_of_injector_step_all",
+   "comment": "number: Address of routine 0x009A14 (injector_step_all), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_injector_step_all"
+  },
+  {
+   "address": "0x00E624",
+   "kind": "rom",
+   "name": "lit_addr_of_coil_step_all",
+   "comment": "number: Address of routine 0x008528 (coil_step_all), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_coil_step_all"
+  },
+  {
+   "address": "0x00E628",
+   "kind": "rom",
+   "name": "lit_addr_of_task_crank_30deg_list",
+   "comment": "number: Address of routine 0x04A94C (task_crank_30deg_list), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_task_crank_30deg_list"
+  },
+  {
+   "address": "0x00E62C",
+   "kind": "rom",
+   "name": "lit_addr_of_task_crank_180deg_list",
+   "comment": "number: Address of routine 0x04AA58 (task_crank_180deg_list), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_task_crank_180deg_list"
+  },
+  {
+   "address": "0x00E630",
+   "kind": "rom",
+   "name": "lit_addr_of_injector_restart_angle_all",
+   "comment": "number: Address of routine 0x009A34 (injector_restart_angle_all), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_injector_restart_angle_all"
+  },
+  {
+   "address": "0x00E634",
+   "kind": "rom",
+   "name": "lit_addr_of_coil_dwell_task_jump",
+   "comment": "number: Address of routine 0x0085AC (coil_dwell_task_jump), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_coil_dwell_task_jump"
+  },
+  {
+   "address": "0x00E638",
+   "kind": "rom",
+   "name": "lit_addr_of_rev_output_period",
+   "comment": "number: Address of routine 0x00D3DC (rev_output_period), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_rev_output_period"
+  },
+  {
+   "address": "0x00E63C",
+   "kind": "rom",
+   "name": "lit_addr_of_slow_list_picker",
+   "comment": "number: Address of routine 0x010D58 (slow_list_picker), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_slow_list_picker"
+  },
+  {
+   "address": "0x00E640",
+   "kind": "rom",
+   "name": "lit_addr_of_kept_memory_check_all",
+   "comment": "number: Address of routine 0x04793C (kept_memory_check_all), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_kept_memory_check_all"
+  },
+  {
+   "address": "0x00E644",
+   "kind": "rom",
+   "name": "lit_addr_of_kept_block_reinit",
+   "comment": "number: Address of routine 0x048732 (kept_block_reinit), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_kept_block_reinit"
+  },
+  {
+   "address": "0x00E648",
+   "kind": "rom",
+   "name": "lit_addr_of_trap_log_clear",
+   "comment": "number: Address of routine 0x01076A (trap_log_clear), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_trap_log_clear"
+  },
+  {
+   "address": "0x00E64C",
+   "kind": "rom",
+   "name": "lit_addr_of_front_o2_zero_default",
+   "comment": "number: Address of routine 0x004BCA (front_o2_zero_default), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_front_o2_zero_default"
+  },
+  {
+   "address": "0x00E650",
+   "kind": "rom",
+   "name": "lit_addr_of_warm_cold_start_decision",
+   "comment": "number: Address of routine 0x010124 (warm_cold_start_decision), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_warm_cold_start_decision"
+  },
+  {
+   "address": "0x00E654",
+   "kind": "rom",
+   "name": "lit_addr_of_knock_cal_copy_jump",
+   "comment": "number: Address of routine 0x047B66 (knock_cal_copy_jump), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_knock_cal_copy_jump"
+  },
+  {
+   "address": "0x00E658",
+   "kind": "rom",
+   "name": "lit_addr_of_task_8ms_list_second",
+   "comment": "number: Address of routine 0x049A7A (task_8ms_list_second), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_task_8ms_list_second"
+  },
+  {
+   "address": "0x00E65C",
+   "kind": "rom",
+   "name": "lit_addr_of_jump_00C374",
+   "comment": "number: Address of routine 0x00C36C (jump_00C374), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_jump_00C374"
+  },
+  {
+   "address": "0x00E660",
+   "kind": "rom",
+   "name": "lit_addr_of_knock_line_voltage_state",
+   "comment": "number: Address of routine 0x00A844 (knock_line_voltage_state), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_knock_line_voltage_state"
+  },
+  {
+   "address": "0x00E664",
+   "kind": "rom",
+   "name": "lit_addr_of_task_16ms_list",
+   "comment": "number: Address of routine 0x049BA4 (task_16ms_list), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_task_16ms_list"
+  },
+  {
+   "address": "0x00E668",
+   "kind": "rom",
+   "name": "lit_addr_of_jump_00C3DA",
+   "comment": "number: Address of routine 0x00C370 (jump_00C3DA), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_jump_00C3DA"
+  },
+  {
+   "address": "0x00E66C",
+   "kind": "rom",
+   "name": "lit_addr_of_adc28_lag_unused",
+   "comment": "number: Address of routine 0x005798 (adc28_lag_unused), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_adc28_lag_unused"
+  },
+  {
+   "address": "0x00E670",
+   "kind": "rom",
+   "name": "lit_addr_of_task_32ms_list",
+   "comment": "number: Address of routine 0x049CF0 (task_32ms_list), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_task_32ms_list"
+  },
+  {
+   "address": "0x00E674",
+   "kind": "rom",
+   "name": "lit_addr_of_tumble_volts_filter",
+   "comment": "number: Address of routine 0x00D4FC (tumble_volts_filter), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_tumble_volts_filter"
+  },
+  {
+   "address": "0x00E678",
+   "kind": "rom",
+   "name": "lit_addr_of_adc7_lag_unused",
+   "comment": "number: Address of routine 0x00812C (adc7_lag_unused), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_adc7_lag_unused"
+  },
+  {
+   "address": "0x00E67C",
+   "kind": "rom",
+   "name": "lit_addr_of_tank_pressure_filter",
+   "comment": "number: Address of routine 0x00ACFC (tank_pressure_filter), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_tank_pressure_filter"
+  },
+  {
+   "address": "0x00E680",
+   "kind": "rom",
+   "name": "lit_addr_of_task_64ms_list",
+   "comment": "number: Address of routine 0x04A03E (task_64ms_list), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_task_64ms_list"
+  },
+  {
+   "address": "0x00E684",
+   "kind": "rom",
+   "name": "lit_addr_of_coolant_temp_from_adc_4144",
+   "comment": "number: Address of routine 0x00658C (coolant_temp_from_adc_4144), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_coolant_temp_from_adc_4144"
+  },
+  {
+   "address": "0x00E688",
+   "kind": "rom",
+   "name": "lit_addr_of_intake_air_adc",
+   "comment": "number: Address of routine 0x005980 (intake_air_adc), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_intake_air_adc"
+  },
+  {
+   "address": "0x00E68C",
+   "kind": "rom",
+   "name": "lit_addr_of_fuel_temp_adc",
+   "comment": "number: Address of routine 0x0081C8 (fuel_temp_adc), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_fuel_temp_adc"
+  },
+  {
+   "address": "0x00E690",
+   "kind": "rom",
+   "name": "lit_addr_of_task_128ms_list",
+   "comment": "number: Address of routine 0x04A420 (task_128ms_list), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_task_128ms_list"
+  },
+  {
+   "address": "0x00E694",
+   "kind": "rom",
+   "name": "lit_addr_of_task_256ms_list",
+   "comment": "number: Address of routine 0x04A674 (task_256ms_list), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_task_256ms_list"
+  },
+  {
+   "address": "0x00E698",
+   "kind": "rom",
+   "name": "lit_addr_of_task_512ms_list",
+   "comment": "number: Address of routine 0x04A6C6 (task_512ms_list), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_task_512ms_list"
+  },
+  {
+   "address": "0x00E69C",
+   "kind": "rom",
+   "name": "lit_addr_of_task_1024ms_list",
+   "comment": "number: Address of routine 0x04A6FA (task_1024ms_list), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_task_1024ms_list"
+  },
+  {
+   "address": "0x00E6A0",
+   "kind": "rom",
+   "name": "lit_addr_of_cam_angle_clear",
+   "comment": "number: Address of routine 0x00D8D0 (cam_angle_clear), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_cam_angle_clear"
+  },
+  {
+   "address": "0x00E6A4",
+   "kind": "rom",
+   "name": "lit_addr_of_gate_8EDC_load_only",
+   "comment": "number: Address of routine 0x04AE7C (gate_8EDC_load_only), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_gate_8EDC_load_only"
+  },
+  {
+   "address": "0x00E6A8",
+   "kind": "rom",
+   "name": "lit_addr_of_injector_cancel_waiting_all",
+   "comment": "number: Address of routine 0x0099E4 (injector_cancel_waiting_all), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_injector_cancel_waiting_all"
+  },
+  {
+   "address": "0x00E6AC",
+   "kind": "rom",
+   "name": "lit_addr_of_rev_output_period_clear",
+   "comment": "number: Address of routine 0x00D1F4 (rev_output_period_clear), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_rev_output_period_clear"
+  },
+  {
+   "address": "0x00E6B0",
+   "kind": "rom",
+   "name": "lit_addr_of_coil_requests_clear",
+   "comment": "number: Address of routine 0x0084D8 (coil_requests_clear), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_coil_requests_clear"
+  },
+  {
+   "address": "0x00E6B4",
+   "kind": "rom",
+   "name": "lit_addr_of_knock_window_stop",
+   "comment": "number: Address of routine 0x00A694 (knock_window_stop), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_knock_window_stop"
+  },
+  {
+   "address": "0x00E6B8",
+   "kind": "rom",
+   "name": "lit_addr_of_crank_window_stop",
+   "comment": "number: Address of routine 0x00BB32 (crank_window_stop), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_crank_window_stop"
+  },
+  {
+   "address": "0x00E6BC",
+   "kind": "rom",
+   "name": "lit_addr_of_crank_pulse_check_stop",
+   "comment": "number: Address of routine 0x007D12 (crank_pulse_check_stop), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_crank_pulse_check_stop"
+  },
+  {
+   "address": "0x00E6C0",
+   "kind": "rom",
+   "name": "lit_addr_of_crank_state_change_list",
+   "comment": "number: Address of routine 0x04AE82 (crank_state_change_list), loaded by the task code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "lit_addr_of_crank_state_change_list"
+  },
+  {
+   "address": "0x021CAC",
+   "kind": "rom",
+   "name": "FrontO2_RichLimit",
+   "comment": "number: \"Front Oxygen Sensor Rich Limit\". a number in the code. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "FrontO2_RichLimit"
+  },
+  {
+   "address": "0x0C3708",
+   "kind": "rom",
+   "name": "FrontO2_Comp_AtmPressure",
+   "comment": "number: \"Front Oxygen Sensor Compensation (Atm. Pressure)\". [6898] outside pressure. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "FrontO2_Comp_AtmPressure"
+  },
+  {
+   "address": "0x0CBC5A",
+   "kind": "rom",
+   "name": "CL_Delay_EngLoadCounterThresh",
+   "comment": "number: \"CL Delay Engine Load Counter Threshold\". [79EE] passes; no effect today. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "CL_Delay_EngLoadCounterThresh"
+  },
+  {
+   "address": "0x0CBC5C",
+   "kind": "rom",
+   "name": "CL_to_OL_Delay_SIDRIVE",
+   "comment": "number: \"CL to OL Delay/Switch SI-DRIVE Intelligent\". sets [79C4]; no effect today. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "CL_to_OL_Delay_SIDRIVE"
+  },
+  {
+   "address": "0x0CBC62",
+   "kind": "rom",
+   "name": "CL_to_OL_Delay",
+   "comment": "number: \"CL to OL Delay_\". sets [79C4]; 0 in the tune: open loop at once. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "CL_to_OL_Delay"
+  },
+  {
+   "address": "0x0CBF9C",
+   "kind": "rom",
+   "name": "CL_FuelTarget_ECT_Disable",
+   "comment": "number: \"CL Fueling Target Compensation (ECT) Disable\". [6354] coolant. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "CL_FuelTarget_ECT_Disable"
+  },
+  {
+   "address": "0x0CC074",
+   "kind": "rom",
+   "name": "AFL_AirflowRanges",
+   "comment": "number: \"A/F Learning #1 Airflow Ranges\". [63C4] airflow. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "AFL_AirflowRanges"
+  },
+  {
+   "address": "0x0CC170",
+   "kind": "rom",
+   "name": "OL_Enrichment_MinThreshold",
+   "comment": "number: \"Minimum Active Primary Open Loop Enrichment\". enrichment wanted; less enrichment than this counts as none. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "OL_Enrichment_MinThreshold"
+  },
+  {
+   "address": "0x0CC17C",
+   "kind": "rom",
+   "name": "CL_Delay_Min_ECT",
+   "comment": "number: \"CL Delay Minimum (ECT)\". [6350] coolant; no effect today. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "CL_Delay_Min_ECT"
+  },
+  {
+   "address": "0x0CC180",
+   "kind": "rom",
+   "name": "CL_Delay_MaxRPM_PerGear",
+   "comment": "number: \"CL Delay Maximum Engine Speed (Per Gear)\". [6624] engine speed; no effect today. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "CL_Delay_MaxRPM_PerGear"
+  },
+  {
+   "address": "0x0CC1A8",
+   "kind": "rom",
+   "name": "CL_Delay_MaxRPM_Neutral",
+   "comment": "number: \"CL Delay Maximum Engine Speed (Neutral)\". [6624] engine speed; no effect today. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "CL_Delay_MaxRPM_Neutral"
+  },
+  {
+   "address": "0x0CC1D8",
+   "kind": "rom",
+   "name": "CL_Delay_Max_Throttle",
+   "comment": "number: \"CL Delay Maximum (Throttle)\". [62DC] throttle plate; no effect today. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "CL_Delay_Max_Throttle"
+  },
+  {
+   "address": "0x0CC1F4",
+   "kind": "rom",
+   "name": "CL_Delay_Max_VehSpeed",
+   "comment": "number: \"CL Delay Maximum (Vehicle Speed)\". [65FC] speed; no effect today. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "CL_Delay_Max_VehSpeed"
+  },
+  {
+   "address": "0x0CC204",
+   "kind": "rom",
+   "name": "CL_Delay_Max_EngLoad",
+   "comment": "number: \"CL Delay Maximum (Engine Load)\". [63F8] load; no effect today. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "CL_Delay_Max_EngLoad"
+  },
+  {
+   "address": "0x0CC498",
+   "kind": "rom",
+   "name": "Overrun_RPMDelta_Activation",
+   "comment": "number: \"Overrun Enrich RPM Delta Activation\". [6634] rpm change. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "Overrun_RPMDelta_Activation"
+  },
+  {
+   "address": "0x0CC49C",
+   "kind": "rom",
+   "name": "Overrun_InitialEnrichment",
+   "comment": "number: \"Overrun initial injector enrichment (pulsewidth)\". sets [7C28]. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "Overrun_InitialEnrichment"
+  },
+  {
+   "address": "0x0CC4EC",
+   "kind": "rom",
+   "name": "Overrun_FuelCut_RPMThreshold",
+   "comment": "number: \"Overrun Fueling Cut Counter RPM Threshold\". [6624] engine speed. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "Overrun_FuelCut_RPMThreshold"
+  },
+  {
+   "address": "0x0CC624",
+   "kind": "rom",
+   "name": "axis_coolant_of_primary_open_loop_fueling_comp_ect_and_36_more",
+   "comment": "number: Scale for coolant of \"Primary Open Loop Fueling Compensation (ECT)\"; CL Fueling Target Compensation Imm. Cruise (ECT); CL Fueling Target Compensation Imm. Non-Cruise (ECT); Cranking Fuel Injector Pulse Width A (ECT); Cranking Fuel Injector Pulse Width B (ECT); Cranking Fuel Injector Pulse Width C (ECT); Cranking Fuel Injector Pulse Width D (ECT); Cranking Fuel Injector Pulse Width E (ECT); Cranking Fuel Injector Pulse Width F (ECT); Tip-in Enrichment Compensation A (ECT); Tip-in Enrichment Compensation B (ECT); Tip-in Enrichment Compensation C (ECT); Tip-in Enrichment Disable Applied Counter Threshold A (ECT); Tip-in Enrichment Disable Applied Counter Threshold B (ECT); Tip-in Enrichment Disable Throttle Cumulative Threshold A (ECT); Tip-in Enrichment Disable Throttle Cumulative Threshold B (ECT); Min Primary Base Enrichment 1 Cruise; Min Primary Base Enrichment 1 Non-Cruise; Min Primary Base Enrichment 1 (Non-Primary OL)_; Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_1A; Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_1B; Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_2A; Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_2B; Table_Post_Start_Enrich_Low_Speed_Decay_Initial_1A; Table_Post_Start_Enrich_Low_Speed_Decay_Initial_1B; Table_Post_Start_Enrich_Low_Speed_Decay_Initial_2A; Table_Post_Start_Enrich_Low_Speed_Decay_Initial_2B; Table_Post_Start_Enrich_High_Speed_Decay_Step_Value_1; Table_Post_Start_Enrich_High_Speed_Decay_Step_Value_2; Table_Post_Start_Enrich_Low_Speed_Decay_Delay_1; Table_Post_Start_Enrich_Low_Speed_Decay_Delay_Multiplier; Tau Input A Falling Load Activation; Tau Input A Falling Load Activation A; Tau Input A Falling Load Activation B; Tau Input A Falling Load Activation C; Tau Input A Rising Load Activation; Overrun Fueling RPM Resume Threshold. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "axis_coolant_of_primary_open_loop_fueling_comp_ect_and_36_more"
+  },
+  {
+   "address": "0x0CC664",
+   "kind": "rom",
+   "name": "axis_coolant_of_tip_in_enrichment_comp_d_ect_and_1_more",
+   "comment": "number: Scale for coolant of \"Tip-in Enrichment Compensation D (ECT)\"; Table_Post_Start_Enrich_Low_Speed_Decay_Delay_2. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "axis_coolant_of_tip_in_enrichment_comp_d_ect_and_1_more"
+  },
+  {
+   "address": "0x0CCDCC",
+   "kind": "rom",
+   "name": "numbers_0CCDCC_not_a_scale",
+   "comment": "number: The definition lists this as the load scale of \"Tau Input A Rising Load Activation\". No record points here and that table is read by coolant, so the pairing is wrong. What reads these numbers was not found. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "numbers_0CCDCC_not_a_scale"
+  },
+  {
+   "address": "0x0CD6E6",
+   "kind": "rom",
+   "name": "tau_load_rise_coolant_three_rows",
+   "comment": "number: Three coolant tables, not a load scale. Row 1 never used, row 2 tumble valves open, row 3 shut. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "tau_load_rise_coolant_three_rows"
+  },
+  {
+   "address": "0x0CD746",
+   "kind": "rom",
+   "name": "tau_load_fall_coolant_open_first",
+   "comment": "number: Coolant factor of the fuel taken back when load falls; not a switch-on limit. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "tau_load_fall_coolant_open_first"
+  },
+  {
+   "address": "0x0CE580",
+   "kind": "rom",
+   "name": "axis_engine_speed_of_primary_open_loop_enrichment_ramp_step_rpm",
+   "comment": "number: Scale for engine speed of \"Primary Open Loop Enrichment Ramp Step (RPM)\". (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "axis_engine_speed_of_primary_open_loop_enrichment_ramp_step_rpm"
+  },
+  {
+   "address": "0x0CE5A4",
+   "kind": "rom",
+   "name": "cal_ol_enrichment_ramp_step",
+   "comment": "number: Step at which open loop enrichment comes in, by engine speed. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "cal_ol_enrichment_ramp_step"
+  },
+  {
+   "address": "0x0CEED0",
+   "kind": "rom",
+   "name": "Overrun_FuelResume_RPMThreshold",
+   "comment": "number: \"Overrun Fueling RPM Resume Threshold\". [6350] coolant. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "Overrun_FuelResume_RPMThreshold"
+  },
+  {
+   "address": "0x0CFA38",
+   "kind": "rom",
+   "name": "cal_afc_model_dead_time",
+   "comment": "number: Dead time of the closed loop fuel model, airflow x engine speed. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "cal_afc_model_dead_time"
+  },
+  {
+   "address": "0x0D05C4",
+   "kind": "rom",
+   "name": "cal_open_loop_fueling_failsafe_never_read",
+   "comment": "number: Never looked up. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "cal_open_loop_fueling_failsafe_never_read"
+  },
+  {
+   "address": "0x0D104C",
+   "kind": "rom",
+   "name": "axis_battery_of_injector_latency",
+   "comment": "number: Scale for battery of \"Injector Latency_\". (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "axis_battery_of_injector_latency"
+  },
+  {
+   "address": "0x0D1060",
+   "kind": "rom",
+   "name": "axis_manifold_pressure_of_injector_latency",
+   "comment": "number: Scale for manifold pressure of \"Injector Latency_\". (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "axis_manifold_pressure_of_injector_latency"
+  },
+  {
+   "address": "0x0D121C",
+   "kind": "rom",
+   "name": "cal_afc_model_time_constant",
+   "comment": "number: Time constant of the closed loop fuel model, airflow x engine speed. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "cal_afc_model_time_constant"
+  },
+  {
+   "address": "0x0D14D0",
+   "kind": "rom",
+   "name": "CL_FuelTarget_CompA_Load",
+   "comment": "number: \"CL Fueling Target Compensation A (Load)\". [63F8] load x [6624] engine speed. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "CL_FuelTarget_CompA_Load"
+  },
+  {
+   "address": "0x0D3988",
+   "kind": "rom",
+   "name": "axis_engine_speed_of_dead_timing_count",
+   "comment": "number: Scale of 0x0D39A8: engine speed, not pulse width. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "axis_engine_speed_of_dead_timing_count"
+  },
+  {
+   "address": "0x0D39A8",
+   "kind": "rom",
+   "name": "dead_timing_count_by_rpm",
+   "comment": "number: Engine speed table of a timing pulse that never runs; not an injector table (item 36). (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "dead_timing_count_by_rpm"
+  },
+  {
+   "address": "0x0D8D74",
+   "kind": "rom",
+   "name": "axis_front_o2_current_of_front_oxygen_sensor_scaling",
+   "comment": "number: Scale for front o2 current of \"Front Oxygen Sensor Scaling\". (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "axis_front_o2_current_of_front_oxygen_sensor_scaling"
+  },
+  {
+   "address": "0x0D8DA8",
+   "kind": "rom",
+   "name": "FrontO2_Scaling_Data",
+   "comment": "number: \"Front Oxygen Sensor Scaling\". [40E0] front sensor current. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "FrontO2_Scaling_Data"
+  },
+  {
+   "address": "0x0DA8E4",
+   "kind": "rom",
+   "name": "axis_load_of_intake_cam_advance_angle_cruise_avcs",
+   "comment": "number: Scale for load of \"Intake Cam Advance Angle Cruise (AVCS)\". (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "axis_load_of_intake_cam_advance_angle_cruise_avcs"
+  },
+  {
+   "address": "0x0DA92C",
+   "kind": "rom",
+   "name": "axis_engine_speed_of_intake_cam_advance_angle_cruise_avcs",
+   "comment": "number: Scale for engine speed of \"Intake Cam Advance Angle Cruise (AVCS)\". (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "axis_engine_speed_of_intake_cam_advance_angle_cruise_avcs"
+  },
+  {
+   "address": "0x0DA96C",
+   "kind": "rom",
+   "name": "data_intake_cam_cruise",
+   "comment": "number: \"Intake Cam Advance Angle Cruise (AVCS)\". [63F8] load x [6624] engine speed. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "data_intake_cam_cruise"
+  },
+  {
+   "address": "0x0DABAC",
+   "kind": "rom",
+   "name": "axis_load_of_intake_cam_advance_angle_non_cruise_avcs",
+   "comment": "number: Scale for load of \"Intake Cam Advance Angle Non-Cruise (AVCS)\". (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "axis_load_of_intake_cam_advance_angle_non_cruise_avcs"
+  },
+  {
+   "address": "0x0DABF4",
+   "kind": "rom",
+   "name": "axis_engine_speed_of_intake_cam_advance_angle_non_cruise_avcs",
+   "comment": "number: Scale for engine speed of \"Intake Cam Advance Angle Non-Cruise (AVCS)\". (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "axis_engine_speed_of_intake_cam_advance_angle_non_cruise_avcs"
+  },
+  {
+   "address": "0x0DAC34",
+   "kind": "rom",
+   "name": "data_intake_cam_noncruise",
+   "comment": "number: \"Intake Cam Advance Angle Non-Cruise (AVCS)\". [63F8] load x [6624] engine speed. (item 854)",
+   "trace": "disassembly/analysis/old_code_labels_trace.txt",
+   "item": 854,
+   "cluster": "old_code_labels",
+   "decoded_name": "data_intake_cam_noncruise"
   }
  ]
 }

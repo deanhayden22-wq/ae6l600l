@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 02:39",
+ "generated": "2027-01-02 02:43",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 653
+  "disassembly_corpus_files": 654
  },
  "taxonomy": [
   {
@@ -2269,7 +2269,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/axis_units_trace.txt, disassembly/analysis/helpers_wrap_trace.txt ..."
+     "detail": "10 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/axis_units_trace.txt, disassembly/analysis/helpers_wrap_trace.txt ..."
     }
    ],
    "notes": [
@@ -4492,7 +4492,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/cl_ol_ramp_analysis.txt, disassembly/analysis/ol_enrichment_trace.txt, disassembly/maps/descriptor_map.txt"
+     "detail": "4 file(s): disassembly/analysis/cl_ol_ramp_analysis.txt, disassembly/analysis/ol_enrichment_trace.txt, disassembly/analysis/old_code_labels_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -12267,7 +12267,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/cl_ol_ramp_analysis.txt, disassembly/analysis/into_open_loop_trace.txt, disassembly/analysis/ol_enrichment_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/cl_ol_ramp_analysis.txt, disassembly/analysis/into_open_loop_trace.txt, disassembly/analysis/ol_enrichment_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -12555,7 +12555,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/avcs_analysis.txt, disassembly/analysis/avcs_raw.txt ..."
+     "detail": "8 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/avcs_analysis.txt, disassembly/analysis/avcs_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -13015,7 +13015,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/avcs_analysis.txt, disassembly/analysis/avcs_raw.txt ..."
+     "detail": "8 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/avcs_analysis.txt, disassembly/analysis/avcs_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -20010,7 +20010,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "28 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/boost_control_trace.txt ..."
+     "detail": "29 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/boost_control_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BYTES",
@@ -32214,7 +32214,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/fuel_pump_analysis.txt, disassembly/analysis/fuel_pump_control_trace.txt, disassembly/analysis/fuel_pump_raw.txt ..."
+     "detail": "8 file(s): disassembly/analysis/fuel_pump_analysis.txt, disassembly/analysis/fuel_pump_control_trace.txt, disassembly/analysis/fuel_pump_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -45392,7 +45392,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/avcs_raw.txt, disassembly/analysis/unnamed_tables_rpm_load.txt, disassembly/maps/descriptor_map.txt ..."
+     "detail": "5 file(s): disassembly/analysis/avcs_raw.txt, disassembly/analysis/old_code_labels_trace.txt, disassembly/analysis/unnamed_tables_rpm_load.txt ..."
     }
    ],
    "notes": [

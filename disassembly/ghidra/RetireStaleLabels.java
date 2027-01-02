@@ -247,6 +247,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00000DE4L, "vec204_atu_event_setup");
         n += drop(0x00000EE4L, "isr_intevt_resolver");
         n += drop(0x00000F4CL, "isr_ack_wrapper_F4C");
+        n += drop(0x0000207CL, "ISR_IRQ0");
+        n += drop(0x00002094L, "ISR_IRQ1");
+        n += drop(0x000020ACL, "ISR_IRQ2");
+        n += drop(0x000020C4L, "ISR_IRQ3");
         n += drop(0x000020DCL, "ISR_IRQ4");
         n += drop(0x000020F4L, "ISR_IRQ5");
         n += drop(0x0000210CL, "ISR_IRQ6");
@@ -267,6 +271,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00003788L, "set_12B4_0");
         n += drop(0x00003B2AL, "unrolled_long_copy_entry");
         n += drop(0x00003CB4L, "asr_variable");
+        n += drop(0x00003F80L, "rtos_task_table");
         n += drop(0x000040D4L, "adc_bulk_read_wrapper");
         n += drop(0x000040DEL, "adc_bulk_read");
         n += drop(0x000040E0L, "ADC_BulkRead");
@@ -369,6 +374,60 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0000E508L, "jmp_to_048732");
         n += drop(0x0000E54EL, "subtask_wrap_fuel_tableB");
         n += drop(0x0000E576L, "event9_handler");
+        n += drop(0x0000E5ECL, "stubpool_base");
+        n += drop(0x0000E5F0L, "stubpool_slot_1");
+        n += drop(0x0000E5F4L, "stubpool_slot_2");
+        n += drop(0x0000E5F8L, "stubpool_slot_3");
+        n += drop(0x0000E5FCL, "stubpool_slot_4");
+        n += drop(0x0000E600L, "stubpool_slot_5");
+        n += drop(0x0000E604L, "stubpool_slot_6");
+        n += drop(0x0000E608L, "stubpool_slot_7");
+        n += drop(0x0000E60CL, "stubpool_slot_8");
+        n += drop(0x0000E610L, "stubpool_slot_9");
+        n += drop(0x0000E614L, "stubpool_slot_10");
+        n += drop(0x0000E618L, "stubpool_slot_11");
+        n += drop(0x0000E61CL, "stubpool_slot_12");
+        n += drop(0x0000E620L, "stubpool_slot_13");
+        n += drop(0x0000E624L, "stubpool_slot_14");
+        n += drop(0x0000E628L, "stubpool_slot_15");
+        n += drop(0x0000E62CL, "stubpool_slot_16");
+        n += drop(0x0000E630L, "stubpool_slot_17");
+        n += drop(0x0000E634L, "stubpool_slot_18");
+        n += drop(0x0000E638L, "stubpool_slot_19");
+        n += drop(0x0000E63CL, "stubpool_slot_20");
+        n += drop(0x0000E640L, "stubpool_slot_21");
+        n += drop(0x0000E644L, "stubpool_slot_22");
+        n += drop(0x0000E648L, "stubpool_slot_23");
+        n += drop(0x0000E64CL, "stubpool_slot_24");
+        n += drop(0x0000E650L, "stubpool_slot_25");
+        n += drop(0x0000E654L, "stubpool_slot_26");
+        n += drop(0x0000E658L, "stubpool_slot_27");
+        n += drop(0x0000E65CL, "stubpool_slot_28");
+        n += drop(0x0000E660L, "stubpool_slot_29");
+        n += drop(0x0000E664L, "stubpool_slot_30");
+        n += drop(0x0000E668L, "stubpool_slot_31");
+        n += drop(0x0000E66CL, "stubpool_slot_32");
+        n += drop(0x0000E670L, "stubpool_slot_33");
+        n += drop(0x0000E674L, "stubpool_slot_34");
+        n += drop(0x0000E678L, "stubpool_slot_35");
+        n += drop(0x0000E67CL, "stubpool_slot_36");
+        n += drop(0x0000E680L, "stubpool_slot_37");
+        n += drop(0x0000E684L, "stubpool_slot_38");
+        n += drop(0x0000E688L, "stubpool_slot_39");
+        n += drop(0x0000E68CL, "stubpool_slot_40");
+        n += drop(0x0000E690L, "stubpool_slot_41");
+        n += drop(0x0000E694L, "stubpool_slot_42");
+        n += drop(0x0000E698L, "stubpool_slot_43");
+        n += drop(0x0000E69CL, "stubpool_slot_44");
+        n += drop(0x0000E6A0L, "stubpool_slot_45");
+        n += drop(0x0000E6A4L, "stubpool_slot_46");
+        n += drop(0x0000E6A8L, "stubpool_slot_47");
+        n += drop(0x0000E6ACL, "stubpool_slot_48");
+        n += drop(0x0000E6B0L, "stubpool_slot_49");
+        n += drop(0x0000E6B4L, "stubpool_slot_50");
+        n += drop(0x0000E6B8L, "stubpool_slot_51");
+        n += drop(0x0000E6BCL, "stubpool_slot_52");
+        n += drop(0x0000E6C0L, "stubpool_slot_53");
         n += drop(0x0000E6C4L, "sched_event_clear");
         n += drop(0x0000E6E4L, "sched_event_post");
         n += drop(0x0000E774L, "sched_isr_common_entry");
@@ -378,6 +437,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0000F320L, "ADI0_Handler2");
         n += drop(0x0000F754L, "hw_port_maf_status");
         n += drop(0x0000F97CL, "rtos_secondary_dispatcher");
+        n += drop(0x0000FA40L, "VBR_Setup");
         n += drop(0x0000FACAL, "cl_finalize_injection_sync");
         n += drop(0x0000FBA4L, "watchdog_fault_reset");
         n += drop(0x0000FC04L, "fuel_system_init");
@@ -399,9 +459,11 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00010D58L, "stubpool_target_20");
         n += drop(0x000117E8L, "hw_register_set");
         n += drop(0x000117FCL, "hw_register_get");
+        n += drop(0x00011848L, "atomic_store_u16_twice");
         n += drop(0x00011880L, "io_F738_toggle_bit15");
         n += drop(0x00011A7CL, "intake_channel_table");
         n += drop(0x00011BA4L, "rtos_secondary_subtask_table");
+        n += drop(0x00011CA8L, "rtos_task12_subtask_table");
         n += drop(0x00013D58L, "ssm_fuel_state_evaluator");
         n += drop(0x00014278L, "bit_test_nz");
         n += drop(0x00014E8AL, "msg_warm_5DD7");
@@ -754,6 +816,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00045B44L, "task17_flkc_pre");
         n += drop(0x00045BBCL, "task16_flkc_pre");
         n += drop(0x00045BFEL, "flkc_path_J");
+        n += drop(0x00045DD8L, "PATH_J_HALFSTEP_MULT");
         n += drop(0x00045DF8L, "task28_flkc_recovery");
         n += drop(0x00045E96L, "task19_flkc_post");
         n += drop(0x00045EEAL, "knock_helper_leaf");
@@ -816,8 +879,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0004BA30L, "fuel_pump_mode_select");
         n += drop(0x0004BBA0L, "cal_FuelPump_DutyMax_100pct");
         n += drop(0x0004BBB0L, "cal_FuelPump_DutyLow_33pct");
+        n += drop(0x0004BBE4L, "lit_pool_fuel_pump");
         n += drop(0x0004BBF0L, "cal_FuelPump_MinVoltage");
         n += drop(0x0004BC20L, "task54_idle_control");
+        n += drop(0x0004E0B8L, "gbr_task_dispatcher");
         n += drop(0x000500E8L, "etb_sensor_init");
         n += drop(0x00050720L, "etb_cold_start_throttle");
         n += drop(0x00050A5AL, "etb_safety_interlock");
@@ -894,6 +959,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0005D308L, "const_via_sat8_5D308");
         n += drop(0x0005D354L, "float_to_u16_scaled");
         n += drop(0x0005D37EL, "float_to_u8_scaled_5D37E");
+        n += drop(0x0005D3F8L, "return_0_stub_D3F8");
         n += drop(0x0005D436L, "return_0_stub_D436");
         n += drop(0x0005D50EL, "const_via_sat8_5D50E");
         n += drop(0x0005D54AL, "f2u8_5C98");
@@ -1290,6 +1356,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0009A819L, "cal_P0351_IGNITION_COIL_A_PRIMARY_SECONDARY_CIRCUIT_MALFUNCT");
         n += drop(0x0009A81AL, "cal_P0512_STARTER_REQUEST_CIRCUIT");
         n += drop(0x0009A82BL, "cal_P0341_CAMSHAFT_POS_SENSOR_A_RANGE_PERF");
+        n += drop(0x0009A834L, "DTC_DefinitionTable");
         n += drop(0x0009CA10L, "set_B450_0");
         n += drop(0x0009CABEL, "dtc_freeze_frame");
         n += drop(0x0009CFEEL, "dtc_scan_loop");
@@ -1406,6 +1473,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000ACEDCL, "AFC_IGain_B_Desc");
         n += drop(0x000ACF64L, "desc_evap_ect_lower");
         n += drop(0x000ACF78L, "desc_evap_ect_upper");
+        n += drop(0x000AD090L, "AFL_RampRate_Desc");
         n += drop(0x000AD0A4L, "desc_1D_RPM_wide_u16_16_AD0A4");
         n += drop(0x000AD0B8L, "desc_1D_IPW_f32_10_AD0B8");
         n += drop(0x000AD37CL, "desc_1D_Boost_u16_18");
@@ -1418,6 +1486,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000AD578L, "desc_2D_range_115_515_xTimingAdv_u8_5x7");
         n += drop(0x000AD5E8L, "desc_2D_ECTxLoad_u8_16x8");
         n += drop(0x000AD604L, "desc_2D_ECTxLoad_u8_16x9");
+        n += drop(0x000AD620L, "AVCS_IntakeDutyCorr_Desc");
         n += drop(0x000AD63CL, "desc_afc_target_2D_sensor");
         n += drop(0x000AD658L, "desc_afc_target_2D_rpm_load");
         n += drop(0x000AD674L, "desc_intake_cam_advance_cruise");
@@ -1430,11 +1499,13 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000AD754L, "desc_2D_range_1000_16000_xRPM_u8_17x17_AD754");
         n += drop(0x000AD770L, "desc_2D_range_1000_16000_xRPM_u8_17x17_AD770");
         n += drop(0x000AD78CL, "desc_2D_range_1000_16000_xRPM_u8_17x17_AD78C");
+        n += drop(0x000AD848L, "AVCS_ExhaustDutyCorr_Desc");
         n += drop(0x000AD864L, "desc_exhaust_duty_corr_ext");
         n += drop(0x000AD8B8L, "desc_cl_target_A_MT_flag0");
         n += drop(0x000AD8D4L, "desc_cl_target_A_MT_flag1");
         n += drop(0x000AD8F0L, "desc_cl_target_A_AT_flag0");
         n += drop(0x000AD90CL, "desc_cl_target_A_AT_flag1");
+        n += drop(0x000AD928L, "AFC_IComp_2D_Desc");
         n += drop(0x000AD960L, "OL_Enrich_Map_Normal_Desc");
         n += drop(0x000AD960L, "desc_2D_LoadxRPM_u16_12x15_AD960");
         n += drop(0x000AD97CL, "OL_Enrich_Map_Reduced_Desc");
@@ -1555,6 +1626,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000BECA8L, "LowPW_AxisLookup");
         n += drop(0x000BECDCL, "axis_lookup_2d");
         n += drop(0x000BED98L, "axis_lookup_2d_typed");
+        n += drop(0x000BF600L, "align_pad_before_BF604");
         n += drop(0x000BF66EL, "fill_buffer_5D27_from_rom_and_hand_record");
         n += drop(0x000C008CL, "atu_interp_cal_table");
         n += drop(0x000C0094L, "atu_capture_threshold_cal");
@@ -1681,6 +1753,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000CC570L, "cal_torque_min_app");
         n += drop(0x000CC574L, "cal_torque_maf_upper");
         n += drop(0x000CC578L, "cal_torque_maf_max");
+        n += drop(0x000CC624L, "PSE_CT_Axis_1");
+        n += drop(0x000CC664L, "PSE_CT_Axis_2");
         n += drop(0x000CC830L, "cal_Min_Primary_Base_Enrichment_1_Non_Primary_OL");
         n += drop(0x000CC840L, "cal_Manifold_Pressure");
         n += drop(0x000CC874L, "cal_Accelerator_Pedal_Angle");
@@ -1690,7 +1764,12 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000CCD38L, "cal_Engine_Speed");
         n += drop(0x000CCD88L, "cal_Throttle_Plate_Opening_Angle");
         n += drop(0x000CCDA8L, "cal_Accelerator_Pedal_Angle");
+        n += drop(0x000CCDCCL, "Tau_RisingLoad_Axis");
         n += drop(0x000CD128L, "cal_Boost_Error");
+        n += drop(0x000CD6E6L, "Tau_RisingLoad_A");
+        n += drop(0x000CD746L, "Tau_FallingLoad");
+        n += drop(0x000CE580L, "OL_Enrich_RampRate_Axis");
+        n += drop(0x000CE5A4L, "OL_Enrich_RampRate_Table");
         n += drop(0x000CE5B8L, "cal_Engine_Speed");
         n += drop(0x000CE618L, "cal_Mass_Airflow");
         n += drop(0x000CED74L, "cal_Throttle_Angle_Change");
@@ -1700,6 +1779,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000CF6E8L, "cal_Coolant_Temperature");
         n += drop(0x000CF898L, "cal_Engine_Load");
         n += drop(0x000CF938L, "cal_Engine_Load");
+        n += drop(0x000CFA38L, "AVCS_IntakeDutyCorrA");
         n += drop(0x000CFCA4L, "cal_Engine_Load");
         n += drop(0x000CFCE8L, "cal_Engine_Speed");
         n += drop(0x000CFE64L, "cal_Engine_Load");
@@ -1710,6 +1790,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000D03BCL, "cal_Engine_Speed");
         n += drop(0x000D0538L, "cal_Engine_Load");
         n += drop(0x000D057CL, "cal_Engine_Speed");
+        n += drop(0x000D05C4L, "PrimaryOL_Fueling_Failsafe");
         n += drop(0x000D0740L, "cal_afl_2d_correction_NEUTRAL");
         n += drop(0x000D0760L, "cal_Last_Calculated_Base_Pulse_Width");
         n += drop(0x000D07A4L, "cal_Engine_Speed");
@@ -1719,8 +1800,11 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000D0AFCL, "cal_Engine_Speed");
         n += drop(0x000D0C64L, "cal_Last_Calculated_Base_Pulse_Width");
         n += drop(0x000D0CA8L, "cal_Engine_Speed");
+        n += drop(0x000D104CL, "inj_latency_vbatt_axis");
+        n += drop(0x000D1060L, "inj_latency_secondary_axis");
         n += drop(0x000D106CL, "InjectorLatency");
         n += drop(0x000D106CL, "inj_latency_data");
+        n += drop(0x000D121CL, "AVCS_ExhaustDutyCorrA");
         n += drop(0x000D13A4L, "cal_Engine_Load");
         n += drop(0x000D1410L, "cal_Engine_Load");
         n += drop(0x000D147CL, "cal_Engine_Load");
@@ -1833,6 +1917,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000D300CL, "cal_Engine_Speed");
         n += drop(0x000D3248L, "cal_Intake_Temperature");
         n += drop(0x000D3860L, "cal_Intake_Temperature");
+        n += drop(0x000D3988L, "LowPW_BasePW_Axis");
+        n += drop(0x000D39A8L, "LowPW_InjectorComp_Data");
         n += drop(0x000D3C04L, "cal_Engine_Speed");
         n += drop(0x000D4688L, "cal_Engine_Load");
         n += drop(0x000D46CCL, "cal_Engine_Speed");
@@ -1884,6 +1970,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000D8B14L, "cal_maf_diag_iat_thresh");
         n += drop(0x000D8B18L, "cal_maf_diag_load_thresh");
         n += drop(0x000D8BC4L, "cal_MAF_sensor");
+        n += drop(0x000D8D74L, "FrontO2_Scaling_Yaxis");
         n += drop(0x000D8DDCL, "cal_Coolant_Temp_Sensor");
         n += drop(0x000D8EBCL, "cal_Intake_Temp_Sensor");
         n += drop(0x000D8FACL, "cal_Fuel_Temp_Sensor");
@@ -1899,6 +1986,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000D9A58L, "cal_readiness_minimum");
         n += drop(0x000D9A5CL, "cal_readiness_warmup_incomplete");
         n += drop(0x000D9A60L, "cal_readiness_override");
+        n += drop(0x000DA8E4L, "axis_cam_cruise_load");
+        n += drop(0x000DA92CL, "axis_cam_cruise_rpm");
+        n += drop(0x000DABACL, "axis_cam_noncruise_load");
+        n += drop(0x000DABF4L, "axis_cam_noncruise_rpm");
         n += drop(0x000F8B14L, "cal_Engine_Speed");
         n += drop(0x000F8F84L, "cal_Requested_Torque_Accelerator_Pedal_to_Requested_Torque_B");
         n += drop(0x000F8FC4L, "cal_Engine_Speed");
@@ -1916,6 +2007,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000F9C1CL, "cal_Engine_Speed");
         n += drop(0x000F9E60L, "cal_Accelerator_Pedal_Angle");
         n += drop(0x000F9E9CL, "cal_Engine_Speed");
+        n += drop(0x000FFC50L, "VBR_VectorTable");
+        n += drop(0x00F00F00L, "injector_hw_ctrl");
         n += drop(0xFFFF0000L, "SH7058_STBCR");
         n += drop(0xFFFF0004L, "SH7058_STBCR2");
         n += drop(0xFFFF0008L, "SH7058_STBCR3");
@@ -8058,7 +8151,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 7994 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 8087 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

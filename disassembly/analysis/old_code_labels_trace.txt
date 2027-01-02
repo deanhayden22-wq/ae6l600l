@@ -1,0 +1,335 @@
+====================================================================================================================
+Item 854 (plan row 654). 115 old labels in the code and on the last tables.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 76 row 654, corrections item 854)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : each meaning written as a rule and compared with the ROM routine on random inputs,
+                 scripts/trace/emu_old_code_labels.py (all PASS); fn_dump listings.
+Builds on      : items 36, 93, 112, 440 and 850
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+Yes, most of the 115 places are what the old names say, but not all. 54 were only numbered slots and now name the routine whose address they hold. `0xF00F00`, called an injector chip register, is not an address at all. Four table records carried cam or learned-fuel names and belong to closed loop or open loop fuel.
+
+====================================================================================================================
+THE 115 LABELS
+====================================================================================================================
+Evidence: a letter and number = the check of that name in the script (OBSERVED).  "bytes" = read from the instructions, not run (OBSERVED in the code).
+"inferred" = the value is observed, the purpose is a conclusion.
+
+  [00207C]  code irq0_entry
+          Entry of interrupt line 0: saves the processor state, then jumps to 0x00E8D8, which reports it as not used.  [A3]
+  [002094]  code irq1_entry
+          Entry of interrupt line 1: saves the processor state, then jumps to 0x00E8E4, which reports it as not used.  [A3]
+  [0020AC]  code irq2_entry
+          Entry of interrupt line 2: saves the processor state, then jumps to 0x00E8F0, which reports it as not used.  [A3]
+  [0020C4]  code irq3_entry
+          Entry of interrupt line 3: saves the processor state, then jumps to 0x00E8FC, which reports it as not used.  [A3]
+  [003F80]  number os_task_table
+          13 tasks x 16 bytes: state and priority, stack size, control block in RAM, entry routine. Entry of task 9 (8 ms) is 0x00E448.  [A2]
+  [00FA40]  code set_vector_base_and_start_os
+          Sets VBR from r2 and FPSCR = 0x00040001 (round toward zero), runs 0x0040CA, then the OS start. Only caller is app_entry.  [bytes]
+  [011848]  code store_u16_twice_to_one_address
+          Writes one u16 to the same address twice, with interrupts held off.  [B1]
+  [011CA8]  number slow_list_events
+          Message numbers 6 to 12 for the lists of 16, 32, 64, 128, 256, 512 and 1024 ms, then 13 to 19 as the matching list marks for [5BBC]; read by slow_list_picker 0x010D58.  [B3]
+  [045DD8]  number fbkc_half
+          0.5: a number in the knock code, loaded at 0x045C9A and 0x045CE2.  [A9]
+  [04BBE4]  number lit_addr_of_passes_since_power_on_8366
+          Address of the fuel pump cells 0xFFFF8366 in the code.  [bytes]
+  [04E0B8]  code routine_04E0B8_not_described
+          Small dispatcher in code left undescribed on purpose.  [bytes]
+  [05D3F8]  code return_zero_05D3F8
+          Returns 0.  [B2]
+  [09A834]  number trouble_code_records
+          195 records x 20 bytes, number 0 to 194, in the order of the switches at 0x09A770 (the old comment said 93).  [A7]
+  [0AD090]  number record_ol_enrichment_ramp_step
+          Record of "Primary Open Loop Enrichment Ramp Step (RPM)": scale 0x0CE580, numbers 0x0CE5A4. Not learned fuel.  [A6]
+  [0AD620]  number record_afc_model_dead_time
+          Record of "AFC Model Dead Time (MAF x RPM)", numbers 0x0CFA38. Not a cam table.  [A6]
+  [0AD848]  number record_afc_model_time_constant
+          Record of "AFC Model Time Constant (MAF x RPM)", numbers 0x0D121C. Not a cam table.  [A6]
+  [0AD928]  number record_cl_offset_load_rpm_zero
+          Load [63F8] x engine speed [6624] into [7844] in the closed loop code; numbers 0x0D1A68, 0.0 in every cell.  [A6]
+  [0BF600]  number padding_0BF600
+          Empty bytes before 0x0BF604.  [bytes]
+  [0FFC50]  number vector_table_running
+          Exception and interrupt addresses used once the program runs (VBR).  [bytes]
+  [00F00F00]  number not_an_address_F00F00
+          Does not exist. The long at 0x003090 is two separate words, 0x00F0 and 0x0F00, used as masks at 0x003076 and 0x003080. No injector chip there.  [A8]
+  [00E5EC]  number lit_addr_of_task_pass_gate
+          Address of routine 0x010A46 (task_pass_gate), loaded by the task code.  [A1]
+  [00E5F0]  number lit_addr_of_reprogram_request_stop
+          Address of routine 0x00FC04 (reprogram_request_stop), loaded by the task code.  [A1]
+  [00E5F4]  number lit_addr_of_pedal_adc_spike_filter
+          Address of routine 0x005840 (pedal_adc_spike_filter), loaded by the task code.  [A1]
+  [00E5F8]  number lit_addr_of_throttle_position_range_check
+          Address of routine 0x00D658 (throttle_position_range_check), loaded by the task code.  [A1]
+  [00E5FC]  number lit_addr_of_drv_chip_poll
+          Address of routine 0x00CBAC (drv_chip_poll), loaded by the task code.  [A1]
+  [00E600]  number lit_addr_of_task_8ms_list
+          Address of routine 0x04907C (task_8ms_list), loaded by the task code.  [A1]
+  [00E604]  number lit_addr_of_injector_refill_every_16
+          Address of routine 0x009A58 (injector_refill_every_16), loaded by the task code.  [A1]
+  [00E608]  number lit_addr_of_rev_output_run
+          Address of routine 0x00D268 (rev_output_run), loaded by the task code.  [A1]
+  [00E60C]  number lit_addr_of_empty_fn_00CBEE
+          Address of routine 0x00CBEE (empty_fn_00CBEE), loaded by the task code.  [A1]
+  [00E610]  number lit_addr_of_os_task_end
+          Address of routine 0x0035A4 (os_task_end), loaded by the task code.  [A1]
+  [00E614]  number lit_addr_of_mailbox_read_alternate
+          Address of routine 0x00FE22 (mailbox_read_alternate), loaded by the task code.  [A1]
+  [00E618]  number lit_addr_of_knock_window_step
+          Address of routine 0x00A878 (knock_window_step), loaded by the task code.  [A1]
+  [00E61C]  number lit_addr_of_cam_angle_measure
+          Address of routine 0x00D940 (cam_angle_measure), loaded by the task code.  [A1]
+  [00E620]  number lit_addr_of_injector_step_all
+          Address of routine 0x009A14 (injector_step_all), loaded by the task code.  [A1]
+  [00E624]  number lit_addr_of_coil_step_all
+          Address of routine 0x008528 (coil_step_all), loaded by the task code.  [A1]
+  [00E628]  number lit_addr_of_task_crank_30deg_list
+          Address of routine 0x04A94C (task_crank_30deg_list), loaded by the task code.  [A1]
+  [00E62C]  number lit_addr_of_task_crank_180deg_list
+          Address of routine 0x04AA58 (task_crank_180deg_list), loaded by the task code.  [A1]
+  [00E630]  number lit_addr_of_injector_restart_angle_all
+          Address of routine 0x009A34 (injector_restart_angle_all), loaded by the task code.  [A1]
+  [00E634]  number lit_addr_of_coil_dwell_task_jump
+          Address of routine 0x0085AC (coil_dwell_task_jump), loaded by the task code.  [A1]
+  [00E638]  number lit_addr_of_rev_output_period
+          Address of routine 0x00D3DC (rev_output_period), loaded by the task code.  [A1]
+  [00E63C]  number lit_addr_of_slow_list_picker
+          Address of routine 0x010D58 (slow_list_picker), loaded by the task code.  [A1]
+  [00E640]  number lit_addr_of_kept_memory_check_all
+          Address of routine 0x04793C (kept_memory_check_all), loaded by the task code.  [A1]
+  [00E644]  number lit_addr_of_kept_block_reinit
+          Address of routine 0x048732 (kept_block_reinit), loaded by the task code.  [A1]
+  [00E648]  number lit_addr_of_trap_log_clear
+          Address of routine 0x01076A (trap_log_clear), loaded by the task code.  [A1]
+  [00E64C]  number lit_addr_of_front_o2_zero_default
+          Address of routine 0x004BCA (front_o2_zero_default), loaded by the task code.  [A1]
+  [00E650]  number lit_addr_of_warm_cold_start_decision
+          Address of routine 0x010124 (warm_cold_start_decision), loaded by the task code.  [A1]
+  [00E654]  number lit_addr_of_knock_cal_copy_jump
+          Address of routine 0x047B66 (knock_cal_copy_jump), loaded by the task code.  [A1]
+  [00E658]  number lit_addr_of_task_8ms_list_second
+          Address of routine 0x049A7A (task_8ms_list_second), loaded by the task code.  [A1]
+  [00E65C]  number lit_addr_of_jump_00C374
+          Address of routine 0x00C36C (jump_00C374), loaded by the task code.  [A1]
+  [00E660]  number lit_addr_of_knock_line_voltage_state
+          Address of routine 0x00A844 (knock_line_voltage_state), loaded by the task code.  [A1]
+  [00E664]  number lit_addr_of_task_16ms_list
+          Address of routine 0x049BA4 (task_16ms_list), loaded by the task code.  [A1]
+  [00E668]  number lit_addr_of_jump_00C3DA
+          Address of routine 0x00C370 (jump_00C3DA), loaded by the task code.  [A1]
+  [00E66C]  number lit_addr_of_adc28_lag_unused
+          Address of routine 0x005798 (adc28_lag_unused), loaded by the task code.  [A1]
+  [00E670]  number lit_addr_of_task_32ms_list
+          Address of routine 0x049CF0 (task_32ms_list), loaded by the task code.  [A1]
+  [00E674]  number lit_addr_of_tumble_volts_filter
+          Address of routine 0x00D4FC (tumble_volts_filter), loaded by the task code.  [A1]
+  [00E678]  number lit_addr_of_adc7_lag_unused
+          Address of routine 0x00812C (adc7_lag_unused), loaded by the task code.  [A1]
+  [00E67C]  number lit_addr_of_tank_pressure_filter
+          Address of routine 0x00ACFC (tank_pressure_filter), loaded by the task code.  [A1]
+  [00E680]  number lit_addr_of_task_64ms_list
+          Address of routine 0x04A03E (task_64ms_list), loaded by the task code.  [A1]
+  [00E684]  number lit_addr_of_coolant_temp_from_adc_4144
+          Address of routine 0x00658C (coolant_temp_from_adc_4144), loaded by the task code.  [A1]
+  [00E688]  number lit_addr_of_intake_air_adc
+          Address of routine 0x005980 (intake_air_adc), loaded by the task code.  [A1]
+  [00E68C]  number lit_addr_of_fuel_temp_adc
+          Address of routine 0x0081C8 (fuel_temp_adc), loaded by the task code.  [A1]
+  [00E690]  number lit_addr_of_task_128ms_list
+          Address of routine 0x04A420 (task_128ms_list), loaded by the task code.  [A1]
+  [00E694]  number lit_addr_of_task_256ms_list
+          Address of routine 0x04A674 (task_256ms_list), loaded by the task code.  [A1]
+  [00E698]  number lit_addr_of_task_512ms_list
+          Address of routine 0x04A6C6 (task_512ms_list), loaded by the task code.  [A1]
+  [00E69C]  number lit_addr_of_task_1024ms_list
+          Address of routine 0x04A6FA (task_1024ms_list), loaded by the task code.  [A1]
+  [00E6A0]  number lit_addr_of_cam_angle_clear
+          Address of routine 0x00D8D0 (cam_angle_clear), loaded by the task code.  [A1]
+  [00E6A4]  number lit_addr_of_gate_8EDC_load_only
+          Address of routine 0x04AE7C (gate_8EDC_load_only), loaded by the task code.  [A1]
+  [00E6A8]  number lit_addr_of_injector_cancel_waiting_all
+          Address of routine 0x0099E4 (injector_cancel_waiting_all), loaded by the task code.  [A1]
+  [00E6AC]  number lit_addr_of_rev_output_period_clear
+          Address of routine 0x00D1F4 (rev_output_period_clear), loaded by the task code.  [A1]
+  [00E6B0]  number lit_addr_of_coil_requests_clear
+          Address of routine 0x0084D8 (coil_requests_clear), loaded by the task code.  [A1]
+  [00E6B4]  number lit_addr_of_knock_window_stop
+          Address of routine 0x00A694 (knock_window_stop), loaded by the task code.  [A1]
+  [00E6B8]  number lit_addr_of_crank_window_stop
+          Address of routine 0x00BB32 (crank_window_stop), loaded by the task code.  [A1]
+  [00E6BC]  number lit_addr_of_crank_pulse_check_stop
+          Address of routine 0x007D12 (crank_pulse_check_stop), loaded by the task code.  [A1]
+  [00E6C0]  number lit_addr_of_crank_state_change_list
+          Address of routine 0x04AE82 (crank_state_change_list), loaded by the task code.  [A1]
+  [021CAC]  number FrontO2_RichLimit
+          "Front Oxygen Sensor Rich Limit". a number in the code.  [A4]
+  [0C3708]  number FrontO2_Comp_AtmPressure
+          "Front Oxygen Sensor Compensation (Atm. Pressure)". [6898] outside pressure.  [A4]
+  [0CBC5A]  number CL_Delay_EngLoadCounterThresh
+          "CL Delay Engine Load Counter Threshold". [79EE] passes; no effect today.  [A4]
+  [0CBC5C]  number CL_to_OL_Delay_SIDRIVE
+          "CL to OL Delay/Switch SI-DRIVE Intelligent". sets [79C4]; no effect today.  [A4]
+  [0CBC62]  number CL_to_OL_Delay
+          "CL to OL Delay_". sets [79C4]; 0 in the tune: open loop at once.  [A4]
+  [0CBF9C]  number CL_FuelTarget_ECT_Disable
+          "CL Fueling Target Compensation (ECT) Disable". [6354] coolant.  [A4]
+  [0CC074]  number AFL_AirflowRanges
+          "A/F Learning #1 Airflow Ranges". [63C4] airflow.  [A4]
+  [0CC170]  number OL_Enrichment_MinThreshold
+          "Minimum Active Primary Open Loop Enrichment". enrichment wanted; less enrichment than this counts as none.  [A4]
+  [0CC17C]  number CL_Delay_Min_ECT
+          "CL Delay Minimum (ECT)". [6350] coolant; no effect today.  [A4]
+  [0CC180]  number CL_Delay_MaxRPM_PerGear
+          "CL Delay Maximum Engine Speed (Per Gear)". [6624] engine speed; no effect today.  [A4]
+  [0CC1A8]  number CL_Delay_MaxRPM_Neutral
+          "CL Delay Maximum Engine Speed (Neutral)". [6624] engine speed; no effect today.  [A4]
+  [0CC1D8]  number CL_Delay_Max_Throttle
+          "CL Delay Maximum (Throttle)". [62DC] throttle plate; no effect today.  [A4]
+  [0CC1F4]  number CL_Delay_Max_VehSpeed
+          "CL Delay Maximum (Vehicle Speed)". [65FC] speed; no effect today.  [A4]
+  [0CC204]  number CL_Delay_Max_EngLoad
+          "CL Delay Maximum (Engine Load)". [63F8] load; no effect today.  [A4]
+  [0CC498]  number Overrun_RPMDelta_Activation
+          "Overrun Enrich RPM Delta Activation". [6634] rpm change.  [A4]
+  [0CC49C]  number Overrun_InitialEnrichment
+          "Overrun initial injector enrichment (pulsewidth)". sets [7C28].  [A4]
+  [0CC4EC]  number Overrun_FuelCut_RPMThreshold
+          "Overrun Fueling Cut Counter RPM Threshold". [6624] engine speed.  [A4]
+  [0CC624]  number axis_coolant_of_primary_open_loop_fueling_comp_ect_and_36_more
+          Scale for coolant of "Primary Open Loop Fueling Compensation (ECT)"; CL Fueling Target Compensation Imm. Cruise (ECT); CL Fueling Target Compensation Imm. Non-Cruise (ECT); Cranking Fuel Injector Pulse Width A (ECT); Cranking Fuel Injector Pulse Width B (ECT); Cranking Fuel Injector Pulse Width C (ECT); Cranking Fuel Injector Pulse Width D (ECT); Cranking Fuel Injector Pulse Width E (ECT); Cranking Fuel Injector Pulse Width F (ECT); Tip-in Enrichment Compensation A (ECT); Tip-in Enrichment Compensation B (ECT); Tip-in Enrichment Compensation C (ECT); Tip-in Enrichment Disable Applied Counter Threshold A (ECT); Tip-in Enrichment Disable Applied Counter Threshold B (ECT); Tip-in Enrichment Disable Throttle Cumulative Threshold A (ECT); Tip-in Enrichment Disable Throttle Cumulative Threshold B (ECT); Min Primary Base Enrichment 1 Cruise; Min Primary Base Enrichment 1 Non-Cruise; Min Primary Base Enrichment 1 (Non-Primary OL)_; Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_1A; Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_1B; Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_2A; Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_2B; Table_Post_Start_Enrich_Low_Speed_Decay_Initial_1A; Table_Post_Start_Enrich_Low_Speed_Decay_Initial_1B; Table_Post_Start_Enrich_Low_Speed_Decay_Initial_2A; Table_Post_Start_Enrich_Low_Speed_Decay_Initial_2B; Table_Post_Start_Enrich_High_Speed_Decay_Step_Value_1; Table_Post_Start_Enrich_High_Speed_Decay_Step_Value_2; Table_Post_Start_Enrich_Low_Speed_Decay_Delay_1; Table_Post_Start_Enrich_Low_Speed_Decay_Delay_Multiplier; Tau Input A Falling Load Activation; Tau Input A Falling Load Activation A; Tau Input A Falling Load Activation B; Tau Input A Falling Load Activation C; Tau Input A Rising Load Activation; Overrun Fueling RPM Resume Threshold.  [A5]
+  [0CC664]  number axis_coolant_of_tip_in_enrichment_comp_d_ect_and_1_more
+          Scale for coolant of "Tip-in Enrichment Compensation D (ECT)"; Table_Post_Start_Enrich_Low_Speed_Decay_Delay_2.  [A5]
+  [0CCDCC]  number numbers_0CCDCC_not_a_scale
+          The definition lists this as the load scale of "Tau Input A Rising Load Activation". No record points here and that table is read by coolant, so the pairing is wrong. What reads these numbers was not found.  [A5]
+  [0CD6E6]  number tau_load_rise_coolant_three_rows
+          Three coolant tables, not a load scale. Row 1 never used, row 2 tumble valves open, row 3 shut.  [A4]
+  [0CD746]  number tau_load_fall_coolant_open_first
+          Coolant factor of the fuel taken back when load falls; not a switch-on limit.  [A4]
+  [0CE580]  number axis_engine_speed_of_primary_open_loop_enrichment_ramp_step_rpm
+          Scale for engine speed of "Primary Open Loop Enrichment Ramp Step (RPM)".  [A5]
+  [0CE5A4]  number cal_ol_enrichment_ramp_step
+          Step at which open loop enrichment comes in, by engine speed.  [A4]
+  [0CEED0]  number Overrun_FuelResume_RPMThreshold
+          "Overrun Fueling RPM Resume Threshold". [6350] coolant.  [A4]
+  [0CFA38]  number cal_afc_model_dead_time
+          Dead time of the closed loop fuel model, airflow x engine speed.  [A4]
+  [0D05C4]  number cal_open_loop_fueling_failsafe_never_read
+          Never looked up.  [A4]
+  [0D104C]  number axis_battery_of_injector_latency
+          Scale for battery of "Injector Latency_".  [A5]
+  [0D1060]  number axis_manifold_pressure_of_injector_latency
+          Scale for manifold pressure of "Injector Latency_".  [A5]
+  [0D121C]  number cal_afc_model_time_constant
+          Time constant of the closed loop fuel model, airflow x engine speed.  [A4]
+  [0D14D0]  number CL_FuelTarget_CompA_Load
+          "CL Fueling Target Compensation A (Load)". [63F8] load x [6624] engine speed.  [A4]
+  [0D3988]  number axis_engine_speed_of_dead_timing_count
+          Scale of 0x0D39A8: engine speed, not pulse width.  [A5]
+  [0D39A8]  number dead_timing_count_by_rpm
+          Engine speed table of a timing pulse that never runs; not an injector table (item 36).  [A4]
+  [0D8D74]  number axis_front_o2_current_of_front_oxygen_sensor_scaling
+          Scale for front o2 current of "Front Oxygen Sensor Scaling".  [A5]
+  [0D8DA8]  number FrontO2_Scaling_Data
+          "Front Oxygen Sensor Scaling". [40E0] front sensor current.  [A4]
+  [0DA8E4]  number axis_load_of_intake_cam_advance_angle_cruise_avcs
+          Scale for load of "Intake Cam Advance Angle Cruise (AVCS)".  [A5]
+  [0DA92C]  number axis_engine_speed_of_intake_cam_advance_angle_cruise_avcs
+          Scale for engine speed of "Intake Cam Advance Angle Cruise (AVCS)".  [A5]
+  [0DA96C]  number data_intake_cam_cruise
+          "Intake Cam Advance Angle Cruise (AVCS)". [63F8] load x [6624] engine speed.  [A4]
+  [0DABAC]  number axis_load_of_intake_cam_advance_angle_non_cruise_avcs
+          Scale for load of "Intake Cam Advance Angle Non-Cruise (AVCS)".  [A5]
+  [0DABF4]  number axis_engine_speed_of_intake_cam_advance_angle_non_cruise_avcs
+          Scale for engine speed of "Intake Cam Advance Angle Non-Cruise (AVCS)".  [A5]
+  [0DAC34]  number data_intake_cam_noncruise
+          "Intake Cam Advance Angle Non-Cruise (AVCS)". [63F8] load x [6624] engine speed.  [A4]
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+; function 0x00207C..0x00208C  8 instructions  rom AE5L600L 20g rev 20.19c.bin
+00207C: 2F06  mov.l r0,@-r15
+00207E: D004  mov.l @(0x002090),r0          ; = 0x00002B8C ROM
+002080: 4F22  sts.l pr,@-r15
+002082: 400B  jsr @r0                       ; -> 0x002B8C
+002084: 2F16  mov.l r1,@-r15
+002086: D101  mov.l @(0x00208C),r1          ; = 0x0000E8D8 ROM
+002088: 412B  jmp @r1                       ; -> 0x00E8D8
+00208A: 402A  lds r0,pr
+;   pool 0x00208C: .long 0x0000E8D8  ROM
+;   pool 0x002090: .long 0x00002B8C  ROM
+
+; function 0x002094..0x0020A4  8 instructions  rom AE5L600L 20g rev 20.19c.bin
+002094: 2F06  mov.l r0,@-r15
+002096: D004  mov.l @(0x0020A8),r0          ; = 0x00002B8C ROM
+002098: 4F22  sts.l pr,@-r15
+00209A: 400B  jsr @r0                       ; -> 0x002B8C
+00209C: 2F16  mov.l r1,@-r15
+00209E: D101  mov.l @(0x0020A4),r1          ; = 0x0000E8E4 ROM
+0020A0: 412B  jmp @r1                       ; -> 0x00E8E4
+0020A2: 402A  lds r0,pr
+;   pool 0x0020A4: .long 0x0000E8E4  ROM
+;   pool 0x0020A8: .long 0x00002B8C  ROM
+
+; function 0x0020AC..0x0020BC  8 instructions  rom AE5L600L 20g rev 20.19c.bin
+0020AC: 2F06  mov.l r0,@-r15
+0020AE: D004  mov.l @(0x0020C0),r0          ; = 0x00002B8C ROM
+0020B0: 4F22  sts.l pr,@-r15
+0020B2: 400B  jsr @r0                       ; -> 0x002B8C
+0020B4: 2F16  mov.l r1,@-r15
+0020B6: D101  mov.l @(0x0020BC),r1          ; = 0x0000E8F0 ROM
+0020B8: 412B  jmp @r1                       ; -> 0x00E8F0
+0020BA: 402A  lds r0,pr
+;   pool 0x0020BC: .long 0x0000E8F0  ROM
+;   pool 0x0020C0: .long 0x00002B8C  ROM
+
+; function 0x0020C4..0x0020D4  8 instructions  rom AE5L600L 20g rev 20.19c.bin
+0020C4: 2F06  mov.l r0,@-r15
+0020C6: D004  mov.l @(0x0020D8),r0          ; = 0x00002B8C ROM
+0020C8: 4F22  sts.l pr,@-r15
+0020CA: 400B  jsr @r0                       ; -> 0x002B8C
+0020CC: 2F16  mov.l r1,@-r15
+0020CE: D101  mov.l @(0x0020D4),r1          ; = 0x0000E8FC ROM
+0020D0: 412B  jmp @r1                       ; -> 0x00E8FC
+0020D2: 402A  lds r0,pr
+;   pool 0x0020D4: .long 0x0000E8FC  ROM
+;   pool 0x0020D8: .long 0x00002B8C  ROM
+
+; function 0x011848..0x011874  22 instructions  rom AE5L600L 20g rev 20.19c.bin
+011848: 4F22  sts.l pr,@-r15
+01184A: 6053  mov r5,r0
+01184C: D30A  mov.l @(0x011878),r3          ; = 0x000BE81C ROM
+01184E: 7FF4  add #-12,r15
+011850: 9510  mov.w @(0x011874),r5          ; = 0x00E0 (224)
+011852: 1F42  mov.l r4,@(8,r15)
+011854: 81F2  mov.w r0,@(4,r15)
+011856: 430B  jsr @r3                       ; -> 0x0BE81C
+011858: 64F3  mov r15,r4
+01185A: 52F2  mov.l @(8,r15),r2
+01185C: 85F2  mov.w @(4,r15),r0
+01185E: 2201  mov.w r0,@r2
+011860: 53F2  mov.l @(8,r15),r3
+011862: 85F2  mov.w @(4,r15),r0
+011864: 2301  mov.w r0,@r3
+011866: D305  mov.l @(0x01187C),r3          ; = 0x000BE82C ROM
+011868: 430B  jsr @r3                       ; -> 0x0BE82C
+01186A: 64F2  mov.l @r15,r4
+01186C: 7F0C  add #12,r15
+01186E: 4F26  lds.l @r15+,pr
+011870: 000B  rts
+011872: 0009  nop
+;   pool 0x011874: .long 0x00E00000  const
+;   pool 0x011878: .long 0x000BE81C  ROM
+;   pool 0x01187C: .long 0x000BE82C  ROM
+
+; function 0x05D3F8..0x05D3FC  2 instructions  rom AE5L600L 20g rev 20.19c.bin
+05D3F8: 000B  rts
+05D3FA: E000  mov #0,r0

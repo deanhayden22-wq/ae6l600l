@@ -16033,3 +16033,16 @@ Trace: `disassembly/analysis/old_calibration_labels_trace.txt`. Emulation: `scri
 - **Fuel pump:** besides the defined 66.7 % step the code holds 33.3 %, 100 % and a battery limit of 8 V. They are numbers in the code, not in the calibration area.
 - **How measured:** 34 numbers were marked and the routine was run on random states. The cell each number is compared with is the one in the label. For the others this item only checks address and value; what they do comes from items 432 to 435.
 - **Lever:** the clutch-lift retard numbers, if the timing dip on a clutch lift is ever unwanted. Nothing here recommends a change.
+
+---
+
+## 854. 115 old labels in the code and on the last tables checked: there is no injector chip at 0xF00F00, and the trouble code table has 195 records, not 93 (row 654)
+
+Trace: `disassembly/analysis/old_code_labels_trace.txt`. Emulation: `scripts/trace/emu_old_code_labels.py` (12 checks, all PASS).
+
+- **No chip at `0xF00F00`:** the long at `0x003090` is two words, `0x00F0` and `0x0F00`, that two instructions use as masks. `fueling_pipeline_analysis.txt` still describes an injector chip there; that part of the file is wrong.
+- **Trouble code records:** `0x09A834` holds 195 records of 20 bytes, number 0 to 194. Each has a routine that gives permission. It always says yes, except for P0851 and P0852, which ask bytes `0xFFFFA39E` and `0xFFFFA39D`.
+- **Records with a wrong name:** `0x0AD620` and `0x0AD848` are the dead time and time constant of the closed loop fuel model, not cam tables. `0x0AD090` is the open loop enrichment step, not learned fuel.
+- **Not found:** what reads the five numbers at `0x0CCDCC` (1.4 to 12). The definition calls them a load scale, but no record points there.
+- **Left alone on purpose:** `0x04E0B8` only got a neutral name.
+- **Lever:** none new. The fuel tables named here are the ones of items 432 to 435.
