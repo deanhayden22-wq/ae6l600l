@@ -16858,3 +16858,14 @@ Trace: `disassembly/analysis/blind_boost_cruise_trace.txt`. Checks: `scripts/tra
 * **`[61FC]`** is half of the highest plus the lowest pressure since the last call (corrects item 249).
 * **Added:** the pedal cut of the A/C compressor needs 2 s of running first; the ramps of the cruise target; two more reason bits.
 * No tune number changes.
+
+---
+
+## 1142. The front sensor test runs in nearly every drive of ten minutes or more, and the sensor is healthy — **LOG REPLAY; ANSWERS plan row 946; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/front_test_in_logs_trace.txt`. Checks: `scripts/trace/front_test_in_logs.py`.
+
+* **The test runs by itself** in nearly every drive of ten minutes or more (55 of 58), never in one under five (0 of 21). The median first run is 476 s after the start.
+* **The front sensor is healthy:** it turns about 60 ms after the fuel step, unchanged from July to 31 December. The code needs about 300 ms (item 1137). Rows are 40 ms apart, so read 60 ms as "one or two rows".
+* **No special drive or read is needed.** `0xFFFF2438` would only repeat this.
+* Inferred: the test finishes, because a long drive shows one run and no more. No log holds the verdict itself.
