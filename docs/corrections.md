@@ -15811,3 +15811,19 @@ Trace: `disassembly/analysis/plate_step_in_logs_trace.txt`. Script: `scripts/tra
 * **Pedal:** over 2800 rpm always 75 % or more. Under that, four touches at 42 to 47 % pedal; the plate stayed under 48 %.
 * **In a pull,** easing the pedal from 75 to 69 % closes the plate from 100 to about 62 to 74 %. Between those two pedal positions there is little to hold on to.
 * **No edit needed** on this evidence.
+
+---
+
+## 679. Real light cruise runs on the Cruise maps, highway driving at 18 % pedal on the Non-Cruise maps; emulated timing is within 0.4° of the logs — **ANSWERS plan row 484; CLARIFIES item 662; AGREES with items 151 and 219; 2027-01-01; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/tables_at_real_points_trace.txt`. Scripts: `scripts/trace/emu_tables_at_real_points.py` (1 check, PASS), `log_points.py`.
+
+| Point | Pedal | Timing, program / log | Maps that act |
+|---|---|---|---|
+| 2200 to 3000 rpm, load 0.49 | 7 to 8 % | 27.3 to 28.2 / 27 to 28 | Cruise |
+| 3000 and 3300 rpm, load 0.94 | 18 % | 20.8, 20.5 / 20.5, 20.5 | Non-Cruise |
+| 3300 rpm, load 1.2 | 21 % | 20.2 / 20.0 | Non-Cruise |
+| coasting 2200 rpm | 0 | 20.1 / 20.0 | "Base Timing Idle Minimum" |
+
+* **An edit for light cruise belongs in the Cruise maps;** one for highway load belongs in Non-Cruise. Keep both the same and the question does not arise.
+* **The "cruise" of item 662** was steady 3000 rpm with torque 311 asked for. The page now says so.

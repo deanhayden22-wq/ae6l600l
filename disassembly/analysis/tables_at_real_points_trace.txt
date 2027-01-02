@@ -1,0 +1,307 @@
+====================================================================================================================
+THE TABLES AT THE POINTS THE CAR REALLY USES
+====================================================================================================================
+Date           : 2027-01-01 (Batch 67 row 484, corrections item 679)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/emu_tables_at_real_points.py (1 check, PASS), log_points.py
+Builds on      : items 219, 662, 663, 676
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 484): the "cruise" of item 662 has the pedal well in. Which tables act at real light cruise and on the highway?
+
+SHORT ANSWER: at 7 to 8 % pedal (2200 to 3000 rpm, load 0.5) the CRUISE maps act and the Non-Cruise maps do nothing. At 18 % pedal (3000 to 3300 rpm, load 0.94) it is
+the other way round. Otherwise the tables are the same as in item 662.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+log_points.py gives the middle values of pedal, pressure, airflow sensor, coolant and intake air for seven much used places of the logs. The program is set to
+them and runs 45 s, until the after-start fuel has gone.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    point: emulated | logged
+      coasting 2200        load 0.24 | 0.25   pedal 0.0 | 0.0   torque 0 | 0   plate 15.5 | 8.2   timing 20.1 | 20.0   mixture factor 1.01
+      light cruise 2200    load 0.48 | 0.49   pedal 7.1 | 7.1   torque 63 | 62   plate 20.2 | 13.7   timing 27.3 | 27.0   mixture factor 1.01
+      light cruise 2600    load 0.48 | 0.49   pedal 7.4 | 7.5   torque 58 | 59   plate 21.4 | 15.3   timing 27.6 | 27.5   mixture factor 1.01
+      light cruise 3000    load 0.47 | 0.49   pedal 7.8 | 7.8   torque 56 | 57   plate 22.3 | 16.1   timing 28.2 | 28.0   mixture factor 1.01
+      highway 3000         load 0.92 | 0.93   pedal 17.6 | 17.6   torque 162 | 164   plate 28.5 | 23.5   timing 20.8 | 20.5   mixture factor 1.01
+      highway 3300         load 0.95 | 0.94   pedal 17.6 | 17.6   torque 158 | 158   plate 28.9 | 23.5   timing 20.5 | 20.5   mixture factor 1.12
+      highway climb 3300   load 1.18 | 1.20   pedal 21.2 | 21.2   torque 204 | 205   plate 31.1 | 26.7   timing 20.2 | 20.0   mixture factor 1.17
+    R1 PASS load within 0.05, torque within 12, timing within 1.5 degrees of the logged middle values at every point
+    Target Boost_ (7 points)
+          coasting 2200        +10%: boost target mm +170.00 / -10%: boost target mm -170.00
+          light cruise 2200    +10%: boost target mm +170.00 / -10%: boost target mm -170.00
+          light cruise 2600    +10%: boost target mm +170.00 / -10%: boost target mm -170.00
+          light cruise 3000    +10%: boost target mm +170.00 / -10%: boost target mm -170.00
+          highway 3000         +10%: boost target mm +170.00 / -10%: boost target mm -170.00
+          highway 3300         +10%: boost target mm +170.00 / -10%: boost target mm -170.00
+          highway climb 3300   +10%: boost target mm +170.00 / -10%: boost target mm -170.00
+    Target Boost Compensation (ECT) (7 points)
+          coasting 2200        +10%: boost target mm +24.68 / -10%: boost target mm -24.68
+          light cruise 2200    +10%: boost target mm +38.01 / -10%: boost target mm -38.01
+          light cruise 2600    +10%: boost target mm +36.90 / -10%: boost target mm -36.90
+          light cruise 3000    +10%: boost target mm +38.90 / -10%: boost target mm -38.90
+          highway 3000         +10%: boost target mm +76.05 / -10%: boost target mm -76.05
+          highway 3300         +10%: boost target mm +77.17 / -10%: boost target mm -77.17
+          highway climb 3300   +10%: boost target mm +97.25 / -10%: boost target mm -97.25
+    Target Boost Compensation (IAT)_ (7 points)
+          coasting 2200        +10%: boost target mm +24.30 / -10%: boost target mm -24.30
+          light cruise 2200    +10%: boost target mm +37.42 / -10%: boost target mm -37.42
+          light cruise 2600    +10%: boost target mm +36.33 / -10%: boost target mm -36.33
+          light cruise 3000    +10%: boost target mm +38.30 / -10%: boost target mm -38.30
+          highway 3000         +10%: boost target mm +74.88 / -10%: boost target mm -74.88
+          highway 3300         +10%: boost target mm +75.98 / -10%: boost target mm -75.98
+          highway climb 3300   +10%: boost target mm +95.76 / -10%: boost target mm -95.76
+    Target Boost Compensation (Atm. Pressure)_ (7 points)
+          coasting 2200        +10%: boost target mm +24.68 / -10%: boost target mm -24.68
+          light cruise 2200    +10%: boost target mm +38.01 / -10%: boost target mm -38.01
+          light cruise 2600    +10%: boost target mm +36.90 / -10%: boost target mm -36.90
+          light cruise 3000    +10%: boost target mm +38.90 / -10%: boost target mm -38.90
+          highway 3000         +10%: boost target mm +76.05 / -10%: boost target mm -76.05
+          highway 3300         +10%: boost target mm +77.17 / -10%: boost target mm -77.17
+          highway climb 3300   +10%: boost target mm +97.25 / -10%: boost target mm -97.25
+    Manifold Pressure Sensor Scaling_ (7 points)
+          coasting 2200        +10%: mixture factor +0.55 / -10%: mixture factor -0.47
+          light cruise 2200    +10%: mixture factor +0.43, pulse us +1010.75 / -10%: mixture factor -0.49, pulse us -1195.75
+          light cruise 2600    +10%: mixture factor +0.44, pulse us +1034.50 / -10%: mixture factor -0.49, pulse us -1144.00
+          light cruise 3000    +10%: mixture factor +0.44, pulse us +1121.50 / -10%: mixture factor -0.49, pulse us -1174.00
+          highway 3000         +10%: load +0.03, timing -0.38, mixture factor +0.28, pulse us +1376.25 / -10%: mixture factor -0.34, pulse us -1617.75
+          highway 3300         +10%: mixture factor +0.28, pulse us +1350.00 / -10%: load -0.03, timing +0.56, mixture factor -0.34, pulse us -1641.50
+          highway climb 3300   +10%: load -0.06, mixture factor +0.26, pulse us +1443.50 / -10%: load -0.03, mixture factor -0.30, pulse us -1759.75
+    MAF Sensor Scaling (7 points)
+          coasting 2200        +10%: load +1.19, timing -1.82, mixture factor +0.11 / -10%: load -1.19
+          light cruise 2200    +10%: load +1.18, timing -13.87, mixture factor +0.13, pulse us +6959.00, cam target -5.65 / -10%: load -1.18, timing +1.20, pulse us -2080.50, cam target -5.59
+          light cruise 2600    +10%: load +1.01, timing -11.04, mixture factor +0.15, pulse us +6175.25, cam target -5.69 / -10%: load -1.01, timing +0.87, pulse us -2081.75, cam target -4.69
+          light cruise 3000    +10%: load +0.88, timing -9.84, mixture factor +0.15, pulse us +5433.25, cam target -4.18 / -10%: load -0.88, timing +0.68, pulse us -2111.25, cam target -4.16
+          highway 3000         +10%: load +0.88, timing -3.86, mixture factor +0.17, pulse us +5700.50, cam target +13.52 / -10%: load -0.88, timing +8.08, pulse us -4543.00, cam target +5.00
+          highway 3300         +10%: load +0.83, timing -2.63, mixture factor +0.09, pulse us +5183.25, cam target +13.15 / -10%: load -0.83, timing +8.66, mixture factor -0.10, pulse us -4816.75, cam target +5.08
+          highway climb 3300   +10%: load +0.84, timing -3.97, mixture factor +0.05, pulse us +5481.50, cam target +14.09 / -10%: load -0.84, timing +8.87, mixture factor -0.16, pulse us -4928.50, cam target +5.82
+    Timing Compensation Per Cylinder A (7 points)
+          coasting 2200        -10%: timing -4.57 / +10%: timing +4.57
+          light cruise 2200    -10%: timing -4.57 / +10%: timing +4.57
+          light cruise 2600    -10%: timing -4.57 / +10%: timing +4.57
+          light cruise 3000    -10%: timing -4.57 / +10%: timing +4.57
+          highway 3000         -10%: timing -4.57 / +10%: timing +4.57
+          highway 3300         -10%: timing -4.57 / +10%: timing +4.57
+          highway climb 3300   -10%: timing -4.57 / +10%: timing +4.57
+    Idle Airflow Min Target Decel Adder (RPM x ECT) (7 points)
+          coasting 2200        -10%: plate -1.22 / +10%: plate +1.05
+          light cruise 2200    -10%: plate -1.21 / +10%: plate +1.04
+          light cruise 2600    -10%: plate -1.10 / +10%: plate +0.93
+          light cruise 3000    -10%: plate -0.96 / +10%: plate +0.91
+          highway 3000         -10%: plate -0.96 / +10%: plate +0.91
+          highway 3300         -10%: plate -0.95 / +10%: plate +0.86
+          highway climb 3300   -10%: plate -0.95 / +10%: plate +0.86
+    Requested Torque (Accelerator Pedal) SI-DRIVE Sport (7 points)
+          coasting 2200        +10%: plate +3.00, torque request +38.28, boost target mm +79.24
+          light cruise 2200    -10%: plate -2.31, torque request -34.16, boost target mm -70.72 / +10%: plate +2.49, torque request +38.28, boost target mm +83.17
+          light cruise 2600    -10%: plate -3.26, torque request -35.92, boost target mm -74.35 / +10%: plate +2.44, torque request +38.28, boost target mm +79.24
+          light cruise 3000    -10%: plate -3.98, torque request -37.58, boost target mm -77.79 / +10%: plate +2.55, torque request +38.28, boost target mm +79.24
+          highway 3000         -10%: plate -2.05, torque request -38.28, boost target mm -169.53 / +10%: plate +1.94, torque request +38.28, boost target mm +140.84
+          highway 3300         -10%: plate -1.93, torque request -38.28, boost target mm -169.53 / +10%: plate +1.83, torque request +38.28, boost target mm +143.83
+          highway climb 3300   -10%: plate -1.85, torque request -38.28, boost target mm -165.00 / +10%: plate +2.13, torque request +38.28, duty -5.00, boost target mm +386.12
+    Initial Wastegate Duty_ (6 points)
+          light cruise 2200    +10%: duty +5.00 / -10%: duty -8.00
+          light cruise 2600    +10%: duty +5.00 / -10%: duty -8.00
+          light cruise 3000    +10%: duty +5.02 / -10%: duty -8.00
+          highway 3000         +10%: duty +5.02 / -10%: duty -8.00
+          highway 3300         +10%: duty +5.67 / -10%: duty -8.00
+          highway climb 3300   +10%: duty +5.65 / -10%: duty -8.00
+    Initial/Max Wastegate Duty Compensation (IAT) (6 points)
+          light cruise 2200    +10%: duty +5.00 / -10%: duty -7.62
+          light cruise 2600    +10%: duty +5.00 / -10%: duty -7.62
+          light cruise 3000    +10%: duty +5.02 / -10%: duty -7.62
+          highway 3000         +10%: duty +5.02 / -10%: duty -7.62
+          highway 3300         +10%: duty +5.67 / -10%: duty -7.55
+          highway climb 3300   +10%: duty +5.65 / -10%: duty -7.55
+    Initial/Max Wastegate Duty Compensation (ECT) (6 points)
+          light cruise 2200    +10%: duty +5.00 / -10%: duty -7.62
+          light cruise 2600    +10%: duty +5.00 / -10%: duty -7.62
+          light cruise 3000    +10%: duty +5.02 / -10%: duty -7.62
+          highway 3000         +10%: duty +5.02 / -10%: duty -7.62
+          highway 3300         +10%: duty +5.67 / -10%: duty -7.55
+          highway climb 3300   +10%: duty +5.65 / -10%: duty -7.55
+    Initial/Max Wastegate Duty Compensation (Atm. Pressure) (6 points)
+          light cruise 2200    +10%: duty +5.00 / -10%: duty -9.38
+          light cruise 2600    +10%: duty +5.00 / -10%: duty -9.38
+          light cruise 3000    +10%: duty +5.02 / -10%: duty -9.37
+          highway 3000         +10%: duty +5.02 / -10%: duty -9.37
+          highway 3300         +10%: duty +5.67 / -10%: duty -9.29
+          highway climb 3300   +10%: duty +5.65 / -10%: duty -9.29
+    Injector Flow Scaling (6 points)
+          light cruise 2200    +10%: pulse us +238.00 / -10%: pulse us -238.00
+          light cruise 2600    +10%: pulse us +238.00 / -10%: pulse us -238.25
+          light cruise 3000    +10%: pulse us +259.50 / -10%: pulse us -256.00
+          highway 3000         +10%: pulse us +484.50 / -10%: pulse us -484.25
+          highway 3300         +10%: pulse us +539.00 / -10%: pulse us -538.75
+          highway climb 3300   +10%: pulse us +673.75 / -10%: pulse us -673.50
+    Per Injector Pulse Width Compensation A (6 points)
+          light cruise 2200    +10%: pulse us +259.25 / -10%: pulse us -259.50
+          light cruise 2600    +10%: pulse us +261.00 / -10%: pulse us -261.25
+          light cruise 3000    +10%: pulse us +257.25 / -10%: pulse us -257.00
+          highway 3000         +10%: pulse us +502.75 / -10%: pulse us -502.50
+          highway 3300         +10%: pulse us +566.75 / -10%: pulse us -566.50
+          highway climb 3300   +10%: pulse us +746.00 / -10%: pulse us -745.75
+    MAF Compensation (IAT) (6 points)
+          light cruise 2200    +10%: load +0.02, pulse us +115.25
+          light cruise 2600    +10%: load +0.02, pulse us +116.75
+          light cruise 3000    +10%: load +0.02, pulse us +131.75
+          highway 3000         +10%: load +0.05, timing -0.40, mixture factor +0.06, pulse us +535.50
+          highway 3300         +10%: load +0.05, mixture factor +0.03, pulse us +306.50
+          highway climb 3300   +10%: load +0.06, pulse us +323.50
+    Timing Compensation A (IAT) (6 points)
+          light cruise 2200    -10%: timing -1.76 / +10%: timing +1.76
+          light cruise 2600    -10%: timing -1.81 / +10%: timing +1.81
+          light cruise 3000    -10%: timing -1.64 / +10%: timing +1.64
+          highway 3000         -10%: timing -4.57 / +10%: timing +4.57
+          highway 3300         -10%: timing -4.57 / +10%: timing +4.57
+          highway climb 3300   -10%: timing -4.57 / +10%: timing +4.57
+    Max Wastegate Duty Limit Post-Compensation (6 points)
+          light cruise 2200    -10%: duty -3.00
+          light cruise 2600    -10%: duty -3.00
+          light cruise 3000    -10%: duty -2.98
+          highway 3000         -10%: duty -2.98
+          highway 3300         -10%: duty -2.33
+          highway climb 3300   -10%: duty -2.35
+    CL Fueling Target Compensation A (Load) (5 points)
+          coasting 2200        +10%: mixture factor -0.01 / -10%: mixture factor +0.02
+          light cruise 2200    +10%: mixture factor -0.01 / -10%: mixture factor +0.02, pulse us +43.25
+          light cruise 2600    +10%: mixture factor -0.01 / -10%: mixture factor +0.02
+          light cruise 3000    +10%: mixture factor -0.01 / -10%: mixture factor +0.02, pulse us +42.25
+          highway 3000         +10%: mixture factor -0.01, pulse us -71.00 / -10%: mixture factor +0.02, pulse us +72.25
+    Min Primary Base Enrichment 1 Cruise (4 points)
+          coasting 2200        +10%: mixture factor +0.07
+          light cruise 2200    +10%: mixture factor +0.07, pulse us +156.25
+          light cruise 2600    +10%: mixture factor +0.07, pulse us +156.00
+          light cruise 3000    +10%: mixture factor +0.07, pulse us +169.50
+    CL Fueling Target Compensation Imm. Cruise (ECT) (4 points)
+          coasting 2200        -10%: mixture factor -0.01
+          light cruise 2200    -10%: mixture factor -0.01
+          light cruise 2600    -10%: mixture factor -0.01
+          light cruise 3000    -10%: mixture factor -0.01
+    Target Throttle Plate Position Cruise (Requested Torque Ratio) (4 points)
+          coasting 2200        +10%: plate +8.60
+          light cruise 2200    -10%: plate -4.72 / +10%: plate +8.60
+          light cruise 2600    -10%: plate -5.08 / +10%: plate +8.60
+          light cruise 3000    -10%: plate -5.29 / +10%: plate +8.60
+    Requested Torque Base (RPM) (4 points)
+          light cruise 2200    -10%: plate +0.54
+          highway 3000         -10%: plate +0.92 / +10%: plate -0.79
+          highway 3300         -10%: plate +0.85 / +10%: plate -0.72
+          highway climb 3300   -10%: plate +1.21 / +10%: plate -0.92
+    Engine Load Compensation Cruise (MP) (3 points)
+          light cruise 2200    -10%: load -0.03, pulse us -134.50
+          light cruise 2600    -10%: load -0.03, pulse us -136.25
+          light cruise 3000    -10%: load -0.03, pulse us -151.50
+    Base Timing Primary Cruise (3 points)
+          light cruise 2200    -10%: timing -5.27
+          light cruise 2600    -10%: timing -5.27
+          light cruise 3000    -10%: timing -5.27
+    Base Timing Reference Cruise (AVCS related) (3 points)
+          light cruise 2200    -10%: timing -5.27
+          light cruise 2600    -10%: timing -5.27
+          light cruise 3000    -10%: timing -5.27
+    Timing Compensation Imm. Cruise B (ECT) (3 points)
+          light cruise 2200    -10%: timing -5.62 / +10%: timing +5.62
+          light cruise 2600    -10%: timing -5.62 / +10%: timing +5.62
+          light cruise 3000    -10%: timing -5.62 / +10%: timing +5.62
+    Intake Cam Advance Angle Cruise (AVCS) (3 points)
+          light cruise 2200    -10%: cam target -3.00 / +10%: cam target +3.00
+          light cruise 2600    -10%: cam target -3.00 / +10%: cam target +3.00
+          light cruise 3000    -10%: cam target -3.00 / +10%: cam target +3.00
+    Knock Correction Advance Max Cruise (3 points)
+          light cruise 2200    +10%: timing +1.05
+          light cruise 2600    +10%: timing +1.05
+          light cruise 3000    +10%: timing +1.05
+    Primary Open Loop Fueling (KCA Alternate Mode) (3 points)
+          highway 3000         +10%: mixture factor +0.08, pulse us +404.25
+          highway 3300         +10%: mixture factor +0.04, pulse us +188.75 / -10%: mixture factor -0.03, pulse us -150.25
+          highway climb 3300   +10%: mixture factor +0.04, pulse us +224.75 / -10%: mixture factor -0.04, pulse us -224.50
+    Engine Load Compensation Non-Cruise (MP) (3 points)
+          highway 3000         -10%: load -0.05, timing +1.05, pulse us -283.75, cam target +0.82
+          highway 3300         -10%: load -0.05, timing +0.95, mixture factor -0.03, pulse us -380.25
+          highway climb 3300   -10%: load -0.07, pulse us -372.75
+    Base Timing Primary Non-Cruise (3 points)
+          highway 3000         -10%: timing -5.27
+          highway 3300         -10%: timing -5.27
+          highway climb 3300   -10%: timing -5.27
+    Base Timing Reference Non-Cruise (AVCS related) (3 points)
+          highway 3000         -10%: timing -5.27
+          highway 3300         -10%: timing -5.27
+          highway climb 3300   -10%: timing -5.27
+    Timing Compensation Imm. Non-Cruise B (ECT) (3 points)
+          highway 3000         -10%: timing -5.62 / +10%: timing +5.62
+          highway 3300         -10%: timing -5.62 / +10%: timing +5.62
+          highway climb 3300   -10%: timing -5.62 / +10%: timing +5.62
+    Intake Cam Advance Angle Non-Cruise (AVCS) (3 points)
+          highway 3000         -10%: cam target -3.00 / +10%: cam target +3.00
+          highway 3300         -10%: cam target -3.00 / +10%: cam target +3.00
+          highway climb 3300   -10%: cam target -3.00 / +10%: cam target +3.00
+    Target Throttle Plate Position Non-Cruise (Requested Torque Ratio) (3 points)
+          highway 3000         -10%: plate -8.60 / +10%: plate +8.60
+          highway 3300         -10%: plate -8.60 / +10%: plate +8.60
+          highway climb 3300   -10%: plate -8.60 / +10%: plate +8.60
+    Primary Open Loop Fueling Compensation (Timing Compensation)_ (3 points)
+          highway 3000         +10%: mixture factor +0.06, pulse us +292.75
+          highway 3300         +10%: mixture factor +0.02, pulse us +75.50
+          highway climb 3300   +10%: mixture factor +0.02, pulse us +90.00
+    Knock Correction Advance Max Non-Cruise (3 points)
+          highway 3000         +10%: timing +1.05
+          highway 3300         +10%: timing +1.05
+          highway climb 3300   -10%: timing -0.99 / +10%: timing +1.05
+    Minimum Primary Open Loop Enrichment (Throttle) (2 points)
+          light cruise 3000    +10%: mixture factor -0.01
+          highway 3000         +10%: mixture factor -0.01, pulse us -56.50
+    Minimum Primary Open Loop Enrichment (Accelerator) (2 points)
+          light cruise 3000    +10%: mixture factor -0.01
+          highway 3000         +10%: mixture factor -0.01, pulse us -56.50
+    Primary Open Loop Fueling Compensation (ECT) (2 points)
+          highway 3300         -10%: mixture factor -0.01, pulse us -55.50 / +10%: mixture factor +0.01, pulse us +55.75
+          highway climb 3300   -10%: mixture factor -0.02, pulse us -98.50 / +10%: mixture factor +0.02, pulse us +98.50
+    CL to OL Delay_ (2 points)
+          highway 3300         +10%: mixture factor -0.10, pulse us -471.75
+          highway climb 3300   +10%: mixture factor -0.15, pulse us -882.25
+    Manifold Pressure Sensor Limits (CEL) (1 points)
+          coasting 2200        +10%: mixture factor +0.04
+    Base Timing Idle Minimum (1 points)
+          coasting 2200        -10%: timing -4.22 / +10%: timing +4.22
+    Timing Compensation Imm. Cruise A (ECT) (1 points)
+          coasting 2200        -10%: timing -5.62 / +10%: timing +5.62
+    Min Primary Base Enrichment 1 Non-Cruise (1 points)
+          highway 3000         +10%: mixture factor +0.07, pulse us +317.00
+    * Minimum Active Primary Open Loop Enrichment (1 points)
+          highway 3000         -10%: mixture factor +0.05, pulse us +218.25
+    CL Fueling Target Compensation Imm. Non-Cruise (ECT) (1 points)
+          highway 3000         -10%: mixture factor -0.01, pulse us -71.00
+    Max Wastegate Duty_ (1 points)
+          highway climb 3300   -10%: duty -1.38
+
+    real	5m1.866s
+    user	0m0.609s
+    sys	0m0.081s
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, check against the logs: final timing within 0.4 degrees, load within 0.02, torque request within 2 at all seven points.
+- OBSERVED: plate reads 15.5 to 31.1 where the log shows 8.2 to 26.7. The log has another zero and scale (docs/channel-index.md), so this is not counted as an error.
+- OBSERVED: coasting: "Base Timing Idle Minimum" gives the timing; the base maps do nothing.
+- OBSERVED: at 3300 rpm and load 0.94 to 1.2 the program is in open loop, at 3000 rpm and 0.93 still in closed loop.
+- OBSERVED: one table acts here that had not before: "Minimum Active Primary Open Loop Enrichment", at 3000 rpm and load 0.93.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Middle values of many rows, not one moment. Gear and speed are taken from the gearing, not logged.
+- A tenth of the largest value, as in item 662.
+- Duty and boost target move here too, but at this pedal they have no boost to act on.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

@@ -6,7 +6,7 @@ import glob,json,os,sys
 H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,os.path.join(H,'..')]
 import change_and_compare as D,check_tune as CT,emu_undefined_levers_more as E,emu_tables_without_effect_again as A,emu_idle_whole_program as I
 PAGE=os.path.join(H,'..','..','docs','what-each-table-moves.md')
-ORDER=('press','pull','lift','crank','start','cruise','hot','idle'); HEAD={'press':'pedal press','pull':'full pull','lift':'lift and fuel cut','crank':'cranking','start':'start at 20 °C','cruise':'cruise','hot':'hot, high load','idle':'idle'}
+ORDER=('press','pull','lift','crank','start','cruise','hot','idle'); HEAD={'press':'pedal press','pull':'full pull','lift':'lift and fuel cut','crank':'cranking','start':'start at 20 °C','cruise':'steady 3000 rpm, load 0.6, pedal well in','hot':'hot, high load','idle':'idle'}
 def idle(): c=I.Idle('20.19e',900.); c.run(15000); return [('idle',c,lambda c,ms,each:c.run(ms,each),1500)]
 RUN={'press':E.press,'pull':E.pull,'lift':E.lift,'crank':A.crank,'start':E.startn,'cruise':A.cruise,'hot':lambda:[x for x in E.heat() if 'hot' in x[0] and 'idle' not in x[0]],'idle':idle}
 def tables(): return {t.name:t for t in CT.D.tables if t.address and t.scaling and t.scaling.storagetype in A.FM and 'Trouble' not in (t.category or '') and t.n_cells and t.byte_length}
@@ -37,7 +37,7 @@ def page(R):
        '* **Base timing:** the ECU takes the smaller of the primary map and its "Reference" twin, so raising only one of them shows nothing. Edit both together (item 127).',
        '* **Dead time** ("Injector Latency_") is added after the pulse shown here, so it is in the list at the end although it works. The same goes for values of cylinders 2 to 4: the page watches cylinder 1.',
        '* **Boost tables:** the full pull uses a simple turbo model. Read the direction, not the last digit.',
-       '* "Moved nothing" means: not in these situations. Tables that can never act are in `tables-without-effect.md`.','','%d tables and numbers; %d moved something, %d did not.'%(len(T),len(T)-len(still),len(still)),'']
+       '* **Real light cruise and highway driving** are other points: there the Cruise maps act at 7 to 8 % pedal and the Non-Cruise maps at 18 %. List: `disassembly/analysis/tables_at_real_points_trace.txt` (item 679).','* "Moved nothing" means: not in these situations. Tables that can never act are in `tables-without-effect.md`.','','%d tables and numbers; %d moved something, %d did not.'%(len(T),len(T)-len(still),len(still)),'']
     for c in sorted(cat):
         m=[n for n in cat[c] if n not in still]
         if not m: continue
