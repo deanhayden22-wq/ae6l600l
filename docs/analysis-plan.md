@@ -1005,6 +1005,14 @@ the journal on another model. About 3 hours.
 | 1257 | ✓ **Does idle with the air conditioning on change with 20.19g?** — done 2027-01-02 (batch 100) | item 1252; warm idle in the whole program, `[5BE3]` on and off, 20.19c, f and g | item 1255: the same in 20.19c, f and g, air conditioning off and on |
 | 1258 | ✓ **Can old logs tell when the air conditioning was on?** — done 2027-01-02 (batch 100) | item 1252: timing at warm idle with both states | item 1258: yes at a warm idle: airflow under 4.35 g/s off, over 4.75 on |
 | 1259 | ✓ **Do the checks of batch 100 pass together, and do the pages agree?** — done 2027-01-02 (batch 100) | `scripts/trace/run_checks.py`, `docs/transient-fuel.md`, `docs/findings-for-the-tune.md` | item 1259: 9 scripts pass; two pages up to date |
+| 1260 | **Does the replay fit ordinary warm drives better with the throttle-closed byte held?** (batch 101) | items 461, 1252; ten pieces of 120 s from five warm drives | hold the byte in every replay, or only in starts |
+| 1261 | **Which earlier findings rest on the replay with the pedal up, and do they stand?** (batch 101) | items 461, 462, 464, 477, 494, 534, 540 and the finding of item 1252 | list: stands, or to be made again |
+| 1262 | **Does the car knock more with the air conditioning on?** (batch 101) | item 1258: stretches between two idles of the same state, July and August | rate on and off at equal load and rpm, or too little data |
+| 1263 | **Is the warm idle mixture different with the air conditioning on?** (batch 101) | item 1258: AFC, AFL and wideband in both groups | compare idle trims only within one group, or not |
+| 1264 | **Do the four lines of the night still fit together?** (batch 101) | `scripts/check_lines.py` with the newest branches | clashes by name and what to do |
+| 1265 | **Does the first-drive page need anything from items 1239 to 1262?** (batch 101) | `docs/first-drives-20.19g.md`, `docs/next-steps-with-the-car.md` | lines added, each with its item |
+| 1266 | **Do idle timing and idle airflow after the 20.19g flash have a fair "before"?** (batch 101) | item 1258: warm idle of 20.19c, e, f with the air conditioning off | timing, airflow, plate and trims by tune |
+| 1267 | **Do the checks of batch 101 pass together, and do the pages agree?** (batch 101) | `scripts/trace/run_checks.py`, `docs/findings-for-the-tune.md` | one line that says what was run and passed |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
