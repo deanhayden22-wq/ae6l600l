@@ -16593,3 +16593,14 @@ Trace: `disassembly/analysis/start_bits_on_the_road_trace.txt`. Checks: `scripts
 * **One corner:** if both messages stop while the bits are on, the cut stays until the next key-on. That is a failed start.
 * **Corrected:** the count starts at 250 passes, not 60 as the label of `0x017758` said (item 291).
 * **Log for a start that does not catch:** `0xFFFF7D48`, `0xFFFF5F05`, `0xFFFF5F06`. Should be 0 with the engine running.
+
+---
+
+## 1127. Of the 1,048,576 bytes of the ROM all but 441 have a known job, and scrambling those 441 changes nothing at the engine — **DECODED; EMULATION; ANSWERS plan row 929; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/what_every_byte_is_trace.txt`. Checks: `scripts/trace/what_every_byte_is.py`.
+
+* **Every byte has a class now:** code and its constants 64.7 %, empty 18.6 %, tables, numbers and lists 16 %, the rest small.
+* **Read by nobody:** 441 bytes in 48 pieces, spare list entries and single numbers between used ones. Scrambled at cruise, full pedal and a start, they change nothing.
+* **The 79.7 % "claimed by nothing" in the older notes** counts only definitions and record cells. It is not a measure of what is unknown.
+* **Not covered:** a self-test limit could still be among the 441; a class says who reads a byte, not what it means.

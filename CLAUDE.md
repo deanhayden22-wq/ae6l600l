@@ -625,6 +625,7 @@ image        1,048,576 bytes
 | …**named** by a definition | **147** |
 | …**unnamed** | **947** (open-holes #7) |
 | data bytes claimed by neither defs nor disassembly | **256,237 of 321,468 = 79.7%** |
+| bytes of the ROM with no known reader or job (`scripts/trace/what_every_byte_is.py`, item 1127) | **441**; scrambled, they move nothing |
 | entities `VERIFIED-BOTH` | 367 of 4,727 = 7.8% |
 
 **Analysed is not the same as proven on the car.** Nearly all of it was read by one reader and checked in the emulator.
