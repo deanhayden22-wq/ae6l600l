@@ -18,7 +18,7 @@ THEY FIT. NO NUMBER IS USED TWICE.
   3. ORDER: first run, tandem, lane3, lane4.
   4. CONFLICTS GIT WILL SHOW, and what to do:
        docs/corrections.md, docs/analysis-plan.md       keep both sides; a few rows of the plan are then there twice: keep the ticked one
-       disassembly/maps/decoded_labels.json             keep both sides; for the cells named twice (L6 below) keep either, they say the same
+       disassembly/maps/decoded_labels.json             keep both sides, but one record only for each of the 16 cells named twice (L6 below)
        ImportAE5L600L.java, RetireStaleLabels.java       do not join by hand: python3 scripts/mapping/sync_decoded_labels.py --apply
        function_census.json, docs/verification-status.*  do not join by hand: function_census.py and coverage_map.py make them
        hot_restart_trace.txt                             keep the one of the first run
@@ -37,6 +37,8 @@ OBSERVED: what the check script printed (scripts/check_lines.py)
     L4 PASS docs/corrections.md, both sides kept: 746 numbers, missing: none; to tidy by hand, there twice: none
     L4 PASS docs/analysis-plan.md, both sides kept: 619 numbers, missing: none; to tidy by hand, there twice: [442, 443, 444, 445, 446, 447, 448, 449, 761, 762, 763]
     L5 PASS 3 files git joins by itself; make again after the merge: disassembly/maps/function_census.json, docs/verification-status.json, docs/verification-status.md; needs a look: disassembly/analysis/hot_restart_trace.txt, disassembly/ghidra/ImportAE5L600L.java, disassembly/ghidra/RetireStaleLabels.java, disassembly/maps/decoded_labels.json, docs/analysis-plan.md, docs/corrections.md
+    L6 PASS 16 addresses named in two lines: 0xFFFF8DC0, 0xFFFF8DC1, 0xFFFF8DC2, 0xFFFF8DC3, 0xFFFF8DC4, 0xFFFF8DC5, 0xFFFF8DC6, 0xFFFF8DC7, 0xFFFF8DC8, 0xFFFF8DC9, 0xFFFF8DCA, 0xFFFF8DCB, 0xFFFF8DCC, 0xFFFF8DCD, 0xFFFF8DCE, 0xFFFF8DCF
+    ALL PASS 7
 
 ====================================================================================================================
 FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)

@@ -68,7 +68,7 @@ def main(L):
         for b in L[i + 1:]: hand |= {x for x in git('merge-tree', '--write-tree', '--name-only', '--no-messages', a, b, ok=False).splitlines()[1:] if x}
     hand = sorted(hand); auto = [p for p in pair if p not in hand]
     say('L5', True, f'{len(auto)} files git joins by itself; make again after the merge: ' + ', '.join(p for p in hand if p in MADE) + '; needs a look: ' + (', '.join(p for p in hand if p not in MADE) or 'none'))
-    rec = lambda c: json.loads(show(c, 'disassembly/maps/decoded_labels.json'))['records']; J = {r: rec(r) for r in L}; two = set()
+    rec = lambda c: {str(x.get('addr') or x.get('address')): x for x in json.loads(show(c, 'disassembly/maps/decoded_labels.json'))['records']}; J = {r: rec(r) for r in L}; two = set()
     for i, a in enumerate(L):
         for b in L[i + 1:]: m = rec(git('merge-base', a, b).strip()); two |= {k for k in J[a].keys() & J[b].keys() if J[a][k].get('name') != J[b][k].get('name') and m.get(k, {}).get('name') not in (J[a][k].get('name'), J[b][k].get('name'))}
     say('L6', len(two) < 50, f'{len(two)} addresses named in two lines: ' + (', '.join(sorted(two)) or 'none')); print('ALL PASS' if all(OK) else 'FAIL', len(OK)); return not all(OK)
