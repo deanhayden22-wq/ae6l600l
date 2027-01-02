@@ -24904,9 +24904,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF40CCL, "front_sensor_zero_volts",
             "[TRACED] f32: Voltage at zero current, mean of 20 readings; 2.2 V before that. Written by "
             + "0x004C68. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
-        count += labelComment(0xFFFF40D0L, "front_o2_resistance_elem_40D0",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x005004; "
-            + "used by 0x06C00A. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF40D0L, "front_afr_volts_raw",
+            "[TRACED] f32: Front sensor signal from converter input 12, volts, before the step limit ([40D4] "
+            + "is after it). (item 847) Trace: sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFF40D4L, "front_afr_volts_limited",
             "[TRACED] f32 V: front-sensor voltage after the step limit. (item 239) Trace: "
             + "front_afr_path_trace.txt (corrections item 239).");
@@ -24941,9 +24941,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF40F4L, "front_sensor_ohms_due",
             "[TRACED] u8: 1 = a resistance reading is due, set at each new heater period. Written by "
             + "0x004C68. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
-        count += labelComment(0xFFFF40F5L, "front_sensor_next_step_start_elem_40F5",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x004F5E; used "
-            + "by 0x004CCE. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF40F5L, "front_sensor_ohms_step_ms",
+            "[TRACED] u8: Ms left in the resistance reading of the front sensor: 2 when one starts, then down "
+            + "to 0. (item 847) Trace: sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFF40F6L, "front_sensor_ohms_waiting",
             "[TRACED] u8: 1 = the reading was started, its value comes 8 ms later. Written by 0x004C68. (item "
             + "830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
@@ -25552,9 +25552,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] u8: 1 = the output stays off. Slow output of 0x00C70C, rear sensor heater (item 399: "
             + "inferred). Written by 0x00C664, 0x00C694, 0x00C76C. (item 831) Trace: "
             + "crank_injector_network_driver_cells_trace.txt (corrections item 831).");
-        count += labelComment(0xFFFF444CL, "p0141_heater_task_in_444C",
-            "[TRACED] u8: no store was found; used by 0x082018, 0x0822D0, 0x08232E and 1 more. (item 448) "
-            + "Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF444CL, "driver_chip_answer_5",
+            "[TRACED] u8: Answer 5 of the driver chips, stored whole. Bits 0 and 1 tell the rear heater check "
+            + "how the heater line stands. Answer 13 goes to [444D]. (item 847) Trace: "
+            + "sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFF444EL, "driver_chip_1_word_unused",
             "[TRACED] u16: Word for driver chip 1. 0 at the start; only code that nothing calls changes it. "
             + "Written by 0x00CB08. (item 831) Trace: crank_injector_network_driver_cells_trace.txt "
@@ -25646,26 +25647,24 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF44A5L, "rev_counter_running",
             "[TRACED] u8: 1 = the rev counter signal runs. Written by 0x00D140, 0x00D268. (item 831) Trace: "
             + "crank_injector_network_driver_cells_trace.txt (corrections item 831).");
-        count += labelComment(0xFFFF44A8L, "tumble_volts_filter_elem_44A8",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x00D4FC; "
-            + "used by 0x0209DC. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF44ACL, "tumble_volts_filter_elem_44AC",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x00D4FC; "
-            + "used by 0x0209DC. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF44A8L, "tumble_valve_1_opening",
+            "[TRACED] f32: Opening of tumble valve 1: smoothed volts x scale + offset, never under 0. (item "
+            + "847) Trace: sensor_heater_test_cells_trace.txt (corrections item 847).");
+        count += labelComment(0xFFFF44ACL, "tumble_valve_2_opening",
+            "[TRACED] f32: Opening of tumble valve 2, the same way. (item 847) Trace: "
+            + "sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFF44B0L, "tumble_valve_1_count_smoothed",
             "[TRACED] u16: Smoothed converter count of tumble valve 1 position. Written by 0x00D4EC. (item "
             + "831) Trace: crank_injector_network_driver_cells_trace.txt (corrections item 831).");
         count += labelComment(0xFFFF44B2L, "tumble_valve_2_count_smoothed",
             "[TRACED] u16: The same for tumble valve 2. Written by 0x00D4EC. (item 831) Trace: "
             + "crank_injector_network_driver_cells_trace.txt (corrections item 831).");
-        count += labelComment(0xFFFF44B4L, "throttle_position_range_check_elem_44B4",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x00D658; "
-            + "used by 0x01E816, 0x01F38C, 0x01F3B4 and 5 more. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF44B8L, "throttle_position_range_check_elem_44B8",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x00D658; "
-            + "used by 0x01F396, 0x01F3B8, 0x01F3F6 and 2 more. (item 448) Trace: cells_without_store_trace.txt "
-            + "(corrections item 448).");
+        count += labelComment(0xFFFF44B4L, "plate_sensor_1_opening",
+            "[TRACED] f32: Throttle plate from sensor 1 (25 a volt). A single reading outside the range is "
+            + "skipped. (item 847) Trace: sensor_heater_test_cells_trace.txt (corrections item 847).");
+        count += labelComment(0xFFFF44B8L, "plate_sensor_2_opening",
+            "[UNVERIFIED] f32: Throttle plate from sensor 2 (31.25 a volt less 31.25). The same filter. (item "
+            + "847) Trace: sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFF44BCL, "plate_sensor_counts",
             "[TRACED] u16 x 2, throttle plate sensor 1 and 2 counts ([44BC], [44BE]). (item 419) Trace: "
             + "raw_sensor_cells_trace.txt (corrections item 419).");
@@ -25990,9 +25989,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5C24L, "front_o2_heater_input",
             "[TRACED] f32 copy of the number handed to the front O2 heater duty step. (item 420) Trace: "
             + "network_input_cells_trace.txt (corrections item 420).");
-        count += labelComment(0xFFFF5C28L, "front_o2_heater_pedal_stop_elem_5C28",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x013108; "
-            + "used by 0x08204C. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF5C28L, "front_heater_duty_out",
+            "[TRACED] f32: Duty given to the front heater output, %. 0 during the stop after a pedal stamp. "
+            + "Must be 75 or less for the rear heater check. (item 847) Trace: "
+            + "sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFF5C2CL, "front_heater_duty_at_start",
             "[UNVERIFIED] f32: Heater duty at start-up, 100 %. Written by 0x01328E. (item 821) Trace: "
             + "boost_network_cells_trace.txt (corrections item 821).");
@@ -26024,9 +26024,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5C48L, "pedal_stamp",
             "[TRACED] u8: 1 = pedal at 36 % or more and rising 0.5 % or more in a pass. Written by 0x013108. "
             + "(item 821) Trace: boost_network_cells_trace.txt (corrections item 821).");
-        count += labelComment(0xFFFF5C4AL, "front_o2_heater_duty_elem_5C4A",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x012B16; used "
-            + "by 0x0A62E0. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF5C4AL, "front_heater_second_step",
+            "[TRACED] u8: 1 = second step of a warm-up (modes 2, 4, 6, 8), or the sensor is hot (under 45 "
+            + "ohm). 0 = first step, or sensor not in use. (item 847) Trace: sensor_heater_test_cells_trace.txt "
+            + "(corrections item 847).");
         count += labelComment(0xFFFF5C4BL, "front_o2_full_heat",
             "[TRACED] 1 only in the last heater step at 100 % duty. (item 308) Trace: open_setters_trace.txt "
             + "(corrections item 308).");
@@ -26068,9 +26069,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5C70L, "key_state_last_pass_heater_save",
             "[TRACED] u8: [8E98] of the last pass, for the save at key-off. Written by 0x012FF4. (item 835) "
             + "Trace: boost_network_helper_cells_trace.txt (corrections item 835).");
-        count += labelComment(0xFFFF5C71L, "front_o2_heater_pedal_stop_elem_5C71",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x013108; used "
-            + "by 0x01328E. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF5C71L, "front_heater_duty_over_20",
+            "[TRACED] u8: 1 once the front heater duty is 20 % or more; 0 with the engine stopped. (item 847) "
+            + "Trace: sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFF5C72L, "front_heater_duty_over_20_last",
             "[TRACED] u8: Last value of [5C71], heater duty 20 % or more. Written by 0x01328E. (item 821) "
             + "Trace: boost_network_cells_trace.txt (corrections item 821).");
@@ -26101,15 +26102,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5C7CL, "tumble_motor_fault_count_a",
             "[TRACED] u16 x 2: P2009 / P2012 at 10. (item 348) Trace: intake_flap_codes_trace.txt "
             + "(corrections item 348).");
-        count += labelComment(0xFFFF5C7EL, "tumble_motor_codes_on_both_in_5C7E",
-            "[UNVERIFIED] u16: no store was found; used by 0x08DCE4. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF5C7EL, "tumble_valve_2_on_fault_count",
+            "[TRACED] u16: Bad passes of the valve 2 motor line, switched on. 10 = P2012. (item 847) Trace: "
+            + "sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFF5C80L, "tumble_motor_fault_count_b",
             "[TRACED] u16 x 2: P2008 / P2011 at 20. (item 348) Trace: intake_flap_codes_trace.txt "
             + "(corrections item 348).");
-        count += labelComment(0xFFFF5C82L, "at_08DC80_08DD1A_in_5C82",
-            "[UNVERIFIED] u16: no store was found; used by 0x08DC30, 0x08DD1A. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF5C82L, "tumble_valve_2_off_fault_count",
+            "[TRACED] u16: Bad passes of the valve 2 motor line, switched off. 20 = P2011. (item 847) Trace: "
+            + "sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFF5C84L, "tumble_motor_line_check_calls",
             "[TRACED] u16: Calls 0 to 23 for the check of the tumble valve motor lines. Written by 0x013330, "
             + "0x0133CE, 0x013422. (item 835) Trace: boost_network_helper_cells_trace.txt (corrections item "
@@ -27756,9 +27757,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5FFCL, "cruise_speed",
             "[TRACED] f32 lagged speed the cruise control works with, km/h. (item 420) Trace: "
             + "network_input_cells_trace.txt (corrections item 420).");
-        count += labelComment(0xFFFF6000L, "cruise_speed_and_error_elem_6000",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x018DC0; "
-            + "used by 0x018DC0. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF6000L, "cruise_speed_last",
+            "[TRACED] f32: Cruise speed [5FFC] of the update before. First of 20 older values. (item 847) "
+            + "Trace: sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFF6050L, "cruise_speed_change",
             "[UNVERIFIED] f32: Speed change over 8 samples, +-128. Written by 0x018DC0. (item 836) Trace: "
             + "cruise_sensor_helper_cells_trace.txt (corrections item 836).");
@@ -28599,9 +28600,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF62AEL, "keyoff_rest_abort",
             "[TRACED] 1 = this key-off measurement was given up. (item 338) Trace: kept_positions_trace.txt "
             + "(corrections item 338).");
-        count += labelComment(0xFFFF62AFL, "sample_window_flag_elem_62AF",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x01EF78; used "
-            + "by 0x01F08A. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF62AFL, "keyoff_measure_on",
+            "[TRACED] u8: 1 = the rest position of the plate is measured now: key off 449 passes or more, "
+            + "both spring tests good, not yet measured. (item 847) Trace: sensor_heater_test_cells_trace.txt "
+            + "(corrections item 847).");
         count += labelComment(0xFFFF62B0L, "plate_1_sample_newest",
             "[TRACED] f32: Newest of six samples of plate sensor 1. Written by 0x01EBE0, 0x01EFAA. (item 836) "
             + "Trace: cruise_sensor_helper_cells_trace.txt (corrections item 836).");
@@ -28683,15 +28685,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6314L, "plate_sample_newest",
             "[UNVERIFIED] f32: Newest sample of plate opening [62DC]. Written by 0x01F588. (item 836) Trace: "
             + "cruise_sensor_helper_cells_trace.txt (corrections item 836).");
-        count += labelComment(0xFFFF631CL, "plate_change_update_elem_631C",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x01F588; "
-            + "used by 0x01F588. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF6324L, "plate_change_update_elem_6324",
-            "[UNVERIFIED] 32 bit: element of a table or record. Stored through a pointer or index in 0x01F588; "
-            + "used by 0x01F588. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF6334L, "plate_change_update_elem_6334",
-            "[TRACED] 32 bit: element of a table or record. Stored through a pointer or index in 0x01F588; "
-            + "used by 0x01F588. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF631CL, "plate_opening_2_passes_ago",
+            "[CITED] f32: Throttle plate 2 passes ago. Tip-in fuel starts from the change since then. (item "
+            + "847) Trace: sensor_heater_test_cells_trace.txt (corrections item 847).");
+        count += labelComment(0xFFFF6324L, "plate_opening_4_passes_ago",
+            "[UNVERIFIED] f32: Throttle plate 4 passes ago. (item 847) Trace: sensor_heater_test_cells_trace.txt "
+            + "(corrections item 847).");
+        count += labelComment(0xFFFF6334L, "plate_opening_8_passes_ago",
+            "[TRACED] f32: Throttle plate 8 passes ago, the oldest kept. (item 847) Trace: "
+            + "sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFF6338L, "plate_above_idle_now",
             "[UNVERIFIED] f32: [62F8] of this call. Written by 0x01F5D0. (item 836) Trace: "
             + "cruise_sensor_helper_cells_trace.txt (corrections item 836).");
@@ -29223,9 +29225,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6552L, "front_o2_hot",
             "[TRACED] Byte: 1 = front sensor hot (35 ohms or less). (item 248) Trace: "
             + "logged_afr_1470_trace.txt (corrections item 248).");
-        count += labelComment(0xFFFF6553L, "front_o2_hot_flags_elem_6553",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x021B64; used "
-            + "by 0x021D9A. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF6553L, "front_o2_nearly_hot",
+            "[TRACED] u8: 1 = front sensor usable before it is fully hot: 35 to 50 ohm, target within 1 % of "
+            + "1.0 and the signal has moved off the target. (item 847) Trace: "
+            + "sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFF6554L, "front_lean_episode_6554",
             "[TRACED] Byte: 1 while lag front lambda [6540] > 1.18 (0x021C68). Trace: "
             + "closed_loop_gate_bytes_trace.txt (corrections item 152).");
@@ -29572,9 +29575,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6600L, "road_speed_message_with_rpm",
             "[TRACED] f32: Road speed message [5FA0], taken together with the rpm. Written by 0x023008. (item "
             + "837) Trace: sensor_air_snapshot_helper_cells_trace.txt (corrections item 837).");
-        count += labelComment(0xFFFF6604L, "speed_history_shift_in_6604",
-            "[UNVERIFIED] 32 bit: no store was found; used by 0x023016. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF6604L, "rpm_history_source_unwritten",
+            "[CITED] f32: Copied to [661C]. No store to it was found, so 0 as far as known. (item 847) "
+            + "Trace: sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFF660CL, "rpm_older_a",
             "[UNVERIFIED] f32: Older rpm value, moved from [6614]. Written by 0x023016. (item 822) Trace: "
             + "cruise_sensor_cells_trace.txt (corrections item 822).");
@@ -29727,8 +29730,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "main-list pass (saturating). It is the decay gate of [7354] (>38) and [7374] (>0). Trace: "
             + "ffb_cl_side_trace.txt (corrections item 114).");
         count += labelComment(0xFFFF67EEL, "seconds_since_start",
-            "[TRACED] u16: 1.024 s steps since cranking ended (use in 0x0415B8 and 0x06E8E0). (item 449) "
-            + "Trace: small_open_questions_trace.txt (corrections item 449).");
+            "[TRACED] u16: Steps of 1.024 s since cranking ended. 0 while cranking. (item 847) Trace: "
+            + "sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFF67F0L, "start_stumble_passes",
             "[TRACED] u16 passes with a stumble after the start. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
@@ -38926,12 +38929,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9318L, "ctl7904_window_high",
             "[TRACED] f32 kept rear trim plus a band by airflow; no reader. No evap pressure. (item 413) "
             + "Trace: names_cam_trace.txt (corrections item 413).");
-        count += labelComment(0xFFFF931CL, "front_stuck_run_ratio_elem_931C",
-            "[TRACED] u16: element of a table or record. Stored through a pointer or index in 0x066EBC; used "
-            + "by 0x087A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF931EL, "front_stuck_run_ratio_elem_931E",
-            "[TRACED] u16: element of a table or record. Stored through a pointer or index in 0x066EBC; used "
-            + "by 0x087A02. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFF931CL, "p2196_drive_ratio",
+            "[TRACED] u16: Drives with the P2196 test finished / drives counted. 8192 = every counted drive, "
+            + "65535 = no drive counted yet. For the scan tool. (item 847) Trace: "
+            + "sensor_heater_test_cells_trace.txt (corrections item 847).");
+        count += labelComment(0xFFFF931EL, "p2195_drive_ratio",
+            "[TRACED] u16: The same for P2195. 8192 = every counted drive, 65535 = no drive counted yet. For "
+            + "the scan tool. (item 847) Trace: sensor_heater_test_cells_trace.txt (corrections item 847).");
         return count;
         }
     }
@@ -39202,9 +39206,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF94B3L, "front_o2_test_phase",
             "[TRACED] byte: 0 = +3 %, 1 = -3 %. (item 254) Trace: front_sensor_test_trace.txt (corrections "
             + "item 254).");
-        count += labelComment(0xFFFF94B4L, "front_o2_test_sensor_side_elem_94B4",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x069B10; used "
-            + "by 0x067A00. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF94B4L, "front_test_value_under_mean",
+            "[TRACED] u8: 1 = the front sensor value is at or under its mean, in the front sensor test. (item "
+            + "847) Trace: sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFF94B5L, "front_lean_turn_found",
             "[TRACED] u8: 1 = the turn of this lean-going half swing has been found. Written by 0x067136. "
             + "(item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
@@ -42447,9 +42451,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA3EEL, "p0140_low_half_passes",
             "[UNVERIFIED] u16: The same for the low half. Written by 0x080AEC. (item 826) Trace: "
             + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
-        count += labelComment(0xFFFFA3F0L, "p0140_done_ratio_elem_A3F0",
-            "[TRACED] u16: element of a table or record. Stored through a pointer or index in 0x080DEC; used "
-            + "by 0x0875E4, 0x087AD0. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFFA3F0L, "p0140_drive_ratio",
+            "[TRACED] u16: The same for P0140. 8192 = every counted drive, 65535 = no drive counted yet. For "
+            + "the scan tool. (item 847) Trace: sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFFA3F2L, "p0140_lean_cuts_a",
             "[UNVERIFIED] u8: Lean fuel cuts of 5 s begun over 1600 rpm, counted for one half of the activity "
             + "test. Written by 0x080AEC. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item "
@@ -42514,14 +42518,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA41FL, "rear_cut_possible_counted",
             "[UNVERIFIED] u8: 1 = this drive is counted in [2E80]. Written by 0x081C84. (item 826) Trace: "
             + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
-        count += labelComment(0xFFFFA420L, "p0140_ratio_pair_elem_A420",
-            "[TRACED] u16: element of a table or record. Stored through a pointer or index in 0x081E14; used "
-            + "by 0x081A64, 0x081B26, 0x081EB2. (item 449) Trace: small_open_questions_trace.txt (corrections "
-            + "item 449).");
-        count += labelComment(0xFFFFA422L, "p0140_ratio_pair_elem_A422",
-            "[UNVERIFIED] u16: element of a table or record. Stored through a pointer or index in 0x081E14; used "
-            + "by 0x081A64, 0x081B26, 0x081EB2. (item 449) Trace: small_open_questions_trace.txt (corrections "
-            + "item 449).");
+        count += labelComment(0xFFFFA420L, "p013e_drive_ratio",
+            "[TRACED] u16: The same for P013E. 8192 = every counted drive, 65535 = no drive counted yet. For "
+            + "the scan tool. (item 847) Trace: sensor_heater_test_cells_trace.txt (corrections item 847).");
+        count += labelComment(0xFFFFA422L, "p013a_b_drive_ratio",
+            "[CITED] u16: The same for P013A and P013B. 8192 = every counted drive, 65535 = no drive counted "
+            + "yet. For the scan tool. (item 847) Trace: sensor_heater_test_cells_trace.txt (corrections item "
+            + "847).");
         count += labelComment(0xFFFFA424L, "rear_tests_reported_share",
             "[TRACED] u16: Share of the same pair, steps of 1/8192. Written by 0x081A64, 0x081B26, 0x081EB2. "
             + "(item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
@@ -42621,10 +42624,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA48CL, "rear_heater_warm_passes",
             "[TRACED] u16: 64 ms passes with the rear heater on. (item 329) Trace: "
             + "rear_sensor_response_trace.txt (corrections item 329).");
-        count += labelComment(0xFFFFA48EL, "rear_heater_on_timer_elem_A48E",
-            "[TRACED] u16: element of a table or record. Stored through a pointer or index in 0x082C54; used "
-            + "by 0x080538, 0x08070E, 0x083ADC. (item 449) Trace: small_open_questions_trace.txt (corrections "
-            + "item 449).");
+        count += labelComment(0xFFFFA48EL, "rear_heater_on_passes",
+            "[TRACED] u16: Passes since the rear heater came on; 0 when it is off. (item 847) Trace: "
+            + "sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFFA492L, "exhaust_temp_cut_passes",
             "[TRACED] u16: Passes of 128 ms in this fuel cut, 0 without a cut. Picks the cooling speed of the "
             + "estimate. Written by 0x082E96. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections "
@@ -42638,12 +42640,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA499L, "rear_fall_fail_flag",
             "[TRACED] u8 1 = P013A failed. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
             + "329).");
-        count += labelComment(0xFFFFA49AL, "rear_response_done_counters_in_A49A",
-            "[TRACED] u8: no store was found; used by 0x081C84. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFFA49BL, "rear_fall_verdict_elem_A49B",
-            "[TRACED] u8: element of a table or record. Stored through a pointer or index in 0x0836CE; used "
-            + "by 0x081C84. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFFA49AL, "rear_fall_test_failed_run",
+            "[TRACED] u8: 1 = the P013A test ended with a fail in this drive. (item 847) Trace: "
+            + "sensor_heater_test_cells_trace.txt (corrections item 847).");
+        count += labelComment(0xFFFFA49BL, "rear_fall_test_good_run",
+            "[TRACED] u8: 1 = a fuel cut for the P013A test ended with no fail. Either flag counts the drive "
+            + "as tested. (item 847) Trace: sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFFA49CL, "exhaust_temp_estimate_on",
             "[TRACED] u8: 1 = the rear heater was on with the engine running since the start; the estimate "
             + "runs. 0 with the engine stopped. Written by 0x082D76. (item 814) Trace: "
@@ -42790,12 +42792,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA508L, "rear_cut_pass_count",
             "[TRACED] u16: 32 ms passes in this fuel cut. (item 329) Trace: rear_sensor_response_trace.txt "
             + "(corrections item 329).");
-        count += labelComment(0xFFFFA50FL, "rear_response_done_counters_in_A50F",
-            "[TRACED] u8: no store was found; used by 0x081C84. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFFA510L, "rear_response_done_counters_in_A510",
-            "[TRACED] u8: no store was found; used by 0x081C84. (item 448) Trace: "
-            + "cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFFA50FL, "rear_cut_test_failed_run",
+            "[TRACED] u8: 1 = the P013E test ended with a fail in this drive. (item 847) Trace: "
+            + "sensor_heater_test_cells_trace.txt (corrections item 847).");
+        count += labelComment(0xFFFFA510L, "rear_cut_test_good_run",
+            "[TRACED] u8: 1 = the P013E test ended with a pass. Either flag counts the drive as tested. (item "
+            + "847) Trace: sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFFA511L, "rear_stuck_rich_fail_flag",
             "[TRACED] u8 1 = P013E failed. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
             + "329).");
@@ -43727,9 +43729,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA7C2L, "air_line_word_newest",
             "[TRACED] u16: Newest of 12 samples of the pump sensor word, 4 ms apart. Written by 0x08922C. "
             + "(item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
-        count += labelComment(0xFFFFA7D8L, "air_line_volts_history_elem_A7D8",
-            "[UNVERIFIED] u16: element of a table or record. Stored through a pointer or index in 0x08922C; used "
-            + "by 0x08922C. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
+        count += labelComment(0xFFFFA7D8L, "air_line_word_oldest",
+            "[UNVERIFIED] u16: Oldest of 12 samples of the pump sensor word. The volts [A5EC] come from it. (item "
+            + "847) Trace: sensor_heater_test_cells_trace.txt (corrections item 847).");
         count += labelComment(0xFFFFA7DAL, "p0410_pump_passes",
             "[TRACED] u16: Passes with pump and air valves on. Judging starts at 63. Written by 0x08942E. "
             + "(item 827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");

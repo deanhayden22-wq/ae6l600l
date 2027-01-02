@@ -123871,12 +123871,12 @@
   {
    "address": "0xFFFF40D0",
    "kind": "ram",
-   "name": "front_o2_resistance_elem_40D0",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x005004; used by 0x06C00A. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "front_o2_resistance_elem_40D0"
+   "name": "front_afr_volts_raw",
+   "comment": "f32: Front sensor signal from converter input 12, volts, before the step limit ([40D4] is after it). (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "front_afr_volts_raw"
   },
   {
    "address": "0xFFFF4334",
@@ -124061,32 +124061,32 @@
   {
    "address": "0xFFFF444C",
    "kind": "ram",
-   "name": "p0141_heater_task_in_444C",
-   "comment": "u8: no store was found; used by 0x082018, 0x0822D0, 0x08232E and 1 more. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "p0141_heater_task_in_444C"
+   "name": "driver_chip_answer_5",
+   "comment": "u8: Answer 5 of the driver chips, stored whole. Bits 0 and 1 tell the rear heater check how the heater line stands. Answer 13 goes to [444D]. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "driver_chip_answer_5"
   },
   {
    "address": "0xFFFF44AC",
    "kind": "ram",
-   "name": "tumble_volts_filter_elem_44AC",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x00D4FC; used by 0x0209DC. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "tumble_volts_filter_elem_44AC"
+   "name": "tumble_valve_2_opening",
+   "comment": "f32: Opening of tumble valve 2, the same way. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "tumble_valve_2_opening"
   },
   {
    "address": "0xFFFF44B8",
    "kind": "ram",
-   "name": "throttle_position_range_check_elem_44B8",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x00D658; used by 0x01F396, 0x01F3B8, 0x01F3F6 and 2 more. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "throttle_position_range_check_elem_44B8"
+   "name": "plate_sensor_2_opening",
+   "comment": "f32: Throttle plate from sensor 2 (31.25 a volt less 31.25). The same filter. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "plate_sensor_2_opening"
   },
   {
    "address": "0xFFFF44C8",
@@ -124151,12 +124151,12 @@
   {
    "address": "0xFFFF5C28",
    "kind": "ram",
-   "name": "front_o2_heater_pedal_stop_elem_5C28",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x013108; used by 0x08204C. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "front_o2_heater_pedal_stop_elem_5C28"
+   "name": "front_heater_duty_out",
+   "comment": "f32: Duty given to the front heater output, %. 0 during the stop after a pedal stamp. Must be 75 or less for the rear heater check. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "front_heater_duty_out"
   },
   {
    "address": "0xFFFF5E7A",
@@ -124561,52 +124561,52 @@
   {
    "address": "0xFFFF6000",
    "kind": "ram",
-   "name": "cruise_speed_and_error_elem_6000",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x018DC0; used by 0x018DC0. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "cruise_speed_and_error_elem_6000"
+   "name": "cruise_speed_last",
+   "comment": "f32: Cruise speed [5FFC] of the update before. First of 20 older values. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "cruise_speed_last"
   },
   {
    "address": "0xFFFF631C",
    "kind": "ram",
-   "name": "plate_change_update_elem_631C",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x01F588; used by 0x01F588. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "plate_change_update_elem_631C"
+   "name": "plate_opening_2_passes_ago",
+   "comment": "f32: Throttle plate 2 passes ago. Tip-in fuel starts from the change since then. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "plate_opening_2_passes_ago"
   },
   {
    "address": "0xFFFF6324",
    "kind": "ram",
-   "name": "plate_change_update_elem_6324",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x01F588; used by 0x01F588. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "plate_change_update_elem_6324"
+   "name": "plate_opening_4_passes_ago",
+   "comment": "f32: Throttle plate 4 passes ago. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "plate_opening_4_passes_ago"
   },
   {
    "address": "0xFFFF6334",
    "kind": "ram",
-   "name": "plate_change_update_elem_6334",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x01F588; used by 0x01F588. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "plate_change_update_elem_6334"
+   "name": "plate_opening_8_passes_ago",
+   "comment": "f32: Throttle plate 8 passes ago, the oldest kept. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "plate_opening_8_passes_ago"
   },
   {
    "address": "0xFFFF6604",
    "kind": "ram",
-   "name": "speed_history_shift_in_6604",
-   "comment": "32 bit: no store was found; used by 0x023016. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "speed_history_shift_in_6604"
+   "name": "rpm_history_source_unwritten",
+   "comment": "f32: Copied to [661C]. No store to it was found, so 0 as far as known. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "rpm_history_source_unwritten"
   },
   {
    "address": "0xFFFF7237",
@@ -125591,22 +125591,22 @@
   {
    "address": "0xFFFF931C",
    "kind": "ram",
-   "name": "front_stuck_run_ratio_elem_931C",
-   "comment": "u16: element of a table or record. Stored through a pointer or index in 0x066EBC; used by 0x087A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "front_stuck_run_ratio_elem_931C"
+   "name": "p2196_drive_ratio",
+   "comment": "u16: Drives with the P2196 test finished / drives counted. 8192 = every counted drive, 65535 = no drive counted yet. For the scan tool. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "p2196_drive_ratio"
   },
   {
    "address": "0xFFFF931E",
    "kind": "ram",
-   "name": "front_stuck_run_ratio_elem_931E",
-   "comment": "u16: element of a table or record. Stored through a pointer or index in 0x066EBC; used by 0x087A02. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "front_stuck_run_ratio_elem_931E"
+   "name": "p2195_drive_ratio",
+   "comment": "u16: The same for P2195. 8192 = every counted drive, 65535 = no drive counted yet. For the scan tool. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "p2195_drive_ratio"
   },
   {
    "address": "0xFFFF96E4",
@@ -125761,32 +125761,32 @@
   {
    "address": "0xFFFFA50F",
    "kind": "ram",
-   "name": "rear_response_done_counters_in_A50F",
-   "comment": "u8: no store was found; used by 0x081C84. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "rear_response_done_counters_in_A50F"
+   "name": "rear_cut_test_failed_run",
+   "comment": "u8: 1 = the P013E test ended with a fail in this drive. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "rear_cut_test_failed_run"
   },
   {
    "address": "0xFFFFA510",
    "kind": "ram",
-   "name": "rear_response_done_counters_in_A510",
-   "comment": "u8: no store was found; used by 0x081C84. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "rear_response_done_counters_in_A510"
+   "name": "rear_cut_test_good_run",
+   "comment": "u8: 1 = the P013E test ended with a pass. Either flag counts the drive as tested. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "rear_cut_test_good_run"
   },
   {
    "address": "0xFFFFA7D8",
    "kind": "ram",
-   "name": "air_line_volts_history_elem_A7D8",
-   "comment": "u16: element of a table or record. Stored through a pointer or index in 0x08922C; used by 0x08922C. (item 448)",
-   "trace": "disassembly/analysis/cells_without_store_trace.txt",
-   "item": 448,
-   "cluster": "cells_without_store",
-   "decoded_name": "air_line_volts_history_elem_A7D8"
+   "name": "air_line_word_oldest",
+   "comment": "u16: Oldest of 12 samples of the pump sensor word. The volts [A5EC] come from it. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "air_line_word_oldest"
   },
   {
    "address": "0xFFFFAC24",
@@ -126011,32 +126011,32 @@
   {
    "address": "0xFFFF40F5",
    "kind": "ram",
-   "name": "front_sensor_next_step_start_elem_40F5",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x004F5E; used by 0x004CCE. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "front_sensor_next_step_start_elem_40F5"
+   "name": "front_sensor_ohms_step_ms",
+   "comment": "u8: Ms left in the resistance reading of the front sensor: 2 when one starts, then down to 0. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "front_sensor_ohms_step_ms"
   },
   {
    "address": "0xFFFF44A8",
    "kind": "ram",
-   "name": "tumble_volts_filter_elem_44A8",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x00D4FC; used by 0x0209DC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "tumble_volts_filter_elem_44A8"
+   "name": "tumble_valve_1_opening",
+   "comment": "f32: Opening of tumble valve 1: smoothed volts x scale + offset, never under 0. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "tumble_valve_1_opening"
   },
   {
    "address": "0xFFFF44B4",
    "kind": "ram",
-   "name": "throttle_position_range_check_elem_44B4",
-   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x00D658; used by 0x01E816, 0x01F38C, 0x01F3B4 and 5 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_position_range_check_elem_44B4"
+   "name": "plate_sensor_1_opening",
+   "comment": "f32: Throttle plate from sensor 1 (25 a volt). A single reading outside the range is skipped. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "plate_sensor_1_opening"
   },
   {
    "address": "0xFFFF44E5",
@@ -126051,42 +126051,42 @@
   {
    "address": "0xFFFF5C4A",
    "kind": "ram",
-   "name": "front_o2_heater_duty_elem_5C4A",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x012B16; used by 0x0A62E0. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "front_o2_heater_duty_elem_5C4A"
+   "name": "front_heater_second_step",
+   "comment": "u8: 1 = second step of a warm-up (modes 2, 4, 6, 8), or the sensor is hot (under 45 ohm). 0 = first step, or sensor not in use. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "front_heater_second_step"
   },
   {
    "address": "0xFFFF5C71",
    "kind": "ram",
-   "name": "front_o2_heater_pedal_stop_elem_5C71",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x013108; used by 0x01328E. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "front_o2_heater_pedal_stop_elem_5C71"
+   "name": "front_heater_duty_over_20",
+   "comment": "u8: 1 once the front heater duty is 20 % or more; 0 with the engine stopped. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "front_heater_duty_over_20"
   },
   {
    "address": "0xFFFF5C7E",
    "kind": "ram",
-   "name": "tumble_motor_codes_on_both_in_5C7E",
-   "comment": "u16: no store was found; used by 0x08DCE4. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "tumble_motor_codes_on_both_in_5C7E"
+   "name": "tumble_valve_2_on_fault_count",
+   "comment": "u16: Bad passes of the valve 2 motor line, switched on. 10 = P2012. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "tumble_valve_2_on_fault_count"
   },
   {
    "address": "0xFFFF5C82",
    "kind": "ram",
-   "name": "at_08DC80_08DD1A_in_5C82",
-   "comment": "u16: no store was found; used by 0x08DC30, 0x08DD1A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_08DC80_08DD1A_in_5C82"
+   "name": "tumble_valve_2_off_fault_count",
+   "comment": "u16: Bad passes of the valve 2 motor line, switched off. 20 = P2011. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "tumble_valve_2_off_fault_count"
   },
   {
    "address": "0xFFFF5E78",
@@ -126181,22 +126181,22 @@
   {
    "address": "0xFFFF62AF",
    "kind": "ram",
-   "name": "sample_window_flag_elem_62AF",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x01EF78; used by 0x01F08A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "sample_window_flag_elem_62AF"
+   "name": "keyoff_measure_on",
+   "comment": "u8: 1 = the rest position of the plate is measured now: key off 449 passes or more, both spring tests good, not yet measured. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "keyoff_measure_on"
   },
   {
    "address": "0xFFFF6553",
    "kind": "ram",
-   "name": "front_o2_hot_flags_elem_6553",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x021B64; used by 0x021D9A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "front_o2_hot_flags_elem_6553"
+   "name": "front_o2_nearly_hot",
+   "comment": "u8: 1 = front sensor usable before it is fully hot: 35 to 50 ohm, target within 1 % of 1.0 and the signal has moved off the target. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "front_o2_nearly_hot"
   },
   {
    "address": "0xFFFF65A1",
@@ -126212,10 +126212,10 @@
    "address": "0xFFFF67EE",
    "kind": "ram",
    "name": "seconds_since_start",
-   "comment": "u16: 1.024 s steps since cranking ended (use in 0x0415B8 and 0x06E8E0). (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
+   "comment": "u16: Steps of 1.024 s since cranking ended. 0 while cranking. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
    "decoded_name": "seconds_since_start"
   },
   {
@@ -128671,12 +128671,12 @@
   {
    "address": "0xFFFF94B4",
    "kind": "ram",
-   "name": "front_o2_test_sensor_side_elem_94B4",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x069B10; used by 0x067A00. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "front_o2_test_sensor_side_elem_94B4"
+   "name": "front_test_value_under_mean",
+   "comment": "u8: 1 = the front sensor value is at or under its mean, in the front sensor test. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "front_test_value_under_mean"
   },
   {
    "address": "0xFFFF9794",
@@ -128721,62 +128721,62 @@
   {
    "address": "0xFFFFA3F0",
    "kind": "ram",
-   "name": "p0140_done_ratio_elem_A3F0",
-   "comment": "u16: element of a table or record. Stored through a pointer or index in 0x080DEC; used by 0x0875E4, 0x087AD0. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "p0140_done_ratio_elem_A3F0"
+   "name": "p0140_drive_ratio",
+   "comment": "u16: The same for P0140. 8192 = every counted drive, 65535 = no drive counted yet. For the scan tool. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "p0140_drive_ratio"
   },
   {
    "address": "0xFFFFA420",
    "kind": "ram",
-   "name": "p0140_ratio_pair_elem_A420",
-   "comment": "u16: element of a table or record. Stored through a pointer or index in 0x081E14; used by 0x081A64, 0x081B26, 0x081EB2. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "p0140_ratio_pair_elem_A420"
+   "name": "p013e_drive_ratio",
+   "comment": "u16: The same for P013E. 8192 = every counted drive, 65535 = no drive counted yet. For the scan tool. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "p013e_drive_ratio"
   },
   {
    "address": "0xFFFFA422",
    "kind": "ram",
-   "name": "p0140_ratio_pair_elem_A422",
-   "comment": "u16: element of a table or record. Stored through a pointer or index in 0x081E14; used by 0x081A64, 0x081B26, 0x081EB2. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "p0140_ratio_pair_elem_A422"
+   "name": "p013a_b_drive_ratio",
+   "comment": "u16: The same for P013A and P013B. 8192 = every counted drive, 65535 = no drive counted yet. For the scan tool. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "p013a_b_drive_ratio"
   },
   {
    "address": "0xFFFFA48E",
    "kind": "ram",
-   "name": "rear_heater_on_timer_elem_A48E",
-   "comment": "u16: element of a table or record. Stored through a pointer or index in 0x082C54; used by 0x080538, 0x08070E, 0x083ADC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "rear_heater_on_timer_elem_A48E"
+   "name": "rear_heater_on_passes",
+   "comment": "u16: Passes since the rear heater came on; 0 when it is off. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "rear_heater_on_passes"
   },
   {
    "address": "0xFFFFA49A",
    "kind": "ram",
-   "name": "rear_response_done_counters_in_A49A",
-   "comment": "u8: no store was found; used by 0x081C84. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "rear_response_done_counters_in_A49A"
+   "name": "rear_fall_test_failed_run",
+   "comment": "u8: 1 = the P013A test ended with a fail in this drive. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "rear_fall_test_failed_run"
   },
   {
    "address": "0xFFFFA49B",
    "kind": "ram",
-   "name": "rear_fall_verdict_elem_A49B",
-   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x0836CE; used by 0x081C84. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "rear_fall_verdict_elem_A49B"
+   "name": "rear_fall_test_good_run",
+   "comment": "u8: 1 = a fuel cut for the P013A test ended with no fail. Either flag counts the drive as tested. (item 847)",
+   "trace": "disassembly/analysis/sensor_heater_test_cells_trace.txt",
+   "item": 847,
+   "cluster": "sensor_heater_test_cells",
+   "decoded_name": "rear_fall_test_good_run"
   },
   {
    "address": "0xFFFFA594",

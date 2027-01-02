@@ -15933,3 +15933,16 @@ Trace: `disassembly/analysis/cam_angle_helper_cells_trace.txt`. Emulation: `scri
 - **Error speed:** `0xFFFF919C` feeds only tables that are all 0, so it does nothing (item 127).
 - **Not known:** which side of the engine is cam 1. The measurement has four places; only two are used by the control.
 - **Lever:** none here. The targets are the cam maps.
+
+---
+
+## 847. 32 sensor, heater and sensor test cells (row 647)
+
+Trace: `disassembly/analysis/sensor_heater_test_cells_trace.txt`. Emulation: `scripts/trace/emu_sensor_heater_test_cells.py` (27 checks, all PASS).
+
+- **Tumble valves:** u16 `0xFFFF5C7E` climbs to 10 before P2012 and `0xFFFF5C82` to 20 before P2011 (valve 2). The same counts for valve 1 are `0xFFFF5C7C` and `0xFFFF5C80`.
+- **Before an emissions test:** u16 `0xFFFFA420` (P013E), `0xFFFFA422` (P013A, P013B), `0xFFFFA3F0` (P0140), `0xFFFF931C` (P2196) and `0xFFFF931E` (P2195) hold the share of counted drives in which the test finished. 8192 = all of them.
+- **Front sensor before it is hot:** closed loop may use it from 50 ohm down when the signal has moved. Under 35 ohm it counts as hot.
+- **Tip-in:** the plate change that starts tip-in fuel is the plate now less `0xFFFF631C`, two passes ago.
+- **Not known:** `0xFFFF6604` has no store that was found; only a copy of it is used.
+- **Lever:** none here.
