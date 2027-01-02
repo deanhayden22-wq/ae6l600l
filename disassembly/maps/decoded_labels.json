@@ -180181,6 +180181,1186 @@
    "item": 878,
    "cluster": "boost_cam_fan_table_names",
    "decoded_name": "desc_cam_map_extra_value_by_load_and_rpm_flat"
+  },
+  {
+   "address": "0x0AA760",
+   "kind": "rom",
+   "name": "desc_ac_pedal_edge_limit_by_speed",
+   "comment": "record: Record without a definition (data 0x0C02D4). 16 cells, 30 to 75. Read by 0x011EAA ac_start. Measured: in [65FC] vehicle_speed_kmh; moves [5BEC] ac_pedal_edge_limit, [5C02] ac_pedal_over_limit. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_ac_pedal_edge_limit_by_speed"
+  },
+  {
+   "address": "0x0AA774",
+   "kind": "rom",
+   "name": "desc_ac_off_time_pedal_limit_by_speed",
+   "comment": "record: Record without a definition (data 0x0C0334). 16 cells, 30 to 75. Read by 0x01229E ac_off_time. Measured: in [65FC] vehicle_speed_kmh; moves [5BF0] ac_off_time_pedal_limit, [5BD8] ac_off_time_wanted. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_ac_off_time_pedal_limit_by_speed"
+  },
+  {
+   "address": "0x0AA788",
+   "kind": "rom",
+   "name": "desc_front_heater_battery_factor_by_battery",
+   "comment": "record: Record without a definition (data 0x0C03D4). 5 cells, 0.7656 to 1. Read by 0x0129E6 front_o2_heater_mode. Measured: in [4130] battery_voltage; moves [5C54] front_heater_battery_factor, [5C10] front_heater_duty_wanted. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_front_heater_battery_factor_by_battery"
+  },
+  {
+   "address": "0x0AA79C",
+   "kind": "rom",
+   "name": "desc_front_o2_heater_duty_table",
+   "comment": "record: Record without a definition (data 0x0C03F0). 5 cells, 60 to 100. Read by 0x012B16 front_o2_heater_duty. Not reached in the emulator runs: input and effect not measured. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_front_o2_heater_duty_table"
+  },
+  {
+   "address": "0x0AA7B0",
+   "kind": "rom",
+   "name": "desc_front_heater_duty_wet_by_front_o2_dry_grams_flat",
+   "comment": "record: Record without a definition (data 0x0C041C). 8 cells, every cell 5.499. Read by 0x0129E6 front_o2_heater_mode. Measured: in [5C3C] front_o2_dry_grams; moves [5C58] front_heater_duty_wet, [5C10] front_heater_duty_wanted. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_front_heater_duty_wet_by_front_o2_dry_grams_flat"
+  },
+  {
+   "address": "0x0AA7D8",
+   "kind": "rom",
+   "name": "desc_front_sensor_heater_mode_by_start_coolant",
+   "comment": "record: Record without a definition (data 0x0C0474). 12 cells, 0 to 125. Read by 0x0129E6 front_o2_heater_mode. Measured: in [6354] coolant_at_start; moves [5C6B] front_sensor_heater_mode_5C6B, [5C10] front_heater_duty_wanted. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_front_sensor_heater_mode_by_start_coolant"
+  },
+  {
+   "address": "0x0AA80C",
+   "kind": "rom",
+   "name": "desc_front_o2_dry_grams_by_intake_air_temp_at_start",
+   "comment": "record: Record without a definition (data 0x0C04EC). 12 cells, 0 to 1626. Read by 0x012F84 front_o2_dry_grams_wanted. Measured: in [6368] intake_air_temp_at_start; moves [5C3C] front_o2_dry_grams. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_front_o2_dry_grams_by_intake_air_temp_at_start"
+  },
+  {
+   "address": "0x0AA820",
+   "kind": "rom",
+   "name": "desc_front_o2_heater_duty_by_worked_out_value",
+   "comment": "record: Record without a definition (data 0x0C0518). 5 cells, 0 to 75. Read by 0x012B16 front_o2_heater_duty. Measured: in a value worked out in the code; moves the answer of the routine. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_front_o2_heater_duty_by_worked_out_value"
+  },
+  {
+   "address": "0x0AA834",
+   "kind": "rom",
+   "name": "desc_front_sensor_dry_air_needed_by_start_coolant_and_intake_air_temp_at_start",
+   "comment": "record: Record without a definition (data 0x0C05B0). 306 cells, 0 to 1626. Read by 0x012F84 front_o2_dry_grams_wanted. Measured: in [6354] coolant_at_start x [6368] intake_air_temp_at_start; moves [5C38] front_sensor_dry_air_needed, [5C3C] front_o2_dry_grams. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_front_sensor_dry_air_needed_by_start_coolant_and_intake_air_temp_at_start"
+  },
+  {
+   "address": "0x0AA850",
+   "kind": "rom",
+   "name": "desc_front_o2_dry_grams_kept_by_start_coolant_and_air_mass_since_start",
+   "comment": "record: Record without a definition (data 0x0C08B4). 319 cells, 0 to 1045. Read by 0x012FF4 front_o2_dry_grams_store. Measured: in [6354] coolant_at_start x [63D0] air_mass_since_start; moves [20B0] front_o2_dry_grams_kept, [20B4]. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_front_o2_dry_grams_kept_by_start_coolant_and_air_mass_since_start"
+  },
+  {
+   "address": "0x0AA86C",
+   "kind": "rom",
+   "name": "desc_front_heater_duty_map_by_rpm_and_load_before_last_smoothing",
+   "comment": "record: Record without a definition (data 0x0C0B64). 36 cells, 40 to 75. Read by 0x0129E6 front_o2_heater_mode. Measured: in [6624] rpm x [63E8] load_before_last_smoothing; moves [5C50] front_heater_duty_map, [5C14] front_heater_duty_smoothed. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_front_heater_duty_map_by_rpm_and_load_before_last_smoothing"
+  },
+  {
+   "address": "0x0AA89C",
+   "kind": "rom",
+   "name": "desc_wg_second_ceiling_air_factor_by_intake_air_temp",
+   "comment": "record: Record without a definition (data 0x0C0CA4). 16 cells, 0.2969 to 1.117, changed by the tune. Read by 0x013D58 wastegate_duty. Measured: in [6364] intake_air_temp; moves [5CD4] wg_second_ceiling_air_factor. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_wg_second_ceiling_air_factor_by_intake_air_temp"
+  },
+  {
+   "address": "0x0AA950",
+   "kind": "rom",
+   "name": "desc_wg_second_ceiling_add_by_rpm_flat_1",
+   "comment": "record: Record without a definition (data 0x0C0DC0). 5 cells, every cell 0. Read by 0x013D58 wastegate_duty. Measured: in [6624] rpm; moves [5CE4] wg_second_ceiling_add. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_wg_second_ceiling_add_by_rpm_flat_1"
+  },
+  {
+   "address": "0x0AA95C",
+   "kind": "rom",
+   "name": "desc_wg_second_ceiling_add_by_rpm_flat_2",
+   "comment": "record: Record without a definition (data 0x0C0DE8). 5 cells, every cell 0. Read by 0x013D58 wastegate_duty. Measured: in [6624] rpm; moves [5CE4] wg_second_ceiling_add. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_wg_second_ceiling_add_by_rpm_flat_2"
+  },
+  {
+   "address": "0x0AA968",
+   "kind": "rom",
+   "name": "desc_wg_second_ceiling_add_by_rpm_flat_3",
+   "comment": "record: Record without a definition (data 0x0C0E10). 5 cells, every cell 0. Read by 0x013D58 wastegate_duty. Measured: in [6624] rpm; moves [5CE4] wg_second_ceiling_add. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_wg_second_ceiling_add_by_rpm_flat_3"
+  },
+  {
+   "address": "0x0AA974",
+   "kind": "rom",
+   "name": "desc_target_boost_compensation_iat",
+   "comment": "record: Record of \"Target Boost Compensation (IAT)_\" (data 0x0C0E3C). 6 cells, 0.8495 to 1, changed by the tune. Read by 0x0139F0 target_boost_final. Measured: in [6364] intake_air_temp; moves [5CA4] target_boost_minus_atm, [5CA8] target_boost_mmhg_absolute. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_target_boost_compensation_iat"
+  },
+  {
+   "address": "0x0AAA0C",
+   "kind": "rom",
+   "name": "desc_light_driving_rpm_limit_by_speed",
+   "comment": "record: Record without a definition (data 0x0C15BC). 6 cells, 3500 to 5000. Read by 0x015AD2 can_0x600_bit1_indicator. Measured: in [65FC] vehicle_speed_kmh; moves [5E14] light_driving_rpm_limit. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_light_driving_rpm_limit_by_speed"
+  },
+  {
+   "address": "0x0AAA20",
+   "kind": "rom",
+   "name": "desc_light_driving_load_limit_by_rpm",
+   "comment": "record: Record without a definition (data 0x0C15EC). 10 cells, 0.2031 to 1. Read by 0x015AD2 can_0x600_bit1_indicator. Measured: in [6624] rpm; moves [5E18] light_driving_load_limit, [5D24] can_600_indicator_hold. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_light_driving_load_limit_by_rpm"
+  },
+  {
+   "address": "0x0AAA34",
+   "kind": "rom",
+   "name": "desc_addend_of_rpm_by_rpm",
+   "comment": "record: Record without a definition (data 0x0C1634). 15 cells, 28 to 54. Read by 0x014E58 friction_torque_by_rpm. Measured: in [6624] rpm; moves [5D90] addend_0AAA34_of_rpm, [5E1C] engine_loss_torque_map. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_addend_of_rpm_by_rpm"
+  },
+  {
+   "address": "0x0AAA40",
+   "kind": "rom",
+   "name": "desc_msg_overrun_band_by_rpm_slow_change",
+   "comment": "record: Record without a definition (data 0x0C16A0). 12 cells, 17.5 to 175. Read by 0x015672 msg_rpm_near_resume_check. Measured: in [6638] rpm_slow_change; moves [5E10] msg_overrun_band. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_msg_overrun_band_by_rpm_slow_change"
+  },
+  {
+   "address": "0x0AAA4C",
+   "kind": "rom",
+   "name": "desc_shift_hint_on_rpm_by_load",
+   "comment": "record: Record without a definition (data 0x0C1710). 16 cells, 1500 to 3000. Read by 0x015820 shift_hint_rpm. Measured: in [63F8] engine_load; moves [5DC4] shift_hint_on_rpm, [5DC8] shift_hint_off_rpm. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_shift_hint_on_rpm_by_load"
+  },
+  {
+   "address": "0x0AAA58",
+   "kind": "rom",
+   "name": "desc_shift_hint_off_rpm_by_afc_model_branch_flag",
+   "comment": "record: Record without a definition (data 0x0C1768). 6 cells, 150 to 750. Read by 0x015820 shift_hint_rpm. Measured: in [7700] afc_model_branch_flag; moves [5DC8] shift_hint_off_rpm, [5E38] shift_hint_drop. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_shift_hint_off_rpm_by_afc_model_branch_flag"
+  },
+  {
+   "address": "0x0AAAD4",
+   "kind": "rom",
+   "name": "desc_light_driving_map_value_by_load_and_rpm",
+   "comment": "record: Record without a definition (data 0x0C2198). 9 cells, 200 to 500. Read by 0x015AD2 can_0x600_bit1_indicator. Measured: in [63F8] engine_load x [6624] rpm; moves [5DB0] light_driving_map_value. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_light_driving_map_value_by_load_and_rpm"
+  },
+  {
+   "address": "0x0AAAF0",
+   "kind": "rom",
+   "name": "desc_cruise_error_band_low_by_cruise_speed_flat",
+   "comment": "record: Record without a definition (data 0x0C2420). 6 cells, every cell -0.001221. Read by 0x01962C cruise_proportional_term. Measured: in [5FFC] cruise_speed; moves [60F8] cruise_error_band_low. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_error_band_low_by_cruise_speed_flat"
+  },
+  {
+   "address": "0x0AAB04",
+   "kind": "rom",
+   "name": "desc_cruise_error_band_high_by_cruise_speed_flat",
+   "comment": "record: Record without a definition (data 0x0C2444). 6 cells, every cell 0.001221. Read by 0x01962C cruise_proportional_term. Measured: in [5FFC] cruise_speed; moves [60FC] cruise_error_band_high. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_error_band_high_by_cruise_speed_flat"
+  },
+  {
+   "address": "0x0AAB18",
+   "kind": "rom",
+   "name": "desc_cruise_direct_part_by_error_by_cruise_speed_error",
+   "comment": "record: Record without a definition (data 0x0C248C). 15 cells, -250 to 250. Read by 0x01962C cruise_proportional_term. Measured: in [6060] cruise_speed_error; moves [60C4] cruise_direct_part_by_error. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_direct_part_by_error_by_cruise_speed_error"
+  },
+  {
+   "address": "0x0AAB2C",
+   "kind": "rom",
+   "name": "desc_cruise_direct_part_speed_by_cruise_speed",
+   "comment": "record: Record without a definition (data 0x0C24D0). 9 cells, 0.3999 to 2. Read by 0x01962C cruise_proportional_term. Measured: in [5FFC] cruise_speed; moves [60CC] cruise_direct_part_speed_factor, [6090] hold_ctl_prop_term. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_direct_part_speed_by_cruise_speed"
+  },
+  {
+   "address": "0x0AAB40",
+   "kind": "rom",
+   "name": "desc_cruise_flags_and_16pass_scheduler_by_rpm_flat",
+   "comment": "record: Record without a definition (data 0x0C24F0). 3 cells, every cell 50. Read by 0x01912E hold_ctl_flags_and_16pass_scheduler. Measured: in [6624] rpm; moves nothing in these runs (a limit or a count). As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_flags_and_16pass_scheduler_by_rpm_flat"
+  },
+  {
+   "address": "0x0AAB54",
+   "kind": "rom",
+   "name": "desc_cruise_gain_and_integrator_by_cruise_speed_flat",
+   "comment": "record: Record without a definition (data 0x0C2508). 4 cells, every cell 320. Read by 0x01991A cruise_gain_and_integrator. Measured: in [5FFC] cruise_speed; moves nothing in these runs (a limit or a count). As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_gain_and_integrator_by_cruise_speed_flat"
+  },
+  {
+   "address": "0x0AAB68",
+   "kind": "rom",
+   "name": "desc_cruise_sum_band_by_speed_by_cruise_speed",
+   "comment": "record: Record without a definition (data 0x0C2534). 9 cells, 0.8008 to 6.001. Read by 0x01991A cruise_gain_and_integrator. Measured: in [5FFC] cruise_speed; moves [6110] cruise_sum_band_by_speed. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_sum_band_by_speed_by_cruise_speed"
+  },
+  {
+   "address": "0x0AAB7C",
+   "kind": "rom",
+   "name": "desc_cruise_sum_step_by_error_by_cruise_speed_error",
+   "comment": "record: Record without a definition (data 0x0C2584). 15 cells, -0.29 to 0.29. Read by 0x01991A cruise_gain_and_integrator. Measured: in [6060] cruise_speed_error; moves [60E0] cruise_sum_step_by_error. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_sum_step_by_error_by_cruise_speed_error"
+  },
+  {
+   "address": "0x0AAB90",
+   "kind": "rom",
+   "name": "desc_cruise_sum_speed_factor_by_cruise_speed",
+   "comment": "record: Record without a definition (data 0x0C25C8). 9 cells, 0.3999 to 2. Read by 0x01991A cruise_gain_and_integrator. Measured: in [5FFC] cruise_speed; moves [60E8] cruise_sum_speed_factor. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_sum_speed_factor_by_cruise_speed"
+  },
+  {
+   "address": "0x0AABA4",
+   "kind": "rom",
+   "name": "desc_cruise_sum_pressure_factor_by_manifold_pressure_flat",
+   "comment": "record: Record without a definition (data 0x0C25F0). 5 cells, every cell 1. Read by 0x01991A cruise_gain_and_integrator. Measured: in [620C] manifold_pressure; moves [60EC] cruise_sum_pressure_factor. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_sum_pressure_factor_by_manifold_pressure_flat"
+  },
+  {
+   "address": "0x0AABB8",
+   "kind": "rom",
+   "name": "desc_cruise_outside_pressure_factor_by_outside_pressure_flat",
+   "comment": "record: Record without a definition (data 0x0C260C). 4 cells, every cell 1. Read by 0x019D28 cruise_outside_pressure_factor_lookup. Measured: in [6898] atm_pressure_current; moves [60B4] cruise_outside_pressure_factor. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_outside_pressure_factor_by_outside_pressure_flat"
+  },
+  {
+   "address": "0x0AABCC",
+   "kind": "rom",
+   "name": "desc_cruise_speed_rise_by_cruise_speed_flat",
+   "comment": "record: Record without a definition (data 0x0C2628). 5 cells, every cell 0.3216. Read by 0x01A50C cruise_speed_rise_check. Measured: in [5FFC] cruise_speed; moves the answer of the routine. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_speed_rise_by_cruise_speed_flat"
+  },
+  {
+   "address": "0x0AAC04",
+   "kind": "rom",
+   "name": "desc_cruise_pedal_output_unused_table_1",
+   "comment": "record: Record without a definition (data 0x0C26EC). 10 cells, 0 to 100. Read by 0x019F12 cruise_pedal_output_unused. Not reached in the emulator runs: input and effect not measured. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_pedal_output_unused_table_1"
+  },
+  {
+   "address": "0x0AAC10",
+   "kind": "rom",
+   "name": "desc_cruise_pedal_output_unused_table_2",
+   "comment": "record: Record without a definition (data 0x0C273C). 10 cells, 0 to 100. Read by 0x019F12 cruise_pedal_output_unused. Not reached in the emulator runs: input and effect not measured. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_pedal_output_unused_table_2"
+  },
+  {
+   "address": "0x0AAC1C",
+   "kind": "rom",
+   "name": "desc_cruise_set_speeds_by_cruise_speed_flat",
+   "comment": "record: Record without a definition (data 0x0C2770). 3 cells, every cell 100. Read by 0x01AF24 cruise_set_speeds_update. Measured: in [5FFC] cruise_speed; moves nothing in these runs (a limit or a count). As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_set_speeds_by_cruise_speed_flat"
+  },
+  {
+   "address": "0x0AAC28",
+   "kind": "rom",
+   "name": "desc_cruise_set_speeds_by_cruise_speed_1",
+   "comment": "record: Record without a definition (data 0x0C2788). 3 cells, 10 to 13. Read by 0x01AF24 cruise_set_speeds_update. Measured: in [5FFC] cruise_speed; moves nothing in these runs (a limit or a count). (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_set_speeds_by_cruise_speed_1"
+  },
+  {
+   "address": "0x0AAC34",
+   "kind": "rom",
+   "name": "desc_resume_held_by_cruise_speed_flat",
+   "comment": "record: Record without a definition (data 0x0C27A0). 3 cells, every cell 0.3. Read by 0x01AF24 cruise_set_speeds_update. Measured: in [5FFC] cruise_speed; moves [6174] resume_held_step, [20C4] hold_ctl_target_B_rec. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_resume_held_by_cruise_speed_flat"
+  },
+  {
+   "address": "0x0AAC40",
+   "kind": "rom",
+   "name": "desc_set_speed_up_by_cruise_speed_flat",
+   "comment": "record: Record without a definition (data 0x0C27B8). 3 cells, every cell 0.3. Read by 0x01AF24 cruise_set_speeds_update. Measured: in [5FFC] cruise_speed; moves [6178] set_speed_up_step. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_set_speed_up_by_cruise_speed_flat"
+  },
+  {
+   "address": "0x0AACAC",
+   "kind": "rom",
+   "name": "desc_msg601_request_pedal_by_speed_flat_1",
+   "comment": "record: Record without a definition (data 0x0C28FC). 10 cells, every cell 100. Read by 0x0161EC msg601_pedal_with_limit. Measured: in [65FC] vehicle_speed_kmh; moves [5DD5] msg601_request_pedal. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_msg601_request_pedal_by_speed_flat_1"
+  },
+  {
+   "address": "0x0AACB8",
+   "kind": "rom",
+   "name": "desc_msg601_request_pedal_by_speed_flat_2",
+   "comment": "record: Record without a definition (data 0x0C294C). 10 cells, every cell 100. Read by 0x0161EC msg601_pedal_with_limit. Measured: in [65FC] vehicle_speed_kmh; moves [5DD5] msg601_request_pedal. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_msg601_request_pedal_by_speed_flat_2"
+  },
+  {
+   "address": "0x0AACC4",
+   "kind": "rom",
+   "name": "desc_msg601_request_pedal_by_speed_flat_3",
+   "comment": "record: Record without a definition (data 0x0C299C). 10 cells, every cell 100. Read by 0x0161EC msg601_pedal_with_limit. Measured: in [65FC] vehicle_speed_kmh; moves [5DD5] msg601_request_pedal. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_msg601_request_pedal_by_speed_flat_3"
+  },
+  {
+   "address": "0x0AACD0",
+   "kind": "rom",
+   "name": "desc_cruise_climb_table_value_by_cruise_speed_change_and_cruise_speed_error",
+   "comment": "record: Record without a definition (data 0x0C2A14). 99 cells, 0.9995 to 5.501. Read by 0x019460 cruise_gain_climb. Measured: in [6054] cruise_speed_change_smoothed x [6060] cruise_speed_error; moves [60F0] cruise_climb_table_value, [6070] cruise_climb_factor. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_climb_table_value_by_cruise_speed_change_and_cruise_speed_error"
+  },
+  {
+   "address": "0x0AACEC",
+   "kind": "rom",
+   "name": "desc_cruise_rec_AACEC_value_by_manifold_pressure_and_rpm",
+   "comment": "record: Record without a definition (data 0x0C2B04). 25 cells, 1 to 1.5. Read by 0x01962C cruise_proportional_term. Measured: in [620C] manifold_pressure x [6624] rpm; moves [60D0] hold_ctl_rec_AACEC_value, [6090] hold_ctl_prop_term. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_rec_AACEC_value_by_manifold_pressure_and_rpm"
+  },
+  {
+   "address": "0x0AAD08",
+   "kind": "rom",
+   "name": "desc_cruise_road_load_by_cruise_target_speed_and_worked_out_value_1",
+   "comment": "record: Record without a definition (data 0x0C2B7C). 66 cells, 7.046 to 261.5. Read by 0x0196E6 cruise_road_load_power. Measured: in [61B0] cruise_target_speed x a value worked out in the code; moves [6094] cruise_road_load. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_road_load_by_cruise_target_speed_and_worked_out_value_1"
+  },
+  {
+   "address": "0x0AAD24",
+   "kind": "rom",
+   "name": "desc_cruise_road_load_by_cruise_target_speed_and_worked_out_value_2",
+   "comment": "record: Record without a definition (data 0x0C2C44). 66 cells, 1.411 to 331.1. Read by 0x0196E6 cruise_road_load_power. Measured: in [61B0] cruise_target_speed x a value worked out in the code; moves [6094] cruise_road_load. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_road_load_by_cruise_target_speed_and_worked_out_value_2"
+  },
+  {
+   "address": "0x0AAD40",
+   "kind": "rom",
+   "name": "desc_cruise_step_power_engage_by_cruise_speed_and_cruise_speed_change_flat",
+   "comment": "record: Record without a definition (data 0x0C2CF0). 25 cells, every cell 0. Read by 0x019720 cruise_target_step_power. Measured: in [5FFC] cruise_speed x [6054] cruise_speed_change_smoothed; moves [60D8] cruise_step_power_engage. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_step_power_engage_by_cruise_speed_and_cruise_speed_change_flat"
+  },
+  {
+   "address": "0x0AAD5C",
+   "kind": "rom",
+   "name": "desc_cruise_step_power_target_up_by_cruise_speed_and_cruise_speed_change",
+   "comment": "record: Record without a definition (data 0x0C2D4C). 25 cells, 0 to 33. Read by 0x019720 cruise_target_step_power. Measured: in [5FFC] cruise_speed x [6054] cruise_speed_change_smoothed; moves [60DC] cruise_step_power_target_up, [6098] cruise_step_power. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_step_power_target_up_by_cruise_speed_and_cruise_speed_change"
+  },
+  {
+   "address": "0x0AAD78",
+   "kind": "rom",
+   "name": "desc_cruise_sum_gain_by_change_by_cruise_speed_change_and_cruise_speed_error",
+   "comment": "record: Record without a definition (data 0x0C2DD0). 99 cells, 0.9995 to 50. Read by 0x01991A cruise_gain_and_integrator. Measured: in [6054] cruise_speed_change_smoothed x [6060] cruise_speed_error; moves [60F4] cruise_sum_gain_by_change, [6078] hold_ctl_gain_G_rec. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_sum_gain_by_change_by_cruise_speed_change_and_cruise_speed_error"
+  },
+  {
+   "address": "0x0AAD94",
+   "kind": "rom",
+   "name": "desc_cruise_pedal_output_unused_table_3",
+   "comment": "record: Record without a definition (data 0x0C2EE0). 77 cells, 0 to 100. Read by 0x019F12 cruise_pedal_output_unused. Not reached in the emulator runs: input and effect not measured. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_pedal_output_unused_table_3"
+  },
+  {
+   "address": "0x0AADB0",
+   "kind": "rom",
+   "name": "desc_cruise_set_speeds_by_cruise_speed_2",
+   "comment": "record: Record without a definition (data 0x0C2F94). 9 cells, 5 to 13. Read by 0x01AF24 cruise_set_speeds_update. Measured: in [5FFC] cruise_speed and [6134] cruise_set_speed_lowest x [5FFC] cruise_speed; moves nothing in these runs (a limit or a count). (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_set_speeds_by_cruise_speed_2"
+  },
+  {
+   "address": "0x0AADCC",
+   "kind": "rom",
+   "name": "desc_cruise_speed_and_error_by_cruise_speed_and_worked_out_value",
+   "comment": "record: Record without a definition (data 0x0C2FCC). 20 cells, 0.25 to 0.8. Read by 0x018DC0 cruise_speed_and_error. Measured: in [5FFC] cruise_speed x a value worked out in the code; moves nothing in these runs (a limit or a count). (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cruise_speed_and_error_by_cruise_speed_and_worked_out_value"
+  },
+  {
+   "address": "0x0AADE0",
+   "kind": "rom",
+   "name": "desc_starter_hold_passes_left_by_coolant_flat",
+   "comment": "record: Record without a definition (data 0x0C35B0). 16 cells, every cell 13. Read by 0x022D2C starter_request_hold. Measured: in [6350] coolant_temp; moves [65E8] starter_hold_passes_left, [65E9] crank_signal_hold_starter. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_starter_hold_passes_left_by_coolant_flat"
+  },
+  {
+   "address": "0x0AADEC",
+   "kind": "rom",
+   "name": "desc_rear_o2_active_floor_by_start_coolant_flat",
+   "comment": "record: Record without a definition (data 0x0C35C0). 16 cells, every cell 3817. Read by 0x01FC90 rear_o2_active_latch. Measured: in [6354] coolant_at_start; moves [63A8] rear_o2_active_8D80_floor, [63A4] rear_o2_active. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_rear_o2_active_floor_by_start_coolant_flat"
+  },
+  {
+   "address": "0x0AAE00",
+   "kind": "rom",
+   "name": "desc_airflow_last_sample_by_coolant",
+   "comment": "record: Record without a definition (data 0x0C35E0). 16 cells, 2.202 to 6.601. Read by 0x020678 seed_airflow_load_and_clear_latch. Measured: in [6350] coolant_temp; moves [63B4] airflow_last_sample, [63B8] maf_window_max_snap. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_airflow_last_sample_by_coolant"
+  },
+  {
+   "address": "0x0AAE14",
+   "kind": "rom",
+   "name": "desc_engine_load_limit_b_maximum_rpm",
+   "comment": "record: Record of \"Engine Load Limit B Maximum (RPM)\" (data 0x0C3608). 2 cells, every cell 8, changed by the tune. Read by 0x01FE46 airflow_cap_load_and_lift_latch. Measured: in [6624] rpm; moves [63EC] load_limit_in_use, [6428] load_limit_by_rpm. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_engine_load_limit_b_maximum_rpm"
+  },
+  {
+   "address": "0x0AAE28",
+   "kind": "rom",
+   "name": "desc_load_limit_in_use_by_intake_air_temp_flat",
+   "comment": "record: Record without a definition (data 0x0C364C). 16 cells, every cell 1. Read by 0x01FE46 airflow_cap_load_and_lift_latch. Measured: in [6364] intake_air_temp; moves [63EC] load_limit_in_use, [642C] load_limit_intake_air_factor. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_load_limit_in_use_by_intake_air_temp_flat"
+  },
+  {
+   "address": "0x0AAE3C",
+   "kind": "rom",
+   "name": "desc_load_limit_in_use_by_outside_pressure_flat",
+   "comment": "record: Record without a definition (data 0x0C3674). 2 cells, every cell 1. Read by 0x01FE46 airflow_cap_load_and_lift_latch. Measured: in [6898] atm_pressure_current; moves [63EC] load_limit_in_use, [6430] factor_AAE3C. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_load_limit_in_use_by_outside_pressure_flat"
+  },
+  {
+   "address": "0x0AAE50",
+   "kind": "rom",
+   "name": "desc_load_raw_by_map_rpm_by_coolant",
+   "comment": "record: Record without a definition (data 0x0C3678). 16 cells, 0.3 to 1.12. Read by 0x020678 seed_airflow_load_and_clear_latch. Measured: in [6350] coolant_temp; moves [63DC] load_raw_by_map_rpm, [63E0] load_raw_by_rpm. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_load_raw_by_map_rpm_by_coolant"
+  },
+  {
+   "address": "0x0AAE64",
+   "kind": "rom",
+   "name": "desc_ffb_threshold_by_rpm",
+   "comment": "record: Record without a definition (data 0x0C36B8). 8 cells, 10 to 13. Read by 0x01FE46 airflow_cap_load_and_lift_latch. Measured: in [6624] rpm; moves [6404] ffb_641C_threshold. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_ffb_threshold_by_rpm"
+  },
+  {
+   "address": "0x0AAE78",
+   "kind": "rom",
+   "name": "desc_ffb_threshold_by_rpm_flat",
+   "comment": "record: Record without a definition (data 0x0C36E8). 8 cells, every cell 32. Read by 0x01FE46 airflow_cap_load_and_lift_latch. Measured: in [6624] rpm; moves [6404] ffb_641C_threshold. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_ffb_threshold_by_rpm_flat"
+  },
+  {
+   "address": "0x0AAEA0",
+   "kind": "rom",
+   "name": "desc_start_stumble_sum_wanted_by_start_coolant_flat",
+   "comment": "record: Record without a definition (data 0x0C3710). 16 cells, every cell 1000. Read by 0x023BA4 start_stumble_detect. Measured: in [6354] coolant_at_start; moves [6804] start_stumble_sum_wanted. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_start_stumble_sum_wanted_by_start_coolant_flat"
+  },
+  {
+   "address": "0x0AAEAC",
+   "kind": "rom",
+   "name": "desc_start_rpm_sum_detect_off_by_start_coolant_flat_1",
+   "comment": "record: Record without a definition (data 0x0C3730). 16 cells, every cell 0. Read by 0x023D60 start_rpm_sum_detect_off. Measured: in [6354] coolant_at_start; moves nothing in these runs (a limit or a count). As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_start_rpm_sum_detect_off_by_start_coolant_flat_1"
+  },
+  {
+   "address": "0x0AAEC0",
+   "kind": "rom",
+   "name": "desc_start_rpm_sum_detect_off_by_start_coolant_flat_2",
+   "comment": "record: Record without a definition (data 0x0C3750). 16 cells, every cell 0. Read by 0x023D60 start_rpm_sum_detect_off. Measured: in [6354] coolant_at_start; moves the answer of the routine. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_start_rpm_sum_detect_off_by_start_coolant_flat_2"
+  },
+  {
+   "address": "0x0AAECC",
+   "kind": "rom",
+   "name": "desc_air_pump_battery_factor_by_battery",
+   "comment": "record: Record without a definition (data 0x0C3794). 9 cells, 0.3708 to 1.378. Read by 0x02528A sai_pump_factors. Measured: in [4130] battery_voltage; moves [68F0] air_pump_battery_factor, [68D0] air_pump_rise_expected_running. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_air_pump_battery_factor_by_battery"
+  },
+  {
+   "address": "0x0AAEE0",
+   "kind": "rom",
+   "name": "desc_air_pump_intake_air_factor_by_intake_air_temp",
+   "comment": "record: Record without a definition (data 0x0C37E8). 16 cells, 0.8286 to 1.114. Read by 0x02528A sai_pump_factors. Measured: in [6364] intake_air_temp; moves [68F4] air_pump_intake_air_factor, [68D0] air_pump_rise_expected_running. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_air_pump_intake_air_factor_by_intake_air_temp"
+  },
+  {
+   "address": "0x0AAEF4",
+   "kind": "rom",
+   "name": "desc_air_pump_pressure_factor_by_outside_pressure_kept_mmhg",
+   "comment": "record: Record without a definition (data 0x0C3828). 8 cells, 0.5395 to 1. Read by 0x02528A sai_pump_factors. Measured: in [2200] outside_pressure_kept_mmhg; moves [68F8] air_pump_pressure_factor, [68D0] air_pump_rise_expected_running. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_air_pump_pressure_factor_by_outside_pressure_kept_mmhg"
+  },
+  {
+   "address": "0x0AAF08",
+   "kind": "rom",
+   "name": "desc_air_pump_volume_flow_by_air_pump_pressure_rise",
+   "comment": "record: Record without a definition (data 0x0C388C). 21 cells, 0 to 740.3. Read by 0x025660 sai_flow_model. Measured: in [224C] air_pump_pressure_rise_learned and [68F0] air_pump_battery_factor and [68F4] air_pump_intake_air_factor; moves [68D4] air_pump_volume_flow, [68D8] air_pump_mass_flow. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_air_pump_volume_flow_by_air_pump_pressure_rise"
+  },
+  {
+   "address": "0x0AAF1C",
+   "kind": "rom",
+   "name": "desc_heat_soak_step_down_by_speed",
+   "comment": "record: Record without a definition (data 0x0C38C8). 4 cells, 0 to 2. Read by 0x0258DE outside_air_driving_gate. Measured: in [65FC] vehicle_speed_kmh; moves [6924] heat_soak_step_down, [691C] heat_soak_count. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_heat_soak_step_down_by_speed"
+  },
+  {
+   "address": "0x0AAF28",
+   "kind": "rom",
+   "name": "desc_outside_air_rise_by_airflow",
+   "comment": "record: Record without a definition (data 0x0C38E0). 4 cells, 0 to 0.007324. Read by 0x025B28 outside_air_estimate. Measured: in [63C4] mass_airflow_gps; moves [6920] outside_air_rise_step, [2270] outside_air_estimate_cell. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_outside_air_rise_by_airflow"
+  },
+  {
+   "address": "0x0AAF3C",
+   "kind": "rom",
+   "name": "desc_throttle_fine_past_end_by_worked_out_value",
+   "comment": "record: Record without a definition (data 0x0C38F0). 2 cells, 901 to 1016. Read by 0x01DA36 throttle_fine_top. Measured: in a value worked out in the code; moves [624F] throttle_fine_past_end. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_throttle_fine_past_end_by_worked_out_value"
+  },
+  {
+   "address": "0x0AAF48",
+   "kind": "rom",
+   "name": "desc_cold_engine_flags_clear_by_start_coolant",
+   "comment": "record: Record without a definition (data 0x0C3934). 16 cells, 210 to 1240. Read by 0x026650 cold_engine_flags_clear. Measured: in [6354] coolant_at_start; moves the answer of the routine. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cold_engine_flags_clear_by_start_coolant"
+  },
+  {
+   "address": "0x0AAF5C",
+   "kind": "rom",
+   "name": "desc_cold_start_latches_clear_by_start_coolant",
+   "comment": "record: Record without a definition (data 0x0C3994). 16 cells, 210 to 1240. Read by 0x026698 cold_start_latches_clear. Measured: in [6354] coolant_at_start; moves the answer of the routine. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cold_start_latches_clear_by_start_coolant"
+  },
+  {
+   "address": "0x0AAF70",
+   "kind": "rom",
+   "name": "desc_purge_warmup_done_by_start_coolant",
+   "comment": "record: Record without a definition (data 0x0C39F4). 16 cells, 540 to 1.83e+04. Read by 0x0266E0 purge_warmup_latch. Measured: in [6354] coolant_at_start; moves [69E8] purge_warmup_done. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_purge_warmup_done_by_start_coolant"
+  },
+  {
+   "address": "0x0AAF98",
+   "kind": "rom",
+   "name": "desc_outside_air_follow_rate_by_plate_pressure_drop",
+   "comment": "record: Record without a definition (data 0x0C3A78). 2 cells, 0.005 to 0.5. Read by 0x024DE8 atm_estimate_update. Measured: in [68A4] plate_pressure_drop; moves [68A8] outside_air_follow_rate, [2240] atm_pressure_estimate. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_outside_air_follow_rate_by_plate_pressure_drop"
+  },
+  {
+   "address": "0x0AAFAC",
+   "kind": "rom",
+   "name": "desc_rec8_rpm_lag_k_by_rpm_last_180deg",
+   "comment": "record: Record without a definition (data 0x0C3AA4). 10 cells, 0.04688 to 1. Read by 0x0232A6 rpm_and_lags_update. Measured: in [4150] rpm_last_180deg; moves [6794] rec8_rpm_lag_k_0AAFAC, [6798]. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_rec8_rpm_lag_k_by_rpm_last_180deg"
+  },
+  {
+   "address": "0x0AAFB8",
+   "kind": "rom",
+   "name": "desc_tgv_shut_end_by_rpm",
+   "comment": "record: Record without a definition (data 0x0C3AE8). 7 cells, 0 to 0.156. Read by 0x0209DC tumble_valve_positions. Measured: in [6624] rpm; moves [6484] tgv_shut_end_step, [21B4] tumble_valve_closed_end_2. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_tgv_shut_end_by_rpm"
+  },
+  {
+   "address": "0x0AAFC4",
+   "kind": "rom",
+   "name": "desc_tumble_valve_positions_table",
+   "comment": "record: Record without a definition (data 0x0C3B20). 7 cells, 0 to 0.312. Read by 0x0209DC tumble_valve_positions. Not reached in the emulator runs: input and effect not measured. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_tumble_valve_positions_table"
+  },
+  {
+   "address": "0x0AAFD0",
+   "kind": "rom",
+   "name": "desc_unused_airflow_step_a_by_airflow_flat",
+   "comment": "record: Record without a definition (data 0x0C3B4C). 4 cells, every cell 0. Read by 0x026512 airflow_counter_unused. Measured: in [63C4] mass_airflow_gps; moves [69D8] unused_airflow_step_a, [69CC] unused_airflow_sum. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_unused_airflow_step_a_by_airflow_flat"
+  },
+  {
+   "address": "0x0AAFDC",
+   "kind": "rom",
+   "name": "desc_unused_airflow_step_b_by_airflow_flat",
+   "comment": "record: Record without a definition (data 0x0C3B6C). 4 cells, every cell 0. Read by 0x026512 airflow_counter_unused. Measured: in [63C4] mass_airflow_gps; moves [69DC] unused_airflow_step_b, [69CC] unused_airflow_sum. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_unused_airflow_step_b_by_airflow_flat"
+  },
+  {
+   "address": "0x0AAFE8",
+   "kind": "rom",
+   "name": "desc_maf_compensation_iat",
+   "comment": "record: Record of \"MAF Compensation (IAT)\" (data 0x0C3BB0). 40 cells, every cell 1, changed by the tune. Read by 0x01FE46 airflow_cap_load_and_lift_latch. Measured: in [6364] intake_air_temp x [6420] maf_window_max and [6424] maf_window_min; moves [63F0] maf_intake_air_factor, [63C4] mass_airflow_gps. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_maf_compensation_iat"
+  },
+  {
+   "address": "0x0AB058",
+   "kind": "rom",
+   "name": "desc_plate_airflow_by_rpm_and_throttle_plate_angle",
+   "comment": "record: Record without a definition (data 0x0C40A4). 63 cells, 0 to 100. Read by 0x01F5F2 plate_airflow_step_update. Measured: in [6624] rpm x [62DC] throttle_plate_angle; moves [62F4] plate_airflow_step, [62FC] plate_change_airflow_step. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_plate_airflow_by_rpm_and_throttle_plate_angle"
+  },
+  {
+   "address": "0x0AB074",
+   "kind": "rom",
+   "name": "desc_start_stumble_detect_table",
+   "comment": "record: Record without a definition (data 0x0C4158). 22 cells, 0 to 300. Read by 0x023BA4 start_stumble_detect. Not reached in the emulator runs: input and effect not measured. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_start_stumble_detect_table"
+  },
+  {
+   "address": "0x0AB088",
+   "kind": "rom",
+   "name": "desc_air_pump_mass_flow_by_outside_pressure_kept_mmhg_and_intake_air_temp",
+   "comment": "record: Record without a definition (data 0x0C41A8). 20 cells, 0.725 to 1.395. Read by 0x025660 sai_flow_model. Measured: in [2200] outside_pressure_kept_mmhg x [6364] intake_air_temp; moves [68D8] air_pump_mass_flow, [68FC] outside_air_density. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_air_pump_mass_flow_by_outside_pressure_kept_mmhg_and_intake_air_temp"
+  },
+  {
+   "address": "0x0AB140",
+   "kind": "rom",
+   "name": "desc_one_plus_afl_x_tbl0AB140_by_manifold_pressure",
+   "comment": "record: Record without a definition (data 0x0C42B8). 8 cells, 0 to 0.3496. Read by 0x026FA8 vapour_share_limits_lookup. Measured: in [620C] manifold_pressure; moves [6A00] one_plus_afl_x_tbl0AB140, [6A30] vapour_share_by_pressure. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_one_plus_afl_x_tbl0AB140_by_manifold_pressure"
+  },
+  {
+   "address": "0x0AB154",
+   "kind": "rom",
+   "name": "desc_vapour_share_intake_factor_by_intake_air_temp_flat",
+   "comment": "record: Record without a definition (data 0x0C42DC). 7 cells, every cell 1. Read by 0x026FA8 vapour_share_limits_lookup. Measured: in [6364] intake_air_temp; moves [6A34] vapour_share_intake_factor, [6A00] one_plus_afl_x_tbl0AB140. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_vapour_share_intake_factor_by_intake_air_temp_flat"
+  },
+  {
+   "address": "0x0AB168",
+   "kind": "rom",
+   "name": "desc_vapour_share_highest_used_by_rpm_flat",
+   "comment": "record: Record without a definition (data 0x0C430C). 10 cells, every cell 1. Read by 0x027032 purge_fuel_share. Measured: in [6624] rpm; moves [6A10] vapour_share_highest_used, [6A08] purge_share_wanted. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_vapour_share_highest_used_by_rpm_flat"
+  },
+  {
+   "address": "0x0AB17C",
+   "kind": "rom",
+   "name": "desc_vapour_share_highest_used_by_throttle_flat",
+   "comment": "record: Record without a definition (data 0x0C4340). 10 cells, every cell 1. Read by 0x027032 purge_fuel_share. Measured: in [62F8] plate_opening_above_idle_plate; moves [6A10] vapour_share_highest_used, [6A08] purge_share_wanted. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_vapour_share_highest_used_by_throttle_flat"
+  },
+  {
+   "address": "0x0AB190",
+   "kind": "rom",
+   "name": "desc_airflow_for_vapour_by_load_cell_delta_flat",
+   "comment": "record: Record without a definition (data 0x0C4368). 7 cells, every cell 1. Read by 0x026FFC purge_airflow_lagged. Measured: in [63FC] load_cell_delta; moves [69F8] airflow_for_vapour, [6A38] vapour_airflow_smoothing. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_airflow_for_vapour_by_load_cell_delta_flat"
+  },
+  {
+   "address": "0x0AB1A4",
+   "kind": "rom",
+   "name": "desc_purge_vacuum_enough_by_rpm_flat",
+   "comment": "record: Record without a definition (data 0x0C4390). 6 cells, every cell 20. Read by 0x026842 purge_vacuum_flags. Measured: in [6624] rpm; moves [6A4D] purge_vacuum_enough. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_purge_vacuum_enough_by_rpm_flat"
+  },
+  {
+   "address": "0x0AB1B8",
+   "kind": "rom",
+   "name": "desc_purge_permission_open_loop_by_outside_pressure_flat",
+   "comment": "record: Record without a definition (data 0x0C43B4). 6 cells, every cell 0. Read by 0x026CF4 purge_permission_open_loop. Measured: in [6898] atm_pressure_current; moves the answer of the routine. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_purge_permission_open_loop_by_outside_pressure_flat"
+  },
+  {
+   "address": "0x0AB1CC",
+   "kind": "rom",
+   "name": "desc_vapour_share_by_worked_out_value_flat",
+   "comment": "record: Record without a definition (data 0x0C43C8). 2 cells, every cell 0.0009766. Read by 0x027132 vapour_share_step. Measured: in a value worked out in the code; moves nothing in these runs (a limit or a count). As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_vapour_share_by_worked_out_value_flat"
+  },
+  {
+   "address": "0x0AB1E0",
+   "kind": "rom",
+   "name": "desc_vapour_share_table_flat",
+   "comment": "record: Record without a definition (data 0x0C43D4). 2 cells, every cell 0.001938. Read by 0x027132 vapour_share_step. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_vapour_share_table_flat"
+  },
+  {
+   "address": "0x0AB1F4",
+   "kind": "rom",
+   "name": "desc_vapour_flow_share_by_fn_out_flat_1",
+   "comment": "record: Record without a definition (data 0x0C43E0). 2 cells, every cell 0.0009766. Read by 0x027132 vapour_share_step. Measured: in [7D68] fn_03CD4A_out; moves [69FC] vapour_flow_share. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_vapour_flow_share_by_fn_out_flat_1"
+  },
+  {
+   "address": "0x0AB208",
+   "kind": "rom",
+   "name": "desc_vapour_flow_share_by_fn_out_flat_2",
+   "comment": "record: Record without a definition (data 0x0C43EC). 2 cells, every cell 0.0004883. Read by 0x027132 vapour_share_step. Measured: in [7D68] fn_03CD4A_out; moves [69FC] vapour_flow_share. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_vapour_flow_share_by_fn_out_flat_2"
+  },
+  {
+   "address": "0x0AB21C",
+   "kind": "rom",
+   "name": "desc_vapour_valve_open_flow_by_intake_vacuum",
+   "comment": "record: Record without a definition (data 0x0C4428). 14 cells, 0 to 0.8177. Read by 0x027032 purge_fuel_share. Measured: in [6A18] intake_vacuum; moves [6A0C] vapour_valve_open_flow, [6A08] purge_share_wanted. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_vapour_valve_open_flow_by_intake_vacuum"
+  },
+  {
+   "address": "0x0AB230",
+   "kind": "rom",
+   "name": "desc_vapour_share_highest_used_by_outside_pressure_flat_1",
+   "comment": "record: Record without a definition (data 0x0C446C). 10 cells, every cell 0. Read by 0x027032 purge_fuel_share. Measured: in [6898] atm_pressure_current; moves [6A10] vapour_share_highest_used, [6A2C] vapour_share_highest. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_vapour_share_highest_used_by_outside_pressure_flat_1"
+  },
+  {
+   "address": "0x0AB244",
+   "kind": "rom",
+   "name": "desc_vapour_share_highest_used_by_outside_pressure_flat_2",
+   "comment": "record: Record without a definition (data 0x0C44A8). 10 cells, every cell 0. Read by 0x027032 purge_fuel_share. Measured: in [6898] atm_pressure_current; moves [6A10] vapour_share_highest_used, [6A2C] vapour_share_highest. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_vapour_share_highest_used_by_outside_pressure_flat_2"
+  },
+  {
+   "address": "0x0AB258",
+   "kind": "rom",
+   "name": "desc_vapour_share_highest_used_by_outside_pressure_flat_3",
+   "comment": "record: Record without a definition (data 0x0C44E4). 10 cells, every cell 0.07001. Read by 0x027032 purge_fuel_share. Measured: in [6898] atm_pressure_current; moves [6A10] vapour_share_highest_used, [6A2C] vapour_share_highest. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_vapour_share_highest_used_by_outside_pressure_flat_3"
+  },
+  {
+   "address": "0x0AB26C",
+   "kind": "rom",
+   "name": "desc_vapour_flow_gps_by_intake_vacuum_and_worked_out_value",
+   "comment": "record: Record without a definition (data 0x0C4528). 35 cells, 0 to 0.7861. Read by 0x027408 purge_valve_test. Measured: in [6A18] intake_vacuum x a value worked out in the code; moves [69F4] vapour_flow_gps. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_vapour_flow_gps_by_intake_vacuum_and_worked_out_value"
+  },
+  {
+   "address": "0x0AB288",
+   "kind": "rom",
+   "name": "desc_vapour_valve_share_by_manifold_pressure_and_vapour_valve_open_flow",
+   "comment": "record: Record without a definition (data 0x0C45D8). 169 cells, 0.05338 to 1. Read by 0x027538 vapour_valve_closed_loop. Measured: in [620C] manifold_pressure and [6898] atm_pressure_current x [6A0C] vapour_valve_open_flow; moves [69F0] vapour_valve_share. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_vapour_valve_share_by_manifold_pressure_and_vapour_valve_open_flow"
+  },
+  {
+   "address": "0x0AB41C",
+   "kind": "rom",
+   "name": "desc_idle_after_start_wait_by_coolant",
+   "comment": "record: Record without a definition (data 0x0C5E3A). 16 cells, 0 to 15. Read by 0x02B334 cold_start_monitor_enables. Measured: in [6350] coolant_temp; moves [6BB8] idle_after_start_wait. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_idle_after_start_wait_by_coolant"
+  },
+  {
+   "address": "0x0AB430",
+   "kind": "rom",
+   "name": "desc_cold_start_monitor_enables_by_cruise_speed_last_flat",
+   "comment": "record: Record without a definition (data 0x0C5E8C). 16 cells, every cell 1. Read by 0x02B334 cold_start_monitor_enables. Measured: in [6000] cruise_speed_last; moves the answer of the routine. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cold_start_monitor_enables_by_cruise_speed_last_flat"
+  },
+  {
+   "address": "0x0AB444",
+   "kind": "rom",
+   "name": "desc_p050e_least_heat_by_outside_pressure_flat",
+   "comment": "record: Record without a definition (data 0x0C5EB8). 7 cells, every cell 1. Read by 0x02B7C0 p050e_heat_check. Measured: in [6898] atm_pressure_current; moves [6BCC] p050e_least_heat. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_p050e_least_heat_by_outside_pressure_flat"
+  },
+  {
+   "address": "0x0AB4E0",
+   "kind": "rom",
+   "name": "desc_catalyst_heat_addition_by_cat_heat_pressure_slow",
+   "comment": "record: Record without a definition (data 0x0C5FCC). 12 cells, -800 to 200. Read by 0x02ACD4 catalyst_heat_estimate. Measured: in [6B4C] cat_heat_pressure_slow; moves [6B38] catalyst_heat_addition, [6B30] catalyst_heat_est. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_catalyst_heat_addition_by_cat_heat_pressure_slow"
+  },
+  {
+   "address": "0x0AB4F4",
+   "kind": "rom",
+   "name": "desc_catalyst_heat_est_by_worked_out_value",
+   "comment": "record: Record without a definition (data 0x0C6008). 9 cells, 0.85 to 1. Read by 0x02ACD4 catalyst_heat_estimate. Measured: in a value worked out in the code; moves [6B30] catalyst_heat_est, [6B90] cat_heat_est_last. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_catalyst_heat_est_by_worked_out_value"
+  },
+  {
+   "address": "0x0AB660",
+   "kind": "rom",
+   "name": "desc_cold_start_monitor_enables_by_coolant_flat",
+   "comment": "record: Record without a definition (data 0x0C6234). 11 cells, every cell 6.001. Read by 0x02B334 cold_start_monitor_enables. Measured: in [6350] coolant_temp; moves nothing in these runs (a limit or a count). As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cold_start_monitor_enables_by_coolant_flat"
+  },
+  {
+   "address": "0x0AB674",
+   "kind": "rom",
+   "name": "desc_cold_start_exhaust_heat_by_worked_out_value",
+   "comment": "record: Record without a definition (data 0x0C626C). 8 cells, 0 to 50. Read by 0x02B68E p050e_input_filters. Measured: in a value worked out in the code; moves [6BC4] cold_start_exhaust_heat. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_cold_start_exhaust_heat_by_worked_out_value"
+  },
+  {
+   "address": "0x0AB688",
+   "kind": "rom",
+   "name": "desc_p050e_least_heat_by_start_coolant",
+   "comment": "record: Record without a definition (data 0x0C62A4). 10 cells, 71 to 200. Read by 0x02B7C0 p050e_heat_check. Measured: in [6354] coolant_at_start; moves [6BCC] p050e_least_heat. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_p050e_least_heat_by_start_coolant"
+  },
+  {
+   "address": "0x0AB69C",
+   "kind": "rom",
+   "name": "desc_timing_under_reference_time_by_coolant_flat",
+   "comment": "record: Record without a definition (data 0x0C62E4). 11 cells, every cell 6.001. Read by 0x02BB10 timing_vs_reference_monitor. Measured: in [6350] coolant_temp; moves [6BDC] timing_under_reference_time, [6BE0] p050b_timing_over_ms. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_timing_under_reference_time_by_coolant_flat"
+  },
+  {
+   "address": "0x0ABF54",
+   "kind": "rom",
+   "name": "desc_p050a_low_rpm_sum_by_coolant_and_worked_out_value",
+   "comment": "record: Record without a definition (data 0x0C8A28). 22 cells, -300 to -150. Read by 0x02B940 p050a_idle_check. Measured: in [6350] coolant_temp x a value worked out in the code; moves [6BD0] p050a_low_rpm_sum, [6BD8] p050a_idle_low_ms. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_p050a_low_rpm_sum_by_coolant_and_worked_out_value"
+  },
+  {
+   "address": "0x0ABF70",
+   "kind": "rom",
+   "name": "desc_p050a_idle_by_coolant_and_worked_out_value",
+   "comment": "record: Record without a definition (data 0x0C8A84). 11 cells, -300 to -150. Read by 0x02B940 p050a_idle_check. Measured: in [6350] coolant_temp x a value worked out in the code; moves the answer of the routine. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_p050a_idle_by_coolant_and_worked_out_value"
+  },
+  {
+   "address": "0x0AD44C",
+   "kind": "rom",
+   "name": "desc_can_tx_0x600_pack_table_flat",
+   "comment": "record: Record without a definition (data 0x0CEFC0). 16 cells, every cell 1. Read by 0x014A18 can_tx_0x600_pack. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_can_tx_0x600_pack_table_flat"
+  },
+  {
+   "address": "0x0AF450",
+   "kind": "rom",
+   "name": "desc_fuel_level_now_by_fuel_sender_ohms",
+   "comment": "record: Record without a definition (data 0x0D8B84). 16 cells, 0 to 65. Read by 0x01FA9C fuel_level_litres. Measured: in [5EC0] fuel_sender_ohms and [638C] fuel_sender_volts_lag; moves [6374] fuel_level_now. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_fuel_level_now_by_fuel_sender_ohms"
+  },
+  {
+   "address": "0x0AF474",
+   "kind": "rom",
+   "name": "desc_coolant_temp_sensor_scaling",
+   "comment": "record: Record of \"Coolant Temp Sensor Scaling\" (data 0x0D8E4C). 28 cells, -40 to 120. Read by 0x00658C coolant_temp_convert. Measured: in a value worked out in the code; moves [4144] coolant_temp_from_adc. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_coolant_temp_sensor_scaling"
+  },
+  {
+   "address": "0x0AF48C",
+   "kind": "rom",
+   "name": "desc_fuel_temp_sensor_scaling",
+   "comment": "record: Record of \"Fuel Temp Sensor Scaling\" (data 0x0D9024). 30 cells, -40 to 120. Read by 0x0081C8 fuel_temp_adc. Measured: in a value worked out in the code; moves [41E8] fuel_temp_raw. (item 879)",
+   "trace": "disassembly/analysis/sensor_table_names_trace.txt",
+   "item": 879,
+   "cluster": "sensor_table_names",
+   "decoded_name": "desc_fuel_temp_sensor_scaling"
   }
  ]
 }

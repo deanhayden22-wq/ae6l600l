@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 04:14",
+ "generated": "2027-01-02 04:16",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 677
+  "disassembly_corpus_files": 678
  },
  "taxonomy": [
   {
@@ -9926,7 +9926,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/boost_in_freezing_air_trace.txt ..."
+     "detail": "11 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/boost_in_freezing_air_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -10553,7 +10553,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fn_01FE46_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/fn_01FE46_trace.txt, disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -10640,7 +10640,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/fn_01FE46_trace.txt, disassembly/analysis/maf_scaling_analysis.txt, disassembly/maps/cal_crossref.txt ..."
+     "detail": "6 file(s): disassembly/analysis/fn_01FE46_trace.txt, disassembly/analysis/maf_scaling_analysis.txt, disassembly/analysis/sensor_table_names_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -17650,7 +17650,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/maps/cal_crossref.txt ..."
+     "detail": "6 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/sensor_table_names_trace.txt, disassembly/analysis/throttle_plate_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -17738,7 +17738,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/maps/cal_crossref.txt, disassembly/maps/descriptor_map.txt ..."
+     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/cal_crossref.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -29960,7 +29960,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "30 file(s): disassembly/analysis/ad258_wot_enrichment_trace.txt, disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_valve_range_cells_trace.txt ..."
+     "detail": "31 file(s): disassembly/analysis/ad258_wot_enrichment_trace.txt, disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_valve_range_cells_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33942,7 +33942,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -33967,7 +33967,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -33992,7 +33992,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34017,7 +34017,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34042,7 +34042,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34092,7 +34092,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/helpers_wrap_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/helpers_wrap_trace.txt, disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -34167,7 +34167,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34192,7 +34192,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34217,7 +34217,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34242,7 +34242,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34267,7 +34267,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/unnamed_tables_rpm_load.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/analysis/unnamed_tables_rpm_load.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -34292,7 +34292,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34317,7 +34317,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34342,7 +34342,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34367,7 +34367,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt, disassembly/maps/rom_region_map.txt"
+     "detail": "4 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt ..."
     }
    ],
    "notes": [
@@ -34392,7 +34392,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34417,7 +34417,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34442,7 +34442,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34467,7 +34467,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34492,7 +34492,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34517,7 +34517,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/unnamed_tables_rpm_load.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/analysis/unnamed_tables_rpm_load.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -34542,7 +34542,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34567,7 +34567,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34592,7 +34592,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34617,7 +34617,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34642,7 +34642,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34667,7 +34667,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34692,7 +34692,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34717,7 +34717,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34742,7 +34742,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34767,7 +34767,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34792,7 +34792,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34817,7 +34817,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34917,7 +34917,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34942,7 +34942,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34967,7 +34967,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -34992,7 +34992,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35017,7 +35017,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35042,7 +35042,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35267,7 +35267,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35292,7 +35292,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35317,7 +35317,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35342,7 +35342,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35367,7 +35367,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35392,7 +35392,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35417,7 +35417,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35442,7 +35442,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35467,7 +35467,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35492,7 +35492,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35517,7 +35517,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35542,7 +35542,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35567,7 +35567,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35592,7 +35592,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fn_01FE46_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/fn_01FE46_trace.txt, disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -35617,7 +35617,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fn_01FE46_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/fn_01FE46_trace.txt, disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -35642,7 +35642,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fn_01FE46_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/fn_01FE46_trace.txt, disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -35667,7 +35667,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fn_01FE46_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/fn_01FE46_trace.txt, disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -35692,7 +35692,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35717,7 +35717,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35742,7 +35742,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35767,7 +35767,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35792,7 +35792,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/helpers_wrap_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/helpers_wrap_trace.txt, disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -35817,7 +35817,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35842,7 +35842,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/helpers_wrap_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/helpers_wrap_trace.txt, disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -35867,7 +35867,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35892,7 +35892,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/startup_order_trace.txt, disassembly/analysis/timing_bound_040AF6_trace.txt, disassembly/maps/descriptor_map.txt ..."
+     "detail": "5 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/analysis/startup_order_trace.txt, disassembly/analysis/timing_bound_040AF6_trace.txt ..."
     }
    ],
    "notes": [
@@ -35917,7 +35917,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35967,7 +35967,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -35992,7 +35992,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/rpm_679C_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/rpm_679C_trace.txt, disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -36017,7 +36017,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36042,7 +36042,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36067,7 +36067,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36092,7 +36092,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36142,7 +36142,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -36167,7 +36167,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/helpers_wrap_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/helpers_wrap_trace.txt, disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -36192,7 +36192,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36217,7 +36217,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36242,7 +36242,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36267,7 +36267,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36292,7 +36292,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36317,7 +36317,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36342,7 +36342,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36367,7 +36367,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36392,7 +36392,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36417,7 +36417,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36442,7 +36442,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36467,7 +36467,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36492,7 +36492,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36517,7 +36517,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36542,7 +36542,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36567,7 +36567,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36592,7 +36592,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -36617,7 +36617,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -37142,7 +37142,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -37167,7 +37167,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -37392,7 +37392,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -37417,7 +37417,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -37892,7 +37892,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -37917,7 +37917,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -37942,7 +37942,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -37967,7 +37967,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -41367,7 +41367,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -41392,7 +41392,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/helpers_wrap_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/helpers_wrap_trace.txt, disassembly/analysis/sensor_table_names_trace.txt"
     }
    ],
    "notes": [
@@ -44767,7 +44767,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -50092,7 +50092,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/sensor_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -58100,7 +58100,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/cells_without_store_trace.txt, disassembly/analysis/converter_input_cells_trace.txt ..."
+     "detail": "10 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/cells_without_store_trace.txt, disassembly/analysis/converter_input_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58151,7 +58151,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/cells_without_store_trace.txt, disassembly/analysis/converter_input_cells_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/cells_without_store_trace.txt, disassembly/analysis/converter_input_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58831,7 +58831,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/converter_input_cells_trace.txt, disassembly/analysis/sensor_range_codes_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/converter_input_cells_trace.txt, disassembly/analysis/sensor_range_codes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59800,7 +59800,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/converter_input_cells_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/converter_input_cells_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59817,7 +59817,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/converter_input_cells_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/converter_input_cells_trace.txt, disassembly/analysis/crank_injector_network_driver_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

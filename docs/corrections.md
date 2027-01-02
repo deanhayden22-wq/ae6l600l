@@ -16400,3 +16400,16 @@ Trace: `disassembly/analysis/boost_cam_fan_table_names_trace.txt`. Emulation: `s
 - **Not reached in the runs:** 4: `0x0AF5E0`, `0x0AF6EC`, `0x0AF700`, `0x0AF714`. Their labels say that the input was not measured.
 - **Care:** "moves" is the next cell, not the end effect. Follow that cell before editing a table.
 - **Lever:** none new. No table here was tried on the car.
+
+---
+
+## 879. 118 lookup tables of sensors, boost duty, cruise control and network are named after what they move and what they follow (row 679)
+
+Trace: `disassembly/analysis/sensor_table_names_trace.txt`. Emulation: `scripts/trace/emu_sensor_table_names.py` (3 checks, all PASS).
+
+- **Method:** every routine that reads a table ran on random states in which each RAM float carries its own address. The value at the lookup names the cell it came from. Then the looked-up value was changed, and the cells that moved are the effect.
+- **Flat:** 48 tables hold one value in every cell: `0x0AA7B0`, `0x0AA950`, `0x0AA95C`, `0x0AA968`, `0x0AD44C`, `0x0AACAC`, `0x0AACB8`, `0x0AACC4`, `0x0AAB40`, `0x0AAAF0`, `0x0AAB04`, `0x0AAD40`, `0x0AAB54`, `0x0AABA4`, `0x0AABB8`, `0x0AABCC` and 32 more. Their input does not matter as shipped.
+- **Changed by the tune:** 4: `0x0AA974`, `0x0AA89C`, `0x0AAE14`, `0x0AAFE8`.
+- **Not reached in the runs:** 8: `0x0AA79C`, `0x0AD44C`, `0x0AAC04`, `0x0AAC10`, `0x0AAD94`, `0x0AAFC4`, `0x0AB074`, `0x0AB1E0`. Their labels say that the input was not measured.
+- **Care:** "moves" is the next cell, not the end effect. Follow that cell before editing a table.
+- **Lever:** none new. No table here was tried on the car.
