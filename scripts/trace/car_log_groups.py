@@ -23,7 +23,7 @@ G = [
  ('C', 'Overrun: coast in gear from 4000 rpm to idle, five times', 'Warm engine.', [
   (0x5FB7, 'u1', 'CutEnd', 'Does a request from another unit end the cut?', '1 at the end of a cut: yes', 392),
   (0x7912, 'u1', 'RearTrim', 'Is the lean-step fuel correction ever armed?', '0 always: it never acts', 152),
-  (0x77D8, 'f4', 'LeanStep', 'same', '-0.06 for up to 15 s after a fuel cut (already seen in the mixture)', '152, 928'),
+  (0x77D8, 'f4', 'LeanStep', 'same', '-0.06 for up to 15 s after a fuel cut, 140 s after one of over 5 s (already seen in the mixture)', '152, 928, 932'),
   (0x89C8, 'f4', 'IdlePcor', 'Is the pressure correction behind a dip when coasting to a stop?', 'moves together with the dip: yes', 309),
   (0x89B8, 'f4', 'IdlePwant', 'same', 'wanted pressure, compare with MAP', 309)]),
  ('D1', 'Highway, 10 minutes', 'Steady 65 to 75 mph, once with cruise control.', [

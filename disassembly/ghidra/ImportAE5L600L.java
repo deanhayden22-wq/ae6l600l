@@ -43484,8 +43484,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 1 = P013B failed. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
             + "329).");
         count += labelComment(0xFFFFA4DDL, "lean_step_long_select_0",
-            "[TRACED] u8: no store anywhere (lower bound) -> 0; so the lean-step counter uses 234 passes, "
-            + "never 2188. (item 158) Trace: lean_step_7912_trace.txt (corrections item 158).");
+            "[TRACED] u8: 1 after a fuel cut of over 5 s while the rear sensor test waits (0x083F48); the "
+            + "lean-step counter then loads 2188 passes (140 s), else 234. (items 158, 932) Trace: "
+            + "lean_step_7912_trace.txt (corrections item 158).");
         count += labelComment(0xFFFFA4DEL, "rear_rise_verdict_work_A4DE",
             "[TRACED] u16: worked out in the writer. Written by 0x08406E; used only there. (item 447) Trace: "
             + "cells_self_tests_second_trace.txt (corrections item 447).");

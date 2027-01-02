@@ -25482,7 +25482,7 @@
    "address": "0xFFFFA4DD",
    "kind": "ram",
    "name": "lean_step_long_select_0",
-   "comment": "u8: no store anywhere (lower bound) -> 0; so the lean-step counter uses 234 passes, never 2188. (item 158)",
+   "comment": "u8: 1 after a fuel cut of over 5 s while the rear sensor test waits (0x083F48); the lean-step counter then loads 2188 passes (140 s), else 234. (items 158, 932)",
    "trace": "disassembly/analysis/lean_step_7912_trace.txt",
    "item": 158,
    "cluster": "lean_step_7912",

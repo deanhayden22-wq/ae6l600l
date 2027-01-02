@@ -8454,7 +8454,7 @@ none is defined.
 * **`[7448]`** (`0x031528`) = `[8E98]` == 0, not (`[8F24]` == 1 and `[8F08]` != 0), and `[7452]` == 1 with mode
   `0x021D9A` ∈ {1, 2}.
 * **Pinned bytes, all pinned open.** `[94B1]` and `[A4DD]` have no store anywhere, so both are 0 (the 2,188-pass
-  branch is dead). `[7464]`'s only store is `0x031A4C`, := 0 at an engine stop, so the step's `[7464]` = 0 always holds.
+  branch is dead). **(WRONG for `[A4DD]`, item 932: `0x083F48` sets it to 1 after a cut of over 5 s, and the step then lasts up to 140 s.)** `[7464]`'s only store is `0x031A4C`, := 0 at an engine stop, so the step's `[7464]` = 0 always holds.
   **(WRONG, item 220: `0x031A6A` sets it to 144 in a fuel cut through `0x06395C`; it counts down after the cut.)**
 * **End to end** (three bins): gates held → `[7912]` = 1 → `[786B]` latches → a lean episode ends with `[7824]` = 234
   → `[77D8]` = −0.06 while `[43FC]` < 0.25. With `[63A4]` = 0, or with the load floor raised, nothing moves. **So once a
@@ -10722,7 +10722,7 @@ Named 13 functions and 10 cells (cluster `lean_rich_codes`). No lever. Nothing h
 
 Trace: `disassembly/analysis/rear_sensor_response_trace.txt`. Emulation: `scripts/trace/emu_rear_sensor_response.py` (7 checks, all PASS). Same in stock, 20.19c and 20.19e; all four codes are on.
 
-* **Passive.** Everything these tests write is in their own memory; no fuel code reads it. The rich-to-lean step is the driver lifting off.
+* **Passive.** Everything these tests write is in their own memory; no fuel code reads it. **(WRONG, item 932: `[A4DD]` is read by the closed-loop target and makes the richer aim after a long cut last up to 140 s.)** The rich-to-lean step is the driver lifting off.
 * **P013A:** rear sensor takes over 0.83 s from 0.5 to 0.2 V. **P013E:** still over 0.5 V after a 5 s cut. **P013B:** over 4.0 s from 0.3 to 0.5 V once the fuel is back. **P013F:** under 0.3 V for 2 minutes after the cut.
 * **Needs:** a lean cut of 5 s begun over 1600 rpm, coolant over 70 °C, a temperature estimate `0xFFFFA484` over 450, rear heater on for 3 minutes, and a rear voltage of at least 0.55 V before the cut. Without that rich start there is no P013A result at all.
 * `0xFFFFA484` is an exhaust or catalyst temperature estimate (inferred from what feeds it).
@@ -15973,3 +15973,15 @@ Trace: `disassembly/analysis/knock_by_tune_trace.txt`. Checks: `scripts/trace/kn
 * **20.12 to 20.15, 20.18a, 20.19 to 20.19b:** not different from the average. The extra timing of 20.19 did not bring knock back.
 * **Where:** 250 of 308 events at load 1.0 to 1.6.
 * **Not split:** fuel, gear and repairs between the dates.
+
+---
+
+## 932. The long richer steps are the rear oxygen sensor test: after a fuel cut of over 5 s the ECU holds the richer aim for up to 140 s, not 15 — **CAR LOGS; ANSWERS plan row 732; CORRECTS items 158 and 329; EXTENDS items 152 and 928; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/lean_step_without_cut_trace.txt`. Checks: `scripts/trace/lean_step_without_cut.py` (6, all PASS).
+
+* **How:** a cut of over 5 s arms the rear sensor test; `0x083F48` sets `[A4DD]` = 1 through pointer table `0x09817C`; the counter `[7824]` then loads 2188 (140 s) from `0x0ACE60` in place of 234 (15 s). Same in stock.
+* **Item 158 called that branch dead** (no store found) **and item 329 said the ECU only waits.** Both are wrong on this point.
+* **On the car:** 13 steps of over 42 s, 12 of them explained by a cut of 5 s or more; the longest 141 s. Lean spells without a cut are 31 of 2978 and not the reason.
+* **Worth a look:** the step only runs on while the rear sensor stays under 0.25 V, and it did so for about 2 minutes in three drives. In the emulator that sets code P013F. Read the codes once.
+* **Log:** `0xFFFF43FC`, byte `0xFFFFA4DD`, u16 `0xFFFF7824` over a long lift and 2 minutes after.

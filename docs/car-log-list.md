@@ -48,7 +48,7 @@ Warm engine. 14 bytes.
 |---|---|---|---|---|---|
 | `0xFFFF5FB7` | byte | CutEnd | Does a request from another unit end the cut? | 1 at the end of a cut: yes | 392 |
 | `0xFFFF7912` | byte | RearTrim | Is the lean-step fuel correction ever armed? | 0 always: it never acts | 152 |
-| `0xFFFF77D8` | float | LeanStep | same | -0.06 for up to 15 s after a fuel cut (already seen in the mixture) | 152, 928 |
+| `0xFFFF77D8` | float | LeanStep | same | -0.06 for up to 15 s after a fuel cut, 140 s after one of over 5 s (already seen in the mixture) | 152, 928, 932 |
 | `0xFFFF89C8` | float | IdlePcor | Is the pressure correction behind a dip when coasting to a stop? | moves together with the dip: yes | 309 |
 | `0xFFFF89B8` | float | IdlePwant | same | wanted pressure, compare with MAP | 309 |
 
