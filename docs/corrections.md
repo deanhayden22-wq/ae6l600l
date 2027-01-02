@@ -15922,3 +15922,16 @@ Trace: `disassembly/analysis/slow_press_lean_trace.txt`. Checks: `scripts/trace/
 * **Not the tune:** stock's "Tau Input A Rising Load Activation" rows give the same for a press this slow.
 * **What would move it:** the undefined number `0x0CBE20` (0.02); at 0.05 the term peaks at 4.8 to 5.9 %. It would also stay on longer than the gap. Not a proposal.
 * **Inferred:** the cause is fuel wetting the port walls.
+
+---
+
+## 928. After a fuel cut the closed-loop mixture sits near 13.8 for up to 15 s a cut by the ECU's own aim: the step of item 152 is plain in the logs, in 18 % of warm closed-loop driving — **CAR LOGS; ANSWERS plan row 728; CONFIRMS items 152 and 158 on the car; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/lean_step_on_car_trace.txt`. Checks: `scripts/trace/lean_step_on_car.py` (4, all PASS).
+
+* **Two levels:** at the aim, and 0.75 to 1.05 AFR under it (rule: 0.88). 35 % of values at the rich one 3 to 5 s after a cut, 4 % far from any.
+* **The timer shows:** after a single cut 20 % of the steps end between 16 and 17 s. Most end earlier, when the rear sensor turns rich (inferred).
+* **Control:** under 152 °F, where the code bars it, 6 %.
+* **Share:** 18 % of warm closed-loop driving, about 1 % more fuel there.
+* **For the tune:** closed-loop AFR of 13.6 to 14.0 within 42 s of a cut is normal; leave those rows out of airflow and injector corrections.
+* **To settle:** f32 `0xFFFF77D8`, f32 `0xFFFF43FC`, u16 `0xFFFF7824` over a few warm lifts.

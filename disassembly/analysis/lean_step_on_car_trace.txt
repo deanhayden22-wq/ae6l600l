@@ -1,0 +1,418 @@
+====================================================================================================================
+THE LEAN STEP OF ITEM 152 ON THE CAR
+====================================================================================================================
+Date           : 2027-01-01 (Batch 83 row 728, corrections item 928)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 20.19 to 20.19g logs. Value = front sensor (middle of 0.8 s) less the closed-loop aim of item 925, closed-loop rows only, by time since the injectors came back. A cut counts from 1 s, earlier cuts from 0.3 s. The end
+of the step is the first of three values in a row within 0.4 of the aim. The counter is added up over earlier cuts by the rule of item 152: 15 s a cut, 42 s at most, counting down in between.
+Builds on      : closed_loop_gate_bytes_trace.txt, lean_step_7912_trace.txt, cold_idle_mixture_trace.txt, items 152, 158, 220, 917, 925
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 728): a target 0.06 richer for up to 15 s after a lean spell: does the wideband show it after fuel cuts?
+
+YES, PLAINLY. AFTER A FUEL CUT THE MIXTURE OFTEN SITS NEAR 13.8 FOR SECONDS, AND THAT IS THE ECU'S OWN AIM, NOT A FUELLING ERROR.
+  1. TWO SEPARATE LEVELS: the values gather at the aim and again 0.75 to 1.05 under it; the rule gives 0.06 x 14.7 = 0.88. 3 to 5 s after a cut of 1 s or more 35 % of the values are at the rich level, far from any
+     cut 4 %. About half of the returns (522 of 1,067) start on it.
+  2. THE TIMER SHOWS: after a single cut, 20 % of the steps end between 16 and 17 s after the fuel came back, against about 1 to 3 % in each of the seconds around it. 15 s from the end of the lean spell is the rule,
+     and the front sensor needs about a second to come back first.
+  3. MOST END EARLIER (307 of 522), a third within 4 s, sooner after long cuts. The rule ends it when the rear sensor [43FC] reaches 0.25, so the gas behind the catalyst is rich again [INFERRED, not logged].
+  4. CUTS ADD UP: 15 s each, 42 s at most. 39 of 522 last over 2.5 s longer than that; lean spells other than a cut can restart it, not checked.
+  5. CONTROL: under 152 F coolant, where the code bars the step, 6 %.
+  6. HOW MUCH: on in 18 % of warm closed-loop driving. At 6 % more fuel that is about 1 % of the fuel burned there.
+
+WHY IT EXISTS: a fuel cut fills the catalyst with oxygen; a richer spell uses it up [INFERRED]. It is stock and the same in all bins.
+FOR THE TUNE: a front sensor or wideband of 13.6 to 14.0 in closed loop within 42 s of a cut is this. Do not correct the airflow curve or injector scaling from those rows. No case for a change.
+
+OBSERVED: both levels, the jump at 16 to 17 s, the control. INFERRED: what ends it early.
+ONLY A LOG SETTLES: f32 0xFFFF77D8 and f32 0xFFFF43FC (and u16 0xFFFF7824, the counter) over a few warm lifts.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/lean_step_on_car.py)
+====================================================================================================================
+       warm, cut of 1 s or more, 1.5 to 3 s   7926 values, % from -1.5 in steps of 0.15:   1   3   7  11  17  13   8  10   8   8   7   3   1   0   0   0
+       warm, cut of 1 s or more, 3 to 5 s     9529 values, % from -1.5 in steps of 0.15:   1   2   4   9  14   9   5   7   8  15  15   5   2   1   1   0
+       warm, cut of 1 s or more, 5 to 8 s    11229 values, % from -1.5 in steps of 0.15:   1   2   4  10  13   8   4   6   7  16  17   7   3   2   1   0
+       warm, cut of 1 s or more, 8 to 12 s   11578 values, % from -1.5 in steps of 0.15:   1   1   4   8  13   7   3   5   8  18  17   7   3   1   1   0
+       warm, cut of 1 s or more, 12 to 15 s   7068 values, % from -1.5 in steps of 0.15:   1   1   3   8  12   6   3   5   8  20  20   7   3   1   1   0
+       warm, cut of 1 s or more, 15 to 18 s   5823 values, % from -1.5 in steps of 0.15:   1   1   3   7  10   5   3   4   8  23  22   7   3   1   1   0
+       warm, cut of 1 s or more, 18 to 22 s   6200 values, % from -1.5 in steps of 0.15:   1   1   3   7   9   4   2   3   8  27  23   6   3   1   1   0
+       warm, cut of 1 s or more, 22 to 30 s   8694 values, % from -1.5 in steps of 0.15:   0   1   3   6   8   4   2   3   7  30  24   7   2   1   1   0
+       warm, cut of 1 s or more, 30 to 40 s   6812 values, % from -1.5 in steps of 0.15:   0   0   2   4   5   3   2   4   8  38  25   6   2   1   1   0
+       warm, cut of 1 s or more, 42 to 60 s   6569 values, % from -1.5 in steps of 0.15:   0   0   1   2   3   1   1   2   6  45  27   6   2   1   0   0
+       warm, over 30 s since any cut        100589 values, % from -1.5 in steps of 0.15:   0   0   0   1   1   1   1   2   5  49  31   4   2   1   0   0
+       coolant under 152 F, 1.5 to 8 s         627 values, % from -1.5 in steps of 0.15:   1   0   0   1   1   3   5   7   8  16  23   9   7   9   5   2
+    L1 PASS share near the step (0.6 to 1.15 richer than the aim): 35% 3 to 5 s after a cut, 22% after 18 s, 4% far from any cut
+    L3 PASS cold, where the code bars it: 6%
+       1067 returns with 4 s or more of fuel after; 522 start on the step
+         no other cut in the 45 s before: 67 with 20 s of fuel, over by 4 s 22%, 6 s 36%, 8 s 40%, 10 s 42%, 12 s 43%, 14 s 43%, 15 s 46%, 16 s 49%, 17 s 69%, 18 s 70%, 20 s 73%
+         others, counts added up: 127 with 20 s of fuel, over by 4 s 35%, 6 s 50%, 8 s 53%, 10 s 59%, 12 s 61%, 14 s 63%, 15 s 63%, 16 s 63%, 17 s 66%, 18 s 68%, 20 s 72%
+    L2 PASS 39 of 522 last over 2.5 s longer than the counter allows (15 s a cut, added up, 42 s at most); 21 end within 1.5 s of it, 307 earlier
+       warm closed loop: off 9.0 h (69%), AFC + AFL -0.8 %, AFL moves up 8.39 and down 9.12 a minute; other 1.6 h (12%), AFC + AFL +0.0 %, AFL moves up 18.82 and down 19.67 a minute; on 2.4 h (18%), AFC + AFL +1.6 %, AFL moves up 16.62 and down 18.67 a minute
+    L4 PASS the step is on in 18% of warm closed-loop driving
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+
+0x033A22  writes the step [77D8]
+; function 0x033A22..0x033AD4  89 instructions  rom AE5L600L 20g rev 20.19c.bin
+033A22: 2FE6  mov.l r14,@-r15
+033A24: 4F22  sts.l pr,@-r15
+033A26: 666C  extu.b r6,r6
+033A28: 2668  tst r6,r6
+033A2A: 8F05  bf/s 0x033A38
+033A2C: 6E53  mov r5,r14
+033A2E: D67A  mov.l @(0x033C18),r6          ; = 0xFFFFA4DD RAM
+033A30: 6560  mov.b @r6,r5
+033A32: D67A  mov.l @(0x033C1C),r6          ; = 0xFFFF7464 RAM
+033A34: A002  bra 0x033A3C
+033A36: 6660  mov.b @r6,r6
+033A38: E500  mov #0,r5
+033A3A: 6653  mov r5,r6
+033A3C: D178  mov.l @(0x033C20),r1          ; = 0xFFFF7868 RAM
+033A3E: 6010  mov.b @r1,r0
+033A40: 8801  cmp/eq #1,r0
+033A42: 8930  bt 0x033AA6
+033A44: 666C  extu.b r6,r6
+033A46: 2668  tst r6,r6
+033A48: 8B2D  bf 0x033AA6
+033A4A: 5641  mov.l @(4,r4),r6
+033A4C: 6261  mov.w @r6,r2
+033A4E: 622D  extu.w r2,r2
+033A50: 4215  cmp/pl r2
+033A52: 8B28  bf 0x033AA6
+033A54: 605C  extu.b r5,r0
+033A56: 8801  cmp/eq #1,r0
+033A58: 5242  mov.l @(8,r4),r2
+033A5A: 8F12  bf/s 0x033A82
+033A5C: F828  fmov.s @r2,fr8
+033A5E: D271  mov.l @(0x033C24),r2          ; = 0x000CBFA4 CAL
+033A60: F928  fmov.s @r2,fr9
+033A62: F985  fcmp/gt fr8,fr9
+033A64: 8B33  bf 0x033ACE
+033A66: 6242  mov.l @r4,r2
+033A68: E601  mov #1,r6
+033A6A: 2260  mov.b r6,@r2
+033A6C: D26E  mov.l @(0x033C28),r2          ; = 0x000BE56C ROM
+033A6E: C76F  mova @(0x033C2C),r0           ; -> 0x033C2C: long 0x3F000000 f32 0.5
+033A70: F608  fmov.s @r0,fr6
+033A72: C76F  mova @(0x033C30),r0           ; -> 0x033C30: long 0xBF000000 f32 -0.5
+033A74: F508  fmov.s @r0,fr5
+033A76: D66F  mov.l @(0x033C34),r6          ; = 0x000CBFB0 CAL
+033A78: 420B  jsr @r2                       ; -> 0x0BE56C
+033A7A: F468  fmov.s @r6,fr4
+033A7C: 52E2  mov.l @(8,r14),r2
+033A7E: A026  bra 0x033ACE
+033A80: F20A  fmov.s fr0,@r2
+033A82: D26D  mov.l @(0x033C38),r2          ; = 0x000CBFA0 CAL
+033A84: F928  fmov.s @r2,fr9
+033A86: F985  fcmp/gt fr8,fr9
+033A88: 8B21  bf 0x033ACE
+033A8A: 6242  mov.l @r4,r2
+033A8C: E601  mov #1,r6
+033A8E: 2260  mov.b r6,@r2
+033A90: D265  mov.l @(0x033C28),r2          ; = 0x000BE56C ROM
+033A92: C766  mova @(0x033C2C),r0           ; -> 0x033C2C: long 0x3F000000 f32 0.5
+033A94: F608  fmov.s @r0,fr6
+033A96: C766  mova @(0x033C30),r0           ; -> 0x033C30: long 0xBF000000 f32 -0.5
+033A98: F508  fmov.s @r0,fr5
+033A9A: D668  mov.l @(0x033C3C),r6          ; = 0x000CBFA8 CAL
+033A9C: 420B  jsr @r2                       ; -> 0x0BE56C
+033A9E: F468  fmov.s @r6,fr4
+033AA0: 52E2  mov.l @(8,r14),r2
+033AA2: A014  bra 0x033ACE
+033AA4: F20A  fmov.s fr0,@r2
+033AA6: 6242  mov.l @r4,r2
+033AA8: E600  mov #0,r6
+033AAA: 2260  mov.b r6,@r2
+033AAC: 52E2  mov.l @(8,r14),r2
+033AAE: F428  fmov.s @r2,fr4
+033AB0: D263  mov.l @(0x033C40),r2          ; = 0x000CBFAC CAL
+033AB2: F828  fmov.s @r2,fr8
+033AB4: F480  fadd fr8,fr4
+033AB6: D263  mov.l @(0x033C44),r2          ; = 0x000BE970 ROM
+033AB8: 420B  jsr @r2                       ; -> 0x0BE970
+033ABA: F58D  fldi0 fr5
+033ABC: F40C  fmov fr0,fr4
+033ABE: D25A  mov.l @(0x033C28),r2          ; = 0x000BE56C ROM
+033AC0: C75A  mova @(0x033C2C),r0           ; -> 0x033C2C: long 0x3F000000 f32 0.5
+033AC2: F608  fmov.s @r0,fr6
+033AC4: C75A  mova @(0x033C30),r0           ; -> 0x033C30: long 0xBF000000 f32 -0.5
+033AC6: 420B  jsr @r2                       ; -> 0x0BE56C
+033AC8: F508  fmov.s @r0,fr5
+033ACA: 52E2  mov.l @(8,r14),r2
+033ACC: F20A  fmov.s fr0,@r2
+033ACE: 4F26  lds.l @r15+,pr
+033AD0: 000B  rts
+033AD2: 6EF6  mov.l @r15+,r14
+;   pool 0x033C18: .long 0xFFFFA4DD  RAM
+;   pool 0x033C1C: .long 0xFFFF7464  RAM
+;   pool 0x033C20: .long 0xFFFF7868  RAM
+;   pool 0x033C24: .long 0x000CBFA4  CAL
+;   pool 0x033C28: .long 0x000BE56C  ROM
+;   pool 0x033C34: .long 0x000CBFB0  CAL
+;   pool 0x033C38: .long 0x000CBFA0  CAL
+;   pool 0x033C3C: .long 0x000CBFA8  CAL
+;   pool 0x033C40: .long 0x000CBFAC  CAL
+;   pool 0x033C44: .long 0x000BE970  ROM
+
+0x033AD4  its counter [7824]
+; function 0x033AD4..0x033CC0  187 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF7830
+033AD4: 2FE6  mov.l r14,@-r15
+033AD6: 4F22  sts.l pr,@-r15
+033AD8: 4F13  stc.l gbr,@-r15
+033ADA: D05B  mov.l @(0x033C48),r0          ; = 0xFFFF7830 RAM
+033ADC: 401E  ldc r0,gbr                    ; GBR = 0xFFFF7830
+033ADE: 7FE4  add #-28,r15
+033AE0: 655C  extu.b r5,r5
+033AE2: 2558  tst r5,r5
+033AE4: 8F07  bf/s 0x033AF6
+033AE6: 6E43  mov r4,r14
+033AE8: D658  mov.l @(0x033C4C),r6          ; = 0xFFFF7912 RAM
+033AEA: 6660  mov.b @r6,r6
+033AEC: D24A  mov.l @(0x033C18),r2          ; = 0xFFFFA4DD RAM
+033AEE: 6220  mov.b @r2,r2
+033AF0: D54A  mov.l @(0x033C1C),r5          ; = 0xFFFF7464 RAM
+033AF2: A003  bra 0x033AFC
+033AF4: 6550  mov.b @r5,r5
+033AF6: E600  mov #0,r6
+033AF8: 6263  mov r6,r2
+033AFA: 6563  mov r6,r5
+033AFC: 602C  extu.b r2,r0
+033AFE: 8801  cmp/eq #1,r0
+033B00: 0129  movt r1
+033B02: 606C  extu.b r6,r0
+033B04: 8801  cmp/eq #1,r0
+033B06: 8B02  bf 0x033B0E
+033B08: 52E3  mov.l @(12,r14),r2
+033B0A: E601  mov #1,r6
+033B0C: 2260  mov.b r6,@r2
+033B0E: C437  mov.b @(55,gbr),r0            ; gbr+55 = 0xFFFF7867
+033B10: 2008  tst r0,r0
+033B12: 8B04  bf 0x033B1E
+033B14: 655C  extu.b r5,r5
+033B16: 2558  tst r5,r5
+033B18: 8B01  bf 0x033B1E
+033B1A: A001  bra 0x033B20
+033B1C: E504  mov #4,r5
+033B1E: E503  mov #3,r5
+033B20: D24B  mov.l @(0x033C50),r2          ; = 0x000CBFB4 CAL
+033B22: F928  fmov.s @r2,fr9
+033B24: D248  mov.l @(0x033C48),r2          ; = 0xFFFF7830 RAM
+033B26: F828  fmov.s @r2,fr8
+033B28: F985  fcmp/gt fr8,fr9
+033B2A: 8912  bt 0x033B52
+033B2C: 56E3  mov.l @(12,r14),r6
+033B2E: 6060  mov.b @r6,r0
+033B30: 8801  cmp/eq #1,r0
+033B32: 8B0E  bf 0x033B52
+033B34: C436  mov.b @(54,gbr),r0            ; gbr+54 = 0xFFFF7866
+033B36: 2F02  mov.l r0,@r15
+033B38: 600C  extu.b r0,r0
+033B3A: 8801  cmp/eq #1,r0
+033B3C: 8B0A  bf 0x033B54
+033B3E: C437  mov.b @(55,gbr),r0            ; gbr+55 = 0xFFFF7867
+033B40: 2008  tst r0,r0
+033B42: 8F07  bf/s 0x033B54
+033B44: 1F01  mov.l r0,@(4,r15)
+033B46: 6013  mov r1,r0
+033B48: 8801  cmp/eq #1,r0
+033B4A: 0029  movt r0
+033B4C: CA01  xor #1,r0
+033B4E: A001  bra 0x033B54
+033B50: 6503  mov r0,r5
+033B52: E502  mov #2,r5
+033B54: C438  mov.b @(56,gbr),r0            ; gbr+56 = 0xFFFF7868
+033B56: 8801  cmp/eq #1,r0
+033B58: 8929  bt 0x033BAE
+033B5A: 6013  mov r1,r0
+033B5C: 8801  cmp/eq #1,r0
+033B5E: 8F12  bf/s 0x033B86
+033B60: 6413  mov r1,r4
+033B62: C437  mov.b @(55,gbr),r0            ; gbr+55 = 0xFFFF7867
+033B64: 2008  tst r0,r0
+033B66: 8F0E  bf/s 0x033B86
+033B68: 1F02  mov.l r0,@(8,r15)
+033B6A: C513  mov.w @(38,gbr),r0            ; gbr+38 = 0xFFFF7856
+033B6C: 1F03  mov.l r0,@(12,r15)
+033B6E: 660D  extu.w r0,r6
+033B70: D138  mov.l @(0x033C54),r1          ; = 0x000CBC38 CAL
+033B72: 6211  mov.w @r1,r2
+033B74: 612D  extu.w r2,r1
+033B76: 3613  cmp/ge r1,r6
+033B78: 8B05  bf 0x033B86
+033B7A: 52E2  mov.l @(8,r14),r2
+033B7C: F828  fmov.s @r2,fr8
+033B7E: D229  mov.l @(0x033C24),r2          ; = 0x000CBFA4 CAL
+033B80: F928  fmov.s @r2,fr9
+033B82: F985  fcmp/gt fr8,fr9
+033B84: 8B13  bf 0x033BAE
+033B86: 2448  tst r4,r4
+033B88: 8B12  bf 0x033BB0
+033B8A: C437  mov.b @(55,gbr),r0            ; gbr+55 = 0xFFFF7867
+033B8C: 2008  tst r0,r0
+033B8E: 8F0F  bf/s 0x033BB0
+033B90: 1F04  mov.l r0,@(16,r15)
+033B92: C513  mov.w @(38,gbr),r0            ; gbr+38 = 0xFFFF7856
+033B94: 1F05  mov.l r0,@(20,r15)
+033B96: 660D  extu.w r0,r6
+033B98: D12E  mov.l @(0x033C54),r1          ; = 0x000CBC38 CAL
+033B9A: 6211  mov.w @r1,r2
+033B9C: 642D  extu.w r2,r4
+033B9E: 3643  cmp/ge r4,r6
+033BA0: 8B06  bf 0x033BB0
+033BA2: 52E2  mov.l @(8,r14),r2
+033BA4: F828  fmov.s @r2,fr8
+033BA6: D224  mov.l @(0x033C38),r2          ; = 0x000CBFA0 CAL
+033BA8: F928  fmov.s @r2,fr9
+033BAA: F985  fcmp/gt fr8,fr9
+033BAC: 8900  bt 0x033BB0
+033BAE: E502  mov #2,r5
+033BB0: 605C  extu.b r5,r0
+033BB2: 2008  tst r0,r0
+033BB4: 8907  bt 0x033BC6
+033BB6: 8801  cmp/eq #1,r0
+033BB8: 8956  bt 0x033C68
+033BBA: 8802  cmp/eq #2,r0
+033BBC: 896D  bt 0x033C9A
+033BBE: 8804  cmp/eq #4,r0
+033BC0: 896F  bt 0x033CA2
+033BC2: A078  bra 0x033CB6
+033BC4: 0009  nop
+033BC6: C512  mov.w @(36,gbr),r0            ; gbr+36 = 0xFFFF7854
+033BC8: 620D  extu.w r0,r2
+033BCA: 425A  lds r2,fpul
+033BCC: F42D  float fpul,fr4
+033BCE: C722  mova @(0x033C58),r0           ; -> 0x033C58: long 0x42800000 f32 64
+033BD0: F808  fmov.s @r0,fr8
+033BD2: D422  mov.l @(0x033C5C),r4          ; = 0x000ACE60 DESC
+033BD4: D222  mov.l @(0x033C60),r2          ; = 0x000BE8AC ROM
+033BD6: 420B  jsr @r2                       ; -> 0x0BE8AC
+033BD8: F482  fmul fr8,fr4
+033BDA: 640D  extu.w r0,r4
+033BDC: 56E1  mov.l @(4,r14),r6
+033BDE: 6261  mov.w @r6,r2
+033BE0: 622D  extu.w r2,r2
+033BE2: 342C  add r2,r4
+033BE4: D51F  mov.l @(0x033C64),r5          ; = 0x000CBC3C CAL
+033BE6: 6251  mov.w @r5,r2
+033BE8: 662D  extu.w r2,r6
+033BEA: 3466  cmp/hi r6,r4
+033BEC: 8B52  bf 0x033C94
+033BEE: A051  bra 0x033C94
+033BF0: 6451  mov.w @r5,r4
+;   pool 0x033BF2: .word 0x0000
+;   pool 0x033BF4: .long 0xFFFF6354  RAM
+;   pool 0x033BF6: .word 0x6354
+;   pool 0x033BF8: .long 0xFFFF6350  RAM
+;   pool 0x033BFA: .word 0x6350
+;   pool 0x033BFC: .long 0xFFFF63F8  RAM
+;   pool 0x033BFE: .word 0x63F8
+;   pool 0x033C00: .long 0xFFFF90BE  RAM
+;   pool 0x033C02: .word 0x90BE
+;   pool 0x033C04: .long 0x000AD89C  DESC
+;   pool 0x033C06: .word 0xD89C
+;   pool 0x033C08: .long 0x000AD880  DESC
+;   pool 0x033C0A: .word 0xD880
+;   pool 0x033C0C: .long 0x000BE8E4  ROM
+;   pool 0x033C0E: .word 0xE8E4
+;   pool 0x033C10: .long 0xFFFF77D4  RAM
+;   pool 0x033C12: .word 0x77D4
+;   pool 0x033C14: .long 0x000CBF9C  CAL
+;   pool 0x033C16: .word 0xBF9C
+;   pool 0x033C18: .long 0xFFFFA4DD  RAM
+;   pool 0x033C1A: .word 0xA4DD
+;   pool 0x033C1C: .long 0xFFFF7464  RAM
+;   pool 0x033C1E: .word 0x7464
+;   pool 0x033C20: .long 0xFFFF7868  RAM
+;   pool 0x033C22: .word 0x7868
+;   pool 0x033C24: .long 0x000CBFA4  CAL
+;   pool 0x033C26: .word 0xBFA4
+;   pool 0x033C28: .long 0x000BE56C  ROM
+;   pool 0x033C2A: .word 0xE56C
+;   pool 0x033C2C: .long 0x3F000000  const f32 0.5
+;   pool 0x033C2E: .word 0x0000
+;   pool 0x033C30: .long 0xBF000000  const f32 -0.5
+;   pool 0x033C32: .word 0x0000
+;   pool 0x033C34: .long 0x000CBFB0  CAL
+;   pool 0x033C36: .word 0xBFB0
+;   pool 0x033C38: .long 0x000CBFA0  CAL
+;   pool 0x033C3A: .word 0xBFA0
+;   pool 0x033C3C: .long 0x000CBFA8  CAL
+;   pool 0x033C3E: .word 0xBFA8
+;   pool 0x033C40: .long 0x000CBFAC  CAL
+;   pool 0x033C42: .word 0xBFAC
+;   pool 0x033C44: .long 0x000BE970  ROM
+;   pool 0x033C46: .word 0xE970
+;   pool 0x033C48: .long 0xFFFF7830  RAM
+;   pool 0x033C4A: .word 0x7830
+;   pool 0x033C4C: .long 0xFFFF7912  RAM
+;   pool 0x033C4E: .word 0x7912
+;   pool 0x033C50: .long 0x000CBFB4  CAL
+;   pool 0x033C52: .word 0xBFB4
+;   pool 0x033C54: .long 0x000CBC38  CAL
+;   pool 0x033C56: .word 0xBC38
+;   pool 0x033C58: .long 0x42800000  const f32 64
+;   pool 0x033C5A: .word 0x0000
+;   pool 0x033C5C: .long 0x000ACE60  DESC
+;   pool 0x033C5E: .word 0xCE60
+;   pool 0x033C60: .long 0x000BE8AC  ROM
+;   pool 0x033C62: .word 0xE8AC
+;   pool 0x033C64: .long 0x000CBC3C  CAL
+;   pool 0x033C66: .word 0xBC3C
+033C68: C512  mov.w @(36,gbr),r0            ; gbr+36 = 0xFFFF7854
+033C6A: 1F06  mov.l r0,@(24,r15)
+033C6C: 620D  extu.w r0,r2
+033C6E: 425A  lds r2,fpul
+033C70: F42D  float fpul,fr4
+033C72: C781  mova @(0x033E78),r0           ; -> 0x033E78: long 0x42800000 f32 64
+033C74: F808  fmov.s @r0,fr8
+033C76: D481  mov.l @(0x033E7C),r4          ; = 0x000ACE54 DESC
+033C78: D281  mov.l @(0x033E80),r2          ; = 0x000BE8AC ROM
+033C7A: 420B  jsr @r2                       ; -> 0x0BE8AC
+033C7C: F482  fmul fr8,fr4
+033C7E: 640D  extu.w r0,r4
+033C80: 55E1  mov.l @(4,r14),r5
+033C82: 6651  mov.w @r5,r6
+033C84: 666D  extu.w r6,r6
+033C86: 346C  add r6,r4
+033C88: D57E  mov.l @(0x033E84),r5          ; = 0x000CBC3A CAL
+033C8A: 6251  mov.w @r5,r2
+033C8C: 662D  extu.w r2,r6
+033C8E: 3466  cmp/hi r6,r4
+033C90: 8B00  bf 0x033C94
+033C92: 6451  mov.w @r5,r4
+033C94: 52E1  mov.l @(4,r14),r2
+033C96: A00E  bra 0x033CB6
+033C98: 2241  mov.w r4,@r2
+033C9A: 52E1  mov.l @(4,r14),r2
+033C9C: E600  mov #0,r6
+033C9E: A00A  bra 0x033CB6
+033CA0: 2261  mov.w r6,@r2
+033CA2: 52E1  mov.l @(4,r14),r2
+033CA4: 6621  mov.w @r2,r6
+033CA6: 626D  extu.w r6,r2
+033CA8: 4215  cmp/pl r2
+033CAA: 8B04  bf 0x033CB6
+033CAC: 56E1  mov.l @(4,r14),r6
+033CAE: 6261  mov.w @r6,r2
+033CB0: 72FF  add #-1,r2
+033CB2: 56E1  mov.l @(4,r14),r6
+033CB4: 2621  mov.w r2,@r6
+033CB6: 7F1C  add #28,r15
+033CB8: 4F17  ldc.l @r15+,gbr
+033CBA: 4F26  lds.l @r15+,pr
+033CBC: 000B  rts
+033CBE: 6EF6  mov.l @r15+,r14
+;   pool 0x033E7C: .long 0x000ACE54  DESC
+;   pool 0x033E80: .long 0x000BE8AC  ROM
+;   pool 0x033E84: .long 0x000CBC3A  CAL
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0ACE54 1D uint16 x6 data 234..234 (cell type set by wrapper 0x0BE8AC, typecode byte 0x00 not read; axis float32)
+;   DESC 0x0ACE60 1D uint16 x6 data 32..2188 (cell type set by wrapper 0x0BE8AC, typecode byte 0x00 not read; axis float32)
