@@ -16496,3 +16496,15 @@ Trace: `disassembly/analysis/throttle_checks_newest_19g_trace.txt`. Checks: `scr
 * **P2119, plate not where it was told to go,** is the only one the edit touches. It needs 31 counts in a row. Letting go of half pedal gives 2 to 3 (20.19f: 2), letting go of full pedal 4 to 5 with both files.
 * **A plate ten times slower** still passes after half pedal and fails after full pedal, with both files. So the new file finds no fault that full pedal would not find today.
 * **Limit:** how fast the real plate moves was not measured.
+
+---
+
+## 1117. None of 40 new cell names read blind was wrong; but 324 cells name the routine that empties them, not the one that fills them — **CHECK OF THE NOTES; ANSWERS plan row 916; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/new_cell_names_trace.txt`. Checks: `scripts/trace/new_cell_names.py`.
+
+* **Names:** 40 random cells, writer read first, name looked at afterwards: 40 agree. That still allows about 7 % wrong in the whole set.
+* **Writers:** in 4,361 lists no named writer is false.
+* **Trap:** 324 cells are filled through a list of pointers in ROM (`0x097000` to `0x09AFFF`). Their labels name only the routine that sets them to 0. Read "Written by" there as "set to 0 by". The trace lists each with the place of its pointer.
+* **None of them** is a fuel, timing, boost or throttle value; they are counters of the code checks and scan tool answers.
+* **Not changed:** the labels are on the tandem line, not in this branch.
