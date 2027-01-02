@@ -15766,7 +15766,7 @@ Trace: `disassembly/analysis/second_read_cruise_maps_trace.txt`. Checks: `script
 * **The rule is the same in all 22 bins.** Share in Cruise: 95 % under 20 mph, 59 % at 35 to 50, 32 % at 60 to 70, 11 % at 70 to 80, none above 80.
 * **A stay lasts 7 s in the middle** and always ends by torque (2,807 of 2,807).
 * **The pairs are equal** in 20.19c and 20.19e, so the switch moves neither timing nor cam.
-* **Tumble valves:** in 94 steady switches the air per turn at the same manifold pressure changed by less than the 1 % that could be seen. Inferred: they are gone or stay open. Not proven.
+* **Tumble valves:** in 94 steady switches the air per turn at the same manifold pressure changed by less than the 1 % that could be seen. Inferred: they are gone or stay open. Not proven. *(Item 924: at low speed with the pedal closed they read as shut, so "stay open" is out.)*
 * **Proof:** log f32 `0xFFFF6458`, `0xFFFF645C` and byte `0xFFFF90BE`.
 
 ---
@@ -15874,3 +15874,15 @@ Trace: `disassembly/analysis/which_tune_per_log_trace.txt`. Checks: `scripts/tra
 * **Told apart:** 20.8, 20.9, 20.10/11, 20.12, 20.13 to 15, 20.16 to 17a, 20.18/18a, 20.19 and later. The letters of 20.19 mostly cannot be told apart this way.
 * **3-30 and 4-1** have the airflow, pedal and timing tables of 20.8, not of stock and not of the garn base file. 3-21 fits no file in `rom/`: another airflow curve.
 * **To change by hand:** both `rom_rev_map.csv` files for these three logs. There is no 20.7 file in `rom/` to compare with.
+
+---
+
+## 924. Under 14 km/h with the pedal closed the idle-speed term `[7F74]` moves timing by +4.6 to -8.2 degrees; with it the coasting rule fits 94 % of rows instead of 26 %, and it shows the tumble valves read as shut — **CAR LOGS; ANSWERS plan row 724; CLOSES the open part of item 922; NARROWS item 914; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/walking_pace_timing_trace.txt`. Checks: `scripts/trace/walking_pace_timing.py` (7, all PASS).
+
+* **Switch:** on under 14 km/h (8.7 mph), off from 20 km/h (12.4 mph). Rising rpm takes timing away, falling rpm adds it.
+* **Fit:** 94 % of 28,115 rows with the term, 26 % without. At 15 to 19 km/h: 98 % with it where it is on.
+* **Drops of 8 degrees near 1560 rpm:** 8 of 13 are this term, 5 of them the moment it switches on; 2 are the pull when fuel returns; 3 open. None looks like knock.
+* **Tumble valves:** the table that fits is the one for `[647C]` = 1, so at low speed both valves read as shut: shut, or a sensor line at 0 V. Item 914's "gone or stay open" does not hold for "stay open".
+* **To settle:** log f32 `0xFFFF6458`, `0xFFFF645C` and byte `0xFFFF647C` from idle through a pull.
