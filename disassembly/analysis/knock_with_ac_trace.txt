@@ -1,0 +1,30 @@
+====================================================================================================================
+DOES THE CAR KNOCK MORE WITH THE AIR CONDITIONING ON?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 101 row 1262, corrections item 1262)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : July and August logs, 20.18a to 20.19c. A stretch of driving counts as on or off when the warm idle before and after it, in the same log, say the same by the rule of item 1258. Knock steps of 0.9 and more at load 1.0 and more, compared in cells of load and rpm.
+Builds on      : items 1205, 1258
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1262): rate on and off at equal load and rpm, or too little data
+
+TOO LITTLE DATA TO SAY, AND NO SIGN THAT IT DOES.
+  1. ON: 13 stretches, 6 minutes at load 1.0 and more, 2 steps.
+  2. OFF: 4 stretches, 1 minute, 1 step. One step in one minute is no rate.
+  3. INTAKE AIR was 99 F on and 82 F off, so even more data would mix the two.
+WHAT WOULD DECIDE IT: byte 0xFFFF5BE3 in the summer logs, and the same road with it on and off.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/knock_with_ac.py)
+====================================================================================================================
+    K1 PASS 13 stretches on, 4 off; on 2 steps in 6 minutes, 10.8 expected at the off rate (1 in 1); as far apart by chance 9 %
+    K2 PASS intake air, middle: 82 F off, 99 F on
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

@@ -17311,3 +17311,13 @@ Trace: `disassembly/analysis/warm_pedal_up_replay_trace.txt`. Checks: `scripts/t
 * **Pedal up under 14 km/h:** timing error 1.70 to 1.26 degrees, nearly all from one August drive.
 * **Pedal up at speed, pedal down, mixture:** no change.
 * **Earlier findings** made with the replay stand. That is reasoning from these numbers; the old scripts were not all run again.
+
+---
+
+## 1262. Whether the car knocks more with the air conditioning on cannot be told from the old logs: 2 steps in 6 minutes on, 1 in 1 minute off — **CAR LOGS; ANSWERS plan row 1262; NOT ENOUGH TO SAY; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/knock_with_ac_trace.txt`. Checks: `scripts/trace/knock_with_ac.py` (2, all PASS).
+
+* **On:** 2 knock steps in 6 minutes at load 1.0 and more.
+* **Off:** 1 in 1 minute, from four stretches. Too little for a rate.
+* **To decide it:** log byte `0xFFFF5BE3` in summer.
